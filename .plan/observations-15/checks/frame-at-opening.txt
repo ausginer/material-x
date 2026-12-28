@@ -1,0 +1,69 @@
+Where the focus is after an opening of a dialog with a slotted <iframe>: readings by the architect, 2026-12-28, on 6228a067c
+
+../probes/frame-at-opening.browser.test.ts.txt says how each case is read. The browsers are Playwright's Chromium 158, Firefox 159
+and WebKit 27.2. An earlier run on the same code read "body" also for mx-bottom-sheet showModal with the sandboxed frame in Chromium,
+so that case depends on the timing.
+
+chromium
+  dialog showModal, [button, frame auto]: calls [], after frame auto then frame auto; direct: active true, :focus false; page: after frame auto
+  dialog showModal, [button, frame auto sandboxed]: calls [], after frame auto sandboxed then frame auto sandboxed; direct: active true, :focus false; page: after frame auto sandboxed
+  dialog showModal, [frame, button]: calls [], after frame then frame; direct: active true, :focus false; page: after frame
+  dialog showModal, [frame]: calls [], after frame then frame; direct: active true, :focus false; page: after frame
+  dialog showModal, [button, button auto]: calls [], after button auto then button auto
+  mx-dialog showModal, [button, frame auto]: calls [frame auto, button], after button then button; direct: active true, :focus false; page: after frame auto
+  mx-dialog showModal, [button, frame auto sandboxed]: calls [frame auto sandboxed, button], after body then body; direct: active true, :focus false; page: after frame auto sandboxed
+  mx-dialog showModal, [frame, button]: calls [frame, button], after button then button; direct: active true, :focus false; page: after frame
+  mx-dialog showModal, [frame]: calls [frame], after mx-dialog then mx-dialog; direct: active true, :focus false; page: after frame
+  mx-dialog showModal, [button, button auto]: calls [button auto], after button auto then button auto
+  mx-bottom-sheet showModal, [button, frame auto]: calls [frame auto, button], after button then button; direct: active true, :focus false; page: after frame auto
+  mx-bottom-sheet showModal, [button, frame auto sandboxed]: calls [frame auto sandboxed, button], after button then button; direct: active true, :focus false; page: after frame auto sandboxed
+  mx-bottom-sheet showModal, [frame, button]: calls [frame, button], after button then button; direct: active true, :focus false; page: after frame
+  mx-bottom-sheet showModal, [frame]: calls [frame], after mx-bottom-sheet then mx-bottom-sheet; direct: active true, :focus false; page: after frame
+  mx-bottom-sheet showModal, [button, button auto]: calls [button auto], after button auto then button auto
+  mx-bottom-sheet show, [button, frame auto]: calls [frame auto, button], after button then button; direct: active true, :focus false; page: after frame auto
+  mx-bottom-sheet show, [button, frame auto sandboxed]: calls [frame auto sandboxed, button], after body then body; direct: active true, :focus false; page: after frame auto sandboxed
+  mx-bottom-sheet show, [frame, button]: calls [frame, button], after button then button; direct: active true, :focus false; page: after frame
+  mx-bottom-sheet show, [frame]: calls [frame], after mx-bottom-sheet then mx-bottom-sheet; direct: active true, :focus false; page: after frame
+  mx-bottom-sheet show, [button, button auto]: calls [button auto], after button auto then button auto
+firefox
+  dialog showModal, [button, frame auto]: calls [], after frame auto then frame auto; direct: active true, :focus false; page: after frame auto
+  dialog showModal, [button, frame auto sandboxed]: calls [], after frame auto sandboxed then frame auto sandboxed; direct: active true, :focus false; page: after frame auto sandboxed
+  dialog showModal, [frame, button]: calls [], after frame then frame; direct: active true, :focus false; page: after frame
+  dialog showModal, [frame]: calls [], after frame then frame; direct: active true, :focus false; page: after frame
+  dialog showModal, [button, button auto]: calls [], after button auto then button auto
+  mx-dialog showModal, [button, frame auto]: calls [frame auto, button], after button then button; direct: active true, :focus false; page: after frame auto
+  mx-dialog showModal, [button, frame auto sandboxed]: calls [frame auto sandboxed, button], after button then button; direct: active true, :focus false; page: after frame auto sandboxed
+  mx-dialog showModal, [frame, button]: calls [frame, button], after button then button; direct: active true, :focus false; page: after frame
+  mx-dialog showModal, [frame]: calls [frame], after mx-dialog then mx-dialog; direct: active true, :focus false; page: after frame
+  mx-dialog showModal, [button, button auto]: calls [button auto], after button auto then button auto
+  mx-bottom-sheet showModal, [button, frame auto]: calls [frame auto, button], after button then button; direct: active true, :focus false; page: after frame auto
+  mx-bottom-sheet showModal, [button, frame auto sandboxed]: calls [frame auto sandboxed, button], after button then button; direct: active true, :focus false; page: after frame auto sandboxed
+  mx-bottom-sheet showModal, [frame, button]: calls [frame, button], after button then button; direct: active true, :focus false; page: after frame
+  mx-bottom-sheet showModal, [frame]: calls [frame], after mx-bottom-sheet then mx-bottom-sheet; direct: active true, :focus false; page: after frame
+  mx-bottom-sheet showModal, [button, button auto]: calls [button auto], after button auto then button auto
+  mx-bottom-sheet show, [button, frame auto]: calls [frame auto, button], after button then button; direct: active true, :focus false; page: after frame auto
+  mx-bottom-sheet show, [button, frame auto sandboxed]: calls [frame auto sandboxed, button], after button then button; direct: active true, :focus false; page: after frame auto sandboxed
+  mx-bottom-sheet show, [frame, button]: calls [frame, button], after button then button; direct: active true, :focus false; page: after frame
+  mx-bottom-sheet show, [frame]: calls [frame], after mx-bottom-sheet then mx-bottom-sheet; direct: active true, :focus false; page: after frame
+  mx-bottom-sheet show, [button, button auto]: calls [button auto], after button auto then button auto
+webkit
+  dialog showModal, [button, frame auto]: calls [], after frame auto then frame auto; direct: active true, :focus false; page: after frame auto
+  dialog showModal, [button, frame auto sandboxed]: calls [], after frame auto sandboxed then frame auto sandboxed; direct: active true, :focus false; page: after button
+  dialog showModal, [frame, button]: calls [], after frame then frame; direct: active true, :focus false; page: after frame
+  dialog showModal, [frame]: calls [], after frame then frame; direct: active true, :focus false; page: after frame
+  dialog showModal, [button, button auto]: calls [], after button auto then button auto
+  mx-dialog showModal, [button, frame auto]: calls [frame auto, button], after button then button; direct: active true, :focus false; page: after frame auto
+  mx-dialog showModal, [button, frame auto sandboxed]: calls [frame auto sandboxed, button], after button then button; direct: active true, :focus false; page: after button
+  mx-dialog showModal, [frame, button]: calls [frame, button], after button then button; direct: active true, :focus false; page: after frame
+  mx-dialog showModal, [frame]: calls [frame], after mx-dialog then mx-dialog; direct: active true, :focus false; page: after frame
+  mx-dialog showModal, [button, button auto]: calls [button auto], after button auto then button auto
+  mx-bottom-sheet showModal, [button, frame auto]: calls [frame auto, button], after button then button; direct: active true, :focus false; page: after frame auto
+  mx-bottom-sheet showModal, [button, frame auto sandboxed]: calls [frame auto sandboxed, button], after button then button; direct: active true, :focus false; page: after button
+  mx-bottom-sheet showModal, [frame, button]: calls [frame, button], after button then button; direct: active true, :focus false; page: after frame
+  mx-bottom-sheet showModal, [frame]: calls [frame], after mx-bottom-sheet then mx-bottom-sheet; direct: active true, :focus false; page: after frame
+  mx-bottom-sheet showModal, [button, button auto]: calls [button auto], after button auto then button auto
+  mx-bottom-sheet show, [button, frame auto]: calls [frame auto, button], after button then button; direct: active true, :focus false; page: after frame auto
+  mx-bottom-sheet show, [button, frame auto sandboxed]: calls [frame auto sandboxed, button], after button then button; direct: active true, :focus false; page: after button
+  mx-bottom-sheet show, [frame, button]: calls [frame, button], after button then button; direct: active true, :focus false; page: after frame
+  mx-bottom-sheet show, [frame]: calls [frame], after mx-bottom-sheet then mx-bottom-sheet; direct: active true, :focus false; page: after frame
+  mx-bottom-sheet show, [button, button auto]: calls [button auto], after button auto then button auto
