@@ -1,6 +1,6 @@
 # One set of component categories for the site and Storybook
 
-**Status: decided as [`repo:RD-258`](../decisions/RD-258.md), and built in #1180 except [the amendment of 2026-12-27](#the-amendment-of-2026-12-27), which an implementer does before the feature proof. No question is open.** Written by the architect on 2026-12-26, on the coordinator's task for #1163, on `repo/site-categories-1` from `origin/main` at `8c5457c5d`. The implementer continues on this branch, and the plan and its implementation share one pull request, with `Closes #1163`.
+**Status: decided as [`repo:RD-258`](../decisions/RD-258.md), and built in #1180 with [the amendment of 2026-12-27](#the-amendment-of-2026-12-27). Its feature proof proved it, and [the closure](#the-closure-2026-12-28) accepts it. One row of CG5 is owed before the merge. No question is open.** Written by the architect on 2026-12-26, on the coordinator's task for #1163, on `repo/site-categories-1` from `origin/main` at `8c5457c5d`. The implementer continues on this branch, and the plan and its implementation share one pull request, with `Closes #1163`.
 
 ## What a visitor sees change
 
@@ -45,7 +45,7 @@ One pull request has all of it, because the site's check fails while the titles 
 | CG2 | 2: on every component page, the tree has the categories in order, with the components that have a page by title, and the current one's open. The category's breadcrumb leads to a heading that `/components/` has. The stamp is the category. Previous and next follow the order through all the categories, with _All components_ at both ends |
 | CG3 | 2: the map has the six rows in order, each with a glyph for each of its components, by title, on `/roadmap/` and on Home |
 | CG4 | 2: the page of each component under `/spec/` has its category's stamp, and Scroll fields has none. The rows on the tree of `/spec/`, `manifest.json` and `llms.txt` pass unchanged |
-| CG5 | 4: the build fails as the property says, for an element that isn't the component's first, for a story file that is named after no element, for a component without a page, and for a component without a category |
+| CG5 | 4: the build fails as the property says, for an element that isn't the component's first, for a story file that is named after no element, for a component without a page, and for a component without a category. It also fails, naming the file, for a story file in a component's directory whose title it can't read: one without a title, and one whose title is a variable |
 | CG6 | 5: the docs gate passes on the built docs, and fails on a `LinkTo` to a title that doesn't exist and on one without a `story` |
 
 They replace what today's rows read of the copy's groups, in `components.node.test.ts` (the sections, the tree, the previous and next), `roadmap.node.test.ts` (the map) and `spec-page.node.test.ts` (the stamps). The stamp's row reads `navigation-rail`, whose group has the same name in both sets, so it can't tell them apart. App bars can: the copy has them in _All other components_.
@@ -56,7 +56,7 @@ They replace what today's rows read of the copy's groups, in `components.node.te
 - **CG2:** the previous and next in the copy's order; the breadcrumb's address made from another name than the heading's.
 - **CG3:** the map's rows from the copy's headings.
 - **CG4:** the stamp from the copy's headings.
-- **CG5:** the check on the first element alone, with `mx-select`'s stories moved to Text input; the check on the components with a page alone, with Navigation drawer moved to Containment; the files found by the elements' names, with the title of `interactive-card.stories.tsx` in Actions.
+- **CG5:** the check on the first element alone, with `mx-select`'s stories moved to Text input; the check on the components with a page alone, with Navigation drawer moved to Containment; the files found by the elements' names, with the title of `interactive-card.stories.tsx` in Actions; a file whose title can't be read taken as one in Actions, and the same file left out.
 - **CG6:** the gate without the new case.
 
 **By hand, in the report:** Storybook's index as `storybook index` prints it, against property 3's table; the sidebar of a built Storybook; and `/components/`, `/roadmap/`, Home and one component page, at 1280px and 400px. The feature proof reads the index again. No row holds property 3's titles, because property 4's check and the rule in `CONTRIBUTING.md` cover what a later unit can get wrong.
@@ -75,6 +75,21 @@ They replace what today's rows read of the copy's groups, in `components.node.te
 - **The row of CG5 for these files finds them the way the build does.** Today's rows give the check a map that is already made, with one title changed, and such a row can't see a file that the search leaves out.
 
 The implementer also adds _"**Implemented** by #1180"_ to the amendment's paragraph in `RD-258`, and takes the question out of #1180's description.
+
+## The closure, 2026-12-28
+
+By another architect session than those that wrote `RD-258` and its amendment, on the [feature proof](../reviews/site-categories-1/feature-proof-claude.md).
+
+**The unit is accepted at `9b4998aa2f84c9df6ffdf8228005a9b9c0ffa332`,** the last commit with code, where `verify` passed ([run 52195473161](https://github.com/ausginer/material-x/actions/runs/52195473161)). No property and no code changes.
+
+**`reviewer-1` (C) is accepted, and its row is added before the merge.** CG5 left out a case that the amendment asks for, and CG5 and its witnesses name it now.
+
+- **Why now:** only the site's build catches this mistake. Storybook takes a story file without a title and makes one from its path, and it follows a variable to its text. Read on 2026-12-28 with the parser of the installed Storybook.
+- **What the row needs:** story files of its own, which the build's own search reads. It needs no further build of the site, and no change of the code.
+- **What the implementer records:** the row and both mutations in the report, whose _No row holds the second_ is then no longer true.
+- **What closes the finding:** a recheck of this row alone, with both mutations. The acceptance above stands when the commits after it change only this row and records, or merge `main` without a conflict.
+
+**A limit that stays:** the build takes the first `title: '…'` of a file's text. It reads the wrong one when a comment above the title has one, or when the title is a variable and a story has a `title` of its own. No story file has either, and the build read titles this way before this unit.
 
 ## Order with the other units
 
