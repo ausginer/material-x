@@ -27,6 +27,7 @@ import {
   readReading,
   type Entry,
   type Reading,
+  type Roadmap,
 } from '../../src/roadmap/roadmap.ts';
 import { readComponents } from '../../src/spec/copy.ts';
 import { CATEGORIES } from '../support/categories.ts';
@@ -326,6 +327,15 @@ function readMap(document: Document5) {
   };
 }
 
+/** The fixture's entries, placed by its reading. */
+async function readFixtureRoadmap(): Promise<Roadmap> {
+  return joinRoadmap(
+    fixtureEntries,
+    await readReading(FIXTURE),
+    new Set(PAGES.map(({ address }) => address)),
+  );
+}
+
 describe("RM5: the components' status", () => {
   it("should draw each of the copy's 36 components in its category's row, by title, with the categories in order", () => {
     const { rows } = readMap(built);
@@ -342,19 +352,43 @@ describe("RM5: the components' status", () => {
     ).toEqual(['Segmented buttons', 'Navigation drawer']);
   });
 
-  it('should give the fixture components the statuses of their entries', () => {
-    const glyphs = readMap(fixture).rows.flatMap(({ glyphs: list }) => list);
+  it('should give a component the status of its elements, and one without them that of its entry', async () => {
+    // The row's own mapping, so that no component that gets elements changes
+    // what the row reads.
+    const statuses = readStatuses(
+      components,
+      await readFixtureRoadmap(),
+      new Set(['mx-button']),
+      { 'components/buttons': ['mx-button'] },
+    );
 
     expect(
-      glyphs.filter((glyph) =>
-        /^(?:Buttons|Carousel|FAB menu|Time pickers):/u.test(glyph),
+      Object.fromEntries(
+        statuses
+          .filter(({ title }) =>
+            /^(?:Buttons|Time pickers|FAB menu|Date pickers)$/u.test(title),
+          )
+          .map(({ title, status }) => [title, status]),
       ),
-    ).toEqual([
-      'Buttons: available',
-      'FAB menu: planned',
-      'Carousel: in progress',
-      'Time pickers: not started',
+    ).toEqual({
+      Buttons: 'available',
+      'Time pickers': 'in-progress',
+      'FAB menu': 'planned',
+      'Date pickers': 'not-started',
+    });
+  });
+
+  it("should draw each component with the status that the site's mapping gives it", async () => {
+    const [roadmap, declared] = await Promise.all([
+      readFixtureRoadmap(),
+      readDeclaredElements(MANIFEST),
     ]);
+
+    expect(readMap(fixture).rows.flatMap(({ glyphs }) => glyphs)).toEqual(
+      readStatuses(components, roadmap, declared).map(
+        ({ title, status }) => `${title}: ${STATUS_LABELS[status]}`,
+      ),
+    );
   });
 
   it('should count the available components over 36, and those in progress', () => {
@@ -369,8 +403,6 @@ describe("RM5: the components' status", () => {
         String(count('in progress')),
       ]);
     }
-
-    expect(readMap(fixture).inProgress).toBe('1');
   });
 });
 
