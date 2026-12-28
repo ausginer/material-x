@@ -1,0 +1,133 @@
+--- a/packages/material-x/src/date-picker/hooks/useScrollPool.ts
++++ b/packages/material-x/src/date-picker/hooks/useScrollPool.ts
+@@ -77,10 +77,8 @@
+   let shown = 0;
+   /** The row that a smooth scroll goes to, while it runs. */
+   let target: number | null = null;
+-  /** The next step of `follow`. */
+-  let frame = 0;
+-  /** When a smooth scroll last moved, or the user last took part in it. */
+-  let movedAt = 0;
++  let triedAt = NaN;
++  let timer: ReturnType<typeof setTimeout> | undefined;
+   /** Whether a finger is on the container. */
+   let isTouched = false;
+ 
+@@ -142,10 +140,10 @@
+     const isSmooth =
+       behavior === 'smooth' &&
+       !REDUCED_MOTION.matches &&
+-      Math.abs(getPosition() - row) > 0.01;
++      Math.abs(getPosition() - row) * rowSize > 0.5;
+     const hadFocus = hasFocus();
+-    target = isSmooth ? row : null;
+-    scroller.classList.toggle('free', isSmooth);
++    target = horizontal ? row : null;
++    scroller.classList.toggle('free', horizontal);
+ 
+     if (!isSmooth) {
+       place(row, false);
+@@ -159,52 +157,55 @@
+       behavior: isSmooth ? 'smooth' : 'instant',
+     });
+     show(row, false, hadFocus);
+-    cancelAnimationFrame(frame);
++    watch();
++  };
+ 
+-    if (isSmooth) {
+-      follow();
++  const watch = () => {
++    if (horizontal) {
++      clearTimeout(timer);
++      timer = setTimeout(settle, STILL_TIME);
+     }
+   };
+ 
+-  /**
+-   * Waits until the smooth scroll stands still, and scrolls on to its row, or to
+-   * the nearest one if the user took the scroll over. At that row, the scroll
+-   * ends. No event tells it: Chromium fires no `scrollend` when a wheel that
+-   * can't scroll the container stops the scroll.
+-   */
+-  const follow = () => {
+-    let previous = getPosition();
+-    movedAt = performance.now();
+-
+-    const step = (now: number) => {
+-      // A container that isn't drawn has no position, and is scrolled again
+-      // when it is drawn.
+-      if (!scroller.clientHeight) {
+-        return;
+-      }
++  let isDrawn = false;
++  new ResizeObserver(() => {
++    const wasDrawn = isDrawn;
++    isDrawn = scroller.clientHeight > 0;
+ 
+-      const position = getPosition();
++    if (isDrawn && !wasDrawn) {
++      scrollTo(target ?? shown, 'instant');
++    }
++  }).observe(scroller);
+ 
+-      if (isTouched || position !== previous) {
+-        previous = position;
+-        movedAt = now;
+-      } else if (now - movedAt >= STILL_TIME) {
+-        scrollTo(target ?? Math.round(position), 'smooth');
+-        return;
+-      }
++  const settle = () => {
++    if (!scroller.clientHeight) {
++      return;
++    }
++
++    if (isTouched) {
++      return;
++    }
+ 
+-      frame = requestAnimationFrame(step);
+-    };
++    const position = getPosition();
++    const row = target ?? Math.round(position);
+ 
+-    frame = requestAnimationFrame(step);
++    if (Math.abs(position - row) * rowSize > 0.5 && position !== triedAt) {
++      triedAt = position;
++      scrollTo(row, Math.abs(position - row) < 2 ? 'smooth' : 'instant');
++    } else {
++      target = null;
++      scroller.classList.remove('free');
++    }
+   };
+ 
+   scroller.addEventListener('scroll', () => {
+     // A container that isn't drawn has no position.
+-    if (!scroller.clientHeight) {
++    if (!isDrawn || !scroller.clientHeight) {
+       return;
+     }
+ 
++    watch();
++    triedAt = NaN;
+     const position = getPosition();
+     const row = horizontal ? Math.round(position) : Math.floor(position + 0.01);
+     const hadFocus = hasFocus();
+@@ -229,7 +230,7 @@
+     ({ deltaX, shiftKey }) => {
+       if (deltaX || shiftKey) {
+         target = null;
+-        movedAt = performance.now();
++        watch();
+       }
+     },
+     { passive: true },
+@@ -245,6 +246,7 @@
+ 
+   const releaseTouch = ({ touches }: TouchEvent) => {
+     isTouched = touches.length > 0;
++    watch();
+   };
+   scroller.addEventListener('touchend', releaseTouch);
+   scroller.addEventListener('touchcancel', releaseTouch);

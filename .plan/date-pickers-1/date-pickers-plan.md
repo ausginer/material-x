@@ -20,6 +20,8 @@
 
 **Amended a ninth time 2026-12-28 by the architect,** on the coordinator's task, on the [second feature proof](../reviews/date-pickers-1/feature-proof-2-claude.md) of unit 1, with `RD-218`'s ninth amendment. [_The months at fixed places_](#the-months-at-fixed-places) answers its five findings and is the implementer's next task. It replaces the rule of [_The month in a calendar of a new size_](#the-month-in-a-calendar-of-a-new-size). The rows DP-62 to DP-64 are new, and DP-37 changes. No question is open.
 
+**Amended a tenth time 2026-12-28 by the architect,** on the coordinator's task, on the [third feature proof](../reviews/date-pickers-1/feature-proof-3-claude.md) of unit 1, with `RD-218`'s tenth amendment. [_One end for every scroll_](#one-end-for-every-scroll) answers its four findings and is the implementer's next task. The distance of 360px stays. The rows DP-65 to DP-68 are new. No question is open.
+
 ## What a page and its users see
 
 - **A date field,** `mx-date-picker`. It works in a form as a text field does.
@@ -280,6 +282,10 @@ Behaviour rows, unless the last column names another layer. Each row fails under
 | DP-62 | `RD-218` 10, 17 | With a dialog 341.5px and 319.9167px wide, by `::part(impl)`, in both directions: the calendar opens on the selected month, in August 2025 and in November 2099. It is still there after half a second with no input, in its place and named by the header, and a press on _next_ shows the next month | Make a month's place depend on the calendar's width: by `clientWidth`, 341.5px fails for both dates, and 319.9167px for 2099 |
 | DP-63 | `RD-218` 17 | A window that turns one frame and five frames after a finger has left the months at 0.6 of a month, and after a wheel of 0.8 of a month, in both directions of the text and of the turn: the calendar ends in its place at the month before the scroll or the one after it, and no other month passes. The finger needs Chromium's protocol | Make a month's place depend on the calendar's width, and place the month at each new width |
 | DP-64 | `RD-218` 10 | A wheel that turns downward over the days right after a press on _next_, and 100ms after it: the calendar ends in its place at the month that the button named. A finger that rests on the months for 300ms during that scroll and leaves: it ends in its place at one of the two months | Wait for `scrollend` alone; let every wheel take the scroll over, which fails for the wheel right after the press: left to right in 4 of 4 tries, right to left in 1 of 4 |
+| DP-65 | `RD-218` 10 | The row turns the container's snapping off itself, so it needs no moment of a browser's. A wheel across by 3px, by 0.4 and by 0.7 of a month, in both directions of the text: the calendar ends less than 1px from its place, at the month before the scroll or the one after it, which the header names. With the snapping on, a wheel of 0.4 and a wheel downward 2 and 5 frames later end so too, in several tries | Watch only a scroll that a button or a key started, which fails in every engine; count 0.01 of a month as being in place, which fails the 3px |
+| DP-66 | `RD-218` 10, 11 | The page writes a date in March 2027, and one frame later the row moves the container back by a month. Shift+PageDown from 17 August 2025, and the row then moves the container back to the old place. Each time the calendar ends at the new date's month, in its place and named by the header, in both directions of the text, and after the key 17 August 2026 has the focus. In Chromium, the same date written 1 and 5 frames after a wheel of 0.4 and after a fast swipe stays shown too | Forget the month once it is placed, which fails in every engine; leave the focus where the redrawn days put it |
+| DP-67 | `RD-218` 17 | The page gives the host of an open picker `display: none` and takes it away 300ms later: at rest, during the scroll of _next_, and right after a wheel of 0.4 of a month. The month is in its place and the header names it: August, September, and one of the two. A date that the page writes while the picker is hidden is shown in its place too | Place no month at the return: at rest it fails in WebKit, and with _next_ and the date in every engine |
+| DP-68 | `RD-218` 19 | A mouse press on a day draws a wave inside its circle that starts at the press, and it fades after the release, also when the press selected the day. The same on a year and on the button for the years, in their shapes. A press on a disabled day draws none, and neither does a swipe that starts on a day | Draw the wave on a disabled day; let the selection's redraw remove it; start it at the `pointerdown` of a touch |
 
 **Engines** (`repo:RD-248`). The rows name no engine but where one alone has what they need, as Chromium's `moveBefore()` in DP-49. DP-56 passes without the rule in Firefox and WebKit, so its witnesses fail in Chromium alone. The implementer runs the unit's rows and their witnesses in Chromium, and the pull request's `verify` does the same. The feature proof runs the unit's files in Chromium, Firefox and WebKit. **DP-60 has no reading in WebKit,** which doesn't emulate forced colors. **Three witnesses fail in another engine and not in Chromium,** so the implementer runs them there: DP-18's `click` in WebKit, DP-48 in Firefox and WebKit, and DP-51 in WebKit, and for a dialog that is connected again in Firefox too.
 
@@ -297,11 +303,11 @@ Behaviour rows, unless the last column names another layer. Each row fails under
 | 2. The field | Put a date field into a form, as a text field | Unit 1 and #1144 |
 | 3. The range dialog | Ask for a first and a last date | Unit 1. It can go before unit 2 if the owner wants it |
 
-1. **The one-date dialog,** `mx-modal-date-picker`, with `RD-217` properties 1 to 6, 9 and 10, core's wider types, the shared month grid, the locale's formats, the typed date, the scroll container of months, the grid of years, the input view, the low window and the layer. **It comes first because the field is built from it.** Its rows: DP-1 to DP-5, DP-7, DP-9 to DP-12, DP-14 to DP-17, DP-20 to DP-22, DP-25, DP-31, DP-32, DP-35 to DP-41, DP-46 to DP-51 and DP-56 to DP-64. **It starts after #1155 is on `main`** (#1148's unit), which passes `enterkeyhint` to the text field's native field. It needs nothing of #1144, because a dialog submits no form.
+1. **The one-date dialog,** `mx-modal-date-picker`, with `RD-217` properties 1 to 6, 9 and 10, core's wider types, the shared month grid, the locale's formats, the typed date, the scroll container of months, the grid of years, the input view, the low window and the layer. **It comes first because the field is built from it.** Its rows: DP-1 to DP-5, DP-7, DP-9 to DP-12, DP-14 to DP-17, DP-20 to DP-22, DP-25, DP-31, DP-32, DP-35 to DP-41, DP-46 to DP-51 and DP-56 to DP-68. **It starts after #1155 is on `main`** (#1148's unit), which passes `enterkeyhint` to the text field's native field. It needs nothing of #1144, because a dialog submits no form.
 2. **The field,** `mx-date-picker`, with the docked calendar, its lists, the form and `layout`. Its rows: DP-6, DP-8, DP-13, DP-18, DP-19, DP-26 to DP-30, DP-33, DP-34, DP-42 to DP-45 and DP-52 to DP-55. **It starts after #1144 is on `main`** (#1135's unit), which gives core the hook for Enter. DP-13 and DP-55 need #1138's reading of a forwarded slot. If that isn't on `main` when the unit starts, the unit returns those two cases and doesn't write its own.
 3. **The range dialog,** with the vertical months and the two fields. Its rows: DP-23 and DP-24.
 
-**A row of unit 1 whose property another element has too is owed again in that element's unit, for that element,** where the element has code of its own for it. DP-1 to DP-5, DP-7, DP-9, DP-16, DP-17, DP-25 and DP-38 to DP-41 are such rows for both later units, DP-32 for the field, DP-47, DP-58 and DP-59 for both, and DP-20 to DP-22, DP-35, DP-36, DP-46, DP-48 to DP-50 and DP-60 for the range. DP-51 is unit 1's alone, because the range has no low layout, and `layout` of the field reads its window by script.
+**A row of unit 1 whose property another element has too is owed again in that element's unit, for that element,** where the element has code of its own for it. DP-1 to DP-5, DP-7, DP-9, DP-16, DP-17, DP-25 and DP-38 to DP-41 are such rows for both later units, DP-32 for the field, DP-47, DP-58, DP-59 and DP-68 for both, and DP-20 to DP-22, DP-35, DP-36, DP-46, DP-48 to DP-50, DP-60 and DP-67 for the range. DP-51 is unit 1's alone, because the range has no low layout, and `layout` of the field reads its window by script.
 
 **The owner looks at the keyboard's Enter key on his Android phone,** in Firefox and in Brave, when unit 1's dialog can be tried. Nobody has seen the key yet, and an emulator has no such keyboard. The coordinator's entry for his check of unit 1 has these steps:
 
@@ -383,6 +389,41 @@ The answer to the [second feature proof](../reviews/date-pickers-1/feature-proof
 8. **The report:** its section on the month in a calendar of a new size no longer describes the code. And the size.
 
 A new feature proof follows. **It stops and returns** if a turn, a width or a scroll ends off its month with the fixed distance: then the approach is wrong, and no condition is added for the case.
+
+### One end for every scroll
+
+The answer to the [third feature proof](../reviews/date-pickers-1/feature-proof-3-claude.md), and the implementer's next task. All four findings are accepted.
+
+**The stopping rule of the [section above](#the-months-at-fixed-places) applied, and this is what it leads to.** The rule was right to stop the unit, and it named the wrong part. The proof finds no fault of the fixed distance: no turn and no width ended off its month. What was wrong is the other half of the ninth amendment, which watched only the picker's own scrolls and trusted the browser with the user's. So the distance stays, and that half is replaced and gets no further condition.
+
+**Can the approach close the class?** For the first promise, yes, and by its form and not by a list of cases: a drawn calendar whose months stand still off their place goes on to a month, whatever left them there. For the second one, which month it is, the promise is narrower: the month that a button, a key or the page named, and after the user's own scroll one near it. `RD-218`'s known limits name what a user can still see on the way.
+
+| Finding | Answer | Row |
+| --- | --- | --- |
+| proof-15, a wheel downward leaves the calendar between two months | **Repaired by the one rule** (property 10) | DP-65 |
+| proof-16, a date that is shown while the browser ends a scroll is lost | **Repaired by the same rule:** the month that was named last holds for a jump too, until the months stand still there | DP-66 |
+| proof-17, a picker that the page hides stays between two months | **Repaired, and wider than the finding** (property 17). The probe finds more in the present code: in WebKit a calendar at rest comes back at the month before, and in every engine a date that the page writes meanwhile comes back at a wrong place. So this isn't a limit to record | DP-67 |
+| proof-18, a pressed day has no ripple | **It gets the package's ripple** (property 19), and so do a year and the button for the years. The plan left it out by mistake | DP-68, and the image `day-pressed` |
+
+**The readings,** with a provisional form of it ([form](probes/repair-4/form.patch.txt), [output](checks/repair-4-ends.txt)). Its probes are the review's three and [ends](probes/repair-4/ends.browser.test.ts.txt), [hidden](probes/repair-4/hidden.browser.test.ts.txt) and [rows](probes/repair-4/rows.browser.test.ts.txt):
+
+- **proof-15 and proof-16:** none of the review's cases is bad. Of its wide probe's 220 cases, 79 are bad in the present code, and with the rule only the two of the hidden picker were, before property 17's sentence was tried.
+- **The whole form,** in 106 cases in Chromium and 70 each in Firefox and WebKit: each try ends in its place at the month that the header names. Two of six fast swipes of one kind each ended a month further than the probe allowed. Firefox is 0.1px off once, by its rounding.
+- **The cases of the ninth amendment** still pass in Chromium, 184 of 184, and so do four of the picker's six files in the three engines, with no row changed.
+- **The tolerance matters.** The present code counts 0.01 of a month as being in place, which is 3.6px. With it, 5 of 80 tries stay 1px off.
+- **With the snapping off until a jump has come to rest,** more than the two neighboring months were in view in 1 of 48 tries. With the snapping on, they were in 23 of 48.
+- **Not read:** a real trackpad, a real phone and Safari. No ripple was tried in a day.
+
+**What the implementer owes,** on `material-x/date-pickers-1`:
+
+1. **Merge `main` first.** Besides `RD-172.md`, the lists that name each element conflict after #1164: `traits-baseline.json` and its row, the rows for axe, `hidden` and reduced motion, the two files of the visual contracts, and the site's `pages.ts` with its row. Both elements stay in each. #1164 also changed what dialogs share, so the picker's files run again after the merge.
+2. **`RD-218` properties 10 and 17 as amended,** with the rows DP-65 to DP-67 and their witnesses. The code that follows only the picker's own scroll goes. The list of years doesn't snap and keeps its place, so property 10's rule isn't for it.
+3. **Property 19,** with DP-68. Two traps: a press that selects a day writes the days' content again, which would remove an element inside the day; and the elements of the days show other dates after a turn, so a wave must not go on in another day. The template needs no ripple for each day. The ripple's shared hook knows one place of the press for each host today. If it changes for this, its own rows and those of its other users run too.
+4. **The comments of the scroll code,** which say that a container that isn't drawn _"is scrolled again when it is drawn"_ and that the snapping is off only during a scroll that code started.
+5. **The images:** `day-pressed` changes and is recorded and inspected again. The other 21 stay approved if they don't change.
+6. **The report** and the size. The picker's files run in Chromium, and DP-67 in WebKit too, because its case at rest fails only there.
+
+A new feature proof follows. It also repeats the witnesses of DP-37 and DP-61 to DP-64, which the third one left out. **It stops and returns** if the months of a drawn calendar, with no finger on them, stand still off their place for more than a second, or if a month that a button, a key or the page named is lost without a scroll of the user's. Then the one rule has failed. The next step is `RD-218`'s rejected snapping by the element alone, and no condition is added.
 
 ### The prototype's code on `main`
 
@@ -494,6 +535,8 @@ Read on 2026-12-26.
 **#1157, #937, #938 and the pickers add to the same lists** of the package, its suites and the site, above all `files.json`, `package.json`, `react.ts`, `preflight-restore.css`, the traits' snapshot and the number of the site's pages. Whichever merges second merges `main` and adds its lines. #937 also changes the same item of `RD-172`.
 
 **What the plan said before the fifth amendment:** production waited for #682 and #883, the prototype's code wasn't merged, and the implementer was to find the way for the selection in progress or return. DP-4 was a Node row for each entry and `complete`, which can't run, because Node doesn't evaluate a module that defines a custom element. DP-13, DP-20 and DP-41 were shorter. Each unit changed `architecture.md`, and the first added the date's exception to its paragraph on controlled components. Reading 21, the traps, the engines, the lists, the site's page and this section didn't exist.
+
+**What the plan said before the tenth amendment:** DP-65 to DP-68 didn't exist. The next task was [_The months at fixed places_](#the-months-at-fixed-places), whose stopping rule was: _"**It stops and returns** if a turn, a width or a scroll ends off its month with the fixed distance: then the approach is wrong, and no condition is added for the case."_
 
 **What the plan said before the ninth amendment:** in DP-37, a window that turned during the scroll of a button showed that month alone from the first frame of the new size, and one that turned upright during a swipe showed the month that the header named at once. DP-62 to DP-64 didn't exist.
 
