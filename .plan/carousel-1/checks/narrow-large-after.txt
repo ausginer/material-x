@@ -1,0 +1,45 @@
+The labels of the first large item and of the medium one at rest, read 2026-12-28 at e4e4326b4, in Chromium, by the third recheck's
+.plan/reviews/carousel-1/probes/recheck-3-narrow-large.spec.browser.test.ts.txt. The review's checks/recheck-3-narrow-large.txt has the same reading before the repair.
+
+PROBE chromium
+normal multi-browse 64: of 25 widths, large label hidden 0, partly transparent 0, medium at least as wide as large 0, lowest medium label 1.000
+normal multi-browse 70: of 25 widths, large label hidden 0, partly transparent 0, medium at least as wide as large 0, lowest medium label 1.000
+normal multi-browse 75: of 25 widths, large label hidden 0, partly transparent 0, medium at least as wide as large 0, lowest medium label 1.000
+normal multi-browse 80: of 25 widths, large label hidden 0, partly transparent 0, medium at least as wide as large 0, lowest medium label 1.000
+normal multi-browse 84: of 25 widths, large label hidden 0, partly transparent 0, medium at least as wide as large 0, lowest medium label 1.000
+normal multi-browse 90: of 25 widths, large label hidden 0, partly transparent 0, medium at least as wide as large 0, lowest medium label 1.000
+normal multi-browse 96: of 25 widths, large label hidden 0, partly transparent 0, medium at least as wide as large 0, lowest medium label 1.000
+normal multi-browse 100: of 25 widths, large label hidden 0, partly transparent 0, medium at least as wide as large 0, lowest medium label 1.000
+normal multi-browse 120: of 25 widths, large label hidden 0, partly transparent 0, medium at least as wide as large 0, lowest medium label 1.000
+normal multi-browse 200: of 25 widths, large label hidden 0, partly transparent 0, medium at least as wide as large 0, lowest medium label 1.000
+normal hero 64: of 25 widths, large label hidden 0, partly transparent 0
+normal hero 70: of 25 widths, large label hidden 0, partly transparent 0
+normal hero 75: of 25 widths, large label hidden 0, partly transparent 0
+normal hero 80: of 25 widths, large label hidden 0, partly transparent 0
+normal hero 84: of 25 widths, large label hidden 0, partly transparent 0
+normal hero 90: of 25 widths, large label hidden 0, partly transparent 0
+normal hero 96: of 25 widths, large label hidden 0, partly transparent 0
+normal hero 100: of 25 widths, large label hidden 0, partly transparent 0
+normal hero 120: of 25 widths, large label hidden 0, partly transparent 0
+normal hero 200: of 25 widths, large label hidden 0, partly transparent 0
+forced multi-browse 64: of 25 widths, large label hidden 0, partly transparent 0, medium at least as wide as large 0, lowest medium label 1.000
+forced multi-browse 70: of 25 widths, large label hidden 0, partly transparent 0, medium at least as wide as large 0, lowest medium label 1.000
+forced multi-browse 75: of 25 widths, large label hidden 0, partly transparent 0, medium at least as wide as large 0, lowest medium label 1.000
+forced multi-browse 80: of 25 widths, large label hidden 0, partly transparent 0, medium at least as wide as large 0, lowest medium label 1.000
+forced multi-browse 84: of 25 widths, large label hidden 0, partly transparent 0, medium at least as wide as large 0, lowest medium label 1.000
+forced multi-browse 90: of 25 widths, large label hidden 0, partly transparent 0, medium at least as wide as large 0, lowest medium label 1.000
+forced multi-browse 96: of 25 widths, large label hidden 0, partly transparent 0, medium at least as wide as large 0, lowest medium label 1.000
+forced multi-browse 100: of 25 widths, large label hidden 0, partly transparent 0, medium at least as wide as large 0, lowest medium label 1.000
+forced multi-browse 120: of 25 widths, large label hidden 0, partly transparent 0, medium at least as wide as large 0, lowest medium label 1.000
+forced multi-browse 200: of 25 widths, large label hidden 0, partly transparent 0, medium at least as wide as large 0, lowest medium label 1.000
+forced hero 64: of 25 widths, large label hidden 0, partly transparent 0
+forced hero 70: of 25 widths, large label hidden 0, partly transparent 0
+forced hero 75: of 25 widths, large label hidden 0, partly transparent 0
+forced hero 80: of 25 widths, large label hidden 0, partly transparent 0
+forced hero 84: of 25 widths, large label hidden 0, partly transparent 0
+forced hero 90: of 25 widths, large label hidden 0, partly transparent 0
+forced hero 96: of 25 widths, large label hidden 0, partly transparent 0
+forced hero 100: of 25 widths, large label hidden 0, partly transparent 0
+forced hero 120: of 25 widths, large label hidden 0, partly transparent 0
+forced hero 200: of 25 widths, large label hidden 0, partly transparent 0
+forced against normal: 500 compared, 0 differ

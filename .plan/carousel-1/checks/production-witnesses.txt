@@ -814,3 +814,28 @@ C40b firefox: the edge is an outline inside the item's box
     @http://127.0.0.1:23318/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel.spec.browser.test.ts?import&browserv=1798460036226:258:36
   - forced colors should paint the edge of mx-carousel-button-item, disabled in multi-browse, in GrayText over its picture (C40)
     @http://127.0.0.1:23318/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel.spec.browser.test.ts?import&browserv=1798460036226:258:36
+
+C40a, C41a and C41b, 2026-12-28, after the repair of recheck-6: witnesses.mjs on e4e4326b4, in Chromium.
+
+C40a chromium: the edge is a border of the item's box
+  2 of 29 rows of tests/carousel/carousel.spec fail
+  - forced colors should draw the label of a medium item opaque and in its place with the default widths (C40)
+    AssertionError: expected { width: 122, …(3) } to deeply equal { width: 122, opacity: '1', …(2) }
+  - forced colors should draw the label of a medium item opaque and in its place with largemaxwidth="70" (C40)
+    AssertionError: expected { Object (width, opacity, ...) } to deeply equal { width: 67, opacity: '1', …(2) }
+C41a chromium: the number of large items comes from the limit alone
+  3 of 104 rows of tests/carousel/carousel-layout fail
+  - a small largemaxwidth (C41) should keep the large items of multi-browse the widest, with their labels, and never show fewer in a wider carousel
+    AssertionError: expected [ …(31) ] to deeply equal []
+  - a small largemaxwidth (C41) should keep the large items of hero the widest, with their labels, and never show fewer in a wider carousel
+    AssertionError: expected [ …(23) ] to deeply equal []
+  - a small largemaxwidth (C41) should keep the large items of center-aligned-hero the widest, with their labels, and never show fewer in a wider carousel
+    AssertionError: expected [ …(14) ] to deeply equal []
+C41b chromium: the number of large items comes from a comparison of the rounded widths
+  3 of 104 rows of tests/carousel/carousel-layout fail
+  - a small largemaxwidth (C41) should keep the large items of multi-browse the widest, with their labels, and never show fewer in a wider carousel
+    AssertionError: expected [ …(5) ] to deeply equal []
+  - a small largemaxwidth (C41) should keep the large items of hero the widest, with their labels, and never show fewer in a wider carousel
+    AssertionError: expected [ …(4) ] to deeply equal []
+  - a small largemaxwidth (C41) should keep the large items of center-aligned-hero the widest, with their labels, and never show fewer in a wider carousel
+    AssertionError: expected [ Array(1) ] to deeply equal []

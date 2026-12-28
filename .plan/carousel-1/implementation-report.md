@@ -57,7 +57,18 @@ On recheck-3 of the [second recheck](../reviews/carousel-1/feature-proof-recheck
 - **Row C40** in `carousel.spec.browser.test.ts` is 12 rows. Ten read the painted edge on each side of an item whose picture fills it: the three kinds of item, and the two that can be disabled, in `multi-browse` and in `full-screen`. Two read the label of the medium item, at the default widths and with `largemaxwidth="70"`, and compare it with the same carousel without forced colors. They take the place of the row that read the border's computed style.
 - **Its mutations** ([output](checks/production-witnesses.txt)) fail in Chromium and in Firefox alike: with a border, both rows on the label, and with an outline, all ten on the edge. C39's three fail as before.
 - **The images,** taken here before and after: `carousel-forced-colors` differs, and the other 12 are the same files. In the new one, each label is 1px further out, and the edges, the colors and the focus indicator look as before.
-- **What I saw beside it, and didn't change:** with `largemaxwidth="70"` at 412px, the large items are 56px wide, as the small one is, and the medium item is 60px. So the large items show no label, with and without forced colors.
+- **What I saw beside it** became recheck-6, whose repair is [below](#a-small-largemaxwidth).
+
+## A small `largemaxwidth`
+
+On recheck-6 of the [third recheck](../reviews/carousel-1/feature-proof-recheck-3-claude.md), by `repo:RD-222` property 4 as it is amended. With a small limit, the large items could be narrower than the medium one, and lose their labels.
+
+- **The rule** is the plan's _steady_: the fewest large items that keep to the limit, and then fewer, until a large item is wider than the next one with all that the rounding can leave. In `Arrangement.ts`, the three layouts now share one formula, so there is one comparison and not two.
+- **Computed with the source itself** and not with a copy of its formulas, at each quarter of a pixel up to 4000: at the default limits nothing differs from the source before, with 1 to 40 items. With nine limits from 1 to 560, from a width of 173 on, a large item is always the widest, the number of large items never falls, and the items fill the room. I didn't keep that script.
+- **The browser agrees.** The recheck's own probe finds no large label hidden or partly transparent at any of its widths and limits in Chromium, with and without forced colors ([output](checks/narrow-large-after.txt)).
+- **Row C41** in `carousel-layout.browser.test.ts` is three rows, one for each layout. `C41a` and `C41b` each fail all three in Chromium ([output](checks/production-witnesses.txt)).
+- **Row C40's case** with `largemaxwidth="70"` reads the fourth item, at 67px, as the plan computed. `C40a` still fails it.
+- **The images,** taken here before and after: all 13 are the same files. I compared them on the merged `main`, so only the rule differs between the two.
 
 ## The row on moved children
 
@@ -93,7 +104,7 @@ By `repo:RD-126` property 2, which #1175 brought with `main`. A page's own eleme
 
 ## Rows and witnesses
 
-**Every mutation that the plan names for C1 to C40 fails its row:** [output](checks/production-witnesses.txt), and for C1 to C25 and C31 to C40 the [script](probes/witnesses.mjs). C4's, C15a's, C36's and C38's run in Firefox, and C30's and C31a's in WebKit. C32's to C35's ran in the three engines on `53a888569`, and so did `tests/carousel/` without a mutation. After the repair for a `zoom`, C15, C18 and C31 ran again, because it changes the sheet and the keyframes that they mutate, and C15a's edit follows the new sheet. The other mutations of C1 to C31 weren't run again. After the repair of recheck-2, C35's ran again in Chromium, because it changes the same line.
+**Every mutation that the plan names for C1 to C41 fails its row:** [output](checks/production-witnesses.txt), and for C1 to C25 and C31 to C41 the [script](probes/witnesses.mjs). C4's, C15a's, C36's and C38's run in Firefox, and C30's and C31a's in WebKit. C32's to C35's ran in the three engines on `53a888569`, and so did `tests/carousel/` without a mutation. After the repair for a `zoom`, C15, C18 and C31 ran again, because it changes the sheet and the keyframes that they mutate, and C15a's edit follows the new sheet. The other mutations of C1 to C31 weren't run again. After the repair of recheck-2, C35's ran again in Chromium, because it changes the same line.
 
 **The items of a wrapper** have rows in `forwarded-children.browser.test.ts`, and `roving-children.browser.test.ts` had the carousel's two interactive items already. The script's W1 to W6 fail them in Chromium. W1 is in `useChildren`, which every parent uses: 8 of its 51 failing rows are the carousel's.
 
@@ -123,12 +134,12 @@ Brotli bytes, with the package's size rows. No row has a ceiling for them, and n
 
 | Element                   |   P3 |  Now |
 | ------------------------- | ---: | ---: |
-| `mx-carousel`             | 6881 | 7370 |
-| `mx-carousel-item`        | 3186 | 3450 |
-| `mx-carousel-button-item` | 5950 | 6230 |
+| `mx-carousel`             | 6881 | 7380 |
+| `mx-carousel-item`        | 3186 | 3460 |
+| `mx-carousel-button-item` | 5950 | 6240 |
 | `mx-carousel-link-item`   | 6176 | 6460 |
 
-_Now_ was read on `ea79f54b9`, and Size Limit prints it to 10 bytes. I didn't attribute the growth to its causes.
+_Now_ was read on `e4e4326b4`, and Size Limit prints it to 10 bytes. I didn't attribute the growth to its causes.
 
 ## What the plan didn't foresee
 
@@ -142,6 +153,14 @@ _Now_ was read on `ea79f54b9`, and Size Limit prints it to 10 bytes. I didn't at
 - **The story's title** is `Containment/Carousel`, by `repo:RD-258`. `main` puts the carousel in Containment too, so its page, its tile and its place in the coverage map needed no change.
 
 ## Checks
+
+After the repair of recheck-6, with `main` at `d9f161b2d` and #1182 merged, on `e4e4326b4`, one engine at a time:
+
+- **The merge of `main`** had the three conflicts that the plan names. Two keep both sides. In row RM5 of the site, the component in progress is _Date pickers_ now, because the side sheets have elements, and _FAB menu_ is the planned one, as on `main`. Two more places merged without a conflict and were wrong: the snapshot of the traits, where each side lacked the other's, and the site's count of the components with a page, which is 31.
+- **`tests/carousel/`** without the visual rows and `forwarded-children` pass in Chromium (359 rows), Firefox (339, 20 skipped) and WebKit (325, 34 skipped).
+- **The suites that the merge touches,** in Chromium: axe, the traits' snapshot, `hidden`, the private properties, `support/`, the own ARIA values, the slotted content, reduced motion, forced colors, the side sheet, `settleAnimations()` and `useFocusVisible`, 1841 rows. One failed, the traits' snapshot, and passes with its update.
+- **The site's** roadmap, components, home and snapshot files in Chromium, on a new build: 534 rows pass, and the count above failed. Its row passes with the new number.
+- Format, lint and typecheck of both packages, and the scan for legacy patterns, which finds nothing.
 
 After the repairs of the second recheck, on `ea79f54b9`, one engine at a time:
 
