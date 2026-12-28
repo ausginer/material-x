@@ -7,7 +7,7 @@ import './fab.ts';
 import type { FABColor, FABSize } from './fab.ts';
 
 const meta: Meta = {
-  title: 'FAB / Regular',
+  title: 'Actions/FAB/Regular',
   decorators: [
     (Component: () => JSX.Element): JSX.Element => (
       <div className={css['layout']}>

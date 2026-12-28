@@ -46,11 +46,6 @@ export type SpecPage = Readonly<{
   /** The count of the page's token tables. */
   tokenTables: number;
   /**
-   * A component page's group on the copy's _Components_ page, such as
-   * _Navigation_, or `null`.
-   */
-  componentGroup: string | null;
-  /**
    * What the page is about, as plain text (`repo:RD-240` property 2): the text
    * that it opens with, else the _Components_ page's sentence of the component,
    * else its title.
@@ -60,8 +55,6 @@ export type SpecPage = Readonly<{
 
 /** A component that the copy's _Components_ page lists. */
 export type CopyComponent = Readonly<{
-  /** Its group on the page, such as _Navigation_. */
-  group: string;
   title: string;
   /**
    * Its address, such as `components/navigation-rail`. A component whose
@@ -88,8 +81,8 @@ export type SpecCopy = Readonly<{
   /** Each page that the copy holds, in the order of its index. */
   pages: readonly SpecPage[];
   /**
-   * Each component of the copy's _Components_ page, in its groups and its
-   * order, including a component whose page the copy doesn't hold.
+   * Each component of the copy's _Components_ page, in its order, including a
+   * component whose page the copy doesn't hold.
    */
   components: readonly CopyComponent[];
 }>;
@@ -131,24 +124,18 @@ const TOKEN_TABLE = /^\| Token \| Value \|$/gmu;
 const COMPONENT_LINK =
   /^\*\*\[(?<title>[^\]]*)\]\((?:(?<held>components\/[^)#]+)\.md|https:\/\/m3\.material\.io\/(?<official>components\/[^)/#]+))[^)]*\)\*\*$/u;
 
-/**
- * Each component of the copy's _Components_ page, under the `###` heading
- * above its link.
- */
+/** Each component of the copy's _Components_ page. */
 export function readComponents(text: string): CopyComponent[] {
   const components: CopyComponent[] = [];
   const lines = text.split('\n');
-  let heading: string | null = null;
 
   for (const [index, line] of lines.entries()) {
-    heading = /^### (?<name>.+)$/u.exec(line)?.groups?.['name'] ?? heading;
     const link = COMPONENT_LINK.exec(line)?.groups;
 
-    if (heading && link) {
+    if (link) {
       const next = lines.slice(index + 1).find((each) => each !== '');
 
       components.push({
-        group: heading,
         title: link['title']!,
         address: (link['held'] ?? link['official'])!,
         sentence:
@@ -203,7 +190,6 @@ export async function readCopy(dir: string = COPY_DIR): Promise<SpecCopy> {
       tabs,
       file: resolve(root, 'pages', `${address}.md`),
       tokenTables: texts[index]!.match(TOKEN_TABLE)?.length ?? 0,
-      componentGroup: listed.get(address)?.group ?? null,
       sentence:
         readOpening(texts[index]!) ?? listed.get(address)?.sentence ?? title,
     })),

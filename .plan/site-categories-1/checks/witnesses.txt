@@ -1,0 +1,56 @@
+Vitest in Chromium, 2026-12-26: components.node.test.ts, roadmap.node.test.ts and spec-page.node.test.ts, with the filter
+"CP1|CP4|CC9|CC10|#1163|CC11|RM5|SP12|HM3". HM3 is in home.node.test.ts, which this run didn't have. Each run has several mutations at once.
+
+Run A, 12 failures:
+- the components in the copy's order (the sort in status.ts removed): CG1, CG2's tree, previous and next, and the filter's rows
+- the breadcrumb's address made from another name than the heading's: CG2's breadcrumb
+- the map's rows from the copy's headings: CG3
+- the spec pages' stamp from the copy's headings: CG4
+- the check on each component's first element alone: CG5's mx-select
+
+     × should draw each of the copy's 36 components in its category's row, by title, with the categories in order
+     × should give the fixture components the statuses of their entries
+     × should stamp each component's page with its category, and no other page
+     × should draw the six categories in order, each with its count of available components and its components by title
+     × should draw a tile for each of the 36 components, with its glyph, name, status and first element
+     × should show only the tiles of the chosen status and their categories, then every tile again
+     × should show every tile with scripts disabled
+     × should show All again after a reload
+     × should lead each page's previous and next to its neighbors through all the categories, and the ends to /components/
+     × should list the components with a page under their categories, the current one current in an open category
+     × should be its stamp, and its breadcrumb, which leads to the category's heading on /components/
+     × should refuse the stories of an element that isn't its component's first, naming the component, the file and both sections
+⎯⎯⎯⎯⎯⎯ Failed Tests 12 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  12 failed | 24 passed | 308 skipped (344)
+
+Run B, 4 failures:
+- Carousel moved to Selection: CG1, CG3, CG4
+- the check on the components with a page alone: CG5's Navigation drawer, which the failing build has in Containment
+
+     × should draw each of the copy's 36 components in its category's row, by title, with the categories in order
+     × should stamp each component's page with its category, and no other page
+     × should draw the six categories in order, each with its count of available components and its components by title
+     × should fail the build for a component without a page
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  4 failed | 32 passed | 308 skipped (344)
+
+Vitest in Chromium, 2026-12-28, after the amendment: components.node.test.ts with the filter "#1163".
+
+Run C, 3 failures, with these mutations at once:
+- the files found by the names of the elements' modules and directories, with the title of interactive-card.stories.tsx in Actions: CG5's story file that is named after no element
+- the check on each component's first element alone: CG5's mx-select
+- the check on the components with a page alone: CG5's Navigation drawer
+
+     × should refuse the stories of an element that isn't its component's first, naming the component, the file and both sections
+     × should fail the build for a story file that is named after no element
+     × should fail the build for a component without a page
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  3 failed | 4 passed | 224 skipped (231)
+
+Without the mutations: 7 passed | 224 skipped (231)
+
+astro build with the check as it is, 2026-12-28. Both exit with 1:
+- the title of interactive-card.stories.tsx in Actions:
+components/cards is in Containment, and packages/material-x/src/card/interactive-card.stories.tsx is in Actions: change the title of the stories, or the category in packages/site/src/components/categories.ts
+- its title a variable, which the build can't read:
+material-x's src/card/interactive-card.stories.tsx has no title

@@ -7,7 +7,7 @@ import type { CardVariant } from './card.ts';
 import './link-card.ts';
 
 const meta: Meta = {
-  title: 'Interactive card',
+  title: 'Containment/Card/Interactive',
   decorators: [
     (Component: () => JSX.Element): JSX.Element => (
       <div className={css['layout']}>

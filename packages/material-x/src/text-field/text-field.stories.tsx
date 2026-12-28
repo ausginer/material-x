@@ -6,7 +6,7 @@ import css from './text-field.story.module.css';
 import type { TextFieldType } from './TextFieldCore.ts';
 
 const meta: Meta = {
-  title: 'Text Field / Regular',
+  title: 'Text input/Text field/Regular',
   decorators: [
     (Component: () => JSX.Element): JSX.Element => (
       <div
