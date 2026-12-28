@@ -5,6 +5,10 @@
  * popover it has closed. An action whose `click` leaves the tooltip open gets
  * its focus back.
  *
+ * When the `click` runs inside the `keydown` of a key, as at a page's own
+ * `<div role="button">`, that `keydown` is canceled. The browser otherwise gives
+ * the rest of the key to the anchor, which it clicks or types into.
+ *
  * A `click` with focus outside the actions moves no focus, unless it comes
  * from a press whose `mousedown` nobody canceled: such a press gives a button no
  * focus in Safari. A page cancels the `mousedown` to keep focus where it is.
@@ -23,6 +27,11 @@ export function useActionClickFocus(
   // The `mousedown` of a press on an action, until its `click`. The page's
   // listeners run after this one, so the `click` reads whether one canceled it.
   let mousedown: MouseEvent | undefined;
+  // The last `keydown` in an action. Its `eventPhase` is 0 once its dispatch
+  // has ended.
+  let keydown: KeyboardEvent | undefined;
+  // Whether a `click` has moved focus and its two tasks haven't run yet.
+  let hasMovedFocus = false;
 
   actionSlot.addEventListener('focusin', ({ target }) => {
     // oxlint-disable-next-line typescript/no-unsafe-type-assertion
@@ -33,6 +42,19 @@ export function useActionClickFocus(
     'mousedown',
     (event) => {
       mousedown = event;
+    },
+    { capture: true },
+  );
+
+  actionSlot.addEventListener(
+    'keydown',
+    (event) => {
+      keydown = event;
+
+      // A capture listener above the tooltip has clicked the action.
+      if (hasMovedFocus) {
+        event.preventDefault();
+      }
     },
     { capture: true },
   );
@@ -68,12 +90,19 @@ export function useActionClickFocus(
         | HTMLElement
         | undefined;
 
+      if (keydown?.eventPhase) {
+        keydown.preventDefault();
+      }
+
+      hasMovedFocus = true;
       anchor?.focus({ preventScroll: true });
 
       // A listener may open the dialog in a task of its own. The first task
       // here runs before that one, and the second after it.
       setTimeout(() => {
         setTimeout(() => {
+          hasMovedFocus = false;
+
           // A listener may have moved focus on.
           if (
             popover.matches(':popover-open') &&

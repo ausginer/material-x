@@ -3,7 +3,7 @@
  * T20 to T22 of `.plan/tooltip-1/tooltip-plan.md`.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { commands, userEvent } from 'vitest/browser';
+import { commands, server, userEvent } from 'vitest/browser';
 import '../../src/menu/menu.ts';
 import '../../src/menu/menu-item.ts';
 import { nextFrame, nextPaint, settleAnimations } from '../browser.ts';
@@ -445,6 +445,13 @@ describe('mx-tooltip open state (T13)', () => {
   });
 });
 
+/**
+ * WebKit closes a popover for a dialog without an event, and the tooltip learns
+ * of it in the next frame. A tooltip that has left the document by then can't
+ * tell the close from a removal while open.
+ */
+const itFailsInWebKit = server.browser === 'webkit' ? it.fails : it;
+
 describe.each([
   ['mx-tooltip', createTooltip],
   ['mx-rich-tooltip', async () => await createRichTooltip()],
@@ -468,6 +475,24 @@ describe.each([
 
     expect([host.open, closes.count]).toEqual([false, 1]);
   });
+
+  itFailsInWebKit(
+    'should fire one close once removed in the task of showModal()',
+    async () => {
+      const host = await create();
+      const closes = countCloses(host);
+      const dialog = document.createElement('dialog');
+      document.body.append(dialog);
+      host.show();
+      await queuedTogglesFired();
+      dialog.showModal();
+      host.remove();
+      await nextPaint();
+      await queuedTogglesFired();
+
+      expect(closes.count).toBe(1);
+    },
+  );
 });
 
 describe.each([

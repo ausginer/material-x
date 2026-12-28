@@ -634,6 +634,81 @@ describe('mx-rich-tooltip focus at the click of an action (#1170)', () => {
 
     expect([host.open, during]).toEqual([true, [anchorOf(host)]]);
   });
+
+  /**
+   * An open rich tooltip in a form, whose action is a page's own `<div>`, with
+   * focus on it. A `keydown` listener clicks it and doesn't cancel the key. It
+   * is on the action, or a capture listener on the document.
+   */
+  async function setUpOwnAction(anchor: string, onDocument = false) {
+    const form = document.createElement('form');
+    document.body.append(form);
+    const submit = vi.fn<EventListener>((event) => event.preventDefault());
+    form.addEventListener('submit', submit);
+    const host = await createRichTooltip({ anchor, actions: [] }, form);
+    const action = document.createElement('div');
+    action.slot = 'action';
+    action.role = 'button';
+    action.tabIndex = 0;
+    action.textContent = 'More';
+    (onDocument ? document : action).addEventListener(
+      'keydown',
+      () => action.click(),
+      { capture: onDocument, once: true },
+    );
+    host.append(action);
+    host.show();
+    await settleAnimations(popoverOf(host));
+    action.focus();
+
+    return { host, action, submit };
+  }
+
+  const SUBMIT = '<button type="submit">Send</button>';
+
+  it("should neither click a submit button that is the anchor nor send its form at Enter on a page's own action", async () => {
+    const { host, action, submit } = await setUpOwnAction(SUBMIT);
+    const clicks = [countClicks(action), countClicks(anchorOf(host))];
+    await userEvent.keyboard('{Enter}');
+    await frameAndTask();
+    await frameAndTask();
+
+    expect([
+      ...clicks.map(({ count }) => count),
+      submit.mock.calls.length,
+    ]).toEqual([1, 0, 0]);
+  });
+
+  it("should not click a submit button that is the anchor at Enter when a capture listener on the document clicks a page's own action", async () => {
+    const { host, action } = await setUpOwnAction(SUBMIT, true);
+    const clicks = [countClicks(action), countClicks(anchorOf(host))];
+    await userEvent.keyboard('{Enter}');
+    await frameAndTask();
+    await frameAndTask();
+
+    expect(clicks.map(({ count }) => count)).toEqual([1, 0]);
+  });
+
+  it("should type nothing into an <input> that is the anchor at Space on a page's own action", async () => {
+    const { host, action } = await setUpOwnAction('<input>');
+    const clicks = countClicks(action);
+    await userEvent.keyboard('[Space]');
+    await frameAndTask();
+    await frameAndTask();
+
+    expect([clicks.count, host.querySelector('input')!.value]).toEqual([1, '']);
+  });
+
+  it("should not click a submit button that is the anchor at Enter on a page's own action whose click closes the tooltip", async () => {
+    const { host, action } = await setUpOwnAction(SUBMIT);
+    action.addEventListener('click', () => host.close());
+    const clicks = countClicks(anchorOf(host));
+    await userEvent.keyboard('{Enter}');
+    await frameAndTask();
+    await frameAndTask();
+
+    expect([host.open, clicks.count]).toEqual([false, 0]);
+  });
 });
 
 describe('mx-rich-tooltip role (T15)', () => {
