@@ -4,9 +4,9 @@ Ruled 2026-12-28 by the architect of [#1220](https://github.com/ausginer/materia
 
 | Finding | Ruling | Where it is |
 | --- | --- | --- |
-| `recheck-1`, tier A: no drawn tab is left in the bar | Accepted. It isn't this unit's | [`repo:RD-160`](../decisions/RD-160.md)'s second ruling of 2026-12-28, and an issue of its own |
+| `recheck-1`, tier A: no drawn tab is left in the bar | Accepted. It isn't this unit's | [`repo:RD-160`](../decisions/RD-160.md)'s second ruling of 2026-12-28, and [#1233](https://github.com/ausginer/material-x/issues/1233) |
 | `recheck-2`, tier B: no row needs the scroll's search | Accepted. A row is owed in this unit | #1220 |
-| `recheck-3`, tier A: the first position from a tab without its sheet | Accepted, with a narrower condition. It isn't this unit's | [`repo:RD-270`](../decisions/RD-270.md)'s ruling on it, and an issue of its own |
+| `recheck-3`, tier A: the first position from a tab without its sheet | Accepted, with a narrower condition. It isn't this unit's | [`repo:RD-270`](../decisions/RD-270.md)'s ruling on it, and [#1234](https://github.com/ausginer/material-x/issues/1234) |
 | `recheck-4`, tier C: two sentences of the first ruling | Accepted. Corrected | [The ruling](feature-proof-ruling.md#corrected), and the header of [its readings](checks/next-motion-undrawn.txt) |
 
 ## `recheck-1`: no drawn tab is left in the bar
@@ -64,7 +64,7 @@ Ruled 2026-12-28 by the architect of [#1220](https://github.com/ausginer/materia
    - the reason under the table. The order of the observers explains Chromium alone, and in WebKit the search is what shows the tab;
    - _"WebKit leaves only the first tab that a page adds without its sheet"_ also says that the page created the tab before the container;
    - the last paragraph on the ruling's probe says that the ruling is corrected.
-3. **The description of #1228:** the row, and one sentence that a bar without a drawn tab is an issue of its own's.
+3. **The description of #1228:** the row, and one sentence that a bar without a drawn tab is #1233's.
 4. **The checks:** format, lint and types of the changed files, and the tabs' three behavior files in the three engines. `verify` passes on the new head.
 
 **No production file changes.** If one does, the recheck of the three engines is owed again.
