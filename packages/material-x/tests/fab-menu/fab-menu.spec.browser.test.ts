@@ -446,7 +446,12 @@ describe('mx-fab-menu motion contract', () => {
 
   const MOTION = {
     button: {
-      ...on(SPATIAL, 'padding', 'border-radius'),
+      ...on(
+        SPATIAL,
+        '--_fab-menu-button-width',
+        '--_fab-menu-button-height',
+        '--_fab-menu-button-corner',
+      ),
       ...on(EFFECTS, 'background-color', '--_level'),
     },
     icon: {

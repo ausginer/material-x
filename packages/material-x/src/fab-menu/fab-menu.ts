@@ -16,6 +16,7 @@ import { useCore } from '../core/utils/useCore.ts';
 import '../fab/fab.ts';
 import FABMenuItem from './fab-menu-item.ts';
 import type { FABMenuLike, FABMenuLikeProps } from './fab-menu-like.ts';
+import './fab-menu.runtime.ts';
 import template from './fab-menu.tpl.html' with { type: 'html' };
 import { useItemClickFocus } from './hooks/useItemClickFocus.ts';
 import { useOpenPart } from './hooks/useOpenPart.ts';

@@ -60,9 +60,13 @@ export const commonTokens: ReadonlySignal<TokenPackage> = computed(() =>
 const selectSize: GroupSelector = (_, tokenName) =>
   !tokenName ||
   tokenName === 'fab.container.width' ||
-  tokenName === 'fab.container.height';
+  tokenName === 'fab.container.height' ||
+  tokenName === 'fab.container.shape';
 
-/** The size of the closed FAB for each `size`, which the host's box keeps. */
+/**
+ * The size of the closed FAB for each `size`, which the host's box keeps, and
+ * its shape, from which the button moves to the close button's.
+ */
 export const fabSizeTokens: ReadonlyArray<ReadonlySignal<TokenPackage>> =
   SIZES.map((size) =>
     computed(() =>

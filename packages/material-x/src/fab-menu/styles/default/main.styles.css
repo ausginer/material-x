@@ -36,8 +36,19 @@
   display: contents;
 }
 
+/*
+ * The part gives itself `mx-fab`'s two public properties, from which `mx-fab`
+ * computes its padding, so the size moves with the registered values.
+ */
 .fab::part(impl) {
+  --_fab-menu-button-width: var(--_place-width);
+  --_fab-menu-button-height: var(--_place-height);
+  --_fab-menu-button-corner: var(--_fab-container-shape);
+  --md-fab-container-width: var(--_fab-menu-button-width);
+  --md-fab-container-height: var(--_fab-menu-button-height);
+
   grid-area: 1 / 1;
+  border-radius: var(--_fab-menu-button-corner);
 }
 
 .items {
@@ -61,13 +72,10 @@
 
 /* What the FAB has as the close button. */
 :host(:state(open)) {
-  .fab {
-    --md-fab-container-width: var(--_close-button-container-width);
-    --md-fab-container-height: var(--_close-button-container-height);
-  }
-
   .fab::part(impl) {
-    border-radius: var(--_close-button-container-shape);
+    --_fab-menu-button-width: var(--_close-button-container-width);
+    --_fab-menu-button-height: var(--_close-button-container-height);
+    --_fab-menu-button-corner: var(--_close-button-container-shape);
   }
 
   .icon {
@@ -125,7 +133,8 @@
    * The FAB's top trailing corner stays in its place at every size that it has
    * while it moves. It is above the items, and before them in the tree, so that
    * `Tab` reaches it first. The list of transitions takes the place of
-   * `mx-fab`'s own, so it has the elevation too.
+   * `mx-fab`'s own, so it has the elevation too. It has no `padding` and no
+   * `border-radius`, which WebKit doesn't move while the elevation moves.
    */
   .fab::part(impl) {
     position: absolute;
@@ -134,8 +143,11 @@
     inset-inline-end: 0;
     pointer-events: auto;
     transition:
-      padding var(--_fab-menu-spatial-duration) var(--_fab-menu-spatial-easing),
-      border-radius var(--_fab-menu-spatial-duration)
+      --_fab-menu-button-width var(--_fab-menu-spatial-duration)
+        var(--_fab-menu-spatial-easing),
+      --_fab-menu-button-height var(--_fab-menu-spatial-duration)
+        var(--_fab-menu-spatial-easing),
+      --_fab-menu-button-corner var(--_fab-menu-spatial-duration)
         var(--_fab-menu-spatial-easing),
       background-color var(--_fab-menu-effects-duration)
         var(--_fab-menu-effects-easing),
@@ -251,6 +263,16 @@
 
   ::slotted(:nth-child(5 of mx-fab-menu-item)) {
     --_fab-menu-item-order: 4;
+  }
+}
+
+/* The FAB's part declares these for itself. An ancestor's values don't reach
+ * the host. */
+@layer {
+  :host {
+    --_fab-menu-button-corner: initial;
+    --_fab-menu-button-height: initial;
+    --_fab-menu-button-width: initial;
   }
 }
 

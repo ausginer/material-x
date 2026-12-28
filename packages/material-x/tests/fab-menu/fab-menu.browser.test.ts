@@ -103,43 +103,21 @@ const OPEN = {
 
 const LARGE = markup(`size="large" style="${CORNER}"`);
 
-/**
- * Presses `target` with a pointer that has rested on it. In WebKit, the size and
- * shape of an `mx-fab` have their end values for as long as its elevation moves,
- * so the elevation that the pointer changes has to rest before the press.
- */
-async function pressAtRest(
-  parts: FABMenuParts,
-  target: Element,
-): Promise<void> {
-  await commands.pointerMove(...centreOf(target), 1);
-  await nextFrame();
-  await settle(parts);
-  await clickCentre(target);
-}
-
 /** Each way in which a user closes the FAB menu. */
 const WAYS: ReadonlyArray<
   readonly [way: string, close: (parts: FABMenuParts) => Promise<void>]
 > = [
-  [
-    'a press on the button',
-    async (parts) => await pressAtRest(parts, parts.fab),
-  ],
+  ['a press on the button', async (parts) => await clickCentre(parts.fab)],
   [
     'Escape',
     async () => {
       await userEvent.keyboard('{Escape}');
     },
   ],
-  [
-    'a press on an item',
-    async (parts) => await pressAtRest(parts, parts.buttons[1]!),
-  ],
+  ['a press on an item', async (parts) => await clickCentre(parts.buttons[1]!)],
   [
     'a press outside',
-    async (parts) =>
-      await pressAtRest(parts, document.querySelector('#before')!),
+    async () => await clickCentre(document.querySelector('#before')!),
   ],
   [
     'Tab out of it',
@@ -215,6 +193,36 @@ describe('mx-fab-menu opening', () => {
 
     expect(parts.menu.getBoundingClientRect().toJSON()).toEqual(before);
   });
+
+  it.each(
+    SIZES.flatMap((size) => [
+      [size, ''] as const,
+      [
+        size,
+        '--md-fab-container-width: 70px; --md-fab-container-height: 60px;',
+      ] as const,
+    ]),
+  )(
+    'should have the box and the shape of an mx-fab of size %s while it is closed, with the style "%s"',
+    async (size, style) => {
+      const { fab } = await render(
+        `<div style="${style}">${markup(`size="${size}"`)}<mx-fab size="${size}" aria-label="Add"><mx-icon slot="icon">add</mx-icon></mx-fab></div>`,
+      );
+      const read = (button: Element) => {
+        const { width, height } = button.getBoundingClientRect();
+
+        return [width, height, getComputedStyle(button).borderRadius];
+      };
+
+      expect(read(fab)).toEqual(
+        read(
+          document
+            .querySelector('div > mx-fab')!
+            .shadowRoot!.querySelector('.host')!,
+        ),
+      );
+    },
+  );
 
   it('should be as large as its FAB', async () => {
     const parts = await render(markup('size="large"'));
@@ -1088,7 +1096,7 @@ const MOTIONS: ReadonlyArray<
 > = [
   [
     'opening by a press on the button',
-    async (parts) => await pressAtRest(parts, parts.fab),
+    async (parts) => await clickCentre(parts.fab),
     true,
   ],
   ...WAYS.map(([way, close]) => [`closing by ${way}`, close, false] as const),
@@ -1245,6 +1253,111 @@ describe('mx-fab-menu motion', () => {
 
     // 0.14 of the 12px between the shapes.
     expect(Math.max(...readings)).toBeLessThan(2);
+  });
+
+  describe.each([
+    ['opening', true],
+    ['closing', false],
+  ] as const)('while the elevation moves, on %s', (_, isOpening) => {
+    /** Where both sizes of the button have the pointer. */
+    const pointOn = ({ menu }: FABMenuParts): readonly [number, number] => {
+      const { right, top } = menu.getBoundingClientRect();
+
+      return [right - 20, top + 20];
+    };
+
+    const press = async (parts: FABMenuParts) => {
+      await commands.pointerPress(...pointOn(parts));
+      await commands.pointerRelease();
+    };
+
+    const ORDERS: ReadonlyArray<
+      readonly [
+        order: string,
+        rest: (parts: FABMenuParts) => Promise<void>,
+        act: (parts: FABMenuParts) => Promise<void>,
+      ]
+    > = [
+      [
+        'the pointer arrives and the press follows',
+        hoverAway,
+        async (parts) => {
+          await commands.pointerMove(...pointOn(parts), 1);
+          await press(parts);
+        },
+      ],
+      [
+        'the pointer leaves after the press',
+        async (parts) => {
+          await commands.pointerMove(...pointOn(parts), 1);
+        },
+        async (parts) => {
+          await press(parts);
+          await hoverAway();
+        },
+      ],
+    ];
+
+    it.each(
+      ORDERS.flatMap(([order, rest, act]) =>
+        (['large', 'regular'] as const).map(
+          (size) => [size, order, rest, act] as const,
+        ),
+      ),
+    )(
+      'should have no step in the size and shape of a %s button when %s',
+      async (size, _order, rest, act) => {
+        onTestFinished(hoverAway);
+        const parts = await render(markup(`size="${size}" style="${CORNER}"`));
+
+        if (!isOpening) {
+          await open(parts);
+        }
+
+        await rest(parts);
+        await nextFrame();
+        await settle(parts);
+        const before = readFrame(parts);
+        // Each motion of the button waits at its start for the others.
+        parts.fab.addEventListener('transitionrun', () => {
+          stopAt(parts, 0);
+        });
+        await act(parts);
+        await vi.waitFor(() => {
+          expect([
+            isOpen(parts),
+            parts.fab
+              .getAnimations()
+              .some(
+                (animation) =>
+                  (animation as CSSTransition).transitionProperty ===
+                  '--_level',
+              ),
+          ]).toEqual([isOpening, true]);
+        });
+        const frames = readFrames(parts, () => ({
+          ...readFrame(parts),
+          level: Number(
+            getComputedStyle(parts.fab).getPropertyValue('--_level'),
+          ),
+        }));
+        const steps = largestSteps([before, ...frames]);
+
+        expect({
+          // The spring's own largest step is 0.14 of 40px, and of the 12px
+          // between the shapes of a regular button.
+          size: steps.size < 6,
+          radius: steps.radius < 2,
+          moves: frames.some((frame) =>
+            size === 'large'
+              ? frame.size > 60 && frame.size < 92
+              : frame.radius > 18 && frame.radius < 26,
+          ),
+          // The levels at rest and hovered are 6 and 8.
+          level: frames.some(({ level }) => level > 6.2 && level < 7.8),
+        }).toEqual({ size: true, radius: true, moves: true, level: true });
+      },
+    );
   });
 
   it('should move the elevation when the pointer leaves the open button', async () => {
