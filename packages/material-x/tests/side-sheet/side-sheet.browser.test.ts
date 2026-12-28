@@ -5,6 +5,7 @@
 import { afterEach, describe, expect, it, onTestFinished } from 'vitest';
 import { commands, server, userEvent } from 'vitest/browser';
 import { clickCentre, nextFrame } from '../browser.ts';
+import { FRAME_CASES } from '../dialog-frame.fixtures.ts';
 import { TAB } from '../focus-indicator.ts';
 import {
   createLongText,
@@ -449,6 +450,18 @@ describe('mx-side-sheet focus (S9)', () => {
 
       expect(deepActiveElement()).toBe(marked);
     });
+
+    it.each(FRAME_CASES)(
+      'should focus %s, and no other slotted element',
+      async (_name, create) => {
+        const { content, target, others, loaded } = create();
+        const sheet = await createSheet({ content, close: false });
+        await loaded;
+        await open(sheet, modal);
+
+        expect([document.activeElement, others]).toEqual([target, []]);
+      },
+    );
 
     it('should focus the first slotted element that takes focus, in the template’s order', async () => {
       const sheet = await createSheet({ back: true });
