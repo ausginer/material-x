@@ -9,9 +9,9 @@
   margin-inline: max(
     0px,
     (
-        var(--_toolbar-target-inline-size, 0px) - var(--_rest-leading-space) -
+        var(--_toolbar-target-inline-size, 0px) -
           var(--md-button-icon-size, var(--_icon-size)) -
-          var(--_rest-trailing-space)
+          (var(--_rest-leading-space) + var(--_rest-trailing-space)) * 1px
       ) /
       2
   );

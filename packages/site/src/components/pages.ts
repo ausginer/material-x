@@ -101,6 +101,7 @@ export type Components = Readonly<{
 const OPENED_BY_SCRIPT = new Set([
   'mx-bottom-sheet',
   'mx-dialog',
+  'mx-side-sheet',
   'mx-snackbar',
 ]);
 

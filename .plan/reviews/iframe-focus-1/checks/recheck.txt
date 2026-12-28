@@ -1,0 +1,38 @@
+Recheck of 7f00f04b8, 2026-12-28. One engine at a time, in packages/material-x.
+
+Unmutated: the behavior files of mx-dialog, mx-bottom-sheet and mx-side-sheet.
+
+chromium: 254 passed, 0 failed, 0 skipped
+firefox: 241 passed, 0 failed, 13 skipped
+webkit: 236 passed, 0 failed, 18 skipped
+
+focuses() asks for document.activeElement: tests/dialog/dialog.browser.test.ts, whole.
+
+chromium: 93 passed, 1 failed, 0 skipped
+    mx-dialog initial focus (D12) should focus a frame with autofocus in a closed shadow tree of the page
+firefox: 89 passed, 1 failed, 4 skipped
+    mx-dialog initial focus (D12) should focus a frame with autofocus in a closed shadow tree of the page
+webkit: 86 passed, 1 failed, 7 skipped
+    mx-dialog initial focus (D12) should focus a frame with autofocus in a closed shadow tree of the page
+
+In Chromium the row then reads: expected [ <mx-dialog>, 1 element ] to equal [ <iframe>, [] ].
+
+focusDialog.ts of d9f161b2d: tests/dialog/dialog.browser.test.ts, whole.
+
+chromium: 90 passed, 4 failed, 0 skipped
+    mx-dialog initial focus (D12) should focus a frame with autofocus, after a button, and no other slotted element
+    mx-dialog initial focus (D12) should focus a frame before a button, and no other slotted element
+    mx-dialog initial focus (D12) should focus a frame of another origin with autofocus, after a button, and no other slotted element
+    mx-dialog initial focus (D12) should focus a frame with autofocus in a closed shadow tree of the page
+firefox: 86 passed, 4 failed, 4 skipped
+    mx-dialog initial focus (D12) should focus a frame with autofocus, after a button, and no other slotted element
+    mx-dialog initial focus (D12) should focus a frame before a button, and no other slotted element
+    mx-dialog initial focus (D12) should focus a frame of another origin with autofocus, after a button, and no other slotted element
+    mx-dialog initial focus (D12) should focus a frame with autofocus in a closed shadow tree of the page
+webkit: 83 passed, 4 failed, 7 skipped
+    mx-dialog initial focus (D12) should focus a frame with autofocus, after a button, and no other slotted element
+    mx-dialog initial focus (D12) should focus a frame before a button, and no other slotted element
+    mx-dialog initial focus (D12) should focus a frame of another origin with autofocus, after a button, and no other slotted element
+    mx-dialog initial focus (D12) should focus a frame with autofocus in a closed shadow tree of the page
+
+In Chromium the closed tree's row then reads: expected [ <button>, 1 element ] to equal [ <iframe>, [] ].

@@ -1,0 +1,68 @@
+/**
+ * Probe: which step puts the focus into a slotted custom element that has a control in its shadow tree and
+ * neither delegatesFocus nor a focus() of its own. The dialog is a native one in a shadow tree, with one slot.
+ *
+ * Copy it to packages/material-x/tests/dialog/zz-probe.browser.test.ts. Every case "fails" with its
+ * reading. Run it in packages/material-x, once for each engine:
+ *
+ * MX_TEST_ENGINES=chromium aube exec vitest run -c vitest.config.ts --reporter=json tests/dialog/zz-probe.browser.test.ts
+ */
+import { afterEach, it } from 'vitest';
+import '../../src/dialog/dialog.ts';
+
+const define = (name: string, html: string) => {
+  customElements.define(name, class extends HTMLElement {
+    constructor() { super(); this.attachShadow({ mode: 'open' }).innerHTML = html; }
+  });
+};
+define('p-plain', '<button>in</button>');
+define('p-frame', '<iframe srcdoc="<input>"></iframe>');
+
+const name = () => { let a: Element | null | undefined = document.activeElement; const path: string[] = []; while (a) { path.push(a.id || a.localName); a = a.shadowRoot?.activeElement; } return path.join('>'); };
+const loaded = (root: ParentNode) => Promise.all([...root.querySelectorAll('p-frame')].map((e) => new Promise((r) => { e.shadowRoot!.querySelector('iframe')!.addEventListener('load', r, { once: true }); })));
+
+afterEach(() => { document.body.replaceChildren(); });
+
+for (const tag of ['p-plain', 'p-frame']) {
+  for (const attribute of ['none', 'autofocus', 'tabindex']) {
+    it([tag, 'native dialog', attribute].join(' | '), async () => {
+      const opener = document.createElement('button');
+      opener.id = 'opener';
+      const outer = document.createElement('div');
+      outer.id = 'outer';
+      outer.innerHTML = '<' + tag + ' id="x"></' + tag + '><button id="button">B</button>';
+      outer.attachShadow({ mode: 'open' }).innerHTML = '<dialog><slot></slot></dialog>';
+      const dialog = outer.shadowRoot!.querySelector('dialog')!;
+      if (attribute === 'autofocus') { dialog.setAttribute('autofocus', ''); }
+      if (attribute === 'tabindex') { dialog.tabIndex = -1; dialog.setAttribute('autofocus', ''); }
+      const wait = loaded(outer);
+      document.body.append(opener, outer);
+      await wait;
+      opener.focus();
+      const x = outer.querySelector<HTMLElement>('#x')!;
+      const steps = ['before ' + name()];
+      dialog.showModal();
+      steps.push('showModal ' + name());
+      dialog.focus();
+      steps.push('dialog.focus() ' + name());
+      x.focus();
+      steps.push('x.focus() ' + name() + ', matches :focus ' + x.matches(':focus'));
+      outer.querySelector<HTMLElement>('#button')!.focus();
+      steps.push('button.focus() ' + name());
+      x.focus();
+      steps.push('x.focus() again ' + name());
+      const error = new Error(steps.join('; '));
+      error.stack = error.message;
+      throw error;
+    });
+  }
+  it([tag, 'in the page', 'none'].join(' | '), async () => {
+    document.body.innerHTML = '<button id="opener">o</button><' + tag + ' id="x"></' + tag + '>';
+    await loaded(document.body);
+    document.getElementById('opener')!.focus();
+    document.getElementById('x')!.focus();
+    const error = new Error('x.focus() ' + name());
+    error.stack = error.message;
+    throw error;
+  });
+}

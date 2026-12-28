@@ -20,6 +20,7 @@ import '../src/search/search-bar.ts';
 import '../src/search/search-view.ts';
 import '../src/select/option.ts';
 import '../src/select/select.ts';
+import '../src/side-sheet/side-sheet.ts';
 import '../src/slider/slider.ts';
 import '../src/snackbar/snackbar.ts';
 import '../src/switch/switch.ts';
@@ -71,6 +72,7 @@ const MARKED = [
   ['mx-search-bar', [DEFAULT, 'icon', 'trail']],
   ['mx-search-view', [DEFAULT, 'lead', 'trail']],
   ['mx-select', [DEFAULT, 'label', 'lead', 'support']],
+  ['mx-side-sheet', ['actions', 'back', 'close', DEFAULT, 'headline']],
   ['mx-snackbar', ['action', 'close', DEFAULT]],
   ['mx-suggestion-chip', ['icon']],
   ['mx-switch', ['selected-icon', 'unselected-icon']],

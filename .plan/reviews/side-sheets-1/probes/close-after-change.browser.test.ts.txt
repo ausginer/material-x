@@ -1,0 +1,36 @@
+import { it } from 'vitest';
+import { server } from 'vitest/browser';
+import { nextFrame } from '../browser.ts';
+import { createSheet, finish, open, start } from './side-sheet.fixtures.ts';
+
+/** A change of variant and a close() in one task, 150 times per direction: how long the host's `close` takes, and whether one comes. */
+it.each([true, false])('close() in the task of a change, to modal: %s', { timeout: 280_000 }, async (modal) => {
+  const sheet = await createSheet();
+  const delays: number[] = [];
+  let missing = 0;
+  let extra = 0;
+  let lateByFrame = 0;
+  for (let index = 0; index < 150; index += 1) {
+    await open(sheet, !modal);
+    sheet.events.length = 0;
+    const from = performance.now();
+    let at = 0;
+    const listener = () => { at ||= performance.now(); };
+    sheet.host.addEventListener('close', listener);
+    start(sheet, modal);
+    sheet.host.close();
+    // A busy page, every third time.
+    if (index % 3 === 0) { const end = performance.now() + 40; while (performance.now() < end); }
+    await nextFrame();
+    if (!at) lateByFrame += 1;
+    const end = performance.now() + 3000;
+    while (!at && performance.now() < end) await new Promise((r) => setTimeout(r, 5));
+    await new Promise((r) => setTimeout(r, 30));
+    sheet.host.removeEventListener('close', listener);
+    if (at) delays.push(at - from); else missing += 1;
+    if (sheet.events.length > 1) extra += 1;
+    await finish(sheet); await nextFrame();
+  }
+  delays.sort((a, b) => a - b);
+  console.log('PROBE|' + server.browser + '|close() in the task of a change, to modal ' + modal + '|' + JSON.stringify({ runs: 150, missing, extra, afterOneFrame: lateByFrame, median: Math.round(delays[delays.length >> 1]!), max: Math.round(delays.at(-1)!) }));
+});

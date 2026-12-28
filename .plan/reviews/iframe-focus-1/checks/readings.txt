@@ -1,0 +1,1062 @@
+Written from probes/focus-at-opening.browser.test.ts.txt, 2026-12-28. "head" is 14b743358, "base" is focusDialog.ts of d9f161b2d.
+A base line is present only where it differs from the head.
+
+## chromium
+dialog | showModal | plain, button
+    head at x>button; after x>button; focus events [x]; closed opener
+dialog | showModal | button, plain auto
+    head at button; after button; focus events [button]; closed opener
+dialog | showModal | delegates, button
+    head at x>button; after x>button; focus events [x]; closed opener
+dialog | showModal | button, delegates auto
+    head at button; after button; focus events [button]; closed opener
+dialog | showModal | own focus(), button
+    head at x>button; after x>button; focus events [x]; closed opener
+dialog | showModal | button, own focus() auto
+    head at button; after button; focus events [button]; closed opener
+dialog | showModal | host with frame, button
+    head at x>iframe; after x>iframe; focus events [x]; closed opener
+dialog | showModal | delegating host with frame, button
+    head at x>iframe; after x>iframe; focus events [x]; closed opener
+dialog | showModal | div with button, button
+    head at inner; after inner; focus events [inner]; closed opener
+dialog | showModal | div with frame, button
+    head at inner; after inner; focus events [inner]; closed opener
+dialog | showModal | text field, button
+    head at x>field; after x>field; focus events [x]; closed opener
+dialog | showModal | button, mx-button auto
+    head at button; after button; focus events [button]; closed opener
+dialog | showModal | frame alone
+    head at x; after x; focus events [x]; closed opener
+dialog | showModal | frame alone sandboxed
+    head at x; after x; focus events [x]; closed opener
+dialog | showModal | button, frame auto
+    head at x; after x; focus events [x]; closed opener
+dialog | showModal | button, frame auto, not loaded
+    head at x; after x; focus events [x]; closed opener
+dialog | showModal | button, frame auto sandboxed, not loaded
+    head at x; after x; focus events [x]; closed opener
+dialog | showModal | button, frame auto, closed tree
+    head at x; after x; focus events [x]; closed opener
+dialog | showModal | hidden frame, button
+    head at button; after button; focus events [button]; closed opener
+dialog | showModal | hidden frame alone
+    head at dialog; after dialog; focus events []; closed opener
+dialog | showModal | button, invisible frame auto
+    head at button; after button; focus events [button]; closed opener
+dialog | showModal | button, inert frame auto
+    head at button; after button; focus events [button]; closed opener
+dialog | showModal | button, frame auto tabindex=-1
+    head at x; after x; focus events [x]; closed opener
+dialog | showModal | p with link, hidden frame auto, button
+    head at link; after link; focus events [link]; closed opener
+dialog | showModal | object, button
+    head at x; after x; focus events [x]; closed opener
+mx-dialog | showModal | plain, button
+    head at x>button; after x>button; focus events [x]; closed opener
+mx-dialog | showModal | button, plain auto
+    head at button; after button; focus events [button]; closed opener
+mx-dialog | showModal | delegates, button
+    head at x>button; after x>button; focus events [x]; closed opener
+mx-dialog | showModal | button, delegates auto
+    head at x>button; after x>button; focus events [button,x]; closed opener
+mx-dialog | showModal | own focus(), button
+    head at x>button; after x>button; focus events [x]; closed opener
+mx-dialog | showModal | button, own focus() auto
+    head at x>button; after x>button; focus events [button,x]; closed opener
+mx-dialog | showModal | host with frame, button
+    head at x>iframe; after x>iframe; focus events [x]; closed opener
+    base at button; after button; focus events [x,button]; closed opener
+mx-dialog | showModal | delegating host with frame, button
+    head at x>iframe; after x>iframe; focus events [x]; closed opener
+    base at button; after button; focus events [x,button]; closed opener
+mx-dialog | showModal | div with button, button
+    head at button; after button; focus events [inner,button]; closed opener
+mx-dialog | showModal | div with frame, button
+    head at button; after button; focus events [inner,button]; closed opener
+mx-dialog | showModal | text field, button
+    head at x>field; after x>field; focus events [x]; closed opener
+mx-dialog | showModal | button, mx-button auto
+    head at x>button; after x>button; focus events [x]; closed opener
+mx-dialog | showModal | frame alone
+    head at x; after x; focus events [x]; closed opener
+    base at mx-dialog>dialog; after mx-dialog>dialog; focus events [x]; closed opener
+mx-dialog | showModal | frame alone sandboxed
+    head at x; after x; focus events [x]; closed opener
+    base at mx-dialog>dialog; after mx-dialog>dialog; focus events [x]; closed opener
+mx-dialog | showModal | button, frame auto
+    head at x; after x; focus events [x]; closed opener
+    base at button; after button; focus events [x,button]; closed opener
+mx-dialog | showModal | button, frame auto, not loaded
+    head at x; after x; focus events [x]; closed opener
+    base at button; after button; focus events [x,button]; closed opener
+mx-dialog | showModal | button, frame auto sandboxed, not loaded
+    head at x; after x; focus events [x]; closed opener
+    base at button; after button; focus events [x,button]; closed opener
+mx-dialog | showModal | button, frame auto, closed tree
+    head at x; after x; focus events [x]; closed opener
+    base at button; after button; focus events [x,button]; closed opener
+mx-dialog | showModal | hidden frame, button
+    head at button; after button; focus events [button]; closed opener
+mx-dialog | showModal | hidden frame alone
+    head at mx-dialog>dialog; after mx-dialog>dialog; focus events []; closed opener
+mx-dialog | showModal | button, invisible frame auto
+    head at button; after button; focus events [button]; closed opener
+mx-dialog | showModal | button, inert frame auto
+    head at button; after button; focus events [button]; closed opener
+mx-dialog | showModal | button, frame auto tabindex=-1
+    head at x; after x; focus events [x]; closed opener
+    base at button; after button; focus events [x,button]; closed opener
+mx-dialog | showModal | p with link, hidden frame auto, button
+    head at button; after button; focus events [link,button]; closed opener
+mx-dialog | showModal | object, button
+    head at x; after x; focus events [x]; closed opener
+mx-bottom-sheet | showModal | plain, button
+    head at x>button; after x>button; focus events [x]; closed opener
+mx-bottom-sheet | showModal | button, plain auto
+    head at button; after button; focus events [button]; closed opener
+mx-bottom-sheet | showModal | delegates, button
+    head at x>button; after x>button; focus events [x]; closed opener
+mx-bottom-sheet | showModal | button, delegates auto
+    head at x>button; after x>button; focus events [button,x]; closed opener
+mx-bottom-sheet | showModal | own focus(), button
+    head at x>button; after x>button; focus events [x]; closed opener
+mx-bottom-sheet | showModal | button, own focus() auto
+    head at x>button; after x>button; focus events [button,x]; closed opener
+mx-bottom-sheet | showModal | host with frame, button
+    head at x>iframe; after x>iframe; focus events [x]; closed opener
+    base at button; after button; focus events [x,button]; closed opener
+mx-bottom-sheet | showModal | delegating host with frame, button
+    head at x>iframe; after x>iframe; focus events [x]; closed opener
+    base at button; after button; focus events [x,button]; closed opener
+mx-bottom-sheet | showModal | div with button, button
+    head at button; after button; focus events [inner,button]; closed opener
+mx-bottom-sheet | showModal | div with frame, button
+    head at button; after button; focus events [inner,button]; closed opener
+mx-bottom-sheet | showModal | text field, button
+    head at x>field; after x>field; focus events [x]; closed opener
+mx-bottom-sheet | showModal | button, mx-button auto
+    head at x>button; after x>button; focus events [x]; closed opener
+mx-bottom-sheet | showModal | frame alone
+    head at x; after x; focus events [x]; closed opener
+    base at mx-bottom-sheet>dialog; after mx-bottom-sheet>dialog; focus events [x]; closed opener
+mx-bottom-sheet | showModal | frame alone sandboxed
+    head at x; after x; focus events [x]; closed opener
+    base at mx-bottom-sheet>dialog; after mx-bottom-sheet>dialog; focus events [x]; closed opener
+mx-bottom-sheet | showModal | button, frame auto
+    head at x; after x; focus events [x]; closed opener
+    base at button; after button; focus events [x,button]; closed opener
+mx-bottom-sheet | showModal | button, frame auto, not loaded
+    head at x; after x; focus events [x]; closed opener
+    base at button; after button; focus events [x,button]; closed opener
+mx-bottom-sheet | showModal | button, frame auto sandboxed, not loaded
+    head at x; after x; focus events [x]; closed opener
+    base at button; after button; focus events [x,button]; closed opener
+mx-bottom-sheet | showModal | button, frame auto, closed tree
+    head at x; after x; focus events [x]; closed opener
+    base at button; after button; focus events [x,button]; closed opener
+mx-bottom-sheet | showModal | hidden frame, button
+    head at button; after button; focus events [button]; closed opener
+mx-bottom-sheet | showModal | hidden frame alone
+    head at mx-bottom-sheet>dialog; after mx-bottom-sheet>dialog; focus events []; closed opener
+mx-bottom-sheet | showModal | button, invisible frame auto
+    head at button; after button; focus events [button]; closed opener
+mx-bottom-sheet | showModal | button, inert frame auto
+    head at button; after button; focus events [button]; closed opener
+mx-bottom-sheet | showModal | button, frame auto tabindex=-1
+    head at x; after x; focus events [x]; closed opener
+    base at button; after button; focus events [x,button]; closed opener
+mx-bottom-sheet | showModal | p with link, hidden frame auto, button
+    head at button; after button; focus events [link,button]; closed opener
+mx-bottom-sheet | showModal | object, button
+    head at x; after x; focus events [x]; closed opener
+mx-bottom-sheet | show | plain, button
+    head at x>button; after x>button; focus events [x]; closed opener
+mx-bottom-sheet | show | button, plain auto
+    head at button; after button; focus events [button]; closed opener
+mx-bottom-sheet | show | delegates, button
+    head at x>button; after x>button; focus events [x]; closed opener
+mx-bottom-sheet | show | button, delegates auto
+    head at x>button; after x>button; focus events [button,x]; closed opener
+mx-bottom-sheet | show | own focus(), button
+    head at x>button; after x>button; focus events [x]; closed opener
+mx-bottom-sheet | show | button, own focus() auto
+    head at x>button; after x>button; focus events [button,x]; closed opener
+mx-bottom-sheet | show | host with frame, button
+    head at x>iframe; after x>iframe; focus events [x]; closed opener
+    base at button; after button; focus events [x,button]; closed opener
+mx-bottom-sheet | show | delegating host with frame, button
+    head at x>iframe; after x>iframe; focus events [x]; closed opener
+    base at button; after button; focus events [x,button]; closed opener
+mx-bottom-sheet | show | div with button, button
+    head at button; after button; focus events [inner,button]; closed opener
+mx-bottom-sheet | show | div with frame, button
+    head at button; after button; focus events [inner,button]; closed opener
+mx-bottom-sheet | show | text field, button
+    head at x>field; after x>field; focus events [x]; closed opener
+mx-bottom-sheet | show | button, mx-button auto
+    head at x>button; after x>button; focus events [x]; closed opener
+mx-bottom-sheet | show | frame alone
+    head at x; after x; focus events [x]; closed opener
+    base at mx-bottom-sheet>dialog; after mx-bottom-sheet>dialog; focus events [x]; closed opener
+mx-bottom-sheet | show | frame alone sandboxed
+    head at x; after x; focus events [x]; closed opener
+    base at mx-bottom-sheet>dialog; after mx-bottom-sheet>dialog; focus events [x]; closed opener
+mx-bottom-sheet | show | button, frame auto
+    head at x; after x; focus events [x]; closed opener
+    base at button; after button; focus events [x,button]; closed opener
+mx-bottom-sheet | show | button, frame auto, not loaded
+    head at x; after x; focus events [x]; closed opener
+    base at button; after button; focus events [x,button]; closed opener
+mx-bottom-sheet | show | button, frame auto sandboxed, not loaded
+    head at x; after x; focus events [x]; closed opener
+    base at button; after button; focus events [x,button]; closed opener
+mx-bottom-sheet | show | button, frame auto, closed tree
+    head at x; after x; focus events [x]; closed opener
+    base at button; after button; focus events [x,button]; closed opener
+mx-bottom-sheet | show | hidden frame, button
+    head at button; after button; focus events [button]; closed opener
+mx-bottom-sheet | show | hidden frame alone
+    head at mx-bottom-sheet>dialog; after mx-bottom-sheet>dialog; focus events []; closed opener
+mx-bottom-sheet | show | button, invisible frame auto
+    head at button; after button; focus events [button]; closed opener
+mx-bottom-sheet | show | button, inert frame auto
+    head at button; after button; focus events [button]; closed opener
+mx-bottom-sheet | show | button, frame auto tabindex=-1
+    head at x; after x; focus events [x]; closed opener
+    base at button; after button; focus events [x,button]; closed opener
+mx-bottom-sheet | show | p with link, hidden frame auto, button
+    head at button; after button; focus events [link,button]; closed opener
+mx-bottom-sheet | show | object, button
+    head at x; after x; focus events [x]; closed opener
+mx-side-sheet | showModal | plain, button
+    head at x>button; after x>button; focus events [x]; closed opener
+mx-side-sheet | showModal | button, plain auto
+    head at button; after button; focus events [button]; closed opener
+mx-side-sheet | showModal | delegates, button
+    head at x>button; after x>button; focus events [x]; closed opener
+mx-side-sheet | showModal | button, delegates auto
+    head at x>button; after x>button; focus events [button,x]; closed opener
+mx-side-sheet | showModal | own focus(), button
+    head at x>button; after x>button; focus events [x]; closed opener
+mx-side-sheet | showModal | button, own focus() auto
+    head at x>button; after x>button; focus events [button,x]; closed opener
+mx-side-sheet | showModal | host with frame, button
+    head at x>iframe; after x>iframe; focus events [x]; closed opener
+    base at button; after button; focus events [x,button]; closed opener
+mx-side-sheet | showModal | delegating host with frame, button
+    head at x>iframe; after x>iframe; focus events [x]; closed opener
+    base at button; after button; focus events [x,button]; closed opener
+mx-side-sheet | showModal | div with button, button
+    head at button; after button; focus events [inner,button]; closed opener
+mx-side-sheet | showModal | div with frame, button
+    head at button; after button; focus events [inner,button]; closed opener
+mx-side-sheet | showModal | text field, button
+    head at x>field; after x>field; focus events [x]; closed opener
+mx-side-sheet | showModal | button, mx-button auto
+    head at x>button; after x>button; focus events [button,x]; closed opener
+mx-side-sheet | showModal | frame alone
+    head at x; after x; focus events [x]; closed opener
+    base at mx-side-sheet>dialog; after mx-side-sheet>dialog; focus events [x]; closed opener
+mx-side-sheet | showModal | frame alone sandboxed
+    head at x; after x; focus events [x]; closed opener
+    base at mx-side-sheet>dialog; after mx-side-sheet>dialog; focus events [x]; closed opener
+mx-side-sheet | showModal | button, frame auto
+    head at x; after x; focus events [x]; closed opener
+    base at button; after button; focus events [x,button]; closed opener
+mx-side-sheet | showModal | button, frame auto, not loaded
+    head at x; after x; focus events [x]; closed opener
+    base at button; after button; focus events [x,button]; closed opener
+mx-side-sheet | showModal | button, frame auto sandboxed, not loaded
+    head at x; after x; focus events [x]; closed opener
+    base at button; after button; focus events [x,button]; closed opener
+mx-side-sheet | showModal | button, frame auto, closed tree
+    head at x; after x; focus events [x]; closed opener
+    base at button; after button; focus events [x,button]; closed opener
+mx-side-sheet | showModal | hidden frame, button
+    head at button; after button; focus events [button]; closed opener
+mx-side-sheet | showModal | hidden frame alone
+    head at mx-side-sheet>dialog; after mx-side-sheet>dialog; focus events []; closed opener
+mx-side-sheet | showModal | button, invisible frame auto
+    head at button; after button; focus events [button]; closed opener
+mx-side-sheet | showModal | button, inert frame auto
+    head at button; after button; focus events [button]; closed opener
+mx-side-sheet | showModal | button, frame auto tabindex=-1
+    head at x; after x; focus events [x]; closed opener
+    base at button; after button; focus events [x,button]; closed opener
+mx-side-sheet | showModal | p with link, hidden frame auto, button
+    head at button; after button; focus events [link,button]; closed opener
+mx-side-sheet | showModal | object, button
+    head at x; after x; focus events [x]; closed opener
+mx-side-sheet | show | plain, button
+    head at x>button; after x>button; focus events [x]; closed opener
+mx-side-sheet | show | button, plain auto
+    head at button; after button; focus events [button]; closed opener
+mx-side-sheet | show | delegates, button
+    head at x>button; after x>button; focus events [x]; closed opener
+mx-side-sheet | show | button, delegates auto
+    head at x>button; after x>button; focus events [button,x]; closed opener
+mx-side-sheet | show | own focus(), button
+    head at x>button; after x>button; focus events [x]; closed opener
+mx-side-sheet | show | button, own focus() auto
+    head at x>button; after x>button; focus events [button,x]; closed opener
+mx-side-sheet | show | host with frame, button
+    head at x>iframe; after x>iframe; focus events [x]; closed opener
+    base at button; after button; focus events [x,button]; closed opener
+mx-side-sheet | show | delegating host with frame, button
+    head at x>iframe; after x>iframe; focus events [x]; closed opener
+    base at button; after button; focus events [x,button]; closed opener
+mx-side-sheet | show | div with button, button
+    head at button; after button; focus events [inner,button]; closed opener
+mx-side-sheet | show | div with frame, button
+    head at button; after button; focus events [inner,button]; closed opener
+mx-side-sheet | show | text field, button
+    head at x>field; after x>field; focus events [x]; closed opener
+mx-side-sheet | show | button, mx-button auto
+    head at x>button; after x>button; focus events [x]; closed opener
+mx-side-sheet | show | frame alone
+    head at x; after x; focus events [x]; closed opener
+    base at mx-side-sheet>dialog; after mx-side-sheet>dialog; focus events [x]; closed opener
+mx-side-sheet | show | frame alone sandboxed
+    head at x; after x; focus events [x]; closed opener
+    base at mx-side-sheet>dialog; after mx-side-sheet>dialog; focus events [x]; closed opener
+mx-side-sheet | show | button, frame auto
+    head at x; after x; focus events [x]; closed opener
+    base at button; after button; focus events [x,button]; closed opener
+mx-side-sheet | show | button, frame auto, not loaded
+    head at x; after x; focus events [x]; closed opener
+    base at button; after button; focus events [x,button]; closed opener
+mx-side-sheet | show | button, frame auto sandboxed, not loaded
+    head at x; after x; focus events [x]; closed opener
+    base at button; after button; focus events [x,button]; closed opener
+mx-side-sheet | show | button, frame auto, closed tree
+    head at x; after x; focus events [x]; closed opener
+    base at button; after button; focus events [x,button]; closed opener
+mx-side-sheet | show | hidden frame, button
+    head at button; after button; focus events [button]; closed opener
+mx-side-sheet | show | hidden frame alone
+    head at mx-side-sheet>dialog; after mx-side-sheet>dialog; focus events []; closed opener
+mx-side-sheet | show | button, invisible frame auto
+    head at button; after button; focus events [button]; closed opener
+mx-side-sheet | show | button, inert frame auto
+    head at button; after button; focus events [button]; closed opener
+mx-side-sheet | show | button, frame auto tabindex=-1
+    head at x; after x; focus events [x]; closed opener
+    base at button; after button; focus events [x,button]; closed opener
+mx-side-sheet | show | p with link, hidden frame auto, button
+    head at button; after button; focus events [link,button]; closed opener
+mx-side-sheet | show | object, button
+    head at x; after x; focus events [x]; closed opener
+
+## firefox
+dialog | showModal | plain, button
+    head at button; after button; focus events [button]; closed opener
+dialog | showModal | button, plain auto
+    head at button; after button; focus events [button]; closed opener
+dialog | showModal | delegates, button
+    head at x>button; after x>button; focus events [x]; closed opener
+dialog | showModal | button, delegates auto
+    head at x>button; after x>button; focus events [x]; closed opener
+dialog | showModal | own focus(), button
+    head at button; after button; focus events [button]; closed opener
+dialog | showModal | button, own focus() auto
+    head at button; after button; focus events [button]; closed opener
+dialog | showModal | host with frame, button
+    head at button; after button; focus events [button]; closed opener
+dialog | showModal | delegating host with frame, button
+    head at x>iframe; after x>iframe; focus events []; closed opener
+dialog | showModal | div with button, button
+    head at inner; after inner; focus events [inner]; closed opener
+dialog | showModal | div with frame, button
+    head at inner; after inner; focus events []; closed opener
+dialog | showModal | text field, button
+    head at x>field; after x>field; focus events [x]; closed opener
+dialog | showModal | button, mx-button auto
+    head at x>button; after x>button; focus events [x]; closed opener
+dialog | showModal | frame alone
+    head at x; after x; focus events []; closed opener
+dialog | showModal | frame alone sandboxed
+    head at x; after x; focus events []; closed opener
+dialog | showModal | button, frame auto
+    head at x; after x; focus events []; closed opener
+dialog | showModal | button, frame auto, not loaded
+    head at x; after x; focus events []; closed opener
+dialog | showModal | button, frame auto sandboxed, not loaded
+    head at x; after x; focus events []; closed opener
+dialog | showModal | button, frame auto, closed tree
+    head at x; after x; focus events []; closed opener
+dialog | showModal | hidden frame, button
+    head at button; after button; focus events [button]; closed opener
+dialog | showModal | hidden frame alone
+    head at dialog; after dialog; focus events []; closed opener
+dialog | showModal | button, invisible frame auto
+    head at button; after button; focus events [button]; closed opener
+dialog | showModal | button, inert frame auto
+    head at button; after button; focus events [button]; closed opener
+dialog | showModal | button, frame auto tabindex=-1
+    head at x; after x; focus events []; closed opener
+dialog | showModal | p with link, hidden frame auto, button
+    head at link; after link; focus events [link]; closed opener
+dialog | showModal | object, button
+    head at x; after x; focus events []; closed opener
+mx-dialog | showModal | plain, button
+    head at button; after button; focus events [button]; closed opener
+mx-dialog | showModal | button, plain auto
+    head at button; after button; focus events [button]; closed opener
+mx-dialog | showModal | delegates, button
+    head at x>button; after x>button; focus events [x]; closed opener
+mx-dialog | showModal | button, delegates auto
+    head at x>button; after x>button; focus events [x]; closed opener
+mx-dialog | showModal | own focus(), button
+    head at x>button; after x>button; focus events [x]; closed opener
+mx-dialog | showModal | button, own focus() auto
+    head at x>button; after x>button; focus events [x]; closed opener
+mx-dialog | showModal | host with frame, button
+    head at button; after button; focus events [button]; closed opener
+mx-dialog | showModal | delegating host with frame, button
+    head at x>iframe; after x>iframe; focus events []; closed opener
+    base at button; after button; focus events [button]; closed opener
+mx-dialog | showModal | div with button, button
+    head at button; after button; focus events [button]; closed opener
+mx-dialog | showModal | div with frame, button
+    head at button; after button; focus events [button]; closed opener
+mx-dialog | showModal | text field, button
+    head at x>field; after x>field; focus events [x]; closed opener
+mx-dialog | showModal | button, mx-button auto
+    head at x>button; after x>button; focus events [x]; closed opener
+mx-dialog | showModal | frame alone
+    head at x; after x; focus events []; closed opener
+    base at mx-dialog>dialog; after mx-dialog>dialog; focus events []; closed opener
+mx-dialog | showModal | frame alone sandboxed
+    head at x; after x; focus events []; closed opener
+    base at mx-dialog>dialog; after mx-dialog>dialog; focus events []; closed opener
+mx-dialog | showModal | button, frame auto
+    head at x; after x; focus events []; closed opener
+    base at button; after button; focus events [button]; closed opener
+mx-dialog | showModal | button, frame auto, not loaded
+    head at x; after x; focus events []; closed opener
+    base at button; after button; focus events [button]; closed opener
+mx-dialog | showModal | button, frame auto sandboxed, not loaded
+    head at x; after x; focus events []; closed opener
+    base at button; after button; focus events [button]; closed opener
+mx-dialog | showModal | button, frame auto, closed tree
+    head at x; after x; focus events []; closed opener
+    base at button; after button; focus events [button]; closed opener
+mx-dialog | showModal | hidden frame, button
+    head at button; after button; focus events [button]; closed opener
+mx-dialog | showModal | hidden frame alone
+    head at mx-dialog>dialog; after mx-dialog>dialog; focus events []; closed opener
+mx-dialog | showModal | button, invisible frame auto
+    head at button; after button; focus events [button]; closed opener
+mx-dialog | showModal | button, inert frame auto
+    head at button; after button; focus events [button]; closed opener
+mx-dialog | showModal | button, frame auto tabindex=-1
+    head at x; after x; focus events []; closed opener
+    base at button; after button; focus events [button]; closed opener
+mx-dialog | showModal | p with link, hidden frame auto, button
+    head at button; after button; focus events [button]; closed opener
+mx-dialog | showModal | object, button
+    head at x; after x; focus events []; closed opener
+    base at button; after button; focus events [button]; closed opener
+mx-bottom-sheet | showModal | plain, button
+    head at button; after button; focus events [button]; closed opener
+mx-bottom-sheet | showModal | button, plain auto
+    head at button; after button; focus events [button]; closed opener
+mx-bottom-sheet | showModal | delegates, button
+    head at x>button; after x>button; focus events [x]; closed opener
+mx-bottom-sheet | showModal | button, delegates auto
+    head at x>button; after x>button; focus events [x]; closed opener
+mx-bottom-sheet | showModal | own focus(), button
+    head at x>button; after x>button; focus events [x]; closed opener
+mx-bottom-sheet | showModal | button, own focus() auto
+    head at x>button; after x>button; focus events [x]; closed opener
+mx-bottom-sheet | showModal | host with frame, button
+    head at button; after button; focus events [button]; closed opener
+mx-bottom-sheet | showModal | delegating host with frame, button
+    head at x>iframe; after x>iframe; focus events []; closed opener
+    base at button; after button; focus events [button]; closed opener
+mx-bottom-sheet | showModal | div with button, button
+    head at button; after button; focus events [button]; closed opener
+mx-bottom-sheet | showModal | div with frame, button
+    head at button; after button; focus events [button]; closed opener
+mx-bottom-sheet | showModal | text field, button
+    head at x>field; after x>field; focus events [x]; closed opener
+mx-bottom-sheet | showModal | button, mx-button auto
+    head at x>button; after x>button; focus events [x]; closed opener
+mx-bottom-sheet | showModal | frame alone
+    head at x; after x; focus events []; closed opener
+    base at mx-bottom-sheet>dialog; after mx-bottom-sheet>dialog; focus events []; closed opener
+mx-bottom-sheet | showModal | frame alone sandboxed
+    head at x; after x; focus events []; closed opener
+    base at mx-bottom-sheet>dialog; after mx-bottom-sheet>dialog; focus events []; closed opener
+mx-bottom-sheet | showModal | button, frame auto
+    head at x; after x; focus events []; closed opener
+    base at button; after button; focus events [button]; closed opener
+mx-bottom-sheet | showModal | button, frame auto, not loaded
+    head at x; after x; focus events []; closed opener
+    base at button; after button; focus events [button]; closed opener
+mx-bottom-sheet | showModal | button, frame auto sandboxed, not loaded
+    head at x; after x; focus events []; closed opener
+    base at button; after button; focus events [button]; closed opener
+mx-bottom-sheet | showModal | button, frame auto, closed tree
+    head at x; after x; focus events []; closed opener
+    base at button; after button; focus events [button]; closed opener
+mx-bottom-sheet | showModal | hidden frame, button
+    head at button; after button; focus events [button]; closed opener
+mx-bottom-sheet | showModal | hidden frame alone
+    head at mx-bottom-sheet>dialog; after mx-bottom-sheet>dialog; focus events []; closed opener
+mx-bottom-sheet | showModal | button, invisible frame auto
+    head at button; after button; focus events [button]; closed opener
+mx-bottom-sheet | showModal | button, inert frame auto
+    head at button; after button; focus events [button]; closed opener
+mx-bottom-sheet | showModal | button, frame auto tabindex=-1
+    head at x; after x; focus events []; closed opener
+    base at button; after button; focus events [button]; closed opener
+mx-bottom-sheet | showModal | p with link, hidden frame auto, button
+    head at button; after button; focus events [button]; closed opener
+mx-bottom-sheet | showModal | object, button
+    head at x; after x; focus events []; closed opener
+    base at button; after button; focus events [button]; closed opener
+mx-bottom-sheet | show | plain, button
+    head at button; after button; focus events [button]; closed opener
+mx-bottom-sheet | show | button, plain auto
+    head at button; after button; focus events [button]; closed opener
+mx-bottom-sheet | show | delegates, button
+    head at x>button; after x>button; focus events [x]; closed opener
+mx-bottom-sheet | show | button, delegates auto
+    head at x>button; after x>button; focus events [x]; closed opener
+mx-bottom-sheet | show | own focus(), button
+    head at x>button; after x>button; focus events [x]; closed opener
+mx-bottom-sheet | show | button, own focus() auto
+    head at x>button; after x>button; focus events [x]; closed opener
+mx-bottom-sheet | show | host with frame, button
+    head at button; after button; focus events [button]; closed opener
+mx-bottom-sheet | show | delegating host with frame, button
+    head at x>iframe; after x>iframe; focus events []; closed opener
+    base at button; after button; focus events [button]; closed opener
+mx-bottom-sheet | show | div with button, button
+    head at button; after button; focus events [button]; closed opener
+mx-bottom-sheet | show | div with frame, button
+    head at button; after button; focus events [button]; closed opener
+mx-bottom-sheet | show | text field, button
+    head at x>field; after x>field; focus events [x]; closed opener
+mx-bottom-sheet | show | button, mx-button auto
+    head at x>button; after x>button; focus events [x]; closed opener
+mx-bottom-sheet | show | frame alone
+    head at x; after x; focus events []; closed opener
+    base at mx-bottom-sheet>dialog; after mx-bottom-sheet>dialog; focus events []; closed opener
+mx-bottom-sheet | show | frame alone sandboxed
+    head at x; after x; focus events []; closed opener
+    base at mx-bottom-sheet>dialog; after mx-bottom-sheet>dialog; focus events []; closed opener
+mx-bottom-sheet | show | button, frame auto
+    head at x; after x; focus events []; closed opener
+    base at button; after button; focus events [button]; closed opener
+mx-bottom-sheet | show | button, frame auto, not loaded
+    head at x; after x; focus events []; closed opener
+    base at button; after button; focus events [button]; closed opener
+mx-bottom-sheet | show | button, frame auto sandboxed, not loaded
+    head at x; after x; focus events []; closed opener
+    base at button; after button; focus events [button]; closed opener
+mx-bottom-sheet | show | button, frame auto, closed tree
+    head at x; after x; focus events []; closed opener
+    base at button; after button; focus events [button]; closed opener
+mx-bottom-sheet | show | hidden frame, button
+    head at button; after button; focus events [button]; closed opener
+mx-bottom-sheet | show | hidden frame alone
+    head at mx-bottom-sheet>dialog; after mx-bottom-sheet>dialog; focus events []; closed opener
+mx-bottom-sheet | show | button, invisible frame auto
+    head at button; after button; focus events [button]; closed opener
+mx-bottom-sheet | show | button, inert frame auto
+    head at button; after button; focus events [button]; closed opener
+mx-bottom-sheet | show | button, frame auto tabindex=-1
+    head at x; after x; focus events []; closed opener
+    base at button; after button; focus events [button]; closed opener
+mx-bottom-sheet | show | p with link, hidden frame auto, button
+    head at button; after button; focus events [button]; closed opener
+mx-bottom-sheet | show | object, button
+    head at x; after x; focus events []; closed opener
+    base at button; after button; focus events [button]; closed opener
+mx-side-sheet | showModal | plain, button
+    head at button; after button; focus events [button]; closed opener
+mx-side-sheet | showModal | button, plain auto
+    head at button; after button; focus events [button]; closed opener
+mx-side-sheet | showModal | delegates, button
+    head at x>button; after x>button; focus events [x]; closed opener
+mx-side-sheet | showModal | button, delegates auto
+    head at x>button; after x>button; focus events [x]; closed opener
+mx-side-sheet | showModal | own focus(), button
+    head at x>button; after x>button; focus events [x]; closed opener
+mx-side-sheet | showModal | button, own focus() auto
+    head at x>button; after x>button; focus events [x]; closed opener
+mx-side-sheet | showModal | host with frame, button
+    head at button; after button; focus events [button]; closed opener
+mx-side-sheet | showModal | delegating host with frame, button
+    head at x>iframe; after x>iframe; focus events []; closed opener
+    base at button; after button; focus events [button]; closed opener
+mx-side-sheet | showModal | div with button, button
+    head at button; after button; focus events [button]; closed opener
+mx-side-sheet | showModal | div with frame, button
+    head at button; after button; focus events [button]; closed opener
+mx-side-sheet | showModal | text field, button
+    head at x>field; after x>field; focus events [x]; closed opener
+mx-side-sheet | showModal | button, mx-button auto
+    head at x>button; after x>button; focus events [x]; closed opener
+mx-side-sheet | showModal | frame alone
+    head at x; after x; focus events []; closed opener
+    base at mx-side-sheet>dialog; after mx-side-sheet>dialog; focus events []; closed opener
+mx-side-sheet | showModal | frame alone sandboxed
+    head at x; after x; focus events []; closed opener
+    base at mx-side-sheet>dialog; after mx-side-sheet>dialog; focus events []; closed opener
+mx-side-sheet | showModal | button, frame auto
+    head at x; after x; focus events []; closed opener
+    base at button; after button; focus events [button]; closed opener
+mx-side-sheet | showModal | button, frame auto, not loaded
+    head at x; after x; focus events []; closed opener
+    base at button; after button; focus events [button]; closed opener
+mx-side-sheet | showModal | button, frame auto sandboxed, not loaded
+    head at x; after x; focus events []; closed opener
+    base at button; after button; focus events [button]; closed opener
+mx-side-sheet | showModal | button, frame auto, closed tree
+    head at x; after x; focus events []; closed opener
+    base at button; after button; focus events [button]; closed opener
+mx-side-sheet | showModal | hidden frame, button
+    head at button; after button; focus events [button]; closed opener
+mx-side-sheet | showModal | hidden frame alone
+    head at mx-side-sheet>dialog; after mx-side-sheet>dialog; focus events []; closed opener
+mx-side-sheet | showModal | button, invisible frame auto
+    head at button; after button; focus events [button]; closed opener
+mx-side-sheet | showModal | button, inert frame auto
+    head at button; after button; focus events [button]; closed opener
+mx-side-sheet | showModal | button, frame auto tabindex=-1
+    head at x; after x; focus events []; closed opener
+    base at button; after button; focus events [button]; closed opener
+mx-side-sheet | showModal | p with link, hidden frame auto, button
+    head at button; after button; focus events [button]; closed opener
+mx-side-sheet | showModal | object, button
+    head at x; after x; focus events []; closed opener
+    base at button; after button; focus events [button]; closed opener
+mx-side-sheet | show | plain, button
+    head at button; after button; focus events [button]; closed opener
+mx-side-sheet | show | button, plain auto
+    head at button; after button; focus events [button]; closed opener
+mx-side-sheet | show | delegates, button
+    head at x>button; after x>button; focus events [x]; closed opener
+mx-side-sheet | show | button, delegates auto
+    head at x>button; after x>button; focus events [x]; closed opener
+mx-side-sheet | show | own focus(), button
+    head at x>button; after x>button; focus events [x]; closed opener
+mx-side-sheet | show | button, own focus() auto
+    head at x>button; after x>button; focus events [x]; closed opener
+mx-side-sheet | show | host with frame, button
+    head at button; after button; focus events [button]; closed opener
+mx-side-sheet | show | delegating host with frame, button
+    head at x>iframe; after x>iframe; focus events []; closed opener
+    base at button; after button; focus events [button]; closed opener
+mx-side-sheet | show | div with button, button
+    head at button; after button; focus events [button]; closed opener
+mx-side-sheet | show | div with frame, button
+    head at button; after button; focus events [button]; closed opener
+mx-side-sheet | show | text field, button
+    head at x>field; after x>field; focus events [x]; closed opener
+mx-side-sheet | show | button, mx-button auto
+    head at x>button; after x>button; focus events [x]; closed opener
+mx-side-sheet | show | frame alone
+    head at x; after x; focus events []; closed opener
+    base at mx-side-sheet>dialog; after mx-side-sheet>dialog; focus events []; closed opener
+mx-side-sheet | show | frame alone sandboxed
+    head at x; after x; focus events []; closed opener
+    base at mx-side-sheet>dialog; after mx-side-sheet>dialog; focus events []; closed opener
+mx-side-sheet | show | button, frame auto
+    head at x; after x; focus events []; closed opener
+    base at button; after button; focus events [button]; closed opener
+mx-side-sheet | show | button, frame auto, not loaded
+    head at x; after x; focus events []; closed opener
+    base at button; after button; focus events [button]; closed opener
+mx-side-sheet | show | button, frame auto sandboxed, not loaded
+    head at x; after x; focus events []; closed opener
+    base at button; after button; focus events [button]; closed opener
+mx-side-sheet | show | button, frame auto, closed tree
+    head at x; after x; focus events []; closed opener
+    base at button; after button; focus events [button]; closed opener
+mx-side-sheet | show | hidden frame, button
+    head at button; after button; focus events [button]; closed opener
+mx-side-sheet | show | hidden frame alone
+    head at mx-side-sheet>dialog; after mx-side-sheet>dialog; focus events []; closed opener
+mx-side-sheet | show | button, invisible frame auto
+    head at button; after button; focus events [button]; closed opener
+mx-side-sheet | show | button, inert frame auto
+    head at button; after button; focus events [button]; closed opener
+mx-side-sheet | show | button, frame auto tabindex=-1
+    head at x; after x; focus events []; closed opener
+    base at button; after button; focus events [button]; closed opener
+mx-side-sheet | show | p with link, hidden frame auto, button
+    head at button; after button; focus events [button]; closed opener
+mx-side-sheet | show | object, button
+    head at x; after x; focus events []; closed opener
+    base at button; after button; focus events [button]; closed opener
+
+## webkit
+dialog | showModal | plain, button
+    head at button; after button; focus events [button]; closed opener
+dialog | showModal | button, plain auto
+    head at button; after button; focus events [button]; closed opener
+dialog | showModal | delegates, button
+    head at x>button; after x>button; focus events [x]; closed opener
+dialog | showModal | button, delegates auto
+    head at x>button; after x>button; focus events [x]; closed opener
+dialog | showModal | own focus(), button
+    head at button; after button; focus events [button]; closed opener
+dialog | showModal | button, own focus() auto
+    head at button; after button; focus events [button]; closed opener
+dialog | showModal | host with frame, button
+    head at button; after button; focus events [button]; closed opener
+dialog | showModal | delegating host with frame, button
+    head at x>iframe; after x>iframe; focus events [x]; closed opener
+dialog | showModal | div with button, button
+    head at inner; after inner; focus events [inner]; closed opener
+dialog | showModal | div with frame, button
+    head at inner; after inner; focus events [inner]; closed opener
+dialog | showModal | text field, button
+    head at x>field; after x>field; focus events [x]; closed opener
+dialog | showModal | button, mx-button auto
+    head at x>button; after x>button; focus events [x]; closed opener
+dialog | showModal | frame alone
+    head at x; after x; focus events [x]; closed opener
+dialog | showModal | frame alone sandboxed
+    head at x; after x; focus events [x]; closed opener
+dialog | showModal | button, frame auto
+    head at x; after x; focus events [x]; closed opener
+dialog | showModal | button, frame auto, not loaded
+    head at x; after x; focus events [x]; closed opener
+dialog | showModal | button, frame auto sandboxed, not loaded
+    head at x; after x; focus events [x]; closed opener
+dialog | showModal | button, frame auto, closed tree
+    head at x; after x; focus events [x]; closed opener
+dialog | showModal | hidden frame, button
+    head at button; after button; focus events [button]; closed opener
+dialog | showModal | hidden frame alone
+    head at dialog; after dialog; focus events []; closed opener
+dialog | showModal | button, invisible frame auto
+    head at button; after button; focus events [button]; closed opener
+dialog | showModal | button, inert frame auto
+    head at button; after button; focus events [button]; closed opener
+dialog | showModal | button, frame auto tabindex=-1
+    head at x; after x; focus events [x]; closed opener
+dialog | showModal | p with link, hidden frame auto, button
+    head at link; after link; focus events [link]; closed opener
+dialog | showModal | object, button
+    head at button; after button; focus events [button]; closed opener
+mx-dialog | showModal | plain, button
+    head at button; after button; focus events [button]; closed opener
+mx-dialog | showModal | button, plain auto
+    head at button; after button; focus events [button]; closed opener
+mx-dialog | showModal | delegates, button
+    head at x>button; after x>button; focus events [x]; closed opener
+mx-dialog | showModal | button, delegates auto
+    head at x>button; after x>button; focus events [x]; closed opener
+mx-dialog | showModal | own focus(), button
+    head at x>button; after x>button; focus events [x]; closed opener
+mx-dialog | showModal | button, own focus() auto
+    head at x>button; after x>button; focus events [x]; closed opener
+mx-dialog | showModal | host with frame, button
+    head at button; after button; focus events [button]; closed opener
+mx-dialog | showModal | delegating host with frame, button
+    head at x>iframe; after x>iframe; focus events [x]; closed opener
+    base at button; after button; focus events [x,button]; closed opener
+mx-dialog | showModal | div with button, button
+    head at button; after button; focus events [button]; closed opener
+mx-dialog | showModal | div with frame, button
+    head at button; after button; focus events [button]; closed opener
+mx-dialog | showModal | text field, button
+    head at x>field; after x>field; focus events [x]; closed opener
+mx-dialog | showModal | button, mx-button auto
+    head at x>button; after x>button; focus events [x]; closed opener
+mx-dialog | showModal | frame alone
+    head at x; after x; focus events [x]; closed opener
+    base at mx-dialog>dialog; after mx-dialog>dialog; focus events [x]; closed opener
+mx-dialog | showModal | frame alone sandboxed
+    head at x; after x; focus events [x]; closed opener
+    base at mx-dialog>dialog; after mx-dialog>dialog; focus events [x]; closed opener
+mx-dialog | showModal | button, frame auto
+    head at x; after x; focus events [x]; closed opener
+    base at button; after button; focus events [x,button]; closed opener
+mx-dialog | showModal | button, frame auto, not loaded
+    head at x; after x; focus events [x]; closed opener
+    base at button; after button; focus events [x,button]; closed opener
+mx-dialog | showModal | button, frame auto sandboxed, not loaded
+    head at x; after x; focus events [x]; closed opener
+    base at button; after button; focus events [x,button]; closed opener
+mx-dialog | showModal | button, frame auto, closed tree
+    head at x; after x; focus events [x]; closed opener
+    base at button; after button; focus events [x,button]; closed opener
+mx-dialog | showModal | hidden frame, button
+    head at button; after button; focus events [button]; closed opener
+mx-dialog | showModal | hidden frame alone
+    head at mx-dialog>dialog; after mx-dialog>dialog; focus events []; closed opener
+mx-dialog | showModal | button, invisible frame auto
+    head at button; after button; focus events [button]; closed opener
+mx-dialog | showModal | button, inert frame auto
+    head at button; after button; focus events [button]; closed opener
+mx-dialog | showModal | button, frame auto tabindex=-1
+    head at x; after x; focus events [x]; closed opener
+    base at button; after button; focus events [x,button]; closed opener
+mx-dialog | showModal | p with link, hidden frame auto, button
+    head at button; after button; focus events [button]; closed opener
+mx-dialog | showModal | object, button
+    head at x; after x; focus events [x]; closed opener
+mx-bottom-sheet | showModal | plain, button
+    head at button; after button; focus events [button]; closed opener
+mx-bottom-sheet | showModal | button, plain auto
+    head at button; after button; focus events [button]; closed opener
+mx-bottom-sheet | showModal | delegates, button
+    head at x>button; after x>button; focus events [x]; closed opener
+mx-bottom-sheet | showModal | button, delegates auto
+    head at x>button; after x>button; focus events [x]; closed opener
+mx-bottom-sheet | showModal | own focus(), button
+    head at x>button; after x>button; focus events [x]; closed opener
+mx-bottom-sheet | showModal | button, own focus() auto
+    head at x>button; after x>button; focus events [x]; closed opener
+mx-bottom-sheet | showModal | host with frame, button
+    head at button; after button; focus events [button]; closed opener
+mx-bottom-sheet | showModal | delegating host with frame, button
+    head at x>iframe; after x>iframe; focus events [x]; closed opener
+    base at button; after button; focus events [x,button]; closed opener
+mx-bottom-sheet | showModal | div with button, button
+    head at button; after button; focus events [button]; closed opener
+mx-bottom-sheet | showModal | div with frame, button
+    head at button; after button; focus events [button]; closed opener
+mx-bottom-sheet | showModal | text field, button
+    head at x>field; after x>field; focus events [x]; closed opener
+mx-bottom-sheet | showModal | button, mx-button auto
+    head at x>button; after x>button; focus events [x]; closed opener
+mx-bottom-sheet | showModal | frame alone
+    head at x; after x; focus events [x]; closed opener
+    base at mx-bottom-sheet>dialog; after mx-bottom-sheet>dialog; focus events [x]; closed opener
+mx-bottom-sheet | showModal | frame alone sandboxed
+    head at x; after x; focus events [x]; closed opener
+    base at mx-bottom-sheet>dialog; after mx-bottom-sheet>dialog; focus events [x]; closed opener
+mx-bottom-sheet | showModal | button, frame auto
+    head at x; after x; focus events [x]; closed opener
+    base at button; after button; focus events [x,button]; closed opener
+mx-bottom-sheet | showModal | button, frame auto, not loaded
+    head at x; after x; focus events [x]; closed opener
+    base at button; after button; focus events [x,button]; closed opener
+mx-bottom-sheet | showModal | button, frame auto sandboxed, not loaded
+    head at x; after x; focus events [x]; closed opener
+    base at button; after button; focus events [x,button]; closed opener
+mx-bottom-sheet | showModal | button, frame auto, closed tree
+    head at x; after x; focus events [x]; closed opener
+    base at button; after button; focus events [x,button]; closed opener
+mx-bottom-sheet | showModal | hidden frame, button
+    head at button; after button; focus events [button]; closed opener
+mx-bottom-sheet | showModal | hidden frame alone
+    head at mx-bottom-sheet>dialog; after mx-bottom-sheet>dialog; focus events []; closed opener
+mx-bottom-sheet | showModal | button, invisible frame auto
+    head at button; after button; focus events [button]; closed opener
+mx-bottom-sheet | showModal | button, inert frame auto
+    head at button; after button; focus events [button]; closed opener
+mx-bottom-sheet | showModal | button, frame auto tabindex=-1
+    head at x; after x; focus events [x]; closed opener
+    base at button; after button; focus events [x,button]; closed opener
+mx-bottom-sheet | showModal | p with link, hidden frame auto, button
+    head at button; after button; focus events [button]; closed opener
+mx-bottom-sheet | showModal | object, button
+    head at x; after x; focus events [x]; closed opener
+mx-bottom-sheet | show | plain, button
+    head at button; after button; focus events [button]; closed opener
+mx-bottom-sheet | show | button, plain auto
+    head at button; after button; focus events [button]; closed opener
+mx-bottom-sheet | show | delegates, button
+    head at x>button; after x>button; focus events [x]; closed opener
+mx-bottom-sheet | show | button, delegates auto
+    head at x>button; after x>button; focus events [x]; closed opener
+mx-bottom-sheet | show | own focus(), button
+    head at x>button; after x>button; focus events [x]; closed opener
+mx-bottom-sheet | show | button, own focus() auto
+    head at x>button; after x>button; focus events [x]; closed opener
+mx-bottom-sheet | show | host with frame, button
+    head at button; after button; focus events [button]; closed opener
+mx-bottom-sheet | show | delegating host with frame, button
+    head at x>iframe; after x>iframe; focus events [x]; closed opener
+    base at button; after button; focus events [x,button]; closed opener
+mx-bottom-sheet | show | div with button, button
+    head at button; after button; focus events [button]; closed opener
+mx-bottom-sheet | show | div with frame, button
+    head at button; after button; focus events [button]; closed opener
+mx-bottom-sheet | show | text field, button
+    head at x>field; after x>field; focus events [x]; closed opener
+mx-bottom-sheet | show | button, mx-button auto
+    head at x>button; after x>button; focus events [x]; closed opener
+mx-bottom-sheet | show | frame alone
+    head at x; after x; focus events [x]; closed opener
+    base at mx-bottom-sheet>dialog; after mx-bottom-sheet>dialog; focus events [x]; closed opener
+mx-bottom-sheet | show | frame alone sandboxed
+    head at x; after x; focus events [x]; closed opener
+    base at mx-bottom-sheet>dialog; after mx-bottom-sheet>dialog; focus events [x]; closed opener
+mx-bottom-sheet | show | button, frame auto
+    head at x; after x; focus events [x]; closed opener
+    base at button; after button; focus events [x,button]; closed opener
+mx-bottom-sheet | show | button, frame auto, not loaded
+    head at x; after x; focus events [x]; closed opener
+    base at button; after button; focus events [x,button]; closed opener
+mx-bottom-sheet | show | button, frame auto sandboxed, not loaded
+    head at x; after x; focus events [x]; closed opener
+    base at button; after button; focus events [x,button]; closed opener
+mx-bottom-sheet | show | button, frame auto, closed tree
+    head at x; after x; focus events [x]; closed opener
+    base at button; after button; focus events [x,button]; closed opener
+mx-bottom-sheet | show | hidden frame, button
+    head at button; after button; focus events [button]; closed opener
+mx-bottom-sheet | show | hidden frame alone
+    head at mx-bottom-sheet>dialog; after mx-bottom-sheet>dialog; focus events []; closed opener
+mx-bottom-sheet | show | button, invisible frame auto
+    head at button; after button; focus events [button]; closed opener
+mx-bottom-sheet | show | button, inert frame auto
+    head at button; after button; focus events [button]; closed opener
+mx-bottom-sheet | show | button, frame auto tabindex=-1
+    head at x; after x; focus events [x]; closed opener
+    base at button; after button; focus events [x,button]; closed opener
+mx-bottom-sheet | show | p with link, hidden frame auto, button
+    head at button; after button; focus events [button]; closed opener
+mx-bottom-sheet | show | object, button
+    head at x; after x; focus events [x]; closed opener
+mx-side-sheet | showModal | plain, button
+    head at button; after button; focus events [button]; closed opener
+mx-side-sheet | showModal | button, plain auto
+    head at button; after button; focus events [button]; closed opener
+mx-side-sheet | showModal | delegates, button
+    head at x>button; after x>button; focus events [x]; closed opener
+mx-side-sheet | showModal | button, delegates auto
+    head at x>button; after x>button; focus events [x]; closed opener
+mx-side-sheet | showModal | own focus(), button
+    head at x>button; after x>button; focus events [x]; closed opener
+mx-side-sheet | showModal | button, own focus() auto
+    head at x>button; after x>button; focus events [x]; closed opener
+mx-side-sheet | showModal | host with frame, button
+    head at button; after button; focus events [button]; closed opener
+mx-side-sheet | showModal | delegating host with frame, button
+    head at x>iframe; after x>iframe; focus events [x]; closed opener
+    base at button; after button; focus events [x,button]; closed opener
+mx-side-sheet | showModal | div with button, button
+    head at button; after button; focus events [button]; closed opener
+mx-side-sheet | showModal | div with frame, button
+    head at button; after button; focus events [button]; closed opener
+mx-side-sheet | showModal | text field, button
+    head at x>field; after x>field; focus events [x]; closed opener
+mx-side-sheet | showModal | button, mx-button auto
+    head at x>button; after x>button; focus events [x]; closed opener
+mx-side-sheet | showModal | frame alone
+    head at x; after x; focus events [x]; closed opener
+    base at mx-side-sheet>dialog; after mx-side-sheet>dialog; focus events [x]; closed opener
+mx-side-sheet | showModal | frame alone sandboxed
+    head at x; after x; focus events [x]; closed opener
+    base at mx-side-sheet>dialog; after mx-side-sheet>dialog; focus events [x]; closed opener
+mx-side-sheet | showModal | button, frame auto
+    head at x; after x; focus events [x]; closed opener
+    base at button; after button; focus events [x,button]; closed opener
+mx-side-sheet | showModal | button, frame auto, not loaded
+    head at x; after x; focus events [x]; closed opener
+    base at button; after button; focus events [x,button]; closed opener
+mx-side-sheet | showModal | button, frame auto sandboxed, not loaded
+    head at x; after x; focus events [x]; closed opener
+    base at button; after button; focus events [x,button]; closed opener
+mx-side-sheet | showModal | button, frame auto, closed tree
+    head at x; after x; focus events [x]; closed opener
+    base at button; after button; focus events [x,button]; closed opener
+mx-side-sheet | showModal | hidden frame, button
+    head at button; after button; focus events [button]; closed opener
+mx-side-sheet | showModal | hidden frame alone
+    head at mx-side-sheet>dialog; after mx-side-sheet>dialog; focus events []; closed opener
+mx-side-sheet | showModal | button, invisible frame auto
+    head at button; after button; focus events [button]; closed opener
+mx-side-sheet | showModal | button, inert frame auto
+    head at button; after button; focus events [button]; closed opener
+mx-side-sheet | showModal | button, frame auto tabindex=-1
+    head at x; after x; focus events [x]; closed opener
+    base at button; after button; focus events [x,button]; closed opener
+mx-side-sheet | showModal | p with link, hidden frame auto, button
+    head at button; after button; focus events [button]; closed opener
+mx-side-sheet | showModal | object, button
+    head at x; after x; focus events [x]; closed opener
+mx-side-sheet | show | plain, button
+    head at button; after button; focus events [button]; closed opener
+mx-side-sheet | show | button, plain auto
+    head at button; after button; focus events [button]; closed opener
+mx-side-sheet | show | delegates, button
+    head at x>button; after x>button; focus events [x]; closed opener
+mx-side-sheet | show | button, delegates auto
+    head at x>button; after x>button; focus events [x]; closed opener
+mx-side-sheet | show | own focus(), button
+    head at x>button; after x>button; focus events [x]; closed opener
+mx-side-sheet | show | button, own focus() auto
+    head at x>button; after x>button; focus events [x]; closed opener
+mx-side-sheet | show | host with frame, button
+    head at button; after button; focus events [button]; closed opener
+mx-side-sheet | show | delegating host with frame, button
+    head at x>iframe; after x>iframe; focus events [x]; closed opener
+    base at button; after button; focus events [x,button]; closed opener
+mx-side-sheet | show | div with button, button
+    head at button; after button; focus events [button]; closed opener
+mx-side-sheet | show | div with frame, button
+    head at button; after button; focus events [button]; closed opener
+mx-side-sheet | show | text field, button
+    head at x>field; after x>field; focus events [x]; closed opener
+mx-side-sheet | show | button, mx-button auto
+    head at x>button; after x>button; focus events [x]; closed opener
+mx-side-sheet | show | frame alone
+    head at x; after x; focus events [x]; closed opener
+    base at mx-side-sheet>dialog; after mx-side-sheet>dialog; focus events [x]; closed opener
+mx-side-sheet | show | frame alone sandboxed
+    head at x; after x; focus events [x]; closed opener
+    base at mx-side-sheet>dialog; after mx-side-sheet>dialog; focus events [x]; closed opener
+mx-side-sheet | show | button, frame auto
+    head at x; after x; focus events [x]; closed opener
+    base at button; after button; focus events [x,button]; closed opener
+mx-side-sheet | show | button, frame auto, not loaded
+    head at x; after x; focus events [x]; closed opener
+    base at button; after button; focus events [x,button]; closed opener
+mx-side-sheet | show | button, frame auto sandboxed, not loaded
+    head at x; after x; focus events [x]; closed opener
+    base at button; after button; focus events [x,button]; closed opener
+mx-side-sheet | show | button, frame auto, closed tree
+    head at x; after x; focus events [x]; closed opener
+    base at button; after button; focus events [x,button]; closed opener
+mx-side-sheet | show | hidden frame, button
+    head at button; after button; focus events [button]; closed opener
+mx-side-sheet | show | hidden frame alone
+    head at mx-side-sheet>dialog; after mx-side-sheet>dialog; focus events []; closed opener
+mx-side-sheet | show | button, invisible frame auto
+    head at button; after button; focus events [button]; closed opener
+mx-side-sheet | show | button, inert frame auto
+    head at button; after button; focus events [button]; closed opener
+mx-side-sheet | show | button, frame auto tabindex=-1
+    head at x; after x; focus events [x]; closed opener
+    base at button; after button; focus events [x,button]; closed opener
+mx-side-sheet | show | p with link, hidden frame auto, button
+    head at button; after button; focus events [button]; closed opener
+mx-side-sheet | show | object, button
+    head at x; after x; focus events [x]; closed opener
+
+## chromium, mutation: every frame counts as focused. Only the cases that differ from the head
+mx-dialog | showModal | p with link, hidden frame auto, button
+    at link; after link; focus events [link]; closed opener
+mx-bottom-sheet | showModal | p with link, hidden frame auto, button
+    at link; after link; focus events [link]; closed opener
+mx-bottom-sheet | show | p with link, hidden frame auto, button
+    at link; after link; focus events [link]; closed opener
+mx-side-sheet | showModal | p with link, hidden frame auto, button
+    at link; after link; focus events [link]; closed opener
+mx-side-sheet | show | p with link, hidden frame auto, button
+    at link; after link; focus events [link]; closed opener
+
+## chromium, mutation: the document is asked, and not the tree. Only the cases that differ from the head
+mx-dialog | showModal | button, frame auto, closed tree
+    at mx-dialog>dialog; after mx-dialog>dialog; focus events [x,button,x]; closed opener
+mx-bottom-sheet | showModal | button, frame auto, closed tree
+    at mx-bottom-sheet>dialog; after mx-bottom-sheet>dialog; focus events [x,button,x]; closed opener
+mx-bottom-sheet | show | button, frame auto, closed tree
+    at mx-bottom-sheet>dialog; after mx-bottom-sheet>dialog; focus events [x,button,x]; closed opener
+mx-side-sheet | showModal | button, frame auto, closed tree
+    at mx-side-sheet>dialog; after mx-side-sheet>dialog; focus events [x,button,x]; closed opener
+mx-side-sheet | show | button, frame auto, closed tree
+    at mx-side-sheet>dialog; after mx-side-sheet>dialog; focus events [x,button,x]; closed opener

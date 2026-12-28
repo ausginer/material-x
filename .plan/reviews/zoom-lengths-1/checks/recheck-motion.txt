@@ -1,0 +1,89 @@
+The reviewer's recheck of #1204, 2026-12-28, of motion. Main is the source at a3782fd28, head is 53dec11f1.
+
+1. The architect's probe on the head (.plan/zoom-lengths-1/probes/one-corner.browser.test.ts.txt, "interrupted"): 128 changes at zoom 1 and 128 at 1.5, in each engine. A jump is a corner more than 0.6px from the one before the change.
+chromium: 256 changes, 0 jumps; at 1.5 other than at 1: 0
+firefox: 256 changes, 0 jumps; at 1.5 other than at 1: 0
+webkit: 256 changes, 0 jumps; at 1.5 other than at 1: 0
+
+2. interrupted.browser.test.ts.txt: the buttons, the switch and the list items, interrupted, in a press, right to left. Head against main, more than 0.1px.
+chromium: 1161 states, 12 differ: 12 with the shape calc(10% + 4px), 0 others
+firefox: 1161 states, 12 differ: 12 with the shape calc(10% + 4px), 0 others
+webkit: 1161 states, 12 differ: 12 with the shape calc(10% + 4px), 0 others
+
+3. zoom-matrix.browser.test.ts.txt on the head: states under a zoom of 0.75, 1.5 and 2 against zoom 1.
+chromium: 2280 states, 60240 values, 0 differ
+firefox: 2280 states, 60240 values, 0 differ
+webkit: 2280 states, 60240 values, 0 differ
+
+4. press-in-change.browser.test.ts.txt, in real time: ms since the first reading and the corner in px. The cases are of #1204's feature proof: a shape of 40px is set, or changes from 10px, and a press starts 20 ms later; or a press starts and the shape is set 60 ms later.
+chromium | mx-list-button-item actions | set, press
+  main 0:12 1:12 16:14.54 33:20.2 50:26.72 62:32.74 78:37.32 95:40.26 112:41.77 128:42.27 145:42.16 162:41.75 179:41.24 195:40.75
+  head 0:12 1:12 16:14.54 34:20.2 51:26.72 66:32.74 83:37.32 99:40.26 118:41.76 134:42.27 151:42.16 167:41.75 184:41.24 201:40.75
+chromium | mx-list-button-item actions | press, set, release
+  main 85:15.72 97:15.96 112:18.2 129:23.08 146:28.67 162:33.73 179:37.65 195:40.25 212:41.7 229:42.24 246:42.16 262:41.77 279:41.26 296:40.76
+  head 98:15.73 102:15.73 112:18.08 129:23.03 149:28.69 162:33.72 180:37.63 198:40.25 213:41.69 229:42.23 245:42.16 262:41.77 279:41.26 295:40.76
+chromium | mx-list-button-item actions | change, press
+  main 0:10 0:10 10:12.75 27:18.82 43:25.81 60:32.11 77:37.03 94:40.3 110:42.12 128:42.8 143:42.71 161:42.21 177:41.57 193:40.95
+  head 0:10 1:10 9:12.72 27:18.82 44:25.77 63:32.11 76:37.03 92:40.3 115:42.12 126:42.8 143:42.71 159:42.21 178:41.57 193:40.95
+firefox | mx-list-button-item actions | set, press
+  main 1:12 2:12 12:13.03 33:17.97 49:24.18 62:30.59 79:35.92 95:39.31 112:41.34 128:42.14 145:42.24 161:41.93 181:41.43 195:40.93
+  head 0:12 0:12 10:13.08 27:17.7 44:24.28 60:30.51 77:35.86 94:39.29 115:41.35 127:42.16 144:42.24 160:41.92 177:41.45 193:40.92
+firefox | mx-list-button-item actions | press, set, release
+  main 77:15.12 78:15.79 94:18.02 109:22.79 127:28.55 143:33.73 160:37.53 177:40.24 193:41.68 209:42.23 226:42.17 243:41.77 259:41.27 276:40.76
+  head 81:15.72 94:15.98 111:18.14 126:22.82 144:28.55 160:33.72 177:37.54 193:40.25 209:41.66 227:42.24 243:42.17 260:41.77 276:41.28 293:40.76
+firefox | mx-list-button-item actions | change, press
+  main 0:10 0:10 4:10 16:12.61 34:18.84 51:25.59 67:32.11 83:36.88 101:40.28 117:42.13 133:42.79 151:42.7 166:42.23 183:41.57
+  head 0:10 0:10 5:10 17:12.61 34:18.84 51:25.8 66:31.95 84:37.01 100:40.22 117:42.11 141:42.8 152:42.71 167:42.21 188:41.56
+webkit | mx-list-button-item | set, press
+  main 0:12 3:12.03 19:14.65 35:20.12 51:26.38 67:32.23 85:37.28 101:40.14 115:41.54 131:42.22 147:42.23 172:41.68 182:41.34 196:40.91
+  head 0:12 21:15.22 37:20.9 54:27.9 89:38.25 175:41.57 305:39.83 326:39.91 345:39.98 367:40 386:40 398:40 414:40 431:40
+webkit | mx-list-button-item | press, set, release
+  main 81:15.05 94:15.45 110:17.83 126:22.63 142:28.05 162:33.84 174:36.97 190:39.74 209:41.6 223:42.16 239:42.22 255:41.92 275:41.36 295:40.73
+  head 108:15.57 158:16.1 194:23.71 206:28.04 231:35.36 263:40.8 329:41.64 356:40.81 379:40.25 410:39.89 430:39.8 454:39.81 487:39.93 508:40
+webkit | mx-list-button-item | change, press
+  main 0:10 17:12.55 33:18.29 49:24.99 66:31.21 82:36.19 98:39.67 114:41.84 130:42.71 146:42.78 162:42.41 178:41.82 197:41.11 211:40.66
+  head 0:10 22:14.12 38:20.38 62:30.12 166:42.27 245:39.93 282:39.74 329:39.9 354:40 378:40 383:40 399:40 416:40 434:40
+webkit | mx-list-button-item actions | set, press
+  main 0:12 12:13.2 28:17.88 44:24.04 60:30.21 77:35.61 96:39.57 118:41.77 125:42.07 141:42.27 161:41.93 173:41.58 189:41.09 205:40.65
+  head 0:12 14:13.63 30:18.99 69:33.39 177:41.44 279:39.79 297:39.81 320:39.89 347:40 373:40 412:40 425:40 442:40 458:40
+webkit | mx-list-button-item actions | press, set, release
+  main 82:14.5 87:15.13 95:15.94 113:20.58 135:28.04 143:30.64 160:35.39 183:39.74 192:40.7 208:41.9 228:42.26 248:41.92 256:41.7 272:41.2
+  head 132:15.6 175:26.35 211:36.74 245:41.47 266:42.24 286:42.15 313:41.36 334:40.71 353:40.25 385:39.87 426:39.81 454:39.9 486:40 511:40
+webkit | mx-list-button-item actions | change, press
+  main 0:10 17:12.55 33:18.29 49:24.99 65:31.21 86:37.44 102:40.31 125:42.54 148:42.75 169:42.16 178:41.82 194:41.19 210:40.66 226:40.22
+  head 0:10 20:13.45 36:19.54 65:31.21 127:42.62 174:41.97 196:41.11 236:40.04 263:39.76 309:39.8 321:39.86 354:40 378:40 393:40
+webkit | mx-list-link-item | set, press
+  main 0:12 14:13.63 30:18.62 46:24.82 62:30.89 78:35.85 94:39.26 110:41.23 126:42.11 142:42.27 159:42 174:41.55 191:41.06 207:40.6
+  head 0:12 19:14.65 35:20.12 53:27.14 85:37.16 154:42.24 198:40.85 219:40.32 258:39.85 291:39.8 325:39.9 366:40 395:40 402:40
+webkit | mx-list-link-item | press, set, release
+  main 82:15 92:15.41 109:17.8 127:23.64 141:28.39 157:33.31 177:37.77 196:40.7 218:42.09 232:42.26 260:41.73 287:40.89 298:40.63 313:40.25
+  head 114:15.6 148:16.04 168:18.86 196:27.72 221:35.36 244:39.74 259:41.32 281:42.23 305:42.02 342:40.92 371:40.21 413:39.81 430:39.79 448:39.82
+webkit | mx-list-link-item | change, press
+  main 0:10 16:12.27 32:17.89 48:24.57 64:30.85 84:36.72 97:39.5 113:41.75 134:42.79 145:42.8 161:42.44 180:41.78 193:41.23 209:40.69
+  head 0:10 21:13.79 47:23.73 70:32.92 98:39.85 162:42.41 207:40.76 226:40.22 251:39.87 274:39.75 292:39.75 315:39.83 352:40 378:40
+webkit | mx-list-link-item actions | set, press
+  main 0:12 13:13.41 29:18.25 45:24.43 61:30.56 83:36.86 93:39.09 109:41.14 126:42.11 142:42.27 158:42.03 174:41.58 190:41.06 210:40.52
+  head 0:12 9:12.66 29:18.62 46:24.82 89:38.44 167:41.83 230:40.09 246:39.92 264:39.81 277:39.79 299:39.82 327:39.91 347:40 379:40
+webkit | mx-list-link-item actions | press, set, release
+  main 84:14.57 88:15.15 114:20.58 127:24.98 143:30.01 158:34.65 175:38.35 198:41.17 212:41.98 226:42.26 241:42.13 257:41.7 274:41.17 291:40.68
+  head 95:15.34 154:16.14 182:21.46 199:27.05 223:34.35 245:39 264:41.25 281:42.12 299:42.23 314:41.95 332:41.42 349:40.89 365:40.48 382:40.12
+webkit | mx-list-link-item actions | change, press
+  main 0:10 17:12.55 33:18.29 50:25.41 65:31.21 86:37.44 102:40.46 113:41.75 129:42.68 147:42.76 162:42.44 178:41.86 195:41.19 219:40.38
+  head 0:10 19:13.15 37:19.96 83:36.46 141:42.84 192:41.27 218:40.41 248:39.89 282:39.74 299:39.77 327:39.89 347:39.99 373:40 394:40
+
+5. The shape is set to 30px in a press, on mx-list-button-item with actions, in Chromium, by ../probes/recheck-step.browser.test.ts.txt. As in the row, the item isn't focused, so its corner at rest is the hovered one, 12px, and the pressed one is 16px.
+The first value is before the change and the second right after it. "stopped" holds the press and the new transition, and "running" lets both run.
+the form of RD-266, the list's source at e37bc4131
+  actions | press at 30 ms | stopped: 12.9989px , 12px , 12px , 12px , 12px , 12px
+  actions | press at 30 ms | running: 14.9537px , 12px , 13.6494px , 17.2946px , 21.4889px , 25.2685px
+  actions | press at 70 ms | stopped: 15.1003px , 12px , 12px , 12px , 12px , 12px
+  actions | press at 70 ms | running: 16.0409px , 12px , 13.6494px , 17.3198px , 21.5133px , 25.2886px
+  actions | press at 139 ms | stopped: 16.378px , 12px , 12px , 12px , 12px , 12px
+  actions | press at 139 ms | running: 16.295px , 12px , 13.6677px , 17.3198px , 21.4889px , 25.3086px
+head
+  actions | press at 30 ms | stopped: calc(0% + 12.9989px) , calc(0% + 12.9989px) , calc(0% + 12.9989px) , calc(0% + 12.9989px) , calc(0% + 12.9989px) , calc(0% + 12.9989px)
+  actions | press at 30 ms | running: calc(0% + 14.9511px) , calc(0% + 14.9511px) , calc(0% + 16.9246px) , calc(0% + 20.1679px) , calc(0% + 23.5141px) , calc(0% + 26.4332px)
+  actions | press at 70 ms | stopped: calc(0% + 15.1003px) , calc(0% + 15.1003px) , calc(0% + 15.1003px) , calc(0% + 15.1003px) , calc(0% + 15.1003px) , calc(0% + 15.1003px)
+  actions | press at 70 ms | running: calc(0% + 16.0424px) , calc(0% + 16.0424px) , calc(0% + 17.5257px) , calc(0% + 20.3813px) , calc(0% + 23.5323px) , calc(0% + 26.3975px)
+  actions | press at 139 ms | stopped: calc(0% + 16.378px) , calc(0% + 16.378px) , calc(0% + 16.378px) , calc(0% + 16.378px) , calc(0% + 16.378px) , calc(0% + 16.378px)
+  actions | press at 139 ms | running: calc(0% + 16.3606px) , calc(0% + 16.3606px) , calc(0% + 17.5643px) , calc(0% + 20.2851px) , calc(0% + 23.4587px) , calc(0% + 26.3503px)

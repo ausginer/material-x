@@ -1,0 +1,135 @@
+Where the indicator's motion starts in mx-tabs and mx-link-tabs, for #1220. The architect's probe
+probes/tabs-indicator-start.browser.test.ts.txt, copied to packages/material-x/tests/tabs/, on 2026-12-28, at d9f161b2d
+on main, in Playwright's engines, one at a time. Fixed tabs, 800px wide, the first of four selected.
+
+former, added, own: the left edge, in whole px, of the indicator's place in the first tab, in the added tab and in the tab
+that the page selects last. startsAt: where the indicator of that tab is at the start of its motion.
+
+#### 1. main at d9f161b2d
+
+== chromium
+tabs 0 control: nothing added, tab 2 selected {"former":104,"added":null,"own":502,"startsAt":104}
+tabs 1 former deselected, selected tab appended, then tab 2 selected {"former":84,"added":726,"own":402,"startsAt":84}
+tabs 2 selected tab appended, former deselected a frame later, then tab 2 selected {"former":84,"added":726,"own":402,"startsAt":84}
+tabs 3 as 1, then the former tab selected again {"former":84,"added":726,"own":84,"startsAt":"no motion"}
+tabs 4 control: former removed, selected tab appended, then tab 2 selected {"former":null,"added":706,"own":302,"startsAt":706}
+tabs 5 control: tab appended unselected, then selected by the page, then tab 2 selected {"former":84,"added":726,"own":402,"startsAt":726}
+tabs 6 control: former deselected, unselected tab appended, then tab 2 selected {"former":84,"added":726,"own":402,"startsAt":84}
+link-tabs 0 control: nothing added, tab 2 selected {"former":104,"added":null,"own":502,"startsAt":104}
+link-tabs 1 former deselected, selected tab appended, then tab 2 selected {"former":84,"added":726,"own":402,"startsAt":84}
+link-tabs 2 selected tab appended, former deselected a frame later, then tab 2 selected {"former":84,"added":726,"own":402,"startsAt":84}
+link-tabs 3 as 1, then the former tab selected again {"former":84,"added":726,"own":84,"startsAt":"no motion"}
+link-tabs 4 control: former removed, selected tab appended, then tab 2 selected {"former":null,"added":706,"own":302,"startsAt":706}
+link-tabs 5 control: tab appended unselected, then selected by the page, then tab 2 selected {"former":84,"added":726,"own":402,"startsAt":726}
+link-tabs 6 control: former deselected, unselected tab appended, then tab 2 selected {"former":84,"added":726,"own":402,"startsAt":84}
+Tests  14 passed (14)
+
+== firefox
+tabs 0 control: nothing added, tab 2 selected {"former":104,"added":null,"own":502,"startsAt":104}
+tabs 1 former deselected, selected tab appended, then tab 2 selected {"former":84,"added":726,"own":402,"startsAt":84}
+tabs 2 selected tab appended, former deselected a frame later, then tab 2 selected {"former":84,"added":726,"own":402,"startsAt":84}
+tabs 3 as 1, then the former tab selected again {"former":84,"added":726,"own":84,"startsAt":"no motion"}
+tabs 4 control: former removed, selected tab appended, then tab 2 selected {"former":null,"added":706,"own":302,"startsAt":706}
+tabs 5 control: tab appended unselected, then selected by the page, then tab 2 selected {"former":84,"added":726,"own":402,"startsAt":726}
+tabs 6 control: former deselected, unselected tab appended, then tab 2 selected {"former":84,"added":726,"own":402,"startsAt":84}
+link-tabs 0 control: nothing added, tab 2 selected {"former":104,"added":null,"own":502,"startsAt":104}
+link-tabs 1 former deselected, selected tab appended, then tab 2 selected {"former":84,"added":726,"own":402,"startsAt":84}
+link-tabs 2 selected tab appended, former deselected a frame later, then tab 2 selected {"former":84,"added":726,"own":402,"startsAt":84}
+link-tabs 3 as 1, then the former tab selected again {"former":84,"added":726,"own":84,"startsAt":"no motion"}
+link-tabs 4 control: former removed, selected tab appended, then tab 2 selected {"former":null,"added":706,"own":302,"startsAt":706}
+link-tabs 5 control: tab appended unselected, then selected by the page, then tab 2 selected {"former":84,"added":726,"own":402,"startsAt":726}
+link-tabs 6 control: former deselected, unselected tab appended, then tab 2 selected {"former":84,"added":726,"own":402,"startsAt":84}
+Tests  14 passed (14)
+
+== webkit
+tabs 0 control: nothing added, tab 2 selected {"former":104,"added":null,"own":502,"startsAt":104}
+tabs 1 former deselected, selected tab appended, then tab 2 selected {"former":84,"added":726,"own":402,"startsAt":84}
+tabs 2 selected tab appended, former deselected a frame later, then tab 2 selected {"former":84,"added":726,"own":402,"startsAt":84}
+tabs 3 as 1, then the former tab selected again {"former":84,"added":726,"own":84,"startsAt":"no motion"}
+tabs 4 control: former removed, selected tab appended, then tab 2 selected {"former":null,"added":706,"own":302,"startsAt":706}
+tabs 5 control: tab appended unselected, then selected by the page, then tab 2 selected {"former":84,"added":726,"own":402,"startsAt":726}
+tabs 6 control: former deselected, unselected tab appended, then tab 2 selected {"former":84,"added":726,"own":402,"startsAt":84}
+link-tabs 0 control: nothing added, tab 2 selected {"former":104,"added":null,"own":502,"startsAt":104}
+link-tabs 1 former deselected, selected tab appended, then tab 2 selected {"former":84,"added":726,"own":402,"startsAt":84}
+link-tabs 2 selected tab appended, former deselected a frame later, then tab 2 selected {"former":84,"added":726,"own":402,"startsAt":84}
+link-tabs 3 as 1, then the former tab selected again {"former":84,"added":726,"own":84,"startsAt":"no motion"}
+link-tabs 4 control: former removed, selected tab appended, then tab 2 selected {"former":null,"added":706,"own":302,"startsAt":706}
+link-tabs 5 control: tab appended unselected, then selected by the page, then tab 2 selected {"former":84,"added":726,"own":402,"startsAt":726}
+link-tabs 6 control: former deselected, unselected tab appended, then tab 2 selected {"former":84,"added":726,"own":402,"startsAt":84}
+Tests  14 passed (14)
+
+#### 2. A trial: when the container reads its items and when an item reports a change, a kept tab that is no longer selected
+#### gives way to the selected one, and stays when none is selected
+
+== chromium
+tabs 0 control: nothing added, tab 2 selected {"former":104,"added":null,"own":502,"startsAt":104}
+tabs 1 former deselected, selected tab appended, then tab 2 selected {"former":84,"added":726,"own":402,"startsAt":726}
+tabs 2 selected tab appended, former deselected a frame later, then tab 2 selected {"former":84,"added":726,"own":402,"startsAt":726}
+tabs 3 as 1, then the former tab selected again {"former":84,"added":726,"own":84,"startsAt":726}
+tabs 4 control: former removed, selected tab appended, then tab 2 selected {"former":null,"added":706,"own":302,"startsAt":706}
+tabs 5 control: tab appended unselected, then selected by the page, then tab 2 selected {"former":84,"added":726,"own":402,"startsAt":726}
+tabs 6 control: former deselected, unselected tab appended, then tab 2 selected {"former":84,"added":726,"own":402,"startsAt":84}
+link-tabs 0 control: nothing added, tab 2 selected {"former":104,"added":null,"own":502,"startsAt":104}
+link-tabs 1 former deselected, selected tab appended, then tab 2 selected {"former":84,"added":726,"own":402,"startsAt":726}
+link-tabs 2 selected tab appended, former deselected a frame later, then tab 2 selected {"former":84,"added":726,"own":402,"startsAt":726}
+link-tabs 3 as 1, then the former tab selected again {"former":84,"added":726,"own":84,"startsAt":726}
+link-tabs 4 control: former removed, selected tab appended, then tab 2 selected {"former":null,"added":706,"own":302,"startsAt":706}
+link-tabs 5 control: tab appended unselected, then selected by the page, then tab 2 selected {"former":84,"added":726,"own":402,"startsAt":726}
+link-tabs 6 control: former deselected, unselected tab appended, then tab 2 selected {"former":84,"added":726,"own":402,"startsAt":84}
+Tests  14 passed (14)
+
+== firefox
+tabs 0 control: nothing added, tab 2 selected {"former":104,"added":null,"own":502,"startsAt":104}
+tabs 1 former deselected, selected tab appended, then tab 2 selected {"former":84,"added":726,"own":402,"startsAt":726}
+tabs 2 selected tab appended, former deselected a frame later, then tab 2 selected {"former":84,"added":726,"own":402,"startsAt":726}
+tabs 3 as 1, then the former tab selected again {"former":84,"added":726,"own":84,"startsAt":726}
+tabs 4 control: former removed, selected tab appended, then tab 2 selected {"former":null,"added":706,"own":302,"startsAt":706}
+tabs 5 control: tab appended unselected, then selected by the page, then tab 2 selected {"former":84,"added":726,"own":402,"startsAt":726}
+tabs 6 control: former deselected, unselected tab appended, then tab 2 selected {"former":84,"added":726,"own":402,"startsAt":84}
+link-tabs 0 control: nothing added, tab 2 selected {"former":104,"added":null,"own":502,"startsAt":104}
+link-tabs 1 former deselected, selected tab appended, then tab 2 selected {"former":84,"added":726,"own":402,"startsAt":726}
+link-tabs 2 selected tab appended, former deselected a frame later, then tab 2 selected {"former":84,"added":726,"own":402,"startsAt":726}
+link-tabs 3 as 1, then the former tab selected again {"former":84,"added":726,"own":84,"startsAt":726}
+link-tabs 4 control: former removed, selected tab appended, then tab 2 selected {"former":null,"added":706,"own":302,"startsAt":706}
+link-tabs 5 control: tab appended unselected, then selected by the page, then tab 2 selected {"former":84,"added":726,"own":402,"startsAt":726}
+link-tabs 6 control: former deselected, unselected tab appended, then tab 2 selected {"former":84,"added":726,"own":402,"startsAt":84}
+Tests  14 passed (14)
+
+== webkit
+tabs 0 control: nothing added, tab 2 selected {"former":104,"added":null,"own":502,"startsAt":104}
+tabs 1 former deselected, selected tab appended, then tab 2 selected {"former":84,"added":726,"own":402,"startsAt":726}
+tabs 2 selected tab appended, former deselected a frame later, then tab 2 selected {"former":84,"added":726,"own":402,"startsAt":726}
+tabs 3 as 1, then the former tab selected again {"former":84,"added":726,"own":84,"startsAt":726}
+tabs 4 control: former removed, selected tab appended, then tab 2 selected {"former":null,"added":706,"own":302,"startsAt":706}
+tabs 5 control: tab appended unselected, then selected by the page, then tab 2 selected {"former":84,"added":726,"own":402,"startsAt":726}
+tabs 6 control: former deselected, unselected tab appended, then tab 2 selected {"former":84,"added":726,"own":402,"startsAt":84}
+link-tabs 0 control: nothing added, tab 2 selected {"former":104,"added":null,"own":502,"startsAt":104}
+link-tabs 1 former deselected, selected tab appended, then tab 2 selected {"former":84,"added":726,"own":402,"startsAt":726}
+link-tabs 2 selected tab appended, former deselected a frame later, then tab 2 selected {"former":84,"added":726,"own":402,"startsAt":726}
+link-tabs 3 as 1, then the former tab selected again {"former":84,"added":726,"own":84,"startsAt":726}
+link-tabs 4 control: former removed, selected tab appended, then tab 2 selected {"former":null,"added":706,"own":302,"startsAt":706}
+link-tabs 5 control: tab appended unselected, then selected by the page, then tab 2 selected {"former":84,"added":726,"own":402,"startsAt":726}
+link-tabs 6 control: former deselected, unselected tab appended, then tab 2 selected {"former":84,"added":726,"own":402,"startsAt":84}
+Tests  14 passed (14)
+
+With the trial, tabs-reduced-motion.browser.test.ts, tabs.browser.test.ts and link-tabs.browser.test.ts in Chromium:
+Tests  87 passed (87)
+
+#### 3. The same trial, which forgets the kept tab when none is selected
+
+== chromium
+tabs 0 control: nothing added, tab 2 selected {"former":104,"added":null,"own":502,"startsAt":"no motion"}
+tabs 1 former deselected, selected tab appended, then tab 2 selected {"former":84,"added":726,"own":402,"startsAt":726}
+tabs 2 selected tab appended, former deselected a frame later, then tab 2 selected {"former":84,"added":726,"own":402,"startsAt":726}
+tabs 3 as 1, then the former tab selected again {"former":84,"added":726,"own":84,"startsAt":726}
+tabs 4 control: former removed, selected tab appended, then tab 2 selected {"former":null,"added":706,"own":302,"startsAt":706}
+tabs 5 control: tab appended unselected, then selected by the page, then tab 2 selected {"former":84,"added":726,"own":402,"startsAt":726}
+tabs 6 control: former deselected, unselected tab appended, then tab 2 selected {"former":84,"added":726,"own":402,"startsAt":"no motion"}
+link-tabs 0 control: nothing added, tab 2 selected {"former":104,"added":null,"own":502,"startsAt":"no motion"}
+link-tabs 1 former deselected, selected tab appended, then tab 2 selected {"former":84,"added":726,"own":402,"startsAt":726}
+link-tabs 2 selected tab appended, former deselected a frame later, then tab 2 selected {"former":84,"added":726,"own":402,"startsAt":726}
+link-tabs 3 as 1, then the former tab selected again {"former":84,"added":726,"own":84,"startsAt":726}
+link-tabs 4 control: former removed, selected tab appended, then tab 2 selected {"former":null,"added":706,"own":302,"startsAt":706}
+link-tabs 5 control: tab appended unselected, then selected by the page, then tab 2 selected {"former":84,"added":726,"own":402,"startsAt":726}
+link-tabs 6 control: former deselected, unselected tab appended, then tab 2 selected {"former":84,"added":726,"own":402,"startsAt":"no motion"}
+Tests  14 passed (14)

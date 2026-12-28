@@ -34,6 +34,7 @@ export const COMPONENT_ELEMENTS: Readonly<Record<string, readonly string[]>> = {
   // better across breakpoints".
   'components/navigation-drawer': ['mx-navigation-rail', 'mx-navigation-item'],
   'components/bottom-sheets': ['mx-bottom-sheet'],
+  'components/side-sheets': ['mx-side-sheet'],
   'components/app-bars': ['mx-top-app-bar'],
   'components/badges': ['mx-badge'],
   'components/cards': ['mx-card', 'mx-link-card', 'mx-button-card'],
