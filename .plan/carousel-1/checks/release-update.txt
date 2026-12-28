@@ -1,0 +1,12 @@
+Read 2026-12-28 at 2c51e7859, whose packages/ is that of 5848d465d, in slot q, one engine after the other, at a load of 16 to 34.
+
+The mutation: in packages/material-x/src/core/utils/useChildren.ts, "update?.(children);" is removed from release(), which another parent's join runs.
+It is H-no-update of .plan/parent-child-1/parent-child-plan.md.
+
+MX_TEST_ENGINES=<engine> aube exec vitest run -c vitest.config.ts --project 'browser*' --project 'spec*' tests/parent-child.browser tests/parent-child-sequences
+  tests/roving-children tests/forwarded-children tests/button-group/ tests/chip/ tests/toolbar/ tests/tabs/ tests/carousel/
+
+firefox  34 files, 1677 passed, 0 failed, 45 skipped
+webkit   34 files, 1640 passed, 0 failed, 82 skipped
+
+Chromium is in .plan/reviews/carousel-1/checks/recheck-3-mutations.txt: 0 of 1722 fail.

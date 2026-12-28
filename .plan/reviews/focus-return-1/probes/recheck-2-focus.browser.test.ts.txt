@@ -1,0 +1,65 @@
+/* The reviewer's probe for the second recheck of #1210, 2026-12-28. It asserts nothing, and each row fails with its reading: a line with
+ * PROBE gives the element that has focus at the end. It runs in packages/material-x/tests/chip/. */
+import { afterEach, it } from 'vitest';
+import { userEvent } from 'vitest/browser';
+import '../../src/chip/chip-set.ts';
+import '../../src/chip/input-chip.ts';
+import '../../src/dialog/dialog.ts';
+import { nextFrame, slotChanged } from '../browser.ts';
+
+const chipsOf = (...l: string[]) => l.map((x) => '<mx-input-chip id="' + x + '" removelabel="Remove ' + x + '">' + x + '</mx-input-chip>').join('');
+let root: HTMLElement;
+let stop = new AbortController();
+afterEach(() => { root.remove(); stop.abort(); stop = new AbortController(); });
+const by = (id: string): any => document.getElementById(id);
+const name = (): string => {
+  const e: any = document.activeElement;
+  const inner = e?.shadowRoot?.activeElement;
+  return (e?.id || e?.localName || String(e)) + (inner ? '/' + (inner.part || inner.id) : '');
+};
+const wait = async (ms: number) => { await new Promise((r) => setTimeout(r, ms)); await slotChanged(); await nextFrame(); };
+async function create(...l: string[]): Promise<any> {
+  root = document.createElement('div');
+  root.innerHTML = '<button id="before">b</button><mx-chip-set id="set" aria-label="Chips">' + chipsOf(...l) + '</mx-chip-set><button id="after">a</button>';
+  document.body.append(root);
+  await slotChanged(); await nextFrame();
+  return by('set');
+}
+const probe = (title: string, run: () => Promise<string>) => it(title, async () => {
+  const reading = new Error();
+  reading.stack = 'PROBE | ' + title + ' | ' + (await run());
+  throw reading;
+});
+const press = (k: string) => userEvent.keyboard(k);
+const make = (x: string) => { const c: any = document.createElement('mx-input-chip'); c.id = x; c.setAttribute('removelabel', 'Remove ' + x); c.textContent = x; return c; };
+const draws: Record<string, (set: any, l: string[]) => void> = {
+  'createElement()': (set, l) => set.replaceChildren(...l.map(make)),
+  'innerHTML': (set, l) => { set.innerHTML = chipsOf(...l); },
+};
+const silence = (...types: string[]) => { for (const t of types) window.addEventListener(t, (e) => e.stopImmediatePropagation(), { capture: true, signal: stop.signal }); };
+
+for (const [how, draw] of Object.entries(draws)) {
+  probe('A1 Delete on B, the page draws A C D X by ' + how + ', with one more chip at the end; C is the place, not promised', async () => {
+    const set = await create('A', 'B', 'C', 'D');
+    by('B').focus(); await press('{Delete}'); draw(set, ['A', 'C', 'D', 'X']); await wait(50);
+    return name();
+  });
+  probe('A2 A and D cancelled, Delete on C, the page draws A B D by ' + how + '; D expected', async () => {
+    const set = await create('A', 'B', 'C', 'D');
+    for (const x of ['A', 'D']) { by(x).focus(); await press('{Delete}'); }
+    by('C').focus(); await press('{Delete}'); draw(set, ['A', 'B', 'D']); await wait(50);
+    return name();
+  });
+  probe('A3 every chip cancelled, then Delete on D, B and A one after the other, each drawn again by ' + how + '; C, C, C expected', async () => {
+    const set = await create('A', 'B', 'C', 'D'); const out: string[] = [];
+    for (const x of ['A', 'B', 'C', 'D']) { by(x).focus(); await press('{Delete}'); }
+    for (const [x, rest] of [['D', ['A', 'B', 'C']], ['B', ['A', 'C']], ['A', ['C']]] as const) { by(x).focus(); await press('{Delete}'); draw(set, [...rest]); await wait(50); out.push(name()); }
+    return out.join(', ');
+  });
+}
+probe('A4 A cancelled, C stays, Delete on D of A B C D E, the page keeps B and C and makes A and E again; E expected', async () => {
+  const set = await create('A', 'B', 'C', 'D', 'E');
+  by('A').focus(); await press('{Delete}'); by('D').focus(); await press('{Delete}');
+  set.replaceChildren(make('A'), by('B'), by('C'), make('E')); await wait(50);
+  return name();
+});

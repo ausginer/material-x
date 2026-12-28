@@ -146,7 +146,7 @@ export default class InputChip extends InputChipConstructor {
       }),
     });
 
-    useTabStops(this, primary, remove);
+    useTabStops(this, root, primary, remove);
     useChipActions(this, primary, remove);
   }
 }

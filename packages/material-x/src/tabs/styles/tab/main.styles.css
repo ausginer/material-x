@@ -50,8 +50,11 @@
   position: relative;
   box-sizing: border-box;
   display: grid;
-  /* A fixed tab takes an equal share of the bar's inline size. */
-  flex: 1 1 0;
+  /*
+   * A fixed tab takes an equal share of the bar's inline size. The container
+   * gives another value only before it upgrades.
+   */
+  flex: var(--_flex, 1 1 0);
   min-inline-size: 0;
   grid-template-columns:
     var(--_padding-inline) minmax(0, auto) auto
@@ -291,6 +294,7 @@
     --_container-shape-bottom-right: initial;
     --_container-shape-top-left: initial;
     --_container-shape-top-right: initial;
+    --_flex: initial;
     --_focus-indicator-color: initial;
     --_focus-indicator-outline-offset: initial;
     --_focus-indicator-thickness: initial;

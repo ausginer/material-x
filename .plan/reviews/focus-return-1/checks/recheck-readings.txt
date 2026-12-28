@@ -1,0 +1,131 @@
+Where focus goes: readings for the recheck of #1210, by the reviewer, 2026-12-28
+
+Playwright's Chromium, Firefox and WebKit, one engine at a time. Each line is a row and, after the last "|", the element that has focus at the
+end, with the part of its button. A line without FF and WK is the same in the three engines. Otherwise its first reading is Chromium's.
+F3 and F4 don't name the element in the shadow root, so they show nothing.
+
+=== 918263fa1, ../probes/recheck-focus.browser.test.ts.txt ===
+  P1 Delete on A, the page keeps A (the person cancels); Delete on B, the page draws A C D by createElement(); C expected | A/impl
+  P2 Delete on A and B, both pending; the page answers B first and draws A C D by createElement(), then draws C D; C expected, then C | A/impl, then body
+  P3 A and B cancelled, Delete on D the last; the page draws A B C by createElement(); C expected | B/impl
+  P4 A and B cancelled with a real dialog, C confirmed in it, the page draws A B D by createElement(); D expected | after the cancels B/impl, left ABD, end A/impl
+  P5 Delete on B, the handler removes B and the page draws A C D by createElement() in a microtask; C expected | C/impl
+  P6 Delete on B, the page draws A C D by createElement() in a microtask of the handler; C expected | C/impl
+  P7 Delete on B, the page draws X A C D by createElement() with one more chip at the start | A/impl
+  P1 Delete on A, the page keeps A (the person cancels); Delete on B, the page draws A C D by innerHTML; C expected | A/impl
+  P2 Delete on A and B, both pending; the page answers B first and draws A C D by innerHTML, then draws C D; C expected, then C | A/impl, then body
+  P3 A and B cancelled, Delete on D the last; the page draws A B C by innerHTML; C expected | B/impl
+  P4 A and B cancelled with a real dialog, C confirmed in it, the page draws A B D by innerHTML; D expected | after the cancels B/impl, left ABD, end A/impl
+  P5 Delete on B, the handler removes B and the page draws A C D by innerHTML in a microtask; C expected | C/impl
+  P6 Delete on B, the page draws A C D by innerHTML in a microtask of the handler; C expected | C/impl
+  P7 Delete on B, the page draws X A C D by innerHTML with one more chip at the start | A/impl
+  W1 Delete on B opens a dialog; the page closes it and removes B in one task; C expected | after close() B/impl, end C/impl
+  W1 Delete on B opens a dialog; the page closes it and removes B in one task, with no focus event as while another window has focus; C expected | after close() B/impl, end body
+  W1 Delete on B opens a mx-dialog; the page closes it and removes B in one task; C expected | after close() B/impl, end C/impl
+  W1 Delete on B opens a mx-dialog; the page closes it and removes B in one task, with no focus event as while another window has focus; C expected | after close() B/impl, end body
+  W2 Delete on B, #after gets focus, then the page calls B.focus() with no focus event, removal in the same task; C expected | before B/impl, end body
+  W2 Delete on B, #after gets focus, then the page calls B.focus() with no focus event, removal later; C expected | before B/impl, end body
+  F1 Delete on B, blur() on B, the removal in the next message task, before a 0 ms timer; body expected | body
+  F2 the handler removes B, awaits, and focuses #after; #after expected | after
+  F3 the set and #in are in one shadow root; the page removes B and focuses #in; host/in expected | host/
+  F4 the set in one shadow root, plain removal of B; host/C expected | host/
+  F5 Delete on B, the page removes the whole set in the handler, then puts it back without B later | body
+      FF C/impl
+      WK C/impl
+  R1 the reads of document.activeElement by the set, and its focus() calls, in order | |remove event |unfocused removal |removal read read read | end D/impl | chip overrides focus: true
+
+=== the same rows, with useRemovedFocus.ts and chip-set.ts as on main at d9f161b2d ===
+  P1 Delete on A, the page keeps A (the person cancels); Delete on B, the page draws A C D by createElement(); C expected | C/impl
+  P2 Delete on A and B, both pending; the page answers B first and draws A C D by createElement(), then draws C D; C expected, then C | C/impl, then body
+  P3 A and B cancelled, Delete on D the last; the page draws A B C by createElement(); C expected | C/impl
+  P4 A and B cancelled with a real dialog, C confirmed in it, the page draws A B D by createElement(); D expected | after the cancels B/impl, left ABD, end body
+  P5 Delete on B, the handler removes B and the page draws A C D by createElement() in a microtask; C expected | body
+  P6 Delete on B, the page draws A C D by createElement() in a microtask of the handler; C expected | C/impl
+  P7 Delete on B, the page draws X A C D by createElement() with one more chip at the start | A/impl
+  P1 Delete on A, the page keeps A (the person cancels); Delete on B, the page draws A C D by innerHTML; C expected | A/impl
+  P2 Delete on A and B, both pending; the page answers B first and draws A C D by innerHTML, then draws C D; C expected, then C | A/impl, then body
+  P3 A and B cancelled, Delete on D the last; the page draws A B C by innerHTML; C expected | A/impl
+  P4 A and B cancelled with a real dialog, C confirmed in it, the page draws A B D by innerHTML; D expected | after the cancels B/impl, left ABD, end body
+  P5 Delete on B, the handler removes B and the page draws A C D by innerHTML in a microtask; C expected | body
+  P6 Delete on B, the page draws A C D by innerHTML in a microtask of the handler; C expected | A/impl
+  P7 Delete on B, the page draws X A C D by innerHTML with one more chip at the start | X/impl
+  W1 Delete on B opens a dialog; the page closes it and removes B in one task; C expected | after close() B/impl, end body
+  W1 Delete on B opens a dialog; the page closes it and removes B in one task, with no focus event as while another window has focus; C expected | after close() B/impl, end body
+  W1 Delete on B opens a mx-dialog; the page closes it and removes B in one task; C expected | after close() B/impl, end body
+  W1 Delete on B opens a mx-dialog; the page closes it and removes B in one task, with no focus event as while another window has focus; C expected | after close() B/impl, end body
+  W2 Delete on B, #after gets focus, then the page calls B.focus() with no focus event, removal in the same task; C expected | before B/impl, end body
+  W2 Delete on B, #after gets focus, then the page calls B.focus() with no focus event, removal later; C expected | before B/impl, end body
+  F1 Delete on B, blur() on B, the removal in the next message task, before a 0 ms timer; body expected | body
+  F2 the handler removes B, awaits, and focuses #after; #after expected | after
+  F3 the set and #in are in one shadow root; the page removes B and focuses #in; host/in expected | host/
+  F4 the set in one shadow root, plain removal of B; host/C expected | host/
+  F5 Delete on B, the page removes the whole set in the handler, then puts it back without B later | body
+      FF C/impl
+      WK C/impl
+  R1 the reads of document.activeElement by the set, and its focus() calls, in order | |remove event |unfocused removal |removal | end body | chip overrides focus: true
+
+=== 918263fa1, the feature proof's probe, ../probes/feature-proof-focus.browser.test.ts.txt ===
+  B of A B C D, the page renders the set again by innerHTML, in the handler; C took the place | C/impl
+  B of A B C D, the page renders the set again by innerHTML, 50 ms later; C took the place | C/impl
+  B of A B C D, the page renders the set again by replaceChildren, in the handler; C took the place | C/impl
+  B of A B C D, the page renders the set again by replaceChildren, 50 ms later; C took the place | C/impl
+  D of A B C D, the last, the page renders the set again in the handler; C is the previous | C/impl
+  Delete on B, hidden on the chip, the page focuses #after, removal: later | after the change body, before the removal after, end after, focusout [to none]
+  Delete on B, hidden on the chip, the page focuses #after, removal: one task | after the change body, before the removal after, end after, focusout [to none]
+      FF after the change B/impl, before the removal after, end after, focusout [to after]
+      WK after the change B/impl, before the removal after, end after, focusout [to after]
+  Delete on B, hidden on the chip, the page focuses nothing, removal: later | after the change body, before the removal body, end body, focusout [to none]
+  Delete on B, disabled on the chip, the page focuses #after, removal: later | after the change body, before the removal after, end after, focusout [to none]
+  Delete on B, disabled on the chip, the page focuses #after, removal: one task | after the change B/impl, before the removal after, end after, focusout [to after]
+  Delete on B, disabled on the chip, the page focuses nothing, removal: later | after the change body, before the removal body, end body, focusout [to none]
+  Delete on B, inert on the chip, the page focuses #after, removal: later | after the change body, before the removal after, end after, focusout [to none]
+  Delete on B, inert on the chip, the page focuses #after, removal: one task | after the change B/impl, before the removal after, end after, focusout [to after]
+  Delete on B, inert on the chip, the page focuses nothing, removal: later | after the change body, before the removal body, end body, focusout [to none]
+  Delete on B, display: none on the chip, the page focuses #after, removal: later | after the change body, before the removal after, end after, focusout [to none]
+  Delete on B, display: none on the chip, the page focuses #after, removal: one task | after the change B/impl, before the removal after, end after, focusout [to after]
+  Delete on B, display: none on the chip, the page focuses nothing, removal: later | after the change body, before the removal body, end body, focusout [to none]
+  Delete on B, inert on the set, the page focuses #after, removal: later | after the change body, before the removal after, end after, focusout [to none]
+  Delete on B, inert on the set, the page focuses #after, removal: one task | after the change B/impl, before the removal after, end after, focusout [to after]
+  Delete on B, inert on the set, the page focuses nothing, removal: later | after the change body, before the removal body, end body, focusout [to none]
+  Delete on B, hidden on the set, the page focuses #after, removal: later | after the change body, before the removal after, end after, focusout [to none]
+  Delete on B, hidden on the set, the page focuses #after, removal: one task | after the change B/impl, before the removal after, end after, focusout [to after]
+  Delete on B, hidden on the set, the page focuses nothing, removal: later | after the change body, before the removal body, end body, focusout [to none]
+  Delete on B, a move in the set, the page focuses #after, removal: later | after the change body, before the removal after, end after, focusout [to none]
+      FF after the change body, before the removal after, end after, focusout []
+      WK after the change body, before the removal after, end after, focusout []
+  Delete on B, a move in the set, the page focuses #after, removal: one task | after the change body, before the removal after, end after, focusout [to none]
+      FF after the change body, before the removal after, end after, focusout []
+      WK after the change body, before the removal after, end after, focusout []
+  Delete on B, a move in the set, the page focuses nothing, removal: later | after the change body, before the removal body, end body, focusout [to none]
+      FF after the change body, before the removal body, end A/impl, focusout []
+      WK after the change body, before the removal body, end A/impl, focusout []
+  literal witness: each chip removed 200 ms after its remove; Delete, ArrowRight x2, Delete; C expected | C/impl left CD at 7 54 207 255
+      FF C/impl left CD at 5 36 206 236
+      WK C/impl left CD at 5 27 206 228
+  literal witness: removed 300 ms after Delete, with Tab and Shift+Tab between; C expected | B/impl, after, B/impl, end C/impl
+  dialog, the page removes right after close() in the click handler; C expected | C/impl
+  dialog, the page removes 50 ms after close(); C expected | C/impl
+  mx-dialog, the page removes right after close() in the click handler; C expected | C/impl
+  mx-dialog, the page removes 50 ms after close(); C expected | C/impl
+  B had focus before the set was created, then a dialog; C expected | C/impl
+  B had focus before the set was created, Delete, the page focuses #after, removal: later | after
+  B had focus before the set was created, Delete, the page focuses #after, removal: one task | after
+  Delete on B, the page moves B to the start and focuses it again, removes it later; A expected | A/impl
+  Delete on B, moveBefore() to the start keeps focus, removal later; A expected | after the move B/impl, end A/impl
+      FF after the move B/impl, end A/impl
+      WK no moveBefore()
+  Delete on B, the page focuses a plain button in the set, removal later | plain
+  Delete on B, the page focuses a button in an iframe, removal: later | frame
+  Delete on B, the page focuses a button in an iframe, removal: one task | frame
+  Delete on B, the page moves B to another set, #after focused in the same task before | after
+  Delete on B, the page calls blur() on B and focuses #after, removal: later | before the removal after, end after
+  Delete on B, the page calls blur() on B and focuses #after, removal: one task | before the removal after, end after
+  two removals pending, the page focuses #after, both removed later | after left CD
+  the chip leaves with the whole set, which comes back without it, after the page focused #after in another task | after
+  B of A B C D, the page renders the set again with chips from createElement(), in the handler; C expected | C/impl
+  B of A B C D, the page renders the set again with chips from createElement(), 50 ms later; C expected | C/impl
+  C of A B C D, the page renders the set again with chips from createElement(), in the handler; D expected | D/impl
+  C of A B C D, the page renders the set again with chips from createElement(), 50 ms later; D expected | D/impl
+  D of A B C D, the page renders the set again with chips from createElement(), in the handler; C expected | C/impl
+  D of A B C D, the page renders the set again with chips from createElement(), 50 ms later; C expected | C/impl
+  C of A B C D, the page renders the set again with chips from createElement(), and keeps A; D expected | D/impl

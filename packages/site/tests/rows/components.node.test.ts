@@ -838,7 +838,7 @@ describe('CC1: routes', () => {
     expect(built).toEqual(
       ['components', ...withPage.map(({ address }) => address)].sort(),
     );
-    expect(withPage).toHaveLength(30);
+    expect(withPage).toHaveLength(32);
   });
 
   it('should give no page to a component that a fixture mapping gives no element, and lead its tile to its spec page', () => {
@@ -1205,6 +1205,50 @@ describe('CC4: the section bar', () => {
         // oxlint-disable-next-line no-await-in-loop -- read after the step
         expect(await readView(page), step).toEqual(expected);
       }
+    } finally {
+      await page.context().close();
+    }
+  });
+
+  it("should show the whole tab of the address's section in a bar too narrow for its tabs (#1174)", async () => {
+    const page = await openPage(browser, {
+      viewport: { width: 320, height: 800 },
+    });
+
+    try {
+      await page.goto(`${server.url}components/buttons/#accessibility`);
+      await page.waitForFunction(() => customElements.get('mx-link-tabs'));
+      await waitForFonts(page);
+
+      await expect(
+        page.locator('.section-bar').evaluate(async (host) => {
+          await new Promise((resolve) => {
+            requestAnimationFrame(() => {
+              requestAnimationFrame(resolve);
+            });
+          });
+
+          const bar = host.shadowRoot!.querySelector('.bar')!;
+          const selected = host.querySelector('mx-link-tab[selected]')!;
+          const view = bar.getBoundingClientRect();
+          const box = selected
+            .shadowRoot!.querySelector('.host')!
+            .getBoundingClientRect();
+
+          return {
+            href: selected.getAttribute('href'),
+            scrolls: bar.scrollWidth > bar.clientWidth,
+            // An engine can end a scroll at a whole pixel.
+            cut: [view.left - box.left, box.right - view.right].map((side) =>
+              Math.floor(Math.max(0, side)),
+            ),
+          };
+        }),
+      ).resolves.toEqual({
+        href: '#accessibility',
+        scrolls: true,
+        cut: [0, 0],
+      });
     } finally {
       await page.context().close();
     }
@@ -2784,17 +2828,17 @@ describe('CC11: the build refuses a mismatch', () => {
         new Map([
           ...entries,
           [
-            'carousel',
+            'time-pickers',
             {
               ...entries.get('buttons')!,
-              file: 'src/components/content/carousel.ts',
+              file: 'src/components/content/time-pickers.ts',
             },
           ],
         ]),
         facts,
       );
     }).toThrow(
-      'components/carousel has no page, and packages/site/src/components/content/carousel.ts is its content entry: remove it',
+      'components/time-pickers has no page, and packages/site/src/components/content/time-pickers.ts is its content entry: remove it',
     );
   });
 
@@ -3712,14 +3756,14 @@ describe('CS1: the status fact', () => {
     ]);
   });
 
-  it("should give Carousel's status as text with no link", async () => {
-    const carousel = states.find(
-      ({ address }) => address === 'components/carousel',
+  it("should give Time pickers' status as text with no link", async () => {
+    const timePickers = states.find(
+      ({ address }) => address === 'components/time-pickers',
     )!;
 
-    expect(carousel.status).not.toBe('available');
-    await expect(readFact('components/carousel')).resolves.toEqual([
-      STATUS_TITLES[carousel.status],
+    expect(timePickers.status).not.toBe('available');
+    await expect(readFact('components/time-pickers')).resolves.toEqual([
+      STATUS_TITLES[timePickers.status],
       null,
     ]);
   });
@@ -3787,7 +3831,12 @@ describe('CG1: no jump, no flash, no runtime', () => {
     };
   }
 
-  for (const path of ['components/', `${BUTTONS}/`]) {
+  for (const path of [
+    'components/',
+    `${BUTTONS}/`,
+    // The items' places come from a script (`repo:RD-256` property 2).
+    'components/carousel/',
+  ]) {
     for (const width of [599, 1280]) {
       for (const state of ['off', 'held'] as const) {
         it(`should draw /${path} at ${width}px, ${state}, as upgraded`, async () => {
@@ -3830,7 +3879,8 @@ describe('CG3: no finite animation on load', () => {
   /**
    * Records, as an init script, each animation of the document and of every
    * shadow root from the page's first frame, but a sheet's infinite CSS
-   * animation (`repo:RD-175` property 1), as its host, target and name. It
+   * animation (`repo:RD-175` property 1) and one on a scroll timeline
+   * (`repo:RD-256`), as its host, target and name. It
    * reads every frame and at each animation's or transition's start, so one
    * that starts and ends between two reads still counts.
    */
@@ -3854,6 +3904,7 @@ describe('CG3: no finite animation on load', () => {
       for (const animation of roots().flatMap((root) => root.getAnimations())) {
         if (
           !seen.has(animation) &&
+          !(animation.timeline instanceof ScrollTimeline) &&
           !(
             animation instanceof CSSAnimation &&
             animation.effect?.getComputedTiming().iterations === Infinity

@@ -1,0 +1,372 @@
+The rows of #1207 and #1191 with their mutations: readings by the implementer, 2026-12-28
+
+Each run is tests/chip/chip-set.browser.test.ts and tests/snackbar/snackbar.browser.test.ts, in one engine of Playwright, one engine at a
+time. "main" is useRemovedFocus.ts, chip-set.ts and useFocusReturn.ts as at a3782fd28, with the new rows. Each line with x is a row that
+failed. Five rows run in Chromium alone.
+
+Two rows came after the runs of S1 to C9, C11 and C12 in Chromium and WebKit, so those have 103 rows and the others have 105: focus
+taken off the chip in the task of the removal, and focus taken off and given back in one task before it. The code is the same in all runs.
+
+=== chromium | baseline ===
+Tests  105 passed (105)
+
+=== chromium | main: both hooks as at a3782fd28 ===
+Failed Tests 13
+x should focus the page’s button after the window lost focus and got it back
+x should focus the page’s button after the action lost focus to no element and got it back
+x should leave focus on a button in an iframe that the liste…, in the next chip's focus listener
+x should leave focus on the page after the listener takes it…, in the next chip's focus listener
+x should focus the next chip's first action after a removal that a person confirmed in a modal dialog
+x should focus the next chip's first action after a removal that a person confirmed in a modal mx-dialog
+x should focus the next chip's first action after a real Tab out of the set and back before the removal
+x should focus the next chip's first action after the page moved focus off the chip and back in the task of the removal
+x should focus the third chip after the page removes the first two, which both asked before, one after the other
+x should focus the third chip after the page removes the first two, which both asked before, in one task
+x should focus the third chip after the removal of the second, which asked before and got focus from the removal of the first
+x should focus the next chip's first action after the page took focus off the chip and gave it back in one task before the removal
+x should focus the next chip's first action when the chip had focus before the set was created
+
+=== chromium | S1 snackbar: focus from no element always enters ===
+Failed Tests 2
+Tests  2 failed | 101 passed (103)
+x should focus the page’s button after the window lost focus and got it back
+x should focus the page’s button after the action lost focus to no element and got it back
+
+=== chromium | S2 snackbar: focus from no element never enters ===
+Failed Tests 1
+Tests  1 failed | 102 passed (103)
+x should not focus the page’s button after focus came from no element to the close button
+
+=== chromium | S3 snackbar: focus from no element enters unless the element matched :focus at its focusout ===
+Failed Tests 1
+Tests  1 failed | 102 passed (103)
+x should focus the page’s button after the action lost focus to no element and got it back
+
+=== chromium | C1 focus that comes back is not followed ===
+Failed Tests 5
+Tests  5 failed | 98 passed (103)
+x should focus the next chip's first action after a removal that a person confirmed in a modal dialog
+x should focus the next chip's first action after a removal that a person confirmed in a modal mx-dialog
+x should focus the next chip's first action after a real Tab out of the set and back before the removal
+x should focus the next chip's first action after the page moved focus off the chip and back in the task of the removal
+x should focus the third chip after the removal of the second, which asked before and got focus from the removal of the first
+
+=== chromium | C2 the place is the one at the remove event ===
+Failed Tests 3
+Tests  3 failed | 100 passed (103)
+x should focus the third chip after the page removes the first two, which both asked before, one after the other
+x should focus the third chip after the page removes the first two, which both asked before, in one task
+x should focus the third chip after the removal of the second, which asked before and got focus from the removal of the first
+
+=== chromium | C3 the place is the index in the last read ===
+Failed Tests 1
+Tests  1 failed | 102 passed (103)
+x should focus the third chip after the page removes the first two, which both asked before, in one task
+
+=== chromium | C4 a chip took focus only at focusin ===
+Failed Tests 3
+Tests  3 failed | 100 passed (103)
+x should leave focus on the element that the page focuses in the next chip's focus listener
+x should leave focus on a button in an iframe that the liste…, in the next chip's focus listener
+x should leave focus on the page after the listener takes it…, in the next chip's focus listener
+
+=== chromium | C5 the search starts with a move heard before ===
+Failed Tests 7
+x should focus chip 2 after the removal of chip 0, past a chip with disabled
+x should focus chip 0 after the removal of chip 2, past a chip with disabled
+x should focus chip 2 after the removal of chip 0, past a chip with hidden
+x should focus chip 0 after the removal of chip 2, past a chip with hidden
+x should focus chip 2 after the removal of chip 0, past a chip with style="display: none"
+x should focus chip 0 after the removal of chip 2, past a chip with style="display: none"
+x should pass over a disabled chip after an arrow key moved focus to the chip that is removed
+
+=== chromium | C6 a kept chip is not read for focus ===
+Tests  103 passed (103)
+
+=== chromium | C7 the remove event does not read focus ===
+Failed Tests 1
+Tests  1 failed | 102 passed (103)
+x should focus the next chip's first action when the chip had focus before the set was created
+
+=== chromium | C8 the remove event reads :focus-within ===
+Failed Tests 1
+Tests  1 failed | 102 passed (103)
+x should focus the next chip's first action when the chip had focus before the set was created
+
+=== chromium | C9 focus that another element took does not end it ===
+Failed Tests 3
+Tests  3 failed | 100 passed (103)
+x should leave focus on the page element after a real Tab out of the set before a removal in a timeout
+x should leave focus on the element that the page focuses before it removes the chip
+x should leave focus on the element that the page focuses after it sets a 0 ms timeout for the re…
+
+=== chromium | C10 focus that comes back does not stop the timer ===
+Failed Tests 2
+Tests  2 failed | 103 passed (105)
+x should focus the third chip after the removal of the second, which asked before and got focus from the removal of the first
+x should focus the next chip's first action after the page took focus off the chip and gave it back in one task before the removal
+
+=== chromium | C11 focus lost to no element does not end it ===
+Failed Tests 1
+Tests  1 failed | 102 passed (103)
+x should leave focus where the platform puts it after the removal of a chip that lost focus to no element in an earlier task
+
+=== chromium | C12 a chip that asked nothing counts ===
+Failed Tests 1
+Tests  1 failed | 102 passed (103)
+x should leave focus where the platform puts it after the removal of a focused chip that fired no remove
+
+=== chromium | C13 focus lost to no element ends it at once ===
+Failed Tests 26
+x should focus the next chip's first action after a removal in the handler
+x should focus the next chip's first action after a removal in the chip's own remove listener
+x should focus the next chip's first action after Delete on the remove button
+x should focus the previous chip's first action after the removal of the last chip
+x should focus chip 2 after the removal of chip 0, past a chip with disabled
+x should focus chip 0 after the removal of chip 2, past a chip with disabled
+x should focus chip 2 after the removal of chip 0, past a chip with hidden
+x should focus chip 0 after the removal of chip 2, past a chip with hidden
+x should focus chip 2 after the removal of chip 0, past a chip with style="display: none"
+x should focus chip 0 after the removal of chip 2, past a chip with style="display: none"
+x should focus an mx-filter-chip after the removal of the input chip before it
+x should focus the next chip's first action after a removal in a 50 ms timeout
+x should leave focus on the element that the page focuses in the next chip's focus listener
+x should leave focus on a button in an iframe that the liste…, in the next chip's focus listener
+x should leave focus on the page after the listener takes it…, in the next chip's focus listener
+x should focus the next chip's first action after a removal that a person confirmed in a modal dialog
+x should focus the next chip's first action after a removal that a person confirmed in a modal mx-dialog
+x should focus the next chip's first action after a real Tab out of the set and back before the removal
+x should focus the next chip's first action after the page moved focus off the chip and back in the task of the removal
+x should focus the third chip after the page removes the first two, which both asked before, one after the other
+x should focus the third chip after the page removes the first two, which both asked before, in one task
+x should focus the third chip after the removal of the second, which asked before and got focus from the removal of the first
+x should focus the next chip's first action after the page took focus off the chip in the task of the removal
+x should focus the next chip's first action after the page took focus off the chip and gave it back in one task before the removal
+x should pass over a disabled chip after an arrow key moved focus to the chip that is removed
+x should focus the next chip's first action when the chip had focus before the set was created
+
+=== webkit | baseline ===
+Tests  100 passed | 5 skipped (105)
+
+=== webkit | main: both hooks as at a3782fd28 ===
+Failed Tests 13
+x should focus the page’s button after the window lost focus and got it back
+x should focus the page’s button after the action lost focus to no element and got it back
+x should leave focus on a button in an iframe that the liste…, in the next chip's focus listener
+x should leave focus on the page after the listener takes it…, in the next chip's focus listener
+x should focus the next chip's first action after a removal that a person confirmed in a modal dialog
+x should focus the next chip's first action after a removal that a person confirmed in a modal mx-dialog
+x should focus the next chip's first action after a real Tab out of the set and back before the removal
+x should focus the next chip's first action after the page moved focus off the chip and back in the task of the removal
+x should focus the third chip after the page removes the first two, which both asked before, one after the other
+x should focus the third chip after the page removes the first two, which both asked before, in one task
+x should focus the third chip after the removal of the second, which asked before and got focus from the removal of the first
+x should focus the next chip's first action after the page took focus off the chip and gave it back in one task before the removal
+x should leave focus on the page element after the page moved the chip to another place in the set, which took its focus, before the removal
+
+=== webkit | S1 snackbar: focus from no element always enters ===
+Failed Tests 2
+Tests  2 failed | 96 passed | 5 skipped (103)
+x should focus the page’s button after the window lost focus and got it back
+x should focus the page’s button after the action lost focus to no element and got it back
+
+=== webkit | S2 snackbar: focus from no element never enters ===
+Failed Tests 1
+Tests  1 failed | 97 passed | 5 skipped (103)
+x should not focus the page’s button after focus came from no element to the close button
+
+=== webkit | S3 snackbar: focus from no element enters unless the element matched :focus at its focusout ===
+Failed Tests 1
+Tests  1 failed | 97 passed | 5 skipped (103)
+x should focus the page’s button after the action lost focus to no element and got it back
+
+=== webkit | C1 focus that comes back is not followed ===
+Failed Tests 5
+Tests  5 failed | 93 passed | 5 skipped (103)
+x should focus the next chip's first action after a removal that a person confirmed in a modal dialog
+x should focus the next chip's first action after a removal that a person confirmed in a modal mx-dialog
+x should focus the next chip's first action after a real Tab out of the set and back before the removal
+x should focus the next chip's first action after the page moved focus off the chip and back in the task of the removal
+x should focus the third chip after the removal of the second, which asked before and got focus from the removal of the first
+
+=== webkit | C2 the place is the one at the remove event ===
+Failed Tests 3
+Tests  3 failed | 95 passed | 5 skipped (103)
+x should focus the third chip after the page removes the first two, which both asked before, one after the other
+x should focus the third chip after the page removes the first two, which both asked before, in one task
+x should focus the third chip after the removal of the second, which asked before and got focus from the removal of the first
+
+=== webkit | C3 the place is the index in the last read ===
+Failed Tests 1
+Tests  1 failed | 97 passed | 5 skipped (103)
+x should focus the third chip after the page removes the first two, which both asked before, in one task
+
+=== webkit | C4 a chip took focus only at focusin ===
+Failed Tests 3
+Tests  3 failed | 95 passed | 5 skipped (103)
+x should leave focus on the element that the page focuses in the next chip's focus listener
+x should leave focus on a button in an iframe that the liste…, in the next chip's focus listener
+x should leave focus on the page after the listener takes it…, in the next chip's focus listener
+
+=== webkit | C5 the search starts with a move heard before ===
+Failed Tests 7
+x should focus chip 2 after the removal of chip 0, past a chip with disabled
+x should focus chip 0 after the removal of chip 2, past a chip with disabled
+x should focus chip 2 after the removal of chip 0, past a chip with hidden
+x should focus chip 0 after the removal of chip 2, past a chip with hidden
+x should focus chip 2 after the removal of chip 0, past a chip with style="display: none"
+x should focus chip 0 after the removal of chip 2, past a chip with style="display: none"
+x should pass over a disabled chip after an arrow key moved focus to the chip that is removed
+
+=== webkit | C6 a kept chip is not read for focus ===
+Failed Tests 1
+Tests  1 failed | 97 passed | 5 skipped (103)
+x should leave focus on the page element after the page moved the chip to another place in the set, which took its focus, before the removal
+
+=== webkit | C7 the remove event does not read focus ===
+Failed Tests 1
+Tests  1 failed | 97 passed | 5 skipped (103)
+x should focus the next chip's first action when the chip had focus before the set was created
+
+=== webkit | C8 the remove event reads :focus-within ===
+Tests  98 passed | 5 skipped (103)
+
+=== webkit | C9 focus that another element took does not end it ===
+Failed Tests 3
+Tests  3 failed | 95 passed | 5 skipped (103)
+x should leave focus on the page element after a real Tab out of the set before a removal in a timeout
+x should leave focus on the element that the page focuses before it removes the chip
+x should leave focus on the element that the page focuses after it sets a 0 ms timeout for the re…
+
+=== webkit | C10 focus that comes back does not stop the timer ===
+Failed Tests 1
+Tests  1 failed | 99 passed | 5 skipped (105)
+x should focus the next chip's first action after the page took focus off the chip and gave it back in one task before the removal
+
+=== webkit | C11 focus lost to no element does not end it ===
+Failed Tests 1
+Tests  1 failed | 97 passed | 5 skipped (103)
+x should leave focus where the platform puts it after the removal of a chip that lost focus to no element in an earlier task
+
+=== webkit | C12 a chip that asked nothing counts ===
+Failed Tests 1
+Tests  1 failed | 97 passed | 5 skipped (103)
+x should leave focus where the platform puts it after the removal of a focused chip that fired no remove
+
+=== webkit | C13 focus lost to no element ends it at once ===
+Failed Tests 1
+Tests  1 failed | 99 passed | 5 skipped (105)
+x should focus the next chip's first action after the page took focus off the chip in the task of the removal
+
+=== firefox | baseline ===
+Tests  100 passed | 5 skipped (105)
+
+=== firefox | main: both hooks as at a3782fd28 ===
+Failed Tests 13
+x should leave focus on a button in an iframe that the liste…, in the next chip's focus listener
+x should leave focus on the page after the listener takes it…, in the next chip's focus listener
+x should focus the next chip's first action after a removal that a person confirmed in a modal dialog
+x should focus the next chip's first action after a removal that a person confirmed in a modal mx-dialog
+x should focus the next chip's first action after a real Tab out of the set and back before the removal
+x should focus the next chip's first action after the page moved focus off the chip and back in the task of the removal
+x should focus the third chip after the page removes the first two, which both asked before, one after the other
+x should focus the third chip after the page removes the first two, which both asked before, in one task
+x should focus the third chip after the removal of the second, which asked before and got focus from the removal of the first
+x should focus the next chip's first action after the page took focus off the chip and gave it back in one task before the removal
+x should leave focus on the page element after the page moved the chip to another place in the set, which took its focus, before the removal
+x should focus the page’s button after the window lost focus and got it back
+x should focus the page’s button after the action lost focus to no element and got it back
+
+=== firefox | S1 snackbar: focus from no element always enters ===
+Failed Tests 2
+Tests  2 failed | 98 passed | 5 skipped (105)
+x should focus the page’s button after the window lost focus and got it back
+x should focus the page’s button after the action lost focus to no element and got it back
+
+=== firefox | S2 snackbar: focus from no element never enters ===
+Failed Tests 1
+Tests  1 failed | 99 passed | 5 skipped (105)
+x should not focus the page’s button after focus came from no element to the close button
+
+=== firefox | S3 snackbar: focus from no element enters unless the element matched :focus at its focusout ===
+Failed Tests 1
+Tests  1 failed | 99 passed | 5 skipped (105)
+x should focus the page’s button after the action lost focus to no element and got it back
+
+=== firefox | C1 focus that comes back is not followed ===
+Failed Tests 5
+Tests  5 failed | 95 passed | 5 skipped (105)
+x should focus the next chip's first action after a removal that a person confirmed in a modal dialog
+x should focus the next chip's first action after a removal that a person confirmed in a modal mx-dialog
+x should focus the next chip's first action after a real Tab out of the set and back before the removal
+x should focus the next chip's first action after the page moved focus off the chip and back in the task of the removal
+x should focus the third chip after the removal of the second, which asked before and got focus from the removal of the first
+
+=== firefox | C2 the place is the one at the remove event ===
+Failed Tests 3
+Tests  3 failed | 97 passed | 5 skipped (105)
+x should focus the third chip after the page removes the first two, which both asked before, one after the other
+x should focus the third chip after the page removes the first two, which both asked before, in one task
+x should focus the third chip after the removal of the second, which asked before and got focus from the removal of the first
+
+=== firefox | C3 the place is the index in the last read ===
+Failed Tests 1
+Tests  1 failed | 99 passed | 5 skipped (105)
+x should focus the third chip after the page removes the first two, which both asked before, in one task
+
+=== firefox | C4 a chip took focus only at focusin ===
+Failed Tests 3
+Tests  3 failed | 97 passed | 5 skipped (105)
+x should leave focus on the element that the page focuses in the next chip's focus listener
+x should leave focus on a button in an iframe that the liste…, in the next chip's focus listener
+x should leave focus on the page after the listener takes it…, in the next chip's focus listener
+
+=== firefox | C5 the search starts with a move heard before ===
+Failed Tests 7
+x should focus chip 2 after the removal of chip 0, past a chip with disabled
+x should focus chip 0 after the removal of chip 2, past a chip with disabled
+x should focus chip 2 after the removal of chip 0, past a chip with hidden
+x should focus chip 0 after the removal of chip 2, past a chip with hidden
+x should focus chip 2 after the removal of chip 0, past a chip with style="display: none"
+x should focus chip 0 after the removal of chip 2, past a chip with style="display: none"
+x should pass over a disabled chip after an arrow key moved focus to the chip that is removed
+
+=== firefox | C6 a kept chip is not read for focus ===
+Failed Tests 1
+Tests  1 failed | 99 passed | 5 skipped (105)
+x should leave focus on the page element after the page moved the chip to another place in the set, which took its focus, before the removal
+
+=== firefox | C7 the remove event does not read focus ===
+Failed Tests 1
+Tests  1 failed | 99 passed | 5 skipped (105)
+x should focus the next chip's first action when the chip had focus before the set was created
+
+=== firefox | C8 the remove event reads :focus-within ===
+Tests  100 passed | 5 skipped (105)
+
+=== firefox | C9 focus that another element took does not end it ===
+Failed Tests 3
+Tests  3 failed | 97 passed | 5 skipped (105)
+x should leave focus on the page element after a real Tab out of the set before a removal in a timeout
+x should leave focus on the element that the page focuses before it removes the chip
+x should leave focus on the element that the page focuses after it sets a 0 ms timeout for the re…
+
+=== firefox | C10 focus that comes back does not stop the timer ===
+Failed Tests 1
+Tests  1 failed | 99 passed | 5 skipped (105)
+x should focus the next chip's first action after the page took focus off the chip and gave it back in one task before the removal
+
+=== firefox | C11 focus lost to no element does not end it ===
+Failed Tests 1
+Tests  1 failed | 99 passed | 5 skipped (105)
+x should leave focus where the platform puts it after the removal of a chip that lost focus to no element in an earlier task
+
+=== firefox | C12 a chip that asked nothing counts ===
+Failed Tests 1
+Tests  1 failed | 99 passed | 5 skipped (105)
+x should leave focus where the platform puts it after the removal of a focused chip that fired no remove
+
+=== firefox | C13 focus lost to no element ends it at once ===
+Failed Tests 1
+Tests  1 failed | 99 passed | 5 skipped (105)
+x should focus the next chip's first action after the page took focus off the chip in the task of the removal

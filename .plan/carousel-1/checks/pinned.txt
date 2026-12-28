@@ -1,0 +1,103 @@
+== chromium 158.0.8127.18
+cell, wheel, main thread idle: scrolled 900px, 100 different frames, off by more than 3px in 0, median 0.4px, greatest 0.7px; ends that move back 0, by up to 0px; greatest step of an end 17px; gaps 8 to 13px
+cell, wheel, main thread busy: scrolled 900px, 40 different frames, off by more than 3px in 0, median 0.3px, greatest 0.7px; ends that move back 0, by up to 0px; greatest step of an end 67px; gaps 8 to 9px
+pinned, wheel, main thread idle: scrolled 900px, 102 different frames, off by more than 3px in 0, median 0.3px, greatest 0.7px; ends that move back 0, by up to 0px; greatest step of an end 17px; gaps 8 to 13px
+pinned, wheel, main thread busy: scrolled 900px, 40 different frames, off by more than 3px in 0, median 0.3px, greatest 0.7px; ends that move back 2, by up to 8px; greatest step of an end 64px; gaps 8 to 8px
+pinned {}: starts @0.00, greatest error at a quarter 0.01px, rests 1.00 3.00 9.00, end [7:56 8:122 9:186]
+pinned {"dir":"rtl"}: starts @0.00, greatest error at a quarter 0.01px, rests 1.00 3.00 9.00, end [7:56 8:122 9:186]
+pinned {"layout":"hero","max":560}: starts @0.00, greatest error at a quarter 0.00px, rests 1.00 3.00 9.00, end [8:56 9:316]
+pinned {"layout":"center-aligned-hero","max":560}: starts @0.00, greatest error at a quarter 0.00px, rests 1.00 3.00 9.00, end [7:56 8:56 9:252]
+pinned {"width":1000}: starts @0.00, greatest error at a quarter 0.01px, rests 1.00 3.00 6.00, end [4:56 5:124 6:187 7:187 8:187 9:187]
+pinned {"count":100}: starts @0.00, greatest error at a quarter 0.01px, rests 1.00 3.00 99.00, end [97:56 98:122 99:186]
+scrollIntoView, inline start, the fifth: @4.00 [4:186 5:122 6:56]
+scrollIntoView, inline nearest, the seventh: @5.00 [5:186 6:122 7:56]
+cell, focus() alone from @0, item 3: @1.00 [1:186 2:122 3:56]
+cell, focus() alone from @0, item 6: @6.00 [6:186 7:122 8:56]
+cell, focus() alone from @9, item 5: @5.00 [5:186 6:122 7:56]
+cell, focus() alone from @9, item 2: @2.00 [2:186 3:122 4:56]
+pinned, focus() alone from @0, item 3: @1.00 [1:186 2:122 3:56]
+pinned, focus() alone from @0, item 6: @6.00 [6:186 7:122 8:56]
+pinned, focus() alone from @9, item 5: @5.00 [5:186 6:122 7:56]
+pinned, focus() alone from @9, item 2: @2.00 [2:186 3:122 4:56]
+hits that go to another item: 0
+resize to 600 from the fourth: @3.00 [3:184 4:184 5:120 6:56]
+resize to 1000 from the fourth: @3.00 [3:187 4:187 5:187 6:187 7:124 8:56]
+resize to 412 from the fourth: @3.00 [3:186 4:122 5:56]
+the first item removed: @2.00 [2:186 3:122 4:56]
+cost, cell, 10 items, a frame: layout 0.19ms, style 0.29ms, task 1.52ms
+cost, pinned, 10 items, a frame: layout 0.19ms, style 0.31ms, task 1.46ms
+cost, cell, 10 items, a frame: layout 0.22ms, style 0.32ms, task 1.43ms
+cost, pinned, 10 items, a frame: layout 0.29ms, style 0.47ms, task 2.21ms
+cost, cell, 100 items, a frame: layout 0.77ms, style 3.59ms, task 7.45ms
+cost, pinned, 100 items, a frame: layout 1.24ms, style 3.19ms, task 9.06ms
+cost, cell, 100 items, a frame: layout 0.27ms, style 1.79ms, task 3.59ms
+cost, pinned, 100 items, a frame: layout 0.59ms, style 1.68ms, task 4.37ms
+reduced motion: a box is off its cell by up to 0.00px over the scroll, and at the end the last item ends 16.0px before the edge== firefox 159.0
+cell, wheel, main thread idle: scrolled 900px, 77 different frames, off by more than 3px in 36, median 2.1px, greatest 5.8px; ends that move back 13, by up to 4px; greatest step of an end 18px; gaps 6 to 11px
+cell, wheel, main thread busy: scrolled 900px, 116 different frames, off by more than 3px in 37, median 1.4px, greatest 5.8px; ends that move back 44, by up to 8px; greatest step of an end 18px; gaps 6 to 20px
+pinned, wheel, main thread idle: scrolled 900px, 76 different frames, off by more than 3px in 0, median 0.6px, greatest 2.2px; ends that move back 0, by up to 0px; greatest step of an end 14px; gaps 6 to 11px
+pinned, wheel, main thread busy: scrolled 900px, 100 different frames, off by more than 3px in 0, median 0.6px, greatest 2.2px; ends that move back 0, by up to 0px; greatest step of an end 14px; gaps 6 to 11px
+pinned {}: starts @0.00, greatest error at a quarter 0.00px, rests 1.00 3.00 9.00, end [7:56 8:122 9:186]
+pinned {"dir":"rtl"}: starts @0.00, greatest error at a quarter 0.00px, rests 1.00 3.00 9.00, end [7:56 8:122 9:186]
+pinned {"layout":"hero","max":560}: starts @0.00, greatest error at a quarter 0.00px, rests 1.00 3.00 9.00, end [8:56 9:316]
+pinned {"layout":"center-aligned-hero","max":560}: starts @0.00, greatest error at a quarter 0.00px, rests 1.00 3.00 9.00, end [7:56 8:56 9:252]
+pinned {"width":1000}: starts @0.00, greatest error at a quarter 0.00px, rests 1.00 3.00 6.00, end [4:56 5:124 6:187 7:187 8:187 9:187]
+pinned {"count":100}: starts @0.00, greatest error at a quarter 0.00px, rests 1.00 3.00 99.00, end [97:56 98:122 99:186]
+scrollIntoView, inline start, the fifth: @4.00 [4:186 5:122 6:56]
+scrollIntoView, inline nearest, the seventh: @5.00 [5:186 6:122 7:56]
+cell, focus() alone from @0, item 3: @1.00 [1:186 2:122 3:56]
+cell, focus() alone from @0, item 6: @5.00 [5:186 6:122 7:56]
+cell, focus() alone from @9, item 5: @4.00 [4:186 5:122 6:56]
+cell, focus() alone from @9, item 2: @1.00 [1:186 2:122 3:56]
+pinned, focus() alone from @0, item 3: @1.00 [1:186 2:122 3:56]
+pinned, focus() alone from @0, item 6: @6.00 [6:186 7:122 8:56]
+pinned, focus() alone from @9, item 5: @5.00 [5:186 6:122 7:56]
+pinned, focus() alone from @9, item 2: @2.00 [2:186 3:122 4:56]
+hits that go to another item: 0
+resize to 600 from the fourth: @3.00 [3:184 4:184 5:120 6:56]
+resize to 1000 from the fourth: @3.00 [3:187 4:187 5:187 6:187 7:124 8:56]
+resize to 412 from the fourth: @3.00 [3:186 4:122 5:56]
+the first item removed: @2.00 [2:186 3:122 4:56]
+reduced motion: a box is off its cell by up to 0.00px over the scroll, and at the end the last item ends 16.0px before the edge== webkit 27.2
+cell, wheel, main thread idle: scrolled 900px, 81 different frames, off by more than 3px in 0, median 0.6px, greatest 2.0px; ends that move back 0, by up to 0px; greatest step of an end 14px; gaps 6 to 11px
+cell, wheel, main thread busy: scrolled 900px, 120 different frames, off by more than 3px in 0, median 0.6px, greatest 2.2px; ends that move back 0, by up to 0px; greatest step of an end 14px; gaps 6 to 11px
+pinned, wheel, main thread idle: scrolled 900px, 81 different frames, off by more than 3px in 0, median 0.6px, greatest 2.2px; ends that move back 0, by up to 0px; greatest step of an end 16px; gaps 6 to 11px
+pinned, wheel, main thread busy: scrolled 900px, 125 different frames, off by more than 3px in 0, median 0.7px, greatest 2.2px; ends that move back 0, by up to 0px; greatest step of an end 14px; gaps 6 to 11px
+pinned {}: starts @0.00, greatest error at a quarter 0.02px, rests 1.00 3.00 9.00, end [7:56 8:122 9:186]
+pinned {"dir":"rtl"}: starts @0.00, greatest error at a quarter 0.00px, rests 1.00 3.00 9.00, end [7:56 8:122 9:186]
+pinned {"layout":"hero","max":560}: starts @0.00, greatest error at a quarter 0.00px, rests 1.00 3.00 9.00, end [8:56 9:316]
+pinned {"layout":"center-aligned-hero","max":560}: starts @0.00, greatest error at a quarter 0.02px, rests 1.00 3.00 9.00, end [7:56 8:56 9:252]
+pinned {"width":1000}: starts @0.00, greatest error at a quarter 0.02px, rests 1.00 3.00 6.00, end [4:56 5:124 6:187 7:187 8:187 9:187]
+pinned {"count":100}: starts @0.00, greatest error at a quarter 0.02px, rests 1.00 3.00 99.00, end [97:56 98:122 99:186]
+scrollIntoView, inline start, the fifth: @4.00 [4:186 5:122 6:56]
+scrollIntoView, inline nearest, the seventh: @5.00 [5:186 6:122 7:56]
+cell, focus() alone from @0, item 3: @1.00 [1:186 2:122 3:56]
+cell, focus() alone from @0, item 6: @6.00 [6:186 7:122 8:56]
+cell, focus() alone from @9, item 5: @5.00 [5:186 6:122 7:56]
+cell, focus() alone from @9, item 2: @2.00 [2:186 3:122 4:56]
+pinned, focus() alone from @0, item 3: @1.00 [1:186 2:122 3:56]
+pinned, focus() alone from @0, item 6: @6.00 [6:186 7:122 8:56]
+pinned, focus() alone from @9, item 5: @5.00 [5:186 6:122 7:56]
+pinned, focus() alone from @9, item 2: @2.00 [2:186 3:122 4:56]
+hits that go to another item: 0
+resize to 600 from the fourth: @3.00 [3:184 4:184 5:120 6:56]
+resize to 1000 from the fourth: @3.00 [3:187 4:187 5:187 6:187 7:124 8:56]
+resize to 412 from the fourth: @3.00 [3:186 4:122 5:56]
+the first item removed: @2.00 [2:186 3:122 4:56]
+reduced motion: a box is off its cell by up to 0.02px over the scroll, and at the end the last item ends 16.0px before the edge== a second run in chromium, eight scrolls of each drawing, the busy ones alone
+cell, wheel, main thread busy: scrolled 900px, 39 different frames, off by more than 3px in 0, median 0.3px, greatest 0.7px; ends that move back 0, by up to 0px; greatest step of an end 66px; gaps 8 to 9px
+cell, wheel, main thread busy: scrolled 900px, 23 different frames, off by more than 3px in 0, median 0.4px, greatest 0.7px; ends that move back 0, by up to 0px; greatest step of an end 78px; gaps 8 to 13px
+cell, wheel, main thread busy: scrolled 900px, 35 different frames, off by more than 3px in 0, median 0.2px, greatest 0.7px; ends that move back 1, by up to 32px; greatest step of an end 65px; gaps 8 to 8px
+cell, wheel, main thread busy: scrolled 900px, 42 different frames, off by more than 3px in 0, median 0.4px, greatest 0.7px; ends that move back 2, by up to 4px; greatest step of an end 65px; gaps 8 to 9px
+cell, wheel, main thread busy: scrolled 900px, 41 different frames, off by more than 3px in 0, median 0.3px, greatest 0.7px; ends that move back 1, by up to 51px; greatest step of an end 64px; gaps 8 to 11px
+cell, wheel, main thread busy: scrolled 900px, 37 different frames, off by more than 3px in 0, median 0.2px, greatest 0.7px; ends that move back 0, by up to 0px; greatest step of an end 62px; gaps 8 to 9px
+cell, wheel, main thread busy: scrolled 900px, 40 different frames, off by more than 3px in 0, median 0.3px, greatest 0.7px; ends that move back 4, by up to 8px; greatest step of an end 70px; gaps 8 to 13px
+cell, wheel, main thread busy: scrolled 900px, 39 different frames, off by more than 3px in 0, median 0.4px, greatest 0.7px; ends that move back 2, by up to 10px; greatest step of an end 73px; gaps 8 to 9px
+pinned, wheel, main thread busy: scrolled 900px, 35 different frames, off by more than 3px in 0, median 0.3px, greatest 0.7px; ends that move back 1, by up to 48px; greatest step of an end 65px; gaps 8 to 9px
+pinned, wheel, main thread busy: scrolled 900px, 39 different frames, off by more than 3px in 0, median 0.3px, greatest 0.7px; ends that move back 0, by up to 0px; greatest step of an end 70px; gaps 8 to 9px
+pinned, wheel, main thread busy: scrolled 900px, 39 different frames, off by more than 3px in 0, median 0.3px, greatest 0.7px; ends that move back 2, by up to 8px; greatest step of an end 66px; gaps 8 to 11px
+pinned, wheel, main thread busy: scrolled 900px, 38 different frames, off by more than 3px in 0, median 0.4px, greatest 0.7px; ends that move back 0, by up to 0px; greatest step of an end 67px; gaps 8 to 11px
+pinned, wheel, main thread busy: scrolled 900px, 43 different frames, off by more than 3px in 0, median 0.3px, greatest 0.7px; ends that move back 2, by up to 8px; greatest step of an end 69px; gaps 8 to 9px
+pinned, wheel, main thread busy: scrolled 900px, 38 different frames, off by more than 3px in 0, median 0.4px, greatest 0.7px; ends that move back 3, by up to 8px; greatest step of an end 65px; gaps 8 to 11px
+pinned, wheel, main thread busy: scrolled 900px, 40 different frames, off by more than 3px in 0, median 0.3px, greatest 0.7px; ends that move back 0, by up to 0px; greatest step of an end 68px; gaps 8 to 8px
+pinned, wheel, main thread busy: scrolled 900px, 44 different frames, off by more than 3px in 0, median 0.3px, greatest 0.7px; ends that move back 0, by up to 0px; greatest step of an end 63px; gaps 8 to 9px

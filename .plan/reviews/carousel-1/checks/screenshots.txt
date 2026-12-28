@@ -1,0 +1,22 @@
+Screenshots of an arranged carousel between two stops, by probes/screenshot.browser.test.ts.txt,
+2026-12-27, Chromium 158, at 2e3ce025a. "before" and "after" are the drawn boxes as [index, start,
+width]. A run of columns has the color of an item: its red channel is 20 times the item's index.
+
+multi-browse, scrolled to 485
+  before and after the screenshots: [2,-32,121] [3,97,154] [4,259,89] [5,356,56]
+  animations allowed:  11-105 item 2, 113-267 item 3, 275-364 item 4, 372-401 item 5
+  animations disabled: 16-202 item 0, 210-332 item 1, 340-396 item 2; the animation got one "cancel"
+hero, scrolled to 810
+  before and after: [2,-32,186] [3,162,186] [4,356,56]
+  animations allowed:  11-170 item 2, 178-364 item 3, 372-401 item 4
+  animations disabled: 16-332 item 0, 340-396 item 1; one "cancel"
+center-aligned-hero, scrolled to 650
+  before and after: [1,-32,56] [2,32,154] [3,194,154] [4,356,56]
+  animations allowed:  11-40 item 1, 48-202 item 2, 210-364 item 3, 372-401 item 4
+  animations disabled: 16-268 item 0, 276-332 item 1, 340-396 item 2; one "cancel"
+The endTime of the animation is "100%" in each. The scroll position is the same after the screenshots.
+
+The blobs of the proposal #1182 at f18869971:
+  multi-browse and multi-browse-between                 f338f39ce3ea667552abaf62ae1d93c500d65bc6
+  hero and hero-between                                 785f770f47a3e6b139b0253f8b5f76d17a172f90
+  center-aligned-hero and center-aligned-hero-between   dec5d3021215e6a05648ea5e9ecc0688f61f2af9

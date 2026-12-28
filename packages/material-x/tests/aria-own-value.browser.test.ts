@@ -3,6 +3,7 @@ import '../src/button/link-button.ts';
 import '../src/button/link-icon-button.ts';
 import '../src/button/switch-button.ts';
 import '../src/button/switch-icon-button.ts';
+import '../src/carousel/carousel-link-item.ts';
 import '../src/list/list-button-item.ts';
 import '../src/list/list-link-item.ts';
 import '../src/text-field/multiline-text-field.ts';
@@ -84,6 +85,14 @@ const PAIRS: readonly Pair[] = [
     aria: 'aria-disabled',
     source: 'disabled',
     given: 'true',
+    on: 'true',
+    off: null,
+  },
+  {
+    tag: 'mx-carousel-link-item',
+    aria: 'aria-disabled',
+    source: 'disabled',
+    given: 'false',
     on: 'true',
     off: null,
   },
