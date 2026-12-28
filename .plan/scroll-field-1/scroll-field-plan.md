@@ -213,7 +213,7 @@ In Firefox, P1 can lose the second of two notches about 440 to 450ms apart: the 
 - **The two rules don't mend it,** because they act when the scroll position leaves the way, and the stop comes before that.
 - **Without that stop, the wheel takes over by itself.** Chromium and WebKit rest on the same numbers with it and without it, except that the few runs in Chromium near the border between 4 and 5 numbers go either way in each variant.
 
-**Production ends the last step at a wheel without a scroll of its own that drops the glide.** `RD-225` property 6 says so, and row S16 has it. A finger still stops the field. **Not read:** a trackpad's small steps during the last step without that stop.
+**Production ends the last step at a wheel without a scroll of its own that drops the glide.** `RD-225` property 6 says so, and row S16 has it. A finger still stops the field. A trackpad's small steps during the last step were read [later](#steps-that-the-browser-doesnt-glide).
 
 ### The decision
 
@@ -268,6 +268,26 @@ In the middle column, 50 of the 130 series had the first condition alone.
 - the repair of points 1 and 2, with the rows and mutations of S17;
 - the row of S10 with `mx-text-field`, in place of the one with a native field, which passes without the change in core;
 - the report's paragraphs on Chromium's way back and on Firefox's pause, brought up to date.
+
+### Steps that the browser doesn't glide
+
+Added 2026-12-28, on production at `858ed3117`, for the way back of 3px in the [report](production.md). [`probes/step-in-own-way.ts`](probes/step-in-own-way.ts) uses Playwright's wheel ([output](checks/production-step-in-own-way.txt)). Its steps are pixel-precise, and Chromium scrolls them at once and still glides a script's smooth scroll, also in a window. _Trial_ is the field that ends its own way with an instant scroll to where it is, at the first scroll event that leaps by a whole notch.
+
+| Chromium, series of 20 notches 165 to 200ms apart | As it is | Trial |
+| --- | --- | --- |
+| Precise steps, headless: series that went back | 38 of 88, at once by at most 100px | 0 of 88 |
+| Precise steps, in a window | 24 of 40, at once by at most 3px | not read |
+| A real wheel, smooth scrolling turned off, 165 to 240ms apart | 0 of 49 | not needed |
+
+- **The cause.** The field sets out for its number after its 200ms, and the next step comes just then. Chromium leaps by the step and goes on with the field's way too: for one frame, or to its end. In a plain container with one smooth scroll of a script, the step was lost in each of 48 runs.
+- **Firefox went back in no series,** as it is and with the trial.
+- **Every run rested on the right number,** as it is and with the trial. What is wrong is what the user sees, and the value that a page reads on the way.
+- **Each notch that ends a way is rounded by itself,** so a series can go up to 60 numbers for the 46 that it asks. That is the known limit of slow notches.
+- **A trackpad's small steps lose nothing.** 12 steps of 10px during the field's own way rested on the right number in each run. When they turn back, the browser first goes on with that way, by up to 37px. This closes what [_A notch during the last step_](#a-notch-during-the-last-step) didn't read.
+
+**Which devices give such steps wasn't read.** A trackpad does, but hardly one step of a row or more by itself. A mouse on macOS may. The repair is one scroll, so it doesn't wait for that reading.
+
+**The implementer owes** the repair, with the row and the mutation of S17, and designs the code. After it, `probes/way-back-control.ts` and `probes/second-notch.ts` still give what they give now, because a scroll of the field's own takes the glide away in Firefox. A step back can come in one scroll event with the field's own way, and is then shorter than a whole notch.
 
 ### The task, a later step in the prototype
 
@@ -337,10 +357,13 @@ With the second, the slow notches, the finger that rests, the growth of a number
 | S14 | **A number is drawn by one element** (6). The size and the place of the number in the middle on each frame, from the input until a second after the rest, by a wheel, a key and a press, and after a page's write | Browser rows with real input. It fails if the rows are written again around the value |
 | S15 | **The way of a movement** (6, 11). A fling goes within one row of a scroll container without snapping, past the rows that are drawn at its start. Small steps of a wheel add up, a single small one goes one number, and each movement ends with a number in the middle and one `change` | Browser rows with real input, the fling with dispatched touches. It fails with `scroll-snap-type`, and if the field goes to its number at each `scrollend` |
 | S16 | **The user's scrolling wins** (6). While the field is on its way to a number, its scroll container scrolls on to the end of the list with no event of a finger or a wheel, once smoothly and once at once. The field rests on the end's value, with one `change`, and doesn't return. After a scroll that stops between two numbers in one leap, the field's step begins 200ms later and not at once, and after a fling that runs out it begins at once. A notch of a wheel that comes just after the last step began goes its whole way | Browser rows, where a script scrolls the container. The first fails at `d94d466f1` with 41.0 in place of 30.0. The report also has `probes/firefox-finger.ts`, because no suite can give Firefox a finger: two and three flicks end where the scrolling ends. It has `probes/second-notch.ts` too, because a suite's wheel has no glide in Firefox: with the last step of Q7, no run of two notches 350 to 460ms apart rests on fewer numbers than two single notches go |
-| S17 | **The last step after a notch** (6). A notch of more than a row, up and down, ends on the first number that isn't before the place that it asked for, and no frame goes against the wheel. 40 such notches at most 65ms apart end on the first number that isn't before their sum, with one `change`. A small step after a notch ends the movement as in S15. A finger, a key and a press after a notch do what they do without it. At the last value of a list, a notch ends on that value | Browser rows with real input. It fails if each notch is rounded, as in P1's (b): 120 numbers in place of 93. The report also has `probes/going-on.ts`, because a suite's wheel can have no glide. With a real wheel, 8 runs of 8 quick notches have no pause above 67ms after the last notch. By `probes/way-back-control.ts`, none of 80 series of 20 notches 165ms apart goes back, and none of 200 single notches stops for more than 100ms. **Two more browser rows,** in which a script gives the wheel's event, the scroll positions and the `scrollend`: a `scrollend` a row or more before the place that the notch asked for makes no scroll of the field's own, and a glide whose last step to that place is 10px goes on at once and not after 200ms |
+| S17 | **The last step after a notch** (6). A notch of more than a row, up and down, ends on the first number that isn't before the place that it asked for, and no frame goes against the wheel. 40 such notches at most 65ms apart end on the first number that isn't before their sum, with one `change`. A small step after a notch ends the movement as in S15. A finger, a key and a press after a notch do what they do without it. At the last value of a list, a notch ends on that value | Browser rows with real input. It fails if each notch is rounded, as in P1's (b): 120 numbers in place of 93. The report also has `probes/going-on.ts`, because a suite's wheel can have no glide. With a real wheel, 8 runs of 8 quick notches have no pause above 67ms after the last notch. By `probes/way-back-control.ts`, none of 80 series of 20 notches 165ms apart goes back, and none of 200 single notches stops for more than 100ms. **Two more browser rows,** in which a script gives the wheel's event, the scroll positions and the `scrollend`: a `scrollend` a row or more before the place that the notch asked for makes no scroll of the field's own, and a glide whose last step to that place is 10px goes on at once and not after 200ms. **One more:** a leap of a whole notch during the field's own way ends that way at the place that it reached, and the field makes no smooth scroll in the 200ms after it. By `probes/step-in-own-way.ts`, none of 56 series goes back in Chromium |
 | S18 | **What the Enter key shows** (7). The native text field has the host's `enterkeyhint` after it is set and after a change, and none after its removal or without one, in `scroll` and in `input`. `enterKeyHint` set on the host is the text field's. The hint stays through a change of `mode`. The manifest lists the attribute with its seven keywords and its description | A browser row and a Node row. It fails without the transfer, with the name left out of `observedAttributes`, and without the `@attr` line |
+| S19 | **A component of the site** (`RD-262` 1 and 2). `/components/` and the map have 37 components, with Scroll fields between Radio button and Sliders in _Selection_, available, with `<mx-scroll-field>` on its tile. Its page exists, is between its neighbors, and links to _Selection/Scroll field_ in Storybook. `/spec/components/scroll-fields/` has the stamp _Selection_ and the fact _Available_ with a link. All buttons has none of these | The site's rows, extended. They fail with the components from the _Components_ page alone, and with every page under `components/` as a component, which gives All buttons a tile |
+| S20 | **Nothing is missed** (`RD-262` 3). The build fails and names an address in the table that the copy has nowhere. The pages under `components/` that are no component are All buttons alone | The site's rows, extended. They fail with the check removed, and with the category of Scroll fields removed |
+| S21 | **Before the upgrade** (`repo:RD-143` 3). `/components/` and `/components/scroll-fields/` draw each field before its upgrade as after it, with scripts disabled and with the definitions held back, at 599px and 1280px | The site's row _CG1: no jump, no flash, no runtime_ of `components.node.test.ts`, with one path more. That isn't CG1 of `RD-258`'s plan. It fails with the element's rule removed |
 
-**Mutations for the implementer's report:** the hint's transfer left out (S18), the placing at the first box removed (S3), `change` fired from each `scrollend` (S9), the value calculated by adding steps (S1), `overscroll-behavior` removed (S2), the prevented default of Escape removed (S7), the refusal by the range of numbers alone (S6), each of the two rules of S16, the wait without a glide (S17), each of the two conditions of [_After production's readings_](#after-productions-readings) (S17), and the old count of the hook's hosts (S10).
+**Mutations for the implementer's report:** the hint's transfer left out (S18), the placing at the first box removed (S3), `change` fired from each `scrollend` (S9), the value calculated by adding steps (S1), `overscroll-behavior` removed (S2), the prevented default of Escape removed (S7), the refusal by the range of numbers alone (S6), each of the two rules of S16, the wait without a glide (S17), each of the two conditions of [_After production's readings_](#after-productions-readings) (S17), the end of the field's own way at a leap (S17), and the old count of the hook's hosts (S10).
 
 **Visual rows,** drafted: the three sizes; the first value of a list; the typed field; a disabled field in both modes; an error; keyboard focus in both modes; a high field; forced colors. The pull request opens with `record-baselines`.
 
@@ -351,11 +374,37 @@ On `material-x/scroll-field-1`, which first merges `proto/scroll-field-1` with P
 1. `src/scroll-field/`: the element, its template and styles, and its hooks in `hooks/`. **The rows are `<div>` elements,** at the owner's wish. A row is a box and a drawing, hidden from assistive technology. `<i>` means text in another voice, and needs a style that takes its slant away. P1 has `<i>`, and no reading depends on it. **The last step after a wheel is [(b) of Q7](#what-b-is-in-production) in every field.** The prototype's switch between (a) and (b) goes, and so does the story that compares them. The probes of the wheel then read a story of the element. The scrolling hook moves to a shared place when the second element (#957) uses it, and not before.
 2. `files.json`, `react.ts` and the exports through the usual build.
 3. The rows, the visual rows, and the suites that list elements.
-4. **`scroll-field.mdx`:** when to use a slider, a text field or a time picker instead; the page's button and its two lines of code; several fields with labels; the unit in the name or in `aria-valuetext`; `error` with the page's message; long lists and `step`; the width and the height; what `enterkeyhint` does, and that it changes how the key looks and not what Enter does, in the words of `text-field.mdx`; and the known limits. The attribute has no accessor and no type of its own. If the site has an entry for the field, the entry leaves the attribute out of its variants, as the text fields' entry does.
+4. **`scroll-field.mdx`:** when to use a slider, a text field or a time picker instead; the page's button and its two lines of code; several fields with labels; the unit in the name or in `aria-valuetext`; `error` with the page's message; long lists and `step`; the width and the height; what `enterkeyhint` does, and that it changes how the key looks and not what Enter does, in the words of `text-field.mdx`; and the known limits. The attribute has no accessor and no type of its own. The field's entry on the site leaves the attribute out of its variants, as the text fields' entry does.
 5. `architecture.md`: the controlled principle's paragraph names the scroll field, or the rule that replaces its list covers it ([the check](#who-owns-what-the-user-changes)). The category _Native control_ and the list of components name it too. `RD-125`'s list of exceptions gets the read of the nearest `lang` (Q5). The kind _composite_ isn't this unit's: `repo:RD-226` has a documentation unit of its own.
-6. A report here, and `RD-225`'s status sentence once the pull request has its number.
+6. **The site's part,** by [_The scroll field on the site_](#the-scroll-field-on-the-site).
+7. A report here, and the status sentences of `RD-225`, `RD-262`, `RD-264` and `RD-258`'s second amendment once the pull request has its number.
 
-**The implementer stops and returns to the architect if** a list that ends can't rest on its last value in an engine, one movement can't be told from two, an engine closes the dialog on a prevented Escape, the scrolling hook needs to know a number, or the time picker's stand-in needs something of the field's shadow tree.
+**The implementer stops and returns to the architect if** a list that ends can't rest on its last value in an engine, one movement can't be told from two, an engine closes the dialog on a prevented Escape, the scrolling hook needs to know a number, the time picker's stand-in needs something of the field's shadow tree, the field can't draw its number in the middle before the script in one of the engines, or doing so needs the site to know the element.
+
+## The scroll field on the site
+
+Decided 2026-12-27, and recorded here on 2026-12-28. [`repo:RD-262`](../decisions/RD-262.md) has the decision, and [`repo:RD-258`](../decisions/RD-258.md) the category. In #956's pull request, with the element. The branch has #1180 at `b63ece60c` by a merge, and #956's pull request merges after #1180:
+
+1. **The component:** `RD-262` property 1's rule, `components/scroll-fields` in `categories.ts` and in `icons.ts`, and `mx-scroll-field` in `elements.ts`.
+2. **The content entry** `content/scroll-fields.ts` (`repo:RD-172` property 12): `mx-scroll-field` as the subject, with a name; `mode` as a control whose default is `scroll`; `enterkeyhint` and `required` left out; the token set `md.comp.scroll-field`; and the accessibility notes. **The preview and the playground have a value that isn't among the first of its list,** because a field at the start of its list hides the defect below. The value that a visitor dials isn't in the code, as with a slider's handle.
+3. **The story's title** `Selection/Scroll field`, which production has at `858ed3117`. The build reads every story file in `src/scroll-field/` (`RD-258` property 4).
+4. **The site's rows** that say 36 or take the components from the _Components_ page's text: CP1, CP4, RM5 and RM7, SP12's two, and `tests/support/categories.ts`.
+
+### Before the upgrade
+
+**The site draws each element from HTML before its script runs, and the drawing must not change when it does** (`repo:RD-143` property 3). The field's number is in the middle because the script scrolls to it, and HTML holds no scroll position.
+
+**Read** with the prototype's sheet and the rows that its script writes at rest, in a page of its own, in Chromium, Firefox and WebKit ([probe](probes/before-upgrade.ts.txt), [output](checks/before-upgrade.txt)):
+
+| Field                | Before the script | After          |
+| -------------------- | ----------------- | -------------- |
+| 0 to 100 at 40       | Empty             | 39, **40**, 41 |
+| The same with `loop` | Empty             | 39, **40**, 41 |
+| 0 to 100 at 0        | **0**, 1          | The same       |
+
+**So the element has to draw its number in the middle without its script.** That belongs to the element and not to the site, and `RD-143` already asks for it, so it needs no decision. It can be done in the element's sheet: with one rule for `:host(:not(:defined))` that places the rows without the scroll position, the numbers were at the same places before and after in the three engines. The implementer chooses the form. **Production has such a rule** at `858ed3117`, with a row that compares the drawing before and after the upgrade.
+
+**Not read:** the element itself in the site's build, the text field of `mode="input"` before the upgrade, and the sizes of a preview in its tile.
 
 ## With the time pickers (#939)
 

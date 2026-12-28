@@ -57,7 +57,7 @@ The stop after a single notch didn't show in today's 110 runs of the code before
 
 **The two faults that the owner named in the prototype** didn't come back. The rows that hold a number to one growth (S14) pass in the three engines, and the row that compares a fling with a plain scroll container (S15) passes in Chromium, the one engine that takes a dispatched touch. In Firefox the flings of a finger end where the scrolling ends, with one `change` each ([output](checks/production-repaired.txt)). Nobody has tried the repaired field on a phone.
 
-**Open: a way back of 3px in Chromium without a glide.** With smooth scrolling turned off, 20 notches 165ms apart went back by 3px in the one run before the repair and in the one run after it. The cause wasn't read. The plan's readings are of a wheel with a glide, and don't cover it.
+**Open: a way back of 3px in Chromium without a glide.** With smooth scrolling turned off, 20 notches 165ms apart went back by 3px in the one run before the repair and in the one run after it. The cause wasn't read. The plan's readings are of a wheel with a glide, and don't cover it. **Answered 2026-12-28 by the architect:** it is a repair, by `repo:RD-225`'s second amendment of that day. The case is a step that the browser doesn't glide and not the setting, and it can be more than 3px ([readings](scroll-field-plan.md#steps-that-the-browser-doesnt-glide)).
 
 **Flings of a finger in Firefox** ([output](checks/production-firefox-finger.txt)): one, two and three flings, and one on a busy page, end where the scrolling ends, with one `change` each and no jump back.
 
