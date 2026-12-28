@@ -49,6 +49,31 @@ On recheck-1 of the [recheck](../reviews/carousel-1/feature-proof-recheck-claude
 - **The images,** taken here before and after the repair: `carousel-forced-colors` differs, and the other 12 are the same files. In the new one the label and the edge of the disabled item are `GrayText`, and the focused item and the third are as before. CI records the baseline.
 - **One case stays: a link item in Chromium whose label the page colors itself** is drawn in `CanvasText` when it is disabled. Chromium replaces the page's color with one of its own there, and not with the box's. `mx-link-button` does the same, and Firefox draws both in `GrayText` ([reading](checks/forced-label.txt), [probe](probes/forced-label.browser.test.ts.txt)). Of three rules for the page's element that I tried, only an `!important` color changes it, which the owner's answer to `repo:RD-127` Q1 rules out for a selected part. `repo:RD-267` accepts the case, and no row reads it.
 
+## The edge of an item in forced colors
+
+On recheck-3 of the [second recheck](../reviews/carousel-1/feature-proof-recheck-2-claude.md), by `repo:RD-123` properties 2 and 3. The edge was a border, which made the item's box 2px narrower inside. The label fades by that width, so a medium item's label was a little transparent, and it stood 1px further in.
+
+- **The edge is a pseudo-element of the visible box now,** over the item's content, as the plan proposes. The box keeps its size, so the label is opaque and in its place. Nothing else in the component's source changes.
+- **Row C40** in `carousel.spec.browser.test.ts` is 12 rows. Ten read the painted edge on each side of an item whose picture fills it: the three kinds of item, and the two that can be disabled, in `multi-browse` and in `full-screen`. Two read the label of the medium item, at the default widths and with `largemaxwidth="70"`, and compare it with the same carousel without forced colors. They take the place of the row that read the border's computed style.
+- **Its mutations** ([output](checks/production-witnesses.txt)) fail in Chromium and in Firefox alike: with a border, both rows on the label, and with an outline, all ten on the edge. C39's three fail as before.
+- **The images,** taken here before and after: `carousel-forced-colors` differs, and the other 12 are the same files. In the new one, each label is 1px further out, and the edges, the colors and the focus indicator look as before.
+- **What I saw beside it, and didn't change:** with `largemaxwidth="70"` at 412px, the large items are 56px wide, as the small one is, and the medium item is 60px. So the large items show no label, with and without forced colors.
+
+## The row on moved children
+
+On recheck-4. `parent-child-sequences.browser.test.ts` now has at most 60 sequences in the document at a time, for every link. Each group still runs in one task and is read as before, and the limit stays at 60 seconds.
+
+| The row, in WebKit | Alone | In a run of all the affected files |
+| --- | --: | --: |
+| the carousel and its items | 16.9 s | 21.9 s |
+| the tabs and their panels, the slowest | - | 23.1 s |
+
+The load was between 23 and 45. The architect read 56 to 58 seconds without the groups, at a load of about 20.
+
+**The groups lose nothing that the row found before.** I ran the three mutations of the [row's plan](../parent-child-1/parent-child-plan.md#rows) in Chromium, with the file as it was and with the groups ([output](checks/sequence-mutations.txt)). Each fails the same links in both. `H-no-release`, in `Holder.ts`, fails 7 of the 11, and so does `H-stale-list`.
+
+**A gap of the row, from before the groups:** `H-no-update` fails no link, and none of the three fails the row of the carousel, of the chip set or of the two toolbars. I didn't look for the cause, and changed nothing for it.
+
 ## A second key soon after the first
 
 On recheck-2 of the recheck, by the [plan's ruling](carousel-plan.md#a-second-key-soon-after-the-first). When the page reads the carousel at the stop of the item to bring into view, `useItemFocus` scrolls there at once and not smoothly, so Firefox no longer ends an earlier scroll between two stops. _At the stop_ is within a pixel, because the browser rounds the position that is read and a stop can be a fraction.
@@ -63,13 +88,14 @@ By `repo:RD-126` property 2, which #1175 brought with `main`. A page's own eleme
 - **The carousel finds them** by `useChildren`, as its siblings do, and they need nothing more. In every layout, from left to right and from right to left, such items have the same places, widths, snap positions and tab stop as direct ones, also after a scroll. I read that in the three engines, with a probe that I didn't keep.
 - **A slot that the wrapper hides takes its items out.** `followForwardedSlots` reports the change, as in `TabsCore.ts` and `ToolbarCore.ts`. The tab stop and the keys follow from `useRovingTabindex`. The arrangement needed one thing that the siblings don't have: it kept a place for each such item, which showed as a hole. `getShown` now leaves them out for the places, the pressed neighbors and the carousel's own tab stop.
 - **`getForwardedSlots`** is the walk that `followForwardedSlots` had inside it. The carousel uses it too.
+- **Two more rows,** on recheck-5: two wrappers of which the inner one hides its slot, and a pressed item beside a hidden slot. The recheck's R2 and R3 are W5 and W6 in the script, and each fails its row, with an open and with a closed root.
 - **A slot that a style alone hides** keeps its items' places, as an item does that a style alone hides. The tab stop and the keys leave both out.
 
 ## Rows and witnesses
 
-**Every mutation that the plan names for C1 to C39 fails its row:** [output](checks/production-witnesses.txt), and for C1 to C25 and C31 to C39 the [script](probes/witnesses.mjs). C4's, C15a's, C36's and C38's run in Firefox, and C30's and C31a's in WebKit. C32's to C35's ran in the three engines on `53a888569`, and so did `tests/carousel/` without a mutation. After the repair for a `zoom`, C15, C18 and C31 ran again, because it changes the sheet and the keyframes that they mutate, and C15a's edit follows the new sheet. The other mutations of C1 to C31 weren't run again. After the repair of recheck-2, C35's ran again in Chromium, because it changes the same line.
+**Every mutation that the plan names for C1 to C40 fails its row:** [output](checks/production-witnesses.txt), and for C1 to C25 and C31 to C40 the [script](probes/witnesses.mjs). C4's, C15a's, C36's and C38's run in Firefox, and C30's and C31a's in WebKit. C32's to C35's ran in the three engines on `53a888569`, and so did `tests/carousel/` without a mutation. After the repair for a `zoom`, C15, C18 and C31 ran again, because it changes the sheet and the keyframes that they mutate, and C15a's edit follows the new sheet. The other mutations of C1 to C31 weren't run again. After the repair of recheck-2, C35's ran again in Chromium, because it changes the same line.
 
-**The items of a wrapper** have rows in `forwarded-children.browser.test.ts`, and `roving-children.browser.test.ts` had the carousel's two interactive items already. The script's W1 to W4 fail them in Chromium. W1 is in `useChildren`, which every parent uses: 8 of its 51 failing rows are the carousel's.
+**The items of a wrapper** have rows in `forwarded-children.browser.test.ts`, and `roving-children.browser.test.ts` had the carousel's two interactive items already. The script's W1 to W6 fail them in Chromium. W1 is in `useChildren`, which every parent uses: 8 of its 51 failing rows are the carousel's.
 
 Three rows didn't fail at first, and I changed the rows:
 
@@ -98,11 +124,11 @@ Brotli bytes, with the package's size rows. No row has a ceiling for them, and n
 | Element                   |   P3 |  Now |
 | ------------------------- | ---: | ---: |
 | `mx-carousel`             | 6881 | 7370 |
-| `mx-carousel-item`        | 3186 | 3440 |
+| `mx-carousel-item`        | 3186 | 3450 |
 | `mx-carousel-button-item` | 5950 | 6230 |
-| `mx-carousel-link-item`   | 6176 | 6450 |
+| `mx-carousel-link-item`   | 6176 | 6460 |
 
-_Now_ was read with the items of a wrapper and `main` at `a3782fd28`, and Size Limit prints it to 10 bytes. I didn't attribute the growth to its causes.
+_Now_ was read on `ea79f54b9`, and Size Limit prints it to 10 bytes. I didn't attribute the growth to its causes.
 
 ## What the plan didn't foresee
 
@@ -116,6 +142,12 @@ _Now_ was read with the items of a wrapper and `main` at `a3782fd28`, and Size L
 - **The story's title** is `Containment/Carousel`, by `repo:RD-258`. `main` puts the carousel in Containment too, so its page, its tile and its place in the coverage map needed no change.
 
 ## Checks
+
+After the repairs of the second recheck, on `ea79f54b9`, one engine at a time:
+
+- **`tests/carousel/`** without the visual rows, `forwarded-children` and `parent-child-sequences` pass in Chromium (367 rows), Firefox (347, 20 skipped) and WebKit (333, 34 skipped, among them every row in forced colors).
+- **`tests/forced-colors/`** and the suite of the private properties pass in Chromium (285 rows).
+- Format, lint and typecheck of material-x, and the scan for legacy patterns, which finds nothing.
 
 With the items of a wrapper, after the merge of `main` at `a3782fd28`:
 

@@ -711,3 +711,106 @@ W4 chromium: a report of hidden or disabled moves no tab stop
     AssertionError: expected [ …(3) ] to deeply equal [ …(3) ]
   - a parent with one tab stop should be entered at the next mx-carousel-link-item of mx-carousel while the first has disabled, and at the first again aft
     AssertionError: expected [ …(3) ] to deeply equal [ …(3) ]
+
+C9, C39, C40, W5, W6 and H-no-release, 2026-12-28: witnesses.mjs on ea79f54b9, with the edge of an item drawn over its content.
+C39 and C40 ran in Firefox too. Playwright doesn't emulate forced colors in WebKit.
+W5 and W6 are R2 and R3 of the second recheck. H-no-release is the mutation of that name in .plan/parent-child-1/parent-child-plan.md.
+
+C9 chromium: the label leaves the tree when it fades
+  1 of 22 rows of tests/carousel/carousel-focus fail
+  - the roles and the names (C9) should be a list of items named by their labels, also a faded one
+    AssertionError: expected [ [ 'list', 'Places', …(1) ] ] to deeply equal [ [ 'list', 'Places', …(1) ] ]
+C39a chromium: the forced color of a disabled item is on its edge alone
+  3 of 29 rows of tests/carousel/carousel.spec fail
+  - forced colors should paint the label of mx-carousel-button-item in GrayText, disabled after it is drawn (C39)
+    AssertionError: expected { gray: false, enabled: true } to deeply equal { gray: true, enabled: false }
+  - forced colors should paint the label of mx-carousel-link-item in GrayText, disabled before it is drawn (C39)
+    AssertionError: expected { gray: false, enabled: true } to deeply equal { gray: true, enabled: false }
+  - forced colors should paint the label of mx-carousel-link-item in GrayText, disabled after it is drawn (C39)
+    AssertionError: expected { gray: false, enabled: true } to deeply equal { gray: true, enabled: false }
+C39b chromium: only a button item has the forced color on its text
+  2 of 29 rows of tests/carousel/carousel.spec fail
+  - forced colors should paint the label of mx-carousel-link-item in GrayText, disabled before it is drawn (C39)
+    AssertionError: expected { gray: false, enabled: true } to deeply equal { gray: true, enabled: false }
+  - forced colors should paint the label of mx-carousel-link-item in GrayText, disabled after it is drawn (C39)
+    AssertionError: expected { gray: false, enabled: true } to deeply equal { gray: true, enabled: false }
+C39c chromium: only a link item has the forced color on its text
+  1 of 29 rows of tests/carousel/carousel.spec fail
+  - forced colors should paint the label of mx-carousel-button-item in GrayText, disabled after it is drawn (C39)
+    AssertionError: expected { gray: false, enabled: true } to deeply equal { gray: true, enabled: false }
+C40a chromium: the edge is a border of the item's box
+  2 of 29 rows of tests/carousel/carousel.spec fail
+  - forced colors should draw the label of a medium item opaque and in its place with the default widths (C40)
+    AssertionError: expected { width: 122, …(3) } to deeply equal { width: 122, opacity: '1', …(2) }
+  - forced colors should draw the label of a medium item opaque and in its place with largemaxwidth="70" (C40)
+    AssertionError: expected { width: 60, opacity: '0.5', …(2) } to deeply equal { width: 60, opacity: '1', …(2) }
+C40b chromium: the edge is an outline inside the item's box
+  10 of 29 rows of tests/carousel/carousel.spec fail
+  - forced colors should paint the edge of mx-carousel-item, enabled in multi-browse, in CanvasText over its picture (C40)
+    AssertionError: expected { …(4) } to deeply equal { Object (left, right, ...) }
+  - forced colors should paint the edge of mx-carousel-button-item, enabled in multi-browse, in CanvasText over its picture (C40)
+    AssertionError: expected { …(4) } to deeply equal { Object (left, right, ...) }
+  - forced colors should paint the edge of mx-carousel-link-item, enabled in multi-browse, in CanvasText over its picture (C40)
+    AssertionError: expected { …(4) } to deeply equal { Object (left, right, ...) }
+  - forced colors should paint the edge of mx-carousel-button-item, disabled in multi-browse, in GrayText over its picture (C40)
+    AssertionError: expected { …(4) } to deeply equal { Object (left, right, ...) }
+W5 chromium: a hidden slot hides only what is assigned to it itself
+  2 of 116 rows of tests/forwarded-children fail
+  - a slot that hides what a wrapper with a shadow root open passes on should take the items of mx-carousel that an outer wrapper passes on out of the arr
+    AssertionError: expected [ { start: 210, width: 122 }, …(2) ] to deeply equal [ { start: 16, width: 186 }, …(2) ]
+  - a slot that hides what a wrapper with a shadow root closed passes on should take the items of mx-carousel that an outer wrapper passes on out of the a
+    AssertionError: expected [ { start: 210, width: 122 }, …(2) ] to deeply equal [ { start: 16, width: 186 }, …(2) ]
+W6 chromium: the neighbors of a pressed item are counted with the items of a hidden slot
+  2 of 116 rows of tests/forwarded-children fail
+  - a slot that hides what a wrapper with a shadow root open passes on should let the visible item beside its items give way to a pressed one in mx-carous
+    AssertionError: expected [ { start: 12, width: 194 }, …(2) ] to deeply equal [ { start: 12, width: 194 }, …(2) ]
+  - a slot that hides what a wrapper with a shadow root closed passes on should let the visible item beside its items give way to a pressed one in mx-caro
+    AssertionError: expected [ { start: 12, width: 194 }, …(2) ] to deeply equal [ { start: 12, width: 194 }, …(2) ]
+H-no-release chromium: a join doesn't run the release of the parent that holds the child
+  7 of 11 rows of tests/parent-child-sequences fail
+  - a child moved by every sequence of up to three operations in one task should have the values of the parent it is assigned to in the button groups and 
+    AssertionError: expected [ …(470) ] to deeply equal []
+  - a child moved by every sequence of up to three operations in one task should have the values of the parent it is assigned to in the navigation bar and
+    AssertionError: expected [ …(78) ] to deeply equal []
+  - a child moved by every sequence of up to three operations in one task should have the values of the parent it is assigned to in the tabs and their tab
+    AssertionError: expected [ …(78) ] to deeply equal []
+  - a child moved by every sequence of up to three operations in one task should have the values of the parent it is assigned to in the link tabs and thei
+    AssertionError: expected [ …(78) ] to deeply equal []
+C39a firefox: the forced color of a disabled item is on its edge alone
+  4 of 29 rows of tests/carousel/carousel.spec fail
+  - forced colors should paint the label of mx-carousel-button-item in GrayText, disabled before it is drawn (C39)
+    @http://127.0.0.1:23319/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel.spec.browser.test.ts?import&browserv=1798459954655:329:6
+  - forced colors should paint the label of mx-carousel-button-item in GrayText, disabled after it is drawn (C39)
+    @http://127.0.0.1:23319/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel.spec.browser.test.ts?import&browserv=1798459954655:329:6
+  - forced colors should paint the label of mx-carousel-link-item in GrayText, disabled before it is drawn (C39)
+    @http://127.0.0.1:23319/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel.spec.browser.test.ts?import&browserv=1798459954655:329:6
+  - forced colors should paint the label of mx-carousel-link-item in GrayText, disabled after it is drawn (C39)
+    @http://127.0.0.1:23319/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel.spec.browser.test.ts?import&browserv=1798459954655:329:6
+C39b firefox: only a button item has the forced color on its text
+  2 of 29 rows of tests/carousel/carousel.spec fail
+  - forced colors should paint the label of mx-carousel-link-item in GrayText, disabled before it is drawn (C39)
+    @http://127.0.0.1:23316/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel.spec.browser.test.ts?import&browserv=1798459972917:329:6
+  - forced colors should paint the label of mx-carousel-link-item in GrayText, disabled after it is drawn (C39)
+    @http://127.0.0.1:23316/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel.spec.browser.test.ts?import&browserv=1798459972917:329:6
+C39c firefox: only a link item has the forced color on its text
+  2 of 29 rows of tests/carousel/carousel.spec fail
+  - forced colors should paint the label of mx-carousel-button-item in GrayText, disabled before it is drawn (C39)
+    @http://127.0.0.1:23316/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel.spec.browser.test.ts?import&browserv=1798459994101:329:6
+  - forced colors should paint the label of mx-carousel-button-item in GrayText, disabled after it is drawn (C39)
+    @http://127.0.0.1:23316/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel.spec.browser.test.ts?import&browserv=1798459994101:329:6
+C40a firefox: the edge is a border of the item's box
+  2 of 29 rows of tests/carousel/carousel.spec fail
+  - forced colors should draw the label of a medium item opaque and in its place with the default widths (C40)
+    @http://127.0.0.1:23316/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel.spec.browser.test.ts?import&browserv=1798460012752:300:18
+  - forced colors should draw the label of a medium item opaque and in its place with largemaxwidth="70" (C40)
+    @http://127.0.0.1:23316/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel.spec.browser.test.ts?import&browserv=1798460012752:300:18
+C40b firefox: the edge is an outline inside the item's box
+  10 of 29 rows of tests/carousel/carousel.spec fail
+  - forced colors should paint the edge of mx-carousel-item, enabled in multi-browse, in CanvasText over its picture (C40)
+    @http://127.0.0.1:23318/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel.spec.browser.test.ts?import&browserv=1798460036226:258:36
+  - forced colors should paint the edge of mx-carousel-button-item, enabled in multi-browse, in CanvasText over its picture (C40)
+    @http://127.0.0.1:23318/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel.spec.browser.test.ts?import&browserv=1798460036226:258:36
+  - forced colors should paint the edge of mx-carousel-link-item, enabled in multi-browse, in CanvasText over its picture (C40)
+    @http://127.0.0.1:23318/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel.spec.browser.test.ts?import&browserv=1798460036226:258:36
+  - forced colors should paint the edge of mx-carousel-button-item, disabled in multi-browse, in GrayText over its picture (C40)
+    @http://127.0.0.1:23318/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel.spec.browser.test.ts?import&browserv=1798460036226:258:36
