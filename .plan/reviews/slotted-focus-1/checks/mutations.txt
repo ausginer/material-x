@@ -1,0 +1,502 @@
+Mutations of openDialog and focuses at 6e283c82e, 2026-12-28, on bottom-sheet, dialog, side-sheet, side-sheet-change and useDialogLayer (.browser files), one engine at a time.
+
+# chromium, no mutation
+{"passed":390} files 5 suitesFailed 0
+
+# firefox, no mutation
+{"skipped":13,"passed":377} files 5 suitesFailed 0
+
+# webkit, no mutation
+{"passed":366,"skipped":24} files 5 suitesFailed 0
+
+# chromium, the source of 1e7e0e20a
+{"passed":375,"failed":15} files 5 suitesFailed 3
+  F bottom-sheet mx-bottom-sheet initial focus (B11) a modal sheet should focus the button after a page’s element that has a button in it
+  F bottom-sheet mx-bottom-sheet initial focus (B11) a modal sheet should focus the button after a page’s element that has a frame in it
+  F bottom-sheet mx-bottom-sheet initial focus (B11) a modal sheet should focus the dialog around a page’s element alone that has a button in it
+  F bottom-sheet mx-bottom-sheet initial focus (B11) a standard sheet should focus the button after a page’s element that has a button in it
+  F bottom-sheet mx-bottom-sheet initial focus (B11) a standard sheet should focus the button after a page’s element that has a frame in it
+  F bottom-sheet mx-bottom-sheet initial focus (B11) a standard sheet should focus the dialog around a page’s element alone that has a button in it
+  F dialog mx-dialog initial focus (D12) should focus the button after a page’s element that has a button in it
+  F dialog mx-dialog initial focus (D12) should focus the button after a page’s element that has a frame in it
+  F dialog mx-dialog initial focus (D12) should focus the dialog around a page’s element alone that has a button in it
+  F side-sheet mx-side-sheet focus (S9) a modal sheet should focus the button after a page’s element that has a button in it
+  F side-sheet mx-side-sheet focus (S9) a modal sheet should focus the button after a page’s element that has a frame in it
+  F side-sheet mx-side-sheet focus (S9) a modal sheet should focus the dialog around a page’s element alone that has a button in it
+  F side-sheet mx-side-sheet focus (S9) a standard sheet should focus the button after a page’s element that has a button in it
+  F side-sheet mx-side-sheet focus (S9) a standard sheet should focus the button after a page’s element that has a frame in it
+  F side-sheet mx-side-sheet focus (S9) a standard sheet should focus the dialog around a page’s element alone that has a button in it
+
+# firefox, the source of 1e7e0e20a
+{"skipped":13,"passed":377} files 5 suitesFailed 0
+
+# webkit, the source of 1e7e0e20a
+{"passed":366,"skipped":24} files 5 suitesFailed 0
+
+# chromium, no inert content, and the dialog's focus() after the native opening
+{"passed":385,"failed":5} files 5 suitesFailed 3
+  F bottom-sheet mx-bottom-sheet initial focus (B11) a modal sheet should focus a text field with no blur event on it
+  F bottom-sheet mx-bottom-sheet initial focus (B11) a standard sheet should focus a text field with no blur event on it
+  F dialog mx-dialog initial focus (D12) should focus a text field with no blur event on it
+  F side-sheet mx-side-sheet focus (S9) a modal sheet should focus a text field with no blur event on it
+  F side-sheet mx-side-sheet focus (S9) a standard sheet should focus a text field with no blur event on it
+
+# firefox, no inert content, and the dialog's focus() after the native opening
+{"skipped":13,"passed":377} files 5 suitesFailed 0
+
+# webkit, no inert content, and the dialog's focus() after the native opening
+{"passed":366,"skipped":24} files 5 suitesFailed 0
+
+# chromium, the dialog inert, and not its content
+{"passed":386,"failed":4} files 5 suitesFailed 2
+  F bottom-sheet mx-bottom-sheet initial focus (B11) a modal sheet should take the focus from the opener, whose blur event names the sheet
+  F bottom-sheet mx-bottom-sheet initial focus (B11) a standard sheet should take the focus from the opener, whose blur event names the sheet
+  F useDialogLayer useDialogLayer: a closing should give a closing standard dialog no focus and no press, which the page gets
+  F useDialogLayer useDialogLayer: the opening should return focus from a standard dialog that closed and opened in one task
+
+# firefox, the dialog inert, and not its content
+{"skipped":13,"passed":375,"failed":2} files 5 suitesFailed 1
+  F bottom-sheet mx-bottom-sheet initial focus (B11) a modal sheet should take the focus from the opener, whose blur event names the sheet
+  F bottom-sheet mx-bottom-sheet initial focus (B11) a standard sheet should take the focus from the opener, whose blur event names the sheet
+
+# webkit, the dialog inert, and not its content
+{"passed":364,"skipped":24,"failed":2} files 5 suitesFailed 1
+  F bottom-sheet mx-bottom-sheet initial focus (B11) a modal sheet should take the focus from the opener, whose blur event names the sheet
+  F bottom-sheet mx-bottom-sheet initial focus (B11) a standard sheet should take the focus from the opener, whose blur event names the sheet
+
+# chromium, every frame counts as focused
+{"passed":385,"failed":5} files 5 suitesFailed 3
+  F bottom-sheet mx-bottom-sheet initial focus (B11) a modal sheet should focus the button before a hidden frame with autofocus, and no other slotted element
+  F bottom-sheet mx-bottom-sheet initial focus (B11) a standard sheet should focus the button before a hidden frame with autofocus, and no other slotted element
+  F dialog mx-dialog initial focus (D12) should focus the button before a hidden frame with autofocus, and no other slotted element
+  F side-sheet mx-side-sheet focus (S9) a modal sheet should focus the button before a hidden frame with autofocus, and no other slotted element
+  F side-sheet mx-side-sheet focus (S9) a standard sheet should focus the button before a hidden frame with autofocus, and no other slotted element
+
+# firefox, every frame counts as focused
+{"skipped":13,"passed":372,"failed":5} files 5 suitesFailed 3
+  F bottom-sheet mx-bottom-sheet initial focus (B11) a modal sheet should focus the button before a hidden frame with autofocus, and no other slotted element
+  F bottom-sheet mx-bottom-sheet initial focus (B11) a standard sheet should focus the button before a hidden frame with autofocus, and no other slotted element
+  F dialog mx-dialog initial focus (D12) should focus the button before a hidden frame with autofocus, and no other slotted element
+  F side-sheet mx-side-sheet focus (S9) a modal sheet should focus the button before a hidden frame with autofocus, and no other slotted element
+  F side-sheet mx-side-sheet focus (S9) a standard sheet should focus the button before a hidden frame with autofocus, and no other slotted element
+
+# webkit, every frame counts as focused
+{"passed":361,"skipped":24,"failed":5} files 5 suitesFailed 3
+  F bottom-sheet mx-bottom-sheet initial focus (B11) a modal sheet should focus the button before a hidden frame with autofocus, and no other slotted element
+  F bottom-sheet mx-bottom-sheet initial focus (B11) a standard sheet should focus the button before a hidden frame with autofocus, and no other slotted element
+  F dialog mx-dialog initial focus (D12) should focus the button before a hidden frame with autofocus, and no other slotted element
+  F side-sheet mx-side-sheet focus (S9) a modal sheet should focus the button before a hidden frame with autofocus, and no other slotted element
+  F side-sheet mx-side-sheet focus (S9) a standard sheet should focus the button before a hidden frame with autofocus, and no other slotted element
+
+# chromium, the content stays inert
+{"failed":137,"passed":253} files 5 suitesFailed 5
+  F bottom-sheet mx-bottom-sheet scrolling (B2) should keep the page in place when the wheel scrolls the content past its end
+  F bottom-sheet mx-bottom-sheet handle (B5) should toggle expanded on a click, with one change each time
+  F bottom-sheet mx-bottom-sheet handle (B5) should toggle expanded on Space, with one change each time
+  F bottom-sheet mx-bottom-sheet handle (B5) should toggle expanded on Enter, with one change each time
+  F bottom-sheet mx-bottom-sheet handle (B5) should be reached by Tab before the slotted button, after nothing but the dialog
+  F bottom-sheet mx-bottom-sheet long text (B19) should scroll from the keyboard after Tab from the handle, where the browser stops at a scroller
+  F bottom-sheet mx-bottom-sheet long text (B19) should focus a text with tabindex="0" at the opening, and scroll from the keyboard
+  F bottom-sheet mx-bottom-sheet names (B6) in the tree should expose a dialog and a button with their names
+  F bottom-sheet mx-bottom-sheet names (B6) in the tree should expose a dialog that a slotted heading names
+  F bottom-sheet mx-bottom-sheet variants (B9) a modal sheet should do nothing on the method that opened it
+  F bottom-sheet mx-bottom-sheet variants (B9) a standard sheet should do nothing on the method that opened it
+  F bottom-sheet mx-bottom-sheet initial focus (B11) a modal sheet should focus a slotted element with autofocus
+  F bottom-sheet mx-bottom-sheet initial focus (B11) a modal sheet should focus a frame with autofocus, after a button, and no other slotted element
+  F bottom-sheet mx-bottom-sheet initial focus (B11) a modal sheet should focus a frame before a button, and no other slotted element
+  F bottom-sheet mx-bottom-sheet initial focus (B11) a modal sheet should focus a frame of another origin with autofocus, after a button, and no other slotted element
+  F bottom-sheet mx-bottom-sheet initial focus (B11) a modal sheet should focus the button before a hidden frame with autofocus, and no other slotted element
+  F bottom-sheet mx-bottom-sheet initial focus (B11) a modal sheet should focus the button after a page’s element that has a button in it
+  F bottom-sheet mx-bottom-sheet initial focus (B11) a modal sheet should focus the button after a page’s element that has a frame in it
+  F bottom-sheet mx-bottom-sheet initial focus (B11) a modal sheet should focus a text field with no blur event on it
+  F bottom-sheet mx-bottom-sheet initial focus (B11) a modal sheet should focus the first slotted element that takes focus, and not the handle
+  F bottom-sheet mx-bottom-sheet initial focus (B11) a standard sheet should focus a slotted element with autofocus
+  F bottom-sheet mx-bottom-sheet initial focus (B11) a standard sheet should focus a frame with autofocus, after a button, and no other slotted element
+  F bottom-sheet mx-bottom-sheet initial focus (B11) a standard sheet should focus a frame before a button, and no other slotted element
+  F bottom-sheet mx-bottom-sheet initial focus (B11) a standard sheet should focus a frame of another origin with autofocus, after a button, and no other slotted element
+  F bottom-sheet mx-bottom-sheet initial focus (B11) a standard sheet should focus the button before a hidden frame with autofocus, and no other slotted element
+  F bottom-sheet mx-bottom-sheet initial focus (B11) a standard sheet should focus the button after a page’s element that has a button in it
+  F bottom-sheet mx-bottom-sheet initial focus (B11) a standard sheet should focus the button after a page’s element that has a frame in it
+  F bottom-sheet mx-bottom-sheet initial focus (B11) a standard sheet should focus a text field with no blur event on it
+  F bottom-sheet mx-bottom-sheet initial focus (B11) a standard sheet should focus the first slotted element that takes focus, and not the handle
+  F dialog mx-dialog opening (D11) should keep the focus and the return value on showModal() of an open dialog, as a native dialog does
+  F dialog mx-dialog initial focus (D12) should focus a slotted action with autofocus
+  F dialog mx-dialog initial focus (D12) should focus the first action of a basic dialog with a paragraph
+  F dialog mx-dialog initial focus (D12) should focus the close button of a full-screen dialog
+  F dialog mx-dialog initial focus (D12) should focus the first action, and not a field of a slotted form
+  F dialog mx-dialog initial focus (D12) should focus a frame with autofocus, after a button, and no other slotted element
+  F dialog mx-dialog initial focus (D12) should focus a frame before a button, and no other slotted element
+  F dialog mx-dialog initial focus (D12) should focus a frame of another origin with autofocus, after a button, and no other slotted element
+  F dialog mx-dialog initial focus (D12) should focus the button before a hidden frame with autofocus, and no other slotted element
+  F dialog mx-dialog initial focus (D12) should focus the button after a page’s element that has a button in it
+  F dialog mx-dialog initial focus (D12) should focus the button after a page’s element that has a frame in it
+  F dialog mx-dialog initial focus (D12) should focus a text field with no blur event on it
+  F dialog mx-dialog initial focus (D12) should focus a frame with autofocus in a closed shadow tree of the page
+  F dialog mx-dialog scrolling (D4) should keep the headline and the actions in place while the content scrolls
+  F dialog mx-dialog scrolling (D4) should keep the page in place when the wheel scrolls the content past its end
+  F dialog mx-dialog long text, basic (#1051) should scroll from the keyboard after Tab from the dialog, where the browser stops at a scroller
+  F dialog mx-dialog long text, basic (#1051) should focus the first action at the opening
+  F dialog mx-dialog long text, basic (#1051) should focus a text with tabindex="0" at the opening, and scroll from the keyboard
+  F dialog mx-dialog long text, full-screen (#1051) should scroll from the keyboard after Tab from the dialog, where the browser stops at a scroller
+  F dialog mx-dialog long text, full-screen (#1051) should focus the first action at the opening
+  F dialog mx-dialog long text, full-screen (#1051) should focus a text with tabindex="0" at the opening, and scroll from the keyboard
+  F dialog mx-dialog over a dialog (D14) should close only the basic dialog on Escape, and return focus to the action
+  F dialog mx-dialog Tab (D15) should move Tab through the close button, the content’s field, then the actions
+  F dialog mx-dialog Tab (D15) should move Shift+Tab back through them
+  F dialog mx-dialog accessibility tree (D16) should expose a dialog named by the slotted headline, which keeps its heading role
+  F dialog mx-dialog accessibility tree (D16) should expose an alertdialog described by its content
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) should keep the caret and the selection of a field that a person types in, mx-text-field
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) should keep the caret and the selection of a field that a person types in, mx-multiline-text-field
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) should keep the caret and the selection of a field that a person types in, textarea
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) should keep the caret and the selection of a field that a person types in, input type="text"
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) should keep the caret and the selection of a field that a person types in, input type="search"
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) should keep the caret and the selection of a field that a person types in, input type="password"
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) should keep the caret and the selection of a field that a person types in, input type="email"
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) should keep the caret and the selection of a field that a person types in, input type="number"
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) should keep the caret and the selection of a field that a person types in, input type="tel"
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) should keep the caret and the selection of a field that a person types in, input type="url"
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) should keep focus on the remove button of an input chip
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) should keep focus on the second field of test-fields, reached by Tab from its first
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) should keep focus on the second field of test-delegating-fields, reached by Tab from its first
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) should keep focus and the caret in a closed shadow tree around the sheet
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) should keep focus in a frame whose field a press focused
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) should let a person type on in a frame’s field that the page focuses right after the change
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) should keep focus on the scroller that Tab reached, where the browser stops at one
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) should focus no other element of the sheet meanwhile
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) should move focus to the sheet itself, where a Space presses nothing, when a closed shadow tree takes none
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) should move focus to the sheet itself, where a Space presses nothing, from the item of an auto popover, which closes
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) should keep the caret and the selection of a field that a person types in, mx-text-field
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) should keep the caret and the selection of a field that a person types in, mx-multiline-text-field
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) should keep the caret and the selection of a field that a person types in, textarea
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) should keep the caret and the selection of a field that a person types in, input type="text"
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) should keep the caret and the selection of a field that a person types in, input type="search"
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) should keep the caret and the selection of a field that a person types in, input type="password"
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) should keep the caret and the selection of a field that a person types in, input type="email"
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) should keep the caret and the selection of a field that a person types in, input type="number"
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) should keep the caret and the selection of a field that a person types in, input type="tel"
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) should keep the caret and the selection of a field that a person types in, input type="url"
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) should keep focus on the remove button of an input chip
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) should keep focus on the second field of test-fields, reached by Tab from its first
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) should keep focus on the second field of test-delegating-fields, reached by Tab from its first
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) should keep focus and the caret in a closed shadow tree around the sheet
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) should keep focus in a frame whose field a press focused
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) should let a person type on in a frame’s field that the page focuses right after the change
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) should keep focus on the scroller that Tab reached, where the browser stops at one
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) should focus no other element of the sheet meanwhile
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) should move focus to the sheet itself, where a Space presses nothing, when a closed shadow tree takes none
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) should move focus to the sheet itself, where a Space presses nothing, from the item of an auto popover, which closes
+  F side-sheet-change mx-side-sheet change with the page’s dialog open over it (S8, S23) should keep the caret when the page changes the sheet in the dialog’s close event
+  F side-sheet mx-side-sheet scrolling, modal (S2) should keep the page in place when the wheel scrolls the content past its end
+  F side-sheet mx-side-sheet scrolling, standard (S2) should keep the page in place when the wheel scrolls the content past its end
+  F side-sheet mx-side-sheet close reasons (S7) a modal sheet should do nothing on the method that opened it
+  F side-sheet mx-side-sheet close reasons (S7) a standard sheet should do nothing on the method that opened it
+  F side-sheet mx-side-sheet change of variant (S8) to the modal sheet should keep the focus, the caret, the scroll position and returnValue, fire nothing and move nothing
+  F side-sheet mx-side-sheet change of variant (S8) to the standard sheet should keep the focus, the caret, the scroll position and returnValue, fire nothing and move nothing
+  F side-sheet mx-side-sheet focus (S9) a modal sheet should focus a slotted element with autofocus
+  F side-sheet mx-side-sheet focus (S9) a modal sheet should focus a frame with autofocus, after a button, and no other slotted element
+  F side-sheet mx-side-sheet focus (S9) a modal sheet should focus a frame before a button, and no other slotted element
+  F side-sheet mx-side-sheet focus (S9) a modal sheet should focus a frame of another origin with autofocus, after a button, and no other slotted element
+  F side-sheet mx-side-sheet focus (S9) a modal sheet should focus the button before a hidden frame with autofocus, and no other slotted element
+  F side-sheet mx-side-sheet focus (S9) a modal sheet should focus the button after a page’s element that has a button in it
+  F side-sheet mx-side-sheet focus (S9) a modal sheet should focus the button after a page’s element that has a frame in it
+  F side-sheet mx-side-sheet focus (S9) a modal sheet should focus a text field with no blur event on it
+  F side-sheet mx-side-sheet focus (S9) a modal sheet should focus the first slotted element that takes focus, in the template’s order
+  F side-sheet mx-side-sheet focus (S9) a modal sheet should focus the first element that a page’s own element passes on to it
+  F side-sheet mx-side-sheet focus (S9) a modal sheet should be passed by Tab in the order back, close, content, actions, with no stop but the browser’s own
+  F side-sheet mx-side-sheet focus (S9) a standard sheet should focus a slotted element with autofocus
+  F side-sheet mx-side-sheet focus (S9) a standard sheet should focus a frame with autofocus, after a button, and no other slotted element
+  F side-sheet mx-side-sheet focus (S9) a standard sheet should focus a frame before a button, and no other slotted element
+  F side-sheet mx-side-sheet focus (S9) a standard sheet should focus a frame of another origin with autofocus, after a button, and no other slotted element
+  F side-sheet mx-side-sheet focus (S9) a standard sheet should focus the button before a hidden frame with autofocus, and no other slotted element
+  F side-sheet mx-side-sheet focus (S9) a standard sheet should focus the button after a page’s element that has a button in it
+  F side-sheet mx-side-sheet focus (S9) a standard sheet should focus the button after a page’s element that has a frame in it
+  F side-sheet mx-side-sheet focus (S9) a standard sheet should focus a text field with no blur event on it
+  F side-sheet mx-side-sheet focus (S9) a standard sheet should focus the first slotted element that takes focus, in the template’s order
+  F side-sheet mx-side-sheet focus (S9) a standard sheet should focus the first element that a page’s own element passes on to it
+  F side-sheet mx-side-sheet focus (S9) a standard sheet should be passed by Tab in the order back, close, content, actions, with no stop but the browser’s own
+  F side-sheet mx-side-sheet names (S10) in the tree a modal sheet should expose a dialog, with aria-label null named Filters, and nothing while it closes
+  F side-sheet mx-side-sheet names (S10) in the tree a standard sheet should expose a dialog, with aria-label null named Filters, and nothing while it closes
+  F side-sheet mx-side-sheet opening inside another popover’s change (S19) should throw from showModal(), leave a standard sheet as it was, and change it after the event
+  F side-sheet mx-side-sheet long text (S20) a modal sheet should scroll from the keyboard after Tab from the close button, where the browser stops at a scroller
+  F side-sheet mx-side-sheet long text (S20) a modal sheet should scroll from the keyboard with focus on a text with tabindex="0"
+  F side-sheet mx-side-sheet long text (S20) a standard sheet should scroll from the keyboard after Tab from the close button, where the browser stops at a scroller
+  F side-sheet mx-side-sheet long text (S20) a standard sheet should scroll from the keyboard with focus on a text with tabindex="0"
+  F side-sheet mx-side-sheet move or removal (S21) should keep a standard sheet open, at its width with no motion, when it is appended to another layout
+  F side-sheet mx-side-sheet move or removal (S21) should keep a standard sheet open, at its width with no motion, when it is removed, and connected again a frame later
+  F useDialogLayer useDialogLayer: an in-page dialog a change to the modal dialog should keep the focus and the caret, draw no motion and fire nothing
+  F useDialogLayer useDialogLayer: an in-page dialog a change to the standard dialog should keep the focus and the caret, draw no motion and fire nothing
+  F useDialogLayer useDialogLayer: an in-page dialog should leave no element focused at a change to the standard dialog when none was
+  F useDialogLayer useDialogLayer: an in-page dialog should leave an open dialog as it was when the change to the modal one is refused
+
+# firefox, the content stays inert
+{"skipped":13,"passed":249,"failed":128} files 5 suitesFailed 5
+  F bottom-sheet mx-bottom-sheet handle (B5) should toggle expanded on a click, with one change each time
+  F bottom-sheet mx-bottom-sheet handle (B5) should toggle expanded on Space, with one change each time
+  F bottom-sheet mx-bottom-sheet handle (B5) should toggle expanded on Enter, with one change each time
+  F bottom-sheet mx-bottom-sheet handle (B5) should be reached by Tab before the slotted button, after nothing but the dialog
+  F bottom-sheet mx-bottom-sheet long text (B19) should scroll from the keyboard after Tab from the handle, where the browser stops at a scroller
+  F bottom-sheet mx-bottom-sheet long text (B19) should focus a text with tabindex="0" at the opening, and scroll from the keyboard
+  F bottom-sheet mx-bottom-sheet variants (B9) a modal sheet should do nothing on the method that opened it
+  F bottom-sheet mx-bottom-sheet variants (B9) a standard sheet should do nothing on the method that opened it
+  F bottom-sheet mx-bottom-sheet initial focus (B11) a modal sheet should focus a slotted element with autofocus
+  F bottom-sheet mx-bottom-sheet initial focus (B11) a modal sheet should focus a frame with autofocus, after a button, and no other slotted element
+  F bottom-sheet mx-bottom-sheet initial focus (B11) a modal sheet should focus a frame before a button, and no other slotted element
+  F bottom-sheet mx-bottom-sheet initial focus (B11) a modal sheet should focus a frame of another origin with autofocus, after a button, and no other slotted element
+  F bottom-sheet mx-bottom-sheet initial focus (B11) a modal sheet should focus the button before a hidden frame with autofocus, and no other slotted element
+  F bottom-sheet mx-bottom-sheet initial focus (B11) a modal sheet should focus the button after a page’s element that has a button in it
+  F bottom-sheet mx-bottom-sheet initial focus (B11) a modal sheet should focus the button after a page’s element that has a frame in it
+  F bottom-sheet mx-bottom-sheet initial focus (B11) a modal sheet should focus a text field with no blur event on it
+  F bottom-sheet mx-bottom-sheet initial focus (B11) a modal sheet should focus the first slotted element that takes focus, and not the handle
+  F bottom-sheet mx-bottom-sheet initial focus (B11) a standard sheet should focus a slotted element with autofocus
+  F bottom-sheet mx-bottom-sheet initial focus (B11) a standard sheet should focus a frame with autofocus, after a button, and no other slotted element
+  F bottom-sheet mx-bottom-sheet initial focus (B11) a standard sheet should focus a frame before a button, and no other slotted element
+  F bottom-sheet mx-bottom-sheet initial focus (B11) a standard sheet should focus a frame of another origin with autofocus, after a button, and no other slotted element
+  F bottom-sheet mx-bottom-sheet initial focus (B11) a standard sheet should focus the button before a hidden frame with autofocus, and no other slotted element
+  F bottom-sheet mx-bottom-sheet initial focus (B11) a standard sheet should focus the button after a page’s element that has a button in it
+  F bottom-sheet mx-bottom-sheet initial focus (B11) a standard sheet should focus the button after a page’s element that has a frame in it
+  F bottom-sheet mx-bottom-sheet initial focus (B11) a standard sheet should focus a text field with no blur event on it
+  F bottom-sheet mx-bottom-sheet initial focus (B11) a standard sheet should focus the first slotted element that takes focus, and not the handle
+  F dialog mx-dialog opening (D11) should keep the focus and the return value on showModal() of an open dialog, as a native dialog does
+  F dialog mx-dialog initial focus (D12) should focus a slotted action with autofocus
+  F dialog mx-dialog initial focus (D12) should focus the first action of a basic dialog with a paragraph
+  F dialog mx-dialog initial focus (D12) should focus the close button of a full-screen dialog
+  F dialog mx-dialog initial focus (D12) should focus the first action, and not a field of a slotted form
+  F dialog mx-dialog initial focus (D12) should focus a frame with autofocus, after a button, and no other slotted element
+  F dialog mx-dialog initial focus (D12) should focus a frame before a button, and no other slotted element
+  F dialog mx-dialog initial focus (D12) should focus a frame of another origin with autofocus, after a button, and no other slotted element
+  F dialog mx-dialog initial focus (D12) should focus the button before a hidden frame with autofocus, and no other slotted element
+  F dialog mx-dialog initial focus (D12) should focus the button after a page’s element that has a button in it
+  F dialog mx-dialog initial focus (D12) should focus the button after a page’s element that has a frame in it
+  F dialog mx-dialog initial focus (D12) should focus a text field with no blur event on it
+  F dialog mx-dialog initial focus (D12) should focus a frame with autofocus in a closed shadow tree of the page
+  F dialog mx-dialog scrolling (D4) should keep the headline and the actions in place while the content scrolls
+  F dialog mx-dialog long text, basic (#1051) should scroll from the keyboard after Tab from the dialog, where the browser stops at a scroller
+  F dialog mx-dialog long text, basic (#1051) should focus the first action at the opening
+  F dialog mx-dialog long text, basic (#1051) should focus a text with tabindex="0" at the opening, and scroll from the keyboard
+  F dialog mx-dialog long text, full-screen (#1051) should scroll from the keyboard after Tab from the dialog, where the browser stops at a scroller
+  F dialog mx-dialog long text, full-screen (#1051) should focus the first action at the opening
+  F dialog mx-dialog long text, full-screen (#1051) should focus a text with tabindex="0" at the opening, and scroll from the keyboard
+  F dialog mx-dialog over a dialog (D14) should close only the basic dialog on Escape, and return focus to the action
+  F dialog mx-dialog Tab (D15) should move Tab through the close button, the content’s field, then the actions
+  F dialog mx-dialog Tab (D15) should move Shift+Tab back through them
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) should keep the caret and the selection of a field that a person types in, mx-text-field
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) should keep the caret and the selection of a field that a person types in, mx-multiline-text-field
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) should keep the caret and the selection of a field that a person types in, textarea
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) should keep the caret and the selection of a field that a person types in, input type="text"
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) should keep the caret and the selection of a field that a person types in, input type="search"
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) should keep the caret and the selection of a field that a person types in, input type="password"
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) should keep the caret and the selection of a field that a person types in, input type="email"
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) should keep the caret and the selection of a field that a person types in, input type="number"
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) should keep the caret and the selection of a field that a person types in, input type="tel"
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) should keep the caret and the selection of a field that a person types in, input type="url"
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) should keep focus on the remove button of an input chip
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) should keep focus on the second field of test-fields, reached by Tab from its first
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) should keep focus on the second field of test-delegating-fields, reached by Tab from its first
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) should keep focus and the caret in a closed shadow tree around the sheet
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) should keep focus in a frame whose field a press focused
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) should let a person type on in a frame’s field that the page focuses right after the change
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) should keep focus on the scroller that Tab reached, where the browser stops at one
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) should focus no other element of the sheet meanwhile
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) should move focus to the sheet itself, where a Space presses nothing, when a closed shadow tree takes none
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) should move focus to the sheet itself, where a Space presses nothing, from the item of an auto popover, which closes
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) should keep the caret and the selection of a field that a person types in, mx-text-field
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) should keep the caret and the selection of a field that a person types in, mx-multiline-text-field
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) should keep the caret and the selection of a field that a person types in, textarea
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) should keep the caret and the selection of a field that a person types in, input type="text"
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) should keep the caret and the selection of a field that a person types in, input type="search"
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) should keep the caret and the selection of a field that a person types in, input type="password"
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) should keep the caret and the selection of a field that a person types in, input type="email"
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) should keep the caret and the selection of a field that a person types in, input type="number"
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) should keep the caret and the selection of a field that a person types in, input type="tel"
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) should keep the caret and the selection of a field that a person types in, input type="url"
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) should keep focus on the remove button of an input chip
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) should keep focus on the second field of test-fields, reached by Tab from its first
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) should keep focus on the second field of test-delegating-fields, reached by Tab from its first
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) should keep focus and the caret in a closed shadow tree around the sheet
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) should keep focus in a frame whose field a press focused
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) should let a person type on in a frame’s field that the page focuses right after the change
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) should keep focus on the scroller that Tab reached, where the browser stops at one
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) should focus no other element of the sheet meanwhile
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) should move focus to the sheet itself, where a Space presses nothing, when a closed shadow tree takes none
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) should move focus to the sheet itself, where a Space presses nothing, from the item of an auto popover, which closes
+  F side-sheet-change mx-side-sheet change with the page’s dialog open over it (S8, S23) should keep the caret when the page changes the sheet in the dialog’s close event
+  F side-sheet mx-side-sheet close reasons (S7) a modal sheet should do nothing on the method that opened it
+  F side-sheet mx-side-sheet close reasons (S7) a standard sheet should do nothing on the method that opened it
+  F side-sheet mx-side-sheet change of variant (S8) to the modal sheet should keep the focus, the caret, the scroll position and returnValue, fire nothing and move nothing
+  F side-sheet mx-side-sheet change of variant (S8) to the standard sheet should keep the focus, the caret, the scroll position and returnValue, fire nothing and move nothing
+  F side-sheet mx-side-sheet change of variant (S8) should leave focus on nothing at a change to the standard sheet
+  F side-sheet mx-side-sheet focus (S9) a modal sheet should focus a slotted element with autofocus
+  F side-sheet mx-side-sheet focus (S9) a modal sheet should focus a frame with autofocus, after a button, and no other slotted element
+  F side-sheet mx-side-sheet focus (S9) a modal sheet should focus a frame before a button, and no other slotted element
+  F side-sheet mx-side-sheet focus (S9) a modal sheet should focus a frame of another origin with autofocus, after a button, and no other slotted element
+  F side-sheet mx-side-sheet focus (S9) a modal sheet should focus the button before a hidden frame with autofocus, and no other slotted element
+  F side-sheet mx-side-sheet focus (S9) a modal sheet should focus the button after a page’s element that has a button in it
+  F side-sheet mx-side-sheet focus (S9) a modal sheet should focus the button after a page’s element that has a frame in it
+  F side-sheet mx-side-sheet focus (S9) a modal sheet should focus a text field with no blur event on it
+  F side-sheet mx-side-sheet focus (S9) a modal sheet should focus the first slotted element that takes focus, in the template’s order
+  F side-sheet mx-side-sheet focus (S9) a modal sheet should focus the first element that a page’s own element passes on to it
+  F side-sheet mx-side-sheet focus (S9) a modal sheet should be passed by Tab in the order back, close, content, actions, with no stop but the browser’s own
+  F side-sheet mx-side-sheet focus (S9) a standard sheet should focus a slotted element with autofocus
+  F side-sheet mx-side-sheet focus (S9) a standard sheet should focus a frame with autofocus, after a button, and no other slotted element
+  F side-sheet mx-side-sheet focus (S9) a standard sheet should focus a frame before a button, and no other slotted element
+  F side-sheet mx-side-sheet focus (S9) a standard sheet should focus a frame of another origin with autofocus, after a button, and no other slotted element
+  F side-sheet mx-side-sheet focus (S9) a standard sheet should focus the button before a hidden frame with autofocus, and no other slotted element
+  F side-sheet mx-side-sheet focus (S9) a standard sheet should focus the button after a page’s element that has a button in it
+  F side-sheet mx-side-sheet focus (S9) a standard sheet should focus the button after a page’s element that has a frame in it
+  F side-sheet mx-side-sheet focus (S9) a standard sheet should focus a text field with no blur event on it
+  F side-sheet mx-side-sheet focus (S9) a standard sheet should focus the first slotted element that takes focus, in the template’s order
+  F side-sheet mx-side-sheet focus (S9) a standard sheet should focus the first element that a page’s own element passes on to it
+  F side-sheet mx-side-sheet focus (S9) a standard sheet should be passed by Tab in the order back, close, content, actions, with no stop but the browser’s own
+  F side-sheet mx-side-sheet opening inside another popover’s change (S19) should throw from showModal(), leave a standard sheet as it was, and change it after the event
+  F side-sheet mx-side-sheet long text (S20) a modal sheet should scroll from the keyboard after Tab from the close button, where the browser stops at a scroller
+  F side-sheet mx-side-sheet long text (S20) a modal sheet should scroll from the keyboard with focus on a text with tabindex="0"
+  F side-sheet mx-side-sheet long text (S20) a standard sheet should scroll from the keyboard after Tab from the close button, where the browser stops at a scroller
+  F side-sheet mx-side-sheet long text (S20) a standard sheet should scroll from the keyboard with focus on a text with tabindex="0"
+  F side-sheet mx-side-sheet move or removal (S21) should keep a standard sheet open, at its width with no motion, when it is appended to another layout
+  F side-sheet mx-side-sheet move or removal (S21) should keep a standard sheet open, at its width with no motion, when it is removed, and connected again a frame later
+  F useDialogLayer useDialogLayer: an in-page dialog a change to the modal dialog should keep the focus and the caret, draw no motion and fire nothing
+  F useDialogLayer useDialogLayer: an in-page dialog a change to the standard dialog should keep the focus and the caret, draw no motion and fire nothing
+  F useDialogLayer useDialogLayer: an in-page dialog should leave no element focused at a change to the standard dialog when none was
+  F useDialogLayer useDialogLayer: an in-page dialog should leave an open dialog as it was when the change to the modal one is refused
+
+# webkit, the content stays inert
+{"failed":124,"passed":242,"skipped":24} files 5 suitesFailed 5
+  F bottom-sheet mx-bottom-sheet scrolling (B2) should keep the page in place when the wheel scrolls the content past its end
+  F bottom-sheet mx-bottom-sheet handle (B5) should toggle expanded on a click, with one change each time
+  F bottom-sheet mx-bottom-sheet handle (B5) should toggle expanded on Space, with one change each time
+  F bottom-sheet mx-bottom-sheet handle (B5) should toggle expanded on Enter, with one change each time
+  F bottom-sheet mx-bottom-sheet handle (B5) should be reached by Tab before the slotted button, after nothing but the dialog
+  F bottom-sheet mx-bottom-sheet long text (B19) should focus a text with tabindex="0" at the opening, and scroll from the keyboard
+  F bottom-sheet mx-bottom-sheet variants (B9) a modal sheet should do nothing on the method that opened it
+  F bottom-sheet mx-bottom-sheet variants (B9) a standard sheet should do nothing on the method that opened it
+  F bottom-sheet mx-bottom-sheet initial focus (B11) a modal sheet should focus a slotted element with autofocus
+  F bottom-sheet mx-bottom-sheet initial focus (B11) a modal sheet should focus a frame with autofocus, after a button, and no other slotted element
+  F bottom-sheet mx-bottom-sheet initial focus (B11) a modal sheet should focus a frame before a button, and no other slotted element
+  F bottom-sheet mx-bottom-sheet initial focus (B11) a modal sheet should focus a frame of another origin with autofocus, after a button, and no other slotted element
+  F bottom-sheet mx-bottom-sheet initial focus (B11) a modal sheet should focus the button before a hidden frame with autofocus, and no other slotted element
+  F bottom-sheet mx-bottom-sheet initial focus (B11) a modal sheet should focus the button after a page’s element that has a button in it
+  F bottom-sheet mx-bottom-sheet initial focus (B11) a modal sheet should focus the button after a page’s element that has a frame in it
+  F bottom-sheet mx-bottom-sheet initial focus (B11) a modal sheet should focus a text field with no blur event on it
+  F bottom-sheet mx-bottom-sheet initial focus (B11) a modal sheet should focus the first slotted element that takes focus, and not the handle
+  F bottom-sheet mx-bottom-sheet initial focus (B11) a standard sheet should focus a slotted element with autofocus
+  F bottom-sheet mx-bottom-sheet initial focus (B11) a standard sheet should focus a frame with autofocus, after a button, and no other slotted element
+  F bottom-sheet mx-bottom-sheet initial focus (B11) a standard sheet should focus a frame before a button, and no other slotted element
+  F bottom-sheet mx-bottom-sheet initial focus (B11) a standard sheet should focus a frame of another origin with autofocus, after a button, and no other slotted element
+  F bottom-sheet mx-bottom-sheet initial focus (B11) a standard sheet should focus the button before a hidden frame with autofocus, and no other slotted element
+  F bottom-sheet mx-bottom-sheet initial focus (B11) a standard sheet should focus the button after a page’s element that has a button in it
+  F bottom-sheet mx-bottom-sheet initial focus (B11) a standard sheet should focus the button after a page’s element that has a frame in it
+  F bottom-sheet mx-bottom-sheet initial focus (B11) a standard sheet should focus a text field with no blur event on it
+  F bottom-sheet mx-bottom-sheet initial focus (B11) a standard sheet should focus the first slotted element that takes focus, and not the handle
+  F dialog mx-dialog opening (D11) should keep the focus and the return value on showModal() of an open dialog, as a native dialog does
+  F dialog mx-dialog initial focus (D12) should focus a slotted action with autofocus
+  F dialog mx-dialog initial focus (D12) should focus the first action of a basic dialog with a paragraph
+  F dialog mx-dialog initial focus (D12) should focus the close button of a full-screen dialog
+  F dialog mx-dialog initial focus (D12) should focus the first action, and not a field of a slotted form
+  F dialog mx-dialog initial focus (D12) should focus a frame with autofocus, after a button, and no other slotted element
+  F dialog mx-dialog initial focus (D12) should focus a frame before a button, and no other slotted element
+  F dialog mx-dialog initial focus (D12) should focus a frame of another origin with autofocus, after a button, and no other slotted element
+  F dialog mx-dialog initial focus (D12) should focus the button before a hidden frame with autofocus, and no other slotted element
+  F dialog mx-dialog initial focus (D12) should focus the button after a page’s element that has a button in it
+  F dialog mx-dialog initial focus (D12) should focus the button after a page’s element that has a frame in it
+  F dialog mx-dialog initial focus (D12) should focus a text field with no blur event on it
+  F dialog mx-dialog initial focus (D12) should focus a frame with autofocus in a closed shadow tree of the page
+  F dialog mx-dialog scrolling (D4) should keep the headline and the actions in place while the content scrolls
+  F dialog mx-dialog scrolling (D4) should keep the page in place when the wheel scrolls the content past its end
+  F dialog mx-dialog long text, basic (#1051) should focus the first action at the opening
+  F dialog mx-dialog long text, basic (#1051) should focus a text with tabindex="0" at the opening, and scroll from the keyboard
+  F dialog mx-dialog long text, full-screen (#1051) should focus the first action at the opening
+  F dialog mx-dialog long text, full-screen (#1051) should focus a text with tabindex="0" at the opening, and scroll from the keyboard
+  F dialog mx-dialog over a dialog (D14) should close only the basic dialog on Escape, and return focus to the action
+  F dialog mx-dialog Tab (D15) should move Tab through the close button, the content’s field, then the actions
+  F dialog mx-dialog Tab (D15) should move Shift+Tab back through them
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) should keep the caret and the selection of a field that a person types in, mx-text-field
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) should keep the caret and the selection of a field that a person types in, mx-multiline-text-field
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) should keep the caret and the selection of a field that a person types in, textarea
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) should keep the caret and the selection of a field that a person types in, input type="text"
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) should keep the caret and the selection of a field that a person types in, input type="search"
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) should keep the caret and the selection of a field that a person types in, input type="password"
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) should keep the caret and the selection of a field that a person types in, input type="email"
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) should keep the caret and the selection of a field that a person types in, input type="number"
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) should keep the caret and the selection of a field that a person types in, input type="tel"
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) should keep the caret and the selection of a field that a person types in, input type="url"
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) should keep focus on the remove button of an input chip
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) should keep focus on the second field of test-fields, reached by Tab from its first
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) should keep focus on the second field of test-delegating-fields, reached by Tab from its first
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) should keep focus and the caret in a closed shadow tree around the sheet
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) should keep focus in a frame whose field a press focused
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) should let a person type on in a frame’s field that the page focuses right after the change
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) should focus no other element of the sheet meanwhile
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) should move focus to the sheet itself, where a Space presses nothing, when a closed shadow tree takes none
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) should move focus to the sheet itself, where a Space presses nothing, from the item of an auto popover, which closes
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) should keep the caret and the selection of a field that a person types in, mx-text-field
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) should keep the caret and the selection of a field that a person types in, mx-multiline-text-field
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) should keep the caret and the selection of a field that a person types in, textarea
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) should keep the caret and the selection of a field that a person types in, input type="text"
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) should keep the caret and the selection of a field that a person types in, input type="search"
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) should keep the caret and the selection of a field that a person types in, input type="password"
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) should keep the caret and the selection of a field that a person types in, input type="email"
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) should keep the caret and the selection of a field that a person types in, input type="number"
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) should keep the caret and the selection of a field that a person types in, input type="tel"
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) should keep the caret and the selection of a field that a person types in, input type="url"
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) should keep focus on the remove button of an input chip
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) should keep focus on the second field of test-fields, reached by Tab from its first
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) should keep focus on the second field of test-delegating-fields, reached by Tab from its first
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) should keep focus and the caret in a closed shadow tree around the sheet
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) should keep focus in a frame whose field a press focused
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) should let a person type on in a frame’s field that the page focuses right after the change
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) should focus no other element of the sheet meanwhile
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) should move focus to the sheet itself, where a Space presses nothing, when a closed shadow tree takes none
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) should move focus to the sheet itself, where a Space presses nothing, from the item of an auto popover, which closes
+  F side-sheet-change mx-side-sheet change with the page’s dialog open over it (S8, S23) should keep the caret when the page changes the sheet in the dialog’s close event
+  F side-sheet mx-side-sheet scrolling, modal (S2) should keep the page in place when the wheel scrolls the content past its end
+  F side-sheet mx-side-sheet scrolling, standard (S2) should keep the page in place when the wheel scrolls the content past its end
+  F side-sheet mx-side-sheet close reasons (S7) a modal sheet should do nothing on the method that opened it
+  F side-sheet mx-side-sheet close reasons (S7) a standard sheet should do nothing on the method that opened it
+  F side-sheet mx-side-sheet change of variant (S8) to the modal sheet should keep the focus, the caret, the scroll position and returnValue, fire nothing and move nothing
+  F side-sheet mx-side-sheet change of variant (S8) to the standard sheet should keep the focus, the caret, the scroll position and returnValue, fire nothing and move nothing
+  F side-sheet mx-side-sheet focus (S9) a modal sheet should focus a slotted element with autofocus
+  F side-sheet mx-side-sheet focus (S9) a modal sheet should focus a frame with autofocus, after a button, and no other slotted element
+  F side-sheet mx-side-sheet focus (S9) a modal sheet should focus a frame before a button, and no other slotted element
+  F side-sheet mx-side-sheet focus (S9) a modal sheet should focus a frame of another origin with autofocus, after a button, and no other slotted element
+  F side-sheet mx-side-sheet focus (S9) a modal sheet should focus the button before a hidden frame with autofocus, and no other slotted element
+  F side-sheet mx-side-sheet focus (S9) a modal sheet should focus the button after a page’s element that has a button in it
+  F side-sheet mx-side-sheet focus (S9) a modal sheet should focus the button after a page’s element that has a frame in it
+  F side-sheet mx-side-sheet focus (S9) a modal sheet should focus a text field with no blur event on it
+  F side-sheet mx-side-sheet focus (S9) a modal sheet should focus the first slotted element that takes focus, in the template’s order
+  F side-sheet mx-side-sheet focus (S9) a modal sheet should focus the first element that a page’s own element passes on to it
+  F side-sheet mx-side-sheet focus (S9) a modal sheet should be passed by Tab in the order back, close, content, actions, with no stop but the browser’s own
+  F side-sheet mx-side-sheet focus (S9) a standard sheet should focus a slotted element with autofocus
+  F side-sheet mx-side-sheet focus (S9) a standard sheet should focus a frame with autofocus, after a button, and no other slotted element
+  F side-sheet mx-side-sheet focus (S9) a standard sheet should focus a frame before a button, and no other slotted element
+  F side-sheet mx-side-sheet focus (S9) a standard sheet should focus a frame of another origin with autofocus, after a button, and no other slotted element
+  F side-sheet mx-side-sheet focus (S9) a standard sheet should focus the button before a hidden frame with autofocus, and no other slotted element
+  F side-sheet mx-side-sheet focus (S9) a standard sheet should focus the button after a page’s element that has a button in it
+  F side-sheet mx-side-sheet focus (S9) a standard sheet should focus the button after a page’s element that has a frame in it
+  F side-sheet mx-side-sheet focus (S9) a standard sheet should focus a text field with no blur event on it
+  F side-sheet mx-side-sheet focus (S9) a standard sheet should focus the first slotted element that takes focus, in the template’s order
+  F side-sheet mx-side-sheet focus (S9) a standard sheet should focus the first element that a page’s own element passes on to it
+  F side-sheet mx-side-sheet focus (S9) a standard sheet should be passed by Tab in the order back, close, content, actions, with no stop but the browser’s own
+  F side-sheet mx-side-sheet opening inside another popover’s change (S19) should throw from showModal(), leave a standard sheet as it was, and change it after the event
+  F side-sheet mx-side-sheet long text (S20) a modal sheet should scroll from the keyboard with focus on a text with tabindex="0"
+  F side-sheet mx-side-sheet long text (S20) a standard sheet should scroll from the keyboard with focus on a text with tabindex="0"
+  F side-sheet mx-side-sheet move or removal (S21) should keep a standard sheet open, at its width with no motion, when it is appended to another layout
+  F side-sheet mx-side-sheet move or removal (S21) should keep a standard sheet open, at its width with no motion, when it is removed, and connected again a frame later
+  F useDialogLayer useDialogLayer: an in-page dialog a change to the modal dialog should keep the focus and the caret, draw no motion and fire nothing
+  F useDialogLayer useDialogLayer: an in-page dialog a change to the standard dialog should keep the focus and the caret, draw no motion and fire nothing
+  F useDialogLayer useDialogLayer: an in-page dialog should leave no element focused at a change to the standard dialog when none was
+  F useDialogLayer useDialogLayer: an in-page dialog should leave an open dialog as it was when the change to the modal one is refused
+
+# chromium, the content is inert for a modal opening alone
+{"passed":384,"failed":6} files 5 suitesFailed 2
+  F bottom-sheet mx-bottom-sheet initial focus (B11) a standard sheet should focus the button after a page’s element that has a button in it
+  F bottom-sheet mx-bottom-sheet initial focus (B11) a standard sheet should focus the button after a page’s element that has a frame in it
+  F bottom-sheet mx-bottom-sheet initial focus (B11) a standard sheet should focus the dialog around a page’s element alone that has a button in it
+  F side-sheet mx-side-sheet focus (S9) a standard sheet should focus the button after a page’s element that has a button in it
+  F side-sheet mx-side-sheet focus (S9) a standard sheet should focus the button after a page’s element that has a frame in it
+  F side-sheet mx-side-sheet focus (S9) a standard sheet should focus the dialog around a page’s element alone that has a button in it
+
+# firefox, the content is inert for a modal opening alone
+{"skipped":13,"passed":377} files 5 suitesFailed 0
+
+# webkit, the content is inert for a modal opening alone
+{"passed":366,"skipped":24} files 5 suitesFailed 0

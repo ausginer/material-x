@@ -284,6 +284,7 @@ With `divider`, the sheet draws a line above its actions, when it has any, and a
 ## Opening and closing
 
 - An opening focuses the first slotted element with `autofocus`, else the first slotted element that takes focus, in the order back, headline, close, content, actions, else the sheet.
+- An opening of the standard sheet doesn't scroll the page when the element that gets the focus is in view, or when the sheet itself gets it. If your layout can open a sheet with only text outside the window, scroll to its place yourself.
 - An element inside a slotted one, such as a field in a form, isn't found. The page focuses it after it opens the sheet:
 
 <Source code={focusSnippet} language="js" />

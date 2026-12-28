@@ -5,6 +5,10 @@
 import { afterEach, describe, expect, it, onTestFinished } from 'vitest';
 import { commands, server, userEvent } from 'vitest/browser';
 import { clickCentre, nextFrame } from '../browser.ts';
+import {
+  CONTROL_HOLDER_CASES,
+  createTextFieldCase,
+} from '../dialog-focus.fixtures.ts';
 import { FRAME_CASES } from '../dialog-frame.fixtures.ts';
 import { SHIFT_TAB, TAB } from '../focus-indicator.ts';
 import {
@@ -657,6 +661,36 @@ describe('mx-bottom-sheet initial focus (B11)', () => {
         expect([document.activeElement, others]).toEqual([target, []]);
       },
     );
+
+    // Without the handle, which Chromium's own opening would focus first.
+    it.each(CONTROL_HOLDER_CASES)('should focus %s', async (_name, create) => {
+      const { content, target, loaded } = create();
+      const sheet = await createSheet({ content, handle: false });
+      await loaded;
+      await open(sheet, modal);
+
+      expect(deepActiveElement()).toBe(target ?? sheet.dialog);
+    });
+
+    it('should focus a text field with no blur event on it', async () => {
+      const { content, field, events } = createTextFieldCase();
+      const sheet = await createSheet({ content, handle: false });
+      await open(sheet, modal);
+
+      expect([document.activeElement, events]).toEqual([field, ['focus']]);
+    });
+
+    // One element is enough, because the three open their dialog by one function.
+    it('should take the focus from the opener, whose blur event names the sheet', async () => {
+      const sheet = await createSheet({ content: [createButton('Button')] });
+      const takers: Array<EventTarget | null> = [];
+      sheet.opener.addEventListener('blur', ({ relatedTarget }) => {
+        takers.push(relatedTarget);
+      });
+      await open(sheet, modal);
+
+      expect(takers).toEqual([sheet.host]);
+    });
 
     it('should focus the first slotted element that takes focus, and not the handle', async () => {
       const button = createButton('Button');

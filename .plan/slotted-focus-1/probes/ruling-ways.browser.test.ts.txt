@@ -1,0 +1,96 @@
+/**
+ * Probe of the ruling on proof-1 and proof-2 of #1223: three ways to open the standard side sheet.
+ *
+ * "head" is the source under test, whose content is inert during the native show(). The others change the
+ * native calls alone. "inert dialog": the dialog is inert, and not its content. "fixed": the content is
+ * inert, and the dialog has position: fixed during the native show(), and no longer. "quiet": the source
+ * under test, and the dialog's own focus() gets preventScroll. "fixed+quiet" is both.
+ *
+ * The window is 1000 by 600, with a header of 64px above the documentation's sticky column, but for:
+ * "below", where the sheet's place starts 1500px down the page, "transform", whose column has a transform,
+ * and "smooth", where the page has scroll-behavior: smooth.
+ * A reading: scrollY before -> after, "scroll events" on the document, the active element and whether it is
+ * wholly in the window, the element that the opener's blur names, the focus ring, the dialog's width in the
+ * first frames and at the end, its style attribute, and the active element after close().
+ *
+ * Copy it to packages/material-x/tests/side-sheet/zz-probe.browser.test.ts. Every case "fails" with its
+ * reading. Run it in packages/material-x, once for each engine:
+ *
+ * MX_TEST_ENGINES=firefox aube exec vitest run -c vitest.config.ts --reporter=json tests/side-sheet/zz-probe.browser.test.ts
+ */
+import { afterEach, it } from 'vitest';
+import { commands, page } from 'vitest/browser';
+import '../../src/side-sheet/side-sheet.ts';
+
+let mode = 'head';
+const nativeShow = HTMLDialogElement.prototype.show;
+HTMLDialogElement.prototype.show = function show(this: HTMLDialogElement) {
+  if (mode.startsWith('fixed')) {
+    this.style.position = 'fixed';
+    this.style.insetBlockStart = '0';
+    nativeShow.call(this);
+    this.removeAttribute('style');
+  } else if (mode === 'inert dialog') {
+    for (const c of this.children) { (c as HTMLElement).inert = false; }
+    this.inert = true; nativeShow.call(this); this.inert = false;
+  } else { nativeShow.call(this); }
+};
+const nativeFocus = HTMLElement.prototype.focus;
+HTMLElement.prototype.focus = function focus(this: HTMLElement, o?: FocusOptions) {
+  nativeFocus.call(this, mode.endsWith('quiet') && this instanceof HTMLDialogElement ? { preventScroll: true } : o);
+};
+
+const CLOSE = '<h2 slot="headline">Filters</h2><button id="x" slot="close">X</button>';
+const CONTENT: Record<string, string> = {
+  'close button': CLOSE + '<p>text</p>',
+  'text alone': '<p>text</p>',
+  'autofocus in the actions': CLOSE + '<p>text</p><button id="a" slot="actions" autofocus>A</button>',
+  'long text with tabindex': '<div id="t" tabindex="0" style="block-size:2000px">text</div>',
+};
+const COLUMN = 'position:sticky;inset-block-start:0;block-size:100dvh;display:flex;';
+afterEach(() => { document.body.replaceChildren(); document.documentElement.removeAttribute('style'); window.scrollTo(0, 0); });
+
+for (const layout of ['documented', 'below', 'transform', 'smooth']) {
+  for (const content of Object.keys(CONTENT)) {
+    if ((layout === 'transform' || layout === 'smooth') && content.length > 12) { continue; }
+    for (const m of ['head', 'inert dialog', 'fixed', 'quiet', 'fixed+quiet']) {
+      it([layout, content, m].join(' | '), async () => {
+        mode = m;
+        await page.viewport(1000, 600);
+        document.body.style.margin = '0';
+        const sheet = '<mx-side-sheet>' + CONTENT[content] + '</mx-side-sheet>';
+        const column = '<div style="' + COLUMN + (layout === 'transform' ? 'transform:translateX(0);' : '') + '">' + sheet + '</div>';
+        const main = '<main style="flex:1;min-inline-size:0"><button id="o" style="block-size:30px">Open</button><div style="block-size:3000px"></div></main>';
+        document.body.innerHTML = layout === 'below'
+          ? '<button id="o" style="block-size:30px">Open</button><div style="block-size:1500px"></div>' + column + '<div style="block-size:1500px"></div>'
+          : '<header style="block-size:64px"></header><div style="display:flex;align-items:flex-start">' + main + column + '</div>';
+        if (layout === 'smooth') { document.documentElement.style.scrollBehavior = 'smooth'; }
+        const host = document.querySelector('mx-side-sheet') as any;
+        const opener = document.querySelector('#o') as HTMLElement;
+        let named = 'none'; let scrolls = 0; const widths: number[] = [];
+        opener.addEventListener('blur', (e) => { const r = e.relatedTarget as any; named = r ? r.id || r.localName : 'null'; });
+        const count = () => { scrolls += 1; }; document.addEventListener('scroll', count);
+        const dialog = () => host.shadowRoot?.querySelector('dialog') as HTMLElement;
+        opener.addEventListener('click', () => {
+          host.show();
+          const read = () => { widths.push(Math.round(dialog()?.getBoundingClientRect().width ?? -1)); if (widths.length < 4) { requestAnimationFrame(read); } };
+          requestAnimationFrame(read);
+        });
+        await new Promise((r) => setTimeout(r, 60));
+        const before = Math.round(window.scrollY);
+        const b = opener.getBoundingClientRect();
+        await commands.pointerPress(b.x + 5, b.y + 5); await commands.pointerRelease();
+        await new Promise((r) => setTimeout(r, 900));
+        const a = document.activeElement as any; const inner = a.shadowRoot?.activeElement ?? a;
+        const box = inner.getBoundingClientRect();
+        const s = [before + '->' + Math.round(window.scrollY), 'scroll events ' + (scrolls > 0), a.id || a.localName,
+          'in window ' + (box.top >= 0 && box.bottom <= 600), 'top ' + Math.round(box.top), 'blur names ' + named, 'ring ' + inner.matches(':focus-visible'),
+          'widths ' + widths.join(',') + '..' + Math.round(dialog()?.getBoundingClientRect().width ?? -1), 'style ' + dialog()?.getAttribute('style')];
+        host.close(); await new Promise((r) => setTimeout(r, 400));
+        const c = document.activeElement as any; s.push('closed ' + (c.id || c.localName));
+        document.removeEventListener('scroll', count);
+        const error = new Error(s.join(' | ')); error.stack = error.message; throw error;
+      });
+    }
+  }
+}

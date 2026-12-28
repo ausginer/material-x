@@ -1,0 +1,2384 @@
+Readings of the recheck, 2026-12-28, in Playwright's Chromium, Firefox and WebKit, one engine at a time.
+"head" is 6dec391a0. "main" is the source of 6e7add69e, without this unit.
+
+# 1. probes/sheet-scroll.browser.test.ts.txt, head
+
+## chromium
+64 | documented | from 0 | close button
+    0->0 max 0 x closed 0 ; again 0->0 max 0 x closed 0
+64 | documented | from 0 | text alone
+    0->0 max 0 mx-side-sheet closed 0 ; again 0->0 max 0 mx-side-sheet closed 0
+64 | documented | from 30 | close button
+    30->30 max 30 x closed 30 ; again 30->30 max 30 x closed 30
+64 | documented | from 30 | text alone
+    30->30 max 30 mx-side-sheet closed 30 ; again 30->30 max 30 mx-side-sheet closed 30
+64 | window | from 0 | close button
+    0->0 max 0 x closed 0 ; again 0->0 max 0 x closed 0
+64 | window | from 0 | text alone
+    0->0 max 0 mx-side-sheet closed 0 ; again 0->0 max 0 mx-side-sheet closed 0
+64 | window | from 30 | close button
+    30->30 max 30 x closed 30 ; again 30->30 max 30 x closed 30
+64 | window | from 30 | text alone
+    30->30 max 30 mx-side-sheet closed 30 ; again 30->30 max 30 mx-side-sheet closed 30
+64 | short | from 0 | close button
+    0->0 max 0 x closed 0 ; again 0->0 max 0 x closed 0
+64 | short | from 0 | text alone
+    0->0 max 0 mx-side-sheet closed 0 ; again 0->0 max 0 mx-side-sheet closed 0
+64 | short | from 30 | close button
+    30->30 max 30 x closed 30 ; again 30->30 max 30 x closed 30
+64 | short | from 30 | text alone
+    30->30 max 30 mx-side-sheet closed 30 ; again 30->30 max 30 mx-side-sheet closed 30
+64 | scroller | from 0 | close button
+    0->0 max 0 x closed 0 ; again 0->0 max 0 x closed 0
+64 | scroller | from 0 | text alone
+    0->0 max 0 mx-side-sheet closed 0 ; again 0->0 max 0 mx-side-sheet closed 0
+64 | scroller | from 30 | close button
+    30->30 max 30 x closed 30 ; again 30->30 max 30 x closed 30
+64 | scroller | from 30 | text alone
+    30->30 max 30 mx-side-sheet closed 30 ; again 30->30 max 30 mx-side-sheet closed 30
+300 | documented | from 0 | close button
+    0->0 max 0 x closed 0 ; again 0->0 max 0 x closed 0
+300 | documented | from 0 | text alone
+    0->0 max 0 mx-side-sheet closed 0 ; again 0->0 max 0 mx-side-sheet closed 0
+300 | documented | from 30 | close button
+    30->30 max 30 x closed 30 ; again 30->30 max 30 x closed 30
+300 | documented | from 30 | text alone
+    30->30 max 30 mx-side-sheet closed 30 ; again 30->30 max 30 mx-side-sheet closed 30
+300 | window | from 0 | close button
+    0->0 max 0 x closed 0 ; again 0->0 max 0 x closed 0
+300 | window | from 0 | text alone
+    0->0 max 0 mx-side-sheet closed 0 ; again 0->0 max 0 mx-side-sheet closed 0
+300 | window | from 30 | close button
+    30->30 max 30 x closed 30 ; again 30->30 max 30 x closed 30
+300 | window | from 30 | text alone
+    30->30 max 30 mx-side-sheet closed 30 ; again 30->30 max 30 mx-side-sheet closed 30
+300 | short | from 0 | close button
+    0->0 max 0 x closed 0 ; again 0->0 max 0 x closed 0
+300 | short | from 0 | text alone
+    0->0 max 0 mx-side-sheet closed 0 ; again 0->0 max 0 mx-side-sheet closed 0
+300 | short | from 30 | close button
+    30->30 max 30 x closed 30 ; again 30->30 max 30 x closed 30
+300 | short | from 30 | text alone
+    30->30 max 30 mx-side-sheet closed 30 ; again 30->30 max 30 mx-side-sheet closed 30
+300 | scroller | from 0 | close button
+    0->0 max 0 x closed 0 ; again 0->0 max 0 x closed 0
+300 | scroller | from 0 | text alone
+    0->0 max 0 mx-side-sheet closed 0 ; again 0->0 max 0 mx-side-sheet closed 0
+300 | scroller | from 30 | close button
+    30->30 max 30 x closed 30 ; again 30->30 max 30 x closed 30
+300 | scroller | from 30 | text alone
+    30->30 max 30 mx-side-sheet closed 30 ; again 30->30 max 30 mx-side-sheet closed 30
+
+## firefox
+64 | documented | from 0 | close button
+    0->0 max 0 x closed 0 ; again 0->0 max 0 x closed 0
+64 | documented | from 0 | text alone
+    0->0 max 0 mx-side-sheet closed 0 ; again 0->0 max 0 mx-side-sheet closed 0
+64 | documented | from 30 | close button
+    30->30 max 30 x closed 30 ; again 30->30 max 30 x closed 30
+64 | documented | from 30 | text alone
+    30->30 max 30 mx-side-sheet closed 30 ; again 30->30 max 30 mx-side-sheet closed 30
+64 | window | from 0 | close button
+    0->0 max 0 x closed 0 ; again 0->0 max 0 x closed 0
+64 | window | from 0 | text alone
+    0->0 max 0 mx-side-sheet closed 0 ; again 0->0 max 0 mx-side-sheet closed 0
+64 | window | from 30 | close button
+    30->30 max 30 x closed 30 ; again 30->30 max 30 x closed 30
+64 | window | from 30 | text alone
+    30->30 max 30 mx-side-sheet closed 30 ; again 30->30 max 30 mx-side-sheet closed 30
+64 | short | from 0 | close button
+    0->0 max 0 x closed 0 ; again 0->0 max 0 x closed 0
+64 | short | from 0 | text alone
+    0->0 max 0 mx-side-sheet closed 0 ; again 0->0 max 0 mx-side-sheet closed 0
+64 | short | from 30 | close button
+    30->30 max 30 x closed 30 ; again 30->30 max 30 x closed 30
+64 | short | from 30 | text alone
+    30->30 max 30 mx-side-sheet closed 30 ; again 30->30 max 30 mx-side-sheet closed 30
+64 | scroller | from 0 | close button
+    0->0 max 0 x closed 0 ; again 0->0 max 0 x closed 0
+64 | scroller | from 0 | text alone
+    0->0 max 0 mx-side-sheet closed 0 ; again 0->0 max 0 mx-side-sheet closed 0
+64 | scroller | from 30 | close button
+    30->30 max 30 x closed 30 ; again 30->30 max 30 x closed 30
+64 | scroller | from 30 | text alone
+    30->30 max 30 mx-side-sheet closed 30 ; again 30->30 max 30 mx-side-sheet closed 30
+300 | documented | from 0 | close button
+    0->0 max 0 x closed 0 ; again 0->0 max 0 x closed 0
+300 | documented | from 0 | text alone
+    0->0 max 0 mx-side-sheet closed 0 ; again 0->0 max 0 mx-side-sheet closed 0
+300 | documented | from 30 | close button
+    30->30 max 30 x closed 30 ; again 30->30 max 30 x closed 30
+300 | documented | from 30 | text alone
+    30->30 max 30 mx-side-sheet closed 30 ; again 30->30 max 30 mx-side-sheet closed 30
+300 | window | from 0 | close button
+    0->0 max 0 x closed 0 ; again 0->0 max 0 x closed 0
+300 | window | from 0 | text alone
+    0->0 max 0 mx-side-sheet closed 0 ; again 0->0 max 0 mx-side-sheet closed 0
+300 | window | from 30 | close button
+    30->30 max 30 x closed 30 ; again 30->30 max 30 x closed 30
+300 | window | from 30 | text alone
+    30->30 max 30 mx-side-sheet closed 30 ; again 30->30 max 30 mx-side-sheet closed 30
+300 | short | from 0 | close button
+    0->0 max 0 x closed 0 ; again 0->0 max 0 x closed 0
+300 | short | from 0 | text alone
+    0->0 max 0 mx-side-sheet closed 0 ; again 0->0 max 0 mx-side-sheet closed 0
+300 | short | from 30 | close button
+    30->30 max 30 x closed 30 ; again 30->30 max 30 x closed 30
+300 | short | from 30 | text alone
+    30->30 max 30 mx-side-sheet closed 30 ; again 30->30 max 30 mx-side-sheet closed 30
+300 | scroller | from 0 | close button
+    0->0 max 0 x closed 0 ; again 0->0 max 0 x closed 0
+300 | scroller | from 0 | text alone
+    0->0 max 0 mx-side-sheet closed 0 ; again 0->0 max 0 mx-side-sheet closed 0
+300 | scroller | from 30 | close button
+    30->30 max 30 x closed 30 ; again 30->30 max 30 x closed 30
+300 | scroller | from 30 | text alone
+    30->30 max 30 mx-side-sheet closed 30 ; again 30->30 max 30 mx-side-sheet closed 30
+
+## webkit
+64 | documented | from 0 | close button
+    0->0 max 0 x closed 0 ; again 0->0 max 0 x closed 0
+64 | documented | from 0 | text alone
+    0->0 max 0 mx-side-sheet closed 0 ; again 0->0 max 0 mx-side-sheet closed 0
+64 | documented | from 30 | close button
+    30->30 max 30 x closed 30 ; again 30->30 max 30 x closed 30
+64 | documented | from 30 | text alone
+    30->30 max 30 mx-side-sheet closed 30 ; again 30->30 max 30 mx-side-sheet closed 30
+64 | window | from 0 | close button
+    0->0 max 0 x closed 0 ; again 0->0 max 0 x closed 0
+64 | window | from 0 | text alone
+    0->0 max 0 mx-side-sheet closed 0 ; again 0->0 max 0 mx-side-sheet closed 0
+64 | window | from 30 | close button
+    30->30 max 30 x closed 30 ; again 30->30 max 30 x closed 30
+64 | window | from 30 | text alone
+    30->30 max 30 mx-side-sheet closed 30 ; again 30->30 max 30 mx-side-sheet closed 30
+64 | short | from 0 | close button
+    0->0 max 0 x closed 0 ; again 0->0 max 0 x closed 0
+64 | short | from 0 | text alone
+    0->0 max 0 mx-side-sheet closed 0 ; again 0->0 max 0 mx-side-sheet closed 0
+64 | short | from 30 | close button
+    30->30 max 30 x closed 30 ; again 30->30 max 30 x closed 30
+64 | short | from 30 | text alone
+    30->30 max 30 mx-side-sheet closed 30 ; again 30->30 max 30 mx-side-sheet closed 30
+64 | scroller | from 0 | close button
+    0->0 max 0 x closed 0 ; again 0->0 max 0 x closed 0
+64 | scroller | from 0 | text alone
+    0->0 max 0 mx-side-sheet closed 0 ; again 0->0 max 0 mx-side-sheet closed 0
+64 | scroller | from 30 | close button
+    30->30 max 30 x closed 30 ; again 30->30 max 30 x closed 30
+64 | scroller | from 30 | text alone
+    30->30 max 30 mx-side-sheet closed 30 ; again 30->30 max 30 mx-side-sheet closed 30
+300 | documented | from 0 | close button
+    0->0 max 0 x closed 0 ; again 0->0 max 0 x closed 0
+300 | documented | from 0 | text alone
+    0->0 max 0 mx-side-sheet closed 0 ; again 0->0 max 0 mx-side-sheet closed 0
+300 | documented | from 30 | close button
+    30->30 max 30 x closed 30 ; again 30->30 max 30 x closed 30
+300 | documented | from 30 | text alone
+    30->30 max 30 mx-side-sheet closed 30 ; again 30->30 max 30 mx-side-sheet closed 30
+300 | window | from 0 | close button
+    0->0 max 0 x closed 0 ; again 0->0 max 0 x closed 0
+300 | window | from 0 | text alone
+    0->0 max 0 mx-side-sheet closed 0 ; again 0->0 max 0 mx-side-sheet closed 0
+300 | window | from 30 | close button
+    30->30 max 30 x closed 30 ; again 30->30 max 30 x closed 30
+300 | window | from 30 | text alone
+    30->30 max 30 mx-side-sheet closed 30 ; again 30->30 max 30 mx-side-sheet closed 30
+300 | short | from 0 | close button
+    0->0 max 0 x closed 0 ; again 0->0 max 0 x closed 0
+300 | short | from 0 | text alone
+    0->0 max 0 mx-side-sheet closed 0 ; again 0->0 max 0 mx-side-sheet closed 0
+300 | short | from 30 | close button
+    30->30 max 30 x closed 30 ; again 30->30 max 30 x closed 30
+300 | short | from 30 | text alone
+    30->30 max 30 mx-side-sheet closed 30 ; again 30->30 max 30 mx-side-sheet closed 30
+300 | scroller | from 0 | close button
+    0->0 max 0 x closed 0 ; again 0->0 max 0 x closed 0
+300 | scroller | from 0 | text alone
+    0->0 max 0 mx-side-sheet closed 0 ; again 0->0 max 0 mx-side-sheet closed 0
+300 | scroller | from 30 | close button
+    30->30 max 30 x closed 30 ; again 30->30 max 30 x closed 30
+300 | scroller | from 30 | text alone
+    30->30 max 30 mx-side-sheet closed 30 ; again 30->30 max 30 mx-side-sheet closed 30
+
+# 2. probes/sheet-opening.browser.test.ts.txt
+
+## chromium, main
+ltr | under a header | docked | close
+    first 0,0,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x in view closed=o
+ltr | under a header | docked | text
+    first 0,88,0,0,0,0,0,0 dialog in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 dialog out of view closed=o
+ltr | under a header | docked | plain element, close
+    first 0,0,0,0,0,0,0,0 button in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 button in view closed=o
+ltr | under a header | docked | plain element alone
+    first 0,0,0,0,0,0,0,0 button in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 button in view closed=o
+ltr | under a header | docked | below the edge
+    first 0,348,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x out of view closed=o
+ltr | under a header | detached | close
+    first 0,0,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x in view closed=o
+ltr | under a header | detached | text
+    first 0,72,0,0,0,0,0,0 dialog in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 dialog out of view closed=o
+ltr | under a header | detached | plain element, close
+    first 0,0,0,0,0,0,0,0 button in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 button in view closed=o
+ltr | under a header | detached | plain element alone
+    first 0,0,0,0,0,0,0,0 button in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 button in view closed=o
+ltr | under a header | detached | below the edge
+    first 0,332,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x out of view closed=o
+ltr | wholly below the window | docked | close
+    first 0,660,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x out of view closed=o
+ltr | wholly below the window | docked | text
+    first 0,924,0,0,0,0,0,0 dialog in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 dialog out of view closed=o
+ltr | wholly below the window | docked | plain element, close
+    first 0,660,0,0,0,0,0,0 button in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 button out of view closed=o
+ltr | wholly below the window | docked | plain element alone
+    first 0,659,0,0,0,0,0,0 button in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 button out of view closed=o
+ltr | wholly below the window | docked | below the edge
+    first 0,1184,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x out of view closed=o
+ltr | wholly below the window | detached | close
+    first 0,676,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x out of view closed=o
+ltr | wholly below the window | detached | text
+    first 0,924,0,0,0,0,0,0 dialog in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 dialog out of view closed=o
+ltr | wholly below the window | detached | plain element, close
+    first 0,676,0,0,0,0,0,0 button in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 button out of view closed=o
+ltr | wholly below the window | detached | plain element alone
+    first 0,675,0,0,0,0,0,0 button in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 button out of view closed=o
+ltr | wholly below the window | detached | below the edge
+    first 0,1168,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x out of view closed=o
+rtl | under a header | docked | close
+    first 0,0,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x in view closed=o
+rtl | under a header | docked | text
+    first 0,88,0,0,0,0,0,0 dialog in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 dialog out of view closed=o
+rtl | under a header | docked | plain element, close
+    first 0,0,0,0,0,0,0,0 button in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 button in view closed=o
+rtl | under a header | docked | plain element alone
+    first 0,0,0,0,0,0,0,0 button in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 button in view closed=o
+rtl | under a header | docked | below the edge
+    first 0,348,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x out of view closed=o
+rtl | under a header | detached | close
+    first 0,0,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x in view closed=o
+rtl | under a header | detached | text
+    first 0,72,0,0,0,0,0,0 dialog in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 dialog out of view closed=o
+rtl | under a header | detached | plain element, close
+    first 0,0,0,0,0,0,0,0 button in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 button in view closed=o
+rtl | under a header | detached | plain element alone
+    first 0,0,0,0,0,0,0,0 button in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 button in view closed=o
+rtl | under a header | detached | below the edge
+    first 0,332,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x out of view closed=o
+rtl | wholly below the window | docked | close
+    first 0,660,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x out of view closed=o
+rtl | wholly below the window | docked | text
+    first 0,924,0,0,0,0,0,0 dialog in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 dialog out of view closed=o
+rtl | wholly below the window | docked | plain element, close
+    first 0,660,0,0,0,0,0,0 button in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 button out of view closed=o
+rtl | wholly below the window | docked | plain element alone
+    first 0,659,0,0,0,0,0,0 button in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 button out of view closed=o
+rtl | wholly below the window | docked | below the edge
+    first 0,1184,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x out of view closed=o
+rtl | wholly below the window | detached | close
+    first 0,676,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x out of view closed=o
+rtl | wholly below the window | detached | text
+    first 0,924,0,0,0,0,0,0 dialog in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 dialog out of view closed=o
+rtl | wholly below the window | detached | plain element, close
+    first 0,676,0,0,0,0,0,0 button in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 button out of view closed=o
+rtl | wholly below the window | detached | plain element alone
+    first 0,675,0,0,0,0,0,0 button in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 button out of view closed=o
+rtl | wholly below the window | detached | below the edge
+    first 0,1168,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x out of view closed=o
+
+## chromium, head
+ltr | under a header | docked | close
+    first 0,0,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x in view closed=o
+ltr | under a header | docked | text
+    first 0,0,0,0,0,0,0,0 dialog out of view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 dialog out of view closed=o
+ltr | under a header | docked | plain element, close
+    first 0,0,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x in view closed=o
+ltr | under a header | docked | plain element alone
+    first 0,0,0,0,0,0,0,0 dialog out of view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 dialog out of view closed=o
+ltr | under a header | docked | below the edge
+    first 0,348,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x out of view closed=o
+ltr | under a header | detached | close
+    first 0,0,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x in view closed=o
+ltr | under a header | detached | text
+    first 0,0,0,0,0,0,0,0 dialog out of view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 dialog out of view closed=o
+ltr | under a header | detached | plain element, close
+    first 0,0,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x in view closed=o
+ltr | under a header | detached | plain element alone
+    first 0,0,0,0,0,0,0,0 dialog out of view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 dialog out of view closed=o
+ltr | under a header | detached | below the edge
+    first 0,332,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x out of view closed=o
+ltr | wholly below the window | docked | close
+    first 0,660,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x out of view closed=o
+ltr | wholly below the window | docked | text
+    first 0,0,0,0,0,0,0,0 dialog out of view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 dialog out of view closed=o
+ltr | wholly below the window | docked | plain element, close
+    first 0,660,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x out of view closed=o
+ltr | wholly below the window | docked | plain element alone
+    first 0,0,0,0,0,0,0,0 dialog out of view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 dialog out of view closed=o
+ltr | wholly below the window | docked | below the edge
+    first 0,1184,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x out of view closed=o
+ltr | wholly below the window | detached | close
+    first 0,676,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x out of view closed=o
+ltr | wholly below the window | detached | text
+    first 0,0,0,0,0,0,0,0 dialog out of view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 dialog out of view closed=o
+ltr | wholly below the window | detached | plain element, close
+    first 0,676,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x out of view closed=o
+ltr | wholly below the window | detached | plain element alone
+    first 0,0,0,0,0,0,0,0 dialog out of view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 dialog out of view closed=o
+ltr | wholly below the window | detached | below the edge
+    first 0,1168,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x out of view closed=o
+rtl | under a header | docked | close
+    first 0,0,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x in view closed=o
+rtl | under a header | docked | text
+    first 0,0,0,0,0,0,0,0 dialog out of view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 dialog out of view closed=o
+rtl | under a header | docked | plain element, close
+    first 0,0,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x in view closed=o
+rtl | under a header | docked | plain element alone
+    first 0,0,0,0,0,0,0,0 dialog out of view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 dialog out of view closed=o
+rtl | under a header | docked | below the edge
+    first 0,348,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x out of view closed=o
+rtl | under a header | detached | close
+    first 0,0,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x in view closed=o
+rtl | under a header | detached | text
+    first 0,0,0,0,0,0,0,0 dialog out of view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 dialog out of view closed=o
+rtl | under a header | detached | plain element, close
+    first 0,0,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x in view closed=o
+rtl | under a header | detached | plain element alone
+    first 0,0,0,0,0,0,0,0 dialog out of view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 dialog out of view closed=o
+rtl | under a header | detached | below the edge
+    first 0,332,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x out of view closed=o
+rtl | wholly below the window | docked | close
+    first 0,660,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x out of view closed=o
+rtl | wholly below the window | docked | text
+    first 0,0,0,0,0,0,0,0 dialog out of view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 dialog out of view closed=o
+rtl | wholly below the window | docked | plain element, close
+    first 0,660,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x out of view closed=o
+rtl | wholly below the window | docked | plain element alone
+    first 0,0,0,0,0,0,0,0 dialog out of view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 dialog out of view closed=o
+rtl | wholly below the window | docked | below the edge
+    first 0,1184,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x out of view closed=o
+rtl | wholly below the window | detached | close
+    first 0,676,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x out of view closed=o
+rtl | wholly below the window | detached | text
+    first 0,0,0,0,0,0,0,0 dialog out of view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 dialog out of view closed=o
+rtl | wholly below the window | detached | plain element, close
+    first 0,676,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x out of view closed=o
+rtl | wholly below the window | detached | plain element alone
+    first 0,0,0,0,0,0,0,0 dialog out of view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 dialog out of view closed=o
+rtl | wholly below the window | detached | below the edge
+    first 0,1168,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x out of view closed=o
+
+## firefox, main
+ltr | under a header | docked | close
+    first 0,0,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x in view closed=o
+ltr | under a header | docked | text
+    first 0,0,0,0,0,0,0,0 dialog out of view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 dialog out of view closed=o
+ltr | under a header | docked | plain element, close
+    first 0,0,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x in view closed=o
+ltr | under a header | docked | plain element alone
+    first 0,0,0,0,0,0,0,0 dialog out of view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 dialog out of view closed=o
+ltr | under a header | docked | below the edge
+    first 0,348,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x out of view closed=o
+ltr | under a header | detached | close
+    first 0,0,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x in view closed=o
+ltr | under a header | detached | text
+    first 0,0,0,0,0,0,0,0 dialog out of view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 dialog out of view closed=o
+ltr | under a header | detached | plain element, close
+    first 0,0,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x in view closed=o
+ltr | under a header | detached | plain element alone
+    first 0,0,0,0,0,0,0,0 dialog out of view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 dialog out of view closed=o
+ltr | under a header | detached | below the edge
+    first 0,332,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x out of view closed=o
+ltr | wholly below the window | docked | close
+    first 0,924,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x out of view closed=o
+ltr | wholly below the window | docked | text
+    first 0,924,0,0,0,0,0,0 dialog in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 dialog out of view closed=o
+ltr | wholly below the window | docked | plain element, close
+    first 0,924,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x out of view closed=o
+ltr | wholly below the window | docked | plain element alone
+    first 0,924,0,0,0,0,0,0 dialog in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 dialog out of view closed=o
+ltr | wholly below the window | docked | below the edge
+    first 0,924,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x out of view closed=o
+ltr | wholly below the window | detached | close
+    first 0,924,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x out of view closed=o
+ltr | wholly below the window | detached | text
+    first 0,924,0,0,0,0,0,0 dialog in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 dialog out of view closed=o
+ltr | wholly below the window | detached | plain element, close
+    first 0,924,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x out of view closed=o
+ltr | wholly below the window | detached | plain element alone
+    first 0,924,0,0,0,0,0,0 dialog in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 dialog out of view closed=o
+ltr | wholly below the window | detached | below the edge
+    first 0,924,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x out of view closed=o
+rtl | under a header | docked | close
+    first 0,0,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x in view closed=o
+rtl | under a header | docked | text
+    first 0,0,0,0,0,0,0,0 dialog out of view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 dialog out of view closed=o
+rtl | under a header | docked | plain element, close
+    first 0,0,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x in view closed=o
+rtl | under a header | docked | plain element alone
+    first 0,0,0,0,0,0,0,0 dialog out of view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 dialog out of view closed=o
+rtl | under a header | docked | below the edge
+    first 0,348,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x out of view closed=o
+rtl | under a header | detached | close
+    first 0,0,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x in view closed=o
+rtl | under a header | detached | text
+    first 0,0,0,0,0,0,0,0 dialog out of view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 dialog out of view closed=o
+rtl | under a header | detached | plain element, close
+    first 0,0,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x in view closed=o
+rtl | under a header | detached | plain element alone
+    first 0,0,0,0,0,0,0,0 dialog out of view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 dialog out of view closed=o
+rtl | under a header | detached | below the edge
+    first 0,332,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x out of view closed=o
+rtl | wholly below the window | docked | close
+    first 0,924,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x out of view closed=o
+rtl | wholly below the window | docked | text
+    first 0,924,0,0,0,0,0,0 dialog in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 dialog out of view closed=o
+rtl | wholly below the window | docked | plain element, close
+    first 0,924,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x out of view closed=o
+rtl | wholly below the window | docked | plain element alone
+    first 0,924,0,0,0,0,0,0 dialog in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 dialog out of view closed=o
+rtl | wholly below the window | docked | below the edge
+    first 0,924,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x out of view closed=o
+rtl | wholly below the window | detached | close
+    first 0,924,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x out of view closed=o
+rtl | wholly below the window | detached | text
+    first 0,924,0,0,0,0,0,0 dialog in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 dialog out of view closed=o
+rtl | wholly below the window | detached | plain element, close
+    first 0,924,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x out of view closed=o
+rtl | wholly below the window | detached | plain element alone
+    first 0,924,0,0,0,0,0,0 dialog in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 dialog out of view closed=o
+rtl | wholly below the window | detached | below the edge
+    first 0,924,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x out of view closed=o
+
+## firefox, head
+ltr | under a header | docked | close
+    first 0,0,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x in view closed=o
+ltr | under a header | docked | text
+    first 0,0,0,0,0,0,0,0 dialog out of view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 dialog out of view closed=o
+ltr | under a header | docked | plain element, close
+    first 0,0,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x in view closed=o
+ltr | under a header | docked | plain element alone
+    first 0,0,0,0,0,0,0,0 dialog out of view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 dialog out of view closed=o
+ltr | under a header | docked | below the edge
+    first 0,348,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x out of view closed=o
+ltr | under a header | detached | close
+    first 0,0,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x in view closed=o
+ltr | under a header | detached | text
+    first 0,0,0,0,0,0,0,0 dialog out of view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 dialog out of view closed=o
+ltr | under a header | detached | plain element, close
+    first 0,0,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x in view closed=o
+ltr | under a header | detached | plain element alone
+    first 0,0,0,0,0,0,0,0 dialog out of view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 dialog out of view closed=o
+ltr | under a header | detached | below the edge
+    first 0,332,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x out of view closed=o
+ltr | wholly below the window | docked | close
+    first 0,649,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x out of view closed=o
+ltr | wholly below the window | docked | text
+    first 0,0,0,0,0,0,0,0 dialog out of view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 dialog out of view closed=o
+ltr | wholly below the window | docked | plain element, close
+    first 0,649,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x out of view closed=o
+ltr | wholly below the window | docked | plain element alone
+    first 0,0,0,0,0,0,0,0 dialog out of view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 dialog out of view closed=o
+ltr | wholly below the window | docked | below the edge
+    first 0,1184,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x out of view closed=o
+ltr | wholly below the window | detached | close
+    first 0,665,0,0,0,0,0,0 x in view ; closing 0,676,0,0,0,0,0,0 x in view closed=o ; variant 0,0,0,0,0,0,0,0 x out of view closed=o
+ltr | wholly below the window | detached | text
+    first 0,0,0,0,0,0,0,0 dialog out of view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 dialog out of view closed=o
+ltr | wholly below the window | detached | plain element, close
+    first 0,665,0,0,0,0,0,0 x in view ; closing 0,676,0,0,0,0,0,0 x in view closed=o ; variant 0,0,0,0,0,0,0,0 x out of view closed=o
+ltr | wholly below the window | detached | plain element alone
+    first 0,0,0,0,0,0,0,0 dialog out of view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 dialog out of view closed=o
+ltr | wholly below the window | detached | below the edge
+    first 0,1168,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x out of view closed=o
+rtl | under a header | docked | close
+    first 0,0,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x in view closed=o
+rtl | under a header | docked | text
+    first 0,0,0,0,0,0,0,0 dialog out of view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 dialog out of view closed=o
+rtl | under a header | docked | plain element, close
+    first 0,0,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x in view closed=o
+rtl | under a header | docked | plain element alone
+    first 0,0,0,0,0,0,0,0 dialog out of view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 dialog out of view closed=o
+rtl | under a header | docked | below the edge
+    first 0,348,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x out of view closed=o
+rtl | under a header | detached | close
+    first 0,0,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x in view closed=o
+rtl | under a header | detached | text
+    first 0,0,0,0,0,0,0,0 dialog out of view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 dialog out of view closed=o
+rtl | under a header | detached | plain element, close
+    first 0,0,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x in view closed=o
+rtl | under a header | detached | plain element alone
+    first 0,0,0,0,0,0,0,0 dialog out of view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 dialog out of view closed=o
+rtl | under a header | detached | below the edge
+    first 0,332,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x out of view closed=o
+rtl | wholly below the window | docked | close
+    first 0,649,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x out of view closed=o
+rtl | wholly below the window | docked | text
+    first 0,0,0,0,0,0,0,0 dialog out of view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 dialog out of view closed=o
+rtl | wholly below the window | docked | plain element, close
+    first 0,649,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x out of view closed=o
+rtl | wholly below the window | docked | plain element alone
+    first 0,0,0,0,0,0,0,0 dialog out of view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 dialog out of view closed=o
+rtl | wholly below the window | docked | below the edge
+    first 0,1184,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x out of view closed=o
+rtl | wholly below the window | detached | close
+    first 0,665,0,0,0,0,0,0 x in view ; closing 0,676,0,0,0,0,0,0 x in view closed=o ; variant 0,0,0,0,0,0,0,0 x out of view closed=o
+rtl | wholly below the window | detached | text
+    first 0,0,0,0,0,0,0,0 dialog out of view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 dialog out of view closed=o
+rtl | wholly below the window | detached | plain element, close
+    first 0,665,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x out of view closed=o
+rtl | wholly below the window | detached | plain element alone
+    first 0,0,0,0,0,0,0,0 dialog out of view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 dialog out of view closed=o
+rtl | wholly below the window | detached | below the edge
+    first 0,1168,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x out of view closed=o
+
+## webkit, main
+ltr | under a header | docked | close
+    first 0,0,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x in view closed=o
+ltr | under a header | docked | text
+    first 0,88,0,0,0,0,0,0 dialog in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 dialog out of view closed=o
+ltr | under a header | docked | plain element, close
+    first 0,0,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x in view closed=o
+ltr | under a header | docked | plain element alone
+    first 0,88,0,0,0,0,0,0 dialog in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 dialog out of view closed=o
+ltr | under a header | docked | below the edge
+    first 0,348,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x out of view closed=o
+ltr | under a header | detached | close
+    first 0,0,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x in view closed=o
+ltr | under a header | detached | text
+    first 0,72,0,0,0,0,0,0 dialog in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 dialog out of view closed=o
+ltr | under a header | detached | plain element, close
+    first 0,0,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x in view closed=o
+ltr | under a header | detached | plain element alone
+    first 0,72,0,0,0,0,0,0 dialog in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 dialog out of view closed=o
+ltr | under a header | detached | below the edge
+    first 0,332,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x out of view closed=o
+ltr | wholly below the window | docked | close
+    first 0,660,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x out of view closed=o
+ltr | wholly below the window | docked | text
+    first 0,924,0,0,0,0,0,0 dialog in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 dialog out of view closed=o
+ltr | wholly below the window | docked | plain element, close
+    first 0,660,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x out of view closed=o
+ltr | wholly below the window | docked | plain element alone
+    first 0,924,0,0,0,0,0,0 dialog in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 dialog out of view closed=o
+ltr | wholly below the window | docked | below the edge
+    first 0,1184,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x out of view closed=o
+ltr | wholly below the window | detached | close
+    first 0,676,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x out of view closed=o
+ltr | wholly below the window | detached | text
+    first 0,924,0,0,0,0,0,0 dialog in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 dialog out of view closed=o
+ltr | wholly below the window | detached | plain element, close
+    first 0,676,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x out of view closed=o
+ltr | wholly below the window | detached | plain element alone
+    first 0,924,0,0,0,0,0,0 dialog in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 dialog out of view closed=o
+ltr | wholly below the window | detached | below the edge
+    first 0,1168,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x out of view closed=o
+rtl | under a header | docked | close
+    first 0,0,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x in view closed=o
+rtl | under a header | docked | text
+    first 0,88,0,0,0,0,0,0 dialog in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 dialog out of view closed=o
+rtl | under a header | docked | plain element, close
+    first 0,0,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x in view closed=o
+rtl | under a header | docked | plain element alone
+    first 0,88,0,0,0,0,0,0 dialog in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 dialog out of view closed=o
+rtl | under a header | docked | below the edge
+    first 0,348,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x out of view closed=o
+rtl | under a header | detached | close
+    first 0,0,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x in view closed=o
+rtl | under a header | detached | text
+    first 0,72,0,0,0,0,0,0 dialog in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 dialog out of view closed=o
+rtl | under a header | detached | plain element, close
+    first 0,0,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x in view closed=o
+rtl | under a header | detached | plain element alone
+    first 0,72,0,0,0,0,0,0 dialog in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 dialog out of view closed=o
+rtl | under a header | detached | below the edge
+    first 0,332,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x out of view closed=o
+rtl | wholly below the window | docked | close
+    first 0,660,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x out of view closed=o
+rtl | wholly below the window | docked | text
+    first 0,924,0,0,0,0,0,0 dialog in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 dialog out of view closed=o
+rtl | wholly below the window | docked | plain element, close
+    first 0,660,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x out of view closed=o
+rtl | wholly below the window | docked | plain element alone
+    first 0,924,0,0,0,0,0,0 dialog in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 dialog out of view closed=o
+rtl | wholly below the window | docked | below the edge
+    first 0,1184,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x out of view closed=o
+rtl | wholly below the window | detached | close
+    first 0,676,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x out of view closed=o
+rtl | wholly below the window | detached | text
+    first 0,924,0,0,0,0,0,0 dialog in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 dialog out of view closed=o
+rtl | wholly below the window | detached | plain element, close
+    first 0,676,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x out of view closed=o
+rtl | wholly below the window | detached | plain element alone
+    first 0,924,0,0,0,0,0,0 dialog in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 dialog out of view closed=o
+rtl | wholly below the window | detached | below the edge
+    first 0,1168,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x out of view closed=o
+
+## webkit, head
+ltr | under a header | docked | close
+    first 0,0,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x in view closed=o
+ltr | under a header | docked | text
+    first 0,0,0,0,0,0,0,0 dialog out of view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 dialog out of view closed=o
+ltr | under a header | docked | plain element, close
+    first 0,0,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x in view closed=o
+ltr | under a header | docked | plain element alone
+    first 0,0,0,0,0,0,0,0 dialog out of view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 dialog out of view closed=o
+ltr | under a header | docked | below the edge
+    first 0,348,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x out of view closed=o
+ltr | under a header | detached | close
+    first 0,0,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x in view closed=o
+ltr | under a header | detached | text
+    first 0,0,0,0,0,0,0,0 dialog out of view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 dialog out of view closed=o
+ltr | under a header | detached | plain element, close
+    first 0,0,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x in view closed=o
+ltr | under a header | detached | plain element alone
+    first 0,0,0,0,0,0,0,0 dialog out of view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 dialog out of view closed=o
+ltr | under a header | detached | below the edge
+    first 0,332,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x out of view closed=o
+ltr | wholly below the window | docked | close
+    first 0,660,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x out of view closed=o
+ltr | wholly below the window | docked | text
+    first 0,0,0,0,0,0,0,0 dialog out of view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 dialog out of view closed=o
+ltr | wholly below the window | docked | plain element, close
+    first 0,660,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x out of view closed=o
+ltr | wholly below the window | docked | plain element alone
+    first 0,0,0,0,0,0,0,0 dialog out of view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 dialog out of view closed=o
+ltr | wholly below the window | docked | below the edge
+    first 0,1184,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x out of view closed=o
+ltr | wholly below the window | detached | close
+    first 0,676,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x out of view closed=o
+ltr | wholly below the window | detached | text
+    first 0,0,0,0,0,0,0,0 dialog out of view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 dialog out of view closed=o
+ltr | wholly below the window | detached | plain element, close
+    first 0,676,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x out of view closed=o
+ltr | wholly below the window | detached | plain element alone
+    first 0,0,0,0,0,0,0,0 dialog out of view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 dialog out of view closed=o
+ltr | wholly below the window | detached | below the edge
+    first 0,1168,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x out of view closed=o
+rtl | under a header | docked | close
+    first 0,0,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x in view closed=o
+rtl | under a header | docked | text
+    first 0,0,0,0,0,0,0,0 dialog out of view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 dialog out of view closed=o
+rtl | under a header | docked | plain element, close
+    first 0,0,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x in view closed=o
+rtl | under a header | docked | plain element alone
+    first 0,0,0,0,0,0,0,0 dialog out of view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 dialog out of view closed=o
+rtl | under a header | docked | below the edge
+    first 0,348,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x out of view closed=o
+rtl | under a header | detached | close
+    first 0,0,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x in view closed=o
+rtl | under a header | detached | text
+    first 0,0,0,0,0,0,0,0 dialog out of view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 dialog out of view closed=o
+rtl | under a header | detached | plain element, close
+    first 0,0,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x in view closed=o
+rtl | under a header | detached | plain element alone
+    first 0,0,0,0,0,0,0,0 dialog out of view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 dialog out of view closed=o
+rtl | under a header | detached | below the edge
+    first 0,332,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x out of view closed=o
+rtl | wholly below the window | docked | close
+    first 0,660,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x out of view closed=o
+rtl | wholly below the window | docked | text
+    first 0,0,0,0,0,0,0,0 dialog out of view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 dialog out of view closed=o
+rtl | wholly below the window | docked | plain element, close
+    first 0,660,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x out of view closed=o
+rtl | wholly below the window | docked | plain element alone
+    first 0,0,0,0,0,0,0,0 dialog out of view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 dialog out of view closed=o
+rtl | wholly below the window | docked | below the edge
+    first 0,1184,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x out of view closed=o
+rtl | wholly below the window | detached | close
+    first 0,676,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x out of view closed=o
+rtl | wholly below the window | detached | text
+    first 0,0,0,0,0,0,0,0 dialog out of view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 dialog out of view closed=o
+rtl | wholly below the window | detached | plain element, close
+    first 0,676,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x out of view closed=o
+rtl | wholly below the window | detached | plain element alone
+    first 0,0,0,0,0,0,0,0 dialog out of view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 dialog out of view closed=o
+rtl | wholly below the window | detached | below the edge
+    first 0,1168,0,0,0,0,0,0 x in view ; closing same closed=o ; variant 0,0,0,0,0,0,0,0 x out of view closed=o
+
+# 3. probes/field-scroll.browser.test.ts.txt
+
+## chromium, main
+from 0 | mx-dialog | showModal | button
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-dialog | showModal | input
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-dialog | showModal | mx-text-field
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-dialog | showModal | textarea
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-bottom-sheet | showModal | button
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-bottom-sheet | showModal | input
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-bottom-sheet | showModal | mx-text-field
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-bottom-sheet | showModal | textarea
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-bottom-sheet | show | button
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-bottom-sheet | show | input
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-bottom-sheet | show | mx-text-field
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-bottom-sheet | show | textarea
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-side-sheet | showModal | button
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-side-sheet | showModal | input
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-side-sheet | showModal | mx-text-field
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-side-sheet | showModal | textarea
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-side-sheet | show | button
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-side-sheet | show | input
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-side-sheet | show | mx-text-field
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-side-sheet | show | textarea
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 500 | mx-dialog | showModal | button
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-dialog | showModal | input
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-dialog | showModal | mx-text-field
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-dialog | showModal | textarea
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-bottom-sheet | showModal | button
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-bottom-sheet | showModal | input
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-bottom-sheet | showModal | mx-text-field
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-bottom-sheet | showModal | textarea
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-bottom-sheet | show | button
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-bottom-sheet | show | input
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-bottom-sheet | show | mx-text-field
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-bottom-sheet | show | textarea
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-side-sheet | showModal | button
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-side-sheet | showModal | input
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-side-sheet | showModal | mx-text-field
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-side-sheet | showModal | textarea
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-side-sheet | show | button
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-side-sheet | show | input
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-side-sheet | show | mx-text-field
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-side-sheet | show | textarea
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+
+## chromium, head
+from 0 | mx-dialog | showModal | button
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-dialog | showModal | input
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-dialog | showModal | mx-text-field
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-dialog | showModal | textarea
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-bottom-sheet | showModal | button
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-bottom-sheet | showModal | input
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-bottom-sheet | showModal | mx-text-field
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-bottom-sheet | showModal | textarea
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-bottom-sheet | show | button
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-bottom-sheet | show | input
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-bottom-sheet | show | mx-text-field
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-bottom-sheet | show | textarea
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-side-sheet | showModal | button
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-side-sheet | showModal | input
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-side-sheet | showModal | mx-text-field
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-side-sheet | showModal | textarea
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-side-sheet | show | button
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-side-sheet | show | input
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-side-sheet | show | mx-text-field
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-side-sheet | show | textarea
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 500 | mx-dialog | showModal | button
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-dialog | showModal | input
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-dialog | showModal | mx-text-field
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-dialog | showModal | textarea
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-bottom-sheet | showModal | button
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-bottom-sheet | showModal | input
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-bottom-sheet | showModal | mx-text-field
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-bottom-sheet | showModal | textarea
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-bottom-sheet | show | button
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-bottom-sheet | show | input
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-bottom-sheet | show | mx-text-field
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-bottom-sheet | show | textarea
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-side-sheet | showModal | button
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-side-sheet | showModal | input
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-side-sheet | showModal | mx-text-field
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-side-sheet | showModal | textarea
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-side-sheet | show | button
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-side-sheet | show | input
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-side-sheet | show | mx-text-field
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-side-sheet | show | textarea
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+
+## firefox, main
+from 0 | mx-dialog | showModal | button
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-dialog | showModal | input
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-dialog | showModal | mx-text-field
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-dialog | showModal | textarea
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-bottom-sheet | showModal | button
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-bottom-sheet | showModal | input
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-bottom-sheet | showModal | mx-text-field
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-bottom-sheet | showModal | textarea
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-bottom-sheet | show | button
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-bottom-sheet | show | input
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-bottom-sheet | show | mx-text-field
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-bottom-sheet | show | textarea
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-side-sheet | showModal | button
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-side-sheet | showModal | input
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-side-sheet | showModal | mx-text-field
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-side-sheet | showModal | textarea
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-side-sheet | show | button
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-side-sheet | show | input
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-side-sheet | show | mx-text-field
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-side-sheet | show | textarea
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 500 | mx-dialog | showModal | button
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-dialog | showModal | input
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-dialog | showModal | mx-text-field
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-dialog | showModal | textarea
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-bottom-sheet | showModal | button
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-bottom-sheet | showModal | input
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-bottom-sheet | showModal | mx-text-field
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-bottom-sheet | showModal | textarea
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-bottom-sheet | show | button
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-bottom-sheet | show | input
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-bottom-sheet | show | mx-text-field
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-bottom-sheet | show | textarea
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-side-sheet | showModal | button
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-side-sheet | showModal | input
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-side-sheet | showModal | mx-text-field
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-side-sheet | showModal | textarea
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-side-sheet | show | button
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-side-sheet | show | input
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-side-sheet | show | mx-text-field
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-side-sheet | show | textarea
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+
+## firefox, head
+from 0 | mx-dialog | showModal | button
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-dialog | showModal | input
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-dialog | showModal | mx-text-field
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-dialog | showModal | textarea
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-bottom-sheet | showModal | button
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-bottom-sheet | showModal | input
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-bottom-sheet | showModal | mx-text-field
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-bottom-sheet | showModal | textarea
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-bottom-sheet | show | button
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-bottom-sheet | show | input
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-bottom-sheet | show | mx-text-field
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-bottom-sheet | show | textarea
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-side-sheet | showModal | button
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-side-sheet | showModal | input
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-side-sheet | showModal | mx-text-field
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-side-sheet | showModal | textarea
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-side-sheet | show | button
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-side-sheet | show | input
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-side-sheet | show | mx-text-field
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-side-sheet | show | textarea
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 500 | mx-dialog | showModal | button
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-dialog | showModal | input
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-dialog | showModal | mx-text-field
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-dialog | showModal | textarea
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-bottom-sheet | showModal | button
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-bottom-sheet | showModal | input
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-bottom-sheet | showModal | mx-text-field
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-bottom-sheet | showModal | textarea
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-bottom-sheet | show | button
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-bottom-sheet | show | input
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-bottom-sheet | show | mx-text-field
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-bottom-sheet | show | textarea
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-side-sheet | showModal | button
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-side-sheet | showModal | input
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-side-sheet | showModal | mx-text-field
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-side-sheet | showModal | textarea
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-side-sheet | show | button
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-side-sheet | show | input
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-side-sheet | show | mx-text-field
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-side-sheet | show | textarea
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+
+## webkit, main
+from 0 | mx-dialog | showModal | button
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-dialog | showModal | input
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-dialog | showModal | mx-text-field
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-dialog | showModal | textarea
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-bottom-sheet | showModal | button
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-bottom-sheet | showModal | input
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-bottom-sheet | showModal | mx-text-field
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-bottom-sheet | showModal | textarea
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-bottom-sheet | show | button
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-bottom-sheet | show | input
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-bottom-sheet | show | mx-text-field
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-bottom-sheet | show | textarea
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-side-sheet | showModal | button
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-side-sheet | showModal | input
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-side-sheet | showModal | mx-text-field
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-side-sheet | showModal | textarea
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-side-sheet | show | button
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-side-sheet | show | input
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-side-sheet | show | mx-text-field
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-side-sheet | show | textarea
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 500 | mx-dialog | showModal | button
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-dialog | showModal | input
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-dialog | showModal | mx-text-field
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-dialog | showModal | textarea
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-bottom-sheet | showModal | button
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-bottom-sheet | showModal | input
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-bottom-sheet | showModal | mx-text-field
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-bottom-sheet | showModal | textarea
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-bottom-sheet | show | button
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-bottom-sheet | show | input
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-bottom-sheet | show | mx-text-field
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-bottom-sheet | show | textarea
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-side-sheet | showModal | button
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-side-sheet | showModal | input
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-side-sheet | showModal | mx-text-field
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-side-sheet | showModal | textarea
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-side-sheet | show | button
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-side-sheet | show | input
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-side-sheet | show | mx-text-field
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-side-sheet | show | textarea
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+
+## webkit, head
+from 0 | mx-dialog | showModal | button
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-dialog | showModal | input
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-dialog | showModal | mx-text-field
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-dialog | showModal | textarea
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-bottom-sheet | showModal | button
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-bottom-sheet | showModal | input
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-bottom-sheet | showModal | mx-text-field
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-bottom-sheet | showModal | textarea
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-bottom-sheet | show | button
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-bottom-sheet | show | input
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-bottom-sheet | show | mx-text-field
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-bottom-sheet | show | textarea
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-side-sheet | showModal | button
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-side-sheet | showModal | input
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-side-sheet | showModal | mx-text-field
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-side-sheet | showModal | textarea
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-side-sheet | show | button
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-side-sheet | show | input
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-side-sheet | show | mx-text-field
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-side-sheet | show | textarea
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 500 | mx-dialog | showModal | button
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-dialog | showModal | input
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-dialog | showModal | mx-text-field
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-dialog | showModal | textarea
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-bottom-sheet | showModal | button
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-bottom-sheet | showModal | input
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-bottom-sheet | showModal | mx-text-field
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-bottom-sheet | showModal | textarea
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-bottom-sheet | show | button
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-bottom-sheet | show | input
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-bottom-sheet | show | mx-text-field
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-bottom-sheet | show | textarea
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-side-sheet | showModal | button
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-side-sheet | showModal | input
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-side-sheet | showModal | mx-text-field
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-side-sheet | showModal | textarea
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-side-sheet | show | button
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-side-sheet | show | input
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-side-sheet | show | mx-text-field
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-side-sheet | show | textarea
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+
+# 4. The same probe, for a field in which the page selected text before the opening
+
+## webkit, main
+from 0 | mx-dialog | showModal | input with a selection
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-bottom-sheet | showModal | input with a selection
+    0->23 min 0 max 23 x ; again 0->23 min 0 max 23 x
+from 0 | mx-bottom-sheet | show | input with a selection
+    0->23 min 0 max 23 x ; again 0->23 min 0 max 23 x
+from 0 | mx-side-sheet | showModal | input with a selection
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-side-sheet | show | input with a selection
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 500 | mx-dialog | showModal | input with a selection
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-bottom-sheet | showModal | input with a selection
+    500->523 min 500 max 523 x ; again 500->523 min 500 max 523 x
+from 500 | mx-bottom-sheet | show | input with a selection
+    500->519 min 500 max 519 x ; again 500->523 min 500 max 523 x
+from 500 | mx-side-sheet | showModal | input with a selection
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-side-sheet | show | input with a selection
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+
+## webkit, head
+from 0 | mx-dialog | showModal | input with a selection
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-bottom-sheet | showModal | input with a selection
+    0->23 min 0 max 23 x ; again 0->23 min 0 max 23 x
+from 0 | mx-bottom-sheet | show | input with a selection
+    0->23 min 0 max 23 x ; again 0->23 min 0 max 23 x
+from 0 | mx-side-sheet | showModal | input with a selection
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-side-sheet | show | input with a selection
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 500 | mx-dialog | showModal | input with a selection
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-bottom-sheet | showModal | input with a selection
+    500->523 min 500 max 523 x ; again 500->523 min 500 max 523 x
+from 500 | mx-bottom-sheet | show | input with a selection
+    500->523 min 500 max 523 x ; again 500->523 min 500 max 523 x
+from 500 | mx-side-sheet | showModal | input with a selection
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-side-sheet | show | input with a selection
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+
+## chromium, head
+from 0 | mx-dialog | showModal | input with a selection
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-bottom-sheet | showModal | input with a selection
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-bottom-sheet | show | input with a selection
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-side-sheet | showModal | input with a selection
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-side-sheet | show | input with a selection
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 500 | mx-dialog | showModal | input with a selection
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-bottom-sheet | showModal | input with a selection
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-bottom-sheet | show | input with a selection
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-side-sheet | showModal | input with a selection
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-side-sheet | show | input with a selection
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+
+## firefox, head
+from 0 | mx-dialog | showModal | input with a selection
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-bottom-sheet | showModal | input with a selection
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-bottom-sheet | show | input with a selection
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-side-sheet | showModal | input with a selection
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 0 | mx-side-sheet | show | input with a selection
+    0->0 min 0 max 0 x ; again 0->0 min 0 max 0 x
+from 500 | mx-dialog | showModal | input with a selection
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-bottom-sheet | showModal | input with a selection
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-bottom-sheet | show | input with a selection
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-side-sheet | showModal | input with a selection
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+from 500 | mx-side-sheet | show | input with a selection
+    500->500 min 500 max 500 x ; again 500->500 min 500 max 500 x
+
+# 5. probes/openings.browser.test.ts.txt, head
+
+## chromium
+mx-dialog | showModal | plain, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-dialog | showModal | plain alone
+    mx-dialog>dialog later=mx-dialog>dialog log=[] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-dialog | showModal | two plain, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-dialog | showModal | plain, text field
+    t>field later=t>field log=[focus t] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-dialog | showModal | closed, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-dialog | showModal | inner autofocus, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-dialog | showModal | plain autofocus, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-dialog | showModal | nested, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-dialog | showModal | element with a slotted link, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-dialog | showModal | plain, button autofocus last
+    z later=z log=[focus z] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-dialog | showModal | delegates, button
+    p-delegates>button later=p-delegates>button log=[focus p-delegates] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-dialog | showModal | own focus, button
+    p-own>button later=p-own>button log=[focus p-own] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-dialog | showModal | late focus, button
+    b later=p-late>button log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-dialog | showModal | plain tabindex, button
+    p-plain later=p-plain log=[focus p-plain] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-dialog | showModal | form with an input
+    mx-dialog>dialog later=mx-dialog>dialog log=[] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-dialog | showModal | form with an autofocus input, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-dialog | showModal | div of plain, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-dialog | showModal | inert button, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-dialog | showModal | disabled button, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-dialog | showModal | mx-text-field autofocus last
+    t>field later=t>field log=[focus t] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-dialog | showModal | input with a selection
+    i later=i log=[focus i] scroll=0/0 sel=1-3 inert=0 | during closing: same | again: same | closed=opener
+mx-dialog | showModal | text
+    mx-dialog>dialog later=mx-dialog>dialog log=[] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-dialog | showModal | tall, then button
+    b later=b log=[focus b] scroll=2482/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | showModal | plain, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | showModal | plain alone
+    mx-bottom-sheet>dialog later=mx-bottom-sheet>dialog log=[] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | showModal | two plain, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | showModal | plain, text field
+    t>field later=t>field log=[focus t] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | showModal | closed, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | showModal | inner autofocus, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | showModal | plain autofocus, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | showModal | nested, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | showModal | element with a slotted link, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | showModal | plain, button autofocus last
+    z later=z log=[focus z] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | showModal | delegates, button
+    p-delegates>button later=p-delegates>button log=[focus p-delegates] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | showModal | own focus, button
+    p-own>button later=p-own>button log=[focus p-own] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | showModal | late focus, button
+    b later=p-late>button log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | showModal | plain tabindex, button
+    p-plain later=p-plain log=[focus p-plain] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | showModal | form with an input
+    mx-bottom-sheet>dialog later=mx-bottom-sheet>dialog log=[] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | showModal | form with an autofocus input, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | showModal | div of plain, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | showModal | inert button, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | showModal | disabled button, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | showModal | mx-text-field autofocus last
+    t>field later=t>field log=[focus t] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | showModal | input with a selection
+    i later=i log=[focus i] scroll=0/0 sel=1-3 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | showModal | text
+    mx-bottom-sheet>dialog later=mx-bottom-sheet>dialog log=[] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | showModal | tall, then button
+    b later=b log=[focus b] scroll=2682/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | show | plain, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | show | plain alone
+    mx-bottom-sheet>dialog later=mx-bottom-sheet>dialog log=[] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | show | two plain, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | show | plain, text field
+    t>field later=t>field log=[focus t] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | show | closed, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | show | inner autofocus, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | show | plain autofocus, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | show | nested, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | show | element with a slotted link, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | show | plain, button autofocus last
+    z later=z log=[focus z] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | show | delegates, button
+    p-delegates>button later=p-delegates>button log=[focus p-delegates] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | show | own focus, button
+    p-own>button later=p-own>button log=[focus p-own] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | show | late focus, button
+    b later=p-late>button log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | show | plain tabindex, button
+    p-plain later=p-plain log=[focus p-plain] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | show | form with an input
+    mx-bottom-sheet>dialog later=mx-bottom-sheet>dialog log=[] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | show | form with an autofocus input, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | show | div of plain, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | show | inert button, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | show | disabled button, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | show | mx-text-field autofocus last
+    t>field later=t>field log=[focus t] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | show | input with a selection
+    i later=i log=[focus i] scroll=0/0 sel=1-3 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | show | text
+    mx-bottom-sheet>dialog later=mx-bottom-sheet>dialog log=[] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | show | tall, then button
+    b later=b log=[focus b] scroll=2682/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | showModal | plain, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | showModal | plain alone
+    mx-side-sheet>dialog later=mx-side-sheet>dialog log=[] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | showModal | two plain, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | showModal | plain, text field
+    t>field later=t>field log=[focus t] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | showModal | closed, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | showModal | inner autofocus, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | showModal | plain autofocus, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | showModal | nested, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | showModal | element with a slotted link, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | showModal | plain, button autofocus last
+    z later=z log=[focus z] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | showModal | delegates, button
+    p-delegates>button later=p-delegates>button log=[focus p-delegates] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | showModal | own focus, button
+    p-own>button later=p-own>button log=[focus p-own] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | showModal | late focus, button
+    b later=p-late>button log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | showModal | plain tabindex, button
+    p-plain later=p-plain log=[focus p-plain] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | showModal | form with an input
+    mx-side-sheet>dialog later=mx-side-sheet>dialog log=[] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | showModal | form with an autofocus input, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | showModal | div of plain, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | showModal | inert button, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | showModal | disabled button, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | showModal | mx-text-field autofocus last
+    t>field later=t>field log=[focus t] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | showModal | input with a selection
+    i later=i log=[focus i] scroll=0/0 sel=1-3 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | showModal | text
+    mx-side-sheet>dialog later=mx-side-sheet>dialog log=[] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | showModal | tall, then button
+    b later=b log=[focus b] scroll=2346/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | show | plain, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | show | plain alone
+    mx-side-sheet>dialog later=mx-side-sheet>dialog log=[] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | show | two plain, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | show | plain, text field
+    t>field later=t>field log=[focus t] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | show | closed, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | show | inner autofocus, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | show | plain autofocus, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | show | nested, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | show | element with a slotted link, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | show | plain, button autofocus last
+    z later=z log=[focus z] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | show | delegates, button
+    p-delegates>button later=p-delegates>button log=[focus p-delegates] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | show | own focus, button
+    p-own>button later=p-own>button log=[focus p-own] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | show | late focus, button
+    b later=p-late>button log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | show | plain tabindex, button
+    p-plain later=p-plain log=[focus p-plain] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | show | form with an input
+    mx-side-sheet>dialog later=mx-side-sheet>dialog log=[] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | show | form with an autofocus input, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | show | div of plain, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | show | inert button, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | show | disabled button, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | show | mx-text-field autofocus last
+    t>field later=t>field log=[focus t] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | show | input with a selection
+    i later=i log=[focus i] scroll=0/0 sel=1-3 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | show | text
+    mx-side-sheet>dialog later=mx-side-sheet>dialog log=[] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | show | tall, then button
+    b later=b log=[focus b] scroll=0/2413 inert=0 | during closing: same | again: same | closed=opener
+mx-dialog | showModal | called while disconnected, then connected
+    thrown=InvalidStateError inert after=5 second=none open=true active=b inert now=0
+mx-bottom-sheet | showModal | called while disconnected, then connected
+    thrown=InvalidStateError inert after=0 second=none open=true active=b inert now=0
+mx-bottom-sheet | show | called while disconnected, then connected
+    thrown=InvalidStateError inert after=0 second=none open=true active=b inert now=0
+mx-side-sheet | showModal | called while disconnected, then connected
+    thrown=InvalidStateError inert after=0 second=none open=true active=b inert now=0
+mx-side-sheet | show | called while disconnected, then connected
+    thrown=none inert after=0 second=none open=true active=body inert now=0
+
+## firefox
+mx-dialog | showModal | plain, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-dialog | showModal | plain alone
+    mx-dialog>dialog later=mx-dialog>dialog log=[] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-dialog | showModal | two plain, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-dialog | showModal | plain, text field
+    t>field later=t>field log=[focus t] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-dialog | showModal | closed, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-dialog | showModal | inner autofocus, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-dialog | showModal | plain autofocus, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-dialog | showModal | nested, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-dialog | showModal | element with a slotted link, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-dialog | showModal | plain, button autofocus last
+    z later=z log=[focus z] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-dialog | showModal | delegates, button
+    p-delegates>button later=p-delegates>button log=[focus p-delegates] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-dialog | showModal | own focus, button
+    p-own>button later=p-own>button log=[focus p-own] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-dialog | showModal | late focus, button
+    b later=p-late>button log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-dialog | showModal | plain tabindex, button
+    p-plain later=p-plain log=[focus p-plain] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-dialog | showModal | form with an input
+    mx-dialog>dialog later=mx-dialog>dialog log=[] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-dialog | showModal | form with an autofocus input, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-dialog | showModal | div of plain, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-dialog | showModal | inert button, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-dialog | showModal | disabled button, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-dialog | showModal | mx-text-field autofocus last
+    t>field later=t>field log=[focus t] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-dialog | showModal | input with a selection
+    i later=i log=[focus i] scroll=0/0 sel=1-3 inert=0 | during closing: same | again: same | closed=opener
+mx-dialog | showModal | text
+    mx-dialog>dialog later=mx-dialog>dialog log=[] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-dialog | showModal | tall, then button
+    b later=b log=[focus b] scroll=2486/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | showModal | plain, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | showModal | plain alone
+    mx-bottom-sheet>dialog later=mx-bottom-sheet>dialog log=[] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | showModal | two plain, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | showModal | plain, text field
+    t>field later=t>field log=[focus t] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | showModal | closed, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | showModal | inner autofocus, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | showModal | plain autofocus, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | showModal | nested, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | showModal | element with a slotted link, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | showModal | plain, button autofocus last
+    z later=z log=[focus z] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | showModal | delegates, button
+    p-delegates>button later=p-delegates>button log=[focus p-delegates] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | showModal | own focus, button
+    p-own>button later=p-own>button log=[focus p-own] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | showModal | late focus, button
+    b later=p-late>button log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | showModal | plain tabindex, button
+    p-plain later=p-plain log=[focus p-plain] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | showModal | form with an input
+    mx-bottom-sheet>dialog later=mx-bottom-sheet>dialog log=[] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | showModal | form with an autofocus input, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | showModal | div of plain, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | showModal | inert button, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | showModal | disabled button, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | showModal | mx-text-field autofocus last
+    t>field later=t>field log=[focus t] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | showModal | input with a selection
+    i later=i log=[focus i] scroll=0/0 sel=1-3 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | showModal | text
+    mx-bottom-sheet>dialog later=mx-bottom-sheet>dialog log=[] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | showModal | tall, then button
+    b later=b log=[focus b] scroll=2686/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | show | plain, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | show | plain alone
+    mx-bottom-sheet>dialog later=mx-bottom-sheet>dialog log=[] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | show | two plain, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | show | plain, text field
+    t>field later=t>field log=[focus t] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | show | closed, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | show | inner autofocus, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | show | plain autofocus, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | show | nested, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | show | element with a slotted link, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | show | plain, button autofocus last
+    z later=z log=[focus z] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | show | delegates, button
+    p-delegates>button later=p-delegates>button log=[focus p-delegates] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | show | own focus, button
+    p-own>button later=p-own>button log=[focus p-own] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | show | late focus, button
+    b later=p-late>button log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | show | plain tabindex, button
+    p-plain later=p-plain log=[focus p-plain] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | show | form with an input
+    mx-bottom-sheet>dialog later=mx-bottom-sheet>dialog log=[] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | show | form with an autofocus input, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | show | div of plain, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | show | inert button, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | show | disabled button, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | show | mx-text-field autofocus last
+    t>field later=t>field log=[focus t] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | show | input with a selection
+    i later=i log=[focus i] scroll=0/0 sel=1-3 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | show | text
+    mx-bottom-sheet>dialog later=mx-bottom-sheet>dialog log=[] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | show | tall, then button
+    b later=b log=[focus b] scroll=2686/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | showModal | plain, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | showModal | plain alone
+    mx-side-sheet>dialog later=mx-side-sheet>dialog log=[] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | showModal | two plain, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | showModal | plain, text field
+    t>field later=t>field log=[focus t] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | showModal | closed, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | showModal | inner autofocus, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | showModal | plain autofocus, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | showModal | nested, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | showModal | element with a slotted link, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | showModal | plain, button autofocus last
+    z later=z log=[focus z] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | showModal | delegates, button
+    p-delegates>button later=p-delegates>button log=[focus p-delegates] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | showModal | own focus, button
+    p-own>button later=p-own>button log=[focus p-own] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | showModal | late focus, button
+    b later=p-late>button log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | showModal | plain tabindex, button
+    p-plain later=p-plain log=[focus p-plain] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | showModal | form with an input
+    mx-side-sheet>dialog later=mx-side-sheet>dialog log=[] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | showModal | form with an autofocus input, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | showModal | div of plain, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | showModal | inert button, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | showModal | disabled button, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | showModal | mx-text-field autofocus last
+    t>field later=t>field log=[focus t] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | showModal | input with a selection
+    i later=i log=[focus i] scroll=0/0 sel=1-3 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | showModal | text
+    mx-side-sheet>dialog later=mx-side-sheet>dialog log=[] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | showModal | tall, then button
+    b later=b log=[focus b] scroll=2350/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | show | plain, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | show | plain alone
+    mx-side-sheet>dialog later=mx-side-sheet>dialog log=[] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | show | two plain, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | show | plain, text field
+    t>field later=t>field log=[focus t] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | show | closed, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | show | inner autofocus, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | show | plain autofocus, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | show | nested, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | show | element with a slotted link, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | show | plain, button autofocus last
+    z later=z log=[focus z] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | show | delegates, button
+    p-delegates>button later=p-delegates>button log=[focus p-delegates] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | show | own focus, button
+    p-own>button later=p-own>button log=[focus p-own] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | show | late focus, button
+    b later=p-late>button log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | show | plain tabindex, button
+    p-plain later=p-plain log=[focus p-plain] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | show | form with an input
+    mx-side-sheet>dialog later=mx-side-sheet>dialog log=[] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | show | form with an autofocus input, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | show | div of plain, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | show | inert button, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | show | disabled button, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | show | mx-text-field autofocus last
+    t>field later=t>field log=[focus t] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | show | input with a selection
+    i later=i log=[focus i] scroll=0/0 sel=1-3 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | show | text
+    mx-side-sheet>dialog later=mx-side-sheet>dialog log=[] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | show | tall, then button
+    b later=b log=[focus b] scroll=0/2417 inert=0 | during closing: same | again: same | closed=opener
+mx-dialog | showModal | called while disconnected, then connected
+    thrown=InvalidStateError inert after=5 second=none open=true active=b inert now=0
+mx-bottom-sheet | showModal | called while disconnected, then connected
+    thrown=InvalidStateError inert after=0 second=none open=true active=b inert now=0
+mx-bottom-sheet | show | called while disconnected, then connected
+    thrown=InvalidStateError inert after=0 second=none open=true active=b inert now=0
+mx-side-sheet | showModal | called while disconnected, then connected
+    thrown=InvalidStateError inert after=0 second=none open=true active=b inert now=0
+mx-side-sheet | show | called while disconnected, then connected
+    thrown=none inert after=0 second=none open=true active=body inert now=0
+
+## webkit
+mx-dialog | showModal | plain, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-dialog | showModal | plain alone
+    mx-dialog>dialog later=mx-dialog>dialog log=[] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-dialog | showModal | two plain, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-dialog | showModal | plain, text field
+    t>field later=t>field log=[focus t] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-dialog | showModal | closed, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-dialog | showModal | inner autofocus, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-dialog | showModal | plain autofocus, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-dialog | showModal | nested, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-dialog | showModal | element with a slotted link, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-dialog | showModal | plain, button autofocus last
+    z later=z log=[focus z] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-dialog | showModal | delegates, button
+    p-delegates>button later=p-delegates>button log=[focus p-delegates] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-dialog | showModal | own focus, button
+    p-own>button later=p-own>button log=[focus p-own] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-dialog | showModal | late focus, button
+    b later=p-late>button log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-dialog | showModal | plain tabindex, button
+    p-plain later=p-plain log=[focus p-plain] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-dialog | showModal | form with an input
+    mx-dialog>dialog later=mx-dialog>dialog log=[] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-dialog | showModal | form with an autofocus input, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-dialog | showModal | div of plain, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-dialog | showModal | inert button, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-dialog | showModal | disabled button, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-dialog | showModal | mx-text-field autofocus last
+    t>field later=t>field log=[focus t] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-dialog | showModal | input with a selection
+    i later=i log=[focus i] scroll=0/0 sel=1-3 inert=0 | during closing: same | again: same | closed=opener
+mx-dialog | showModal | text
+    mx-dialog>dialog later=mx-dialog>dialog log=[] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-dialog | showModal | tall, then button
+    b later=b log=[focus b] scroll=2500/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | showModal | plain, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | showModal | plain alone
+    mx-bottom-sheet>dialog later=mx-bottom-sheet>dialog log=[] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | showModal | two plain, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | showModal | plain, text field
+    t>field later=t>field log=[focus t] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | showModal | closed, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | showModal | inner autofocus, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | showModal | plain autofocus, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | showModal | nested, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | showModal | element with a slotted link, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | showModal | plain, button autofocus last
+    z later=z log=[focus z] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | showModal | delegates, button
+    p-delegates>button later=p-delegates>button log=[focus p-delegates] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | showModal | own focus, button
+    p-own>button later=p-own>button log=[focus p-own] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | showModal | late focus, button
+    b later=p-late>button log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | showModal | plain tabindex, button
+    p-plain later=p-plain log=[focus p-plain] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | showModal | form with an input
+    mx-bottom-sheet>dialog later=mx-bottom-sheet>dialog log=[] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | showModal | form with an autofocus input, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | showModal | div of plain, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | showModal | inert button, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | showModal | disabled button, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | showModal | mx-text-field autofocus last
+    t>field later=t>field log=[focus t] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | showModal | input with a selection
+    i later=i log=[focus i] scroll=0/23 sel=1-3 inert=0 | during closing: i later=i log=[focus i] scroll=0/38 sel=1-3 inert=0 | again: i later=i log=[focus i] scroll=0/48 sel=1-3 inert=0 | closed=opener
+mx-bottom-sheet | showModal | text
+    mx-bottom-sheet>dialog later=mx-bottom-sheet>dialog log=[] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | showModal | tall, then button
+    b later=b log=[focus b] scroll=2700/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | show | plain, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | show | plain alone
+    mx-bottom-sheet>dialog later=mx-bottom-sheet>dialog log=[] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | show | two plain, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | show | plain, text field
+    t>field later=t>field log=[focus t] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | show | closed, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | show | inner autofocus, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | show | plain autofocus, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | show | nested, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | show | element with a slotted link, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | show | plain, button autofocus last
+    z later=z log=[focus z] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | show | delegates, button
+    p-delegates>button later=p-delegates>button log=[focus p-delegates] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | show | own focus, button
+    p-own>button later=p-own>button log=[focus p-own] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | show | late focus, button
+    b later=p-late>button log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | show | plain tabindex, button
+    p-plain later=p-plain log=[focus p-plain] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | show | form with an input
+    mx-bottom-sheet>dialog later=mx-bottom-sheet>dialog log=[] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | show | form with an autofocus input, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | show | div of plain, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | show | inert button, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | show | disabled button, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | show | mx-text-field autofocus last
+    t>field later=t>field log=[focus t] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | show | input with a selection
+    i later=i log=[focus i] scroll=0/23 sel=1-3 inert=0 | during closing: i later=i log=[focus i] scroll=0/37 sel=1-3 inert=0 | again: i later=i log=[focus i] scroll=0/48 sel=1-3 inert=0 | closed=opener
+mx-bottom-sheet | show | text
+    mx-bottom-sheet>dialog later=mx-bottom-sheet>dialog log=[] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-bottom-sheet | show | tall, then button
+    b later=b log=[focus b] scroll=2700/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | showModal | plain, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | showModal | plain alone
+    mx-side-sheet>dialog later=mx-side-sheet>dialog log=[] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | showModal | two plain, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | showModal | plain, text field
+    t>field later=t>field log=[focus t] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | showModal | closed, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | showModal | inner autofocus, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | showModal | plain autofocus, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | showModal | nested, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | showModal | element with a slotted link, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | showModal | plain, button autofocus last
+    z later=z log=[focus z] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | showModal | delegates, button
+    p-delegates>button later=p-delegates>button log=[focus p-delegates] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | showModal | own focus, button
+    p-own>button later=p-own>button log=[focus p-own] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | showModal | late focus, button
+    b later=p-late>button log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | showModal | plain tabindex, button
+    p-plain later=p-plain log=[focus p-plain] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | showModal | form with an input
+    mx-side-sheet>dialog later=mx-side-sheet>dialog log=[] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | showModal | form with an autofocus input, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | showModal | div of plain, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | showModal | inert button, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | showModal | disabled button, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | showModal | mx-text-field autofocus last
+    t>field later=t>field log=[focus t] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | showModal | input with a selection
+    i later=i log=[focus i] scroll=0/0 sel=1-3 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | showModal | text
+    mx-side-sheet>dialog later=mx-side-sheet>dialog log=[] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | showModal | tall, then button
+    b later=b log=[focus b] scroll=2364/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | show | plain, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | show | plain alone
+    mx-side-sheet>dialog later=mx-side-sheet>dialog log=[] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | show | two plain, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | show | plain, text field
+    t>field later=t>field log=[focus t] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | show | closed, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | show | inner autofocus, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | show | plain autofocus, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | show | nested, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | show | element with a slotted link, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | show | plain, button autofocus last
+    z later=z log=[focus z] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | show | delegates, button
+    p-delegates>button later=p-delegates>button log=[focus p-delegates] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | show | own focus, button
+    p-own>button later=p-own>button log=[focus p-own] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | show | late focus, button
+    b later=p-late>button log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | show | plain tabindex, button
+    p-plain later=p-plain log=[focus p-plain] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | show | form with an input
+    mx-side-sheet>dialog later=mx-side-sheet>dialog log=[] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | show | form with an autofocus input, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | show | div of plain, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | show | inert button, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | show | disabled button, button
+    b later=b log=[focus b] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | show | mx-text-field autofocus last
+    t>field later=t>field log=[focus t] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | show | input with a selection
+    i later=i log=[focus i] scroll=0/0 sel=1-3 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | show | text
+    mx-side-sheet>dialog later=mx-side-sheet>dialog log=[] scroll=0/0 inert=0 | during closing: same | again: same | closed=opener
+mx-side-sheet | show | tall, then button
+    b later=b log=[focus b] scroll=0/2432 inert=0 | during closing: same | again: same | closed=opener
+mx-dialog | showModal | called while disconnected, then connected
+    thrown=InvalidStateError inert after=5 second=none open=true active=b inert now=0
+mx-bottom-sheet | showModal | called while disconnected, then connected
+    thrown=InvalidStateError inert after=0 second=none open=true active=b inert now=0
+mx-bottom-sheet | show | called while disconnected, then connected
+    thrown=InvalidStateError inert after=0 second=none open=true active=b inert now=0
+mx-side-sheet | showModal | called while disconnected, then connected
+    thrown=InvalidStateError inert after=0 second=none open=true active=b inert now=0
+mx-side-sheet | show | called while disconnected, then connected
+    thrown=none inert after=0 second=none open=true active=body inert now=0
+
+# 6. The author's focus-ring probe, head
+
+## chromium
+mouse | mx-dialog | showModal | button
+    b ring=false opener blur to mx-dialog closed=opener ring=false
+mouse | mx-dialog | showModal | mx-button
+    button ring=false opener blur to mx-dialog closed=opener ring=false
+mouse | mx-dialog | showModal | text
+    dialog ring=false opener blur to mx-dialog closed=opener ring=false
+mouse | mx-bottom-sheet | showModal | button
+    b ring=false opener blur to mx-bottom-sheet closed=opener ring=false
+mouse | mx-bottom-sheet | showModal | mx-button
+    button ring=false opener blur to mx-bottom-sheet closed=opener ring=false
+mouse | mx-bottom-sheet | showModal | text
+    dialog ring=false opener blur to mx-bottom-sheet closed=opener ring=false
+mouse | mx-bottom-sheet | show | button
+    b ring=false opener blur to mx-bottom-sheet closed=opener ring=false
+mouse | mx-bottom-sheet | show | mx-button
+    button ring=false opener blur to mx-bottom-sheet closed=opener ring=false
+mouse | mx-bottom-sheet | show | text
+    dialog ring=false opener blur to mx-bottom-sheet closed=opener ring=false
+mouse | mx-side-sheet | showModal | button
+    b ring=false opener blur to mx-side-sheet closed=opener ring=false
+mouse | mx-side-sheet | showModal | mx-button
+    button ring=false opener blur to mx-side-sheet closed=opener ring=false
+mouse | mx-side-sheet | showModal | text
+    dialog ring=false opener blur to mx-side-sheet closed=opener ring=false
+mouse | mx-side-sheet | show | button
+    b ring=false opener blur to undefined closed=opener ring=false
+mouse | mx-side-sheet | show | mx-button
+    button ring=false opener blur to undefined closed=opener ring=false
+mouse | mx-side-sheet | show | text
+    dialog ring=false opener blur to undefined closed=opener ring=false
+key | mx-dialog | showModal | button
+    b ring=true opener blur to mx-dialog closed=opener ring=true
+key | mx-dialog | showModal | mx-button
+    button ring=true opener blur to mx-dialog closed=opener ring=true
+key | mx-dialog | showModal | text
+    dialog ring=true opener blur to mx-dialog closed=opener ring=true
+key | mx-bottom-sheet | showModal | button
+    b ring=true opener blur to mx-bottom-sheet closed=opener ring=true
+key | mx-bottom-sheet | showModal | mx-button
+    button ring=true opener blur to mx-bottom-sheet closed=opener ring=true
+key | mx-bottom-sheet | showModal | text
+    dialog ring=true opener blur to mx-bottom-sheet closed=opener ring=true
+key | mx-bottom-sheet | show | button
+    b ring=true opener blur to mx-bottom-sheet closed=opener ring=true
+key | mx-bottom-sheet | show | mx-button
+    button ring=true opener blur to mx-bottom-sheet closed=opener ring=true
+key | mx-bottom-sheet | show | text
+    dialog ring=true opener blur to mx-bottom-sheet closed=opener ring=true
+key | mx-side-sheet | showModal | button
+    b ring=true opener blur to mx-side-sheet closed=opener ring=true
+key | mx-side-sheet | showModal | mx-button
+    button ring=true opener blur to mx-side-sheet closed=opener ring=true
+key | mx-side-sheet | showModal | text
+    dialog ring=true opener blur to mx-side-sheet closed=opener ring=true
+key | mx-side-sheet | show | button
+    b ring=true opener blur to undefined closed=opener ring=true
+key | mx-side-sheet | show | mx-button
+    button ring=true opener blur to undefined closed=opener ring=true
+key | mx-side-sheet | show | text
+    dialog ring=true opener blur to undefined closed=opener ring=true
+script | mx-dialog | showModal | button
+    b ring=true  closed=body ring=false
+script | mx-dialog | showModal | mx-button
+    button ring=true  closed=body ring=false
+script | mx-dialog | showModal | text
+    dialog ring=true  closed=body ring=false
+script | mx-bottom-sheet | showModal | button
+    b ring=true  closed=body ring=false
+script | mx-bottom-sheet | showModal | mx-button
+    button ring=true  closed=body ring=false
+script | mx-bottom-sheet | showModal | text
+    dialog ring=true  closed=body ring=false
+script | mx-bottom-sheet | show | button
+    b ring=true  closed=body ring=false
+script | mx-bottom-sheet | show | mx-button
+    button ring=true  closed=body ring=false
+script | mx-bottom-sheet | show | text
+    dialog ring=true  closed=body ring=false
+script | mx-side-sheet | showModal | button
+    b ring=true  closed=body ring=false
+script | mx-side-sheet | showModal | mx-button
+    button ring=true  closed=body ring=false
+script | mx-side-sheet | showModal | text
+    dialog ring=true  closed=body ring=false
+script | mx-side-sheet | show | button
+    b ring=true  closed=body ring=false
+script | mx-side-sheet | show | mx-button
+    button ring=true  closed=body ring=false
+script | mx-side-sheet | show | text
+    dialog ring=true  closed=body ring=false
+
+## firefox
+mouse | mx-dialog | showModal | button
+    b ring=false opener blur to mx-dialog closed=opener ring=false
+mouse | mx-dialog | showModal | mx-button
+    button ring=false opener blur to mx-dialog closed=opener ring=false
+mouse | mx-dialog | showModal | text
+    dialog ring=false opener blur to mx-dialog closed=opener ring=false
+mouse | mx-bottom-sheet | showModal | button
+    b ring=false opener blur to mx-bottom-sheet closed=opener ring=false
+mouse | mx-bottom-sheet | showModal | mx-button
+    button ring=false opener blur to mx-bottom-sheet closed=opener ring=false
+mouse | mx-bottom-sheet | showModal | text
+    dialog ring=false opener blur to mx-bottom-sheet closed=opener ring=false
+mouse | mx-bottom-sheet | show | button
+    b ring=false opener blur to mx-bottom-sheet closed=opener ring=false
+mouse | mx-bottom-sheet | show | mx-button
+    button ring=false opener blur to mx-bottom-sheet closed=opener ring=false
+mouse | mx-bottom-sheet | show | text
+    dialog ring=false opener blur to mx-bottom-sheet closed=opener ring=false
+mouse | mx-side-sheet | showModal | button
+    b ring=false opener blur to mx-side-sheet closed=opener ring=false
+mouse | mx-side-sheet | showModal | mx-button
+    button ring=false opener blur to mx-side-sheet closed=opener ring=false
+mouse | mx-side-sheet | showModal | text
+    dialog ring=false opener blur to mx-side-sheet closed=opener ring=false
+mouse | mx-side-sheet | show | button
+    b ring=false opener blur to b closed=opener ring=false
+mouse | mx-side-sheet | show | mx-button
+    button ring=false opener blur to m closed=opener ring=false
+mouse | mx-side-sheet | show | text
+    dialog ring=false opener blur to mx-side-sheet closed=opener ring=false
+key | mx-dialog | showModal | button
+    b ring=true opener blur to mx-dialog closed=opener ring=true
+key | mx-dialog | showModal | mx-button
+    button ring=true opener blur to mx-dialog closed=opener ring=true
+key | mx-dialog | showModal | text
+    dialog ring=true opener blur to mx-dialog closed=opener ring=true
+key | mx-bottom-sheet | showModal | button
+    b ring=true opener blur to mx-bottom-sheet closed=opener ring=true
+key | mx-bottom-sheet | showModal | mx-button
+    button ring=true opener blur to mx-bottom-sheet closed=opener ring=true
+key | mx-bottom-sheet | showModal | text
+    dialog ring=true opener blur to mx-bottom-sheet closed=opener ring=true
+key | mx-bottom-sheet | show | button
+    b ring=true opener blur to mx-bottom-sheet closed=opener ring=true
+key | mx-bottom-sheet | show | mx-button
+    button ring=true opener blur to mx-bottom-sheet closed=opener ring=true
+key | mx-bottom-sheet | show | text
+    dialog ring=true opener blur to mx-bottom-sheet closed=opener ring=true
+key | mx-side-sheet | showModal | button
+    b ring=true opener blur to mx-side-sheet closed=opener ring=true
+key | mx-side-sheet | showModal | mx-button
+    button ring=true opener blur to mx-side-sheet closed=opener ring=true
+key | mx-side-sheet | showModal | text
+    dialog ring=true opener blur to mx-side-sheet closed=opener ring=true
+key | mx-side-sheet | show | button
+    b ring=true opener blur to b closed=opener ring=true
+key | mx-side-sheet | show | mx-button
+    button ring=true opener blur to m closed=opener ring=true
+key | mx-side-sheet | show | text
+    dialog ring=true opener blur to mx-side-sheet closed=opener ring=true
+script | mx-dialog | showModal | button
+    b ring=true  closed=body ring=false
+script | mx-dialog | showModal | mx-button
+    button ring=true  closed=body ring=false
+script | mx-dialog | showModal | text
+    dialog ring=true  closed=body ring=false
+script | mx-bottom-sheet | showModal | button
+    b ring=true  closed=body ring=false
+script | mx-bottom-sheet | showModal | mx-button
+    button ring=true  closed=body ring=false
+script | mx-bottom-sheet | showModal | text
+    dialog ring=true  closed=body ring=false
+script | mx-bottom-sheet | show | button
+    b ring=true  closed=body ring=false
+script | mx-bottom-sheet | show | mx-button
+    button ring=true  closed=body ring=false
+script | mx-bottom-sheet | show | text
+    dialog ring=true  closed=body ring=false
+script | mx-side-sheet | showModal | button
+    b ring=true  closed=body ring=false
+script | mx-side-sheet | showModal | mx-button
+    button ring=true  closed=body ring=false
+script | mx-side-sheet | showModal | text
+    dialog ring=true  closed=body ring=false
+script | mx-side-sheet | show | button
+    b ring=true  closed=body ring=false
+script | mx-side-sheet | show | mx-button
+    button ring=true  closed=body ring=false
+script | mx-side-sheet | show | text
+    dialog ring=true  closed=body ring=false
+
+## webkit
+mouse | mx-dialog | showModal | button
+    b ring=true opener blur to mx-dialog closed=opener ring=true
+mouse | mx-dialog | showModal | mx-button
+    button ring=true opener blur to mx-dialog closed=opener ring=true
+mouse | mx-dialog | showModal | text
+    dialog ring=true opener blur to mx-dialog closed=opener ring=true
+mouse | mx-bottom-sheet | showModal | button
+    b ring=true opener blur to mx-bottom-sheet closed=opener ring=true
+mouse | mx-bottom-sheet | showModal | mx-button
+    button ring=true opener blur to mx-bottom-sheet closed=opener ring=true
+mouse | mx-bottom-sheet | showModal | text
+    dialog ring=true opener blur to mx-bottom-sheet closed=opener ring=true
+mouse | mx-bottom-sheet | show | button
+    b ring=true opener blur to mx-bottom-sheet closed=opener ring=true
+mouse | mx-bottom-sheet | show | mx-button
+    button ring=true opener blur to mx-bottom-sheet closed=opener ring=true
+mouse | mx-bottom-sheet | show | text
+    dialog ring=true opener blur to mx-bottom-sheet closed=opener ring=true
+mouse | mx-side-sheet | showModal | button
+    b ring=true opener blur to mx-side-sheet closed=opener ring=true
+mouse | mx-side-sheet | showModal | mx-button
+    button ring=true opener blur to mx-side-sheet closed=opener ring=true
+mouse | mx-side-sheet | showModal | text
+    dialog ring=true opener blur to mx-side-sheet closed=opener ring=true
+mouse | mx-side-sheet | show | button
+    b ring=false opener blur to b closed=opener ring=true
+mouse | mx-side-sheet | show | mx-button
+    button ring=false opener blur to m closed=opener ring=true
+mouse | mx-side-sheet | show | text
+    dialog ring=false opener blur to mx-side-sheet closed=opener ring=true
+key | mx-dialog | showModal | button
+    b ring=true opener blur to mx-dialog closed=opener ring=true
+key | mx-dialog | showModal | mx-button
+    button ring=true opener blur to mx-dialog closed=opener ring=true
+key | mx-dialog | showModal | text
+    dialog ring=true opener blur to mx-dialog closed=opener ring=true
+key | mx-bottom-sheet | showModal | button
+    b ring=true opener blur to mx-bottom-sheet closed=opener ring=true
+key | mx-bottom-sheet | showModal | mx-button
+    button ring=true opener blur to mx-bottom-sheet closed=opener ring=true
+key | mx-bottom-sheet | showModal | text
+    dialog ring=true opener blur to mx-bottom-sheet closed=opener ring=true
+key | mx-bottom-sheet | show | button
+    b ring=true opener blur to mx-bottom-sheet closed=opener ring=true
+key | mx-bottom-sheet | show | mx-button
+    button ring=true opener blur to mx-bottom-sheet closed=opener ring=true
+key | mx-bottom-sheet | show | text
+    dialog ring=true opener blur to mx-bottom-sheet closed=opener ring=true
+key | mx-side-sheet | showModal | button
+    b ring=true opener blur to mx-side-sheet closed=opener ring=true
+key | mx-side-sheet | showModal | mx-button
+    button ring=true opener blur to mx-side-sheet closed=opener ring=true
+key | mx-side-sheet | showModal | text
+    dialog ring=true opener blur to mx-side-sheet closed=opener ring=true
+key | mx-side-sheet | show | button
+    b ring=true opener blur to b closed=opener ring=true
+key | mx-side-sheet | show | mx-button
+    button ring=true opener blur to m closed=opener ring=true
+key | mx-side-sheet | show | text
+    dialog ring=true opener blur to mx-side-sheet closed=opener ring=true
+script | mx-dialog | showModal | button
+    b ring=true  closed=body ring=false
+script | mx-dialog | showModal | mx-button
+    button ring=true  closed=body ring=false
+script | mx-dialog | showModal | text
+    dialog ring=true  closed=body ring=false
+script | mx-bottom-sheet | showModal | button
+    b ring=true  closed=body ring=false
+script | mx-bottom-sheet | showModal | mx-button
+    button ring=true  closed=body ring=false
+script | mx-bottom-sheet | showModal | text
+    dialog ring=true  closed=body ring=false
+script | mx-bottom-sheet | show | button
+    b ring=true  closed=body ring=false
+script | mx-bottom-sheet | show | mx-button
+    button ring=true  closed=body ring=false
+script | mx-bottom-sheet | show | text
+    dialog ring=true  closed=body ring=false
+script | mx-side-sheet | showModal | button
+    b ring=true  closed=body ring=false
+script | mx-side-sheet | showModal | mx-button
+    button ring=true  closed=body ring=false
+script | mx-side-sheet | showModal | text
+    dialog ring=true  closed=body ring=false
+script | mx-side-sheet | show | button
+    b ring=true  closed=body ring=false
+script | mx-side-sheet | show | mx-button
+    button ring=true  closed=body ring=false
+script | mx-side-sheet | show | text
+    dialog ring=true  closed=body ring=false
+
+# 7. The author's chip-removal probe, head
+
+## chromium
+open, remove | mx-dialog | showModal
+    fired=true active=b [in , in b]
+open, remove | mx-bottom-sheet | showModal
+    fired=true active=b [in , in b]
+open, remove | mx-bottom-sheet | show
+    fired=true active=b [in , in b]
+open, remove | mx-side-sheet | showModal
+    fired=true active=b [in , in b]
+open, remove | mx-side-sheet | show
+    fired=true active=b [in b]
+remove, open | mx-dialog | showModal
+    fired=true active=b [in , in b]
+remove, open | mx-bottom-sheet | showModal
+    fired=true active=b [in , in b]
+remove, open | mx-bottom-sheet | show
+    fired=true active=b [in , in b]
+remove, open | mx-side-sheet | showModal
+    fired=true active=b [in , in b]
+remove, open | mx-side-sheet | show
+    fired=true active=b [in b]
+open, await, remove | mx-dialog | showModal
+    fired=true active=b [in , in b]
+open, await, remove | mx-bottom-sheet | showModal
+    fired=true active=b [in , in b]
+open, await, remove | mx-bottom-sheet | show
+    fired=true active=b [in , in b]
+open, await, remove | mx-side-sheet | showModal
+    fired=true active=b [in , in b]
+open, await, remove | mx-side-sheet | show
+    fired=true active=b [in b]
+
+## firefox
+open, remove | mx-dialog | showModal
+    fired=true active=b [in , in b]
+open, remove | mx-bottom-sheet | showModal
+    fired=true active=b [in , in b]
+open, remove | mx-bottom-sheet | show
+    fired=true active=b [in , in b]
+open, remove | mx-side-sheet | showModal
+    fired=true active=b [in , in b]
+open, remove | mx-side-sheet | show
+    fired=true active=b [in b]
+remove, open | mx-dialog | showModal
+    fired=true active=b [in , in b]
+remove, open | mx-bottom-sheet | showModal
+    fired=true active=b [in , in b]
+remove, open | mx-bottom-sheet | show
+    fired=true active=b [in , in b]
+remove, open | mx-side-sheet | showModal
+    fired=true active=b [in , in b]
+remove, open | mx-side-sheet | show
+    fired=true active=b [in b]
+open, await, remove | mx-dialog | showModal
+    fired=true active=b [in , in b]
+open, await, remove | mx-bottom-sheet | showModal
+    fired=true active=b [in , in b]
+open, await, remove | mx-bottom-sheet | show
+    fired=true active=b [in , in b]
+open, await, remove | mx-side-sheet | showModal
+    fired=true active=b [in , in b]
+open, await, remove | mx-side-sheet | show
+    fired=true active=b [in b]
+
+## webkit
+open, remove | mx-dialog | showModal
+    fired=true active=b [in , in b]
+open, remove | mx-bottom-sheet | showModal
+    fired=true active=b [in , in b]
+open, remove | mx-bottom-sheet | show
+    fired=true active=b [in , in b]
+open, remove | mx-side-sheet | showModal
+    fired=true active=b [in , in b]
+open, remove | mx-side-sheet | show
+    fired=true active=b [in b]
+remove, open | mx-dialog | showModal
+    fired=true active=b [in , in b]
+remove, open | mx-bottom-sheet | showModal
+    fired=true active=b [in , in b]
+remove, open | mx-bottom-sheet | show
+    fired=true active=b [in , in b]
+remove, open | mx-side-sheet | showModal
+    fired=true active=b [in , in b]
+remove, open | mx-side-sheet | show
+    fired=true active=b [in b]
+open, await, remove | mx-dialog | showModal
+    fired=true active=b [in , in b]
+open, await, remove | mx-bottom-sheet | showModal
+    fired=true active=b [in , in b]
+open, await, remove | mx-bottom-sheet | show
+    fired=true active=b [in , in b]
+open, await, remove | mx-side-sheet | showModal
+    fired=true active=b [in , in b]
+open, await, remove | mx-side-sheet | show
+    fired=true active=b [in b]
