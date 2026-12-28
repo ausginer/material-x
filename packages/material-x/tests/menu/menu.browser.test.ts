@@ -559,6 +559,45 @@ describe("mx-menu focus at an item's click (#1170)", () => {
     ]);
   });
 
+  it.each([
+    [
+      'a click() by a script',
+      async (item: MenuItem) => {
+        item.click();
+        await Promise.resolve();
+      },
+    ],
+    [
+      'a press with a canceled mousedown',
+      async (item: MenuItem) => {
+        item.addEventListener('mousedown', (event) => event.preventDefault());
+        await press(item);
+      },
+    ],
+  ] as const)(
+    'should leave focus on a field inside the menu at a canceled click from %s',
+    async (_, activate) => {
+      const { button, menu, items, field } = setUp();
+      const click = vi.fn<EventListener>((event) => event.preventDefault());
+      const blur = vi.fn<EventListener>();
+      menu.append(field);
+      items[0]!.addEventListener('click', click);
+      await openByKey(button, menu);
+      field.focus();
+      field.addEventListener('blur', blur);
+      await activate(items[0]!);
+      await frameAndTask();
+      await frameAndTask();
+
+      expect([
+        isOpen(menu),
+        click.mock.calls.length,
+        document.activeElement,
+        blur.mock.calls.length,
+      ]).toEqual([true, 1, field, 0]);
+    },
+  );
+
   it('should not focus the button of an earlier opening after a dialog, when nothing had focus at this one', async () => {
     const { button, menu, items, dialog } = setUp();
     items[0]!.addEventListener('click', () => dialog.showModal());

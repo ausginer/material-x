@@ -8,6 +8,9 @@ import type MenuItem from '../menu-item.ts';
  * that element when it closes, and not to an item, which the closed menu hides.
  * An item whose `click` leaves the menu open gets its focus back.
  *
+ * Focus moves only when an item has it. Focus elsewhere, such as in a field of
+ * the page inside the menu, stays there.
+ *
  * The element is the page's. The menu knows it only from the `focusin` that
  * reaches the host, and reads nothing of it but whether it has focus.
  *
@@ -39,21 +42,15 @@ export function useItemClickFocus(
     (event) => {
       const items = getItems();
       const clicked = items.find((item) => event.composedPath().includes(item));
+      const focused = items.find((item) => item.matches(':focus-within'));
 
-      if (
-        !opener ||
-        !clicked ||
-        clicked.disabled ||
-        !host.matches(':focus-within')
-      ) {
+      if (!opener || !clicked || clicked.disabled || !focused) {
         return;
       }
 
       // The menu can open again, from another element, before the tasks below.
       // oxlint-disable-next-line ydin/no-alias -- `opener` is written later
       const target = opener;
-      const focused =
-        items.find((item) => item.matches(':focus-within')) ?? clicked;
 
       target.focus({ preventScroll: true });
 
