@@ -159,6 +159,7 @@ describe('resolveTokenContract', () => {
       'fab-menu-item.container.color',
       'var(--md-sys-color-secondary-container, #DCE7C8)',
     ],
+    ['side-sheet', 'container.width', '256px'],
     ['plain-tooltip', 'gap.trigger-tooltip', '4px'],
     ['rich-tooltip', 'container.elevation', '3'],
     ['snackbar', 'with-two-lines.container.height', '68px'],

@@ -1,0 +1,165 @@
+# engine | case | reading. "to modal" is a change of the open standard sheet by showModal(), "to standard" one of the open modal sheet by show().
+
+## probes/variant-change.browser.test.ts.txt and probes/typing.browser.test.ts.txt
+chromium | shadow probe-plain to modal | {"before":"input#b","after":"button.host","thrown":null,"caret":2}
+chromium | shadow probe-delegating to modal | {"before":"input#b","after":"input#a","thrown":null,"caret":2}
+chromium | iframe to modal | {"early":"mx-side-sheet","before":["iframe","input#x"],"after":["mx-side-sheet","body"],"thrown":null,"open":true,"modal":true,"closedby":"any","animations":0}
+chromium | iframe by a click, to modal | {"before":["iframe","input#x"],"after":["mx-side-sheet","body"],"thrown":null,"open":true,"modal":true,"closedby":"any","animations":0}
+chromium | fields to modal | {"rich":[true,2,true],"area":[true,1,3],"field":["mx-text-field","input#field.input txt",0]}
+chromium | events to modal | ["field:change","field:blur","opener:focus","opener:blur","field:focus"]
+chromium | scroller to modal | {"before":"div.content","after":"div.content","d1":"dialog.host","d2":"dialog.host"}
+chromium | confirm, page, to modal | {"before":["button#yes","dialog#confirm"],"after":["button.host","mx-side-sheet"],"thrown":null,"canFocus":false,"confirmOpen":true,"sheet":[true,true]}
+chromium | confirm, slotted, to modal | {"before":["button#yes","dialog#confirm"],"after":["button.host","mx-side-sheet"],"thrown":null,"canFocus":true,"confirmOpen":true,"sheet":[true,true]}
+chromium | endless animation modal | {"included":0,"t1":null,"t2":null,"t3":null,"boxAfterClosing":false,"spinning":null}
+chromium | rtl to modal | [[0,256,0,600,0,256,0,600,0],[16,272,16,584,16,272,16,584,0]]
+chromium | close and change to modal | {"mid":["close"],"end":["close","close"],"value":"x","focus":"button"}
+chromium | hidden to modal | {"thrown":null,"open":true,"modal":true,"focus":"body.mx-test-body","box":256,"events":[]}
+chromium | shadow probe-plain to standard | {"before":"input#b","after":"body.mx-test-body","thrown":null,"caret":2}
+chromium | shadow probe-delegating to standard | {"before":"input#b","after":"input#a","thrown":null,"caret":2}
+chromium | iframe to standard | {"early":"mx-side-sheet","before":["iframe","input#x"],"after":["body.mx-test-body","body"],"thrown":null,"open":true,"modal":false,"closedby":"none","animations":0}
+chromium | iframe by a click, to standard | {"before":["iframe","input#x"],"after":["body.mx-test-body","body"],"thrown":null,"open":true,"modal":false,"closedby":"none","animations":0}
+chromium | fields to standard | {"rich":[true,2,true],"area":[true,1,3],"field":["mx-text-field","input#field.input txt",0]}
+chromium | events to standard | ["field:change","field:blur","opener:focus","opener:blur","field:focus"]
+chromium | scroller to standard | {"before":"div.content","after":"div.content","d1":"dialog.host","d2":"dialog.host"}
+chromium | confirm, page, to standard | {"before":["button#yes","dialog#confirm"],"after":["body.mx-test-body","dialog#confirm"],"thrown":null,"canFocus":true,"confirmOpen":true,"sheet":[true,false]}
+chromium | confirm, slotted, to standard | {"before":["button#yes","dialog#confirm"],"after":["dialog#confirm","dialog#confirm"],"thrown":null,"canFocus":true,"confirmOpen":true,"sheet":[true,false]}
+chromium | endless animation standard | {"included":0,"t1":null,"t2":null,"t3":null,"boxAfterClosing":false,"spinning":null}
+chromium | rtl to standard | [[0,256,0,600,0,256,0,600,0],[16,272,16,584,16,272,16,584,0]]
+chromium | close and change to standard | {"mid":["close"],"end":["close","close"],"value":"x","focus":"button"}
+chromium | hidden to standard | {"thrown":null,"open":true,"modal":false,"focus":"body.mx-test-body","box":256,"events":[]}
+chromium | Escape after a change to modal | {"open":false,"events":["cancel","close"],"focus":"button"}
+chromium | Escape after modal, standard, modal | {"open":false,"events":["cancel","close"]}
+chromium | show() in beforetoggle of a closing popover | {"thrown":null,"outer":null,"open":true,"modal":false,"layer":false,"inert":false,"events":[],"box":{"x":744,"y":0,"width":256,"height":600,"top":0,"right":1000,"bottom":600,"left":744}}
+chromium | moveBefore while closing modal | {"at":[true,2],"box":false,"events":["close"],"layer":false}
+chromium | moveBefore then change, from modal | {"f":"button","o":true,"g":"button","back":true,"events":["close"]}
+chromium | moveBefore while closing standard | {"at":[false,0],"box":false,"events":["close"],"layer":false}
+chromium | moveBefore then change, from standard | {"f":"button","o":true,"g":"button","back":true,"events":["close"]}
+chromium | typing in mx-text-field to modal | {"before":["input#field","abcdef",3,3],"at":["input#field",0,6],"value":"X"}
+chromium | typing in mx-multiline-text-field to modal | {"before":["textarea#field","abcdef",3,3],"at":["textarea#field",3,3],"value":"abcXdef"}
+chromium | typing in mx-search-bar to modal | {"before":["button","",null,null],"at":["button",null,null],"value":""}
+chromium | typing in input to modal | {"before":["input","abcdef",3,3],"at":["input",3,3],"value":"abcXdef"}
+chromium | blur and focus, modal | {"before":3,"away":3,"viaHost":0,"viaInput":3}
+chromium | typing in mx-text-field to standard | {"before":["input#field","abcdef",3,3],"at":["input#field",0,6],"value":"X"}
+chromium | typing in mx-multiline-text-field to standard | {"before":["textarea#field","abcdef",3,3],"at":["textarea#field",3,3],"value":"abcXdef"}
+chromium | typing in mx-search-bar to standard | {"before":["button","",null,null],"at":["button",null,null],"value":""}
+chromium | typing in input to standard | {"before":["input","abcdef",3,3],"at":["input",3,3],"value":"abcXdef"}
+chromium | blur and focus, standard | {"before":3,"away":3,"viaHost":0,"viaInput":3}
+firefox | shadow probe-plain to modal | {"before":"input#b","after":"button.host","thrown":null,"caret":2}
+firefox | shadow probe-delegating to modal | {"before":"input#b","after":"input#a","thrown":null,"caret":2}
+firefox | iframe to modal | {"early":"mx-side-sheet","before":["iframe","input#x"],"after":["mx-side-sheet","body"],"thrown":null,"open":true,"modal":true,"closedby":"any","animations":0}
+firefox | iframe by a click, to modal | {"before":["iframe","input#x"],"after":["mx-side-sheet","body"],"thrown":null,"open":true,"modal":true,"closedby":"any","animations":0}
+firefox | fields to modal | {"rich":[true,2,true],"area":[true,1,3],"field":["mx-text-field","input#field.input txt",2]}
+firefox | events to modal | ["field:change","field:blur","opener:focus","opener:blur","field:focus"]
+firefox | scroller to modal | {"before":"div.content","after":"button.host","d1":"dialog.host","d2":"dialog.host"}
+firefox | confirm, page, to modal | {"before":["button#yes","dialog#confirm"],"after":["button.host","mx-side-sheet"],"thrown":null,"canFocus":false,"confirmOpen":true,"sheet":[true,true]}
+firefox | confirm, slotted, to modal | {"before":["button#yes","dialog#confirm"],"after":["button#yes","mx-side-sheet"],"thrown":null,"canFocus":true,"confirmOpen":true,"sheet":[true,true]}
+firefox | endless animation modal | {"included":0,"t1":null,"t2":null,"t3":null,"boxAfterClosing":false,"spinning":null}
+firefox | rtl to modal | [[0,256,0,600,0,256,0,600,0],[16,272,16,584,16,272,16,584,0]]
+firefox | close and change to modal | {"mid":["close"],"end":["close","close"],"value":"x","focus":"button"}
+firefox | hidden to modal | {"thrown":null,"open":true,"modal":true,"focus":"body.mx-test-body","box":256,"events":[]}
+firefox | shadow probe-plain to standard | {"before":"input#b","after":"button","thrown":null,"caret":2}
+firefox | shadow probe-delegating to standard | {"before":"input#b","after":"input#a","thrown":null,"caret":2}
+firefox | iframe to standard | {"early":"mx-side-sheet","before":["iframe","input#x"],"after":["body.mx-test-body","body"],"thrown":null,"open":true,"modal":false,"closedby":"none","animations":0}
+firefox | iframe by a click, to standard | {"before":["iframe","input#x"],"after":["body.mx-test-body","body"],"thrown":null,"open":true,"modal":false,"closedby":"none","animations":0}
+firefox | fields to standard | {"rich":[true,2,true],"area":[true,1,3],"field":["mx-text-field","input#field.input txt",2]}
+firefox | events to standard | ["field:change","field:blur","opener:focus","opener:blur","field:focus"]
+firefox | scroller to standard | {"before":"div.content","after":"button","d1":"dialog.host","d2":"dialog.host"}
+firefox | confirm, page, to standard | {"before":["button#yes","dialog#confirm"],"after":["button#yes","dialog#confirm"],"thrown":null,"canFocus":true,"confirmOpen":true,"sheet":[true,false]}
+firefox | confirm, slotted, to standard | {"before":["button#yes","dialog#confirm"],"after":["button#yes","dialog#confirm"],"thrown":null,"canFocus":true,"confirmOpen":true,"sheet":[true,false]}
+firefox | endless animation standard | {"included":0,"t1":null,"t2":null,"t3":null,"boxAfterClosing":false,"spinning":null}
+firefox | rtl to standard | [[0,256,0,600,0,256,0,600,0],[16,272,16,584,16,272,16,584,0]]
+firefox | close and change to standard | {"mid":["close"],"end":["close","close"],"value":"x","focus":"button"}
+firefox | hidden to standard | {"thrown":null,"open":true,"modal":false,"focus":"button","box":256,"events":[]}
+firefox | Escape after a change to modal | {"open":false,"events":["cancel","close"],"focus":"button"}
+firefox | Escape after modal, standard, modal | {"open":false,"events":["cancel","close"]}
+firefox | show() in beforetoggle of a closing popover | {"thrown":null,"outer":null,"open":true,"modal":false,"layer":false,"inert":false,"events":[],"box":{"x":744,"y":0,"width":256,"height":600,"top":0,"right":1000,"bottom":600,"left":744}}
+firefox | moveBefore while closing modal | {"at":[false,0],"box":false,"events":["close"],"layer":false}
+firefox | moveBefore then change, from modal | {"f":"button","o":false,"g":"button","back":true,"events":["close"]}
+firefox | moveBefore while closing standard | {"at":[false,0],"box":false,"events":["close"],"layer":false}
+firefox | moveBefore then change, from standard | {"f":"button","o":true,"g":"button","back":true,"events":["close"]}
+firefox | typing in mx-text-field to modal | {"before":["input#field","abcdef",3,3],"at":["input#field",3,3],"value":"abcXdef"}
+firefox | typing in mx-multiline-text-field to modal | {"before":["textarea#field","abcdef",3,3],"at":["textarea#field",3,3],"value":"abcXdef"}
+firefox | typing in mx-search-bar to modal | {"before":["button","",null,null],"at":["button",null,null],"value":""}
+firefox | typing in input to modal | {"before":["input","abcdef",3,3],"at":["input",3,3],"value":"abcXdef"}
+firefox | blur and focus, modal | {"before":3,"away":3,"viaHost":3,"viaInput":3}
+firefox | typing in mx-text-field to standard | {"before":["input#field","abcdef",3,3],"at":["input#field",3,3],"value":"abcXdef"}
+firefox | typing in mx-multiline-text-field to standard | {"before":["textarea#field","abcdef",3,3],"at":["textarea#field",3,3],"value":"abcXdef"}
+firefox | typing in mx-search-bar to standard | {"before":["button","",null,null],"at":["button",null,null],"value":""}
+firefox | typing in input to standard | {"before":["input","abcdef",3,3],"at":["input",3,3],"value":"abcXdef"}
+firefox | blur and focus, standard | {"before":3,"away":3,"viaHost":3,"viaInput":3}
+webkit | typing in mx-text-field to modal | {"before":["input#field","abcdef",3,3],"at":["input#field",3,3],"value":"abcXdef"}
+webkit | shadow probe-plain to modal | {"before":"input#b","after":"button.host","thrown":null,"caret":2}
+webkit | typing in mx-multiline-text-field to modal | {"before":["textarea#field","abcdef",3,3],"at":["textarea#field",3,3],"value":"abcXdef"}
+webkit | shadow probe-delegating to modal | {"before":"input#b","after":"input#a","thrown":null,"caret":2}
+webkit | typing in mx-search-bar to modal | {"before":["button","",null,null],"at":["button",null,null],"value":""}
+webkit | iframe to modal | {"early":"mx-side-sheet","before":["iframe","input#x"],"after":["mx-side-sheet","body"],"thrown":null,"open":true,"modal":true,"closedby":"any","animations":0}
+webkit | typing in input to modal | {"before":["input","abcdef",3,3],"at":["input",3,3],"value":"abcXdef"}
+webkit | iframe by a click, to modal | {"before":["iframe","input#x"],"after":["mx-side-sheet","body"],"thrown":null,"open":true,"modal":true,"closedby":"any","animations":0}
+webkit | blur and focus, modal | {"before":3,"away":3,"viaHost":3,"viaInput":3}
+webkit | fields to modal | {"rich":[true,2,true],"area":[true,1,3],"field":["mx-text-field","input#field.input txt",2]}
+webkit | events to modal | ["field:change","field:blur","opener:focus","opener:blur","field:focus"]
+webkit | typing in mx-text-field to standard | {"before":["input#field","abcdef",3,3],"at":["input#field",3,3],"value":"abcXdef"}
+webkit | scroller to modal | {"before":"body.mx-test-body","after":"button.host","d1":"dialog.host","d2":"dialog.host"}
+webkit | typing in mx-multiline-text-field to standard | {"before":["textarea#field","abcdef",3,3],"at":["textarea#field",3,3],"value":"abcXdef"}
+webkit | confirm, page, to modal | {"before":["button#yes","dialog#confirm"],"after":["button.host","mx-side-sheet"],"thrown":null,"canFocus":true,"confirmOpen":true,"sheet":[true,true]}
+webkit | confirm, slotted, to modal | {"before":["button#yes","dialog#confirm"],"after":["button.host","mx-side-sheet"],"thrown":null,"canFocus":true,"confirmOpen":true,"sheet":[true,true]}
+webkit | typing in mx-search-bar to standard | {"before":["button","",null,null],"at":["button",null,null],"value":""}
+webkit | typing in input to standard | {"before":["input","abcdef",3,3],"at":["input",3,3],"value":"abcXdef"}
+webkit | blur and focus, standard | {"before":3,"away":3,"viaHost":3,"viaInput":3}
+webkit | endless animation modal | {"included":0,"t1":null,"t2":null,"t3":null,"boxAfterClosing":false,"spinning":"running"}
+webkit | rtl to modal | [[0,256,0,600,0,256,0,600,0],[16,272,16,584,16,272,16,584,0]]
+webkit | close and change to modal | {"mid":["close"],"end":["close","close"],"value":"x","focus":"button"}
+webkit | hidden to modal | {"thrown":null,"open":true,"modal":true,"focus":"body.mx-test-body","box":256,"events":[]}
+webkit | shadow probe-plain to standard | {"before":"input#b","after":"button","thrown":null,"caret":2}
+webkit | shadow probe-delegating to standard | {"before":"input#b","after":"input#a","thrown":null,"caret":2}
+webkit | iframe to standard | {"early":"mx-side-sheet","before":["iframe","input#x"],"after":["body.mx-test-body","body"],"thrown":null,"open":true,"modal":false,"closedby":"none","animations":0}
+webkit | iframe by a click, to standard | {"before":["iframe","input#x"],"after":["body.mx-test-body","body"],"thrown":null,"open":true,"modal":false,"closedby":"none","animations":0}
+webkit | fields to standard | {"rich":[true,2,true],"area":[true,1,3],"field":["mx-text-field","input#field.input txt",2]}
+webkit | events to standard | ["field:change","field:blur","opener:focus","opener:blur","field:focus"]
+webkit | scroller to standard | {"before":"body.mx-test-body","after":"body.mx-test-body","d1":"dialog.host","d2":"dialog.host"}
+webkit | confirm, page, to standard | {"before":["button#yes","dialog#confirm"],"after":["button#yes","dialog#confirm"],"thrown":null,"canFocus":true,"confirmOpen":true,"sheet":[true,false]}
+webkit | confirm, slotted, to standard | {"before":["button#yes","dialog#confirm"],"after":["button#yes","dialog#confirm"],"thrown":null,"canFocus":true,"confirmOpen":true,"sheet":[true,false]}
+webkit | endless animation standard | {"included":0,"t1":null,"t2":null,"t3":null,"boxAfterClosing":false,"spinning":null}
+webkit | rtl to standard | [[0,256,0,600,0,256,0,600,0],[16,272,16,584,16,272,16,584,0]]
+webkit | close and change to standard | {"mid":["close"],"end":["close","close"],"value":"x","focus":"button"}
+webkit | hidden to standard | {"thrown":null,"open":true,"modal":false,"focus":"button","box":256,"events":[]}
+webkit | Escape after a change to modal | {"open":false,"events":["cancel","close"],"focus":"button"}
+webkit | Escape after modal, standard, modal | {"open":false,"events":["cancel","close"]}
+webkit | show() in beforetoggle of a closing popover | {"thrown":null,"outer":null,"open":true,"modal":false,"layer":false,"inert":false,"events":[],"box":{"x":744,"y":0,"width":256,"height":600,"top":0,"right":1000,"bottom":600,"left":744}}
+
+## probes/unsaved-and-overshoot.browser.test.ts.txt
+chromium | unsaved input | {"asked":[true,"button#keep"],"hit":"mx-side-sheet","scrimTop":"mx-side-sheet","afterPress":[true,true,[true,true]],"canFocus":false,"steps":[["close button",true,true,[true,true,true]],["Escape",true,true,[true,true,true,true]]]}
+chromium | input chip to modal | {"before":"button.remove","after":"button.primary"}
+chromium | scroller to modal | {"before":"div.content","top":462,"after":"div.content","topAfter":924}
+chromium | input chip to standard | {"before":"button.remove","after":"button.primary"}
+chromium | scroller to standard | {"before":"div.content","top":462,"after":"div.content","topAfter":924}
+firefox | unsaved input | {"asked":[true,"button#keep"],"hit":"mx-side-sheet","scrimTop":"mx-side-sheet","afterPress":[true,true,[true,true]],"canFocus":false,"steps":[["close button",true,true,[true,true,true]],["Escape",true,true,[true,true,true,true]]]}
+firefox | input chip to modal | {"before":"button.remove","after":"button.primary"}
+firefox | scroller to modal | {"before":"div.content","top":490,"after":"button.host","topAfter":490}
+firefox | input chip to standard | {"before":"button.remove","after":"button.primary"}
+firefox | scroller to standard | {"before":"div.content","top":490,"after":"button","topAfter":490}
+webkit | unsaved input | {"asked":[true,"button#keep"],"hit":"mx-side-sheet","scrimTop":"mx-side-sheet","afterPress":[true,true,[true,true]],"canFocus":true,"steps":[["close button",true,true,[true,true,true]],["Escape",true,true,[true,true,true,true]]]}
+webkit | input chip to modal | {"before":"button.remove","after":"button.primary"}
+webkit | scroller to modal | {"before":"body.mx-test-body","top":0,"after":"button.host","topAfter":0}
+webkit | input chip to standard | {"before":"button.remove","after":"button.primary"}
+webkit | scroller to standard | {"before":"body.mx-test-body","top":0,"after":"body.mx-test-body","topAfter":0}
+chromium | overshoot in forced colors | {"gap":5.88800048828125,"shadow":"none","drawn":[82,82,82],"fill":[255,255,255]}
+firefox | overshoot in forced colors | {"gap":5.88330078125,"shadow":"none","drawn":[0,0,0],"fill":[255,255,255]}
+
+## "a page dialog over the sheet at the change" again in Chromium, with mutation m14
+chromium | confirm, page, to modal | {"before":["button#yes","dialog#confirm"],"after":["button.host","mx-side-sheet"],"thrown":null,"canFocus":false,"confirmOpen":true,"sheet":[true,true]}
+chromium | confirm, slotted, to modal | {"before":["button#yes","dialog#confirm"],"after":["button.host","mx-side-sheet"],"thrown":null,"canFocus":true,"confirmOpen":true,"sheet":[true,true]}
+chromium | confirm, page, to standard | {"before":["button#yes","dialog#confirm"],"after":["body.mx-test-body","dialog#confirm"],"thrown":null,"canFocus":true,"confirmOpen":true,"sheet":[true,false]}
+chromium | confirm, slotted, to standard | {"before":["button#yes","dialog#confirm"],"after":["dialog#confirm","dialog#confirm"],"thrown":null,"canFocus":true,"confirmOpen":true,"sheet":[true,false]}
+
+## probes/close-after-change.browser.test.ts.txt, Firefox three times
+firefox | close() in the task of a change, to modal true | {"runs":150,"missing":0,"extra":0,"afterOneFrame":0,"median":11,"max":56}
+firefox | close() in the task of a change, to modal false | {"runs":150,"missing":0,"extra":0,"afterOneFrame":0,"median":10,"max":54}
+firefox | close() in the task of a change, to modal true | {"runs":150,"missing":0,"extra":0,"afterOneFrame":0,"median":11,"max":53}
+firefox | close() in the task of a change, to modal false | {"runs":150,"missing":0,"extra":0,"afterOneFrame":0,"median":11,"max":70}
+firefox | close() in the task of a change, to modal true | {"runs":150,"missing":0,"extra":0,"afterOneFrame":0,"median":10,"max":52}
+firefox | close() in the task of a change, to modal false | {"runs":150,"missing":0,"extra":0,"afterOneFrame":0,"median":10,"max":53}
+chromium | close() in the task of a change, to modal true | {"runs":150,"missing":0,"extra":0,"afterOneFrame":0,"median":17,"max":55}
+chromium | close() in the task of a change, to modal false | {"runs":150,"missing":0,"extra":0,"afterOneFrame":0,"median":17,"max":49}
+webkit | close() in the task of a change, to modal true | {"runs":150,"missing":0,"extra":0,"afterOneFrame":0,"median":6,"max":50}
+webkit | close() in the task of a change, to modal false | {"runs":150,"missing":0,"extra":0,"afterOneFrame":0,"median":5,"max":47}

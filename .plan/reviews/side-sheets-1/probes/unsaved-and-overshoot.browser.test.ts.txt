@@ -1,0 +1,81 @@
+import '../../src/chip/input-chip.ts';
+import '../../src/button/icon-button.ts';
+import { afterEach, describe, it } from 'vitest';
+import { server, userEvent, commands } from 'vitest/browser';
+import { nextFrame } from '../browser.ts';
+import { animations, boxOf, createButton, createSheet, deepActiveElement, drawnAt, fillOf, finish, open, pauseAt, start, VARIANTS, WINDOW } from './side-sheet.fixtures.ts';
+import motionEffects from '@ydinjs/tproc/default/motion-effects.js';
+const out = (name: string, value: unknown) => { console.log('PROBE|' + server.browser + '|' + name + '|' + JSON.stringify(value)); };
+const nameOf = (e: Element | null) => e ? e.localName + (e.id ? '#' + e.id : '') + (e.className ? '.' + e.className : '') : null;
+afterEach(async () => { await commands.pointerRelease().catch(() => {}); await commands.emulateForcedColors(false).catch(() => {}); });
+
+it('the documentation’s unsaved input, when the window narrows while the page asks', async () => {
+  const input = document.createElement('input');
+  const sheet = await createSheet({ content: [input] });
+  const confirm = document.createElement('dialog'); confirm.id = 'confirm';
+  confirm.style.cssText = 'inline-size: 300px; block-size: 200px; margin: auto; border: 0; padding: 0;';
+  const keep = createButton('Keep'); keep.id = 'keep'; const discard = createButton('Discard'); discard.id = 'discard';
+  confirm.append(keep, discard); document.body.append(confirm);
+  let edited = false;
+  input.addEventListener('input', () => { edited = true; });
+  const cancels: unknown[] = [];
+  sheet.host.addEventListener('cancel', (event) => { cancels.push(event.cancelable); if (edited && event.cancelable) { event.preventDefault(); confirm.showModal(); } });
+  discard.addEventListener('click', () => { confirm.close(); sheet.host.close(); });
+  await open(sheet, false);
+  input.focus(); await userEvent.keyboard('abc');
+  sheet.host.requestClose();
+  await nextFrame();
+  const asked = [confirm.open, nameOf(document.activeElement)];
+  sheet.host.showModal(); await nextFrame();
+  const r = discard.getBoundingClientRect();
+  const hit = nameOf(document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2));
+  const scrimTop = nameOf(document.elementFromPoint(5, 5));
+  await commands.pointerPress(r.left + r.width / 2, r.top + r.height / 2); await commands.pointerRelease(); await nextFrame();
+  const afterPress = [confirm.open, sheet.host.open, [...cancels]];
+  discard.focus();
+  const canFocus = document.activeElement === discard;
+  const steps: unknown[] = [];
+  sheet.host.querySelector<HTMLElement>('[slot=close]')!.addEventListener('click', () => sheet.host.requestClose());
+  sheet.host.querySelector<HTMLElement>('[slot=close]')!.click(); await nextFrame(); steps.push(['close button', confirm.open, sheet.host.open, [...cancels]]);
+  await userEvent.keyboard('{Escape}'); await nextFrame(); steps.push(['Escape', confirm.open, sheet.host.open, [...cancels]]);
+  out('unsaved input', { asked, hit, scrimTop, afterPress, canFocus, steps });
+});
+
+describe.each(VARIANTS)('to %s', (variant, modal) => {
+  it('the remove button of an mx-input-chip', async () => {
+    const chip = document.createElement('mx-input-chip'); chip.textContent = 'Travel'; chip.setAttribute('removelabel', 'Remove');
+    const sheet = await createSheet({ content: [chip] });
+    await open(sheet, !modal);
+    chip.shadowRoot!.querySelector<HTMLElement>('.remove')!.focus();
+    const before = nameOf(deepActiveElement());
+    start(sheet, modal);
+    out('input chip to ' + variant, { before, after: nameOf(deepActiveElement()) });
+  });
+  it('the scroller', async () => {
+    const text = document.createElement('div'); text.style.blockSize = '2000px'; text.textContent = 'Terms';
+    const sheet = await createSheet({ content: [text] });
+    await open(sheet, !modal);
+    sheet.host.querySelector<HTMLElement>('[slot=close]')!.focus();
+    await userEvent.keyboard('{Tab}');
+    const before = nameOf(deepActiveElement());
+    await userEvent.keyboard('{PageDown}'); await new Promise((r) => setTimeout(r, 400));
+    const top = sheet.content.scrollTop;
+    start(sheet, modal); await nextFrame();
+    const after = nameOf(deepActiveElement());
+    await userEvent.keyboard('{PageDown}'); await new Promise((r) => setTimeout(r, 400));
+    out('scroller to ' + variant, { before, top, after, topAfter: sheet.content.scrollTop });
+  });
+});
+
+it.skipIf(server.browser === 'webkit')('the overshoot in forced colors', { tags: ['playwright'] }, async () => {
+  await commands.emulateForcedColors(true);
+  const sheet = await createSheet({ width: 400 });
+  sheet.body.style.background = 'CanvasText';
+  sheet.row.style.background = 'CanvasText';
+  const strip = document.createElement('div');
+  strip.style.cssText = 'position: fixed; inset: 300px 0 auto auto; inline-size: 2px; block-size: 20px;';
+  document.body.append(strip);
+  sheet.host.showModal();
+  pauseAt(sheet, Number.parseFloat(motionEffects['expressive.default-spatial.duration']) * 0.65);
+  out('overshoot in forced colors', { gap: WINDOW.width - boxOf(sheet).right, shadow: getComputedStyle(sheet.dialog).boxShadow, drawn: await drawnAt(strip), fill: fillOf(sheet.dialog) });
+});

@@ -1,0 +1,92 @@
+Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |spec/firefox (firefox)| tests/side-sheet/side-sheet.spec.browser.test.ts:422 > mx-side-sheet actions, modal (S2) > should align the buttons at the start, with the literals around them, ltr
+AssertionError: expected [ 72, 600, 24, 8.000015258789062 ] to deeply equal [ 72, 600, 24, 8 ]
+
+- Expected
++ Received
+
+  [
+    72,
+    600,
+    24,
+-   8,
++   8.000015258789062,
+  ]
+
+ ❯ tests/side-sheet/side-sheet.spec.browser.test.ts:441:10
+    439|         placeOf(sheet, save!)[0],
+    440|         dir === 'ltr' ? next.left - box.right : box.left - next.right,
+    441|       ]).toEqual([
+       |          ^
+    442|         LITERALS.actionsHeight.value,
+    443|         boxOf(sheet).bottom,
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |spec/firefox (firefox)| tests/side-sheet/side-sheet.spec.browser.test.ts:422 > mx-side-sheet actions, standard (S2) > should align the buttons at the start, with the literals around them, ltr
+AssertionError: expected [ 72, 600, 24, 8.000015258789062 ] to deeply equal [ 72, 600, 24, 8 ]
+
+- Expected
++ Received
+
+  [
+    72,
+    600,
+    24,
+-   8,
++   8.000015258789062,
+  ]
+
+ ❯ tests/side-sheet/side-sheet.spec.browser.test.ts:441:10
+    439|         placeOf(sheet, save!)[0],
+    440|         dir === 'ltr' ? next.left - box.right : box.left - next.right,
+    441|       ]).toEqual([
+       |          ^
+    442|         LITERALS.actionsHeight.value,
+    443|         boxOf(sheet).bottom,
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 77 passed (79)
+   Start at  19:50:07
+   Duration  23.37s (tests 69%, import 17%, worker 12%, setup 2%)
+
+# The hook's row that failed once, in the later run of all affected files
+FAIL  |browser/firefox (firefox)| tests/core/utils/useDialogLayer.browser.test.ts:906 > useDialogLayer: an in-page dialog > a change to the modal dialog > should return focus to the opener and fire one close at a later close, in the same task too
+AssertionError: expected [ <button></button>, true, [] ] to deeply equal [ Array(3) ]
+
+- Expected
++ Received
+
+  [
+    <button>
+      Open
+    </button>,
+    true,
+-   [
+-     "close",
+-   ],
++   [],
+  ]
+
+ ❯ tests/core/utils/useDialogLayer.browser.test.ts:918:38
+    916|       await nextFrame();
+    917|
+    918|       expect([focused, box, events]).toEqual([opener, true, ['close']]…
+       |                                      ^
+    919|     });
+    920|   });
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +1ms      84ms  tests/support/browser-setup.ts:77:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |spec/fi

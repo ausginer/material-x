@@ -1,0 +1,28 @@
+The size rows that differ, main's source of the buttons, the groups, the list items and the switch at 6f5c959b2 -> 53dec11f1, brotli.
+The build renames the private properties by their names' order, so rows without a change of their own move too, such as fab/fab.
+
+bottom-sheet/bottom-sheet: 6.31 kB -> 6.33 kB
+button/button: 8.15 kB -> 8.19 kB
+button/icon-button: 8.5 kB -> 8.49 kB
+button/link-button: 8.09 kB -> 8.11 kB
+button/link-icon-button: 8.53 kB -> 8.56 kB
+button/switch-button: 8.66 kB -> 8.67 kB
+button/switch-icon-button: 9.1 kB -> 9.15 kB
+button/split-button: 11.92 kB -> 11.94 kB
+button-group/button-group: 4.52 kB -> 4.54 kB
+button-group/connected-button-group: 5.92 kB -> 5.9 kB
+card/button-card: 4.06 kB -> 4.07 kB
+chip/filter-chip: 5.46 kB -> 5.47 kB
+fab/fab: 5.29 kB -> 5.27 kB
+fab/link-fab: 5.34 kB -> 5.33 kB
+list/list-item: 3.55 kB -> 3.54 kB
+list/list-button-item: 8.09 kB -> 8.16 kB
+list/list-link-item: 8.35 kB -> 8.39 kB
+radio/radio: 4.94 kB -> 4.93 kB
+select/select: 10.2 kB -> 10.15 kB
+switch/switch: 7.11 kB -> 7.12 kB
+tabs/tab: 5.09 kB -> 5.08 kB
+tabs/link-tab: 5.16 kB -> 5.15 kB
+text-field/multiline-text-field: 5.9 kB -> 5.91 kB
+text-field/text-field: 6.12 kB -> 6.13 kB
+complete: 60.34 kB -> 60.37 kB

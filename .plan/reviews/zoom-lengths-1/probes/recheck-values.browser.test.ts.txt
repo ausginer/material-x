@@ -1,0 +1,25 @@
+import { it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import { ACT, S } from './zz-fp-common.ts';
+import '../src/list/list-item.ts';
+import { mountZoomed } from './zoom.fixtures.ts';
+it('values',{timeout:600000},async()=>{
+ const out:Record<string,unknown>={}; const zs=[1,1.5];
+ const V=['0','0px','4px','28px','33.333px','100px','250px','500px','1000px','2000px','9999px','1e7px','calc(infinity * 1px)','-5px','1em','2rem','5vw','20vh','3cqw','min(10px, 1em)','max(1em, 4px)','clamp(4px, 2vw, 20px)','10%','50%','calc(10% + 4px)','4px 8px','initial','inherit','red','calc(20% + 5%)','4px / 8px'];
+ const box=(e:Element)=>e.shadowRoot!.querySelector('.host')??e;
+ for(const z of zs) for(const v of V){
+  const k=(n:string)=>[n,z,v].join(' | ');
+  for(const p of ['--md-button-leading-space','--md-button-trailing-space','--md-button-container-height']){
+   const f=await mountZoomed('<mx-button style="'+p+':'+v+'">Label</mx-button>',z); const s=getComputedStyle(box(f.querySelector('mx-button')!)); out[k(p)]=[s.paddingLeft,s.paddingRight,s.borderTopLeftRadius].join(' '); f.remove(); }
+  { const f=await mountZoomed('<mx-connected-button-group style="--md-button-group-inner-corner-size:'+v+'"><mx-button>One</mx-button><mx-button>Two</mx-button><mx-button>Three</mx-button></mx-connected-button-group>',z);
+   out[k('inner')]=[...f.querySelectorAll('mx-button')].map((e)=>{const s=getComputedStyle(box(e)); return s.borderTopLeftRadius+' '+s.borderTopRightRadius;}).join(' ; '); f.remove(); }
+  { const f=await mountZoomed('<mx-split-button style="--md-button-container-height:'+v+'">Label</mx-split-button>',z);
+   out[k('split height')]=[...f.querySelector('mx-split-button')!.shadowRoot!.querySelectorAll('.host')].map((e)=>{const s=getComputedStyle(e); return s.borderTopLeftRadius+' '+s.borderTopRightRadius+' '+s.paddingLeft;}).join(' ; '); f.remove(); }
+  for(const t of ['mx-list-button-item','mx-list-link-item','mx-list-item']) for(const a of ['',ACT]) for(const on of ['item','list']){
+   const f=await mountZoomed('<mx-list style="width:200px;'+(on==='list'?S+':'+v:'')+'"><'+t+' href="#a" style="'+(on==='item'?S+':'+v:'')+'">Label'+a+'</'+t+'></mx-list>',z); const e=f.querySelector(t)!; const s=getComputedStyle(a&&t!=='mx-list-item'?e:box(e)); out[k(t+(a?' actions':'')+' on '+on)]=s.borderTopLeftRadius; f.remove(); }
+ }
+ // a nested interactive item inherits none of the outer item's values, and an item in a public shape with a nested list
+ { const f=await mountZoomed('<mx-list style="width:300px"><mx-list-link-item href="#a" style="'+S+':50%">A<mx-list-button-item slot="actions" style="'+S+':12px">B</mx-list-button-item></mx-list-link-item></mx-list>',1);
+  const [o,i]=[f.querySelector('mx-list-link-item')!,f.querySelector('mx-list-button-item')!]; out['nested 50% > 12px']=[getComputedStyle(o).borderTopLeftRadius,getComputedStyle(box(i)).borderTopLeftRadius].join(' ; '); f.remove(); }
+ await commands.writeFile('./zz-out/values-'+server.browser+'-'+import.meta.env['VITE_ZZ']+'.json',JSON.stringify(out));
+});

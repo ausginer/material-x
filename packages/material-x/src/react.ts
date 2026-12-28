@@ -248,6 +248,12 @@ import type {
   SelectEvents,
   SelectProperties,
 } from './select/select.ts';
+import type SideSheet from './side-sheet/side-sheet.ts';
+import type {
+  SideSheetCSSProperties,
+  SideSheetEvents,
+  SideSheetProperties,
+} from './side-sheet/side-sheet.ts';
 import type Slider from './slider/slider.ts';
 import type {
   SliderCSSProperties,
@@ -465,6 +471,8 @@ type SelectJSX = JSXWrapper<Select, SelectProperties, SelectEvents>;
 
 type OptionJSX = JSXWrapper<Option, OptionProperties, OptionEvents>;
 
+type SideSheetJSX = JSXWrapper<SideSheet, SideSheetProperties, SideSheetEvents>;
+
 type SliderJSX = JSXWrapper<Slider, SliderProperties, SliderEvents>;
 
 type SnackbarJSX = JSXWrapper<Snackbar, SnackbarProperties, SnackbarEvents>;
@@ -596,6 +604,7 @@ declare module 'react' {
       'mx-search-view': SearchViewJSX;
       'mx-select': SelectJSX;
       'mx-option': OptionJSX;
+      'mx-side-sheet': SideSheetJSX;
       'mx-slider': SliderJSX;
       'mx-snackbar': SnackbarJSX;
       'mx-switch': SwitchJSX;
@@ -661,6 +670,7 @@ declare module 'react' {
       RadioCSSProperties,
       SelectCSSProperties,
       OptionCSSProperties,
+      SideSheetCSSProperties,
       SliderCSSProperties,
       SwitchCSSProperties,
       TabsCSSProperties,
