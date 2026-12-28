@@ -1,0 +1,30 @@
+
+import '../src/button/link-button.ts';
+import '../src/button/link-icon-button.ts';
+import '../src/button/switch-icon-button.ts';
+import './zoom.fixtures.ts';
+export const I='<mx-icon>add</mx-icon>';
+export const ACT='<mx-icon-button slot="actions" aria-label="M">'+I+'</mx-icon-button>';
+export const S='--md-list-item-container-shape';
+export type Case=Readonly<{name:string; html:(z:string,w:number)=>string; press:string; change?:(f:HTMLElement)=>void}>;
+export const q=(f:HTMLElement,s:string):HTMLElement=>f.querySelector<HTMLElement>(s)??f.querySelector('mx-split-button')!.shadowRoot!.querySelector<HTMLElement>(s)!;
+const set=(s:string,a:string,v='')=>(f:HTMLElement)=>q(f,s).setAttribute(a,v);
+const btn=(tag:string,attrs:string,body:string,change?:Case['change']):Case=>({name:tag+' '+attrs,html:(z)=>`<${tag} ${attrs} style="${z}">${body}</${tag}>`,press:tag,change});
+const sizes=['xsmall','small','medium','large','xlarge'];
+export const cases:Case[]=[
+ ...sizes.map((s)=>btn('mx-button','size="'+s+'"','Label',set('mx-button','shape','square'))),
+ btn('mx-button','size="medium" shape="square"',I.replace('<mx-icon','<mx-icon slot="icon"')+'Label',(f)=>q(f,'mx-button').setAttribute('size','large')),
+ btn('mx-link-button','href="#a"','Label',set('mx-link-button','shape','square')),
+ ...sizes.map((s)=>btn('mx-switch-button','size="'+s+'"','Label',set('mx-switch-button','checked'))),
+ ...sizes.map((s)=>btn('mx-icon-button','aria-label="a" size="'+s+'"',I,set('mx-icon-button','width','wide'))),
+ ...['small','large'].flatMap((s)=>['narrow','wide'].map((w)=>btn('mx-link-icon-button','href="#a" aria-label="a" size="'+s+'" width="'+w+'"',I,set('mx-link-icon-button','shape','square')))),
+ ...['small','large'].flatMap((s)=>['narrow','wide'].map((w)=>btn('mx-switch-icon-button','aria-label="a" size="'+s+'" width="'+w+'"',I,set('mx-switch-icon-button','checked')))),
+ ...sizes.map((s):Case=>({...btn('mx-split-button','size="'+s+'"','Label',set('mx-split-button','open')),press:'.tail'})),
+ ...['small','large'].map((s):Case=>({name:'group '+s,html:(z)=>`<mx-button-group size="${s}" style="${z}"><mx-button>One</mx-button><mx-button id="p">Two</mx-button><mx-switch-button id="c">Three</mx-switch-button></mx-button-group>`,press:'#p',change:set('#c','checked')})),
+ {name:'group icons',html:(z)=>`<mx-button-group style="${z}"><mx-icon-button aria-label="a">${I}</mx-icon-button><mx-switch-icon-button id="p" aria-label="b">${I}</mx-switch-icon-button><mx-link-icon-button href="#a" aria-label="c">${I}</mx-link-icon-button></mx-button-group>`,press:'#p',change:set('#p','checked')},
+ ...['small','xlarge'].map((s):Case=>({name:'connected '+s,html:(z)=>`<mx-connected-button-group size="${s}" style="${z}"><mx-switch-button value="a">One</mx-switch-button><mx-switch-button id="p" value="b">Two</mx-switch-button><mx-switch-button value="c">Three</mx-switch-button></mx-connected-button-group>`,press:'#p',change:set('mx-connected-button-group','value','b')})),
+ {name:'connected icons',html:(z)=>`<mx-connected-button-group style="${z}"><mx-switch-icon-button aria-label="1" value="a">${I}</mx-switch-icon-button><mx-switch-icon-button aria-label="2" id="p" value="b">${I}</mx-switch-icon-button></mx-connected-button-group>`,press:'#p',change:set('mx-connected-button-group','value','b')},
+ {name:'docked toolbar',html:(z)=>`<mx-docked-toolbar style="${z}" aria-label="t"><mx-icon-button size="xsmall" id="p" aria-label="a">${I}</mx-icon-button><mx-switch-icon-button aria-label="b">${I}</mx-switch-icon-button></mx-docked-toolbar>`,press:'#p'},
+ ...['mx-list-button-item','mx-list-link-item'].flatMap((t)=>['',ACT].flatMap((a)=>['','12px','50%','calc(10% + 4px)'].map((p):Case=>({name:t+(a?' actions':'')+' shape '+p,html:(z,w)=>`<mx-list style="width:${w}px"><${t} href="#a" style="${z};${p?S+':'+p:''}">Label${a}</${t}></mx-list>`,press:t,change:p?(f)=>q(f,t).style.setProperty(S,'30px'):set(t,'selected')})))),
+ ...['','checked'].flatMap((c)=>['','<mx-icon slot="unselected-icon">add</mx-icon>'].map((b):Case=>({name:'switch '+c+(b?' icon':''),html:(z)=>`<mx-switch ${c} aria-label="s" style="${z}">${b}</mx-switch>`,press:'mx-switch',change:(f)=>q(f,'mx-switch').toggleAttribute('checked')}))),
+];

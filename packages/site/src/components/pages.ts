@@ -102,6 +102,7 @@ const OPENED_BY_SCRIPT = new Set([
   'mx-bottom-sheet',
   'mx-dialog',
   'mx-modal-date-picker',
+  'mx-side-sheet',
   'mx-snackbar',
 ]);
 

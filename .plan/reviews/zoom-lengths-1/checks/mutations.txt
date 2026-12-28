@@ -1,0 +1,55 @@
+The report's mutations, repeated in the three engines at 301aac81b: rows that fail. M1 ran zoom.browser and registered-lengths.node, M2 to M5 and M7 list-item-press.spec, M6 the two toolbar specs and zoom.browser.
+
+M1: chromium 1, firefox 61, webkit 1
+M2: chromium 16, firefox 8, webkit 16
+M3: chromium 0, firefox 0, webkit 12
+M4: chromium 16, firefox 16, webkit 16
+M5: chromium 4, firefox 4, webkit 4
+M6: chromium 11, firefox 11, webkit 11
+M7: chromium 16, firefox 16, webkit 16
+
+M2 chromium
+list/list-item-press.spec.browser.test.ts:95 > ITEM > repo:RD-164 property 4: the end values > should draw the corner at rest at press 0 and the pressed one at press 1, unselected
+list/list-item-press.spec.browser.test.ts:127 > ITEM > repo:RD-164 properties 2 and 4: the course > should be on the spring, and mix the corners by it, at 50 ms
+list/list-item-press.spec.browser.test.ts:127 > ITEM > repo:RD-164 properties 2 and 4: the course > should be on the spring, and mix the corners by it, at 139 ms
+list/list-item-press.spec.browser.test.ts:127 > ITEM > repo:RD-164 properties 2 and 4: the course > should be on the spring, and mix the corners by it, at 250 ms
+list/list-item-press.spec.browser.test.ts:147 > ITEM > repo:RD-164 property 5: a press and a change of state > should mix the selection’s transition at rest with the press, with no transition of the corner
+list/list-item-press.spec.browser.test.ts:147 > ITEM actions > repo:RD-164 property 5: a press and a change of state > should mix the selection’s transition at rest with the press, with no transition of the corner
+list/list-item-press.spec.browser.test.ts:313 > ITEM > repo:RD-164 property 5: the transitions > should transition the corner at rest and pressed on the fast spatial row, and the corner itself in no time without a public shape
+list/list-item-press.spec.browser.test.ts:313 > ITEM actions > repo:RD-164 property 5: the transitions > should transition the corner at rest and pressed on the fast spatial row, and the corner itself in no time without a public shape
+
+M2 firefox
+list/list-item-press.spec.browser.test.ts:147 > ITEM > repo:RD-164 property 5: a press and a change of state > should mix the selection’s transition at rest with the press, with no transition of the corner
+list/list-item-press.spec.browser.test.ts:147 > ITEM actions > repo:RD-164 property 5: a press and a change of state > should mix the selection’s transition at rest with the press, with no transition of the corner
+list/list-item-press.spec.browser.test.ts:313 > ITEM > repo:RD-164 property 5: the transitions > should transition the corner at rest and pressed on the fast spatial row, and the corner itself in no time without a public shape
+list/list-item-press.spec.browser.test.ts:313 > ITEM actions > repo:RD-164 property 5: the transitions > should transition the corner at rest and pressed on the fast spatial row, and the corner itself in no time without a public shape
+
+M2 webkit
+list/list-item-press.spec.browser.test.ts:95 > ITEM > repo:RD-164 property 4: the end values > should draw the corner at rest at press 0 and the pressed one at press 1, unselected
+list/list-item-press.spec.browser.test.ts:127 > ITEM > repo:RD-164 properties 2 and 4: the course > should be on the spring, and mix the corners by it, at 50 ms
+list/list-item-press.spec.browser.test.ts:127 > ITEM > repo:RD-164 properties 2 and 4: the course > should be on the spring, and mix the corners by it, at 139 ms
+list/list-item-press.spec.browser.test.ts:127 > ITEM > repo:RD-164 properties 2 and 4: the course > should be on the spring, and mix the corners by it, at 250 ms
+list/list-item-press.spec.browser.test.ts:147 > ITEM > repo:RD-164 property 5: a press and a change of state > should mix the selection’s transition at rest with the press, with no transition of the corner
+list/list-item-press.spec.browser.test.ts:147 > ITEM actions > repo:RD-164 property 5: a press and a change of state > should mix the selection’s transition at rest with the press, with no transition of the corner
+list/list-item-press.spec.browser.test.ts:313 > ITEM > repo:RD-164 property 5: the transitions > should transition the corner at rest and pressed on the fast spatial row, and the corner itself in no time without a public shape
+list/list-item-press.spec.browser.test.ts:313 > ITEM actions > repo:RD-164 property 5: the transitions > should transition the corner at rest and pressed on the fast spatial row, and the corner itself in no time without a public shape
+
+M3 chromium
+none
+
+M3 firefox
+none
+
+M3 webkit
+list/list-item-press.spec.browser.test.ts:269 > ITEM > repo:RD-266 properties 3 and 5: a change of the public shape > should move from 12px to 50% through their calc()
+list/list-item-press.spec.browser.test.ts:269 > ITEM actions > repo:RD-266 properties 3 and 5: a change of the public shape > should move from 12px to 50% through their calc()
+list/list-item-press.spec.browser.test.ts:269 > ITEM > repo:RD-266 properties 3 and 5: a change of the public shape > should move from 50% to 12px through their calc()
+list/list-item-press.spec.browser.test.ts:269 > ITEM actions > repo:RD-266 properties 3 and 5: a change of the public shape > should move from 50% to 12px through their calc()
+list/list-item-press.spec.browser.test.ts:289 > ITEM > repo:RD-266 properties 3 and 5: a change of the public shape > should move from the corner of the state to a length when the page sets the shape
+list/list-item-press.spec.browser.test.ts:289 > ITEM actions > repo:RD-266 properties 3 and 5: a change of the public shape > should move from the corner of the state to a length when the page sets the shape
+
+The node row, with a registration added to src and removed afterwards:
+an @property rule in a sheet with '<length>': fails
+CSS.registerProperty() with syntax: '<length>+': fails
+CSS.registerProperty() with syntax: LENGTH, a constant that is '<length>': passes
+a loop over [name, syntax] pairs with '<length-percentage>', and the shorthand syntax: passes

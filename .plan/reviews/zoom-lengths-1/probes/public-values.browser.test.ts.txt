@@ -1,0 +1,36 @@
+
+import { it } from 'vitest';
+import { commands, page, server } from 'vitest/browser';
+import { ACT, I, S, q } from './zz-fp-common.ts';
+import { drawingOf, mountZoomed } from './zoom.fixtures.ts';
+import { nextFrame } from './browser.ts';
+const tag=server.browser+'-'+import.meta.env['VITE_ZZ'];
+it('misc',{timeout:200000},async()=>{
+ const out:Record<string,unknown>={};
+ const V=['0','10%','1em','5vw','min(10px, 1em)','calc(1rem + 2px)','4px 8px','initial','-5px','red'];
+ for(const v of V){
+  const f=await mountZoomed('<mx-button style="--md-button-leading-space:'+v+'">Label</mx-button>',1);
+  out['button leading-space '+v]=getComputedStyle(f.querySelector('mx-button')!.shadowRoot!.querySelector('.host')!).paddingLeft; f.remove();
+ }
+ for(const v of ['1em','50%','0','4px 8px']){ const f=await mountZoomed('<mx-connected-button-group style="--md-button-group-inner-corner-size:'+v+'"><mx-switch-button value="a">One</mx-switch-button><mx-switch-button value="b">Two</mx-switch-button></mx-connected-button-group>',1);
+  const s=getComputedStyle(f.querySelector('mx-switch-button')!.shadowRoot!.querySelector('.host')!); out['connected inner '+v]=[s.borderTopLeftRadius,s.borderTopRightRadius].join(' / '); f.remove(); }
+ for(const t of ['mx-list-button-item','mx-list-link-item']) for(const a of ['',ACT]) for(const v of [...V,'50%','4px / 8px','4px 8px 12px 16px','0px','30%']){
+  const f=await mountZoomed('<mx-list style="width:200px"><'+t+' href="#a" style="'+S+':'+v+'">Label'+a+'</'+t+'></mx-list>',1);
+  const e=f.querySelector(t)!; const s=getComputedStyle(a?e:e.shadowRoot!.querySelector('.host')!); out[t+(a?' actions ':' ')+v]=[s.borderTopLeftRadius,s.borderTopRightRadius,s.borderBottomRightRadius,s.borderBottomLeftRadius].join(' '); 
+  f.remove();
+ }
+ // inherited from the list
+ { const f=await mountZoomed('<mx-list style="width:200px;'+S+':18px"><mx-list-button-item>Label</mx-list-button-item><mx-list-link-item href="#a">Label'+ACT+'</mx-list-link-item></mx-list>',1);
+  out['inherited']=[...f.querySelectorAll('mx-list-button-item,mx-list-link-item')].map((e)=>getComputedStyle(e.querySelector('[slot]')?e:e.shadowRoot!.querySelector('.host')!).borderTopLeftRadius); f.remove(); }
+ // the drawn corner by hit testing, on the diagonal from the corner of a list item
+ for(const z of [1,0.75,1.5,2]) for(const p of ['','12px','50%']){
+  const f=await mountZoomed('<mx-list style="width:200px"><mx-list-button-item selected style="'+(p?S+':'+p:'')+'">Label</mx-list-button-item></mx-list>',z); await nextFrame();
+  const e=f.querySelector('mx-list-button-item')!; const r=e.getBoundingClientRect(); let lo=0,hi=r.height/2;
+  for(let i=0;i<14;i++){const m=(lo+hi)/2; if(document.elementFromPoint(r.left+m,r.top+m)===e) hi=m; else lo=m;}
+  const s=getComputedStyle(e.shadowRoot!.querySelector('.host')!).borderTopLeftRadius;
+  out['hit z'+z+' '+(p||'state')]={corner:+(hi/(1-Math.SQRT1_2)/z).toFixed(2),computed:s,w:r.width/z,h:r.height/z}; f.remove();
+ }
+ await commands.writeFile('./zz-out/misc-'+tag+'.json',JSON.stringify(out));
+ const f=await mountZoomed('<div style="width:560px;display:grid;gap:12px;padding:12px;justify-items:start;background:white"><div style="display:flex;gap:8px"><mx-button size="medium">Label</mx-button><mx-button size="large" shape="square">Label</mx-button><mx-icon-button aria-label="a">'+I+'</mx-icon-button></div><div style="display:flex;gap:8px"><mx-split-button>Label</mx-split-button><mx-switch checked aria-label="s"></mx-switch><mx-switch aria-label="s"></mx-switch><mx-switch-icon-button checked aria-label="c">'+I+'</mx-switch-icon-button></div><mx-connected-button-group value="b"><mx-switch-button value="a">One</mx-switch-button><mx-switch-button value="b">Two</mx-switch-button><mx-switch-button value="c">Three</mx-switch-button></mx-connected-button-group><mx-list style="width:240px"><mx-list-button-item selected>Label</mx-list-button-item><mx-list-link-item href="#a" selected style="'+S+':50%">Label'+ACT+'</mx-list-link-item></mx-list></div>',1.5);
+ await nextFrame(); await page.screenshot({element:f,path:'../zz-out/shot-'+tag+'.png'}); f.remove();
+});

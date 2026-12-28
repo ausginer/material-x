@@ -1,0 +1,30 @@
+/**
+ * Probe for the date field's code in side-sheet.mdx (#1164): it runs the page's snippets as they are, with a real change
+ * of the window's width while a person types a date.
+ *
+ * Copy it to packages/material-x/tests/side-sheet/zz-probe.browser.test.ts and run that file with MX_TEST_ENGINES set to
+ * one engine. In WebKit, the typed day changes nothing, with and without the wait, so its rows fail on the value alone.
+ */
+import { expect, it } from 'vitest';
+import { page, userEvent } from 'vitest/browser';
+import { nextFrame, clickCentre } from '../browser.ts';
+import mdx from '../../src/side-sheet/side-sheet.mdx?raw';
+import { createSheet, open, start } from './side-sheet.fixtures.ts';
+const get = (n: string) => new RegExp('export const ' + n + ' = `([^]*?)`;').exec(mdx)![1]!;
+it.each([[true],[false]])('documented date code, first to modal %s', async (modal) => {
+  const field = document.createElement('input'); field.type='date'; field.value='2026-01-15';
+  const next = document.createElement('input');
+  const sheet = await createSheet({ content: [field, next] });
+  await page.viewport(modal ? 1000 : 500, 600);
+  const code = get('responsiveSnippet').replace(/wide\.addEventListener[^]*/, '') + get('dateSnippet');
+  new Function('sheet', code)(sheet.host);
+  await open(sheet, !modal);
+  field.focus(); await userEvent.keyboard('12');
+  await page.viewport(modal ? 500 : 1000, 600); await nextFrame(); await nextFrame();
+  const during = sheet.dialog.matches(':modal');
+  await userEvent.keyboard('25'); const value = field.value;
+  await clickCentre(next);
+  await expect.poll(() => sheet.dialog.matches(':modal')).toBe(modal);
+  await userEvent.keyboard('a');
+  expect([during, value, document.activeElement === next, next.value]).toEqual([!modal, '2026-12-25', true, 'a']);
+});

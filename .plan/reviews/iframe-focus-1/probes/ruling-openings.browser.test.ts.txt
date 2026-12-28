@@ -1,0 +1,104 @@
+/**
+ * Probe: what has the focus right after an opening and 150 ms later, for elements of the page with a
+ * control in their shadow tree, and for an opening in a closed shadow tree of the page.
+ *
+ * "as is" is the element at the commit under test. The other three change the native opening alone:
+ * "dialog autofocus" puts the attribute autofocus on the native dialog before it opens;
+ * "dialog.focus()" calls the native dialog's focus() right after it has opened, before focusDialog;
+ * "inert" makes the native dialog inert while it opens, so the browser finds nothing in it to focus.
+ * "closed" is the document's active element after close().
+ *
+ * Copy it to packages/material-x/tests/dialog/zz-probe.browser.test.ts. Every case "fails" with its
+ * reading. Run it in packages/material-x, once for each engine:
+ *
+ * MX_TEST_ENGINES=firefox aube exec vitest run -c vitest.config.ts --reporter=json tests/dialog/zz-probe.browser.test.ts
+ */
+import { afterEach, it } from 'vitest';
+import '../../src/bottom-sheet/bottom-sheet.ts';
+import '../../src/button/button.ts';
+import '../../src/dialog/dialog.ts';
+import '../../src/side-sheet/side-sheet.ts';
+import '../../src/text-field/text-field.ts';
+
+const define = (name: string, html: string, init: ShadowRootInit, own = false) => {
+  customElements.define(name, class extends HTMLElement {
+    constructor() { super(); this.attachShadow(init).innerHTML = html; }
+    override focus(o?: FocusOptions) { if (own) { this.shadowRoot!.querySelector<HTMLElement>('*')!.focus(o); } else { super.focus(o); } }
+  });
+};
+define('p-plain', '<button>in</button>', { mode: 'open' });
+define('p-frame', '<iframe srcdoc="<input>"></iframe>', { mode: 'open' });
+define('p-delegates', '<button>in</button>', { mode: 'open', delegatesFocus: true });
+define('p-own', '<button>in</button>', { mode: 'open' }, true);
+
+let mark = 'as is';
+for (const method of ['showModal', 'show'] as const) {
+  const native = HTMLDialogElement.prototype[method];
+  HTMLDialogElement.prototype[method] = function open(this: HTMLDialogElement) {
+    const own = this.getRootNode() instanceof ShadowRoot;
+    if (own && mark === 'dialog autofocus') { this.setAttribute('autofocus', ''); }
+    if (own && mark === 'inert') { this.inert = true; }
+    native.call(this);
+    if (own && mark === 'dialog.focus()') { this.focus(); }
+    if (own && mark === 'inert') { this.inert = false; }
+  };
+}
+
+const F = 'srcdoc="<!doctype html><input>"';
+const B = '<button id="button">B</button>';
+const CASES: Record<string, { html: string; closed?: boolean }> = {
+  'custom element with a button, button': { html: '<p-plain id="x"></p-plain>' + B },
+  'custom element with a frame, button': { html: '<p-frame id="x"></p-frame>' + B },
+  'custom element with a button, alone': { html: '<p-plain id="x"></p-plain>' },
+  'delegatesFocus, button': { html: '<p-delegates id="x"></p-delegates>' + B },
+  'own focus(), button': { html: '<p-own id="x"></p-own>' + B },
+  'text field, button': { html: '<mx-text-field id="x"></mx-text-field>' + B },
+  'button, mx-button autofocus': { html: B + '<mx-button id="x" autofocus>m</mx-button>' },
+  'button, frame autofocus': { html: B + '<iframe id="x" autofocus ' + F + '></iframe>' },
+  'button, frame autofocus hidden': { html: B + '<iframe id="x" autofocus hidden ' + F + '></iframe>' },
+  'button, frame autofocus, in a closed tree': { html: B + '<iframe id="x" autofocus ' + F + '></iframe>', closed: true },
+  'text only': { html: '<p id="p">text</p>' },
+};
+const HOSTS = [['mx-dialog', 'showModal'], ['mx-bottom-sheet', 'showModal'], ['mx-bottom-sheet', 'show'], ['mx-side-sheet', 'showModal'], ['mx-side-sheet', 'show']] as const;
+
+afterEach(() => { mark = 'as is'; document.body.replaceChildren(); });
+
+for (const variant of ['as is', 'dialog autofocus', 'dialog.focus()', 'inert']) {
+  for (const [tag, method] of HOSTS) {
+    for (const [key, c] of Object.entries(CASES)) {
+      it([variant, tag, method, key].join(' | '), async () => {
+        const opener = document.createElement('button');
+        opener.id = 'opener';
+        const host = document.createElement(tag) as any;
+        host.innerHTML = c.html;
+        const loaded = Promise.all([...host.querySelectorAll('iframe')].map((f: HTMLIFrameElement) => new Promise((r) => { f.addEventListener('load', r, { once: true }); })));
+        let root: any = document;
+        if (c.closed) {
+          const outer = document.createElement('div');
+          root = outer.attachShadow({ mode: 'closed' });
+          root.append(host);
+          document.body.append(opener, outer);
+        } else { document.body.append(opener, host); }
+        await loaded;
+        await new Promise((r) => { setTimeout(r, 30); });
+        opener.focus();
+        const events: string[] = [];
+        for (const e of host.querySelectorAll('*')) {
+          for (const type of ['focus', 'blur']) { e.addEventListener(type, () => { events.push(type + ' ' + (e.id || e.localName)); }); }
+        }
+        const name = () => { let a = root.activeElement; const path: string[] = []; while (a) { path.push(a.id || a.localName); a = a.shadowRoot?.activeElement; } return path.join('>') || 'null'; };
+        mark = variant;
+        host[method]();
+        const at = name();
+        await new Promise((r) => { setTimeout(r, 150); });
+        const after = name();
+        const seen = events.join(', ');
+        host.close();
+        await new Promise((r) => { setTimeout(r, 100); });
+        const error = new Error('at ' + at + '; after ' + after + '; events [' + seen + ']; closed ' + (document.activeElement?.id || document.activeElement?.localName));
+        error.stack = error.message;
+        throw error;
+      });
+    }
+  }
+}

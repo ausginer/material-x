@@ -2256,6 +2256,7 @@ describe('CC7: variants', () => {
       'bottom-sheets',
       'date-pickers',
       'dialogs',
+      'side-sheets',
       'snackbar',
     ]) {
       expect(ids(`components/${name}`), name).toEqual([
@@ -3130,6 +3131,7 @@ describe('CC13: opening and closing', () => {
       ['bottom-sheets', 'mx-bottom-sheet', null, 8],
       ['dialogs', 'mx-dialog', null, 2],
       ['dialogs', 'mx-dialog', 'full-screen', 2],
+      ['side-sheets', 'mx-side-sheet', null, 3],
       ['snackbar', 'mx-snackbar', null, 1],
     ] as const) {
       it(`should open ${layout ? `a ${layout}` : 'the'} ${tag} by Show, close it by each of its buttons and open it again, by ${way}`, async () => {
@@ -3244,7 +3246,7 @@ describe('CC13: opening and closing', () => {
     });
   }
 
-  it('should draw Show on those four pages alone', () => {
+  it('should draw Show on those five pages alone', () => {
     expect(
       [...pages]
         .filter(
@@ -3256,6 +3258,7 @@ describe('CC13: opening and closing', () => {
       'components/bottom-sheets',
       'components/date-pickers',
       'components/dialogs',
+      'components/side-sheets',
       'components/snackbar',
     ]);
   });

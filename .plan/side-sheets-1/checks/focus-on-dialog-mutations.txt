@@ -1,0 +1,96 @@
+# The mutations of the repair of the second recheck (#1164), each made alone and restored, in the three engines, with main at
+# 994d493ea merged. Files: side-sheet-change.browser and side-sheet.browser. "unmutated" is tests/side-sheet, tests/bottom-sheet and
+# tests/dialog without their visual files, with useDialogLayer's and forwarded-slots.
+## unmutated, chromium, exit 0
+Test Files  13 passed (13)
+Tests  769 passed | 1 skipped (770)
+## unmutated, firefox, exit 0
+Test Files  13 passed (13)
+Tests  747 passed | 23 skipped (770)
+## unmutated, webkit, exit 0
+Test Files  13 passed (13)
+Tests  720 passed | 50 skipped (770)
+## focusDialog() after a change, in place of the focus on the dialog, chromium, exit 1
+Test Files  2 failed (2)
+Tests  5 failed | 116 passed (121)
+  tests/side-sheet/side-sheet-change.browser.test.ts:271 > mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should move focus to the sheet itself, where a Space presses nothing, when a closed shadow tree takes none
+  tests/side-sheet/side-sheet-change.browser.test.ts:288 > mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should move focus to the sheet itself, where a Space presses nothing, from the item of an auto popover, which closes
+  tests/side-sheet/side-sheet-change.browser.test.ts:271 > mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should move focus to the sheet itself, where a Space presses nothing, when a closed shadow tree takes none
+  tests/side-sheet/side-sheet-change.browser.test.ts:288 > mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should move focus to the sheet itself, where a Space presses nothing, from the item of an auto popover, which closes
+  tests/side-sheet/side-sheet.browser.test.ts:397 > mx-side-sheet change of variant (S8) > should move focus from the page to the modal sheet itself and to no control, and return it there at a close
+## focusDialog() after a change, in place of the focus on the dialog, firefox, exit 1
+Test Files  2 failed (2)
+Tests  5 failed | 110 passed | 6 skipped (121)
+  tests/side-sheet/side-sheet-change.browser.test.ts:271 > mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should move focus to the sheet itself, where a Space presses nothing, when a closed shadow tree takes none
+  tests/side-sheet/side-sheet-change.browser.test.ts:288 > mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should move focus to the sheet itself, where a Space presses nothing, from the item of an auto popover, which closes
+  tests/side-sheet/side-sheet-change.browser.test.ts:271 > mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should move focus to the sheet itself, where a Space presses nothing, when a closed shadow tree takes none
+  tests/side-sheet/side-sheet-change.browser.test.ts:288 > mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should move focus to the sheet itself, where a Space presses nothing, from the item of an auto popover, which closes
+  tests/side-sheet/side-sheet.browser.test.ts:397 > mx-side-sheet change of variant (S8) > should move focus from the page to the modal sheet itself and to no control, and return it there at a close
+## focusDialog() after a change, in place of the focus on the dialog, webkit, exit 1
+Test Files  2 failed (2)
+Tests  5 failed | 106 passed | 10 skipped (121)
+  tests/side-sheet/side-sheet-change.browser.test.ts:271 > mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should move focus to the sheet itself, where a Space presses nothing, when a closed shadow tree takes none
+  tests/side-sheet/side-sheet-change.browser.test.ts:288 > mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should move focus to the sheet itself, where a Space presses nothing, from the item of an auto popover, which closes
+  tests/side-sheet/side-sheet-change.browser.test.ts:271 > mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should move focus to the sheet itself, where a Space presses nothing, when a closed shadow tree takes none
+  tests/side-sheet/side-sheet-change.browser.test.ts:288 > mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should move focus to the sheet itself, where a Space presses nothing, from the item of an auto popover, which closes
+  tests/side-sheet/side-sheet.browser.test.ts:397 > mx-side-sheet change of variant (S8) > should move focus from the page to the modal sheet itself and to no control, and return it there at a close
+## focus left on the opener when the element takes none, chromium, exit 1
+Test Files  1 failed | 1 passed (2)
+Tests  4 failed | 117 passed (121)
+  tests/side-sheet/side-sheet-change.browser.test.ts:271 > mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should move focus to the sheet itself, where a Space presses nothing, when a closed shadow tree takes none
+  tests/side-sheet/side-sheet-change.browser.test.ts:288 > mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should move focus to the sheet itself, where a Space presses nothing, from the item of an auto popover, which closes
+  tests/side-sheet/side-sheet-change.browser.test.ts:271 > mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should move focus to the sheet itself, where a Space presses nothing, when a closed shadow tree takes none
+  tests/side-sheet/side-sheet-change.browser.test.ts:288 > mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should move focus to the sheet itself, where a Space presses nothing, from the item of an auto popover, which closes
+## focus left on the opener when the element takes none, firefox, exit 1
+Test Files  1 failed | 1 passed (2)
+Tests  4 failed | 111 passed | 6 skipped (121)
+  tests/side-sheet/side-sheet-change.browser.test.ts:271 > mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should move focus to the sheet itself, where a Space presses nothing, when a closed shadow tree takes none
+  tests/side-sheet/side-sheet-change.browser.test.ts:288 > mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should move focus to the sheet itself, where a Space presses nothing, from the item of an auto popover, which closes
+  tests/side-sheet/side-sheet-change.browser.test.ts:271 > mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should move focus to the sheet itself, where a Space presses nothing, when a closed shadow tree takes none
+  tests/side-sheet/side-sheet-change.browser.test.ts:288 > mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should move focus to the sheet itself, where a Space presses nothing, from the item of an auto popover, which closes
+## focus left on the opener when the element takes none, webkit, exit 1
+Test Files  1 failed | 1 passed (2)
+Tests  4 failed | 107 passed | 10 skipped (121)
+  tests/side-sheet/side-sheet-change.browser.test.ts:271 > mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should move focus to the sheet itself, where a Space presses nothing, when a closed shadow tree takes none
+  tests/side-sheet/side-sheet-change.browser.test.ts:288 > mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should move focus to the sheet itself, where a Space presses nothing, from the item of an auto popover, which closes
+  tests/side-sheet/side-sheet-change.browser.test.ts:271 > mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should move focus to the sheet itself, where a Space presses nothing, when a closed shadow tree takes none
+  tests/side-sheet/side-sheet-change.browser.test.ts:288 > mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should move focus to the sheet itself, where a Space presses nothing, from the item of an auto popover, which closes
+## focus on the page not moved at a change to modal, chromium, exit 1
+Test Files  1 failed | 1 passed (2)
+Tests  1 failed | 120 passed (121)
+  tests/side-sheet/side-sheet.browser.test.ts:397 > mx-side-sheet change of variant (S8) > should move focus from the page to the modal sheet itself and to no control, and return it there at a close
+## focus on the page not moved at a change to modal, firefox, exit 1
+Test Files  1 failed | 1 passed (2)
+Tests  1 failed | 114 passed | 6 skipped (121)
+  tests/side-sheet/side-sheet.browser.test.ts:397 > mx-side-sheet change of variant (S8) > should move focus from the page to the modal sheet itself and to no control, and return it there at a close
+## focus on the page not moved at a change to modal, webkit, exit 1
+Test Files  1 failed | 1 passed (2)
+Tests  1 failed | 110 passed | 10 skipped (121)
+  tests/side-sheet/side-sheet.browser.test.ts:397 > mx-side-sheet change of variant (S8) > should move focus from the page to the modal sheet itself and to no control, and return it there at a close
+## initial ignored by the element, chromium, exit 1
+Test Files  1 failed | 1 passed (2)
+Tests  1 failed | 120 passed (121)
+  tests/side-sheet/side-sheet.browser.test.ts:588 > mx-side-sheet initial (S11) > should leave focus where it is, and run no animation
+## initial ignored by the element, firefox, exit 1
+Test Files  1 failed | 1 passed (2)
+Tests  1 failed | 114 passed | 6 skipped (121)
+  tests/side-sheet/side-sheet.browser.test.ts:588 > mx-side-sheet initial (S11) > should leave focus where it is, and run no animation
+## initial ignored by the element, webkit, exit 1
+Test Files  1 failed | 1 passed (2)
+Tests  1 failed | 110 passed | 10 skipped (121)
+  tests/side-sheet/side-sheet.browser.test.ts:588 > mx-side-sheet initial (S11) > should leave focus where it is, and run no animation
+## focusDialog() reads the assigned elements alone, chromium, exit 1
+Test Files  1 failed | 1 passed (2)
+Tests  2 failed | 119 passed (121)
+  tests/side-sheet/side-sheet.browser.test.ts:462 > mx-side-sheet focus (S9) > a modal sheet > should focus the first element that a page’s own element passes on to it
+  tests/side-sheet/side-sheet.browser.test.ts:462 > mx-side-sheet focus (S9) > a standard sheet > should focus the first element that a page’s own element passes on to it
+## focusDialog() reads the assigned elements alone, firefox, exit 1
+Test Files  1 failed | 1 passed (2)
+Tests  2 failed | 113 passed | 6 skipped (121)
+  tests/side-sheet/side-sheet.browser.test.ts:462 > mx-side-sheet focus (S9) > a modal sheet > should focus the first element that a page’s own element passes on to it
+  tests/side-sheet/side-sheet.browser.test.ts:462 > mx-side-sheet focus (S9) > a standard sheet > should focus the first element that a page’s own element passes on to it
+## focusDialog() reads the assigned elements alone, webkit, exit 1
+Test Files  1 failed | 1 passed (2)
+Tests  2 failed | 109 passed | 10 skipped (121)
+  tests/side-sheet/side-sheet.browser.test.ts:462 > mx-side-sheet focus (S9) > a modal sheet > should focus the first element that a page’s own element passes on to it
+  tests/side-sheet/side-sheet.browser.test.ts:462 > mx-side-sheet focus (S9) > a standard sheet > should focus the first element that a page’s own element passes on to it

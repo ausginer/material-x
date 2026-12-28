@@ -1,0 +1,56 @@
+/**
+ * Probe for the second recheck of #1164 at 2c19e742c, by the reviewer.
+ * mx-bottom-sheet through 13 sequences of steps. Run it on the branch, and with main’s useDialogLayer.ts in place of the branch’s.
+ *
+ * Copy it to packages/material-x/tests/side-sheet/zz-recheck.browser.test.ts and run that file with MX_TEST_ENGINES set
+ * to one engine. Each row throws its reading, so that the run prints it.
+ */
+import '../../src/bottom-sheet/bottom-sheet.ts';
+import '../../src/menu/menu.ts';
+import '../../src/menu/menu-item.ts';
+import '../../src/text-field/text-field.ts';
+import { it } from 'vitest';
+import { page, server, userEvent } from 'vitest/browser';
+import { nextFrame } from '../browser.ts';
+const wait = async (ms: number) => { await new Promise((r) => { setTimeout(r, ms); }); };
+const out = (name: string, value: unknown): never => { const line = 'PROBE|' + server.browser + '|' + name + '|' + JSON.stringify(value); const error = new Error(line); error.stack = line; throw error; };
+const OPS = ['show', 'showModal', 'initial', 'close', 'request', 'type', 'finish', 'menu', 'frame', 'dialog', 'inBeforetoggle', 'inBeforetoggleModal', 'move', 'remove', 'back', 'esc', 'blurAll', 'tab'];
+const SEQ = [
+  ['show', 'finish', 'type', 'showModal', 'type', 'close', 'finish'], ['showModal', 'finish', 'type', 'show', 'type', 'esc', 'finish'],
+  ['initial', 'type', 'close', 'show', 'type', 'finish', 'close', 'showModal', 'finish', 'esc', 'initial', 'close', 'finish'],
+  ['showModal', 'close', 'showModal', 'type', 'finish', 'close', 'show', 'finish', 'type', 'request', 'finish'],
+  ['show', 'finish', 'menu', 'showModal', 'show', 'type', 'close', 'finish'], ['showModal', 'finish', 'menu', 'show', 'showModal', 'esc', 'esc', 'finish'],
+  ['show', 'finish', 'frame', 'show', 'showModal', 'type', 'close', 'finish'], ['showModal', 'frame', 'show', 'type', 'close', 'finish', 'show', 'finish'],
+  ['blurAll', 'show', 'finish', 'tab', 'close', 'finish', 'blurAll', 'showModal', 'tab', 'tab', 'close', 'finish'],
+  ['inBeforetoggle', 'finish', 'inBeforetoggleModal', 'show', 'close', 'inBeforetoggle', 'finish', 'show', 'inBeforetoggleModal', 'close', 'finish'],
+  ['show', 'finish', 'move', 'type', 'show', 'remove', 'back', 'showModal', 'finish', 'move', 'show', 'close', 'move', 'finish'],
+  ['showModal', 'finish', 'dialog', 'close', 'finish', 'showModal', 'show', 'finish'], ['show', 'dialog', 'show', 'close', 'showModal', 'finish', 'request', 'finish'],
+];
+void OPS;
+SEQ.forEach((ops, n) => { it('bottom ' + n, { timeout: 60000 }, async () => {
+  await page.viewport(800, 600); document.body.replaceChildren();
+  const opener = document.createElement('button'); opener.id = 'opener'; opener.textContent = 'o'; const places = [document.createElement('div'), document.createElement('div')];
+  const sheet = document.createElement('mx-bottom-sheet'); sheet.setAttribute('handle', ''); sheet.setAttribute('handlelabel', 'R');
+  const field = document.createElement('mx-text-field') as any; field.id = 'field'; const frame = document.createElement('iframe'); frame.id = 'frame'; frame.srcdoc = '<input value="f">'; const trigger = document.createElement('button'); trigger.id = 'trigger';
+  const menu = document.createElement('mx-menu') as any; const item = document.createElement('mx-menu-item'); item.id = 'item'; item.textContent = 'I'; menu.append(item);
+  const last = document.createElement('button'); last.id = 'last'; const dialog = document.createElement('dialog'); const db = document.createElement('button'); db.id = 'db'; dialog.append(db);
+  sheet.append(field, trigger, menu, frame, last); places[0]!.append(sheet); document.body.append(opener, ...places, dialog); opener.focus(); await wait(80);
+  const layer = sheet.shadowRoot!.querySelector<HTMLElement>('.layer')!; const native = sheet.shadowRoot!.querySelector('dialog')!; const log: string[] = [];
+  for (const t of ['cancel', 'close', 'change']) sheet.addEventListener(t, (e) => { if (e.target === sheet) log.push(t); }); document.addEventListener('focusin', (e) => log.push('in:' + (e.target as Element).id + (e.target as Element).localName));
+  const reads: unknown[] = [];
+  for (const op of ops) {
+    let error = '';
+    try {
+      if (op === 'show') sheet.show(); else if (op === 'showModal') sheet.showModal(); else if (op === 'initial') sheet.show({ initial: true }); else if (op === 'close') sheet.close('v'); else if (op === 'request') sheet.requestClose();
+      else if (op === 'type') { if (sheet.open) { field.focus(); await userEvent.keyboard('ab{ArrowLeft}'); } } else if (op === 'finish') { for (const a of layer.getAnimations({ subtree: true })) a.finish(); await wait(60); }
+      else if (op === 'menu') { trigger.focus(); menu.showPopover({ source: trigger }); item.focus(); } else if (op === 'frame') frame.focus(); else if (op === 'dialog') { dialog.showModal(); }
+      else if (op.startsWith('inBefore')) { const p = document.createElement('div'); p.popover = 'manual'; document.body.append(p); p.addEventListener('beforetoggle', () => { try { if (op.endsWith('Modal')) sheet.showModal(); else sheet.show(); } catch (e) { log.push('threw ' + (e as Error).name); } }, { once: true }); p.showPopover(); p.remove(); }
+      else if (op === 'move') (sheet.parentElement === places[0] ? places[1]! : places[0]!).append(sheet); else if (op === 'remove') sheet.remove(); else if (op === 'back') places[0]!.append(sheet);
+      else if (op === 'esc') await userEvent.keyboard('{Escape}'); else if (op === 'tab') await userEvent.keyboard('{Tab}'); else if (op === 'blurAll') (document.activeElement as HTMLElement).blur();
+    } catch (e) { error = (e as Error).name; }
+    const now = [document.activeElement?.id || document.activeElement?.localName, sheet.open, native.matches(':modal'), layer.matches(':popover-open'), native.inert, native.getAttribute('closedby'), native.getClientRects().length, layer.className, layer.getAnimations({ subtree: true }).length > 0];
+    await nextFrame(); await wait(20);
+    reads.push([op, error, ...now, 'later', document.activeElement?.id || document.activeElement?.localName, native.inert, native.getClientRects().length, menu.matches(':popover-open'), sheet.returnValue, field.value, log.splice(0).join()]);
+  }
+  out('bottom ' + n, reads);
+}); });

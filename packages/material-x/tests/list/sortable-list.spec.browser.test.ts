@@ -4,7 +4,8 @@ import '../../src/list/list-button-item.ts';
 import '../../src/list/list-item.ts';
 import '../../src/list/list-link-item.ts';
 import '../../src/list/sortable-list.ts';
-import { nextFrame, resolveComputed, srgb } from '../browser.ts';
+import { nextFrame, pixels, resolveComputed, srgb } from '../browser.ts';
+import { cornersOf } from './list-item-press.fixtures.ts';
 
 type ItemTag = 'mx-list-item' | 'mx-list-button-item' | 'mx-list-link-item';
 
@@ -164,8 +165,8 @@ describe('mx-sortable-list reorder contract', () => {
       await lift(item);
 
       await expect
-        .poll(() => getComputedStyle(containerOf(item)).borderTopLeftRadius)
-        .toBe(values['container.expressive.shape']);
+        .poll(() => cornersOf(containerOf(item))[0])
+        .toBe(pixels(values['container.expressive.shape']!));
     });
 
     it('should render the resting colors again after the drop', async () => {
@@ -249,8 +250,11 @@ describe('mx-sortable-list reorder contract', () => {
 
       const style = getComputedStyle(containerOf(item));
       await expect
-        .poll(() => [srgb(style.backgroundColor), style.borderTopLeftRadius])
-        .toEqual([[9, 9, 9, 1], '33px']);
+        .poll(() => [
+          srgb(style.backgroundColor),
+          cornersOf(containerOf(item))[0],
+        ])
+        .toEqual([[9, 9, 9, 1], 33]);
     },
   );
 
