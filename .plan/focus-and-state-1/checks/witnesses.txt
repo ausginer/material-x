@@ -1,0 +1,70 @@
+Witnesses of #1167, #1169, #1170 property 2 and #1171, by the implementer, 2026-12-27.
+
+Each part is one change to the source, made alone and restored, with the rows of
+its finding run. The engine is in the line that names the file. The last part is a
+change that no row fails: the guard that it removes isn't in the repair.
+
+## #1169 select without the hook
+### webkit tests/select/select.browser.test.ts exit 1
+     × should say that its menu is closed under and after a dialog of showModal(), at once, and open on a press then 1888ms
+     × should say that its menu is closed under and after a dialog of showModal(), after a frame, and open on a press then 1772ms
+     × should say that its menu is closed under and after a dialog of show(), at once, and open on a press then 1295ms
+     × should say that its menu is closed under and after a dialog of show(), after a frame, and open on a press then 1673ms
+AssertionError: expected { isMenuOpen: false, …(4) } to deeply equal { isMenuOpen: false, …(4) }
+Caused by: Error: Matcher did not succeed in time.
+      Tests  4 failed | 290 skipped (294)
+
+## #1169 tooltips without the hook
+### webkit tests/tooltip/tooltip.browser.test.ts exit 1
+     × should fire one close 1542ms
+     × should fire one close 1244ms
+AssertionError: expected +0 to be 1 // Object.is equality
+Caused by: Error: Matcher did not succeed in time.
+      Tests  2 failed | 94 skipped (96)
+
+## #1170 without the hook
+### chromium tests/tooltip/rich-tooltip.browser.test.ts exit 1
+AssertionError: expected <body class="mx-test-body">…(2)</body> to be <mx-button …(2)></mx-button> // Object.is equality
+AssertionError: expected <body class="mx-test-body">…(2)</body> to be <mx-button …(2)></mx-button> // Object.is equality
+AssertionError: expected [ true, …(1) ] to deeply equal [ true, …(1) ]
+      Tests  4 failed | 2 passed | 92 skipped (98)
+
+## #1167 close 100 ms late (must pass)
+### chromium tests/search/search-view.browser.test.ts exit 0
+      Tests  5 passed | 96 skipped (101)
+
+## #1167 no close
+### chromium tests/search/search-view.browser.test.ts exit 1
+     × should fire close once at the host 15910ms
+     × should fire close once at the host 15274ms
+     × should fire close once at the host 15127ms
+     × should fire close once at the host 15200ms
+     × should fire close once at the host 15307ms
+Error: Test timed out in 15000ms.
+      Tests  5 failed | 96 skipped (101)
+
+## #1167 two closes
+### chromium tests/search/search-view.browser.test.ts exit 1
+     × should fire close once at the host 832ms
+     × should fire close once at the host 268ms
+     × should fire close once at the host 254ms
+     × should fire close once at the host 241ms
+     × should fire close once at the host 331ms
+AssertionError: expected "vi.fn()" to be called once, but got 2 times
+      Tests  5 failed | 96 skipped (101)
+
+## #1171 without the rules
+### chromium tests/forced-colors exit 1
+       × should paint it in mx-fab  in the color of an mx-icon there 773ms
+       × should paint it in mx-icon-button  in the color of an mx-icon there 331ms
+       × should paint it in mx-button  in the color of an mx-icon there 340ms
+       × should paint it in mx-assist-chip  in the color of an mx-icon there 323ms
+       × should paint it in mx-input-chip  in the color of an mx-icon there 313ms
+AssertionError: expected 'rgb(255, 255, 255)' to be 'rgb(0, 0, 0)' // Object.is equality
+AssertionError: expected 'rgb(76, 102, 43)' to be 'rgb(0, 0, 0)' // Object.is equality
+AssertionError: expected 'rgb(68, 72, 61)' to be 'rgb(0, 0, 0)' // Object.is equality
+      Tests  5 failed | 4 passed | 215 skipped (224)
+
+## #1171 button rule for a checked one too
+### chromium tests/forced-colors exit 0
+      Tests  9 passed | 215 skipped (224)
