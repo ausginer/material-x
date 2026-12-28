@@ -46,3 +46,45 @@ In Chromium, unless a line says otherwise:
 **The scan of `repo:RD-247`** has one finding: the listener that closes the FAB menu from its close button could be a `command` in the markup. It isn't a defect, and it stays.
 
 **Not run:** the whole suites, the rows on the close icon in Firefox and WebKit, the site's other rows, `docs-build`, `docs-smoke` and a screen reader. The visual rows have no baselines yet. I looked at their frames in Chromium and deleted them.
+
+## Step 4
+
+By the plan's [fourth step](fab-menu-plan.md#the-fourth-step): one button in place of two. **Status: implemented.**
+
+**Items 1 and 2** are at `1e6a905ef`. **The owner's answer to the checkpoint, on 2026-12-28:** he tried the closing with one button and accepts it as it is. The time and the turn of the icons stay at 212ms and a quarter turn, and he asks for no change of the press wave.
+
+**Item 3, the size while the elevation moves,** is at `38abe5ee9`. The button's width, height and corner radius are three registered lengths of the FAB's part, which move on the spatial spring. The part gives the first two to itself as `--md-fab-container-width` and `--md-fab-container-height`, from which `mx-fab` computes its padding, so the FAB menu copies no rule of `mx-fab`. The closed corner is `mx-fab`'s token, which the FAB menu now selects too, and a row compares the closed button with an `mx-fab` of each size.
+
+**What it changes in each engine** ([frames](checks/step-4-frames.txt), [probe](probes/step-4-frames.browser.test.ts.txt)), for each size, opening and closing, with a pointer that rests and one that arrives with the press:
+
+- **Chromium and Firefox:** nothing. Every frame that was compared is the same as before.
+- **WebKit, while the elevation moves:** the button moves on its spring. Before, a `large` button had its end size from the first frame, on opening and on closing, and the corners of a `regular` one jumped too.
+- **WebKit, with a pointer that rests:** nothing.
+
+No row waits for a pointer to rest any more, and `pressAtRest` is gone.
+
+**Items 4 and 5, the rows.** The six spec rows on the focused state layer and the pressed elevation are gone. Three rows that the plan has were missing, and are added: a script's `click()` that opens while another element has focus (FM-T1), the edge of the closed button in forced colors, and the close icon's color there. The closed visual row's title says what its frame has. I looked at the frames in Chromium and deleted them, because `record-baselines` records the images.
+
+**Item 6, the documentation:** `fab-menu.mdx` and the site's page follow the design with one button. The JSDoc and the story's title did since `1e6a905ef`. The link to the menu's page keeps `kind="Menu"`, because the unit of #1163 (#1180) isn't on `main`.
+
+**The witnesses** of each row that the design keeps, those of steps 1 and 2 included, are in [`step-4-witnesses.txt`](checks/step-4-witnesses.txt).
+
+**One reading differs from the plan.** FM-D3 expects the `first-paint` row to hold the rule that keeps `anchor()` to the open or closing FAB menu, now that the closed open part has `display: contents`. WebKit draws the page at once with `anchor()` on that part. It does hold the page for the closed list, which has `display: none`. The rule stays, as FM-D3 asks for it.
+
+### Size
+
+Brotli bytes, with `main` merged at `58ebc6642`: `fab-menu/fab-menu` 7764, `fab-menu/fab-menu-item` 3933, `complete` 61595.
+
+### Checks
+
+In Chromium, unless a line says otherwise:
+
+- `tests/fab-menu`, `tests/menu`, `tests/select`, `tests/tooltip`, `tests/forced-colors`, `tests/core/utils`, the ripple and focus wiring and every sweep in `tests/`: 3976 pass and 18 are skipped;
+- `fab-menu.browser.test.ts` and the FAB menu's `first-paint` rows pass in WebKit, and its forced-colors rows in Firefox;
+- the site's rows `components`, `descriptions`, `fonts` and `output`: 291 pass;
+- the Storybook build passes, and the built page opens with no error;
+- format, lint and typecheck pass on the changed files, and the check of American spelling passes.
+
+**The scan of `repo:RD-247`** has two findings, both on a dialog that a test opens by script. Neither is a defect.
+
+**Not run:** the whole suites, the site's other rows, `docs-smoke`, the FAB menu's file in Firefox, Safari and a screen reader.
