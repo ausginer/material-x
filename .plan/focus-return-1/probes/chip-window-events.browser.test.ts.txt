@@ -1,0 +1,49 @@
+/* The architect's probe for `repo:RD-154` property 10, fifth amendment, 2026-12-28. The window's events, imitated.
+ * It runs in packages/material-x/tests/chip/. Its readings are at the end of ../checks/chip-window.txt. */
+import { afterEach, describe, expect, it } from 'vitest';
+import { userEvent } from 'vitest/browser';
+import '../../src/chip/chip-set.ts';
+import '../../src/chip/input-chip.ts';
+import { nextFrame, slotChanged } from '../browser.ts';
+const chipsOf = (...l: string[]) => l.map((x) => `<mx-input-chip id="${x}" removelabel="Remove ${x}">${x}</mx-input-chip>`).join('');
+let root: HTMLElement; 
+afterEach(() => { root.remove(); });
+const by = (id: string): any => document.getElementById(id);
+const name = (): string => { const e: any = document.activeElement; return e?.id || e?.localName || String(e); };
+const wait = async (ms: number) => { await new Promise((r) => setTimeout(r, ms)); await slotChanged(); await nextFrame(); };
+async function create(...l: string[]): Promise<any> {
+  root = document.createElement('div');
+  root.innerHTML = `<button id="before">b</button><mx-chip-set id="set" aria-label="Chips">${chipsOf(...l)}</mx-chip-set><button id="after">a</button>`;
+  document.body.append(root); await slotChanged(); await nextFrame(); return by('set');
+}
+const make = (x: string) => { const c: any = document.createElement('mx-input-chip'); c.id = x; c.setAttribute('removelabel', 'Remove ' + x); c.textContent = x; return c; };
+const press = (k: string) => userEvent.keyboard(k);
+const ways: Record<string, (set: any, l: string[]) => void> = {
+  createElement: (set, l) => set.replaceChildren(...l.map(make)),
+  innerHTML: (set, l) => { set.innerHTML = chipsOf(...l); },
+  template: (set, l) => { const t = document.createElement('template'); t.innerHTML = chipsOf(...l); set.replaceChildren(t.content.cloneNode(true)); },
+  'one append each': (set, l) => { set.replaceChildren(); for (const x of l) set.append(make(x)); },
+};
+describe('imitation', () => {
+  for (const [gone, want] of [['B', 'C'], ['D', 'C']] as const) it('events of the window, then the removal, ' + gone, async () => {
+    await create('A', 'B', 'C', 'D'); const c = by(gone);
+    c.focus(); await press('{Delete}');
+    c.shadowRoot.activeElement.dispatchEvent(new FocusEvent('focusout', { bubbles: true, composed: true })); await wait(30);
+    // An inactive window: focus() moves the active element and fires no focus event.
+    const stop = new AbortController();
+    for (const t of ['focus', 'focusin', 'focusout', 'blur']) window.addEventListener(t, (e) => e.stopImmediatePropagation(), { capture: true, signal: stop.signal });
+    c.remove(); await wait(50); stop.abort();
+    expect(name()).toBe(want);
+  });
+});
+
+describe('focus() fires no focus event', () => {
+  for (const [gone, want] of [['B', 'C'], ['D', 'C']] as const) it('removal of ' + gone, async () => {
+    await create('A', 'B', 'C', 'D'); const c = by(gone);
+    c.focus(); await press('{Delete}');
+    const stop = new AbortController();
+    window.addEventListener('focus', (e) => e.stopImmediatePropagation(), { capture: true, signal: stop.signal });
+    c.remove(); await wait(50); stop.abort();
+    expect(name()).toBe(want);
+  });
+});
