@@ -1,7 +1,7 @@
 Where the focus is after an opening of a dialog with a slotted <iframe>: readings by the architect, 2026-12-28, on 6228a067c
 
 ../probes/frame-at-opening.browser.test.ts.txt says how each case is read. The browsers are Playwright's Chromium 158, Firefox 159
-and WebKit 27.2. An earlier run on the same code read "body" also for mx-bottom-sheet showModal with the sandboxed frame in Chromium,
+and WebKit 27.2. Two earlier runs on the same code read "body" also for mx-bottom-sheet showModal with the sandboxed frame in Chromium,
 so that case depends on the timing.
 
 chromium
