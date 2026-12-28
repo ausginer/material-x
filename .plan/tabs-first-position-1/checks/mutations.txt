@@ -1,0 +1,211 @@
+The three behavior files of the tabs, 2026-12-28. Each mutation is one edit, reverted after its run. Chromium, unless a line names an engine.
+
+# At 2c4676569, 167 rows
+
+== base
+Tests  16 failed | 151 passed (167)
+FAIL mx-tabs indicator motion > mx-tabs and the tab that a frame drew last (#1233) > should draw the indicator in place when the page adds a container and selects another tab before a frame has drawn it
+FAIL mx-tabs indicator motion > mx-link-tabs and the tab that a frame drew last (#1233) > should draw the indicator in place when the page adds a container and selects another tab before a frame has drawn it
+FAIL mx-tabs indicator motion > mx-tabs and the tab that a frame drew last (#1233) > should draw the indicator in place when the page replaces the selected tab with a selected one and selects a third before a frame has drawn it
+FAIL mx-tabs indicator motion > mx-link-tabs and the tab that a frame drew last (#1233) > should draw the indicator in place when the page replaces the selected tab with a selected one and selects a third before a frame has drawn it
+FAIL mx-tabs indicator motion > mx-tabs and the tab that a frame drew last (#1233) > should draw the indicator in place when the page selects the first tab and then a third in one task, where none was selected
+FAIL mx-tabs indicator motion > mx-link-tabs and the tab that a frame drew last (#1233) > should draw the indicator in place when the page selects the first tab and then a third in one task, where none was selected
+FAIL mx-tabs indicator motion > mx-tabs and the tab that a frame drew last (#1233) > should move the indicator from the tab at 3, which the markup of a declarative root has selected, when the page selects a third in the task of the upgrade
+FAIL mx-tabs indicator motion > mx-link-tabs and the tab that a frame drew last (#1233) > should move the indicator from the tab at 3, which the markup of a declarative root has selected, when the page selects a third in the task of the upgrade
+FAIL mx-tabs indicator motion > a former tab without a box > should draw the indicator in place when the page selects a tab again during its own motion, after the container has read that the former tab is gone
+FAIL mx-tabs indicator motion > a former tab without a box > should draw the indicator in place when the former tab is hidden and the page selects two tabs in one task
+FAIL the first frame of a scrollable mx-tabs > whose page appends a selected tab that the first frame draws without its sheets (#1234) > should show the whole tab once a frame draws it with them
+FAIL the first frame of a scrollable mx-tabs > whose page appends a selected tab that the first frame draws without its sheets (#1234) > should show the whole tab once a frame draws it with them, when the page selected it again without them
+FAIL the first frame of a scrollable mx-tabs > should show a selected tab that the page appends in the task in which it selected another and left it
+FAIL the first frame of a scrollable mx-link-tabs > should show a selected tab that the page appends in the task in which it selected another and left it
+FAIL the first frame of a scrollable mx-link-tabs > whose page appends a selected tab that the first frame draws without its sheets (#1234) > should show the whole tab once a frame draws it with them
+FAIL the first frame of a scrollable mx-link-tabs > whose page appends a selected tab that the first frame draws without its sheets (#1234) > should show the whole tab once a frame draws it with them, when the page selected it again without them
+
+== the markup item is not counted
+Tests  4 failed | 163 passed (167)
+FAIL mx-tabs indicator motion > mx-tabs and the tab that a frame drew last (#1233) > should move the indicator from the tab at 0, which the markup of a declarative root has selected, when the page selects a third in the task of the upgrade
+FAIL mx-tabs indicator motion > mx-tabs and the tab that a frame drew last (#1233) > should move the indicator from the tab at 3, which the markup of a declarative root has selected, when the page selects a third in the task of the upgrade
+FAIL mx-tabs indicator motion > mx-link-tabs and the tab that a frame drew last (#1233) > should move the indicator from the tab at 0, which the markup of a declarative root has selected, when the page selects a third in the task of the upgrade
+FAIL mx-tabs indicator motion > mx-link-tabs and the tab that a frame drew last (#1233) > should move the indicator from the tab at 3, which the markup of a declarative root has selected, when the page selects a third in the task of the upgrade
+
+== an appended item is only looked at
+Tests  2 failed | 165 passed (167)
+FAIL mx-tabs indicator motion > mx-tabs and the tab that a frame drew last (#1233) > should move the indicator from the tab at 3, which the markup of a declarative root has selected, when the page selects a third in the task of the upgrade
+FAIL mx-tabs indicator motion > mx-link-tabs and the tab that a frame drew last (#1233) > should move the indicator from the tab at 3, which the markup of a declarative root has selected, when the page selects a third in the task of the upgrade
+
+== no disconnect before observing
+Tests  5 failed | 162 passed (167)
+FAIL mx-tabs indicator motion > should move it from the tab that the page selected last, also after the page hid the former tab before it deselected it
+FAIL mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page removed the first tab in place of deselecting it
+FAIL mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page removed the first tab in place of deselecting it
+FAIL mx-tabs indicator motion > mx-tabs and the tab that a frame drew last (#1233) > should move the indicator from a tab that the page selected, left and selected again
+FAIL mx-tabs indicator motion > mx-link-tabs and the tab that a frame drew last (#1233) > should move the indicator from a tab that the page selected, left and selected again
+
+== no call without a drawn item
+Tests  1 failed | 166 passed (167)
+FAIL mx-tabs indicator motion > a former tab without a box > should draw the indicator in place when the page selects a tab again during its own motion, after the container has read that the former tab is gone
+
+== a selection counts as drawn when one was drawn
+Tests  1 failed | 166 passed (167)
+FAIL mx-tabs indicator motion > a former tab without a box > should draw the indicator in place when the former tab is hidden and the page selects two tabs in one task
+
+== a selection always counts as drawn
+Tests  3 failed | 164 passed (167)
+FAIL mx-tabs indicator motion > mx-tabs and the tab that a frame drew last (#1233) > should draw the indicator in place when the page selects the first tab and then a third in one task, where none was selected
+FAIL mx-tabs indicator motion > mx-link-tabs and the tab that a frame drew last (#1233) > should draw the indicator in place when the page selects the first tab and then a third in one task, where none was selected
+FAIL mx-tabs indicator motion > a former tab without a box > should draw the indicator in place when the former tab is hidden and the page selects two tabs in one task
+
+== an unstyled item has a box
+Tests  4 failed | 163 passed (167)
+FAIL the first frame of a scrollable mx-tabs > whose page appends a selected tab that the first frame draws without its sheets (#1234) > should show the whole tab once a frame draws it with them
+FAIL the first frame of a scrollable mx-tabs > whose page appends a selected tab that the first frame draws without its sheets (#1234) > should show the whole tab once a frame draws it with them, when the page selected it again without them
+FAIL the first frame of a scrollable mx-link-tabs > whose page appends a selected tab that the first frame draws without its sheets (#1234) > should show the whole tab once a frame draws it with them
+FAIL the first frame of a scrollable mx-link-tabs > whose page appends a selected tab that the first frame draws without its sheets (#1234) > should show the whole tab once a frame draws it with them, when the page selected it again without them
+
+== the drawn frame takes no position
+Tests  4 failed | 163 passed (167)
+FAIL the first frame of a scrollable mx-tabs > whose page appends a selected tab that the first frame draws without its sheets (#1234) > should show the whole tab once a frame draws it with them
+FAIL the first frame of a scrollable mx-link-tabs > whose page appends a selected tab that the first frame draws without its sheets (#1234) > should show the whole tab once a frame draws it with them
+FAIL the first frame of a scrollable mx-tabs > whose page appends a selected tab that the first frame draws without its sheets (#1234) > should show the whole tab once a frame draws it with them, when the page selected it again without them
+FAIL the first frame of a scrollable mx-link-tabs > whose page appends a selected tab that the first frame draws without its sheets (#1234) > should show the whole tab once a frame draws it with them, when the page selected it again without them
+
+== an indicator without a box counts
+Tests  4 failed | 163 passed (167)
+FAIL mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the first tab when the appended, selected tab is hidden
+FAIL mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the first tab when the appended, selected tab is hidden
+FAIL the first frame of a scrollable mx-tabs > should show the whole selected tab in the first frame of a shown element
+FAIL the first frame of a scrollable mx-link-tabs > should show the whole selected tab in the first frame of a shown element
+
+== any motion restarts, also of the drawn item
+Tests  167 passed (167)
+
+
+== a read keeps a drawn item that left
+Tests  167 passed (167)
+
+
+== a read keeps a latest item that left
+Tests  2 failed | 165 passed (167)
+FAIL mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page removed the first tab in place of deselecting it
+FAIL mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page removed the first tab in place of deselecting it
+
+== latest is not the drawn item
+Tests  167 passed (167)
+
+
+== own position not kept
+Tests  2 failed | 165 passed (167)
+FAIL the first frame of a scrollable mx-tabs > should show a selected tab that the page appends in the task in which it selected another and left it
+FAIL the first frame of a scrollable mx-link-tabs > should show a selected tab that the page appends in the task in which it selected another and left it
+
+== any position is the bar's own
+Tests  2 failed | 165 passed (167)
+FAIL the first frame of a scrollable mx-tabs > whose page appends a selected tab that the first frame draws without its sheets (#1234) > should stay where the user scrolled it before a frame draws the tab with them
+FAIL the first frame of a scrollable mx-link-tabs > whose page appends a selected tab that the first frame draws without its sheets (#1234) > should stay where the user scrolled it before a frame draws the tab with them
+
+== first position is animated
+Tests  167 passed (167)
+
+
+# At 97d4fb1eb, 173 rows. The last one ran again with the 175 rows of the next commit
+
+== any selection moves
+Tests  2 failed | 171 passed (173)
+FAIL mx-tabs indicator motion > mx-tabs and the tab that a frame drew last (#1233) > should start no motion when the page selects another tab and the drawn one again in one task
+FAIL mx-tabs indicator motion > mx-link-tabs and the tab that a frame drew last (#1233) > should start no motion when the page selects another tab and the drawn one again in one task
+
+== keeps drawn that left
+Tests  2 failed | 171 passed (173)
+FAIL mx-tabs indicator motion > mx-tabs and the tab that a frame drew last (#1233) > should draw the indicator in place when the page moved the drawn tab to another container
+FAIL mx-tabs indicator motion > mx-link-tabs and the tab that a frame drew last (#1233) > should draw the indicator in place when the page moved the drawn tab to another container
+
+== own not kept
+Tests  2 failed | 171 passed (173)
+FAIL the first frame of a scrollable mx-tabs > should show a selected tab that the page appends in the task in which it selected another and left it
+FAIL the first frame of a scrollable mx-link-tabs > should show a selected tab that the page appends in the task in which it selected another and left it
+
+== any position is own
+Tests  2 failed | 171 passed (173)
+FAIL the first frame of a scrollable mx-tabs > whose page appends a selected tab that the first frame draws without its sheets (#1234) > should stay where the user scrolled it before a frame draws the tab with them
+FAIL the first frame of a scrollable mx-link-tabs > whose page appends a selected tab that the first frame draws without its sheets (#1234) > should stay where the user scrolled it before a frame draws the tab with them
+
+== animated, webkit
+Tests  2 failed | 159 passed | 12 skipped (173)
+FAIL the first frame of a scrollable mx-tabs > should show the whole tab at once that the page selects first, where the page's part bar scrolls smoothly
+FAIL the first frame of a scrollable mx-link-tabs > should show the whole tab at once that the page selects first, where the page's part bar scrolls smoothly
+
+== always instant
+Tests  173 passed (173)
+
+
+== always instant
+Tests  2 failed | 173 passed (175)
+FAIL the first frame of a scrollable mx-tabs > should follow the smooth scroll of the page's part bar when the page selects a tab after it
+FAIL the first frame of a scrollable mx-link-tabs > should follow the smooth scroll of the page's part bar when the page selects a tab after it
+
+# The source of f22b69630 with the 173 rows
+
+== chromium
+Tests  18 failed | 155 passed (173)
+FAIL mx-tabs indicator motion > mx-tabs and the tab that a frame drew last (#1233) > should draw the indicator in place when the page adds a container and selects another tab before a frame has drawn it
+FAIL mx-tabs indicator motion > mx-link-tabs and the tab that a frame drew last (#1233) > should draw the indicator in place when the page adds a container and selects another tab before a frame has drawn it
+FAIL mx-tabs indicator motion > mx-tabs and the tab that a frame drew last (#1233) > should draw the indicator in place when the page replaces the selected tab with a selected one and selects a third before a frame has drawn it
+FAIL mx-tabs indicator motion > mx-link-tabs and the tab that a frame drew last (#1233) > should draw the indicator in place when the page replaces the selected tab with a selected one and selects a third before a frame has drawn it
+FAIL mx-tabs indicator motion > mx-tabs and the tab that a frame drew last (#1233) > should draw the indicator in place when the page selects the first tab and then a third in one task, where none was selected
+FAIL mx-tabs indicator motion > mx-link-tabs and the tab that a frame drew last (#1233) > should draw the indicator in place when the page selects the first tab and then a third in one task, where none was selected
+FAIL mx-tabs indicator motion > mx-tabs and the tab that a frame drew last (#1233) > should start no motion when the page selects another tab and the drawn one again in one task
+FAIL mx-tabs indicator motion > mx-link-tabs and the tab that a frame drew last (#1233) > should start no motion when the page selects another tab and the drawn one again in one task
+FAIL mx-tabs indicator motion > mx-tabs and the tab that a frame drew last (#1233) > should move the indicator from the tab at 3, which the markup of a declarative root has selected, when the page selects a third in the task of the upgrade
+FAIL mx-tabs indicator motion > mx-link-tabs and the tab that a frame drew last (#1233) > should move the indicator from the tab at 3, which the markup of a declarative root has selected, when the page selects a third in the task of the upgrade
+FAIL mx-tabs indicator motion > a former tab without a box > should draw the indicator in place when the page selects a tab again during its own motion, after the container has read that the former tab is gone
+FAIL mx-tabs indicator motion > a former tab without a box > should draw the indicator in place when the former tab is hidden and the page selects two tabs in one task
+FAIL the first frame of a scrollable mx-tabs > whose page appends a selected tab that the first frame draws without its sheets (#1234) > should show the whole tab once a frame draws it with them
+FAIL the first frame of a scrollable mx-tabs > whose page appends a selected tab that the first frame draws without its sheets (#1234) > should show the whole tab once a frame draws it with them, when the page selected it again without them
+FAIL the first frame of a scrollable mx-tabs > should show a selected tab that the page appends in the task in which it selected another and left it
+FAIL the first frame of a scrollable mx-link-tabs > should show a selected tab that the page appends in the task in which it selected another and left it
+FAIL the first frame of a scrollable mx-link-tabs > whose page appends a selected tab that the first frame draws without its sheets (#1234) > should show the whole tab once a frame draws it with them
+FAIL the first frame of a scrollable mx-link-tabs > whose page appends a selected tab that the first frame draws without its sheets (#1234) > should show the whole tab once a frame draws it with them, when the page selected it again without them
+
+== firefox
+Tests  18 failed | 148 passed | 7 skipped (173)
+FAIL mx-tabs indicator motion > mx-tabs and the tab that a frame drew last (#1233) > should draw the indicator in place when the page adds a container and selects another tab before a frame has drawn it
+FAIL mx-tabs indicator motion > mx-link-tabs and the tab that a frame drew last (#1233) > should draw the indicator in place when the page adds a container and selects another tab before a frame has drawn it
+FAIL mx-tabs indicator motion > mx-tabs and the tab that a frame drew last (#1233) > should draw the indicator in place when the page replaces the selected tab with a selected one and selects a third before a frame has drawn it
+FAIL mx-tabs indicator motion > mx-tabs and the tab that a frame drew last (#1233) > should draw the indicator in place when the page selects the first tab and then a third in one task, where none was selected
+FAIL mx-tabs indicator motion > mx-link-tabs and the tab that a frame drew last (#1233) > should draw the indicator in place when the page selects the first tab and then a third in one task, where none was selected
+FAIL mx-tabs indicator motion > mx-tabs and the tab that a frame drew last (#1233) > should start no motion when the page selects another tab and the drawn one again in one task
+FAIL mx-tabs indicator motion > mx-link-tabs and the tab that a frame drew last (#1233) > should start no motion when the page selects another tab and the drawn one again in one task
+FAIL mx-tabs indicator motion > mx-tabs and the tab that a frame drew last (#1233) > should move the indicator from the tab at 3, which the markup of a declarative root has selected, when the page selects a third in the task of the upgrade
+FAIL mx-tabs indicator motion > mx-link-tabs and the tab that a frame drew last (#1233) > should move the indicator from the tab at 3, which the markup of a declarative root has selected, when the page selects a third in the task of the upgrade
+FAIL mx-tabs indicator motion > mx-link-tabs and the tab that a frame drew last (#1233) > should draw the indicator in place when the page replaces the selected tab with a selected one and selects a third before a frame has drawn it
+FAIL mx-tabs indicator motion > a former tab without a box > should draw the indicator in place when the page selects a tab again during its own motion, after the container has read that the former tab is gone
+FAIL mx-tabs indicator motion > a former tab without a box > should draw the indicator in place when the former tab is hidden and the page selects two tabs in one task
+FAIL the first frame of a scrollable mx-tabs > whose page appends a selected tab that the first frame draws without its sheets (#1234) > should show the whole tab once a frame draws it with them
+FAIL the first frame of a scrollable mx-tabs > whose page appends a selected tab that the first frame draws without its sheets (#1234) > should show the whole tab once a frame draws it with them, when the page selected it again without them
+FAIL the first frame of a scrollable mx-tabs > should show a selected tab that the page appends in the task in which it selected another and left it
+FAIL the first frame of a scrollable mx-link-tabs > should show a selected tab that the page appends in the task in which it selected another and left it
+FAIL the first frame of a scrollable mx-link-tabs > whose page appends a selected tab that the first frame draws without its sheets (#1234) > should show the whole tab once a frame draws it with them
+FAIL the first frame of a scrollable mx-link-tabs > whose page appends a selected tab that the first frame draws without its sheets (#1234) > should show the whole tab once a frame draws it with them, when the page selected it again without them
+
+== webkit
+Tests  20 failed | 141 passed | 12 skipped (173)
+FAIL mx-tabs indicator motion > mx-tabs and the tab that a frame drew last (#1233) > should draw the indicator in place when the page adds a container and selects another tab before a frame has drawn it
+FAIL mx-tabs indicator motion > mx-link-tabs and the tab that a frame drew last (#1233) > should draw the indicator in place when the page adds a container and selects another tab before a frame has drawn it
+FAIL mx-tabs indicator motion > mx-tabs and the tab that a frame drew last (#1233) > should draw the indicator in place when the page replaces the selected tab with a selected one and selects a third before a frame has drawn it
+FAIL mx-tabs indicator motion > mx-link-tabs and the tab that a frame drew last (#1233) > should draw the indicator in place when the page replaces the selected tab with a selected one and selects a third before a frame has drawn it
+FAIL mx-tabs indicator motion > mx-tabs and the tab that a frame drew last (#1233) > should draw the indicator in place when the page selects the first tab and then a third in one task, where none was selected
+FAIL mx-tabs indicator motion > mx-link-tabs and the tab that a frame drew last (#1233) > should draw the indicator in place when the page selects the first tab and then a third in one task, where none was selected
+FAIL mx-tabs indicator motion > mx-tabs and the tab that a frame drew last (#1233) > should start no motion when the page selects another tab and the drawn one again in one task
+FAIL mx-tabs indicator motion > mx-link-tabs and the tab that a frame drew last (#1233) > should start no motion when the page selects another tab and the drawn one again in one task
+FAIL mx-tabs indicator motion > mx-tabs and the tab that a frame drew last (#1233) > should move the indicator from the tab at 3, which the markup of a declarative root has selected, when the page selects a third in the task of the upgrade
+FAIL mx-tabs indicator motion > mx-link-tabs and the tab that a frame drew last (#1233) > should move the indicator from the tab at 3, which the markup of a declarative root has selected, when the page selects a third in the task of the upgrade
+FAIL mx-tabs indicator motion > a former tab without a box > should draw the indicator in place when the page selects a tab again during its own motion, after the container has read that the former tab is gone
+FAIL mx-tabs indicator motion > a former tab without a box > should draw the indicator in place when the former tab is hidden and the page selects two tabs in one task
+FAIL the first frame of a scrollable mx-tabs > whose page appends a selected tab that the first frame draws without its sheets (#1234) > should show the whole tab once a frame draws it with them
+FAIL the first frame of a scrollable mx-tabs > whose page appends a selected tab that the first frame draws without its sheets (#1234) > should show the whole tab once a frame draws it with them, when the page selected it again without them
+FAIL the first frame of a scrollable mx-tabs > should show a selected tab that the page appends in the task in which it selected another and left it
+FAIL the first frame of a scrollable mx-link-tabs > should show a selected tab that the page appends in the task in which it selected another and left it
+FAIL the first frame of a scrollable mx-tabs > should show the whole tab at once that the page selects first, where the page's part bar scrolls smoothly
+FAIL the first frame of a scrollable mx-link-tabs > whose page appends a selected tab that the first frame draws without its sheets (#1234) > should show the whole tab once a frame draws it with them
+FAIL the first frame of a scrollable mx-link-tabs > whose page appends a selected tab that the first frame draws without its sheets (#1234) > should show the whole tab once a frame draws it with them, when the page selected it again without them
+FAIL the first frame of a scrollable mx-link-tabs > should show the whole tab at once that the page selects first, where the page's part bar scrolls smoothly

@@ -1,0 +1,18 @@
+The rows at the commit that adds the rows for the smooth scroll, 2026-12-28, one engine at a time.
+
+== packages/material-x: tests/tabs tests/parent-child.browser.test.ts tests/parent-child-sequences.browser.test.ts tests/roving-children.browser.test.ts tests/forwarded-slots.browser.test.ts tests/axe.browser.test.ts tests/forwarded-children.browser.test.ts tests/default-keywords.browser.test.ts tests/reduced-motion.browser.test.ts tests/core/hidden tests/first-paint.browser.test.ts
+chromium: Tests  1382 passed (1382)
+firefox: Tests  1191 passed | 191 skipped (1382)
+webkit: Tests  1186 passed | 196 skipped (1382)
+
+== packages/site: tests/rows/snapshot-fixture.node.test.ts -t 1173, with material-x built from the same source
+chromium: Tests  6 passed | 54 skipped (60)
+firefox: Tests  6 passed | 54 skipped (60)
+webkit: Tests  6 passed | 54 skipped (60)
+
+== just size in packages/material-x, f22b69630 and then this unit, bytes. Every row that isn't here is the same
+tabs/tabs 4211 4322
+tabs/tab 5129 5122
+tabs/link-tabs 3814 3945
+tabs/link-tab 5188 5156
+complete 68043 68246
