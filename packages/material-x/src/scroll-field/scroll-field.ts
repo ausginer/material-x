@@ -130,6 +130,8 @@ const UNMIRRORED_ARIA: readonly string[] = [
  * @attr {"enter"|"done"|"go"|"next"|"previous"|"search"|"send"} enterkeyhint -
  *   What the Enter key of an on-screen keyboard shows. It doesn't change what
  *   Enter does, so `next` doesn't move the focus.
+ * @attr {string} lang - The language whose decimal separator the number has.
+ *   Without the attribute, the nearest ancestor's, else the browser's.
  * @attr {string} name - Name submitted with form data.
  * @attr {boolean} disabled - Disables interaction and form participation.
  * @attr {boolean} error - Announces the field as invalid, and draws a typed one
