@@ -20,6 +20,7 @@ import {
   nativeInput,
   open,
   part,
+  shownMonth,
   type Picker,
   type PickerOptions,
 } from './modal-date-picker.fixtures.ts';
@@ -56,6 +57,16 @@ async function openOver(options: PickerOptions = {}): Promise<Picker> {
   await settle(picker);
 
   return picker;
+}
+
+/**
+ * Draws `element` in a layer of its own, which the browser rasterizes whole.
+ * Chromium rasterizes a focus ring's curved edge by the area that it draws
+ * again, and which area that is when the focus adds the ring depends on time.
+ */
+async function drawWhole(element: HTMLElement): Promise<void> {
+  element.style.willChange = 'transform';
+  await nextPaint();
 }
 
 /** Compares the window with the baseline `name`. */
@@ -132,11 +143,10 @@ describe('mx-modal-date-picker visual regression', () => {
     ['disabled', 4],
   ])('should match a focused day, %s', async (kind, day) => {
     const picker = await openOver({ attributes: BOUNDS });
-    await nextPaint();
     dayOf(picker, day).focus();
     // A key makes the focus visible, and leaves it where it is.
     await userEvent.keyboard('{Shift}');
-    await nextFrame();
+    await drawWhole(shownMonth(picker));
     expect(deepActiveElement()).toBe(dayOf(picker, day));
     await expectWindow(`day-${kind}-focused`);
   });
@@ -154,6 +164,7 @@ describe('mx-modal-date-picker visual regression', () => {
     await userEvent.keyboard('{ArrowRight}{ArrowLeft}');
     await userEvent.hover(deepActiveElement()!.nextElementSibling!);
     await settle(picker);
+    await drawWhole(part(picker, '.years'));
     await expectWindow('years');
   });
 

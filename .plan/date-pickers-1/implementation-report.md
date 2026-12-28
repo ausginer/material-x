@@ -127,6 +127,13 @@ By the implementer, 2026-12-28, by the plan's [section of that name](date-picker
 - **The scroll rows are a file of their own,** `modal-date-picker-scroll.browser.test.ts`. They change the window's size in the frame itself, because `page.viewport()` takes frames.
 - **The page of the element** has the limit of a dialog that the page makes wider than 360px.
 
+**The images with a focus ring are stable now** ([readings](checks/repair-3-ring.txt)):
+
+- **CI had the fault too.** Two runs of one head gave the same 22 images, but `day-disabled-focused` differed from the approved recording, and nothing that it draws had changed.
+- **The likely cause:** Chromium smooths the ring's edge by the area that it draws again, and that area depends on when the focus adds the ring. More waiting doesn't help.
+- **The rows** of the four focused days and of the years draw the month or the list in a layer of its own, which is always drawn whole. Each image is then the same in 18 of 18 runs here, 8 of them on a busy machine.
+- **These five images change,** and `input-error` too, so all six need the inspection again. In the two that were compared, the pixels that were read differ by one level of a channel.
+
 **The witnesses** ([readings](checks/repair-3-mutations.txt)), each change made and restored, in Chromium:
 
 | Change | Rows that fail |
@@ -147,8 +154,7 @@ By the implementer, 2026-12-28, by the plan's [section of that name](date-picker
 
 **The runs:**
 
-- **The picker's six behavior and spec files,** 247 rows, before two rows were added: 247 pass in Chromium, 231 in Firefox (16 skipped) and 227 in WebKit (20 skipped). The two rows need touch, so they run in Chromium alone, where they pass.
-- **After a last change that only gives a listener a name,** the scroll rows ran again in Chromium, and with the mutations in the other two engines.
+- **The picker's six behavior and spec files,** 249 rows: 249 pass in Chromium, 231 in Firefox (18 skipped) and 227 in WebKit (22 skipped).
 - **Shared suites that take the picker,** in Chromium: 932 pass. **The site's rows** of the components and the roadmap: 276 pass.
 - **`docs-build`** passes, and `docs-smoke` passes all 427 pages. The legacy scan has no finding.
 - The whole suite of material-x, core's suite and the rest of the site's didn't run again.
