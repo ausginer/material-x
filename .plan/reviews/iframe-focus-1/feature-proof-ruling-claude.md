@@ -35,3 +35,14 @@ No source file changes.
 - A recheck of the added row and its mutation in the three engines. What the proof read of the rest stands.
 - `verify` on the new head.
 - The architect's acceptance of #1198 r6 on the issue.
+
+## The closure
+
+**#1198 r6 is accepted for closure, on the coordinator's task, 2026-12-28.** Read at `ec5681b73`, whose code is that of `7f00f04b8`.
+
+- **The row is the one that r6 asks for,** and nothing else of the unit's code changed after `14b743358` but the name and the export of the fixture's function.
+- **The [recheck](feature-proof-claude.md#recheck-of-the-row-for-a-closed-shadow-tree) accepts it:** the row passes in the three engines, and fails in each with `document.activeElement` and with the source of `d9f161b2d`.
+- **`verify`** passed on `7f00f04b8`, with Chromium (run 52309988537).
+- The three decisions that #1198 names are the same as at `0b89edb12`. I ran no test for this.
+
+The acceptance itself is the comment on #1198. #1219 stays open.
