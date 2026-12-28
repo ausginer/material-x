@@ -1,0 +1,85 @@
+Readings of the recheck of #1162 at 1d335015b, 2026-12-27 and 28.
+Other sessions loaded the container. "load" is the load average over one minute at the end of a run.
+
+== The affected files, unmutated, on one full build of the suite's own global setup, the three engines at once
+code-card    24/24 in each of Chromium, Firefox and WebKit
+highlight    59/59 in each
+narrow-code  63/63 in each
+components   Chromium 224/224; Firefox 221, 2 skipped, 1 failed; WebKit 221, 2 skipped, 1 failed
+  Firefox: CC4, #tokens that arrives in parts, with the script served: expected false to be true
+  WebKit:  CC4, #accessibility-title that arrives in parts, with the script held: expected false to be true
+
+== CC4's rows "that arrives in parts" (14), one engine at a time, on that build
+cc4-firefox-1: 14 passed, 0 failed, load 27.73
+cc4-firefox-2: 14 passed, 0 failed, load 21.40
+cc4-firefox-3: 14 passed, 0 failed, load 15.25
+cc4-webkit-1: 14 passed, 0 failed, load 18.59
+cc4-webkit-2: 14 passed, 0 failed, load 33.95
+cc4-webkit-3: 13 passed, 1 failed, load 30.37
+    #accessibility-title that arrives in parts, with the script held
+
+== The same rows with this head's site and with the site built from main's packages/site/src at 58ebc6642
+One engine at a time, the order of the two alternating. The test file is the same on both.
+Each failure is "expected false to be true", the frame drawn while the page still loads.
+Before these, five runs of the head alone, at loads of 18 to 29: WebKit 5 of 5 passed, Firefox 3 of 5, each failed run with one row, of the bare address. The base had no build then.
+head-webkit-1: 14 passed, 0 failed, load 16.91
+head-firefox-1: 14 passed, 0 failed, load 21.27
+base-webkit-1: 14 passed, 0 failed, load 22.53
+base-firefox-1: 14 passed, 0 failed, load 21.22
+base-webkit-2: 14 passed, 0 failed, load 21.16
+base-firefox-2: 14 passed, 0 failed, load 24.08
+head-webkit-2: 14 passed, 0 failed, load 24.22
+head-firefox-2: 14 passed, 0 failed, load 40.07
+head-webkit-3: 13 passed, 1 failed, load 48.84
+    #accessibility-title that arrives in parts, with the script refused
+head-firefox-3: 12 passed, 2 failed, load 51.81
+    the bare address that arrives in parts, with the script held
+    #accessibility-title that arrives in parts, with the script held
+base-webkit-3: 12 passed, 2 failed, load 49.64
+    #accessibility-title that arrives in parts, with the script held
+    the bare address that arrives in parts, with the script refused
+base-firefox-3: 13 passed, 1 failed, load 41.40
+    the bare address that arrives in parts, with the script held
+base-webkit-4: 13 passed, 1 failed, load 38.22
+    #accessibility-title that arrives in parts, with the script refused
+base-firefox-4: 14 passed, 0 failed, load 33.95
+head-webkit-4: 14 passed, 0 failed, load 33.25
+head-firefox-4: 14 passed, 0 failed, load 28.89
+
+== narrow-code with a rule of the built stylesheet changed, one engine at a time
+A first set of runs in Chromium and Firefox overlapped and changed one stylesheet, so it was discarded and repeated. These are the runs that stand.
+probes/recheck-mutations.json has the replaced texts. "control" is the unchanged stylesheet.
+The runs with skipped tests ran NC1, NC3 and NC5 alone: NC2 reads widths that the changed rules don't cover.
+control-chromium: 63 passed, 0 failed, 0 skipped {}, load 26.05
+wrap-removed-chromium: 62 passed, 1 failed, 0 skipped {"NC1 long word":1}, load 35.92
+end-tag-inline-chromium: 50 passed, 13 failed, 0 skipped {"NC1":12,"NC5":1}, load 36.61
+content-inline-chromium: 3 passed, 30 failed, 30 skipped {"NC1":26,"NC1 long word":1,"NC3":2,"NC5":1}, load 50.87
+tag-inline-chromium: 30 passed, 3 failed, 30 skipped {"NC1":3}, load 47.08
+attribute-inline-chromium: 1 passed, 32 failed, 30 skipped {"NC1":28,"NC1 long word":1,"NC3":2,"NC5":1}, load 43.77
+control-firefox: 33 passed, 0 failed, 30 skipped {}, load 46.75
+wrap-removed-firefox: 32 passed, 1 failed, 30 skipped {"NC1 long word":1}, load 47.33
+end-tag-inline-firefox: 20 passed, 13 failed, 30 skipped {"NC1":12,"NC5":1}, load 48.22
+content-inline-firefox: 3 passed, 30 failed, 30 skipped {"NC1":26,"NC1 long word":1,"NC3":2,"NC5":1}, load 50.92
+tag-inline-firefox: 30 passed, 3 failed, 30 skipped {"NC1":3}, load 44.47
+attribute-inline-firefox: 1 passed, 32 failed, 30 skipped {"NC1":28,"NC1 long word":1,"NC3":2,"NC5":1}, load 46.03
+control-webkit: 33 passed, 0 failed, 30 skipped {}, load 46.94
+wrap-removed-webkit: 32 passed, 1 failed, 30 skipped {"NC1 long word":1}, load 42.66
+end-tag-inline-webkit: 20 passed, 13 failed, 30 skipped {"NC1":12,"NC5":1}, load 35.45
+content-inline-webkit: 3 passed, 30 failed, 30 skipped {"NC1":26,"NC1 long word":1,"NC3":2,"NC5":1}, load 34.93
+tag-inline-webkit: 30 passed, 3 failed, 30 skipped {"NC1":3}, load 32.56
+attribute-inline-webkit: 1 passed, 32 failed, 30 skipped {"NC1":28,"NC1 long word":1,"NC3":2,"NC5":1}, load 35.97
+
+== probes/recheck-text-element.ts.txt: 29 pages, 73 texts
+The place of each character as built, and with each text put in an element that is a block below 600px, as at bfe39d9b2.
+blockTextDiffers counts the page and width pairs, of 87, in which a character has another place.
+chromium 158.0.8127.18 {"pages":29,"texts":73,"blockTextDiffers":0,"wideBlockTextDiffers":0,"past":0,"widthsRead":1015,"selectionChars":29,"selectionBreaks":29,"textIsMarkup":29,"maxShiftPx":0}
+firefox 159.0 {"pages":29,"texts":73,"blockTextDiffers":0,"wideBlockTextDiffers":0,"past":0,"widthsRead":1015,"selectionChars":29,"selectionBreaks":0,"textIsMarkup":29,"maxShiftPx":0}
+webkit 27.2 {"pages":29,"texts":73,"blockTextDiffers":69,"wideBlockTextDiffers":0,"past":0,"widthsRead":1015,"selectionChars":29,"selectionBreaks":29,"textIsMarkup":29,"maxShiftPx":0.8000000000000114}
+No character has another row, and no block another height, in any engine. In WebKit the characters of a text are 0.2 to 0.8px apart in the two forms.
+
+== probes/sh1-cost.ts.txt again, on this head's pages
+gzip bytes that the pieces add to a component page: mean 21.9, at most 49, over 29 pages
+
+== SH1's first test
+verify, run 52015395708, job site-chromium: 1529 ms, with a limit of 30000 ms
+Here: 7868, 7047 and 6811 ms, the three engines at once
