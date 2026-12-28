@@ -4,9 +4,15 @@
  * with the item's state, and `--_fab-menu-item-shown` and
  * `--_fab-menu-item-order`, from which the item draws the opening and the
  * closing.
+ *
+ * What an item needs to work is here and not in a `::slotted()` rule of the FAB
+ * menu, which doesn't match the fallback content of a slot that a page's own
+ * element forwards. So the item takes the press that the layer around it
+ * doesn't, and without an order it moves as the sixth, which is the latest.
  */
 :host {
   display: contents;
+  pointer-events: auto;
 }
 
 .host {
@@ -51,11 +57,11 @@
   transform-origin: bottom right;
   transition:
     opacity var(--_fab-menu-effects-duration) var(--_fab-menu-effects-easing)
-      calc(var(--_fab-menu-item-order) * 30ms),
+      calc(var(--_fab-menu-item-order, 5) * 30ms),
     scale var(--_fab-menu-spatial-duration) var(--_fab-menu-spatial-easing)
-      calc(var(--_fab-menu-item-order) * 30ms),
+      calc(var(--_fab-menu-item-order, 5) * 30ms),
     translate var(--_fab-menu-spatial-duration) var(--_fab-menu-spatial-easing)
-      calc(var(--_fab-menu-item-order) * 30ms),
+      calc(var(--_fab-menu-item-order, 5) * 30ms),
     --_level var(--_fab-menu-effects-duration) var(--_fab-menu-effects-easing);
 
   &::before,

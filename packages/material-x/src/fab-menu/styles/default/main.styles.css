@@ -214,19 +214,11 @@
   }
 }
 
-.items ::slotted(*) {
-  pointer-events: auto;
-}
-
 /*
  * An item's place in the order in which the items move, which delays it. On
- * opening, the item next to the FAB is the first, and on closing the last. No
- * item is later than the sixth.
+ * opening, the item next to the FAB is the first, and on closing the last. An
+ * item without a place here is the last.
  */
-.items ::slotted(*) {
-  --_fab-menu-item-order: 5;
-}
-
 :host(:state(open)) .items {
   ::slotted(:nth-last-child(1 of mx-fab-menu-item)) {
     --_fab-menu-item-order: 0;

@@ -42,9 +42,13 @@ export function markup(
     .join('')}</mx-fab-menu>`;
 }
 
-export function partsOf(menu: FABMenu): FABMenuParts {
+export function partsOf(
+  menu: FABMenu,
+  items: readonly HTMLElement[] = [
+    ...menu.querySelectorAll('mx-fab-menu-item'),
+  ],
+): FABMenuParts {
   const root = menu.shadowRoot!;
-  const items = [...menu.querySelectorAll('mx-fab-menu-item')];
 
   return {
     menu,

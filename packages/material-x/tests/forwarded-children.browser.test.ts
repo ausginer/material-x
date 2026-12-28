@@ -14,6 +14,7 @@ import '../src/button/switch-button.ts';
 import '../src/chip/chip-set.ts';
 import '../src/chip/filter-chip.ts';
 import '../src/chip/input-chip.ts';
+import '../src/fab-menu/fab-menu.ts';
 import '../src/list/list-button-item.ts';
 import '../src/list/list-item.ts';
 import '../src/list/list.ts';
@@ -35,8 +36,17 @@ import '../src/tabs/tab.ts';
 import '../src/tabs/tabs.ts';
 import '../src/toolbar/docked-toolbar.ts';
 import '../src/toolbar/floating-toolbar.ts';
-import { nextFrame } from './browser.ts';
+import { clickCentre, nextFrame } from './browser.ts';
+import {
+  CORNER,
+  isOpen,
+  open,
+  partsOf,
+  stopAt,
+  type FABMenuParts,
+} from './fab-menu/fab-menu.fixtures.ts';
 import { TAB } from './focus-indicator.ts';
+import { deepActiveElement, frameAndTask } from './tooltip/tooltip.fixtures.ts';
 import {
   CONTENT,
   createWrapper,
@@ -1074,3 +1084,52 @@ describe.each(CONTENT)(
     });
   },
 );
+
+describe('mx-fab-menu and its items', () => {
+  const ITEMS =
+    '<mx-fab-menu-item>A</mx-fab-menu-item><mx-fab-menu-item>B</mx-fab-menu-item>';
+  const renderFABMenu = (content: string) =>
+    `<mx-fab-menu aria-label="Actions" style="${CORNER}">${content}</mx-fab-menu>`;
+  const partsIn = ({ find, findAll }: Mounted): FABMenuParts =>
+    partsOf(find('mx-fab-menu'), findAll('mx-fab-menu-item'));
+  const mountFallback = async () =>
+    partsIn(await mount(renderFABMenu, '', true, `<slot>${ITEMS}</slot>`));
+
+  it.each([
+    ...CONTENT.map(
+      ([content, forwarded]) =>
+        [
+          content,
+          async () => partsIn(await mount(renderFABMenu, ITEMS, forwarded)),
+        ] as const,
+    ),
+    ['the fallback content of a wrapper', mountFallback] as const,
+  ])(
+    'should fire click at a pressed item, close and focus the FAB, with %s',
+    async (_, mountParts) => {
+      const parts = await mountParts();
+      const onClick = vi.fn<(event: Event) => void>();
+      parts.items[0]!.addEventListener('click', onClick);
+      await open(parts);
+      await clickCentre(parts.buttons[0]!);
+      await frameAndTask();
+
+      expect([
+        onClick.mock.calls.length,
+        isOpen(parts),
+        deepActiveElement() === parts.fab,
+      ]).toEqual([1, false, true]);
+    },
+  );
+
+  it('should fade in an item of the fallback content of a wrapper', async () => {
+    const parts = await mountFallback();
+    parts.fab.click();
+    // The latest start of an item is at 150ms.
+    stopAt(parts, 200);
+    const opacity = Number(getComputedStyle(parts.buttons[0]!).opacity);
+
+    expect(opacity).toBeGreaterThan(0);
+    expect(opacity).toBeLessThan(1);
+  });
+});

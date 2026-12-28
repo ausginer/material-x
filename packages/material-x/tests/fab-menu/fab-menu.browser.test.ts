@@ -402,6 +402,69 @@ describe('mx-fab-menu closing', () => {
     },
   );
 
+  const NEXT_KEYS: ReadonlyArray<
+    readonly [next: string, keys: readonly string[], isOpenAfter: boolean]
+  > = [
+    ['a repeat of the key', ['{Enter>}', '{/Enter}'], true],
+    ['a second Enter', ['{/Enter}', '{Enter}'], true],
+    ['Escape', ['{/Enter}', '{Escape}'], false],
+  ];
+
+  it.each(
+    CANCELS.flatMap(([how, cancel]) =>
+      NEXT_KEYS.map(
+        ([next, keys, isOpenAfter]) =>
+          [
+            isOpenAfter ? 'stay open' : 'close',
+            next,
+            how,
+            cancel,
+            keys,
+            isOpenAfter,
+          ] as const,
+      ),
+    ),
+  )(
+    "should %s by %s before the tasks of an item's click that is %s",
+    async (_, _next, _how, cancel, keys, isOpenAfter) => {
+      const parts = await render();
+      await open(parts);
+      cancel(parts);
+      parts.items[1]!.focus();
+      onTestFinished(() => {
+        vi.useRealTimers();
+      });
+      vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+      await userEvent.keyboard('{Enter>}');
+      const isFocusOnFAB = hasFocus(parts.fab);
+
+      for (const key of keys) {
+        // oxlint-disable-next-line no-await-in-loop -- each key follows the last
+        await userEvent.keyboard(key);
+      }
+
+      expect([isFocusOnFAB, isOpen(parts)]).toEqual([true, isOpenAfter]);
+    },
+  );
+
+  it('should stay open with focus on the item when a keydown listener of the page clicks it at Enter and its click is canceled', async () => {
+    const parts = await render();
+    const item = parts.items[1]!;
+    item.addEventListener('click', (event) => event.preventDefault());
+    item.addEventListener('keydown', ({ key }) => {
+      if (key === 'Enter') {
+        item.click();
+      }
+    });
+    await open(parts);
+    item.focus();
+    await userEvent.keyboard('{Enter}');
+    await frameAndTask();
+    await frameAndTask();
+
+    expect([isOpen(parts), hasFocus(parts.buttons[1]!)]).toEqual([true, true]);
+  });
+
   it('should leave focus where a listener on the item puts it, while it stays open', async () => {
     const parts = await render(`${PAGE_BUTTONS}${markup()}`);
     const button = document.querySelector<HTMLElement>('#before')!;
@@ -1395,9 +1458,14 @@ describe('mx-fab-menu motion', () => {
       return [right - 20, top + 20];
     };
 
-    const press = async (parts: FABMenuParts) => {
-      await commands.pointerPress(...pointOn(parts));
-      await commands.pointerRelease();
+    const levelOf = ({ fab }: FABMenuParts) =>
+      Number(getComputedStyle(fab).getPropertyValue('--_level'));
+
+    /** Each motion of the button waits at its start for the others. */
+    const holdStarts = (parts: FABMenuParts) => {
+      parts.fab.addEventListener('transitionrun', () => {
+        stopAt(parts, 0);
+      });
     };
 
     const ORDERS: ReadonlyArray<
@@ -1412,7 +1480,12 @@ describe('mx-fab-menu motion', () => {
         hoverAway,
         async (parts) => {
           await commands.pointerMove(...pointOn(parts), 1);
-          await press(parts);
+          await commands.pointerPress(...pointOn(parts));
+          // The press ends the rise of the level that the arrival started, and
+          // the release starts another one with the motion of the size.
+          await expect.poll(() => levelOf(parts)).toBeLessThan(7);
+          holdStarts(parts);
+          await commands.pointerRelease();
         },
       ],
       [
@@ -1421,7 +1494,9 @@ describe('mx-fab-menu motion', () => {
           await commands.pointerMove(...pointOn(parts), 1);
         },
         async (parts) => {
-          await press(parts);
+          holdStarts(parts);
+          await commands.pointerPress(...pointOn(parts));
+          await commands.pointerRelease();
           await hoverAway();
         },
       ],
@@ -1447,10 +1522,6 @@ describe('mx-fab-menu motion', () => {
         await nextFrame();
         await settle(parts);
         const before = readFrame(parts);
-        // Each motion of the button waits at its start for the others.
-        parts.fab.addEventListener('transitionrun', () => {
-          stopAt(parts, 0);
-        });
         await act(parts);
         await vi.waitFor(() => {
           expect([
@@ -1466,9 +1537,7 @@ describe('mx-fab-menu motion', () => {
         });
         const frames = readFrames(parts, () => ({
           ...readFrame(parts),
-          level: Number(
-            getComputedStyle(parts.fab).getPropertyValue('--_level'),
-          ),
+          level: levelOf(parts),
         }));
         const steps = largestSteps([before, ...frames]);
 
@@ -1482,7 +1551,7 @@ describe('mx-fab-menu motion', () => {
               ? frame.size > 60 && frame.size < 92
               : frame.radius > 18 && frame.radius < 26,
           ),
-          // The levels at rest and hovered are 6 and 8.
+          // The level is 6 at rest and pressed, and 8 hovered.
           level: frames.some(({ level }) => level > 6.2 && level < 7.8),
         }).toEqual({ size: true, radius: true, moves: true, level: true });
       },
@@ -1532,63 +1601,95 @@ describe('mx-fab-menu motion', () => {
     });
   });
 
-  it.each([
-    [
-      'a press',
-      async ({ fab }: FABMenuParts) => {
-        const { right, top } = fab.getBoundingClientRect();
-        await commands.pointerPress(right - 20, top + 20);
-        await commands.pointerRelease();
-      },
-    ],
-    [
-      'the keyboard',
-      async ({ menu }: FABMenuParts) => {
-        menu.focus();
-        await userEvent.keyboard(
-          menu.matches(':state(open)') ? '{Escape}' : '{Enter}',
-        );
-      },
-    ],
-  ])(
-    'should keep the state layer of a pointer that rests on the button in every frame by %s',
-    async (_, act) => {
-      const parts = await render(LARGE);
-      onTestFinished(hoverAway);
-      // Where both sizes of the button have it.
-      await hover(parts.fab);
-      const { right, top } = parts.fab.getBoundingClientRect();
-      await commands.pointerMove(right - 20, top + 20, 1);
-      await settle(parts);
-      const layer = parts.fab.querySelector('.ripple')!;
-      const read = () => Number(getComputedStyle(layer, '::before').opacity);
-      const hovered = read();
-      const readings = new Set<number>();
-      const drawing = new AbortController();
-      const drawn = (async () => {
-        while (!drawing.signal.aborted) {
-          // oxlint-disable-next-line no-await-in-loop -- the frames are in sequence
-          await nextFrame();
-          readings.add(read());
-        }
-      })();
-
-      // Opens, then closes, each to the end of its motion.
-      for (const isOpened of [true, false]) {
-        // oxlint-disable-next-line no-await-in-loop -- one follows the other
-        await act(parts);
-        // oxlint-disable-next-line no-await-in-loop -- one follows the other
-        await vi.waitFor(() => {
-          expect(readState(parts)).toEqual(isOpened ? OPEN : CLOSED);
-        });
+  /**
+   * The state layer of the button in each frame of an opening and of a closing
+   * by `act`, with a pointer that rests on the button.
+   */
+  const readLayer = async (act: (parts: FABMenuParts) => Promise<void>) => {
+    const parts = await render(LARGE);
+    onTestFinished(hoverAway);
+    // Where both sizes of the button have it.
+    await hover(parts.fab);
+    const { right, top } = parts.fab.getBoundingClientRect();
+    await commands.pointerMove(right - 20, top + 20, 1);
+    await settle(parts);
+    const layer = parts.fab.querySelector('.ripple')!;
+    const read = () => ({
+      opacity: Number(getComputedStyle(layer, '::before').opacity),
+      isFocusVisible: parts.fab.matches(':focus-visible'),
+    });
+    const before = read();
+    const frames: Array<ReturnType<typeof read>> = [];
+    const drawing = new AbortController();
+    const drawn = (async () => {
+      while (!drawing.signal.aborted) {
+        // oxlint-disable-next-line no-await-in-loop -- the frames are in sequence
+        await nextFrame();
+        frames.push(read());
       }
+    })();
 
-      drawing.abort();
-      await drawn;
+    // Opens, then closes, each to the end of its motion.
+    for (const isOpened of [true, false]) {
+      // oxlint-disable-next-line no-await-in-loop -- one follows the other
+      await act(parts);
+      // oxlint-disable-next-line no-await-in-loop -- one follows the other
+      await vi.waitFor(() => {
+        expect(readState(parts)).toEqual(isOpened ? OPEN : CLOSED);
+      });
+    }
 
-      expect([hovered > 0, [...readings]]).toEqual([true, [hovered]]);
-    },
-  );
+    drawing.abort();
+    await drawn;
+
+    return { before, frames, after: read() };
+  };
+
+  it('should keep the state layer of a pointer that rests on the button in every frame by a press', async () => {
+    const { before, frames } = await readLayer(async ({ fab }) => {
+      const { right, top } = fab.getBoundingClientRect();
+      await commands.pointerPress(right - 20, top + 20);
+      await commands.pointerRelease();
+    });
+
+    expect([
+      before.opacity > 0,
+      [...new Set(frames.map(({ opacity }) => opacity))],
+    ]).toEqual([true, [before.opacity]]);
+  });
+
+  it('should keep the state layer of a pointer that rests on the button in every frame by the keyboard', async () => {
+    const { before, frames, after } = await readLayer(async ({ menu }) => {
+      await userEvent.keyboard(
+        menu.matches(':state(open)') ? '{Escape}' : `${TAB}{Enter}`,
+      );
+    });
+    const hovered = before.opacity;
+    // The spec file has the two opacities.
+    const focused = after.opacity;
+    // The layer goes to the focused state once, and stays there.
+    const focusedAt = frames.findIndex(({ opacity }) => opacity === focused);
+
+    expect({
+      states: [before.isFocusVisible, after.isFocusVisible],
+      isStronger: hovered > 0 && focused > hovered,
+      unfocused: frames.filter(
+        ({ opacity, isFocusVisible }) => !isFocusVisible && opacity !== hovered,
+      ),
+      outside: frames
+        .slice(0, focusedAt)
+        .filter(({ opacity }) => opacity < hovered || opacity > focused),
+      later: frames
+        .slice(focusedAt)
+        .filter(({ opacity }) => opacity !== focused),
+    }).toEqual({
+      states: [false, true],
+      isStronger: true,
+      unfocused: [],
+      outside: [],
+      later: [],
+    });
+  });
 });
 
 describe('mx-fab-menu during closing', () => {
@@ -1679,8 +1780,9 @@ describe('mx-fab-menu during closing', () => {
       const frame = Number(document.timeline.currentTime);
       parts.fab.click();
       const width = widthOf(parts.fab);
-      // Chromium and WebKit start the new motion from the drawn frame, and
-      // Firefox from where the first motion is at the time of the click.
+      // Chromium starts the new motion from the drawn frame, WebKit from there or
+      // from a later point, and Firefox from where the first motion is at the
+      // time of the click.
       const widths = [
         widthAt(drawnAt),
         widthAt(drawnAt + performance.now() - frame),

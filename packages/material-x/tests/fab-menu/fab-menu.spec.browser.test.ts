@@ -65,10 +65,9 @@ async function renderOpen(attributes = ''): Promise<FABMenuParts> {
 const iconOf = (item: Element) => item.querySelector('mx-icon')!;
 
 /**
- * Each part, the prefix of its tokens and its set in a color, with the states
- * whose elevation and the states whose layer it draws from that set. The open
- * button draws what `mx-fab` draws, which has no layer on focus and keeps the
- * hovered elevation when it is pressed (#1176).
+ * Each part, the prefix of its tokens and its set in a color. The open button
+ * draws the focused state layer and the pressed elevation of its set, as
+ * `mx-fab` does (#1176).
  */
 const PARTS: ReadonlyArray<
   Readonly<{
@@ -76,8 +75,6 @@ const PARTS: ReadonlyArray<
     contract: string;
     set: (color: FABColor) => string;
     boxOf: (parts: FABMenuParts) => HTMLElement;
-    elevations: ReadonlyArray<Exclude<State, 'default'>>;
-    layers: ReadonlyArray<'focused'>;
   }>
 > = [
   {
@@ -85,16 +82,12 @@ const PARTS: ReadonlyArray<
     contract: 'fab-menu.close-button',
     set: (color) => `md.comp.fab-menu.${color}.close-button`,
     boxOf: ({ fab }) => fab,
-    elevations: ['hovered', 'focused'],
-    layers: [],
   },
   {
     part: 'fab-menu-item',
     contract: 'fab-menu.item',
     set: (color) => `md.comp.fab-menu.${color}-container.list-item`,
     boxOf: ({ buttons }) => buttons[1]!,
-    elevations: ['hovered', 'focused', 'pressed'],
-    layers: ['focused'],
   },
 ];
 
@@ -133,7 +126,7 @@ afterEach(async () => {
 
 describe.each(PARTS)(
   'mx-fab-menu $part contract',
-  ({ part, contract, set, boxOf, elevations, layers }) => {
+  ({ part, contract, set, boxOf }) => {
     describe.each(COLORS)('with color="%s"', (color) => {
       const attributes = `color="${color}"`;
       const elevationOf = async (state: State) => {
@@ -180,7 +173,7 @@ describe.each(PARTS)(
         await expect.poll(() => renderedLayers(box)).toEqual(expected);
       });
 
-      it.each(elevations)(
+      it.each(['hovered', 'focused', 'pressed'] as const)(
         'should cast the shadow of its elevation level when %s',
         async (state) => {
           const parts = await renderOpen(attributes);
@@ -213,33 +206,30 @@ describe.each(PARTS)(
           .toEqual(expected);
       });
 
-      it.each(layers)(
-        'should draw the %s state layer in its color and opacity',
-        async (state) => {
-          const values = await resolve(
-            `${contract}.${color}`,
-            [`${part}.state-layer.color`, `${part}.state-layer.opacity`],
-            state,
-          );
-          const parts = await renderOpen(attributes);
-          const box = boxOf(parts);
-          await ENTER[state](parts, box);
+      it('should draw the focused state layer in its color and opacity', async () => {
+        const values = await resolve(
+          `${contract}.${color}`,
+          [`${part}.state-layer.color`, `${part}.state-layer.opacity`],
+          'focused',
+        );
+        const parts = await renderOpen(attributes);
+        const box = boxOf(parts);
+        await ENTER.focused(parts, box);
 
-          await expect
-            .poll(() => {
-              const layer = getComputedStyle(rippleOf(box), '::before');
+        await expect
+          .poll(() => {
+            const layer = getComputedStyle(rippleOf(box), '::before');
 
-              return [layer.backgroundColor, layer.opacity];
-            })
-            .toEqual([
-              resolveComputed(
-                'background-color',
-                String(values[`${part}.state-layer.color`]),
-              ),
-              String(values[`${part}.state-layer.opacity`]),
-            ]);
-        },
-      );
+            return [layer.backgroundColor, layer.opacity];
+          })
+          .toEqual([
+            resolveComputed(
+              'background-color',
+              String(values[`${part}.state-layer.color`]),
+            ),
+            String(values[`${part}.state-layer.opacity`]),
+          ]);
+      });
 
       it('should draw the press wave in the pressed state layer color and opacity', async () => {
         const expected = [
