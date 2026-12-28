@@ -46,23 +46,33 @@ export function findCutPreviews(page: Page, list: string): Promise<string[]> {
   return page.evaluate((selector) => {
     const found: string[] = [];
 
-    /** Whether `element` paints nothing itself, such as a press target. */
-    const isUnpainted = (element: Element) => {
-      const { backgroundColor, backgroundImage, borderStyle, boxShadow } =
-        getComputedStyle(element);
+    const hasEmptyBox = ({
+      backgroundColor,
+      backgroundImage,
+      borderStyle,
+      boxShadow,
+    }: CSSStyleDeclaration) =>
+      backgroundColor === 'rgba(0, 0, 0, 0)' &&
+      backgroundImage === 'none' &&
+      borderStyle === 'none' &&
+      boxShadow === 'none';
 
-      return (
-        element.localName === 'div' &&
-        element.childNodes.length === 0 &&
-        backgroundColor === 'rgba(0, 0, 0, 0)' &&
-        backgroundImage === 'none' &&
-        borderStyle === 'none' &&
-        boxShadow === 'none' &&
-        ['::before', '::after'].every(
-          (pseudo) => getComputedStyle(element, pseudo).content === 'none',
-        )
-      );
-    };
+    /**
+     * Whether `element` and its pseudo-elements paint nothing, such as a press
+     * target.
+     */
+    const isUnpainted = (element: Element) =>
+      element.localName === 'div' &&
+      element.childNodes.length === 0 &&
+      hasEmptyBox(getComputedStyle(element)) &&
+      ['::before', '::after'].every((pseudo) => {
+        const style = getComputedStyle(element, pseudo);
+
+        return (
+          style.content === 'none' ||
+          (style.content === '""' && hasEmptyBox(style))
+        );
+      });
 
     /** The boxes of the preview in `area` that aren't whole. */
     const check = (
