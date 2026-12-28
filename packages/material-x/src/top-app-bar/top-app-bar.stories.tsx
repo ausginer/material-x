@@ -5,7 +5,7 @@ import '../icon/icon.ts';
 import './top-app-bar.ts';
 
 const meta: Meta = {
-  title: 'Top app bar',
+  title: 'Navigation/Top app bar',
 };
 
 export default meta;

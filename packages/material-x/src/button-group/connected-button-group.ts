@@ -12,6 +12,7 @@ import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
 import type { Disableable } from '@ydinjs/core/traits/disableable.js';
 import type { Valuable } from '@ydinjs/core/traits/valuable.js';
 import { groupContext } from '../button/hooks/useGroupMember.ts';
+import { followForwardedSlots } from '../core/utils/followForwardedSlots.ts';
 import buttonGroupTemplate from './button-group.tpl.html' with { type: 'html' };
 import {
   type ButtonGroupCoreTraits,
@@ -81,6 +82,8 @@ export default class ConnectedButtonGroup extends ConnectedButtonGroupConstructo
       [connectedStyles],
     );
 
+    const slot = root.querySelector('slot')!;
+
     const updateTabStop: RovingTabStopUpdate = useRovingTabindex(
       this,
       () => members.get().filter(canTakeTabStop),
@@ -104,11 +107,9 @@ export default class ConnectedButtonGroup extends ConnectedButtonGroupConstructo
 
     useAttributes(this, { value: updateTabStop });
 
-    const members = useConnectedMembers(
-      this,
-      root.querySelector('slot')!,
-      updateTabStop,
-    );
+    const members = useConnectedMembers(this, slot, updateTabStop);
+
+    followForwardedSlots(slot, updateTabStop);
 
     useMembersFocusVisible(this, members.get);
   }

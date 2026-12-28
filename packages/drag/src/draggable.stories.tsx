@@ -10,7 +10,7 @@ import { draggable } from './draggable.ts';
 import css from './stories.module.css';
 
 const meta: Meta = {
-  title: 'Drag/Custom Behavior',
+  title: 'Other packages/Drag/Custom behavior',
 };
 
 export default meta;

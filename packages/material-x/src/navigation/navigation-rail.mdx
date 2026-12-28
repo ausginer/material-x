@@ -95,7 +95,7 @@ export const widerSnippet = `mx-navigation-rail[expanded] {
 
 <Source code={usageSnippet} language="html" />
 
-The rail takes the same `mx-navigation-item` as the <LinkTo kind="Navigation bar">navigation bar</LinkTo>. Each item needs `href`, a label and an icon.
+The rail takes the same `mx-navigation-item` as the <LinkTo kind="Navigation/Navigation bar" story="Playground">navigation bar</LinkTo>. Each item needs `href`, a label and an icon.
 
 ## Examples
 
@@ -121,7 +121,7 @@ The rail takes the same `mx-navigation-item` as the <LinkTo kind="Navigation bar
 
 ## Playground
 
-<LinkTo kind="Navigation rail" story="Playground">
+<LinkTo kind="Navigation/Navigation rail" story="Playground">
   Playground
 </LinkTo>
 
@@ -150,7 +150,7 @@ The rail takes the same `mx-navigation-item` as the <LinkTo kind="Navigation bar
 <Source code={placementSnippet} language="css" />
 
 - When the rail's content is taller than the rail, the rail scrolls it.
-- The rail states no breakpoint. Material uses the rail from medium windows, 600px and wider, and the <LinkTo kind="Navigation bar">navigation bar</LinkTo> below them. A medium window may show the bar with horizontal items instead. The page shows the rail or the bar by its own window size class, never both:
+- The rail states no breakpoint. Material uses the rail from medium windows, 600px and wider, and the <LinkTo kind="Navigation/Navigation bar" story="Playground">navigation bar</LinkTo> below them. A medium window may show the bar with horizontal items instead. The page shows the rail or the bar by its own window size class, never both:
 
 <Source code={windowSizeSnippet} language="js" />
 
@@ -161,7 +161,7 @@ The rail takes the same `mx-navigation-item` as the <LinkTo kind="Navigation bar
 
 ## Badges and selection
 
-The items take badges and selection as on the <LinkTo kind="Navigation bar">navigation bar</LinkTo>. In the collapsed rail, a badge overlaps its icon's top trailing corner. In the expanded rail, it follows the label.
+The items take badges and selection as on the <LinkTo kind="Navigation/Navigation bar" story="Playground">navigation bar</LinkTo>. In the collapsed rail, a badge overlaps its icon's top trailing corner. In the expanded rail, it follows the label.
 
 <Canvas of={Stories.Badges} />
 

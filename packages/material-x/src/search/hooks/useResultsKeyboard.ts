@@ -19,20 +19,22 @@ function canTakeFocus(item: HTMLElement): boolean {
 }
 
 /**
- * Makes the interactive items of the lists in the slot `results` one group
+ * Makes the interactive items of the lists in `slot` one group
  * with one tab stop, and moves focus between them and `field` by the arrows
  * (`repo:RD-113` property 9, `repo:RD-116`). ArrowDown in the field focuses the
  * first item that can take focus, ArrowUp on the first returns to the field,
  * and ArrowDown on the last moves nothing.
  *
- * The slot is the scroll container of the items that a key focuses.
+ * @param results - The scroll container of the items that a key focuses, around
+ *   `slot`.
  */
 export function useResultsKeyboard(
   host: ControlledElement,
   field: HTMLInputElement,
-  results: HTMLSlotElement,
+  results: HTMLElement,
+  slot: HTMLSlotElement,
 ): void {
-  const getItems = trackSlottedItems(results, () => updateTabStop(), {
+  const getItems = trackSlottedItems(slot, () => updateTabStop(), {
     isItem: isResultItem,
     nested: true,
   });

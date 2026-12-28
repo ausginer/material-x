@@ -1,0 +1,262 @@
+# Readings of the feature proof of #1142 at e13d683e0. Base: main at 58ebc6642, with core built from the same commit.
+# Playwright's Chromium, Firefox and WebKit, one at a time. The probes are in ../probes. NAME in a probe is the tree and the engine.
+
+## 1. Cases, head, Chromium. Firefox and WebKit give the same lines (case.browser.test.ts)
+
+svg handle in lead of mx-list-item: {"attributes":["slot","data-handle","viewBox","width","height"],"itemTabindex":"0","focused":"body","moves":[]}
+svg handle in actions of mx-list-item: {"attributes":["slot","data-handle","viewBox","width","height"],"itemTabindex":"0","focused":"body","moves":[]}
+svg handle in actions of mx-list-button-item: {"attributes":["slot","data-handle","viewBox","width","height"],"itemTabindex":null,"focused":"body","moves":[]}
+svg handle in trail of mx-list-item: {"attributes":["slot","data-handle","viewBox","width","height"],"itemTabindex":"0","focused":"body","moves":[]}
+two handles, lead after actions in the document: ["i:null","b:button"]
+snackbar, buttons in a div of the wrapper, forwarded false: before
+snackbar, one button in a div of the wrapper, forwarded false: before
+snackbar, buttons in a div of the wrapper, forwarded true: UndoMore
+snackbar, one button in a div of the wrapper, forwarded true: before
+snackbar built before, forwarded action and close: before
+search view built before: ["1","2"]
+search view, first list of the wrapper hidden, open: {"stops":["null/-1","null/0","null/-1"],"seq":["2","3","2","mx-search-view"]}
+search view, first list of the wrapper hidden, closed: {"stops":["null/0","null/-1","null/-1"],"seq":["2","3","3","2"]}
+sortable built before, item handle forwarded: {"h":["slot","data-handle","style","tabindex","role","aria-label","aria-description"],"slot":["name","slot"],"item":[],"mv":[[0,1]]}
+sortable built before, handle is fallback: {"h":["data-handle","tabindex","role","aria-label","aria-description","style"],"item":[],"mv":[[0,1]]}
+option label built before, content: ["One","New","Newer","Fall","Fall2"]
+option label built before, empty: ["Fall","New","Newer","Fall","Fall2"]
+badge through fallback and nested text: [false,true,false,true]
+focus after the removal of a chip, forwarded false: [["a","c"],"c"]
+focus after the removal of a chip, forwarded true: [["a","c"],"c"]
+tooltip, pointer from the anchor to the popover and away, forwarded false: [true,true,true,true,false]
+tooltip, focus anchor, action, away, forwarded false: [true,true,true,true,true,false]
+tooltip, disabled anchor, hover and leave, forwarded false: [true,false]
+tooltip, anchor replaced under the pointer, forwarded false: [true,true,false,1,["id"]]
+tooltip, pointer from the anchor to the popover and away, forwarded true: [true,true,true,true,false]
+tooltip, focus anchor, action, away, forwarded true: [true,true,true,true,true,false]
+tooltip, disabled anchor, hover and leave, forwarded true: [true,false]
+tooltip, anchor replaced under the pointer, forwarded true: [true,true,false,1,["id"]]
+nested tooltips do not matter; slot in button, focus: [true,false]
+select, press on an option, forwarded false: [true,true,false,"One"]
+select, press on an option, forwarded true: [true,true,false,"One"]
+chromium
+
+## 2. Cases, base, Chromium. Firefox and WebKit differ only in the order of the svg's attributes
+
+svg handle in lead of mx-list-item: {"attributes":["slot","data-handle","viewBox","width","height","tabindex","role","aria-label","aria-description","style"],"itemTabindex":null,"focused":"svg","moves":[[0,1]]}
+svg handle in actions of mx-list-item: {"attributes":["slot","data-handle","viewBox","width","height","tabindex","role","aria-label","aria-description","style"],"itemTabindex":null,"focused":"svg","moves":[[0,1]]}
+svg handle in actions of mx-list-button-item: {"attributes":["slot","data-handle","viewBox","width","height","tabindex","role","aria-label","aria-description","style"],"itemTabindex":null,"focused":"svg","moves":[[0,1]]}
+svg handle in trail of mx-list-item: {"attributes":["slot","data-handle","viewBox","width","height","tabindex","role","aria-label","aria-description","style"],"itemTabindex":null,"focused":"svg","moves":[[0,1]]}
+two handles, lead after actions in the document: ["i:button","b:null"]
+snackbar, buttons in a div of the wrapper, forwarded false: before
+snackbar, one button in a div of the wrapper, forwarded false: before
+snackbar, buttons in a div of the wrapper, forwarded true: UndoMore
+snackbar, one button in a div of the wrapper, forwarded true: Undo
+snackbar built before, forwarded action and close: c
+search view built before: ["mx-search-view","mx-search-view"]
+search view, first list of the wrapper hidden, open: {"stops":["null/null","null/null","null/null"],"seq":["mx-search-view","mx-search-view","mx-search-view","mx-search-view"]}
+search view, first list of the wrapper hidden, closed: {"stops":["null/null","null/null","null/null"],"seq":["123","123","123","123"]}
+sortable built before, item handle forwarded: {"h":["slot","data-handle"],"slot":["name","slot"],"item":["tabindex","aria-description"],"mv":[]}
+sortable built before, handle is fallback: {"h":["data-handle"],"item":["tabindex","aria-description"],"mv":[]}
+option label built before, content: ["Fall","Fall","Fall","Fall","Fall2"]
+option label built before, empty: ["Fall","Fall","Fall","Fall","Fall2"]
+badge through fallback and nested text: [false,true,true,true]
+focus after the removal of a chip, forwarded false: [["a","c"],"c"]
+focus after the removal of a chip, forwarded true: [["a","c"],"AC"]
+tooltip, pointer from the anchor to the popover and away, forwarded false: [true,true,true,true,false]
+tooltip, focus anchor, action, away, forwarded false: [true,true,true,true,true,false]
+tooltip, disabled anchor, hover and leave, forwarded false: [true,false]
+tooltip, anchor replaced under the pointer, forwarded false: [true,true,false,1,["id"]]
+tooltip, pointer from the anchor to the popover and away, forwarded true: [true,true,true,true,false]
+tooltip, focus anchor, action, away, forwarded true: [true,true,true,true,true,false]
+tooltip, disabled anchor, hover and leave, forwarded true: [true,false]
+tooltip, anchor replaced under the pointer, forwarded true: [true,true,false,null,["id"]]
+nested tooltips do not matter; slot in button, focus: [true,false]
+select, press on an option, forwarded false: [true,true,false,"One"]
+select, press on an option, forwarded true: [true,true,true,""]
+chromium
+
+## 3. A tooltip and forwarded plain text, head, Chromium, with the button in Chromium's accessibility tree (text.browser.test.ts)
+
+text node through the default slot: list null, attribute null, mark false, tree button "Help" description ""
+text and an element through the default slot: list ["b"], attribute "", mark true, tree button "Help" description "this"
+an element through the default slot: list ["span"], attribute "", mark true, tree button "Help" description "Explains the field"
+fallback text of a named slot: list null, attribute null, mark false, tree button "Help" description ""
+text node, rich: list null, attribute null, mark false, tree button "Help" description ""
+text node, mx-icon-button: list null, attribute null, mark false, tree button "Help" description ""
+text node, mx-text-field: list null, attribute null, mark false, tree textbox "Help" description ""
+text node in a span of the wrapper: list ["span"], attribute "", mark true, tree button "Help" description "Explains the field"
+anchor is a text node of the page, hover: open false
+anchor is an element of the page, hover: open true
+anchor is a text node of the tooltip, hover: open false
+
+## 4. The same, base, Chromium
+
+text node through the default slot: list ["slot"], attribute "", mark true, tree button "Help" description "Explains the field"
+text and an element through the default slot: list ["slot"], attribute "", mark true, tree button "Help" description "Explains this field"
+an element through the default slot: list ["slot"], attribute "", mark true, tree button "Help" description "Explains the field"
+fallback text of a named slot: list ["slot"], attribute "", mark true, tree button "Help" description "Fallback text"
+text node, rich: list ["slot"], attribute "", mark true, tree button "Help" description "Explains the field"
+text node, mx-icon-button: list ["slot"], attribute "", mark true, tree button "Help" description "Explains the field"
+text node, mx-text-field: list ["slot"], attribute "", mark false, tree textbox "Help" description "Explains the field"
+text node in a span of the wrapper: list ["span"], attribute "", mark true, tree button "Help" description "Explains the field"
+anchor is a text node of the page, hover: open true
+anchor is an element of the page, hover: open true
+anchor is a text node of the tooltip, hover: open false
+
+## 5. The same, head, Firefox. WebKit gives the same lines
+
+text node through the default slot: list null, attribute null, mark false
+text and an element through the default slot: list ["b"], attribute "", mark true
+an element through the default slot: list ["span"], attribute "", mark true
+fallback text of a named slot: list null, attribute null, mark false
+text node, rich: list null, attribute null, mark false
+text node, mx-icon-button: list null, attribute null, mark false
+text node, mx-text-field: list null, attribute null, mark false
+text node in a span of the wrapper: list ["span"], attribute "", mark true
+anchor is a text node of the page, hover: open false
+anchor is an element of the page, hover: open true
+anchor is a text node of the tooltip, hover: open false
+
+## 6. The same, base, Firefox. WebKit gives the same lines
+
+text node through the default slot: list ["slot"], attribute "", mark true
+text and an element through the default slot: list ["slot"], attribute "", mark true
+an element through the default slot: list ["slot"], attribute "", mark true
+fallback text of a named slot: list ["slot"], attribute "", mark true
+text node, rich: list ["slot"], attribute "", mark true
+text node, mx-icon-button: list ["slot"], attribute "", mark true
+text node, mx-text-field: list ["slot"], attribute "", mark false
+text node in a span of the wrapper: list ["span"], attribute "", mark true
+anchor is a text node of the page, hover: open true
+anchor is an element of the page, hover: open true
+anchor is a text node of the tooltip, hover: open false
+
+## 7. A toolbar whose wrapper hides one of its slots, head, Chromium. Firefox and WebKit give the same lines (hidden-slot.browser.test.ts)
+
+open [hidden]: tabindex x:-1 a:null b:-1, Tab goes to a
+open [style="display:none"]: tabindex x:-1 a:null b:-1, Tab goes to a
+open []: tabindex x:null a:-1 b:-1, Tab goes to x
+closed [hidden]: tabindex x:null a:-1 b:-1, Tab goes to after
+closed [style="display:none"]: tabindex x:null a:-1 b:-1, Tab goes to after
+closed []: tabindex x:null a:-1 b:-1, Tab goes to x
+
+## 8. The same, base, Chromium. WebKit gives the same lines; Firefox was not read
+
+open [hidden]: tabindex x:null a:null b:null, Tab goes to a
+open [style="display:none"]: tabindex x:null a:null b:null, Tab goes to a
+open []: tabindex x:null a:null b:null, Tab goes to x
+closed [hidden]: tabindex x:null a:null b:null, Tab goes to a
+closed [style="display:none"]: tabindex x:null a:null b:null, Tab goes to a
+closed []: tabindex x:null a:null b:null, Tab goes to x
+
+## 9. Buttons that are defined after the toolbar, head. The three engines give the same lines (late.browser.test.ts)
+
+defined before: false
+open:  -1 -1
+closed:  -1 -1
+direct:  -1 -1
+
+## 10. The same with the mutation children-assigned-slot, Chromium
+
+defined before: false
+open:  -1 -1
+closed:   
+direct:  -1 -1
+
+## 11. The same random changes on a component in a wrapper and on one without (random-changes.browser.test.ts). Chromium; the last line is the same in Firefox and WebKit
+
+select open: 108 readings, 0 differ
+select closed: 110 readings, 0 differ
+select two: 115 readings, 0 differ
+select two-closed: 119 readings, 0 differ
+select before: 110 readings, 0 differ
+tabs open: 108 readings, 0 differ
+tabs closed: 107 readings, 0 differ
+tabs two: 113 readings, 0 differ
+tabs two-closed: 121 readings, 0 differ
+tabs before: 107 readings, 0 differ
+link-tabs open: 102 readings, 0 differ
+link-tabs closed: 103 readings, 0 differ
+link-tabs two: 110 readings, 0 differ
+link-tabs two-closed: 113 readings, 0 differ
+link-tabs before: 103 readings, 0 differ
+chip-set open: 105 readings, 0 differ
+chip-set closed: 113 readings, 0 differ
+chip-set two: 115 readings, 0 differ
+chip-set two-closed: 105 readings, 0 differ
+chip-set before: 113 readings, 0 differ
+toolbar open: 107 readings, 0 differ
+toolbar closed: 104 readings, 0 differ
+toolbar two: 105 readings, 0 differ
+toolbar two-closed: 115 readings, 0 differ
+toolbar before: 104 readings, 0 differ
+connected open: 102 readings, 0 differ
+connected closed: 103 readings, 0 differ
+connected two: 110 readings, 0 differ
+connected two-closed: 113 readings, 0 differ
+connected before: 103 readings, 0 differ
+group open: 117 readings, 0 differ
+group closed: 111 readings, 0 differ
+group two: 115 readings, 0 differ
+group two-closed: 115 readings, 0 differ
+group before: 111 readings, 0 differ
+nav open: 117 readings, 0 differ
+nav closed: 109 readings, 0 differ
+nav two: 110 readings, 0 differ
+nav two-closed: 108 readings, 0 differ
+nav before: 109 readings, 0 differ
+sortable open: 105 readings, 0 differ
+sortable closed: 113 readings, 0 differ
+sortable two: 115 readings, 0 differ
+sortable two-closed: 105 readings, 0 differ
+sortable before: 113 readings, 0 differ
+search open: 84 readings, 0 differ
+search closed: 84 readings, 0 differ
+search two: 84 readings, 0 differ
+search two-closed: 84 readings, 0 differ
+search before: 84 readings, 0 differ
+ALL 5359 readings, 0 differ
+
+## 12. Random changes and moves of a tooltip, against its expected description (tooltip-moves.browser.test.ts). Chromium; the last line is the same in Firefox and WebKit
+
+BAD run 11 step 14 ops 32458454250832068156: button#own got null//false want slot//true
+BAD run 14 step 14 ops 7701850072230174582206: slot# got null//false want slot//true
+BAD run 14 step 15 ops 770185007223017458220681: button#own got null//false want slot//true
+BAD run 17 step 6 ops 16161824526: button#own got null//false want slot//true
+BAD run 19 step 4 ops 051126: slot# got null//false want slot//true
+BAD run 22 step 3 ops 43530155: slot# got null//false want slot//true
+BAD run 22 step 4 ops 435301553: slot# got null//false want slot//true
+BAD run 22 step 5 ops 43530155350: slot# got null//false want slot//true
+BAD run 22 step 15 ops 43530155350536363430855: button#own got null//false want slot//true
+BAD run 31 step 2 ops 525: slot# got null//false want slot//true
+BAD run 31 step 3 ops 52540: slot# got null//false want slot//true
+tooltip fuzz: 960 readings, 23 wrong
+
+## 13. Whether a change of a text node's data dispatches a slotchange (text-slotchange.browser.test.ts)
+
+chromium
+direct: slotchange after an empty data 0, after a new one 0
+forwarded: slotchange after an empty data 0, after a new one 0
+firefox
+direct: slotchange after an empty data 0, after a new one 0
+forwarded: slotchange after an empty data 0, after a new one 0
+webkit
+direct: slotchange after an empty data 1, after a new one 1
+forwarded: slotchange after an empty data 1, after a new one 1
+
+## 14. The affected files, unmutated: 99 of material-x in eight groups, and core's roving file
+
+core-roving-firefox exit 0  Test Files  1 passed (1)       Tests  202 passed (202) 
+aff-0-firefox exit 0  Test Files  13 passed (13)       Tests  712 passed | 38 skipped (750) 
+aff-1-firefox exit 0  Test Files  13 passed (13)       Tests  647 passed | 36 skipped (683) 
+aff-2-firefox exit 0  Test Files  12 passed | 1 skipped (13)       Tests  469 passed | 3 skipped (472) 
+aff-3-firefox exit 0  Test Files  13 passed (13)       Tests  725 passed | 18 skipped (743) 
+aff-4-firefox exit 0  Test Files  13 passed (13)       Tests  1329 passed | 18 skipped (1347) 
+aff-5-firefox exit 0  Test Files  13 passed (13)       Tests  1205 passed | 11 expected fail | 44 skipped (1260) 
+aff-6-firefox exit 0  Test Files  13 passed (13)       Tests  676 passed | 9 skipped (685) 
+aff-7-firefox exit 0  Test Files  8 passed (8)       Tests  781 passed | 26 skipped (807) 
+core-roving-webkit exit 0  Test Files  1 passed (1)       Tests  202 passed (202) 
+aff-0-webkit exit 0  Test Files  13 passed (13)       Tests  707 passed | 43 skipped (750) 
+aff-1-webkit exit 0  Test Files  13 passed (13)       Tests  637 passed | 46 skipped (683) 
+aff-2-webkit exit 0  Test Files  12 passed | 1 skipped (13)       Tests  469 passed | 3 skipped (472) 
+aff-3-webkit exit 0  Test Files  13 passed (13)       Tests  707 passed | 36 skipped (743) 
+aff-4-webkit exit 0  Test Files  13 passed (13)       Tests  1325 passed | 22 skipped (1347) 
+aff-5-webkit exit 0  Test Files  13 passed (13)       Tests  1212 passed | 48 skipped (1260) 
+aff-6-webkit exit 0  Test Files  13 passed (13)       Tests  672 passed | 13 skipped (685) 
+aff-7-webkit exit 0  Test Files  8 passed (8)       Tests  781 passed | 26 skipped (807) 

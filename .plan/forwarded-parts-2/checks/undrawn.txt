@@ -1,0 +1,211 @@
+Readings for the rulings on the recheck of #1175, 2026-12-28. Playwright's Chromium 158, Firefox 159, WebKit 27.2.
+The source is cf56121b2, and a scratch copy of it with a trial of two changes, "with the trial" below:
+- useRovingTabindex: when no item can take focus, the same choice again (the focused item, the current one, the last one, the first) by the attributes disabled and hidden alone.
+- useRemovedFocus: the set focuses the chips in turn and stops at the first that has focus after it, in place of its check of the chip's own hidden and disabled.
+core was built from each copy. The trial isn't the implementation.
+
+## 1. The recheck's 64 cases of a component that isn't drawn (../../reviews/forwarded-parts-2/probes/recheck-parity.browser.test.ts.txt)
+Chromium and Firefox: no SKIP, without and with the trial.
+WebKit, cf56121b2: 27 SKIP.
+SKIP mx-docked-toolbar, own children hidden, hidden while drawn, alone: X:-1, Tab: body
+SKIP mx-docked-toolbar, slot, open, hidden from the start, alone: X:-1, Tab: body
+SKIP mx-docked-toolbar, slot, open, hidden while drawn, alone: X:-1, Tab: body
+SKIP mx-docked-toolbar, slot, closed, hidden from the start, alone: X:-1, Tab: body
+SKIP mx-docked-toolbar, slot, closed, hidden while drawn, alone: X:-1, Tab: body
+SKIP mx-tabs, own children hidden, hidden while drawn, alone: X:-1, Tab: body
+SKIP mx-tabs, slot, open, hidden from the start, alone: X:-1, Tab: body
+SKIP mx-tabs, slot, open, hidden while drawn, alone: X:-1, Tab: body
+SKIP mx-tabs, slot, closed, hidden from the start, alone: X:-1, Tab: body
+SKIP mx-tabs, slot, closed, hidden while drawn, alone: X:-1, Tab: body
+SKIP mx-chip-set, own children hidden, hidden while drawn, alone: X:-1, Tab: body
+SKIP mx-chip-set, slot, open, hidden from the start, alone: X:-1, Tab: body
+SKIP mx-chip-set, slot, open, hidden while drawn, alone: X:-1, Tab: body
+SKIP mx-chip-set, slot, closed, hidden from the start, alone: X:-1, Tab: body
+SKIP mx-chip-set, slot, closed, hidden while drawn, alone: X:-1, Tab: body
+SKIP mx-connected-button-group, own children hidden, hidden while drawn, alone: X:-1, Tab: body
+SKIP mx-connected-button-group, slot, open, hidden from the start, alone: X:-1, Tab: body
+SKIP mx-connected-button-group, slot, open, hidden while drawn, alone: X:-1, Tab: body
+SKIP mx-connected-button-group, slot, closed, hidden from the start, alone: X:-1, Tab: body
+SKIP mx-connected-button-group, slot, closed, hidden while drawn, alone: X:-1, Tab: body
+SKIP mx-search-view, own children hidden, hidden while drawn, alone: X:0, Tab: body
+SKIP mx-search-view, own list hidden, hidden from the start, alone: X:0, Tab: body
+SKIP mx-search-view, own list hidden, hidden while drawn, alone: X:0, Tab: body
+SKIP mx-search-view, slot, open, hidden from the start, alone: X:0, Tab: body
+SKIP mx-search-view, slot, open, hidden while drawn, alone: X:0, Tab: body
+SKIP mx-search-view, slot, closed, hidden from the start, alone: X:0, Tab: body
+SKIP mx-search-view, slot, closed, hidden while drawn, alone: X:0, Tab: body
+WebKit, with the trial: 0 SKIP. The cases in which every child was hidden:
+ok   mx-docked-toolbar, own children hidden, hidden from the start, alone: X:none, Tab: X
+ok   mx-docked-toolbar, own children hidden, hidden while drawn, alone: X:none, Tab: X
+ok   mx-docked-toolbar, slot, open, hidden from the start, alone: X:none, Tab: X
+ok   mx-docked-toolbar, slot, open, hidden while drawn, alone: X:none, Tab: X
+ok   mx-docked-toolbar, slot, closed, hidden from the start, alone: X:none, Tab: X
+ok   mx-docked-toolbar, slot, closed, hidden while drawn, alone: X:none, Tab: X
+ok   mx-tabs, own children hidden, hidden from the start, alone: X:none, Tab: X
+ok   mx-tabs, own children hidden, hidden while drawn, alone: X:none, Tab: X
+ok   mx-tabs, slot, open, hidden from the start, alone: X:none, Tab: X
+ok   mx-tabs, slot, open, hidden while drawn, alone: X:none, Tab: X
+ok   mx-tabs, slot, closed, hidden from the start, alone: X:none, Tab: X
+ok   mx-tabs, slot, closed, hidden while drawn, alone: X:none, Tab: X
+ok   mx-chip-set, own children hidden, hidden from the start, alone: X:none, Tab: X
+ok   mx-chip-set, own children hidden, hidden while drawn, alone: X:none, Tab: X
+ok   mx-chip-set, slot, open, hidden from the start, alone: X:none, Tab: X
+ok   mx-chip-set, slot, open, hidden while drawn, alone: X:none, Tab: X
+ok   mx-chip-set, slot, closed, hidden from the start, alone: X:none, Tab: X
+ok   mx-chip-set, slot, closed, hidden while drawn, alone: X:none, Tab: X
+ok   mx-connected-button-group, own children hidden, hidden from the start, alone: X:none, Tab: X
+ok   mx-connected-button-group, own children hidden, hidden while drawn, alone: X:none, Tab: X
+ok   mx-connected-button-group, slot, open, hidden from the start, alone: X:none, Tab: X
+ok   mx-connected-button-group, slot, open, hidden while drawn, alone: X:none, Tab: X
+ok   mx-connected-button-group, slot, closed, hidden from the start, alone: X:none, Tab: X
+ok   mx-connected-button-group, slot, closed, hidden while drawn, alone: X:none, Tab: X
+ok   mx-search-view, own children hidden, hidden from the start, alone: X:0, Tab: X
+ok   mx-search-view, own children hidden, hidden while drawn, alone: X:0, Tab: X
+ok   mx-search-view, own list hidden, hidden from the start, alone: X:0, Tab: X
+ok   mx-search-view, own list hidden, hidden while drawn, alone: X:0, Tab: X
+ok   mx-search-view, slot, open, hidden from the start, alone: X:0, Tab: X
+ok   mx-search-view, slot, open, hidden while drawn, alone: X:0, Tab: X
+ok   mx-search-view, slot, closed, hidden from the start, alone: X:0, Tab: X
+ok   mx-search-view, slot, closed, hidden while drawn, alone: X:0, Tab: X
+
+## 2. Which item gets the tab stop (../probes/undrawn.browser.test.ts.txt)
+"none" is a button without a tabindex attribute, which is a tab stop. "Tab: body" and "Tab: button" both mean that Tab skipped the component.
+# webkit, cf56121b2
+tabs, the third is selected, their slot is shown, open: A:-1 B:-1 C:-1, Tab: body
+tabs, the third is selected, their slot is shown, closed: A:-1 B:-1 C:-1, Tab: body
+tabs, the third is selected and alone in the slot that is shown, open: A:none B:-1 C:-1, Tab: A
+tabs, the third is selected and alone in the slot that is shown, closed: A:none B:-1 C:-1, Tab: A
+toolbar, a first button with display none, then a slot that is shown, open: A:-1 B:-1, Tab: body
+toolbar, a first button with display none, then a slot that is shown, closed: A:-1 B:-1, Tab: body
+toolbar, a slot that is shown, then a button with display none, open: B:-1 A:-1, Tab: body
+toolbar, a slot that is shown, then a button with display none, closed: B:-1 A:-1, Tab: body
+toolbar, every button with display none, open: A:-1 B:-1, Tab: body
+toolbar, every button with display none, closed: A:-1 B:-1, Tab: body
+toolbar, the slot stays hidden, open: A:-1, Tab: body
+toolbar, the slot stays hidden, closed: A:-1, Tab: body
+# webkit, with the trial
+tabs, the third is selected, their slot is shown, open: A:-1 B:-1 C:none, Tab: C
+tabs, the third is selected, their slot is shown, closed: A:-1 B:-1 C:none, Tab: C
+tabs, the third is selected and alone in the slot that is shown, open: A:none B:-1 C:-1, Tab: A
+tabs, the third is selected and alone in the slot that is shown, closed: A:none B:-1 C:-1, Tab: A
+toolbar, a first button with display none, then a slot that is shown, open: A:none B:-1, Tab: body
+toolbar, a first button with display none, then a slot that is shown, closed: A:none B:-1, Tab: body
+toolbar, a slot that is shown, then a button with display none, open: B:none A:-1, Tab: B
+toolbar, a slot that is shown, then a button with display none, closed: B:none A:-1, Tab: B
+toolbar, every button with display none, open: A:none B:-1, Tab: body
+toolbar, every button with display none, closed: A:none B:-1, Tab: body
+toolbar, the slot stays hidden, open: A:-1, Tab: body
+toolbar, the slot stays hidden, closed: A:-1, Tab: body
+# chromium, cf56121b2 (Firefox has the same tab stops)
+tabs, the third is selected, their slot is shown, open: A:-1 B:-1 C:none, Tab: C
+tabs, the third is selected, their slot is shown, closed: A:-1 B:-1 C:none, Tab: C
+tabs, the third is selected and alone in the slot that is shown, open: A:-1 B:-1 C:none, Tab: C
+tabs, the third is selected and alone in the slot that is shown, closed: A:-1 B:-1 C:none, Tab: C
+toolbar, a first button with display none, then a slot that is shown, open: A:-1 B:none, Tab: B
+toolbar, a first button with display none, then a slot that is shown, closed: A:-1 B:none, Tab: B
+toolbar, a slot that is shown, then a button with display none, open: B:none A:-1, Tab: B
+toolbar, a slot that is shown, then a button with display none, closed: B:none A:-1, Tab: B
+toolbar, every button with display none, open: A:-1 B:-1, Tab: body
+toolbar, every button with display none, closed: A:-1 B:-1, Tab: body
+toolbar, the slot stays hidden, open: A:-1, Tab: body
+toolbar, the slot stays hidden, closed: A:-1, Tab: body
+# chromium, with the trial (Firefox has the same tab stops)
+tabs, the third is selected, their slot is shown, open: A:-1 B:-1 C:none, Tab: C
+tabs, the third is selected, their slot is shown, closed: A:-1 B:-1 C:none, Tab: C
+tabs, the third is selected and alone in the slot that is shown, open: A:-1 B:-1 C:none, Tab: C
+tabs, the third is selected and alone in the slot that is shown, closed: A:-1 B:-1 C:none, Tab: C
+toolbar, a first button with display none, then a slot that is shown, open: A:-1 B:none, Tab: B
+toolbar, a first button with display none, then a slot that is shown, closed: A:-1 B:none, Tab: B
+toolbar, a slot that is shown, then a button with display none, open: B:none A:-1, Tab: B
+toolbar, a slot that is shown, then a button with display none, closed: B:none A:-1, Tab: B
+toolbar, every button with display none, open: A:none B:-1, Tab: body
+toolbar, every button with display none, closed: A:none B:-1, Tab: body
+toolbar, the slot stays hidden, open: A:-1, Tab: body
+toolbar, the slot stays hidden, closed: A:-1, Tab: body
+
+## 3. The removal of a chip (../probes/removed-chip.browser.test.ts.txt), the same in the three engines
+# cf56121b2
+own hidden, open, removed A, X is the next: focus C, focusin 1, chips left 2
+own hidden, open, removed C, X is the one before the last: focus A, focusin 1, chips left 2
+own hidden, closed, removed A, X is the next: focus C, focusin 1, chips left 2
+own hidden, closed, removed C, X is the one before the last: focus A, focusin 1, chips left 2
+own disabled, open, removed A, X is the next: focus C, focusin 1, chips left 2
+own disabled, open, removed C, X is the one before the last: focus A, focusin 1, chips left 2
+own disabled, closed, removed A, X is the next: focus C, focusin 1, chips left 2
+own disabled, closed, removed C, X is the one before the last: focus A, focusin 1, chips left 2
+own display none, open, removed A, X is the next: focus body, focusin 0, chips left 2
+own display none, open, removed C, X is the one before the last: focus body, focusin 0, chips left 2
+own display none, closed, removed A, X is the next: focus body, focusin 0, chips left 2
+own display none, closed, removed C, X is the one before the last: focus body, focusin 0, chips left 2
+slot hidden, open, removed A, X is the next: focus body, focusin 0, chips left 2
+slot hidden, open, removed C, X is the one before the last: focus body, focusin 0, chips left 2
+slot hidden, closed, removed A, X is the next: focus body, focusin 0, chips left 2
+slot hidden, closed, removed C, X is the one before the last: focus body, focusin 0, chips left 2
+slot display none, open, removed A, X is the next: focus body, focusin 0, chips left 2
+slot display none, open, removed C, X is the one before the last: focus body, focusin 0, chips left 2
+slot display none, closed, removed A, X is the next: focus body, focusin 0, chips left 2
+slot display none, closed, removed C, X is the one before the last: focus body, focusin 0, chips left 2
+nothing, open, removed A, X is the next: focus X, focusin 1, chips left 2
+nothing, open, removed C, X is the one before the last: focus X, focusin 1, chips left 2
+nothing, closed, removed A, X is the next: focus X, focusin 1, chips left 2
+nothing, closed, removed C, X is the one before the last: focus X, focusin 1, chips left 2
+# with the trial
+own hidden, open, removed A, X is the next: focus C, focusin 1, chips left 2
+own hidden, open, removed C, X is the one before the last: focus A, focusin 1, chips left 2
+own hidden, closed, removed A, X is the next: focus C, focusin 1, chips left 2
+own hidden, closed, removed C, X is the one before the last: focus A, focusin 1, chips left 2
+own disabled, open, removed A, X is the next: focus C, focusin 1, chips left 2
+own disabled, open, removed C, X is the one before the last: focus A, focusin 1, chips left 2
+own disabled, closed, removed A, X is the next: focus C, focusin 1, chips left 2
+own disabled, closed, removed C, X is the one before the last: focus A, focusin 1, chips left 2
+own display none, open, removed A, X is the next: focus C, focusin 1, chips left 2
+own display none, open, removed C, X is the one before the last: focus A, focusin 1, chips left 2
+own display none, closed, removed A, X is the next: focus C, focusin 1, chips left 2
+own display none, closed, removed C, X is the one before the last: focus A, focusin 1, chips left 2
+slot hidden, open, removed A, X is the next: focus C, focusin 1, chips left 2
+slot hidden, open, removed C, X is the one before the last: focus A, focusin 1, chips left 2
+slot hidden, closed, removed A, X is the next: focus C, focusin 1, chips left 2
+slot hidden, closed, removed C, X is the one before the last: focus A, focusin 1, chips left 2
+slot display none, open, removed A, X is the next: focus C, focusin 1, chips left 2
+slot display none, open, removed C, X is the one before the last: focus A, focusin 1, chips left 2
+slot display none, closed, removed A, X is the next: focus C, focusin 1, chips left 2
+slot display none, closed, removed C, X is the one before the last: focus A, focusin 1, chips left 2
+nothing, open, removed A, X is the next: focus X, focusin 1, chips left 2
+nothing, open, removed C, X is the one before the last: focus X, focusin 1, chips left 2
+nothing, closed, removed A, X is the next: focus X, focusin 1, chips left 2
+nothing, closed, removed C, X is the one before the last: focus X, focusin 1, chips left 2
+
+## 3a. Without a wrapper, and checkVisibility() of a chip (../probes/undrawn-direct.browser.test.ts.txt)
+# chromium, cf56121b2
+checkVisibility() of a drawn chip: mx-assist-chip false, mx-filter-chip false, mx-input-chip true, mx-suggestion-chip false
+no wrapper, the first button with hidden, the second shown while not drawn: Tab reaches b
+no wrapper, the first button with display none, the second shown while not drawn: Tab reaches b
+# firefox, cf56121b2
+checkVisibility() of a drawn chip: mx-assist-chip false, mx-filter-chip false, mx-input-chip true, mx-suggestion-chip false
+no wrapper, the first button with hidden, the second shown while not drawn: Tab reaches b
+no wrapper, the first button with display none, the second shown while not drawn: Tab reaches b
+# webkit, cf56121b2
+checkVisibility() of a drawn chip: mx-assist-chip false, mx-filter-chip false, mx-input-chip true, mx-suggestion-chip false
+no wrapper, the first button with hidden, the second shown while not drawn: Tab reaches body
+no wrapper, the first button with display none, the second shown while not drawn: Tab reaches body
+# chromium, with the trial
+checkVisibility() of a drawn chip: mx-assist-chip false, mx-filter-chip false, mx-input-chip true, mx-suggestion-chip false
+no wrapper, the first button with hidden, the second shown while not drawn: Tab reaches b
+no wrapper, the first button with display none, the second shown while not drawn: Tab reaches b
+# firefox, with the trial
+checkVisibility() of a drawn chip: mx-assist-chip false, mx-filter-chip false, mx-input-chip true, mx-suggestion-chip false
+no wrapper, the first button with hidden, the second shown while not drawn: Tab reaches b
+no wrapper, the first button with display none, the second shown while not drawn: Tab reaches b
+# webkit, with the trial
+checkVisibility() of a drawn chip: mx-assist-chip false, mx-filter-chip false, mx-input-chip true, mx-suggestion-chip false
+no wrapper, the first button with hidden, the second shown while not drawn: Tab reaches b
+no wrapper, the first button with display none, the second shown while not drawn: Tab reaches body
+
+## 4. The recheck's random changes with hidden slots (recheck-hidden), with the trial
+chromium: 6722 readings, 0 differ. firefox: 6722 readings, 0 differ.
+webkit: 6722 readings, 28 differ, all in the search view while it is closed. Of each kind of wrapper the probe prints the first three, and in each of these both sides have one tab stop, at different items.
+Not every run of this probe in WebKit is sound. One with the trial had 6571 readings and one of cf56121b2 had 5686, where the steps are seeded and give 6722. In both, lines name another component than the group that they are in, and the component without a wrapper has several tab stops as the wrapped one does. So the trial doesn't cause it, and the cause wasn't looked for. The line above is from a run with all its readings.
+
+## 5. The existing rows with the trial, in the three engines
+core, useRovingTabindex and slottedItems: 651 passed.
+material-x, tests/chip/chip-set, tests/roving-children, tests/forwarded-children, tests/search/, tests/tabs/tabs, tests/toolbar/: 45 files, 2448 passed, 81 skipped, 0 failed.

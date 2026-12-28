@@ -1,8 +1,8 @@
 ---
 /**
- * The component pages' tree (`repo:RD-172` property 6): each group of the
- * spec copy's _Components_ page as a disclosure, with its components that have
- * a page as links in the copy's order, and the current page's group open.
+ * The component pages' tree (`repo:RD-172` property 6): each category
+ * (`repo:RD-258`) as a disclosure, with its components that have a page as
+ * links, and the current page's category open.
  * Below 840px the whole tree is a closed disclosure; from 840px it is a column
  * of its own, which CSS opens, as the spec's tree is.
  */
@@ -16,19 +16,19 @@ type Props = {
 
 const { current } = Astro.props;
 const { pages } = await readComponentPages();
-const groups = [...Map.groupBy(pages, ({ group }) => group)];
+const categories = [...Map.groupBy(pages, ({ category }) => category)];
 ---
 
 <details class="spec-tree component-tree">
   <summary>Components</summary>
   <nav aria-label="Component pages">
-    {groups.map(([group, members]) => (
+    {categories.map(([category, members]) => (
       <details
         class="tree-group"
         open={members.some(({ address }) => address === current)}
       >
         <summary>
-          <span class="tree-group-title">{group}</span>
+          <span class="tree-group-title">{category}</span>
           <span class="tree-count">{members.length}</span>
         </summary>
         <ul>

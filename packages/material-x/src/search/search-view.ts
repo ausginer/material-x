@@ -79,6 +79,10 @@ const SearchViewConstructor: Composed<
  * them across the lists, ArrowUp on the first returns to the field, and
  * ArrowDown on the last moves nothing.
  *
+ * Give a long text among the results in which nothing takes focus
+ * `tabindex="0"`: the keyboard then reaches it and scrolls it in every
+ * browser.
+ *
  * A docked view sits on an anchor that the page names: `anchor-name` on the
  * bar's part `impl`, and the same name as `position-anchor` on the view's part
  * `impl`. A docked view without an anchor isn't supported. The view covers the
@@ -167,7 +171,8 @@ export default class SearchView extends SearchViewConstructor {
     useResultsKeyboard(
       this,
       this.#field,
-      root.querySelector<HTMLSlotElement>('.results')!,
+      root.querySelector<HTMLElement>('.results')!,
+      root.querySelector<HTMLSlotElement>('.results > slot')!,
     );
 
     // The sheet draws a closing dialog in the box that it had open, because the

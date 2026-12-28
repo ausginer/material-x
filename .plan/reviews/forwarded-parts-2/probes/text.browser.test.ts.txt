@@ -1,0 +1,50 @@
+import { expect, it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import '../src/tooltip/tooltip.ts';
+import '../src/tooltip/rich-tooltip.ts';
+import '../src/button/icon-button.ts';
+import '../src/icon/icon.ts';
+import '../src/text-field/text-field.ts';
+import { nextFrame } from './browser.ts';
+import { createWrapper } from './wrapper.fixtures.ts';
+const out: string[] = [];
+const find = (n: any): string => { const r: string[] = []; const w = (x: any) => { if (x.role === 'button' || x.role === 'textbox') r.push(x.role + ' "' + x.name + '" description "' + x.description + '"'); x.children.forEach(w); }; w(n); return r.join(' | '); };
+const cases: [string, string, string, string][] = [
+  ['text node through the default slot', '<mx-tooltip><button id="a" aria-label="Help">?</button><slot slot="supporting-text"></slot></mx-tooltip>', 'Explains the field', '#a'],
+  ['text and an element through the default slot', '<mx-tooltip><button id="a" aria-label="Help">?</button><slot slot="supporting-text"></slot></mx-tooltip>', 'Explains <b>this</b> field', '#a'],
+  ['an element through the default slot', '<mx-tooltip><button id="a" aria-label="Help">?</button><slot slot="supporting-text"></slot></mx-tooltip>', '<span>Explains the field</span>', '#a'],
+  ['fallback text of a named slot', '<mx-tooltip><button id="a" aria-label="Help">?</button><slot name="supporting-text" slot="supporting-text">Fallback text</slot></mx-tooltip>', '', '#a'],
+  ['text node, rich', '<mx-rich-tooltip><button id="a" aria-label="Help">?</button><slot slot="supporting-text"></slot></mx-rich-tooltip>', 'Explains the field', '#a'],
+  ['text node, mx-icon-button', '<mx-tooltip><mx-icon-button id="a" aria-label="Help"><mx-icon>help</mx-icon></mx-icon-button><slot slot="supporting-text"></slot></mx-tooltip>', 'Explains the field', '#a'],
+  ['text node, mx-text-field', '<mx-tooltip><mx-text-field id="a" aria-label="Help"></mx-text-field><slot slot="supporting-text"></slot></mx-tooltip>', 'Explains the field', '#a'],
+  ['text node in a span of the wrapper', '<mx-tooltip><button id="a" aria-label="Help">?</button><span slot="supporting-text"><slot></slot></span></mx-tooltip>', 'Explains the field', '#a'],
+];
+it('text', async () => {
+  for (const [name, shadow, light, sel] of cases) {
+    document.body.innerHTML = '';
+    const m = createWrapper(shadow, light);
+    m.wrapper.id = 'fixture';
+    await nextFrame(); await nextFrame();
+    const a = m.find(sel);
+    const ref = a.localName === 'mx-text-field' ? a.shadowRoot!.querySelector('.input')! : a;
+    const list = ref.ariaDescribedByElements?.map((e) => e.localName) ?? null;
+    let tree = '';
+    if (server.browser === 'chromium') tree = find(await (commands as any).readAccessibilityTree('#fixture'));
+    out.push(name + ': list ' + JSON.stringify(list) + ', attribute ' + JSON.stringify(ref.getAttribute('aria-describedby')) + ', mark ' + a.hasAttribute('data-mx-described') + (tree && ', tree ' + tree));
+  }
+  for (const [name, shadow, light] of [
+    ['anchor is a text node of the page, hover', '<mx-tooltip><slot></slot><span slot="supporting-text">Long form</span></mx-tooltip>', 'HTML'],
+    ['anchor is an element of the page, hover', '<mx-tooltip><slot></slot><span slot="supporting-text">Long form</span></mx-tooltip>', '<abbr>HTML</abbr>'],
+    ['anchor is a text node of the tooltip, hover', '<mx-tooltip>HTML<span slot="supporting-text">Long form</span></mx-tooltip>', ''],
+  ] as const) {
+    document.body.innerHTML = '';
+    await commands.pointerMove(700, 700, 1);
+    const m = createWrapper(shadow, light); await nextFrame(); await nextFrame();
+    const t = m.find('mx-tooltip') as any; const r = t.getBoundingClientRect();
+    await commands.pointerMove(r.x + r.width / 2, r.y + r.height / 2, 1);
+    await new Promise((x) => { setTimeout(x, 450); });
+    out.push(name + ': open ' + t.open);
+  }
+  await commands.writeFile('zz-out/text-NAME.txt', out.join('\n') + '\n');
+  expect(out.length).toBeGreaterThan(cases.length);
+});

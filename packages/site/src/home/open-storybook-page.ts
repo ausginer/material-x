@@ -1,5 +1,5 @@
 /**
- * Opens an old Storybook address, such as `?path=/docs/button-regular--docs`,
+ * Opens an old Storybook address, such as `?path=/docs/reference-api--docs`,
  * at `storybook`, Storybook's address, with the same query and fragment
  * (`repo:RD-235` property 2). GitHub Pages has no redirect rules, so Home's
  * head runs this. The layout inlines this function's source there, so it refers

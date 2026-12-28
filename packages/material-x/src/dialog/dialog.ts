@@ -93,6 +93,10 @@ const DialogConstructor: Composed<
  * The headline names the dialog. Give it a heading element of the page's
  * level. Without a headline, name the dialog with `aria-label`.
  *
+ * Give a long text in which nothing takes focus `tabindex="0"`: the keyboard
+ * then scrolls it in every browser. The opening focuses it, unless an element
+ * before it takes focus or another one has `autofocus`.
+ *
  * @tag mx-dialog
  *
  * @summary Dialogs ask for a decision or show information that needs a
@@ -132,7 +136,7 @@ export default class Dialog extends DialogConstructor {
   ];
 
   readonly #dialog: HTMLDialogElement;
-  readonly #content: HTMLSlotElement;
+  readonly #content: HTMLElement;
   readonly #slots: readonly HTMLSlotElement[];
 
   constructor() {
@@ -140,7 +144,7 @@ export default class Dialog extends DialogConstructor {
     const root = useCore(this, [template], {}, [styles]);
 
     this.#dialog = root.querySelector<HTMLDialogElement>('.host')!;
-    this.#content = root.querySelector<HTMLSlotElement>('.content')!;
+    this.#content = root.querySelector<HTMLElement>('.content')!;
     this.#slots = [...root.querySelectorAll('slot')];
 
     useHasSlottedPolyfill(this, this.#slots);

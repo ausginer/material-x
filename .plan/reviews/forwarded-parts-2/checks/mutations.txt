@@ -1,0 +1,69 @@
+# One mutation at a time at e13d683e0 (probes/mutate.mjs.txt), one engine at a time. The numbers are failed rows.
+# A plain name: tests/forwarded-children and tests/tooltip/tooltip-forwarded of material-x, 94 rows; Firefox and WebKit skip 2.
+# A name with -core: tests/controllers/useRovingTabindex of core, 202 rows. Core is built again with each mutation of it.
+
+mutation                          chromium firefox webkit
+children-plain                        27    27    27
+children-assigned-slot                 0     0     0
+children-no-parent-check               0     0     0
+children-no-slot-check                 1     1     1
+children-no-order-check                0     0     0
+children-no-path-check                 0     0     0
+sortable-items-plain                   1     1     1
+sortable-handle-plain                  2     2     2
+sortable-handle-any-slot               2     2     2
+lead-plain                             2     2     2
+lead-no-connection                     1     1     1
+label-plain                            2     2     2
+follow-plain                           2     2     1
+badge-plain                            2     2     2
+badge-no-connection                    0     0     0
+tip-anchor-plain                       7     7     7
+tip-text-plain                         6     6     6
+tip-actions-plain                      0     0     0
+tip-list-all                           2     2     2
+tip-list-own-tree                      1     1     1
+tip-pointerout                         1     1     1
+tip-anchor-contains                    1     1     1
+tip-focusout-contains                  0     0     0
+tip-focusout-never                     0     0     0
+tip-no-connection                      1     1     1
+tip-always-connection                  0     0     0
+snack-enter-contains                   1     1     1
+snack-close-contains                   1     1     1
+snack-plain                            1     1     1
+items-plain-core                       2     2     2
+items-plain                            1     1     1
+items-nested-slot-element-core         8     8     8
+items-nested-slot-element              2     2     2
+items-not-observed-core                1     1     1
+items-not-observed                     0     0     0
+items-any-slot-core                    1     1     1
+items-any-slot                         0     0     0
+roving-past-wrapper-core               1     1     1
+roving-past-wrapper                    0     0     0
+roving-no-slot-core                    1     1     1
+roving-no-slot                         0     0     0
+
+# Those that no row of the two files fails, on 12 wider files in Chromium, 393 rows: parent-child, parent-child-sequences,
+# roving-children, select-option-order, button-group-order, navigation-item-order, sortable-list-item-order, tooltip,
+# rich-tooltip, tooltip-description, badge, chip-set.
+
+wide-children-assigned-slot-chromium exit 0  Test Files  12 passed (12)       Tests  393 passed (393) 
+wide-children-no-parent-check-chromium exit 0  Test Files  12 passed (12)       Tests  393 passed (393) 
+wide-children-no-order-check-chromium exit 0  Test Files  12 passed (12)       Tests  393 passed (393) 
+wide-children-no-path-check-chromium exit 0  Test Files  12 passed (12)       Tests  393 passed (393) 
+wide-badge-no-connection-chromium exit 1  Test Files  1 failed | 11 passed (12)       Tests  2 failed | 391 passed (393) 
+wide-tip-focusout-contains-chromium exit 0  Test Files  12 passed (12)       Tests  393 passed (393) 
+wide-tip-focusout-never-chromium exit 1  Test Files  2 failed | 10 passed (12)       Tests  3 failed | 390 passed (393) 
+wide-tip-always-connection-chromium exit 1  Test Files  1 failed | 11 passed (12)       Tests  3 failed | 390 passed (393) 
+wide-tip-actions-plain-chromium exit 0  Test Files  12 passed (12)       Tests  393 passed (393)
+
+# Two of them on tests/tooltip/tooltip-description and tests/badge/badge, 71 rows, in the three engines.
+
+two-badge-no-connection-chromium exit 1  Test Files  1 failed | 1 passed (2)       Tests  2 failed | 69 passed (71) 
+two-tip-always-connection-chromium exit 1  Test Files  1 failed | 1 passed (2)       Tests  3 failed | 68 passed (71) 
+two-badge-no-connection-firefox exit 1  Test Files  1 failed | 1 passed (2)       Tests  2 failed | 41 passed | 28 skipped (71) 
+two-tip-always-connection-firefox exit 1  Test Files  1 failed | 1 passed (2)       Tests  3 failed | 40 passed | 28 skipped (71) 
+two-badge-no-connection-webkit exit 1  Test Files  1 failed | 1 passed (2)       Tests  2 failed | 41 passed | 28 skipped (71) 
+two-tip-always-connection-webkit exit 1  Test Files  1 failed | 1 passed (2)       Tests  3 failed | 40 passed | 28 skipped (71)

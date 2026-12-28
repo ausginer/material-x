@@ -1,0 +1,201 @@
+import { expect, it } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import '../src/badge/badge.ts';
+import '../src/button/button.ts';
+import '../src/chip/chip-set.ts';
+import '../src/chip/input-chip.ts';
+import '../src/list/list-button-item.ts';
+import '../src/list/list-item.ts';
+import '../src/list/list.ts';
+import '../src/list/sortable-list.ts';
+import '../src/menu/menu.ts';
+import '../src/menu/menu-item.ts';
+import '../src/search/search-view.ts';
+import '../src/select/option.ts';
+import '../src/select/select.ts';
+import '../src/snackbar/snackbar.ts';
+import '../src/text-field/text-field.ts';
+import '../src/tooltip/tooltip.ts';
+import '../src/tooltip/rich-tooltip.ts';
+import { nextFrame } from './browser.ts';
+import { createWrapper, mount, mountBuiltBefore, type Mounted } from './wrapper.fixtures.ts';
+const out: string[] = [];
+const log = (...a: unknown[]) => out.push(a.map((x) => (typeof x === 'string' ? x : JSON.stringify(x))).join(' '));
+const wait = (ms: number) => new Promise((r) => { setTimeout(r, ms); });
+const centre = (e: Element) => { const r = e.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2] as const; };
+const step = async (name: string, f: () => Promise<unknown>) => { document.body.innerHTML = ''; try { log(name + ':', await f()); } catch (e) { log(name + ': THROWS ' + String(e).slice(0, 300)); } };
+const moves = (list: HTMLElement) => { const m: unknown[] = []; list.addEventListener('reorder', (e: any) => { m.push([e.from, e.to]); e.preventDefault(); }); return m; };
+const deepActive = () => { let a: Element | null = document.activeElement; while (a?.shadowRoot?.activeElement && !a.localName.startsWith('mx-')) a = a.shadowRoot.activeElement; return a?.id || a?.textContent || a?.localName; };
+
+it('cases', { timeout: 300000 }, async () => {
+  const SVG = '<svg data-handle viewBox="0 0 24 24" width="24" height="24"><path d="M3 9h18v2H3z"/></svg>';
+  for (const [tag, slot] of [['mx-list-item', 'lead'], ['mx-list-item', 'actions'], ['mx-list-button-item', 'actions'], ['mx-list-item', 'trail']] as const) {
+    await step('svg handle in ' + slot + ' of ' + tag, async () => {
+      document.body.innerHTML = '<mx-sortable-list><' + tag + '>A' + SVG.replace('<svg', '<svg slot="' + slot + '"') + '</' + tag + '><' + tag + '>B</' + tag + '></mx-sortable-list>';
+      await nextFrame(); await nextFrame();
+      const list = document.querySelector('mx-sortable-list')!;
+      const m = moves(list);
+      const svg = document.querySelector('svg')!;
+      (svg as SVGElement).focus();
+      await userEvent.keyboard('{ArrowDown}');
+      return { attributes: svg.getAttributeNames(), itemTabindex: document.querySelector(tag)!.getAttribute('tabindex'), focused: document.activeElement?.localName, moves: m };
+    });
+  }
+  await step('two handles, lead after actions in the document', async () => {
+    document.body.innerHTML = '<mx-sortable-list><mx-list-item>A<i slot="actions" data-handle></i><b slot="lead" data-handle></b></mx-list-item></mx-sortable-list>';
+    await nextFrame(); await nextFrame();
+    return [...document.querySelectorAll('[data-handle]')].map((e) => e.localName + ':' + e.getAttribute('role'));
+  });
+
+  // The snackbar with a slot inside a slotted element.
+  for (const forwarded of [false, true]) {
+    await step('snackbar, buttons in a div of the wrapper, forwarded ' + forwarded, async () => {
+      const before = document.createElement('button'); before.id = 'before'; document.body.append(before);
+      const m = await mount((c) => '<mx-snackbar>Saved<div slot="action">' + c + '</div></mx-snackbar>', '<button id="undo">Undo</button><button id="more">More</button>', forwarded);
+      before.focus(); m.find('mx-snackbar').show();
+      m.find('#undo').focus(); m.find('#more').focus();
+      m.find('mx-snackbar').close();
+      await nextFrame();
+      return deepActive();
+    });
+    await step('snackbar, one button in a div of the wrapper, forwarded ' + forwarded, async () => {
+      const before = document.createElement('button'); before.id = 'before'; document.body.append(before);
+      const m = await mount((c) => '<mx-snackbar>Saved<div slot="action">' + c + '</div></mx-snackbar>', '<button id="undo">Undo</button>', forwarded);
+      before.focus(); m.find('mx-snackbar').show();
+      m.find('#undo').focus();
+      m.find('mx-snackbar').close();
+      await nextFrame();
+      return deepActive();
+    });
+  }
+  await step('snackbar built before, forwarded action and close', async () => {
+    const before = document.createElement('button'); before.id = 'before'; document.body.append(before);
+    const m = await mountBuiltBefore((c) => '<mx-snackbar>Saved' + c + '</mx-snackbar>', '<button slot="action" id="a">Undo</button><button slot="close" id="c">x</button>', '<slot name="action" slot="action"></slot><slot name="close" slot="close"></slot>');
+    before.focus(); m.find('mx-snackbar').show(); m.find('#a').focus(); m.find('#c').focus(); m.find('mx-snackbar').close();
+    return deepActive();
+  });
+
+  // Search view built before; and a hidden list in an open and a closed wrapper.
+  await step('search view built before', async () => {
+    const m = await mountBuiltBefore((c) => '<mx-search-view aria-label="S"><mx-list>' + c + '</mx-list></mx-search-view>', '<mx-list-button-item>1</mx-list-button-item><mx-list-button-item>2</mx-list-button-item>');
+    m.find('mx-search-view').showModal(); await nextFrame();
+    await userEvent.keyboard('{ArrowDown}'); const a = deepActive(); await userEvent.keyboard('{ArrowDown}');
+    return [a, deepActive()];
+  });
+  for (const mode of ['open', 'closed'] as const) {
+    await step('search view, first list of the wrapper hidden, ' + mode, async () => {
+      const w = document.createElement('div'); document.body.append(w);
+      const root = w.attachShadow({ mode });
+      w.innerHTML = '<mx-list-button-item slot="a">1</mx-list-button-item><mx-list-button-item>2</mx-list-button-item><mx-list-button-item>3</mx-list-button-item>';
+      root.innerHTML = '<mx-search-view aria-label="S"><mx-list hidden><slot name="a"></slot></mx-list><mx-list><slot></slot></mx-list></mx-search-view>';
+      await nextFrame();
+      (root.firstElementChild as any).showModal(); await nextFrame();
+      const stops = [...w.children].map((e) => e.shadowRoot!.querySelector('.host')?.getAttribute('tabindex') + '/' + e.getAttribute('tabindex'));
+      await userEvent.keyboard('{ArrowDown}'); const seq = [deepActive()];
+      for (const key of ['ArrowDown', 'Home', 'ArrowUp']) { await userEvent.keyboard('{' + key + '}'); seq.push(deepActive()); }
+      return { stops, seq };
+    });
+  }
+
+  // Sortable list and menu built before.
+  await step('sortable built before, item handle forwarded', async () => {
+    const m = await mountBuiltBefore((c) => '<mx-sortable-list><mx-list-item>A' + c + '</mx-list-item><mx-list-item>B</mx-list-item></mx-sortable-list>', '<span slot="actions" data-handle></span>', '<slot name="actions" slot="actions"></slot>');
+    const mv = moves(m.find('mx-sortable-list')); const h = m.find('[data-handle]'); h.focus(); await userEvent.keyboard('{ArrowDown}');
+    return { h: h.getAttributeNames(), slot: m.find('slot').getAttributeNames(), item: m.find('mx-list-item').getAttributeNames(), mv };
+  });
+  await step('sortable built before, handle is fallback', async () => {
+    const m = await mountBuiltBefore((c) => '<mx-sortable-list><mx-list-item>A' + c + '</mx-list-item><mx-list-item>B</mx-list-item></mx-sortable-list>', '', '<slot name="actions" slot="actions"><span data-handle></span></slot>');
+    const mv = moves(m.find('mx-sortable-list')); const h = m.find('[data-handle]'); h.focus(); await userEvent.keyboard('{ArrowDown}');
+    return { h: h.getAttributeNames(), item: m.find('mx-list-item').getAttributeNames(), mv };
+  });
+  for (const [what, light] of [['content', 'One'], ['empty', '']] as const) {
+    await step('option label built before, ' + what, async () => {
+      const m = await mountBuiltBefore((c) => '<mx-select aria-label="N" value="1"><mx-option value="1">' + c + '</mx-option></mx-select>', light, '<slot>Fall</slot>');
+      const field = () => m.find('mx-select').shadowRoot!.querySelector('.input')!.textContent;
+      const r = [field()];
+      m.wrapper.textContent = 'New'; await nextFrame(); r.push(field());
+      (m.wrapper.firstChild as Text).data = 'Newer'; await nextFrame(); r.push(field());
+      m.wrapper.textContent = ''; await nextFrame(); r.push(field());
+      (m.find('slot').firstChild as Text).data = 'Fall2'; await nextFrame(); r.push(field());
+      return r;
+    });
+  }
+  await step('badge through fallback and nested text', async () => {
+    const m = await mount((c) => '<mx-badge>' + c + '</mx-badge>', '', true, '<slot><i> </i></slot>');
+    const b = m.find('mx-badge'); const l = () => b.matches(':state(large)'); const r = [l()];
+    m.find('i').textContent = '3'; await nextFrame(); r.push(l());
+    m.wrapper.innerHTML = '<b></b>'; await nextFrame(); r.push(l());
+    m.find('b').append('5'); await nextFrame(); r.push(l());
+    return r;
+  });
+  // A chip that the page removes at remove.
+  for (const forwarded of [false, true]) {
+    await step('focus after the removal of a chip, forwarded ' + forwarded, async () => {
+      const m = await mount((c) => '<mx-chip-set aria-label="S">' + c + '</mx-chip-set>', '<mx-input-chip id="a">A</mx-input-chip><mx-input-chip id="b">B</mx-input-chip><mx-input-chip id="c">C</mx-input-chip>', forwarded);
+      for (const c of m.findAll('mx-input-chip')) c.addEventListener('remove', () => c.remove());
+      m.find('#b').focus(); await userEvent.keyboard('{Delete}'); await nextFrame();
+      return [m.findAll('mx-input-chip').map((c) => c.id), deepActive()];
+    });
+  }
+
+  // Tooltips by the pointer and focus.
+  const T = (c: string) => '<mx-rich-tooltip>' + c + '</mx-rich-tooltip>';
+  const TS = '<slot></slot><slot name="supporting-text" slot="supporting-text"></slot><slot name="action" slot="action"></slot>';
+  const TC = '<button id="anchor">Save</button><span slot="supporting-text">Text text</span><button id="action" slot="action">More</button>';
+  for (const forwarded of [false, true]) {
+    const open = (m: Mounted) => m.find('mx-rich-tooltip').open;
+    await step('tooltip, pointer from the anchor to the popover and away, forwarded ' + forwarded, async () => {
+      const m = await mount(T, TC, forwarded, TS);
+      const r: unknown[] = [];
+      await commands.pointerMove(...centre(m.find('#anchor')), 1); await wait(400); r.push(open(m));
+      await commands.pointerMove(...centre(m.find('#action')), 1); await wait(1700); r.push(open(m));
+      await commands.pointerMove(...centre(m.find('span')), 1); await wait(1700); r.push(open(m));
+      await commands.pointerMove(700, 700, 1); await wait(1000); r.push(open(m)); await wait(800); r.push(open(m));
+      return r;
+    });
+    await step('tooltip, focus anchor, action, away, forwarded ' + forwarded, async () => {
+      const m = await mount(T, TC, forwarded, TS); const other = document.createElement('button'); document.body.append(other);
+      const r: unknown[] = [];
+      await userEvent.keyboard('{Shift}'); m.find('#anchor').focus(); r.push(open(m)); await wait(1700); r.push(open(m));
+      m.find('#action').focus(); await wait(1700); r.push(open(m)); m.find('#anchor').focus(); await wait(1700); r.push(open(m));
+      other.focus(); await wait(1000); r.push(open(m)); await wait(800); r.push(open(m));
+      return r;
+    });
+    await step('tooltip, disabled anchor, hover and leave, forwarded ' + forwarded, async () => {
+      const m = await mount(T, TC.replace('id="anchor"', 'id="anchor" disabled'), forwarded, TS);
+      const r: unknown[] = [];
+      await commands.pointerMove(...centre(m.find('#anchor')), 1); await wait(400); r.push(open(m));
+      await commands.pointerMove(700, 700, 1); await wait(1800); r.push(open(m));
+      return r;
+    });
+    await step('tooltip, anchor replaced under the pointer, forwarded ' + forwarded, async () => {
+      const m = await mount(T, TC, forwarded, TS);
+      const r: unknown[] = [];
+      await commands.pointerMove(...centre(m.find('#anchor')), 1); await wait(400); r.push(open(m));
+      const old = m.find('#anchor'); const neu = old.cloneNode(true) as HTMLElement; old.replaceWith(neu); await wait(1700); r.push(open(m));
+      await commands.pointerMove(700, 700, 1); await wait(1800); r.push(open(m), neu.ariaDescribedByElements?.length, old.getAttributeNames());
+      return r;
+    });
+  }
+  await step('nested tooltips do not matter; slot in button, focus', async () => {
+    const m = createWrapper(T('<div id="anchor" tabindex="0"><slot></slot></div><span slot="supporting-text">x</span>'), '<b>Save</b>');
+    await nextFrame(); await commands.pointerMove(...centre(m.find('b')), 1); await wait(400); const r: unknown[] = [m.find('mx-rich-tooltip').open];
+    await commands.pointerMove(700, 700, 1); await wait(1800); r.push(m.find('mx-rich-tooltip').open);
+    return r;
+  });
+  // The select's list and a page's focusable content.
+  for (const forwarded of [false, true]) {
+    await step('select, press on an option, forwarded ' + forwarded, async () => {
+      const m = await mount((c) => '<mx-select aria-label="N" value="1">' + c + '</mx-select>', '<mx-option value="1">One</mx-option><mx-option value="2">Two</mx-option>', forwarded);
+      const s = m.find('mx-select');
+      await commands.pointerPress(...centre(s)); await commands.pointerRelease(); await wait(300);
+      const r: unknown[] = [s.matches(':state(open)')];
+      await commands.pointerPress(...centre(m.findAll('mx-option')[1]!)); r.push(s.matches(':state(open)')); await commands.pointerRelease(); await wait(50);
+      r.push(s.matches(':state(open)'), s.shadowRoot!.querySelector('.input')!.textContent);
+      return r;
+    });
+  }
+  out.push(server.browser);
+  await commands.writeFile('zz-out/case-NAME.txt', out.join('\n') + '\n');
+  expect(out.length).toBeGreaterThan(0);
+});

@@ -1,0 +1,325 @@
+# Readings of the second recheck at ffc1e0136, 2026-12-28. Playwright's Chromium, Firefox and WebKit.
+# The probes are ../probes/recheck-2-*.browser.test.ts.txt and the ones of the recheck and the plan. They ran in packages/material-x/tests with core built from the same tree.
+# "before" is the source of useRovingTabindex.ts, useRemovedFocus.ts and useTooltipBehavior.ts at 7a670a336, "after" is ffc1e0136.
+
+## 1. Unmutated files
+core, useRovingTabindex: chromium 223 passed, firefox 223 passed, webkit 223 passed
+material-x, 26 files: chromium 1233 passed, 3 skipped; firefox 1169 passed, 67 skipped; webkit 1160 passed, 76 skipped
+Firefox's and WebKit's runs overlapped, and other sessions used the machine.
+tests/button-group/button-group-disabled.browser.test.ts
+tests/button-group/button-group-first-frame.browser.test.ts
+tests/button-group/button-group-late-switch.browser.test.ts
+tests/button-group/button-group-leave.browser.test.ts
+tests/button-group/button-group-order.browser.test.ts
+tests/button-group/button-group-press-styles.browser.test.ts
+tests/button-group/button-group-rtl.browser.test.ts
+tests/button-group/button-group-switch-order.browser.test.ts
+tests/button-group/button-group-target.browser.test.ts
+tests/button-group/button-group.browser.test.ts
+tests/chip/chip-set.browser.test.ts
+tests/chip/chip.browser.test.ts
+tests/forwarded-children.browser.test.ts
+tests/forwarded-slots.browser.test.ts
+tests/parent-child-sequences.browser.test.ts
+tests/parent-child.browser.test.ts
+tests/roving-children.browser.test.ts
+tests/search/search-bar.browser.test.ts
+tests/search/search-view-motion.browser.test.ts
+tests/search/search-view-window.browser.test.ts
+tests/search/search-view.browser.test.ts
+tests/tabs/link-tabs.browser.test.ts
+tests/tabs/tabs-reduced-motion.browser.test.ts
+tests/tabs/tabs.browser.test.ts
+tests/toolbar/toolbar.browser.test.ts
+tests/tooltip/tooltip-forwarded.browser.test.ts
+
+## 2. The same seeded steps before and after the repair (recheck-2-trace), 2816 readings in each engine
+# Eight kinds of parent and child, direct and in a closed wrapper: add, remove, hidden, disabled, display none, select, hidden on the slot, the section drawn or not, focus(), Tab, Shift+Tab, the keys.
+# Only the lines that differ. "can" is whether an item could take focus at the reading, by the probe's own check.
+chromium
+32 mx-button before none, after one, can=none drawn true
+5 mx-button before none, after one, can=some drawn true
+11 mx-button before none, after one, can=none drawn false
+2 mx-button before none, after one, can=some drawn false
+13 mx-tab before none, after one, can=none drawn false
+33 mx-tab before none, after one, can=none drawn true
+7 mx-tab before none, after one, can=some drawn true
+4 mx-tab before none, after one, can=some drawn false
+1 mx-tab FOCUS differs
+17 mx-link-tab before none, after one, can=none drawn true
+3 mx-link-tab before none, after one, can=none drawn false
+3 mx-link-tab before none, after one, can=some drawn false
+2 mx-link-tab before none, after one, can=some drawn true
+4 mx-filter-chip before none, after one, can=none drawn false
+6 mx-filter-chip before none, after one, can=none drawn true
+4 mx-filter-chip before none, after one, can=some drawn false
+18 mx-input-chip before none, after one, can=none drawn true
+6 mx-input-chip before none, after one, can=none drawn false
+13 mx-switch-button before none, after one, can=none drawn true
+5 mx-switch-button before none, after one, can=none drawn false
+1 mx-switch-button before none, after one, can=some drawn false
+3 mx-switch-button before none, after one, can=some drawn true
+21 mx-list-button-item before none, after one, can=none drawn true
+6 mx-list-button-item before none, after one, can=none drawn false
+7 mx-list-button-item before none, after one, can=some drawn true
+12 mx-list-button-item FOCUS differs
+
+firefox
+32 mx-button before none, after one, can=none drawn true
+5 mx-button before none, after one, can=some drawn true
+11 mx-button before none, after one, can=none drawn false
+2 mx-button before none, after one, can=some drawn false
+13 mx-tab before none, after one, can=none drawn false
+33 mx-tab before none, after one, can=none drawn true
+7 mx-tab before none, after one, can=some drawn true
+4 mx-tab before none, after one, can=some drawn false
+1 mx-tab FOCUS differs
+17 mx-link-tab before none, after one, can=none drawn true
+3 mx-link-tab before none, after one, can=none drawn false
+3 mx-link-tab before none, after one, can=some drawn false
+2 mx-link-tab before none, after one, can=some drawn true
+4 mx-filter-chip before none, after one, can=none drawn false
+6 mx-filter-chip before none, after one, can=none drawn true
+4 mx-filter-chip before none, after one, can=some drawn false
+18 mx-input-chip before none, after one, can=none drawn true
+6 mx-input-chip before none, after one, can=none drawn false
+13 mx-switch-button before none, after one, can=none drawn true
+5 mx-switch-button before none, after one, can=none drawn false
+1 mx-switch-button before none, after one, can=some drawn false
+3 mx-switch-button before none, after one, can=some drawn true
+21 mx-list-button-item before none, after one, can=none drawn true
+6 mx-list-button-item before none, after one, can=none drawn false
+7 mx-list-button-item before none, after one, can=some drawn true
+
+webkit
+32 mx-button before none, after one, can=none drawn true
+5 mx-button before none, after one, can=some drawn true
+5 mx-button before none, after one, can=none drawn false
+30 mx-tab before none, after one, can=none drawn true
+4 mx-tab before none, after one, can=some drawn true
+2 mx-tab before none, after one, can=some drawn false
+5 mx-tab before none, after one, can=none drawn false
+15 mx-link-tab before none, after one, can=none drawn true
+10 mx-link-tab before none, after one, can=none drawn false
+2 mx-link-tab before none, after one, can=some drawn true
+6 mx-filter-chip before none, after one, can=none drawn true
+12 mx-filter-chip before none, after one, can=none drawn false
+18 mx-input-chip before none, after one, can=none drawn true
+6 mx-input-chip before none, after one, can=none drawn false
+13 mx-switch-button before none, after one, can=none drawn true
+3 mx-switch-button before none, after one, can=some drawn true
+20 mx-list-button-item before none, after one, can=none drawn true
+5 mx-list-button-item before none, after one, can=none drawn false
+4 mx-list-button-item before none, after one, can=some drawn true
+
+# mx-tab FOCUS differs, in Chromium and Firefox: Tab reaches the tab after, and skipped the component before.
+# mx-list-button-item FOCUS differs, 12 in Chromium alone: the tab stops are the same. The first is the Tab of run 0, which reaches a result after and none before. A second run after gives the same 2816 lines.
+# The other 11 are in run 5. Run 5 alone in a page of its own: no line differs between before and after.
+
+## 3. The focus after a chip's removal (recheck-2-chips), after. The same lines in the three engines.
+mx-assist-chip plain next: a.primary -> x.host | focusin x | x:0 c:-1/-1
+mx-assist-chip plain before: a.primary -> x.host | focusin x | c:-1/-1 x:0
+mx-assist-chip disabled next: a.primary -> c.primary | focusin c | x:-1 c:0/-1
+mx-assist-chip disabled before: a.primary -> c.primary | focusin c | c:0/-1 x:-1
+mx-assist-chip hidden next: a.primary -> c.primary | focusin c | x:-1 c:0/-1
+mx-assist-chip hidden before: a.primary -> c.primary | focusin c | c:0/-1 x:-1
+mx-assist-chip style="display: none" next: a.primary -> c.primary | focusin c | x:-1 c:0/-1
+mx-assist-chip style="display: none" before: a.primary -> c.primary | focusin c | c:0/-1 x:-1
+mx-assist-chip style="visibility: hidden" next: a.primary -> c.primary | focusin c | x:-1 c:0/-1
+mx-assist-chip style="visibility: hidden" before: a.primary -> c.primary | focusin c | c:0/-1 x:-1
+mx-assist-chip inert next: a.primary -> c.primary | focusin c | x:-1 c:0/-1
+mx-assist-chip inert before: a.primary -> c.primary | focusin c | c:0/-1 x:-1
+mx-assist-chip removeonly next: a.primary -> x.host | focusin x | x:0 c:-1/-1
+mx-assist-chip removeonly before: a.primary -> x.host | focusin x | c:-1/-1 x:0
+mx-filter-chip plain next: a.primary -> x.host | focusin x | x:0 c:-1/-1
+mx-filter-chip plain before: a.primary -> x.host | focusin x | c:-1/-1 x:0
+mx-filter-chip disabled next: a.primary -> c.primary | focusin c | x:-1 c:0/-1
+mx-filter-chip disabled before: a.primary -> c.primary | focusin c | c:0/-1 x:-1
+mx-filter-chip hidden next: a.primary -> c.primary | focusin c | x:-1 c:0/-1
+mx-filter-chip hidden before: a.primary -> c.primary | focusin c | c:0/-1 x:-1
+mx-filter-chip style="display: none" next: a.primary -> c.primary | focusin c | x:-1 c:0/-1
+mx-filter-chip style="display: none" before: a.primary -> c.primary | focusin c | c:0/-1 x:-1
+mx-filter-chip style="visibility: hidden" next: a.primary -> c.primary | focusin c | x:-1 c:0/-1
+mx-filter-chip style="visibility: hidden" before: a.primary -> c.primary | focusin c | c:0/-1 x:-1
+mx-filter-chip inert next: a.primary -> c.primary | focusin c | x:-1 c:0/-1
+mx-filter-chip inert before: a.primary -> c.primary | focusin c | c:0/-1 x:-1
+mx-filter-chip removeonly next: a.primary -> x.host | focusin x | x:0 c:-1/-1
+mx-filter-chip removeonly before: a.primary -> x.host | focusin x | c:-1/-1 x:0
+mx-input-chip plain next: a.primary -> x.primary | focusin x | x:0/-1 c:-1/-1
+mx-input-chip plain before: a.primary -> x.primary | focusin x | c:-1/-1 x:0/-1
+mx-input-chip disabled next: a.primary -> c.primary | focusin c | x:-1/-1 c:0/-1
+mx-input-chip disabled before: a.primary -> c.primary | focusin c | c:0/-1 x:-1/-1
+mx-input-chip hidden next: a.primary -> c.primary | focusin c | x:-1/-1 c:0/-1
+mx-input-chip hidden before: a.primary -> c.primary | focusin c | c:0/-1 x:-1/-1
+mx-input-chip style="display: none" next: a.primary -> c.primary | focusin c | x:-1/-1 c:0/-1
+mx-input-chip style="display: none" before: a.primary -> c.primary | focusin c | c:0/-1 x:-1/-1
+mx-input-chip style="visibility: hidden" next: a.primary -> c.primary | focusin c | x:-1/-1 c:0/-1
+mx-input-chip style="visibility: hidden" before: a.primary -> c.primary | focusin c | c:0/-1 x:-1/-1
+mx-input-chip inert next: a.primary -> c.primary | focusin c | x:-1/-1 c:0/-1
+mx-input-chip inert before: a.primary -> c.primary | focusin c | c:0/-1 x:-1/-1
+mx-input-chip removeonly next: a.primary -> x.remove | focusin x | x:-1/0 c:-1/-1
+mx-input-chip removeonly before: a.primary -> x.remove | focusin x | c:-1/-1 x:-1/0
+mx-suggestion-chip plain next: a.primary -> x.host | focusin x | x:0 c:-1/-1
+mx-suggestion-chip plain before: a.primary -> x.host | focusin x | c:-1/-1 x:0
+mx-suggestion-chip disabled next: a.primary -> c.primary | focusin c | x:-1 c:0/-1
+mx-suggestion-chip disabled before: a.primary -> c.primary | focusin c | c:0/-1 x:-1
+mx-suggestion-chip hidden next: a.primary -> c.primary | focusin c | x:-1 c:0/-1
+mx-suggestion-chip hidden before: a.primary -> c.primary | focusin c | c:0/-1 x:-1
+mx-suggestion-chip style="display: none" next: a.primary -> c.primary | focusin c | x:-1 c:0/-1
+mx-suggestion-chip style="display: none" before: a.primary -> c.primary | focusin c | c:0/-1 x:-1
+mx-suggestion-chip style="visibility: hidden" next: a.primary -> c.primary | focusin c | x:-1 c:0/-1
+mx-suggestion-chip style="visibility: hidden" before: a.primary -> c.primary | focusin c | c:0/-1 x:-1
+mx-suggestion-chip inert next: a.primary -> c.primary | focusin c | x:-1 c:0/-1
+mx-suggestion-chip inert before: a.primary -> c.primary | focusin c | c:0/-1 x:-1
+mx-suggestion-chip removeonly next: a.primary -> x.host | focusin x | x:0 c:-1/-1
+mx-suggestion-chip removeonly before: a.primary -> x.host | focusin x | c:-1/-1 x:0
+every other chip disabled: a.primary -> body | focusin  | b:-1/-1 c:-1
+the last chip: a.primary -> body | focusin  | 
+two in the way, forward then back: a.primary -> z.primary | focusin z | z:0/-1 y:-1/-1 b:-1/-1 c:-1/-1
+back takes the nearest: a.primary -> y.primary | focusin y | z:-1/-1 y:0/-1
+focus moved out in the handler, before the removal: a.primary -> b.primary | focusin out,b | b:0/-1
+focus moved out in the handler, after the removal: a.primary -> b.primary | focusin out,b | b:0/-1
+focus moved out after the handler has set a timer for the removal, before it runs: a.primary -> b.primary | focusin out,b | b:0/-1
+focus moved out 20 ms before the removal: a.primary -> out | focusin out | b:0/-1
+  then out
+removed 20 ms later: a.primary -> c.primary | focusin c | b:-1/-1 c:0/-1
+  then c.primary
+the next chip moves focus out in its focus listener: a.primary -> c.primary | focusin out,c | b:-1/-1 c:0/-1
+the set moves focus out in its focusin listener: a.primary -> out | focusin b,out,c,out | b:-1/-1 c:0/-1
+Enter on the remove button: a.remove -> c.primary | focusin c | b:-1/-1 c:0/-1
+
+## 4. The lines of section 3 that differ before the repair, the same in the three engines. This run has no lines with a timer of 0 ms or of 20 ms without a hidden chip.
+mx-assist-chip style="display: none" next: a.primary -> body | focusin  | x:-1 c:0/-1
+mx-assist-chip style="display: none" before: a.primary -> body | focusin  | c:0/-1 x:-1
+mx-assist-chip style="visibility: hidden" next: a.primary -> body | focusin  | x:0 c:-1/-1
+mx-assist-chip style="visibility: hidden" before: a.primary -> body | focusin  | c:0/-1 x:-1
+mx-assist-chip inert next: a.primary -> body | focusin  | x:0 c:-1/-1
+mx-assist-chip inert before: a.primary -> body | focusin  | c:0/-1 x:-1
+mx-filter-chip style="display: none" next: a.primary -> body | focusin  | x:-1 c:0/-1
+mx-filter-chip style="display: none" before: a.primary -> body | focusin  | c:0/-1 x:-1
+mx-filter-chip style="visibility: hidden" next: a.primary -> body | focusin  | x:0 c:-1/-1
+mx-filter-chip style="visibility: hidden" before: a.primary -> body | focusin  | c:0/-1 x:-1
+mx-filter-chip inert next: a.primary -> body | focusin  | x:0 c:-1/-1
+mx-filter-chip inert before: a.primary -> body | focusin  | c:0/-1 x:-1
+mx-input-chip style="display: none" next: a.primary -> body | focusin  | x:-1/-1 c:0/-1
+mx-input-chip style="display: none" before: a.primary -> body | focusin  | c:0/-1 x:-1/-1
+mx-input-chip style="visibility: hidden" next: a.primary -> body | focusin  | x:0/-1 c:-1/-1
+mx-input-chip style="visibility: hidden" before: a.primary -> body | focusin  | c:0/-1 x:-1/-1
+mx-input-chip inert next: a.primary -> body | focusin  | x:0/-1 c:-1/-1
+mx-input-chip inert before: a.primary -> body | focusin  | c:0/-1 x:-1/-1
+mx-suggestion-chip style="display: none" next: a.primary -> body | focusin  | x:-1 c:0/-1
+mx-suggestion-chip style="display: none" before: a.primary -> body | focusin  | c:0/-1 x:-1
+mx-suggestion-chip style="visibility: hidden" next: a.primary -> body | focusin  | x:0 c:-1/-1
+mx-suggestion-chip style="visibility: hidden" before: a.primary -> body | focusin  | c:0/-1 x:-1
+mx-suggestion-chip inert next: a.primary -> body | focusin  | x:0 c:-1/-1
+mx-suggestion-chip inert before: a.primary -> body | focusin  | c:0/-1 x:-1
+removed 20 ms later: a.primary -> body | focusin  | b:-1/-1 c:0/-1
+  then body
+the next chip moves focus out in its focus listener: a.primary -> out | focusin out | b:0/-1 c:-1/-1
+the set moves focus out in its focusin listener: a.primary -> out | focusin b,out | b:0/-1 c:-1/-1
+Enter on the remove button: a.remove -> body | focusin  | b:-1/-1 c:0/-1
+## 5. The recheck's 64 cases of a component that isn't drawn, WebKit (recheck-parity): 0SKIP
+ok   mx-docked-toolbar, own children hidden, hidden from the start, alone: X:none, Tab: X
+ok   mx-docked-toolbar, own children hidden, hidden from the start, with a visible one beside it: X:none Y:-1, Tab: X
+ok   mx-docked-toolbar, own children hidden, hidden while drawn, alone: X:none, Tab: X
+ok   mx-docked-toolbar, own children hidden, hidden while drawn, with a visible one beside it: X:-1 Y:none, Tab: Y
+ok   mx-docked-toolbar, slot, open, hidden from the start, alone: X:none, Tab: X
+ok   mx-docked-toolbar, slot, open, hidden from the start, with a visible one beside it: X:-1 Y:none, Tab: Y
+ok   mx-docked-toolbar, slot, open, hidden while drawn, alone: X:none, Tab: X
+ok   mx-docked-toolbar, slot, open, hidden while drawn, with a visible one beside it: X:-1 Y:none, Tab: Y
+ok   mx-docked-toolbar, slot, closed, hidden from the start, alone: X:none, Tab: X
+ok   mx-docked-toolbar, slot, closed, hidden from the start, with a visible one beside it: X:-1 Y:none, Tab: Y
+ok   mx-docked-toolbar, slot, closed, hidden while drawn, alone: X:none, Tab: X
+ok   mx-docked-toolbar, slot, closed, hidden while drawn, with a visible one beside it: X:-1 Y:none, Tab: Y
+ok   mx-tabs, own children hidden, hidden from the start, alone: X:none, Tab: X
+ok   mx-tabs, own children hidden, hidden from the start, with a visible one beside it: X:none Y:-1, Tab: X
+ok   mx-tabs, own children hidden, hidden while drawn, alone: X:none, Tab: X
+ok   mx-tabs, own children hidden, hidden while drawn, with a visible one beside it: X:-1 Y:none, Tab: Y
+ok   mx-tabs, slot, open, hidden from the start, alone: X:none, Tab: X
+ok   mx-tabs, slot, open, hidden from the start, with a visible one beside it: X:-1 Y:none, Tab: Y
+ok   mx-tabs, slot, open, hidden while drawn, alone: X:none, Tab: X
+ok   mx-tabs, slot, open, hidden while drawn, with a visible one beside it: X:-1 Y:none, Tab: Y
+ok   mx-tabs, slot, closed, hidden from the start, alone: X:none, Tab: X
+ok   mx-tabs, slot, closed, hidden from the start, with a visible one beside it: X:-1 Y:none, Tab: Y
+ok   mx-tabs, slot, closed, hidden while drawn, alone: X:none, Tab: X
+ok   mx-tabs, slot, closed, hidden while drawn, with a visible one beside it: X:-1 Y:none, Tab: Y
+ok   mx-chip-set, own children hidden, hidden from the start, alone: X:none, Tab: X
+ok   mx-chip-set, own children hidden, hidden from the start, with a visible one beside it: X:none Y:-1, Tab: X
+ok   mx-chip-set, own children hidden, hidden while drawn, alone: X:none, Tab: X
+ok   mx-chip-set, own children hidden, hidden while drawn, with a visible one beside it: X:-1 Y:none, Tab: Y
+ok   mx-chip-set, slot, open, hidden from the start, alone: X:none, Tab: X
+ok   mx-chip-set, slot, open, hidden from the start, with a visible one beside it: X:-1 Y:none, Tab: Y
+ok   mx-chip-set, slot, open, hidden while drawn, alone: X:none, Tab: X
+ok   mx-chip-set, slot, open, hidden while drawn, with a visible one beside it: X:-1 Y:none, Tab: Y
+ok   mx-chip-set, slot, closed, hidden from the start, alone: X:none, Tab: X
+ok   mx-chip-set, slot, closed, hidden from the start, with a visible one beside it: X:-1 Y:none, Tab: Y
+ok   mx-chip-set, slot, closed, hidden while drawn, alone: X:none, Tab: X
+ok   mx-chip-set, slot, closed, hidden while drawn, with a visible one beside it: X:-1 Y:none, Tab: Y
+ok   mx-connected-button-group, own children hidden, hidden from the start, alone: X:none, Tab: X
+ok   mx-connected-button-group, own children hidden, hidden from the start, with a visible one beside it: X:none Y:-1, Tab: X
+ok   mx-connected-button-group, own children hidden, hidden while drawn, alone: X:none, Tab: X
+ok   mx-connected-button-group, own children hidden, hidden while drawn, with a visible one beside it: X:-1 Y:none, Tab: Y
+ok   mx-connected-button-group, slot, open, hidden from the start, alone: X:none, Tab: X
+ok   mx-connected-button-group, slot, open, hidden from the start, with a visible one beside it: X:-1 Y:none, Tab: Y
+ok   mx-connected-button-group, slot, open, hidden while drawn, alone: X:none, Tab: X
+ok   mx-connected-button-group, slot, open, hidden while drawn, with a visible one beside it: X:-1 Y:none, Tab: Y
+ok   mx-connected-button-group, slot, closed, hidden from the start, alone: X:none, Tab: X
+ok   mx-connected-button-group, slot, closed, hidden from the start, with a visible one beside it: X:-1 Y:none, Tab: Y
+ok   mx-connected-button-group, slot, closed, hidden while drawn, alone: X:none, Tab: X
+ok   mx-connected-button-group, slot, closed, hidden while drawn, with a visible one beside it: X:-1 Y:none, Tab: Y
+ok   mx-search-view, own children hidden, hidden from the start, alone: X:0, Tab: X
+ok   mx-search-view, own children hidden, hidden from the start, with a visible one beside it: X:0 Y:-1, Tab: X
+ok   mx-search-view, own children hidden, hidden while drawn, alone: X:0, Tab: X
+ok   mx-search-view, own children hidden, hidden while drawn, with a visible one beside it: X:-1 Y:0, Tab: Y
+ok   mx-search-view, own list hidden, hidden from the start, alone: X:0, Tab: X
+ok   mx-search-view, own list hidden, hidden from the start, with a visible one beside it: X:-1 Y:0, Tab: Y
+ok   mx-search-view, own list hidden, hidden while drawn, alone: X:0, Tab: X
+ok   mx-search-view, own list hidden, hidden while drawn, with a visible one beside it: X:-1 Y:0, Tab: Y
+ok   mx-search-view, slot, open, hidden from the start, alone: X:0, Tab: X
+ok   mx-search-view, slot, open, hidden from the start, with a visible one beside it: X:-1 Y:0, Tab: Y
+ok   mx-search-view, slot, open, hidden while drawn, alone: X:0, Tab: X
+ok   mx-search-view, slot, open, hidden while drawn, with a visible one beside it: X:-1 Y:0, Tab: Y
+ok   mx-search-view, slot, closed, hidden from the start, alone: X:0, Tab: X
+ok   mx-search-view, slot, closed, hidden from the start, with a visible one beside it: X:-1 Y:0, Tab: Y
+ok   mx-search-view, slot, closed, hidden while drawn, alone: X:0, Tab: X
+ok   mx-search-view, slot, closed, hidden while drawn, with a visible one beside it: X:-1 Y:0, Tab: Y
+
+## 6. The plan's probes undrawn and undrawn-direct, WebKit
+tabs, the third is selected, their slot is shown, open: A:-1 B:-1 C:none, Tab: C
+tabs, the third is selected, their slot is shown, closed: A:-1 B:-1 C:none, Tab: C
+tabs, the third is selected and alone in the slot that is shown, open: A:none B:-1 C:-1, Tab: A
+tabs, the third is selected and alone in the slot that is shown, closed: A:none B:-1 C:-1, Tab: A
+toolbar, a first button with display none, then a slot that is shown, open: A:none B:-1, Tab: body
+toolbar, a first button with display none, then a slot that is shown, closed: A:none B:-1, Tab: body
+toolbar, a slot that is shown, then a button with display none, open: B:none A:-1, Tab: B
+toolbar, a slot that is shown, then a button with display none, closed: B:none A:-1, Tab: B
+toolbar, every button with display none, open: A:none B:-1, Tab: body
+toolbar, every button with display none, closed: A:none B:-1, Tab: body
+toolbar, the slot stays hidden, open: A:-1, Tab: body
+toolbar, the slot stays hidden, closed: A:-1, Tab: body
+checkVisibility() of a drawn chip: mx-assist-chip false, mx-filter-chip false, mx-input-chip true, mx-suggestion-chip false
+no wrapper, the first button with hidden, the second shown while not drawn: Tab reaches b
+no wrapper, the first button with display none, the second shown while not drawn: Tab reaches body
+
+## 7. The search view by the frames before its opening, WebKit (recheck-when): the item has tabindex 0 in all 96 readings
+
+## 8. Random changes with hidden slots, a wrapped component beside a direct one (recheck-hidden)
+chromium: ALL 6722 readings, 0 differ
+firefox: ALL 6722 readings, 0 differ
+webkit: ALL 6722 readings, 28 differ
+search open: 150 readings, 9 differ, 0 with several stops
+search closed: 164 readings, 7 differ, 0 with several stops
+search two: 162 readings, 1 differ, 0 with several stops
+search two-closed: 162 readings, 2 differ, 0 with several stops
+search before: 164 readings, 5 differ, 0 with several stops
+search fallback: 174 readings, 4 differ, 0 with several stops
+## 9. tabIndex set on a focused button with display none, before the next frame (recheck-2-fixup)
+chromium
+tabIndex = 0 on the focused, hidden button: focusout, matches false
+tabIndex = -1 on the focused, hidden button: focusout, matches false
+firefox
+tabIndex = 0 on the focused, hidden button: no focusout, matches true
+tabIndex = -1 on the focused, hidden button: no focusout, matches true
+webkit
+tabIndex = 0 on the focused, hidden button: no focusout, matches true
+tabIndex = -1 on the focused, hidden button: no focusout, matches true
