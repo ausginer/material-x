@@ -1,0 +1,6 @@
+
+import {createRequire} from 'node:module';import {brotliCompressSync} from 'node:zlib';import {WT} from './lib.mjs';
+const req=createRequire(WT+'/package.json');const {rolldown}=await import(req.resolve('rolldown').replace(/index\.cjs$/,'index.mjs')).catch(()=>req('rolldown'));
+const size=async(src)=>{const b=await rolldown({input:'entry',platform:'browser',plugins:[{name:'entry',resolveId:(i)=>i==='entry'?i:null,load:(i)=>i==='entry'?src:null}]});const {output}=await b.generate({format:'esm',minify:true});return output.reduce((n,c)=>n+brotliCompressSync(c.code??c.source).length,0);};
+const M=WT+'/packages/material-x/',P="import '"+M+"date-picker/modal-date-picker.js';",D="export {draggable} from '"+WT+"/packages/drag/draggable.js';";
+console.log('picker',await size(P),'picker and draggable',await size(P+D),'draggable',await size(D),'useScrollPool alone',await size("export * from '"+M+"date-picker/hooks/useScrollPool.js';"));

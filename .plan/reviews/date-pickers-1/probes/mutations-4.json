@@ -1,338 +1,338 @@
 [
- [
-  "M1",
-  "only a scroll that code started is watched",
-  "tests/date-picker/modal-date-picker-scroll.browser.test.ts",
-  "DP-65",
   [
-   [
-    "date-picker/hooks/useScrollPool.ts",
-    "const watch = () => {\n    if (horizontal) {",
-    "const watch = () => {\n    if (horizontal && target !== null) {"
-   ]
-  ]
- ],
- [
-  "M2",
-  "3.6px counts as in place",
-  "tests/date-picker/modal-date-picker-scroll.browser.test.ts",
-  "DP-65",
+    "M1",
+    "only a scroll that code started is watched",
+    "tests/date-picker/modal-date-picker-scroll.browser.test.ts",
+    "DP-65",
+    [
+      [
+        "date-picker/hooks/useScrollPool.ts",
+        "const watch = () => {\n    if (horizontal) {",
+        "const watch = () => {\n    if (horizontal && target !== null) {"
+      ]
+    ]
+  ],
   [
-   [
-    "date-picker/hooks/useScrollPool.ts",
-    "const TOLERANCE = 0.5;",
-    "const TOLERANCE = 3.6;"
-   ]
-  ]
- ],
- [
-  "M3",
-  "a jump forgets its month once it is placed",
-  "tests/date-picker/modal-date-picker-scroll.browser.test.ts",
-  "DP-66",
+    "M2",
+    "3.6px counts as in place",
+    "tests/date-picker/modal-date-picker-scroll.browser.test.ts",
+    "DP-65",
+    [
+      [
+        "date-picker/hooks/useScrollPool.ts",
+        "const TOLERANCE = 0.5;",
+        "const TOLERANCE = 3.6;"
+      ]
+    ]
+  ],
   [
-   [
-    "date-picker/hooks/useScrollPool.ts",
-    "    show(row, false, hadFocus);\n    watch();\n  };",
-    "    show(row, false, hadFocus);\n    if (!isSmooth) {\n      target = null;\n    }\n    watch();\n  };"
-   ]
-  ]
- ],
- [
-  "M4",
-  "the focus stays where the redrawn days put it",
-  "tests/date-picker/modal-date-picker-scroll.browser.test.ts",
-  "DP-66",
+    "M3",
+    "a jump forgets its month once it is placed",
+    "tests/date-picker/modal-date-picker-scroll.browser.test.ts",
+    "DP-66",
+    [
+      [
+        "date-picker/hooks/useScrollPool.ts",
+        "    show(row, false, hadFocus);\n    watch();\n  };",
+        "    show(row, false, hadFocus);\n    if (!isSmooth) {\n      target = null;\n    }\n    watch();\n  };"
+      ]
+    ]
+  ],
   [
-   [
-    "date-picker/hooks/useScrollPool.ts",
-    "if (isFocusLost) {",
-    "if (isFocusLost && rowSize < 0) {"
-   ]
-  ]
- ],
- [
-  "M5",
-  "the focus is taken from where the user moved it",
-  "tests/date-picker/modal-date-picker-scroll.browser.test.ts",
-  "DP-66",
+    "M4",
+    "the focus stays where the redrawn days put it",
+    "tests/date-picker/modal-date-picker-scroll.browser.test.ts",
+    "DP-66",
+    [
+      [
+        "date-picker/hooks/useScrollPool.ts",
+        "if (isFocusLost) {",
+        "if (isFocusLost && rowSize < 0) {"
+      ]
+    ]
+  ],
   [
-   [
-    "date-picker/hooks/useScrollPool.ts",
-    "if (!host.shadowRoot!.activeElement) {",
-    "if (rowSize > 0) {"
-   ]
-  ]
- ],
- [
-  "M6",
-  "a return places no month",
-  "tests/date-picker/modal-date-picker-scroll.browser.test.ts",
-  "DP-67",
+    "M5",
+    "the focus is taken from where the user moved it",
+    "tests/date-picker/modal-date-picker-scroll.browser.test.ts",
+    "DP-66",
+    [
+      [
+        "date-picker/hooks/useScrollPool.ts",
+        "if (!host.shadowRoot!.activeElement) {",
+        "if (rowSize > 0) {"
+      ]
+    ]
+  ],
   [
-   [
-    "date-picker/hooks/useScrollPool.ts",
-    "if (isDrawn && !wasDrawn) {",
-    "if (isDrawn && !wasDrawn && rowSize < 0) {"
-   ]
-  ]
- ],
- [
-  "M6+M3",
-  "a return places no month, and a jump forgets its month",
-  "tests/date-picker/modal-date-picker-scroll.browser.test.ts",
-  "DP-67",
+    "M6",
+    "a return places no month",
+    "tests/date-picker/modal-date-picker-scroll.browser.test.ts",
+    "DP-67",
+    [
+      [
+        "date-picker/hooks/useScrollPool.ts",
+        "if (isDrawn && !wasDrawn) {",
+        "if (isDrawn && !wasDrawn && rowSize < 0) {"
+      ]
+    ]
+  ],
   [
-   [
-    "date-picker/hooks/useScrollPool.ts",
-    "if (isDrawn && !wasDrawn) {",
-    "if (isDrawn && !wasDrawn && rowSize < 0) {"
-   ],
-   [
-    "date-picker/hooks/useScrollPool.ts",
-    "    show(row, false, hadFocus);\n    watch();\n  };",
-    "    show(row, false, hadFocus);\n    if (!isSmooth) {\n      target = null;\n    }\n    watch();\n  };"
-   ]
-  ]
- ],
- [
-  "M7",
-  "the month at rest holds until a wheel or a finger",
-  "tests/date-picker/modal-date-picker-scroll.browser.test.ts",
-  "DP-69",
+    "M6+M3",
+    "a return places no month, and a jump forgets its month",
+    "tests/date-picker/modal-date-picker-scroll.browser.test.ts",
+    "DP-67",
+    [
+      [
+        "date-picker/hooks/useScrollPool.ts",
+        "if (isDrawn && !wasDrawn) {",
+        "if (isDrawn && !wasDrawn && rowSize < 0) {"
+      ],
+      [
+        "date-picker/hooks/useScrollPool.ts",
+        "    show(row, false, hadFocus);\n    watch();\n  };",
+        "    show(row, false, hadFocus);\n    if (!isSmooth) {\n      target = null;\n    }\n    watch();\n  };"
+      ]
+    ]
+  ],
   [
-   [
-    "date-picker/hooks/useScrollPool.ts",
-    "    target = null;\n    scroller.classList.remove('free');",
-    "    target = row;\n    scroller.classList.remove('free');"
-   ]
-  ]
- ],
- [
-  "M8",
-  "a month's place by the calendar's width",
-  "tests/date-picker/modal-date-picker-scroll.browser.test.ts",
-  "DP-37|DP-62|DP-63",
+    "M7",
+    "the month at rest holds until a wheel or a finger",
+    "tests/date-picker/modal-date-picker-scroll.browser.test.ts",
+    "DP-69",
+    [
+      [
+        "date-picker/hooks/useScrollPool.ts",
+        "    target = null;\n    scroller.classList.remove('free');",
+        "    target = row;\n    scroller.classList.remove('free');"
+      ]
+    ]
+  ],
   [
-   [
-    "date-picker/hooks/useScrollPool.ts",
-    "Math.abs(horizontal ? scroller.scrollLeft : scroller.scrollTop) / rowSize",
-    "Math.abs(horizontal ? scroller.scrollLeft : scroller.scrollTop) / (horizontal ? scroller.clientWidth || rowSize : rowSize)"
-   ],
-   [
-    "date-picker/hooks/useScrollPool.ts",
-    "const offset = row * rowSize;",
-    "const offset = row * (horizontal ? scroller.clientWidth || rowSize : rowSize);"
-   ],
-   [
-    "date-picker/styles/main.styles.css",
-    "calc((var(--_rows) - 1) * var(--_month-distance) + 100cqi)",
-    "calc(var(--_rows) * 100cqi)"
-   ],
-   [
-    "date-picker/styles/main.styles.css",
-    "inset-inline-start: calc(var(--_row) * var(--_month-distance));",
-    "inset-inline-start: calc(var(--_row) * 100cqi);"
-   ]
-  ]
- ],
- [
-  "M9",
-  "the month is placed at each new size",
-  "tests/date-picker/modal-date-picker-scroll.browser.test.ts",
-  "DP-37|DP-63",
+    "M8",
+    "a month's place by the calendar's width",
+    "tests/date-picker/modal-date-picker-scroll.browser.test.ts",
+    "DP-37|DP-62|DP-63",
+    [
+      [
+        "date-picker/hooks/useScrollPool.ts",
+        "Math.abs(horizontal ? scroller.scrollLeft : scroller.scrollTop) / rowSize",
+        "Math.abs(horizontal ? scroller.scrollLeft : scroller.scrollTop) / (horizontal ? scroller.clientWidth || rowSize : rowSize)"
+      ],
+      [
+        "date-picker/hooks/useScrollPool.ts",
+        "const offset = row * rowSize;",
+        "const offset = row * (horizontal ? scroller.clientWidth || rowSize : rowSize);"
+      ],
+      [
+        "date-picker/styles/main.styles.css",
+        "calc((var(--_rows) - 1) * var(--_month-distance) + 100cqi)",
+        "calc(var(--_rows) * 100cqi)"
+      ],
+      [
+        "date-picker/styles/main.styles.css",
+        "inset-inline-start: calc(var(--_row) * var(--_month-distance));",
+        "inset-inline-start: calc(var(--_row) * 100cqi);"
+      ]
+    ]
+  ],
   [
-   [
-    "date-picker/hooks/useScrollPool.ts",
-    "if (isDrawn && !wasDrawn) {",
-    "if (isDrawn) {"
-   ]
-  ]
- ],
- [
-  "M10",
-  "scrollend alone ends a scroll",
-  "tests/date-picker/modal-date-picker-scroll.browser.test.ts",
-  "DP-64|DP-65|DP-66",
+    "M9",
+    "the month is placed at each new size",
+    "tests/date-picker/modal-date-picker-scroll.browser.test.ts",
+    "DP-37|DP-63",
+    [
+      [
+        "date-picker/hooks/useScrollPool.ts",
+        "if (isDrawn && !wasDrawn) {",
+        "if (isDrawn) {"
+      ]
+    ]
+  ],
   [
-   [
-    "date-picker/hooks/useScrollPool.ts",
-    "const watch = () => {\n    if (horizontal) {",
-    "const watch = () => {\n    if (horizontal && rowSize < 0) {"
-   ],
-   [
-    "date-picker/hooks/useScrollPool.ts",
-    "  // The user's own scroll replaces the one",
-    "  scroller.addEventListener('scrollend', () => {\n    if (horizontal) {\n      settle();\n    }\n  });\n  // The user's own scroll replaces the one"
-   ]
-  ]
- ],
- [
-  "M11",
-  "every wheel takes the scroll over",
-  "tests/date-picker/modal-date-picker-scroll.browser.test.ts",
-  "DP-64",
+    "M10",
+    "scrollend alone ends a scroll",
+    "tests/date-picker/modal-date-picker-scroll.browser.test.ts",
+    "DP-64|DP-65|DP-66",
+    [
+      [
+        "date-picker/hooks/useScrollPool.ts",
+        "const watch = () => {\n    if (horizontal) {",
+        "const watch = () => {\n    if (horizontal && rowSize < 0) {"
+      ],
+      [
+        "date-picker/hooks/useScrollPool.ts",
+        "  // The user's own scroll replaces the one",
+        "  scroller.addEventListener('scrollend', () => {\n    if (horizontal) {\n      settle();\n    }\n  });\n  // The user's own scroll replaces the one"
+      ]
+    ]
+  ],
   [
-   [
-    "date-picker/hooks/useScrollPool.ts",
-    "if (deltaX || shiftKey) {",
-    "if (deltaX || shiftKey || rowSize > 0) {"
-   ]
-  ]
- ],
- [
-  "M12",
-  "no wheel takes the scroll over",
-  "tests/date-picker/modal-date-picker-scroll.browser.test.ts",
-  "DP-64",
+    "M11",
+    "every wheel takes the scroll over",
+    "tests/date-picker/modal-date-picker-scroll.browser.test.ts",
+    "DP-64",
+    [
+      [
+        "date-picker/hooks/useScrollPool.ts",
+        "if (deltaX || shiftKey) {",
+        "if (deltaX || shiftKey || rowSize > 0) {"
+      ]
+    ]
+  ],
   [
-   [
-    "date-picker/hooks/useScrollPool.ts",
-    "if (deltaX || shiftKey) {",
-    "if ((deltaX || shiftKey) && rowSize < 0) {"
-   ]
-  ]
- ],
- [
-  "M13",
-  "no wheel with Shift takes the scroll over",
-  "tests/date-picker/modal-date-picker-scroll.browser.test.ts",
-  "DP-64",
+    "M12",
+    "no wheel takes the scroll over",
+    "tests/date-picker/modal-date-picker-scroll.browser.test.ts",
+    "DP-64",
+    [
+      [
+        "date-picker/hooks/useScrollPool.ts",
+        "if (deltaX || shiftKey) {",
+        "if ((deltaX || shiftKey) && rowSize < 0) {"
+      ]
+    ]
+  ],
   [
-   [
-    "date-picker/hooks/useScrollPool.ts",
-    "if (deltaX || shiftKey) {",
-    "if (deltaX && !shiftKey) {"
-   ]
-  ]
- ],
- [
-  "M14",
-  "a resting finger counts as standing still",
-  "tests/date-picker/modal-date-picker-scroll.browser.test.ts",
-  "DP-64|DP-37",
+    "M13",
+    "no wheel with Shift takes the scroll over",
+    "tests/date-picker/modal-date-picker-scroll.browser.test.ts",
+    "DP-64",
+    [
+      [
+        "date-picker/hooks/useScrollPool.ts",
+        "if (deltaX || shiftKey) {",
+        "if (deltaX && !shiftKey) {"
+      ]
+    ]
+  ],
   [
-   [
-    "date-picker/hooks/useScrollPool.ts",
-    "if (isTouched || !scroller.clientHeight) {",
-    "if ((isTouched && rowSize < 0) || !scroller.clientHeight) {"
-   ]
-  ]
- ],
- [
-  "M15",
-  "a calendar that is not drawn is placed",
-  "tests/date-picker/modal-date-picker.browser.test.ts",
-  "DP-61",
+    "M14",
+    "a resting finger counts as standing still",
+    "tests/date-picker/modal-date-picker-scroll.browser.test.ts",
+    "DP-64|DP-37",
+    [
+      [
+        "date-picker/hooks/useScrollPool.ts",
+        "if (isTouched || !scroller.clientHeight) {",
+        "if ((isTouched && rowSize < 0) || !scroller.clientHeight) {"
+      ]
+    ]
+  ],
   [
-   [
-    "date-picker/hooks/useScrollPool.ts",
-    "if (isDrawn && !wasDrawn) {",
-    "if (!wasDrawn) {"
-   ]
-  ]
- ],
- [
-  "M21",
-  "a place by the width, and neither a return nor a later opening places the month",
-  "tests/date-picker/modal-date-picker.browser.test.ts",
-  "DP-61",
+    "M15",
+    "a calendar that is not drawn is placed",
+    "tests/date-picker/modal-date-picker.browser.test.ts",
+    "DP-61",
+    [
+      [
+        "date-picker/hooks/useScrollPool.ts",
+        "if (isDrawn && !wasDrawn) {",
+        "if (!wasDrawn) {"
+      ]
+    ]
+  ],
   [
-   [
-    "date-picker/hooks/useScrollPool.ts",
-    "Math.abs(horizontal ? scroller.scrollLeft : scroller.scrollTop) / rowSize",
-    "Math.abs(horizontal ? scroller.scrollLeft : scroller.scrollTop) / (horizontal ? scroller.clientWidth || rowSize : rowSize)"
-   ],
-   [
-    "date-picker/hooks/useScrollPool.ts",
-    "const offset = row * rowSize;",
-    "const offset = row * (horizontal ? scroller.clientWidth || rowSize : rowSize);"
-   ],
-   [
-    "date-picker/styles/main.styles.css",
-    "calc((var(--_rows) - 1) * var(--_month-distance) + 100cqi)",
-    "calc(var(--_rows) * 100cqi)"
-   ],
-   [
-    "date-picker/styles/main.styles.css",
-    "inset-inline-start: calc(var(--_row) * var(--_month-distance));",
-    "inset-inline-start: calc(var(--_row) * 100cqi);"
-   ],
-   [
-    "date-picker/hooks/useScrollPool.ts",
-    "if (isDrawn && !wasDrawn) {",
-    "if (isDrawn && !wasDrawn && rowSize < 0) {"
-   ],
-   [
-    "date-picker/hooks/useDateDialog.ts",
-    "    if (value === 'calendar') {\n      showDate(state.cursor, 'instant');",
-    "    if (value === 'calendar') {\n      if (!scroller.style.getPropertyValue('--_rows') || pool.shown !== getMonthIndex(state, state.cursor)) {\n        showDate(state.cursor, 'instant');\n      }"
-   ]
-  ]
- ],
- [
-  "M18",
-  "a wave on a disabled day",
-  "tests/date-picker/modal-date-picker-ripple.browser.test.ts",
-  "DP-68",
+    "M21",
+    "a place by the width, and neither a return nor a later opening places the month",
+    "tests/date-picker/modal-date-picker.browser.test.ts",
+    "DP-61",
+    [
+      [
+        "date-picker/hooks/useScrollPool.ts",
+        "Math.abs(horizontal ? scroller.scrollLeft : scroller.scrollTop) / rowSize",
+        "Math.abs(horizontal ? scroller.scrollLeft : scroller.scrollTop) / (horizontal ? scroller.clientWidth || rowSize : rowSize)"
+      ],
+      [
+        "date-picker/hooks/useScrollPool.ts",
+        "const offset = row * rowSize;",
+        "const offset = row * (horizontal ? scroller.clientWidth || rowSize : rowSize);"
+      ],
+      [
+        "date-picker/styles/main.styles.css",
+        "calc((var(--_rows) - 1) * var(--_month-distance) + 100cqi)",
+        "calc(var(--_rows) * 100cqi)"
+      ],
+      [
+        "date-picker/styles/main.styles.css",
+        "inset-inline-start: calc(var(--_row) * var(--_month-distance));",
+        "inset-inline-start: calc(var(--_row) * 100cqi);"
+      ],
+      [
+        "date-picker/hooks/useScrollPool.ts",
+        "if (isDrawn && !wasDrawn) {",
+        "if (isDrawn && !wasDrawn && rowSize < 0) {"
+      ],
+      [
+        "date-picker/hooks/useDateDialog.ts",
+        "    if (value === 'calendar') {\n      showDate(state.cursor, 'instant');",
+        "    if (value === 'calendar') {\n      if (!scroller.style.getPropertyValue('--_rows') || pool.shown !== getMonthIndex(state, state.cursor)) {\n        showDate(state.cursor, 'instant');\n      }"
+      ]
+    ]
+  ],
   [
-   [
-    "date-picker/hooks/useMonthGrid.ts",
-    "return !!date && isSelectable(host, date);",
-    "return !!date;"
-   ]
-  ]
- ],
- [
-  "M19",
-  "the selection removes the wave",
-  "tests/date-picker/modal-date-picker-ripple.browser.test.ts",
-  "DP-68",
+    "M18",
+    "a wave on a disabled day",
+    "tests/date-picker/modal-date-picker-ripple.browser.test.ts",
+    "DP-68",
+    [
+      [
+        "date-picker/hooks/useMonthGrid.ts",
+        "return !!date && isSelectable(host, date);",
+        "return !!date;"
+      ]
+    ]
+  ],
   [
-   [
-    "date-picker/hooks/useMonthGrid.ts",
-    "      select(date);\n    }\n  });\n\n  container.addEventListener('keydown'",
-    "      select(date);\n      for (const wave of ripple.getAnimations({ subtree: true })) {\n        wave.cancel();\n      }\n    }\n  });\n\n  container.addEventListener('keydown'"
-   ]
-  ]
- ],
- [
-  "M20",
-  "a touch starts the wave at pointerdown",
-  "tests/date-picker/modal-date-picker-ripple.browser.test.ts",
-  "DP-68",
+    "M19",
+    "the selection removes the wave",
+    "tests/date-picker/modal-date-picker-ripple.browser.test.ts",
+    "DP-68",
+    [
+      [
+        "date-picker/hooks/useMonthGrid.ts",
+        "      select(date);\n    }\n  });\n\n  container.addEventListener('keydown'",
+        "      select(date);\n      for (const wave of ripple.getAnimations({ subtree: true })) {\n        wave.cancel();\n      }\n    }\n  });\n\n  container.addEventListener('keydown'"
+      ]
+    ]
+  ],
   [
-   [
-    "core/animations/ripple/ripple.ts",
-    "    if (!isTouch(event)) {\n      state = WAITING_FOR_CLICK;",
-    "    if (event.isPrimary) {\n      state = WAITING_FOR_CLICK;"
-   ]
-  ]
- ],
- [
-  "M22",
-  "the ripple is not moved to the pressed item",
-  "tests/date-picker/modal-date-picker-ripple.browser.test.ts",
-  "DP-68",
+    "M20",
+    "a touch starts the wave at pointerdown",
+    "tests/date-picker/modal-date-picker-ripple.browser.test.ts",
+    "DP-68",
+    [
+      [
+        "core/animations/ripple/ripple.ts",
+        "    if (!isTouch(event)) {\n      state = WAITING_FOR_CLICK;",
+        "    if (event.isPrimary) {\n      state = WAITING_FOR_CLICK;"
+      ]
+    ]
+  ],
   [
-   [
-    "core/animations/ripple/ripple.ts",
-    "    moveHost?.();\n",
-    "    void moveHost;\n"
-   ]
-  ]
- ],
- [
-  "M1b",
-  "only a scroll that code started is watched, and the wheel ends its time",
-  "tests/date-picker/modal-date-picker-scroll.browser.test.ts",
-  "DP-65",
+    "M22",
+    "the ripple is not moved to the pressed item",
+    "tests/date-picker/modal-date-picker-ripple.browser.test.ts",
+    "DP-68",
+    [
+      [
+        "core/animations/ripple/ripple.ts",
+        "    moveHost?.();\n",
+        "    void moveHost;\n"
+      ]
+    ]
+  ],
   [
-   [
-    "date-picker/hooks/useScrollPool.ts",
-    "const watch = () => {\n    if (horizontal) {\n      clearTimeout(timer);\n",
-    "const watch = () => {\n    if (horizontal) {\n      clearTimeout(timer);\n      if (target === null) {\n        return;\n      }\n"
-   ]
+    "M1b",
+    "only a scroll that code started is watched, and the wheel ends its time",
+    "tests/date-picker/modal-date-picker-scroll.browser.test.ts",
+    "DP-65",
+    [
+      [
+        "date-picker/hooks/useScrollPool.ts",
+        "const watch = () => {\n    if (horizontal) {\n      clearTimeout(timer);\n",
+        "const watch = () => {\n    if (horizontal) {\n      clearTimeout(timer);\n      if (target === null) {\n        return;\n      }\n"
+      ]
+    ]
   ]
- ]
 ]
