@@ -146,7 +146,7 @@ Ruled on 2026-12-13 by the architect, on the coordinator's task, from the implem
 
 ## RM5 without a component that has no elements
 
-**Ruled 2026-12-28 by the architect,** on the coordinator's task, on `repo/roadmap-row-1` from `main` at `6e7add69e`. It changes how RM5 reads `RD-169` property 5, and not the property. **Not built yet:** the first of #1157 and #1178 to merge builds it.
+**Ruled 2026-12-28 by the architect,** on the coordinator's task, on `repo/roadmap-row-1` from `main` at `6e7add69e`. It changes how RM5 reads `RD-169` property 5, and not the property. **Not built yet:** the first of #1157 and #1178 to merge builds it. **Built** by #1178.
 
 **The problem.** RM5 read the three statuses of a component without elements from the page built with the fixture. That build takes the fixture's entries, but the site's own mapping of components to elements. So each component that got elements broke the row, and its unit named another one. On `main` three components have none: the FAB menu, the date pickers and the time pickers. #1157 and #1178 leave one.
 

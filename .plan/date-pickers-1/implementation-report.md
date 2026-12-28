@@ -2,7 +2,7 @@
 
 By the implementer, on the coordinator's task for #936, by unit 1 of the [plan](date-pickers-plan.md#work), against [`repo:RD-217`](../decisions/RD-217.md) and [`repo:RD-218`](../decisions/RD-218.md). The element, its rows with their witnesses, its documentation and the site's page are here. The field and the range dialog are units 2 and 3.
 
-**Status: implemented** by #1178, and [repaired](#the-repair-after-the-feature-proof) after its [feature proof](../reviews/date-pickers-1/feature-proof-claude.md). After the [second feature proof](../reviews/date-pickers-1/feature-proof-2-claude.md), the [months stand at fixed places](#the-months-at-fixed-places). After the [third](../reviews/date-pickers-1/feature-proof-3-claude.md), one rule ends every scroll, and that repair is [stopped](#one-end-for-every-scroll) by the plan's rule.
+**Status: implemented** by #1178, and [repaired](#the-repair-after-the-feature-proof) after its [feature proof](../reviews/date-pickers-1/feature-proof-claude.md). After the [second feature proof](../reviews/date-pickers-1/feature-proof-2-claude.md), the [months stand at fixed places](#the-months-at-fixed-places). After the [third](../reviews/date-pickers-1/feature-proof-3-claude.md), [one rule ends every scroll](#one-end-for-every-scroll), with [one known limit in WebKit](#a-picker-that-webkit-moves-at-rest). A new feature proof is owed.
 
 ## What there is
 
@@ -163,7 +163,7 @@ By the implementer, 2026-12-28, by the plan's [section of that name](date-picker
 
 ## One end for every scroll
 
-By the implementer, 2026-12-28, by the plan's [section of that name](date-pickers-plan.md#one-end-for-every-scroll), with `main` at `1e7e0e20a` merged. **Stopped by that section's rule: in WebKit, a month that the page named is lost without a scroll of the user's.**
+By the implementer, 2026-12-28, by the plan's [section of that name](date-pickers-plan.md#one-end-for-every-scroll), with `main` at `1e7e0e20a` merged. **It stopped by that section's rule,** because in WebKit a month that the page named is lost without a scroll of the user's. The [next section](#a-picker-that-webkit-moves-at-rest) has the decision and what was owed.
 
 **The case** ([readings](checks/repair-5-hide.txt), [probe](probes/repair-5/hide.browser.test.ts.txt)). The calendar stands at rest at August 2025. In one task, the page hides the picker with `display: none`, reads its layout, shows it and reads the layout again. The header then names July 2025, and the calendar stands in July's place: 8 of 8 tries in WebKit.
 
@@ -175,7 +175,7 @@ By the implementer, 2026-12-28, by the plan's [section of that name](date-picker
   - If the month that was named last held until the user's own wheel or finger, the case would end right, as property 10's sentence on the month reads. A scroll by anything else, such as a screen reader, would then be taken back after 200ms.
   - It could be a known limit.
 
-**What is on the branch,** complete but for that case:
+**What the code does:**
 
 - **The rule** (`useScrollPool.ts`): 200ms after the last movement, months that are more than 0.5px off a month's place go on to the month that was named last, or else to the nearest. The code that followed only the picker's own scrolls is gone. The day that lost the focus on the way gets it back, unless the user moved the focus.
 - **A calendar that is drawn again** gets its month placed. The list of years gets its last position back, because WebKit forgets that one too.
@@ -189,7 +189,54 @@ By the implementer, 2026-12-28, by the plan's [section of that name](date-picker
 - **The picker's seven behavior and spec files,** in Chromium, Firefox and WebKit, one after another. All rows passed but four, which were wrong themselves: three still expected the flat pressed layer, and one compared a half pixel in Firefox and WebKit. They are repaired, and their two files pass in the three engines.
 - **The other users of the ripple and the shared suites,** in Chromium: 5,842 rows pass and one failed, on two private properties that the picker didn't declare. It passes now. **After the merge alone,** the picker's files and the suites that conflicted passed, 988 rows.
 
-**Owed, because the unit stopped:** the witnesses of DP-65 to DP-68, and those of DP-37 and DP-61 to DP-64 over the new code; the size; the site's rows, `docs-build` and `docs-smoke`; the legacy scan; and the images. `day-pressed` should change. None was compared here.
+## A picker that WebKit moves at rest
+
+By the implementer, 2026-12-28, by the plan's [section of that name](date-pickers-plan.md#a-picker-that-webkit-moves-at-rest). The case is a known limit, and no scroll code changed. `main` is merged at `6e7add69e`, and then at `47bb695bf`, which changes a plan alone.
+
+- **DP-69** is in the picker's scroll file. **The page of the element** has the limit.
+- **No case of the stopping rule was met** in these runs.
+
+**The witnesses** ([readings](checks/repair-6-mutations.txt)), each change made and restored, in Chromium, and also in Firefox and WebKit where the table says so:
+
+| Change | Rows that fail |
+| --- | --- |
+| Only a scroll that code started is watched | DP-65's 12 without the snapping, in the three engines |
+| 0.01 of a month counts as in place | DP-65's 3px |
+| A jump forgets its month once it is placed | DP-66, in the three engines |
+| The focus stays where the redrawn days put it, or is taken from where the user moved it | DP-66's rows of the focus |
+| A return places no month | DP-67: during _next_ in the three engines, and at rest and after a wheel in WebKit alone |
+| The month at rest holds until a wheel or a finger | DP-69, in the three engines |
+| A place by the calendar's width | DP-37, DP-62 and DP-63 |
+| The month is placed at each new size | DP-37 and DP-63 |
+| `scrollend` alone ends a scroll | DP-64 to DP-66 |
+| Every wheel takes the scroll over; none does; none with Shift | DP-64 |
+| A resting finger counts as standing still | DP-64, and a swipe of DP-37 |
+| A calendar that isn't drawn is placed | DP-61's closed picker, and swipes of DP-37 and DP-63 |
+| A place by the width, and no placing at a return or a later opening | DP-61's three rows of a turn |
+| 361px in the sheet | 103 of 104 |
+| A wave on a disabled day; a wave that the selection removes; a wave at a touch's `pointerdown` | DP-68, each its own row |
+
+- **DP-67's row of a date that the page writes meanwhile fails under no single change.** Without the placing, the one rule still brings the calendar to that date. The plan expected it to fail in every engine.
+- **DP-61's rows of a turn** still need three changes at once, as before, because the fixed distance keeps the month too.
+
+**The merge of `main`** had two conflicts, in `default-keywords.browser.test.ts` and `visual-contracts.node.ts`, where both elements stay. `traits-baseline.json` got five lines, the date picker's trait for the carousel's four elements and the carousel's for the picker. The count of components with a page, in CC1, is 32.
+
+**The site's row RM5** is built as its [plan](../site-roadmap-1/site-roadmap-plan.md#rm5-without-a-component-that-has-no-elements) rules, with the fixture's one change. Each of its witnesses fails its row but one: with _in progress_ before _available_, the site's build fails before a row runs. Read directly, the statuses then differ from what the row expects.
+
+**The runs,** over the merged code unless the line says otherwise:
+
+- **The picker's seven behavior and spec files,** 310 rows, one engine after another: all pass in Chromium, 282 in Firefox (28 skipped) and 278 in WebKit (32 skipped). They gave the same before the merge.
+- **The shared suites that take the picker,** in Chromium, with the picker's files: 1,112 rows pass.
+- **The site's rows** of the components, the roadmap and Home, in Chromium: 394 pass. The typecheck of material-x and of the site passes.
+- **`docs-build`** passes, and `docs-smoke` passes all 450 pages. The legacy scan has no finding.
+- The whole suite of material-x, core's suite and the rest of the site's didn't run here.
+
+**Size,** Brotli: `date-picker/modal-date-picker` is 20,866 B, and it was 20,172 B before the one rule and the ripple. `complete` is 73,229 B, with the side sheets and the carousel from `main`.
+
+**The images** ([readings](checks/repair-6-images.txt)). Three recordings, on three processors, gave the same 22 images. Against the last recording, three differ and need the inspection, and 19 are the same:
+
+- **`day-pressed`,** as expected: the ripple lies over the hover layer, so the circle is darker.
+- **`calendar-forced-colors` and `years-forced-colors`,** which the plan didn't expect. The dialog's edge differs by one level. Its cause is `position: relative` on the years' button, which its ripple needs. Some icons differ in their smoothing, as the arrow, which was gray at its edge and is in color now. Their shapes and places are the same. That part doesn't reproduce on this machine, so its cause isn't known.
 
 ## Not checked
 
