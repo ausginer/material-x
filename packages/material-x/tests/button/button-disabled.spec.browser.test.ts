@@ -4,9 +4,11 @@ import '../../src/button-group/button-group.ts';
 import '../../src/button/button.ts';
 import '../../src/button/icon-button.ts';
 import '../../src/button/link-icon-button.ts';
+import '../../src/button/split-button.ts';
 import '../../src/button/switch-button.ts';
 import '../../src/button/switch-icon-button.ts';
 import '../../src/icon/icon.ts';
+import '../../src/toolbar/docked-toolbar.ts';
 import {
   expectedColor,
   paintedColor,
@@ -38,6 +40,9 @@ const COLORS_WITHOUT_CONTAINER = [
 
 /** A disabled outlined button's container, which its set gives a checked one. */
 const OUTLINED_CONTAINER = 'md.comp.icon-button.outlined.selected.disabled';
+
+/** A disabled filled button's container. */
+const FILLED_CONTAINER = 'md.comp.button.filled.disabled';
 
 /** Whether the button is disabled, with a color, by itself or by its group. */
 const DISABLED_BY = ['its own attribute', 'its group'] as const;
@@ -129,10 +134,10 @@ async function opaqueColor(
   return expectedColor(values[token]!);
 }
 
-/** The container of a disabled outlined button that is checked. */
-async function outlinedContainer(): Promise<readonly number[]> {
-  const color = `${OUTLINED_CONTAINER}.container.color`;
-  const opacity = `${OUTLINED_CONTAINER}.container.opacity`;
+/** The container that Material's tokens under `name` give. */
+async function materialContainer(name: string): Promise<readonly number[]> {
+  const color = `${name}.container.color`;
+  const opacity = `${name}.container.opacity`;
   const { values } = await commands.resolveMaterialTokens({
     tokens: [color, opacity],
   });
@@ -189,7 +194,9 @@ describe.each(DISABLED_BY)('a button disabled by %s', (by) => {
   it('should draw the disabled container of an outlined mx-button (#1185)', async () => {
     const button = await renderDisabled('mx-button', 'outlined', by);
 
-    expect(container(button)).toEqual(await outlinedContainer());
+    expect(container(button)).toEqual(
+      await materialContainer(OUTLINED_CONTAINER),
+    );
   });
 
   it('should draw the disabled container of a text mx-button (#1185)', async () => {
@@ -234,7 +241,7 @@ describe.each(DISABLED_BY)('a button disabled by %s', (by) => {
       icon(button),
       outline(button)[3],
     ]).toEqual([
-      await outlinedContainer(),
+      await materialContainer(OUTLINED_CONTAINER),
       await partColor(source, 'label-text'),
       await partColor(source, 'icon'),
       0,
@@ -265,7 +272,7 @@ describe.each(DISABLED_BY)('a button disabled by %s', (by) => {
     );
 
     expect([container(button), icon(button), outline(button)[3]]).toEqual([
-      await outlinedContainer(),
+      await materialContainer(OUTLINED_CONTAINER),
       await partColor(['button.color.outlined', 'disabled'], 'icon'),
       0,
     ]);
@@ -279,7 +286,9 @@ describe.each(DISABLED_BY)('a button disabled by %s', (by) => {
       'checked',
     );
 
-    expect(container(button)).toEqual(await outlinedContainer());
+    expect(container(button)).toEqual(
+      await materialContainer(OUTLINED_CONTAINER),
+    );
   });
 
   it('should draw a checked standard mx-switch-icon-button with a disabled icon and no container (#1188)', async () => {
@@ -294,6 +303,59 @@ describe.each(DISABLED_BY)('a button disabled by %s', (by) => {
       0,
       await partColor(['icon-button.color.standard', 'disabled'], 'icon'),
     ]);
+  });
+});
+
+describe('a disabled split button', () => {
+  /** The containers of the leading and the trailing half. */
+  async function halves(
+    attributes: string,
+    wrap = (html: string) => html,
+  ): Promise<ReadonlyArray<readonly number[]>> {
+    document.body.innerHTML = wrap(
+      `<mx-split-button secondarylabel="More" disabled ${attributes}>Save</mx-split-button>`,
+    );
+    await slotChanged();
+
+    const root = document.querySelector('mx-split-button')!.shadowRoot!;
+    const parts = ['mx-button', 'mx-icon-button'].map((tag) =>
+      root.querySelector<HTMLElement>(tag)!,
+    );
+    await Promise.all(parts.map(settleAnimations));
+    return parts.map(container);
+  }
+
+  it.each(['elevated', 'tonal', 'text'])(
+    'should draw the disabled container in both halves with color=%s (#1185)',
+    async (color) => {
+      const expected = await partColor(
+        [`button.color.${color}`, 'disabled'],
+        'container',
+      );
+
+      expect(await halves(`color="${color}"`)).toEqual([expected, expected]);
+    },
+  );
+
+  it.each([
+    ['filled', FILLED_CONTAINER],
+    ['outlined', OUTLINED_CONTAINER],
+  ])(
+    'should draw the disabled container in both halves with color=%s (#1185)',
+    async (color, name) => {
+      const expected = await materialContainer(name);
+
+      expect(await halves(`color="${color}"`)).toEqual([expected, expected]);
+    },
+  );
+
+  it('should draw no container in either half in a toolbar, without a color (#1185)', async () => {
+    const containers = await halves(
+      '',
+      (html) => `<mx-docked-toolbar>${html}</mx-docked-toolbar>`,
+    );
+
+    expect(containers.map(([, , , alpha]) => alpha)).toEqual([0, 0]);
   });
 });
 
