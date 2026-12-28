@@ -1,0 +1,176 @@
+# second-notch.ts, way-back-control.ts, step-in-own-way.ts, going-on.ts and firefox-finger.ts on 52271849e
+=== chromium
+chromium 158.0.8127.18
+chromium | 350ms apart | rests at 6 6 6 6 6 6 6 6 rows
+  own scrolls: -162 smooth, 195 smooth / -158 smooth, 175 smooth / -176 smooth, 173 smooth / -165 smooth, 184 smooth / -176 smooth, 173 smooth / -159 smooth, 189 smooth / -162 smooth, 188 smooth / -175 smooth, 174 smooth
+chromium | 440ms apart | rests at 6 6 6 6 6 6 6 6 rows
+  own scrolls: -265 smooth, 186 smooth / -261 smooth, 175 smooth / -259 smooth, 176 smooth / -259 smooth, 174 smooth / -258 smooth, 191 smooth / -259 smooth, 179 smooth / -276 smooth, 175 smooth / -260 smooth, 173 smooth
+chromium | 450ms apart | rests at 6 6 6 6 6 6 6 6 rows
+  own scrolls: -258 smooth, 191 smooth / -276 smooth, 173 smooth / -280 smooth, 185 smooth / -258 smooth, 188 smooth / -277 smooth, 173 smooth / -277 smooth, 175 smooth / -276 smooth, 173 smooth / -277 smooth, 174 smooth
+chromium | 460ms apart | rests at 6 6 6 6 6 6 6 6 rows
+  own scrolls: -276 smooth, 187 smooth / -294 smooth, 174 smooth / -278 smooth, 174 smooth / -293 smooth, 173 smooth / -292 smooth, 174 smooth / -275 smooth, 190 smooth / -294 smooth, 173 smooth / -278 smooth, 188 smooth
+=== firefox
+firefox 159.0
+firefox | 350ms apart | rests at 6 6 6 6 6 6 6 6 rows
+  own scrolls: -164 smooth, 210 smooth / -152 smooth, 203 smooth / -147 smooth, 210 smooth / -146 smooth, 193 smooth / -147 smooth, 227 smooth / -144 smooth, 195 smooth / -159 smooth, 230 smooth / -159 smooth, 203 smooth
+firefox | 440ms apart | rests at 6 6 6 6 6 6 6 6 rows
+  own scrolls: -251 smooth, 204 smooth / -253 smooth, 188 smooth / -253 smooth, 205 smooth / -235 smooth, 205 smooth / -254 smooth, 219 smooth / -253 smooth, 204 smooth / -255 smooth, 202 smooth / -235 smooth, 189 smooth
+firefox | 450ms apart | rests at 6 6 6 6 6 6 6 6 rows
+  own scrolls: -262 smooth, 195 smooth / -264 smooth, 212 smooth / -263 smooth, 194 smooth / -264 smooth, 210 smooth / -247 smooth, 212 smooth / -247 smooth, 195 smooth / -263 smooth, 210 smooth / -263 smooth, 195 smooth
+firefox | 460ms apart | rests at 6 6 6 6 6 6 6 6 rows
+  own scrolls: -277 smooth, 216 smooth / -275 smooth, 200 smooth / -256 smooth, 217 smooth / -275 smooth, 199 smooth / -257 smooth, 183 smooth / -256 smooth, 216 smooth / -256 smooth, 202 smooth / -273 smooth, 184 smooth
+=== webkit
+webkit 27.2
+webkit | 350ms apart | rests at 4 with 2 change 4 with 2 change 4 with 2 change 4 with 2 change 4 with 2 change 4 with 2 change 4 with 2 change 4 with 2 change rows
+  own scrolls: -295 smooth, 60 smooth / -294 smooth, 61 smooth / -295 smooth, 60 smooth / -317 smooth, 65 smooth / -294 smooth, 60 smooth / -298 smooth, 58 smooth / -299 smooth, 56 smooth / -294 smooth, 61 smooth
+webkit | 440ms apart | rests at 4 with 2 change 4 with 2 change 4 with 2 change 4 with 2 change 4 with 2 change 4 with 2 change 4 with 2 change 4 with 2 change rows
+  own scrolls: -388 smooth, 63 smooth / -387 smooth, 66 smooth / -391 smooth, 64 smooth / -386 smooth, 65 smooth / -384 smooth, 67 smooth / -385 smooth, 67 smooth / -388 smooth, 63 smooth / -388 smooth, 55 smooth
+webkit | 450ms apart | rests at 4 with 2 change 4 with 2 change 4 with 2 change 4 with 2 change 4 with 2 change 4 with 2 change 4 with 2 change 4 with 2 change rows
+  own scrolls: -396 smooth, 65 smooth / -395 smooth, 56 smooth / -395 smooth, 56 smooth / -396 smooth, 56 smooth / -395 smooth, 55 smooth / -395 smooth, 55 smooth / -395 smooth, 57 smooth / -396 smooth, 55 smooth
+webkit | 460ms apart | rests at 4 with 2 change 4 with 2 change 4 with 2 change 4 with 2 change 4 with 2 change 4 with 2 change 4 with 2 change 4 with 2 change rows
+  own scrolls: -405 smooth, 63 smooth / -404 smooth, 62 smooth / -405 smooth, 65 smooth / -405 smooth, 67 smooth / -404 smooth, 69 smooth / -405 smooth, 63 smooth / -407 smooth, 61 smooth / -403 smooth, 65 smooth
+=== chromium
+chromium | field | 20 notches 165ms apart | 40 series | back in 0 | paused above 100ms in 0 | scrollend after the last move, ms: 31 49 32 33 48 28 50 | rows (own scrolls, longest pause and the step after it): 47.0 (1, 34ms 4px) 47.0 (1, 32ms 4px) 47.0 (1, 31ms 4px) 47.0 (1, 33ms 4px) 47.0 (1, 32ms 4px) 47.0 (1, 35ms 4px) 47.0 (1, 33ms 4px) 47.0 (1, 33ms 4px) 47.0 (1, 33ms 4px) 47.0 (1, 33ms 4px) 47.0 (1, 33ms 4px) 47.0 (1, 33ms 4px) 47.0 (1, 32ms 4px) 47.0 (1, 33ms 4px) 47.0 (1, 34ms 4px) 47.0 (1, 32ms 4px) 47.0 (1, 33ms 4px) 47.0 (1, 33ms 4px) 47.0 (1, 34ms 4px) 47.0 (1, 34ms 4px) 47.0 (1, 34ms 4px) 47.0 (1, 34ms 4px) 47.0 (1, 32ms 4px) 47.0 (1, 33ms 4px) 47.0 (1, 34ms 4px) 47.0 (1, 34ms 16px) 47.0 (1, 32ms 4px) 47.0 (1, 32ms 4px) 47.0 (1, 33ms 4px) 47.0 (1, 33ms 4px) 47.0 (1, 34ms 4px) 47.0 (1, 35ms 4px) 47.0 (1, 32ms 4px) 47.0 (1, 33ms 4px) 47.0 (1, 32ms 4px) 47.0 (1, 34ms 4px) 47.0 (1, 30ms 4px) 47.0 (1, 32ms 4px) 47.0 (1, 33ms 4px) 47.0 (1, 33ms 4px)
+chromium | field | 1 notches 0ms apart | 60 series | back in 0 | paused above 100ms in 0 | scrollend after the last move, ms: 47 48 50 49 32 52 | rows (own scrolls, longest pause and the step after it): 3.0 (1, 29ms 4px) 3.0 (1, 33ms 4px) 3.0 (1, 33ms 4px) 3.0 (1, 33ms 4px) 3.0 (1, 32ms 4px) 3.0 (1, 33ms 4px) 3.0 (1, 31ms 4px) 3.0 (1, 33ms 4px) 3.0 (1, 32ms 4px) 3.0 (1, 36ms 4px) 3.0 (1, 32ms 4px) 3.0 (1, 32ms 4px) 3.0 (1, 31ms 4px) 3.0 (1, 33ms 4px) 3.0 (1, 32ms 4px) 3.0 (1, 33ms 4px) 3.0 (1, 33ms 4px) 3.0 (1, 31ms 4px) 3.0 (1, 33ms 4px) 3.0 (1, 32ms 4px) 3.0 (1, 32ms 4px) 3.0 (1, 32ms 4px) 3.0 (1, 33ms 4px) 3.0 (1, 32ms 4px) 3.0 (1, 33ms 4px) 3.0 (1, 32ms 4px) 3.0 (1, 32ms 4px) 3.0 (1, 33ms 4px) 3.0 (1, 33ms 4px) 3.0 (1, 33ms 4px) 3.0 (1, 34ms 4px) 3.0 (1, 32ms 4px) 3.0 (1, 32ms 4px) 3.0 (1, 30ms 4px) 3.0 (1, 31ms 4px) 3.0 (1, 32ms 4px) 3.0 (1, 33ms 4px) 3.0 (1, 33ms 4px) 3.0 (1, 33ms 4px) 3.0 (1, 33ms 4px) 3.0 (1, 33ms 4px) 3.0 (1, 32ms 4px) 3.0 (1, 33ms 4px) 3.0 (1, 33ms 4px) 3.0 (1, 32ms 4px) 3.0 (1, 33ms 4px) 3.0 (1, 33ms 4px) 3.0 (1, 31ms 4px) 3.0 (1, 32ms 4px) 3.0 (1, 33ms 4px) 3.0 (1, 32ms 4px) 3.0 (1, 31ms 4px) 3.0 (1, 32ms 4px) 3.0 (1, 33ms 4px) 3.0 (1, 33ms 4px) 3.0 (1, 33ms 4px) 3.0 (1, 34ms 4px) 3.0 (1, 33ms 4px) 3.0 (1, 33ms 4px) 3.0 (1, 34ms 4px)
+=== firefox
+firefox | field | 20 notches 165ms apart | 40 series | back in 0 | paused above 100ms in 0 | scrollend after the last move, ms: none 0 17 16 18 | rows (own scrolls, longest pause and the step after it): 49.0 (1, 37ms 3px) 49.0 (1, 35ms 31px) 49.0 (1, 36ms 32px) 49.0 (1, 36ms 30px) 49.0 (1, 35ms 3px) 49.0 (1, 35ms 7px) 49.0 (1, 36ms 3px) 49.0 (1, 35ms 5px) 49.0 (1, 34ms 7px) 49.0 (1, 36ms 29px) 49.0 (1, 35ms 15px) 49.0 (1, 35ms 5px) 49.0 (1, 35ms 15px) 49.0 (1, 36ms 3px) 49.0 (1, 35ms 5px) 49.0 (1, 35ms 0px) 49.0 (1, 35ms 31px) 49.0 (1, 35ms 14px) 49.0 (1, 38ms 0px) 49.0 (1, 35ms 15px) 49.0 (1, 35ms 3px) 49.0 (1, 36ms 6px) 49.0 (1, 37ms 28px) 49.0 (1, 35ms 15px) 49.0 (1, 35ms 2px) 49.0 (1, 38ms 19px) 49.0 (1, 36ms 0px) 49.0 (1, 36ms 31px) 49.0 (1, 37ms 2px) 49.0 (1, 38ms 15px) 49.0 (1, 36ms 32px) 49.0 (1, 35ms 6px) 49.0 (1, 36ms 6px) 49.0 (1, 35ms 1px) 49.0 (1, 35ms 6px) 49.0 (1, 37ms 29px) 49.0 (1, 35ms 14px) 49.0 (1, 35ms 1px) 49.0 (1, 35ms 4px) 49.0 (1, 36ms 15px)
+firefox | field | 1 notches 0ms apart | 60 series | back in 0 | paused above 100ms in 0 | scrollend after the last move, ms: 17 0 18 15 16 19 | rows (own scrolls, longest pause and the step after it): 3.0 (1, 38ms 29px) 3.0 (1, 37ms 32px) 3.0 (1, 35ms 24px) 3.0 (1, 36ms 7px) 3.0 (1, 36ms 15px) 3.0 (1, 35ms 0px) 3.0 (1, 34ms 5px) 3.0 (1, 35ms 27px) 3.0 (1, 36ms 29px) 3.0 (1, 35ms 2px) 3.0 (1, 37ms 3px) 3.0 (1, 37ms 15px) 3.0 (1, 36ms 27px) 3.0 (1, 35ms 5px) 3.0 (1, 36ms 15px) 3.0 (1, 35ms 5px) 3.0 (1, 35ms 31px) 3.0 (1, 36ms 4px) 3.0 (1, 34ms 8px) 3.0 (1, 35ms 20px) 3.0 (1, 36ms 15px) 3.0 (1, 36ms 15px) 3.0 (1, 36ms 27px) 3.0 (1, 37ms 3px) 3.0 (1, 34ms 8px) 3.0 (1, 35ms 2px) 3.0 (1, 36ms 5px) 3.0 (1, 35ms 12px) 3.0 (1, 36ms 15px) 3.0 (1, 37ms 3px) 3.0 (1, 37ms 6px) 3.0 (1, 34ms 3px) 3.0 (1, 35ms 30px) 3.0 (1, 34ms 10px) 3.0 (1, 35ms 22px) 3.0 (1, 35ms 30px) 3.0 (1, 36ms 5px) 3.0 (1, 35ms 0px) 3.0 (1, 35ms 28px) 3.0 (1, 34ms 16px) 3.0 (1, 36ms 28px) 3.0 (1, 35ms 10px) 3.0 (1, 36ms 29px) 3.0 (1, 36ms 6px) 3.0 (1, 36ms 32px) 3.0 (1, 35ms 26px) 3.0 (1, 35ms 27px) 3.0 (1, 36ms 31px) 3.0 (1, 38ms 3px) 3.0 (1, 36ms 15px) 3.0 (1, 35ms 1px) 3.0 (1, 35ms 15px) 3.0 (1, 35ms 0px) 3.0 (1, 36ms 31px) 3.0 (1, 35ms 21px) 3.0 (1, 35ms 0px) 3.0 (1, 35ms 30px) 3.0 (1, 34ms 3px) 3.0 (1, 34ms 2px) 3.0 (1, 35ms 15px)
+=== chromium
+chromium | field | 20 x 120px, 165ms apart | went back in 0 of 6, at once by at most 0px | rows (own ways, px back in all): 47.0 (1, 0) 47.0 (1, 0) 47.0 (1, 0) 47.0 (1, 0) 47.0 (1, 0) 47.0 (1, 0)
+chromium | field | 20 x 120px, 180ms apart | went back in 0 of 6, at once by at most 0px | rows (own ways, px back in all): 47.0 (2, 0) 47.0 (1, 0) 47.0 (1, 0) 47.0 (1, 0) 47.0 (1, 0) 47.0 (1, 0)
+chromium | field | 20 x 120px, 190ms apart | went back in 0 of 6, at once by at most 0px | rows (own ways, px back in all): 47.0 (1, 0) 47.0 (1, 0) 47.0 (2, 0) 47.0 (1, 0) 47.0 (1, 0) 47.0 (2, 0)
+chromium | field | 20 x 120px, 200ms apart | went back in 0 of 6, at once by at most 0px | rows (own ways, px back in all): 60.0 (20, 0) 60.0 (20, 0) 60.0 (20, 0) 60.0 (20, 0) 60.0 (20, 0) 60.0 (20, 0)
+chromium | field | 1 x 120px, 0ms after | against the wheel in 0 of 6 | from and end, and runs: 63.0 to 66.0: 6
+chromium | field | 1 x 120px, 40ms after | against the wheel in 0 of 6 | from and end, and runs: 63.0 to 66.0: 6
+chromium | field | 1 x 120px, 80ms after | against the wheel in 0 of 6 | from and end, and runs: 63.0 to 66.0: 6
+TRACE 12x10 after 0 | -251 WHEEL 10; -249 3336; -234 3336; -217 3336; -200 3336; -184 3336; -167 3336; -151 3336; -134 3336; -118 3336; -101 3336; -84 3336; -68 3336; -51 3336; -49 OWN from 3336 to 3328 smooth; -34 3336; -18 3336; 0 3330; 16 3328; 32 3328; 49 3328; 65 3328; 82 3328; 99 3328; 116 3328; 132 3328; 149 3328; 166 3328; 182 3328; 199 3328; 216 3328; 232 3328; 249 3328
+TRACE 12x10 after 0 | -249 WHEEL 10; -247 3346; -233 3346; -216 3346; -199 3346; -183 3346; -166 3346; -150 3346; -133 3346; -116 3346; -99 3346; -83 3346; -67 3346; -50 3346; -47 OWN from 3346 to 3328 smooth; -33 3346; -17 3346; 0 3340; 17 3331; 33 3329; 50 3328; 67 3328; 83 3328; 100 3328; 117 3328; 133 3328; 150 3328; 167 3328; 183 3328; 200 3328; 217 3328; 233 3328; 250 3328
+TRACE 12x10 after 0 | -250 WHEEL 10; -248 3346; -233 3346; -217 3346; -200 3346; -183 3346; -166 3346; -150 3346; -133 3346; -117 3346; -100 3346; -83 3346; -66 3346; -50 3346; -48 OWN from 3346 to 3328 smooth; -33 3346; -17 3346; 0 3340; 17 3331; 34 3329; 50 3328; 67 3328; 83 3328; 100 3328; 117 3328; 133 3328; 150 3328; 167 3328; 183 3328; 200 3328; 217 3328; 234 3328; 250 3328
+TRACE 12x10 after 0 | -250 WHEEL 10; -249 3346; -233 3346; -216 3346; -200 3346; -183 3346; -166 3346; -150 3346; -133 3346; -116 3346; -100 3346; -83 3346; -66 3346; -50 3346; -48 OWN from 3346 to 3328 smooth; -33 3346; -17 3346; 0 3340; 17 3331; 34 3329; 50 3328; 67 3328; 84 3328; 100 3328; 117 3328; 134 3328; 150 3328; 167 3328; 183 3328; 200 3328; 217 3328; 234 3328; 250 3328
+TRACE 12x10 after 0 | -250 WHEEL 10; -249 3346; -233 3346; -217 3346; -200 3346; -184 3346; -167 3346; -150 3346; -134 3346; -117 3346; -100 3346; -83 3346; -67 3346; -50 3346; -48 OWN from 3346 to 3328 smooth; -33 3346; -17 3346; 0 3340; 17 3331; 33 3329; 50 3328; 66 3328; 83 3328; 99 3328; 116 3328; 133 3328; 149 3328; 166 3328; 183 3328; 200 3328; 216 3328; 233 3328; 250 3328
+TRACE 12x10 after 0 | -250 WHEEL 10; -249 3346; -233 3346; -217 3346; -200 3346; -183 3346; -167 3346; -150 3346; -133 3346; -117 3346; -100 3346; -83 3346; -67 3346; -50 3346; -49 OWN from 3346 to 3328 smooth; -33 3346; -17 3346; 0 3340; 17 3331; 33 3329; 50 3328; 66 3328; 84 3328; 100 3328; 116 3328; 133 3328; 150 3328; 166 3328; 183 3328; 200 3328; 216 3328; 233 3328; 250 3328
+chromium | field | 12 x 10px, 0ms after | against the wheel in 6 of 6, by 8 17 17 17 17 17px | from and end, and runs: 63.0 to 64.0: 6
+chromium | field | 12 x 10px, 40ms after | against the wheel in 1 of 6, by 17px | from and end, and runs: 63.0 to 65.0: 5, 63.0 to 64.0: 1
+chromium | field | 12 x 10px, 80ms after | against the wheel in 0 of 6 | from and end, and runs: 63.0 to 65.0: 6
+chromium | field | 1 x -120px, 0ms after | against the wheel in 0 of 6 | from and end, and runs: 63.0 to 60.0: 6
+chromium | field | 1 x -120px, 40ms after | against the wheel in 0 of 6 | from and end, and runs: 63.0 to 60.0: 6
+chromium | field | 1 x -120px, 80ms after | against the wheel in 0 of 6 | from and end, and runs: 63.0 to 60.0: 6
+chromium | field | 12 x -10px, 0ms after | against the wheel in 6 of 6, by 36 36 32 36 32 36px | from and end, and runs: 63.0 to 61.0: 6
+chromium | field | 12 x -10px, 40ms after | against the wheel in 6 of 6, by 5 32 10 13 5 32px | from and end, and runs: 63.0 to 61.0: 6
+chromium | field | 12 x -10px, 80ms after | against the wheel in 6 of 6, by 7 5 5 5 5 5px | from and end, and runs: 63.0 to 61.0: 6
+=== firefox
+firefox | field | 20 x 120px, 165ms apart | went back in 0 of 6, at once by at most 0px | rows (own ways, px back in all): 47.0 (1, 0) 47.0 (1, 0) 47.0 (1, 0) 47.0 (1, 0) 47.0 (1, 0) 47.0 (1, 0)
+firefox | field | 20 x 120px, 180ms apart | went back in 0 of 6, at once by at most 0px | rows (own ways, px back in all): 50.0 (6, 0) 54.0 (11, 0) 47.0 (1, 0) 47.0 (1, 0) 47.0 (1, 0) 47.0 (1, 0)
+firefox | field | 20 x 120px, 190ms apart | went back in 0 of 6, at once by at most 0px | rows (own ways, px back in all): 47.0 (1, 0) 47.0 (1, 0) 47.0 (1, 0) 47.0 (1, 0) 47.0 (1, 0) 47.0 (1, 0)
+firefox | field | 20 x 120px, 200ms apart | went back in 0 of 6, at once by at most 0px | rows (own ways, px back in all): 47.0 (1, 0) 47.0 (1, 0) 47.0 (1, 0) 47.0 (1, 0) 47.0 (1, 0) 47.0 (1, 0)
+firefox | field | 1 x 120px, 0ms after | against the wheel in 0 of 6 | from and end, and runs: 63.0 to 66.0: 6
+firefox | field | 1 x 120px, 40ms after | against the wheel in 0 of 6 | from and end, and runs: 63.0 to 66.0: 6
+firefox | field | 1 x 120px, 80ms after | against the wheel in 0 of 6 | from and end, and runs: 63.0 to 66.0: 6
+TRACE 12x10 after 0 | -251 3396; -233 3396; -217 3396; -200 3396; -183 3396; -167 3396; -150 3396; -134 3396; -117 3396; -101 3396; -84 3396; -67 3396; -51 3396; -51 OWN from 3396 to 3380 smooth; -34 3396; -17 3396; 0 3395; 16 3393; 34 3393; 50 3392; 67 3390; 83 3389; 100 3386; 116 3386; 133 3384; 150 3384; 166 3384; 183 3383; 200 3382; 217 3382; 233 3381; 249 3381
+TRACE 12x10 after 0 | -251 3396; -234 3396; -218 3396; -201 3396; -183 3396; -167 3396; -150 3396; -134 3396; -117 3396; -101 3396; -83 3396; -67 3396; -67 OWN from 3396 to 3380 smooth; -50 3396; -34 3396; -17 3396; 0 3395; 16 3393; 33 3392; 49 3389; 66 3389; 83 3386; 99 3386; 116 3385; 132 3384; 149 3383; 166 3383; 183 3382; 200 3382; 216 3382; 233 3381; 250 3381
+TRACE 12x10 after 0 | -251 3396; -233 3396; -217 3396; -200 3396; -184 3396; -167 3396; -150 3396; -133 3396; -116 3396; -100 3396; -83 3396; -67 3396; -50 3396; -50 OWN from 3396 to 3380 smooth; -33 3396; -17 3396; 0 3395; 16 3393; 34 3392; 49 3390; 67 3390; 84 3389; 100 3387; 117 3385; 133 3385; 150 3383; 166 3383; 183 3383; 200 3382; 216 3382; 234 3381; 249 3381
+TRACE 12x10 after 0 | -251 3396; -234 3396; -218 3396; -201 3396; -184 3396; -169 3396; -151 3396; -135 3396; -117 3396; -101 3396; -85 3396; -67 3396; -67 OWN from 3396 to 3380 smooth; -52 3396; -34 3396; -18 3396; 0 3395; 16 3392; 32 3390; 50 3389; 65 3387; 83 3386; 99 3385; 116 3385; 132 3383; 149 3383; 167 3382; 182 3382; 199 3382; 215 3381; 232 3381; 248 3381
+TRACE 12x10 after 0 | -250 3396; -234 3396; -217 3396; -200 3396; -183 3396; -167 3396; -150 3396; -132 3396; -118 3396; -100 3396; -83 3396; -67 3396; -66 OWN from 3396 to 3380 smooth; -50 3396; -33 3396; -17 3396; 0 3395; 16 3393; 32 3392; 50 3390; 67 3387; 83 3387; 101 3385; 116 3385; 134 3384; 149 3383; 167 3382; 183 3382; 200 3382; 218 3381; 233 3381; 250 3381
+TRACE 12x10 after 0 | -249 3396; -233 3396; -216 3396; -199 3396; -183 3396; -166 3396; -150 3396; -133 3396; -117 3396; -100 3396; -84 3396; -66 3396; -66 OWN from 3396 to 3380 smooth; -50 3396; -33 3396; -16 3396; 0 3395; 17 3392; 33 3392; 51 3389; 68 3387; 84 3387; 101 3386; 117 3385; 134 3384; 150 3383; 168 3383; 184 3382; 201 3382; 218 3381; 233 3381; 252 3381
+firefox | field | 12 x 10px, 0ms after | against the wheel in 6 of 6, by 11 9 13 11 12 9px | from and end, and runs: 63.0 to 65.0: 6
+firefox | field | 12 x 10px, 40ms after | against the wheel in 6 of 6, by 12 11 11 10 13 11px | from and end, and runs: 63.0 to 65.0: 6
+firefox | field | 12 x 10px, 80ms after | against the wheel in 6 of 6, by 12 11 13 12 12 12px | from and end, and runs: 63.0 to 65.0: 6
+firefox | field | 1 x -120px, 0ms after | against the wheel in 6 of 6, by 14 5 7 7 7 7px | from and end, and runs: 63.0 to 60.0: 6
+firefox | field | 1 x -120px, 40ms after | against the wheel in 6 of 6, by 9 12 12 8 13 9px | from and end, and runs: 63.0 to 60.0: 6
+firefox | field | 1 x -120px, 80ms after | against the wheel in 6 of 6, by 8 10 10 10 4 7px | from and end, and runs: 63.0 to 60.0: 6
+firefox | field | 12 x -10px, 0ms after | against the wheel in 6 of 6, by 20 21 20 32 25 19px | from and end, and runs: 63.0 to 61.0: 6
+firefox | field | 12 x -10px, 40ms after | against the wheel in 6 of 6, by 27 21 20 19 19 23px | from and end, and runs: 63.0 to 61.0: 6
+firefox | field | 12 x -10px, 80ms after | against the wheel in 6 of 6, by 25 16 19 18 26 21px | from and end, and runs: 63.0 to 61.0: 6
+=== chromium
+chromium 158.0.8127.18
+chromium | jump | 1 notches 0ms apart | asked 2.3 rows | went (pause, changes): 3 (247ms, 1)
+chromium | jump | 40 notches 65ms apart | asked 92.3 rows | went (pause, changes): 93 (248ms, 1)
+chromium | jump | 20 notches 100ms apart | asked 46.2 rows | went (pause, changes): 47 (249ms, 1)
+chromium | jump | 20 notches 165ms apart | asked 46.2 rows | went (pause, changes): 47 (248ms, 1)
+chromium | jump | 12 notches 500ms apart | asked 27.7 rows | went (pause, changes): 36 (247ms, 1)
+chromium | jump | 54 notches 16ms apart | asked 26.9 rows | went (pause, changes): 27 (249ms, 1)
+chromium | glide | 1 notches 0ms apart | asked 2.3 rows | went (pause, changes): 3 (33ms, 1) 3 (34ms, 1) 3 (32ms, 1) 3 (33ms, 1)
+chromium | glide | 8 notches 40ms apart | asked 18.5 rows | went (pause, changes): 19 (34ms, 1) 19 (33ms, 1) 19 (33ms, 1) 19 (35ms, 1) 19 (33ms, 1) 19 (31ms, 1) 19 (33ms, 1) 19 (33ms, 1)
+chromium | glide | 20 notches 165ms apart | asked 46.2 rows | went (pause, changes): 47 (32ms, 1) 47 (34ms, 1) 47 (33ms, 1)
+chromium | glide | 2 notches 250ms apart | asked 4.6 rows | went (pause, changes): 6 (53ms, 1) 6 (33ms, 1) 6 (50ms, 1) 6 (52ms, 1) 6 (51ms, 1) 6 (50ms, 1)
+chromium | glide | 2 notches 350ms apart | asked 4.6 rows | went (pause, changes): 6 (35ms, 1) 6 (33ms, 1) 6 (33ms, 1) 6 (33ms, 1)
+chromium | glide | 2 notches 440ms apart | asked 4.6 rows | went (pause, changes): 6 (33ms, 1) 6 (33ms, 1) 6 (32ms, 1) 6 (32ms, 1) 6 (33ms, 1) 6 (33ms, 1)
+chromium | glide | 12 notches 500ms apart | asked 27.7 rows | went (pause, changes): 36 (32ms, 3)
+=== firefox
+firefox 159.0
+firefox | jump | 1 notches 0ms apart | asked 2.3 rows | went (pause, changes): 3 (241ms, 1)
+firefox | jump | 40 notches 65ms apart | asked 92.3 rows | went (pause, changes): 93 (240ms, 1)
+firefox | jump | 20 notches 100ms apart | asked 46.2 rows | went (pause, changes): 47 (233ms, 1)
+firefox | jump | 20 notches 165ms apart | asked 46.2 rows | went (pause, changes): 47 (231ms, 1)
+firefox | jump | 12 notches 500ms apart | asked 27.7 rows | went (pause, changes): 36 (36ms, 1)
+firefox | jump | 54 notches 16ms apart | asked 26.9 rows | went (pause, changes): 27 (254ms, 1)
+firefox | glide | 1 notches 0ms apart | asked 2.4 rows | went (pause, changes): 3 (36ms, 1) 3 (35ms, 1) 3 (36ms, 1) 3 (37ms, 1)
+firefox | glide | 8 notches 40ms apart | asked 19.4 rows | went (pause, changes): 20 (40ms, 1) 20 (32ms, 1) 20 (39ms, 1) 20 (49ms, 1) 20 (35ms, 1) 20 (35ms, 1) 20 (55ms, 1) 20 (36ms, 1)
+firefox | glide | 20 notches 165ms apart | asked 48.5 rows | went (pause, changes): 49 (49ms, 1) 49 (37ms, 1) 49 (33ms, 1)
+firefox | glide | 2 notches 250ms apart | asked 4.8 rows | went (pause, changes): 6 (39ms, 1) 6 (37ms, 1) 6 (37ms, 1) 6 (38ms, 1) 6 (36ms, 1) 6 (37ms, 1)
+firefox | glide | 2 notches 350ms apart | asked 4.8 rows | went (pause, changes): 6 (38ms, 1) 6 (39ms, 1) 6 (38ms, 1) 6 (35ms, 1)
+firefox | glide | 2 notches 440ms apart | asked 4.8 rows | went (pause, changes): 6 (42ms, 1) 6 (37ms, 1) 6 (35ms, 1) 6 (36ms, 1) 6 (35ms, 1) 6 (34ms, 1)
+firefox | glide | 12 notches 500ms apart | asked 29.1 rows | went (pause, changes): 36 (35ms, 1)
+=== webkit
+webkit 27.2
+webkit | jump | 1 notches 0ms apart | asked 2.3 rows | went (pause, changes): 3 (27ms, 1)
+webkit | jump | 40 notches 65ms apart | asked 92.3 rows | went (pause, changes): 93 (19ms, 1)
+webkit | jump | 20 notches 100ms apart | asked 46.2 rows | went (pause, changes): 49 (31ms, 1)
+webkit | jump | 20 notches 165ms apart | asked 46.2 rows | went (pause, changes): 60 (20ms, 1)
+webkit | jump | 12 notches 500ms apart | asked 27.7 rows | went (pause, changes): 36 (18ms, 12)
+webkit | jump | 54 notches 16ms apart | asked 26.9 rows | went (pause, changes): 27 (208ms, 1)
+webkit | glide | 1 notches 0ms apart | asked 1.2 rows | went (pause, changes): 2 (24ms, 1) 2 (17ms, 1) 2 (18ms, 1) 2 (18ms, 1)
+webkit | glide | 8 notches 40ms apart | asked 9.5 rows | went (pause, changes): 10 (19ms, 1) 10 (18ms, 1) 10 (18ms, 1) 10 (19ms, 1) 10 (18ms, 1) 10 (18ms, 1) 10 (18ms, 1) 10 (21ms, 1)
+webkit | glide | 20 notches 165ms apart | asked 23.8 rows | went (pause, changes): 40 (20ms, 1) 40 (18ms, 1) 40 (19ms, 1)
+webkit | glide | 2 notches 250ms apart | asked 2.4 rows | went (pause, changes): 4 (18ms, 1) 4 (18ms, 1) 4 (18ms, 1) 4 (18ms, 1) 4 (18ms, 1) 4 (20ms, 1)
+webkit | glide | 2 notches 350ms apart | asked 2.4 rows | went (pause, changes): 4 (18ms, 2) 4 (18ms, 2) 4 (18ms, 2) 4 (21ms, 2)
+webkit | glide | 2 notches 440ms apart | asked 2.4 rows | went (pause, changes): 4 (18ms, 2) 4 (18ms, 2) 4 (17ms, 2) 4 (18ms, 2) 4 (18ms, 2) 4 (18ms, 2)
+webkit | glide | 12 notches 500ms apart | asked 14.3 rows | went (pause, changes): 24 (17ms, 12)
+## one fling | from 72 | value 34.5, at row 9.00 (34.5)
+0 touchstart 84.0 72
+20-20 1 scrolls 81.5/71 -> 81.5/71 gap 0
+32 touchend 81.5 71
+35-3316 162 scrolls 76.5/68.5 -> 8.6/34.5 gap 38
+3350 scrollend 8.6 34.5
+3350 SCROLLTO 9.00 smooth at 8.6
+3366-3800 27 scrolls 8.6/34.5 -> 9.0/34.5 gap 18
+3817 scrollend 9.0 34.5
+4000 change 34.5
+## one fling, the page busy for 700ms | from 72 | value 30, at row 0.00 (30)
+0 touchstart 84.0 72
+30-30 1 scrolls 79.7/70 -> 79.7/70 gap 0
+35 touchend 79.7 70
+45-330 15 scrolls 74.3/67 -> 41.3/50.5 gap 36
+345 busy 700
+1048-1943 42 scrolls 8.5/34 -> 0.0/30 gap 36
+2144 change 30
+2293 scrollend 0.0 30
+## two flings, 300ms apart | from 72 | value 30, at row 0.00 (30)
+0 touchstart 84.0 72
+22-22 1 scrolls 81.5/71 -> 81.5/71 gap 0
+35 touchend 81.5 71
+40-338 15 scrolls 76.4/68 -> 46.6/53.5 gap 34
+338 scrollend 46.6 53.5
+355-554 11 scrolls 44.1/52 -> 0.0/30 gap 34
+755 change 30
+1370 scrollend 0.0 30
+## two flings, 700ms apart | from 72 | value 30, at row 0.00 (30)
+0 touchstart 84.0 72
+26-26 1 scrolls 81.5/71 -> 81.5/71 gap 0
+34 touchend 81.5 71
+43-743 33 scrolls 79.0/69.5 -> 25.2/42.5 gap 34
+743 scrollend 25.2 42.5
+759-859 6 scrolls 22.7/41.5 -> 0.0/30 gap 33
+1059 change 30
+1675 scrollend 0.0 30
+## three flings, 150ms apart | from 72 | value 30, at row 0.00 (30)
+0 touchstart 84.0 72
+28-28 1 scrolls 80.3/70 -> 80.3/70 gap 0
+34 touchend 80.3 70
+45-194 9 scrolls 79.0/69.5 -> 59.4/59.5 gap 34
+194 scrollend 59.4 59.5
+210-360 8 scrolls 56.9/58.5 -> 15.1/37.5 gap 34
+375 scrollend 15.1 37.5
+393-414 2 scrolls 12.6/36.5 -> 0.0/30 gap 21
+610 change 30
+1292 scrollend 0.0 30
