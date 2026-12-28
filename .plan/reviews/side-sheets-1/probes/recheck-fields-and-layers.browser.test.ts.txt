@@ -1,0 +1,227 @@
+import '../../src/chip/input-chip.ts';
+import '../../src/text-field/text-field.ts';
+import '../../src/text-field/multiline-text-field.ts';
+import '../../src/select/select.ts';
+import '../../src/select/option.ts';
+import { afterEach, describe, it } from 'vitest';
+import { cdp, commands, server, userEvent } from 'vitest/browser';
+import { clickCentre, nextFrame } from '../browser.ts';
+import { boxOf, createButton, createSheet, deepActiveElement, finish, open, start, VARIANTS } from './side-sheet.fixtures.ts';
+const out = (name: string, value: unknown) => { console.log('PROBE|' + server.browser + '|' + name + '|' + JSON.stringify(value)); };
+const nameOf = (e: Element | null) => e ? e.localName + (e.id ? '#' + e.id : '') + (e.className ? '.' + e.className : '') : null;
+const wait = async (ms: number) => { await new Promise((r) => { setTimeout(r, ms); }); };
+afterEach(async () => { await commands.pointerRelease().catch(() => {}); document.body.replaceChildren(); });
+const frameOf = async (html: string, style = 'inline-size: 200px; block-size: 60px; border: 0;') => {
+  const frame = document.createElement('iframe'); frame.style.cssText = style;
+  frame.srcdoc = '<!doctype html><style>* { margin: 0; box-sizing: border-box; } input { inline-size: 200px; block-size: 60px; }</style>' + html;
+  let loads = 0;
+  const loaded = new Promise((r) => { frame.addEventListener('load', () => { loads += 1; r(null); }); });
+  return { frame, loaded, loads: () => loads };
+};
+
+describe.each(VARIANTS)('to %s', (variant, modal) => {
+  for (const [type, value, first, second] of [
+    ['date', '2026-01-15', '12', '25'], ['time', '01:15', '10', '42'], ['datetime-local', '2026-01-15T01:15', '12', '25'], ['month', '2026-01', '{ArrowRight}', '2027'],
+  ] as const) {
+    it.each(['change', 'nothing'])('segments of ' + type + ', %s', async (how) => {
+      const field = document.createElement('input'); field.type = type; field.value = value;
+      const sheet = await createSheet({ content: [field] });
+      await open(sheet, !modal);
+      field.focus();
+      await userEvent.keyboard(first);
+      const mid = field.value;
+      if (how === 'change') { start(sheet, modal); await nextFrame(); }
+      await userEvent.keyboard(second);
+      out(['segments', type, how, 'to ' + variant].join(' '), { type: field.type, mid, end: field.value, focus: nameOf(deepActiveElement()) });
+    });
+  }
+
+  it('text inputs, selection and undo', async () => {
+    const r: Record<string, unknown> = {};
+    for (const type of ['text', 'search', 'password', 'email', 'number', 'tel', 'url']) {
+      const field = document.createElement('input'); field.type = type;
+      const sheet = await createSheet({ content: [field] });
+      await open(sheet, !modal);
+      field.focus();
+      await userEvent.keyboard('123456{ArrowLeft}{ArrowLeft}{ArrowLeft}');
+      start(sheet, modal); await nextFrame();
+      await userEvent.keyboard('9');
+      r[type] = field.value;
+      sheet.host.close(); sheet.row.remove(); await nextFrame();
+    }
+    const field = document.createElement('mx-text-field');
+    const sheet = await createSheet({ content: [field] });
+    await open(sheet, !modal);
+    field.focus();
+    await userEvent.keyboard('abcdef{Shift>}{ArrowLeft}{ArrowLeft}{/Shift}');
+    start(sheet, modal); await nextFrame();
+    const input = deepActiveElement() as HTMLInputElement;
+    r['backward'] = [input.selectionStart, input.selectionEnd, input.selectionDirection];
+    await userEvent.keyboard('{Shift>}{ArrowLeft}{/Shift}');
+    r['extended'] = [input.selectionStart, input.selectionEnd];
+    await userEvent.keyboard('{Control>}z{/Control}');
+    r['undo'] = field.value;
+    out('texts to ' + variant, r);
+  });
+
+  it('contenteditable in an open shadow tree', async () => {
+    const host = document.createElement('div'); const root = host.attachShadow({ mode: 'open' });
+    const rich = document.createElement('div'); rich.contentEditable = 'true'; root.append(rich);
+    const sheet = await createSheet({ content: [host] });
+    await open(sheet, !modal);
+    rich.focus();
+    await userEvent.keyboard('abcdef{ArrowLeft}{ArrowLeft}{ArrowLeft}');
+    start(sheet, modal); await nextFrame();
+    await userEvent.keyboard('X');
+    out('rich in shadow to ' + variant, { text: rich.textContent, focus: deepActiveElement() === rich });
+  });
+
+  it('an open mx-select in the sheet', async () => {
+    const select = document.createElement('mx-select'); select.setAttribute('label', 'Kind');
+    for (const t of ['One', 'Two', 'Three']) { const o = document.createElement('mx-option'); o.textContent = t; o.setAttribute('value', t); select.append(o); }
+    const sheet = await createSheet({ content: [select] });
+    await open(sheet, !modal);
+    select.focus();
+    const closedFocus = nameOf(deepActiveElement());
+    await userEvent.keyboard('{Enter}'); await wait(400);
+    const popovers = () => [select, ...select.shadowRoot!.querySelectorAll('*'), ...select.querySelectorAll('*')].filter((e) => e.matches(':popover-open')).map(nameOf);
+    const before = [nameOf(document.activeElement), nameOf(deepActiveElement()), popovers()];
+    let thrown = 'none'; try { start(sheet, modal); } catch (e) { thrown = String(e); }
+    await nextFrame(); await wait(300);
+    const after = [nameOf(document.activeElement), nameOf(deepActiveElement()), popovers()];
+    out('open select to ' + variant, { closedFocus, before, thrown, after, inSheet: sheet.host.contains(document.activeElement), onOpener: document.activeElement === sheet.opener, events: sheet.events, open: sheet.host.open });
+  });
+
+  it.each(['auto', 'manual'])('an open %s popover with focus in the sheet', async (kind) => {
+    const trigger = createButton('Menu'); trigger.id = 'trigger';
+    const popover = document.createElement('div'); popover.popover = kind; const item = createButton('Item'); item.id = 'item'; popover.append(item);
+    trigger.addEventListener('click', () => { popover.togglePopover(); item.focus(); });
+    const box = document.createElement('div'); box.append(trigger, popover);
+    const sheet = await createSheet({ content: [box] });
+    await open(sheet, !modal);
+    trigger.focus(); await userEvent.keyboard('{Enter}'); await wait(50);
+    const before = [nameOf(document.activeElement), popover.matches(':popover-open')];
+    start(sheet, modal); await nextFrame(); await wait(50);
+    out('open ' + kind + ' popover to ' + variant, { before, after: [nameOf(document.activeElement), popover.matches(':popover-open')], onOpener: document.activeElement === sheet.opener });
+  });
+
+  it.each(['frame', 'field'])('scroll positions with focus in a %s', async (kind) => {
+    const { frame, loaded, loads } = await frameOf('<input value="abcdef"><div style="block-size: 900px"></div>', 'display: block; inline-size: 200px; block-size: 100px; border: 0;');
+    const field = document.createElement('input');
+    const inner = document.createElement('div'); inner.style.cssText = 'block-size: 80px; overflow: auto;'; const tall = document.createElement('div'); tall.style.blockSize = '600px'; inner.append(tall);
+    const top = document.createElement('div'); top.style.blockSize = '150px'; const end = document.createElement('div'); end.style.blockSize = '1500px';
+    const sheet = await createSheet({ content: [top, kind === 'frame' ? frame : field, inner, end] });
+    if (kind === 'frame') await loaded;
+    await open(sheet, !modal);
+    if (kind === 'frame') { await clickCentre(frame); frame.contentWindow!.scrollTo(0, 20); } else field.focus();
+    sheet.content.scrollTop = 120; inner.scrollTop = 70;
+    await nextFrame();
+    const read = () => [sheet.content.scrollTop, inner.scrollTop, kind === 'frame' ? frame.contentWindow!.scrollY : null];
+    const before = read(); const scrolls: string[] = [];
+    sheet.content.addEventListener('scroll', () => scrolls.push('content'));
+    start(sheet, modal);
+    const at = read(); await nextFrame(); await wait(50);
+    out('scroll with ' + kind + ' to ' + variant, { before, at, after: read(), scrolls, loads: loads(), focus: nameOf(document.activeElement), style: sheet.dialog.getAttribute('style') });
+  });
+
+  it.each(['light', 'component around the sheet', 'component in the sheet'])('the documented way out, frame in %s', async (place) => {
+    const { frame, loaded } = await frameOf('<input value="abcdef">');
+    const holder = document.createElement('div');
+    let sheet;
+    if (place === 'component in the sheet') { holder.attachShadow({ mode: 'open' }).append(frame); sheet = await createSheet({ content: [holder] }); }
+    else {
+      sheet = await createSheet({ content: [frame] });
+      if (place === 'component around the sheet') { const again = new Promise((r) => { frame.addEventListener('load', r, { once: true }); }); await loaded; sheet.row.append(holder); holder.attachShadow({ mode: 'open' }).append(sheet.host); await again; }
+    }
+    await loaded; await wait(100);
+    const field = frame.contentDocument!.querySelector('input')!;
+    const res: Record<string, unknown> = {};
+    await open(sheet, !modal);
+    let second = false;
+    // The documentation's two steps.
+    frame.contentWindow!.focus();
+    if (document.activeElement !== frame) { second = true; frame.focus(); }
+    await wait(50);
+    await clickCentre(frame); field.setSelectionRange(3, 3); await wait(50);
+    res['before'] = [nameOf(deepActiveElement()), field.matches(':focus')];
+    start(sheet, modal); await nextFrame(); await wait(50);
+    const kept = field.matches(':focus');
+    await userEvent.keyboard('X'); await wait(50);
+    out('way out, ' + place + ', to ' + variant, { second, ...res, kept, after: nameOf(deepActiveElement()), value: field.value });
+  });
+
+  it.each(['page', 'slotted', 'open tree', 'closed tree'])('typing in an mx-text-field in a dialog over the sheet, %s', async (place) => {
+    const sheet = await createSheet();
+    const confirm = document.createElement('dialog'); const field = document.createElement('mx-text-field'); confirm.append(field);
+    if (place === 'slotted') sheet.host.append(confirm);
+    else if (place === 'page') document.body.append(confirm);
+    else { const h = document.createElement('div'); document.body.append(h); h.attachShadow({ mode: place === 'open tree' ? 'open' : 'closed' }).append(confirm); }
+    await open(sheet, !modal);
+    confirm.showModal(); field.focus();
+    await userEvent.keyboard('abcdef{ArrowLeft}{ArrowLeft}{ArrowLeft}');
+    start(sheet, modal); await nextFrame();
+    const focus = nameOf(document.activeElement);
+    await userEvent.keyboard('X');
+    out('dialog, ' + place + ', to ' + variant, { focus, value: field.value });
+  });
+
+  it('a frame in a dialog over the sheet', async () => {
+    const { frame, loaded } = await frameOf('<input value="abcdef">');
+    const sheet = await createSheet();
+    const confirm = document.createElement('dialog'); confirm.append(frame); document.body.append(confirm); await loaded;
+    await open(sheet, !modal); confirm.showModal(); await wait(50);
+    const field = frame.contentDocument?.querySelector('input'); if (!field) { out('frame in dialog to ' + variant, 'no field'); return; }
+    await clickCentre(frame); field.setSelectionRange(3, 3);
+    start(sheet, modal); await nextFrame();
+    const focus = nameOf(document.activeElement);
+    await userEvent.keyboard('X');
+    out('frame in dialog to ' + variant, { focus, kept: field.matches(':focus'), value: field.value });
+  });
+
+  it('the sheet itself keeps focus for later frames, and a pressed button shows no ring', async () => {
+    const sheet = await createSheet({ close: false, content: [document.createElement('p')] });
+    await open(sheet, !modal); start(sheet, modal);
+    await nextFrame(); await nextFrame(); await wait(100);
+    const dialog = [nameOf(deepActiveElement()), sheet.dialog.getAttributeNames()];
+    sheet.host.close(); sheet.row.remove(); await wait(50);
+    const button = createButton('Press'); const s2 = await createSheet({ content: [button] });
+    await open(s2, !modal); await clickCentre(button);
+    const ring = [document.activeElement === button, button.matches(':focus-visible')];
+    start(s2, modal); await nextFrame();
+    out('dialog and ring to ' + variant, { dialog, ring, after: [document.activeElement === button, button.matches(':focus-visible')] });
+  });
+
+  it.runIf(server.browser === 'chromium').each(['input', 'mx-text-field'])('composing in %s', async (tag) => {
+    const field = document.createElement(tag) as HTMLInputElement;
+    const sheet = await createSheet({ content: [field] });
+    await open(sheet, !modal); field.focus();
+    await userEvent.keyboard('abc');
+    const log: string[] = [];
+    for (const t of ['compositionstart', 'compositionend']) field.addEventListener(t, (e) => log.push(t + ':' + (e as CompositionEvent).data));
+    const session = cdp() as any;
+    await session.send('Input.imeSetComposition', { text: 'かん', selectionStart: 2, selectionEnd: 2 });
+    const mid = field.value;
+    start(sheet, modal); await nextFrame();
+    const at = field.value;
+    await userEvent.keyboard('X');
+    out('composing in ' + tag + ' to ' + variant, { mid, at, end: field.value, log });
+  });
+});
+
+it('forced colors: the docked modal sheet’s parts stay where they are', { tags: ['playwright'] }, async () => {
+  const r: Record<string, unknown> = {};
+  for (const dir of ['ltr', 'rtl'] as const) for (const width of [undefined, 400] as const) for (const detached of [false, true]) {
+    const reads: unknown[] = [];
+    for (const forced of [false, true]) {
+      if (server.browser === 'webkit' && forced) continue;
+      if (server.browser !== 'webkit') await commands.emulateForcedColors(forced);
+      const sheet = await createSheet({ dir, width, detached, actions: ['Save', 'Cancel'], divider: true });
+      await open(sheet, true); await nextFrame();
+      const c = sheet.content.getBoundingClientRect(); const a = sheet.actions.getBoundingClientRect(); const x = sheet.host.querySelector('[slot=close]')!.getBoundingClientRect(); const d = boxOf(sheet);
+      reads.push([c.left, c.right, a.left, a.right, x.left, x.right, d.left, d.right, document.documentElement.scrollWidth, getComputedStyle(sheet.dialog).outlineStyle]);
+      sheet.host.close(); await finish(sheet); sheet.row.remove();
+    }
+    r[[dir, width ?? 'default', detached ? 'detached' : 'docked'].join(' ')] = reads;
+  }
+  out('forced colors parts', r);
+});

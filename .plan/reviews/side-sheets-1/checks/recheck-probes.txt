@@ -1,0 +1,558 @@
+# The recheck's probes at d472c461d. engine | case | reading. "to modal" is a change of the open standard sheet by showModal(), "to standard" one of the open modal sheet by show().
+
+## probes/recheck-fields-and-layers.browser.test.ts.txt
+chromium | segments date change to modal | {"type":"date","mid":"2026-12-15","end":"2026-02-05","focus":"input"}
+chromium | segments date nothing to modal | {"type":"date","mid":"2026-12-15","end":"2026-12-25","focus":"input"}
+chromium | segments time change to modal | {"type":"time","mid":"10:15","end":"04:02","focus":"input"}
+chromium | segments time nothing to modal | {"type":"time","mid":"10:15","end":"10:42","focus":"input"}
+chromium | segments datetime-local change to modal | {"type":"datetime-local","mid":"2026-12-15T01:15","end":"2026-02-05T01:15","focus":"input"}
+chromium | segments datetime-local nothing to modal | {"type":"datetime-local","mid":"2026-12-15T01:15","end":"2026-12-25T01:15","focus":"input"}
+chromium | segments month change to modal | {"type":"month","mid":"2026-01","end":"2026-02","focus":"input"}
+chromium | segments month nothing to modal | {"type":"month","mid":"2026-01","end":"2027-01","focus":"input"}
+chromium | texts to modal | {"text":"1239456","search":"1239456","password":"1239456","email":"1239456","number":"1239456","tel":"1239456","url":"1239456","backward":[4,6,"backward"],"extended":[3,6],"undo":""}
+chromium | rich in shadow to modal | {"text":"abcXdef","focus":true}
+chromium | open select to modal | {"closedFocus":"mx-select","before":["mx-select","mx-select",["mx-menu.menu"]],"thrown":"none","after":["mx-select","mx-select",[]],"inSheet":true,"onOpener":false,"events":[],"open":true}
+chromium | open auto popover to modal | {"before":["button#item",true],"after":["mx-icon-button",false],"onOpener":false}
+chromium | open manual popover to modal | {"before":["button#item",true],"after":["button#item",true],"onOpener":false}
+chromium | scroll with frame to modal | {"before":[120,70,20],"at":[120,70,20],"after":[120,70,20],"scrolls":[],"loads":1,"focus":"iframe","style":""}
+chromium | scroll with field to modal | {"before":[120,70,null],"at":[120,70,null],"after":[120,70,null],"scrolls":[],"loads":0,"focus":"input","style":null}
+chromium | way out, light, to modal | {"second":false,"before":["iframe",true],"kept":true,"after":"iframe","value":"abcXdef"}
+chromium | way out, component around the sheet, to modal | {"second":true,"before":["iframe",true],"kept":false,"after":"iframe","value":"abcdef"}
+chromium | way out, component in the sheet, to modal | {"second":true,"before":["iframe",true],"kept":false,"after":"iframe","value":"abcdef"}
+chromium | dialog, page, to modal | {"focus":"mx-icon-button","value":"abcdef"}
+chromium | dialog, slotted, to modal | {"focus":"mx-text-field","value":"abcXdef"}
+chromium | dialog, open tree, to modal | {"focus":"mx-icon-button","value":"abcdef"}
+chromium | dialog, closed tree, to modal | {"focus":"mx-icon-button","value":"abcdef"}
+chromium | frame in dialog to modal | {"focus":"mx-icon-button","kept":false,"value":"abcdef"}
+chromium | dialog and ring to modal | {"dialog":["dialog.host",["class","part","aria-labelledby","closedby","open"]],"ring":[true,false],"after":[true,false]}
+chromium | composing in input to modal | {"mid":"abcかん","at":"abcかん","end":"abcかんX","log":["compositionstart:","compositionend:かん"]}
+chromium | composing in mx-text-field to modal | {"mid":"abcかん","at":"abcかん","end":"abcかんX","log":["compositionstart:","compositionend:かん"]}
+chromium | segments date change to standard | {"type":"date","mid":"2026-12-15","end":"2026-02-05","focus":"input"}
+chromium | segments date nothing to standard | {"type":"date","mid":"2026-12-15","end":"2026-12-25","focus":"input"}
+chromium | segments time change to standard | {"type":"time","mid":"10:15","end":"04:02","focus":"input"}
+chromium | segments time nothing to standard | {"type":"time","mid":"10:15","end":"10:42","focus":"input"}
+chromium | segments datetime-local change to standard | {"type":"datetime-local","mid":"2026-12-15T01:15","end":"2026-02-05T01:15","focus":"input"}
+chromium | segments datetime-local nothing to standard | {"type":"datetime-local","mid":"2026-12-15T01:15","end":"2026-12-25T01:15","focus":"input"}
+chromium | segments month change to standard | {"type":"month","mid":"2026-01","end":"2026-02","focus":"input"}
+chromium | segments month nothing to standard | {"type":"month","mid":"2026-01","end":"2027-01","focus":"input"}
+chromium | texts to standard | {"text":"1239456","search":"1239456","password":"1239456","email":"1239456","number":"1239456","tel":"1239456","url":"1239456","backward":[4,6,"backward"],"extended":[3,6],"undo":""}
+chromium | rich in shadow to standard | {"text":"abcXdef","focus":true}
+chromium | open select to standard | {"closedFocus":"mx-select","before":["mx-select","mx-select",["mx-menu.menu"]],"thrown":"none","after":["mx-select","mx-select",[]],"inSheet":true,"onOpener":false,"events":[],"open":true}
+chromium | open auto popover to standard | {"before":["button#item",true],"after":["button",false],"onOpener":true}
+chromium | open manual popover to standard | {"before":["button#item",true],"after":["button#item",true],"onOpener":false}
+chromium | scroll with frame to standard | {"before":[120,70,20],"at":[120,70,20],"after":[120,70,20],"scrolls":[],"loads":1,"focus":"iframe","style":""}
+chromium | scroll with field to standard | {"before":[120,70,null],"at":[120,70,null],"after":[120,70,null],"scrolls":[],"loads":0,"focus":"input","style":null}
+chromium | way out, light, to standard | {"second":false,"before":["iframe",true],"kept":false,"after":"iframe","value":"abcdef"}
+chromium | way out, component around the sheet, to standard | {"second":true,"before":["iframe",true],"kept":false,"after":"iframe","value":"abcdef"}
+chromium | way out, component in the sheet, to standard | {"second":true,"before":["iframe",true],"kept":false,"after":"iframe","value":"abcdef"}
+chromium | dialog, page, to standard | {"focus":"mx-text-field","value":"abcXdef"}
+chromium | dialog, slotted, to standard | {"focus":"mx-text-field","value":"abcXdef"}
+chromium | dialog, open tree, to standard | {"focus":"div","value":"abcXdef"}
+chromium | dialog, closed tree, to standard | {"focus":"body.mx-test-body","value":"abcdef"}
+chromium | frame in dialog to standard | {"focus":"iframe","kept":true,"value":"abcXdef"}
+chromium | dialog and ring to standard | {"dialog":["dialog.host",["class","part","aria-labelledby","closedby","open"]],"ring":[true,false],"after":[true,false]}
+chromium | composing in input to standard | {"mid":"abcかん","at":"abcかん","end":"abcかんX","log":["compositionstart:","compositionend:かん"]}
+chromium | composing in mx-text-field to standard | {"mid":"abcかん","at":"abcかん","end":"abcかんX","log":["compositionstart:","compositionend:かん"]}
+chromium | forced colors parts | {"ltr default docked":[[744,1000,744,1000,0,0,744,1000,1000,"none"],[744,1000,744,1000,0,0,744,1008,1000,"solid"]],"ltr default detached":[[728,984,728,984,0,0,728,984,1000,"none"],[728,984,728,984,0,0,728,984,1000,"solid"]],"ltr 400 docked":[[600,1000,600,1000,0,0,600,1000,1000,"none"],[600,1000,600,1000,0,0,600,1008,1000,"solid"]],"ltr 400 detached":[[584,984,584,984,0,0,584,984,1000,"none"],[584,984,584,984,0,0,584,984,1000,"solid"]],"rtl default docked":[[0,256,0,256,0,0,0,256,1000,"none"],[0,256,0,256,0,0,-8,256,1000,"solid"]],"rtl default detached":[[16,272,16,272,0,0,16,272,1000,"none"],[16,272,16,272,0,0,16,272,1000,"solid"]],"rtl 400 docked":[[0,400,0,400,0,0,0,400,1000,"none"],[0,400,0,400,0,0,-8,400,1000,"solid"]],"rtl 400 detached":[[16,416,16,416,0,0,16,416,1000,"none"],[16,416,16,416,0,0,16,416,1000,"solid"]]}
+firefox | segments date change to modal | {"type":"date","mid":"2026-12-15","end":"2026-02-05","focus":"input"}
+firefox | segments date nothing to modal | {"type":"date","mid":"2026-12-15","end":"2026-12-25","focus":"input"}
+firefox | segments time change to modal | {"type":"time","mid":"10:15","end":"04:15","focus":"input"}
+firefox | segments time nothing to modal | {"type":"time","mid":"10:15","end":"10:42","focus":"input"}
+firefox | segments datetime-local change to modal | {"type":"datetime-local","mid":"2026-12-15T01:15","end":"2026-02-05T01:15","focus":"input"}
+firefox | segments datetime-local nothing to modal | {"type":"datetime-local","mid":"2026-12-15T01:15","end":"2026-12-25T01:15","focus":"input"}
+firefox | segments month change to modal | {"type":"text","mid":"2026-01","end":"2026-012027","focus":"input"}
+firefox | segments month nothing to modal | {"type":"text","mid":"2026-01","end":"2026-012027","focus":"input"}
+firefox | texts to modal | {"text":"1239456","search":"1239456","password":"1239456","email":"1239456","number":"1239456","tel":"1239456","url":"1239456","backward":[4,6,"backward"],"extended":[3,6],"undo":"abcdef"}
+firefox | rich in shadow to modal | {"text":"abcXdef","focus":true}
+firefox | open select to modal | {"closedFocus":"mx-select","before":["mx-select","mx-select",["mx-menu.menu"]],"thrown":"none","after":["mx-select","mx-select",[]],"inSheet":true,"onOpener":false,"events":[],"open":true}
+firefox | open auto popover to modal | {"before":["button#item",true],"after":["mx-icon-button",false],"onOpener":false}
+firefox | open manual popover to modal | {"before":["button#item",true],"after":["button#item",true],"onOpener":false}
+firefox | scroll with frame to modal | {"before":[120,70,20],"at":[120,70,20],"after":[120,70,20],"scrolls":[],"loads":1,"focus":"iframe","style":""}
+firefox | scroll with field to modal | {"before":[120,70,null],"at":[120,70,null],"after":[120,70,null],"scrolls":[],"loads":0,"focus":"input","style":null}
+firefox | way out, light, to modal | {"second":false,"before":["iframe",true],"kept":true,"after":"iframe","value":"abcXdef"}
+firefox | way out, component around the sheet, to modal | {"second":true,"before":["iframe",true],"kept":true,"after":"iframe","value":"abcXdef"}
+firefox | way out, component in the sheet, to modal | {"second":true,"before":["iframe",true],"kept":true,"after":"iframe","value":"abcXdef"}
+firefox | dialog, page, to modal | {"focus":"mx-icon-button","value":"abcdef"}
+firefox | dialog, slotted, to modal | {"focus":"mx-text-field","value":"abcXdef"}
+firefox | dialog, open tree, to modal | {"focus":"mx-icon-button","value":"abcdef"}
+firefox | dialog, closed tree, to modal | {"focus":"mx-icon-button","value":"abcdef"}
+firefox | frame in dialog to modal | {"focus":"mx-icon-button","kept":false,"value":"abcdef"}
+firefox | dialog and ring to modal | {"dialog":["dialog.host",["class","part","aria-labelledby","closedby","open"]],"ring":[true,false],"after":[true,false]}
+firefox | segments date change to standard | {"type":"date","mid":"2026-12-15","end":"2026-02-05","focus":"input"}
+firefox | segments date nothing to standard | {"type":"date","mid":"2026-12-15","end":"2026-12-25","focus":"input"}
+firefox | segments time change to standard | {"type":"time","mid":"10:15","end":"04:15","focus":"input"}
+firefox | segments time nothing to standard | {"type":"time","mid":"10:15","end":"10:42","focus":"input"}
+firefox | segments datetime-local change to standard | {"type":"datetime-local","mid":"2026-12-15T01:15","end":"2026-02-05T01:15","focus":"input"}
+firefox | segments datetime-local nothing to standard | {"type":"datetime-local","mid":"2026-12-15T01:15","end":"2026-12-25T01:15","focus":"input"}
+firefox | segments month change to standard | {"type":"text","mid":"2026-01","end":"2026-012027","focus":"input"}
+firefox | segments month nothing to standard | {"type":"text","mid":"2026-01","end":"2026-012027","focus":"input"}
+firefox | texts to standard | {"text":"1239456","search":"1239456","password":"1239456","email":"1239456","number":"1239456","tel":"1239456","url":"1239456","backward":[4,6,"backward"],"extended":[3,6],"undo":"abcdef"}
+firefox | rich in shadow to standard | {"text":"abcXdef","focus":true}
+firefox | open select to standard | {"closedFocus":"mx-select","before":["mx-select","mx-select",["mx-menu.menu"]],"thrown":"none","after":["mx-select","mx-select",[]],"inSheet":true,"onOpener":false,"events":[],"open":true}
+firefox | open auto popover to standard | {"before":["button#item",true],"after":["button",false],"onOpener":true}
+firefox | open manual popover to standard | {"before":["button#item",true],"after":["button#item",true],"onOpener":false}
+firefox | scroll with frame to standard | {"before":[120,70,20],"at":[120,70,20],"after":[120,70,20],"scrolls":[],"loads":1,"focus":"iframe","style":""}
+firefox | scroll with field to standard | {"before":[120,70,null],"at":[120,70,null],"after":[120,70,null],"scrolls":[],"loads":0,"focus":"input","style":null}
+firefox | way out, light, to standard | {"second":false,"before":["iframe",true],"kept":true,"after":"iframe","value":"abcXdef"}
+firefox | way out, component around the sheet, to standard | {"second":true,"before":["iframe",true],"kept":true,"after":"iframe","value":"abcXdef"}
+firefox | way out, component in the sheet, to standard | {"second":true,"before":["iframe",true],"kept":true,"after":"iframe","value":"abcXdef"}
+firefox | dialog, page, to standard | {"focus":"mx-text-field","value":"abcXdef"}
+firefox | dialog, slotted, to standard | {"focus":"mx-text-field","value":"abcXdef"}
+firefox | dialog, open tree, to standard | {"focus":"div","value":"abcXdef"}
+firefox | dialog, closed tree, to standard | {"focus":"div","value":"abcXdef"}
+firefox | frame in dialog to standard | {"focus":"iframe","kept":true,"value":"abcXdef"}
+firefox | dialog and ring to standard | {"dialog":["dialog.host",["class","part","aria-labelledby","closedby","open"]],"ring":[true,false],"after":[true,false]}
+firefox | forced colors parts | {"ltr default docked":[[744,1000,744,1000,0,0,744,1000,1000,"none"],[744,1000,744,1000,0,0,744,1008,1000,"solid"]],"ltr default detached":[[728,984,728,984,0,0,728,984,1000,"none"],[728,984,728,984,0,0,728,984,1000,"solid"]],"ltr 400 docked":[[600,1000,600,1000,0,0,600,1000,1000,"none"],[600,1000,600,1000,0,0,600,1008,1000,"solid"]],"ltr 400 detached":[[584,984,584,984,0,0,584,984,1000,"none"],[584,984,584,984,0,0,584,984,1000,"solid"]],"rtl default docked":[[0,256,0,256,0,0,0,256,1000,"none"],[0,256,0,256,0,0,-8,256,1000,"solid"]],"rtl default detached":[[16,272,16,272,0,0,16,272,1000,"none"],[16,272,16,272,0,0,16,272,1000,"solid"]],"rtl 400 docked":[[0,400,0,400,0,0,0,400,1000,"none"],[0,400,0,400,0,0,-8,400,1000,"solid"]],"rtl 400 detached":[[16,416,16,416,0,0,16,416,1000,"none"],[16,416,16,416,0,0,16,416,1000,"solid"]]}
+webkit | segments date change to modal | {"type":"date","mid":"2026-12-15","end":"2026-12-15","focus":"input"}
+webkit | segments date nothing to modal | {"type":"date","mid":"2026-12-15","end":"2026-12-15","focus":"input"}
+webkit | segments time change to modal | {"type":"time","mid":"10:15","end":"00:15","focus":"input"}
+webkit | segments time nothing to modal | {"type":"time","mid":"10:15","end":"00:15","focus":"input"}
+webkit | segments datetime-local change to modal | {"type":"datetime-local","mid":"2026-12-15T01:15","end":"2026-12-15T01:15","focus":"input"}
+webkit | segments datetime-local nothing to modal | {"type":"datetime-local","mid":"2026-12-15T01:15","end":"2026-12-15T01:15","focus":"input"}
+webkit | segments month change to modal | {"type":"month","mid":"2026-01","end":"2026-02","focus":"input"}
+webkit | segments month nothing to modal | {"type":"month","mid":"2026-01","end":"2027-01","focus":"input"}
+webkit | texts to modal | {"text":"1239456","search":"1239456","password":"1239456","email":"1239456","number":"1239456","tel":"1239456","url":"1239456","backward":[4,6,"backward"],"extended":[3,6],"undo":""}
+webkit | rich in shadow to modal | {"text":"Xabcdef","focus":true}
+webkit | open select to modal | {"closedFocus":"mx-select","before":["mx-select","mx-select",["mx-menu.menu"]],"thrown":"none","after":["mx-select","mx-select",[]],"inSheet":true,"onOpener":false,"events":[],"open":true}
+webkit | open auto popover to modal | {"before":["button#item",true],"after":["mx-icon-button",false],"onOpener":false}
+webkit | open manual popover to modal | {"before":["button#item",true],"after":["button#item",true],"onOpener":false}
+webkit | scroll with frame to modal | {"before":[120,70,20],"at":[120,70,20],"after":[120,70,20],"scrolls":[],"loads":1,"focus":"iframe","style":""}
+webkit | scroll with field to modal | {"before":[120,70,null],"at":[120,70,null],"after":[120,70,null],"scrolls":[],"loads":0,"focus":"input","style":null}
+webkit | way out, light, to modal | {"second":false,"before":["iframe",true],"kept":true,"after":"iframe","value":"abcXdef"}
+webkit | way out, component around the sheet, to modal | {"second":true,"before":["iframe",true],"kept":false,"after":"iframe","value":"abcXdef"}
+webkit | way out, component in the sheet, to modal | {"second":true,"before":["iframe",true],"kept":false,"after":"iframe","value":"abcXdef"}
+webkit | dialog, page, to modal | {"focus":"mx-icon-button","value":"abcdef"}
+webkit | dialog, slotted, to modal | {"focus":"mx-text-field","value":"abcXdef"}
+webkit | dialog, open tree, to modal | {"focus":"mx-icon-button","value":"abcdef"}
+webkit | dialog, closed tree, to modal | {"focus":"mx-icon-button","value":"abcdef"}
+webkit | frame in dialog to modal | {"focus":"mx-icon-button","kept":false,"value":"abcdef"}
+webkit | dialog and ring to modal | {"dialog":["dialog.host",["class","part","aria-labelledby","closedby","open"]],"ring":[true,false],"after":[true,true]}
+webkit | segments date change to standard | {"type":"date","mid":"2026-12-15","end":"2026-12-15","focus":"input"}
+webkit | segments date nothing to standard | {"type":"date","mid":"2026-12-15","end":"2026-12-15","focus":"input"}
+webkit | segments time change to standard | {"type":"time","mid":"10:15","end":"00:15","focus":"input"}
+webkit | segments time nothing to standard | {"type":"time","mid":"10:15","end":"00:15","focus":"input"}
+webkit | segments datetime-local change to standard | {"type":"datetime-local","mid":"2026-12-15T01:15","end":"2026-12-15T01:15","focus":"input"}
+webkit | segments datetime-local nothing to standard | {"type":"datetime-local","mid":"2026-12-15T01:15","end":"2026-12-15T01:15","focus":"input"}
+webkit | segments month change to standard | {"type":"month","mid":"2026-01","end":"2026-02","focus":"input"}
+webkit | segments month nothing to standard | {"type":"month","mid":"2026-01","end":"2027-01","focus":"input"}
+webkit | texts to standard | {"text":"1239456","search":"1239456","password":"1239456","email":"1239456","number":"1239456","tel":"1239456","url":"1239456","backward":[4,6,"backward"],"extended":[3,6],"undo":""}
+webkit | rich in shadow to standard | {"text":"abcXdef","focus":true}
+webkit | open select to standard | {"closedFocus":"mx-select","before":["mx-select","mx-select",["mx-menu.menu"]],"thrown":"none","after":["mx-select","mx-select",[]],"inSheet":true,"onOpener":false,"events":[],"open":true}
+webkit | open auto popover to standard | {"before":["button#item",true],"after":["button",false],"onOpener":true}
+webkit | open manual popover to standard | {"before":["button#item",true],"after":["button#item",true],"onOpener":false}
+webkit | scroll with frame to standard | {"before":[120,70,20],"at":[120,70,20],"after":[120,70,20],"scrolls":[],"loads":1,"focus":"iframe","style":""}
+webkit | scroll with field to standard | {"before":[120,70,null],"at":[120,70,null],"after":[120,70,null],"scrolls":[],"loads":0,"focus":"input","style":null}
+webkit | way out, light, to standard | {"second":false,"before":["iframe",true],"kept":false,"after":"iframe","value":"abcXdef"}
+webkit | way out, component around the sheet, to standard | {"second":true,"before":["iframe",true],"kept":false,"after":"iframe","value":"abcXdef"}
+webkit | way out, component in the sheet, to standard | {"second":true,"before":["iframe",true],"kept":false,"after":"iframe","value":"abcXdef"}
+webkit | dialog, page, to standard | {"focus":"mx-text-field","value":"abcXdef"}
+webkit | dialog, slotted, to standard | {"focus":"mx-text-field","value":"abcXdef"}
+webkit | dialog, open tree, to standard | {"focus":"div","value":"abcXdef"}
+webkit | dialog, closed tree, to standard | {"focus":"div","value":"abcXdef"}
+webkit | frame in dialog to standard | {"focus":"iframe","kept":true,"value":"abcXdef"}
+webkit | dialog and ring to standard | {"dialog":["dialog.host",["class","part","aria-labelledby","closedby","open"]],"ring":[true,false],"after":[true,true]}
+webkit | forced colors parts | {"ltr default docked":[[744,1000,744,1000,0,0,744,1000,1000,"none"]],"ltr default detached":[[728,984,728,984,0,0,728,984,1000,"none"]],"ltr 400 docked":[[600,1000,600,1000,0,0,600,1000,1000,"none"]],"ltr 400 detached":[[584,984,584,984,0,0,584,984,1000,"none"]],"rtl default docked":[[0,256,0,256,0,0,0,256,1000,"none"]],"rtl default detached":[[16,272,16,272,0,0,16,272,1000,"none"]],"rtl 400 docked":[[0,400,0,400,0,0,0,400,1000,"none"]],"rtl 400 detached":[[16,416,16,416,0,0,16,416,1000,"none"]]}
+
+## probes/recheck-back-and-forth.browser.test.ts.txt
+chromium | back and forth, press each time, first to modal | [["to modal",true,true,"abc1def"],["to standard",true,true,"abc21def"],["to modal",true,true,"abc321def"],["to standard",true,true,"abc4321def"]]
+chromium | back and forth, press once, first to modal | [["to modal",true,true,"abc1def"],["to standard",true,true,"abc12def"],["to modal",true,true,"abc123def"],["to standard",true,true,"abc1234def"]]
+chromium | frame focused by the opening, to modal | {"opened":"mx-side-sheet","before":true,"kept":true,"value":"abcXdef"}
+chromium | frame field by press, then Tab in the frame, to modal | {"before":[false,true],"kept":true,"values":["abcdef","abcXdef"]}
+chromium | frame field by the frame’s script, to modal | {"before":[false,true],"kept":true,"values":["abcdef","abcXdef"]}
+chromium | contenteditable, change, to modal | {"light, focus()":["abcXdef","abcXdef","abcXdef","abcXdef"],"light, press":["abcXdef","abcXdef","abcXdef","abcXdef"],"open tree, focus()":["abcXdef","abcXdef","abcXdef","abcXdef"],"open tree, press":["abcXdef","abcXdef","abcXdef","abcXdef"]}
+chromium | contenteditable, blur and focus, to modal | {"light, focus()":["abcXdef","abcXdef","abcXdef","abcXdef"],"light, press":["abcXdef","abcXdef","abcXdef","abcXdef"],"open tree, focus()":["abcXdef","abcXdef","abcXdef","abcXdef"],"open tree, press":["abcXdef","abcXdef","abcXdef","abcXdef"]}
+chromium | contenteditable, nothing, to modal | {"light, focus()":["abcXdef","abcXdef","abcXdef","abcXdef"],"light, press":["abcXdef","abcXdef","abcXdef","abcXdef"],"open tree, focus()":["abcXdef","abcXdef","abcXdef","abcXdef"],"open tree, press":["abcXdef","abcXdef","abcXdef","abcXdef"]}
+chromium | second part, change, to modal | {"date":[true,""],"time":[true,"04:02"]}
+chromium | second part, blur and focus, to modal | {"date":[true,""],"time":[true,"04:02"]}
+chromium | second part, nothing, to modal | {"date":[true,"2026-01-20"],"time":[true,"01:42"]}
+chromium | undo, change, to modal | ""
+chromium | undo, nothing, to modal | ""
+chromium | open mx-menu, to modal | {"before":["mx-menu-item#One",true],"after":["mx-icon-button",false],"onOpener":false}
+chromium | back and forth, press each time, first to standard | [["to standard",true,false,"abcdef"],["to modal",true,false,"abcdef"],["to standard",true,false,"abcdef"],["to modal",true,false,"abcdef"]]
+chromium | back and forth, press once, first to standard | [["to standard",true,false,"abcdef"],["to modal",false,false,"abcdef"],["to standard",false,false,"abcdef"],["to modal",false,false,"abcdef"]]
+chromium | frame focused by the opening, to standard | {"opened":"mx-side-sheet","before":true,"kept":false,"value":"abcdef"}
+chromium | frame field by press, then Tab in the frame, to standard | {"before":[false,true],"kept":false,"values":["abcdef","abcdef"]}
+chromium | frame field by the frame’s script, to standard | {"before":[false,true],"kept":false,"values":["abcdef","abcdef"]}
+chromium | contenteditable, change, to standard | {"light, focus()":["abcXdef","abcXdef","abcXdef","abcXdef"],"light, press":["abcXdef","abcXdef","abcXdef","abcXdef"],"open tree, focus()":["abcXdef","abcXdef","abcXdef","abcXdef"],"open tree, press":["abcXdef","abcXdef","abcXdef","abcXdef"]}
+chromium | contenteditable, blur and focus, to standard | {"light, focus()":["abcXdef","abcXdef","abcXdef","abcXdef"],"light, press":["abcXdef","abcXdef","abcXdef","abcXdef"],"open tree, focus()":["abcXdef","abcXdef","abcXdef","abcXdef"],"open tree, press":["abcXdef","abcXdef","abcXdef","abcXdef"]}
+chromium | contenteditable, nothing, to standard | {"light, focus()":["abcXdef","abcXdef","abcXdef","abcXdef"],"light, press":["abcXdef","abcXdef","abcXdef","abcXdef"],"open tree, focus()":["abcXdef","abcXdef","abcXdef","abcXdef"],"open tree, press":["abcXdef","abcXdef","abcXdef","abcXdef"]}
+chromium | second part, change, to standard | {"date":[true,""],"time":[true,"04:02"]}
+chromium | second part, blur and focus, to standard | {"date":[true,""],"time":[true,"04:02"]}
+chromium | second part, nothing, to standard | {"date":[true,"2026-01-20"],"time":[true,"01:42"]}
+chromium | undo, change, to standard | ""
+chromium | undo, nothing, to standard | ""
+chromium | open mx-menu, to standard | {"before":["mx-menu-item#One",true],"after":["button",false],"onOpener":true}
+firefox | back and forth, press each time, first to modal | [["to modal",true,true,"abc1def"],["to standard",true,true,"abc21def"],["to modal",true,true,"abc321def"],["to standard",true,true,"abc4321def"]]
+firefox | back and forth, press once, first to modal | [["to modal",true,true,"abc1def"],["to standard",true,true,"abc12def"],["to modal",true,true,"abc123def"],["to standard",true,true,"abc1234def"]]
+firefox | frame focused by the opening, to modal | {"opened":"mx-side-sheet","before":true,"kept":true,"value":"abcXdef"}
+firefox | frame field by press, then Tab in the frame, to modal | {"before":[false,true],"kept":true,"values":["abcdef","X"]}
+firefox | frame field by the frame’s script, to modal | {"before":[false,true],"kept":true,"values":["abcdef","abcXdef"]}
+firefox | contenteditable, change, to modal | {"light, focus()":["abcXdef","abcXdef","abcXdef","abcXdef"],"light, press":["abcXdef","abcXdef","abcXdef","abcXdef"],"open tree, focus()":["abcXdef","abcXdef","abcXdef","abcXdef"],"open tree, press":["abcXdef","abcXdef","abcXdef","abcXdef"]}
+firefox | contenteditable, blur and focus, to modal | {"light, focus()":["abcXdef","abcXdef","abcXdef","abcXdef"],"light, press":["abcXdef","abcXdef","abcXdef","abcXdef"],"open tree, focus()":["abcXdef","abcXdef","abcXdef","abcXdef"],"open tree, press":["abcXdef","abcXdef","abcXdef","abcXdef"]}
+firefox | contenteditable, nothing, to modal | {"light, focus()":["abcXdef","abcXdef","abcXdef","abcXdef"],"light, press":["abcXdef","abcXdef","abcXdef","abcXdef"],"open tree, focus()":["abcXdef","abcXdef","abcXdef","abcXdef"],"open tree, press":["abcXdef","abcXdef","abcXdef","abcXdef"]}
+firefox | second part, change, to modal | {"date":[true,"2026-02-15"],"time":[true,"04:15"]}
+firefox | second part, blur and focus, to modal | {"date":[true,"2026-02-15"],"time":[true,"04:15"]}
+firefox | second part, nothing, to modal | {"date":[true,"2026-01-20"],"time":[true,"01:42"]}
+firefox | undo, change, to modal | "abc"
+firefox | undo, nothing, to modal | ""
+firefox | open mx-menu, to modal | {"before":["mx-menu-item#One",true],"after":["mx-icon-button",false],"onOpener":false}
+firefox | back and forth, press each time, first to standard | [["to standard",true,true,"abc1def"],["to modal",true,true,"abc21def"],["to standard",true,true,"abc321def"],["to modal",true,true,"abc4321def"]]
+firefox | back and forth, press once, first to standard | [["to standard",true,true,"abc1def"],["to modal",true,true,"abc12def"],["to standard",true,true,"abc123def"],["to modal",true,true,"abc1234def"]]
+firefox | frame focused by the opening, to standard | {"opened":"mx-side-sheet","before":true,"kept":true,"value":"abcXdef"}
+firefox | frame field by press, then Tab in the frame, to standard | {"before":[false,true],"kept":true,"values":["abcdef","X"]}
+firefox | frame field by the frame’s script, to standard | {"before":[false,true],"kept":true,"values":["abcdef","abcXdef"]}
+firefox | contenteditable, change, to standard | {"light, focus()":["abcXdef","abcXdef","abcXdef","abcXdef"],"light, press":["abcXdef","abcXdef","abcXdef","abcXdef"],"open tree, focus()":["abcXdef","abcXdef","abcXdef","abcXdef"],"open tree, press":["abcXdef","abcXdef","abcXdef","abcXdef"]}
+firefox | contenteditable, blur and focus, to standard | {"light, focus()":["abcXdef","abcXdef","abcXdef","abcXdef"],"light, press":["abcXdef","abcXdef","abcXdef","abcXdef"],"open tree, focus()":["abcXdef","abcXdef","abcXdef","abcXdef"],"open tree, press":["abcXdef","abcXdef","abcXdef","abcXdef"]}
+firefox | contenteditable, nothing, to standard | {"light, focus()":["abcXdef","abcXdef","abcXdef","abcXdef"],"light, press":["abcXdef","abcXdef","abcXdef","abcXdef"],"open tree, focus()":["abcXdef","abcXdef","abcXdef","abcXdef"],"open tree, press":["abcXdef","abcXdef","abcXdef","abcXdef"]}
+firefox | second part, change, to standard | {"date":[true,"2026-02-15"],"time":[true,"04:15"]}
+firefox | second part, blur and focus, to standard | {"date":[true,"2026-02-15"],"time":[true,"04:15"]}
+firefox | second part, nothing, to standard | {"date":[true,"2026-01-20"],"time":[true,"01:42"]}
+firefox | undo, change, to standard | "abc"
+firefox | undo, nothing, to standard | ""
+firefox | open mx-menu, to standard | {"before":["mx-menu-item#One",true],"after":["button",false],"onOpener":true}
+webkit | back and forth, press each time, first to modal | [["to modal",true,true,"abc1def"],["to standard",true,true,"abc21def"],["to modal",true,true,"abc321def"],["to standard",true,true,"abc4321def"]]
+webkit | back and forth, press once, first to modal | [["to modal",true,true,"abc1def"],["to standard",true,true,"abc12def"],["to modal",true,true,"abc123def"],["to standard",true,true,"abc1234def"]]
+webkit | frame focused by the opening, to modal | {"opened":"mx-side-sheet","before":true,"kept":true,"value":"abcXdef"}
+webkit | frame field by press, then Tab in the frame, to modal | {"before":[false,true],"kept":true,"values":["abcdef","abcXdef"]}
+webkit | frame field by the frame’s script, to modal | {"before":[false,true],"kept":true,"values":["abcdef","abcXdef"]}
+webkit | contenteditable, change, to modal | {"light, focus()":["abcXdef","abcXdef","abcXdef","abcXdef"],"light, press":["abcXdef","abcXdef","abcXdef","abcXdef"],"open tree, focus()":["abcXdef","abcXdef","abcXdef","abcXdef"],"open tree, press":["abcXdef","abcXdef","abcXdef","abcXdef"]}
+webkit | contenteditable, blur and focus, to modal | {"light, focus()":["abcXdef","abcXdef","abcXdef","abcXdef"],"light, press":["abcXdef","abcXdef","abcXdef","abcXdef"],"open tree, focus()":["abcXdef","abcXdef","abcXdef","abcXdef"],"open tree, press":["abcXdef","abcXdef","abcXdef","abcXdef"]}
+webkit | contenteditable, nothing, to modal | {"light, focus()":["abcXdef","abcXdef","abcXdef","abcXdef"],"light, press":["abcXdef","abcXdef","abcXdef","abcXdef"],"open tree, focus()":["abcXdef","abcXdef","abcXdef","abcXdef"],"open tree, press":["abcXdef","abcXdef","abcXdef","abcXdef"]}
+webkit | second part, change, to modal | {"date":[true,"2026-12-15"],"time":[true,"00:15"]}
+webkit | second part, blur and focus, to modal | {"date":[true,"2026-12-15"],"time":[true,"00:15"]}
+webkit | second part, nothing, to modal | {"date":[true,"2026-01-20"],"time":[true,"01:42"]}
+webkit | undo, change, to modal | ""
+webkit | undo, nothing, to modal | ""
+webkit | open mx-menu, to modal | {"before":["mx-menu-item#One",true],"after":["mx-icon-button",false],"onOpener":false}
+webkit | back and forth, press each time, first to standard | [["to standard",true,true,"abc1def"],["to modal",true,true,"abc21def"],["to standard",true,true,"abc321def"],["to modal",true,true,"abc4321def"]]
+webkit | back and forth, press once, first to standard | [["to standard",true,true,"abc1def"],["to modal",true,true,"abc12def"],["to standard",true,true,"abc123def"],["to modal",true,true,"abc1234def"]]
+webkit | frame focused by the opening, to standard | {"opened":"mx-side-sheet","before":true,"kept":true,"value":"abcXdef"}
+webkit | frame field by press, then Tab in the frame, to standard | {"before":[false,true],"kept":true,"values":["abcdef","abcXdef"]}
+webkit | frame field by the frame’s script, to standard | {"before":[false,true],"kept":true,"values":["abcdef","abcXdef"]}
+webkit | contenteditable, change, to standard | {"light, focus()":["abcXdef","abcXdef","abcXdef","abcXdef"],"light, press":["abcXdef","abcXdef","abcXdef","abcXdef"],"open tree, focus()":["abcXdef","abcXdef","abcXdef","abcXdef"],"open tree, press":["abcXdef","abcXdef","abcXdef","abcXdef"]}
+webkit | contenteditable, blur and focus, to standard | {"light, focus()":["abcXdef","abcXdef","abcXdef","abcXdef"],"light, press":["abcXdef","abcXdef","abcXdef","abcXdef"],"open tree, focus()":["abcXdef","abcXdef","abcXdef","abcXdef"],"open tree, press":["abcXdef","abcXdef","abcXdef","abcXdef"]}
+webkit | contenteditable, nothing, to standard | {"light, focus()":["abcXdef","abcXdef","abcXdef","abcXdef"],"light, press":["abcXdef","abcXdef","abcXdef","abcXdef"],"open tree, focus()":["abcXdef","abcXdef","abcXdef","abcXdef"],"open tree, press":["abcXdef","abcXdef","abcXdef","abcXdef"]}
+webkit | second part, change, to standard | {"date":[true,"2026-12-15"],"time":[true,"00:15"]}
+webkit | second part, blur and focus, to standard | {"date":[true,"2026-12-15"],"time":[true,"00:15"]}
+webkit | second part, nothing, to standard | {"date":[true,"2026-01-20"],"time":[true,"01:42"]}
+webkit | undo, change, to standard | ""
+webkit | undo, nothing, to standard | ""
+webkit | open mx-menu, to standard | {"before":["mx-menu-item#One",true],"after":["button",false],"onOpener":true}
+
+## probes/recheck-rich-and-way-out.browser.test.ts.txt
+webkit | rich, light, no height, text typed, change, to modal | {"Xabcdef":6}
+webkit | rich, light, no height, text typed, blur and focus, to modal | {"Xabcdef":6}
+webkit | rich, light, no height, text there before, change, to modal | {"abcXdef":6}
+webkit | rich, light, no height, text there before, blur and focus, to modal | {"abcXdef":6}
+webkit | rich, light, 40px, text typed, change, to modal | {"abcXdef":6}
+webkit | rich, light, 40px, text typed, blur and focus, to modal | {"abcXdef":6}
+webkit | rich, light, 40px, text there before, change, to modal | {"abcXdef":6}
+webkit | rich, light, 40px, text there before, blur and focus, to modal | {"abcXdef":6}
+webkit | rich, open tree, no height, text typed, change, to modal | {"abcXdef":6}
+webkit | rich, open tree, no height, text typed, blur and focus, to modal | {"abcXdef":6}
+webkit | rich, open tree, no height, text there before, change, to modal | {"abcXdef":6}
+webkit | rich, open tree, no height, text there before, blur and focus, to modal | {"abcXdef":6}
+webkit | rich, open tree, 40px, text typed, change, to modal | {"abcXdef":6}
+webkit | rich, open tree, 40px, text typed, blur and focus, to modal | {"abcXdef":6}
+webkit | rich, open tree, 40px, text there before, change, to modal | {"abcXdef":6}
+webkit | rich, open tree, 40px, text there before, blur and focus, to modal | {"abcXdef":6}
+webkit | rich, light, no height, text typed, change, to standard | {"abcXdef":6}
+webkit | rich, light, no height, text typed, blur and focus, to standard | {"abcXdef":6}
+webkit | rich, light, no height, text there before, change, to standard | {"abcXdef":6}
+webkit | rich, light, no height, text there before, blur and focus, to standard | {"abcXdef":6}
+webkit | rich, light, 40px, text typed, change, to standard | {"abcXdef":6}
+webkit | rich, light, 40px, text typed, blur and focus, to standard | {"abcXdef":6}
+webkit | rich, light, 40px, text there before, change, to standard | {"abcXdef":6}
+webkit | rich, light, 40px, text there before, blur and focus, to standard | {"abcXdef":6}
+webkit | rich, open tree, no height, text typed, change, to standard | {"abcXdef":6}
+webkit | rich, open tree, no height, text typed, blur and focus, to standard | {"abcXdef":6}
+webkit | rich, open tree, no height, text there before, change, to standard | {"abcXdef":6}
+webkit | rich, open tree, no height, text there before, blur and focus, to standard | {"abcXdef":6}
+webkit | rich, open tree, 40px, text typed, change, to standard | {"abcXdef":6}
+webkit | rich, open tree, 40px, text typed, blur and focus, to standard | {"abcXdef":6}
+webkit | rich, open tree, 40px, text there before, change, to standard | {"abcXdef":6}
+webkit | rich, open tree, 40px, text there before, blur and focus, to standard | {"abcXdef":6}
+chromium | way out ×20, same origin, none | {"one step, pressed true, before focus:true, value:abcXdef":20}
+chromium | way out ×20, same origin, window | {"one step, pressed true, before focus:true, value:abcXdef":20}
+chromium | way out ×20, same origin, sequence | {"one step, pressed true, before focus:true, value:abcXdef":20}
+chromium | way out ×20, same origin, element | {"one step, pressed true, before focus:true, nothing typed":20}
+chromium | way out ×20, other origin, none | {"one step, pressed true, before focus:true, value:abcXdef":20}
+chromium | way out ×20, other origin, window | {"one step, pressed true, before focus:true, value:abcXdef":20}
+chromium | way out ×20, other origin, sequence | {"one step, pressed true, before focus:true, value:abcXdef":20}
+chromium | way out ×20, other origin, element | {"one step, pressed true, before focus:true, nothing typed":20}
+
+## probes/recheck-press-and-way-out.browser.test.ts.txt
+webkit | rich, before any press, focus(), change | {"true Xabcdef":4}
+webkit | rich, before any press, focus(), blur and focus | {"true Xabcdef":4}
+webkit | rich, before any press, focus(), nothing | {"true abcXdef":4}
+webkit | rich, before any press, Tab, change | {"true Xabcdef":4}
+webkit | rich, before any press, Tab, blur and focus | {"true Xabcdef":4}
+webkit | rich, before any press, Tab, nothing | {"true abcXdef":4}
+webkit | rich, after a press on the page, focus(), change | {"true abcXdef":4}
+webkit | rich, after a press on the page, focus(), blur and focus | {"true abcXdef":4}
+webkit | rich, after a press on the page, focus(), nothing | {"true abcXdef":4}
+webkit | rich, after a press on the page, Tab, change | {"true abcXdef":4}
+webkit | rich, after a press on the page, Tab, blur and focus | {"true abcXdef":4}
+webkit | rich, after a press on the page, Tab, nothing | {"true abcXdef":4}
+chromium | way out ×60, other origin, none | {"one step, press true, focus:true, value:abcXdef":60}
+chromium | way out ×60, other origin, window later | {"one step, press true, focus:true, value:abcXdef":60}
+chromium | way out ×60, other origin, sequence later | {"one step, press true, focus:true, value:abcXdef":60}
+
+## probes/recheck-documented-code.browser.test.ts.txt
+chromium | documented code, wide to narrow, keep | {"modalBefore":false,"asked":true,"during":[false,"button"],"reach":true,"after":[false,true,true,"mx-text-field"],"value":"abcXdef","events":["cancel"]}
+chromium | documented code, wide to narrow, discard | {"modalBefore":false,"asked":true,"during":[false,"button"],"reach":true,"after":[false,false,false,"button"],"value":"abcdef","events":["cancel","close"]}
+chromium | documented code, wide to narrow, Escape | {"modalBefore":false,"asked":true,"during":[false,"button"],"reach":true,"after":[false,true,true,"mx-text-field"],"value":"abcXdef","events":["cancel"]}
+chromium | documented code, wide to narrow, no dialog | {"modalBefore":false,"asked":false,"during":[true,"mx-text-field"],"reach":null,"after":[false,true,true,"mx-text-field"],"value":"abcXdef","events":[]}
+chromium | documented code, narrow to wide, keep | {"modalBefore":true,"asked":true,"during":[true,"button"],"reach":true,"after":[false,true,false,"mx-text-field"],"value":"abcXdef","events":["cancel"]}
+chromium | documented code, narrow to wide, discard | {"modalBefore":true,"asked":true,"during":[true,"button"],"reach":true,"after":[false,false,false,"button"],"value":"abcdef","events":["cancel","close"]}
+chromium | documented code, narrow to wide, Escape | {"modalBefore":true,"asked":true,"during":[true,"button"],"reach":true,"after":[false,true,false,"mx-text-field"],"value":"abcXdef","events":["cancel"]}
+chromium | documented code, narrow to wide, no dialog | {"modalBefore":true,"asked":false,"during":[false,"mx-text-field"],"reach":null,"after":[false,true,false,"mx-text-field"],"value":"abcXdef","events":[]}
+firefox | documented code, wide to narrow, keep | {"modalBefore":false,"asked":true,"during":[false,"button"],"reach":true,"after":[false,true,true,"mx-text-field"],"value":"abcXdef","events":["cancel"]}
+firefox | documented code, wide to narrow, discard | {"modalBefore":false,"asked":true,"during":[false,"button"],"reach":true,"after":[false,false,false,"button"],"value":"abcdef","events":["cancel","close"]}
+firefox | documented code, wide to narrow, Escape | {"modalBefore":false,"asked":true,"during":[false,"button"],"reach":true,"after":[false,true,true,"mx-text-field"],"value":"abcXdef","events":["cancel"]}
+firefox | documented code, wide to narrow, no dialog | {"modalBefore":false,"asked":false,"during":[true,"mx-text-field"],"reach":null,"after":[false,true,true,"mx-text-field"],"value":"abcXdef","events":[]}
+firefox | documented code, narrow to wide, keep | {"modalBefore":true,"asked":true,"during":[true,"button"],"reach":true,"after":[false,true,false,"mx-text-field"],"value":"abcXdef","events":["cancel"]}
+firefox | documented code, narrow to wide, discard | {"modalBefore":true,"asked":true,"during":[true,"button"],"reach":true,"after":[false,false,false,"button"],"value":"abcdef","events":["cancel","close"]}
+firefox | documented code, narrow to wide, Escape | {"modalBefore":true,"asked":true,"during":[true,"button"],"reach":true,"after":[false,true,false,"mx-text-field"],"value":"abcXdef","events":["cancel"]}
+firefox | documented code, narrow to wide, no dialog | {"modalBefore":true,"asked":false,"during":[false,"mx-text-field"],"reach":null,"after":[false,true,false,"mx-text-field"],"value":"abcXdef","events":[]}
+webkit | documented code, wide to narrow, keep | {"modalBefore":false,"asked":true,"during":[false,"button"],"reach":true,"after":[false,true,true,"mx-text-field"],"value":"abcXdef","events":["cancel"]}
+webkit | documented code, wide to narrow, discard | {"modalBefore":false,"asked":true,"during":[false,"button"],"reach":true,"after":[false,false,false,"button"],"value":"abcdef","events":["cancel","close"]}
+webkit | documented code, wide to narrow, Escape | {"modalBefore":false,"asked":true,"during":[false,"button"],"reach":true,"after":[false,true,true,"mx-text-field"],"value":"abcXdef","events":["cancel"]}
+webkit | documented code, wide to narrow, no dialog | {"modalBefore":false,"asked":false,"during":[true,"mx-text-field"],"reach":null,"after":[false,true,true,"mx-text-field"],"value":"abcXdef","events":[]}
+webkit | documented code, narrow to wide, keep | {"modalBefore":true,"asked":true,"during":[true,"button"],"reach":true,"after":[false,true,false,"mx-text-field"],"value":"abcXdef","events":["cancel"]}
+webkit | documented code, narrow to wide, discard | {"modalBefore":true,"asked":true,"during":[true,"button"],"reach":true,"after":[false,false,false,"button"],"value":"abcdef","events":["cancel","close"]}
+webkit | documented code, narrow to wide, Escape | {"modalBefore":true,"asked":true,"during":[true,"button"],"reach":true,"after":[false,true,false,"mx-text-field"],"value":"abcXdef","events":["cancel"]}
+webkit | documented code, narrow to wide, no dialog | {"modalBefore":true,"asked":false,"during":[false,"mx-text-field"],"reach":null,"after":[false,true,false,"mx-text-field"],"value":"abcXdef","events":[]}
+
+## probes/recheck-frame-cause.browser.test.ts.txt
+chromium | modal to standard, press, to modal; the page calls nothing | [[true,false,"abcdef"],[true,false,"abcdef"],[true,false,"abcdef"],[true,false,"abcdef"],[true,false,"abcdef"]]
+chromium | modal to standard, press, to modal; the page calls contentWindow.focus() before the second press | [[true,false,"abcdef"],[true,false,"abcdef"],[true,false,"abcdef"],[true,false,"abcdef"],[true,false,"abcdef"]]
+chromium | focusin in the sheet at a change to modal | ["input"]
+chromium | focusin in the sheet at a change to standard | ["input"]
+firefox | modal to standard, press, to modal; the page calls nothing | [[true,true,"abcXdef"],[true,true,"abcXdef"],[true,true,"abcXdef"],[true,true,"abcXdef"],[true,true,"abcXdef"]]
+firefox | modal to standard, press, to modal; the page calls contentWindow.focus() before the second press | [[true,true,"abcXdef"],[true,true,"abcXdef"],[true,true,"abcXdef"],[true,true,"abcXdef"],[true,true,"abcXdef"]]
+firefox | focusin in the sheet at a change to modal | ["input"]
+firefox | focusin in the sheet at a change to standard | ["input"]
+webkit | modal to standard, press, to modal; the page calls nothing | [[true,false,"abcXdef"],[true,false,"abcXdef"],[true,false,"abcXdef"],[true,false,"abcXdef"],[true,false,"abcXdef"]]
+webkit | modal to standard, press, to modal; the page calls contentWindow.focus() before the second press | [[true,false,"abcXdef"],[true,false,"abcXdef"],[true,false,"abcXdef"],[true,false,"abcXdef"],[true,false,"abcXdef"]]
+webkit | focusin in the sheet at a change to modal | ["input"]
+webkit | focusin in the sheet at a change to standard | ["input"]
+# a temporary copy of the hook that never calls focus() on a frame
+chromium | modal to standard, press, to modal; the page calls nothing | [[true,true,"abcXdef"],[true,true,"abcXdef"],[true,true,"abcXdef"],[true,true,"abcXdef"],[true,true,"abcXdef"]]
+chromium | modal to standard, press, to modal; the page calls contentWindow.focus() before the second press | [[true,true,"abcXdef"],[true,true,"abcXdef"],[true,true,"abcXdef"],[true,true,"abcXdef"],[true,true,"abcXdef"]]
+chromium | focusin in the sheet at a change to modal | ["input"]
+chromium | focusin in the sheet at a change to standard | ["input"]
+# a temporary copy of the hook without dialog.inert at a change
+firefox | modal to standard, press, to modal; the page calls nothing | [[true,true,"abcXdef"],[true,true,"abcXdef"],[true,true,"abcXdef"],[true,true,"abcXdef"],[true,true,"abcXdef"]]
+firefox | modal to standard, press, to modal; the page calls contentWindow.focus() before the second press | [[true,true,"abcXdef"],[true,true,"abcXdef"],[true,true,"abcXdef"],[true,true,"abcXdef"],[true,true,"abcXdef"]]
+firefox | focusin in the sheet at a change to modal | ["mx-side-sheet","input"]
+firefox | focusin in the sheet at a change to standard | ["mx-side-sheet","input"]
+webkit | modal to standard, press, to modal; the page calls nothing | [[true,false,"abcXdef"],[true,false,"abcXdef"],[true,false,"abcXdef"],[true,false,"abcXdef"],[true,false,"abcXdef"]]
+webkit | modal to standard, press, to modal; the page calls contentWindow.focus() before the second press | [[true,false,"abcXdef"],[true,false,"abcXdef"],[true,false,"abcXdef"],[true,false,"abcXdef"],[true,false,"abcXdef"]]
+webkit | focusin in the sheet at a change to modal | ["mx-side-sheet","input"]
+webkit | focusin in the sheet at a change to standard | ["mx-side-sheet","input"]
+
+## probes/recheck-frame-press.browser.test.ts.txt
+chromium | press, same origin, 0 ms, alone | {"frame active true, press true, value:abcXdef":40}
+chromium | press, same origin, 100 ms, alone | {"frame active true, press true, value:abcXdef":40}
+chromium | press, same origin, 0 ms, after a frame that the page focused | {"frame active true, press true, value:abcXdef":20}
+chromium | press, same origin, 100 ms, after a frame that the page focused | {"frame active true, press true, value:abcXdef":20}
+chromium | press, other origin, 0 ms, alone | {"frame active true, press true, value:abcXdef":40}
+chromium | press, other origin, 100 ms, alone | {"frame active true, press true, value:abcXdef":39,"frame active true, press true, nothing typed":1}
+chromium | press, other origin, 0 ms, after a frame that the page focused | {"frame active true, press true, value:abcXdef":20}
+chromium | press, other origin, 100 ms, after a frame that the page focused | {"frame active true, press true, value:abcXdef":20}
+firefox | press, same origin, 0 ms, alone | {"frame active true, press true, value:abcXdef":40}
+firefox | press, same origin, 100 ms, alone | {"frame active true, press true, value:abcXdef":40}
+firefox | press, same origin, 0 ms, after a frame that the page focused | {"frame active true, press true, value:abcXdef":20}
+firefox | press, same origin, 100 ms, after a frame that the page focused | {"frame active true, press true, value:abcXdef":20}
+firefox | press, other origin, 0 ms, alone | {"frame active true, press true, value:abcXdef":40}
+firefox | press, other origin, 100 ms, alone | {"frame active true, press true, value:abcXdef":40}
+firefox | press, other origin, 0 ms, after a frame that the page focused | {"frame active true, press true, value:abcXdef":20}
+firefox | press, other origin, 100 ms, after a frame that the page focused | {"frame active true, press true, value:abcXdef":20}
+
+## probes/recheck-opened-with-no-focus.browser.test.ts.txt
+chromium | press in the frame, opened by show(), focus before on a button of the page, to modal | {"before true, kept true, page iframe, abcXdef":6}
+chromium | press in the mx-text-field, opened by show(), focus before on a button of the page, to modal | {"before true, kept true, page mx-text-field, abcXdef":6}
+chromium | press in the frame, opened by show(), focus before on nothing, to modal | {"before true, kept true, page iframe, abcXdef":6}
+chromium | press in the mx-text-field, opened by show(), focus before on nothing, to modal | {"before true, kept true, page mx-text-field, abcXdef":6}
+chromium | press in the frame, opened by show({ initial: true }), focus before on a button of the page, to modal | {"before true, kept true, page iframe, abcXdef":6}
+chromium | press in the mx-text-field, opened by show({ initial: true }), focus before on a button of the page, to modal | {"before true, kept true, page mx-text-field, abcXdef":6}
+chromium | press in the frame, opened by show({ initial: true }), focus before on nothing, to modal | {"before true, kept true, page iframe, abcXdef":6}
+chromium | press in the mx-text-field, opened by show({ initial: true }), focus before on nothing, to modal | {"before true, kept true, page mx-text-field, abcXdef":6}
+firefox | press in the frame, opened by show(), focus before on a button of the page, to modal | {"before true, kept true, page iframe, abcXdef":6}
+firefox | press in the mx-text-field, opened by show(), focus before on a button of the page, to modal | {"before true, kept true, page mx-text-field, abcXdef":6}
+firefox | press in the frame, opened by show(), focus before on nothing, to modal | {"before true, kept false, page iframe, abcdef":6}
+firefox | press in the mx-text-field, opened by show(), focus before on nothing, to modal | {"before true, kept true, page mx-text-field, abcXdef":6}
+firefox | press in the frame, opened by show({ initial: true }), focus before on a button of the page, to modal | {"before true, kept false, page iframe, abcdef":6}
+firefox | press in the mx-text-field, opened by show({ initial: true }), focus before on a button of the page, to modal | {"before true, kept true, page mx-text-field, abcXdef":6}
+firefox | press in the frame, opened by show({ initial: true }), focus before on nothing, to modal | {"before true, kept false, page iframe, abcdef":6}
+firefox | press in the mx-text-field, opened by show({ initial: true }), focus before on nothing, to modal | {"before true, kept true, page mx-text-field, abcXdef":6}
+webkit | press in the frame, opened by show(), focus before on a button of the page, to modal | {"before true, kept true, page iframe, abcXdef":6}
+webkit | press in the mx-text-field, opened by show(), focus before on a button of the page, to modal | {"before true, kept true, page mx-text-field, abcXdef":6}
+webkit | press in the frame, opened by show(), focus before on nothing, to modal | {"before true, kept true, page iframe, abcXdef":6}
+webkit | press in the mx-text-field, opened by show(), focus before on nothing, to modal | {"before true, kept true, page mx-text-field, abcXdef":6}
+webkit | press in the frame, opened by show({ initial: true }), focus before on a button of the page, to modal | {"before true, kept true, page iframe, abcXdef":6}
+webkit | press in the mx-text-field, opened by show({ initial: true }), focus before on a button of the page, to modal | {"before true, kept true, page mx-text-field, abcXdef":6}
+webkit | press in the frame, opened by show({ initial: true }), focus before on nothing, to modal | {"before true, kept true, page iframe, abcXdef":6}
+webkit | press in the mx-text-field, opened by show({ initial: true }), focus before on nothing, to modal | {"before true, kept true, page mx-text-field, abcXdef":6}
+# the same, opened by showModal() and changed by show()
+firefox | press in the frame, opened by showModal(), focus before on a button of the page, to standard | {"before true, kept true, page iframe, abcXdef":6}
+firefox | press in the mx-text-field, opened by showModal(), focus before on a button of the page, to standard | {"before true, kept true, page mx-text-field, abcXdef":6}
+firefox | press in the frame, opened by showModal(), focus before on nothing, to standard | {"before true, kept true, page iframe, abcXdef":6}
+firefox | press in the mx-text-field, opened by showModal(), focus before on nothing, to standard | {"before true, kept true, page mx-text-field, abcXdef":6}
+
+## The first proof's probes again: unsaved-and-overshoot
+chromium | unsaved input | {"asked":[true,"button#keep"],"hit":"mx-side-sheet","scrimTop":"mx-side-sheet","afterPress":[true,true,[true,true]],"canFocus":false,"steps":[["close button",true,true,[true,true,true]],["Escape",true,true,[true,true,true,true]]]}
+chromium | input chip to modal | {"before":"button.remove","after":"button.remove"}
+chromium | scroller to modal | {"before":"div.content","top":462,"after":"div.content","topAfter":924}
+chromium | input chip to standard | {"before":"button.remove","after":"button.remove"}
+chromium | scroller to standard | {"before":"div.content","top":462,"after":"div.content","topAfter":924}
+chromium | overshoot in forced colors | {"gap":-1.9942626953125,"shadow":"none","drawn":[255,255,255],"fill":[255,255,255]}
+firefox | unsaved input | {"asked":[true,"button#keep"],"hit":"mx-side-sheet","scrimTop":"mx-side-sheet","afterPress":[true,true,[true,true]],"canFocus":false,"steps":[["close button",true,true,[true,true,true]],["Escape",true,true,[true,true,true,true]]]}
+firefox | input chip to modal | {"before":"button.remove","after":"button.remove"}
+firefox | scroller to modal | {"before":"div.content","top":490,"after":"div.content","topAfter":980}
+firefox | input chip to standard | {"before":"button.remove","after":"button.remove"}
+firefox | scroller to standard | {"before":"div.content","top":490,"after":"div.content","topAfter":980}
+firefox | overshoot in forced colors | {"gap":-2,"shadow":"none","drawn":[255,255,255],"fill":[255,255,255]}
+webkit | unsaved input | {"asked":[true,"button#keep"],"hit":"mx-side-sheet","scrimTop":"mx-side-sheet","afterPress":[true,true,[true,true]],"canFocus":true,"steps":[["close button",true,true,[true,true,true]],["Escape",true,true,[true,true,true,true]]]}
+webkit | input chip to modal | {"before":"button.remove","after":"button.remove"}
+webkit | scroller to modal | {"before":"body.mx-test-body","top":0,"after":"button.host","topAfter":0}
+webkit | input chip to standard | {"before":"button.remove","after":"button.remove"}
+webkit | scroller to standard | {"before":"body.mx-test-body","top":0,"after":"body.mx-test-body","topAfter":0}
+
+## The first proof's probes again: variant-change
+chromium | shadow probe-plain to modal | {"before":"input#b","after":"input#b","thrown":null,"caret":2}
+chromium | shadow probe-delegating to modal | {"before":"input#b","after":"input#b","thrown":null,"caret":2}
+chromium | iframe to modal | {"early":"mx-side-sheet","before":["iframe","input#x"],"after":["iframe","input#x"],"thrown":null,"open":true,"modal":true,"closedby":"any","animations":0}
+chromium | iframe by a click, to modal | {"before":["iframe","input#x"],"after":["iframe","input#x"],"thrown":null,"open":true,"modal":true,"closedby":"any","animations":0}
+chromium | fields to modal | {"rich":[true,2,true],"area":[true,1,3],"field":["mx-text-field","input#field.input txt",2]}
+chromium | events to modal | ["field:change","field:blur","opener:focus","opener:blur","field:focus"]
+chromium | scroller to modal | {"before":"div.content","after":"div.content","d1":"dialog.host","d2":"dialog.host"}
+chromium | confirm, page, to modal | {"before":["button#yes","dialog#confirm"],"after":["button.host","mx-side-sheet"],"thrown":null,"canFocus":false,"confirmOpen":true,"sheet":[true,true]}
+chromium | confirm, slotted, to modal | {"before":["button#yes","dialog#confirm"],"after":["button#yes","mx-side-sheet"],"thrown":null,"canFocus":true,"confirmOpen":true,"sheet":[true,true]}
+chromium | endless animation modal | {"included":0,"t1":null,"t2":null,"t3":null,"boxAfterClosing":false,"spinning":null}
+chromium | rtl to modal | [[0,256,0,600,0,256,0,600,0],[16,272,16,584,16,272,16,584,0]]
+chromium | close and change to modal | {"mid":["close"],"end":["close","close"],"value":"x","focus":"button"}
+chromium | hidden to modal | {"thrown":null,"open":true,"modal":true,"focus":"body.mx-test-body","box":256,"events":[]}
+chromium | shadow probe-plain to standard | {"before":"input#b","after":"input#b","thrown":null,"caret":2}
+chromium | shadow probe-delegating to standard | {"before":"input#b","after":"input#b","thrown":null,"caret":2}
+chromium | iframe to standard | {"early":"mx-side-sheet","before":["iframe","input#x"],"after":["iframe","body"],"thrown":null,"open":true,"modal":false,"closedby":"none","animations":0}
+chromium | iframe by a click, to standard | {"before":["iframe","input#x"],"after":["iframe","body"],"thrown":null,"open":true,"modal":false,"closedby":"none","animations":0}
+chromium | fields to standard | {"rich":[true,2,true],"area":[true,1,3],"field":["mx-text-field","input#field.input txt",2]}
+chromium | events to standard | ["field:change","field:blur","opener:focus","opener:blur","field:focus"]
+chromium | scroller to standard | {"before":"div.content","after":"div.content","d1":"dialog.host","d2":"dialog.host"}
+chromium | confirm, page, to standard | {"before":["button#yes","dialog#confirm"],"after":["button#yes","dialog#confirm"],"thrown":null,"canFocus":true,"confirmOpen":true,"sheet":[true,false]}
+chromium | confirm, slotted, to standard | {"before":["button#yes","dialog#confirm"],"after":["button#yes","dialog#confirm"],"thrown":null,"canFocus":true,"confirmOpen":true,"sheet":[true,false]}
+chromium | endless animation standard | {"included":0,"t1":null,"t2":null,"t3":null,"boxAfterClosing":false,"spinning":null}
+chromium | rtl to standard | [[0,256,0,600,0,256,0,600,0],[16,272,16,584,16,272,16,584,0]]
+chromium | close and change to standard | {"mid":["close"],"end":["close","close"],"value":"x","focus":"button"}
+chromium | hidden to standard | {"thrown":null,"open":true,"modal":false,"focus":"button","box":256,"events":[]}
+chromium | Escape after a change to modal | {"open":false,"events":["cancel","close"],"focus":"button"}
+chromium | Escape after modal, standard, modal | {"open":false,"events":["cancel","close"]}
+chromium | show() in beforetoggle of a closing popover | {"thrown":null,"outer":null,"open":true,"modal":false,"layer":false,"inert":false,"events":[],"box":{"x":744,"y":0,"width":256,"height":600,"top":0,"right":1000,"bottom":600,"left":744}}
+chromium | moveBefore while closing modal | {"at":[true,2],"box":false,"events":["close"],"layer":false}
+chromium | moveBefore then change, from modal | {"f":"button","o":true,"g":"button","back":true,"events":["close"]}
+chromium | moveBefore while closing standard | {"at":[false,0],"box":false,"events":["close"],"layer":false}
+chromium | moveBefore then change, from standard | {"f":"button","o":true,"g":"button","back":true,"events":["close"]}
+firefox | shadow probe-plain to modal | {"before":"input#b","after":"input#b","thrown":null,"caret":2}
+firefox | shadow probe-delegating to modal | {"before":"input#b","after":"input#b","thrown":null,"caret":2}
+firefox | iframe to modal | {"early":"mx-side-sheet","before":["iframe","input#x"],"after":["iframe","input#x"],"thrown":null,"open":true,"modal":true,"closedby":"any","animations":0}
+firefox | iframe by a click, to modal | {"before":["iframe","input#x"],"after":["iframe","body"],"thrown":null,"open":true,"modal":true,"closedby":"any","animations":0}
+firefox | fields to modal | {"rich":[true,2,true],"area":[true,1,3],"field":["mx-text-field","input#field.input txt",2]}
+firefox | events to modal | ["field:change","field:blur","opener:focus","opener:blur","field:focus"]
+firefox | scroller to modal | {"before":"div.content","after":"div.content","d1":"dialog.host","d2":"dialog.host"}
+firefox | confirm, page, to modal | {"before":["button#yes","dialog#confirm"],"after":["button.host","mx-side-sheet"],"thrown":null,"canFocus":false,"confirmOpen":true,"sheet":[true,true]}
+firefox | confirm, slotted, to modal | {"before":["button#yes","dialog#confirm"],"after":["button#yes","mx-side-sheet"],"thrown":null,"canFocus":true,"confirmOpen":true,"sheet":[true,true]}
+firefox | endless animation modal | {"included":0,"t1":null,"t2":null,"t3":null,"boxAfterClosing":false,"spinning":null}
+firefox | rtl to modal | [[0,256,0,600,0,256,0,600,0],[16,272,16,584,16,272,16,584,0]]
+firefox | close and change to modal | {"mid":["close"],"end":["close","close"],"value":"x","focus":"button"}
+firefox | hidden to modal | {"thrown":null,"open":true,"modal":true,"focus":"body.mx-test-body","box":256,"events":[]}
+firefox | shadow probe-plain to standard | {"before":"input#b","after":"input#b","thrown":null,"caret":2}
+firefox | shadow probe-delegating to standard | {"before":"input#b","after":"input#b","thrown":null,"caret":2}
+firefox | iframe to standard | {"early":"mx-side-sheet","before":["iframe","input#x"],"after":["iframe","input#x"],"thrown":null,"open":true,"modal":false,"closedby":"none","animations":0}
+firefox | iframe by a click, to standard | {"before":["iframe","input#x"],"after":["iframe","input#x"],"thrown":null,"open":true,"modal":false,"closedby":"none","animations":0}
+firefox | fields to standard | {"rich":[true,2,true],"area":[true,1,3],"field":["mx-text-field","input#field.input txt",2]}
+firefox | events to standard | ["field:change","field:blur","opener:focus","opener:blur","field:focus"]
+firefox | scroller to standard | {"before":"div.content","after":"div.content","d1":"dialog.host","d2":"dialog.host"}
+firefox | confirm, page, to standard | {"before":["button#yes","dialog#confirm"],"after":["button#yes","dialog#confirm"],"thrown":null,"canFocus":true,"confirmOpen":true,"sheet":[true,false]}
+firefox | confirm, slotted, to standard | {"before":["button#yes","dialog#confirm"],"after":["button#yes","dialog#confirm"],"thrown":null,"canFocus":true,"confirmOpen":true,"sheet":[true,false]}
+firefox | endless animation standard | {"included":0,"t1":null,"t2":null,"t3":null,"boxAfterClosing":false,"spinning":null}
+firefox | rtl to standard | [[0,256,0,600,0,256,0,600,0],[16,272,16,584,16,272,16,584,0]]
+firefox | close and change to standard | {"mid":["close"],"end":["close","close"],"value":"x","focus":"button"}
+firefox | hidden to standard | {"thrown":null,"open":true,"modal":false,"focus":"button","box":256,"events":[]}
+firefox | Escape after a change to modal | {"open":false,"events":["cancel","close"],"focus":"button"}
+firefox | Escape after modal, standard, modal | {"open":false,"events":["cancel","close"]}
+firefox | show() in beforetoggle of a closing popover | {"thrown":null,"outer":null,"open":true,"modal":false,"layer":false,"inert":false,"events":[],"box":{"x":744,"y":0,"width":256,"height":600,"top":0,"right":1000,"bottom":600,"left":744}}
+firefox | moveBefore while closing modal | {"at":[false,0],"box":false,"events":["close"],"layer":false}
+firefox | moveBefore then change, from modal | {"f":"button","o":false,"g":"button","back":true,"events":["close"]}
+firefox | moveBefore while closing standard | {"at":[false,0],"box":false,"events":["close"],"layer":false}
+firefox | moveBefore then change, from standard | {"f":"button","o":true,"g":"button","back":true,"events":["close"]}
+webkit | shadow probe-plain to modal | {"before":"input#b","after":"input#b","thrown":null,"caret":2}
+webkit | shadow probe-delegating to modal | {"before":"input#b","after":"input#b","thrown":null,"caret":2}
+webkit | iframe to modal | {"early":"mx-side-sheet","before":["iframe","input#x"],"after":["iframe","input#x"],"thrown":null,"open":true,"modal":true,"closedby":"any","animations":0}
+webkit | iframe by a click, to modal | {"before":["iframe","input#x"],"after":["iframe","input#x"],"thrown":null,"open":true,"modal":true,"closedby":"any","animations":0}
+webkit | fields to modal | {"rich":[true,2,true],"area":[true,1,3],"field":["mx-text-field","input#field.input txt",2]}
+webkit | events to modal | ["field:change","field:blur","opener:focus","opener:blur","field:focus"]
+webkit | scroller to modal | {"before":"body.mx-test-body","after":"button.host","d1":"dialog.host","d2":"dialog.host"}
+webkit | confirm, page, to modal | {"before":["button#yes","dialog#confirm"],"after":["button.host","mx-side-sheet"],"thrown":null,"canFocus":true,"confirmOpen":true,"sheet":[true,true]}
+webkit | confirm, slotted, to modal | {"before":["button#yes","dialog#confirm"],"after":["button#yes","mx-side-sheet"],"thrown":null,"canFocus":true,"confirmOpen":true,"sheet":[true,true]}
+webkit | endless animation modal | {"included":0,"t1":null,"t2":null,"t3":null,"boxAfterClosing":false,"spinning":"running"}
+webkit | rtl to modal | [[0,256,0,600,0,256,0,600,0],[16,272,16,584,16,272,16,584,0]]
+webkit | close and change to modal | {"mid":["close"],"end":["close","close"],"value":"x","focus":"button"}
+webkit | hidden to modal | {"thrown":null,"open":true,"modal":true,"focus":"body.mx-test-body","box":256,"events":[]}
+webkit | shadow probe-plain to standard | {"before":"input#b","after":"input#b","thrown":null,"caret":2}
+webkit | shadow probe-delegating to standard | {"before":"input#b","after":"input#b","thrown":null,"caret":2}
+webkit | iframe to standard | {"early":"mx-side-sheet","before":["iframe","input#x"],"after":["iframe","body"],"thrown":null,"open":true,"modal":false,"closedby":"none","animations":0}
+webkit | iframe by a click, to standard | {"before":["iframe","input#x"],"after":["iframe","body"],"thrown":null,"open":true,"modal":false,"closedby":"none","animations":0}
+webkit | fields to standard | {"rich":[true,2,true],"area":[true,1,3],"field":["mx-text-field","input#field.input txt",2]}
+webkit | events to standard | ["field:change","field:blur","opener:focus","opener:blur","field:focus"]
+webkit | scroller to standard | {"before":"body.mx-test-body","after":"body.mx-test-body","d1":"dialog.host","d2":"dialog.host"}
+webkit | confirm, page, to standard | {"before":["button#yes","dialog#confirm"],"after":["button#yes","dialog#confirm"],"thrown":null,"canFocus":true,"confirmOpen":true,"sheet":[true,false]}
+webkit | confirm, slotted, to standard | {"before":["button#yes","dialog#confirm"],"after":["button#yes","dialog#confirm"],"thrown":null,"canFocus":true,"confirmOpen":true,"sheet":[true,false]}
+webkit | endless animation standard | {"included":0,"t1":null,"t2":null,"t3":null,"boxAfterClosing":false,"spinning":null}
+webkit | rtl to standard | [[0,256,0,600,0,256,0,600,0],[16,272,16,584,16,272,16,584,0]]
+webkit | close and change to standard | {"mid":["close"],"end":["close","close"],"value":"x","focus":"button"}
+webkit | hidden to standard | {"thrown":null,"open":true,"modal":false,"focus":"button","box":256,"events":[]}
+webkit | Escape after a change to modal | {"open":false,"events":["cancel","close"],"focus":"button"}
+webkit | Escape after modal, standard, modal | {"open":false,"events":["cancel","close"]}
+webkit | show() in beforetoggle of a closing popover | {"thrown":null,"outer":null,"open":true,"modal":false,"layer":false,"inert":false,"events":[],"box":{"x":744,"y":0,"width":256,"height":600,"top":0,"right":1000,"bottom":600,"left":744}}
+
+## The first proof's probes again: typing
+chromium | typing in mx-text-field to modal | {"before":["input#field","abcdef",3,3],"at":["input#field",3,3],"value":"abcXdef"}
+chromium | typing in mx-multiline-text-field to modal | {"before":["textarea#field","abcdef",3,3],"at":["textarea#field",3,3],"value":"abcXdef"}
+chromium | typing in mx-search-bar to modal | {"before":["button","",null,null],"at":["button",null,null],"value":""}
+chromium | typing in input to modal | {"before":["input","abcdef",3,3],"at":["input",3,3],"value":"abcXdef"}
+chromium | blur and focus, modal | {"before":3,"away":3,"viaHost":0,"viaInput":3}
+chromium | typing in mx-text-field to standard | {"before":["input#field","abcdef",3,3],"at":["input#field",3,3],"value":"abcXdef"}
+chromium | typing in mx-multiline-text-field to standard | {"before":["textarea#field","abcdef",3,3],"at":["textarea#field",3,3],"value":"abcXdef"}
+chromium | typing in mx-search-bar to standard | {"before":["button","",null,null],"at":["button",null,null],"value":""}
+chromium | typing in input to standard | {"before":["input","abcdef",3,3],"at":["input",3,3],"value":"abcXdef"}
+chromium | blur and focus, standard | {"before":3,"away":3,"viaHost":0,"viaInput":3}
+firefox | typing in mx-text-field to modal | {"before":["input#field","abcdef",3,3],"at":["input#field",3,3],"value":"abcXdef"}
+firefox | typing in mx-multiline-text-field to modal | {"before":["textarea#field","abcdef",3,3],"at":["textarea#field",3,3],"value":"abcXdef"}
+firefox | typing in mx-search-bar to modal | {"before":["button","",null,null],"at":["button",null,null],"value":""}
+firefox | typing in input to modal | {"before":["input","abcdef",3,3],"at":["input",3,3],"value":"abcXdef"}
+firefox | blur and focus, modal | {"before":3,"away":3,"viaHost":3,"viaInput":3}
+firefox | typing in mx-text-field to standard | {"before":["input#field","abcdef",3,3],"at":["input#field",3,3],"value":"abcXdef"}
+firefox | typing in mx-multiline-text-field to standard | {"before":["textarea#field","abcdef",3,3],"at":["textarea#field",3,3],"value":"abcXdef"}
+firefox | typing in mx-search-bar to standard | {"before":["button","",null,null],"at":["button",null,null],"value":""}
+firefox | typing in input to standard | {"before":["input","abcdef",3,3],"at":["input",3,3],"value":"abcXdef"}
+firefox | blur and focus, standard | {"before":3,"away":3,"viaHost":3,"viaInput":3}
+webkit | typing in mx-text-field to modal | {"before":["input#field","abcdef",3,3],"at":["input#field",3,3],"value":"abcXdef"}
+webkit | typing in mx-multiline-text-field to modal | {"before":["textarea#field","abcdef",3,3],"at":["textarea#field",3,3],"value":"abcXdef"}
+webkit | typing in mx-search-bar to modal | {"before":["button","",null,null],"at":["button",null,null],"value":""}
+webkit | typing in input to modal | {"before":["input","abcdef",3,3],"at":["input",3,3],"value":"abcXdef"}
+webkit | blur and focus, modal | {"before":3,"away":3,"viaHost":3,"viaInput":3}
+webkit | typing in mx-text-field to standard | {"before":["input#field","abcdef",3,3],"at":["input#field",3,3],"value":"abcXdef"}
+webkit | typing in mx-multiline-text-field to standard | {"before":["textarea#field","abcdef",3,3],"at":["textarea#field",3,3],"value":"abcXdef"}
+webkit | typing in mx-search-bar to standard | {"before":["button","",null,null],"at":["button",null,null],"value":""}
+webkit | typing in input to standard | {"before":["input","abcdef",3,3],"at":["input",3,3],"value":"abcXdef"}
+webkit | blur and focus, standard | {"before":3,"away":3,"viaHost":3,"viaInput":3}
+
+## The plan's probes/frame-way-out.browser.test.ts.txt, five runs in Chromium
+# Readings at a change to modal that lost the text, where the page hadn't called the frame's own focus()
+run 1 | other origin, sequence later, in a click, at iframe then iframe, got true; to modal, after iframe, inner body false 1, field abcdef
+run 2 | none
+run 3 | none
+run 4 | other origin, window, at iframe then iframe, got true; to modal, after iframe, inner body false 1, field abcdef
+run 5 | none
