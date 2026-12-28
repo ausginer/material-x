@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# run.sh files | mutate <engine> <mutation...>
+set -uo pipefail
+S=/tmp/claude-1000/s/832369313390/scratchpad; C="$S/head"; P="$C/packages/material-x"
+SRC=packages/material-x/src/slider/hooks/useSliderARIA.ts; TPL=packages/material-x/src/slider/slider.tpl.html
+ALL="tests/forwarded-slots.browser.test.ts tests/slider/slider.browser.test.ts tests/slider/slider.spec.browser.test.ts tests/axe.browser.test.ts tests/press-target.browser.test.ts tests/entered-value.browser.test.ts tests/reduced-motion.browser.test.ts tests/traits-baseline.browser.test.ts tests/default-keywords.browser.test.ts tests/form-state-restore.browser.test.ts"
+gate() { local n=0 a; while a=$(cd /workspaces/material-x && .scripts/coordinator.sh status memory | sed 's/.*"anon":\([0-9]*\).*/\1/'); [ "$a" -ge 11000 ]; do n=$((n+1)); [ $n -gt 60 ] && { echo "memory stayed at $a"; exit 9; }; sleep 5; done; }
+put() { git -C "$C" checkout -q -- "$SRC" "$TPL"; }
+t() { gate; ( cd "$P" && MX_TEST_ENGINES="$1" timeout 580 aube exec just test --reporter=default --reporter=json --outputFile="$S/out/$2-$1.json" "${@:3}" > "$S/logs/$2-$1.txt" 2>&1; echo "$2 $1 exit $? $(grep -aE '^ +Tests ' "$S/logs/$2-$1.txt")" ); }
+put
+case "$1" in
+files) for e in chromium firefox webkit; do t $e files $ALL; done;;
+mutate) for m in "${@:3}"; do put; if [ "$m" = base ]; then git -C "$C" show "24ce67d9d:$SRC" > "$C/$SRC"; elif [ "$m" != head ]; then node "$S/p/mutate.mjs" "$C" "$m" || { put; exit 1; }; fi; t "$2" "mut-$m" tests/forwarded-slots.browser.test.ts tests/slider/slider.browser.test.ts -t mx-slider; done;;
+esac
+put
+echo finished

@@ -1,0 +1,529 @@
+The browser's focus ring on dialogs and their scrollers: readings by the architect for #1195, 2026-12-28
+
+../probes/focus-ring.ts.txt says how each number is read. The browsers are Playwright's builds, headless, at one device pixel per CSS
+pixel. WebKit doesn't emulate forced colors, so it has no such reading. A case with no line for an element has no Tab stop there.
+
+"main with #1052's repair" is main with ../probes/dialog-repair.patch.txt, which gives the dialog the outline that #1052 requires and the
+scroller that #1051 requires. It isn't the code of the branch that repairs them.
+
+In forced colors, the scroller of a bottom sheet without a handle has the sheet's own box, and the sheet's 1px edge is drawn while the
+scroller has the focus. One pixel of the ring's width falls on that edge, so the count across the edge is one lower there.
+
+The outline "solid" of the focused date picker in forced colors is its own edge, in place of the browser's ring: #1052's fault, in the date
+picker.
+
+=== chromium 158.0.8127.18, main at afc77c186 ===
+mx-dialog, basic, 1280x720
+  opening: dialog.host, box [500,56,780,664], outline auto | px 5420 [498,54,781,665] edges 3/3/3/3 | at -3px: px 5335 [501,57,778,662] edges 3/3/3/3
+  stops: dialog.host, body
+mx-dialog, basic, 1280x720, forced colors
+  opening: dialog.host, box [500,56,780,664], outline solid | px 0 edges 0/0/0/0 | at -3px: px 0 edges 0/0/0/0
+  stops: dialog.host, body
+mx-dialog, basic, 360x640
+  opening: dialog.host, box [40,56,320,584], outline auto | px 4946 [38,54,321,585] edges 3/3/3/3 | at -3px: px 4858 [41,57,318,582] edges 3/3/3/3
+  stops: dialog.host, body
+mx-dialog, basic, 360x640, forced colors
+  opening: dialog.host, box [40,56,320,584], outline solid | px 0 edges 0/0/0/0 | at -3px: px 0 edges 0/0/0/0
+  stops: dialog.host, body
+mx-dialog, full-screen, 1280x720
+  opening: dialog.host, box [0,0,1280,720], outline auto | px 2612 [0,56,1279,719] edges 0/1/1/1 | at -3px: px 7794 [1,56,1278,718] edges 0/3/3/3
+  stops: dialog.host, body
+mx-dialog, full-screen, 1280x720, forced colors
+  opening: dialog.host, box [0,0,1280,720], outline none | px 0 edges 0/0/0/0 | at -3px: px 0 edges 0/0/0/0
+  stops: dialog.host, body
+mx-dialog, full-screen, 360x640
+  opening: dialog.host, box [0,0,360,640], outline auto | px 1532 [0,56,359,639] edges 0/1/1/1 | at -3px: px 4554 [1,56,358,638] edges 0/3/3/3
+  stops: dialog.host, body
+mx-dialog, full-screen, 360x640, forced colors
+  opening: dialog.host, box [0,0,360,640], outline none | px 0 edges 0/0/0/0 | at -3px: px 0 edges 0/0/0/0
+  stops: dialog.host, body
+mx-search-view, full-screen, 1280x720
+  stops: input.field, body
+mx-search-view, full-screen, 1280x720, forced colors
+  stops: input.field, body
+mx-search-view, full-screen, 360x640
+  stops: input.field, body
+mx-search-view, full-screen, 360x640, forced colors
+  stops: input.field, body
+mx-search-view, docked, 1280x720
+  stops: input.field, body
+mx-search-view, docked, 1280x720, forced colors
+  stops: input.field, body
+mx-bottom-sheet, 1280x720
+  opening: dialog.host, box [320,360,960,720], outline auto | px 4770 [318,358,961,719] edges 3/3/1/3 | at -3px: px 5970 [321,361,958,718] edges 3/3/3/3
+  Tab 1: div.content, box [320,360,960,720], outline auto | px 4770 [318,358,961,719] edges 3/3/1/3 | at -3px: px 5970 [321,361,958,718] edges 3/3/3/3
+  stops: dialog.host, div.content, body
+mx-bottom-sheet, 1280x720, forced colors
+  opening: dialog.host, box [320,360,960,720], outline auto | px 3414 [319,359,960,719] edges 2/2/1/2 | at -3px: px 3999 [322,362,957,717] edges 2/2/2/2
+  Tab 1: div.content, box [320,360,960,720], outline auto | px 2158 [319,359,960,719] edges 1/1/1/1 | at -3px: px 3998 [322,362,957,717] edges 2/2/2/2
+  stops: dialog.host, div.content, body
+mx-bottom-sheet, 360x640
+  opening: dialog.host, box [0,320,360,640], outline auto | px 2202 [0,318,359,639] edges 3/1/1/1 | at -3px: px 4050 [1,321,358,638] edges 3/3/3/3
+  Tab 1: div.content, box [0,320,360,640], outline auto | px 2202 [0,318,359,639] edges 3/1/1/1 | at -3px: px 4050 [1,321,358,638] edges 3/3/3/3
+  stops: dialog.host, div.content, body
+mx-bottom-sheet, 360x640, forced colors
+  opening: dialog.host, box [0,320,360,640], outline auto | px 1815 [0,319,359,639] edges 2/1/1/1 | at -3px: px 2719 [2,322,357,637] edges 2/2/2/2
+  Tab 1: div.content, box [0,320,360,640], outline auto | px 1503 [0,319,359,639] edges 1/1/1/1 | at -3px: px 2718 [2,322,357,637] edges 2/2/2/2
+  stops: dialog.host, div.content, body
+mx-bottom-sheet, handle, 1280x720
+  opening: dialog.host, box [320,360,960,720], outline auto | px 4771 [318,358,961,719] edges 3/3/1/3 | at -3px: px 5972 [321,361,958,718] edges 3/3/3/3
+  Tab 2: div.content, box [320,408,960,720], outline auto | px 4446 [318,406,961,719] edges 3/3/1/3 | at -3px: px 5652 [321,409,958,718] edges 3/3/3/3
+  stops: dialog.host, button.handle, div.content, body
+mx-bottom-sheet, handle, 1280x720, forced colors
+  opening: dialog.host, box [320,360,960,720], outline auto | px 3414 [319,359,960,719] edges 2/2/1/2 | at -3px: px 3995 [321,362,957,717] edges 2/2/2/2
+  Tab 2: div.content, box [320,408,960,720], outline auto | px 2552 [320,407,959,719] edges 2/1/1/1 | at -3px: px 3769 [321,410,957,717] edges 2/2/2/2
+  stops: dialog.host, button.handle, div.content, body
+mx-bottom-sheet, handle, 360x640
+  opening: dialog.host, box [0,320,360,640], outline auto | px 2203 [0,318,359,639] edges 3/1/1/1 | at -3px: px 4052 [1,321,358,638] edges 3/3/3/3
+  Tab 2: div.content, box [0,368,360,640], outline auto | px 1994 [0,336,359,639] edges 3/1/1/1 | at -3px: px 3734 [1,336,358,638] edges 3/3/3/3
+  stops: dialog.host, button.handle, div.content, body
+mx-bottom-sheet, handle, 360x640, forced colors
+  opening: dialog.host, box [0,320,360,640], outline auto | px 1815 [0,319,359,639] edges 2/1/1/1 | at -3px: px 2715 [1,322,357,637] edges 2/2/2/2
+  Tab 2: div.content, box [0,368,360,640], outline auto | px 1632 [0,367,359,639] edges 2/1/1/1 | at -3px: px 2489 [1,370,357,637] edges 2/2/2/2
+  stops: dialog.host, button.handle, div.content, body
+
+=== firefox 159.0, main at afc77c186 ===
+mx-dialog, basic, 1280x720
+  opening: dialog.host, box [500,56,780,664], outline auto | px 5375 [497,53,782,666] edges 3/3/3/3 | at -3px: px 5279 [500,56,779,663] edges 3/3/3/3
+  Tab 1: slot.content, box [524,128,756,640], outline auto | px 4496 [521,125,758,642] edges 3/3/3/3 | at -3px: px 4428 [524,128,755,639] edges 3/3/3/3
+  stops: dialog.host, slot.content, body
+mx-dialog, basic, 1280x720, forced colors
+  opening: dialog.host, box [500,56,780,664], outline solid | px 0 edges 0/0/0/0 | at -3px: px 0 edges 0/0/0/0
+  Tab 1: slot.content, box [524,128,756,640], outline auto | px 2992 [522,126,757,641] edges 2/2/2/2 | at -3px: px 2946 [524,129,754,638] edges 2/2/2/2
+  stops: dialog.host, slot.content, body
+mx-dialog, basic, 360x640
+  opening: dialog.host, box [40,56,320,584], outline auto | px 4895 [37,53,322,586] edges 3/3/3/3 | at -3px: px 4799 [40,56,319,583] edges 3/3/3/3
+  Tab 1: slot.content, box [64,128,296,560], outline auto | px 4016 [61,125,298,562] edges 3/3/3/3 | at -3px: px 3948 [64,128,295,559] edges 3/3/3/3
+  stops: dialog.host, slot.content, body
+mx-dialog, basic, 360x640, forced colors
+  opening: dialog.host, box [40,56,320,584], outline solid | px 0 edges 0/0/0/0 | at -3px: px 0 edges 0/0/0/0
+  Tab 1: slot.content, box [64,128,296,560], outline auto | px 2672 [62,126,297,561] edges 2/2/2/2 | at -3px: px 2626 [64,129,294,558] edges 2/2/2/2
+  stops: dialog.host, slot.content, body
+mx-dialog, full-screen, 1280x720
+  opening: dialog.host, box [0,0,1280,720], outline auto | px 0 edges 0/0/0/0 | at -3px: px 7806 [0,56,1279,719] edges 0/3/3/3
+  Tab 1: slot.content, box [0,56,1280,720], outline auto | px 0 edges 0/0/0/0 | at -3px: px 11628 [0,56,1279,719] edges 3/3/3/3
+  stops: dialog.host, slot.content, body
+mx-dialog, full-screen, 1280x720, forced colors
+  opening: dialog.host, box [0,0,1280,720], outline none | px 0 edges 0/0/0/0 | at -3px: px 0 edges 0/0/0/0
+  Tab 1: slot.content, box [0,56,1280,720], outline auto | px 0 edges 0/0/0/0 | at -3px: px 7744 [1,57,1278,718] edges 2/2/2/2
+  stops: dialog.host, slot.content, body
+mx-dialog, full-screen, 360x640
+  opening: dialog.host, box [0,0,360,640], outline auto | px 0 edges 0/0/0/0 | at -3px: px 4566 [0,56,359,639] edges 0/3/3/3
+  Tab 1: slot.content, box [0,56,360,640], outline auto | px 0 edges 0/0/0/0 | at -3px: px 5628 [0,56,359,639] edges 3/3/3/3
+  stops: dialog.host, slot.content, body
+mx-dialog, full-screen, 360x640, forced colors
+  opening: dialog.host, box [0,0,360,640], outline none | px 0 edges 0/0/0/0 | at -3px: px 0 edges 0/0/0/0
+  Tab 1: slot.content, box [0,56,360,640], outline auto | px 0 edges 0/0/0/0 | at -3px: px 3744 [1,57,358,638] edges 2/2/2/2
+  stops: dialog.host, slot.content, body
+mx-search-view, full-screen, 1280x720
+  Tab 1: slot.results, box [0,72,1280,720], outline auto | px 3840 [0,69,1279,71] edges 3/0/0/0 | at -3px: px 11532 [0,72,1279,719] edges 3/3/3/3
+  stops: input.field, slot.results, body
+mx-search-view, full-screen, 1280x720, forced colors
+  Tab 1: slot.results, box [0,72,1280,720], outline auto | px 2560 [0,70,1279,71] edges 2/0/0/0 | at -3px: px 7682 [0,73,1278,718] edges 2/2/2/2
+  stops: input.field, slot.results, body
+mx-search-view, full-screen, 360x640
+  Tab 1: slot.results, box [0,72,360,640], outline auto | px 1080 [0,69,359,71] edges 3/0/0/0 | at -3px: px 5532 [0,72,359,639] edges 3/3/3/3
+  stops: input.field, slot.results, body
+mx-search-view, full-screen, 360x640, forced colors
+  Tab 1: slot.results, box [0,72,360,640], outline auto | px 720 [0,70,359,71] edges 2/0/0/0 | at -3px: px 3682 [0,73,358,638] edges 2/2/2/2
+  stops: input.field, slot.results, body
+mx-search-view, docked, 1280x720
+  Tab 1: slot.results, box [288,98,712,520], outline auto | px 5109 [285,95,714,522] edges 3/3/3/3 | at -3px: px 5041 [288,98,711,519] edges 3/3/3/3
+  stops: input.field, slot.results, body
+mx-search-view, docked, 1280x720, forced colors
+  Tab 1: slot.results, box [288,98,712,520], outline auto | px 5080 [285,95,714,522] edges 3/3/3/3 | at -3px: px 3370 [289,99,710,518] edges 2/2/2/2
+  stops: input.field, slot.results, body
+mx-bottom-sheet, 1280x720
+  opening: dialog.host, box [320,360,960,720], outline auto | px 4102 [317,357,962,719] edges 3/3/0/3 | at -3px: px 5958 [320,360,959,719] edges 3/3/3/3
+  Tab 1: div.content, box [320,360,960,720], outline auto | px 4102 [317,357,962,719] edges 3/3/0/3 | at -3px: px 5958 [320,360,959,719] edges 3/3/3/3
+  stops: dialog.host, div.content, body
+mx-bottom-sheet, 1280x720, forced colors
+  opening: dialog.host, box [320,360,960,720], outline auto | px 2759 [318,358,961,719] edges 2/2/0/2 | at -3px: px 3993 [321,361,958,718] edges 2/2/2/2
+  Tab 1: div.content, box [320,360,960,720], outline auto | px 1494 [318,358,961,719] edges 1/1/0/1 | at -3px: px 3991 [321,361,958,718] edges 2/2/2/2
+  stops: dialog.host, div.content, body
+mx-bottom-sheet, 360x640
+  opening: dialog.host, box [0,320,360,640], outline auto | px 1208 [0,317,359,347] edges 3/0/0/0 | at -3px: px 4038 [0,320,359,639] edges 3/3/3/3
+  Tab 1: div.content, box [0,320,360,640], outline auto | px 1208 [0,317,359,347] edges 3/0/0/0 | at -3px: px 4038 [0,320,359,639] edges 3/3/3/3
+  stops: dialog.host, div.content, body
+mx-bottom-sheet, 360x640, forced colors
+  opening: dialog.host, box [0,320,360,640], outline auto | px 837 [0,318,359,347] edges 2/0/0/0 | at -3px: px 2713 [1,321,358,638] edges 2/2/2/2
+  Tab 1: div.content, box [0,320,360,640], outline auto | px 512 [0,318,359,347] edges 1/0/0/0 | at -3px: px 2711 [1,321,358,638] edges 2/2/2/2
+  stops: dialog.host, div.content, body
+mx-bottom-sheet, handle, 1280x720
+  opening: dialog.host, box [320,360,960,720], outline auto | px 4104 [317,357,962,719] edges 3/3/0/3 | at -3px: px 5958 [320,360,959,719] edges 3/3/3/3
+  Tab 2: div.content, box [320,408,960,720], outline auto | px 3808 [317,405,962,719] edges 3/3/0/3 | at -3px: px 5676 [320,408,959,719] edges 3/3/3/3
+  stops: dialog.host, button.handle, div.content, body
+mx-bottom-sheet, handle, 1280x720, forced colors
+  opening: dialog.host, box [320,360,960,720], outline auto | px 2758 [318,358,961,719] edges 2/2/0/2 | at -3px: px 3991 [320,361,958,718] edges 2/2/2/2
+  Tab 2: div.content, box [320,408,960,720], outline auto | px 1908 [318,406,961,719] edges 2/1/0/1 | at -3px: px 3778 [320,409,958,718] edges 2/2/2/2
+  stops: dialog.host, button.handle, div.content, body
+mx-bottom-sheet, handle, 360x640
+  opening: dialog.host, box [0,320,360,640], outline auto | px 1210 [0,317,359,347] edges 3/0/0/0 | at -3px: px 4038 [0,320,359,639] edges 3/3/3/3
+  Tab 2: div.content, box [0,368,360,640], outline auto | px 1080 [0,365,359,367] edges 3/0/0/0 | at -3px: px 3756 [0,368,359,639] edges 3/3/3/3
+  stops: dialog.host, button.handle, div.content, body
+mx-bottom-sheet, handle, 360x640, forced colors
+  opening: dialog.host, box [0,320,360,640], outline auto | px 836 [0,318,359,347] edges 2/0/0/0 | at -3px: px 2711 [0,321,358,638] edges 2/2/2/2
+  Tab 2: div.content, box [0,368,360,640], outline auto | px 720 [0,366,359,367] edges 2/0/0/0 | at -3px: px 2498 [0,369,358,638] edges 2/2/2/2
+  stops: dialog.host, button.handle, div.content, body
+
+=== webkit 27.2, main at afc77c186 ===
+mx-dialog, basic, 1280x720
+  opening: dialog.host, box [500,56,780,664], outline auto | px 3646 [498,54,781,665] edges 2/2/2/2 | at -3px: px 3570 [501,57,778,662] edges 2/2/2/2
+  stops: dialog.host, body
+mx-dialog, basic, 360x640
+  opening: dialog.host, box [40,56,320,584], outline auto | px 3326 [38,54,321,585] edges 2/2/2/2 | at -3px: px 3250 [41,57,318,582] edges 2/2/2/2
+  stops: dialog.host, body
+mx-dialog, full-screen, 1280x720
+  opening: dialog.host, box [0,0,1280,720], outline auto | px 6 [0,718,1279,719] edges 0/0/0/0 | at -3px: px 5204 [1,56,1278,718] edges 0/2/2/2
+  stops: dialog.host, body
+mx-dialog, full-screen, 360x640
+  opening: dialog.host, box [0,0,360,640], outline auto | px 6 [0,638,359,639] edges 0/0/0/0 | at -3px: px 3044 [1,56,358,638] edges 0/2/2/2
+  stops: dialog.host, body
+mx-search-view, full-screen, 1280x720
+  Tab 2: dialog.host, box [0,0,1280,720], outline auto | px 12 [0,0,1279,719] edges 0/0/0/0 | at -3px: px 7974 [1,1,1278,718] edges 2/2/2/2
+  stops: input.field, body, dialog.host
+mx-search-view, full-screen, 360x640
+  Tab 2: dialog.host, box [0,0,360,640], outline auto | px 12 [0,0,359,639] edges 0/0/0/0 | at -3px: px 3974 [1,1,358,638] edges 2/2/2/2
+  stops: input.field, body, dialog.host
+mx-search-view, docked, 1280x720
+  Tab 2: dialog.host, box [288,40,712,520], outline auto | px 3640 [286,38,713,521] edges 2/2/2/2 | at -3px: px 1124 [289,41,710,518] edges 2/0/0/0
+  stops: input.field, body, dialog.host
+mx-bottom-sheet, 1280x720
+  opening: dialog.host, box [320,360,960,720], outline auto | px 2761 [318,358,961,719] edges 2/2/0/2 | at -3px: px 3991 [321,361,958,718] edges 2/2/2/2
+  stops: dialog.host, body
+mx-bottom-sheet, 360x640
+  opening: dialog.host, box [0,320,360,640], outline auto | px 839 [0,318,359,346] edges 2/0/0/0 | at -3px: px 2711 [1,321,358,638] edges 2/2/2/2
+  stops: dialog.host, body
+mx-bottom-sheet, handle, 1280x720
+  opening: dialog.host, box [320,360,960,720], outline auto | px 2762 [318,358,961,719] edges 2/2/0/2 | at -3px: px 3992 [321,361,958,718] edges 2/2/2/2
+  stops: dialog.host, button.handle, body
+mx-bottom-sheet, handle, 360x640
+  opening: dialog.host, box [0,320,360,640], outline auto | px 840 [0,318,359,346] edges 2/0/0/0 | at -3px: px 2712 [1,321,358,638] edges 2/2/2/2
+  stops: dialog.host, button.handle, body
+
+=== chromium 158.0.8127.18, main at afc77c186 with #1052's repair ===
+mx-dialog, basic, 1280x720
+  opening: dialog.host, box [500,56,780,664], outline auto | px 5420 [498,54,781,665] edges 3/3/3/3 | at -3px: px 5335 [501,57,778,662] edges 3/3/3/3
+  Tab 1: div.content, box [524,128,756,640], outline auto | px 4484 [522,126,757,641] edges 3/3/3/3 | at -3px: px 4412 [525,129,754,638] edges 3/3/3/3
+  stops: dialog.host, div.content, body
+mx-dialog, basic, 1280x720, forced colors
+  opening: dialog.host, box [500,56,780,664], outline auto | px 3637 [499,55,780,664] edges 2/2/2/2 | at -3px: px 3572 [502,58,777,661] edges 2/2/2/2
+  Tab 1: div.content, box [524,128,756,640], outline auto | px 2984 [523,127,756,640] edges 2/2/2/2 | at -3px: px 2937 [525,130,753,637] edges 2/2/2/2
+  stops: dialog.host, div.content, body
+mx-dialog, basic, 360x640
+  opening: dialog.host, box [40,56,320,584], outline auto | px 4946 [38,54,321,585] edges 3/3/3/3 | at -3px: px 4858 [41,57,318,582] edges 3/3/3/3
+  Tab 1: div.content, box [64,128,296,560], outline auto | px 4004 [62,126,297,561] edges 3/3/3/3 | at -3px: px 3932 [65,129,294,558] edges 3/3/3/3
+  stops: dialog.host, div.content, body
+mx-dialog, basic, 360x640, forced colors
+  opening: dialog.host, box [40,56,320,584], outline auto | px 3321 [39,55,320,584] edges 2/2/2/2 | at -3px: px 3260 [42,58,317,581] edges 2/2/2/2
+  Tab 1: div.content, box [64,128,296,560], outline auto | px 2664 [63,127,296,560] edges 2/2/2/2 | at -3px: px 2617 [65,130,293,557] edges 2/2/2/2
+  stops: dialog.host, div.content, body
+mx-dialog, full-screen, 1280x720
+  opening: dialog.host, box [0,0,1280,720], outline auto | px 2612 [0,56,1279,719] edges 0/1/1/1 | at -3px: px 7794 [1,56,1278,718] edges 0/3/3/3
+  Tab 1: div.content, box [0,56,1280,720], outline auto | px 3896 [0,56,1279,719] edges 1/1/1/1 | at -3px: px 11604 [1,57,1278,718] edges 3/3/3/3
+  stops: dialog.host, div.content, body
+mx-dialog, full-screen, 1280x720, forced colors
+  opening: dialog.host, box [0,0,1280,720], outline auto | px 2612 [0,56,1279,719] edges 0/1/1/1 | at -3px: px 5196 [2,56,1277,717] edges 0/2/2/2
+  Tab 1: div.content, box [0,56,1280,720], outline auto | px 3896 [0,56,1279,719] edges 1/1/1/1 | at -3px: px 7736 [2,58,1277,717] edges 2/2/2/2
+  stops: dialog.host, div.content, body
+mx-dialog, full-screen, 360x640
+  opening: dialog.host, box [0,0,360,640], outline auto | px 1532 [0,56,359,639] edges 0/1/1/1 | at -3px: px 4554 [1,56,358,638] edges 0/3/3/3
+  Tab 1: div.content, box [0,56,360,640], outline auto | px 1896 [0,56,359,639] edges 1/1/1/1 | at -3px: px 5604 [1,57,358,638] edges 3/3/3/3
+  stops: dialog.host, div.content, body
+mx-dialog, full-screen, 360x640, forced colors
+  opening: dialog.host, box [0,0,360,640], outline auto | px 1532 [0,56,359,639] edges 0/1/1/1 | at -3px: px 3036 [2,56,357,637] edges 0/2/2/2
+  Tab 1: div.content, box [0,56,360,640], outline auto | px 1896 [0,56,359,639] edges 1/1/1/1 | at -3px: px 3736 [2,58,357,637] edges 2/2/2/2
+  stops: dialog.host, div.content, body
+
+=== firefox 159.0, main at afc77c186 with #1052's repair ===
+mx-dialog, basic, 1280x720
+  opening: dialog.host, box [500,56,780,664], outline auto | px 5375 [497,53,782,666] edges 3/3/3/3 | at -3px: px 5279 [500,56,779,663] edges 3/3/3/3
+  Tab 1: div.content, box [524,128,756,640], outline auto | px 4496 [521,125,758,642] edges 3/3/3/3 | at -3px: px 4428 [524,128,755,639] edges 3/3/3/3
+  stops: dialog.host, div.content, body
+mx-dialog, basic, 1280x720, forced colors
+  opening: dialog.host, box [500,56,780,664], outline auto | px 7061 [497,53,782,666] edges 4/4/4/4 | at -3px: px 3603 [500,56,779,663] edges 2/2/2/2
+  Tab 1: div.content, box [524,128,756,640], outline auto | px 2992 [522,126,757,641] edges 2/2/2/2 | at -3px: px 2946 [524,129,754,638] edges 2/2/2/2
+  stops: dialog.host, div.content, body
+mx-dialog, basic, 360x640
+  opening: dialog.host, box [40,56,320,584], outline auto | px 4895 [37,53,322,586] edges 3/3/3/3 | at -3px: px 4799 [40,56,319,583] edges 3/3/3/3
+  Tab 1: div.content, box [64,128,296,560], outline auto | px 4016 [61,125,298,562] edges 3/3/3/3 | at -3px: px 3948 [64,128,295,559] edges 3/3/3/3
+  stops: dialog.host, div.content, body
+mx-dialog, basic, 360x640, forced colors
+  opening: dialog.host, box [40,56,320,584], outline auto | px 6421 [37,53,322,586] edges 4/4/4/4 | at -3px: px 3283 [40,56,319,583] edges 2/2/2/2
+  Tab 1: div.content, box [64,128,296,560], outline auto | px 2672 [62,126,297,561] edges 2/2/2/2 | at -3px: px 2626 [64,129,294,558] edges 2/2/2/2
+  stops: dialog.host, div.content, body
+mx-dialog, full-screen, 1280x720
+  opening: dialog.host, box [0,0,1280,720], outline auto | px 0 edges 0/0/0/0 | at -3px: px 7806 [0,56,1279,719] edges 0/3/3/3
+  Tab 1: div.content, box [0,56,1280,720], outline auto | px 0 edges 0/0/0/0 | at -3px: px 11628 [0,56,1279,719] edges 3/3/3/3
+  stops: dialog.host, div.content, body
+mx-dialog, full-screen, 1280x720, forced colors
+  opening: dialog.host, box [0,0,1280,720], outline auto | px 0 edges 0/0/0/0 | at -3px: px 5200 [1,56,1278,718] edges 0/2/2/2
+  Tab 1: div.content, box [0,56,1280,720], outline auto | px 0 edges 0/0/0/0 | at -3px: px 7744 [1,57,1278,718] edges 2/2/2/2
+  stops: dialog.host, div.content, body
+mx-dialog, full-screen, 360x640
+  opening: dialog.host, box [0,0,360,640], outline auto | px 0 edges 0/0/0/0 | at -3px: px 4566 [0,56,359,639] edges 0/3/3/3
+  Tab 1: div.content, box [0,56,360,640], outline auto | px 0 edges 0/0/0/0 | at -3px: px 5628 [0,56,359,639] edges 3/3/3/3
+  stops: dialog.host, div.content, body
+mx-dialog, full-screen, 360x640, forced colors
+  opening: dialog.host, box [0,0,360,640], outline auto | px 0 edges 0/0/0/0 | at -3px: px 3040 [1,56,358,638] edges 0/2/2/2
+  Tab 1: div.content, box [0,56,360,640], outline auto | px 0 edges 0/0/0/0 | at -3px: px 3744 [1,57,358,638] edges 2/2/2/2
+  stops: dialog.host, div.content, body
+
+=== webkit 27.2, main at afc77c186 with #1052's repair ===
+mx-dialog, basic, 1280x720
+  opening: dialog.host, box [500,56,780,664], outline auto | px 3646 [498,54,781,665] edges 2/2/2/2 | at -3px: px 3570 [501,57,778,662] edges 2/2/2/2
+  stops: dialog.host, body
+mx-dialog, basic, 360x640
+  opening: dialog.host, box [40,56,320,584], outline auto | px 3326 [38,54,321,585] edges 2/2/2/2 | at -3px: px 3250 [41,57,318,582] edges 2/2/2/2
+  stops: dialog.host, body
+mx-dialog, full-screen, 1280x720
+  opening: dialog.host, box [0,0,1280,720], outline auto | px 6 [0,718,1279,719] edges 0/0/0/0 | at -3px: px 5204 [1,56,1278,718] edges 0/2/2/2
+  stops: dialog.host, body
+mx-dialog, full-screen, 360x640
+  opening: dialog.host, box [0,0,360,640], outline auto | px 6 [0,638,359,639] edges 0/0/0/0 | at -3px: px 3044 [1,56,358,638] edges 0/2/2/2
+  stops: dialog.host, body
+
+=== chromium 158.0.8127.18, mx-side-sheet, material-x/side-sheets-1 at 5813c42c5 ===
+modal, 1280x720
+  opening: dialog.host, box [1024,0,1280,720], outline auto | px 3453 [1022,0,1279,719] edges 1/1/1/3 | at -3px: px 5810 [1025,1,1278,718] edges 3/3/3/3
+  Tab 1: div.content, box [1024,72,1280,720], outline auto | px 2305 [1024,70,1279,719] edges 3/1/1/1 | at -3px: px 5342 [1025,73,1278,718] edges 3/3/3/3
+  stops: dialog.host, div.content, body
+modal, 1280x720, forced colors
+  opening: dialog.host, box [1024,0,1280,720], outline auto | px 2719 [1023,0,1279,719] edges 1/1/1/2 | at -3px: px 3878 [1026,2,1277,717] edges 2/2/2/2
+  Tab 1: div.content, box [1024,72,1280,720], outline auto | px 2048 [1024,71,1279,719] edges 2/1/1/1 | at -3px: px 3563 [1026,74,1277,717] edges 2/2/2/2
+  stops: dialog.host, div.content, body
+modal, 360x640
+  opening: dialog.host, box [104,0,360,640], outline auto | px 3133 [102,0,359,639] edges 1/1/1/3 | at -3px: px 5330 [105,1,358,638] edges 3/3/3/3
+  Tab 1: div.content, box [104,72,360,640], outline auto | px 2145 [104,70,359,639] edges 3/1/1/1 | at -3px: px 4862 [105,73,358,638] edges 3/3/3/3
+  stops: dialog.host, div.content, body
+modal, 360x640, forced colors
+  opening: dialog.host, box [104,0,360,640], outline auto | px 2479 [103,0,359,639] edges 1/1/1/2 | at -3px: px 3558 [106,2,357,637] edges 2/2/2/2
+  Tab 1: div.content, box [104,72,360,640], outline auto | px 1888 [104,71,359,639] edges 2/1/1/1 | at -3px: px 3243 [106,74,357,637] edges 2/2/2/2
+  stops: dialog.host, div.content, body
+modal, no header, 1280x720
+  opening: dialog.host, box [1024,0,1280,720], outline auto | px 3453 [1022,0,1279,719] edges 1/1/1/3 | at -3px: px 5810 [1025,1,1278,718] edges 3/3/3/3
+  Tab 1: div.content, box [1024,0,1280,720], outline auto | px 1914 [1024,0,1279,719] edges 1/1/1/1 | at -3px: px 5752 [1025,1,1278,718] edges 3/3/3/3
+  stops: dialog.host, div.content, body
+modal, no header, 1280x720, forced colors
+  opening: dialog.host, box [1024,0,1280,720], outline auto | px 2719 [1023,0,1279,719] edges 1/1/1/2 | at -3px: px 3878 [1026,2,1277,717] edges 2/2/2/2
+  Tab 1: div.content, box [1024,0,1280,720], outline auto | px 1912 [1024,0,1279,719] edges 1/1/1/1 | at -3px: px 3838 [1026,2,1277,717] edges 2/2/2/2
+  stops: dialog.host, div.content, body
+modal, no header, 360x640
+  opening: dialog.host, box [104,0,360,640], outline auto | px 3133 [102,0,359,639] edges 1/1/1/3 | at -3px: px 5330 [105,1,358,638] edges 3/3/3/3
+  Tab 1: div.content, box [104,0,360,640], outline auto | px 1754 [104,0,359,639] edges 1/1/1/1 | at -3px: px 5272 [105,1,358,638] edges 3/3/3/3
+  stops: dialog.host, div.content, body
+modal, no header, 360x640, forced colors
+  opening: dialog.host, box [104,0,360,640], outline auto | px 2479 [103,0,359,639] edges 1/1/1/2 | at -3px: px 3558 [106,2,357,637] edges 2/2/2/2
+  Tab 1: div.content, box [104,0,360,640], outline auto | px 1752 [104,0,359,639] edges 1/1/1/1 | at -3px: px 3518 [106,2,357,637] edges 2/2/2/2
+  stops: dialog.host, div.content, body
+modal, 400px wide, 360x640
+  opening: dialog.host, box [0,0,360,640], outline auto | px 2094 [0,0,359,639] edges 1/1/1/1 | at -3px: px 5954 [1,1,358,638] edges 3/3/3/3
+  Tab 1: div.content, box [0,72,360,640], outline auto | px 2561 [0,70,359,639] edges 3/1/1/1 | at -3px: px 5486 [1,73,358,638] edges 3/3/3/3
+  stops: dialog.host, div.content, body
+modal, 400px wide, 360x640, forced colors
+  opening: dialog.host, box [0,0,360,640], outline auto | px 2073 [0,0,359,639] edges 1/1/1/1 | at -3px: px 3974 [2,2,357,637] edges 2/2/2/2
+  Tab 1: div.content, box [0,72,360,640], outline auto | px 2200 [0,71,359,639] edges 2/1/1/1 | at -3px: px 3659 [2,74,357,637] edges 2/2/2/2
+  stops: dialog.host, div.content, body
+modal, detached, 1280x720
+  opening: dialog.host, box [1008,16,1264,704], outline auto | px 5714 [1006,14,1265,705] edges 3/3/3/3 | at -3px: px 5632 [1009,17,1262,702] edges 3/3/3/3
+  Tab 1: div.content, box [1008,88,1264,704], outline auto | px 2218 [1008,86,1263,703] edges 3/1/1/1 | at -3px: px 5128 [1009,89,1262,702] edges 3/3/3/3
+  stops: dialog.host, div.content, body
+modal, detached, 1280x720, forced colors
+  opening: dialog.host, box [1008,16,1264,704], outline auto | px 3824 [1007,15,1264,704] edges 2/2/2/2 | at -3px: px 3760 [1010,18,1261,701] edges 2/2/2/2
+  Tab 1: div.content, box [1008,88,1264,704], outline auto | px 1960 [1008,87,1263,703] edges 2/1/1/1 | at -3px: px 3422 [1010,90,1261,701] edges 2/2/2/2
+  stops: dialog.host, div.content, body
+modal, detached, 360x640
+  opening: dialog.host, box [88,16,344,624], outline auto | px 5234 [86,14,345,625] edges 3/3/3/3 | at -3px: px 5154 [89,17,342,622] edges 3/3/3/3
+  Tab 1: div.content, box [88,88,344,624], outline auto | px 2057 [88,86,343,623] edges 3/1/1/1 | at -3px: px 4648 [89,89,342,622] edges 3/3/3/3
+  stops: dialog.host, div.content, body
+modal, detached, 360x640, forced colors
+  opening: dialog.host, box [88,16,344,624], outline auto | px 3502 [87,15,344,624] edges 2/2/2/2 | at -3px: px 3441 [90,18,341,621] edges 2/2/2/2
+  Tab 1: div.content, box [88,88,344,624], outline auto | px 1800 [88,87,343,623] edges 2/1/1/1 | at -3px: px 3102 [90,90,341,621] edges 2/2/2/2
+  stops: dialog.host, div.content, body
+standard, 1280x720
+  opening: dialog.host, box [1024,0,1280,720], outline auto | px 2680 [1023,0,1279,719] edges 1/1/1/2 | at -3px: px 5796 [1025,1,1278,718] edges 3/3/3/3
+  Tab 1: div.content, box [1024,72,1280,720], outline auto | px 2328 [1024,70,1279,719] edges 3/1/1/1 | at -3px: px 5363 [1025,73,1278,718] edges 3/3/3/3
+  stops: dialog.host, div.content, body, button
+standard, 1280x720, forced colors
+  opening: dialog.host, box [1024,0,1280,720], outline auto | px 2680 [1023,0,1279,719] edges 1/1/1/2 | at -3px: px 3864 [1026,2,1277,717] edges 2/2/2/2
+  Tab 1: div.content, box [1024,72,1280,720], outline auto | px 2072 [1024,71,1279,719] edges 2/1/1/1 | at -3px: px 3576 [1026,74,1277,717] edges 2/2/2/2
+  stops: dialog.host, div.content, body, button
+standard, 360x640
+  opening: dialog.host, box [104,0,360,640], outline auto | px 2440 [103,0,359,639] edges 1/1/1/2 | at -3px: px 5316 [105,1,358,638] edges 3/3/3/3
+  Tab 1: div.content, box [104,72,360,640], outline auto | px 2168 [104,70,359,639] edges 3/1/1/1 | at -3px: px 4883 [105,73,358,638] edges 3/3/3/3
+  stops: dialog.host, div.content, body, button
+standard, 360x640, forced colors
+  opening: dialog.host, box [104,0,360,640], outline auto | px 2440 [103,0,359,639] edges 1/1/1/2 | at -3px: px 3544 [106,2,357,637] edges 2/2/2/2
+  Tab 1: div.content, box [104,72,360,640], outline auto | px 1912 [104,71,359,639] edges 2/1/1/1 | at -3px: px 3256 [106,74,357,637] edges 2/2/2/2
+  stops: dialog.host, div.content, body, button
+
+=== firefox 159.0, mx-side-sheet, material-x/side-sheets-1 at 5813c42c5 ===
+modal, 1280x720
+  opening: dialog.host, box [1024,0,1280,720], outline auto | px 2228 [1021,0,1039,719] edges 0/0/0/3 | at -3px: px 5814 [1024,0,1279,719] edges 3/3/3/3
+  Tab 1: div.content, box [1024,72,1280,720], outline auto | px 768 [1024,69,1279,71] edges 3/0/0/0 | at -3px: px 5346 [1024,72,1279,719] edges 3/3/3/3
+  stops: dialog.host, div.content, body
+modal, 1280x720, forced colors
+  opening: dialog.host, box [1024,0,1280,720], outline auto | px 1502 [1022,0,1039,719] edges 0/0/0/2 | at -3px: px 3883 [1025,1,1278,718] edges 2/2/2/2
+  Tab 1: div.content, box [1024,72,1280,720], outline auto | px 512 [1024,70,1279,71] edges 2/0/0/0 | at -3px: px 3560 [1025,73,1278,718] edges 2/2/2/2
+  stops: dialog.host, div.content, body
+modal, 360x640
+  opening: dialog.host, box [104,0,360,640], outline auto | px 1988 [101,0,119,639] edges 0/0/0/3 | at -3px: px 5334 [104,0,359,639] edges 3/3/3/3
+  Tab 1: div.content, box [104,72,360,640], outline auto | px 768 [104,69,359,71] edges 3/0/0/0 | at -3px: px 4866 [104,72,359,639] edges 3/3/3/3
+  stops: dialog.host, div.content, body
+modal, 360x640, forced colors
+  opening: dialog.host, box [104,0,360,640], outline auto | px 1342 [102,0,119,639] edges 0/0/0/2 | at -3px: px 3563 [105,1,358,638] edges 2/2/2/2
+  Tab 1: div.content, box [104,72,360,640], outline auto | px 512 [104,70,359,71] edges 2/0/0/0 | at -3px: px 3240 [105,73,358,638] edges 2/2/2/2
+  stops: dialog.host, div.content, body
+modal, no header, 1280x720
+  opening: dialog.host, box [1024,0,1280,720], outline auto | px 2228 [1021,0,1039,719] edges 0/0/0/3 | at -3px: px 5814 [1024,0,1279,719] edges 3/3/3/3
+  Tab 1: div.content, box [1024,0,1280,720], outline auto | px 0 edges 0/0/0/0 | at -3px: px 5735 [1024,0,1279,719] edges 3/3/3/3
+  stops: dialog.host, div.content, body
+modal, no header, 1280x720, forced colors
+  opening: dialog.host, box [1024,0,1280,720], outline auto | px 1502 [1022,0,1039,719] edges 0/0/0/2 | at -3px: px 3883 [1025,1,1278,718] edges 2/2/2/2
+  Tab 1: div.content, box [1024,0,1280,720], outline auto | px 0 edges 0/0/0/0 | at -3px: px 3824 [1025,1,1278,718] edges 2/2/2/2
+  stops: dialog.host, div.content, body
+modal, no header, 360x640
+  opening: dialog.host, box [104,0,360,640], outline auto | px 1988 [101,0,119,639] edges 0/0/0/3 | at -3px: px 5334 [104,0,359,639] edges 3/3/3/3
+  Tab 1: div.content, box [104,0,360,640], outline auto | px 0 edges 0/0/0/0 | at -3px: px 5255 [104,0,359,639] edges 3/3/3/3
+  stops: dialog.host, div.content, body
+modal, no header, 360x640, forced colors
+  opening: dialog.host, box [104,0,360,640], outline auto | px 1342 [102,0,119,639] edges 0/0/0/2 | at -3px: px 3563 [105,1,358,638] edges 2/2/2/2
+  Tab 1: div.content, box [104,0,360,640], outline auto | px 0 edges 0/0/0/0 | at -3px: px 3504 [105,1,358,638] edges 2/2/2/2
+  stops: dialog.host, div.content, body
+modal, 400px wide, 360x640
+  opening: dialog.host, box [0,0,360,640], outline auto | px 116 [0,0,15,639] edges 0/0/0/0 | at -3px: px 5958 [0,0,359,639] edges 3/3/3/3
+  Tab 1: div.content, box [0,72,360,640], outline auto | px 1080 [0,69,359,71] edges 3/0/0/0 | at -3px: px 5490 [0,72,359,639] edges 3/3/3/3
+  stops: dialog.host, div.content, body
+modal, 400px wide, 360x640, forced colors
+  opening: dialog.host, box [0,0,360,640], outline auto | px 103 [0,0,14,639] edges 0/0/0/0 | at -3px: px 3989 [0,0,358,638] edges 2/2/2/2
+  Tab 1: div.content, box [0,72,360,640], outline auto | px 720 [0,70,359,71] edges 2/0/0/0 | at -3px: px 3658 [1,73,358,638] edges 2/2/2/2
+  stops: dialog.host, div.content, body
+modal, detached, 1280x720
+  opening: dialog.host, box [1008,16,1264,704], outline auto | px 5700 [1005,13,1266,706] edges 3/3/3/3 | at -3px: px 5616 [1008,16,1263,703] edges 3/3/3/3
+  Tab 1: div.content, box [1008,88,1264,704], outline auto | px 768 [1008,85,1263,87] edges 3/0/0/0 | at -3px: px 5112 [1008,88,1263,703] edges 3/3/3/3
+  stops: dialog.host, div.content, body
+modal, detached, 1280x720, forced colors
+  opening: dialog.host, box [1008,16,1264,704], outline auto | px 3827 [1006,14,1265,705] edges 2/2/2/2 | at -3px: px 3766 [1009,17,1262,702] edges 2/2/2/2
+  Tab 1: div.content, box [1008,88,1264,704], outline auto | px 512 [1008,86,1263,87] edges 2/0/0/0 | at -3px: px 3408 [1009,89,1262,702] edges 2/2/2/2
+  stops: dialog.host, div.content, body
+modal, detached, 360x640
+  opening: dialog.host, box [88,16,344,624], outline auto | px 5220 [85,13,346,626] edges 3/3/3/3 | at -3px: px 5136 [88,16,343,623] edges 3/3/3/3
+  Tab 1: div.content, box [88,88,344,624], outline auto | px 768 [88,85,343,87] edges 3/0/0/0 | at -3px: px 4632 [88,88,343,623] edges 3/3/3/3
+  stops: dialog.host, div.content, body
+modal, detached, 360x640, forced colors
+  opening: dialog.host, box [88,16,344,624], outline auto | px 3507 [86,14,345,625] edges 2/2/2/2 | at -3px: px 3446 [89,17,342,622] edges 2/2/2/2
+  Tab 1: div.content, box [88,88,344,624], outline auto | px 512 [88,86,343,87] edges 2/0/0/0 | at -3px: px 3088 [89,89,342,622] edges 2/2/2/2
+  stops: dialog.host, div.content, body
+standard, 1280x720
+  opening: dialog.host, box [1024,0,1280,720], outline auto | px 1440 [1022,0,1023,719] edges 0/0/0/2 | at -3px: px 5820 [1024,0,1279,719] edges 3/3/3/3
+  Tab 1: div.content, box [1024,72,1280,720], outline auto | px 768 [1024,69,1279,71] edges 3/0/0/0 | at -3px: px 5388 [1024,72,1279,719] edges 3/3/3/3
+  stops: dialog.host, div.content, body, button
+standard, 1280x720, forced colors
+  opening: dialog.host, box [1024,0,1280,720], outline auto | px 1440 [1022,0,1023,719] edges 0/0/0/2 | at -3px: px 3872 [1025,1,1278,718] edges 2/2/2/2
+  Tab 1: div.content, box [1024,72,1280,720], outline auto | px 512 [1024,70,1279,71] edges 2/0/0/0 | at -3px: px 3584 [1025,73,1278,718] edges 2/2/2/2
+  stops: dialog.host, div.content, body, button
+standard, 360x640
+  opening: dialog.host, box [104,0,360,640], outline auto | px 1280 [102,0,103,639] edges 0/0/0/2 | at -3px: px 5340 [104,0,359,639] edges 3/3/3/3
+  Tab 1: div.content, box [104,72,360,640], outline auto | px 768 [104,69,359,71] edges 3/0/0/0 | at -3px: px 4908 [104,72,359,639] edges 3/3/3/3
+  stops: dialog.host, div.content, body, button
+standard, 360x640, forced colors
+  opening: dialog.host, box [104,0,360,640], outline auto | px 1280 [102,0,103,639] edges 0/0/0/2 | at -3px: px 3552 [105,1,358,638] edges 2/2/2/2
+  Tab 1: div.content, box [104,72,360,640], outline auto | px 512 [104,70,359,71] edges 2/0/0/0 | at -3px: px 3264 [105,73,358,638] edges 2/2/2/2
+  stops: dialog.host, div.content, body, button
+
+=== webkit 27.2, mx-side-sheet, material-x/side-sheets-1 at 5813c42c5 ===
+modal, 1280x720
+  opening: dialog.host, box [1024,0,1280,720], outline auto | px 1500 [1022,0,1038,719] edges 0/0/0/2 | at -3px: px 3882 [1025,1,1278,718] edges 2/2/2/2
+  stops: dialog.host, body
+modal, 360x640
+  opening: dialog.host, box [104,0,360,640], outline auto | px 1340 [102,0,118,639] edges 0/0/0/2 | at -3px: px 3562 [105,1,358,638] edges 2/2/2/2
+  stops: dialog.host, body
+modal, no header, 1280x720
+  opening: dialog.host, box [1024,0,1280,720], outline auto | px 1500 [1022,0,1038,719] edges 0/0/0/2 | at -3px: px 3882 [1025,1,1278,718] edges 2/2/2/2
+  stops: dialog.host, body
+modal, no header, 360x640
+  opening: dialog.host, box [104,0,360,640], outline auto | px 1340 [102,0,118,639] edges 0/0/0/2 | at -3px: px 3562 [105,1,358,638] edges 2/2/2/2
+  stops: dialog.host, body
+modal, 400px wide, 360x640
+  opening: dialog.host, box [0,0,360,640], outline auto | px 94 [0,0,14,639] edges 0/0/0/0 | at -3px: px 3978 [1,1,358,638] edges 2/2/2/2
+  stops: dialog.host, body
+modal, detached, 1280x720
+  opening: dialog.host, box [1008,16,1264,704], outline auto | px 3827 [1006,14,1265,705] edges 2/2/2/2 | at -3px: px 3765 [1009,17,1262,702] edges 2/2/2/2
+  stops: dialog.host, body
+modal, detached, 360x640
+  opening: dialog.host, box [88,16,344,624], outline auto | px 3507 [86,14,345,625] edges 2/2/2/2 | at -3px: px 3445 [89,17,342,622] edges 2/2/2/2
+  stops: dialog.host, body
+standard, 1280x720
+  opening: dialog.host, box [1024,0,1280,720], outline auto | px 1452 [1022,0,1279,719] edges 0/0/0/2 | at -3px: px 3880 [1025,1,1278,718] edges 2/2/2/2
+  stops: dialog.host, body, button
+standard, 360x640
+  opening: dialog.host, box [104,0,360,640], outline auto | px 1292 [102,0,359,639] edges 0/0/0/2 | at -3px: px 3560 [105,1,358,638] edges 2/2/2/2
+  stops: dialog.host, body, button
+
+=== chromium 158.0.8127.18, mx-modal-date-picker, material-x/date-pickers-1 at cd8c05edf ===
+mx-modal-date-picker, 1280x720
+  stops: div.day, button.host, body, button.year-button
+mx-modal-date-picker, 1280x720, forced colors
+  stops: div.day, button.host, body, button.year-button
+mx-modal-date-picker, 360x640
+  stops: div.day, button.host, body, button.year-button
+mx-modal-date-picker, 360x640, forced colors
+  stops: div.day, button.host, body, button.year-button
+mx-modal-date-picker, 320x400
+  stops: div.day, button.host, body, button.year-button
+mx-modal-date-picker, 320x400, forced colors
+  stops: div.day, button.host, body, button.year-button
+mx-modal-date-picker, 320x180
+  Tab 3: dialog.host, box [0,0,320,180], outline auto | px 1381 [0,0,319,179] edges 1/1/1/1 | at -3px: px 3000 [1,1,318,178] edges 3/3/3/3
+  stops: div.day, button.host, body, dialog.host, button.year-button
+mx-modal-date-picker, 320x180, forced colors
+  Tab 3: dialog.host, box [0,0,320,180], outline solid | px 0 edges 0/0/0/0 | at -3px: px 0 edges 0/0/0/0
+  stops: div.day, button.host, body, dialog.host, button.year-button
+
+=== firefox 159.0, mx-modal-date-picker, material-x/date-pickers-1 at cd8c05edf ===
+mx-modal-date-picker, 1280x720
+  Tab 3: dialog.host, box [460,78,820,642], outline auto | px 5591 [457,75,822,644] edges 3/3/3/3 | at -3px: px 5495 [460,78,819,641] edges 3/3/3/3
+  Tab 8: div.view, box [460,246,820,582], outline auto | px 2160 [460,243,819,584] edges 3/0/3/0 | at -3px: px 4140 [460,246,819,581] edges 3/3/3/3
+  stops: div.day, button.host, body, dialog.host, button.year-button, div.view
+mx-modal-date-picker, 1280x720, forced colors
+  Tab 3: dialog.host, box [460,78,820,642], outline solid | px 0 edges 0/0/0/0 | at -3px: px 0 edges 0/0/0/0
+  Tab 8: div.view, box [460,246,820,582], outline auto | px 1432 [461,244,818,583] edges 2/0/2/0 | at -3px: px 2752 [461,247,818,580] edges 2/2/2/2
+  stops: div.day, button.host, body, dialog.host, button.year-button, div.view
+mx-modal-date-picker, 360x640
+  Tab 3: dialog.host, box [0,38,360,602], outline auto | px 2419 [0,35,359,604] edges 3/0/3/0 | at -3px: px 5495 [0,38,359,601] edges 3/3/3/3
+  Tab 8: div.view, box [0,206,360,542], outline auto | px 2160 [0,203,359,544] edges 3/0/3/0 | at -3px: px 4140 [0,206,359,541] edges 3/3/3/3
+  stops: div.day, button.host, body, dialog.host, button.year-button, div.view
+mx-modal-date-picker, 360x640, forced colors
+  Tab 3: dialog.host, box [0,38,360,602], outline solid | px 0 edges 0/0/0/0 | at -3px: px 0 edges 0/0/0/0
+  Tab 8: div.view, box [0,206,360,542], outline auto | px 1432 [1,204,358,543] edges 2/0/2/0 | at -3px: px 2752 [1,207,358,540] edges 2/2/2/2
+  stops: div.day, button.host, body, dialog.host, button.year-button, div.view
+mx-modal-date-picker, 320x400
+  Tab 3: dialog.host, box [0,0,320,400], outline auto | px 473 [0,0,319,399] edges 0/0/0/0 | at -3px: px 4271 [0,0,319,399] edges 3/3/3/3
+  Tab 8: div.view, box [0,168,320,392], outline auto | px 1864 [0,165,319,394] edges 3/0/3/0 | at -3px: px 3148 [0,168,319,391] edges 3/3/3/3
+  stops: div.day, button.host, body, dialog.host, button.year-button, div.view
+mx-modal-date-picker, 320x400, forced colors
+  Tab 3: dialog.host, box [0,0,320,400], outline solid | px 0 edges 0/0/0/0 | at -3px: px 0 edges 0/0/0/0
+  Tab 8: div.view, box [0,168,320,392], outline auto | px 1242 [1,166,318,393] edges 2/0/2/0 | at -3px: px 2102 [1,169,318,390] edges 2/2/2/2
+  stops: div.day, button.host, body, dialog.host, button.year-button, div.view
+mx-modal-date-picker, 320x180
+  Tab 3: dialog.host, box [0,0,320,180], outline auto | px 471 [0,0,319,179] edges 0/0/0/0 | at -3px: px 2871 [0,0,319,179] edges 3/3/3/3
+  Tab 8: div.view, box [0,-22,320,202], outline auto | px 0 edges 0/0/0/0 | at -3px: px 864 [0,15,319,164] edges 0/3/0/3
+  stops: div.day, button.host, body, dialog.host, button.year-button, div.view
+mx-modal-date-picker, 320x180, forced colors
+  Tab 3: dialog.host, box [0,0,320,180], outline solid | px 0 edges 0/0/0/0 | at -3px: px 0 edges 0/0/0/0
+  Tab 8: div.view, box [0,-22,320,202], outline auto | px 0 edges 0/0/0/0 | at -3px: px 587 [1,15,318,164] edges 0/2/0/2
+  stops: div.day, button.host, body, dialog.host, button.year-button, div.view
+
+=== webkit 27.2, mx-modal-date-picker, material-x/date-pickers-1 at cd8c05edf ===
+mx-modal-date-picker, 1280x720
+  Tab 3: dialog.host, box [460,78,820,642], outline auto | px 3790 [458,76,821,643] edges 2/2/2/2 | at -3px: px 3714 [461,79,818,640] edges 2/2/2/2
+  stops: div.day, button.host, body, dialog.host, button.year-button
+mx-modal-date-picker, 360x640
+  Tab 3: dialog.host, box [0,38,360,602], outline auto | px 1689 [0,36,359,603] edges 2/0/2/0 | at -3px: px 3714 [1,39,358,600] edges 2/2/2/2
+  stops: div.day, button.host, body, dialog.host, button.year-button
+mx-modal-date-picker, 320x400
+  Tab 3: dialog.host, box [0,0,320,400], outline auto | px 401 [0,0,319,399] edges 0/0/0/0 | at -3px: px 2898 [1,1,318,398] edges 2/2/2/2
+  stops: div.day, button.host, body, dialog.host, button.year-button
+mx-modal-date-picker, 320x180
+  Tab 3: dialog.host, box [0,0,320,180], outline auto | px 401 [0,0,319,179] edges 0/0/0/0 | at -3px: px 2017 [1,1,318,178] edges 2/2/2/2
+  stops: div.day, button.host, body, dialog.host, button.year-button

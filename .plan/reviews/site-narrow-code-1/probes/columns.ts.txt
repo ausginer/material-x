@@ -1,0 +1,39 @@
+// The largest distance between a drawn row's column and the line's, by engine and depth, on the built pages.
+import { resolve } from 'node:path';
+import * as playwright from 'playwright';
+import { readContentEntries } from './src/components/content.ts';
+import { serveSite } from './tests/support/serve.ts';
+const engine = process.argv[2]! as 'chromium'|'firefox'|'webkit';
+const browser = await playwright[engine].launch(engine === 'chromium' ? { channel: 'chromium' } : {});
+const server = await serveSite(resolve('dist'));
+const content = await readContentEntries(resolve('src/components/content'));
+for (const deviceScaleFactor of [1, 3]) {
+  const worst: Record<string, number> = {}; let info = '';
+  for (const [name] of content) {
+    const context = await browser.newContext({ viewport: { width: 412, height: 900 }, deviceScaleFactor });
+    await context.route(({ hostname, protocol }) => protocol.startsWith('http') && hostname !== '127.0.0.1', (x) => x.abort());
+    const page = await context.newPage();
+    await page.goto(server.url + 'components/' + name + '/');
+    await page.waitForFunction(() => document.readyState === 'complete' && document.fonts.status === 'loaded' && !document.documentElement.hasAttribute('data-fonts'));
+    const r = await page.evaluate(() => {
+      const code = document.querySelector('.code-block code')!; const pre = code.closest('pre')!;
+      const probe = document.createElement('span'); probe.style.cssText = 'position:absolute;white-space:pre'; probe.textContent = '0'.repeat(100); code.append(probe);
+      const advance = probe.getBoundingClientRect().width / 100;
+      probe.textContent = ''; probe.style.width = '100ch'; const ch = probe.getBoundingClientRect().width / 100; probe.remove();
+      const left = pre.getBoundingClientRect().left; const out: [number, number][] = [];
+      for (const e of code.querySelectorAll('.playground-tag, .playground-attribute, .playground-text, .playground-end-tag')) {
+        let depth = e.classList.contains('playground-attribute') ? 1 : 0;
+        for (let p = e.parentElement; p; p = p.parentElement) if (p.classList.contains('playground-content')) depth++;
+        const w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT); const range = document.createRange(); let x: DOMRect | undefined;
+        while (!x && w.nextNode()) { const n = w.currentNode as Text; for (let i = 0; i < n.length && !x; i++) { range.setStart(n, i); range.setEnd(n, i + 1); x = [...range.getClientRects()].find((q) => q.width > 0); } }
+        out.push([depth, (x!.left - left) / advance - depth * 2]);
+      }
+      return { out, advance, ch, size: getComputedStyle(code).fontSize, font: getComputedStyle(code).fontFamily, spacing: getComputedStyle(code).letterSpacing };
+    });
+    info = JSON.stringify({ advance: r.advance, ch: r.ch, size: r.size, spacing: r.spacing });
+    for (const [d, off] of r.out) if (Math.abs(off) >= Math.abs(worst[d] ?? 0)) worst[d] = Number(off.toFixed(3));
+    await context.close();
+  }
+  console.log(engine, 'dpr', deviceScaleFactor, info, 'characters off, by depth:', JSON.stringify(worst));
+}
+await browser.close(); await server.close();
