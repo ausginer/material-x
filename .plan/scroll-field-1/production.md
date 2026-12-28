@@ -116,7 +116,7 @@ Paused on 2026-12-28 by the owner. They follow the plan's [list](scroll-field-pl
 - The two rules are in `useScrolling.ts`. `deltaY` is still divided by a zoom above 1, because that is the least that the browser can scroll. The `scrollend` compares the zoom too: in Firefox, a value went back without it.
 - The rows S23, S25, S27, S28 and S29, and the probe `pairs.ts`. The architect decided its marked pairs, and the plan and `RD-225` have his texts.
 - `pairs.ts` in Chromium ([output](checks/pairs-chromium.txt)) and Firefox ([output](checks/pairs-firefox.txt)): only the known limit is marked.
-- 15 of 23 mutations fail a row ([output](checks/hold-mutations.txt)). Two of S27 didn't, and a row for them was added after them. One wasn't applied, and its text is now right. Five of S25 have no result.
+- 14 of 23 mutations fail a row ([output](checks/hold-mutations.txt)). Two of S27 didn't, and a row for them was added after them. _S29 a notch ends the hold after a zoom_ didn't in Chromium either: it needs a row that shows it, or another engine. One wasn't applied, and its text is now right. Five of S25 have no result.
 
 **Not verified:**
 
