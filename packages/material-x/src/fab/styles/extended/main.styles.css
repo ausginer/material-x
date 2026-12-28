@@ -14,28 +14,11 @@
     cursor: default;
     user-select: none;
     gap: 0;
-    /* The inline padding moves by the registered lengths that it reads and has
-     * no transition of its own: while the level moves, WebKit gives a moving
-     * padding its end value at once. Closed, it is the FAB's square. */
-    --_inline-start-space: calc(
-      (
-          var(--md-fab-container-width, var(--_container-width)) -
-            var(--md-fab-icon-size, var(--_icon-size))
-        ) /
-        2
-    );
-    --_inline-end-space: calc(
-      (
-          var(--md-fab-container-width, var(--_container-width)) -
-            var(--md-fab-icon-size, var(--_icon-size))
-        ) /
-        2
-    );
-    padding-inline: var(--_inline-start-space) var(--_inline-end-space);
     transition: var(--md-fab-unfold-duration, var(--_unfold-duration))
       var(--md-fab-unfold-easing, var(--_unfold-easing));
     /* The level's transition, which the default sheet declares on this element,
-     * stays in the list. */
+     * stays in the list. The two spaces move the inline padding, which reads
+     * them in the default sheet. */
     transition-property:
       --_level, grid-template-columns, gap, --_inline-start-space,
       --_inline-end-space;
@@ -80,8 +63,6 @@
 @layer {
   :host {
     --_icon-label-space: initial;
-    --_inline-end-space: initial;
-    --_inline-start-space: initial;
     --_label-text-color: initial;
     --_label-text-font-name: initial;
     --_label-text-font-size: initial;

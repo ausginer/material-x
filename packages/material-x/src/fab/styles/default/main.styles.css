@@ -47,20 +47,35 @@
     var(--_container-color)
   );
   border-radius: var(--_container-shape);
-  padding: calc(
-      (
-          var(--md-fab-container-height, var(--_container-height)) -
-            var(--md-fab-icon-size, var(--_icon-size))
-        ) /
-        2
-    )
-    calc(
-      (
-          var(--md-fab-container-width, var(--_container-width)) -
-            var(--md-fab-icon-size, var(--_icon-size))
-        ) /
-        2
-    );
+  padding-block: calc(
+    (
+        var(--md-fab-container-height, var(--_container-height)) -
+          var(--md-fab-icon-size, var(--_icon-size))
+      ) /
+      2
+  );
+  /*
+   * The FAB's square. The inline padding moves by the two registered lengths
+   * that it reads and has no transition of its own: while the level moves,
+   * WebKit gives a moving padding its end value at once. Every FAB has them,
+   * extended or not, so one that becomes extended starts from the padding that
+   * it draws.
+   */
+  --_inline-start-space: calc(
+    (
+        var(--md-fab-container-width, var(--_container-width)) -
+          var(--md-fab-icon-size, var(--_icon-size))
+      ) /
+      2
+  );
+  --_inline-end-space: calc(
+    (
+        var(--md-fab-container-width, var(--_container-width)) -
+          var(--md-fab-icon-size, var(--_icon-size))
+      ) /
+      2
+  );
+  padding-inline: var(--_inline-start-space) var(--_inline-end-space);
 
   &::before,
   &::after {
@@ -127,4 +142,14 @@
  */
 :host .ripple::after {
   opacity: var(--_press-layer-opacity);
+}
+
+/* The private properties that this sheet reads and that the host doesn't
+ * declare, unset so that no ancestor's value reaches them. Every other
+ * declaration of the element stands above the layer (#217). */
+@layer {
+  :host {
+    --_inline-end-space: initial;
+    --_inline-start-space: initial;
+  }
 }

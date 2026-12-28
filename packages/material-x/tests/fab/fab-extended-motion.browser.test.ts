@@ -1,7 +1,8 @@
 /**
  * How the box of an extended FAB moves between closed and open: its label's
- * column (#1186) and its inline padding (#1177). The transitions are held at a
- * time, so a row reads what an engine draws there and not a frame.
+ * column (#1186) and its inline padding (#1177), and from which padding a FAB
+ * that becomes extended starts (#1177). The transitions are held at a time, so
+ * a row reads what an engine draws there and not a frame.
  */
 import { afterEach, describe, expect, it } from 'vitest';
 import '../../src/fab/fab.ts';
@@ -14,6 +15,9 @@ type Form = 'open' | 'closed';
 /** The times, in ms, at which the easing is before and after half of its progress. */
 const HELD = [30, 80] as const;
 
+/** A time, in ms, at which a motion has just started. */
+const STARTED = 20;
+
 afterEach(() => {
   document.body.replaceChildren();
 });
@@ -21,13 +25,17 @@ afterEach(() => {
 async function create(
   tag: 'mx-fab' | 'mx-link-fab',
   size: string,
-  extended: Form,
+  extended?: Form,
 ): Promise<HTMLElement> {
   const fab = document.createElement(tag);
   fab.innerHTML =
     '<mx-icon slot="icon" aria-hidden="true">add</mx-icon>Compose';
   fab.setAttribute('size', size);
-  fab.setAttribute('extended', extended);
+
+  if (extended) {
+    fab.setAttribute('extended', extended);
+  }
+
   fab.style.setProperty('--md-fab-level', '3');
   document.body.append(fab);
   await nextFrame();
@@ -37,6 +45,11 @@ async function create(
 /** The width of the label's column, which the label fills. */
 function columnOf(fab: HTMLElement): number {
   return fab.shadowRoot!.querySelector('.label')!.getBoundingClientRect().width;
+}
+
+/** The width of the FAB's box. */
+function widthOf(fab: HTMLElement): number {
+  return fab.shadowRoot!.querySelector('.host')!.getBoundingClientRect().width;
 }
 
 function paddingOf(fab: HTMLElement): readonly [left: number, right: number] {
@@ -49,13 +62,14 @@ function paddingOf(fab: HTMLElement): readonly [left: number, right: number] {
 
 /**
  * Changes `extended` to `to`, together with the elevation's level when
- * `levelMoves`, and returns what `read` gives at each time of {@link HELD}.
+ * `levelMoves`, and returns what `read` gives at each of `times`.
  */
 function readHeld<T>(
   fab: HTMLElement,
   to: Form,
   levelMoves: boolean,
   read: (fab: HTMLElement) => T,
+  times: readonly number[] = HELD,
 ): readonly T[] {
   // A transition starts from a computed style.
   columnOf(fab);
@@ -81,7 +95,7 @@ function readHeld<T>(
     animation.pause();
   }
 
-  return HELD.map((time) => {
+  return times.map((time) => {
     for (const animation of animations) {
       animation.currentTime = time;
     }
@@ -154,3 +168,34 @@ describe.each(
     });
   },
 );
+
+describe.each(
+  (['mx-fab', 'mx-link-fab'] as const).flatMap((tag) =>
+    ['regular', 'medium', 'large'].map((size) => ({ tag, size })),
+  ),
+)('#1177: drawn $size $tag that gets `extended`', ({ tag, size }) => {
+  it('should keep its inline padding and its width when it becomes a closed one', async () => {
+    const fab = await create(tag, size);
+    const read = () => [...paddingOf(fab), widthOf(fab)];
+    const before = read();
+
+    expect(readHeld(fab, 'closed', false, read, [STARTED])).toEqual([before]);
+  });
+
+  it('should have its inline padding between the one that it had and the open one when it becomes an open one', async () => {
+    const open = paddingOf(await create(tag, size, 'open'));
+    document.body.replaceChildren();
+    const fab = await create(tag, size);
+    const before = paddingOf(fab);
+
+    const [paddings] = readHeld(fab, 'open', false, paddingOf, [STARTED]);
+
+    expect(
+      paddings!.map(
+        (padding, side) =>
+          padding >= Math.min(before[side]!, open[side]!) &&
+          padding <= Math.max(before[side]!, open[side]!),
+      ),
+    ).toEqual([true, true]);
+  });
+});
