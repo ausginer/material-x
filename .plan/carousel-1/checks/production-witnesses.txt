@@ -671,3 +671,43 @@ C39c chromium: only a link item has the forced color on its text
   1 of 20 rows of tests/carousel/carousel.spec fail
   - forced colors should paint the label of mx-carousel-button-item in GrayText, disabled after it is drawn (C39)
     AssertionError: expected { gray: false, enabled: true } to deeply equal { gray: true, enabled: false }
+W1 chromium: the items are the elements assigned to the slot itself
+  51 of 112 rows of tests/forwarded-children fail
+  - a parent with content that a wrapper passes on should show the option of the value of mx-select in its field
+    AssertionError: expected [ '', [ [], [] ] ] to deeply equal [ 'One', [ [ 'selected' ], [] ] ]
+  - a parent with content that a wrapper passes on should fire input at the option of mx-select that a key chooses
+    AssertionError: expected [] to deeply equal [ <mx-option value="2"></mx-option> ]
+  - a parent with content that a wrapper passes on should show the panel of the selected tab of mx-tabs, with one tab stop
+    AssertionError: expected [ [], [ null, null ] ] to deeply equal [ [ 'Panel A' ], [ null, '-1' ] ]
+  - a parent with content that a wrapper passes on should give one tab stop to the children of mx-link-tabs, and move focus by an arrow
+    AssertionError: expected [ [ null, null ], 'A' ] to deeply equal [ [ null, '-1' ], 'B' ]
+W2 chromium: a hidden slot of a wrapper is not followed
+  6 of 112 rows of tests/forwarded-children fail
+  - a slot that hides what a wrapper with a shadow root open passes on should take the items of mx-carousel out of the arrangement while it is hidden
+    AssertionError: expected [ [ …(3) ], [ …(3) ], …(1) ] to deeply equal [ [ …(3) ], [ …(3) ], …(1) ]
+  - a slot that hides what a wrapper with a shadow root open passes on should make mx-carousel a tab stop while it hides every item
+    AssertionError: expected [ '0', '0' ] to deeply equal [ '0', null ]
+  - a slot that hides what a wrapper with a shadow root open passes on should move the tab stop of mx-carousel when it is hidden and shown again
+    AssertionError: expected [ [ null, '-1' ], [ null, '-1' ] ] to deeply equal [ [ '-1', null ], [ null, '-1' ] ]
+  - a slot that hides what a wrapper with a shadow root closed passes on should take the items of mx-carousel out of the arrangement while it is hidden
+    AssertionError: expected [ [ …(3) ], [ …(3) ], …(1) ] to deeply equal [ [ …(3) ], [ …(3) ], …(1) ]
+W3 chromium: the items of a hidden slot of a wrapper have places
+  4 of 112 rows of tests/forwarded-children fail
+  - a slot that hides what a wrapper with a shadow root open passes on should take the items of mx-carousel out of the arrangement while it is hidden
+    AssertionError: expected [ [ …(3) ], [ …(3) ], …(1) ] to deeply equal [ [ …(3) ], [ …(3) ], …(1) ]
+  - a slot that hides what a wrapper with a shadow root open passes on should make mx-carousel a tab stop while it hides every item
+    AssertionError: expected [ null, null ] to deeply equal [ '0', null ]
+  - a slot that hides what a wrapper with a shadow root closed passes on should take the items of mx-carousel out of the arrangement while it is hidden
+    AssertionError: expected [ [ …(3) ], [ …(3) ], …(1) ] to deeply equal [ [ …(3) ], [ …(3) ], …(1) ]
+  - a slot that hides what a wrapper with a shadow root closed passes on should make mx-carousel a tab stop while it hides every item
+    AssertionError: expected [ null, null ] to deeply equal [ '0', null ]
+W4 chromium: a report of hidden or disabled moves no tab stop
+  4 of 52 rows of tests/roving-children fail
+  - a parent with one tab stop should be entered at the next mx-carousel-button-item of mx-carousel while the first has hidden, and at the first again aft
+    AssertionError: expected [ …(3) ] to deeply equal [ …(3) ]
+  - a parent with one tab stop should be entered at the next mx-carousel-link-item of mx-carousel while the first has hidden, and at the first again after
+    AssertionError: expected [ …(3) ] to deeply equal [ …(3) ]
+  - a parent with one tab stop should be entered at the next mx-carousel-button-item of mx-carousel while the first has disabled, and at the first again a
+    AssertionError: expected [ …(3) ] to deeply equal [ …(3) ]
+  - a parent with one tab stop should be entered at the next mx-carousel-link-item of mx-carousel while the first has disabled, and at the first again aft
+    AssertionError: expected [ …(3) ] to deeply equal [ …(3) ]

@@ -56,9 +56,20 @@ On recheck-2 of the recheck, by the [plan's ruling](carousel-plan.md#a-second-ke
 - **Row C38** in `carousel-focus.browser.test.ts` has twelve carousels at once, as the plan asks. It reads each position once it has been the same for twenty frames. It passes in the three engines, and its mutation failed it in Firefox in 3 of 3 runs ([output](checks/production-witnesses.txt)).
 - **C10's two rows on the indicator** wait until the carousel is at rest at the second item's stop, and press the key then. The second key soon after the first is most likely why one of them failed once: the recheck stopped the same steps halfway in 2 of 68 runs.
 
+## Items that a page's own element passes on
+
+By `repo:RD-126` property 2, which #1175 brought with `main`. A page's own element around the carousel passes the page's items on through a slot of its own.
+
+- **The carousel finds them** by `useChildren`, as its siblings do, and they need nothing more. In every layout, from left to right and from right to left, such items have the same places, widths, snap positions and tab stop as direct ones, also after a scroll. I read that in the three engines, with a probe that I didn't keep.
+- **A slot that the wrapper hides takes its items out.** `followForwardedSlots` reports the change, as in `TabsCore.ts` and `ToolbarCore.ts`. The tab stop and the keys follow from `useRovingTabindex`. The arrangement needed one thing that the siblings don't have: it kept a place for each such item, which showed as a hole. `getShown` now leaves them out for the places, the pressed neighbors and the carousel's own tab stop.
+- **`getForwardedSlots`** is the walk that `followForwardedSlots` had inside it. The carousel uses it too.
+- **A slot that a style alone hides** keeps its items' places, as an item does that a style alone hides. The tab stop and the keys leave both out.
+
 ## Rows and witnesses
 
 **Every mutation that the plan names for C1 to C39 fails its row:** [output](checks/production-witnesses.txt), and for C1 to C25 and C31 to C39 the [script](probes/witnesses.mjs). C4's, C15a's, C36's and C38's run in Firefox, and C30's and C31a's in WebKit. C32's to C35's ran in the three engines on `53a888569`, and so did `tests/carousel/` without a mutation. After the repair for a `zoom`, C15, C18 and C31 ran again, because it changes the sheet and the keyframes that they mutate, and C15a's edit follows the new sheet. The other mutations of C1 to C31 weren't run again. After the repair of recheck-2, C35's ran again in Chromium, because it changes the same line.
+
+**The items of a wrapper** have rows in `forwarded-children.browser.test.ts`, and `roving-children.browser.test.ts` had the carousel's two interactive items already. The script's W1 to W4 fail them in Chromium. W1 is in `useChildren`, which every parent uses: 8 of its 51 failing rows are the carousel's.
 
 Three rows didn't fail at first, and I changed the rows:
 
@@ -86,12 +97,12 @@ Brotli bytes, with the package's size rows. No row has a ceiling for them, and n
 
 | Element                   |   P3 |  Now |
 | ------------------------- | ---: | ---: |
-| `mx-carousel`             | 6881 | 7100 |
+| `mx-carousel`             | 6881 | 7370 |
 | `mx-carousel-item`        | 3186 | 3440 |
-| `mx-carousel-button-item` | 5950 | 6220 |
+| `mx-carousel-button-item` | 5950 | 6230 |
 | `mx-carousel-link-item`   | 6176 | 6450 |
 
-_Now_ was read after the repairs, and Size Limit prints it to 10 bytes. I didn't attribute the growth to its causes.
+_Now_ was read with the items of a wrapper and `main` at `a3782fd28`, and Size Limit prints it to 10 bytes. I didn't attribute the growth to its causes.
 
 ## What the plan didn't foresee
 
@@ -105,6 +116,12 @@ _Now_ was read after the repairs, and Size Limit prints it to 10 bytes. I didn't
 - **The story's title** is `Containment/Carousel`, by `repo:RD-258`. `main` puts the carousel in Containment too, so its page, its tile and its place in the coverage map needed no change.
 
 ## Checks
+
+With the items of a wrapper, after the merge of `main` at `a3782fd28`:
+
+- **`tests/carousel/`** without the visual rows, `forwarded-children` and `roving-children` pass in Chromium (395 rows), Firefox (375, 20 skipped) and WebKit (370, 25 skipped).
+- **The 13 images,** taken here with the source of `35a18389f` and with this one, are the same files. Nine are also the same as #1182's. The two of `uncontained` and the two of `full-screen` differ from #1182's with both sources. I see no difference in the two pairs that I looked at, and didn't look for the cause.
+- Format, lint and typecheck of material-x, and the scan for legacy patterns, which finds nothing.
 
 After the merge of `main` at `f52729a5e`, with the six categories of `repo:RD-258`:
 
