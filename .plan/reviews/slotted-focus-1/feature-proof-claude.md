@@ -116,3 +116,66 @@ Its properties and witnesses hold. It says nothing about the page's scroll posit
 - The whole package in Firefox and WebKit, which the merge queue runs.
 - The unit's rows on a merge with `main`. Only the chip probe ran with the chip set of `main`.
 - Other sessions ran tests on the same machine during these runs.
+
+## Recheck of the scroll position
+
+**`6dec391a0` is accepted.** `proof-1` and `proof-2` are closed there. There is one new finding, `proof-3`, which is older than this unit and doesn't block.
+
+**Scope.** What changed after `6e283c82e`, on 2026-12-28, with `main` at `6e7add69e` merged. The contract is #1219 r2, with the decisions at `708d32f78`. Of the decisions that it names, later commits change only the status sentence of [`repo:RD-271`](../../decisions/RD-271.md). The [answers](../../slotted-focus-1/feature-proof-answers.md) say what the recheck reads. The [report](../../slotted-focus-1/slotted-focus-report.md) was read as a claim.
+
+### The findings
+
+- **`proof-1` is closed.** In my [probe](probes/sheet-scroll.browser.test.ts.txt) none of the 32 cases scrolls at either of its two openings, in any engine ([readings](checks/recheck.txt)).
+- **`proof-2` is closed.** The same probe has the sheet with only text, and it doesn't scroll either.
+
+### In WebKit, a bottom sheet with a selection in its first field scrolls the page
+
+**proof-3, tier A, outside #1219.** Older than this unit, and the same on `main`.
+
+- **Current behavior:** the first slotted element of `mx-bottom-sheet` is an `<input>`, and the page selected a part of its text before the opening. In WebKit, the page scrolls by 23px as the sheet opens, in both variants, from the start of the page and from the middle. Chromium and Firefox don't scroll.
+- **Evidence:** [probe](probes/field-scroll.browser.test.ts.txt), part 4 of the [readings](checks/recheck.txt). A button, an `mx-text-field`, a `<textarea>` and an `<input>` without a selection scroll nothing in any engine. `mx-dialog` and `mx-side-sheet` don't scroll with a selection either.
+- **What it contradicts:** `RD-271` gives as a reason that the opening of `mx-bottom-sheet` doesn't scroll the page. Its two properties are about the standard side sheet alone, and they hold.
+- **Required property:** the architect says whether the opening of a bottom sheet may scroll the page, and corrects the reason.
+
+### The properties of `RD-271`
+
+| Property | State | How |
+| --- | --- | --- |
+| 1: a slotted element in view gets the focus, and nothing scrolls | Holds | The rows, and the probes: also right-to-left, detached, at an opening during the closing, and with a field that has a selection. Neither the page nor the sheet moves, on either axis |
+| 1: an element out of view is brought into view | Holds | The row, and the probe with an action below the window's edge and with a sheet wholly below the window |
+| 2: the sheet itself gets the focus, and nothing scrolls | Holds | The row, and the probe with a sheet wholly below the window |
+
+- **The focus after each opening** is that of `6e283c82e`, for the 23 contents in the five places, in the three engines.
+- **The focus returns to the opener** that had it, after each closing that the probes read, also when the sheet opened during a closing. So the answers' two conditions for a return to the architect aren't met.
+- **The two accepted costs are the only differences in the author's focus-ring probe,** and only for the standard side sheet. In Chromium the opener's `blur` names no element, and in Firefox and WebKit it now names the slotted element, as `RD-271` says. In WebKit there is no ring after a mouse press, and there is one after a key and a script.
+- **The chip set** leaves the focus in the sheet in all 15 cases, in the three engines.
+- **The documentation's** new bullet says what properties 1 and 2 say. The comments on `openDialog` and `OpenDialogLayer` are right.
+
+### Runs
+
+**The affected files, unmutated,** the 16 files of the review, one engine at a time:
+
+| Engine   | Passed | Skipped by a condition | Failed |
+| -------- | -----: | ---------------------: | -----: |
+| Chromium |   1124 |                      1 |      0 |
+| Firefox  |    927 |                    198 |      0 |
+| WebKit   |    900 |                    225 |      0 |
+
+**The mutations,** all repeated in the three engines, on the five files of the review ([rows](checks/recheck-mutations.txt)). None was read from the implementer's record alone. The counts are of failing rows.
+
+| Change | Chromium | Firefox | WebKit |
+| --- | --: | --: | --: |
+| the content inert at the opening of the standard side sheet | 3 | 0 | 1 |
+| the dialog's `focus()` without `preventScroll` | 1 | 0 | 1 |
+| each slotted element's `focus()` with `preventScroll` | 1 | 1 | 1 |
+| no inert element | 18 | 2 | 3 |
+| no inert element, and the dialog's `focus()` after the native opening | 10 | 2 | 3 |
+| the dialog inert at every opening | 4 | 2 | 2 |
+| every frame counts as focused | 5 | 5 | 5 |
+
+- **The first three are `RD-271`'s witnesses,** and their counts are the report's. The contract names the engines that show each one, and Firefox doesn't scroll to a dialog that it focuses.
+- **The other counts are higher than the report's** because two more files ran. The report has 6 for the fifth, and the same three files give 8 here: my form of it also scrolls the page with the close button.
+
+**`verify`** passes on `6dec391a0` ([run 52346288533](https://github.com/ausginer/material-x/actions/runs/52346288533)), with its Chromium job. It skipped Firefox and WebKit, so their passes are the local runs above. The unit still has no baselines proposal and needs none.
+
+**Not read:** what `RD-271` lists as not read, and the whole package in Firefox and WebKit, which the merge queue runs. Other sessions ran tests on the same machine during these runs.
