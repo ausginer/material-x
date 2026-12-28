@@ -1,0 +1,149 @@
+vitest run -c vitest.config.ts tests/scroll-field/zz-probe.browser.test.ts --reporter=default --silent=false
+
+ RUN  v5.1.0 /workspaces/worktrees/p/packages/material-x
+
+stdout | tests/scroll-field/zz-probe.browser.test.ts:26 > zoom > zoom: 1
+PROBE webkit ZOOM {"css":"zoom: 1","start":{"text":"40","offset":0,"fontSize":57},"pressNext":[41,"41",0],"wheel120":[43,"43",0,{"from":2080,"to":2236,"pause":25,"stops":[]},1],"wheel-120":[37,"37",0,{"from":2080,"to":1924,"pause":18,"stops":[]},1],"key":[42,"42",0],"loop":[40,"40",0]}
+stdout | tests/scroll-field/zz-probe.browser.test.ts:26 > zoom > zoom: 0.5
+PROBE webkit ZOOM {"css":"zoom: 0.5","start":{"text":"40","offset":0,"fontSize":57},"pressNext":[40,"40",0],"wheel120":[45,"45",0,{"from":2080,"to":2340,"pause":212,"stops":[2320]},1],"wheel-120":[35,"35",0,{"from":2080,"to":1820,"pause":210,"stops":[1840]},1],"key":[42,"42",0],"loop":[40,"40",0]}
+stdout | tests/scroll-field/zz-probe.browser.test.ts:26 > zoom > zoom: 1.1
+PROBE webkit ZOOM {"css":"zoom: 1.1","start":{"text":"40","offset":0,"fontSize":57},"pressNext":[41,"41",0],"wheel120":[43,"43",1,{"from":2080,"to":2236,"pause":28,"stops":[]},1],"wheel-120":[37,"37",0,{"from":2080,"to":1924,"pause":21,"stops":[]},1],"key":[42,"42",0],"loop":[40,"40",0]}
+stdout | tests/scroll-field/zz-probe.browser.test.ts:26 > zoom > zoom: 1.5
+PROBE webkit ZOOM {"css":"zoom: 1.5","start":{"text":"40","offset":0,"fontSize":57},"pressNext":[41,"41",0],"wheel120":[43,"43",0,{"from":2080,"to":2236,"pause":26,"stops":[]},1],"wheel-120":[37,"37",0,{"from":2080,"to":1924,"pause":58,"stops":[]},1],"key":[42,"42",0],"loop":[40,"40",0]}
+stdout | tests/scroll-field/zz-probe.browser.test.ts:26 > zoom > zoom: 2
+PROBE webkit ZOOM {"css":"zoom: 2","start":{"text":"40","offset":0,"fontSize":57},"pressNext":[42,"42",0],"wheel120":[43,"43",0,{"from":2080,"to":2236,"pause":211,"stops":[2140]},1],"wheel-120":[37,"37",0,{"from":2080,"to":1924,"pause":210,"stops":[2020]},1],"key":[42,"42",0],"loop":[40,"40",0]}
+stdout | tests/scroll-field/zz-probe.browser.test.ts:26 > zoom > transform: scale(2); transform-origin: 0 0; margin: 60px
+PROBE webkit ZOOM {"css":"transform: scale(2); transform-origin: 0 0; margin: 60px","start":{"text":"40","offset":0,"fontSize":57},"pressNext":[42,"42",0],"wheel120":[43,"43",0,{"from":2080,"to":2236,"pause":25,"stops":[]},1],"wheel-120":[37,"37",0,{"from":2080,"to":1924,"pause":23,"stops":[]},1],"key":[42,"42",0],"loop":[40,"40",0]}
+stdout | tests/scroll-field/zz-probe.browser.test.ts:26 > zoom > transform: scale(0.5); transform-origin: 0 0; margin: 60px
+PROBE webkit ZOOM {"css":"transform: scale(0.5); transform-origin: 0 0; margin: 60px","start":{"text":"40","offset":0,"fontSize":57},"pressNext":[40,"40",0],"wheel120":[43,"43",0,{"from":2080,"to":2236,"pause":18,"stops":[]},1],"wheel-120":[37,"37",0,{"from":2080,"to":1924,"pause":20,"stops":[]},1],"key":[42,"42",0],"loop":[40,"40",0]}
+stdout | tests/scroll-field/zz-probe.browser.test.ts:41 > wheel that does not scroll > prevented by the page
+PROBE webkit PREVENTED 43 ["input 43","change 43"]
+stdout | tests/scroll-field/zz-probe.browser.test.ts:41 > wheel that does not scroll > prevented by the page
+PROBE webkit PREVENTED small 44 ["input 43","change 43","input 44","change 44"]
+stdout | tests/scroll-field/zz-probe.browser.test.ts:47 > wheel that does not scroll > with shift
+PROBE webkit SHIFT 43 ["input 41","input 42","input 43","change 43"] [[0,120,true]]
+stdout | tests/scroll-field/zz-probe.browser.test.ts:53 > plain > a plain container takes no prevented and no shifted wheel
+PROBE webkit PLAIN shift 2200
+stdout | tests/scroll-field/zz-probe.browser.test.ts:53 > plain > a plain container takes no prevented and no shifted wheel
+PROBE webkit PLAIN zoom 0.5 240 rows 4.615384615384615
+stdout | tests/scroll-field/zz-probe.browser.test.ts:53 > plain > a plain container takes no prevented and no shifted wheel
+PROBE webkit PLAIN zoom 0.8 150 rows 2.8846153846153846
+stdout | tests/scroll-field/zz-probe.browser.test.ts:53 > plain > a plain container takes no prevented and no shifted wheel
+PROBE webkit PLAIN zoom 2 60 rows 1.1538461538461537
+stdout | tests/scroll-field/zz-probe.browser.test.ts:53 > plain > a plain container takes no prevented and no shifted wheel
+PROBE webkit PLAIN prevented 2080
+stdout | tests/scroll-field/zz-probe.browser.test.ts:60 > disabled by a listener > at the first input
+PROBE webkit DISABLED BY LISTENER wheel 41 43 ["input 41","input 42 DISABLED","input 43 DISABLED","change 43 DISABLED"] {"text":"43","offset":0,"fontSize":57}
+stdout | tests/scroll-field/zz-probe.browser.test.ts:60 > disabled by a listener > at the first input
+PROBE webkit DISABLED BY LISTENER keys 41 41 ["input 41","change 41 DISABLED"] {"text":"41","offset":0,"fontSize":57}
+stdout | tests/scroll-field/zz-probe.browser.test.ts:70 > size, hidden, moved > new size at rest and during a way
+PROBE webkit SIZE [["121px",{"text":"40","offset":0,"fontSize":57}],["during",43,{"text":"43","offset":0,"fontSize":57}],["137.5px",{"text":"40","offset":0,"fontSize":57}],["during",43,{"text":"43","offset":0,"fontSize":57}],["240px",{"text":"40","offset":0,"fontSize":57}],["during",43,{"text":"43","offset":0,"fontSize":57}],["333px",{"text":"40","offset":0,"fontSize":57}],["during",43,{"text":"43","offset":0,"fontSize":57}],["120px",{"text":"40","offset":0,"fontSize":57}],["during",43,{"text":"43","offset":0,"fontSize":57}]]
+stdout | tests/scroll-field/zz-probe.browser.test.ts:70 > size, hidden, moved > new size at rest and during a way
+PROBE webkit FILL {"text":"40","offset":0,"fontSize":57} ["36","37","38","39","40","41","42","43","44"]
+stdout | tests/scroll-field/zz-probe.browser.test.ts:77 > size, hidden, moved > hidden during a movement
+PROBE webkit INTERRUPT key hidden [43,40.1] value 43 middle 43 0 log 6 change 43 changes 3 ok
+stdout | tests/scroll-field/zz-probe.browser.test.ts:77 > size, hidden, moved > hidden during a movement
+PROBE webkit INTERRUPT key move [43,40.4] value 43 middle 43 0 log 6 change 43 changes 3 ok
+stdout | tests/scroll-field/zz-probe.browser.test.ts:77 > size, hidden, moved > hidden during a movement
+PROBE webkit INTERRUPT key disabled [43,40.2] value 43 middle 43 0 log 6 change 43 changes 3 ok
+stdout | tests/scroll-field/zz-probe.browser.test.ts:77 > size, hidden, moved > hidden during a movement
+PROBE webkit MODE text 43
+stdout | tests/scroll-field/zz-probe.browser.test.ts:77 > size, hidden, moved > hidden during a movement
+PROBE webkit INTERRUPT key mode [43,40] value 43 middle 43 0 log 6 change 43 changes 3 ok
+stdout | tests/scroll-field/zz-probe.browser.test.ts:77 > size, hidden, moved > hidden during a movement
+PROBE webkit INTERRUPT scroll hidden [59,59] value 59 middle 59 0 log 5 change 59 changes 1 ok
+stdout | tests/scroll-field/zz-probe.browser.test.ts:77 > size, hidden, moved > hidden during a movement
+PROBE webkit INTERRUPT scroll move [57,57.4] value 57 middle 57 0 log 6 change 57 changes 1 ok
+stdout | tests/scroll-field/zz-probe.browser.test.ts:77 > size, hidden, moved > hidden during a movement
+PROBE webkit INTERRUPT scroll disabled [57,56.6] value 60 middle 60 0 log 9 change 60 changes 1 ok
+stdout | tests/scroll-field/zz-probe.browser.test.ts:77 > size, hidden, moved > hidden during a movement
+PROBE webkit MODE text 60
+stdout | tests/scroll-field/zz-probe.browser.test.ts:77 > size, hidden, moved > hidden during a movement
+PROBE webkit INTERRUPT scroll mode [57,57.3] value 60 middle 60 0 log 11 change 60 changes 1 ok
+stdout | tests/scroll-field/zz-probe.browser.test.ts:77 > size, hidden, moved > hidden during a movement
+PROBE webkit INTERRUPT wheel hidden [43,43] value 43 middle 43 0 log 4 change 43 changes 1 ok
+stdout | tests/scroll-field/zz-probe.browser.test.ts:77 > size, hidden, moved > hidden during a movement
+PROBE webkit INTERRUPT wheel move [43,43] value 43 middle 43 0 log 4 change 43 changes 1 ok
+stdout | tests/scroll-field/zz-probe.browser.test.ts:77 > size, hidden, moved > hidden during a movement
+PROBE webkit INTERRUPT wheel disabled [40,40] value 40 middle 40 0 log 0 null changes 0 ok
+stdout | tests/scroll-field/zz-probe.browser.test.ts:77 > size, hidden, moved > hidden during a movement
+PROBE webkit MODE text 40
+stdout | tests/scroll-field/zz-probe.browser.test.ts:77 > size, hidden, moved > hidden during a movement
+PROBE webkit INTERRUPT wheel mode [40,40] value 40 middle 40 0 log 0 null changes 0 ok
+stdout | tests/scroll-field/zz-probe.browser.test.ts:112 > fuzz > seed 1
+PROBE webkit FUZZ 1 bad 0 []
+stdout | tests/scroll-field/zz-probe.browser.test.ts:112 > fuzz > seed 2
+PROBE webkit FUZZ 2 bad 0 []
+stdout | tests/scroll-field/zz-probe.browser.test.ts:112 > fuzz > seed 3
+PROBE webkit FUZZ 3 bad 0 []
+stdout | tests/scroll-field/zz-probe.browser.test.ts:112 > fuzz > seed 4
+PROBE webkit FUZZ 4 bad 0 []
+stdout | tests/scroll-field/zz-probe.browser.test.ts:112 > fuzz > seed 5
+PROBE webkit FUZZ 5 bad 1 [{"round":13,"hist":["End"],"value":50,"m":{"text":"50","offset":0,"fontSize":57},"last":"input 50"}]
+stdout | tests/scroll-field/zz-probe.browser.test.ts:112 > fuzz > seed 6
+PROBE webkit FUZZ 6 bad 0 []
+stdout | tests/scroll-field/zz-probe.browser.test.ts:112 > fuzz > seed 7
+PROBE webkit FUZZ 7 bad 0 []
+stdout | tests/scroll-field/zz-probe.browser.test.ts:112 > fuzz > seed 8
+PROBE webkit FUZZ 8 bad 0 []
+ ❯ |browser/webkit (webkit)| tests/scroll-field/zz-probe.browser.test.ts (24 tests | 1 failed | 2 skipped) 138254ms
+   ❯ zoom (8)
+     ✓ zoom: 1 3261ms
+     ✓ zoom: 0.5 3151ms
+     × zoom: 0.8 2973ms
+     ✓ zoom: 1.1 2997ms
+     ✓ zoom: 1.5 3169ms
+     ✓ zoom: 2 3948ms
+     ✓ transform: scale(2); transform-origin: 0 0; margin: 60px 3266ms
+     ✓ transform: scale(0.5); transform-origin: 0 0; margin: 60px 2930ms
+   ✓ wheel that does not scroll (2)
+     ✓ prevented by the page 1817ms
+     ✓ with shift 847ms
+   ✓ plain (1)
+     ✓ a plain container takes no prevented and no shifted wheel 3269ms
+   ✓ disabled by a listener (1)
+     ✓ at the first input 1515ms
+   ✓ size, hidden, moved (2)
+     ✓ new size at rest and during a way 4107ms
+     ✓ hidden during a movement 11351ms
+   ↓ fingers (2)
+     ↓ two fingers
+     ↓ a write under a finger
+   ✓ fuzz (8)
+     ✓ seed 1 11280ms
+     ✓ seed 2 11919ms
+     ✓ seed 3 11253ms
+     ✓ seed 4 8919ms
+     ✓ seed 5 11905ms
+     ✓ seed 6 10561ms
+     ✓ seed 7 12015ms
+     ✓ seed 8 11750ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |browser/webkit (webkit)| tests/scroll-field/zz-probe.browser.test.ts:26 > zoom > zoom: 0.8
+TypeError: reduce of empty array with no initial value
+ ❯ readMiddle tests/scroll-field/scroll-field.fixtures.ts:85:47
+     83| /** The number that is nearest to the field's middle. */
+     84| export function readMiddle(field: ScrollField): Middle {
+     85|   const { cell, offset } = readNumbers(field).reduce((first, second) =>
+       |                                               ^
+     86|     Math.abs(second.offset) < Math.abs(first.offset) ? second : first,
+     87|   );
+ ❯ tests/scroll-field/zz-probe.browser.test.ts:36:107
+
+
+Trace:
+  step      locator           start  duration  location
+  hover     locator('div')     +1ms      63ms  tests/support/browser-setup.ts:77:19
+  keyboard  -               +2125ms      13ms  tests/scroll-field/zz-probe.browser.test.ts:35:86
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 21 passed | 2 skipped (24)
+   Start at  11:01:15
+   Duration  141.53s (tests 98%, import 1%, worker 1%)
+
+error: recipe `test` failed on line 73 with exit code 1

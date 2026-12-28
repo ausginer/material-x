@@ -1,0 +1,42 @@
+// What two mutations that no row notices change for a user (#956). Copy it to packages/material-x/tests/scroll-field/zz-survivors.browser.test.ts,
+// and run it there with --reporter=default --silent=false, with and without each mutation of checks/mutations.json.
+// @ts-nocheck
+import { it } from 'vitest';
+import { userEvent } from 'vitest/browser';
+import { createField } from './scroll-field.fixtures.ts';
+import '../../src/scroll-field/scroll-field.ts';
+
+const scrollerOf = (field) => field.shadowRoot.querySelector('.scroller');
+const wait = (ms) => new Promise((r) => { setTimeout(r, ms); });
+
+it('S14: sizes of the value on each frame after ArrowDown', async () => {
+  const field = await createField({ value: '40' });
+  await wait(300); field.focus();
+  const sizes = []; let over = false;
+  field.addEventListener('input', () => {
+    const tick = () => { sizes.push(Math.round(parseFloat(getComputedStyle(scrollerOf(field).querySelector('.chosen')).fontSize))); if (!over) requestAnimationFrame(tick); };
+    tick();
+  });
+  await userEvent.keyboard('{ArrowDown}'); await wait(900); over = true;
+  console.log('S14 | sizes of the chosen number, in px: ' + sizes.filter((s, i) => s !== sizes[i - 1]).join(' '));
+});
+
+it('S8: a label that the page adds after the field, at the focus', async () => {
+  const field = await createField({ 'id': 'later', 'aria-labelledby': 'late' });
+  await wait(100);
+  const late = document.createElement('span'); late.id = 'late'; late.textContent = 'Late'; document.body.append(late);
+  await wait(100); field.focus(); await wait(100);
+  const range = field.shadowRoot.querySelector('input[type=range]') ?? field.shadowRoot.activeElement;
+  console.log('S8 | the control with the focus is named by: ' + JSON.stringify(range.ariaLabelledByElements?.map((e) => e.textContent) ?? null));
+  late.remove();
+});
+
+it('the text that is selected in a dialog that showModal() opens', async () => {
+  const dialog = document.createElement('dialog'); document.body.append(dialog);
+  const field = await createField({ value: '72', mode: 'input' }, dialog);
+  await wait(100); dialog.showModal();
+  const text = field.shadowRoot.querySelector('.text');
+  const now = [text.selectionStart, text.selectionEnd]; await wait(200);
+  console.log('S0 | selected of 72: ' + JSON.stringify([text.selectionStart, text.selectionEnd]) + ', focused ' + (field.shadowRoot.activeElement === text) + ', in the same task ' + JSON.stringify(now));
+  dialog.remove();
+});

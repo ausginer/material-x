@@ -1,0 +1,2 @@
+# chromium 158.0.8127.18, headed
+a write of 500, and a notch at once | 20 runs | values 503 x20 | another number or place drawn 0 | longest pause 250ms, over 100ms in 2 (at row 42.31 x2) | back up to 23918px | changes 1 x20
