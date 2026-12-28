@@ -6,6 +6,8 @@
 
 **Amended 2026-12-28 by the architect, on the feature proof:** [its four findings](#the-feature-proofs-findings) are accepted and answered, with the implementer's list. The rows S23 to S27 are new, and S8, S11 and S14 are stricter.
 
+**Amended 2026-12-28 again by the architect, on the recheck:** [its findings](#the-rechecks-findings) are accepted, two rules answer them, and [_When the rechecks end_](#when-the-rechecks-end) says what the next recheck can still hold the unit for. The rows S28 and S29 are new, and S23, S25 and S27 are stricter.
+
 **Amended 2026-12-26 by the architect:** a page's `enterkeyhint` reaches the text field, by `RD-225` property 7. The row S18 is new. Production waits for nothing more than before.
 
 ## Readings
@@ -413,6 +415,111 @@ On `material-x/scroll-field-1`, in this order:
 
 **Not read:** a real Safari and the steps of its page zoom, a phone, a pinch, a real trackpad, macOS and Windows.
 
+## The recheck's findings
+
+Added 2026-12-28 by the unit's architect, on the [recheck](../reviews/scroll-field-1/recheck-claude.md) of `52271849e`. **`recheck-1` to `recheck-4` are accepted, with their tiers.** `RD-225` property 6 has the required properties, in its fifth amendment.
+
+**A trial meets the first three.** [`probes/recheck-repair.ts`](probes/recheck-repair.ts) is the reviewer's `recheck-traces.ts` with changes to the built script and more rows. [Chromium](checks/recheck-repair-chromium.txt) and [Firefox](checks/recheck-repair-firefox.txt) have a real X server's wheel, and [WebKit](checks/recheck-repair-webkit.txt) has Playwright's. The final trial is `strict,ratio,least,less`. It is a reading and no code to copy.
+
+### The cause
+
+**Two causes give the first three findings, and each gets one rule.**
+
+1. **The field puts a number in the middle, and the browser goes on with an older scroll.** In Chromium, a script's scroll doesn't end a wheel's glide. The field takes the rest of it for the user's. So the cases are every act that places a number, met by a glide, and not the zoom alone:
+
+   | During a notch's glide, in Chromium | As it is | Trial |
+   | --- | --- | --- |
+   | A CSS zoom of 0.8 or 1.5, 30 to 120ms after the notch | up to 1667 numbers away, in most of the review's runs | 5000 to 5002, on the number that was reached, in 24 of 24 |
+   | The page's zoom, 60 or 120ms after the notch | 4548 and 4402, by the keys | 5000 to 5002, by the keys and by Control and the wheel. In the third run of each three the notch reached neither the field nor the plain container |
+   | A page that writes another zoom in each `input`, 4 notches | from 2202 to 7949 | 5001 or 5002, in 18 of 18 |
+   | A key 20 or 80ms after such a zoom | up to 1666 numbers away in 3 of 6, and wrong `input` events in the other 3 | 5001 or 5002, in 20 of 20 |
+   | A page's write of 500, 30 or 60ms after the notch | 501 or 502, in 6 of 6 | 500 with no event for it, in 10 of 10 |
+   | A page that writes the next even number in each `input`, 4 notches, which ask for 9.2 rows from 40 | 58 to 68 | 46 or 48 |
+
+   **The rule:** the field holds a number that it has put there itself, until it has stood still for 200ms or the user does something new. The guard of a disabled field is the same rule, and becomes one with it.
+
+2. **The field calculates how far the browser will go, from an event that doesn't say it.** Under a CSS `zoom` the engines differ in what `deltaY` means, and after a listener has read `deltaMode` Firefox gives lines. **The rule:** such an amount is the least that the browser can scroll. It may not end the glide early, and after the 200ms the browser's place counts.
+
+   | Notches under a zoom of 0.5 | Plain container | As it is | Trial |
+   | --- | --- | --- | --- |
+   | Chromium, two, 420 to 500ms apart | 44.6 | 48 | 46 |
+   | Chromium, three, 440ms apart | 46.9 | 53, and 44px back | 49, and at most 4px back, in 8 runs |
+   | Firefox, two, 300 to 500ms apart | 45.1 | 46 | 46, and 45 in 1 of 18 runs |
+
+   With lines in Firefox, one notch rests on 43 in 8 of 8, as with pixels, and doesn't go back.
+
+**Without a zoom, three notches 440ms apart are as before** in the three engines, 49 and never back. The longer series of S16 and S17 weren't read with the trial.
+
+### The findings
+
+- **`recheck-1`: both are repaired.** The page's zoom gets no limit. A field compares `devicePixelRatio` beside `currentCSSZoom`. A window that goes to another screen changes it too, and ends a movement on its number, which is harmless.
+- **`recheck-2`: repaired, by a narrower property.** Given up under a CSS `zoom`: going on without a stop, also where Firefox does it today, and the exact number, which can be one more or one less. Each case ends on a number that the user sees, with its value and events. **Why:** Chromium scrolls 120px for a `deltaY` of 120 by a real wheel and 240px by Playwright's, so no calculation is right for both.
+- **`recheck-3`: repaired.** It is the same rule, so it costs one condition.
+- **`recheck-4`: the rows are owed,** and [the table](#the-rows-of-recheck-4) says which. The other two parts, which the review found without an effect, go: without them, transitions of 400ms and 3s and the disabling read the same in the three engines.
+- **Firefox's prevented notch:** the limit in `RD-225` has what was read, and no cause. The reviewer's times, still at 1,200ms and no longer at 1,700ms, fit a time after which Firefox takes a notch for a new series. That is inferred. The behavior stays: the browser scrolls, and the field follows.
+- **The pause of 217 to 252ms is a known limit,** and `RD-225` names it. The field ends on the right number, only a page that prevents a part of the notches has it, and a repair would have to guess whether the browser scrolls by a prevented notch.
+
+### The rows of recheck-4
+
+A suite's wheel has no glide in two engines. **So a script scrolls the container in the glide's place,** as in S16: smoothly, by three rows, begun just before the act.
+
+| What can be taken out today | The row that is owed |
+| --- | --- |
+| The comparison of the zoom at a scroll event | S23: the zoom changes, at once and in a transition, while such a scroll is under way |
+| The comparison at a key and a press | S23: the change, and in the same task ArrowDown, and a press |
+| The observer's `device-pixel-content-box` | S23: with `loop` and at rest, on a page where the content box of the container keeps its size. The probe's page is one |
+| The guard of a disabled field, and its scroll back | S28, with a disabling |
+| The release of the finger | S27: a finger that stays down for 600ms after the disabling. `change` comes within 200ms and before the finger leaves |
+
+### Can this approach close the class
+
+**Yes, as far as an engine tells the page what happens, and that has an end.** The field follows the browser's scroll in one case alone: after an act of the user, until the field places a number. What can go wrong is an act that meets a state. Both lists are short:
+
+- **States:** at rest, in a glide, in the 200ms, on the field's own way, and holding.
+- **Acts:** a notch, a small step, a finger, a key, a press, an adjustment, a page's write, a disabling, a CSS zoom, the page's zoom, and a field that is hidden and shown.
+
+The rounds before this one each found some of these 55 pairs. So the next one reads all of them, and not what someone thinks of. **What stays open is what an engine doesn't tell:** the zoom in WebKit, a finger in a fast fling in Firefox, and what a prevented notch does. These are known limits.
+
+**The other approach is that the field takes the wheel itself.** `RD-225` has it under _Rejected_. It ends the wheel's part of the class and changes how the wheel feels, which is the owner's choice.
+
+### When the rechecks end
+
+**One more recheck, and it is the last one before the owner.** It reads the fifth amendment, S23, S25, S27, S28 and S29 with their mutations, [the probe of the pairs](#the-implementers-list-after-the-recheck), and the merge of `main`.
+
+**A finding holds the unit only if a pair ends wrongly:**
+
+- the number in the middle isn't the value;
+- the value is one that neither the user's act nor the page asked for, by more than the known limits say;
+- an event is missing, or one fires for something that the user didn't do;
+- or without a zoom, something that S1 to S22 have is worse than before.
+
+**Everything else is no reason for a round:** a stop, a number more or less under a zoom, a value that goes back for a moment on the way and ends right, or a page that does two of the acts at once. The reviewer proposes a known limit for it, and the architect adds it to `RD-225`.
+
+**If that recheck has a finding that holds the unit, nobody repairs it first.** The unit goes to the owner with the finding and this question:
+
+> A browser moved the field in a way that we don't handle: _the case, and what the user gets_. What do you prefer?
+>
+> - **(a)** The field ships with this as a known limit, and an issue is opened.
+> - **(b)** The field makes the wheel's whole way itself. No browser's scroll can then surprise it after a wheel. The wheel no longer feels as your system's does, and you would try it in a prototype first.
+> - **(c)** One more repair and recheck.
+
+The architect recommends one of them for the case at hand. **If it has none, the unit goes to the owner for his acceptance,** with the known limits and no question.
+
+### The implementer's list after the recheck
+
+On `material-x/scroll-field-1`, in this order:
+
+1. **Merge `main`.** `packages/site/tests/rows/roadmap.node.test.ts` conflicts. #1235 changes the number of the site's components in that file too, so count them after the merge and don't take a side's number. If #1235 merges later, merge `main` again.
+2. **The two rules,** by `RD-225` property 6. The guard of a disabled field, the division of `deltaY` by the zoom, the comparison of the zoom on each frame and the check for a disabled field at the end of the 200ms go. The row _should go on at once under a zoom that the event is multiplied by_ goes with the division.
+3. **The rows** S23, S25, S27, S28 and S29, with their mutations in the engine where each shows.
+4. **A probe of the 55 pairs,** with a real wheel in Chromium and Firefox, Playwright's in WebKit, and dispatched touches in Chromium. It prints for each pair the value, the number in the middle and the events, and marks the ones that end wrongly by the list above. A pair that an engine can't be given is named and not left out.
+5. **The probes of the wheel again,** with the results of S16 and S17: `proof-repair.ts` with 60 series in Firefox, `way-back-control.ts`, `second-notch.ts`, `step-in-own-way.ts`, `going-on.ts` and `firefox-finger.ts`. A script of S16 that scrolls within 200ms after the field is drawn is now held, so it waits first.
+6. **The texts:** the cause of Firefox's prevented notch in `production.md` and in the comment on `dropPrevented`, the status of `RD-225`'s fifth amendment, and the report.
+
+**Stop and return to the architect if** a pair ends wrongly and neither rule covers it, a reading of S16 or S17 that held no longer does, or the hold keeps a finger or a key of the user's from its effect.
+
+**Not read:** Firefox's page zoom, because neither the keys nor Control and the wheel changed it under the X server. Also a real Safari, a phone, a real trackpad, macOS and Windows, and most of the 55 pairs.
+
 ## Required properties and their witnesses
 
 **Fixed on 2026-12-25,** after P1. Rows name no engine. S15 and S17 have the owner's answer to Q7.
@@ -441,13 +548,15 @@ On `material-x/scroll-field-1`, in this order:
 | S20 | **Nothing is missed** (`RD-262` 3). The build fails and names an address in the table that the copy has nowhere, and one that the copy has outside `components/`. The pages under `components/` that are no component are All buttons alone | The site's rows, extended. They fail with the check removed, and with the category of Scroll fields removed |
 | S21 | **Before the upgrade** (`repo:RD-143` 3). `/components/` and `/components/scroll-fields/` draw each field before its upgrade as after it, with scripts disabled and with the definitions held back, at 599px and 1280px. **Each field has its number in its middle** (`RD-225` 6), in every section of the page, in both states and after its upgrade. So does a field that was prerendered without a box | The site's row _CG1: no jump, no flash, no runtime_ of `components.node.test.ts`, with one path more. That isn't CG1 of `RD-258`'s plan. A row of its own reads the number, because the comparison passes on two empty fields. The element's own rows have the field without a box. They fail with the element's rule removed, and if the rows of numbers wait for a box |
 | S22 | **The published package** (`RD-225` 6). No built script or sheet reads a private custom property under its name in the sources, so the published field draws its numbers | A Node row over the package's built files, and S21's row on the built site. Both fail with `var(--_row-height)` inside a longer string of a script |
-| S23 | **A zoom changes nothing** (6). In a list from 0 to 10000 and in one with `loop`, under a CSS `zoom` of 0.55, 0.75, 0.8 and 1.5 that is there before the field, and that comes while it is drawn, at once and in a transition: the number is in the middle to a pixel, the value is the same, and no event is fired. So too when the 200ms after a key end before the browser has told the field of the new zoom | Browser rows. They fail with `offsetHeight` as the row's height, and without the placing after a change of the zoom. The page's zoom is in the report, by the review's `probes/zoom.ts`, because a suite can't set it |
+| S23 | **A zoom changes nothing** (6). In a list from 0 to 10000 and in one with `loop`, under a CSS `zoom` of 0.55, 0.75, 0.8 and 1.5 that is there before the field, and that comes while it is drawn, at once and in a transition: the number is in the middle to a pixel, the value is the same, and no event is fired. So too when the 200ms after a key end before the browser has told the field of the new zoom, when the zoom changes while the container scrolls smoothly, when a key or a press comes in the same task as the change, and at rest where the container's content box keeps its size | Browser rows. They fail with `offsetHeight` as the row's height, without the placing after a change of the zoom, and without each comparison of [_The rows of recheck-4_](#the-rows-of-recheck-4), in the engine where it shows. The page's zoom is in the report, by the review's `probes/zoom.ts`, because a suite can't set it |
 | S24 | **A press under a zoom and a `transform`** (6). Under `zoom` 0.5 and 2, `scale` 0.5 and 2, a turn of 180° and `zoom: 0.5` with `scale(3)`: a press on the next number goes to it, and one in the target outside the container to the outermost number on that side | Browser rows with real input. They fail with the pointer's distance in the window's pixels |
-| S25 | **A notch under a CSS `zoom`** (6). Under 0.5, 0.8 and 2, beside a plain scroll container under the same zoom: the field goes forward, to the first number that isn't before the container's place or to the one after it | Browser rows with real input. The one at 0.5 fails at `d027aed9d` with 47 in place of 45, where the engine scrolls 240px at once |
+| S25 | **A notch under a CSS `zoom`** (6). Under 0.5, 0.8 and 2, beside a plain scroll container under the same zoom: one notch rests within one number of the first that isn't before the container's place. So do two and three notches that come during the field's own way, in an engine that tells its zoom. An event in lines, given by a script with a scroll of 120px, ends as one in pixels does, and doesn't go back | Browser rows with real input. The one at 0.5 fails at `d027aed9d` with 47 in place of 45, where the engine scrolls 240px at once. The report has the two and three notches by `probes/recheck-repair.ts` with a real wheel, without its trials |
 | S26 | **A wheel by which the browser doesn't scroll** (6). A notch and a step of 3px that the page prevents, on the field and on an ancestor: the value stays and no event is fired. After ArrowDown, a prevented notch on the field's way adds no event. With Shift, at rest and after ArrowDown, the field moves if a plain scroll container beside it does, and else stays without an event | Browser rows with real input. They fail with the place that the events ask for after the 200ms, and the second without the way given back |
-| S27 | **Disabled during a movement** (11). The field, and a `<fieldset>` around it, disabled in the first `input` of three notches, of a key and of a finger that goes on: the value and the number in the middle stay those of that `input`, no `input` follows, and one `change` comes, after a listener that was added later has had the `input` | Browser rows with real input, the finger with dispatched touches. They fail without the stop, and with a stop that takes the `change` away |
+| S27 | **Disabled during a movement** (11). The field, and a `<fieldset>` around it, disabled in the first `input` of three notches, of a key and of a finger that goes on: the value and the number in the middle stay those of that `input`, no `input` follows, and one `change` comes, after a listener that was added later has had the `input`. A finger that stays down for 600ms after it doesn't hold the `change` back | Browser rows with real input, the finger with dispatched touches. They fail without the stop, and with a stop that takes the `change` away |
+| S28 | **The field holds a number that it has put there itself** (6). The container scrolls smoothly by three rows, and during that the page writes a value, the zoom changes, or the field is disabled: the number and the value stay, no `input` follows, and no event is fired for the scroll. After a change of the zoom and a disabling, an `input` from before still gets its `change`. After the write, a notch goes its whole way at once. A value that the page corrects in each `input` ends on a corrected value | Browser rows, where a script scrolls the container. They fail without the hold, and the notch's fails if a new act doesn't end it |
+| S29 | **An act after a change of the zoom** (6). Within the hold, ArrowDown and a press choose their number, which is in the middle at once, and a notch changes nothing. After 200ms of standing still, a notch goes its way | Browser rows. The key's fails with a smooth scroll in place of the placing. With a real wheel, the report has the pairs of the probe |
 
-**Mutations for the implementer's report:** the hint's transfer left out (S18), the placing at the first box removed (S3), `change` fired from each `scrollend` (S9), the value calculated by adding steps (S1), `overscroll-behavior` removed (S2), the prevented default of Escape removed (S7), the refusal by the range of numbers alone (S6), each of the two rules of S16, the wait without a glide (S17), each of the two conditions of [_After production's readings_](#after-productions-readings) (S17), the end of the field's own way at a leap (S17), the old count of the hook's hosts (S10), the rows drawn again around the value (S14), the update of the names at focus (S8), the second selection (S6), each least width (S11), and those that S23 to S27 name.
+**Mutations for the implementer's report:** the hint's transfer left out (S18), the placing at the first box removed (S3), `change` fired from each `scrollend` (S9), the value calculated by adding steps (S1), `overscroll-behavior` removed (S2), the prevented default of Escape removed (S7), the refusal by the range of numbers alone (S6), each of the two rules of S16, the wait without a glide (S17), each of the two conditions of [_After production's readings_](#after-productions-readings) (S17), the end of the field's own way at a leap (S17), the old count of the hook's hosts (S10), the rows drawn again around the value (S14), the update of the names at focus (S8), the second selection (S6), each least width (S11), and those that S23 to S29 name.
 
 **Visual rows,** drafted: the three sizes; the first value of a list; the typed field; a disabled field in both modes; an error; keyboard focus in both modes; a high field; forced colors. The pull request opens with `record-baselines`.
 
