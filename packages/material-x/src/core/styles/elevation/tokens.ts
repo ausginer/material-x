@@ -54,14 +54,13 @@ export const elevationTokens: ReadonlySignal<TokenPackage> = computed(() =>
 );
 
 /**
- * The three layers again, computed on the element of the shadow tree that
- * `selector` selects, from the level that it sets. A layer computed on the host
+ * The three layers again, computed on the native element `.host` from the
+ * level that it sets, for a component whose level moves there because its
+ * host has no box (`repo:RD-168` property 4). A layer computed on the host
  * would read the host's level.
  */
-export function createElevationLayers(
-  selector: string,
-): ReadonlySignal<TokenPackage> {
-  return computed(() =>
+export const nativeElevationTokens: ReadonlySignal<TokenPackage> = computed(
+  () =>
     t
       .set({
         'elevation.umbra': umbra,
@@ -70,16 +69,8 @@ export function createElevationLayers(
       })
       .renderDeclarations((path, declarations) => ({
         path,
-        selectors: [selector],
+        selectors: ['.host'],
         declarations,
       }))
       .build(),
-  );
-}
-
-/**
- * The layers on the native element `.host`, for a component whose level moves
- * there because its host has no box (`repo:RD-168` property 4).
- */
-export const nativeElevationTokens: ReadonlySignal<TokenPackage> =
-  createElevationLayers('.host');
+);
