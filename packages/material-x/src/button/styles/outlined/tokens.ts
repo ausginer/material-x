@@ -43,6 +43,14 @@ const specialSelectedTokens = {
   'focus-layer.color': `${SET_NAME}.selected.focused.state-layer.color`,
 };
 
+// A disabled selected button keeps its container and still has no outline. An
+// icon button's sheet takes the container from an outlined button that is
+// disabled and not selected, so the opacity is stated for this state too.
+const specialSelectedDisabledTokens = {
+  'container.opacity': `${SET_NAME}.disabled.container.opacity`,
+  'outline.color': 'transparent',
+};
+
 const renderer = createScopedDeclarationRenderer({
   name: 'color',
   value: 'outlined',
@@ -77,6 +85,7 @@ export const outlinedSwitchTokens: ReadonlySignal<TokenPackage> = computed(() =>
       .select(switchTokenSelector, notDisabledTokenSelector, omitSelectedShape)
       .append('unselected.default', specialUnselectedSwitchTokens)
       .append('selected.default', specialSelectedTokens)
+      .append('selected.disabled', specialSelectedDisabledTokens)
       .extend(
         createButtonExtensions(
           defaultTokens.value,
