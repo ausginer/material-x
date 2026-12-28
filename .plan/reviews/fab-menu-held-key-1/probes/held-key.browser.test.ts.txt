@@ -1,0 +1,157 @@
+
+import { it, vi } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import { clickCentre, centreOf } from '../browser.ts';
+import { deepActiveElement, frameAndTask } from '../tooltip/tooltip.fixtures.ts';
+import { isOpen, markup, open, render } from './fab-menu.fixtures.ts';
+const T = { tags: ['playwright'] };
+const B = '<button id="before" style="position: fixed; top: 0; left: 0">Before</button><iframe id="fr" style="position:fixed;top:40px;left:0;width:80px;height:40px" srcdoc="<button id=q>q</button>"></iframe>';
+const out = (n: string, v: unknown) => console.log('PROBE|' + server.browser + '|' + n + '|' + JSON.stringify(v));
+const setup = async (leave: (i: HTMLElement, m: HTMLElement) => void = (i) => i.remove(), cancel = true) => {
+  const parts = await render(B + markup());
+  const item = parts.items[1]!;
+  item.addEventListener('click', (e) => { if (cancel) e.preventDefault(); leave(item, parts.menu); });
+  await open(parts);
+  const c = vi.fn<() => void>();
+  parts.fab.addEventListener('click', c);
+  item.focus();
+  return { parts, c, n: () => c.mock.calls.length };
+};
+const settleT = async () => { await frameAndTask(); await frameAndTask(); };
+const hold = async (k = 'Enter') => { await commands.keyPress(k); await settleT(); };
+const rep = async (k: string, n = 3) => { for (let i = 0; i < n; i++) await commands.keyPress(k); };
+const onFab = (p: any) => deepActiveElement() === p.fab;
+
+it('A events of a held key', T, async () => {
+  document.body.innerHTML = B;
+  const b = document.querySelector<HTMLElement>('#before')!;
+  for (const k of ['Enter', 'Space']) {
+    const l: unknown[] = [];
+    const h = (e: any) => l.push([e.type, e.key, e.code, e.repeat ? 'R' : '', e.isTrusted ? 't' : 'U', e.keyCode].join(' '));
+    for (const t of ['keydown', 'keypress', 'keyup', 'click']) b.addEventListener(t, h);
+    b.focus();
+    await commands.keyPress(k); await rep(k, 2); await commands.keyRelease(k);
+    out('A ' + k, l.splice(0));
+    await userEvent.keyboard(k === 'Enter' ? '{Enter>}' : '{ >}'); await userEvent.keyboard(k === 'Enter' ? '{Enter>}' : '{ >}'); await userEvent.keyboard(k === 'Enter' ? '{/Enter}' : '{/ }');
+    out('A userEvent ' + k, l.splice(0));
+    for (const t of ['keydown', 'keypress', 'keyup', 'click']) b.removeEventListener(t, h);
+  }
+});
+it('B FAB pressed by mouse while Enter held', T, async () => {
+  const { parts, n } = await setup(); await hold();
+  await clickCentre(parts.fab); const a = [n(), isOpen(parts), onFab(parts)];
+  await rep('Enter'); const b = [n(), isOpen(parts)];
+  await commands.keyRelease('Enter'); await userEvent.keyboard('{Enter}');
+  out('B [mouse: 1,false][held: 1,false][new: 2,true]', [a, b, [n(), isOpen(parts)]]);
+});
+it('B2 script click and reopening while Enter held', T, async () => {
+  const { parts, n } = await setup(); await hold();
+  parts.fab.click(); const a = [n(), isOpen(parts)]; await rep('Enter');
+  const b = [n(), isOpen(parts)]; parts.fab.click(); const c = [n(), isOpen(parts)]; await rep('Enter');
+  out('B2 [1,false][1,false][2,true][2,true]', [a, b, c, [n(), isOpen(parts)]]);
+});
+it('C released in another element, then new press', T, async () => {
+  const { parts, n } = await setup(); await hold();
+  document.querySelector<HTMLElement>('#before')!.focus(); await commands.keyRelease('Enter');
+  const o = isOpen(parts); parts.fab.focus(); await userEvent.keyboard('{Enter}');
+  out('C [open true][1,false]', [o, [n(), isOpen(parts)]]);
+});
+it('C2 focus leaves and comes back while held', T, async () => {
+  const { parts, n } = await setup(); await hold();
+  document.querySelector<HTMLElement>('#before')!.focus(); parts.fab.focus(); await rep('Enter');
+  out('C2 clicks by held key after focus returned', [n(), isOpen(parts)]);
+});
+it('C3 released in an iframe', T, async () => {
+  const { parts, n } = await setup(); await hold();
+  const f = document.querySelector<HTMLIFrameElement>('#fr')!; f.contentDocument!.querySelector('button')!.focus();
+  await settleT(); await commands.keyRelease('Enter'); parts.fab.focus(); await settleT();
+  await userEvent.keyboard('{Enter}');
+  out('C3 [1,false]', [onFab(parts), n(), isOpen(parts)]);
+});
+it('C4 keyup lost', T, async () => {
+  const { parts, n } = await setup(); await hold();
+  const stop = (e: Event) => e.stopImmediatePropagation(); window.addEventListener('keyup', stop, true);
+  await commands.keyRelease('Enter'); window.removeEventListener('keyup', stop, true);
+  await userEvent.keyboard('{Enter}');
+  out('C4 [1,false]', [n(), isOpen(parts)]);
+});
+it('E Space new while Enter held', T, async () => {
+  const { parts, n } = await setup(); await hold();
+  await commands.keyPress('Space'); await rep('Space'); await commands.keyRelease('Space'); const a = [n(), isOpen(parts)];
+  await rep('Enter');
+  out('E [1,false][1,false]', [a, [n(), isOpen(parts)]]);
+});
+it('E2 NumpadEnter new while Enter held', T, async () => {
+  const { parts, n } = await setup(); await hold();
+  await commands.keyPress('NumpadEnter'); await commands.keyRelease('NumpadEnter'); const a = [n(), isOpen(parts)];
+  await rep('Enter');
+  out('E2 [1,false] then Enter repeats', [a, [n(), isOpen(parts)]]);
+});
+it('G new press of Enter, held', T, async () => {
+  const { parts, n } = await setup(); await hold(); await commands.keyRelease('Enter');
+  await commands.keyPress('Enter'); const a = n(); await rep('Enter', 2); await commands.keyRelease('Enter');
+  const plain = await render(markup()); const c = vi.fn(); plain.fab.addEventListener('click', c); plain.fab.focus();
+  await commands.keyPress('Enter'); await rep('Enter', 2); await commands.keyRelease('Enter');
+  out('G first,held; plain FAB', [a, n(), c.mock.calls.length]);
+});
+it('H page stops keydown before the FAB', T, async () => {
+  const { parts, n } = await setup(); await hold(); await commands.keyRelease('Enter');
+  const stop = (e: Event) => e.stopPropagation(); window.addEventListener('keydown', stop, true);
+  const r: unknown[] = [];
+  for (const k of ['{Enter}', ' ']) { await userEvent.keyboard(k); r.push([n(), isOpen(parts)]); }
+  const plain = await render(markup()); const c = vi.fn(); plain.fab.addEventListener('click', c); plain.fab.focus();
+  for (const k of ['{Enter}', ' ']) { await userEvent.keyboard(k); r.push(c.mock.calls.length); }
+  window.removeEventListener('keydown', stop, true);
+  out('H after state Enter,Space; plain Enter,Space', r);
+});
+it('J Escape while held', T, async () => {
+  const { parts, n } = await setup(); await hold(); await userEvent.keyboard('{Escape}'); const a = isOpen(parts);
+  await rep('Enter'); const b = [n(), isOpen(parts)]; await commands.keyRelease('Enter'); await userEvent.keyboard('{Enter}');
+  out('J false [0,false][1,true]', [a, b, [n(), isOpen(parts)]]);
+});
+it('L Tab and Shift+Tab after', T, async () => {
+  const { parts, n } = await setup(); await hold(); await commands.keyRelease('Enter');
+  await userEvent.keyboard('{Tab}'); const f = parts.items.indexOf(document.activeElement as never) + '/' + document.activeElement?.tagName;
+  await userEvent.keyboard('{Shift>}{Tab}{/Shift}'); const a = onFab(parts); await userEvent.keyboard('{Enter}');
+  out('L item 0, fab, [1,false]', [f, a, n(), isOpen(parts)]);
+});
+for (const [name, leave] of [
+  ['sync', (i: HTMLElement, m: HTMLElement) => { i.remove(); m.focus(); }],
+  ['microtask', (i: HTMLElement, m: HTMLElement) => { queueMicrotask(() => { i.remove(); m.focus(); }); }],
+  ['task', (i: HTMLElement, m: HTMLElement) => { setTimeout(() => { i.remove(); m.focus(); }); }],
+  ['10ms after', (i: HTMLElement, m: HTMLElement) => { i.remove(); setTimeout(() => m.focus(), 10); }],
+] as const)
+  it('M focus() on the FAB menu, ' + name, T, async () => {
+    const { parts, n } = await setup(leave); await hold(); await new Promise((r) => setTimeout(r, 60)); await rep('Enter'); await commands.keyRelease('Enter');
+    const a = [n(), isOpen(parts), onFab(parts)]; await userEvent.keyboard('{Enter}');
+    out('M ' + name + ' [0,true,true][1,false]', [a, [n(), isOpen(parts)]]);
+  });
+it('O closing click with removal, held', T, async () => {
+  const { parts, n } = await setup(undefined, false); await hold(); const o = isOpen(parts); await rep('Enter');
+  out('O closed, then the held key acts (7.2)', [o, n(), isOpen(parts)]);
+});
+it('Q mouse click on an item that removes itself, then Enter', T, async () => {
+  const { parts, n } = await setup(); await clickCentre(parts.buttons[1]!); await settleT();
+  const a = [onFab(parts), isOpen(parts)]; await userEvent.keyboard('{Enter}');
+  out('Q', [a, [n(), isOpen(parts)]]);
+});
+it.runIf(server.browser === 'chromium')('R touch on the FAB while Enter held', T, async () => {
+  const { parts, n } = await setup(); await hold(); const bx = parts.fab.getBoundingClientRect(); const x = bx.x + bx.width / 2, y = bx.y + bx.height / 2;
+  await commands.touch('touchStart', [x, y]); await commands.touch('touchEnd'); await new Promise((r) => setTimeout(r, 400));
+  out('R [1,false]', [n(), isOpen(parts)]);
+});
+it('S inert item, usable again later', T, async () => {
+  const { parts, n } = await setup((i) => { i.inert = true; }); await hold(); await commands.keyRelease('Enter');
+  parts.items[1]!.inert = false; parts.items[1]!.focus(); parts.items[1]!.addEventListener('click', (e) => { e.stopImmediatePropagation(); e.preventDefault(); }, true);
+  await hold(); await commands.keyRelease('Enter');
+  out('S focus back on item', [deepActiveElement() === parts.buttons[1], n(), isOpen(parts)]);
+});
+
+it('U item that stays, real repeats', T, async () => {
+  const { parts, n } = await setup(() => {}); await hold(); await rep('Enter', 5); await settleT(); await commands.keyRelease('Enter');
+  out('U [0,true] focus on item', [n(), isOpen(parts), deepActiveElement() === parts.buttons[1]]);
+});
+it('V removed without cancel', T, async () => {
+  const { parts, n } = await setup(undefined, false); await clickCentre(parts.buttons[1]!); await settleT();
+  out('V open after a press on an item that removes itself, not canceled', [n(), isOpen(parts)]);
+});
