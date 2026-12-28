@@ -1,8 +1,8 @@
 /**
  * `repo:RD-218` properties 10 and 17: where a scroll of
  * `mx-modal-date-picker`'s months ends, also when the window changes during it,
- * and the months in a calendar of any width or that the page hid, DP-37 and
- * DP-62 to DP-67 of `.plan/date-pickers-1/date-pickers-plan.md`.
+ * and the months in a calendar of any width or that the page hid, DP-37, DP-62
+ * to DP-67 and DP-69 of `.plan/date-pickers-1/date-pickers-plan.md`.
  */
 import { afterEach, describe, expect, it, onTestFinished } from 'vitest';
 import { commands, server, userEvent } from 'vitest/browser';
@@ -152,15 +152,19 @@ async function expectRest(
   ]).toEqual([[name], true, false]);
 }
 
+async function wait(time: number): Promise<void> {
+  await new Promise((resolve) => {
+    setTimeout(resolve, time);
+  });
+}
+
 /** Hides the picker by the page's style for 300ms, and runs `meanwhile`. */
 async function hide(
   { host }: Picker,
   meanwhile: () => void = () => {},
 ): Promise<void> {
   host.style.display = 'none';
-  await new Promise((resolve) => {
-    setTimeout(resolve, 300);
-  });
+  await wait(300);
   meanwhile();
   host.style.display = '';
 }
@@ -380,9 +384,7 @@ describe('mx-modal-date-picker scroll that something stops on its way (DP-64)', 
         nativeButton(picker, '.next').click();
 
         if (delay > 0) {
-          await new Promise((resolve) => {
-            setTimeout(resolve, delay);
-          });
+          await wait(delay);
         }
 
         await userEvent.wheel(part(picker, '.months'), { delta: { y: 60 } });
@@ -400,9 +402,7 @@ describe('mx-modal-date-picker scroll that something stops on its way (DP-64)', 
         await finger.move(-100);
         await frames(2);
         const held = scroller.scrollLeft;
-        await new Promise((resolve) => {
-          setTimeout(resolve, 500);
-        });
+        await wait(500);
 
         // The finger holds them between two months.
         expect(Math.abs(offsetOfMonth(picker))).toBeGreaterThan(5);
@@ -419,9 +419,7 @@ describe('mx-modal-date-picker scroll that something stops on its way (DP-64)', 
         const picker = await openPicker({ attributes: { ...VALUE, dir } });
         await startNext(picker);
         const finger = await touchMonths(picker, dir);
-        await new Promise((resolve) => {
-          setTimeout(resolve, 300);
-        });
+        await wait(300);
         await finger.leave();
         await expectEnd(picker, [AUGUST, SEPTEMBER]);
       },
@@ -540,6 +538,22 @@ describe('mx-modal-date-picker date that is shown while a scroll still ends (DP-
       },
     );
   });
+});
+
+describe('mx-modal-date-picker months that are scrolled at rest (DP-69)', () => {
+  it.each(DIRECTIONS)(
+    'should stay at the month that a scroll without a wheel or a finger shows, %s',
+    async (dir) => {
+      const picker = await openPicker({ attributes: { ...VALUE, dir } });
+      await wait(500);
+      part(picker, '.months').scrollBy({
+        left: dir === 'rtl' ? -360 : 360,
+        behavior: 'smooth',
+      });
+      await wait(1000);
+      await expectRest(picker, [SEPTEMBER]);
+    },
+  );
 });
 
 describe('mx-modal-date-picker that the page hides (DP-67)', () => {
