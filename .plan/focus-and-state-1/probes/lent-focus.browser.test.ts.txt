@@ -1,0 +1,58 @@
+import { it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import '../src/button/button.ts';
+import '../src/menu/menu.ts';
+import '../src/menu/menu-item.ts';
+import '../src/select/select.ts';
+import '../src/text-field/text-field.ts';
+import '../src/tooltip/rich-tooltip.ts';
+import { nextFrame } from './browser.ts';
+/* Which keys act at the anchor of mx-rich-tooltip, or at the opener of mx-menu, around the click of an action or an item. */
+const keys = (commands as any).timedKeys as (steps: Array<[string, string, number]>) => Promise<void>;
+const wait = async (ms: number) => await new Promise((r) => { setTimeout(r, ms); });
+const $ = (s: string): any => document.querySelector(s);
+const act = () => { const e = document.activeElement; return e ? e.localName + (e.id ? '#' + e.id : '') : null; };
+const out = (n: string, v: unknown) => console.log('PROBE ' + server.browser + ' ' + n + ' | ' + JSON.stringify(v));
+const busyFor = (ms: number) => { const end = performance.now() + ms; while (performance.now() < end); };
+const held = (key: string): Array<[string, string, number]> => [['down', key, 500], ...Array.from({ length: 15 }, (): [string, string, number] => ['down', key, 33]), ['up', key, 0]];
+const once = (key: string): Array<[string, string, number]> => [['down', key, 40], ['up', key, 0]];
+const ANCHORS: Record<string, string> = {
+  submit: '<button id="b">b</button>', plain: '<button type="button" id="b">b</button>', 'mx-button submit': '<mx-button id="b" type="submit">b</mx-button>', input: '<input id="b">', link: '<a id="b" href="#gone">b</a>', select: '<select id="b"><option>1<option>2</select>',
+  'mx-select': '<mx-select id="b"><mx-option value="1">1</mx-option></mx-select>', summary: '<details id="b"><summary>b</summary>x</details>', checkbox: '<input type="checkbox" id="b">', 'own div with a keydown listener': '<div id="b" role="button" tabindex="0">b</div>', 'mx-text-field': '<mx-text-field id="b" name="n"><span slot="label">L</span></mx-text-field>',
+};
+const DIV = '<div id="a" slot="action" role="button" tabindex="0">Go</div>', BTN = '<button type="button" id="a" slot="action">Go</button>';
+let ends: AbortController | undefined;
+async function run(name: string, o: { anchor: string; action?: string; attrs?: string; busy?: number; steps: Array<[string, string, number]>; click?: () => void; bind?: (n: any, signal: AbortSignal) => void; key?: string; at?: string }) {
+  ends?.abort(); ends = new AbortController(); location.hash = '';
+  document.body.innerHTML = '<form id="f"><mx-rich-tooltip id="t" ' + (o.attrs ?? '') + '>' + ANCHORS[o.anchor] + '<span slot="supporting-text">T</span>' + (o.action ?? DIV) + '<div slot="action"><input id="i"></div></mx-rich-tooltip></form><input id="out">';
+  await nextFrame(); await nextFrame();
+  const n: any = { actions: 0, anchor: 0, submits: 0, closes: 0 }; const seen: string[] = [];
+  $('#f').addEventListener('submit', (e: Event) => { e.preventDefault(); n.submits++; }); $('#b').addEventListener('click', () => n.anchor++); $('#t').addEventListener('close', () => n.closes++);
+  if (o.anchor.startsWith('own')) $('#b').addEventListener('keydown', (e: KeyboardEvent) => { if (e.key === 'Enter' || e.key === ' ') $('#b').click(); });
+  $('#a').addEventListener('click', () => { n.actions++; o.click?.(); if (o.busy) busyFor(o.busy); });
+  if (o.bind) o.bind(n, ends.signal); else if ((o.action ?? DIV) === DIV) $('#a').addEventListener('keydown', (e: KeyboardEvent) => { if (e.key === (o.key ?? 'Enter')) $('#a').click(); });
+  for (const t of ['keydown', 'keypress', 'keyup', 'click']) $('#b').addEventListener(t, () => seen.push(t[3] === 'c' ? 'C' : t.slice(3, 5)));
+  $('#t').show(); await wait(250); $(o.at ?? '#a').focus(); await keys(o.steps); await wait(250 + (o.busy ?? 0));
+  out(name + ', anchor ' + o.anchor, { ...n, value: $('#b').value || undefined, checked: $('#b').checked || undefined, details: $('#b').open || undefined, hash: location.hash || undefined, field: $('#i').value || undefined, seen: seen.length ? seen.length : 0, open: $('#t').open, act: act() });
+}
+it('K1 held, each anchor, busy 50', async () => { for (const anchor of Object.keys(ANCHORS)) for (const [k, action] of [['div', DIV], ['button', BTN]] as const) await run('K1 Enter held, busy 50, action ' + k, { anchor, action, busy: 50, steps: held('Enter') }); }, 300000);
+it('K2 one key, stopped or passive', async () => { for (const key of ['Enter', ' ']) for (const anchor of Object.keys(ANCHORS)) for (const how of ['stopped', 'passive']) { let done = false; await run('K2 ' + (key === ' ' ? 'Space' : key) + ' ' + how, { anchor, key, steps: once(key), bind: (_, signal) => { const go = (e: KeyboardEvent) => { if (e.key !== key || done) return; done = true; if (how === 'stopped') e.stopPropagation(); $('#a').click(); }; if (how === 'stopped') document.addEventListener('keydown', go, { signal, capture: true }); else $('#a').addEventListener('keydown', go, { signal, passive: true }); } }); } }, 300000);
+it('K3 the click closes, then a character', async () => { for (const attrs of ['', 'persistent']) for (const anchor of ['input', 'mx-text-field']) for (const busy of [0, 200]) await run('K3 Enter clicks and closes, then xy, busy ' + busy + ' ' + attrs, { anchor, attrs, busy, click: () => $('#t').close(), steps: [['down', 'Enter', 40], ['up', 'Enter', 30], ['down', 'x', 30], ['up', 'x', 20], ['down', 'y', 30], ['up', 'y', 0]] }); }, 60000);
+it('K4 held, the click closes', async () => { for (const attrs of ['', 'persistent']) for (const [k, action] of [['div', DIV], ['button', BTN]] as const) for (const busy of [0, 50]) await run('K4 Enter held, the click closes, busy ' + busy + ', action ' + k + ' ' + attrs, { anchor: 'submit', attrs, action, busy, click: () => $('#t').close(), steps: held('Enter') }); }, 60000);
+it('K5 a keydown listener calls close() (#1203)', async () => { for (const [key, anchor] of [['Enter', 'submit'], [' ', 'input'], ['Enter', 'link'], ['Enter', 'input']] as const) for (const then of ['', ' then Enter again', ' then x']) await run('K5 ' + (key === ' ' ? 'Space' : key) + ' closes' + then, { anchor, key, bind: (_, signal) => $('#a').addEventListener('keydown', (e: KeyboardEvent) => { if (e.key === key) $('#t').close(); }, { signal }), steps: [...once(key), ...(then ? once(then.endsWith('x') ? 'x' : 'Enter') : [])] }); }, 60000);
+it('K6 Escape and Tab while the listener runs', async () => { for (const key of ['Escape', 'Tab', 'Enter', 'x']) await run('K6 Enter, busy 200, then ' + key, { anchor: 'input', busy: 200, steps: [...once('Enter'), ['down', key, 30], ['up', key, 0]] }); await run('K6 Escape clicks the action', { anchor: 'submit', key: 'Escape', steps: once('Escape') }); }, 60000);
+it('K7 a click that focuses a field in the slot', async () => { for (const key of ['Enter', ' ']) for (const place of ['action', 'document capture']) { let done = false; await run('K7 ' + (key === ' ' ? 'Space' : key) + ', listener on ' + place, { anchor: 'submit', key, click: () => $('#i').focus(), steps: once(key), bind: (_, signal) => { (place === 'action' ? $('#a') : document).addEventListener('keydown', (e: KeyboardEvent) => { if (e.key === key && !done) { done = true; $('#a').click(); } }, { signal, capture: true }); } }); } }, 60000);
+it('K8 a held key at an item of mx-menu', async () => { for (const cancel of [true, false]) for (const busy of [0, 50, 100]) for (const opener of ['submit', 'plain with popovertarget']) for (let i = 0; i < 2; i++) {
+  document.body.innerHTML = '<form id="f"><button id="b" ' + (opener === 'submit' ? '' : 'type="button" popovertarget="m"') + '>b</button></form><mx-menu id="m"><mx-menu-item id="a">One</mx-menu-item><mx-menu-item>Two</mx-menu-item></mx-menu>'; await nextFrame(); await nextFrame();
+  const n = { items: 0, opener: 0, submits: 0, toggles: 0 }; $('#f').addEventListener('submit', (e: Event) => { e.preventDefault(); n.submits++; }); $('#b').addEventListener('click', () => n.opener++); $('#m').addEventListener('toggle', () => n.toggles++);
+  $('#a').addEventListener('click', (e: Event) => { n.items++; if (cancel) e.preventDefault(); busyFor(busy); });
+  $('#b').focus(); $('#m').showPopover(); await wait(300); $('#a').focus(); await keys(held('Enter')); await wait(400);
+  out('K8 Enter held on an item, click ' + (cancel ? 'canceled' : 'plain') + ', busy ' + busy + ', opener ' + opener + ' #' + i, { ...n, open: $('#m').matches(':popover-open'), act: act() });
+} }, 200000);
+it('K9 the menu, other keys', async () => { for (const [name, steps] of [['Space held', held(' ')], ['Enter twice', [...once('Enter'), ['down', 'Enter', 30], ['up', 'Enter', 0]]], ['Enter then Escape', [...once('Enter'), ...once('Escape')]], ['Enter then x', [...once('Enter'), ...once('x')]]] as Array<[string, Array<[string, string, number]>]>) for (const cancel of [true, false]) {
+  document.body.innerHTML = '<form id="f"><input id="b"><button>s</button></form><mx-menu id="m"><mx-menu-item id="a">One</mx-menu-item><mx-menu-item>Two</mx-menu-item></mx-menu>'; await nextFrame(); await nextFrame();
+  const n = { items: 0, submits: 0, toggles: 0 }; $('#f').addEventListener('submit', (e: Event) => { e.preventDefault(); n.submits++; }); $('#m').addEventListener('toggle', () => n.toggles++);
+  $('#a').addEventListener('click', (e: Event) => { n.items++; if (cancel) e.preventDefault(); busyFor(100); });
+  $('#b').focus(); $('#m').showPopover(); await wait(300); $('#a').focus(); await keys(steps); await wait(500);
+  out('K9 ' + name + ', click ' + (cancel ? 'canceled' : 'plain') + ', busy 100, opener input', { ...n, value: $('#b').value, open: $('#m').matches(':popover-open'), act: act() });
+} }, 60000);

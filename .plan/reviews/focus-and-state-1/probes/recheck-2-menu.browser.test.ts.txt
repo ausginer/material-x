@@ -1,0 +1,47 @@
+import { it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import '../src/menu/menu.ts';
+import '../src/menu/menu-item.ts';
+import '../src/button/button.ts';
+import { nextFrame } from './browser.ts';
+const keys = (commands as any).timedKeys as (steps: Array<[string, string, number]>) => Promise<void>;
+const wait = async (ms: number) => await new Promise((r) => { setTimeout(r, ms); });
+const out = (n: string, v: unknown) => console.log('PROBE ' + server.browser + ' ' + n + ' | ' + JSON.stringify(v));
+const busyFor = (ms: number) => { const end = performance.now() + ms; while (performance.now() < end); };
+const held = (key: string): Array<[string, string, number]> => [['down', key, 500], ...Array.from({ length: 15 }, (): [string, string, number] => ['down', key, 33]), ['up', key, 0]];
+const $ = (s: string): any => document.querySelector(s);
+const act = () => { const e = document.activeElement; return e ? e.localName + (e.id ? '#' + e.id : '') : null; };
+const HOW: Record<string, (item: any, menu: any, signal: AbortSignal) => void> = {
+  'canceled on the item': (i) => i.addEventListener('click', (e: Event) => e.preventDefault()),
+  'canceled on the document': (_, __, signal) => document.addEventListener('click', (e) => e.preventDefault(), { signal }),
+  'canceled on the window, capture': (_, __, signal) => window.addEventListener('click', (e) => e.preventDefault(), { signal, capture: true }),
+  'stopped on the item': (i) => i.addEventListener('click', (e: Event) => e.stopPropagation()),
+  'stopped at once on the menu, capture': (_, m) => m.addEventListener('click', (e: Event) => e.stopImmediatePropagation(), { capture: true }),
+  'stopped on the document, capture': (_, __, signal) => document.addEventListener('click', (e) => e.stopPropagation(), { signal, capture: true }),
+  'stopped above the menu': (_, __, signal) => document.body.addEventListener('click', (e) => e.stopPropagation(), { signal }),
+  'canceled, and the item disables itself': (i) => i.addEventListener('click', (e: Event) => { e.preventDefault(); i.disabled = true; }),
+  'canceled, and the item removes itself': (i) => i.addEventListener('click', (e: Event) => { e.preventDefault(); i.remove(); }),
+  'canceled, and it clicks the next item, which is stopped': (i) => { i.addEventListener('click', (e: Event) => { e.preventDefault(); i.nextElementSibling.click(); }); i.nextElementSibling.addEventListener('click', (e: Event) => e.stopPropagation()); },
+};
+let ends: AbortController | undefined;
+it('P1 a held key at an item', async () => {
+  for (const [how, bind] of Object.entries(HOW)) for (const wrap of [false, true]) for (const [key, busy] of [['Enter', 50], [' ', 50], ['Enter', 0]] as const) {
+    ends?.abort(); ends = new AbortController();
+    const items = '<mx-menu-item id="a">One</mx-menu-item><mx-menu-item id="c">Two</mx-menu-item>';
+    document.body.innerHTML = '<form id="f"><button id="b">b</button></form>' + (wrap ? '<x-w id="w">' + items + '</x-w>' : '<mx-menu id="m">' + items + '</mx-menu>');
+    let menu = $('#m'); if (wrap) { const r = $('#w').attachShadow({ mode: 'open' }); r.innerHTML = '<mx-menu><slot></slot></mx-menu>'; menu = r.firstElementChild; }
+    await nextFrame(); await nextFrame();
+    const n = { items: 0, opener: 0, submits: 0, openerKeys: 0 };
+    $('#f').addEventListener('submit', (e: Event) => { e.preventDefault(); n.submits++; }); $('#b').addEventListener('click', () => n.opener++); $('#b').addEventListener('keydown', () => n.openerKeys++);
+    const item = $('#a'); window.addEventListener('click', (e) => { if (e.composedPath().includes(item)) { n.items++; busyFor(busy); } }, { signal: ends.signal, capture: true });
+    bind(item, menu, ends.signal);
+    $('#b').focus(); menu.showPopover(); await wait(300); item.focus(); await keys(held(key)); await wait(400);
+    out('P1 ' + (key === ' ' ? 'Space' : key) + ' held, busy ' + busy + ', ' + how + (wrap ? ', items passed on' : ''), { ...n, open: menu.matches(':popover-open'), act: act() });
+  }
+}, 300000);
+it('P2 the click focuses the opener itself', async () => { for (const how of ['itself', 'in a task']) for (const key of ['Enter', 'press']) {
+  document.body.innerHTML = '<input id="b" value="abc"><mx-menu id="m"><mx-menu-item id="a">One</mx-menu-item><mx-menu-item id="c">Two</mx-menu-item></mx-menu>'; await nextFrame(); await nextFrame();
+  $('#a').addEventListener('click', (e: Event) => { e.preventDefault(); if (how === 'itself') $('#b').focus(); else setTimeout(() => $('#b').focus()); });
+  $('#b').focus(); $('#m').showPopover(); await wait(300); $('#a').focus(); if (key === 'Enter') await keys([['down', 'Enter', 40], ['up', 'Enter', 0]]); else { const { userEvent } = await import('vitest/browser'); await userEvent.click($('#a')); } await wait(300);
+  out('P2 ' + how + ', by ' + key, { open: $('#m').matches(':popover-open'), act: act() });
+} }, 60000);

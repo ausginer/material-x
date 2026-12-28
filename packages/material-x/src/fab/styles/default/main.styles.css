@@ -102,6 +102,14 @@
     outline-offset: -1px;
   }
 
+  /*
+   * Chromium's own sheet keeps an `<svg>` out of the forcing, and with it the
+   * color that this sheet sets on one in the icon slot.
+   */
+  .icon::slotted(svg) {
+    forced-color-adjust: auto;
+  }
+
   .host:disabled {
     outline-color: GrayText;
     color: GrayText;

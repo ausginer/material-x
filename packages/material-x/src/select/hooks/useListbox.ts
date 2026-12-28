@@ -6,6 +6,7 @@ import {
 } from '@ydinjs/core/element.js';
 import type { ActiveDescendant } from '@ydinjs/core/utils/ActiveDescendant.js';
 import { toggleState } from '@ydinjs/core/utils/DOM.js';
+import { useUnreportedClose } from '../../core/utils/useUnreportedClose.ts';
 import Option from '../option.ts';
 import { isEnabled } from '../utils.ts';
 import type { Selection } from './useSelection.ts';
@@ -88,6 +89,9 @@ export function useListbox(
 
   menu.addEventListener('beforetoggle', ({ newState }) => {
     reflectOpen(newState === 'open');
+  });
+  useUnreportedClose(host, menu, () => {
+    reflectOpen(false);
   });
 
   host.addEventListener('pointerdown', (event) => {

@@ -1,0 +1,44 @@
+import { readFileSync, writeFileSync, existsSync, rmSync, copyFileSync } from 'node:fs';
+import { spawnSync, execFileSync } from 'node:child_process';
+const S='/tmp/claude-1000/s/422360797689/scratchpad', P='/workspaces/worktrees/l/packages/material-x/'; const TH='src/tooltip/hooks/useActionClickFocus.ts', RT='src/tooltip/rich-tooltip.ts', MH='src/menu/hooks/useItemClickFocus.ts';
+const HOOK="useActionClickFocus(this, popover, anchorSlot!, slots.at(-1)!);";
+const rich=['tests/tooltip/rich-tooltip.browser.test.ts','#1170'], menu=['tests/menu/menu.browser.test.ts','#1170'], fwd=['tests/tooltip/tooltip-forwarded.browser.test.ts','by its action'];
+const LET="    if (event.type === 'keydown' && !event.repeat && !isOpen()) {\n      borrowing = undefined;\n      return;\n    }\n";
+const GB="    if (!reached || reached.defaultPrevented) {\n      giveBack();\n    }\n";
+const M={
+ 'no hook':[rich,[[RT,HOOK,""]]],
+ 'no hook, forwarded':[fwd,[[RT,HOOK,""]]],
+ 'no key kept':[rich,[[TH,"      !borrowing ||\n","      true ||\n      !borrowing ||\n"]]],
+ 'Escape kept too':[rich,[[TH,"      event.key === 'Escape' ||\n",""]]],
+ 'canceled, not stopped':[rich,[[TH,"    event.stopImmediatePropagation();\n",""]]],
+ 'stopped, not canceled':[rich,[[TH,"    event.preventDefault();\n",""]]],
+ 'a new press after the close kept too':[rich,[[TH,LET,""]]],
+ 'a new press while open lets go':[rich,[[TH," && !isOpen()) {\n      borrowing",") {\n      borrowing"]]],
+ 'every key in the tooltip kept':[rich,[[TH,"      event.key === 'Escape' ||\n      !event.composedPath().includes(borrowing)\n","      event.key === 'Escape'\n"]]],
+ 'the time never ends':[rich,[[TH,"          borrowing = undefined;\n",""]]],
+ 'the actions assigned alone':[fwd,[[TH,"actionSlot.assignedElements({ flatten: true })","actionSlot.assignedElements()"]]],
+ 'the anchor assigned alone':[fwd,[[TH,"anchorSlot.assignedElements({ flatten: true })","anchorSlot.assignedElements()"]]],
+ 'mine: a repeat after the close taken for a new press':[rich,[[TH," && !event.repeat",""]]],
+ 'mine: keydown alone kept':[rich,[[TH,"['keydown', 'keypress', 'keyup']","['keydown']"]]],
+ 'mine: keyup not kept':[rich,[[TH,"['keydown', 'keypress', 'keyup']","['keydown', 'keypress']"]]],
+ 'mine: listeners in the bubble phase':[rich,[[TH,"keepFromAnchor, { capture: true }","keepFromAnchor"]]],
+ 'menu: no return after a key click':[menu,[[MH,GB,""]]],
+ 'menu: a stopped click not seen':[menu,[[MH,"!reached || reached.defaultPrevented","reached?.defaultPrevented"]]],
+ 'menu: a canceled click not seen':[menu,[[MH,"!reached || reached.defaultPrevented","!reached"]]],
+ 'menu: returned at once after every key click':[menu,[[MH,GB,"    giveBack();\n"]]],
+ 'menu: the task gives back again':[menu,[[MH,"    moved = undefined;\n  };","  };"]]],
+ 'mine, menu: the last click never forgotten':[menu,[[MH,"      reached = undefined;\n\n",""]]],
+ 'mine, menu: no look at whether it is open':[menu,[[MH,"matches(':focus-within') &&\n      host.matches(':popover-open')","matches(':focus-within')"]]],
+ 'mine, menu: it moves no focus':[menu,[[MH,"if (!opener ||","if (true || !opener ||"]]],
+ 'c52':[rich,[[TH,null,S+'/c52-hook.ts']]],
+};
+const [mode,...a]=process.argv.slice(2); const out=S+'/'+a.pop(); const log=(s)=>writeFileSync(out,s+'\n',{flag:'a'});
+const withEdits=(edits,fn)=>{const orig=new Map();try{for(const [f,x,y] of edits){const s=readFileSync(P+f,'utf8');if(!orig.has(f))orig.set(f,s);if(x===null){writeFileSync(P+f,readFileSync(y,'utf8'));continue;}if(s.split(x).length!==2)throw new Error('not applied '+f+' '+s.split(x).length);writeFileSync(P+f,s.replace(x,()=>y));}fn();}finally{for(const [f,s] of orig)writeFileSync(P+f,s);}};
+const gate=()=>{for(;;){const m=JSON.parse(execFileSync('.scripts/coordinator.sh',['status','memory'],{cwd:P+'../..',encoding:'utf8'})).memory.anon;if(m<11000)return;log('  waits, anon '+m);spawnSync('sleep',['20']);}};
+const CFG=P+'zz-recheck.config.ts';
+const vt=(e,args)=>(gate(),0)||spawnSync('aube',['exec','--','vitest','run','-c',mode==='probe'?'zz-recheck.config.ts':'vitest.config.ts',...args],{cwd:P,env:{...process.env,MX_TEST_ENGINES:e,NO_COLOR:'1'},encoding:'utf8',maxBuffer:1<<28});
+const json=(e,args)=>{const j=S+'/r.json';if(existsSync(j))rmSync(j);const r=vt(e,['--project','browser*','--project','spec*','--reporter=json','--outputFile='+j,...args]);try{const d=JSON.parse(readFileSync(j,'utf8'));const t=d.testResults.flatMap(x=>x.assertionResults);const c=(s)=>t.filter(x=>x.status===s).length;const f=t.filter(x=>x.status==='failed');log(e+' exit '+r.status+': '+f.length+' failed, '+c('passed')+' passed, '+(t.length-f.length-c('passed'))+' other'+d.testResults.filter(x=>x.message).map(x=>'\n    FILE '+x.name.split('/').pop()+' '+x.message.slice(0,300)).join('')+f.map(x=>'\n    x '+x.title+'\n        '+(x.failureMessages[0]??'').split('\n')[0].slice(0,200)).join(''));}catch{log(e+' exit '+r.status+' NO RESULT '+String(r.stdout).slice(-1500)+String(r.stderr).slice(-800));}};
+if(mode==='probe'){const [file,mut,engines]=a;const T=P+'tests/zz-recheck.browser.test.ts';copyFileSync(file,T);copyFileSync(S+'/zz-config.ts',CFG);try{withEdits(mut==='head'?[]:M[mut][1],()=>{for(const e of engines.split(',')){log('\n== '+mut+', '+e);const r=vt(e,['--silent=false','--project','browser*','tests/zz-recheck.browser.test.ts']);const l=(r.stdout+r.stderr).split('\n');log(l.filter(x=>x.includes('PROBE ')).map(x=>x.replace(/^.*?PROBE \w+ /,'')).join('\n'));log('exit '+r.status+' '+l.filter(x=>/Error|Tests  |Unhandled/.test(x)).slice(0,20).join(' ; '));}});}finally{rmSync(T);rmSync(CFG);}}
+if(mode==='suite'){for(const e of a[0].split(',')){log('\n== suite '+a.slice(1).join(' ')+', '+e);json(e,a.slice(1));}}
+if(mode==='mut'){for(const [n,[[f,t],edits]] of Object.entries(M)){log('\n## '+n);try{withEdits(edits,()=>{for(const e of a[0].split(','))json(e,t?[f,'-t',t]:[f]);});}catch(x){log(String(x));}}}
+log('DONE '+mode+' '+execFileSync('git',['status','--short'],{cwd:P,encoding:'utf8'}));

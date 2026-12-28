@@ -1,0 +1,29 @@
+diff --git a/packages/material-x/src/menu/hooks/useItemClickFocus.ts b/packages/material-x/src/menu/hooks/useItemClickFocus.ts
+index 105bd2e03..48f7f6bd2 100644
+--- a/packages/material-x/src/menu/hooks/useItemClickFocus.ts
++++ b/packages/material-x/src/menu/hooks/useItemClickFocus.ts
+@@ -39,12 +39,13 @@ export function useItemClickFocus(
+     (event) => {
+       const items = getItems();
+       const clicked = items.find((item) => event.composedPath().includes(item));
++      const focused = items.find((item) => item.matches(':focus-within'));
+ 
+       if (
+         !opener ||
+         !clicked ||
+         clicked.disabled ||
+-        !host.matches(':focus-within')
++        !focused
+       ) {
+         return;
+       }
+@@ -52,9 +53,6 @@ export function useItemClickFocus(
+       // The menu can open again, from another element, before the tasks below.
+       // oxlint-disable-next-line ydin/no-alias -- `opener` is written later
+       const target = opener;
+-      const focused =
+-        items.find((item) => item.matches(':focus-within')) ?? clicked;
+-
+       target.focus({ preventScroll: true });
+ 
+       // The menu closes on the `click` in a task that its later listener

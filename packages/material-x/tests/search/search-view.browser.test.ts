@@ -160,11 +160,20 @@ describe.each(CLOSINGS)(
     it('should fire close once at the host', async () => {
       const view = await createView({ layout });
       const close: Mock<EventListener> = vi.fn();
-      view.view.addEventListener('close', close);
+      // The browser fires a dialog's `close` in a task of its own, which can
+      // come after any number of frames.
+      const closed = new Promise<void>((resolve) => {
+        view.view.addEventListener('close', (event) => {
+          close(event);
+          resolve();
+        });
+      });
       await open(view);
       await userEvent.keyboard('abc');
       await closeBy(how, view);
-      await nextFrame();
+      await closed;
+      // A second `close` would come in these.
+      await nextPaint();
 
       expect(close).toHaveBeenCalledOnce();
     });

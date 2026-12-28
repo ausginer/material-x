@@ -1,0 +1,26 @@
+import { it } from 'vitest';
+import { server, userEvent } from 'vitest/browser';
+import '../src/menu/menu.ts'; import '../src/menu/menu-item.ts'; import '../src/tooltip/rich-tooltip.ts'; import '../src/dialog/dialog.ts';
+import { nextFrame } from './browser.ts';
+const wait = async (ms: number) => await new Promise((r) => { setTimeout(r, ms); });
+const out = (n: string, v: unknown) => console.log('PROBE ' + server.browser + ' ' + n + ' | ' + JSON.stringify(v));
+const $ = (s: string): any => document.querySelector(s);
+const act = () => { const e = document.activeElement; return e ? e.localName + (e.id ? '#' + e.id : '') : null; };
+const KINDS: Record<string, string> = {
+  tooltip: '<mx-rich-tooltip id="t"><button id="b" type="button">b</button><span slot="supporting-text">T</span><button type="button" id="a" slot="action">Go</button></mx-rich-tooltip>',
+  menu: '<button id="b">b</button><mx-menu id="t"><mx-menu-item id="a">One</mx-menu-item><mx-menu-item>Two</mx-menu-item></mx-menu>',
+};
+const DIALOGS: Record<string, string> = { dialog: '<dialog id="d"><button id="in">in</button></dialog>', 'mx-dialog': '<mx-dialog id="d" aria-label="D"><button id="in">in</button></mx-dialog>' };
+it('S', async () => {
+  for (const [kind, html] of Object.entries(KINDS)) for (const [name, dialog] of Object.entries(DIALOGS)) for (const how of ['Enter', 'a press']) {
+    document.body.innerHTML = html + dialog; await nextFrame(); await nextFrame();
+    const t = $('#t'); let closes = 0, toggles = 0; t.addEventListener('close', (e: Event) => { if (e.target === t) closes++; }); t.addEventListener('toggle', (e: any) => { if (e.newState === 'closed') toggles++; });
+    $('#a').addEventListener('click', () => { $('#d').showModal(); });
+    $('#b').focus(); if (kind === 'tooltip') t.show(); else t.showPopover(); await wait(400); $('#a').focus();
+    if (how === 'Enter') await userEvent.keyboard('{Enter}'); else await userEvent.click($('#a'));
+    await wait(600); const under = { open: kind === 'tooltip' ? t.open : t.matches(':popover-open'), box: Math.round($('#a').getBoundingClientRect().width), closes };
+    $('#d').close(); await wait(700); const after = act();
+    const before = document.activeElement; $('#a').focus(); const canTake = document.activeElement !== before;
+    out('S ' + kind + ', ' + name + ', ' + how, { under, after, closes, toggles, contentTakesFocus: canTake });
+  }
+}, 120000);
