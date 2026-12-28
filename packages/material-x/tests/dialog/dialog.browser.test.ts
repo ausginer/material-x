@@ -25,6 +25,11 @@ import {
   readDialog,
   recordClosing,
 } from '../moved-dialog.fixtures.ts';
+import {
+  createLongText,
+  isAtEnd,
+  stopsAtScroller,
+} from '../scroller.fixtures.ts';
 import { findRole } from '../search/search.a11y.ts';
 import {
   createDialog,
@@ -516,6 +521,50 @@ describe('mx-dialog scrolling (D4)', () => {
     await nextFrame();
 
     expect(dialog.dialog.getBoundingClientRect().top).toBe(before);
+  });
+});
+
+describe.each([
+  ['basic', undefined],
+  ['full-screen', 'full-screen'],
+] as const)('mx-dialog long text, %s (#1051)', (_, layout) => {
+  it('should scroll from the keyboard after Tab from the dialog, where the browser stops at a scroller', async ({
+    skip,
+  }) => {
+    skip(!(await stopsAtScroller()), 'the browser stops at no scroller');
+    const dialog = await createDialog({
+      layout,
+      content: createLongText(),
+      actions: [],
+    });
+    await open(dialog);
+    const content = part(dialog.host, '.content');
+    const opened = deepActiveElement();
+    await userEvent.keyboard(TAB);
+
+    expect([opened, deepActiveElement()]).toEqual([dialog.dialog, content]);
+
+    await userEvent.keyboard('{End}');
+    await expect.poll(() => isAtEnd(content)).toBe(true);
+  });
+
+  it('should focus the first action at the opening', async () => {
+    const dialog = await createDialog({ layout, content: createLongText() });
+    await open(dialog);
+
+    expect(focusedHost()).toBe(dialog.actions[0]);
+  });
+
+  it('should focus a text with tabindex="0" at the opening, and scroll from the keyboard', async () => {
+    const text = createLongText();
+    text.tabIndex = 0;
+    const dialog = await createDialog({ layout, content: text });
+    await open(dialog);
+
+    expect(deepActiveElement()).toBe(text);
+
+    await userEvent.keyboard('{End}');
+    await expect.poll(() => isAtEnd(part(dialog.host, '.content'))).toBe(true);
   });
 });
 
