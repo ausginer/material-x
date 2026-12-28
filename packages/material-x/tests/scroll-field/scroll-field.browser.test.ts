@@ -1,6 +1,7 @@
 import { describe, expect, it, onTestFinished, vi } from 'vitest';
 import { commands, server, userEvent } from 'vitest/browser';
 import type ScrollField from '../../src/scroll-field/scroll-field.ts';
+import '../../src/text-field/text-field.ts';
 import { centreOf, nextFrame } from '../browser.ts';
 import {
   countChanges,
@@ -704,13 +705,20 @@ describe('The form', () => {
       expect(await countSubmits(form, field, '{Enter}7{Enter}')).toBe(0);
     });
 
-    it('should submit from a native text field beside a scrolled field', async () => {
-      const { form } = await createFieldInForm();
-      const input = document.createElement('input');
-      form.append(input);
+    it.each([
+      { mode: 'scroll', submits: 1 },
+      { mode: 'input', submits: 0 },
+    ])(
+      'should submit $submits times from an mx-text-field beside a field in $mode',
+      async ({ mode, submits }) => {
+        const { form } = await createFieldInForm({ mode });
+        const textField = document.createElement('mx-text-field');
+        form.append(textField);
+        await nextFrame();
 
-      expect(await countSubmits(form, input)).toBe(1);
-    });
+        expect(await countSubmits(form, textField)).toBe(submits);
+      },
+    );
   });
 });
 
@@ -792,17 +800,29 @@ describe('The hint of the Enter key', () => {
     "should be the text field's in %s, with its change and its removal",
     async (mode) => {
       const field = await createField({ mode });
-      const text = getText(field);
-      const hints = [text.enterKeyHint];
+      const read = () => getText(field).getAttribute('enterkeyhint');
+      const hints = [read()];
 
       field.setAttribute('enterkeyhint', 'done');
-      hints.push(text.enterKeyHint);
-      field.enterKeyHint = 'next';
-      hints.push(text.enterKeyHint);
+      hints.push(read());
+      field.setAttribute('enterkeyhint', 'next');
+      hints.push(read());
       field.removeAttribute('enterkeyhint');
-      hints.push(text.enterKeyHint);
+      hints.push(read());
 
-      expect(hints).toStrictEqual(['', 'done', 'next', '']);
+      expect(hints).toStrictEqual([null, 'done', 'next', null]);
+    },
+  );
+
+  // Playwright's WebKit on Linux has no `enterKeyHint`.
+  it.skipIf(!('enterKeyHint' in HTMLElement.prototype))(
+    "should be the one that a script sets on the host's enterKeyHint",
+    async () => {
+      const field = await createField();
+
+      field.enterKeyHint = 'send';
+
+      expect(getText(field).enterKeyHint).toBe('send');
     },
   );
 
@@ -811,7 +831,7 @@ describe('The hint of the Enter key', () => {
 
     field.mode = 'input';
 
-    expect(getText(field).enterKeyHint).toBe('done');
+    expect(getText(field).getAttribute('enterkeyhint')).toBe('done');
   });
 });
 

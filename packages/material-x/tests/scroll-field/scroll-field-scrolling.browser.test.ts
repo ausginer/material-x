@@ -1,4 +1,4 @@
-import { describe, expect, it, onTestFinished } from 'vitest';
+import { describe, expect, it, onTestFinished, vi } from 'vitest';
 import { commands, server, userEvent } from 'vitest/browser';
 import type ScrollField from '../../src/scroll-field/scroll-field.ts';
 import { centreOf, nextFrame, setReducedMotion } from '../browser.ts';
@@ -675,6 +675,88 @@ describe('A notch of the wheel', { tags: ['playwright'] }, () => {
     await whenRested(field);
 
     expect({ value: field.value, log }).toStrictEqual({ value: 40, log: [] });
+  });
+});
+
+describe('The glide of a notch', () => {
+  /**
+   * Stands in for the browser's scrolling: the test alone gives the wheel's
+   * event, the scroll positions and the `scrollend`. `goings` are the
+   * positions that the field scrolls to by itself.
+   */
+  async function createGlide() {
+    const field = await createField({ value: '40' });
+    const scroller = getScroller(field);
+    const goings: Array<number | undefined> = [];
+    const spy = vi.spyOn(scroller, 'scrollTo');
+    spy.mockImplementation((options?: ScrollToOptions | number) => {
+      goings.push(typeof options === 'object' ? options.top : options);
+    });
+    field.shadowRoot!.addEventListener(
+      'scrollend',
+      (event) => {
+        if (event.isTrusted) {
+          event.stopPropagation();
+        }
+      },
+      { capture: true },
+    );
+
+    return {
+      goings,
+      notch: () => {
+        scroller.dispatchEvent(new WheelEvent('wheel', { deltaY: NOTCH }));
+      },
+      /** Moves the scroll position by `way`, and waits for its event. */
+      scroll: async (way: number) => {
+        const scrolled = new Promise((resolve) => {
+          scroller.addEventListener('scroll', resolve, { once: true });
+        });
+        scroller.scrollTop += way;
+        await scrolled;
+      },
+      end: () => {
+        scroller.dispatchEvent(new Event('scrollend'));
+      },
+    };
+  }
+
+  it('should make no scroll of its own at a scrollend a row or more before the place that the notch asked for', async () => {
+    const { goings, notch, scroll, end } = await createGlide();
+    notch();
+    await scroll(20);
+    await scroll(25);
+
+    end();
+
+    expect(goings).toStrictEqual([]);
+  });
+
+  it('should go on at once after a last step of 10 pixels to the place that the notch asked for', async () => {
+    const { goings, notch, scroll } = await createGlide();
+    notch();
+    await scroll(40);
+    await scroll(70);
+    const before = [...goings];
+
+    await scroll(10);
+
+    expect({ before, goings }).toStrictEqual({
+      before: [],
+      goings: [43 * ROW],
+    });
+  });
+
+  it('should not go on at once after two notches that the browser scrolls without a glide', async () => {
+    const { goings, notch, scroll, end } = await createGlide();
+    notch();
+    notch();
+    await scroll(NOTCH);
+    await scroll(NOTCH);
+
+    end();
+
+    expect(goings).toStrictEqual([]);
   });
 });
 

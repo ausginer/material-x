@@ -1,13 +1,12 @@
-// Whether the way back of the scroll field (#956) is the field's or the browser's: notches of a real wheel, in five containers.
+// Whether the way back of the scroll field (#956) is the field's or the browser's: notches of a real wheel, in three containers.
 //
 // field:  the story "Long list" as it is.
 // plain:  a scroll container of the same size and rows in the field's place, without a script.
 // script: the plain one with one listener, which scrolls smoothly on to the next row when a glide is about to end.
-// near:   the field, whose `scrollend` counts for a notch only within a row of the place that the notch asked for.
-// both:   near, and a glide that has reached that place is over, however large its last step was.
+// Its variants "near" and "both", which tried two conditions in the field's script, are at 2c44640ea. The field has them now.
 //
 // Xvfb :97 -screen 0 1280x1000x24 &
-// DISPLAY=:97 node .plan/scroll-field-1/probes/way-back-control.ts <field|plain|script|near|both> <acts> [port] [engine]
+// DISPLAY=:97 node .plan/scroll-field-1/probes/way-back-control.ts <field|plain|script> <acts> [port] [engine]
 //
 // <acts> is a list such as 20x165x60,1x0x30: notches, ms between them, and how many series.
 //
@@ -34,31 +33,6 @@ const browser = await { chromium, firefox, webkit }[name].launch({
   ...(name === 'chromium' ? { channel: 'chromium' } : {}),
 });
 const page = await browser.newPage({ viewport: { width: 1000, height: 500 } });
-let patched = 0;
-if (variant === 'near' || variant === 'both') {
-  await page.route('**/useScrolling.ts*', async (route) => {
-    const response = await route.fetch();
-    let body = (await response.text()).replace(
-      /turn\.isNotch && turn\.scrolls > 1/,
-      (text) => {
-        patched += 1;
-        return (
-          text + ' && Math.abs(scroller.scrollTop - turn.asked) < rowHeight()'
-        );
-      },
-    );
-    if (variant === 'both') {
-      body = body.replace(
-        /way <= GLIDE_END && \(way < previous \|\| left < 2\)/,
-        () => {
-          patched += 1;
-          return '(left < 2 || (way <= GLIDE_END && way < previous))';
-        },
-      );
-    }
-    await route.fulfill({ response, body });
-  });
-}
 await page.goto(
   `http://127.0.0.1:${port}/iframe.html?viewMode=story&id=selection-scroll-field--long-list`,
 );
@@ -171,9 +145,6 @@ const at = await page.evaluate((variant) => {
       box.height / 2,
   ];
 }, variant);
-if (patched !== ({ near: 1, both: 2 }[variant] ?? 0)) {
-  throw new Error('the change was made ' + patched + ' times');
-}
 for (const act of acts.split(',')) {
   const [count, gap, series] = act.split('x').map(Number);
   const out = [];

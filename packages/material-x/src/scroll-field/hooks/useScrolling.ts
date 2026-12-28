@@ -29,18 +29,14 @@ export type Scrolling = Readonly<{
 }>;
 
 /** What the wheel asked for since the field last went to a row or rested. */
-type Turn = {
+type Turn = Readonly<{
   /** The place where the turn began. */
-  readonly start: number;
+  start: number;
   /** The scroll position that its steps ask for together. */
-  readonly asked: number;
-  /** 1 is towards the end of the list, and -1 towards its start. */
-  readonly direction: number;
-  /** Whether the last step asked for a row or more, as a notch does. */
-  readonly isNotch: boolean;
-  /** The scroll events since the last step. More than one are a glide. */
-  scrolls: number;
-};
+  asked: number;
+  /** The pixels of its last step, negative towards the start of the list. */
+  delta: number;
+}>;
 
 const REDUCED_MOTION = matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -195,6 +191,18 @@ export function useScrolling(
       scrollTo(next, REDUCED_MOTION.matches ? 'instant' : 'smooth');
     }
   };
+  /** Whether the last step asked for a row or more, as a notch does. */
+  const isNotch = ({ delta }: Turn) => Math.abs(delta) >= rowHeight();
+  /**
+   * Whether the last scroll event is the glide of a notch, less than a row from
+   * the place that the notches asked for. Without a glide, the position leaps
+   * by a whole notch or more. The field's own way, which a notch can interrupt,
+   * ends a row or more before that place.
+   */
+  const isGlideNearEnd = (current: Turn) =>
+    isNotch(current) &&
+    way < Math.abs(current.delta) - 1 &&
+    Math.abs(top - current.asked) < rowHeight();
   /** The place that the user's scrolling ends at. */
   const aim = () => {
     const closest = placeAt(0);
@@ -203,13 +211,13 @@ export function useScrolling(
       return closest;
     }
 
-    const { start, asked, direction, isNotch } = turn;
+    const { start, asked, delta } = turn;
 
-    if (isNotch) {
+    if (isNotch(turn)) {
       // The first row that isn't before the position asked for, nor behind the
       // one that is reached. An engine can round either by a pixel.
       const next =
-        direction > 0
+        delta > 0
           ? Math.ceil((Math.max(asked, scroller.scrollTop) - 1) / rowHeight())
           : Math.floor((Math.min(asked, scroller.scrollTop) + 1) / rowHeight());
 
@@ -218,7 +226,7 @@ export function useScrolling(
 
     // No step is without an effect.
     return closest === start
-      ? clamp(start + direction, 0, places - 1)
+      ? clamp(start + Math.sign(delta), 0, places - 1)
       : closest;
   };
   /** Goes to a row, or ends the movement on the one in the middle. */
@@ -330,20 +338,14 @@ export function useScrolling(
 
     take(indexAt(middle));
 
-    if (turn?.isNotch) {
-      const left = Math.abs(top - turn.asked);
-      turn.scrolls += 1;
-
-      // The glide is about to end near its position, and the field goes on
-      // without a stop. The end of the field's own way is elsewhere.
-      if (
-        turn.scrolls > 1 &&
-        left < rowHeight() &&
-        way <= GLIDE_END &&
-        (way < previous || left < 2)
-      ) {
-        travel(aim());
-      }
+    // The glide slows down, or has reached its place, also with a large step
+    // when the frames are late. The field goes on without a stop.
+    if (
+      turn &&
+      isGlideNearEnd(turn) &&
+      (Math.abs(top - turn.asked) < 2 || (way <= GLIDE_END && way < previous))
+    ) {
+      travel(aim());
     }
   });
   scroller.addEventListener('scrollend', () => {
@@ -353,8 +355,9 @@ export function useScrolling(
 
     if (turn) {
       // A notch without a glide, and a smaller step, can have another one after
-      // it, and the field waits.
-      if (turn.isNotch && turn.scrolls > 1) {
+      // it, and the field waits. At the end of the field's own way, the glide
+      // of the notch that interrupted it is still to come.
+      if (isGlideNearEnd(turn)) {
         travel(aim());
       }
     } else if (speed <= RUN_OUT_SPEED && distanceTo(placeAt(0)) >= 1) {
@@ -388,9 +391,7 @@ export function useScrolling(
       turn = {
         start,
         asked: clamp(from + deltaY, 0, (places - 1) * height),
-        direction: Math.sign(deltaY),
-        isNotch: Math.abs(deltaY) >= height,
-        scrolls: 0,
+        delta: deltaY,
       };
       // The wheel takes over from the field's own way. A scroll to end that way
       // makes Firefox drop the glide.

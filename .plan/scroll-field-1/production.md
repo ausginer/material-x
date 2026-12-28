@@ -27,23 +27,41 @@ The implementer's report on `mx-scroll-field` (#956), 2026-12-28, by the [plan](
 
 ## Readings
 
-**Rows.** In Chromium: 171 rows of the field's behavior, 13 of its tokens, the suites that list elements, 24 of core's `useImplicitSubmission`, and the package's 610 Node rows. After the merge of `main` at `afc77c186`, the package's whole `browser` and `spec` projects had 3 failed rows and 11,107 passed: one of the sortable list's state layer and two of the navigation rail's FAB, none of them this unit's. Alone, the two files passed one of two runs. The other failed another row of the state layer, whose opacity was read on its way. The other engines and the visual rows weren't run. The visual rows have no baselines yet: the pull request's label `record-baselines` proposes them. I looked at an image of each.
+**Rows.** In Chromium: 176 rows of the field's behavior, 13 of its tokens, the suites that list elements, 24 of core's `useImplicitSubmission`, and the package's 610 Node rows. After the merge of `main` at `afc77c186`, the package's whole `browser` and `spec` projects had 3 failed rows and 11,107 passed: one of the sortable list's state layer and two of the navigation rail's FAB, none of them this unit's. Alone, the two files passed one of two runs. The other failed another row of the state layer, whose opacity was read on its way. After the repair below, the field's two files of behavior passed in Chromium, Firefox and WebKit. The package's whole projects weren't run again. Three rows on the Enter key's hint had failed in WebKit, because Playwright's WebKit on Linux has no `enterKeyHint`. They now read the attribute, and a row of its own reads the property where the engine has it. The visual rows weren't run in this pass. The visual rows have no baselines yet: the pull request's label `record-baselines` proposes them. I looked at an image of each.
 
-**Mutations.** Each of the ten that the plan names, and three more, fails a row of the suite that holds its property ([output](checks/production-mutations.txt)).
+**Mutations.** Each one that the plan names, and four more, fails a row of the suite that holds its property ([output](checks/production-mutations.txt)).
 
 **Two notches 350 to 460ms apart** ([output](checks/production-second-notch.txt)): 96 runs in the three engines, and none loses a notch. In Chromium 2 of 8 runs at 350ms went 5 numbers, because the second notch came before the last step of the first and the two were rounded together. The others went 6, or 4 in WebKit.
 
 **Notches of a real wheel** ([output](checks/production-going-on.txt)):
 
 - One notch goes 3 numbers in Chromium and Firefox, and 2 in WebKit.
-- 8 runs of 8 quick notches: the longest pause after the last one is 36ms in Chromium and 35ms in WebKit. **In Firefox one run of the 8 has 63ms, above the plan's 60ms.** The other seven have at most 59ms.
-- **20 notches 165ms apart went back once, by 74px, in one of 3 runs in Chromium.** The plan expects no way back. Firefox and WebKit had none.
+- 8 runs of 8 quick notches: the longest pause after the last one is 36ms in Chromium, 35ms in WebKit and 63ms in Firefox. **Firefox's pause is no defect,** by the [architect's readings](scroll-field-plan.md#after-productions-readings): row S17's limit is now four frames, 67ms. After the repair the longest is 35, 30 and 53ms ([output](checks/production-repaired.txt)).
+- 20 notches 165ms apart went back once, by 74px, in one of 3 runs in Chromium. The next paragraphs have the cause and the repair.
 
-**The way back in Chromium** ([output](checks/production-way-back.txt)). 14 more series had none. With ten busy loops beside the browser, 2 of 30 series went back, by 25px and 36px. In both traces the field made no scroll of its own within 220ms of it: a notch lands after an earlier smooth scroll, and Chromium draws its position behind the last one for a frame or two. So the field's code has no step to leave out there. Why Chromium does it wasn't read. The field rested on a number at or after the place that the wheel asked for in every series.
+**The way back in Chromium was a defect of the field's code** ([the readings before the repair](checks/production-way-back-control.txt)). When a notch comes during the field's own way, that way ends with a `scrollend`. The field took it for the end of the notch's glide and scrolled on at once, while the browser still had the glide to make. The next notch then came during that way too, and so on. **The stop of about 250ms after a notch was a second defect:** a glide whose last step was larger than 6px gave no sign, and the field waited for its 200ms.
+
+**The repair,** in `useScrolling.ts`:
+
+- The field goes on after a notch only within a row of the place that the notches asked for. Its own way ends a row or more before that place, so that end is no sign.
+- A glide that has reached the place is over, however large its last step was.
+- A scroll event that moves by a whole notch or more is a leap and no glide. This replaces the count of the scroll events since the last notch. With the second rule, that count would take two quick notches without a glide for a glide, when both scroll events come after both notches, and round them too early. The architect's trial had the count.
+
+| Chromium, a real wheel, a busy machine ([output](checks/production-way-back-repaired.txt)) | Before, at the same time | Repaired |
+| --- | --- | --- |
+| 20 notches 165ms apart: series that went back | 1 of 50, by 99px | 0 of 130 |
+| The same: series that stopped for more than 100ms after the last notch | 2 of 50 | 0 of 130 |
+| One notch: runs that stopped for more than 100ms | 0 of 110 | 0 of 310 |
+
+The stop after a single notch didn't show in today's 110 runs of the code before the repair, so today's readings of one notch don't compare the two. The architect read it in 8 of 450, and a browser row holds its cause.
+
+**The two faults that the owner named in the prototype** didn't come back. The rows that hold a number to one growth (S14) pass in the three engines, and the row that compares a fling with a plain scroll container (S15) passes in Chromium, the one engine that takes a dispatched touch. In Firefox the flings of a finger end where the scrolling ends, with one `change` each ([output](checks/production-repaired.txt)). Nobody has tried the repaired field on a phone.
+
+**Open: a way back of 3px in Chromium without a glide.** With smooth scrolling turned off, 20 notches 165ms apart went back by 3px in the one run before the repair and in the one run after it. The cause wasn't read. The plan's readings are of a wheel with a glide, and don't cover it.
 
 **Flings of a finger in Firefox** ([output](checks/production-firefox-finger.txt)): one, two and three flings, and one on a busy page, end where the scrolling ends, with one `change` each and no jump back.
 
-**Size,** Brotli, by `just size`: 7,496 bytes for `scroll-field/scroll-field`, and 64,108 for `complete` with it. P1 had 6,478 and 60,326, on an older `main`. The growth of `complete` without the field wasn't read.
+**Size,** Brotli, by `just size` before the repair: 7,496 bytes for `scroll-field/scroll-field`, and 64,108 for `complete` with it. After it, `complete` is 64.12 kB. P1 had 6,478 and 60,326, on an older `main`. The growth of `complete` without the field wasn't read.
 
 ## The probes
 
@@ -58,4 +76,4 @@ aube exec storybook dev --config-dir ../../.storybook -h 0.0.0.0 -p 6137 --ci
 
 ## For the architect
 
-- Whether the way back in Chromium and the one pause of 63ms in Firefox join `repo:RD-225`'s known limits. **Answered 2026-12-28 by the architect:** neither does. The way back is a defect of the field's code, so the paragraph above that finds no step to leave out doesn't hold, and the pause is none. The [plan](scroll-field-plan.md#after-productions-readings) has the readings and what is owed. [`repo:RD-264`](../decisions/RD-264.md) decides the change in core.
+- Whether the way back in Chromium and the one pause of 63ms in Firefox join `repo:RD-225`'s known limits. **Answered 2026-12-28 by the architect:** neither does. The way back is a defect of the field's code, and the pause is none. The [plan](scroll-field-plan.md#after-productions-readings) has the readings and what is owed. [`repo:RD-264`](../decisions/RD-264.md) decides the change in core.
