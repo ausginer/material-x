@@ -1,0 +1,13 @@
+// Presses each key in a headed browser under Xvfb, by XTEST and by Playwright. Build core first, start `Xvfb :97`, put the three
+// files in one directory without the .txt and the prefix (keys.py, page.html, run.cjs), replace the two paths, and run `node run.cjs firefox`.
+const {createRequire}=require('module');const r=createRequire('<the worktree>/packages/material-x/package.json');let pw;try{pw=r('playwright')}catch{pw=createRequire('<the worktree>/package.json')('playwright')}
+const http=require('http'),fs=require('fs'),{execFileSync}=require('child_process');
+const srv=http.createServer((q,s)=>{const u=q.url.split('?')[0];const p=u==='/'?'<this directory>/page.html':'<the worktree>/packages/core'+u;try{const b=fs.readFileSync(p);s.setHeader('content-type',p.endsWith('.js')?'text/javascript':'text/html');s.end(b)}catch{s.statusCode=404;s.end()}}).listen(0,async()=>{
+ const e=process.argv[2];const b=await pw[e].launch({headless:false,env:{...process.env,DISPLAY:':97'},...(e==='chromium'?{args:['--no-sandbox']}:{})});
+ try{const g=await b.newPage();g.on('pageerror',x=>console.log('pageerror',x.message));await g.goto('http://localhost:'+srv.address().port+'/');await g.waitForFunction('window.ready');console.log(e,b.version());
+ let first=true;const key=k=>{execFileSync('python3',['<this directory>/keys.py',':97',k,...(first?['focus']:[])]);first=false};
+ for(const how of ['x','playwright'])for(const id of ['native','hook'])for(const k of ['Enter','Shift+Enter','Control+Enter','Alt+Enter','Meta+Enter',...(how==='x'?['KPEnter','Control+KPEnter']:[])]){
+  await g.bringToFront();await g.click('#'+id);await g.evaluate('log.length=0');
+  if(how==='x')key(k);else await g.keyboard.press(k);await g.waitForTimeout(300);
+  console.log(how.padEnd(10),id.padEnd(6),k.padEnd(13),(await g.evaluate('log.filter(x=>!/keydown.(Shift|Control|Alt|Meta|OS)/.test(x))')).join(', '));}
+ }finally{await b.close();srv.close();}});

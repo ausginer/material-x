@@ -1,0 +1,23 @@
+import { readFileSync, writeFileSync } from 'node:fs';
+const [root, name] = process.argv.slice(2);
+const src = root + '/packages/material-x/src/';
+const F = { s: 'slider/hooks/useSliderARIA.ts', u: 'core/utils/hasSlottedContent.ts', r: 'core/utils/useARIAReferences.ts' };
+const sub = (f, from, to) => { const x = src + F[f]; const t = readFileSync(x, 'utf8'); const n = t.split(from).length - 1; if (n !== 1) throw new Error(name + ': ' + n + ' matches of ' + from); writeFileSync(x, t.replace(from, () => to)); };
+const READ = 'hasSlottedContent(labelSlot)';
+const LISTEN = "labelSlot.addEventListener('slotchange', resolveReferences);";
+const M = {
+  'base': () => sub('s', READ, '(void hasSlottedContent, labelSlot.assignedElements().length > 0)'),
+  'forwarded-left-out': () => sub('s', READ, "(void hasSlottedContent, labelSlot.assignedNodes().some((n) => !(n instanceof HTMLSlotElement && n.getRootNode() instanceof ShadowRoot)))"),
+  'elements-only': () => sub('s', READ, '(void hasSlottedContent, labelSlot.assignedElements({ flatten: true }).length > 0)'),
+  'no-white-space': () => sub('s', READ, "(void hasSlottedContent, labelSlot.assignedNodes({ flatten: true }).some((n) => n.textContent!.trim() !== ''))"),
+  'every-slot-left-out': () => sub('s', READ, "(void hasSlottedContent, labelSlot.assignedNodes({ flatten: true }).some((n) => !(n instanceof HTMLSlotElement)))"),
+  'one-wrapper-only': () => sub('s', READ, "(void hasSlottedContent, labelSlot.assignedNodes().some((n) => !(n instanceof HTMLSlotElement && n.getRootNode() instanceof ShadowRoot) || n.assignedNodes().length > 0 || n.childNodes.length > 0))"),
+  'aria-label-first': () => sub('s', 'if (' + READ + ')', "if (!host.ariaLabel?.trim() && " + READ + ')'),
+  'label-over-aria-label': () => sub('s', 'return host.ariaLabel?.trim()', 'return host.ariaLabel?.trim() && !innards.labels.length'),
+  'never-container': () => sub('s', READ, '(void hasSlottedContent, false)'),
+  'no-slotchange': () => sub('s', LISTEN, ''),
+  'own-slotchange': () => sub('s', LISTEN, "labelSlot.addEventListener('slotchange', (event) => { if (event.target === labelSlot) resolveReferences(); });"),
+  'no-connection': () => sub('r', 'useConnected(host, resolve);', "queueMicrotask(resolve); void useConnected;"),
+  'first-connection': () => sub('r', 'useConnected(host, resolve);', 'let read = false; useConnected(host, () => { if (!read) { read = true; resolve(); } });'),
+};
+M[name]();

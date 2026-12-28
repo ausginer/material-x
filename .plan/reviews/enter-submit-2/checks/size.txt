@@ -1,0 +1,9 @@
+Brotli bytes by size-limit in packages/material-x, at da0104ebd, 2026-12-26.
+"main's branches" is the unit's WeakSet and isSubmitButton with the activation's own reading of the type, as main has it.
+
+entry                              head   main's branches
+button/button                      8151       8103
+button/icon-button                 8432       8463
+text-field/text-field             12449      12507
+text-field/multiline-text-field    5832       5832
+complete                          58134      58168

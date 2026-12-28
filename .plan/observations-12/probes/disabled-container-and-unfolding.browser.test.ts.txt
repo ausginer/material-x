@@ -1,0 +1,91 @@
+/* The architect's probe for #1185 and #1186, 2026-12-27. It ran in packages/material-x/tests/ at cf722139f, with
+ *   MX_TEST_ENGINES=chromium,firefox,webkit vitest run -c vitest.config.ts --silent=false --reporter=verbose --project 'browser*'
+ * "group": the button is in a disabled mx-button-group. The times of the unfolding are held, not drawn. */
+import { it } from 'vitest';
+import { server } from 'vitest/browser';
+import '../src/button/button.ts';
+import '../src/button/switch-button.ts';
+import '../src/button/icon-button.ts';
+import '../src/button/link-icon-button.ts';
+import '../src/button/switch-icon-button.ts';
+import '../src/button-group/button-group.ts';
+import '../src/fab/fab.ts';
+import '../src/fab/link-fab.ts';
+import '../src/icon/icon.ts';
+import { nextFrame } from './browser.ts';
+
+const out = (id: string, value: unknown) => { console.log('PROBE ' + server.browser + ' ' + id + ' ' + JSON.stringify(value)); };
+const r2 = (v: number) => Math.round(v * 100) / 100;
+
+/* The container of each button: enabled, disabled by its own attribute, disabled by its group, and in a disabled group that also gives the color. */
+it('disabled containers', async () => {
+  for (const [tag, label] of [['mx-icon-button', ''], ['mx-link-icon-button', ''], ['mx-switch-icon-button', ''], ['mx-switch-icon-button', 'checked'], ['mx-button', ''], ['mx-switch-button', ''], ['mx-switch-button', 'checked']] as const)
+    for (const color of ['', 'filled', 'tonal', 'elevated', 'outlined', 'standard', 'text']) {
+      if (color === 'standard' && !tag.includes('icon')) continue;
+      if (color === 'text' && tag !== 'mx-button') continue;
+      const row: string[] = [];
+      for (const how of ['enabled', 'disabled', 'group', 'group with the color']) {
+        const b = document.createElement(tag);
+        if (color && how !== 'group with the color') b.setAttribute('color', color);
+        if (label) b.setAttribute(label, '');
+        if (how === 'disabled') b.setAttribute('disabled', '');
+        b.innerHTML = tag.includes('icon') ? '<mx-icon>add</mx-icon>' : 'Label';
+        let parent: HTMLElement = document.body;
+        if (how.startsWith('group')) { parent = document.createElement('mx-button-group'); parent.setAttribute('disabled', ''); if (color && how !== 'group') parent.setAttribute('color', color); document.body.append(parent); }
+        parent.append(b);
+        await nextFrame(); await nextFrame();
+        const h = b.shadowRoot!.querySelector('.host')!;
+        await Promise.all(h.getAnimations().map(async (a) => { a.finish(); }));
+        const s = getComputedStyle(h);
+        row.push(how + ' ' + s.backgroundColor + ' icon ' + (b.firstElementChild ? getComputedStyle(b.firstElementChild).color : '-') + ' border ' + (s.borderTopWidth === '0px' ? '0' : s.borderTopWidth + ' ' + s.borderTopColor));
+      }
+      out(['disabled', tag, label || '-', color || 'default'].join(' | '), row);
+    }
+}, 60000);
+
+/* The width at each held ms of the unfolding, and its largest step between two ms. */
+const VARIANTS = {
+  now: '',
+  'closed column 0fr': ':host(:state(extended)) .host{grid-template-columns:var(--md-fab-icon-size, var(--_icon-size)) 0fr} :host(:state(expanded)) .host{grid-template-columns:var(--md-fab-icon-size, var(--_icon-size)) 1fr}',
+} as const;
+it('unfolding', async () => {
+  for (const [variant, css] of Object.entries(VARIANTS)) for (const tag of ['mx-fab', 'mx-link-fab']) for (const size of ['regular', 'medium', 'large']) for (const to of ['open', 'closed']) {
+    document.body.innerHTML = '<div style="padding:40px"><' + tag + ' size="' + size + '" extended="' + (to === 'open' ? 'closed' : 'open') + '"><mx-icon slot="icon">add</mx-icon>Compose</' + tag + '></div>';
+    const f = document.querySelector<HTMLElement>(tag)!; const root = f.shadowRoot!;
+    if (css) { const sheet = new CSSStyleSheet(); sheet.replaceSync(css); root.adoptedStyleSheets = [...root.adoptedStyleSheets, sheet]; }
+    const b = root.querySelector<HTMLElement>('.host')!; const w = () => b.getBoundingClientRect().width;
+    await nextFrame(); await nextFrame(); const before = r2(w());
+    f.setAttribute('extended', to); void getComputedStyle(b).width;
+    const all = root.getAnimations(); for (const a of all) a.pause();
+    const end = Math.max(...all.map((a) => Number(a.effect!.getComputedTiming().endTime)));
+    let last = before; let step = 0; let at = 0; let pair = ''; const at50: string[] = [];
+    for (let ms = 0; ms < end; ms += 1) {
+      for (const a of all) a.currentTime = ms;
+      const v = w(); const d = Math.abs(v - last);
+      if (d > step) { step = d; at = ms; pair = r2(last) + ' to ' + r2(v); }
+      if (ms % 25 === 0) at50.push(String(r2(v)));
+      last = v;
+    }
+    for (const a of all) a.finish(); await nextFrame();
+    out(['unfolding', variant, tag, size, to].join(' | '), { before, after: r2(w()), end, step: r2(step), at, pair, every25ms: at50.join(' '), props: all.length });
+  }
+}, 120000);
+
+/* The same, while the level moves: `--md-fab-level` changes with `extended`, as a hover changes it. */
+it('while the level moves', async () => {
+  for (const [variant, css] of Object.entries(VARIANTS)) for (const size of ['regular', 'medium', 'large']) for (const to of ['open', 'closed']) {
+    document.body.innerHTML = '<div style="padding:40px"><mx-fab size="' + size + '" extended="' + (to === 'open' ? 'closed' : 'open') + '"><mx-icon slot="icon">add</mx-icon>Compose</mx-fab></div>';
+    const f = document.querySelector<HTMLElement>('mx-fab')!; const root = f.shadowRoot!;
+    f.style.setProperty('--md-fab-level', '3');
+    if (css) { const sheet = new CSSStyleSheet(); sheet.replaceSync(css); root.adoptedStyleSheets = [...root.adoptedStyleSheets, sheet]; }
+    const b = root.querySelector<HTMLElement>('.host')!; const w = () => b.getBoundingClientRect().width;
+    await nextFrame(); await nextFrame(); const before = r2(w());
+    f.setAttribute('extended', to); f.style.setProperty('--md-fab-level', '4'); void getComputedStyle(b).width;
+    const all = root.getAnimations(); for (const a of all) a.pause();
+    const names = all.map((a) => (a as CSSTransition).transitionProperty).sort().join(' ');
+    const at: string[] = []; let last = before; let step = 0; let when = 0;
+    for (let ms = 0; ms < 348; ms += 1) { for (const a of all) a.currentTime = ms; const v = w(); if (Math.abs(v - last) > step) { step = Math.abs(v - last); when = ms; } if (ms % 25 === 0) at.push(String(r2(v))); last = v; }
+    for (const a of all) a.finish(); await nextFrame();
+    out(['level moves', variant, size, to].join(' | '), { before, after: r2(w()), step: r2(step), at: when, every25ms: at.join(' '), names });
+  }
+}, 120000);

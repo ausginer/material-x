@@ -1,0 +1,44 @@
+// A native field and mx-text-field in the same forms, for the two choices that RD-251 doesn't state.
+// Copy to packages/material-x/tests/native-and-package.browser.test.ts. It writes __probe__/review-<engine>.txt.
+import '../src/button/button.ts';
+import '../src/text-field/text-field.ts';
+import '../src/text-field/multiline-text-field.ts';
+import { it } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+const out: string[] = ['===== ' + server.browser + ' ====='];
+type P = (f: HTMLFormElement, field: HTMLElement) => void;
+async function read(name: string, field: string, rest: string, prepare?: P, keys = 'a{Enter}') {
+  document.body.innerHTML = '<div id="a"><form id="f">' + field + rest + '</form></div><div id="b"></div>';
+  const form = document.querySelector('form')!;
+  const log: string[] = [];
+  window.addEventListener('submit', (e) => e.preventDefault());
+  form.addEventListener('submit', (e) => { e.preventDefault(); log.push('submit by ' + (e.submitter?.localName ?? 'nothing')); });
+  form.addEventListener('change', () => log.push('change'));
+  form.addEventListener('click', (e) => log.push('click ' + (e.target as Element).localName));
+  const el = form.firstElementChild as HTMLElement;
+  prepare?.(form, el);
+  el.focus();
+  await userEvent.keyboard(keys);
+  await new Promise((r) => setTimeout(r, 60));
+  out.push(name + ' | ' + el.localName + ': ' + (log.join(', ') || 'nothing'));
+}
+const on = (t: string, act: P): P => (f, el) => f.addEventListener(t, (e) => { if (t === 'change' || (e as KeyboardEvent).key === 'Enter') act(f, el); });
+it('review', async () => {
+  for (const F of ['<input>', '<mx-text-field></mx-text-field>']) {
+    for (const [n, B] of [['button', '<button>Go</button>'], ['mx-button', '<mx-button>Go</mx-button>'], ['no button', '']] as const) {
+      for (const t of ['keydown', 'keypress', 'change']) {
+        await read(n + ', form removed at ' + t, F, B, on(t, (f) => f.remove()));
+        await read(n + ', field removed at ' + t, F, B, on(t, (_, el) => el.remove()));
+      }
+      await read(n + ', form moved at keypress', F, B, on('keypress', (f) => document.querySelector('#b')!.append(f)));
+      await read(n + ', button disabled at change', F, B, on('change', (f) => { const b = f.lastElementChild as any; if (b !== f.firstElementChild) b.disabled = true; }));
+      await read(n + ', beside a multiline of type text', F, B + '', (f) => { const m = document.createElement('mx-multiline-text-field'); m.setAttribute('type', 'text'); f.append(m); });
+      await read(n + ', beside a textarea', F, '<textarea></textarea>' + B);
+    }
+    await read('formnovalidate native button, invalid native beside', F, '<input required><button formnovalidate>Go</button>');
+    await read('method=dialog', F, '<mx-button>Go</mx-button>', (f) => { f.method = 'dialog'; });
+    await read('button outside with form=', F, '', (f) => { const b = document.createElement('button'); b.setAttribute('form', 'f'); b.textContent = 'Go'; document.body.append(b); });
+    await read('button before the field in the document with form=', F, '<button>Later</button>', (f) => { const b = document.createElement('mx-button'); b.setAttribute('form', 'f'); document.body.prepend(b); });
+  }
+  await commands.writeFile('__probe__/review-' + server.browser + '.txt', out.join('\n') + '\n');
+}, 120000);
