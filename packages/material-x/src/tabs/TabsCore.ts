@@ -55,9 +55,8 @@ export function useTabsBehavior(
   scrolled: number,
   { update }: TabsCallbacks = {},
 ): Children<TabValues, TabActions, TabItem> {
-  // The selected item or, while none is selected, the item that was selected
-  // last, while it is an item: the place that the next selected item's indicator
-  // moves from.
+  // The item whose indicator was drawn last, while it is an item: the place
+  // that the next selected item's indicator moves from.
   let shown: TabItem | undefined;
   // The items that were selected when the container last looked at them. An item
   // reports its `hidden` too, and only this tells that from a new selection.
@@ -83,18 +82,41 @@ export function useTabsBehavior(
     }
   };
 
-  // An item can join with `selected` set, before or after the page deselects
-  // the former one, so this runs after each change that isn't a new selection.
-  // While two items are selected, `shown` stays the one selected last.
-  const updateShown = () => {
-    if (!shown?.selected) {
-      shown = items.get().find((item) => item.selected) ?? shown;
+  // `shown` stays the former item when the page deselects it, and another item
+  // can be selected by then. While two are, `shown` is the one that the page
+  // selected last.
+  const getSelected = () =>
+    shown?.selected ? shown : items.get().find((item) => item.selected);
+
+  // An item that joined selected becomes `shown` once a frame draws its
+  // indicator, because until then the visitor sees the line at `shown`. The
+  // callback runs after a frame's layout and before the frame is drawn.
+  const observer = new ResizeObserver(() => {
+    const item = getSelected();
+
+    // A hidden item has no box, and WebKit can draw an item without its sheet
+    // in the first frame after it joined. The first report can come without a
+    // box, and another comes once there is one.
+    if (item && items.actionsOf(item).getIndicatorBox().width > 0) {
+      observer.disconnect();
+      shown = item;
+    }
+  });
+
+  // Runs after each change of the items or of their selection.
+  const observeSelected = () => {
+    const item = getSelected();
+
+    if (item && item !== shown) {
+      items.actionsOf(item).observeIndicator(observer);
     }
   };
 
-  const { revealSelected, start } = useBarScroll(host, bar, scrolled, () =>
-    shown?.selected ? items.actionsOf(shown).getBox() : undefined,
-  );
+  const { revealSelected, start } = useBarScroll(host, bar, scrolled, () => {
+    const item = getSelected();
+
+    return item && items.actionsOf(item).getBox();
+  });
 
   const change = (item: TabItem) => {
     if (item.selected && !selected.has(item)) {
@@ -107,11 +129,10 @@ export function useTabsBehavior(
       shown = item;
       revealSelected();
       start();
-    } else {
-      updateShown();
     }
 
     look(item);
+    observeSelected();
     updateTabStop();
     update?.(items.get());
   };
@@ -122,22 +143,15 @@ export function useTabsBehavior(
     context,
     {
       change,
-      append(item) {
-        look(item);
-
-        // The page can select another item before the read that this join queues.
-        if (item.selected) {
-          updateShown();
-        }
-      },
+      append: look,
       update(current) {
         current.forEach(look);
 
-        if (shown && !current.includes(shown)) {
-          shown = undefined;
+        if (!shown || !current.includes(shown)) {
+          shown = current.find((item) => item.selected);
         }
 
-        updateShown();
+        observeSelected();
         start();
         updateTabStop();
         update?.(current);
