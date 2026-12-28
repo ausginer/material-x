@@ -333,7 +333,7 @@ Then a new feature proof, on the whole unit. The owner merges #1157, and nobody 
 3. **Two sentences of documentation,** in the JSDoc of `fab-menu.ts` and in `fab-menu.mdx`:
    - where they say that `focus()` focuses the FAB: while focus is in an item, Chromium and Firefox leave it there. `fab-menu.mdx` says nothing of `focus()` today and needs the second sentence alone;
    - where they say that focus returns to the FAB after an item's dialog: a page that opens a dialog by itself, without an item's `click`, while the FAB menu is open calls `focus()` on the FAB menu at the dialog's `close` event.
-4. **`main` is merged** once #1202 is on it, which has `repo:RD-265` and its rule in `CONTRIBUTING.md`. The unit doesn't wait for it to start.
+4. **`main` is merged** once #1202 is on it, which has `repo:RD-265`. This pull request brings that decision's rule in `CONTRIBUTING.md`, and #1202 doesn't have it. The unit doesn't wait for #1202 to start.
 5. **The six open images are recorded again,** after `reviewer-2`'s repair.
 6. **The report** gets a section on this step, with the witnesses of FM-T22 and of the rows that `reviewer-3`, `-5` and `-6` change or add. Its statement that the repair of the jump changes nothing in Firefox is corrected: that was read without a `zoom`. `RD-196`'s last status sentence names #1157.
 
