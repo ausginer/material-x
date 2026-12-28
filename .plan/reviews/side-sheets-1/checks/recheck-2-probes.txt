@@ -1,0 +1,340 @@
+# The second recheck’s probes at 2c19e742c. engine | case | reading. "to modal" is a change of the open standard sheet by showModal(), "to standard" one of the open modal sheet by show().
+
+## probes/recheck-2-focus.browser.test.ts.txt
+# A: 16 kinds of field, by press and by Tab, four changes in a row and a key after each. "odd" has each field whose text, open state, events or running motion isn't as expected; "late" each whose opening had already ended.
+chromium | A text fields to modal, opening moves | {"count":32,"late":0,"odd":[]}
+chromium | A text fields to modal, reopened from a closing | {"count":32,"late":0,"odd":[]}
+chromium | A text fields to modal, settled | {"count":32,"late":0,"odd":[]}
+chromium | A text fields to modal, three changes in one task | {"count":32,"late":0,"odd":[]}
+chromium | A text fields to standard, opening moves | {"count":32,"late":0,"odd":[]}
+chromium | A text fields to standard, reopened from a closing | {"count":32,"late":0,"odd":[]}
+chromium | A text fields to standard, settled | {"count":32,"late":0,"odd":[]}
+chromium | A text fields to standard, three changes in one task | {"count":32,"late":0,"odd":[]}
+chromium | B half-typed to modal, blur and focus | {"number 1.|5":"1.5","number -|5":"-5","number 1e|3":"1e3","number 1.50|7":"1.507","number 007|1":"0071","email a@|b.c":"a@b.c","email  a|b@c.d":"ab@c.d","email a@ü|x.de":"a@xn--x-dha.de","email a,|b":"a,b","url http:|//a.b":"http://a.b","url  x|y":" xy","tel +4 |9":"+4 9","text a |b":"a b","mx-text-field a |b":"a b","textarea a{Enter}|b":"a\nb","mx-multiline-text-field a{Enter}|b":"a\nb","mx-number 1.|5":"1.5","mx-number -|5":"-5","mx-email a@ü|x.de":"a@xn--x-dha.de"}
+chromium | B half-typed to modal, change | {"number 1.|5":"1.5","number -|5":"-5","number 1e|3":"1e3","number 1.50|7":"1.507","number 007|1":"0071","email a@|b.c":"a@b.c","email  a|b@c.d":"ab@c.d","email a@ü|x.de":"a@xn--x-dha.de","email a,|b":"a,b","url http:|//a.b":"http://a.b","url  x|y":" xy","tel +4 |9":"+4 9","text a |b":"a b","mx-text-field a |b":"a b","textarea a{Enter}|b":"a\nb","mx-multiline-text-field a{Enter}|b":"a\nb","mx-number 1.|5":"1.5","mx-number -|5":"-5","mx-email a@ü|x.de":"a@xn--x-dha.de"}
+chromium | B half-typed to modal, nothing | {"number 1.|5":"1.5","number -|5":"-5","number 1e|3":"1e3","number 1.50|7":"1.507","number 007|1":"0071","email a@|b.c":"a@b.c","email  a|b@c.d":"ab@c.d","email a@ü|x.de":"a@xn--x-dha.de","email a,|b":"a,b","url http:|//a.b":"http://a.b","url  x|y":" xy","tel +4 |9":"+4 9","text a |b":"a b","mx-text-field a |b":"a b","textarea a{Enter}|b":"a\nb","mx-multiline-text-field a{Enter}|b":"a\nb","mx-number 1.|5":"1.5","mx-number -|5":"-5","mx-email a@ü|x.de":"a@xn--x-dha.de"}
+chromium | B half-typed to standard, blur and focus | {"number 1.|5":"1.5","number -|5":"-5","number 1e|3":"1e3","number 1.50|7":"1.507","number 007|1":"0071","email a@|b.c":"a@b.c","email  a|b@c.d":"ab@c.d","email a@ü|x.de":"a@xn--x-dha.de","email a,|b":"a,b","url http:|//a.b":"http://a.b","url  x|y":" xy","tel +4 |9":"+4 9","text a |b":"a b","mx-text-field a |b":"a b","textarea a{Enter}|b":"a\nb","mx-multiline-text-field a{Enter}|b":"a\nb","mx-number 1.|5":"1.5","mx-number -|5":"-5","mx-email a@ü|x.de":"a@xn--x-dha.de"}
+chromium | B half-typed to standard, change | {"number 1.|5":"1.5","number -|5":"-5","number 1e|3":"1e3","number 1.50|7":"1.507","number 007|1":"0071","email a@|b.c":"a@b.c","email  a|b@c.d":"ab@c.d","email a@ü|x.de":"a@xn--x-dha.de","email a,|b":"a,b","url http:|//a.b":"http://a.b","url  x|y":" xy","tel +4 |9":"+4 9","text a |b":"a b","mx-text-field a |b":"a b","textarea a{Enter}|b":"a\nb","mx-multiline-text-field a{Enter}|b":"a\nb","mx-number 1.|5":"1.5","mx-number -|5":"-5","mx-email a@ü|x.de":"a@xn--x-dha.de"}
+chromium | B half-typed to standard, nothing | {"number 1.|5":"1.5","number -|5":"-5","number 1e|3":"1e3","number 1.50|7":"1.507","number 007|1":"0071","email a@|b.c":"a@b.c","email  a|b@c.d":"ab@c.d","email a@ü|x.de":"a@xn--x-dha.de","email a,|b":"a,b","url http:|//a.b":"http://a.b","url  x|y":" xy","tel +4 |9":"+4 9","text a |b":"a b","mx-text-field a |b":"a b","textarea a{Enter}|b":"a\nb","mx-multiline-text-field a{Enter}|b":"a\nb","mx-number 1.|5":"1.5","mx-number -|5":"-5","mx-email a@ü|x.de":"a@xn--x-dha.de"}
+chromium | C selection to modal, change | {"text":["9","1237"],"textarea":["1234569","1237"],"mx-text-field":["9","1237"],"mx-multiline-text-field":["1234569","1237"],"number":["9","1237"]}
+chromium | C selection to modal, nothing | {"text":["9","1237"],"textarea":["1234569","1237"],"mx-text-field":["9","1237"],"mx-multiline-text-field":["1234569","1237"],"number":["9","1237"]}
+chromium | C selection to standard, change | {"text":["9","1237"],"textarea":["1234569","1237"],"mx-text-field":["9","1237"],"mx-multiline-text-field":["1234569","1237"],"number":["9","1237"]}
+chromium | C selection to standard, nothing | {"text":["9","1237"],"textarea":["1234569","1237"],"mx-text-field":["9","1237"],"mx-multiline-text-field":["1234569","1237"],"number":["9","1237"]}
+chromium | D auto popover, first to modal | ["button#item",["button.host","in dialog true"],"space: open false, close pressed 1, opener pressed 0"]
+chromium | D auto popover, first to standard | ["button#item",["button.host","in dialog true"],"space: open false, close pressed 1, opener pressed 0"]
+chromium | D closed tree with a frame, first to modal | ["div",["div","in dialog false"],"space: open true, close pressed 0, opener pressed 0",["div","in dialog false"],"space: open true, close pressed 0, opener pressed 0"]
+chromium | D closed tree with a frame, first to standard | ["div",["button.host","in dialog true"],"space: open false, close pressed 1, opener pressed 0"]
+chromium | D closed tree, first to modal | ["div",["button.host","in dialog true"],"space: open false, close pressed 1, opener pressed 0"]
+chromium | D closed tree, first to standard | ["div",["button.host","in dialog true"],"space: open false, close pressed 1, opener pressed 0"]
+chromium | D closed tree, focusable inside only, first to modal | ["div",["button.host","in dialog true"],"space: open false, close pressed 1, opener pressed 0"]
+chromium | D closed tree, focusable inside only, first to standard | ["div",["button.host","in dialog true"],"space: open false, close pressed 1, opener pressed 0"]
+chromium | D dialog alone, first to modal | ["dialog.host",["dialog.host","in dialog true"],"space: open true, close pressed 0, opener pressed 0",["dialog.host","in dialog true"],"space: open true, close pressed 0, opener pressed 0"]
+chromium | D dialog alone, first to standard | ["dialog.host",["dialog.host","in dialog true"],"space: open true, close pressed 0, opener pressed 0",["dialog.host","in dialog true"],"space: open true, close pressed 0, opener pressed 0"]
+chromium | D disabled on blur, first to modal | ["button#b",["button.host","in dialog true"],"space: open false, close pressed 1, opener pressed 0"]
+chromium | D disabled on blur, first to standard | ["button#b",["button.host","in dialog true"],"space: open false, close pressed 1, opener pressed 0"]
+chromium | D frame forwarded through a closed tree, first to modal | ["iframe",["div","in dialog true"],"space: open false, close pressed 1, opener pressed 0"]
+chromium | D frame forwarded through a closed tree, first to standard | ["iframe",["iframe","in dialog true"],"space: open true, close pressed 0, opener pressed 0",["iframe","in dialog true"],"space: open true, close pressed 0, opener pressed 0"]
+chromium | D frame, first to modal | ["iframe",["iframe","in dialog true"],"space: open true, close pressed 0, opener pressed 0",["iframe","in dialog true"],"space: open true, close pressed 0, opener pressed 0"]
+chromium | D frame, first to standard | ["iframe",["iframe","in dialog true"],"space: open true, close pressed 0, opener pressed 0",["iframe","in dialog true"],"space: open true, close pressed 0, opener pressed 0"]
+chromium | D mx-menu, first to modal | ["mx-menu-item#item",["button.host","in dialog true"],"space: open false, close pressed 1, opener pressed 0"]
+chromium | D mx-menu, first to standard | ["mx-menu-item#item",["button.host","in dialog true"],"space: open false, close pressed 1, opener pressed 0"]
+chromium | D removed on blur, first to modal | ["button#b",["button.host","in dialog true"],"space: open false, close pressed 1, opener pressed 0"]
+chromium | D removed on blur, first to standard | ["button#b",["button.host","in dialog true"],"space: open false, close pressed 1, opener pressed 0"]
+chromium | D scrolled text, first to modal | ["div.content",["div.content","in dialog true"],"space: open true, close pressed 0, opener pressed 0",["div.content","in dialog true"],"space: open true, close pressed 0, opener pressed 0"]
+chromium | D scrolled text, first to standard | ["div.content",["div.content","in dialog true"],"space: open true, close pressed 0, opener pressed 0",["div.content","in dialog true"],"space: open true, close pressed 0, opener pressed 0"]
+chromium | E frame, other origin, editor, press, first to modal | [["abc1def","iframe"],["abc12def","iframe"],["abc123def","iframe"],["abc1234def","iframe"]]
+chromium | E frame, other origin, editor, press, first to standard | [["abc1def","iframe"],["abc12def","iframe"],["abc123def","iframe"],["abc1234def","iframe"]]
+chromium | E frame, other origin, editor, tab, first to modal | [["abc1def","iframe"],["abc12def","iframe"],["abc123def","iframe"],["abc1234def","iframe"]]
+chromium | E frame, other origin, editor, tab, first to standard | [["abc1def","iframe"],["abc12def","iframe"],["abc123def","iframe"],["abc1234def","iframe"]]
+chromium | E frame, other origin, input, press, first to modal | [["abc1def","iframe"],["abc12def","iframe"],["abc123def","iframe"],["abc1234def","iframe"]]
+chromium | E frame, other origin, input, press, first to standard | [["abc1def","iframe"],["abc12def","iframe"],["abc123def","iframe"],["abc1234def","iframe"]]
+chromium | E frame, other origin, input, tab, first to modal | [["abc1def","iframe"],["abc12def","iframe"],["abc123def","iframe"],["abc1234def","iframe"]]
+chromium | E frame, other origin, input, tab, first to standard | [["abc1def","iframe"],["abc12def","iframe"],["abc123def","iframe"],["abc1234def","iframe"]]
+chromium | E frame, other origin, textarea, press, first to modal | [["abc1def","iframe"],["abc12def","iframe"],["abc123def","iframe"],["abc1234def","iframe"]]
+chromium | E frame, other origin, textarea, press, first to standard | [["abc1def","iframe"],["abc12def","iframe"],["abc123def","iframe"],["abc1234def","iframe"]]
+chromium | E frame, other origin, textarea, tab, first to modal | [["abc1def","iframe"],["abc12def","iframe"],["abc123def","iframe"],["abc1234def","iframe"]]
+chromium | E frame, other origin, textarea, tab, first to standard | [["abc1def","iframe"],["abc12def","iframe"],["abc123def","iframe"],["abc1234def","iframe"]]
+chromium | E frame, same origin, editor, press, first to modal | [["abc1def","iframe"],["abc12def","iframe"],["abc123def","iframe"],["abc1234def","iframe"]]
+chromium | E frame, same origin, editor, press, first to standard | [["abc1def","iframe"],["abc12def","iframe"],["abc123def","iframe"],["abc1234def","iframe"]]
+chromium | E frame, same origin, editor, tab, first to modal | [["abc1def","iframe"],["abc12def","iframe"],["abc123def","iframe"],["abc1234def","iframe"]]
+chromium | E frame, same origin, editor, tab, first to standard | [["abc1def","iframe"],["abc12def","iframe"],["abc123def","iframe"],["abc1234def","iframe"]]
+chromium | E frame, same origin, input, press, first to modal | [["abc1def","iframe"],["abc12def","iframe"],["abc123def","iframe"],["abc1234def","iframe"]]
+chromium | E frame, same origin, input, press, first to standard | [["abc1def","iframe"],["abc12def","iframe"],["abc123def","iframe"],["abc1234def","iframe"]]
+chromium | E frame, same origin, input, tab, first to modal | [["abc1def","iframe"],["abc12def","iframe"],["abc123def","iframe"],["abc1234def","iframe"]]
+chromium | E frame, same origin, input, tab, first to standard | [["abc1def","iframe"],["abc12def","iframe"],["abc123def","iframe"],["abc1234def","iframe"]]
+chromium | E frame, same origin, textarea, press, first to modal | [["abc1def","iframe"],["abc12def","iframe"],["abc123def","iframe"],["abc1234def","iframe"]]
+chromium | E frame, same origin, textarea, press, first to standard | [["abc1def","iframe"],["abc12def","iframe"],["abc123def","iframe"],["abc1234def","iframe"]]
+chromium | E frame, same origin, textarea, tab, first to modal | [["abc1def","iframe"],["abc12def","iframe"],["abc123def","iframe"],["abc1234def","iframe"]]
+chromium | E frame, same origin, textarea, tab, first to standard | [["abc1def","iframe"],["abc12def","iframe"],["abc123def","iframe"],["abc1234def","iframe"]]
+chromium | F date code to modal, a change waits, held 0ms, press on a button in the sheet | {"during":[false,true],"hit":"button","mid":[true,"button"],"value":"0012-01-15","modal":true,"focus":"button","open":true,"events":[],"clicks":["in"]}
+chromium | F date code to modal, a change waits, held 0ms, press on a button of the page | {"during":[false,true],"hit":"button","mid":[true,"button.host"],"value":"0012-01-15","modal":false,"focus":"button","open":false,"events":["cancel","close"],"clicks":[]}
+chromium | F date code to modal, a change waits, held 0ms, press on the next field | {"during":[false,true],"hit":"input","mid":[true,"input"],"value":"0012-01-15","modal":true,"focus":"input","open":true,"events":[],"clicks":["next"]}
+chromium | F date code to modal, a change waits, held 0ms, press on the page itself | {"during":[false,true],"hit":"main","mid":[true,"button.host"],"value":"0012-01-15","modal":false,"focus":"body.mx-test-body","open":false,"events":["cancel","close"],"clicks":[]}
+chromium | F date code to modal, a change waits, held 80ms, press on a button in the sheet | {"during":[false,true],"hit":"button","mid":[true,"button"],"value":"0012-01-15","modal":true,"focus":"button","open":true,"events":[],"clicks":["in"]}
+chromium | F date code to modal, a change waits, held 80ms, press on a button of the page | {"during":[false,true],"hit":"button","mid":[true,"button.host"],"value":"0012-01-15","modal":false,"focus":"button","open":false,"events":["cancel","close"],"clicks":[]}
+chromium | F date code to modal, a change waits, held 80ms, press on the next field | {"during":[false,true],"hit":"input","mid":[true,"input"],"value":"0012-01-15","modal":true,"focus":"input","open":true,"events":[],"clicks":["next"]}
+chromium | F date code to modal, a change waits, held 80ms, press on the page itself | {"during":[false,true],"hit":"main","mid":[true,"button.host"],"value":"0012-01-15","modal":false,"focus":"body.mx-test-body","open":false,"events":["cancel","close"],"clicks":[]}
+chromium | F date code to modal, control, no change waits, held 0ms, press on a button in the sheet | {"during":[false,true],"hit":"button","mid":[false,"button"],"value":"0012-01-15","modal":false,"focus":"button","open":true,"events":[],"clicks":["in"]}
+chromium | F date code to modal, control, no change waits, held 0ms, press on a button of the page | {"during":[false,true],"hit":"button","mid":[false,"button"],"value":"0012-01-15","modal":false,"focus":"button","open":true,"events":[],"clicks":["opener","body"]}
+chromium | F date code to modal, control, no change waits, held 0ms, press on the next field | {"during":[false,true],"hit":"input","mid":[false,"input"],"value":"0012-01-15","modal":false,"focus":"input","open":true,"events":[],"clicks":["next"]}
+chromium | F date code to modal, control, no change waits, held 0ms, press on the page itself | {"during":[false,true],"hit":"main","mid":[false,"body.mx-test-body"],"value":"0012-01-15","modal":false,"focus":"body.mx-test-body","open":true,"events":[],"clicks":["body"]}
+chromium | F date code to modal, control, no change waits, held 80ms, press on a button in the sheet | {"during":[false,true],"hit":"button","mid":[false,"button"],"value":"0012-01-15","modal":false,"focus":"button","open":true,"events":[],"clicks":["in"]}
+chromium | F date code to modal, control, no change waits, held 80ms, press on a button of the page | {"during":[false,true],"hit":"button","mid":[false,"button"],"value":"0012-01-15","modal":false,"focus":"button","open":true,"events":[],"clicks":["opener","body"]}
+chromium | F date code to modal, control, no change waits, held 80ms, press on the next field | {"during":[false,true],"hit":"input","mid":[false,"input"],"value":"0012-01-15","modal":false,"focus":"input","open":true,"events":[],"clicks":["next"]}
+chromium | F date code to modal, control, no change waits, held 80ms, press on the page itself | {"during":[false,true],"hit":"main","mid":[false,"body.mx-test-body"],"value":"0012-01-15","modal":false,"focus":"body.mx-test-body","open":true,"events":[],"clicks":["body"]}
+chromium | F date code to standard, a change waits, held 0ms, press on a button in the sheet | {"during":[true,true],"hit":"button","mid":[false,"button"],"value":"0012-01-15","modal":false,"focus":"button","open":true,"events":[],"clicks":["in"]}
+chromium | F date code to standard, a change waits, held 0ms, press on a button of the page | {"during":[true,true],"hit":"mx-side-sheet","mid":[false,"dialog.host"],"value":"0012-01-15","modal":false,"focus":"dialog.host","open":true,"events":[],"clicks":[]}
+chromium | F date code to standard, a change waits, held 0ms, press on the next field | {"during":[true,true],"hit":"input","mid":[false,"input"],"value":"0012-01-15","modal":false,"focus":"input","open":true,"events":[],"clicks":["next"]}
+chromium | F date code to standard, a change waits, held 0ms, press on the page itself | {"during":[true,true],"hit":"mx-side-sheet","mid":[false,"dialog.host"],"value":"0012-01-15","modal":false,"focus":"dialog.host","open":true,"events":[],"clicks":[]}
+chromium | F date code to standard, a change waits, held 80ms, press on a button in the sheet | {"during":[true,true],"hit":"button","mid":[false,"button"],"value":"0012-01-15","modal":false,"focus":"button","open":true,"events":[],"clicks":["in"]}
+chromium | F date code to standard, a change waits, held 80ms, press on a button of the page | {"during":[true,true],"hit":"mx-side-sheet","mid":[false,"dialog.host"],"value":"0012-01-15","modal":false,"focus":"dialog.host","open":true,"events":[],"clicks":[]}
+chromium | F date code to standard, a change waits, held 80ms, press on the next field | {"during":[true,true],"hit":"input","mid":[false,"input"],"value":"0012-01-15","modal":false,"focus":"input","open":true,"events":[],"clicks":["next"]}
+chromium | F date code to standard, a change waits, held 80ms, press on the page itself | {"during":[true,true],"hit":"mx-side-sheet","mid":[false,"dialog.host"],"value":"0012-01-15","modal":false,"focus":"dialog.host","open":true,"events":[],"clicks":[]}
+chromium | F date code to standard, control, no change waits, held 0ms, press on a button in the sheet | {"during":[true,true],"hit":"button","mid":[true,"button"],"value":"0012-01-15","modal":true,"focus":"button","open":true,"events":[],"clicks":["in"]}
+chromium | F date code to standard, control, no change waits, held 0ms, press on a button of the page | {"during":[true,true],"hit":"mx-side-sheet","mid":[true,"dialog.host"],"value":"0012-01-15","modal":false,"focus":"button","open":false,"events":["cancel","close"],"clicks":[]}
+chromium | F date code to standard, control, no change waits, held 0ms, press on the next field | {"during":[true,true],"hit":"input","mid":[true,"input"],"value":"0012-01-15","modal":true,"focus":"input","open":true,"events":[],"clicks":["next"]}
+chromium | F date code to standard, control, no change waits, held 0ms, press on the page itself | {"during":[true,true],"hit":"mx-side-sheet","mid":[true,"dialog.host"],"value":"0012-01-15","modal":false,"focus":"button","open":false,"events":["cancel","close"],"clicks":[]}
+chromium | F date code to standard, control, no change waits, held 80ms, press on a button in the sheet | {"during":[true,true],"hit":"button","mid":[true,"button"],"value":"0012-01-15","modal":true,"focus":"button","open":true,"events":[],"clicks":["in"]}
+chromium | F date code to standard, control, no change waits, held 80ms, press on a button of the page | {"during":[true,true],"hit":"mx-side-sheet","mid":[true,"dialog.host"],"value":"0012-01-15","modal":false,"focus":"button","open":false,"events":["cancel","close"],"clicks":[]}
+chromium | F date code to standard, control, no change waits, held 80ms, press on the next field | {"during":[true,true],"hit":"input","mid":[true,"input"],"value":"0012-01-15","modal":true,"focus":"input","open":true,"events":[],"clicks":["next"]}
+chromium | F date code to standard, control, no change waits, held 80ms, press on the page itself | {"during":[true,true],"hit":"mx-side-sheet","mid":[true,"dialog.host"],"value":"0012-01-15","modal":false,"focus":"button","open":false,"events":["cancel","close"],"clicks":[]}
+chromium | G date code to modal, left by Tab | {"during":false,"value":"2026-12-25","modal":true,"open":true,"next":"a","focus":"input"}
+chromium | G date code to standard, left by Tab | {"during":true,"value":"2026-12-25","modal":false,"open":true,"next":"a","focus":"input"}
+firefox | A text fields to modal, opening moves | {"count":32,"late":0,"odd":[]}
+firefox | A text fields to modal, reopened from a closing | {"count":32,"late":0,"odd":[]}
+firefox | A text fields to modal, settled | {"count":32,"late":0,"odd":[]}
+firefox | A text fields to modal, three changes in one task | {"count":32,"late":0,"odd":[]}
+firefox | A text fields to standard, opening moves | {"count":32,"late":0,"odd":[]}
+firefox | A text fields to standard, reopened from a closing | {"count":32,"late":0,"odd":[]}
+firefox | A text fields to standard, settled | {"count":32,"late":0,"odd":[]}
+firefox | A text fields to standard, three changes in one task | {"count":32,"late":0,"odd":[]}
+firefox | B half-typed to modal, blur and focus | {"number 1.|5":"1.5","number -|5":"-5","number 1e|3":"1e3","number 1.50|7":"1.507","number 007|1":"0071","email a@|b.c":"a@b.c","email  a|b@c.d":"ab@c.d","email a@ü|x.de":"a@üx.de","email a,|b":"a,b","url http:|//a.b":"http://a.b","url  x|y":" xy","tel +4 |9":"+4 9","text a |b":"a b","mx-text-field a |b":"a b","textarea a{Enter}|b":"a\nb","mx-multiline-text-field a{Enter}|b":"a\nb","mx-number 1.|5":"1.5","mx-number -|5":"-5","mx-email a@ü|x.de":"a@üx.de"}
+firefox | B half-typed to modal, change | {"number 1.|5":"1.5","number -|5":"-5","number 1e|3":"1e3","number 1.50|7":"1.507","number 007|1":"0071","email a@|b.c":"a@b.c","email  a|b@c.d":"ab@c.d","email a@ü|x.de":"a@üx.de","email a,|b":"a,b","url http:|//a.b":"http://a.b","url  x|y":" xy","tel +4 |9":"+4 9","text a |b":"a b","mx-text-field a |b":"a b","textarea a{Enter}|b":"a\nb","mx-multiline-text-field a{Enter}|b":"a\nb","mx-number 1.|5":"1.5","mx-number -|5":"-5","mx-email a@ü|x.de":"a@üx.de"}
+firefox | B half-typed to modal, nothing | {"number 1.|5":"1.5","number -|5":"-5","number 1e|3":"1e3","number 1.50|7":"1.507","number 007|1":"0071","email a@|b.c":"a@b.c","email  a|b@c.d":"ab@c.d","email a@ü|x.de":"a@üx.de","email a,|b":"a,b","url http:|//a.b":"http://a.b","url  x|y":" xy","tel +4 |9":"+4 9","text a |b":"a b","mx-text-field a |b":"a b","textarea a{Enter}|b":"a\nb","mx-multiline-text-field a{Enter}|b":"a\nb","mx-number 1.|5":"1.5","mx-number -|5":"-5","mx-email a@ü|x.de":"a@üx.de"}
+firefox | B half-typed to standard, blur and focus | {"number 1.|5":"1.5","number -|5":"-5","number 1e|3":"1e3","number 1.50|7":"1.507","number 007|1":"0071","email a@|b.c":"a@b.c","email  a|b@c.d":"ab@c.d","email a@ü|x.de":"a@üx.de","email a,|b":"a,b","url http:|//a.b":"http://a.b","url  x|y":" xy","tel +4 |9":"+4 9","text a |b":"a b","mx-text-field a |b":"a b","textarea a{Enter}|b":"a\nb","mx-multiline-text-field a{Enter}|b":"a\nb","mx-number 1.|5":"1.5","mx-number -|5":"-5","mx-email a@ü|x.de":"a@üx.de"}
+firefox | B half-typed to standard, change | {"number 1.|5":"1.5","number -|5":"-5","number 1e|3":"1e3","number 1.50|7":"1.507","number 007|1":"0071","email a@|b.c":"a@b.c","email  a|b@c.d":"ab@c.d","email a@ü|x.de":"a@üx.de","email a,|b":"a,b","url http:|//a.b":"http://a.b","url  x|y":" xy","tel +4 |9":"+4 9","text a |b":"a b","mx-text-field a |b":"a b","textarea a{Enter}|b":"a\nb","mx-multiline-text-field a{Enter}|b":"a\nb","mx-number 1.|5":"1.5","mx-number -|5":"-5","mx-email a@ü|x.de":"a@üx.de"}
+firefox | B half-typed to standard, nothing | {"number 1.|5":"1.5","number -|5":"-5","number 1e|3":"1e3","number 1.50|7":"1.507","number 007|1":"0071","email a@|b.c":"a@b.c","email  a|b@c.d":"ab@c.d","email a@ü|x.de":"a@üx.de","email a,|b":"a,b","url http:|//a.b":"http://a.b","url  x|y":" xy","tel +4 |9":"+4 9","text a |b":"a b","mx-text-field a |b":"a b","textarea a{Enter}|b":"a\nb","mx-multiline-text-field a{Enter}|b":"a\nb","mx-number 1.|5":"1.5","mx-number -|5":"-5","mx-email a@ü|x.de":"a@üx.de"}
+firefox | C selection to modal, change | {"text":["9","1237"],"textarea":["1234569","1237"],"mx-text-field":["9","1237"],"mx-multiline-text-field":["1234569","1237"],"number":["9","1237"]}
+firefox | C selection to modal, nothing | {"text":["9","1237"],"textarea":["1234569","1237"],"mx-text-field":["9","1237"],"mx-multiline-text-field":["1234569","1237"],"number":["9","1237"]}
+firefox | C selection to standard, change | {"text":["9","1237"],"textarea":["1234569","1237"],"mx-text-field":["9","1237"],"mx-multiline-text-field":["1234569","1237"],"number":["9","1237"]}
+firefox | C selection to standard, nothing | {"text":["9","1237"],"textarea":["1234569","1237"],"mx-text-field":["9","1237"],"mx-multiline-text-field":["1234569","1237"],"number":["9","1237"]}
+firefox | D auto popover, first to modal | ["button#item",["button.host","in dialog true"],"space: open false, close pressed 1, opener pressed 0"]
+firefox | D auto popover, first to standard | ["button#item",["button.host","in dialog true"],"space: open false, close pressed 1, opener pressed 0"]
+firefox | D closed tree with a frame, first to modal | ["div",["button.host","in dialog true"],"space: open false, close pressed 1, opener pressed 0"]
+firefox | D closed tree with a frame, first to standard | ["div",["button.host","in dialog true"],"space: open false, close pressed 1, opener pressed 0"]
+firefox | D closed tree, first to modal | ["div",["button.host","in dialog true"],"space: open false, close pressed 1, opener pressed 0"]
+firefox | D closed tree, first to standard | ["div",["button.host","in dialog true"],"space: open false, close pressed 1, opener pressed 0"]
+firefox | D closed tree, focusable inside only, first to modal | ["div",["button.host","in dialog true"],"space: open false, close pressed 1, opener pressed 0"]
+firefox | D closed tree, focusable inside only, first to standard | ["div",["button.host","in dialog true"],"space: open false, close pressed 1, opener pressed 0"]
+firefox | D dialog alone, first to modal | ["dialog.host",["dialog.host","in dialog true"],"space: open true, close pressed 0, opener pressed 0",["dialog.host","in dialog true"],"space: open true, close pressed 0, opener pressed 0"]
+firefox | D dialog alone, first to standard | ["dialog.host",["dialog.host","in dialog true"],"space: open true, close pressed 0, opener pressed 0",["dialog.host","in dialog true"],"space: open true, close pressed 0, opener pressed 0"]
+firefox | D disabled on blur, first to modal | ["button#b",["button.host","in dialog true"],"space: open false, close pressed 1, opener pressed 0"]
+firefox | D disabled on blur, first to standard | ["button#b",["button.host","in dialog true"],"space: open false, close pressed 1, opener pressed 0"]
+firefox | D frame forwarded through a closed tree, first to modal | ["iframe",["div","in dialog true"],"space: open false, close pressed 1, opener pressed 0"]
+firefox | D frame forwarded through a closed tree, first to standard | ["iframe",["iframe","in dialog true"],"space: open true, close pressed 0, opener pressed 0",["div","in dialog true"],"space: open false, close pressed 1, opener pressed 0"]
+firefox | D frame, first to modal | ["iframe",["iframe","in dialog true"],"space: open true, close pressed 0, opener pressed 0",["iframe","in dialog true"],"space: open true, close pressed 0, opener pressed 0"]
+firefox | D frame, first to standard | ["iframe",["iframe","in dialog true"],"space: open true, close pressed 0, opener pressed 0",["iframe","in dialog true"],"space: open true, close pressed 0, opener pressed 0"]
+firefox | D mx-menu, first to modal | ["mx-menu-item#item",["button.host","in dialog true"],"space: open false, close pressed 1, opener pressed 0"]
+firefox | D mx-menu, first to standard | ["mx-menu-item#item",["button.host","in dialog true"],"space: open false, close pressed 1, opener pressed 0"]
+firefox | D removed on blur, first to modal | ["button#b",["button.host","in dialog true"],"space: open false, close pressed 1, opener pressed 0"]
+firefox | D removed on blur, first to standard | ["button#b",["button.host","in dialog true"],"space: open false, close pressed 1, opener pressed 0"]
+firefox | D scrolled text, first to modal | ["div.content",["div.content","in dialog true"],"space: open true, close pressed 0, opener pressed 0",["div.content","in dialog true"],"space: open true, close pressed 0, opener pressed 0"]
+firefox | D scrolled text, first to standard | ["div.content",["div.content","in dialog true"],"space: open true, close pressed 0, opener pressed 0",["div.content","in dialog true"],"space: open true, close pressed 0, opener pressed 0"]
+firefox | E frame, other origin, editor, press, first to modal | [["abc1def","iframe"],["abc12def","iframe"],["abc123def","iframe"],["abc1234def","iframe"]]
+firefox | E frame, other origin, editor, press, first to standard | [["abc1def","iframe"],["abc12def","iframe"],["abc123def","iframe"],["abc1234def","iframe"]]
+firefox | E frame, other origin, editor, tab, first to modal | [["abc1def","iframe"],["abc12def","iframe"],["abc123def","iframe"],["abc1234def","iframe"]]
+firefox | E frame, other origin, editor, tab, first to standard | [["abc1def","iframe"],["abc12def","iframe"],["abc123def","iframe"],["abc1234def","iframe"]]
+firefox | E frame, other origin, input, press, first to modal | [["abc1def","iframe"],["abc12def","iframe"],["abc123def","iframe"],["abc1234def","iframe"]]
+firefox | E frame, other origin, input, press, first to standard | [["abc1def","iframe"],["abc12def","iframe"],["abc123def","iframe"],["abc1234def","iframe"]]
+firefox | E frame, other origin, input, tab, first to modal | [["abc1def","iframe"],["abc12def","iframe"],["abc123def","iframe"],["abc1234def","iframe"]]
+firefox | E frame, other origin, input, tab, first to standard | [["abc1def","iframe"],["abc12def","iframe"],["abc123def","iframe"],["abc1234def","iframe"]]
+firefox | E frame, other origin, textarea, press, first to modal | [["abc1def","iframe"],["abc12def","iframe"],["abc123def","iframe"],["abc1234def","iframe"]]
+firefox | E frame, other origin, textarea, press, first to standard | [["abc1def","iframe"],["abc12def","iframe"],["abc123def","iframe"],["abc1234def","iframe"]]
+firefox | E frame, other origin, textarea, tab, first to modal | [["abc1def","iframe"],["abc12def","iframe"],["abc123def","iframe"],["abc1234def","iframe"]]
+firefox | E frame, other origin, textarea, tab, first to standard | [["abc1def","iframe"],["abc12def","iframe"],["abc123def","iframe"],["abc1234def","iframe"]]
+firefox | E frame, same origin, editor, press, first to modal | [["abc1def","iframe"],["abc12def","iframe"],["abc123def","iframe"],["abc1234def","iframe"]]
+firefox | E frame, same origin, editor, press, first to standard | [["abc1def","iframe"],["abc12def","iframe"],["abc123def","iframe"],["abc1234def","iframe"]]
+firefox | E frame, same origin, editor, tab, first to modal | [["abc1def","iframe"],["abc12def","iframe"],["abc123def","iframe"],["abc1234def","iframe"]]
+firefox | E frame, same origin, editor, tab, first to standard | [["abc1def","iframe"],["abc12def","iframe"],["abc123def","iframe"],["abc1234def","iframe"]]
+firefox | E frame, same origin, input, press, first to modal | [["abc1def","iframe"],["abc12def","iframe"],["abc123def","iframe"],["abc1234def","iframe"]]
+firefox | E frame, same origin, input, press, first to standard | [["abc1def","iframe"],["abc12def","iframe"],["abc123def","iframe"],["abc1234def","iframe"]]
+firefox | E frame, same origin, input, tab, first to modal | [["abc1def","iframe"],["abc12def","iframe"],["abc123def","iframe"],["abc1234def","iframe"]]
+firefox | E frame, same origin, input, tab, first to standard | [["abc1def","iframe"],["abc12def","iframe"],["abc123def","iframe"],["abc1234def","iframe"]]
+firefox | E frame, same origin, textarea, press, first to modal | [["abc1def","iframe"],["abc12def","iframe"],["abc123def","iframe"],["abc1234def","iframe"]]
+firefox | E frame, same origin, textarea, press, first to standard | [["abc1def","iframe"],["abc12def","iframe"],["abc123def","iframe"],["abc1234def","iframe"]]
+firefox | E frame, same origin, textarea, tab, first to modal | [["abc1def","iframe"],["abc12def","iframe"],["abc123def","iframe"],["abc1234def","iframe"]]
+firefox | E frame, same origin, textarea, tab, first to standard | [["abc1def","iframe"],["abc12def","iframe"],["abc123def","iframe"],["abc1234def","iframe"]]
+firefox | F date code to modal, a change waits, held 0ms, press on a button in the sheet | {"during":[false,true],"hit":"button","mid":[true,"button"],"value":"0012-01-15","modal":true,"focus":"button","open":true,"events":[],"clicks":["in"]}
+firefox | F date code to modal, a change waits, held 0ms, press on a button of the page | {"during":[false,true],"hit":"button","mid":[true,"button.host"],"value":"0012-01-15","modal":false,"focus":"button","open":false,"events":["cancel","close"],"clicks":[]}
+firefox | F date code to modal, a change waits, held 0ms, press on the next field | {"during":[false,true],"hit":"input","mid":[true,"input"],"value":"0012-01-15","modal":true,"focus":"input","open":true,"events":[],"clicks":["next"]}
+firefox | F date code to modal, a change waits, held 0ms, press on the page itself | {"during":[false,true],"hit":"main","mid":[true,"button.host"],"value":"0012-01-15","modal":false,"focus":"body.mx-test-body","open":false,"events":["cancel","close"],"clicks":["body"]}
+firefox | F date code to modal, a change waits, held 80ms, press on a button in the sheet | {"during":[false,true],"hit":"button","mid":[true,"button"],"value":"0012-01-15","modal":true,"focus":"button","open":true,"events":[],"clicks":["in"]}
+firefox | F date code to modal, a change waits, held 80ms, press on a button of the page | {"during":[false,true],"hit":"button","mid":[true,"button.host"],"value":"0012-01-15","modal":false,"focus":"button","open":false,"events":["cancel","close"],"clicks":[]}
+firefox | F date code to modal, a change waits, held 80ms, press on the next field | {"during":[false,true],"hit":"input","mid":[true,"input"],"value":"0012-01-15","modal":true,"focus":"input","open":true,"events":[],"clicks":["next"]}
+firefox | F date code to modal, a change waits, held 80ms, press on the page itself | {"during":[false,true],"hit":"main","mid":[true,"button.host"],"value":"0012-01-15","modal":false,"focus":"body.mx-test-body","open":false,"events":["cancel","close"],"clicks":["body"]}
+firefox | F date code to modal, control, no change waits, held 0ms, press on a button in the sheet | {"during":[false,true],"hit":"button","mid":[false,"button"],"value":"0012-01-15","modal":false,"focus":"button","open":true,"events":[],"clicks":["in"]}
+firefox | F date code to modal, control, no change waits, held 0ms, press on a button of the page | {"during":[false,true],"hit":"button","mid":[false,"button"],"value":"0012-01-15","modal":false,"focus":"button","open":true,"events":[],"clicks":["opener","body"]}
+firefox | F date code to modal, control, no change waits, held 0ms, press on the next field | {"during":[false,true],"hit":"input","mid":[false,"input"],"value":"0012-01-15","modal":false,"focus":"input","open":true,"events":[],"clicks":["next"]}
+firefox | F date code to modal, control, no change waits, held 0ms, press on the page itself | {"during":[false,true],"hit":"main","mid":[false,"body.mx-test-body"],"value":"0012-01-15","modal":false,"focus":"body.mx-test-body","open":true,"events":[],"clicks":["body"]}
+firefox | F date code to modal, control, no change waits, held 80ms, press on a button in the sheet | {"during":[false,true],"hit":"button","mid":[false,"button"],"value":"0012-01-15","modal":false,"focus":"button","open":true,"events":[],"clicks":["in"]}
+firefox | F date code to modal, control, no change waits, held 80ms, press on a button of the page | {"during":[false,true],"hit":"button","mid":[false,"button"],"value":"0012-01-15","modal":false,"focus":"button","open":true,"events":[],"clicks":["opener","body"]}
+firefox | F date code to modal, control, no change waits, held 80ms, press on the next field | {"during":[false,true],"hit":"input","mid":[false,"input"],"value":"0012-01-15","modal":false,"focus":"input","open":true,"events":[],"clicks":["next"]}
+firefox | F date code to modal, control, no change waits, held 80ms, press on the page itself | {"during":[false,true],"hit":"main","mid":[false,"body.mx-test-body"],"value":"0012-01-15","modal":false,"focus":"body.mx-test-body","open":true,"events":[],"clicks":["body"]}
+firefox | F date code to standard, a change waits, held 0ms, press on a button in the sheet | {"during":[true,true],"hit":"button","mid":[false,"button"],"value":"0012-01-15","modal":false,"focus":"button","open":true,"events":[],"clicks":[]}
+firefox | F date code to standard, a change waits, held 0ms, press on a button of the page | {"during":[true,true],"hit":"mx-side-sheet","mid":[false,"dialog.host"],"value":"0012-01-15","modal":false,"focus":"dialog.host","open":true,"events":[],"clicks":[]}
+firefox | F date code to standard, a change waits, held 0ms, press on the next field | {"during":[true,true],"hit":"input","mid":[false,"input"],"value":"0012-01-15","modal":false,"focus":"input","open":true,"events":[],"clicks":["next"]}
+firefox | F date code to standard, a change waits, held 0ms, press on the page itself | {"during":[true,true],"hit":"mx-side-sheet","mid":[false,"dialog.host"],"value":"0012-01-15","modal":false,"focus":"dialog.host","open":true,"events":[],"clicks":[]}
+firefox | F date code to standard, a change waits, held 80ms, press on a button in the sheet | {"during":[true,true],"hit":"button","mid":[false,"button"],"value":"0012-01-15","modal":false,"focus":"button","open":true,"events":[],"clicks":["in"]}
+firefox | F date code to standard, a change waits, held 80ms, press on a button of the page | {"during":[true,true],"hit":"mx-side-sheet","mid":[false,"dialog.host"],"value":"0012-01-15","modal":false,"focus":"dialog.host","open":true,"events":[],"clicks":[]}
+firefox | F date code to standard, a change waits, held 80ms, press on the next field | {"during":[true,true],"hit":"input","mid":[false,"input"],"value":"0012-01-15","modal":false,"focus":"input","open":true,"events":[],"clicks":["next"]}
+firefox | F date code to standard, a change waits, held 80ms, press on the page itself | {"during":[true,true],"hit":"mx-side-sheet","mid":[false,"dialog.host"],"value":"0012-01-15","modal":false,"focus":"dialog.host","open":true,"events":[],"clicks":[]}
+firefox | F date code to standard, control, no change waits, held 0ms, press on a button in the sheet | {"during":[true,true],"hit":"button","mid":[true,"button"],"value":"0012-01-15","modal":true,"focus":"button","open":true,"events":[],"clicks":["in"]}
+firefox | F date code to standard, control, no change waits, held 0ms, press on a button of the page | {"during":[true,true],"hit":"mx-side-sheet","mid":[true,"dialog.host"],"value":"0012-01-15","modal":false,"focus":"button","open":false,"events":["cancel","close"],"clicks":[]}
+firefox | F date code to standard, control, no change waits, held 0ms, press on the next field | {"during":[true,true],"hit":"input","mid":[true,"input"],"value":"0012-01-15","modal":true,"focus":"input","open":true,"events":[],"clicks":["next"]}
+firefox | F date code to standard, control, no change waits, held 0ms, press on the page itself | {"during":[true,true],"hit":"mx-side-sheet","mid":[true,"dialog.host"],"value":"0012-01-15","modal":false,"focus":"button","open":false,"events":["cancel","close"],"clicks":[]}
+firefox | F date code to standard, control, no change waits, held 80ms, press on a button in the sheet | {"during":[true,true],"hit":"button","mid":[true,"button"],"value":"0012-01-15","modal":true,"focus":"button","open":true,"events":[],"clicks":["in"]}
+firefox | F date code to standard, control, no change waits, held 80ms, press on a button of the page | {"during":[true,true],"hit":"mx-side-sheet","mid":[true,"dialog.host"],"value":"0012-01-15","modal":false,"focus":"button","open":false,"events":["cancel","close"],"clicks":[]}
+firefox | F date code to standard, control, no change waits, held 80ms, press on the next field | {"during":[true,true],"hit":"input","mid":[true,"input"],"value":"0012-01-15","modal":true,"focus":"input","open":true,"events":[],"clicks":["next"]}
+firefox | F date code to standard, control, no change waits, held 80ms, press on the page itself | {"during":[true,true],"hit":"mx-side-sheet","mid":[true,"dialog.host"],"value":"0012-01-15","modal":false,"focus":"button","open":false,"events":["cancel","close"],"clicks":[]}
+firefox | G date code to modal, left by Tab | {"during":false,"value":"2026-12-25","modal":true,"open":true,"next":"a","focus":"input"}
+firefox | G date code to standard, left by Tab | {"during":true,"value":"2026-12-25","modal":false,"open":true,"next":"a","focus":"input"}
+webkit | A text fields to modal, opening moves | {"count":32,"late":0,"odd":[]}
+webkit | A text fields to modal, reopened from a closing | {"count":32,"late":0,"odd":[]}
+webkit | A text fields to modal, settled | {"count":32,"late":0,"odd":[]}
+webkit | A text fields to modal, three changes in one task | {"count":32,"late":0,"odd":[]}
+webkit | A text fields to standard, opening moves | {"count":32,"late":0,"odd":[]}
+webkit | A text fields to standard, reopened from a closing | {"count":32,"late":0,"odd":[]}
+webkit | A text fields to standard, settled | {"count":32,"late":0,"odd":[]}
+webkit | A text fields to standard, three changes in one task | {"count":32,"late":0,"odd":[]}
+webkit | B half-typed to modal, blur and focus | {"number 1.|5":"1.5","number -|5":"-5","number 1e|3":"1e3","number 1.50|7":"1.507","number 007|1":"0071","email a@|b.c":"a@b.c","email  a|b@c.d":"ab@c.d","email a@ü|x.de":"a@üx.de","email a,|b":"a,b","url http:|//a.b":"http://a.b","url  x|y":" xy","tel +4 |9":"+4 9","text a |b":"a b","mx-text-field a |b":"a b","textarea a{Enter}|b":"a\nb","mx-multiline-text-field a{Enter}|b":"a\nb","mx-number 1.|5":"1.5","mx-number -|5":"-5","mx-email a@ü|x.de":"a@üx.de"}
+webkit | B half-typed to modal, change | {"number 1.|5":"1.5","number -|5":"-5","number 1e|3":"1e3","number 1.50|7":"1.507","number 007|1":"0071","email a@|b.c":"a@b.c","email  a|b@c.d":"ab@c.d","email a@ü|x.de":"a@üx.de","email a,|b":"a,b","url http:|//a.b":"http://a.b","url  x|y":" xy","tel +4 |9":"+4 9","text a |b":"a b","mx-text-field a |b":"a b","textarea a{Enter}|b":"a\nb","mx-multiline-text-field a{Enter}|b":"a\nb","mx-number 1.|5":"1.5","mx-number -|5":"-5","mx-email a@ü|x.de":"a@üx.de"}
+webkit | B half-typed to modal, nothing | {"number 1.|5":"1.5","number -|5":"-5","number 1e|3":"1e3","number 1.50|7":"1.507","number 007|1":"0071","email a@|b.c":"a@b.c","email  a|b@c.d":"ab@c.d","email a@ü|x.de":"a@üx.de","email a,|b":"a,b","url http:|//a.b":"http://a.b","url  x|y":" xy","tel +4 |9":"+4 9","text a |b":"a b","mx-text-field a |b":"a b","textarea a{Enter}|b":"a\nb","mx-multiline-text-field a{Enter}|b":"a\nb","mx-number 1.|5":"1.5","mx-number -|5":"-5","mx-email a@ü|x.de":"a@üx.de"}
+webkit | B half-typed to standard, blur and focus | {"number 1.|5":"1.5","number -|5":"-5","number 1e|3":"1e3","number 1.50|7":"1.507","number 007|1":"0071","email a@|b.c":"a@b.c","email  a|b@c.d":"ab@c.d","email a@ü|x.de":"a@üx.de","email a,|b":"a,b","url http:|//a.b":"http://a.b","url  x|y":" xy","tel +4 |9":"+4 9","text a |b":"a b","mx-text-field a |b":"a b","textarea a{Enter}|b":"a\nb","mx-multiline-text-field a{Enter}|b":"a\nb","mx-number 1.|5":"1.5","mx-number -|5":"-5","mx-email a@ü|x.de":"a@üx.de"}
+webkit | B half-typed to standard, change | {"number 1.|5":"1.5","number -|5":"-5","number 1e|3":"1e3","number 1.50|7":"1.507","number 007|1":"0071","email a@|b.c":"a@b.c","email  a|b@c.d":"ab@c.d","email a@ü|x.de":"a@üx.de","email a,|b":"a,b","url http:|//a.b":"http://a.b","url  x|y":" xy","tel +4 |9":"+4 9","text a |b":"a b","mx-text-field a |b":"a b","textarea a{Enter}|b":"a\nb","mx-multiline-text-field a{Enter}|b":"a\nb","mx-number 1.|5":"1.5","mx-number -|5":"-5","mx-email a@ü|x.de":"a@üx.de"}
+webkit | B half-typed to standard, nothing | {"number 1.|5":"1.5","number -|5":"-5","number 1e|3":"1e3","number 1.50|7":"1.507","number 007|1":"0071","email a@|b.c":"a@b.c","email  a|b@c.d":"ab@c.d","email a@ü|x.de":"a@üx.de","email a,|b":"a,b","url http:|//a.b":"http://a.b","url  x|y":" xy","tel +4 |9":"+4 9","text a |b":"a b","mx-text-field a |b":"a b","textarea a{Enter}|b":"a\nb","mx-multiline-text-field a{Enter}|b":"a\nb","mx-number 1.|5":"1.5","mx-number -|5":"-5","mx-email a@ü|x.de":"a@üx.de"}
+webkit | C selection to modal, change | {"text":["9","1237"],"textarea":["9123456","1237"],"mx-text-field":["9","1237"],"mx-multiline-text-field":["9123456","1237"],"number":["9","1237"]}
+webkit | C selection to modal, nothing | {"text":["9","1237"],"textarea":["9123456","1237"],"mx-text-field":["9","1237"],"mx-multiline-text-field":["9123456","1237"],"number":["9","1237"]}
+webkit | C selection to standard, change | {"text":["9","1237"],"textarea":["9123456","1237"],"mx-text-field":["9","1237"],"mx-multiline-text-field":["9123456","1237"],"number":["9","1237"]}
+webkit | C selection to standard, nothing | {"text":["9","1237"],"textarea":["9123456","1237"],"mx-text-field":["9","1237"],"mx-multiline-text-field":["9123456","1237"],"number":["9","1237"]}
+webkit | D auto popover, first to modal | ["button#item",["button.host","in dialog true"],"space: open false, close pressed 1, opener pressed 0"]
+webkit | D auto popover, first to standard | ["button#item",["button.host","in dialog true"],"space: open false, close pressed 1, opener pressed 0"]
+webkit | D closed tree with a frame, first to modal | ["div",["div","in dialog false"],"space: open true, close pressed 0, opener pressed 0",["div","in dialog false"],"space: open true, close pressed 0, opener pressed 0"]
+webkit | D closed tree with a frame, first to standard | ["div",["button.host","in dialog true"],"space: open false, close pressed 1, opener pressed 0"]
+webkit | D closed tree, first to modal | ["div",["button.host","in dialog true"],"space: open false, close pressed 1, opener pressed 0"]
+webkit | D closed tree, first to standard | ["div",["button.host","in dialog true"],"space: open false, close pressed 1, opener pressed 0"]
+webkit | D closed tree, focusable inside only, first to modal | ["div",["button.host","in dialog true"],"space: open false, close pressed 1, opener pressed 0"]
+webkit | D closed tree, focusable inside only, first to standard | ["div",["button.host","in dialog true"],"space: open false, close pressed 1, opener pressed 0"]
+webkit | D dialog alone, first to modal | ["dialog.host",["dialog.host","in dialog true"],"space: open true, close pressed 0, opener pressed 0",["dialog.host","in dialog true"],"space: open true, close pressed 0, opener pressed 0"]
+webkit | D dialog alone, first to standard | ["dialog.host",["dialog.host","in dialog true"],"space: open true, close pressed 0, opener pressed 0",["dialog.host","in dialog true"],"space: open true, close pressed 0, opener pressed 0"]
+webkit | D disabled on blur, first to modal | ["button#b",["button.host","in dialog true"],"space: open false, close pressed 1, opener pressed 0"]
+webkit | D disabled on blur, first to standard | ["button#b",["button.host","in dialog true"],"space: open false, close pressed 1, opener pressed 0"]
+webkit | D frame forwarded through a closed tree, first to modal | ["iframe",["div","in dialog true"],"space: open false, close pressed 1, opener pressed 0"]
+webkit | D frame forwarded through a closed tree, first to standard | ["iframe",["iframe","in dialog true"],"space: open true, close pressed 0, opener pressed 0",["div","in dialog true"],"space: open false, close pressed 1, opener pressed 0"]
+webkit | D frame, first to modal | ["iframe",["iframe","in dialog true"],"space: open true, close pressed 0, opener pressed 0",["iframe","in dialog true"],"space: open true, close pressed 0, opener pressed 0"]
+webkit | D frame, first to standard | ["iframe",["iframe","in dialog true"],"space: open true, close pressed 0, opener pressed 0",["iframe","in dialog true"],"space: open true, close pressed 0, opener pressed 0"]
+webkit | D mx-menu, first to modal | ["mx-menu-item#item",["button.host","in dialog true"],"space: open false, close pressed 1, opener pressed 0"]
+webkit | D mx-menu, first to standard | ["mx-menu-item#item",["button.host","in dialog true"],"space: open false, close pressed 1, opener pressed 0"]
+webkit | D removed on blur, first to modal | ["button#b",["button.host","in dialog true"],"space: open false, close pressed 1, opener pressed 0"]
+webkit | D removed on blur, first to standard | ["button#b",["button.host","in dialog true"],"space: open false, close pressed 1, opener pressed 0"]
+webkit | D scrolled text, first to modal | ["body.mx-test-body",["button.host","in dialog true"],"space: open false, close pressed 1, opener pressed 0"]
+webkit | D scrolled text, first to standard | ["body.mx-test-body",["body.mx-test-body","in dialog false"],"space: open true, close pressed 0, opener pressed 0",["button.host","in dialog true"],"space: open false, close pressed 1, opener pressed 0"]
+webkit | E frame, other origin, editor, press, first to modal | [["abc1def","iframe"],["abc12def","iframe"],["abc123def","iframe"],["abc1234def","iframe"]]
+webkit | E frame, other origin, editor, press, first to standard | [["abc1def","iframe"],["abc12def","iframe"],["abc123def","iframe"],["abc1234def","iframe"]]
+webkit | E frame, other origin, editor, tab, first to modal | [["abc1def","iframe"],["abc12def","iframe"],["abc123def","iframe"],["abc1234def","iframe"]]
+webkit | E frame, other origin, editor, tab, first to standard | [["abc1def","iframe"],["abc12def","iframe"],["abc123def","iframe"],["abc1234def","iframe"]]
+webkit | E frame, other origin, input, press, first to modal | [["abc1def","iframe"],["abc12def","iframe"],["abc123def","iframe"],["abc1234def","iframe"]]
+webkit | E frame, other origin, input, press, first to standard | [["abc1def","iframe"],["abc12def","iframe"],["abc123def","iframe"],["abc1234def","iframe"]]
+webkit | E frame, other origin, input, tab, first to modal | [["abc1def","iframe"],["abc12def","iframe"],["abc123def","iframe"],["abc1234def","iframe"]]
+webkit | E frame, other origin, input, tab, first to standard | [["abc1def","iframe"],["abc12def","iframe"],["abc123def","iframe"],["abc1234def","iframe"]]
+webkit | E frame, other origin, textarea, press, first to modal | [["abc1def","iframe"],["abc12def","iframe"],["abc123def","iframe"],["abc1234def","iframe"]]
+webkit | E frame, other origin, textarea, press, first to standard | [["abc1def","iframe"],["abc12def","iframe"],["abc123def","iframe"],["abc1234def","iframe"]]
+webkit | E frame, other origin, textarea, tab, first to modal | [["abc1def","iframe"],["abc12def","iframe"],["abc123def","iframe"],["abc1234def","iframe"]]
+webkit | E frame, other origin, textarea, tab, first to standard | [["abc1def","iframe"],["abc12def","iframe"],["abc123def","iframe"],["abc1234def","iframe"]]
+webkit | E frame, same origin, editor, press, first to modal | [["abc1def","iframe"],["abc12def","iframe"],["abc123def","iframe"],["abc1234def","iframe"]]
+webkit | E frame, same origin, editor, press, first to standard | [["abc1def","iframe"],["abc12def","iframe"],["abc123def","iframe"],["abc1234def","iframe"]]
+webkit | E frame, same origin, editor, tab, first to modal | [["abc1def","iframe"],["abc12def","iframe"],["abc123def","iframe"],["abc1234def","iframe"]]
+webkit | E frame, same origin, editor, tab, first to standard | [["abc1def","iframe"],["abc12def","iframe"],["abc123def","iframe"],["abc1234def","iframe"]]
+webkit | E frame, same origin, input, press, first to modal | [["abc1def","iframe"],["abc12def","iframe"],["abc123def","iframe"],["abc1234def","iframe"]]
+webkit | E frame, same origin, input, press, first to standard | [["abc1def","iframe"],["abc12def","iframe"],["abc123def","iframe"],["abc1234def","iframe"]]
+webkit | E frame, same origin, input, tab, first to modal | [["abc1def","iframe"],["abc12def","iframe"],["abc123def","iframe"],["abc1234def","iframe"]]
+webkit | E frame, same origin, input, tab, first to standard | [["abc1def","iframe"],["abc12def","iframe"],["abc123def","iframe"],["abc1234def","iframe"]]
+webkit | E frame, same origin, textarea, press, first to modal | [["abc1def","iframe"],["abc12def","iframe"],["abc123def","iframe"],["abc1234def","iframe"]]
+webkit | E frame, same origin, textarea, press, first to standard | [["abc1def","iframe"],["abc12def","iframe"],["abc123def","iframe"],["abc1234def","iframe"]]
+webkit | E frame, same origin, textarea, tab, first to modal | [["abc1def","iframe"],["abc12def","iframe"],["abc123def","iframe"],["abc1234def","iframe"]]
+webkit | E frame, same origin, textarea, tab, first to standard | [["abc1def","iframe"],["abc12def","iframe"],["abc123def","iframe"],["abc1234def","iframe"]]
+webkit | F date code to modal, a change waits, held 0ms, press on a button in the sheet | {"during":[false,true],"hit":"button","mid":[true,"button"],"value":"2026-12-15","modal":true,"focus":"button","open":true,"events":[],"clicks":["in"]}
+webkit | F date code to modal, a change waits, held 0ms, press on a button of the page | {"during":[false,true],"hit":"button","mid":[true,"button.host"],"value":"2026-12-15","modal":false,"focus":"button","open":false,"events":["cancel","close"],"clicks":[]}
+webkit | F date code to modal, a change waits, held 0ms, press on the next field | {"during":[false,true],"hit":"input","mid":[true,"input"],"value":"2026-12-15","modal":true,"focus":"input","open":true,"events":[],"clicks":["next"]}
+webkit | F date code to modal, a change waits, held 0ms, press on the page itself | {"during":[false,true],"hit":"main","mid":[true,"button.host"],"value":"2026-12-15","modal":false,"focus":"body.mx-test-body","open":false,"events":["cancel","close"],"clicks":[]}
+webkit | F date code to modal, a change waits, held 80ms, press on a button in the sheet | {"during":[false,true],"hit":"button","mid":[true,"button"],"value":"2026-12-15","modal":true,"focus":"button","open":true,"events":[],"clicks":["in"]}
+webkit | F date code to modal, a change waits, held 80ms, press on a button of the page | {"during":[false,true],"hit":"button","mid":[true,"button.host"],"value":"2026-12-15","modal":false,"focus":"button","open":false,"events":["cancel","close"],"clicks":[]}
+webkit | F date code to modal, a change waits, held 80ms, press on the next field | {"during":[false,true],"hit":"input","mid":[true,"input"],"value":"2026-12-15","modal":true,"focus":"input","open":true,"events":[],"clicks":["next"]}
+webkit | F date code to modal, a change waits, held 80ms, press on the page itself | {"during":[false,true],"hit":"main","mid":[true,"button.host"],"value":"2026-12-15","modal":false,"focus":"body.mx-test-body","open":false,"events":["cancel","close"],"clicks":[]}
+webkit | F date code to modal, control, no change waits, held 0ms, press on a button in the sheet | {"during":[false,true],"hit":"button","mid":[false,"button"],"value":"2026-12-15","modal":false,"focus":"button","open":true,"events":[],"clicks":["in"]}
+webkit | F date code to modal, control, no change waits, held 0ms, press on a button of the page | {"during":[false,true],"hit":"button","mid":[false,"button"],"value":"2026-12-15","modal":false,"focus":"button","open":true,"events":[],"clicks":["opener","body"]}
+webkit | F date code to modal, control, no change waits, held 0ms, press on the next field | {"during":[false,true],"hit":"input","mid":[false,"input"],"value":"2026-12-15","modal":false,"focus":"input","open":true,"events":[],"clicks":["next"]}
+webkit | F date code to modal, control, no change waits, held 0ms, press on the page itself | {"during":[false,true],"hit":"main","mid":[false,"body.mx-test-body"],"value":"2026-12-15","modal":false,"focus":"body.mx-test-body","open":true,"events":[],"clicks":["body"]}
+webkit | F date code to modal, control, no change waits, held 80ms, press on a button in the sheet | {"during":[false,true],"hit":"button","mid":[false,"button"],"value":"2026-12-15","modal":false,"focus":"button","open":true,"events":[],"clicks":["in"]}
+webkit | F date code to modal, control, no change waits, held 80ms, press on a button of the page | {"during":[false,true],"hit":"button","mid":[false,"button"],"value":"2026-12-15","modal":false,"focus":"button","open":true,"events":[],"clicks":["opener","body"]}
+webkit | F date code to modal, control, no change waits, held 80ms, press on the next field | {"during":[false,true],"hit":"input","mid":[false,"input"],"value":"2026-12-15","modal":false,"focus":"input","open":true,"events":[],"clicks":["next"]}
+webkit | F date code to modal, control, no change waits, held 80ms, press on the page itself | {"during":[false,true],"hit":"main","mid":[false,"body.mx-test-body"],"value":"2026-12-15","modal":false,"focus":"body.mx-test-body","open":true,"events":[],"clicks":["body"]}
+webkit | F date code to standard, a change waits, held 0ms, press on a button in the sheet | {"during":[true,true],"hit":"button","mid":[false,"button"],"value":"2026-12-15","modal":false,"focus":"button","open":true,"events":[],"clicks":["in"]}
+webkit | F date code to standard, a change waits, held 0ms, press on a button of the page | {"during":[true,true],"hit":"mx-side-sheet","mid":[false,"dialog.host"],"value":"2026-12-15","modal":false,"focus":"dialog.host","open":true,"events":[],"clicks":[]}
+webkit | F date code to standard, a change waits, held 0ms, press on the next field | {"during":[true,true],"hit":"input","mid":[false,"input"],"value":"2026-12-15","modal":false,"focus":"input","open":true,"events":[],"clicks":["next"]}
+webkit | F date code to standard, a change waits, held 0ms, press on the page itself | {"during":[true,true],"hit":"mx-side-sheet","mid":[false,"dialog.host"],"value":"2026-12-15","modal":false,"focus":"dialog.host","open":true,"events":[],"clicks":[]}
+webkit | F date code to standard, a change waits, held 80ms, press on a button in the sheet | {"during":[true,true],"hit":"button","mid":[false,"button"],"value":"2026-12-15","modal":false,"focus":"button","open":true,"events":[],"clicks":["in"]}
+webkit | F date code to standard, a change waits, held 80ms, press on a button of the page | {"during":[true,true],"hit":"mx-side-sheet","mid":[false,"dialog.host"],"value":"2026-12-15","modal":false,"focus":"dialog.host","open":true,"events":[],"clicks":[]}
+webkit | F date code to standard, a change waits, held 80ms, press on the next field | {"during":[true,true],"hit":"input","mid":[false,"input"],"value":"2026-12-15","modal":false,"focus":"input","open":true,"events":[],"clicks":["next"]}
+webkit | F date code to standard, a change waits, held 80ms, press on the page itself | {"during":[true,true],"hit":"mx-side-sheet","mid":[false,"dialog.host"],"value":"2026-12-15","modal":false,"focus":"dialog.host","open":true,"events":[],"clicks":[]}
+webkit | F date code to standard, control, no change waits, held 0ms, press on a button in the sheet | {"during":[true,true],"hit":"button","mid":[true,"button"],"value":"2026-12-15","modal":true,"focus":"button","open":true,"events":[],"clicks":["in"]}
+webkit | F date code to standard, control, no change waits, held 0ms, press on a button of the page | {"during":[true,true],"hit":"mx-side-sheet","mid":[true,"dialog.host"],"value":"2026-12-15","modal":false,"focus":"button","open":false,"events":["cancel","close"],"clicks":[]}
+webkit | F date code to standard, control, no change waits, held 0ms, press on the next field | {"during":[true,true],"hit":"input","mid":[true,"input"],"value":"2026-12-15","modal":true,"focus":"input","open":true,"events":[],"clicks":["next"]}
+webkit | F date code to standard, control, no change waits, held 0ms, press on the page itself | {"during":[true,true],"hit":"mx-side-sheet","mid":[true,"dialog.host"],"value":"2026-12-15","modal":false,"focus":"button","open":false,"events":["cancel","close"],"clicks":[]}
+webkit | F date code to standard, control, no change waits, held 80ms, press on a button in the sheet | {"during":[true,true],"hit":"button","mid":[true,"button"],"value":"2026-12-15","modal":true,"focus":"button","open":true,"events":[],"clicks":["in"]}
+webkit | F date code to standard, control, no change waits, held 80ms, press on a button of the page | {"during":[true,true],"hit":"mx-side-sheet","mid":[true,"dialog.host"],"value":"2026-12-15","modal":false,"focus":"button","open":false,"events":["cancel","close"],"clicks":[]}
+webkit | F date code to standard, control, no change waits, held 80ms, press on the next field | {"during":[true,true],"hit":"input","mid":[true,"input"],"value":"2026-12-15","modal":true,"focus":"input","open":true,"events":[],"clicks":["next"]}
+webkit | F date code to standard, control, no change waits, held 80ms, press on the page itself | {"during":[true,true],"hit":"mx-side-sheet","mid":[true,"dialog.host"],"value":"2026-12-15","modal":false,"focus":"button","open":false,"events":["cancel","close"],"clicks":[]}
+webkit | G date code to modal, left by Tab | {"during":false,"value":"2026-12-15","modal":true,"open":true,"next":"a","focus":"input"}
+webkit | G date code to standard, left by Tab | {"during":true,"value":"2026-12-15","modal":false,"open":true,"next":"a","focus":"input"}
+
+## probes/recheck-2-press.browser.test.ts.txt
+chromium | H 12 presses on a button in the sheet, to modal, a change waits, held 0ms | {"clicks 1, open true, changed true":12}
+chromium | H 12 presses on a button in the sheet, to modal, a change waits, held 15ms | {"clicks 1, open true, changed true":12}
+chromium | H 12 presses on a button in the sheet, to modal, a change waits, held 80ms | {"clicks 1, open true, changed true":12}
+chromium | H 12 presses on a button in the sheet, to modal, control, held 0ms | {"clicks 1, open true, changed false":12}
+chromium | H 12 presses on a button in the sheet, to modal, control, held 15ms | {"clicks 1, open true, changed false":12}
+chromium | H 12 presses on a button in the sheet, to modal, control, held 80ms | {"clicks 1, open true, changed false":12}
+chromium | H 12 presses on a button in the sheet, to standard, a change waits, held 0ms | {"clicks 1, open true, changed true":12}
+chromium | H 12 presses on a button in the sheet, to standard, a change waits, held 15ms | {"clicks 1, open true, changed true":12}
+chromium | H 12 presses on a button in the sheet, to standard, a change waits, held 80ms | {"clicks 1, open true, changed true":12}
+chromium | H 12 presses on a button in the sheet, to standard, control, held 0ms | {"clicks 1, open true, changed false":12}
+chromium | H 12 presses on a button in the sheet, to standard, control, held 15ms | {"clicks 1, open true, changed false":12}
+chromium | H 12 presses on a button in the sheet, to standard, control, held 80ms | {"clicks 1, open true, changed false":12}
+chromium | I a tap on the page button to modal | {"pointers":["touch:button"],"clicks":["opener"],"modal":true,"open":true,"events":[],"focus":"button.host"}
+chromium | I a tap on the page button to standard | {"pointers":["touch:mx-side-sheet"],"clicks":[],"modal":false,"open":false,"events":["cancel","close"],"focus":"button"}
+chromium | I a tap on the page to modal | {"pointers":["touch:main"],"clicks":[],"modal":true,"open":true,"events":[],"focus":"button.host"}
+chromium | I a tap on the page to standard | {"pointers":["touch:mx-side-sheet"],"clicks":[],"modal":false,"open":false,"events":["cancel","close"],"focus":"button"}
+firefox | H 12 presses on a button in the sheet, to modal, a change waits, held 0ms | {"clicks 1, open true, changed true":6,"clicks 0, open true, changed true":6}
+firefox | H 12 presses on a button in the sheet, to modal, a change waits, held 15ms | {"clicks 1, open true, changed true":12}
+firefox | H 12 presses on a button in the sheet, to modal, a change waits, held 80ms | {"clicks 1, open true, changed true":12}
+firefox | H 12 presses on a button in the sheet, to modal, control, held 0ms | {"clicks 1, open true, changed false":12}
+firefox | H 12 presses on a button in the sheet, to modal, control, held 15ms | {"clicks 1, open true, changed false":12}
+firefox | H 12 presses on a button in the sheet, to modal, control, held 80ms | {"clicks 1, open true, changed false":12}
+firefox | H 12 presses on a button in the sheet, to standard, a change waits, held 0ms | {"clicks 0, open true, changed true":12}
+firefox | H 12 presses on a button in the sheet, to standard, a change waits, held 15ms | {"clicks 1, open true, changed true":12}
+firefox | H 12 presses on a button in the sheet, to standard, a change waits, held 80ms | {"clicks 1, open true, changed true":12}
+firefox | H 12 presses on a button in the sheet, to standard, control, held 0ms | {"clicks 1, open true, changed false":12}
+firefox | H 12 presses on a button in the sheet, to standard, control, held 15ms | {"clicks 1, open true, changed false":12}
+firefox | H 12 presses on a button in the sheet, to standard, control, held 80ms | {"clicks 1, open true, changed false":12}
+
+## probes/recheck-2-bottom-sheet.browser.test.ts.txt
+# 13 sequences, each step read twice: focus, state, layer, inert, motion, events. Two runs on the branch and one with main's hook.
+chromium | branch's first run against main | 13 sequences, differences: none
+chromium | branch's second run against main | differences: none
+chromium | branch's two runs against each other | differences: none
+firefox | branch's first run against main | 13 sequences, differences: none
+firefox | branch's second run against main | differences: none
+firefox | branch's two runs against each other | differences: none
+webkit | branch's first run against main | 13 sequences, differences: bottom 3: step 1 close col 13: false / true; step 1 close col 14: 0 / 1; step 2 showModal col 18: in:mx-bottom-sheet,in:fieldmx-text-field / in:fieldmx-text-field || bottom 9: step 5 inBeforetoggle col 10: true / false
+webkit | branch's second run against main | differences: bottom 10: step 11 close col 13: false / true; step 11 close col 14: 0 / 1 || bottom 2: step 4 type col 10: false / true
+webkit | branch's two runs against each other | differences: bottom 10: step 11 close col 13: true / false; step 11 close col 14: 1 / 0 || bottom 2: step 4 type col 10: true / false || bottom 3: step 1 close col 13: false / true; step 1 close col 14: 0 / 1; step 2 showModal col 18: in:mx-bottom-sheet,in:fieldmx-text-field / in:fieldmx-text-field || bottom 9: step 5 inBeforetoggle col 10: true / false
