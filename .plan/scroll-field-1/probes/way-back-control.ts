@@ -3,10 +3,11 @@
 // field:  the story "Long list" as it is.
 // plain:  a scroll container of the same size and rows in the field's place, without a script.
 // script: the plain one with one listener, which scrolls smoothly on to the next row when a glide is about to end.
+// asked:  the field, whose script also notes, when its 200ms are over, what the notches asked for and where it stands.
 // Its variants "near" and "both", which tried two conditions in the field's script, are at 2c44640ea. The field has them now.
 //
 // Xvfb :97 -screen 0 1280x1000x24 &
-// DISPLAY=:97 node .plan/scroll-field-1/probes/way-back-control.ts <field|plain|script> <acts> [port] [engine]
+// DISPLAY=:97 node .plan/scroll-field-1/probes/way-back-control.ts <field|asked|plain|script> <acts> [port] [engine]
 //
 // <acts> is a list such as 20x165x60,1x0x30: notches, ms between them, and how many series.
 //
@@ -33,6 +34,24 @@ const browser = await { chromium, firefox, webkit }[name].launch({
   ...(name === 'chromium' ? { channel: 'chromium' } : {}),
 });
 const page = await browser.newPage({ viewport: { width: 1000, height: 500 } });
+if (variant === 'asked') {
+  await page.route('**/useScrolling.ts*', async (route) => {
+    const response = await route.fetch();
+    const script = await response.text();
+    const start = 'const end = () => {';
+    if (script.split(start).length !== 2)
+      throw new Error('useScrolling.ts has changed');
+    await route.fulfill({
+      response,
+      body: script.replace(
+        start,
+        () =>
+          start +
+          " globalThis.own?.push([performance.now(), 'REST at ' + scroller.scrollTop + ', turn ' + JSON.stringify(turn) + ', last step ' + way + ', destination ' + destination]);",
+      ),
+    });
+  });
+}
 await page.goto(
   `http://127.0.0.1:${port}/iframe.html?viewMode=story&id=selection-scroll-field--long-list`,
 );

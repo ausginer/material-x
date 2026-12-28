@@ -66,7 +66,7 @@ The stop after a single notch didn't show in today's 110 runs of the code before
 - `probes/second-notch.ts`: no notch is lost in the three engines, 96 runs. Chromium and Firefox go 6 numbers in each, and WebKit 4.
 - Without the instant scroll, S17's new row fails.
 
-**Open: a rare stop of about 250ms after 20 notches is still there in Chromium.** The table above has it in 0 of 130 series, which was too few to show it. In alternating runs of today it came in 4 of 320 series without the second repair and in 0 of 320 with it, and once in the 80 series before them, with it. So the second repair doesn't cause it, and these counts are too small to say that it helps. In four of the five the glide ends 44 to 96px before the row that the field then goes to, and in the fifth, 120px. That fits a glide that ends short of the place that the notches asked for, so that the field finds no sign of its end and waits its 200ms. I didn't read the place asked for, so that cause is a guess.
+**Open: a rare stop of about 250ms after 20 notches is still there in Chromium.** The table above has it in 0 of 130 series, which was too few to show it. In alternating runs of today it came in 4 of 320 series without the second repair and in 0 of 320 with it, and once in the 80 series before them, with it. So the second repair doesn't cause it, and these counts are too small to say that it helps. In four of the five the glide ends 44 to 96px before the row that the field then goes to, and in the fifth, 120px. That fits a glide that ends short of the place that the notches asked for, so that the field finds no sign of its end and waits its 200ms. I didn't read the place asked for, so that cause is a guess. **Answered 2026-12-28 by the architect:** the cause is read and is this one, and the stop stays a known limit of `repo:RD-225` ([readings](scroll-field-plan.md#the-rare-stop)).
 
 **Flings of a finger in Firefox** ([output](checks/production-firefox-finger.txt)): one, two and three flings, and one on a busy page, end where the scrolling ends, with one `change` each and no jump back.
 
@@ -88,7 +88,7 @@ Scroll fields is in the category _Selection_, with its page, its tile and its pl
 
 **Choices that `repo:RD-262` doesn't have:**
 
-- The build refuses a category whose address has no component page in the copy, also when the address is of a page outside `components/`.
+- The build refuses a category whose address has no component page in the copy, also when the address is of a page outside `components/`. **Decided 2026-12-28 by the architect:** `repo:RD-262` property 3 now says so.
 - Rows of their own read that each field on the site has its number in the middle. The comparison of S21 passes on two empty fields.
 - The row that finds a preview's cut content (CP6) leaves out what lies in a container that the user scrolls, and an empty `div` that paints nothing, such as the field's press target.
 
@@ -124,7 +124,7 @@ aube exec storybook dev --config-dir ../../.storybook -h 0.0.0.0 -p 6137 --ci
 
 ## For the architect
 
-- Whether the rare stop after a series of notches, under [_Readings_](#readings), is a defect to repair or a known limit. It waits for an answer, and nothing else does.
+- Whether the rare stop after a series of notches, under [_Readings_](#readings), is a defect to repair or a known limit. **Answered 2026-12-28 by the architect:** a known limit. The [plan](scroll-field-plan.md#the-rare-stop) has the reading.
 - Whether the way back in Chromium and the one pause of 63ms in Firefox join `repo:RD-225`'s known limits. **Answered 2026-12-28 by the architect:** neither does. The way back is a defect of the field's code, and the pause is none. The [plan](scroll-field-plan.md#after-productions-readings) has the readings and what is owed. [`repo:RD-264`](../decisions/RD-264.md) decides the change in core.
 
 ## Texts for the project's documents
