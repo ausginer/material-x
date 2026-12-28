@@ -51,6 +51,7 @@ Project status: early-stage / pre-release.
 - `mx-search-view`
 - `mx-select`
 - `mx-option`
+- `mx-side-sheet`
 - `mx-slider`
 - `mx-snackbar`
 - `mx-switch`

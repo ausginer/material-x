@@ -1,0 +1,139 @@
+$ node .plan/side-sheets-1/probes/closing-order.ts
+chromium 158.0.8127.18
+  above reshow, side modal: dialog above -> sheet; manual above -> sheet; auto above -> sheet; dialog during the closing above
+  again reshow, side modal: starts at 140, then sheet
+  cover reshow, side modal: sheet
+  above reshow, bottom modal: dialog above -> sheet; manual above -> sheet; auto above -> sheet; dialog during the closing above
+  again reshow, bottom modal: starts at 219, then sheet
+  cover reshow, bottom modal: sheet
+  above reshow, bottom: dialog above -> above; manual above -> above; auto above -> above; dialog during the closing above
+  again reshow, bottom: starts at 219, then sheet
+  cover reshow, bottom: sheet
+  above layer, side modal: dialog above -> above; manual above -> above; auto above -> above; dialog during the closing above
+  again layer, side modal: starts at 140, then sheet
+  cover layer, side modal: sheet
+  above layer, bottom modal: dialog above -> above; manual above -> above; auto above -> above; dialog during the closing above
+  again layer, bottom modal: starts at 219, then sheet
+  cover layer, bottom modal: sheet
+  above layer, bottom: dialog above -> above; manual above -> above; auto above -> above; dialog during the closing above
+  again layer, bottom: starts at 218, then sheet
+  cover layer, bottom: sheet
+  exit layer, side, close(): 12 frames between, no box at 417ms, events [close,click app], focus opener
+  page layer, side: focus page
+  tree layer, side: - main: |   - button "Open" |   - button "Page" | - dialog "Sheet": |   - button "x" |   - text: Content |   - textbox: abcdef |   - text: Content
+  initial layer, side: focus opener, animations 0, cover; then close(): 12 frames between, no box at 417ms, events [close], focus body
+  removed layer, side: no box, opens again true
+  exit layer, side modal, close(): 12 frames between, scrim 1.0 to 0.0, no box at 416ms, events [close,click body], focus opener
+  exit layer, side modal, Escape: 12 frames between, scrim 1.0 to 0.0, no box at 417ms, events [cancel,close,click body], focus opener
+  exit layer, side modal, scrim: 12 frames between, scrim 1.0 to 0.0, no box at 417ms, events [cancel,close,click body], focus opener
+  tree layer, side modal: - main: |   - button "Open" |   - button "Page" | - dialog "Sheet": |   - button "x" |   - text: Content |   - textbox: abcdef |   - text: Content
+  nested layer, side modal: sheet throws InvalidStateError, plain dialog opens
+  removed layer, side modal: no box, opens again true
+  exit layer, bottom, close(): 12 frames between, no box at 417ms, events [close,click body], focus opener
+  page layer, bottom: focus page
+  tree layer, bottom: - main: |   - button "Open" |   - button "Page" | - dialog "Sheet": |   - button "x" |   - text: Content |   - textbox: abcdef |   - text: Content
+  initial layer, bottom: focus opener, animations 0, sheet; then close(): 12 frames between, no box at 417ms, events [close], focus body
+  removed layer, bottom: no box, opens again true
+  exit layer, bottom modal, close(): 12 frames between, scrim 1.0 to 0.0, no box at 417ms, events [close,click body], focus opener
+  exit layer, bottom modal, Escape: 12 frames between, scrim 1.0 to 0.0, no box at 417ms, events [cancel,close,click body], focus opener
+  exit layer, bottom modal, scrim: 12 frames between, scrim 1.0 to 0.0, no box at 417ms, events [cancel,close,click body], focus opener
+  tree layer, bottom modal: - main: |   - button "Open" |   - button "Page" | - dialog "Sheet": |   - button "x" |   - text: Content |   - textbox: abcdef |   - text: Content
+  nested layer, bottom modal: sheet throws InvalidStateError, plain dialog opens
+  removed layer, bottom modal: no box, opens again true
+  layout layer: closed, standard, closed, modal, closed: 1000, 744, 1000, 1000, 1000
+  change layer, to side: open true, :modal false, events [], focus field, caret 2, scroll 120, animations [], box 744+256
+  change layer, to side modal: open true, :modal true, events [], focus field, caret 2, scroll 120, animations [], box 744+256
+  change layer, to side: open true, :modal false, events [], focus field, caret 2, scroll 120, animations [], box 744+256
+  change layer, then close(): 12 frames between, no box at 417ms, events [close], focus opener
+firefox 159.0
+  above reshow, side modal: dialog above -> sheet; manual above -> sheet; auto above -> sheet; dialog during the closing above
+  again reshow, side modal: starts at 152, then sheet
+  cover reshow, side modal: sheet
+  above reshow, bottom modal: dialog above -> sheet; manual above -> sheet; auto above -> sheet; dialog during the closing above
+  again reshow, bottom modal: starts at 231, then sheet
+  cover reshow, bottom modal: sheet
+  above reshow, bottom: dialog above -> above; manual above -> above; auto above -> above; dialog during the closing above
+  again reshow, bottom: starts at 235, then sheet
+  cover reshow, bottom: sheet
+  above layer, side modal: dialog above -> above; manual above -> above; auto above -> above; dialog during the closing above
+  again layer, side modal: starts at 155, then sheet
+  cover layer, side modal: sheet
+  above layer, bottom modal: dialog above -> above; manual above -> above; auto above -> above; dialog during the closing above
+  again layer, bottom modal: starts at 234, then sheet
+  cover layer, bottom modal: sheet
+  above layer, bottom: dialog above -> above; manual above -> above; auto above -> above; dialog during the closing above
+  again layer, bottom: starts at 235, then sheet
+  cover layer, bottom: sheet
+  exit layer, side, close(): 12 frames between, no box at 411ms, events [close,click app], focus opener
+  page layer, side: focus page
+  tree layer, side: - main: |   - button "Open" |   - button "Page" | - dialog "Sheet": |   - button "x" |   - text: Content |   - textbox: abcdef |   - text: Content
+  initial layer, side: focus opener, animations 0, cover; then close(): 12 frames between, no box at 418ms, events [close], focus field
+  removed layer, side: no box, opens again true
+  exit layer, side modal, close(): 12 frames between, scrim 1.0 to 0.0, no box at 417ms, events [close,click body], focus opener
+  exit layer, side modal, Escape: 12 frames between, scrim 1.0 to 0.0, no box at 419ms, events [cancel,close,click body], focus opener
+  exit layer, side modal, scrim: 12 frames between, scrim 1.0 to 0.0, no box at 418ms, events [cancel,click s,close,click body], focus opener
+  tree layer, side modal: - main: |   - button "Open" |   - button "Page" | - dialog "Sheet": |   - button "x" |   - text: Content |   - textbox: abcdef |   - text: Content
+  nested layer, side modal: sheet throws InvalidStateError, plain dialog opens
+  removed layer, side modal: no box, opens again true
+  exit layer, bottom, close(): 12 frames between, no box at 418ms, events [close,click body], focus opener
+  page layer, bottom: focus page
+  tree layer, bottom: - main: |   - button "Open" |   - button "Page" | - dialog "Sheet": |   - button "x" |   - text: Content |   - textbox: abcdef |   - text: Content
+  initial layer, bottom: focus opener, animations 0, sheet; then close(): 12 frames between, no box at 418ms, events [close], focus field
+  removed layer, bottom: no box, opens again true
+  exit layer, bottom modal, close(): 12 frames between, scrim 1.0 to 0.0, no box at 418ms, events [close,click body], focus opener
+  exit layer, bottom modal, Escape: 12 frames between, scrim 1.0 to 0.0, no box at 417ms, events [cancel,close,click body], focus opener
+  exit layer, bottom modal, scrim: 12 frames between, scrim 1.0 to 0.0, no box at 418ms, events [cancel,click s,close,click body], focus opener
+  tree layer, bottom modal: - main: |   - button "Open" |   - button "Page" | - dialog "Sheet": |   - button "x" |   - text: Content |   - textbox: abcdef |   - text: Content
+  nested layer, bottom modal: sheet throws InvalidStateError, plain dialog opens
+  removed layer, bottom modal: no box, opens again true
+  layout layer: closed, standard, closed, modal, closed: 1000, 744, 1000, 1000, 1000
+  change layer, to side: open true, :modal false, events [], focus field, caret 2, scroll 120, animations [], box 744+256
+  change layer, to side modal: open true, :modal true, events [], focus field, caret 2, scroll 120, animations [], box 744+256
+  change layer, to side: open true, :modal false, events [], focus field, caret 2, scroll 120, animations [], box 744+256
+  change layer, then close(): 12 frames between, no box at 417ms, events [close], focus opener
+webkit 27.2
+  above reshow, side modal: dialog above -> sheet; manual above -> sheet; auto above -> sheet; dialog during the closing above
+  again reshow, side modal: starts at 167, then sheet
+  cover reshow, side modal: sheet
+  above reshow, bottom modal: dialog above -> sheet; manual above -> sheet; auto above -> sheet; dialog during the closing above
+  again reshow, bottom modal: starts at 271, then sheet
+  cover reshow, bottom modal: sheet
+  above reshow, bottom: dialog above -> above; manual above -> above; auto above -> above; dialog during the closing above
+  again reshow, bottom: starts at 269, then sheet
+  cover reshow, bottom: sheet
+  above layer, side modal: dialog above -> above; manual above -> above; auto above -> above; dialog during the closing above
+  again layer, side modal: starts at 169, then sheet
+  cover layer, side modal: sheet
+  above layer, bottom modal: dialog above -> above; manual above -> above; auto above -> above; dialog during the closing above
+  again layer, bottom modal: starts at 264, then sheet
+  cover layer, bottom modal: sheet
+  above layer, bottom: dialog above -> above; manual above -> above; auto above -> above; dialog during the closing above
+  again layer, bottom: starts at 269, then sheet
+  cover layer, bottom: sheet
+  exit layer, side, close(): 12 frames between, no box at 408ms, events [close,click app], focus opener
+  page layer, side: focus page
+  tree layer, side: - main: |   - button "Open" |   - button "Page" | - dialog "Sheet": |   - button "x" |   - text: Content |   - textbox: abcdef |   - text: Content
+  initial layer, side: focus opener, animations 0, cover; then close(): 12 frames between, no box at 411ms, events [close], focus field
+  removed layer, side: no box, opens again true
+  exit layer, side modal, close(): 11 frames between, scrim 0.9 to 0.0, no box at 414ms, events [close,click body], focus opener
+  exit layer, side modal, Escape: 12 frames between, scrim 1.0 to 0.0, no box at 403ms, events [cancel,close,click body], focus opener
+  exit layer, side modal, scrim: 12 frames between, scrim 1.0 to 0.0, no box at 402ms, events [cancel,click s,close,click body], focus opener
+  tree layer, side modal: - main: |   - button "Open" |   - button "Page" | - dialog "Sheet": |   - button "x" |   - text: Content |   - textbox: abcdef |   - text: Content
+  nested layer, side modal: sheet throws InvalidStateError, plain dialog opens
+  removed layer, side modal: no box, opens again true
+  exit layer, bottom, close(): 12 frames between, no box at 403ms, events [close,click body], focus opener
+  page layer, bottom: focus page
+  tree layer, bottom: - main: |   - button "Open" |   - button "Page" | - dialog "Sheet": |   - button "x" |   - text: Content |   - textbox: abcdef |   - text: Content
+  initial layer, bottom: focus opener, animations 0, sheet; then close(): 12 frames between, no box at 419ms, events [close], focus field
+  removed layer, bottom: no box, opens again true
+  exit layer, bottom modal, close(): 12 frames between, scrim 0.9 to 0.0, no box at 408ms, events [close,click body], focus opener
+  exit layer, bottom modal, Escape: 12 frames between, scrim 1.0 to 0.0, no box at 403ms, events [cancel,close,click body], focus opener
+  exit layer, bottom modal, scrim: 12 frames between, scrim 1.0 to 0.0, no box at 403ms, events [cancel,click s,close,click body], focus opener
+  tree layer, bottom modal: - main: |   - button "Open" |   - button "Page" | - dialog "Sheet": |   - button "x" |   - text: Content |   - textbox: abcdef |   - text: Content
+  nested layer, bottom modal: sheet throws InvalidStateError, plain dialog opens
+  removed layer, bottom modal: no box, opens again true
+  layout layer: closed, standard, closed, modal, closed: 1000, 744, 1000, 1000, 1000
+  change layer, to side: open true, :modal false, events [], focus field, caret 2, scroll 120, animations [], box 744+256
+  change layer, to side modal: open true, :modal true, events [], focus field, caret 2, scroll 120, animations [], box 744+256
+  change layer, to side: open true, :modal false, events [], focus field, caret 2, scroll 120, animations [], box 744+256
+  change layer, then close(): 12 frames between, no box at 419ms, events [close], focus opener

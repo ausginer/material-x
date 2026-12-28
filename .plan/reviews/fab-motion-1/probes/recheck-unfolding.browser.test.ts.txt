@@ -1,0 +1,81 @@
+import { afterEach, describe, it } from 'vitest';
+import { server } from 'vitest/browser';
+import '../../src/fab/fab.ts';
+import '../../src/fab/link-fab.ts';
+import '../../src/icon/icon.ts';
+import '../../src/toolbar/floating-toolbar.ts';
+import '../../src/navigation/navigation-rail.ts';
+import { nextFrame, setReducedMotion } from '../browser.ts';
+
+// The unfolding, held at each 10 ms, to be compared between two sources of src/fab.
+const LABEL = '<mx-icon slot="icon" aria-hidden="true">add</mx-icon>Compose';
+const r = (n: number) => Math.round(n * 100) / 100;
+const host = (f: Element) => f.shadowRoot!.querySelector<HTMLElement>('.host')!;
+const read = (f: Element) => {
+  const h = host(f), b = h.getBoundingClientRect(), s = getComputedStyle(h);
+  const i = f.querySelector('[slot=icon]')!.getBoundingClientRect();
+  return [b.width, b.height, i.left - b.left, Number.parseFloat(s.paddingLeft), Number.parseFloat(s.paddingRight), Number(s.getPropertyValue('--_level')), Number(getComputedStyle(f.shadowRoot!.querySelector('.label')!).opacity)].map(r);
+};
+const set = (f: HTMLElement, a: Record<string, string | null>) => { for (const [k, v] of Object.entries(a)) k.startsWith('--') ? f.style.setProperty(k, v) : v === null ? f.removeAttribute(k) : f.setAttribute(k, v); };
+async function run(name: string, tag: string, first: Record<string, string | null>, then: Record<string, string | null>[], css = '', box = document.createElement('div')) {
+  if (!box.isConnected) { box.style.cssText = 'width:400px;font-size:16px;' + css; document.body.append(box); }
+  const f = document.createElement(tag); f.innerHTML = LABEL; set(f, first);
+  (box.querySelector('[data-in]') ?? box).append(f);
+  await nextFrame(); await nextFrame();
+  for (const x of f.shadowRoot!.getAnimations()) x.finish();
+  const before = read(f), at: number[][] = [];
+  for (const [n, a] of then.entries()) {
+    set(f, a); read(f);
+    const all = f.shadowRoot!.getAnimations();
+    for (const x of all) x.pause();
+    const until = n < then.length - 1 ? 60 : 260;
+    for (let t = 0; t <= until; t += 10) { for (const x of all) x.currentTime = t; at.push(read(f)); }
+  }
+  for (const x of f.shadowRoot!.getAnimations()) x.finish();
+  console.log('CASE ' + JSON.stringify({ name: tag + ' ' + name, before, at, end: read(f) }));
+  box.remove();
+}
+afterEach(async () => { await setReducedMotion(false); document.body.replaceChildren(); });
+const E = (v: string) => ({ extended: v === 'none' ? null : v });
+const WAYS = [['closed', 'open'], ['open', 'closed'], ['none', 'closed'], ['none', 'open'], ['open', 'none'], ['closed', 'none']] as const;
+
+describe('review', { tags: ['playwright'], timeout: 240000 }, () => {
+  it('ways', async () => {
+    for (const tag of ['mx-fab', 'mx-link-fab']) for (const size of ['regular', 'medium', 'large']) for (const [a, b] of WAYS) for (const lv of [false, true])
+      await run([size, a, b, lv ? 'level' : ''].join(' '), tag, { size, ...E(a), '--md-fab-level': '3' }, [{ ...E(b), ...(lv ? { '--md-fab-level': '4' } : {}) }]);
+  });
+  it('reversed', async () => {
+    for (const tag of ['mx-fab', 'mx-link-fab']) for (const size of ['regular', 'large']) for (const [a, b] of [['closed', 'open'], ['open', 'closed']] as const)
+      await run([size, a, b, a].join(' '), tag, { size, ...E(a) }, [E(b), E(a)]);
+  });
+  it('width of its own', async () => {
+    for (const size of ['regular', 'large']) for (const w of ['120px', '50%', 'auto', 'calc(20% + 20px)', '6em', '10px', '0', '0px', 'fit-content', 'max-content', 'initial']) for (const [a, b] of WAYS)
+      await run([size, 'width:' + w, a, b].join(' '), 'mx-fab', { size, ...E(a), '--md-fab-container-width': w }, [E(b)]);
+    for (const w of ['120px', '50%', 'auto']) await run('large width:' + w + ' reversed', 'mx-fab', { size: 'large', extended: 'closed', '--md-fab-container-width': w }, [E('open'), E('closed')]);
+    for (const css of ['width:fit-content', 'display:flex', 'display:grid', 'direction:rtl', 'width:100px']) for (const w of ['50%', '120px', 'auto']) for (const [a, b] of [['closed', 'open'], ['open', 'closed']] as const)
+      await run(['large', 'width:' + w, '{' + css + '}', a, b].join(' '), 'mx-fab', { size: 'large', ...E(a), '--md-fab-container-width': w }, [E(b)], css);
+  });
+  it('size changes', async () => {
+    for (const x of ['open', 'closed', 'none']) for (const [a, b] of [['regular', 'large'], ['large', 'regular'], ['medium', 'large'], ['regular', 'medium']] as const) {
+      await run(['SIZE', a, b, x].join(' '), 'mx-fab', { size: a, ...E(x) }, [{ size: b }]);
+    }
+    for (const [a, b] of [['closed', 'open'], ['open', 'closed']] as const) await run(['SIZE halfway', a, b].join(' '), 'mx-fab', { size: 'regular', ...E(a) }, [E(b), { size: 'large' }]);
+    await run('SIZE with open', 'mx-fab', { size: 'regular', extended: 'closed' }, [{ size: 'large', extended: 'open' }]);
+    for (const x of ['open', 'closed', 'none']) {
+      await run('ICON ' + x, 'mx-fab', { size: 'large', ...E(x) }, [{ '--md-fab-icon-size': '60px' }]);
+      await run('OWNWIDTH ' + x, 'mx-fab', { size: 'large', ...E(x) }, [{ '--md-fab-container-width': '160px' }]);
+    }
+  });
+  it('others', async () => {
+    for (const [a, b] of WAYS) {
+      for (const e of ['cubic-bezier(0.34, 3, 0.64, 1)', 'cubic-bezier(0.3,-1,0.7,1)', 'steps(4)']) await run(['easing', e, a, b].join(' '), 'mx-fab', { size: 'large', ...E(a), '--md-fab-unfold-duration': '249ms', '--md-fab-unfold-easing': e }, [E(b)]);
+      for (const [n, html] of [['toolbar', '<mx-floating-toolbar aria-label="x" data-in></mx-floating-toolbar>'], ['rail', '<mx-navigation-rail data-in></mx-navigation-rail>']] as const) {
+        const box = document.createElement('div'); box.innerHTML = html; document.body.append(box);
+        await run([n, a, b].join(' '), 'mx-fab', { slot: 'fab', size: 'large', ...E(a) }, [E(b)], '', box);
+      }
+      await setReducedMotion(true);
+      await run(['reduced', a, b].join(' '), 'mx-fab', { size: 'large', ...E(a) }, [E(b)]);
+      await setReducedMotion(false);
+    }
+  });
+});

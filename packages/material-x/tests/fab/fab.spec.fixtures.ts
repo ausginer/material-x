@@ -1,8 +1,8 @@
 /**
  * A FAB colour: its attributes, the packages that give its colours at rest
- * and extended, and the Material sets whose hovered elevation it draws. The
- * colour packages don't select an elevation: the default colour's package
- * names its set's levels by hand, so a row compares with the set's own token.
+ * and extended, and the Material sets whose state layers and elevations it
+ * draws. The colour packages select neither: the default colour's package
+ * names its set's values by hand, so a row compares with the set's own token.
  */
 export type FABColorCase = Readonly<{
   name: string;

@@ -1,0 +1,18 @@
+The width of a FAB by --md-fab-container-width, in a box 400px wide, by
+probes/container-width.browser.test.ts.txt, in Playwright's three engines, by
+the architect, 2026-12-28. mx-fab and mx-link-fab, without `extended` and
+closed, give the same number in each cell.
+
+"number" is d9c784b53 with .plan/observations-16/probes/fab-number.patch.txt of
+main. The last form is the same with its --_square-space registered as
+<length>. Main at the merge base wasn't run here: the review read it, for mx-fab.
+
+head d9c784b53 | chromium | regular 120px: 120, regular 50%: 200, medium 120px: 120, medium 50%: 200, large 120px: 120, large 50%: 200
+head d9c784b53 | firefox | regular 120px: 120, regular 50%: 200, medium 120px: 120, medium 50%: 200, large 120px: 120, large 50%: 200
+head d9c784b53 | webkit | regular 120px: 120, regular 50%: 200, medium 120px: 120, medium 50%: 200, large 120px: 120, large 50%: 200
+number | chromium | regular 120px: 120, regular 50%: 200, medium 120px: 120, medium 50%: 200, large 120px: 120, large 50%: 200
+number | firefox | regular 120px: 120, regular 50%: 200, medium 120px: 120, medium 50%: 200, large 120px: 120, large 50%: 200
+number | webkit | regular 120px: 120, regular 50%: 200, medium 120px: 120, medium 50%: 200, large 120px: 120, large 50%: 200
+number, space registered as <length> | chromium | regular 120px: 120, regular 50%: 24, medium 120px: 120, medium 50%: 28, large 120px: 120, large 50%: 36
+number, space registered as <length> | firefox | regular 120px: 120, regular 50%: 24, medium 120px: 120, medium 50%: 28, large 120px: 120, large 50%: 36
+number, space registered as <length> | webkit | regular 120px: 120, regular 50%: 24, medium 120px: 120, medium 50%: 28, large 120px: 120, large 50%: 36

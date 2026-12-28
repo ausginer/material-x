@@ -1,0 +1,123 @@
+import '../../src/menu/menu.ts';
+import '../../src/menu/menu-item.ts';
+import '../../src/button/button.ts';
+import { afterEach, describe, it } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import { clickCentre, nextFrame } from '../browser.ts';
+import { createButton, createSheet, deepActiveElement, open, start, VARIANTS } from './side-sheet.fixtures.ts';
+const out = (name: string, value: unknown) => { console.log('PROBE|' + server.browser + '|' + name + '|' + JSON.stringify(value)); };
+const nameOf = (e: Element | null) => e ? e.localName + (e.id ? '#' + e.id : '') : null;
+const wait = async (ms: number) => { await new Promise((r) => { setTimeout(r, ms); }); };
+afterEach(async () => { await commands.pointerRelease().catch(() => {}); document.body.replaceChildren(); });
+const frameOf = (count = 1) => {
+  const frame = document.createElement('iframe'); frame.style.cssText = 'inline-size: 200px; block-size: 60px; border: 0;';
+  frame.srcdoc = '<!doctype html><style>* { margin: 0; box-sizing: border-box; } input { inline-size: 200px; block-size: ' + 60 / count + 'px; }</style>' + '<input value="abcdef">'.repeat(count);
+  const loaded = new Promise((r) => { frame.addEventListener('load', r); });
+  return { frame, loaded };
+};
+
+describe.each(VARIANTS)('to %s', (variant, modal) => {
+  it.each(['press each time', 'press once'])('a frame, the sheet changed back and forth, %s', async (how) => {
+    const { frame, loaded } = frameOf(); const sheet = await createSheet({ content: [frame] }); await loaded;
+    await open(sheet, !modal);
+    const field = frame.contentDocument!.querySelector('input')!;
+    const steps: unknown[] = []; let to = modal;
+    for (const key of ['1', '2', '3', '4']) {
+      if (how === 'press each time' || key === '1') { await clickCentre(frame); field.setSelectionRange(3, 3); await wait(30); }
+      const before = field.matches(':focus');
+      start(sheet, to); await nextFrame(); await wait(30);
+      await userEvent.keyboard(key); await wait(30);
+      steps.push([to ? 'to modal' : 'to standard', before, field.matches(':focus'), field.value]);
+      to = !to;
+    }
+    out('back and forth, ' + how + ', first to ' + variant, steps);
+  });
+
+  it('a frame that the sheet itself focused at the opening', async () => {
+    const { frame, loaded } = frameOf(); const sheet = await createSheet({ close: false, content: [frame] }); await loaded;
+    await open(sheet, !modal); await wait(50);
+    const opened = nameOf(document.activeElement);
+    const field = frame.contentDocument!.querySelector('input')!;
+    await clickCentre(frame); field.setSelectionRange(3, 3); await wait(30);
+    const before = field.matches(':focus');
+    start(sheet, modal); await nextFrame(); await wait(30);
+    await userEvent.keyboard('X');
+    out('frame focused by the opening, to ' + variant, { opened, before, kept: field.matches(':focus'), value: field.value });
+  });
+
+  it.each(['press, then Tab in the frame', 'the frame’s script'])('a frame field focused by %s', async (how) => {
+    const { frame, loaded } = frameOf(2); const sheet = await createSheet({ content: [frame] }); await loaded;
+    await open(sheet, !modal);
+    const [a, b] = frame.contentDocument!.querySelectorAll('input');
+    if (how.startsWith('press')) { const r = frame.getBoundingClientRect(); await commands.pointerPress(r.left + 100, r.top + 15); await commands.pointerRelease(); await userEvent.keyboard('{Tab}'); }
+    else b!.focus();
+    b!.setSelectionRange(3, 3); await wait(30);
+    const before = [a!.matches(':focus'), b!.matches(':focus')];
+    start(sheet, modal); await nextFrame(); await wait(30);
+    await userEvent.keyboard('X');
+    out('frame field by ' + how + ', to ' + variant, { before, kept: b!.matches(':focus'), values: [a!.value, b!.value] });
+  });
+
+  it.each(['change', 'blur and focus', 'nothing'])('contenteditable, %s', async (how) => {
+    const r: Record<string, unknown> = {};
+    for (const place of ['light', 'open tree']) for (const enter of ['focus()', 'press']) {
+      const res: unknown[] = [];
+      for (let i = 0; i < 4; i += 1) {
+        const host = document.createElement('div'); const rich = document.createElement('div'); rich.contentEditable = 'true'; rich.style.blockSize = '40px';
+        (place === 'light' ? host : host.attachShadow({ mode: 'open' })).append(rich);
+        const sheet = await createSheet({ content: [host] });
+        await open(sheet, !modal);
+        if (enter === 'press') await clickCentre(rich); else rich.focus();
+        await userEvent.keyboard('abcdef{ArrowLeft}{ArrowLeft}{ArrowLeft}');
+        if (how === 'change') start(sheet, modal);
+        else if (how === 'blur and focus') { sheet.host.querySelector<HTMLElement>('[slot=close]')!.focus(); rich.focus({ preventScroll: true }); }
+        await nextFrame();
+        await userEvent.keyboard('X');
+        res.push(rich.textContent);
+        sheet.host.close(); sheet.row.remove(); await nextFrame();
+      }
+      r[place + ', ' + enter] = res;
+    }
+    out('contenteditable, ' + how + ', to ' + variant, r);
+  });
+
+  it.each(['change', 'blur and focus', 'nothing'])('the second part of a date or time field, %s', async (how) => {
+    const r: Record<string, unknown> = {};
+    for (const [type, value, key] of [['date', '2026-01-15', '20'], ['time', '01:15', '42']] as const) {
+      const field = document.createElement('input'); field.type = type; field.value = value;
+      const sheet = await createSheet({ content: [field] });
+      await open(sheet, !modal);
+      field.focus(); await userEvent.keyboard('{Tab}');
+      const inside = document.activeElement === field;
+      if (how === 'change') start(sheet, modal);
+      else if (how === 'blur and focus') { sheet.host.querySelector<HTMLElement>('[slot=close]')!.focus(); field.focus({ preventScroll: true }); }
+      await nextFrame();
+      await userEvent.keyboard(key);
+      r[type] = [inside, field.value];
+      sheet.host.close(); sheet.row.remove(); await nextFrame();
+    }
+    out('second part, ' + how + ', to ' + variant, r);
+  });
+
+  it.each(['change', 'nothing'])('undo, %s', async (how) => {
+    const field = document.createElement('input'); const sheet = await createSheet({ content: [field] });
+    await open(sheet, !modal); field.focus(); await userEvent.keyboard('abc');
+    if (how === 'change') start(sheet, modal);
+    await nextFrame(); await userEvent.keyboard('{Control>}z{/Control}');
+    out('undo, ' + how + ', to ' + variant, field.value);
+  });
+
+  it('an open mx-menu in the sheet, focus on an item', async () => {
+    const trigger = document.createElement('mx-button'); trigger.id = 'trigger'; trigger.textContent = 'Menu';
+    const menu = document.createElement('mx-menu') as HTMLElement; menu.id = 'menu'; menu.setAttribute('popover', 'auto');
+    for (const t of ['One', 'Two']) { const i = document.createElement('mx-menu-item'); i.textContent = t; i.id = t; menu.append(i); }
+    trigger.addEventListener('click', () => { (menu as any).showPopover({ source: trigger }); });
+    const sheet = await createSheet({ content: [trigger, menu] });
+    await open(sheet, !modal);
+    trigger.focus(); await userEvent.keyboard('{Enter}'); await wait(400);
+    if (!menu.contains(document.activeElement)) { menu.querySelector<HTMLElement>('mx-menu-item')!.focus(); }
+    const before = [nameOf(document.activeElement), menu.matches(':popover-open')];
+    start(sheet, modal); await wait(400);
+    out('open mx-menu, to ' + variant, { before, after: [nameOf(document.activeElement), menu.matches(':popover-open')], onOpener: document.activeElement === sheet.opener });
+  });
+});

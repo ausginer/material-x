@@ -1,0 +1,212 @@
+/**
+ * Probe for the implementer's points on focus in a frame (#937, repo:RD-221 property 7), on mx-side-sheet itself.
+ *
+ * Copy it to packages/material-x/tests/side-sheet/zz-probe.browser.test.ts. Every case "fails" with its reading. Run it
+ * there, once for each engine, and read the messages of the JSON report:
+ *
+ * MX_TEST_ENGINES=firefox aube exec vitest run -c vitest.config.ts --project 'browser*' --reporter=json tests/side-sheet/zz-probe.browser.test.ts
+ *
+ * how:     how the frame's field got focus. press: a press in it. element: the frame's focus(), then a press. window: its
+ *          contentWindow.focus(), then a press. tab: Tab from the close button. autofocus: the frame has autofocus, then
+ *          a press. Then the caret goes to 3 in "abcdef", by arrow keys after Tab. After the change, X is typed.
+ * before:  what is done to the frame or the dialog right before the change, as a repair for "element". none: no change.
+ * forward: the sheet is in the shadow tree of a page's element, whose slot forwards the frame into the sheet, directly or
+ *          inside a <div>. heard: whether a composed event dispatched at the focused element reaches the dialog.
+ */
+import { afterEach, it } from 'vitest';
+import { userEvent } from 'vitest/browser';
+import { clickCentre, nextFrame } from '../browser.ts';
+import { TAB } from '../focus-indicator.ts';
+import {
+  createSheet,
+  deepActiveElement,
+  open,
+  start,
+} from './side-sheet.fixtures.ts';
+
+const FIELDS: Record<string, string> = {
+  input: '<input value="abcdef">',
+  textarea: '<textarea>abcdef</textarea>',
+  contenteditable: '<div contenteditable>abcdef</div>',
+};
+
+function tell(line: string): never {
+  const error = new Error(line);
+  error.stack = line;
+  throw error;
+}
+
+function createFrame(kind: string): [HTMLIFrameElement, Promise<unknown>] {
+  const frame = document.createElement('iframe');
+  frame.style.cssText = 'inline-size: 200px; block-size: 60px; border: 0;';
+  frame.srcdoc =
+    '<!doctype html><style>* { margin: 0; box-sizing: border-box; } body > * { inline-size: 200px; block-size: 60px; }</style>' +
+    FIELDS[kind];
+
+  return [
+    frame,
+    new Promise((resolve) => {
+      frame.addEventListener('load', resolve);
+    }),
+  ];
+}
+
+const nameOf = (element: Element | null) => element?.localName ?? 'nothing';
+const textOf = (field: any): string => field.value ?? field.textContent;
+
+function setCaret(frame: HTMLIFrameElement, field: any): void {
+  if (field.setSelectionRange) {
+    field.setSelectionRange(3, 3);
+  } else {
+    frame.contentWindow!.getSelection()!.collapse(field.firstChild, 3);
+  }
+}
+
+async function read(
+  kind: string,
+  how: string,
+  modal: boolean,
+  before = '',
+): Promise<void> {
+  const [frame, loaded] = createFrame(kind);
+  frame.toggleAttribute('autofocus', how === 'autofocus');
+  const sheet = await createSheet({ content: [frame] });
+  await loaded;
+  await open(sheet, !modal);
+  const opened = nameOf(deepActiveElement());
+  const field = frame.contentDocument!.body.firstElementChild!;
+
+  if (how === 'tab') {
+    sheet.host.querySelector<HTMLElement>('[slot=close]')!.focus();
+
+    for (let index = 0; index < 4 && !field.matches(':focus'); index += 1) {
+      await userEvent.keyboard(TAB);
+    }
+
+    await userEvent.keyboard('{Home}{ArrowRight}{ArrowRight}{ArrowRight}');
+  } else {
+    if (how === 'element') {
+      frame.focus();
+    } else if (how === 'window') {
+      frame.contentWindow!.focus();
+    }
+
+    await clickCentre(frame);
+    setCaret(frame, field);
+  }
+
+  if (before === 'display') {
+    sheet.dialog.style.display = 'none';
+    sheet.dialog.getBoundingClientRect();
+  } else if (before === 'inert') {
+    sheet.dialog.inert = true;
+    sheet.dialog.getBoundingClientRect();
+  } else if (before === 'blur') {
+    frame.blur();
+  } else if (before === 'window') {
+    frame.contentWindow!.focus();
+  }
+
+  if (before !== 'none') {
+    start(sheet, modal);
+  }
+
+  await nextFrame();
+  const after = nameOf(document.activeElement);
+  await userEvent.keyboard('X');
+  tell(
+    kind +
+      ', ' +
+      how +
+      (before && ', before ' + before) +
+      ', to ' +
+      (modal ? 'modal' : 'standard') +
+      ': opened on ' +
+      opened +
+      ', after ' +
+      after +
+      ', field ' +
+      textOf(field),
+  );
+}
+
+async function forward(mode: ShadowRootMode, isNested: boolean): Promise<void> {
+  const [frame, loaded] = createFrame('input');
+  const sheet = await createSheet({ content: [] });
+  const outer = document.createElement('div');
+  const root = outer.attachShadow({ mode });
+  const slot = document.createElement('slot');
+  const box = document.createElement('div');
+  box.append(slot);
+  sheet.row.append(outer);
+  sheet.host.append(isNested ? box : slot);
+  root.append(sheet.host);
+  outer.append(frame);
+  await loaded;
+  await open(sheet, false);
+  await clickCentre(frame);
+  const field = frame.contentDocument!.querySelector('input')!;
+  setCaret(frame, field);
+  let isHeard = false;
+  sheet.dialog.addEventListener(
+    'probe',
+    () => {
+      isHeard = true;
+    },
+    true,
+  );
+  frame.dispatchEvent(new Event('probe', { composed: true }));
+  start(sheet, true);
+  await nextFrame();
+  const after = nameOf(root.activeElement ?? document.activeElement);
+  await userEvent.keyboard('X');
+  tell(
+    'forward, ' +
+      mode +
+      (isNested ? ', in a div' : '') +
+      ', to modal: heard ' +
+      isHeard +
+      ', after ' +
+      after +
+      ', field ' +
+      field.value,
+  );
+}
+
+afterEach(() => {
+  document.body.replaceChildren();
+});
+
+for (const modal of [true, false]) {
+  for (const how of ['press', 'element', 'window', 'autofocus', 'tab']) {
+    it(how + String(modal), async () => {
+      await read('input', how, modal);
+    });
+  }
+
+  for (const kind of ['textarea', 'contenteditable']) {
+    it(kind + String(modal), async () => {
+      await read(kind, 'tab', modal);
+    });
+  }
+}
+
+for (const before of ['display', 'inert', 'blur', 'window', 'none']) {
+  it('before ' + before, async () => {
+    await read('input', 'element', true, before);
+  });
+}
+
+for (const kind of ['input', 'contenteditable']) {
+  it(kind + ' by tab, no change', async () => {
+    await read(kind, 'tab', true, 'none');
+  });
+}
+
+for (const mode of ['open', 'closed'] as const) {
+  for (const isNested of [false, true]) {
+    it(mode + String(isNested), async () => {
+      await forward(mode, isNested);
+    });
+  }
+}
