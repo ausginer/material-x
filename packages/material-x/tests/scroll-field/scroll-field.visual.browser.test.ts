@@ -100,20 +100,16 @@ describe('scroll field visual regression', () => {
 });
 
 describe('scroll field visual regression in forced colors', () => {
-  it(
-    'should match a field at rest, disabled, typed and with an error',
-    { tags: ['playwright'] },
-    async () => {
-      const { box } = await createFields('scroll-field-forced-colors', [
-        { value: '40' },
-        { value: '40', disabled: '' },
-        TYPED,
-        { ...TYPED, disabled: '' },
-        { ...TYPED, error: '' },
-      ]);
-      await commands.emulateForcedColors(true);
+  it('should match a field at rest, disabled, typed and with an error', async () => {
+    const { box } = await createFields('scroll-field-forced-colors', [
+      { value: '40' },
+      { value: '40', disabled: '' },
+      TYPED,
+      { ...TYPED, disabled: '' },
+      { ...TYPED, error: '' },
+    ]);
+    await commands.emulateForcedColors(true);
 
-      await capture(box);
-    },
-  );
+    await capture(box);
+  });
 });
