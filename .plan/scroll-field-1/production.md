@@ -58,4 +58,4 @@ aube exec storybook dev --config-dir ../../.storybook -h 0.0.0.0 -p 6137 --ci
 
 ## For the architect
 
-- Whether the way back in Chromium and the one pause of 63ms in Firefox join `repo:RD-225`'s known limits.
+- Whether the way back in Chromium and the one pause of 63ms in Firefox join `repo:RD-225`'s known limits. **Answered 2026-12-28 by the architect:** neither does. The way back is a defect of the field's code, so the paragraph above that finds no step to leave out doesn't hold, and the pause is none. The [plan](scroll-field-plan.md#after-productions-readings) has the readings and what is owed. [`repo:RD-264`](../decisions/RD-264.md) decides the change in core.
