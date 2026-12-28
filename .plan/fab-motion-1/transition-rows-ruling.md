@@ -2,6 +2,8 @@
 
 Written 2026-12-28 by the architect, on `material-x/fab-motion-1` at `708790623`, on the question of the [report](fab-motion-report.md#rows-changed-in-testsfab-for-the-architect-to-rule-on). #1186 r2 and #1177 r1 hold the contract. This file holds the ruling, its reasons and the readings.
 
+**Dated 2026-12-28:** #1177 has one registered number in place of the two registered lengths that this file names, from its revision 2 on, by [`repo:RD-265`](https://github.com/ausginer/material-x/blob/main/.plan/decisions/RD-265.md). The [answers to the feature proof](feature-proof-answers.md) have what follows.
+
 ## The ruling
 
 1. **The unit may change the six rows,** as `3010b00bc` does: three for each element in `fab-extended-transition.browser.test.ts`, with the two registered lengths in the place of the padding. #1177 property 1 says it now, and #1186's witness for property 2 is the rows that read a width, a height or a space.
