@@ -16,12 +16,14 @@
  * request under the server's origin, render error that Storybook reports, or
  * timeout fails the run.
  *
- * Once a page has passed or failed, the check reads its links. A link to an
- * address under the base fails the run when `.docs` holds no file for it, when
- * it names an entry that Storybook's index doesn't have, or when only Home's
- * redirect of Storybook's old addresses would bring it to its page. A section of
- * the API reference also fails when its page has no link to `api/`, which only
- * the option `navigationLinks` of its `typedoc.json` gives it.
+ * Once a page has passed or failed, the check reads its links. A link to the
+ * host that serves the docs fails the run when it leaves the base, as a
+ * Storybook `LinkTo` without a `story` does (`repo:RD-258` property 5). A link
+ * to an address under the base fails the run when `.docs` holds no file for
+ * it, when it names an entry that Storybook's index doesn't have, or when only
+ * Home's redirect of Storybook's old addresses would bring it to its page. A
+ * section of the API reference also fails when its page has no link to `api/`,
+ * which only the option `navigationLinks` of its `typedoc.json` gives it.
  *
  * The result depends only on the build and the pinned browser: every request
  * outside the server's origin is answered by the check with an empty `200`
@@ -274,14 +276,14 @@ async function readLinks(): Promise<string[]> {
   return [...links];
 }
 
-/** Why a link doesn't lead to its page, or `null` when it does or leaves the base. */
+/** Why a link doesn't lead to its page, or `null` when it does or leaves the host. */
 async function findLinkFailure(link: string): Promise<string | null> {
   const { origin: target, pathname, searchParams } = new URL(link);
-  if (
-    (target !== origin && target !== deployed.origin) ||
-    !pathname.startsWith(base)
-  ) {
+  if (target !== origin && target !== deployed.origin) {
     return null;
+  }
+  if (!pathname.startsWith(base)) {
+    return "it leaves the docs' base";
   }
 
   const path = pathname.slice(base.length);

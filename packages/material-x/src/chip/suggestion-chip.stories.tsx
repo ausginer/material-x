@@ -6,7 +6,7 @@ import './chip-set.ts';
 import './suggestion-chip.ts';
 
 const meta: Meta = {
-  title: 'Chip/Suggestion',
+  title: 'Selection/Chip/Suggestion',
   decorators: [
     (Component: () => JSX.Element): JSX.Element => (
       <div className={`${css['layout']} ${css['vertical']}`}>
