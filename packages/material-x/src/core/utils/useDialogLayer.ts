@@ -9,11 +9,12 @@ import { use, type ControlledElement } from '@ydinjs/core/element.js';
  *
  * On an open dialog, only the other variant of an in-page dialog may be asked
  * for. The dialog then changes its variant with no motion and no `close`, and
- * is above everything that is open when it becomes modal. The focus stays on the
- * element that has it, unless that element takes none, or is outside a dialog
- * that becomes modal. The caller then moves it.
+ * is above everything that is open when it becomes modal. Focus in the dialog
+ * goes back to the element that had it.
  *
- * Returns whether a change kept the focus in the dialog.
+ * Returns whether the caller has to move focus into the dialog: after an
+ * opening that isn't `initial`, and after a change when the element that had
+ * focus takes none again, or is outside a dialog that becomes modal.
  *
  * Throws an `InvalidStateError` while another popover opens or closes, and
  * leaves the dialog and a running closing as they were. An opening that doesn't
@@ -184,8 +185,6 @@ export function useDialogLayer(
     const focused = isChange ? findFocused(host) : null;
     const hadFocus = isChange && hasFocus(dialog, focused);
     const isKept = () => findFocused(host) === focused;
-    /** The element to which the native close of a change returns focus. */
-    let returned: HTMLElement | null = null;
 
     if (isChange) {
       if (modal) {
@@ -197,15 +196,7 @@ export function useDialogLayer(
       // close returns focus to the element that had it at the opening, which the
       // native method below records again.
       changes += 1;
-      // The dialog is still drawn when it has closed, for its motion, and Firefox
-      // then takes the focus from the field of a frame in it. In a dialog that
-      // isn't drawn, the field keeps it. Only for a frame, because the page's own
-      // animations in the dialog start again.
-      dialog.style.display =
-        focused && 'contentWindow' in focused ? 'none' : '';
       dialog.close();
-      dialog.style.display = '';
-      returned = findFocused(host);
       layer.classList.toggle('in-page', !modal);
 
       if (!modal) {
@@ -269,9 +260,9 @@ export function useDialogLayer(
       dialog.inert = false;
 
       // The native close moves focus out of the dialog, and Chromium's `show()`
-      // of the inert dialog takes it from any element. A frame that still has it
-      // isn't focused again, because its `focus()` can take it from the field
-      // inside.
+      // of the inert dialog takes it from any element. An element that still has
+      // it isn't focused again, because Chromium then takes it from the field
+      // inside a frame.
       if ((hadFocus || !modal) && !isKept()) {
         // Firefox stops at a scroller for Tab, and refuses its `focus()`. A
         // lasting `tabindex` would add a stop in the other engines.
@@ -287,15 +278,11 @@ export function useDialogLayer(
           focused!.removeAttribute('tabindex');
         }
 
-        if (!isKept()) {
-          if (hadFocus) {
-            returned?.focus({ preventScroll: true });
-          } else {
-            // Nothing had focus, because the page was inert, and the native close
-            // gave it to the element that had it at the opening.
-            dialog.focus({ preventScroll: true });
-            dialog.blur();
-          }
+        if (!hadFocus && !isKept()) {
+          // Nothing had focus, because the page was inert, and the native close
+          // gave it to the element that had it at the opening.
+          dialog.focus({ preventScroll: true });
+          dialog.blur();
         }
       }
     }
@@ -304,6 +291,10 @@ export function useDialogLayer(
       finish();
     }
 
-    return hadFocus && isKept();
+    if (hadFocus) {
+      return !isKept();
+    }
+
+    return isChange ? modal : !initial;
   };
 }

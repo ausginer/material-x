@@ -43,6 +43,30 @@ function defineFields(name: string, init: ShadowRootInit): void {
   );
 }
 
+/** The text fields in which typing goes on, by name. */
+const TEXT_FIELDS: ReadonlyArray<
+  readonly [name: string, create: () => HTMLElement & { value: string | null }]
+> = [
+  ['mx-text-field', () => document.createElement('mx-text-field')],
+  [
+    'mx-multiline-text-field',
+    () => document.createElement('mx-multiline-text-field'),
+  ],
+  ['textarea', () => document.createElement('textarea')],
+  ...['text', 'search', 'password', 'email', 'number', 'tel', 'url'].map(
+    (type) =>
+      [
+        `input type="${type}"`,
+        () => {
+          const field = document.createElement('input');
+          field.type = type;
+
+          return field;
+        },
+      ] as const,
+  ),
+];
+
 /** A native field whose caret is at 3. */
 function createField(): HTMLInputElement {
   const field = document.createElement('input');
@@ -56,6 +80,33 @@ defineFields('test-fields', { mode: 'open' });
 defineFields('test-delegating-fields', { mode: 'open', delegatesFocus: true });
 defineFields('test-closed-fields', { mode: 'closed' });
 
+/** An open sheet with a frame whose field a press focused, its caret at 3. */
+async function openWithFrame(
+  modal: boolean,
+): Promise<
+  readonly [sheet: Sheet, frame: HTMLIFrameElement, field: HTMLInputElement]
+> {
+  const frame = document.createElement('iframe');
+  frame.style.cssText = 'inline-size: 200px; block-size: 60px; border: 0;';
+  frame.srcdoc =
+    '<!doctype html><style>* { margin: 0; box-sizing: border-box; } input { inline-size: 200px; block-size: 60px; }</style><input value="abcdef">';
+  const loaded = new Promise((resolve) => {
+    frame.addEventListener('load', resolve);
+  });
+  const sheet = await createSheet({ content: [frame] });
+  await loaded;
+  await open(sheet, modal);
+  const field = frame.contentDocument!.querySelector('input')!;
+  await clickCentre(frame);
+  field.setSelectionRange(3, 3);
+  expect([document.activeElement, field.matches(':focus')]).toEqual([
+    frame,
+    true,
+  ]);
+
+  return [sheet, frame, field];
+}
+
 afterEach(async () => {
   await commands.pointerRelease().catch(() => {});
 });
@@ -63,24 +114,24 @@ afterEach(async () => {
 describe.each(VARIANTS)(
   'mx-side-sheet focus inside a slotted element, at a change to the %s sheet (S22)',
   (_variant, modal) => {
-    it.each(['mx-text-field', 'mx-multiline-text-field'] as const)(
-      'should keep the caret and the selection of an %s that a person types in',
-      async (tag) => {
-        const field = document.createElement(tag);
+    it.each(TEXT_FIELDS)(
+      'should keep the caret and the selection of a field that a person types in, %s',
+      async (_name, create) => {
+        const field = create();
         const sheet = await createSheet({ content: [field] });
         await open(sheet, !modal);
         field.focus();
-        await userEvent.keyboard('abcdef{ArrowLeft}{ArrowLeft}{ArrowLeft}');
+        await userEvent.keyboard('123456{ArrowLeft}{ArrowLeft}{ArrowLeft}');
         start(sheet, modal);
-        await userEvent.keyboard('X');
+        await userEvent.keyboard('7');
         const typed = field.value;
         await userEvent.keyboard(
           '{Shift>}{ArrowLeft}{ArrowLeft}{ArrowLeft}{/Shift}',
         );
         start(sheet, !modal);
-        await userEvent.keyboard('Y');
+        await userEvent.keyboard('8');
 
-        expect([typed, field.value]).toEqual(['abcXdef', 'aYdef']);
+        expect([typed, field.value]).toEqual(['1237456', '18456']);
       },
     );
 
@@ -134,31 +185,20 @@ describe.each(VARIANTS)(
     });
 
     it('should keep focus in a frame whose field a press focused', async () => {
-      const frame = document.createElement('iframe');
-      frame.style.cssText = 'inline-size: 200px; block-size: 60px; border: 0;';
-      frame.srcdoc =
-        '<!doctype html><style>* { margin: 0; box-sizing: border-box; } input { inline-size: 200px; block-size: 60px; }</style><input value="abcdef">';
-      const loaded = new Promise((resolve) => {
-        frame.addEventListener('load', resolve);
-      });
-      const sheet = await createSheet({ content: [frame] });
-      await loaded;
-      await open(sheet, !modal);
-      const field = frame.contentDocument!.querySelector('input')!;
-      await clickCentre(frame);
-      field.setSelectionRange(3, 3);
-      const before = [document.activeElement, field.matches(':focus')];
+      const [sheet, frame] = await openWithFrame(!modal);
       start(sheet, modal);
       await nextFrame();
 
-      expect([before, document.activeElement]).toEqual([[frame, true], frame]);
+      expect(document.activeElement).toBe(frame);
+    });
 
-      // At a change to the standard sheet, a browser may take it from the field.
-      if (modal) {
-        await userEvent.keyboard('X');
+    it('should let a person type on in a frame’s field that the page focuses right after the change', async () => {
+      const [sheet, , field] = await openWithFrame(!modal);
+      start(sheet, modal);
+      field.focus();
+      await userEvent.keyboard('X');
 
-        expect(field.value).toBe('abcXdef');
-      }
+      expect(field.value).toBe('abcXdef');
     });
 
     it('should keep focus on the scroller that Tab reached, where the browser stops at one', async ({
@@ -195,7 +235,21 @@ describe.each(VARIANTS)(
       expect(deepActiveElement()).toBe(sheet.dialog);
     });
 
-    it('should move focus as an opening does, or leave it on the opener, when a closed shadow tree takes none', async () => {
+    it('should focus no other element of the sheet meanwhile', async () => {
+      const sheet = await createSheet();
+      await open(sheet, !modal);
+      sheet.first.focus();
+      const focused: Array<EventTarget | null> = [];
+      sheet.host.addEventListener('focusin', ({ target }) => {
+        focused.push(target);
+      });
+      start(sheet, modal);
+      await nextFrame();
+
+      expect(focused).toEqual([sheet.first]);
+    });
+
+    it('should move focus to the first control when a closed shadow tree takes none', async () => {
       const element = document.createElement('test-closed-fields') as Fields;
       const sheet = await createSheet({ close: false, content: [element] });
       sheet.host.append(createButton('Second'));
@@ -206,7 +260,30 @@ describe.each(VARIANTS)(
 
       expect([before, document.activeElement]).toEqual([
         element,
-        modal ? sheet.host.lastElementChild : sheet.opener,
+        sheet.host.lastElementChild,
+      ]);
+    });
+
+    it('should move focus to the first control from the item of an auto popover, which closes', async () => {
+      const popover = document.createElement('div');
+      popover.popover = 'auto';
+      const item = createButton('Item');
+      popover.append(item);
+      const trigger = createButton('Menu');
+      trigger.popoverTargetElement = popover;
+      const sheet = await createSheet({ content: [trigger, popover] });
+      await open(sheet, !modal);
+      await clickCentre(trigger);
+      item.focus();
+      const before = [document.activeElement, popover.matches(':popover-open')];
+      start(sheet, modal);
+
+      expect([
+        before,
+        [document.activeElement, popover.matches(':popover-open')],
+      ]).toEqual([
+        [item, true],
+        [sheet.host.querySelector('[slot=close]'), false],
       ]);
     });
   },

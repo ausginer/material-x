@@ -65,12 +65,11 @@ const SideSheetConstructor: Composed<
  * request its close.
  *
  * The other method changes an open sheet to the other variant, such as when the
- * window changes its size. The sheet stays open: it fires nothing, nothing
- * moves, and focus stays on the element that has it, with a field's caret, also
- * inside a slotted element. A change to the modal sheet covers what is open over
- * the sheet, such as a dialog or a snackbar, and makes it inert. While a dialog
- * of the page is open over the sheet, change the sheet in that dialog's `close`
- * event.
+ * window changes its size. The sheet stays open: it fires nothing, and nothing
+ * moves. A person who types in a text field goes on typing, and other focus in
+ * the sheet stays in the sheet. A change to the modal sheet covers what is open
+ * over the sheet, such as a dialog or a snackbar. While a dialog of the page is
+ * open over the sheet, change the sheet in that dialog's `close` event.
  *
  * Opening focuses the first slotted element with `autofocus`, else the first
  * slotted element that takes focus, in the order back, headline, close, content,
@@ -234,24 +233,17 @@ export default class SideSheet extends SideSheetConstructor {
       return;
     }
 
-    const keptFocus = this.#openLayer(modal, initial);
+    const movesFocus = this.#openLayer(modal, initial);
     // A click outside closes only the modal sheet.
     this.#dialog.setAttribute('closedby', modal ? 'any' : 'none');
 
-    if (wasOpen) {
-      // Focus that was on the page can't stay there.
-      if (modal && !keptFocus) {
-        focusDialog(this.#dialog, this.#slots);
-      }
-
-      return;
+    if (!wasOpen) {
+      // Engines differ on the value that a reopened dialog keeps after a close
+      // request, so each opening starts from none.
+      this.#dialog.returnValue = '';
     }
 
-    // Engines differ on the value that a reopened dialog keeps after a close
-    // request, so each opening starts from none.
-    this.#dialog.returnValue = '';
-
-    if (!initial) {
+    if (movesFocus) {
       focusDialog(this.#dialog, this.#slots);
     }
   }
