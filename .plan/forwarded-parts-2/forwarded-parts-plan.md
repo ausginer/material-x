@@ -169,7 +169,7 @@ No visual row forwards an element, so no baseline is expected to change. **A fea
 
 **Written 2026-12-28,** on the [third recheck](../reviews/forwarded-parts-2/recheck-3-claude.md) at `4f31a4d0a`. It accepts the unit at `f0de0918f`. Its four new findings are one finding of their own, [#1207](https://github.com/ausginer/material-x/issues/1207), and this unit doesn't change for them.
 
-- **`recheck-8`, focus that is lost after a dialog that asks to confirm,** and **`recheck-9`, two removals pending,** are on `main` and no worse here. [`repo:RD-154`](../decisions/RD-154.md) property 10 says what has to hold.
+- **`recheck-8`, focus that is lost after a dialog that asks to confirm,** and **`recheck-9`, two removals pending,** are on `main`. One order of `recheck-8` came with this unit: a handler that focuses another element, focuses the chip again and removes it in the same task. No page is known that does it. [`repo:RD-154`](../decisions/RD-154.md) property 10 says what has to hold.
 - **`recheck-7`, an `<iframe>`:** where the page takes focus from the chip to be removed, it is a limit of property 10. Where a `focus` listener on the next chip does so, focus stayed in the `<iframe>` on `main`, so this unit made that case worse. No page is known that does it, and #1207 repairs it.
 - **`recheck-10`,** the row that is missing, is a witness of #1207.
 - **The two pages go to `main` with a promise that doesn't hold after such a dialog.** `main`'s pages make it too, less clearly. The promise is what #1207 makes true, so the pages keep it.
