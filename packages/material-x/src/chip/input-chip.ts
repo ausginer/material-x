@@ -124,7 +124,12 @@ export default class InputChip extends InputChipConstructor {
     usePressParts(this, [remove]);
     useButtonARIA(this, primary, remove);
     useFocusForwarding(this, primary);
-    useRipple(this, root.querySelector<HTMLElement>('.ripple')!, this, primary);
+    useRipple(
+      this,
+      root.querySelector<HTMLElement>('.ripple')!,
+      this,
+      (event) => event.composedPath().includes(primary),
+    );
     useHasSlottedPolyfill(this, root.querySelectorAll('slot[name]'));
 
     useAttributes(this, {

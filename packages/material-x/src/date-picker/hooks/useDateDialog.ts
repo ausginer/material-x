@@ -3,6 +3,7 @@ import { useAttributes } from '@ydinjs/core/controllers/useAttributes.js';
 import type { ControlledElement } from '@ydinjs/core/element.js';
 import type Button from '../../button/button.ts';
 import type IconButton from '../../button/icon-button.ts';
+import { useRipple } from '../../core/animations/ripple/ripple.ts';
 import type { OpenDialogLayer } from '../../core/utils/useDialogLayer.ts';
 import {
   clampDate,
@@ -39,15 +40,18 @@ export type DateDialogElements = DateInputElements &
     switcher: IconButton;
     toolbar: HTMLElement;
     yearButton: HTMLButtonElement;
+    yearButtonRipple: HTMLElement;
     monthLabel: HTMLElement;
     previous: IconButton;
     next: IconButton;
     /** The scroll container of the months, and the elements that it shows. */
     scroller: HTMLElement;
     months: readonly HTMLElement[];
+    dayRipple: HTMLElement;
     /** The scroll container of the years, and the elements that it shows. */
     years: HTMLElement;
     yearOptions: readonly HTMLElement[];
+    yearRipple: HTMLElement;
     /** The view with the text field. */
     inputs: HTMLElement;
     cancelButton: Button;
@@ -86,13 +90,16 @@ export function useDateDialog(
     switcher,
     toolbar,
     yearButton,
+    yearButtonRipple,
     monthLabel,
     previous,
     next,
     scroller,
     months,
+    dayRipple,
     years,
     yearOptions,
+    yearRipple,
     inputs,
     cancelButton,
     confirmButton,
@@ -165,7 +172,7 @@ export function useDateDialog(
     }
   };
 
-  const grid = useMonthGrid(host, scroller, months, {
+  const grid = useMonthGrid(host, scroller, months, dayRipple, {
     getState,
     select(date) {
       state.selected = date;
@@ -194,11 +201,8 @@ export function useDateDialog(
       month.inert = index !== pool.shown;
     },
     onShow(row, hadFocus) {
-      // The user scrolled to another month: its same day takes the tab stop,
-      // and the focus if the day had it.
-      const isScrolledAway = getMonthIndex(state, state.cursor) !== row;
-
-      if (isScrolledAway) {
+      // The user scrolled to another month: its same day takes the tab stop.
+      if (getMonthIndex(state, state.cursor) !== row) {
         state.cursor = clampDate(
           getFirstMonth()
             .add({ months: row })
@@ -210,7 +214,7 @@ export function useDateDialog(
 
       pool.update();
 
-      if (isScrolledAway && hadFocus) {
+      if (hadFocus) {
         grid.focus(state.cursor);
       }
 
@@ -231,17 +235,24 @@ export function useDateDialog(
     pool.update();
   };
 
-  const yearList = useYearList(host, years, yearOptions, getState, (year) => {
-    state.cursor = clampDate(
-      state.cursor
-        .withCalendar(state.locale.calendar)
-        .with({ year })
-        .withCalendar('iso8601'),
-      state,
-    );
-    showView('calendar');
-    grid.focus(state.cursor);
-  });
+  const yearList = useYearList(
+    host,
+    years,
+    yearOptions,
+    yearRipple,
+    getState,
+    (year) => {
+      state.cursor = clampDate(
+        state.cursor
+          .withCalendar(state.locale.calendar)
+          .with({ year })
+          .withCalendar('iso8601'),
+        state,
+      );
+      showView('calendar');
+      grid.focus(state.cursor);
+    },
+  );
 
   const input = useDateInput(host, inputElements, {
     getState,
@@ -361,6 +372,9 @@ export function useDateDialog(
   next.addEventListener('click', () => {
     pool.scrollTo(pool.shown + 1, 'smooth');
   });
+  useRipple(host, yearButtonRipple, yearButton, (event) =>
+    event.composedPath().includes(yearButton),
+  );
   yearButton.addEventListener('click', () => {
     if (view === 'years') {
       showView('calendar');

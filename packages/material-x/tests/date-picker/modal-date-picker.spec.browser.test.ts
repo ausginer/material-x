@@ -464,7 +464,7 @@ describe('mx-modal-date-picker days', () => {
     ['today', 20],
     ['selected', 17],
   ] as const)(
-    'should draw the state layers of a day that is %s',
+    'should draw the hover layer and the ripple of a day that is %s',
     async (kind, number) => {
       const color = `date.${kind}.hover.state-layer.color`;
       const values = await resolve([
@@ -480,11 +480,16 @@ describe('mx-modal-date-picker days', () => {
       const hovered = circleOf(day).backgroundImage;
       const { left, top } = boxOf(day);
       await commands.pointerPress(left + 24, top + 24);
-      const pressed = circleOf(day).backgroundImage;
+      const wave = getComputedStyle(part(picker, '.months .ripple'), '::after');
 
-      expect([hovered, pressed]).toEqual([
+      expect([
+        hovered,
+        srgb(wave.backgroundColor),
+        Number(wave.opacity),
+      ]).toEqual([
         layerOf(values[color]!, values['date.hover.state-layer.opacity']!),
-        layerOf(values[color]!, values['date.pressed.state-layer.opacity']!),
+        expectedColor(values[color]!),
+        Number(values['date.pressed.state-layer.opacity']),
       ]);
     },
   );

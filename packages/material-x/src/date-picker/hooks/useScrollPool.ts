@@ -44,19 +44,24 @@ const REDUCED_MOTION = matchMedia('(prefers-reduced-motion: reduce)');
  */
 const STILL_TIME = 200;
 
+/** How far from its place a row counts as being in it, in pixels. */
+const TOLERANCE = 0.5;
+
 /**
  * Makes `scroller` scroll over any number of items with the few elements of
  * `items`, which move to where the user looks. The sheet places an item by its
  * `--_row` and `--_column`, and sizes the content by the container's `--_rows`.
  *
  * The place of a row depends on its index alone, so a new size of the container
- * moves no row and changes no scroll.
+ * moves no row and changes no scroll. A container that is drawn again, after a
+ * view or the page hid it, gets its row placed again.
  *
- * A horizontal container snaps to a row that has an element. During a scroll
- * that code started, it has the class `free`, which turns the snapping off:
- * the row that several quick steps scroll to may have no element yet, and the
- * container would snap to a row before it. The class goes once the scroll
- * stands still at a row.
+ * A horizontal container snaps to a row that has an element, and one rule ends
+ * its every scroll, whoever started it and whatever stopped it: rows that stand
+ * still off a row's place go on to one. From a scroll that code started until
+ * the rows stand still at their place, the container has the class `free`,
+ * which turns the snapping off: the row that several quick steps scroll to may
+ * have no element yet, and the container would snap to a row before it.
  */
 export function useScrollPool(
   host: ControlledElement,
@@ -75,19 +80,33 @@ export function useScrollPool(
   /** The index of the item that each element shows. */
   let indexes: readonly number[] = [];
   let shown = 0;
-  /** The row that a smooth scroll goes to, while it runs. */
+  /** The scroll position that the elements are placed for, in rows. */
+  let placed = 0;
+  /**
+   * The row that code named last, until the rows stand still at it or the user
+   * scrolls them. A jump keeps it too, because a browser that still ends an
+   * earlier scroll moves the rows once more after the jump.
+   */
   let target: number | null = null;
-  /** The next step of `follow`. */
-  let frame = 0;
-  /** When a smooth scroll last moved, or the user last took part in it. */
-  let movedAt = 0;
+  /** Where the rows stood when they were last sent on to a row. */
+  let sentFrom = NaN;
+  /** Ends the time of standing still. */
+  let timer: ReturnType<typeof setTimeout> | undefined;
   /** Whether a finger is on the container. */
   let isTouched = false;
+  /** Whether the container is drawn, and its row placed since then. */
+  let isDrawn = false;
+  /**
+   * Whether the container had the focus when its elements were drawn for a
+   * place that isn't the target's, which can take the focus away.
+   */
+  let isFocusLost = false;
 
   const getPosition = () =>
     Math.abs(horizontal ? scroller.scrollLeft : scroller.scrollTop) / rowSize;
 
   const place = (position: number, isForced: boolean) => {
+    placed = position;
     const count = getCount();
     const rows = Math.ceil(count / columns);
     const start = Math.max(
@@ -138,73 +157,105 @@ export function useScrollPool(
 
   const hasFocus = () => scroller.matches(':focus-within');
 
-  const scrollTo = (row: number, behavior: 'instant' | 'smooth') => {
-    const isSmooth =
-      behavior === 'smooth' &&
-      !REDUCED_MOTION.matches &&
-      Math.abs(getPosition() - row) > 0.01;
-    const hadFocus = hasFocus();
-    target = isSmooth ? row : null;
-    scroller.classList.toggle('free', isSmooth);
-
-    if (!isSmooth) {
-      place(row, false);
-    }
-
+  const moveTo = (row: number, behavior: 'instant' | 'smooth') => {
     const offset = row * rowSize;
 
     scroller.scrollTo({
       [horizontal ? 'left' : 'top']:
         horizontal && host.matches(':dir(rtl)') ? -offset : offset,
-      behavior: isSmooth ? 'smooth' : 'instant',
+      behavior,
     });
-    show(row, false, hadFocus);
-    cancelAnimationFrame(frame);
+  };
 
-    if (isSmooth) {
-      follow();
+  const scrollTo = (row: number, behavior: 'instant' | 'smooth') => {
+    const isSmooth = behavior === 'smooth' && !REDUCED_MOTION.matches;
+    const hadFocus = hasFocus();
+
+    if (horizontal) {
+      target = row;
+      scroller.classList.add('free');
+    }
+
+    if (!isSmooth) {
+      place(row, false);
+    }
+
+    moveTo(row, isSmooth ? 'smooth' : 'instant');
+    show(row, false, hadFocus);
+    watch();
+  };
+
+  /** Starts the time of standing still again. The rows of a list can stop anywhere. */
+  const watch = () => {
+    if (horizontal) {
+      clearTimeout(timer);
+      timer = setTimeout(settle, STILL_TIME);
     }
   };
 
   /**
-   * Waits until the smooth scroll stands still, and scrolls on to its row, or to
-   * the nearest one if the user took the scroll over. At that row, the scroll
-   * ends. No event tells it: Chromium fires no `scrollend` when a wheel that
-   * can't scroll the container stops the scroll.
+   * The rows have stood still. Off its place, the row that code named, or else
+   * the nearest one, is scrolled to. No event tells that a scroll has ended:
+   * Chromium fires no `scrollend` when a wheel that can't scroll the container
+   * stops the scroll.
    */
-  const follow = () => {
-    let previous = getPosition();
-    movedAt = performance.now();
-
-    const step = (now: number) => {
-      // A container that isn't drawn has no position, and is scrolled again
-      // when it is drawn.
-      if (!scroller.clientHeight) {
-        return;
-      }
-
-      const position = getPosition();
-
-      if (isTouched || position !== previous) {
-        previous = position;
-        movedAt = now;
-      } else if (now - movedAt >= STILL_TIME) {
-        scrollTo(target ?? Math.round(position), 'smooth');
-        return;
-      }
-
-      frame = requestAnimationFrame(step);
-    };
-
-    frame = requestAnimationFrame(step);
-  };
-
-  scroller.addEventListener('scroll', () => {
-    // A container that isn't drawn has no position.
-    if (!scroller.clientHeight) {
+  const settle = () => {
+    // The end of the touch starts the time again, and so does the next drawing
+    // of a container that isn't drawn, which has no position.
+    if (isTouched || !scroller.clientHeight) {
       return;
     }
 
+    const position = getPosition();
+    const row = target ?? Math.round(position);
+    const distance = Math.abs(position - row);
+
+    // A browser can't reach each place exactly, as at some page zooms. Rows that
+    // didn't move when they were sent on are as near as they get.
+    if (distance * rowSize > TOLERANCE && position !== sentFrom) {
+      sentFrom = position;
+      // Only the rows beside the present place have an element.
+      scrollTo(row, distance < 2 ? 'smooth' : 'instant');
+      return;
+    }
+
+    target = null;
+    scroller.classList.remove('free');
+
+    if (isFocusLost) {
+      isFocusLost = false;
+
+      // The user may have moved the focus meanwhile.
+      if (!host.shadowRoot!.activeElement) {
+        onShow(shown, true);
+      }
+    }
+  };
+
+  // A browser can forget the scroll position of what isn't drawn, and code can
+  // name a row meanwhile. The observer looks only at whether there is a size,
+  // and a new size places nothing.
+  new ResizeObserver(() => {
+    const wasDrawn = isDrawn;
+    isDrawn = scroller.clientHeight > 0;
+
+    if (isDrawn && !wasDrawn) {
+      const position = horizontal ? (target ?? shown) : placed;
+      place(position, false);
+      moveTo(position, 'instant');
+      watch();
+    }
+  }).observe(scroller);
+
+  scroller.addEventListener('scroll', () => {
+    // A container that isn't drawn has no position, and the one that a browser
+    // gives it when it is drawn again isn't a scroll's.
+    if (!isDrawn || !scroller.clientHeight) {
+      return;
+    }
+
+    watch();
+    sentFrom = NaN;
     const position = getPosition();
     const row = horizontal ? Math.round(position) : Math.floor(position + 0.01);
     const hadFocus = hasFocus();
@@ -212,13 +263,16 @@ export function useScrollPool(
     // A column that leaves is inert once another is shown, so the shown one
     // takes the focus before an element is drawn again.
     if (horizontal && target === null) {
+      placed = position;
       show(row, false, hadFocus);
     }
 
     const hasMoved = place(position, false);
 
-    if (!horizontal && target === null) {
+    if (!horizontal) {
       show(row, hasMoved, hadFocus);
+    } else if (target !== null && hasMoved && hadFocus) {
+      isFocusLost = true;
     }
   });
 
@@ -229,7 +283,7 @@ export function useScrollPool(
     ({ deltaX, shiftKey }) => {
       if (deltaX || shiftKey) {
         target = null;
-        movedAt = performance.now();
+        watch();
       }
     },
     { passive: true },
@@ -245,6 +299,7 @@ export function useScrollPool(
 
   const releaseTouch = ({ touches }: TouchEvent) => {
     isTouched = touches.length > 0;
+    watch();
   };
   scroller.addEventListener('touchend', releaseTouch);
   scroller.addEventListener('touchcancel', releaseTouch);
@@ -256,7 +311,7 @@ export function useScrollPool(
     has: (index) => indexes.includes(index),
     scrollTo,
     update() {
-      place(target === null ? shown : getPosition(), true);
+      place(placed, true);
     },
   };
 }

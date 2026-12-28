@@ -2,7 +2,7 @@
 
 By the implementer, on the coordinator's task for #936, by unit 1 of the [plan](date-pickers-plan.md#work), against [`repo:RD-217`](../decisions/RD-217.md) and [`repo:RD-218`](../decisions/RD-218.md). The element, its rows with their witnesses, its documentation and the site's page are here. The field and the range dialog are units 2 and 3.
 
-**Status: implemented** by #1178, and [repaired](#the-repair-after-the-feature-proof) after its [feature proof](../reviews/date-pickers-1/feature-proof-claude.md). After the [second feature proof](../reviews/date-pickers-1/feature-proof-2-claude.md), the [months stand at fixed places](#the-months-at-fixed-places). A new feature proof is owed.
+**Status: implemented** by #1178, and [repaired](#the-repair-after-the-feature-proof) after its [feature proof](../reviews/date-pickers-1/feature-proof-claude.md). After the [second feature proof](../reviews/date-pickers-1/feature-proof-2-claude.md), the [months stand at fixed places](#the-months-at-fixed-places). After the [third](../reviews/date-pickers-1/feature-proof-3-claude.md), one rule ends every scroll, and that repair is [stopped](#one-end-for-every-scroll) by the plan's rule.
 
 ## What there is
 
@@ -160,6 +160,36 @@ By the implementer, 2026-12-28, by the plan's [section of that name](date-picker
 - The whole suite of material-x, core's suite and the rest of the site's didn't run again.
 
 **Size,** Brotli: `date-picker/modal-date-picker` is 20,172 B, and it was 20,176 B. `complete` is 66,942 B, with what came in with `main`.
+
+## One end for every scroll
+
+By the implementer, 2026-12-28, by the plan's [section of that name](date-pickers-plan.md#one-end-for-every-scroll), with `main` at `1e7e0e20a` merged. **Stopped by that section's rule: in WebKit, a month that the page named is lost without a scroll of the user's.**
+
+**The case** ([readings](checks/repair-5-hide.txt), [probe](probes/repair-5/hide.browser.test.ts.txt)). The calendar stands at rest at August 2025. In one task, the page hides the picker with `display: none`, reads its layout, shows it and reads the layout again. The header then names July 2025, and the calendar stands in July's place: 8 of 8 tries in WebKit.
+
+- **No other case of the probe is bad:** without the reads, in two tasks, two frames apart, and each of the four during the scroll of _next_. Chromium and Firefox pass all of them.
+- **Why:** WebKit gives the drawn calendar a position one month before. The code learns from a `ResizeObserver` that a calendar is drawn again. An observer compares the sizes at the frame's end, and both are the same, so nothing places the month. The scroll event then counts as the user's, because the month that was named last holds only until the months stand still there.
+- **Who can meet it:** a page that measures its layout between the two changes. No real page was read.
+- **No condition was added for it.** Three things for the decision, none of them tried:
+  - The plan's next step, snapping by the element alone, looks unlikely to help. In the same case during the scroll of _next_, the snapping is off, and WebKit gives the position 0, which is January 1900. Only the month that is still named brings the calendar back.
+  - If the month that was named last held until the user's own wheel or finger, the case would end right, as property 10's sentence on the month reads. A scroll by anything else, such as a screen reader, would then be taken back after 200ms.
+  - It could be a known limit.
+
+**What is on the branch,** complete but for that case:
+
+- **The rule** (`useScrollPool.ts`): 200ms after the last movement, months that are more than 0.5px off a month's place go on to the month that was named last, or else to the nearest. The code that followed only the picker's own scrolls is gone. The day that lost the focus on the way gets it back, unless the user moved the focus.
+- **A calendar that is drawn again** gets its month placed. The list of years gets its last position back, because WebKit forgets that one too.
+- **The ripple** (`useItemRipple.ts`): one ripple for the days, one for the years and one for their button. The first two stand in the content that scrolls, at the place of the press, so a wave never moves to another day. The wave has the color that the day had when it started.
+- **The shared hook** `useRipple` takes a function in place of the element `pressArea`, and a second one that moves the ripple before a wave starts. The list items and the input chip pass the function.
+
+**The rows:** DP-65 to DP-67 in the picker's scroll file, DP-68 in `modal-date-picker-ripple.browser.test.ts`, and the spec row of a day's hover and ripple.
+
+**The runs:**
+
+- **The picker's seven behavior and spec files,** in Chromium, Firefox and WebKit, one after another. All rows passed but four, which were wrong themselves: three still expected the flat pressed layer, and one compared a half pixel in Firefox and WebKit. They are repaired, and their two files pass in the three engines.
+- **The other users of the ripple and the shared suites,** in Chromium: 5,842 rows pass and one failed, on two private properties that the picker didn't declare. It passes now. **After the merge alone,** the picker's files and the suites that conflicted passed, 988 rows.
+
+**Owed, because the unit stopped:** the witnesses of DP-65 to DP-68, and those of DP-37 and DP-61 to DP-64 over the new code; the size; the site's rows, `docs-build` and `docs-smoke`; the legacy scan; and the images. `day-pressed` should change. None was compared here.
 
 ## Not checked
 

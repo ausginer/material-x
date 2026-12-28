@@ -1,14 +1,15 @@
 /**
  * `repo:RD-218` properties 10 and 17: where a scroll of
  * `mx-modal-date-picker`'s months ends, also when the window changes during it,
- * and the months in a calendar of any width, DP-37 and DP-62 to DP-64 of
- * `.plan/date-pickers-1/date-pickers-plan.md`.
+ * and the months in a calendar of any width or that the page hid, DP-37 and
+ * DP-62 to DP-67 of `.plan/date-pickers-1/date-pickers-plan.md`.
  */
 import { afterEach, describe, expect, it, onTestFinished } from 'vitest';
 import { commands, server, userEvent } from 'vitest/browser';
 import { nextFrame } from '../browser.ts';
 import {
   createPicker,
+  deepActiveElement,
   frames,
   LOW,
   monthName,
@@ -24,6 +25,9 @@ import {
 const VALUE = { value: '2025-08-17' };
 const AUGUST = 'August 2025';
 const SEPTEMBER = 'September 2025';
+/** A month that is far from the shown one, and a day of it. */
+const FAR = 'March 2027';
+const FAR_DAY = '2027-03-05';
 const DIRECTIONS = ['ltr', 'rtl'] as const;
 const TURNS = [
   ['on its side', PHONE, LOW],
@@ -128,6 +132,39 @@ async function expectEnd(
   ]).toEqual([[name], true, []]);
 }
 
+/**
+ * Expects the calendar to come to rest at one of the months `ends`, in view
+ * alone, less than 1px from its place and named by the header, whatever passed
+ * on the way.
+ */
+async function expectRest(
+  picker: Picker,
+  ends: readonly string[],
+): Promise<void> {
+  await watchMonths(picker);
+  const name = monthName(picker);
+
+  expect(ends).toContain(name);
+  expect([
+    monthsInView(picker),
+    Math.abs(offsetOfMonth(picker)) < 1,
+    part(picker, '.months').classList.contains('free'),
+  ]).toEqual([[name], true, false]);
+}
+
+/** Hides the picker by the page's style for 300ms, and runs `meanwhile`. */
+async function hide(
+  { host }: Picker,
+  meanwhile: () => void = () => {},
+): Promise<void> {
+  host.style.display = 'none';
+  await new Promise((resolve) => {
+    setTimeout(resolve, 300);
+  });
+  meanwhile();
+  host.style.display = '';
+}
+
 /** Presses _next_ and returns once its scroll has moved the months. */
 async function startNext(picker: Picker): Promise<void> {
   const scroller = part(picker, '.months');
@@ -180,6 +217,23 @@ async function touchMonths(picker: Picker, dir: string) {
       await commands.touch('touchEnd');
     },
   };
+}
+
+/** A swipe of two moves by a third of a month, which the browser goes on with. */
+async function swipeFast(picker: Picker, dir: string): Promise<void> {
+  const box = part(picker, '.months').getBoundingClientRect();
+  const [start, step] =
+    dir === 'rtl' ? [box.left + 15, 63] : [box.right - 15, -63];
+  await commands.touch('touchStart', [start, box.top + 150]);
+
+  for (const count of [1, 2]) {
+    // oxlint-disable-next-line no-await-in-loop -- one move after another
+    await commands.touch('touchMove', [start + count * step, box.top + 150]);
+    // oxlint-disable-next-line no-await-in-loop -- the same
+    await nextFrame();
+  }
+
+  await commands.touch('touchEnd');
 }
 
 afterEach(async () => {
@@ -390,4 +444,138 @@ describe('mx-modal-date-picker scroll that something stops on its way (DP-64)', 
       );
     },
   );
+});
+
+describe('mx-modal-date-picker scroll of the user’s own (DP-65)', () => {
+  describe.each(DIRECTIONS)('%s', (dir) => {
+    it.each([3 / 360, 0.4, 0.7, -3 / 360, -0.4, -0.7])(
+      'should end at a month after a wheel of %f of a month without the browser’s snapping',
+      async (share) => {
+        const picker = await openPicker({ attributes: { ...VALUE, dir } });
+        part(picker, '.months').style.scrollSnapType = 'none';
+        await turnAcross(picker, dir, share);
+        await expectRest(picker, [share > 0 ? SEPTEMBER : 'July 2025', AUGUST]);
+      },
+    );
+
+    // The browser leaves the months between two places in some tries alone.
+    it.each([
+      [2, 1],
+      [2, 2],
+      [2, 3],
+      [2, 4],
+      [5, 1],
+      [5, 2],
+      [5, 3],
+      [5, 4],
+    ])(
+      'should end at a month after a wheel across and one downward %d frames later, try %d',
+      async (count) => {
+        const picker = await openPicker({ attributes: { ...VALUE, dir } });
+        await turnAcross(picker, dir, 0.4);
+        await frames(count);
+        await userEvent.wheel(part(picker, '.months'), { delta: { y: 60 } });
+        await expectRest(picker, [AUGUST, SEPTEMBER]);
+      },
+    );
+  });
+});
+
+describe('mx-modal-date-picker date that is shown while a scroll still ends (DP-66)', () => {
+  describe.each(DIRECTIONS)('%s', (dir) => {
+    it('should stay at the date that the page wrote when the months are moved once more', async () => {
+      const picker = await openPicker({ attributes: { ...VALUE, dir } });
+      picker.host.value = FAR_DAY;
+      await nextFrame();
+      part(picker, '.months').scrollBy({
+        left: dir === 'rtl' ? 360 : -360,
+        behavior: 'instant',
+      });
+      await expectRest(picker, [FAR]);
+    });
+
+    it('should stay at the day of a key, with its focus, when the months are moved back', async () => {
+      const picker = await openPicker({ attributes: { ...VALUE, dir } });
+      const scroller = part(picker, '.months');
+      const { scrollLeft } = scroller;
+      await userEvent.keyboard('{Shift>}{PageDown}{/Shift}');
+      scroller.scrollTo({ left: scrollLeft, behavior: 'instant' });
+      await expectRest(picker, ['August 2026']);
+
+      expect(deepActiveElement()?.ariaLabel).toBe('Monday, August 17, 2026');
+    });
+
+    it('should leave the focus where the user moved it meanwhile', async () => {
+      const picker = await openPicker({ attributes: { ...VALUE, dir } });
+      const scroller = part(picker, '.months');
+      const { scrollLeft } = scroller;
+      await userEvent.keyboard('{Shift>}{PageDown}{/Shift}');
+      scroller.scrollTo({ left: scrollLeft, behavior: 'instant' });
+      await frames(2);
+      part(picker, '.year-button').focus();
+      await expectRest(picker, ['August 2026']);
+
+      expect(deepActiveElement()).toBe(part(picker, '.year-button'));
+    });
+
+    // Chromium alone goes on with the user's scroll after the jump.
+    describe.runIf(server.browser === 'chromium').each([1, 5])(
+      '%d frames after',
+      (count) => {
+        it('should show the date that the page wrote after a wheel', async () => {
+          const picker = await openPicker({ attributes: { ...VALUE, dir } });
+          await turnAcross(picker, dir, 0.4);
+          await frames(count);
+          picker.host.value = FAR_DAY;
+          await expectRest(picker, [FAR]);
+        });
+
+        it('should show the date that the page wrote after a fast swipe', async () => {
+          const picker = await openPicker({ attributes: { ...VALUE, dir } });
+          await swipeFast(picker, dir);
+          await frames(count);
+          picker.host.value = FAR_DAY;
+          await expectRest(picker, [FAR]);
+        });
+      },
+    );
+  });
+});
+
+describe('mx-modal-date-picker that the page hides (DP-67)', () => {
+  describe.each(DIRECTIONS)('%s', (dir) => {
+    it('should show its month in its place again', async () => {
+      const picker = await openPicker({ attributes: { ...VALUE, dir } });
+      await hide(picker);
+      await frames(2);
+
+      expect(Math.abs(offsetOfMonth(picker))).toBeLessThan(1);
+      await expectRest(picker, [AUGUST]);
+    });
+
+    it('should show the month that the button named, with no rest of its scroll', async () => {
+      const picker = await openPicker({ attributes: { ...VALUE, dir } });
+      await startNext(picker);
+      await hide(picker);
+      await frames(2);
+
+      expect(Math.abs(offsetOfMonth(picker))).toBeLessThan(1);
+      await expectRest(picker, [SEPTEMBER]);
+    });
+
+    it('should show a month in its place after a wheel that the hiding stopped', async () => {
+      const picker = await openPicker({ attributes: { ...VALUE, dir } });
+      await turnAcross(picker, dir, 0.4);
+      await hide(picker);
+      await expectRest(picker, [AUGUST, SEPTEMBER]);
+    });
+
+    it('should show the date that the page wrote meanwhile', async () => {
+      const picker = await openPicker({ attributes: { ...VALUE, dir } });
+      await hide(picker, () => {
+        picker.host.value = FAR_DAY;
+      });
+      await expectRest(picker, [FAR]);
+    });
+  });
 });

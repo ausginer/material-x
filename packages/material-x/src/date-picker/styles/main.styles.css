@@ -146,6 +146,7 @@
 
 /* The button with the month's name, which opens the years. */
 .year-button {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -166,14 +167,6 @@
     background-color: color-mix(
       in srgb,
       currentColor calc(var(--_year-button-hover-state-layer-opacity) * 100%),
-      transparent
-    );
-  }
-
-  &:active {
-    background-color: color-mix(
-      in srgb,
-      currentColor calc(var(--_year-button-pressed-state-layer-opacity) * 100%),
       transparent
     );
   }
@@ -241,8 +234,11 @@
   scroll-snap-align: start;
 }
 
+/* It clips a ripple that stays where the last press was, which would scroll the
+ * view past a new, earlier end. */
 .track {
   position: relative;
+  overflow: clip;
 }
 
 .years {
@@ -262,12 +258,12 @@
 }
 
 .year {
-  --_year-state-color: var(
+  --_state-color: var(
     --_year-selection-year-unselected-hover-state-layer-color
   );
   --_year-state-layer: color-mix(
     in srgb,
-    var(--_year-state-color) calc(var(--_year-state-opacity, 0) * 100%),
+    var(--_state-color) calc(var(--_year-state-opacity, 0) * 100%),
     transparent
   );
 
@@ -296,7 +292,7 @@
   user-select: none;
 
   &[aria-selected='true'] {
-    --_year-state-color: var(
+    --_state-color: var(
       --_year-selection-year-selected-hover-state-layer-color
     );
 
@@ -319,11 +315,44 @@
       var(--_focus-indicator-color);
     outline-offset: 1px;
   }
+}
 
-  &:active {
-    --_year-state-opacity: var(
-      --_year-selection-year-pressed-state-layer-opacity
-    );
+/*
+ * The ripples draw a press alone, and the button, the days and the years draw
+ * their own hover, which isn't the host's. The one of the days and the one of
+ * the years stand over the pressed item, where `useItemRipple` puts them.
+ */
+.host {
+  .ripple {
+    --_ripple-color: currentColor;
+    --_ripple-opacity: var(--_year-button-pressed-state-layer-opacity);
+
+    &::before {
+      content: none;
+    }
+  }
+
+  .view .ripple {
+    inset: auto;
+    top: var(--_y);
+    left: var(--_x);
+    translate: -50% -50%;
+  }
+
+  .months .ripple {
+    --_ripple-opacity: var(--_date-pressed-state-layer-opacity);
+
+    inline-size: min(var(--_date-state-layer-height), var(--_day-size));
+    aspect-ratio: 1;
+    border-radius: 50%;
+  }
+
+  .years .ripple {
+    --_ripple-opacity: var(--_year-selection-year-pressed-state-layer-opacity);
+
+    inline-size: var(--_year-selection-year-container-width);
+    block-size: var(--_year-selection-year-container-height);
+    border-radius: calc(var(--_year-selection-year-container-height) / 2);
   }
 }
 
@@ -429,11 +458,15 @@
     --_dialog-size: initial;
     --_month-distance: initial;
     --_month-size: initial;
+    --_ripple-color: initial;
+    --_ripple-opacity: initial;
     --_row: initial;
     --_row-size: initial;
     --_rows: initial;
     --_shadow-color: initial;
-    --_year-state-color: initial;
+    --_state-color: initial;
+    --_x: initial;
+    --_y: initial;
     --_year-state-layer: initial;
     --_year-state-opacity: initial;
   }

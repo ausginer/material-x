@@ -1,6 +1,7 @@
 import { setAttribute } from '@ydinjs/core/attribute.js';
 import type { ControlledElement } from '@ydinjs/core/element.js';
 import type { CalendarState } from '../CalendarState.ts';
+import { useItemRipple } from './useItemRipple.ts';
 import { useScrollPool } from './useScrollPool.ts';
 
 export type YearList = Readonly<{
@@ -22,11 +23,13 @@ const ROW_SIZE = 52;
  * A listbox of the calendar's years, whose few elements, `options`, show the
  * years around its scroll position. `list` is its scroll container. The year of
  * the day with the tab stop is marked, and `choose` gets the chosen year.
+ * `ripple` draws the presses on the years.
  */
 export function useYearList(
   host: ControlledElement,
   list: HTMLElement,
   options: readonly HTMLElement[],
+  ripple: HTMLElement,
   getState: () => CalendarState,
   choose: (year: number) => void,
 ): YearList {
@@ -93,6 +96,8 @@ export function useYearList(
       pool.scrollTo(row - visibleRows + 1, 'instant');
     }
   };
+
+  useItemRipple(host, list, ripple, (target) => indexes.has(target));
 
   list.addEventListener('click', ({ target }) => {
     const index = indexes.get(target!);

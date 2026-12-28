@@ -80,14 +80,19 @@ function shouldIgnoreForForcedColors(): boolean {
  */
 type Zoomed = Readonly<{ currentCSSZoom?: number }>;
 
+/** The CSS zoom of `element`, by which its rendered lengths are scaled. */
+export function getZoom({ currentCSSZoom }: Zoomed): number {
+  // `?? 1` may be removed once `currentCSSZoom` is widely available.
+  return currentCSSZoom ?? 1;
+}
+
 function determineRippleSize(
-  { currentCSSZoom }: Zoomed,
+  element: Zoomed,
   { height, width }: DOMRect,
 ): readonly [size: number, scale: number] {
   const minDim = Math.min(height, width);
 
-  // `?? 1` may be removed once `currentCSSZoom` is widely available.
-  const zoom = currentCSSZoom ?? 1;
+  const zoom = getZoom(element);
   const size = Math.floor((minDim * INITIAL_ORIGIN_SCALE) / zoom);
   const maxRadius = Math.sqrt(width ** 2 + height ** 2) + PADDING;
   const scale = maxRadius / size / zoom;
@@ -100,8 +105,7 @@ function getNormalizedPointerEventCoords(
   rect: DOMRect,
   { clientX, clientY }: PointerEvent,
 ): Point {
-  // `?? 1` may be removed once `currentCSSZoom` is widely available.
-  const zoom = element.currentCSSZoom ?? 1;
+  const zoom = getZoom(element);
   return {
     x: (clientX - rect.left) / zoom,
     y: (clientY - rect.top) / zoom,
@@ -114,8 +118,7 @@ function getTranslationCoordinates(
   rippleSize: number,
   positionEvent: MouseEvent | null,
 ) {
-  // `?? 1` may be removed once `currentCSSZoom` is widely available.
-  const zoom = element.currentCSSZoom ?? 1;
+  const zoom = getZoom(element);
   // end in the center
   const endPoint = {
     x: (rect.width / zoom - rippleSize) / 2,
@@ -153,9 +156,8 @@ function isHostDisabled(host: ControlledElement): boolean {
 
 function inBounds(
   { clientX, clientY }: PointerEvent,
-  rippleHost: HTMLElement,
+  { top, left, bottom, right }: DOMRect,
 ): boolean {
-  const { top, left, bottom, right } = rippleHost.getBoundingClientRect();
   return (
     clientX >= left && clientX <= right && clientY >= top && clientY <= bottom
   );
@@ -185,16 +187,19 @@ function shouldReactToEvent(
 /**
  * Draws the press ripple on `rippleElement`, the component's own `.ripple`
  * element, for the presses on `rippleHost`, which sizes the wave and places
- * its origin. With `pressArea`, a press or a `click` outside its composed path
+ * its origin. With `isInArea`, a press or a `click` for which it is false
  * starts no wave, as on a control beside the component's own (`repo:RD-146`),
- * and the release outside it of a press that started in it ends the wave.
- * The component's sheet then draws the hover from `pressArea` too.
+ * and such a release of a press that started in the area ends the wave. The
+ * component's sheet then draws the hover from the area too. `moveHost` runs
+ * before each read of the box of `rippleHost`, so that a component of many
+ * items can move the one box to the pressed item.
  */
 export function useRipple(
   host: ControlledElement,
   rippleElement: HTMLElement,
   rippleHost: HTMLElement = host,
-  pressArea?: HTMLElement,
+  isInArea?: (event: Event) => boolean,
+  moveHost?: () => void,
 ): void {
   host.shadowRoot!.adoptedStyleSheets.push(css);
 
@@ -212,13 +217,18 @@ export function useRipple(
 
   const cssProps = useCSSProps(host, CSS_PROPS);
 
+  const readBox = () => {
+    moveHost?.();
+    return rippleHost.getBoundingClientRect();
+  };
+
   const startAnimation = () => {
     scaleAnimation?.cancel();
     moveAnimation?.cancel();
     opacityAnimation?.cancel();
     animationGeneration += 1;
 
-    const rect = rippleHost.getBoundingClientRect();
+    const rect = readBox();
     const [size, scale] = determineRippleSize(rippleHost, rect);
     const { startPoint, endPoint } = getTranslationCoordinates(
       rippleHost,
@@ -343,8 +353,7 @@ export function useRipple(
     },
   });
 
-  const isOutside = (event: Event): boolean =>
-    !!pressArea && !event.composedPath().includes(pressArea);
+  const isOutside = (event: Event): boolean => !!isInArea && !isInArea(event);
 
   // A host out of the document has no computed style to start a ripple
   // from.
@@ -398,7 +407,7 @@ export function useRipple(
     // after a longpress contextmenu event, an extra `pointerdown` can be
     // dispatched to the pressed element. Check that the down is within
     // bounds of the element in this case.
-    if (checkBoundsAfterContextMenu && !inBounds(event, rippleHost)) {
+    if (checkBoundsAfterContextMenu && !inBounds(event, readBox())) {
       return;
     }
 
@@ -433,8 +442,8 @@ export function useRipple(
     }
   });
   host.addEventListener('pointerup', (event: PointerEvent) => {
-    // The browser gives the `click` of such a press to an ancestor of
-    // `pressArea`, or fires none, so the wave doesn't wait for it.
+    // The browser gives the `click` of such a press to an ancestor of the area,
+    // or fires none, so the wave doesn't wait for it.
     if (startEvent?.pointerId === event.pointerId && isOutside(event)) {
       void endAnimation();
       return;

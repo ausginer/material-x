@@ -7,6 +7,7 @@ import {
   type CalendarState,
   type DateBounds,
 } from '../CalendarState.ts';
+import { useItemRipple } from './useItemRipple.ts';
 
 export type MonthGridOptions = Readonly<{
   getState(): CalendarState;
@@ -35,12 +36,13 @@ type MonthParts = Readonly<{
 /**
  * Draws months in `months`, elements of `container` with the markup of
  * `month.tpl.html`, whose six weeks hold every month of each calendar, and
- * handles the presses and the keys of their days.
+ * handles the presses and the keys of their days. `ripple` draws the presses.
  */
 export function useMonthGrid(
   host: ControlledElement & DateBounds,
   container: HTMLElement,
   months: readonly HTMLElement[],
+  ripple: HTMLElement,
   { getState, select, confirm, move, openYears }: MonthGridOptions,
 ): MonthGrid {
   /** The date that each day's element shows. A cell beside the month has none. */
@@ -55,6 +57,11 @@ export function useMonthGrid(
       },
     ]),
   );
+
+  useItemRipple(host, container, ripple, (target) => {
+    const date = dates.get(target);
+    return !!date && isSelectable(host, date);
+  });
 
   container.addEventListener('click', ({ target }) => {
     const date = dates.get(target!);

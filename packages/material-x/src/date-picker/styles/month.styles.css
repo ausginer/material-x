@@ -1,7 +1,8 @@
 /*
  * A month: a row of weekdays over six weeks of days. A day is a cell of the
  * grid, edge to edge with the next one, so the whole cell takes a press. Its
- * circle is drawn by `::after`, with the selection and the state layer.
+ * circle is drawn by `::after`, with the selection and the state layer. A
+ * press is drawn by the ripple beside the months.
  */
 .weekdays,
 .week {
@@ -28,7 +29,7 @@
 }
 
 .day {
-  --_day-state-color: var(--_date-unselected-hover-state-layer-color);
+  --_state-color: var(--_date-unselected-hover-state-layer-color);
   --_day-color: var(--_date-unselected-label-text-color);
   --_day-circle-size: min(var(--_date-state-layer-height), var(--_day-size));
 
@@ -47,7 +48,7 @@
   &::after {
     --_day-state-layer: color-mix(
       in srgb,
-      var(--_day-state-color) calc(var(--_day-state-opacity, 0) * 100%),
+      var(--_state-color) calc(var(--_day-state-opacity, 0) * 100%),
       transparent
     );
 
@@ -74,7 +75,7 @@
   }
 
   &[aria-current] {
-    --_day-state-color: var(--_date-today-hover-state-layer-color);
+    --_state-color: var(--_date-today-hover-state-layer-color);
     --_day-color: var(--_date-today-label-text-color);
 
     &::after {
@@ -84,7 +85,7 @@
   }
 
   &[aria-selected='true'] {
-    --_day-state-color: var(--_date-selected-hover-state-layer-color);
+    --_state-color: var(--_date-selected-hover-state-layer-color);
     --_day-color: var(--_date-selected-label-text-color);
 
     &::after {
@@ -107,10 +108,6 @@
 
     &:focus-visible {
       --_day-state-opacity: var(--_date-focus-state-layer-opacity);
-    }
-
-    &:active {
-      --_day-state-opacity: var(--_date-pressed-state-layer-opacity);
     }
   }
 
@@ -152,7 +149,7 @@
   :host {
     --_day-circle-size: initial;
     --_day-color: initial;
-    --_day-state-color: initial;
+    --_state-color: initial;
     --_day-state-layer: initial;
     --_day-state-opacity: initial;
   }
