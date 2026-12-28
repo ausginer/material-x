@@ -1,0 +1,113 @@
+import { it } from 'vitest';
+import { server, userEvent } from 'vitest/browser';
+import '../src/button/button.ts';
+import '../src/text-field/text-field.ts';
+import '../src/tooltip/rich-tooltip.ts';
+import '../src/tooltip/tooltip.ts';
+import { nextFrame } from './browser.ts';
+
+const wait = async (ms: number) => await new Promise((r) => { setTimeout(r, ms); });
+const $ = (s: string): any => document.querySelector(s);
+const act = () => { const e = document.activeElement; return e ? e.localName + (e.id ? '#' + e.id : '') : null; };
+const out = (n: string, v: unknown) => console.log('PROBE ' + server.browser + ' ' + n + ' | ' + JSON.stringify(v));
+let ends: AbortController | undefined;
+const render = async (h: string) => { ends?.abort(); ends = new AbortController(); location.hash = ''; document.body.innerHTML = h; await nextFrame(); await nextFrame(); };
+const anchors: Record<string, string> = {
+  'submit button': '<button id="b">b</button>', 'mx-button submit': '<mx-button type="submit" id="b">b</mx-button>', link: '<a id="b" href="#gone">b</a>', 'plain button': '<button type="button" id="b">b</button>',
+  input: '<input id="b">', checkbox: '<input type="checkbox" id="b">', summary: '<details id="b"><summary>b</summary>x</details>', 'mx-text-field': '<mx-text-field id="b" name="n"><span slot="label">L</span></mx-text-field>',
+};
+const DIV = '<div id="a" slot="action" role="button" tabindex="0">Go</div>';
+const rich = (anchor: string, action: string, attrs = '') => '<form id="f"><mx-rich-tooltip id="t" ' + attrs + '>' + anchor + '<span slot="supporting-text">T <a id="l" href="#text">more</a></span>' + action + '</mx-rich-tooltip></form><input id="out">';
+const watch = () => { const n = { actions: 0, anchor: 0, submits: 0 }; $('#f').addEventListener('submit', (e: Event) => { e.preventDefault(); n.submits++; }); $('#b').addEventListener('click', () => n.anchor++); $('#a').addEventListener('click', () => n.actions++); return n; };
+const state = () => ({ hash: location.hash, value: $('#b').value || undefined, checked: $('#b').checked || undefined, details: $('#b').open, open: $('#t').open, act: act() });
+const busyFor = (ms: number) => { const end = performance.now() + ms; while (performance.now() < end); };
+const open = async (el = '#a') => { $('#t').show(); await wait(250); $(el).focus(); };
+
+const places: Record<string, (go: (e: KeyboardEvent) => void, signal: AbortSignal) => void> = {
+  'the action': (go, signal) => $('#a').addEventListener('keydown', go, { signal }),
+  'document capture': (go, signal) => document.addEventListener('keydown', go, { signal, capture: true }),
+  'window capture': (go, signal) => window.addEventListener('keydown', go, { signal, capture: true }),
+  'document capture, propagation stopped': (go, signal) => document.addEventListener('keydown', (e) => { e.stopPropagation(); go(e); }, { signal, capture: true }),
+};
+it('1 one key, by listener and anchor', async () => {
+  for (const key of ['Enter', ' ']) for (const [p, bind] of Object.entries(places)) for (const [k, html] of Object.entries(anchors)) for (const attrs of k === 'submit button' ? ['', 'persistent'] : ['']) for (const then of ['stays open', 'close()']) {
+    if (then === 'close()' && k !== 'submit button') continue;
+    await render(rich(html, DIV, attrs)); const n = watch(); if (then === 'close()') $('#a').addEventListener('click', () => $('#t').close());
+    let done = false; bind((e) => { if (e.key === key && !done) { done = true; $('#a').click(); } }, ends!.signal);
+    await open(); await userEvent.keyboard(key === ' ' ? '[Space]' : '{Enter}'); await wait(120);
+    out('1 ' + (key === ' ' ? 'Space' : key) + ', ' + p + ', ' + then + ', ' + attrs + ' anchor ' + k, { ...n, ...state() });
+  }
+}, 300000);
+
+const actionsOf: Record<string, string> = { div: DIV, button: '<button type="button" id="a" slot="action">Go</button>', 'mx-button': '<mx-button type="button" id="a" slot="action">Go</mx-button>' };
+const own = (k: string, key = 'Enter') => { if (k === 'div') $('#a').addEventListener('keydown', (e: KeyboardEvent) => { if (e.key === key) $('#a').click(); }); };
+it('2 characters typed right after', async () => {
+  const targets: Record<string, string> = { 'field in the action slot': '#i', 'field outside': '#out', 'nothing, input as the anchor': '' };
+  for (const [k, html] of Object.entries(actionsOf)) for (const [t, sel] of Object.entries(targets)) for (const busy of [0, 400]) for (const calls of ['one call', 'two calls']) for (let i = 0; i < 2; i++) {
+    await render(rich(sel ? anchors['submit button']! : anchors.input!, html + '<div slot="action"><input id="i"></div>', 'persistent')); const n = watch(); own(k);
+    const keys: string[] = []; window.addEventListener('keydown', (e) => { queueMicrotask(() => {}); const id = (e.target as HTMLElement).id; setTimeout(() => {}); keys.push(e.key + '>' + id); }, { signal: ends!.signal, capture: true });
+    const canceled: string[] = []; window.addEventListener('keydown', (e) => { if (e.defaultPrevented) canceled.push(e.key); }, { signal: ends!.signal });
+    $('#a').addEventListener('click', () => { if (sel) $(sel).focus(); busyFor(busy); });
+    await open(); if (calls === 'one call') await userEvent.keyboard('{Enter}xyz'); else await Promise.all([userEvent.keyboard('{Enter}'), userEvent.keyboard('xyz')]); await wait(500);
+    out('2 ' + k + ', click focuses ' + t + ', busy ' + busy + ', ' + calls + ' #' + i, { ...n, typed: sel ? $(sel).value : $('#b').value, keys: keys.join(' '), canceled: canceled.join(' ') });
+  }
+}, 300000);
+it('3 a capture listener on the document whose click focuses a field in the action slot', async () => {
+  for (const key of ['Enter', ' ', 'r']) for (const p of ['the action', 'document capture']) {
+    await render(rich(anchors['submit button']!, DIV + '<div slot="action"><input id="i"></div>')); const n = watch(); let done = false;
+    $('#a').addEventListener('click', () => $('#i').focus()); places[p]!((e) => { if (e.key === key && !done) { done = true; $('#a').click(); } }, ends!.signal);
+    await open(); await userEvent.keyboard(key === ' ' ? '[Space]' : key === 'Enter' ? '{Enter}' : key); await wait(120);
+    out('3 ' + (key === ' ' ? 'Space' : key) + ', ' + p, { ...n, field: $('#i').value, act: act() });
+  }
+}, 60000);
+it('4 a held key', async () => {
+  for (const [k, html] of Object.entries(actionsOf)) for (const then of ['stays open', 'close()']) for (const busy of [0, 200]) for (const calls of ['one call', 'two calls']) for (let i = 0; i < 2; i++) {
+    await render(rich(anchors['submit button']!, html)); const n = watch(); own(k); const keys: string[] = [];
+    window.addEventListener('keydown', (e) => { keys.push((e.repeat ? 'r' : 'd') + '>' + (e.target as HTMLElement).id); }, { signal: ends!.signal, capture: true });
+    $('#a').addEventListener('click', () => { if (then === 'close()') $('#t').close(); if (n.actions === 1) busyFor(busy); });
+    await open(); if (calls === 'one call') await userEvent.keyboard('{Enter>5/}'); else { await Promise.all([userEvent.keyboard('{Enter>}'), userEvent.keyboard('{Enter>4}')]); await userEvent.keyboard('{/Enter}'); } await wait(400);
+    out('4 ' + k + ', ' + then + ', busy ' + busy + ', ' + calls + ' #' + i, { ...n, keys: keys.join(' '), act: act() });
+  }
+}, 300000);
+it("5 the anchor's own keys while the tooltip stays open", async () => {
+  for (const [k, html] of Object.entries(anchors)) for (const [a, action] of Object.entries(actionsOf)) {
+    await render(rich(html, action)); const n = watch(); own(a); await open(); await userEvent.keyboard('{Enter}'); await wait(120); const back = act(); const after = { ...n };
+    (k === 'summary' ? $('#b summary') : $('#b')).focus(); await userEvent.keyboard('{Enter}'); await wait(60); const enter = { ...n, ...state() }; await userEvent.keyboard('[Space]'); await wait(60); if (k.includes('field') || k === 'input') await userEvent.keyboard('q');
+    out('5 anchor ' + k + ', action ' + a, { back, after, enter, space: { ...n, ...state() } });
+  }
+}, 120000);
+it('6 Escape and Tab', async () => {
+  for (const [a, action] of Object.entries(actionsOf)) for (const attrs of ['', 'persistent']) for (const how of ['Escape on the action', 'Enter, wait, Escape', 'Enter and Escape in one call', 'Enter and Escape in two calls, busy', 'Escape on the anchor', 'Enter, wait, Tab', 'Enter, wait, Shift+Tab', 'Escape clicks the action']) {
+    await render(rich(anchors['plain button']!, action, attrs)); const n = watch(); own(a); let closes = 0; $('#t').addEventListener('close', () => closes++);
+    if (how === 'Escape clicks the action') $('#a').addEventListener('keydown', (e: KeyboardEvent) => { if (e.key === 'Escape') $('#a').click(); });
+    if (how.includes('busy')) $('#a').addEventListener('click', () => busyFor(300));
+    await open(how.endsWith('anchor') ? '#b' : '#a');
+    if (how.startsWith('Enter, wait')) { await userEvent.keyboard('{Enter}'); await wait(100); await userEvent.keyboard(how.endsWith('Escape') ? '{Escape}' : how.endsWith('Shift+Tab') ? '{Shift>}{Tab}{/Shift}' : '{Tab}'); }
+    else if (how.includes('one call')) await userEvent.keyboard('{Enter}{Escape}');
+    else if (how.includes('two calls')) await Promise.all([userEvent.keyboard('{Enter}'), userEvent.keyboard('{Escape}')]);
+    else await userEvent.keyboard('{Escape}');
+    await wait(400); out('6 ' + a + ' ' + attrs + ', ' + how, { ...n, closes, open: $('#t').open, act: act() });
+  }
+}, 200000);
+it('7 mx-tooltip', async () => {
+  for (const [k, html] of Object.entries(anchors)) {
+    await render('<form id="f"><mx-tooltip id="t">' + html + '<span slot="supporting-text">T</span></mx-tooltip></form><i id="a"></i>'); const n = watch(); let closes = 0; $('#t').addEventListener('close', () => closes++);
+    $('#t').show(); await wait(250); (k === 'summary' ? $('#b summary') : $('#b')).focus(); await userEvent.keyboard('{Enter}'); await wait(60); const enter = { ...n, ...state() }; await userEvent.keyboard('[Space]'); await wait(60); const space = { ...n, ...state() }; $('#t').show(); await userEvent.keyboard('{Escape}'); await wait(150);
+    out('7 anchor ' + k, { enter, space, closes, open: $('#t').open });
+  }
+}, 60000);
+it('8 a dialog, by the key', async () => {
+  for (const [p, bind] of Object.entries(places)) for (const key of ['Enter', ' ']) for (const later of [false, true]) {
+    await render(rich(anchors['submit button']!, DIV) + '<dialog id="d"><button id="ok">OK</button></dialog>'); const n = watch(); let ok = 0; $('#ok').addEventListener('click', () => ok++); let done = false;
+    $('#a').addEventListener('click', () => { if (later) setTimeout(() => $('#d').showModal()); else $('#d').showModal(); }); bind((e) => { if (e.key === key && !done) { done = true; $('#a').click(); } }, ends!.signal);
+    await open(); await userEvent.keyboard(key === ' ' ? '[Space]' : '{Enter}'); await wait(150); const dialog = $('#d').open; ends!.abort(); await userEvent.keyboard('{Escape}'); await wait(150);
+    out('8 ' + (key === ' ' ? 'Space' : key) + ', ' + p + ', dialog ' + (later ? 'in a task' : 'at once'), { ...n, ok, dialog, after: act() });
+  }
+}, 120000);
+it('9 a shortcut with focus in the text, whose click closes', async () => {
+  for (const p of ['document capture', 'window capture']) for (const then of ['stays open', 'close()']) {
+    await render(rich(anchors.input!, DIV)); const n = watch(); let done = false; if (then === 'close()') $('#a').addEventListener('click', () => $('#t').close());
+    places[p]!((e) => { if (e.key === 'r' && !done) { done = true; $('#a').click(); } }, ends!.signal); await open('#l'); await userEvent.keyboard('r'); await wait(120);
+    out('9 r in the text, ' + p + ', ' + then, { ...n, ...state() });
+  }
+}, 60000);
