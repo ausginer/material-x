@@ -1,10 +1,10 @@
-// Flings of a real finger in Firefox on prototype P1 (#956), with every scroll that the field makes by itself. Playwright
+// Flings of a real finger in Firefox on the scroll field (#956), with every scroll that the field makes by itself. Playwright
 // can't give Firefox a touch, so this starts Playwright's Firefox with Marionette, whose system access sends native touch
 // points through Firefox's own scrolling, as a touch screen does.
 //
 // node .plan/scroll-field-1/probes/firefox-finger.ts [port]
 //
-// A Storybook has to run first (prototype-p1.md says how). The times are milliseconds from the first touchstart that the
+// A Storybook has to run first (production.md says how). The times are milliseconds from the first touchstart that the
 // page gets, and a place is a row of Weight: row 0 is 30.0, and row 84 is 72.0. SCROLLTO is the field's own scroll.
 // @ts-nocheck
 import { spawn } from 'node:child_process';
@@ -14,7 +14,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { firefox } from 'playwright';
 
-const url = `http://127.0.0.1:${process.argv[2] ?? '6006'}/iframe.html?viewMode=story&id=scroll-field-prototype-p1--weight`;
+const url = `http://127.0.0.1:${process.argv[2] ?? '6006'}/iframe.html?viewMode=story&id=selection-scroll-field--weight`;
 const fast = { late: 300, speed: 9000, distance: 260 };
 const plan = [
   { name: 'one fling', ...fast },

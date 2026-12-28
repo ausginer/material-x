@@ -327,6 +327,28 @@ Reviewed 2026-11-06, with the production package. Tests: `packages/drag/tests/fo
 
 These three gaps share one root cause and one intended fix: a grouping component (`mx-radio-group`) owning the wrapper role, accessible name, roving tabindex, and single-selection logic. `src/radio/spec-consistency.md` records this as a deliberate deferral, not a defect in `mx-radio` itself. Until it exists, the obligation sits with the host application and is documented in `src/radio/radio.mdx`.
 
+## Scroll Field
+
+### Fulfilled requirements
+
+- `mx-scroll-field` has one accessible control in each mode: a native `<input type="range">` while its number is scrolled, and a native `<input>` for text while it is typed. The other one is `hidden`. The control is the focus target and the one tab stop, and the scroll container with the numbers is `aria-hidden` (`src/scroll-field/scroll-field.tpl.html`, `src/scroll-field/hooks/useTyping.ts`, [`repo:RD-225`](../../.plan/decisions/RD-225.md)).
+- The range reports its own value and bounds. Its keys are the field's own, because the number below is the higher one: `ArrowDown` and `ArrowRight` go to the next number in both text directions, and `Enter` or `Space` opens a typing (`src/scroll-field/range.ts`). An assistive technology's adjustment of the range fires `input` and `change`.
+- The name comes from the first of these that is present: the host's `aria-labelledby`, the host's `aria-label`, a `<label>`. The host's `aria-describedby` describes the control. Both controls take them (`src/scroll-field/scroll-field.ts`).
+- The host's other `aria-*` attributes are mirrored to both controls by `useARIA`, except `aria-valuenow`, `aria-valuemin` and `aria-valuemax`. `aria-valuetext` goes to the range alone.
+- `error` gives both controls `aria-invalid="true"`. In forced colors, a typed field with an error has a dashed edge.
+- `disabled`, the host's own or a `<fieldset>`'s, sets both controls' native `disabled`, and the scroll container is `inert`.
+- Escape takes back a typing that a key opened, and leaves a dialog around the field open.
+- A press on the number above or below has a target 48px high, which reaches outside the field.
+- With `prefers-reduced-motion`, the field goes to its number and draws its size at once.
+- `tests/scroll-field` reads the names, the keys, the tab stop, the events, the typing and Chromium's own tree through CDP. `tests/axe.browser.test.ts` runs axe on both modes.
+
+### Missing requirements
+
+- **An `aria-label` or an `aria-labelledby` on the host also names the host's own node,** as in the slider ([#148](https://github.com/ausginer/material-x/issues/148)). A `<label>` doesn't. `[Docs]`
+- A unit is the page's, in the name or in `aria-valuetext`, which the page writes again at each `input`. `[Docs]`
+- `error` draws nothing while the number is scrolled, and the field draws no message. The page writes it. `[Docs]`
+- The field wasn't read with a screen reader.
+
 ## Search
 
 ### Fulfilled requirements
