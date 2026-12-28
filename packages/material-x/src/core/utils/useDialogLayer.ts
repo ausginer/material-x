@@ -1,4 +1,5 @@
 import { use, type ControlledElement } from '@ydinjs/core/element.js';
+import { openDialog } from './focusDialog.ts';
 
 /**
  * Opens the dialog in its layer, as a modal dialog or not. An `initial` opening
@@ -14,7 +15,8 @@ import { use, type ControlledElement } from '@ydinjs/core/element.js';
  * that element takes none again, or is outside a dialog that becomes modal: a
  * control could be pressed by the next key, which was meant for something else.
  *
- * Moving focus into the dialog after an opening is the caller's.
+ * Any other opening focuses the dialog itself. Moving focus to an element in it
+ * is the caller's.
  *
  * Throws an `InvalidStateError` while another popover opens or closes, and
  * leaves the dialog and a running closing as they were. An opening that doesn't
@@ -250,10 +252,8 @@ export function useDialogLayer(
     if (initial && !isChange) {
       // The attribute alone opens the dialog with no move of focus.
       dialog.open = true;
-    } else if (modal) {
-      dialog.showModal();
     } else {
-      dialog.show();
+      openDialog(dialog, modal);
     }
 
     if (isChange) {

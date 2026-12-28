@@ -28,7 +28,7 @@ import { toggleState } from '@ydinjs/core/utils/DOM.js';
 import type { EmptyObject } from 'type-fest';
 import '../core/styles/elevation/elevation.runtime.ts';
 import { useHasSlottedPolyfill } from '../core/polyfills/has-slotted.ts';
-import { focusDialog } from '../core/utils/focusDialog.ts';
+import { focusDialog, openDialog } from '../core/utils/focusDialog.ts';
 import { useCloseOnRemoval } from '../core/utils/useCloseOnRemoval.ts';
 import { useCore } from '../core/utils/useCore.ts';
 import { useDialogEvents } from '../core/utils/useDialogEvents.ts';
@@ -220,7 +220,7 @@ export default class Dialog extends DialogConstructor {
     // Engines differ on the value that a reopened dialog keeps after a close
     // request, so each opening starts from none.
     this.#dialog.returnValue = '';
-    this.#dialog.showModal();
+    openDialog(this.#dialog, true);
     toggleState(internals(this), 'scrolled', this.#content.scrollTop > 0);
     focusDialog(this.#dialog, this.#slots);
   }

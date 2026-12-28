@@ -5,6 +5,10 @@
 import { afterEach, describe, expect, it, onTestFinished } from 'vitest';
 import { commands, server, userEvent } from 'vitest/browser';
 import { clickCentre, nextFrame } from '../browser.ts';
+import {
+  CONTROL_HOLDER_CASES,
+  createTextFieldCase,
+} from '../dialog-focus.fixtures.ts';
 import { FRAME_CASES } from '../dialog-frame.fixtures.ts';
 import { TAB } from '../focus-indicator.ts';
 import {
@@ -462,6 +466,23 @@ describe('mx-side-sheet focus (S9)', () => {
         expect([document.activeElement, others]).toEqual([target, []]);
       },
     );
+
+    it.each(CONTROL_HOLDER_CASES)('should focus %s', async (_name, create) => {
+      const { content, target, loaded } = create();
+      const sheet = await createSheet({ content, close: false });
+      await loaded;
+      await open(sheet, modal);
+
+      expect(deepActiveElement()).toBe(target ?? sheet.dialog);
+    });
+
+    it('should focus a text field with no blur event on it', async () => {
+      const { content, field, events } = createTextFieldCase();
+      const sheet = await createSheet({ content, close: false });
+      await open(sheet, modal);
+
+      expect([document.activeElement, events]).toEqual([field, ['focus']]);
+    });
 
     it('should focus the first slotted element that takes focus, in the template’s order', async () => {
       const sheet = await createSheet({ back: true });
