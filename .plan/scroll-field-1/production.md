@@ -2,7 +2,7 @@
 
 The implementer's report on `mx-scroll-field` (#956), 2026-12-28, by the [plan](scroll-field-plan.md) and [`repo:RD-225`](../decisions/RD-225.md), on `material-x/scroll-field-1`. The prototype's report is [prototype-p1.md](prototype-p1.md).
 
-**Status: done, with the [site's part](#the-sites-part)** (`repo:RD-262`), on #1180's branch. The feature proof is owed, and the visual rows have no baselines yet.
+**Status: done, with the [site's part](#the-sites-part)** (`repo:RD-262`), on #1180's branch, in #1205. The feature proof is owed, and the visual rows have no baselines yet.
 
 ## What is built
 
