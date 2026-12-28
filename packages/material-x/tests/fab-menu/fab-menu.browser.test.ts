@@ -402,6 +402,14 @@ describe('mx-fab-menu closing', () => {
     },
   );
 
+  /** Holds the tasks of a `click` until the test runs them. */
+  const holdTasks = () => {
+    onTestFinished(() => {
+      vi.useRealTimers();
+    });
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+  };
+
   const NEXT_KEYS: ReadonlyArray<
     readonly [next: string, keys: readonly string[], isOpenAfter: boolean]
   > = [
@@ -431,10 +439,7 @@ describe('mx-fab-menu closing', () => {
       await open(parts);
       cancel(parts);
       parts.items[1]!.focus();
-      onTestFinished(() => {
-        vi.useRealTimers();
-      });
-      vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+      holdTasks();
       await userEvent.keyboard('{Enter>}');
       const isFocusOnFAB = hasFocus(parts.fab);
 
@@ -463,6 +468,105 @@ describe('mx-fab-menu closing', () => {
     await frameAndTask();
 
     expect([isOpen(parts), hasFocus(parts.buttons[1]!)]).toEqual([true, true]);
+  });
+
+  /** Opens a FAB menu and focuses its second item, whose `click` is canceled. */
+  const openWithCanceledClick = async (): Promise<FABMenuParts> => {
+    const parts = await render();
+    parts.items[1]!.addEventListener('click', (event) =>
+      event.preventDefault(),
+    );
+    await open(parts);
+    parts.items[1]!.focus();
+
+    return parts;
+  };
+
+  const PRESS_KEYS = [
+    ['Enter', '{Enter}'],
+    ['Space', '[Space]'],
+  ] as const;
+
+  it.each(PRESS_KEYS)(
+    "should close by %s at the FAB after the tasks of an item's canceled click",
+    async (_, key) => {
+      const parts = await openWithCanceledClick();
+      await userEvent.keyboard('{Enter}');
+      await frameAndTask();
+      await frameAndTask();
+      const isFocusOnItem = hasFocus(parts.buttons[1]!);
+      parts.fab.focus();
+      await userEvent.keyboard(key);
+
+      expect([isFocusOnItem, isOpen(parts)]).toEqual([true, false]);
+    },
+  );
+
+  it.each(PRESS_KEYS)(
+    "should open by %s at the FAB after the tasks of an item's click that closed it",
+    async (_, key) => {
+      const parts = await render();
+      await open(parts);
+      parts.items[1]!.focus();
+      await userEvent.keyboard('{Enter}');
+      await frameAndTask();
+      await frameAndTask();
+      const isClosed = !isOpen(parts);
+      const isFocusOnFAB = hasFocus(parts.fab);
+      await userEvent.keyboard(key);
+
+      expect([isClosed, isFocusOnFAB, isOpen(parts)]).toEqual([
+        true,
+        true,
+        true,
+      ]);
+    },
+  );
+
+  it("should stay open by Enter between the two tasks of an item's canceled click", async () => {
+    const parts = await openWithCanceledClick();
+    holdTasks();
+    await userEvent.keyboard('{Enter}');
+    // The first task queues the second one, which this call leaves.
+    vi.advanceTimersToNextTimer();
+    const isFocusOnFAB = hasFocus(parts.fab);
+    await userEvent.keyboard('{Enter}');
+
+    expect([isFocusOnFAB, isOpen(parts)]).toEqual([true, true]);
+  });
+
+  it("should keep focus on the FAB by Tab before the tasks of an item's canceled click", async () => {
+    const parts = await openWithCanceledClick();
+    holdTasks();
+    await userEvent.keyboard('{Enter}');
+    const isFocusOnFAB = hasFocus(parts.fab);
+    await userEvent.keyboard(TAB);
+
+    expect([isFocusOnFAB, hasFocus(parts.fab)]).toEqual([true, true]);
+  });
+
+  it("should stay open by the release of a held Space whose keydown a listener of the page stops and turns into an item's canceled click", async () => {
+    const parts = await openWithCanceledClick();
+    const controller = new AbortController();
+    onTestFinished(() => controller.abort());
+    document.addEventListener(
+      'keydown',
+      (event) => {
+        if (event.key === ' ') {
+          event.stopPropagation();
+          parts.items[1]!.click();
+        }
+      },
+      { capture: true, signal: controller.signal },
+    );
+    holdTasks();
+    await userEvent.keyboard('[Space>]');
+    const isFocusOnFAB = hasFocus(parts.fab);
+    // Only a repeat reaches the FAB, and gives it a press to release.
+    await userEvent.keyboard('[Space>]');
+    await userEvent.keyboard('[/Space]');
+
+    expect([isFocusOnFAB, isOpen(parts)]).toEqual([true, true]);
   });
 
   it('should leave focus where a listener on the item puts it, while it stays open', async () => {
