@@ -58,7 +58,7 @@ None is expected to change. No visual row draws a disabled icon button or a chec
 
 ## Evidence
 
-- The [container's readings](https://github.com/ausginer/material-x/blob/repo/observations-12/.plan/observations-12/checks/disabled-container.txt) and [probe](https://github.com/ausginer/material-x/blob/repo/observations-12/.plan/observations-12/probes/disabled-container-and-unfolding.browser.test.ts.txt), and the [checked button's readings](https://github.com/ausginer/material-x/blob/repo/observations-12/.plan/observations-12/checks/disabled-toggle.txt) and [probe](https://github.com/ausginer/material-x/blob/repo/observations-12/.plan/observations-12/probes/disabled-toggle.browser.test.ts.txt), in the three engines at `cf722139f`, on `repo/observations-12` (#1187).
+- The [container's readings](https://github.com/ausginer/material-x/blob/main/.plan/observations-12/checks/disabled-container.txt) and [probe](https://github.com/ausginer/material-x/blob/main/.plan/observations-12/probes/disabled-container-and-unfolding.browser.test.ts.txt), and the [checked button's readings](https://github.com/ausginer/material-x/blob/main/.plan/observations-12/checks/disabled-toggle.txt) and [probe](https://github.com/ausginer/material-x/blob/main/.plan/observations-12/probes/disabled-toggle.browser.test.ts.txt), in the three engines at `cf722139f` (#1187).
 - The approach was tried on this branch before the plan was committed: at `58ebc6642`, the rows of #1185 property 1 and #1188 property 1 fail in Chromium, and with the approach every row passes.
 
 ## Not read
