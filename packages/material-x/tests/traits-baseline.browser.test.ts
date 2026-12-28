@@ -49,6 +49,8 @@ const { ButtonLike } = await import('../src/button/ButtonCore.ts');
 const { IconButtonLike } = await import('../src/button/IconButtonCore.ts');
 const { FABLike } = await import('../src/fab/fab-like.ts');
 const { SelectLike } = await import('../src/select/select-like.ts');
+const { ScrollFieldLike } =
+  await import('../src/scroll-field/scroll-field-like.ts');
 const { SliderLike } = await import('../src/slider/slider-like.ts');
 const { SplitButtonLike } = await import('../src/button/split-button-like.ts');
 const { ButtonGroupLike } =
@@ -90,6 +92,7 @@ const TRAITS: Readonly<Record<string, unknown>> = {
   IconButtonLike,
   FABLike,
   SelectLike,
+  ScrollFieldLike,
   SliderLike,
   SplitButtonLike,
   ButtonGroupLike,
@@ -293,6 +296,9 @@ function elementShape(tag: string, constructor: CustomElementConstructor) {
     observedAttributes: observed,
     reflection: observed
       .filter((name) => hasAccessor(sample, name))
+      // A scroll field throws at a `lang` that is no language tag, as the
+      // samples are.
+      .filter((name) => name !== 'lang')
       .map((name) => reflection(tag, name)),
     instanceOf: Object.fromEntries(
       Object.entries(TRAITS).map(([name, trait]) => [

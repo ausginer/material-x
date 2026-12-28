@@ -1,5 +1,5 @@
-import type { Numbers } from '../utils.ts';
-import type { Scrolling } from './useScrolling.ts';
+import type { Scrolling } from './hooks/useScrolling.ts';
+import type { Numbers } from './utils.ts';
 
 export type Range = Readonly<{
   show(numbers: Numbers, index: number): void;
@@ -9,7 +9,7 @@ export type Range = Readonly<{
  * The native range that a scroll field has for the focus, the keys and an
  * assistive technology. Every change of it goes through `scrolling`.
  */
-export function useRange(
+export function createRange(
   range: HTMLInputElement,
   { move, goTo }: Pick<Scrolling, 'move' | 'goTo'>,
   open: () => void,

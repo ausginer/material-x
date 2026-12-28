@@ -24,6 +24,7 @@ import '../../src/menu/menu.ts';
 import '../../src/navigation/navigation-bar.ts';
 import '../../src/navigation/navigation-item.ts';
 import '../../src/navigation/navigation-rail.ts';
+import '../../src/scroll-field/scroll-field.ts';
 import '../../src/select/option.ts';
 import '../../src/select/select.ts';
 import '../../src/text-field/multiline-text-field.ts';
@@ -935,6 +936,70 @@ describe.skipIf(server.browser === 'webkit')(
           ).toEqual(edges.map(() => grayText));
         },
       );
+    });
+
+    describe('a scroll field', () => {
+      const text = (field: HTMLElement) =>
+        field.shadowRoot!.querySelector<HTMLElement>('.text')!;
+
+      it.each([
+        ['', 'CanvasText'],
+        ['mode="input"', 'CanvasText'],
+        ['disabled', 'GrayText'],
+        ['mode="input" disabled', 'GrayText'],
+      ])('should have, %s, a 1px %s edge', async (attributes, color) => {
+        const field = await mount(
+          `<mx-scroll-field ${attributes} aria-label="Weight"></mx-scroll-field>`,
+        );
+        await force(field);
+
+        expect(readEdge(field)).toEqual(edge(color));
+      });
+
+      it('should have an edge of Highlight while it is typed in', async () => {
+        const field = await mount(
+          '<mx-scroll-field mode="input" aria-label="Weight"></mx-scroll-field>',
+        );
+        field.focus();
+        await force(field);
+
+        expect(readEdge(text(field))).toEqual([
+          'solid',
+          '2px',
+          resolveComputed('color', 'Highlight'),
+        ]);
+      });
+
+      it('should have a dashed edge with an error', async () => {
+        const field = await mount(
+          '<mx-scroll-field mode="input" error aria-label="Weight"></mx-scroll-field>',
+        );
+        await force(field);
+
+        expect(readEdge(text(field))).toEqual([
+          'dashed',
+          '2px',
+          resolveComputed('color', 'CanvasText'),
+        ]);
+      });
+
+      it('should draw its numbers in opaque GrayText while it is disabled', async () => {
+        const field = await mount(
+          '<mx-scroll-field value="40" disabled aria-label="Weight"></mx-scroll-field>',
+        );
+        const numbers = [
+          ...field.shadowRoot!.querySelectorAll<HTMLElement>(
+            '.scroller div:not([hidden])',
+          ),
+        ];
+        await force(numbers[0]!);
+        const grayText = resolveComputed('color', 'GrayText');
+
+        expect(getComputedStyle(field).opacity).toBe('1');
+        expect(
+          new Set(numbers.map((number) => getComputedStyle(number).color)),
+        ).toEqual(new Set([grayText]));
+      });
     });
 
     describe('an error field (RD-123 property 6)', () => {

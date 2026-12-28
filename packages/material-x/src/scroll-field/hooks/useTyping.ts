@@ -12,6 +12,8 @@ export type TypingCallbacks = Readonly<{
   change(): void;
   /** The typing that `open` began has ended, and Escape takes it back. */
   close(isTakenBack: boolean): void;
+  /** `control` is drawn from now on, and the other one isn't. */
+  swap(control: HTMLInputElement): void;
 }>;
 
 export type Typing = Readonly<{
@@ -51,7 +53,7 @@ export function onTypedComplete(
 export function useTyping(
   host: HTMLElement,
   { text, range }: TypingElements,
-  { input, change, close }: TypingCallbacks,
+  { input, change, close, swap }: TypingCallbacks,
 ): Typing {
   let numbers: Numbers | undefined;
   let index = 0;
@@ -82,6 +84,7 @@ export function useTyping(
     }
 
     other.hidden = true;
+    swap(drawn);
   };
   const commit = () => {
     if (isMoved) {

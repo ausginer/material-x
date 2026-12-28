@@ -59,6 +59,28 @@ declare module 'vitest/browser' {
       type: 'touchStart' | 'touchMove' | 'touchEnd' | 'touchCancel',
       ...points: ReadonlyArray<readonly [number, number, id?: number]>
     ): Promise<void>;
+    /**
+     * Moves one finger between two viewport points in `duration` ms and lifts
+     * it, with an event every 8 ms, so that a quick one is a fling. Chromium
+     * only.
+     */
+    swipe(
+      from: readonly [number, number],
+      to: readonly [number, number],
+      duration: number,
+    ): Promise<void>;
+    /**
+     * Turns the wheel `count` times by `deltaY` pixels at the viewport point,
+     * with `gap` ms after each. Playwright only. Its wheel goes to its place at
+     * once in Chromium and Firefox, and glides in WebKit.
+     */
+    wheel(
+      x: number,
+      y: number,
+      deltaY: number,
+      count?: number,
+      gap?: number,
+    ): Promise<void>;
     /** Releases the button, the left one by default, that {@link pointerPress} holds. */
     pointerRelease(button?: 'left' | 'right'): Promise<void>;
     /**

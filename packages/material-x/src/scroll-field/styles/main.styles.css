@@ -10,8 +10,10 @@
 :host {
   /* The numbers are drawn about 40px high when chosen and 32px otherwise. */
   --_row-height: calc(var(--_items-gap) + 36px);
-  /* The script sets how many numbers the scroll container has a place for. */
+  /* The script sets how many numbers the scroll container has a place for, and
+   * the place that it scrolls to. */
   --_places: 1;
+  --_middle: 0;
 
   position: relative;
   display: inline-block;
@@ -27,7 +29,7 @@
 
 .text,
 .scroller::before,
-.scroller i {
+.scroller div {
   font-family: var(--_item-selected-label-text-type-font-name);
   font-size: var(--_item-selected-label-text-type-font-size);
   font-weight: var(--_item-selected-label-text-type-font-weight);
@@ -88,14 +90,13 @@
   }
 
   /* The script gives each one its place. */
-  i {
+  div {
     position: absolute;
     inset-block-start: calc(50% - var(--_row-height) / 2);
     inset-inline: 0;
     block-size: var(--_row-height);
     contain: strict;
     direction: ltr;
-    font-style: normal;
     line-height: var(--_row-height);
     transition: font-size var(--_selection-duration) var(--_selection-easing);
     white-space: nowrap;
@@ -109,12 +110,26 @@
     }
   }
 
-  i:not(.chosen) {
+  div:not(.chosen) {
     color: var(--_item-unselected-color);
     font-family: var(--_item-unselected-label-text-type-font-name);
     font-size: var(--_item-unselected-label-text-type-font-size);
     font-weight: var(--_item-unselected-label-text-type-font-weight);
     letter-spacing: var(--_item-unselected-label-text-type-font-tracking);
+  }
+}
+
+/*
+ * Before the upgrade nothing scrolls the container to its number, so a
+ * prerendered field moves its numbers there instead.
+ */
+:host(:not(:defined)) .scroller {
+  overflow: hidden;
+
+  div {
+    inset-block-start: calc(
+      50% - var(--_row-height) / 2 - var(--_middle) * var(--_row-height)
+    );
   }
 }
 
@@ -224,5 +239,59 @@
 
   .scroller {
     overflow: hidden;
+  }
+}
+
+/*
+ * Forced colors remove the container's fill and the text field's inset shadow,
+ * so both are outlines. A typed field in error differs by the line, and not by
+ * a color alone.
+ */
+@media (forced-colors: active) {
+  :host {
+    background-image: none;
+  }
+
+  :host(:not(:state(focus-visible))) {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
+
+  /* The backplate that the browser draws behind a number would cover the edge. */
+  .scroller {
+    clip-path: inset(1px round var(--_container-shape));
+  }
+
+  .text {
+    &:focus {
+      outline: var(--_active-container-outline-width) solid Highlight;
+      outline-offset: calc(-1 * var(--_active-container-outline-width));
+    }
+
+    &:disabled {
+      color: GrayText;
+    }
+  }
+
+  :host(:state(error)) .text {
+    outline: var(--_active-container-outline-width) dashed CanvasText;
+    outline-offset: calc(-1 * var(--_active-container-outline-width));
+
+    &:focus {
+      outline-color: Highlight;
+    }
+  }
+
+  :host(:disabled) {
+    outline-color: GrayText;
+    opacity: 1;
+
+    .scroller div {
+      color: GrayText;
+    }
+
+    .text {
+      outline-color: GrayText;
+    }
   }
 }

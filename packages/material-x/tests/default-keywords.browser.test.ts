@@ -15,6 +15,7 @@ import '../src/menu/menu-item.ts';
 import '../src/menu/menu.ts';
 import '../src/navigation/navigation-bar.ts';
 import '../src/navigation/navigation-item.ts';
+import '../src/scroll-field/scroll-field.ts';
 import '../src/search/search-view.ts';
 import '../src/select/option.ts';
 import '../src/select/select.ts';
@@ -469,6 +470,18 @@ const CASES: readonly Case[] = [
     reads: "the open view's box in the window and the native dialog's closedby",
     attributes: { placeholder: 'Search' },
     read: readSearchView,
+  },
+  {
+    elements: ['mx-scroll-field'],
+    attr: 'mode',
+    keyword: 'scroll',
+    reads: 'which of its two controls is drawn',
+    async read(element) {
+      return await Promise.resolve([
+        part(element, '.range').hidden,
+        part(element, '.text').hidden,
+      ]);
+    },
   },
   {
     elements: ['mx-slider'],

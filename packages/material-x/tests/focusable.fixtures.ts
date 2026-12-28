@@ -24,6 +24,7 @@ import '../src/list/list-button-item.ts';
 import '../src/list/list-link-item.ts';
 import '../src/navigation/navigation-item.ts';
 import '../src/radio/radio.ts';
+import '../src/scroll-field/scroll-field.ts';
 import '../src/search/search-bar.ts';
 import '../src/select/option.ts';
 import '../src/select/select.ts';
@@ -119,6 +120,10 @@ export const PRESSABLE: readonly Focusable[] = [
   [
     'mx-list-link-item',
     '<mx-list-link-item href="#">Label</mx-list-link-item>',
+  ],
+  [
+    'mx-scroll-field',
+    '<mx-scroll-field aria-label="Weight"></mx-scroll-field>',
   ],
   ['mx-slider', '<mx-slider aria-label="Volume"></mx-slider>'],
   ['mx-tab', '<mx-tab>Label</mx-tab>'],

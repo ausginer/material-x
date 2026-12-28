@@ -1,4 +1,4 @@
-import type { Rows } from './hooks/useScrolling.ts';
+import type { Rows } from './rows.ts';
 
 /** What a list of numbers is made of. */
 export type NumbersInit = Readonly<{

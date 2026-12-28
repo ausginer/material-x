@@ -757,6 +757,28 @@ const ROWS: Readonly<Record<string, readonly Row[]>> = {
       html: `<mx-select value="Banana">${LABEL_SLOT}<mx-option>Apple</mx-option><mx-option>Banana</mx-option><mx-option disabled>Cherry</mx-option></mx-select>`,
     },
   ],
+  'mx-scroll-field': [
+    {
+      state: 'with aria-label',
+      html: '<mx-scroll-field value="40" aria-label="Weight"></mx-scroll-field>',
+    },
+    {
+      state: 'with a value text',
+      html: '<mx-scroll-field value="40" aria-label="Weight" aria-valuetext="40 kilograms"></mx-scroll-field>',
+    },
+    {
+      state: 'typed',
+      html: '<mx-scroll-field mode="input" value="40" aria-label="Weight"></mx-scroll-field>',
+    },
+    {
+      state: 'typed, with an error',
+      html: '<mx-scroll-field mode="input" value="40" error aria-label="Weight"></mx-scroll-field>',
+    },
+    {
+      state: 'disabled',
+      html: '<mx-scroll-field value="40" disabled aria-label="Weight"></mx-scroll-field>',
+    },
+  ],
   'mx-slider': [
     {
       state: 'with a label',

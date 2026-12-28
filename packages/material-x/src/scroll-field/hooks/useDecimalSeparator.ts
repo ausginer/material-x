@@ -1,5 +1,5 @@
+import { useAttributes } from '@ydinjs/core/controllers/useAttributes.js';
 import { useConnected } from '@ydinjs/core/controllers/useConnected.js';
-import { useMutationObserver } from '@ydinjs/core/controllers/useMutationObserver.js';
 import type { ControlledElement } from '@ydinjs/core/element.js';
 
 /**
@@ -14,8 +14,7 @@ function readLanguage(element: Element): string | undefined {
 
     if (closest) {
       // An empty `lang` names no language.
-      const language = closest.getAttribute('lang')!;
-      return language === '' ? undefined : language;
+      return closest.getAttribute('lang')! || undefined;
     }
 
     // oxlint-disable-next-line typescript/no-unsafe-type-assertion
@@ -27,7 +26,8 @@ function readLanguage(element: Element): string | undefined {
 
 /**
  * Gives `update` the decimal separator of the host's language, with the digits
- * 0 to 9, when the host connects and when its own `lang` changes.
+ * 0 to 9, when the host connects and when its own `lang` changes. The host
+ * observes `lang`.
  */
 export function useDecimalSeparator(
   host: ControlledElement,
@@ -42,5 +42,5 @@ export function useDecimalSeparator(
   };
 
   useConnected(host, read);
-  useMutationObserver(host, read, { attributeFilter: ['lang'] });
+  useAttributes(host, { lang: read });
 }
