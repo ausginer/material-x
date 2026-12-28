@@ -136,7 +136,8 @@ function attempt(read: () => unknown): Reading {
   try {
     return encode(read());
   } catch (error) {
-    return { error: String(error) };
+    // Each engine words the message in its own way.
+    return { error: (error as Error).name };
   }
 }
 

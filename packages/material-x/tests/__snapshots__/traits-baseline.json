@@ -6534,7 +6534,7 @@
           "true": null,
           "false": null,
           "\"x\"": {
-            "error": "TypeError: Cannot read properties of undefined (reading 'classList')"
+            "error": "TypeError"
           },
           "null": null
         },
