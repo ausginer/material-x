@@ -72,3 +72,7 @@ The diff from `7c93051be`, the two mutations of item 2 in Firefox, and `verify` 
 ### Outside the unit
 
 `material-x/fab-menu-1` (#1157) adds a rule in `CONTRIBUTING.md` Part I, _CSS_, which says that the button family, the interactive list items and `mx-switch` _"don't follow the rule yet (#1201)"_. Whichever of #1157 and #1204 merges second removes that sentence.
+
+## The acceptance
+
+The architect accepts #1201 r5 for closure, on 2026-12-28, at the commit that adds this section. It rests on the [feature proof](../reviews/zoom-lengths-1/feature-proof-claude.md), the [recheck](../reviews/zoom-lengths-1/feature-proof-recheck-claude.md) of `86014300b` and the [second recheck](../reviews/zoom-lengths-1/feature-proof-recheck-2-claude.md) of `baa437352`, which has no new finding, and on `verify` on `baa437352`, run 52303745433. After `baa437352` only review and answer records change. The issue has no comment after Amendment 5. The owner raised nothing on the mixed corner that `RD-269` accepts.
