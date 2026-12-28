@@ -1,0 +1,18 @@
+import { it } from 'vitest';
+import { userEvent } from 'vitest/browser';
+import { nextFrame } from '../browser.ts';
+import { monthName, nativeButton, offsetOfMonth, openPicker, part, selectedDays, valueOf } from './modal-date-picker.fixtures.ts';
+// What the user is left with after a page hides the picker, reads the layout and shows it again in one task, and what a scroll that is neither a wheel nor a finger does at rest.
+const wait = async (ms: number) => { await new Promise((r) => { setTimeout(r, ms); }); };
+const hide = (p: any, el: HTMLElement) => { const s = part(p, '.months'); el.style.display = 'none'; void s.clientHeight; el.style.display = ''; void s.clientHeight; };
+const read = (p: any) => [monthName(p), Math.round(offsetOfMonth(p)), 'headline ' + part(p, '.date').textContent, 'selected in view ' + selectedDays(p).join()];
+const go = (name: string, act: (p: any, sg: number) => Promise<void>) => { for (const dir of ['ltr', 'rtl']) it(name + ' | ' + dir, async ({ task }) => { const ends: unknown[] = [];
+  for (let i = 0; i < 3; i += 1) { const p = await openPicker({ attributes: { value: '2025-08-17', dir } }); await wait(500); await act(p, dir === 'rtl' ? -1 : 1); await wait(1200);
+    const rec: unknown[] = [read(p)]; nativeButton(p, '.next').click(); await wait(1200); rec.push('next: ' + monthName(p)); nativeButton(p, '.confirm').click(); await nextFrame(); rec.push('OK: ' + valueOf(p), p.events.join()); ends.push(rec); await wait(400); p.host.remove(); p.opener.remove(); }
+  (task.meta as any).probe = { reps: 3, bad: 0, ends }; }, 60000); };
+go('hidden host', async (p) => { hide(p, p.host); });
+go('hidden body', async (p) => { hide(p, document.body); });
+go('hidden host, twice', async (p) => { hide(p, p.host); await wait(600); hide(p, p.host); });
+go('hidden host after a wheel to the next month', async (p, sg) => { await userEvent.wheel(part(p, '.months'), { delta: { x: sg * 290 } }); await wait(1200); hide(p, p.host); });
+go('hidden host, the snapping off', async (p) => { part(p, '.months').style.scrollSnapType = 'none'; hide(p, p.host); });
+go('a scroll by a month without a wheel or a finger', async (p, sg) => { part(p, '.months').scrollBy({ left: 360 * sg, behavior: 'smooth' }); });
