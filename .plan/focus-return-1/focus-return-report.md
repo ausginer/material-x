@@ -57,7 +57,7 @@ The architect's [page](probes/chip-document-window.ts.txt) ran with the final co
 
 ## Suites
 
-- The 20 behavior and spec files that name a chip, a chip set or a snackbar pass, one engine at a time: Chromium 1936 passed and 1 skipped, Firefox 1740 passed and 197 skipped, WebKit 1715 passed and 222 skipped.
+- The 20 behavior and spec files that name a chip, a chip set or a snackbar pass, one engine at a time: Chromium 1949 passed and 1 skipped, Firefox 1751 passed and 199 skipped, WebKit 1726 passed and 224 skipped. That is after the merge of `main` at `d9f161b2d`. The mutations and the window were read before it, with the same chip and snackbar code.
 - The format, the lint of the changed files and material-x's typecheck pass.
 
 ## Not read
