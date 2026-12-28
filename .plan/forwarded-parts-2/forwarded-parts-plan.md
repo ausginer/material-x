@@ -139,6 +139,32 @@ No visual row forwards an element, so no baseline is expected to change. **A fea
 
 **A recheck by the same reviewer is asked for,** of the three findings alone. A case of `RD-126` property 12 isn't a finding.
 
+## The rulings on the second recheck
+
+**Written 2026-12-28,** on the [second recheck](../reviews/forwarded-parts-2/recheck-2-claude.md) at `1f62f7ebd`, by an architect who didn't write the sections above. One implementer repairs all three findings in this unit. Where this section and an earlier one differ, this one applies. The [readings](checks/focus-lost.txt) and their [probe](probes/focus-lost.browser.test.ts.txt) are in Chromium, Firefox and WebKit, which agree.
+
+- **`recheck-4` and `recheck-5`, a chip set that takes focus back from where the page put it:** both repaired, by [`repo:RD-154`](../decisions/RD-154.md) property 10. They have one cause: the set never asks whether focus is lost.
+  - **One condition repairs both.** The set gives focus to a chip only while `document.activeElement` is the body or nothing, and asks that before each chip, the first included. In the trial, that replaced the question whether the chip has focus. It adds no listener and no state.
+  - **It answers for the whole document.** While focus is in a shadow tree, also a closed one, `document.activeElement` is that tree's host. After the removal of the focused chip it is the body, in a wrapper and in a modal dialog too.
+  - **`recheck-4` is no limit,** because the repair is this small and the case was right on `main`.
+  - **`recheck-5` has no issue of its own,** although it is on `main`, because this unit repairs it, as it did with the part of `recheck-1` without a wrapper.
+  - **The row `chip-set.browser.test.ts:517` stays as it is.** It can fail today when the page's timer for the removal runs before the set's timer that ends its record. With the repair, the order of the two no longer matters there. Until it merges, a failure of that row in the merge queue can be this fault, on any branch.
+  - **The record that ends after `focusout` stays.** It is what tells a chip that lost focus to no element some time before its removal.
+- **`recheck-6`, the JSDoc of `getCurrent`:** repaired. The sentence says that the function isn't called while the tab stop goes to an item that has focus and can take it.
+
+| Where | What changes |
+| --- | --- |
+| `chip/hooks/useRemovedFocus.ts` | When the set gives focus to a chip, and the comments |
+| core, `controllers/useRovingTabindex.ts` | The JSDoc of `getCurrent` alone |
+| `chip-set.mdx`, `input-chip.mdx` | The sentence _"When focus has left the chip before the removal, the set moves nothing"_. It says that focus stays on an element that the page focuses before the removal, right after it, or when a chip takes focus |
+| `tests/chip/chip-set.browser.test.ts` | The four rows that the finding's property 1 now names |
+| [The report](forwarded-parts-report.md) | The repairs and the sizes. The sentence that a page's `focus` listener makes the set try the next chip goes. The sentence on the fourth mutation says that its row fails in Firefox and WebKit, with the reason for Chromium from section 9 of the recheck's [readings](../reviews/forwarded-parts-2/checks/recheck-2-readings.txt) |
+| The pull request's description | The chip set's item, and the count of the findings and the rechecks |
+
+**Mutations owed:** no condition before the first chip; and the chip's own `:focus-within` in place of the condition.
+
+**A recheck by the same reviewer is asked for,** of these three findings alone.
+
 ## Outside the unit
 
 The limits of `RD-126` property 12 and `RD-155` property 12, and what the finding lists as not read. The squeeze of a standard button group's end member is one of them, by the source alone.
