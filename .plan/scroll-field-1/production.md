@@ -27,7 +27,7 @@ The implementer's report on `mx-scroll-field` (#956), 2026-12-28, by the [plan](
 
 ## Readings
 
-**Rows.** In Chromium: 171 rows of the field's behavior, 13 of its tokens, the suites that list elements, 24 of core's `useImplicitSubmission`, and the package's 610 Node rows. The other engines and the visual rows weren't run. The visual rows have no baselines yet: the pull request's label `record-baselines` proposes them. I looked at an image of each.
+**Rows.** In Chromium: 171 rows of the field's behavior, 13 of its tokens, the suites that list elements, 24 of core's `useImplicitSubmission`, and the package's 610 Node rows. After the merge of `main` at `afc77c186`, the package's whole `browser` and `spec` projects had 3 failed rows and 11,107 passed: one of the sortable list's state layer and two of the navigation rail's FAB, none of them this unit's. Alone, the two files passed one of two runs. The other failed another row of the state layer, whose opacity was read on its way. The other engines and the visual rows weren't run. The visual rows have no baselines yet: the pull request's label `record-baselines` proposes them. I looked at an image of each.
 
 **Mutations.** Each of the ten that the plan names, and three more, fails a row of the suite that holds its property ([output](checks/production-mutations.txt)).
 
