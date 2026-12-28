@@ -13,6 +13,7 @@ import type {
 import type { Valuable, ValuableProps } from '@ydinjs/core/traits/valuable.js';
 import { toggleState } from '@ydinjs/core/utils/DOM.js';
 import { useHasSlottedPolyfill } from '../core/polyfills/has-slotted.ts';
+import { followSlottedText } from '../core/utils/followSlottedText.ts';
 import { useChildContext } from '../core/utils/useChildContext.ts';
 import { useCore } from '../core/utils/useCore.ts';
 import itemStyles from '../menu/styles/item/main.css.ts' with { type: 'css' };
@@ -95,26 +96,10 @@ export default class Option extends OptionConstructor {
       value: notify,
     });
 
-    // The label is the text of everything in the slot, as a native
-    // `<option>`'s is, so the option observes each assigned text node, and the
-    // text and children of each assigned element at any depth (`repo:RD-126`
+    // The label is the text of everything that reaches the slot, as a native
+    // `<option>`'s is, at any depth of an element there (`repo:RD-126`
     // property 9, an exception to `repo:RD-125` property 2).
-    // oxlint-disable-next-line ydin/no-mutation-observer -- a text that changes in place dispatches no `slotchange`
-    const text = new MutationObserver(notify);
-
-    this.#slot.addEventListener('slotchange', () => {
-      text.disconnect();
-
-      for (const node of this.#slot.assignedNodes()) {
-        text.observe(node, {
-          characterData: true,
-          childList: true,
-          subtree: true,
-        });
-      }
-
-      notify();
-    });
+    followSlottedText(this.#slot, notify);
 
     // TODO: Remove when :has-slotted is baseline.
     useHasSlottedPolyfill(this, root.querySelectorAll('slot'));

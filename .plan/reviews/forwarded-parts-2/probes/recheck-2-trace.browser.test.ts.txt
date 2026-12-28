@@ -1,0 +1,68 @@
+import { it } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import '../src/button-group/connected-button-group.ts';
+import '../src/button/button.ts';
+import '../src/button/switch-button.ts';
+import '../src/chip/chip-set.ts';
+import '../src/chip/filter-chip.ts';
+import '../src/chip/input-chip.ts';
+import '../src/list/list-button-item.ts';
+import '../src/list/list.ts';
+import '../src/search/search-view.ts';
+import '../src/tabs/link-tab.ts';
+import '../src/tabs/link-tabs.ts';
+import '../src/tabs/tab.ts';
+import '../src/tabs/tabs.ts';
+import '../src/toolbar/docked-toolbar.ts';
+import '../src/toolbar/floating-toolbar.ts';
+import { nextFrame } from './browser.ts';
+let seed = 1;
+const rnd = (n: number) => { seed = (seed * 48271) % 2147483647; return seed % n; };
+const KINDS: Array<[string, string]> = [['mx-docked-toolbar', 'mx-button'], ['mx-floating-toolbar', 'mx-button'], ['mx-tabs', 'mx-tab'], ['mx-link-tabs', 'mx-link-tab'], ['mx-chip-set', 'mx-filter-chip'], ['mx-chip-set', 'mx-input-chip'], ['mx-connected-button-group', 'mx-switch-button'], ['mx-search-view', 'mx-list-button-item']];
+const TAB = server.browser === 'webkit' ? '{Alt>}{Tab}{/Alt}' : '{Tab}';
+const BACK = server.browser === 'webkit' ? '{Alt>}{Shift>}{Tab}{/Shift}{/Alt}' : '{Shift>}{Tab}{/Shift}';
+const stop = (e: Element) => (e.getAttribute('tabindex') ?? [...e.shadowRoot!.querySelectorAll('.host, .primary, .remove, button, a')].map((b) => b.getAttribute('tabindex') ?? '0').join('/')) || 'none';
+it('trace', { timeout: 580000 }, async () => {
+  const o: string[] = [];
+  for (const [tag, child] of KINDS) for (const wrap of [false, true]) for (let run = 0; run < 8; run += 1) {
+    seed = 7919 * run + tag.length * 101 + child.length * 13 + (wrap ? 5 : 0) + 1;
+    const search = tag === 'mx-search-view';
+    document.body.innerHTML = '<button id="before">b</button><section></section><button id="after">a</button>';
+    const section = document.querySelector('section')!;
+    const L = (c: string) => '<' + tag + ' aria-label="N">' + (search ? '<mx-list>' + c + '</mx-list>' : c) + '</' + tag + '>';
+    let light: HTMLElement, comp: any, slot: HTMLElement | undefined;
+    if (wrap) { light = document.createElement('div'); section.append(light); const r = light.attachShadow({ mode: 'closed' }); r.innerHTML = L('<slot name="x"></slot><slot></slot>'); comp = r.firstElementChild; slot = r.querySelector('slot')!; }
+    else { section.innerHTML = L(''); comp = section.firstElementChild; light = search ? comp.firstElementChild : comp; }
+    let id = 0;
+    const add = () => { const e = document.createElement(child) as any; id += 1; e.textContent = 'I' + id; e.id = 'i' + id; if (child === 'mx-switch-button') e.setAttribute('value', String(id)); if (child === 'mx-link-tab') e.setAttribute('href', '#' + id); if (child === 'mx-input-chip') e.setAttribute('removelabel', 'R'); if (wrap && rnd(2)) e.slot = 'x'; light.append(e); };
+    const n0 = 1 + rnd(4); for (let i = 0; i < n0; i += 1) add();
+    if (search) comp.showModal();
+    await nextFrame();
+    let drawn = true;
+    for (let step = 0; step < 22; step += 1) {
+      const c = [...light.children] as HTMLElement[];
+      const e = c.length ? c[rnd(c.length)]! : undefined;
+      const op = e ? rnd(14) : 0;
+      let what = '';
+      if (op === 0) { add(); what = 'add'; }
+      else if (op === 1) { e!.remove(); what = 'remove ' + e!.id; }
+      else if (op === 2) { e!.hidden = !e!.hidden; what = 'hidden ' + e!.id; }
+      else if (op === 3 && child !== 'mx-link-tab') { e!.toggleAttribute('disabled'); what = 'disabled ' + e!.id; }
+      else if (op === 4 || op === 5) { e!.style.display = e!.style.display ? '' : 'none'; what = 'style ' + e!.id; }
+      else if (op === 6) { if (tag === 'mx-connected-button-group') comp.setAttribute('value', e!.id.slice(1)); else for (const x of c) x.toggleAttribute('selected', x === e); what = 'select ' + e!.id; }
+      else if (op === 7 && slot) { slot.hidden = !slot.hidden; what = 'slot'; }
+      else if (op === 8) { drawn = !drawn; if (search) { if (drawn) comp.showModal(); else comp.close(); } else section.style.display = drawn ? '' : 'none'; what = 'drawn ' + drawn; }
+      else if (op === 9) { e!.focus(); what = 'focus ' + e!.id; }
+      else if (op === 10) { if (!search) document.getElementById('before')!.focus(); await userEvent.keyboard(TAB); what = 'Tab'; }
+      else if (op === 11) { if (!search) document.getElementById('after')!.focus(); await userEvent.keyboard(BACK); what = 'Shift+Tab'; }
+      else { const key = ['ArrowRight', 'ArrowLeft', 'ArrowDown', 'ArrowUp', 'Home', 'End'][rnd(6)]!; await userEvent.keyboard('{' + key + '}'); what = key; }
+      await nextFrame(); await nextFrame();
+      const now = [...light.children] as HTMLElement[];
+      const can = now.filter((x) => { if (x.hasAttribute('disabled')) return false; for (let y: Element | null = x; y && y !== comp; y = (wrap && y.parentElement === light) ? (y.slot === 'x' ? slot! : null) : y.parentElement) if ((y as HTMLElement).hidden || getComputedStyle(y).display === 'none') return false; return true; }).map((x) => x.id);
+      const a = document.activeElement;
+      o.push([tag, child, wrap ? 'closed wrapper' : 'direct', run, step, what].join(' ') + ' | ' + now.map((x) => x.id + ':' + stop(x)).join(' ') + ' | focus ' + (a?.id || a?.localName) + (a?.shadowRoot?.activeElement ? '.' + a.shadowRoot.activeElement.className : '') + ' | drawn ' + drawn + ' | can ' + can.join(','));
+    }
+    if (search && comp.open) comp.close();
+  }
+  await commands.writeFile('zz-out/trace-' + server.browser + '.txt', o.join('\n') + '\n');
+});

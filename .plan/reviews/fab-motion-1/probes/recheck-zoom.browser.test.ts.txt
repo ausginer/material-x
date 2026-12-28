@@ -1,0 +1,80 @@
+import { afterEach, describe, it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import '../../src/fab/fab.ts';
+import '../../src/fab/link-fab.ts';
+import '../../src/icon/icon.ts';
+import { centreOf, nextFrame } from '../browser.ts';
+
+// Real frames, nothing paused. A FAB at zoom 1 and six with a zoom change in one task, and each
+// frame compares what they draw, divided by the zoom, with the one at zoom 1.
+const LABEL = '<mx-icon slot="icon" aria-hidden="true">add</mx-icon>Compose';
+const r = (n: number) => Math.round(n * 100) / 100;
+const host = (f: Element) => f.shadowRoot!.querySelector<HTMLElement>('.host')!;
+const read = (f: Element, z: number) => {
+  const b = host(f).getBoundingClientRect(), i = f.querySelector('[slot=icon]')!.getBoundingClientRect(), l = f.shadowRoot!.querySelector('.label')!.getBoundingClientRect();
+  return [b.width, b.height, i.left - b.left, b.right - l.right].map((v) => v / z);
+};
+const ZOOMS = [0.75, 1.5, 2].flatMap((z) => [{ z, on: 'ancestor' }, { z, on: 'fab' }]);
+const E = (f: Element, v: string) => v === 'none' ? f.removeAttribute('extended') : f.setAttribute('extended', v);
+async function group(tag: string, size: string, form: string, style: string) {
+  const fabs: { f: HTMLElement; z: number; on: string }[] = [];
+  for (const { z, on } of [{ z: 1, on: '-' }, ...ZOOMS]) {
+    const box = document.createElement('div'); box.style.cssText = 'position:absolute;left:0;top:0;width:' + (on === 'fab' ? 1200 * z : 1200) + 'px;' + (on === 'ancestor' ? 'zoom:' + z : '');
+    const f = document.createElement(tag); f.innerHTML = LABEL; f.setAttribute('size', size); E(f, form);
+    f.style.cssText = style + (on === 'fab' ? ';zoom:' + z : '');
+    box.append(f); document.body.append(box); fabs.push({ f, z, on });
+  }
+  await nextFrame(); await nextFrame();
+  for (const { f } of fabs) for (const a of f.shadowRoot!.getAnimations()) a.finish();
+  await nextFrame();
+  return fabs;
+}
+afterEach(() => { document.body.replaceChildren(); });
+describe('review', { tags: ['playwright'], timeout: 240000 }, () => {
+  it('zoom in real frames', async () => {
+    for (const tag of ['mx-fab', 'mx-link-fab']) for (const size of ['regular', 'medium', 'large'])
+      for (const steps of [['closed', 'open'], ['open', 'closed'], ['closed', 'open', 'closed'], ['open', 'closed', 'open'], ['none', 'open'], ['none', 'closed'], ['open', 'none']])
+        for (const style of ['', '--md-fab-unfold-duration:900ms', ...(size === 'large' && steps.length === 3 ? ['--md-fab-container-width:50%;--md-fab-unfold-duration:900ms', '--md-fab-container-width:140px'] : [])]) {
+          if (style && style.includes('900') && size === 'medium') continue;
+          const fabs = await group(tag, size, steps[0]!, style);
+          const long = style.includes('900'), half = long ? 300 : 60, whole = long ? 1300 : 400;
+          const worst = [0, 0, 0, 0]; let where = '', frames = 0, moving = 0, inlinePads = new Set<number>(), jump = 0; let last = read(fabs[0]!.f, 1);
+          const sample = (label: string) => {
+            const ref = read(fabs[0]!.f, 1); frames++;
+            if (Math.abs(ref[0]! - last[0]!) > 0.01) moving++; inlinePads.add(r(ref[2]!)); last = ref;
+            for (const { f, z, on } of fabs.slice(1)) read(f, z).forEach((v, k) => {
+              if (k === 3 && (steps.includes('none'))) return;
+              const d = Math.abs(v - ref[k]!); if (d > worst[k]!) { worst[k] = d; if (d > 0.5) where = label + ' z' + z + ' ' + on + ' [' + k + '] ' + r(v) + ' not ' + r(ref[k]!); }
+            });
+          };
+          sample('rest');
+          for (const [n, to] of steps.slice(1).entries()) {
+            const pre = fabs.map(({ f, z }) => read(f, z));
+            for (const { f } of fabs) E(f, to);
+            if (!steps.includes('none')) fabs.forEach(({ f, z }, k) => { jump = Math.max(jump, Math.abs(read(f, z)[0]! - pre[k]![0]!), Math.abs(read(f, z)[2]! - pre[k]![2]!)); });
+            const t0 = performance.now(), until = n < steps.length - 2 ? half : whole;
+            while (performance.now() - t0 < until) { await nextFrame(); sample(to + ' ' + Math.round(performance.now() - t0) + 'ms'); }
+          }
+          console.log('ZOOM ' + [tag, size, steps.join('>'), '[' + style + ']'].join(' ') + ' | worst w,h,padL,padR ' + worst.map(r).join(' ') + ' | frames ' + frames + ' moving ' + moving + ' pads ' + inlinePads.size + ' | jump at a change ' + r(jump) + (where ? ' | OFF ' + where : '') + ' | end ' + fabs.map(({ f, z }) => r(read(f, z)[0]!)).join(' '));
+          document.body.replaceChildren();
+        }
+  });
+  it('frames with the pointer arriving', async () => {
+    // Each drawn frame has the animation's own time, so the same time can be compared with a FAB of zoom 1 without a pointer.
+    for (const z of [1, 1.5]) for (const size of ['regular', 'large']) for (const steps of [['closed', 'open'], ['open', 'closed'], ['closed', 'open', 'closed']]) {
+      const box = document.createElement('div'); box.style.cssText = 'position:absolute;left:0;top:0;width:900px;zoom:' + z;
+      const f = document.createElement('mx-fab'); f.innerHTML = LABEL; f.setAttribute('size', size); f.setAttribute('extended', steps[0]!); f.style.cssText = '--md-fab-unfold-duration:600ms'; box.append(f); document.body.append(box);
+      await commands.pointerMove(700, 500, 1); await nextFrame(); await nextFrame();
+      const rows: number[][] = [];
+      const push = () => { const v = read(f, z); rows.push([v[0]!, v[2]!, Number(getComputedStyle(host(f)).getPropertyValue('--_level'))].map(r)); };
+      push();
+      let stop = false; const loop = (async () => { while (!stop) { await nextFrame(); push(); } })();
+      for (const to of steps.slice(1)) { f.setAttribute('extended', to); await commands.pointerMove(...centreOf(host(f)), 1); const t = performance.now(); while (performance.now() - t < (to === steps.at(-1) ? 900 : 200)) await nextFrame(); }
+      stop = true; await loop;
+      let step = 0, pstep = 0; for (let k = 1; k < rows.length; k++) { step = Math.max(step, Math.abs(rows[k]![0]! - rows[k - 1]![0]!)); pstep = Math.max(pstep, Math.abs(rows[k]![1]! - rows[k - 1]![1]!)); }
+      const pads = rows.map((x) => x[1]!);
+      console.log('POINTER z' + z + ' ' + size + ' ' + steps.join('>') + ' | frames ' + rows.length + ' | biggest step of the width ' + r(step) + ', of the padding ' + r(pstep) + ' | pads ' + r(Math.min(...pads)) + '..' + r(Math.max(...pads)) + ' | levels ' + [...new Set(rows.map((x) => x[2]))].length + ' | ' + rows.filter((_, k) => k < 14).map((x) => x.join('/')).join(' '));
+      box.remove();
+    }
+  });
+});

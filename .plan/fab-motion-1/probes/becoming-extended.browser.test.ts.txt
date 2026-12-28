@@ -1,0 +1,31 @@
+import { afterEach, it } from 'vitest';
+import { server } from 'vitest/browser';
+import '../../src/fab/fab.ts';
+import '../../src/fab/link-fab.ts';
+import '../../src/icon/icon.ts';
+import { nextFrame } from '../browser.ts';
+const out = (id: string, v: unknown) => { console.log('PROBE ' + server.browser + ' | ' + id + ' | ' + JSON.stringify(v)); };
+const r1 = (v: number) => Math.round(v * 10) / 10;
+afterEach(() => { document.body.replaceChildren(); });
+const TIMES = [0, 20, 50, 100, 200, 347];
+for (const tag of ['mx-fab', 'mx-link-fab']) for (const size of ['regular', 'medium', 'large'])
+  for (const [from, to] of [[null, 'closed'], [null, 'open'], ['closed', null], ['open', null], ['closed', 'open'], ['open', 'closed']] as const)
+    for (const dir of size === 'large' && tag === 'mx-fab' ? ['ltr', 'rtl'] : ['ltr'])
+    it([tag, size, from, to, dir].join(), async () => {
+      const f = document.createElement(tag);
+      f.innerHTML = '<mx-icon slot="icon" aria-hidden="true">add</mx-icon>Compose';
+      f.dir = dir; f.setAttribute('size', size);
+      if (from) f.setAttribute('extended', from);
+      document.body.append(f); await nextFrame(); await nextFrame();
+      const b = f.shadowRoot!.querySelector<HTMLElement>('.host')!;
+      const read = () => { const s = getComputedStyle(b); return [r1(b.getBoundingClientRect().width), r1(parseFloat(s.paddingLeft)), r1(parseFloat(s.paddingRight))].join('/'); };
+      const before = read();
+      if (to) f.setAttribute('extended', to); else f.removeAttribute('extended');
+      read();
+      const a = f.shadowRoot!.getAnimations() as CSSTransition[];
+      const names = a.map((x) => x.transitionProperty).sort();
+      for (const x of a) x.pause();
+      const at = TIMES.map((t) => { for (const x of a) x.currentTime = t; return t + 'ms ' + read(); });
+      for (const x of a) x.finish();
+      out([tag, size, String(from), 'to', String(to), dir].join(' '), { before, names, at, end: read() });
+    });

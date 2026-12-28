@@ -5,7 +5,7 @@ import css from '../story.module.css';
 import './radio.ts';
 
 const meta: Meta = {
-  title: 'Radio',
+  title: 'Selection/Radio',
   decorators: [
     (Component: () => JSX.Element): JSX.Element => (
       <div className={`${css['layout']} ${css['checkable-with-label']}`}>

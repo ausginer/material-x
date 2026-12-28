@@ -1,0 +1,78 @@
+Read at 9b4998aa2 on 2026-12-28, on a Storybook built there. probes/press-links.ts.txt: each link of the four pages that had dead ones, pressed in Storybook with its sidebar.
+
+chromium navigation-navigation-bar | Playground | /story/navigation-navigation-bar--playground | arrived true | missing false
+chromium navigation-navigation-bar | navigation rail | /story/navigation-navigation-rail--playground | arrived true | missing false
+chromium navigation-navigation-rail | navigation bar | /story/navigation-navigation-bar--playground | arrived true | missing false
+chromium navigation-navigation-rail | Playground | /story/navigation-navigation-rail--playground | arrived true | missing false
+chromium navigation-navigation-rail | navigation bar | /story/navigation-navigation-bar--playground | arrived true | missing false
+chromium navigation-navigation-rail | navigation bar | /story/navigation-navigation-bar--playground | arrived true | missing false
+chromium actions-toolbar-docked | Playground | /story/actions-toolbar-docked--playground | arrived true | missing false
+chromium actions-toolbar-docked | floating toolbar | /story/actions-toolbar-floating--playground | arrived true | missing false
+chromium actions-toolbar-docked | navigation bar | /story/navigation-navigation-bar--playground | arrived true | missing false
+chromium actions-toolbar-docked | mx-divider | /story/containment-divider--playground | arrived true | missing false
+chromium actions-toolbar-floating | Playground | /story/actions-toolbar-floating--playground | arrived true | missing false
+chromium actions-toolbar-floating | docked toolbar | /story/actions-toolbar-docked--playground | arrived true | missing false
+chromium actions-toolbar-floating | navigation bar | /story/navigation-navigation-bar--playground | arrived true | missing false
+chromium actions-toolbar-floating | navigation rail | /story/navigation-navigation-rail--playground | arrived true | missing false
+chromium actions-toolbar-floating | mx-divider | /story/containment-divider--playground | arrived true | missing false
+chromium opens on /docs/actions-button-icon--docs | sections ["Actions","Communication","Containment","Navigation","Selection","Text input","Styles","Other packages","Reference"] | good presses 15
+firefox navigation-navigation-bar | Playground | /story/navigation-navigation-bar--playground | arrived true | missing false
+firefox navigation-navigation-bar | navigation rail | /story/navigation-navigation-rail--playground | arrived true | missing false
+firefox navigation-navigation-rail | navigation bar | /story/navigation-navigation-bar--playground | arrived true | missing false
+firefox navigation-navigation-rail | Playground | /story/navigation-navigation-rail--playground | arrived true | missing false
+firefox navigation-navigation-rail | navigation bar | /story/navigation-navigation-bar--playground | arrived true | missing false
+firefox navigation-navigation-rail | navigation bar | /story/navigation-navigation-bar--playground | arrived true | missing false
+firefox actions-toolbar-docked | Playground | /story/actions-toolbar-docked--playground | arrived true | missing false
+firefox actions-toolbar-docked | floating toolbar | /story/actions-toolbar-floating--playground | arrived true | missing false
+firefox actions-toolbar-docked | navigation bar | /story/navigation-navigation-bar--playground | arrived true | missing false
+firefox actions-toolbar-docked | mx-divider | /story/containment-divider--playground | arrived true | missing false
+firefox actions-toolbar-floating | Playground | /story/actions-toolbar-floating--playground | arrived true | missing false
+firefox actions-toolbar-floating | docked toolbar | /story/actions-toolbar-docked--playground | arrived true | missing false
+firefox actions-toolbar-floating | navigation bar | /story/navigation-navigation-bar--playground | arrived true | missing false
+firefox actions-toolbar-floating | navigation rail | /story/navigation-navigation-rail--playground | arrived true | missing false
+firefox actions-toolbar-floating | mx-divider | /story/containment-divider--playground | arrived true | missing false
+firefox opens on /docs/actions-button-icon--docs | sections ["Actions","Communication","Containment","Navigation","Selection","Text input","Styles","Other packages","Reference"] | good presses 15
+webkit navigation-navigation-bar | Playground | /story/navigation-navigation-bar--playground | arrived true | missing false
+webkit navigation-navigation-bar | navigation rail | /story/navigation-navigation-rail--playground | arrived true | missing false
+webkit navigation-navigation-rail | navigation bar | /story/navigation-navigation-bar--playground | arrived true | missing false
+webkit navigation-navigation-rail | Playground | /story/navigation-navigation-rail--playground | arrived true | missing false
+webkit navigation-navigation-rail | navigation bar | /story/navigation-navigation-bar--playground | arrived true | missing false
+webkit navigation-navigation-rail | navigation bar | /story/navigation-navigation-bar--playground | arrived true | missing false
+webkit actions-toolbar-docked | Playground | /story/actions-toolbar-docked--playground | arrived true | missing false
+webkit actions-toolbar-docked | floating toolbar | /story/actions-toolbar-floating--playground | arrived true | missing false
+webkit actions-toolbar-docked | navigation bar | /story/navigation-navigation-bar--playground | arrived true | missing false
+webkit actions-toolbar-docked | mx-divider | /story/containment-divider--playground | arrived true | missing false
+webkit actions-toolbar-floating | Playground | /story/actions-toolbar-floating--playground | arrived true | missing false
+webkit actions-toolbar-floating | docked toolbar | /story/actions-toolbar-docked--playground | arrived true | missing false
+webkit actions-toolbar-floating | navigation bar | /story/navigation-navigation-bar--playground | arrived true | missing false
+webkit actions-toolbar-floating | navigation rail | /story/navigation-navigation-rail--playground | arrived true | missing false
+webkit actions-toolbar-floating | mx-divider | /story/containment-divider--playground | arrived true | missing false
+webkit opens on /docs/actions-button-icon--docs | sections ["Actions","Communication","Containment","Navigation","Selection","Text input","Styles","Other packages","Reference"] | good presses 15
+
+node .scripts/docs/docs-smoke.ts, in Chromium, with two links of the built Storybook changed: the docked toolbar's "floating toolbar" without its story, and the navigation bar's "navigation rail" to a title that doesn't exist.
+
+== the gate at the head
+API sections linked from api/index.html: api/core/, api/box-quad/
+FAIL docs actions-toolbar-docked--docs
+  dead link: http://mx-docs.test:39061/ (it leaves the docs' base)
+FAIL docs navigation-navigation-bar--docs
+  dead link: http://mx-docs.test:39061/material-x/storybook/?path=/story/navigation-no-such-page--playground (Storybook's index has no such entry)
+417 of 419 pages passed at http://mx-docs.test:39061/material-x/ in 220.5 s
+exit 1
+== the gate at the merge base
+API sections linked from api/index.html: api/core/, api/box-quad/
+FAIL docs navigation-navigation-bar--docs
+  dead link: http://mx-docs.test:41067/material-x/storybook/?path=/story/navigation-no-such-page--playground (Storybook's index has no such entry)
+418 of 419 pages passed at http://mx-docs.test:41067/material-x/ in 246.6 s
+exit 1
+
+probes/titles.ts.txt: what the build reads as a story file's title.
+
+plain | read as "Actions/Probe" | in Containment the check fails: components/x is in Containment, and packages/material-x/src/p0/x.stories.tsx is in Actions
+variable | throws: material-x's src/p1/x.stories.tsx has no title
+template literal | throws: material-x's src/p2/x.stories.tsx has no title
+variable, and a story with a title of its own | read as "Containment/x" | in Containment the check passes
+template literal, and a story with a title of its own | read as "Containment" | in Containment the check passes
+an apostrophe in double quotes | read as "Actions/Don" | in Containment the check fails: components/x is in Containment, and packages/material-x/src/p5/x.stories.tsx is in Actions
+a comment with a title above | read as "Containment/Old" | in Containment the check passes
+no title | throws: material-x's src/p7/x.stories.tsx has no title

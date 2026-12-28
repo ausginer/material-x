@@ -1,0 +1,148 @@
+# One mutation at a time at 3a0e1bc2a, one engine at a time. The numbers are failed rows: core / material-x.
+# core: useRovingTabindex.browser.test.ts, 217 rows. material-x: forwarded-children and tooltip-forwarded, 142 rows, of which Firefox and WebKit skip 11.
+# A dash: core doesn't have the code. Core was built again with each mutation of it.
+
+## tooltip: the list without the slot of a plain text
+chromium - / 21, firefox - / 12, webkit - / 12
+packages/material-x/src/tooltip/hooks/useTooltipBehavior.ts
+- ? [slot]
+      : elements;
++ ? elements
+      : elements;
+
+## tooltip: the list with the elements beside a plain text
+chromium - / 7, firefox - / 4, webkit - / 4
+packages/material-x/src/tooltip/hooks/useTooltipBehavior.ts
+- ? [slot]
+      : elements;
++ ? [slot, ...elements]
+      : elements;
+
+## tooltip: white space beside an element counts as a text
+chromium - / 1, firefox - / 1, webkit - / 1
+packages/material-x/src/tooltip/hooks/useTooltipBehavior.ts
+- texts.some(({ data }) => data.trim())
++ true
+
+## tooltip: a text without a character is none
+chromium - / 1, firefox - / 1, webkit - / 1
+packages/material-x/src/tooltip/hooks/useTooltipBehavior.ts
+- (!elements.length || texts.some(({ data }) => data.trim()))
++ texts.some(({ data }) => data.trim())
+
+## tooltip: no fallback content
+chromium - / 6, firefox - / 3, webkit - / 3
+packages/material-x/src/tooltip/hooks/useTooltipBehavior.ts
+- assigned.length ? assigned : [...slot.childNodes]
++ assigned
+
+## tooltip: a <slot> outside a shadow tree forwards (mine)
+chromium - / 0, firefox - / 0, webkit - / 0
+packages/material-x/src/tooltip/hooks/useTooltipBehavior.ts
+- element instanceof HTMLSlotElement &&
+        element.getRootNode() instanceof ShadowRoot
++ element instanceof HTMLSlotElement
+
+## snackbar: the check by its slots’ elements
+chromium - / 2, firefox - / 2, webkit - / 2
+packages/material-x/src/snackbar/hooks/useFocusReturn.ts
+- relatedTarget !== left
++ !Array.from(slots).some((slot) => slot.assignedElements({ flatten: true }).some((e) => e.contains(relatedTarget as Node | null)))
+
+## snackbar: focus that moves inside isn’t told apart (mine)
+chromium - / 4, firefox - / 4, webkit - / 4
+packages/material-x/src/snackbar/hooks/useFocusReturn.ts
+- left = target;
++ (nothing)
+
+## useSortable: a handle has to be an HTMLElement
+chromium - / 2, firefox - / 2, webkit - / 2
+packages/material-x/src/list/hooks/useSortable.ts
+- element.hasAttribute('data-handle'),
++ element instanceof HTMLElement && 'handle' in element.dataset,
+
+## useChildren: assignedSlot in place of the event’s path
+chromium - / 1, firefox - / 1, webkit - / 1
+packages/material-x/src/core/utils/useChildren.ts
+- !path
+          .slice(1, path.indexOf(slot))
+          .every((node) => node instanceof HTMLSlotElement)
++ (() => { let s: Element | null = child; while (s && s !== slot) s = s.assignedSlot; return !s; })()
+
+## followForwardedSlots: no observation of hidden
+chromium - / 12, firefox - / 12, webkit - / 12
+packages/material-x/src/core/utils/followForwardedSlots.ts
+- observer.observe(element, { attributeFilter: ['hidden'] });
++ (nothing)
+
+## followForwardedSlots: the slots of one wrapper only
+chromium - / 2, firefox - / 2, webkit - / 2
+packages/material-x/src/core/utils/followForwardedSlots.ts
+- follow(element.assignedElements());
++ (nothing)
+
+## followForwardedSlots: no slot in fallback content
+chromium - / 2, firefox - / 2, webkit - / 2
+packages/material-x/src/core/utils/followForwardedSlots.ts
+- follow(element.children);
++ (nothing)
+
+## useRovingTabindex: assignedSlot in the walk
+chromium 7 / 10, firefox 7 / 10, webkit 7 / 10
+packages/core/src/controllers/useRovingTabindex.ts
+- slots?.get(element) ?? element.parentElement
++ (host.contains(item) ? null : element.assignedSlot) ?? element.parentElement
+
+## useRovingTabindex: the walk leaves out the forwarded slots
+chromium 15 / 19, firefox 15 / 19, webkit 15 / 19
+packages/core/src/controllers/useRovingTabindex.ts
+- slots?.get(element) ?? element.parentElement
++ element.parentElement
+
+## useRovingTabindex: the slots of one wrapper only
+chromium 8 / 2, firefox 8 / 2, webkit 8 / 2
+packages/core/src/controllers/useRovingTabindex.ts
+- if (element instanceof HTMLSlotElement) {
+          readSlot(element);
+        }
++ (nothing)
+
+## useRovingTabindex: no slot inside an element that is passed on
+chromium 2 / 0, firefox 2 / 0, webkit 2 / 0
+packages/core/src/controllers/useRovingTabindex.ts
+- readDescendants(element);
+      }
+    };
++ }
+    };
+
+## slottedItems: no observation of a slot’s hidden
+chromium 8 / 0, firefox 8 / 0, webkit 8 / 0
+packages/core/src/utils/slottedItems.ts
+- observer.observe(element, { attributeFilter: ['hidden'] });
++ (nothing)
+
+## slottedItems: a forwarded slot passes nothing on
+chromium 24 / 5, firefox 24 / 5, webkit 24 / 5
+packages/core/src/utils/slottedItems.ts
+- passed.forEach(addRoot);
++ void passed;
+
+## slottedItems: no fallback content
+chromium 2 / 0, firefox 2 / 0, webkit 2 / 0
+packages/core/src/utils/slottedItems.ts
+- : [...element.children];
++ : [];
+
+## slottedItems: the items passed on aren’t observed
+chromium 1 / 0, firefox 1 / 0, webkit 1 / 0
+packages/core/src/utils/slottedItems.ts
+- passed.forEach(addRoot);
++ passed.forEach(add);
+
+## slottedItems: a <slot> outside a shadow tree forwards
+chromium 1 / 0, firefox 1 / 0, webkit 1 / 0
+packages/core/src/utils/slottedItems.ts
+- &&
+      element.getRootNode() instanceof ShadowRoot
++ (nothing)

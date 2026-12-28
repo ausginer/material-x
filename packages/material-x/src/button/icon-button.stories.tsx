@@ -7,7 +7,7 @@ import './icon-button.ts';
 import type { IconButtonColor, IconButtonWidth } from './IconButtonCore.ts';
 
 const meta: Meta = {
-  title: 'Button/Icon',
+  title: 'Actions/Button/Icon',
   decorators: [
     (Component: () => JSX.Element): JSX.Element => (
       <div className={css['layout']}>

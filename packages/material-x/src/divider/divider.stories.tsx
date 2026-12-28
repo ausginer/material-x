@@ -9,7 +9,7 @@ import './divider.ts';
 import type { DividerInset, DividerOrientation } from './divider.ts';
 
 const meta: Meta = {
-  title: 'Divider',
+  title: 'Containment/Divider',
   decorators: [
     (Component: () => JSX.Element): JSX.Element => (
       <div className={css['layout']}>

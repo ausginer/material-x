@@ -4,6 +4,7 @@ import {
   useRovingTabindex,
 } from '@ydinjs/core/controllers/useRovingTabindex.js';
 import type { ControlledElement } from '@ydinjs/core/element.js';
+import { followForwardedSlots } from '../core/utils/followForwardedSlots.ts';
 import { type Children, useChildren } from '../core/utils/useChildren.ts';
 import { useCore } from '../core/utils/useCore.ts';
 import barStyles from './styles/bar/main.css.ts' with { type: 'css' };
@@ -135,6 +136,8 @@ export function useTabsBehavior(
       },
     },
   );
+
+  followForwardedSlots(slot, updateTabStop);
 
   useAttributes(host, {
     variant(_, value) {

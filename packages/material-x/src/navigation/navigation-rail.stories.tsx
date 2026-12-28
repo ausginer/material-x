@@ -8,7 +8,7 @@ import './navigation-item.ts';
 import './navigation-rail.ts';
 
 const meta: Meta = {
-  title: 'Navigation rail',
+  title: 'Navigation/Navigation rail',
 };
 
 export default meta;
