@@ -1,0 +1,45 @@
+import { readFileSync, writeFileSync } from 'node:fs';
+const [root, name] = process.argv.slice(2); const X = root + '/packages/material-x/src/', C = root + '/packages/core/src/';
+const F = { ch: X + 'core/utils/useChildren.ts', so: X + 'list/hooks/useSortable.ts', li: X + 'list/ListItemCore.ts', mu: X + 'menu/utils.ts', fo: X + 'core/utils/followSlottedText.ts', ba: X + 'badge/badge.ts', to: X + 'tooltip/hooks/useTooltipBehavior.ts', sn: X + 'snackbar/snackbar.ts', si: C + 'utils/slottedItems.ts', ro: C + 'controllers/useRovingTabindex.ts' };
+const sub = (f, from, to) => { const t = readFileSync(F[f], 'utf8'); const n = t.split(from).length - 1; if (n !== 1) throw new Error(name + ': ' + n + ' matches of ' + from); writeFileSync(F[f], t.replace(from, () => to)); };
+const E = 'assignedElements({ flatten: true })', N = 'assignedNodes({ flatten: true })';
+export const M = {
+  'children-plain': () => sub('ch', E, 'assignedElements()'),
+  'children-assigned-slot': () => sub('ch', "!path\n        .slice(1, path.indexOf(slot))\n        .every((node) => node instanceof HTMLSlotElement)", "(() => { let s: Element | null = child; while (s && s !== slot) s = s.assignedSlot; return !s; })()"),
+  'children-no-parent-check': () => sub('ch', "last.parentNode !== child.parentNode ||\n", ''),
+  'children-no-slot-check': () => sub('ch', "last.slot !== child.slot ||\n", ''),
+  'children-no-order-check': () => sub('ch', "last.compareDocumentPosition(child) !== Node.DOCUMENT_POSITION_FOLLOWING", 'false'),
+  'children-no-path-check': () => sub('ch', "!path\n        .slice(1, path.indexOf(slot))\n        .every((node) => node instanceof HTMLSlotElement)", 'path.length === 0'),
+  'children-no-last-read': () => sub('ch', "!last ||\n", '!!last && ('+"\n") || 0,
+  'sortable-items-plain': () => sub('so', "    slot\n      .assignedElements({ flatten: true })", "    slot\n      .assignedElements()"),
+  'sortable-handle-plain': () => sub('so', "slot.assignedElements({ flatten: true }))", "slot.assignedElements())"),
+  'sortable-handle-any-slot': () => sub('so', "control === host ? [lead, trail, actions] : [actions]", '[lead, trail, actions]'),
+  'lead-plain': () => sub('li', N, 'assignedNodes()'),
+  'lead-no-connection': () => sub('li', "    updateLead();\n    queueMicrotask(sort);", "    queueMicrotask(sort);"),
+  'label-plain': () => sub('mu', N, 'assignedNodes()'),
+  'follow-plain': () => sub('fo', N, 'assignedNodes()'),
+  'badge-plain': () => sub('ba', N, 'assignedNodes()'),
+  'badge-no-connection': () => sub('ba', "useConnected(this, updateVariant);", ''),
+  'tip-anchor-plain': () => sub('to', "anchorSlot.assignedElements({ flatten: true })[0]", "anchorSlot.assignedElements()[0]"),
+  'tip-text-plain': () => sub('to', "text = textSlots.flatMap((slot) =>\n      slot.assignedElements({ flatten: true }),", "text = textSlots.flatMap((slot) =>\n      slot.assignedElements(),"),
+  'tip-actions-plain': () => sub('to', "          .assignedElements({ flatten: true })\n          .some(", "          .assignedElements()\n          .some("),
+  'tip-list-all': () => sub('to', "(element) => anchor && canDescribe(anchor, element)", "() => !!anchor"),
+  'tip-list-own-tree': () => sub('to', "while (root !== tree && root instanceof ShadowRoot) {", "while (false as boolean) {\n    if (!(root instanceof ShadowRoot)) break;"),
+  'tip-pointerout': () => sub('to', "host.addEventListener('pointerleave', () => {\n    if (hovering) {", "host.addEventListener('pointerout', ({ relatedTarget }) => {\n    if (hovering && !host.contains(relatedTarget as Node | null)) {"),
+  'tip-anchor-contains': () => sub('to', "!!anchor && event.composedPath().includes(anchor);", "!!anchor?.contains(event.target as Node | null);"),
+  'tip-focusout-contains': () => sub('to', "host.addEventListener('focusout', () => {\n    focused = false;\n    update();", "host.addEventListener('focusout', ({ relatedTarget }) => {\n    if (host.contains(relatedTarget as Node | null)) return;\n    focused = false;\n    update();"),
+  'tip-focusout-never': () => sub('to', "host.addEventListener('focusout', () => {\n    focused = false;\n    update();", "host.addEventListener('focusout', () => {"),
+  'tip-no-connection': () => sub('to', "    if (text.length) {\n      readText();\n    }", ''),
+  'tip-always-connection': () => sub('to', "    if (text.length) {\n      readText();\n    }", '    readText();'),
+  'snack-enter-contains': () => sub('sn', "!this.#slotted.some((element) =>\n          element.contains(relatedTarget as Node | null),\n        )", "!(relatedTarget instanceof Node && this.contains(relatedTarget))"),
+  'snack-close-contains': () => sub('sn', "this.#slotted.some((element) => element.matches(':focus-within'))", "this.contains((this.getRootNode() as Document | ShadowRoot).activeElement)"),
+  'snack-plain': () => sub('sn', E, 'assignedElements()'),
+  'items-plain': () => sub('si', "roots = slot.assignedElements({ flatten: true });", "roots = slot.assignedElements();"),
+  'items-nested-slot-element': () => sub('si', "if (isForwardedSlot(child)) {", "if (isForwardedSlot(child) && child.id === 'none') {"),
+  'items-not-observed': () => sub('si', "          roots.push(...passed);\n", ''),
+  'items-any-slot': () => sub('si', " &&\n    element.getRootNode() instanceof ShadowRoot", ''),
+  'roving-past-wrapper': () => sub('ro', "element && !wrappers.includes(element);", "element && element !== host;"),
+  'roving-no-slot': () => sub('ro', "getForwardedSlot(element, wrappers) ?? element.parentElement", "element.parentElement"),
+};
+delete M['children-no-last-read'];
+if (name === 'list') console.log(Object.keys(M).join(' ')); else M[name]();

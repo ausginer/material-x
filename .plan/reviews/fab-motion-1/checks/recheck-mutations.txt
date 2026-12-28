@@ -1,0 +1,125 @@
+The mutations of the recheck of #1200, at f689b3927, 2026-12-28: tests/fab/fab-extended-* and tests/fab/fab-container-size, 104 rows in each engine.
+A line with a count stands for that many rows, with <size>, <tag> and <form> in the place of what differs.
+
+## chromium | two registered lengths (src/fab of 7729387a6)
+FAIL 2 × fab-extended-transition.browser.test.ts > extended <tag> transitions > should transition the columns, the gap and the unfolding of its anchor and the opacity of its label when it closes
+FAIL 2 × fab-extended-transition.browser.test.ts > extended <tag> transitions > should transition only the level, the columns, the gap and the unfolding of its anchor, with the unfold duration and easing
+FAIL 2 × fab-extended-transition.browser.test.ts > extended <tag> transitions > should transition the columns, the gap and the unfolding of its anchor and the opacity of its label when it opens
+## chromium | src/fab of ab464709a (before #1177)
+FAIL 2 × fab-extended-transition.browser.test.ts > extended <tag> transitions > should transition the columns, the gap and the unfolding of its anchor and the opacity of its label when it closes
+FAIL 2 × fab-extended-transition.browser.test.ts > extended <tag> transitions > should transition only the level, the columns, the gap and the unfolding of its anchor, with the unfold duration and easing
+FAIL 2 × fab-extended-transition.browser.test.ts > extended <tag> transitions > should transition the columns, the gap and the unfolding of its anchor and the opacity of its label when it opens
+## chromium | the number is not registered
+FAIL 6 × fab-container-size.browser.test.ts > #1177: <size> <tag> with `extended=<form>` and a width of its own > should be 120 px wide in a box of 400px by --md-fab-container-width: 120px
+FAIL 6 × fab-container-size.browser.test.ts > #1177: <size> <tag> with `extended=<form>` and a width of its own > should be 200 px wide in a box of 400px by --md-fab-container-width: 50%
+FAIL 2 × fab-extended-motion.browser.test.ts > #1177: <size> <tag> from closed to open while the elevation moves > should have its inline padding between closed and open
+FAIL 2 × fab-extended-motion.browser.test.ts > #1177: <size> <tag> from open to closed while the elevation moves > should have its inline padding between closed and open
+FAIL 6 × fab-extended-motion.browser.test.ts > #1177: drawn <size> <tag> that gets `extended` > should keep its inline padding and its width when it becomes a closed one
+FAIL 1 × fab-extended-motion.browser.test.ts > #1177: <size> <tag> from closed to open under a zoom > should have its inline padding and its width at each time multiplied once by a zoom on the FAB
+FAIL 1 × fab-extended-motion.browser.test.ts > #1177: <size> <tag> from closed to open under a zoom > should have its inline padding and its width at each time multiplied once by a zoom on the ancestor
+FAIL 2 × fab-extended-transition.browser.test.ts > extended <tag> transitions > should transition the columns, the gap and the unfolding of its anchor and the opacity of its label when it closes
+FAIL 2 × fab-extended-transition.browser.test.ts > extended <tag> transitions > should transition the columns, the gap and the unfolding of its anchor and the opacity of its label when it opens
+## chromium | the square is registered as a <length>
+FAIL 12 × fab-container-size.browser.test.ts > #1177: <size> <tag> with `extended=<form>` and a width of its own > should be 200 px wide in a box of 400px by --md-fab-container-width: 50%
+## chromium | the padding has the transition, the number none
+FAIL 2 × fab-extended-transition.browser.test.ts > extended <tag> transitions > should transition the columns, the gap and the unfolding of its anchor and the opacity of its label when it closes
+FAIL 2 × fab-extended-transition.browser.test.ts > extended <tag> transitions > should transition only the level, the columns, the gap and the unfolding of its anchor, with the unfold duration and easing
+FAIL 2 × fab-extended-transition.browser.test.ts > extended <tag> transitions > should transition the columns, the gap and the unfolding of its anchor and the opacity of its label when it opens
+## chromium | a FAB without extended has the number 1
+FAIL 2 × fab-extended-motion.browser.test.ts > #1177: drawn <size> <tag> that gets `extended` > should keep its inline padding and its width when it becomes a closed one
+## chromium | --md-fab-container-width is not read
+FAIL 12 × fab-container-size.browser.test.ts > #1177: <size> <tag> with `extended=<form>` and a width of its own > should be 120 px wide in a box of 400px by --md-fab-container-width: 120px
+FAIL 12 × fab-container-size.browser.test.ts > #1177: <size> <tag> with `extended=<form>` and a width of its own > should be 200 px wide in a box of 400px by --md-fab-container-width: 50%
+## chromium | the open end is the square too
+FAIL 2 × fab-extended-motion.browser.test.ts > #1177: <size> <tag> from closed to open while the elevation moves > should have its inline padding between closed and open
+FAIL 2 × fab-extended-motion.browser.test.ts > #1177: <size> <tag> from open to closed while the elevation moves > should have its inline padding between closed and open
+FAIL 1 × fab-extended-motion.browser.test.ts > #1177: <size> <tag> from closed to open under a zoom > should have its inline padding and its width at each time multiplied once by a zoom on the FAB
+FAIL 1 × fab-extended-motion.browser.test.ts > #1177: <size> <tag> from closed to open under a zoom > should have its inline padding and its width at each time multiplied once by a zoom on the ancestor
+FAIL 2 × fab-extended-transition.browser.test.ts > extended <tag> transitions > should transition the columns, the gap and the unfolding of its anchor and the opacity of its label when it closes
+FAIL 2 × fab-extended-transition.browser.test.ts > extended <tag> transitions > should transition the columns, the gap and the unfolding of its anchor and the opacity of its label when it opens
+## firefox | two registered lengths (src/fab of 7729387a6)
+FAIL 18 × fab-container-size.browser.test.ts > #1177: <size> <tag> with `extended=<form>` under a zoom > should have its size and its inline padding multiplied once by a zoom on an ancestor
+FAIL 18 × fab-container-size.browser.test.ts > #1177: <size> <tag> with `extended=<form>` under a zoom > should have its size and its inline padding multiplied once by a zoom on the FAB
+FAIL 1 × fab-extended-motion.browser.test.ts > #1177: <size> <tag> from closed to open under a zoom > should have its inline padding and its width at each time multiplied once by a zoom on the FAB
+FAIL 1 × fab-extended-motion.browser.test.ts > #1177: <size> <tag> from closed to open under a zoom > should have its inline padding and its width at each time multiplied once by a zoom on the ancestor
+FAIL 2 × fab-extended-transition.browser.test.ts > extended <tag> transitions > should transition the columns, the gap and the unfolding of its anchor and the opacity of its label when it closes
+FAIL 2 × fab-extended-transition.browser.test.ts > extended <tag> transitions > should transition only the level, the columns, the gap and the unfolding of its anchor, with the unfold duration and easing
+FAIL 2 × fab-extended-transition.browser.test.ts > extended <tag> transitions > should transition the columns, the gap and the unfolding of its anchor and the opacity of its label when it opens
+## firefox | src/fab of ab464709a (before #1177)
+FAIL 2 × fab-extended-transition.browser.test.ts > extended <tag> transitions > should transition the columns, the gap and the unfolding of its anchor and the opacity of its label when it closes
+FAIL 2 × fab-extended-transition.browser.test.ts > extended <tag> transitions > should transition only the level, the columns, the gap and the unfolding of its anchor, with the unfold duration and easing
+FAIL 2 × fab-extended-transition.browser.test.ts > extended <tag> transitions > should transition the columns, the gap and the unfolding of its anchor and the opacity of its label when it opens
+## firefox | the number is not registered
+FAIL 6 × fab-container-size.browser.test.ts > #1177: <size> <tag> with `extended=<form>` and a width of its own > should be 120 px wide in a box of 400px by --md-fab-container-width: 120px
+FAIL 6 × fab-container-size.browser.test.ts > #1177: <size> <tag> with `extended=<form>` and a width of its own > should be 200 px wide in a box of 400px by --md-fab-container-width: 50%
+FAIL 2 × fab-extended-motion.browser.test.ts > #1177: <size> <tag> from closed to open while the elevation moves > should have its inline padding between closed and open
+FAIL 2 × fab-extended-motion.browser.test.ts > #1177: <size> <tag> from open to closed while the elevation moves > should have its inline padding between closed and open
+FAIL 6 × fab-extended-motion.browser.test.ts > #1177: drawn <size> <tag> that gets `extended` > should keep its inline padding and its width when it becomes a closed one
+FAIL 1 × fab-extended-motion.browser.test.ts > #1177: <size> <tag> from closed to open under a zoom > should have its inline padding and its width at each time multiplied once by a zoom on the FAB
+FAIL 1 × fab-extended-motion.browser.test.ts > #1177: <size> <tag> from closed to open under a zoom > should have its inline padding and its width at each time multiplied once by a zoom on the ancestor
+FAIL 2 × fab-extended-transition.browser.test.ts > extended <tag> transitions > should transition the columns, the gap and the unfolding of its anchor and the opacity of its label when it closes
+FAIL 2 × fab-extended-transition.browser.test.ts > extended <tag> transitions > should transition the columns, the gap and the unfolding of its anchor and the opacity of its label when it opens
+## firefox | the square is registered as a <length>
+FAIL 12 × fab-container-size.browser.test.ts > #1177: <size> <tag> with `extended=<form>` under a zoom > should have its size and its inline padding multiplied once by a zoom on an ancestor
+FAIL 12 × fab-container-size.browser.test.ts > #1177: <size> <tag> with `extended=<form>` under a zoom > should have its size and its inline padding multiplied once by a zoom on the FAB
+FAIL 12 × fab-container-size.browser.test.ts > #1177: <size> <tag> with `extended=<form>` and a width of its own > should be 200 px wide in a box of 400px by --md-fab-container-width: 50%
+FAIL 1 × fab-extended-motion.browser.test.ts > #1177: <size> <tag> from closed to open under a zoom > should have its inline padding and its width at each time multiplied once by a zoom on the FAB
+FAIL 1 × fab-extended-motion.browser.test.ts > #1177: <size> <tag> from closed to open under a zoom > should have its inline padding and its width at each time multiplied once by a zoom on the ancestor
+## firefox | the padding has the transition, the number none
+FAIL 2 × fab-extended-transition.browser.test.ts > extended <tag> transitions > should transition the columns, the gap and the unfolding of its anchor and the opacity of its label when it closes
+FAIL 2 × fab-extended-transition.browser.test.ts > extended <tag> transitions > should transition only the level, the columns, the gap and the unfolding of its anchor, with the unfold duration and easing
+FAIL 2 × fab-extended-transition.browser.test.ts > extended <tag> transitions > should transition the columns, the gap and the unfolding of its anchor and the opacity of its label when it opens
+## firefox | a FAB without extended has the number 1
+FAIL 2 × fab-extended-motion.browser.test.ts > #1177: drawn <size> <tag> that gets `extended` > should keep its inline padding and its width when it becomes a closed one
+## firefox | --md-fab-container-width is not read
+FAIL 12 × fab-container-size.browser.test.ts > #1177: <size> <tag> with `extended=<form>` and a width of its own > should be 120 px wide in a box of 400px by --md-fab-container-width: 120px
+FAIL 12 × fab-container-size.browser.test.ts > #1177: <size> <tag> with `extended=<form>` and a width of its own > should be 200 px wide in a box of 400px by --md-fab-container-width: 50%
+## firefox | the open end is the square too
+FAIL 2 × fab-extended-motion.browser.test.ts > #1177: <size> <tag> from closed to open while the elevation moves > should have its inline padding between closed and open
+FAIL 2 × fab-extended-motion.browser.test.ts > #1177: <size> <tag> from open to closed while the elevation moves > should have its inline padding between closed and open
+FAIL 1 × fab-extended-motion.browser.test.ts > #1177: <size> <tag> from closed to open under a zoom > should have its inline padding and its width at each time multiplied once by a zoom on the FAB
+FAIL 1 × fab-extended-motion.browser.test.ts > #1177: <size> <tag> from closed to open under a zoom > should have its inline padding and its width at each time multiplied once by a zoom on the ancestor
+FAIL 2 × fab-extended-transition.browser.test.ts > extended <tag> transitions > should transition the columns, the gap and the unfolding of its anchor and the opacity of its label when it closes
+FAIL 2 × fab-extended-transition.browser.test.ts > extended <tag> transitions > should transition the columns, the gap and the unfolding of its anchor and the opacity of its label when it opens
+## webkit | two registered lengths (src/fab of 7729387a6)
+FAIL 2 × fab-extended-transition.browser.test.ts > extended <tag> transitions > should transition the columns, the gap and the unfolding of its anchor and the opacity of its label when it closes
+FAIL 2 × fab-extended-transition.browser.test.ts > extended <tag> transitions > should transition only the level, the columns, the gap and the unfolding of its anchor, with the unfold duration and easing
+FAIL 2 × fab-extended-transition.browser.test.ts > extended <tag> transitions > should transition the columns, the gap and the unfolding of its anchor and the opacity of its label when it opens
+## webkit | src/fab of ab464709a (before #1177)
+FAIL 2 × fab-extended-motion.browser.test.ts > #1177: <size> <tag> from closed to open while the elevation moves > should have its inline padding between closed and open
+FAIL 2 × fab-extended-motion.browser.test.ts > #1177: <size> <tag> from open to closed while the elevation moves > should have its inline padding between closed and open
+FAIL 2 × fab-extended-transition.browser.test.ts > extended <tag> transitions > should transition the columns, the gap and the unfolding of its anchor and the opacity of its label when it closes
+FAIL 2 × fab-extended-transition.browser.test.ts > extended <tag> transitions > should transition only the level, the columns, the gap and the unfolding of its anchor, with the unfold duration and easing
+FAIL 2 × fab-extended-transition.browser.test.ts > extended <tag> transitions > should transition the columns, the gap and the unfolding of its anchor and the opacity of its label when it opens
+## webkit | the number is not registered
+FAIL 6 × fab-container-size.browser.test.ts > #1177: <size> <tag> with `extended=<form>` and a width of its own > should be 120 px wide in a box of 400px by --md-fab-container-width: 120px
+FAIL 6 × fab-container-size.browser.test.ts > #1177: <size> <tag> with `extended=<form>` and a width of its own > should be 200 px wide in a box of 400px by --md-fab-container-width: 50%
+FAIL 2 × fab-extended-motion.browser.test.ts > #1177: <size> <tag> from closed to open while the elevation moves > should have its inline padding between closed and open
+FAIL 2 × fab-extended-motion.browser.test.ts > #1177: <size> <tag> from open to closed while the elevation moves > should have its inline padding between closed and open
+FAIL 6 × fab-extended-motion.browser.test.ts > #1177: drawn <size> <tag> that gets `extended` > should keep its inline padding and its width when it becomes a closed one
+FAIL 1 × fab-extended-motion.browser.test.ts > #1177: <size> <tag> from closed to open under a zoom > should have its inline padding and its width at each time multiplied once by a zoom on the FAB
+FAIL 1 × fab-extended-motion.browser.test.ts > #1177: <size> <tag> from closed to open under a zoom > should have its inline padding and its width at each time multiplied once by a zoom on the ancestor
+FAIL 2 × fab-extended-transition.browser.test.ts > extended <tag> transitions > should transition the columns, the gap and the unfolding of its anchor and the opacity of its label when it closes
+FAIL 2 × fab-extended-transition.browser.test.ts > extended <tag> transitions > should transition the columns, the gap and the unfolding of its anchor and the opacity of its label when it opens
+## webkit | the square is registered as a <length>
+FAIL 12 × fab-container-size.browser.test.ts > #1177: <size> <tag> with `extended=<form>` and a width of its own > should be 200 px wide in a box of 400px by --md-fab-container-width: 50%
+## webkit | the padding has the transition, the number none
+FAIL 2 × fab-extended-motion.browser.test.ts > #1177: <size> <tag> from closed to open while the elevation moves > should have its inline padding between closed and open
+FAIL 2 × fab-extended-motion.browser.test.ts > #1177: <size> <tag> from open to closed while the elevation moves > should have its inline padding between closed and open
+FAIL 1 × fab-extended-motion.browser.test.ts > #1177: <size> <tag> from closed to open under a zoom > should have its inline padding and its width at each time multiplied once by a zoom on the FAB
+FAIL 1 × fab-extended-motion.browser.test.ts > #1177: <size> <tag> from closed to open under a zoom > should have its inline padding and its width at each time multiplied once by a zoom on the ancestor
+FAIL 2 × fab-extended-transition.browser.test.ts > extended <tag> transitions > should transition the columns, the gap and the unfolding of its anchor and the opacity of its label when it closes
+FAIL 2 × fab-extended-transition.browser.test.ts > extended <tag> transitions > should transition only the level, the columns, the gap and the unfolding of its anchor, with the unfold duration and easing
+FAIL 2 × fab-extended-transition.browser.test.ts > extended <tag> transitions > should transition the columns, the gap and the unfolding of its anchor and the opacity of its label when it opens
+## webkit | a FAB without extended has the number 1
+FAIL 2 × fab-extended-motion.browser.test.ts > #1177: drawn <size> <tag> that gets `extended` > should keep its inline padding and its width when it becomes a closed one
+## webkit | --md-fab-container-width is not read
+FAIL 12 × fab-container-size.browser.test.ts > #1177: <size> <tag> with `extended=<form>` and a width of its own > should be 120 px wide in a box of 400px by --md-fab-container-width: 120px
+FAIL 12 × fab-container-size.browser.test.ts > #1177: <size> <tag> with `extended=<form>` and a width of its own > should be 200 px wide in a box of 400px by --md-fab-container-width: 50%
+## webkit | the open end is the square too
+FAIL 2 × fab-extended-motion.browser.test.ts > #1177: <size> <tag> from closed to open while the elevation moves > should have its inline padding between closed and open
+FAIL 2 × fab-extended-motion.browser.test.ts > #1177: <size> <tag> from open to closed while the elevation moves > should have its inline padding between closed and open
+FAIL 1 × fab-extended-motion.browser.test.ts > #1177: <size> <tag> from closed to open under a zoom > should have its inline padding and its width at each time multiplied once by a zoom on the FAB
+FAIL 1 × fab-extended-motion.browser.test.ts > #1177: <size> <tag> from closed to open under a zoom > should have its inline padding and its width at each time multiplied once by a zoom on the ancestor
+FAIL 2 × fab-extended-transition.browser.test.ts > extended <tag> transitions > should transition the columns, the gap and the unfolding of its anchor and the opacity of its label when it closes
+FAIL 2 × fab-extended-transition.browser.test.ts > extended <tag> transitions > should transition the columns, the gap and the unfolding of its anchor and the opacity of its label when it opens

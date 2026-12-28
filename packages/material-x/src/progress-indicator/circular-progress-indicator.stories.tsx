@@ -4,7 +4,7 @@ import css from '../story.module.css';
 import './circular-progress-indicator.ts';
 
 const meta: Meta = {
-  title: 'Circular progress indicator',
+  title: 'Communication/Progress indicator/Circular',
   decorators: [
     (Component: () => JSX.Element): JSX.Element => (
       <div className={css['layout']}>

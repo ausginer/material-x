@@ -1,0 +1,40 @@
+Playwright's engines without the package, 2026-12-27. The probe is ../probes/closed-wrapper.mjs.txt.
+A: from the component's own slot down through two wrappers, each element that is assigned, with its computed display.
+B: focusin in a component, for focus that moves to a, to b, out, and to b.
+C: the description of a button of the wrapper whose list is the forwarded slot, in Chromium's tree, with the popover closed.
+D: the same with two wrappers. The text is assigned to s1, in the button's tree. s2 is in the inner tree.
+
+# chromium 158.0.8127.18
+A open: down ["s2 contents","s1 hidden none","x inline-block"], assignedSlot s1, in the light tree of the component 1
+A closed: down ["s2 contents","s1 hidden none","x inline-block"], assignedSlot null, in the light tree of the component 1
+B open: ["a from before, from inside false","b from a, from inside true","b from before, from inside false"]
+B closed: ["a from before, from inside false","b from a, from inside true","b from before, from inside false"]
+C text: "Explains the field"
+C text and an element: "Explains this field"
+C fallback text: "Fallback"
+C white space alone: ""
+C white space that becomes a text: "Later"
+D two wrappers, button in the outer, list of s1: length 1, "Explains the field"
+D two wrappers, button in the outer, list of s2: length 0, ""
+# firefox 159.0
+A open: down ["s2 contents","s1 hidden none","x inline-block"], assignedSlot s1, in the light tree of the component 1
+A closed: down ["s2 contents","s1 hidden none","x inline-block"], assignedSlot null, in the light tree of the component 1
+B open: ["a from before, from inside false","b from a, from inside true","b from before, from inside false"]
+B closed: ["a from before, from inside false","b from a, from inside true","b from before, from inside false"]
+D two wrappers, button in the outer, list of s1: length 1
+D two wrappers, button in the outer, list of s2: length 0
+# webkit 27.2
+A open: down ["s2 contents","s1 hidden none","x inline-block"], assignedSlot s1, in the light tree of the component 1
+A closed: down ["s2 contents","s1 hidden none","x inline-block"], assignedSlot null, in the light tree of the component 1
+B open: ["a from before, from inside false","b from a, from inside true","b from before, from inside false"]
+B closed: ["a from before, from inside false","b from a, from inside true","b from before, from inside false"]
+D two wrappers, button in the outer, list of s1: length 1
+D two wrappers, button in the outer, list of s2: length 0
+
+# The package at 051cdad5b, Chromium (../probes/slot-hidden-later.browser.test.ts.txt)
+
+The first of three buttons is hidden after the page is drawn: by its own attribute, or by one on the wrapper's slot. Tab from the button before the toolbar.
+
+direct: Tab goes to a
+open: Tab goes to after
+closed: Tab goes to after

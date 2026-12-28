@@ -14,6 +14,7 @@ import {
 import {
   createDialog,
   createParagraph,
+  deepActiveElement,
   part,
   type Dialog,
   type DialogOptions,
@@ -742,6 +743,33 @@ describe.skipIf(server.browser === 'webkit')(
         resolveComputed('color', 'CanvasText'),
       ]);
     });
+
+    it.each([
+      ['basic', undefined, 'solid'],
+      ['full-screen', 'full-screen', 'none'],
+    ] as const)(
+      'should draw the browser’s ring on the %s dialog that the keyboard opened and focused, and not without the focus (#1052)',
+      async (_, layout, unfocused) => {
+        await commands.emulateForcedColors(true);
+        const { host, dialog, opener } = await createDialog({
+          layout,
+          actions: [],
+        });
+        opener.addEventListener('click', () => {
+          host.showModal();
+        });
+        await userEvent.keyboard('{Enter}');
+        const focused = deepActiveElement();
+        const { outlineStyle } = getComputedStyle(dialog);
+        dialog.blur();
+
+        expect([
+          focused,
+          outlineStyle,
+          getComputedStyle(dialog).outlineStyle,
+        ]).toEqual([dialog, 'auto', unfocused]);
+      },
+    );
 
     it('should draw a 1px CanvasText edge at the full-screen header’s block end while the content is scrolled', async () => {
       await commands.emulateForcedColors(true);

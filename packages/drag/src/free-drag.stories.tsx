@@ -11,7 +11,7 @@ import {
 import css from './stories.module.css';
 
 const meta: Meta = {
-  title: 'Drag/Free Drag',
+  title: 'Other packages/Drag/Free drag',
 };
 
 export default meta;

@@ -1,0 +1,16 @@
+just docs-smoke, in Chromium, 2026-12-26, on docs whose Storybook was built with two wrong links:
+docked-toolbar.mdx with a LinkTo without a story, and navigation-bar.mdx with one to a title that doesn't exist.
+
+With the new case:
+API sections linked from api/index.html: api/core/, api/box-quad/
+FAIL docs actions-toolbar-docked--docs
+  dead link: http://mx-docs.test:46205/ (it leaves the docs' base)
+FAIL docs navigation-navigation-bar--docs
+  dead link: http://mx-docs.test:46205/material-x/storybook/?path=/story/navigation-no-such-page--playground (Storybook's index has no such entry)
+417 of 419 pages passed at http://mx-docs.test:46205/material-x/ in 136.8 s
+
+Without it, the gate as at ea6e8a5b4:
+API sections linked from api/index.html: api/core/, api/box-quad/
+FAIL docs navigation-navigation-bar--docs
+  dead link: http://mx-docs.test:37407/material-x/storybook/?path=/story/navigation-no-such-page--playground (Storybook's index has no such entry)
+418 of 419 pages passed at http://mx-docs.test:37407/material-x/ in 117.5 s

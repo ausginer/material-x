@@ -6,7 +6,7 @@ import '../icon/icon.ts';
 import './switch.ts';
 
 const meta: Meta = {
-  title: 'Switch',
+  title: 'Selection/Switch',
   decorators: [
     (Component: () => JSX.Element): JSX.Element => (
       <div className={css['layout']}>

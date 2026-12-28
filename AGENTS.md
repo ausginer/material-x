@@ -42,7 +42,7 @@ Dependencies are installed and binaries run with aube (`aube install`, `aube add
 
 **When the owner allows a number of CI runs, count only the runs that give a reading.** A run that ends before it reads anything, for example because GitHub assigns no runner or a step hangs, doesn't count, and you may start it again. The number is a checkpoint and not a limit on cost. When it is used up and the question is still open, stop and ask the owner whether to change the approach, such as to another browser service.
 
-**If SSH to github.com fails host key verification,** as after a container rebuild, restore `~/.ssh/known_hosts` from GitHub's authenticated API: `gh api meta --jq '.ssh_keys[] | "github.com " + .' >> ~/.ssh/known_hosts`. Never accept a host key through `ssh-keyscan`, `StrictHostKeyChecking=no` or `accept-new`.
+**Git and `gh` reach GitHub over HTTPS with a token for this repository alone,** which the devcontainer asks its host for on each call. There is no SSH key and no login to repair. When a call reports `the host gave no GitHub token`, GitHub answers that the token is invalid, or it refuses a push that changes `.github/workflows/`, stop and report it: the token has no right to change workflows, and the owner pushes such a branch.
 
 ## Where things are
 

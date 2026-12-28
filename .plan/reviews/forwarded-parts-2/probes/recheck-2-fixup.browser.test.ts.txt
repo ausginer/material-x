@@ -1,0 +1,16 @@
+import { it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+it('fixup', async () => {
+  const o: string[] = [];
+  for (const value of [0, -1]) {
+    document.body.innerHTML = '<div id="w"><button id="b" tabindex="' + (value ? 0 : -1) + '">x</button></div>';
+    const b = document.getElementById('b')!; b.focus();
+    let out = 'no focusout'; b.addEventListener('focusout', () => { out = 'focusout'; });
+    b.style.display = 'none';
+    await Promise.resolve();
+    void getComputedStyle(b).display;
+    b.tabIndex = value;
+    o.push('tabIndex = ' + value + ' on the focused, hidden button: ' + out + ', matches ' + b.matches(':focus-within'));
+  }
+  await commands.writeFile('zz-out/fixup-' + server.browser + '.txt', o.join('\n') + '\n');
+});

@@ -7,6 +7,7 @@ if [ -z "$WORKSPACE_DIR" ]; then
 fi
 
 bash "${WORKSPACE_DIR}/.devcontainer/post-create/chown.sh"
+bash "${WORKSPACE_DIR}/.devcontainer/post-create/github.sh"
 bash "${WORKSPACE_DIR}/.devcontainer/post-create/setup.sh"
 bash "${WORKSPACE_DIR}/.devcontainer/post-create/typescript-language-server.sh"
 bash "${WORKSPACE_DIR}/.devcontainer/post-create/zed-terminal-fix.sh"

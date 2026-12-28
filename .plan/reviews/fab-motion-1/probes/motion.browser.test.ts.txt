@@ -1,0 +1,216 @@
+import { afterEach, describe, it } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import '../../src/fab/fab.ts';
+import '../../src/fab/link-fab.ts';
+import '../../src/icon/icon.ts';
+import '../../src/toolbar/floating-toolbar.ts';
+import '../../src/navigation/navigation-rail.ts';
+import { centreOf, nextFrame, setReducedMotion, settleAnimations } from '../browser.ts';
+import { focusFirst } from '../focus-indicator.ts';
+import { renderedLayers } from '../support/elevation-layers.ts';
+
+const out = (name: string, value: unknown) => console.log('PROBE ' + server.browser + ' | ' + name + ' | ' + JSON.stringify(value));
+const r = (n: number) => Math.round(n * 10) / 10;
+const host = (fab: Element) => fab.shadowRoot!.querySelector<HTMLElement>('.host')!;
+const width = (fab: Element) => host(fab).getBoundingClientRect().width;
+const pad = (fab: Element) => { const s = getComputedStyle(host(fab)); return [s.paddingLeft, s.paddingRight].map((v) => r(Number.parseFloat(v))); };
+const level = (fab: Element) => Number(getComputedStyle(host(fab)).getPropertyValue('--_level'));
+const LABEL = '<mx-icon slot="icon" aria-hidden="true">add</mx-icon>Compose';
+
+async function make(attrs: Record<string, string>, style = '', label = LABEL, parent: HTMLElement = document.body, tag = 'mx-fab') {
+  const fab = document.createElement(tag);
+  fab.innerHTML = label;
+  for (const [k, v] of Object.entries(attrs)) fab.setAttribute(k, v);
+  fab.style.cssText = style;
+  parent.append(fab);
+  await nextFrame(); await nextFrame();
+  width(fab);
+  return fab;
+}
+
+/** Acts, then steps the transitions that the act starts, by 1 ms. */
+function trace(fab: HTMLElement, act: () => void, until = 260) {
+  const old = new Set(fab.shadowRoot!.getAnimations());
+  const before = width(fab);
+  const padBefore = pad(fab);
+  act();
+  width(fab);
+  const fresh = fab.shadowRoot!.getAnimations().filter((a) => !old.has(a));
+  for (const a of fresh) a.pause();
+  let last = before, max = 0, at = -1, lo = before, hi = before, padMax = 0, lastPad = padBefore[0]!;
+  const some: string[] = [];
+  for (let t = 0; t <= until; t++) {
+    for (const a of fresh) a.currentTime = t;
+    const w = width(fab), p = pad(fab)[0]!;
+    if (Math.abs(w - last) > max) { max = Math.abs(w - last); at = t; }
+    padMax = Math.max(padMax, Math.abs(p - lastPad));
+    lo = Math.min(lo, w); hi = Math.max(hi, w);
+    last = w; lastPad = p;
+    if ([0, 20, 50, 100, 200].includes(t)) some.push(t + 'ms ' + r(w) + '/' + pad(fab).join('/'));
+  }
+  for (const a of fab.shadowRoot!.getAnimations()) a.finish();
+  return { before: r(before), some, end: r(width(fab)), step: r(max), at, padStep: r(padMax), lo: r(lo), hi: r(hi), n: [...new Set(fresh.map((a) => (a as CSSTransition).transitionProperty))].sort().join(',') };
+}
+
+/** Starts the change and holds it at `t`. */
+function hold(fab: HTMLElement, act: () => void, t: number) {
+  act(); width(fab);
+  for (const a of fab.shadowRoot!.getAnimations()) { a.pause(); a.currentTime = t; }
+}
+
+afterEach(async () => {
+  await commands.pointerRelease().catch(() => {});
+  await commands.pointerMove(700, 500, 1);
+  await setReducedMotion(false);
+  document.body.replaceChildren();
+});
+
+describe('review', { tags: ['playwright'], timeout: 240000 }, () => {
+  it('reversal', async () => {
+    for (const size of ['regular', 'large']) for (const [a, b] of [['closed', 'open'], ['open', 'closed']] as const)
+      for (const t of [30, 80, 150]) for (const lv of [false, true]) {
+        const fab = await make({ size, extended: a }, '--md-fab-level:3');
+        hold(fab, () => { fab.setAttribute('extended', b); if (lv) fab.style.setProperty('--md-fab-level', '4'); }, t);
+        const res = trace(fab, () => { fab.setAttribute('extended', a); if (lv) fab.style.setProperty('--md-fab-level', '3'); });
+        out('reversal ' + size + ' ' + a + '>' + b + '>' + a + ' at ' + t + ' level ' + lv, res);
+        fab.remove();
+      }
+  });
+  it('level starts halfway', async () => {
+    for (const [a, b] of [['closed', 'open'], ['open', 'closed']] as const) {
+      const fab = await make({ size: 'large', extended: a }, '--md-fab-level:3');
+      hold(fab, () => fab.setAttribute('extended', b), 30);
+      const w0 = [r(width(fab)), pad(fab)];
+      fab.style.setProperty('--md-fab-level', '4');
+      width(fab);
+      out('level starts halfway ' + a + '>' + b, { w0, w1: [r(width(fab)), pad(fab)] });
+      fab.remove();
+    }
+  });
+  it('widths', async () => {
+    const styles = ['', '--md-fab-container-width:120px', '--md-fab-container-width:50%', '--md-fab-container-width:6em', '--md-fab-container-width:10px', '--md-fab-container-width:auto', '--md-fab-icon-size:40px', '--md-fab-container-height:100px', '--md-fab-container-width:calc(20% + 20px)', '--md-fab-icon-label-space:30px', '--md-fab-icon-size:0px'];
+    for (const size of ['regular', 'large']) for (const st of styles) {
+      const box = document.createElement('div'); box.style.cssText = 'width:400px;font-size:16px'; document.body.append(box);
+      for (const [a, b] of [['closed', 'open'], ['open', 'closed'], ['', 'closed'], ['', 'open'], ['open', ''], ['closed', '']] as const) {
+        const fab = await make(a ? { size, extended: a } : { size }, st, LABEL, box);
+        out('width ' + size + ' [' + st + '] ' + (a || 'none') + '>' + (b || 'none'), trace(fab, () => b ? fab.setAttribute('extended', b) : fab.removeAttribute('extended')));
+        fab.remove();
+      }
+      box.remove();
+    }
+  });
+  it('containers', async () => {
+    const sheet = new CSSStyleSheet();
+    sheet.replaceSync('.own::part(impl){inline-size:300px;box-sizing:border-box} .full::part(impl){inline-size:100%;box-sizing:border-box} .min::part(impl){min-inline-size:200px;box-sizing:border-box}');
+    document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
+    for (const [name, css] of [['block 100px', 'width:100px'], ['block 150px', 'width:150px'], ['flex 100px', 'width:100px;display:flex'], ['flex column', 'width:300px;display:flex;flex-direction:column'], ['grid', 'width:300px;display:grid'], ['inline-block', 'display:inline-block'], ['abs', 'position:absolute;left:20px'], ['fit', 'width:fit-content;max-width:140px'], ['rtl', 'direction:rtl;width:300px']] as const)
+      for (const [a, b] of [['closed', 'open'], ['open', 'closed']] as const) {
+        const box = document.createElement('div'); box.style.cssText = css; document.body.append(box);
+        const fab = await make({ size: 'large', extended: a }, '', LABEL, box);
+        out('container ' + name + ' ' + a + '>' + b, trace(fab, () => fab.setAttribute('extended', b)));
+        box.remove();
+      }
+    for (const cls of ['own', 'full', 'min']) for (const [a, b] of [['closed', 'open'], ['open', 'closed']] as const) {
+      const fab = await make({ size: 'large', extended: a, class: cls });
+      const label = () => r(fab.shadowRoot!.querySelector('.label')!.getBoundingClientRect().width);
+      const l0 = label(); const res = trace(fab, () => fab.setAttribute('extended', b));
+      out('part ' + cls + ' ' + a + '>' + b, { ...res, l0, l1: label() });
+      fab.remove();
+    }
+  });
+  it('labels', async () => {
+    for (const [name, label] of [['bold', '<mx-icon slot="icon">add</mx-icon>New <b>mail</b>'], ['padded', '<mx-icon slot="icon">add</mx-icon><span style="display:inline-block;padding:0 20px;min-width:90px">x</span>'], ['block', '<mx-icon slot="icon">add</mx-icon><div style="width:120px">x</div>'], ['long', '<mx-icon slot="icon">add</mx-icon>' + 'A rather long label '.repeat(4)], ['no label', '<mx-icon slot="icon">add</mx-icon>'], ['no icon', 'Compose']] as const)
+      for (const [a, b] of [['closed', 'open'], ['open', 'closed']] as const) {
+        const fab = await make({ size: 'large', extended: a }, '', label);
+        out('label ' + name + ' ' + a + '>' + b, trace(fab, () => fab.setAttribute('extended', b)));
+        fab.remove();
+      }
+  });
+  it('overshoot and duration', async () => {
+    for (const easing of ['cubic-bezier(0.34, 3, 0.64, 1)', 'linear', 'steps(4)', 'cubic-bezier(0.3,-1,0.7,1)']) for (const [a, b] of [['closed', 'open'], ['open', 'closed']] as const) {
+      const fab = await make({ size: 'large', extended: a }, '--md-fab-unfold-duration:349ms;--md-fab-unfold-easing:' + easing);
+      out('easing ' + easing + ' ' + a + '>' + b, trace(fab, () => fab.setAttribute('extended', b)));
+      fab.remove();
+    }
+  });
+  it('reduced motion', async () => {
+    await setReducedMotion(true);
+    for (const st of ['', '--md-fab-unfold-duration:1s']) for (const [a, b] of [['closed', 'open'], ['open', 'closed'], ['', 'closed'], ['', 'open']] as const) {
+      const fab = await make(a ? { size: 'large', extended: a } : { size: 'large' }, '--md-fab-level:3;' + st);
+      const w = [r(width(fab)), pad(fab)];
+      fab.setAttribute('extended', b); fab.style.setProperty('--md-fab-level', '4');
+      const now = [r(width(fab)), pad(fab), level(fab)];
+      const running = fab.shadowRoot!.getAnimations().map((x) => (x as CSSTransition).transitionProperty + ':' + x.effect!.getComputedTiming().duration);
+      for (const x of fab.shadowRoot!.getAnimations()) x.finish();
+      out('reduced [' + st + '] ' + (a || 'none') + '>' + b, { w, now, running, end: [r(width(fab)), pad(fab)] });
+      fab.remove();
+    }
+    // The preference changes while the motion runs.
+    await setReducedMotion(false);
+    const fab = await make({ size: 'large', extended: 'closed' }, '--md-fab-unfold-duration:60s');
+    fab.setAttribute('extended', 'open'); width(fab);
+    await setReducedMotion(true);
+    fab.setAttribute('extended', 'closed');
+    out('reduced set halfway, then closed', { w: r(width(fab)), pad: pad(fab) });
+  });
+  it('toolbar', async () => {
+    for (const attrs of ['', ' color="primary"', ' tonal', ' size="medium"', ' style="--md-fab-level:2"']) {
+      const box = document.createElement('div');
+      box.innerHTML = '<mx-floating-toolbar aria-label="x"><mx-fab slot="fab" extended="closed"' + attrs + '>' + LABEL + '</mx-fab></mx-floating-toolbar>';
+      document.body.append(box); await nextFrame(); await nextFrame();
+      const fab = box.querySelector('mx-fab')!;
+      const inner = host(fab);
+      const settle = async () => { await nextFrame(); await settleAnimations(fab); return [level(fab), getComputedStyle(fab.shadowRoot!.querySelector('.ripple')!, '::before').opacity]; };
+      const o: Record<string, unknown> = { rest: await settle() };
+      await commands.pointerMove(...centreOf(inner), 2); o['hover'] = await settle();
+      await commands.pointerPress(...centreOf(inner)); await nextFrame(); o['press'] = await settle();
+      await commands.pointerRelease(); await nextFrame(); o['released'] = await settle();
+      await commands.pointerMove(700, 500, 1); (document.activeElement as HTMLElement | null)?.blur();
+      await focusFirst(box); o['focus'] = await settle();
+      o['open'] = trace(fab, () => fab.setAttribute('extended', 'open'));
+      o['close'] = trace(fab, () => fab.setAttribute('extended', 'closed'));
+      out('toolbar' + attrs, o);
+      box.remove();
+    }
+  });
+  it('rail and states', async () => {
+    for (const html of ['<mx-navigation-rail><mx-fab slot="fab" extended="closed">' + LABEL + '</mx-fab></mx-navigation-rail>', '<mx-fab extended="closed">' + LABEL + '</mx-fab>', '<mx-link-fab extended="closed">' + LABEL + '</mx-link-fab>', '<mx-link-fab href="#">' + LABEL + '</mx-link-fab>', '<mx-fab disabled>' + LABEL + '</mx-fab>', '<fieldset disabled><mx-fab>' + LABEL + '</mx-fab></fieldset>']) {
+      const box = document.createElement('div'); box.innerHTML = html; document.body.append(box); await nextFrame(); await nextFrame();
+      const fab = box.querySelector<HTMLElement>('mx-fab,mx-link-fab')!;
+      const inner = host(fab);
+      const settle = async () => { await nextFrame(); await settleAnimations(fab); return [level(fab), getComputedStyle(fab.shadowRoot!.querySelector('.ripple')!, '::before').opacity]; };
+      const o: Record<string, unknown> = { rest: await settle() };
+      await commands.pointerMove(...centreOf(inner), 2); o['hover'] = await settle();
+      await commands.pointerPress(...centreOf(inner)); await nextFrame(); o['press'] = await settle();
+      await commands.pointerMove(700, 500, 2); await nextFrame(); o['pressed, dragged off'] = await settle();
+      await commands.pointerRelease(); await nextFrame(); o['released off'] = await settle();
+      (document.activeElement as HTMLElement | null)?.blur();
+      await focusFirst(box); o['key focus'] = [fab.matches(':focus-within'), ...(await settle())];
+      if (fab.matches(':focus-within')) {
+        await userEvent.keyboard('{ >}'); await nextFrame(); o['space down'] = [fab.matches(':active'), ...(await settle())];
+        await userEvent.keyboard('{/ }');
+        await commands.pointerMove(...centreOf(inner), 2); o['key focus, hover'] = await settle();
+        await commands.pointerPress(...centreOf(inner)); await nextFrame(); o['key focus, press'] = await settle();
+        await commands.pointerRelease();
+        await nextFrame(); o['key focus, after click'] = [host(fab).matches(':focus-visible'), ...(await settle())];
+        (document.activeElement as HTMLElement | null)?.blur(); fab.focus(); o['script focus after the mouse'] = [host(fab).matches(':focus-visible'), ...(await settle())];
+      }
+      out('states ' + html.replace(LABEL, ''), o);
+      box.remove();
+      await commands.pointerMove(700, 500, 1);
+    }
+  });
+  it('drawn frames', async () => {
+    for (const reverse of [false, true]) {
+      const fab = await make({ size: 'large', extended: 'closed' });
+      const frames: number[] = [];
+      await commands.pointerMove(...centreOf(host(fab)), 1);
+      fab.setAttribute('extended', 'open');
+      const start = performance.now(); let flipped = false;
+      while (performance.now() - start < 600) { await nextFrame(); frames.push(r(width(fab))); if (reverse && !flipped && performance.now() - start > 60) { fab.setAttribute('extended', 'closed'); flipped = true; } }
+      out('drawn frames, pointer on it, reverse ' + reverse, frames.filter((v, i) => v !== frames[i - 1]));
+      fab.remove();
+      await commands.pointerMove(700, 500, 1);
+    }
+  });
+});

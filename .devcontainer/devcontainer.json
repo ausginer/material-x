@@ -12,7 +12,6 @@
     "CODEX_HOME": "/agents/codex",
     "PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD": "1",
     "ENABLE_LSP_TOOL": "1",
-    "SSH_AUTH_SOCK": "/ssh-agent",
     "LANG": "C.UTF-8",
     "LC_CTYPE": "C.UTF-8",
     "AUBE_STORE_DIR": "/workspaces/worktrees/.aube/store",
@@ -22,66 +21,19 @@
   "remoteUser": "node",
   "updateRemoteUserUID": true,
   "mounts": [
-    {
-      "source": "${localEnv:HOME}/.gitconfig",
-      "target": "/home/node/.gitconfig",
-      "type": "bind"
-    },
-    {
-      "source": "${localEnv:SSH_AUTH_SOCK}",
-      "target": "/ssh-agent",
-      "type": "bind"
-    },
-    {
-      "source": "${localWorkspaceFolderBasename}_nodemodules",
-      "target": "${containerWorkspaceFolder}/node_modules",
-      "type": "volume"
-    },
-    {
-      "source": "${localWorkspaceFolderBasename}_worktrees",
-      "target": "/workspaces/worktrees",
-      "type": "volume"
-    },
-    {
-      "source": "${localEnv:HOME}/.codex",
-      "target": "/agents/codex",
-      "type": "bind"
-    },
-    {
-      "source": "${localEnv:HOME}/.config/gh",
-      "target": "/home/node/.config/gh",
-      "type": "bind"
-    },
-    {
-      "source": "${localEnv:HOME}/.claude",
-      "target": "/agents/claude",
-      "type": "bind"
-    },
-    {
-      "source": "${localEnv:HOME}/.claude",
-      "target": "/home/node/.claude",
-      "type": "bind"
-    },
-    {
-      "source": "${localEnv:HOME}/.claude",
-      "target": "/home/dev/.claude",
-      "type": "bind"
-    },
-    {
-      "source": "${localEnv:HOME}/.claude.json",
-      "target": "/agents/claude/.claude.json",
-      "type": "bind"
-    },
-    {
-      "source": "${localEnv:HOME}/.claude.json",
-      "target": "/home/node/.claude.json",
-      "type": "bind"
-    },
-    {
-      "source": "${localEnv:HOME}/.claude.json",
-      "target": "/home/dev/.claude.json",
-      "type": "bind"
-    }
+    // Who commits. The host's git reads the same file.
+    "source=${localEnv:HOME}/.config/git/identity,target=/etc/git-identity,type=bind,readonly",
+    // GitHub access: a socket that gives a token for this repository alone.
+    // No SSH agent and no gh login: they would open every repository of the owner.
+    "source=${localEnv:HOME}/.local/state/devcontainer-secrets/material-x,target=/run/host-secrets,type=bind",
+    // The host reads these files when it creates the container, so the container can't change them.
+    "source=${localWorkspaceFolder}/.devcontainer,target=${containerWorkspaceFolder}/.devcontainer,type=bind,readonly",
+    "source=${localWorkspaceFolderBasename}_nodemodules,target=${containerWorkspaceFolder}/node_modules,type=volume",
+    "source=${localWorkspaceFolderBasename}_worktrees,target=/workspaces/worktrees,type=volume",
+    // Agent state that outlives the container, apart from the host's own ~/.claude and ~/.codex.
+    "source=${localEnv:HOME}/.local/share/devcontainer-agents/oss/codex,target=/agents/codex,type=bind",
+    "source=${localEnv:HOME}/.local/share/devcontainer-agents/oss/claude,target=/agents/claude,type=bind",
+    "source=${localEnv:HOME}/.local/share/devcontainer-agents/oss/claude,target=/home/node/.claude,type=bind"
   ],
   "customizations": {
     "vscode": {
