@@ -120,3 +120,18 @@ FAIL #1176: mx-fab focused and pressed > should draw the pressed elevation level
 FAIL #1176: mx-fab focused and pressed > should keep the elevation of a disabled FAB under a press of the mouse [chromium]
 FAIL mx-floating-toolbar FAB's colors and elevation > should keep the FAB set's container elevation under a press of the mouse [chromium]
 AssertionError: expected { …(3) } to deeply equal { …(3) }
+
+# At 4818a2107 (#1177 property 3)
+## The repair: tests/fab/fab-extended-*
+ Test Files  6 passed (6)
+      Tests  126 passed (126)
+## The two sheets of 708790623, whose spaces have a value only on an extended FAB: tests/fab/fab-extended-motion
+ Test Files  3 failed (3)
+      Tests  36 failed | 66 passed (102)
+FAIL #1177: drawn <regular, medium, large> <mx-fab, mx-link-fab> that gets `extended` > should keep its inline padding and its width when it becomes a closed one [chromium,firefox,webkit]
+FAIL #1177: drawn <regular, medium, large> <mx-fab, mx-link-fab> that gets `extended` > should have its inline padding between the one that it had and the open one when it becomes an open one [chromium,firefox,webkit]
+AssertionError: expected [ [ 3.785709, 3.785709, 43.5625 ] ] to deeply equal [ [ 30, 30, 96 ] ]
+AssertionError: expected [ false, false ] to deeply equal [ true, true ]
+## The FAB's sheets and FABCore.ts of ab464709a, before #1177's repair: the 12 rows of property 3
+ Test Files  3 passed (3)
+      Tests  36 passed | 66 skipped (102)
