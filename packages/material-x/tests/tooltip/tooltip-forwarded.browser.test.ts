@@ -8,7 +8,7 @@ import { commands, server, userEvent } from 'vitest/browser';
 import '../../src/select/option.ts';
 import '../../src/select/select.ts';
 import '../../src/text-field/text-field.ts';
-import { nextFrame } from '../browser.ts';
+import { nextFrame, settleAnimations } from '../browser.ts';
 import { findRole } from '../search/search.a11y.ts';
 import {
   CONTENT,
@@ -20,6 +20,7 @@ import {
 import {
   centreOf,
   click,
+  frameAndTask,
   HIDE_DELAY,
   hover,
   HOVER_DELAY,
@@ -199,6 +200,65 @@ describe.each(CONTENT)('a tooltip with %s, by input', (_, forwarded) => {
       true,
       false,
     ]);
+  });
+});
+
+describe.each(CONTENT)('a tooltip with %s, by its action', (_, forwarded) => {
+  it.each([
+    ['Enter', ACTION],
+    [
+      'a press, which gives it no focus',
+      '<span id="action" slot="action">More</span>',
+    ],
+  ])(
+    'should have focus on the anchor in the click of its action by %s',
+    async (how, action) => {
+      const mounted = await mount(
+        renderRich,
+        BUTTON + TEXT + action,
+        forwarded,
+        SLOTS,
+      );
+      const during: boolean[] = [];
+      mounted.find('#action').addEventListener('click', () => {
+        during.push(mounted.find('#anchor').matches(':focus'));
+      });
+      tooltipOf(mounted).show();
+      await settleAnimations(
+        tooltipOf(mounted).shadowRoot!.querySelector('[popover]')!,
+      );
+
+      if (how === 'Enter') {
+        mounted.find('#action').focus();
+        await userEvent.keyboard('{Enter}');
+      } else {
+        await click(mounted.find('#action'));
+      }
+
+      expect(during).toEqual([true]);
+    },
+  );
+
+  it('should have focus on its action again after a press that gives it none', async () => {
+    const mounted = await mount(
+      renderRich,
+      BUTTON + TEXT + ACTION,
+      forwarded,
+      SLOTS,
+    );
+    const action = mounted.find('#action');
+    // The `click` comes from a press and finds no focus in the action, as in
+    // Safari.
+    action.addEventListener('pointerup', () => action.blur());
+    tooltipOf(mounted).show();
+    await settleAnimations(
+      tooltipOf(mounted).shadowRoot!.querySelector('[popover]')!,
+    );
+    await click(action);
+    await frameAndTask();
+    await frameAndTask();
+
+    expect(action.matches(':focus')).toBe(true);
   });
 });
 

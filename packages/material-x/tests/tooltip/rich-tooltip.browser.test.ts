@@ -635,33 +635,51 @@ describe('mx-rich-tooltip focus at the click of an action (#1170)', () => {
     expect([host.open, during]).toEqual([true, [anchorOf(host)]]);
   });
 
-  /**
-   * An open rich tooltip in a form, whose action is a page's own `<div>`, with
-   * focus on it. A `keydown` listener clicks it and doesn't cancel the key. It
-   * is on the action, or a capture listener on the document.
-   */
-  async function setUpOwnAction(anchor: string, onDocument = false) {
+  /** An open rich tooltip in a form, with focus on `action`, its one action. */
+  async function setUpInForm(anchor: string, action: HTMLElement) {
     const form = document.createElement('form');
     document.body.append(form);
     const submit = vi.fn<EventListener>((event) => event.preventDefault());
     form.addEventListener('submit', submit);
     const host = await createRichTooltip({ anchor, actions: [] }, form);
-    const action = document.createElement('div');
     action.slot = 'action';
-    action.role = 'button';
-    action.tabIndex = 0;
     action.textContent = 'More';
-    (onDocument ? document : action).addEventListener(
-      'keydown',
-      () => action.click(),
-      { capture: onDocument, once: true },
-    );
     host.append(action);
     host.show();
     await settleAnimations(popoverOf(host));
     action.focus();
 
     return { host, action, submit };
+  }
+
+  /**
+   * The same with a page's own `<div>` as the action. A `keydown` listener,
+   * which `listen` adds, clicks it and doesn't cancel the key.
+   */
+  async function setUpOwnAction(
+    anchor: string,
+    listen = (action: HTMLElement) => {
+      action.addEventListener('keydown', () => action.click(), { once: true });
+    },
+  ) {
+    const action = document.createElement('div');
+    action.role = 'button';
+    action.tabIndex = 0;
+    listen(action);
+
+    return await setUpInForm(anchor, action);
+  }
+
+  /** The same with a `<button>` as the action, and with the timers faked. */
+  async function setUpButton(anchor: string) {
+    const fixture = await setUpInForm(
+      anchor,
+      Object.assign(document.createElement('button'), { type: 'button' }),
+    );
+    // No task that a `click` queues runs, so each key comes before them.
+    fakeTimers();
+
+    return fixture;
   }
 
   const SUBMIT = '<button type="submit">Send</button>';
@@ -679,15 +697,50 @@ describe('mx-rich-tooltip focus at the click of an action (#1170)', () => {
     ]).toEqual([1, 0, 0]);
   });
 
-  it("should not click a submit button that is the anchor at Enter when a capture listener on the document clicks a page's own action", async () => {
-    const { host, action } = await setUpOwnAction(SUBMIT, true);
-    const clicks = [countClicks(action), countClicks(anchorOf(host))];
-    await userEvent.keyboard('{Enter}');
-    await frameAndTask();
-    await frameAndTask();
+  it.each([
+    [
+      'a capture listener on the document',
+      (action: HTMLElement) => {
+        document.addEventListener('keydown', () => action.click(), {
+          capture: true,
+          once: true,
+        });
+      },
+    ],
+    [
+      'a capture listener on the document that stops the event',
+      (action: HTMLElement) => {
+        document.addEventListener(
+          'keydown',
+          (event) => {
+            event.stopPropagation();
+            action.click();
+          },
+          { capture: true, once: true },
+        );
+      },
+    ],
+    [
+      'a passive listener on the action',
+      (action: HTMLElement) => {
+        action.addEventListener('keydown', () => action.click(), {
+          once: true,
+          passive: true,
+        });
+      },
+    ],
+  ] as const)(
+    "should not click a submit button that is the anchor at Enter when %s clicks a page's own action",
+    async (_, listen) => {
+      const { host, action } = await setUpOwnAction(SUBMIT, listen);
+      const clicks = [countClicks(action), countClicks(anchorOf(host))];
+      await userEvent.keyboard('{Enter}');
+      await frameAndTask();
+      await frameAndTask();
 
-    expect(clicks.map(({ count }) => count)).toEqual([1, 0]);
-  });
+      expect(clicks.map(({ count }) => count)).toEqual([1, 0]);
+    },
+  );
 
   it("should type nothing into an <input> that is the anchor at Space on a page's own action", async () => {
     const { host, action } = await setUpOwnAction('<input>');
@@ -724,6 +777,89 @@ describe('mx-rich-tooltip focus at the click of an action (#1170)', () => {
     await userEvent.keyboard('x');
 
     expect(field.value).toBe('x');
+  });
+
+  it.each([
+    ['a repeat of the Enter', ['{Enter>}', '{Enter>}', '{/Enter}']],
+    ['a second Enter right after the first', ['{Enter}', '{Enter}']],
+  ] as const)(
+    'should not click a submit button that is the anchor at %s on the action',
+    async (_, keys) => {
+      const { host, action } = await setUpButton(SUBMIT);
+      const clicks = [countClicks(action), countClicks(anchorOf(host))];
+
+      for (const key of keys) {
+        // oxlint-disable-next-line no-await-in-loop -- the keys come one after another
+        await userEvent.keyboard(key);
+      }
+
+      expect(clicks.map(({ count }) => count)).toEqual([1, 0]);
+    },
+  );
+
+  it("should not run the keydown listener of a page's own anchor at a repeat of the Enter that clicked the action", async () => {
+    const { host, action } = await setUpButton(
+      '<div role="button" tabindex="0">Share</div>',
+    );
+    const keydown = vi.fn<EventListener>(() => anchorOf(host).click());
+    anchorOf(host).addEventListener('keydown', keydown);
+    const clicks = countClicks(action);
+    await userEvent.keyboard('{Enter>}');
+    await userEvent.keyboard('{Enter>}');
+    await userEvent.keyboard('{/Enter}');
+
+    expect([clicks.count, keydown.mock.calls.length]).toEqual([1, 0]);
+  });
+
+  it('should click the anchor at Enter on it after the action has its focus again', async () => {
+    const { host, action } = await setUpInForm(
+      SUBMIT,
+      Object.assign(document.createElement('button'), { type: 'button' }),
+    );
+    const clicks = countClicks(anchorOf(host));
+    await userEvent.keyboard('{Enter}');
+    await frameAndTask();
+    await expect.poll(focusedHost).toBe(action);
+    anchorOf(host).focus();
+    await userEvent.keyboard('{Enter}');
+
+    expect(clicks.count).toBe(1);
+  });
+
+  it('should close on Escape right after the Enter that clicked the action', async () => {
+    const { host } = await setUpButton(SUBMIT);
+    await userEvent.keyboard('{Enter}');
+    const states = [host.open];
+    await userEvent.keyboard('{Escape}');
+    states.push(host.open);
+
+    expect(states).toEqual([true, false]);
+  });
+
+  it('should type a character into an <input> that is the anchor right after the Enter whose click closed the tooltip', async () => {
+    const { host, action } = await setUpButton('<input>');
+    action.addEventListener('click', () => host.close());
+    await userEvent.keyboard('{Enter}');
+    await userEvent.keyboard('x');
+
+    expect(host.querySelector('input')!.value).toBe('x');
+  });
+
+  it("should close once on Escape and focus the anchor when a listener clicks a page's own action at that key", async () => {
+    const { host, action } = await setUpOwnAction(SUBMIT);
+    const clicks = countClicks(action);
+    const closes = countCloses(host);
+    await userEvent.keyboard('{Escape}');
+    await expect.poll(() => closes.count).toBe(1);
+    await frameAndTask();
+    await frameAndTask();
+
+    expect([clicks.count, host.open, closes.count, focusedHost()]).toEqual([
+      1,
+      false,
+      1,
+      anchorOf(host),
+    ]);
   });
 });
 

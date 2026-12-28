@@ -529,6 +529,47 @@ describe("mx-menu focus at an item's click (#1170)", () => {
     },
   );
 
+  it.each(['preventDefault', 'stopPropagation'] as const)(
+    'should click the item again, and not the button, at a repeat of the Enter on whose click a listener called %s()',
+    async (method) => {
+      const { button, menu, items } = setUp();
+      const click = vi.fn<EventListener>((event) => event[method]());
+      const buttonClick = vi.fn<EventListener>();
+      items[0]!.addEventListener('click', click);
+      button.addEventListener('click', buttonClick);
+      await openByKey(button, menu);
+      buttonClick.mockClear();
+      // No task that the `click` queues runs before the repeat.
+      vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+      onTestFinished(() => {
+        vi.useRealTimers();
+      });
+      await userEvent.keyboard('{Enter>}');
+      await userEvent.keyboard('{Enter>}');
+      await userEvent.keyboard('{/Enter}');
+
+      expect([
+        click.mock.calls.length,
+        buttonClick.mock.calls.length,
+        isOpen(menu),
+      ]).toEqual([2, 0, true]);
+    },
+  );
+
+  it('should leave focus on the button that a task of a canceled click by Enter focused', async () => {
+    const { button, menu, items } = setUp();
+    items[0]!.addEventListener('click', (event) => {
+      event.preventDefault();
+      setTimeout(() => button.focus());
+    });
+    await openByKey(button, menu);
+    await byEnter();
+    await frameAndTask();
+    await frameAndTask();
+
+    expect([isOpen(menu), document.activeElement]).toEqual([true, button]);
+  });
+
   it('should leave focus on a field that the listener of a canceled click focused', async () => {
     const { button, menu, items, field } = setUp();
     items[0]!.addEventListener('click', (event) => {

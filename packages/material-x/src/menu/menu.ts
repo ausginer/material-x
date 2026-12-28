@@ -209,8 +209,9 @@ export default class Menu extends MenuConstructor {
       }
     });
 
-    useItemClickFocus(this, getItems);
-    useMenuKeyboard(this, slot, getItems);
+    const clickItem = useItemClickFocus(this, getItems);
+
+    useMenuKeyboard(this, slot, getItems, clickItem);
   }
 }
 

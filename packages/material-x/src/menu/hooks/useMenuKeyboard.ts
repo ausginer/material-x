@@ -9,11 +9,13 @@ import { isCharacter, menuItemLabels } from '../utils.ts';
  * returns, activate the focused one, and close the menu on Tab.
  *
  * @param slot - The menu's slot, which is its scroll container.
+ * @param clickItem - Clicks an item for a key.
  */
 export function useMenuKeyboard(
   host: ControlledElement,
   slot: HTMLSlotElement,
   getItems: () => readonly MenuItem[],
+  clickItem: (item: MenuItem) => void,
 ): void {
   const typeahead = new Typeahead<MenuItem>((item) =>
     menuItemLabels.get(item)!(),
@@ -70,7 +72,7 @@ export function useMenuKeyboard(
       event.key === 'Enter' ||
       (event.key === ' ' && !typeahead.isTyping(event.timeStamp))
     ) {
-      item.click();
+      clickItem(item);
     } else if (isCharacter(event.key)) {
       next = typeahead.find(event.key, event.timeStamp, items, item);
     } else {
