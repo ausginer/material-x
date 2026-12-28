@@ -1,0 +1,27 @@
+import { expect, it } from 'vitest';
+import { server } from 'vitest/browser';
+import '../src/fab/fab.ts';
+import '../src/fab/link-fab.ts';
+import '../src/icon/icon.ts';
+import { nextFrame } from './browser.ts';
+
+// The widths of a FAB by --md-fab-container-width, in a box 400px wide. It
+// fails on purpose, because its message is the reading.
+it('width', async () => {
+  const out: Record<string, number> = {};
+  for (const tag of ['mx-fab', 'mx-link-fab'])
+    for (const size of ['regular', 'medium', 'large'])
+      for (const form of ['none', 'closed'])
+        for (const width of ['120px', '50%']) {
+          const box = document.createElement('div');
+          box.style.width = '400px';
+          box.innerHTML = `<${tag} size="${size}" ${form === 'none' ? '' : `extended="${form}"`} style="--md-fab-container-width:${width}"><mx-icon slot="icon">add</mx-icon>Compose</${tag}>`;
+          document.body.append(box);
+          await nextFrame();
+          await nextFrame();
+          const host = box.firstElementChild!.shadowRoot!.querySelector('.host')!;
+          out[`${tag} ${size} ${form} ${width}`] = Math.round(host.getBoundingClientRect().width * 10) / 10;
+          box.remove();
+        }
+  throw new Error('PROBE ' + server.browser + ' ' + JSON.stringify(out));
+});

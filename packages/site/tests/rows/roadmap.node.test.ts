@@ -2,7 +2,9 @@
  * The Roadmap page (`repo:RD-169`): rows RM1 to RM11 of
  * `.plan/site-roadmap-1/site-roadmap-plan.md`, read from the built site and
  * from the site built with the roadmap's fixture, `tests/fixture/roadmap/`,
- * in the engine of the project.
+ * in the engine of the project. RM5 also holds CG3 of
+ * `.plan/site-categories-1/site-categories-plan.md` (`repo:RD-258`), and Home's
+ * HM3 that Home draws the same map.
  */
 import { access, readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
@@ -27,6 +29,7 @@ import {
   type Reading,
 } from '../../src/roadmap/roadmap.ts';
 import { readComponents } from '../../src/spec/copy.ts';
+import { CATEGORIES } from '../support/categories.ts';
 import '../support/require-build.ts';
 import { serveSite, type SiteServer } from '../support/serve.ts';
 import { DIST, ENGINE, launchBrowser, openPage } from '../support/site.ts';
@@ -299,16 +302,16 @@ describe('RM4: the build refuses a mismatch', () => {
   });
 });
 
-type MapGroup = Readonly<{ group: string; glyphs: string[] }>;
+type MapRow = Readonly<{ category: string; glyphs: string[] }>;
 
-/** The map's groups, each with its glyphs' text, and the counts. */
+/** The map's rows, each with its glyphs' text, and the counts. */
 function readMap(document: Document5) {
   const map = find(document, (element) => hasClass(element, 'coverage'))!;
 
   return {
-    groups: findAll(map, (element) => hasClass(element, 'coverage-group')).map(
-      (group): MapGroup => ({
-        group: text(find(group, ({ tagName }) => tagName === 'h3')!),
+    rows: findAll(map, (element) => hasClass(element, 'coverage-group')).map(
+      (group): MapRow => ({
+        category: text(find(group, ({ tagName }) => tagName === 'h3')!),
         glyphs: findAll(group, (element) =>
           hasClass(element, 'glyph-text'),
         ).map(text),
@@ -324,24 +327,23 @@ function readMap(document: Document5) {
 }
 
 describe("RM5: the components' status", () => {
-  it("should draw each of the copy's 36 components under its group, in the page's order", () => {
-    const groups = [...Map.groupBy(components, ({ group }) => group)];
-    const { groups: drawn } = readMap(built);
+  it("should draw each of the copy's 36 components in its category's row, by title, with the categories in order", () => {
+    const { rows } = readMap(built);
 
     expect(components).toHaveLength(36);
-    expect(drawn.map(({ group, glyphs }) => [group, glyphs.length])).toEqual(
-      groups.map(([group, members]) => [group, members.length]),
-    );
     expect(
-      drawn.flatMap(({ glyphs }) => glyphs.map((glyph) => glyph.split(':')[0])),
-    ).toEqual(components.map(({ title }) => title));
+      rows.map(({ category, glyphs }) => [
+        category,
+        glyphs.map((glyph) => glyph.split(':')[0]),
+      ]),
+    ).toEqual(CATEGORIES);
     expect(
       components.filter(({ held }) => !held).map(({ title }) => title),
     ).toEqual(['Segmented buttons', 'Navigation drawer']);
   });
 
   it('should give the fixture components the statuses of their entries', () => {
-    const glyphs = readMap(fixture).groups.flatMap(({ glyphs: list }) => list);
+    const glyphs = readMap(fixture).rows.flatMap(({ glyphs: list }) => list);
 
     expect(
       glyphs.filter((glyph) =>
@@ -350,15 +352,15 @@ describe("RM5: the components' status", () => {
     ).toEqual([
       'Buttons: available',
       'FAB menu: planned',
-      'Time pickers: not started',
       'Carousel: in progress',
+      'Time pickers: not started',
     ]);
   });
 
   it('should count the available components over 36, and those in progress', () => {
     for (const document of [built, fixture]) {
-      const { groups, available, inProgress } = readMap(document);
-      const glyphs = groups.flatMap(({ glyphs: list }) => list);
+      const { rows, available, inProgress } = readMap(document);
+      const glyphs = rows.flatMap(({ glyphs: list }) => list);
       const count = (status: string) =>
         glyphs.filter((glyph) => glyph.endsWith(`: ${status}`)).length;
 
@@ -412,7 +414,7 @@ describe('RM7: the map without color', () => {
 
     try {
       const snapshot = await page.locator('.coverage-groups').ariaSnapshot();
-      const glyphs = readMap(built).groups.flatMap(({ glyphs: list }) => list);
+      const glyphs = readMap(built).rows.flatMap(({ glyphs: list }) => list);
 
       expect(glyphs).toHaveLength(36);
       expect(

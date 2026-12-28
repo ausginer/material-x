@@ -1,0 +1,26 @@
+import { readFileSync, writeFileSync } from 'node:fs';
+import { execSync } from 'node:child_process';
+const T = {
+ 'Box Quad':'Other packages/Box Quad','Drag/Custom Behavior':'Other packages/Drag/Custom behavior','Drag/Free Drag':'Other packages/Drag/Free drag','Drag/Sortable':'Other packages/Drag/Sortable',
+ 'Badge':'Communication/Badge','Bottom sheet':'Containment/Bottom sheet','Button Group/Standard':'Actions/Button group/Standard','Button Group/Connected':'Actions/Button group/Connected',
+ 'Button/Regular':'Actions/Button/Regular','Button/Icon':'Actions/Button/Icon','Button/Link':'Actions/Button/Link','Button/Link Icon':'Actions/Button/Link icon','Button/Split':'Actions/Button/Split','Button/Switch':'Actions/Button/Switch','Button/Switch Icon':'Actions/Button/Switch icon',
+ 'Card':'Containment/Card/Regular','Interactive card':'Containment/Card/Interactive','Checkbox':'Selection/Checkbox','Chip/Assist':'Selection/Chip/Assist','Chip/Set':'Selection/Chip/Set','Chip/Filter':'Selection/Chip/Filter','Chip/Input':'Selection/Chip/Input','Chip/Suggestion':'Selection/Chip/Suggestion',
+ 'Dialog':'Containment/Dialog','Divider':'Containment/Divider','FAB / Extended':'Actions/FAB/Extended','FAB / Regular':'Actions/FAB/Regular','FAB / Link':'Actions/FAB/Link','Icon':'Styles/Icon','List':'Containment/List','Loading indicator':'Communication/Loading indicator','Menu':'Selection/Menu',
+ 'Navigation bar':'Navigation/Navigation bar','Navigation rail':'Navigation/Navigation rail','Circular progress indicator':'Communication/Progress indicator/Circular','Linear progress indicator':'Communication/Progress indicator/Linear','Radio':'Selection/Radio','Search':'Text input/Search','Select':'Selection/Select','Shape':'Styles/Shape','Slider':'Selection/Slider','Snackbar':'Communication/Snackbar','Switch':'Selection/Switch','Tabs':'Navigation/Tabs',
+ 'Text Field / Multiline':'Text input/Text field/Multiline','Text Field / Regular':'Text input/Text field/Regular','Docked toolbar':'Actions/Toolbar/Docked','Floating toolbar':'Actions/Toolbar/Floating','Rich tooltip':'Communication/Tooltip/Rich','Tooltip':'Communication/Tooltip/Plain','Top app bar':'Navigation/Top app bar'};
+let n=0, l=0; const used=new Set();
+for (const f of execSync("git ls-files 'packages/*/src/*.stories.tsx' 'packages/*/src/*.mdx'",{encoding:'utf8'}).trim().split('\n')) {
+  const s=readFileSync(f,'utf8');
+  const r=s.replace(/^(  title: ')([^']+)(',)$/gmu,(m,a,t,b)=>{ if(!T[t]) throw new Error(f+': '+t); used.add(t); n++; return a+T[t]+b;}).replace(/kind="([^"]+)"/gu,(m,t)=>{ if(!T[t]) throw new Error(f+': '+t); l++; return 'kind="'+T[t]+'"';});
+  if (r!==s) writeFileSync(f,r);
+}
+const p='.storybook/preview.ts'; const s=readFileSync(p,'utf8');
+writeFileSync(p,s.replace('  parameters: {\n', ()=>`  parameters: {
+    options: {
+      storySort: {
+        method: 'alphabetical',
+        order: ['Actions','Communication','Containment','Navigation','Selection','Text input','Styles','Other packages','Reference'],
+      },
+    },
+`));
+console.log('titles',n,'of',Object.keys(T).length,'unused',Object.keys(T).filter(t=>!used.has(t)),'links',l);

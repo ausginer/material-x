@@ -11,7 +11,7 @@ import './fab.ts';
 import type { FABColor, FABExtended, FABProperties, FABSize } from './fab.ts';
 
 const meta: Meta = {
-  title: 'FAB / Extended',
+  title: 'Actions/FAB/Extended',
   decorators: [
     (Component: () => JSX.Element): JSX.Element => (
       <div className={css['layout']}>

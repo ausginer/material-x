@@ -7,7 +7,7 @@ import './navigation-bar.ts';
 import './navigation-item.ts';
 
 const meta: Meta = {
-  title: 'Navigation bar',
+  title: 'Navigation/Navigation bar',
 };
 
 export default meta;

@@ -5,7 +5,7 @@ import css from '../story.module.css';
 import './checkbox.ts';
 
 const meta: Meta = {
-  title: 'Checkbox',
+  title: 'Selection/Checkbox',
   decorators: [
     (Component: () => JSX.Element): JSX.Element => (
       <div className={`${css['layout']} ${css['checkable-with-label']}`}>

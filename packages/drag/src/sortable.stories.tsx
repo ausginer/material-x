@@ -14,7 +14,7 @@ import {
 import css from './stories.module.css';
 
 const meta: Meta = {
-  title: 'Drag/Sortable',
+  title: 'Other packages/Drag/Sortable',
 };
 
 export default meta;

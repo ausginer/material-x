@@ -12,7 +12,7 @@ import type SplitButton from './split-button.ts';
 import type { SplitButtonProperties } from './split-button.ts';
 
 const meta: Meta = {
-  title: 'Button/Split',
+  title: 'Actions/Button/Split',
   decorators: [
     (Component: () => JSX.Element): JSX.Element => (
       <div className={css['layout']}>

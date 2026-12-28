@@ -1,0 +1,227 @@
+/* Which moving properties WebKit gives their end values while a registered custom
+ * property of the same element moves. Run from packages/material-x:
+ *   node ../../.plan/fab-motion-1/probes/webkit-page.mjs, copied without its .txt
+ * Each transition is linear and 1000 ms, held at 500 ms. */
+import { createRequire } from 'node:module';
+
+const playwright = createRequire(process.cwd() + '/package.json')('playwright');
+const T = 'all 1s linear';
+// [name, the rule of .b at rest, the rule of .on, the property that is read]
+const CASES = [
+  ['width by var', '--w: 100px; width: var(--w)', '--w: 200px', 'width'],
+  [
+    'inline-size by var',
+    '--w: 100px; inline-size: var(--w)',
+    '--w: 200px',
+    'width',
+  ],
+  ['width literal', 'width: 100px', 'width: 200px', 'width'],
+  ['inline-size literal', 'inline-size: 100px', 'inline-size: 200px', 'width'],
+  [
+    'width by var, replaced by a literal',
+    '--w: 100px; width: var(--w)',
+    'width: 200px',
+    'width',
+  ],
+  [
+    'width literal, replaced by var',
+    '--w: 200px; width: 100px',
+    'width: var(--w)',
+    'width',
+  ],
+  [
+    'inline-size by var, replaced by a literal',
+    '--w: 100px; inline-size: var(--w)',
+    'inline-size: 200px',
+    'width',
+  ],
+  [
+    'inline-size literal, replaced by var',
+    '--w: 200px; inline-size: 100px',
+    'inline-size: var(--w)',
+    'width',
+  ],
+  [
+    'margin-left by var',
+    '--w: 100px; margin-left: var(--w)',
+    '--w: 200px',
+    'marginLeft',
+  ],
+  [
+    'margin-inline-start by var',
+    '--w: 100px; margin-inline-start: var(--w)',
+    '--w: 200px',
+    'marginLeft',
+  ],
+  [
+    'padding-left by var',
+    '--w: 100px; padding-left: var(--w)',
+    '--w: 200px',
+    'paddingLeft',
+  ],
+  [
+    'padding by var, one side moves',
+    '--w: 100px; padding: 0 0 0 var(--w)',
+    '--w: 200px',
+    'paddingLeft',
+  ],
+  [
+    'padding by var, all sides move',
+    '--w: 100px; padding: var(--w)',
+    '--w: 200px',
+    'paddingLeft',
+  ],
+  [
+    'padding literal',
+    'padding: 0 0 0 100px',
+    'padding: 0 0 0 200px',
+    'paddingLeft',
+  ],
+  [
+    'padding-left by var, over a lower padding shorthand by var',
+    '--w: 100px; padding: var(--w); padding-left: var(--w)',
+    '--w: 200px',
+    'paddingLeft',
+  ],
+  [
+    'padding-left by var, over a lower constant padding shorthand by var',
+    '--w: 100px; --c: 5px; padding: var(--c); padding-left: var(--w)',
+    '--w: 200px',
+    'paddingLeft',
+  ],
+  [
+    'padding-left by var, over a lower literal padding shorthand',
+    '--w: 100px; padding: 5px; padding-left: var(--w)',
+    '--w: 200px',
+    'paddingLeft',
+  ],
+  [
+    'padding-left by var, transition-property: padding-inline-start',
+    '--w: 100px; padding-left: var(--w)',
+    '--w: 200px; transition-property: padding-inline-start, --n',
+    'paddingLeft',
+  ],
+  [
+    'padding-left by var, over a lower padding-inline-start by var',
+    '--w: 100px; --c: 5px; padding-inline-start: var(--c); padding-left: var(--w)',
+    '--w: 200px',
+    'paddingLeft',
+  ],
+  [
+    'padding-left by var, with all: unset in the rule',
+    '--w: 100px; all: unset; padding-left: var(--w)',
+    '--w: 200px',
+    'paddingLeft',
+  ],
+  [
+    'width by var, with all: unset in the rule',
+    '--w: 100px; all: unset; display: block; width: var(--w)',
+    '--w: 200px',
+    'width',
+  ],
+  [
+    'padding literal, over a lower padding shorthand by var',
+    '--c: 5px; padding: var(--c); padding-left: 100px',
+    'padding-left: 200px',
+    'paddingLeft',
+  ],
+  [
+    'margin-left by var, over a lower padding shorthand by var',
+    '--w: 100px; --c: 5px; padding: var(--c); margin-left: var(--w)',
+    '--w: 200px',
+    'marginLeft',
+  ],
+  [
+    'padding-left by a registered length that moves, over a lower padding shorthand by var',
+    '--len: 100px; --c: 5px; padding: var(--c); padding-left: var(--len)',
+    '--len: 200px',
+    'paddingLeft',
+  ],
+  [
+    'padding-inline by a registered length that moves',
+    '--len: 100px; padding-inline: var(--len)',
+    '--len: 200px',
+    'paddingLeft',
+  ],
+  [
+    'padding-inline by a registered length-percentage that moves',
+    '--lp: 100px; padding-inline: var(--lp)',
+    '--lp: 200px',
+    'paddingLeft',
+  ],
+  [
+    'column-gap by var',
+    '--w: 100px; column-gap: var(--w)',
+    '--w: 200px',
+    'columnGap',
+  ],
+  ['opacity by var', '--w: 0; opacity: var(--w)', '--w: 1', 'opacity'],
+  [
+    'color by var',
+    '--w: rgb(0 0 0); color: var(--w)',
+    '--w: rgb(200 200 200)',
+    'color',
+  ],
+  [
+    'width by a registered length that moves',
+    '--len: 100px; width: var(--len)',
+    '--len: 200px',
+    'width',
+  ],
+  [
+    'width by a registered length-percentage that moves',
+    '--lp: 100px; width: var(--lp)',
+    '--lp: 200px',
+    'width',
+  ],
+];
+const REGISTER = `for (const [name, syntax, initialValue] of [['--n', '<number>', '0'], ['--len', '<length>', '0px'], ['--lp', '<length-percentage>', '0px']])
+  CSS.registerProperty({ name, syntax, initialValue, inherits: false });`;
+
+for (const engine of ['chromium', 'firefox', 'webkit']) {
+  const browser = await playwright[engine].launch();
+  const page = await browser.newPage();
+  console.log(engine, browser.version());
+  await page.setContent('<!doctype html><body></body>');
+  await page.evaluate(REGISTER);
+  for (const [name, rest, on, read] of CASES) {
+    const values = await page.evaluate(
+      ([rest, on, read, T]) =>
+        ['', '--n: 1'].map((moves) => {
+          document.body.innerHTML =
+            '<style>.b { ' +
+            rest +
+            '; transition: ' +
+            T +
+            ' } .b.on { ' +
+            on +
+            '; ' +
+            moves +
+            ' }</style><div class="b"></div>';
+          const box = document.querySelector('.b');
+          getComputedStyle(box)[read];
+          const from = getComputedStyle(box)[read];
+          box.classList.add('on');
+          getComputedStyle(box)[read];
+          for (const a of box.getAnimations()) {
+            a.pause();
+            a.currentTime = 500;
+          }
+          const mid = getComputedStyle(box)[read];
+          for (const a of box.getAnimations()) a.finish();
+          return from + ' > ' + mid + ' > ' + getComputedStyle(box)[read];
+        }),
+      [rest, on, read, T],
+    );
+    console.log(
+      '  ' +
+        name +
+        ' | alone: ' +
+        values[0] +
+        ' | with --n moving: ' +
+        values[1] +
+        (values[0] === values[1] ? '' : '   <-- differs'),
+    );
+  }
+  await browser.close();
+}

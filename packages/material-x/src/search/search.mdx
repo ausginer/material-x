@@ -80,6 +80,9 @@ export const headerSnippet = `<mx-search-view placeholder="Search">
 export const surfaceSnippet = `#search mx-list-link-item {
   --md-list-item-container-color: transparent;
 }`;
+export const longTextSnippet = `<mx-search-view placeholder="Search">
+  <div tabindex="0"><!-- a long text --></div>
+</mx-search-view>`;
 export const closeSnippet = `view.addEventListener('close', () => {
   document.getElementById('search-bar').focus();
 });`;
@@ -124,7 +127,7 @@ The page opens the view with `showModal()`, from the bar's `click` and from any 
 
 ## Playground
 
-<LinkTo kind="Search" story="Playground">
+<LinkTo kind="Text input/Search" story="Playground">
   Playground
 </LinkTo>
 
@@ -173,6 +176,9 @@ The `lead` and `trail` slots take the header's actions: a search icon, or a back
 - **The view** is a modal dialog. Its field has the role `searchbox`. `placeholder` names the field and the dialog, and `aria-label` or `aria-labelledby` on the view stands over it. `aria-labelledby` on the view references an element in the view, such as a heading in a slot: the open view makes the page outside it inert, and some browsers, Chrome among them, don't name the view by an element there. To name it by text that isn't in the view, use `aria-label`. `aria-describedby` on the view describes the field.
 - **Keyboard:** Enter and Space activate the bar. In the view, Tab moves between the field, the header's actions and the results, and Escape closes it. The interactive items of the results' lists are one tab stop: ArrowDown in the field focuses the first, ArrowDown and ArrowUp move between them across the lists, and ArrowUp on the first returns to the field.
 - **Results:** announce their number through a `role="status"` element.
+- **A long text in which nothing takes focus,** such as help on the search: give it `tabindex="0"`. Tab then reaches it, and the keyboard scrolls it in every browser. Without it, Tab reaches the results that scroll in Chrome and Firefox, and the keyboard doesn't reach the text in Safari.
+
+<Source code={longTextSnippet} language="html" />
 
 ## Anatomy
 

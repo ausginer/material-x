@@ -11,7 +11,7 @@ style.textContent = SHAPE_NAMES.map((name) => shapeFile(name)).join('\n');
 document.head.append(style);
 
 const meta: Meta = {
-  title: 'Shape',
+  title: 'Styles/Shape',
   decorators: [
     (Component: () => JSX.Element): JSX.Element => (
       <div className={css['layout']}>

@@ -11,7 +11,7 @@ import './sortable-list.ts';
 import type { ReorderEvent } from './sortable-list.ts';
 
 const meta: Meta = {
-  title: 'List',
+  title: 'Containment/List',
   decorators: [
     (Component: () => JSX.Element): JSX.Element => (
       <div className={`${css['layout']} ${css['list-preview']}`}>

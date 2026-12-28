@@ -1,0 +1,13 @@
+import { it } from 'vitest';
+import { server } from 'vitest/browser';
+import '../../src/fab/fab.ts';
+import '../../src/fab/link-fab.ts';
+import '../../src/icon/icon.ts';
+import { nextFrame } from '../browser.ts';
+const r = (v: number) => Math.round(v * 100) / 100;
+const out = (id: string, v: unknown) => console.log('PROBE __FORM__ ' + server.browser + ' ' + id + ' ' + JSON.stringify(v));
+const make = async (z: number, tag: string, size: string, extended: string | null, style = '') => { document.body.innerHTML = '<div style="width:400px;zoom:' + z + '"><' + tag + ' size="' + size + '" ' + (extended ? 'extended="' + extended + '"' : '') + ' style="--md-fab-level:3;' + style + '"><mx-icon slot="icon">add</mx-icon>Compose</' + tag + '></div>'; await nextFrame(); await nextFrame(); return document.querySelector<HTMLElement>(tag)!; };
+const read = (f: HTMLElement, z: number) => { const h = f.shadowRoot!.querySelector('.host')!, b = h.getBoundingClientRect(), c = getComputedStyle(h); return [r(b.width / z), r(b.height / z), r(parseFloat(c.paddingLeft)), r(parseFloat(c.paddingRight))].join('/'); };
+for (const z of [0.75, 1, 1.5, 2]) for (const tag of ['mx-fab', 'mx-link-fab']) it('rest', async () => { const o: Record<string, string> = {}; for (const size of ['regular', 'medium', 'large']) for (const e of [null, 'closed', 'open']) o[size + ' ' + (e ?? 'plain')] = read(await make(z, tag, size, e), z); o['regular plain 50%'] = read(await make(z, tag, 'regular', null, '--md-fab-container-width:50%'), z); o['regular open 50%'] = read(await make(z, tag, 'regular', 'open', '--md-fab-container-width:50%'), z); out('rest zoom ' + z + ' ' + tag, o); });
+for (const z of [1, 1.5]) for (const [from, to] of [['closed', 'open'], ['open', 'closed'], [null, 'closed'], [null, 'open']] as const) for (const level of [false, true]) it('motion', async () => { const f = await make(z, 'mx-fab', 'large', from); read(f, z); f.setAttribute('extended', to); if (level) f.style.setProperty('--md-fab-level', '4'); read(f, z); const a = f.shadowRoot!.getAnimations(); for (const x of a) x.pause(); out('motion zoom ' + z + ' large ' + from + ' to ' + to + (level ? ', level moves' : ''), [0, 20, 60, 100, 160, 240].map((t) => { for (const x of a) x.currentTime = t; return read(f, z); })); });
+it('size', async () => { const f = await make(1, 'mx-fab', 'medium', 'open'); read(f, 1); f.setAttribute('size', 'large'); read(f, 1); const a = f.shadowRoot!.getAnimations(); for (const x of a) x.pause(); out('size medium to large, open', [0, 60, 160].map((t) => { for (const x of a) x.currentTime = t; return read(f, 1); })); });
