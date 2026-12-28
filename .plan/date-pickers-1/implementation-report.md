@@ -2,7 +2,7 @@
 
 By the implementer, on the coordinator's task for #936, by unit 1 of the [plan](date-pickers-plan.md#work), against [`repo:RD-217`](../decisions/RD-217.md) and [`repo:RD-218`](../decisions/RD-218.md). The element, its rows with their witnesses, its documentation and the site's page are here. The field and the range dialog are units 2 and 3.
 
-**Status: implemented** by #1178, and [repaired](#the-repair-after-the-feature-proof) after its [feature proof](../reviews/date-pickers-1/feature-proof-claude.md). After the [second feature proof](../reviews/date-pickers-1/feature-proof-2-claude.md), the [months stand at fixed places](#the-months-at-fixed-places). After the [third](../reviews/date-pickers-1/feature-proof-3-claude.md), [one rule ends every scroll](#one-end-for-every-scroll), with [one known limit in WebKit](#a-picker-that-webkit-moves-at-rest). A new feature proof is owed.
+**Status: implemented** by #1178, and [repaired](#the-repair-after-the-feature-proof) after its [feature proof](../reviews/date-pickers-1/feature-proof-claude.md). After the [second feature proof](../reviews/date-pickers-1/feature-proof-2-claude.md), the [months stand at fixed places](#the-months-at-fixed-places). After the [third](../reviews/date-pickers-1/feature-proof-3-claude.md), [one rule ends every scroll](#one-end-for-every-scroll), with [one known limit in WebKit](#a-picker-that-webkit-moves-at-rest). After the [fourth](../reviews/date-pickers-1/feature-proof-4-claude.md), the owner kept the swipe, and the repair **stopped by its rule** before any of its code was committed: [a direction that changes and changes back](#a-direction-that-changes-and-changes-back).
 
 ## What there is
 
@@ -237,6 +237,24 @@ By the implementer, 2026-12-28, by the plan's [section of that name](date-picker
 
 - **`day-pressed`,** as expected: the ripple lies over the hover layer, so the circle is darker.
 - **`calendar-forced-colors` and `years-forced-colors`,** which the plan didn't expect. The dialog's edge differs by one level. Its cause is `position: relative` on the years' button, which its ripple needs. Some icons differ in their smoothing, as the arrow, which was gray at its edge and is in color now. Their shapes and places are the same. That part doesn't reproduce on this machine, so its cause isn't known.
+
+## A direction that changes and changes back
+
+By the implementer, 2026-12-28, by the plan's [repair that keeps the swipe](date-pickers-plan.md#the-repair-that-keeps-the-swipe). **It stopped by that section's rule:** the calendar loses its month at rest, without a scroll of the user's, in a way that no row has.
+
+**The case.** The page changes `dir` on an element around an open picker, reads the layout, and changes `dir` back, all in one task. In Firefox and WebKit, the calendar then shows July in place of August. July is in its place, and the header names it. It happened in 6 of 6 tries in each of the two engines, in both directions, and in none of 6 in Chromium ([probe](probes/repair-9/direction.browser.test.ts.txt), [output](checks/repair-9-direction.txt)).
+
+- **It isn't new, and the repair doesn't end it.** The source of `d0b64e3ec` has it, and so do the architect's trial and the form below. Percentages don't help here.
+- **What the positions show:** at the first change, the browser puts the months one month off. At the change back, it mirrors that place. The scroll event comes after both, when the direction is the one from before, so a comparison of the two directions finds nothing. A scroll at rest that is neither a wheel nor a finger is then the user's by DP-69.
+- **What DP-72 has** is a change back 300ms later. That keeps its month, and so do a change back one frame later and one without a read of the layout, in the three engines with the trial and with the form below. With the present source, a change back one frame later loses the month in WebKit.
+- **Not read:** the selected date after the case, more than one such change, and a real Safari. No page that does this is known.
+
+**What is on the branch:**
+
+- **The merge of `main`** at `f22b69630`, point 1 of the plan. CC1 counts 33 components with a page. #1235 wasn't on `main`, so the site still lists 36.
+- **No code of points 2 to 4.** The [form](probes/repair-9/form.patch.txt) of points 2 and 4's scroll code was written before the reading and is kept as a patch, without rows or witnesses. It differs from the trial in one place: with the first month at rest, a new direction moves nothing and gives no scroll event, so the trial would take the user's next scroll for the change. That was read in the code and not tried.
+
+**The runs** over the merged code, in Chromium: the picker's seven behavior and spec files, the visual contracts' own rows, `traits-baseline`, the default keywords and axe, 620 rows, pass. The typecheck of material-x and of the site passes, and so do the site's rows of the components and the roadmap, 285. Points 3 to 7, the witnesses, the size, `docs-build`, `docs-smoke` and the images aren't done.
 
 ## Not checked
 
