@@ -1,0 +1,65 @@
+Each component at zoom 0.75, 1.5 and 2, with the zoom on an ancestor and on the element, left to right, and at 1.5 right to left, against itself at zoom 1.
+Steps: rest, a press at 50 and 139 ms, a change at 100 ms, a press at 80 ms and a change at 100 ms. By probes/zoom-matrix.browser.test.ts.txt.
+A value differs when it is 0.06px or more off, and lengths are divided by the zoom.
+
+head, chromium: 2280 states, 43120 values, 0 differ
+head, firefox: 2280 states, 43120 values, 21304 differ
+head, webkit: 2280 states, 43120 values, 0 differ
+main, firefox (the control): 2280 states, 43120 values, 21304 differ. States that differ, of 40 for each component:
+  mx-button size="xsmall": 40
+  mx-button size="small": 40
+  mx-button size="medium": 40
+  mx-button size="large": 40
+  mx-button size="xlarge": 40
+  mx-button size="medium" shape="square": 40
+  mx-link-button href="#a": 40
+  mx-switch-button size="xsmall": 40
+  mx-switch-button size="small": 40
+  mx-switch-button size="medium": 40
+  mx-switch-button size="large": 40
+  mx-switch-button size="xlarge": 40
+  mx-icon-button aria-label="a" size="xsmall": 40
+  mx-icon-button aria-label="a" size="small": 40
+  mx-icon-button aria-label="a" size="medium": 40
+  mx-icon-button aria-label="a" size="large": 40
+  mx-icon-button aria-label="a" size="xlarge": 40
+  mx-link-icon-button href="#a" aria-label="a" size="small" width="narrow": 40
+  mx-link-icon-button href="#a" aria-label="a" size="small" width="wide": 40
+  mx-link-icon-button href="#a" aria-label="a" size="large" width="narrow": 40
+  mx-link-icon-button href="#a" aria-label="a" size="large" width="wide": 40
+  mx-switch-icon-button aria-label="a" size="small" width="narrow": 40
+  mx-switch-icon-button aria-label="a" size="small" width="wide": 40
+  mx-switch-icon-button aria-label="a" size="large" width="narrow": 40
+  mx-switch-icon-button aria-label="a" size="large" width="wide": 40
+  mx-split-button size="xsmall": 40
+  mx-split-button size="small": 40
+  mx-split-button size="medium": 40
+  mx-split-button size="large": 40
+  mx-split-button size="xlarge": 40
+  group small: 40
+  group large: 40
+  group icons: 40
+  connected small: 40
+  connected xlarge: 40
+  connected icons: 40
+  docked toolbar: 40
+  mx-list-button-item shape: 40
+  mx-list-button-item shape 12px: 40
+  mx-list-button-item shape 50%: 16
+  mx-list-button-item shape calc(10% + 4px): 40
+  mx-list-button-item actions shape: 40
+  mx-list-button-item actions shape 12px: 40
+  mx-list-button-item actions shape 50%: 40
+  mx-list-button-item actions shape calc(10% + 4px): 40
+  mx-list-link-item shape: 40
+  mx-list-link-item shape 12px: 40
+  mx-list-link-item shape 50%: 16
+  mx-list-link-item shape calc(10% + 4px): 40
+  mx-list-link-item actions shape: 40
+  mx-list-link-item actions shape 12px: 40
+  mx-list-link-item actions shape 50%: 40
+  mx-list-link-item actions shape calc(10% + 4px): 40
+  switch: 40
+  switch  icon: 40
+  switch checked: 40
+  switch checked icon: 40
