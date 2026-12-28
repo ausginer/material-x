@@ -39,10 +39,10 @@
 - **When it happens:** the dialog is as wide as the window in a window below 360px. A page zoom can give such a window a fraction. In a wider window I found no fault, in 14 readings at 50% to 300% in windows of 1280 and 1366px.
 - **Evidence,** in Chromium with a real page zoom and the value 17 August 2025 ([readings](checks/widths-2.txt)):
 
-  | Window and zoom | Calendar | First frame | After 0.8s | After 1.6s |
+  | Window and zoom | Calendar | Named in the first frame | Named after 0.8s | Named after 1.6s |
   | --- | --- | --- | --- | --- |
   | 1366px at 400% | 341.5px | July 2025 | June 2017 | September 2007 |
-  | 1536px at 500% | 307.2px | August 2025, with September in view | The same | The same |
+  | 1536px at 500% | 307.2px | August 2025, with July in view | The same | The same |
 
 - **In the three engines,** the months run in the same way when the page gives the dialog a width of 320.4 or 341.5px by `::part(impl)`. Firefox at a real width of 319.9px showed the right month. WebKit has no reading of a real zoom.
 - **Not caused by the repairs:** `useScrollPool.ts` of `cd8c05edf` does the same in Chromium.
