@@ -569,6 +569,149 @@ describe('mx-fab-menu closing', () => {
     expect([isFocusOnFAB, isOpen(parts)]).toEqual([true, true]);
   });
 
+  const LEAVINGS: ReadonlyArray<
+    readonly [how: string, leave: (item: HTMLElement) => void]
+  > = [
+    ['removes it', (item) => item.remove()],
+    [
+      'hides it',
+      (item) => {
+        item.style.display = 'none';
+      },
+    ],
+    [
+      'makes it inert',
+      (item) => {
+        item.inert = true;
+      },
+    ],
+    [
+      'removes it in a task',
+      (item) => {
+        setTimeout(() => item.remove());
+      },
+    ],
+  ];
+
+  /**
+   * Opens a FAB menu and focuses its second item. A listener cancels the item's
+   * `click`, and then `leave` makes the item unable to take the focus back.
+   */
+  const openWithLeavingItem = async (
+    leave: (item: HTMLElement) => void = (item) => item.remove(),
+    html?: string,
+  ) => {
+    const parts = await render(html);
+    const item = parts.items[1]!;
+    const onFABClick = vi.fn<() => void>();
+    item.addEventListener('click', (event) => {
+      event.preventDefault();
+      leave(item);
+    });
+    await open(parts);
+    parts.fab.addEventListener('click', onFABClick);
+    item.focus();
+
+    return { parts, onFABClick };
+  };
+
+  /** Holds `key` down, and waits for the tasks of the `click` that it makes. */
+  const holdKey = async (key: string) => {
+    await commands.keyPress(key);
+    await frameAndTask();
+    await frameAndTask();
+  };
+
+  it.each(LEAVINGS)(
+    "should stay open by a held Enter after an item's click whose listener cancels it and %s (#1224)",
+    { tags: ['playwright'] },
+    async (_, leave) => {
+      const { parts, onFABClick } = await openWithLeavingItem(leave);
+      await holdKey('Enter');
+      const isFocusOnFAB = hasFocus(parts.fab);
+      // Three repeats, because an even number leaves a FAB menu open that they press.
+      await commands.keyPress('Enter');
+      await commands.keyPress('Enter');
+      await commands.keyPress('Enter');
+      await commands.keyRelease('Enter');
+
+      expect([
+        isFocusOnFAB,
+        onFABClick.mock.calls.length,
+        isOpen(parts),
+      ]).toEqual([true, 0, true]);
+    },
+  );
+
+  it(
+    'should stay open by a held Enter after another key is pressed at the FAB in place of a removed item (#1224)',
+    { tags: ['playwright'] },
+    async () => {
+      const { parts, onFABClick } = await openWithLeavingItem();
+      await holdKey('Enter');
+      await commands.keyPress('Shift');
+      await commands.keyPress('Enter');
+      await commands.keyRelease('Shift');
+      await commands.keyPress('Enter');
+      await commands.keyRelease('Enter');
+
+      expect([onFABClick.mock.calls.length, isOpen(parts)]).toEqual([0, true]);
+    },
+  );
+
+  it(
+    "should stay open by a held Space whose keydown a listener of the page turns into a removed item's click (#1224)",
+    { tags: ['playwright'] },
+    async () => {
+      const { parts, onFABClick } = await openWithLeavingItem();
+      const item = parts.items[1]!;
+      item.addEventListener('keydown', () => item.click(), { once: true });
+      await holdKey('Space');
+      const isFocusOnFAB = hasFocus(parts.fab);
+      await commands.keyPress('Space');
+      await commands.keyRelease('Space');
+
+      expect([
+        isFocusOnFAB,
+        onFABClick.mock.calls.length,
+        isOpen(parts),
+      ]).toEqual([true, 0, true]);
+    },
+  );
+
+  it.each(PRESS_KEYS)(
+    'should close by a new press of %s at the FAB, which has the focus in place of a removed item',
+    { tags: ['playwright'] },
+    async (_, key) => {
+      const { parts } = await openWithLeavingItem();
+      await holdKey('Enter');
+      await commands.keyRelease('Enter');
+      await userEvent.keyboard(key);
+
+      expect(isOpen(parts)).toBe(false);
+    },
+  );
+
+  it(
+    'should let a held Tab move focus past the FAB, which had the focus in place of a removed item',
+    { tags: ['playwright'] },
+    async () => {
+      const { parts } = await openWithLeavingItem(
+        undefined,
+        `${PAGE_BUTTONS}${markup()}`,
+      );
+      await holdKey('Enter');
+      await commands.keyRelease('Enter');
+      document.querySelector<HTMLElement>('#before')!.focus();
+      await commands.keyPress('Tab');
+      const isFocusOnFAB = hasFocus(parts.fab);
+      await commands.keyPress('Tab');
+      await commands.keyRelease('Tab');
+
+      expect([isFocusOnFAB, hasFocus(parts.fab)]).toEqual([true, false]);
+    },
+  );
+
   it('should leave focus where a listener on the item puts it, while it stays open', async () => {
     const parts = await render(`${PAGE_BUTTONS}${markup()}`);
     const button = document.querySelector<HTMLElement>('#before')!;

@@ -6,7 +6,10 @@
  *
  * Until then, no key but Escape acts at the FAB. The person's focus is on the
  * item, and a key that is held, or that comes while a listener still runs, would
- * press the FAB and close the FAB menu.
+ * press the FAB and close the FAB menu. An item that a listener has removed,
+ * hidden or made inert can't take its focus back, and the FAB keeps it. A key
+ * that has been held since the `click` still does nothing there, and a new press
+ * acts.
  *
  * @param getItems - Returns the FAB menu's items.
  */
@@ -19,9 +22,19 @@ export function useItemClickFocus(
 ): void {
   // Whether the FAB has the focus for a `click` whose tasks haven't run yet.
   let hasBorrowedFocus = false;
+  // The keys pressed at the FAB since an item couldn't take its focus back, and
+  // nothing while the FAB doesn't have the focus in place of such an item.
+  let newKeys: Set<string> | undefined;
 
   const cancelKey = (event: KeyboardEvent) => {
-    if (hasBorrowedFocus && event.key !== 'Escape') {
+    if (event.type === 'keydown' && !event.repeat) {
+      newKeys?.add(event.key);
+    }
+
+    if (
+      event.key !== 'Escape' &&
+      (hasBorrowedFocus || (newKeys && !newKeys.has(event.key)))
+    ) {
       event.preventDefault();
     }
   };
@@ -30,6 +43,12 @@ export function useItemClickFocus(
   fab.addEventListener('keydown', cancelKey);
   fab.addEventListener('keypress', cancelKey);
   fab.addEventListener('keyup', cancelKey);
+
+  // The focus has left the FAB and comes back, so the FAB has it for itself. A
+  // held Tab that brings it has to move it on.
+  fab.addEventListener('focusin', () => {
+    newKeys = undefined;
+  });
 
   host.addEventListener(
     'click',
@@ -60,6 +79,10 @@ export function useItemClickFocus(
             fab.matches(':focus-within')
           ) {
             focused.focus({ preventScroll: true });
+
+            if (fab.matches(':focus-within')) {
+              newKeys = new Set();
+            }
           }
         });
       });
