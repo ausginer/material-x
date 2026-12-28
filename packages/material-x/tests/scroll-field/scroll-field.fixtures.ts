@@ -31,6 +31,32 @@ export async function createField(
   return field;
 }
 
+/**
+ * Waits until a field that was just drawn or written follows a script's scroll,
+ * which it takes for an older one before that.
+ */
+export async function whenFree(): Promise<void> {
+  await new Promise((resolve) => {
+    setTimeout(resolve, 1.5 * REST_MS);
+  });
+}
+
+/**
+ * Scrolls on by `way` pixels on each of `frames` frames, as the glide of a
+ * wheel goes on in Chromium after a scroll of the field's own.
+ */
+export async function glide(
+  scroller: HTMLElement,
+  way: number,
+  frames: number,
+): Promise<void> {
+  for (let frame = 0; frame < frames; frame += 1) {
+    scroller.scrollBy({ top: way, behavior: 'instant' });
+    // oxlint-disable-next-line no-await-in-loop -- each frame follows the last
+    await nextFrame();
+  }
+}
+
 /** Adds an element with a style, for the current test. */
 export function createBox(
   css: string,

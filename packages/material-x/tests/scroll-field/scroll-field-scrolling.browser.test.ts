@@ -9,12 +9,14 @@ import {
   createPlainScroller,
   getRange,
   getScroller,
+  glide,
   readMiddle,
   readShown,
   recordEvents,
   REST_MS,
   ROW,
   turnWheel,
+  whenFree,
   whenRested,
   whenStill,
   type Attributes,
@@ -243,6 +245,7 @@ describe('A list with loop', () => {
   it('should go on in both directions after a scroll that ends far from the middle of its places', async () => {
     const field = await createField({ max: '59', loop: '' });
     const scroller = getScroller(field);
+    await whenFree();
     scroller.scrollTo({ top: 60 * ROW, behavior: 'instant' });
     await whenRested(field);
 
@@ -313,6 +316,7 @@ describe('A field that is drawn later', () => {
 
   it('should keep the number that the user chose when it leaves the document as it moves', async () => {
     const field = await createField({ value: '44' });
+    await whenFree();
     getScroller(field).scrollTo({ top: 46.3 * ROW, behavior: 'instant' });
     await nextFrame();
     await nextFrame();
@@ -515,6 +519,7 @@ describe("The user's scrolling and the field's own way", () => {
   /** Leaves the field between two numbers, and waits until it goes on. */
   async function startOwnWay(field: ScrollField): Promise<void> {
     const scroller = getScroller(field);
+    await whenFree();
     scroller.scrollTo({ top: 22.4 * ROW, behavior: 'instant' });
     await nextFrame();
     await nextFrame();
@@ -546,6 +551,7 @@ describe("The user's scrolling and the field's own way", () => {
     const field = await createField({ value: '40' });
     const scroller = getScroller(field);
     const top = 22.4 * ROW;
+    await whenFree();
     const start = performance.now();
     scroller.scrollTo({ top, behavior: 'instant' });
 
@@ -573,6 +579,7 @@ describe("The user's scrolling and the field's own way", () => {
       }
     });
 
+    await whenFree();
     scroller.scrollTo({ top: 22.4 * ROW, behavior: 'smooth' });
     await whenRested(field);
 
@@ -837,6 +844,28 @@ describe(
   },
 );
 
+describe('A notch whose event gives lines', () => {
+  it('should end as one that gives pixels, and not go back', async () => {
+    const field = await createField({ value: '40' });
+    const log = recordEvents(field);
+    const scroller = getScroller(field);
+
+    const tops = await recordTops(field, async () => {
+      scroller.dispatchEvent(
+        new WheelEvent('wheel', { deltaY: 6, deltaMode: 1 }),
+      );
+      await glide(scroller, 12, 10);
+    });
+
+    const back = tops.filter((top, frame) => top < tops[frame - 1]! - 1);
+    expect({ middle: readMiddle(field).text, back }).toStrictEqual({
+      middle: '43',
+      back: [],
+    });
+    expect(countChanges(log)).toBe(1);
+  });
+});
+
 describe(
   'A field that gets disabled during a movement',
   { tags: ['playwright'] },
@@ -906,6 +935,222 @@ describe(
   },
 );
 
+describe.runIf(hasTouch)('A finger on a field that gets disabled', () => {
+  it.each([
+    { name: 'stays down', isMoving: false },
+    { name: 'moves on', isMoving: true },
+  ])('should not hold the change back while it $name', async ({ isMoving }) => {
+    const field = await createField({ value: '40' });
+    const log = recordEvents(field);
+    const times: number[] = [];
+    field.addEventListener('input', () => {
+      field.disabled = true;
+      times.push(performance.now());
+    });
+    field.addEventListener('change', () => times.push(performance.now()));
+    const [x, y] = centreOf(field);
+    await commands.touch('touchStart', [x, y]);
+    let way = 0;
+
+    while (!field.disabled) {
+      way += 15;
+      // oxlint-disable-next-line no-await-in-loop -- each point follows the last
+      await commands.touch('touchMove', [x, y - way]);
+    }
+
+    // More than the first input's row, but the finger scrolls no other.
+    const start = performance.now();
+
+    while (performance.now() - start < 3 * REST_MS) {
+      if (isMoving) {
+        way += 5;
+        // oxlint-disable-next-line no-await-in-loop -- each point follows the last
+        await commands.touch('touchMove', [x, y - way]);
+      }
+
+      // oxlint-disable-next-line no-await-in-loop -- each frame follows the last
+      await nextFrame();
+    }
+
+    const before = [...log];
+    await commands.touch('touchEnd');
+    await whenRested(field);
+
+    expect({ before, log, middle: readMiddle(field).text }).toStrictEqual({
+      before: ['input 41', 'change 41'],
+      log: ['input 41', 'change 41'],
+      middle: '41',
+    });
+    expect(times[1]! - times[0]!).toBeLessThan(1.5 * REST_MS);
+  });
+});
+
+describe('A number that the field puts in the middle by itself', () => {
+  /** Goes on with a glide of three rows after its first `input` and an act. */
+  async function glideThrough(
+    field: ScrollField,
+    act: () => void,
+  ): Promise<void> {
+    await whenFree();
+    let isActed = false;
+    field.addEventListener(
+      'input',
+      () => {
+        // The act comes between two frames, and not in the listener.
+        queueMicrotask(() => {
+          act();
+          isActed = true;
+        });
+      },
+      { once: true },
+    );
+
+    while (!isActed) {
+      // oxlint-disable-next-line no-await-in-loop -- each step follows the last
+      await glide(getScroller(field), 13, 1);
+    }
+
+    await glide(getScroller(field), 13, 12);
+    await whenRested(field);
+  }
+
+  it('should give its change within the rest, and stay, during an older scroll that outlasts it on a disabled field', async () => {
+    const field = await createField({ value: '40' });
+    const log = recordEvents(field);
+    const times: number[] = [];
+    await whenFree();
+    field.addEventListener('input', () => {
+      field.disabled = true;
+      times.push(performance.now());
+    });
+    field.addEventListener('change', () => times.push(performance.now()));
+
+    // Twice the rest and more, in frames.
+    await glide(getScroller(field), 13, 40);
+    await whenRested(field);
+
+    expect({ log, middle: readMiddle(field).text }).toStrictEqual({
+      log: ['input 41', 'change 41'],
+      middle: '41',
+    });
+    expect(times[1]! - times[0]!).toBeLessThan(1.5 * REST_MS);
+  });
+
+  it.each([
+    {
+      name: "a page's write",
+      act: (field: ScrollField) => {
+        field.value = 60;
+      },
+      value: 60,
+      events: ['input 41'],
+    },
+    // An engine without `currentCSSZoom` doesn't tell the field of the zoom.
+    ...('currentCSSZoom' in Element.prototype
+      ? [
+          {
+            name: 'a zoom',
+            act: (field: ScrollField) => {
+              field.parentElement!.style.zoom = '1.5';
+            },
+            value: 41,
+            events: ['input 41', 'change 41'],
+          },
+        ]
+      : []),
+    {
+      name: 'its disabling',
+      act: (field: ScrollField) => {
+        field.disabled = true;
+      },
+      value: 41,
+      events: ['input 41', 'change 41'],
+    },
+  ])(
+    'should stay after $name while an older scroll goes on',
+    async ({ act, value, events }) => {
+      const field = await createField({ value: '40' }, createBox(''));
+      const log = recordEvents(field);
+
+      await glideThrough(field, () => act(field));
+
+      expect({
+        value: field.value,
+        middle: readMiddle(field),
+        log,
+      }).toStrictEqual({
+        value,
+        middle: expect.objectContaining({ text: String(value), offset: 0 }),
+        log: events,
+      });
+    },
+  );
+
+  it(
+    "should not hold back a notch after a page's write",
+    { tags: ['playwright'] },
+    async () => {
+      const field = await createField({ value: '40' });
+      const log = recordEvents(field);
+      await whenFree();
+      field.value = 60;
+      // Chromium can drop a notch that comes in the frame of the write.
+      await nextFrame();
+      await nextFrame();
+
+      await turnWheel(field, NOTCH);
+
+      expect(readMiddle(field).text).toBe('63');
+      expect(log.at(-1)).toBe('change 63');
+      expect(countChanges(log)).toBe(1);
+    },
+  );
+
+  it.runIf(hasTouch)(
+    "should not hold back a finger after a page's write",
+    async () => {
+      const field = await createField({ value: '40' });
+      await whenFree();
+      field.value = 60;
+
+      await swipe(field, -2 * ROW, 150);
+      await whenRested(field);
+
+      expect(field.value).toBeGreaterThan(60);
+    },
+  );
+
+  it(
+    'should not hold back a notch after the field is enabled again',
+    { tags: ['playwright'] },
+    async () => {
+      const field = await createField({ value: '40' });
+      field.disabled = true;
+      await whenFree();
+      field.disabled = false;
+      await nextFrame();
+      await nextFrame();
+
+      await turnWheel(field, NOTCH);
+
+      expect(field.value).toBe(43);
+    },
+  );
+
+  it('should end on a value that the page corrects in each input', async () => {
+    const field = await createField({ value: '40' });
+    field.addEventListener('input', () => {
+      field.value = Math.ceil(field.value / 2) * 2;
+    });
+    await whenFree();
+
+    await glide(getScroller(field), 13, 16);
+    await whenRested(field);
+
+    expect([field.value, readMiddle(field).text]).toStrictEqual([42, '42']);
+  });
+});
+
 describe('The glide of a notch', () => {
   /**
    * Stands in for the browser's scrolling: the test alone gives the wheel's
@@ -933,7 +1178,10 @@ describe('The glide of a notch', () => {
     return {
       goings,
       spy,
-      notch: (isPrevented = false, deltaY = NOTCH) => {
+      notch: (
+        isPrevented = false,
+        init: WheelEventInit = { deltaY: NOTCH },
+      ) => {
         if (isPrevented) {
           scroller.addEventListener(
             'wheel',
@@ -943,7 +1191,7 @@ describe('The glide of a notch', () => {
         }
 
         scroller.dispatchEvent(
-          new WheelEvent('wheel', { deltaY, cancelable: true }),
+          new WheelEvent('wheel', { ...init, cancelable: true }),
         );
       },
       /** Moves the scroll position by `way`, and waits for its event. */
@@ -986,21 +1234,74 @@ describe('The glide of a notch', () => {
     });
   });
 
+  it.each([
+    {
+      name: 'gives lines',
+      css: '',
+      inits: [{ deltaY: 6, deltaMode: 1 }],
+      ways: [30, 22],
+    },
+    {
+      name: 'gives lines before one that gives pixels',
+      css: '',
+      inits: [{ deltaY: 6, deltaMode: 1 }, { deltaY: NOTCH }],
+      ways: [100, 70, 2],
+    },
+    // An engine without `currentCSSZoom` doesn't tell of the zoom.
+    ...('currentCSSZoom' in Element.prototype
+      ? [
+          {
+            name: 'comes under a zoom of 0.5',
+            css: 'zoom: 0.5;',
+            inits: [{ deltaY: NOTCH }],
+            ways: [60, 58, 2],
+          },
+        ]
+      : []),
+  ])(
+    'should not go on at once at the least that a notch asks for when it $name',
+    async ({ css, inits, ways }) => {
+      const { goings, notch, scroll, end } = await createGlide(createBox(css));
+
+      for (const init of inits) {
+        notch(false, init);
+      }
+
+      for (const way of ways) {
+        // oxlint-disable-next-line no-await-in-loop -- each step follows the last
+        await scroll(way);
+      }
+
+      end();
+
+      expect(goings).toStrictEqual([]);
+    },
+  );
+
   // Firefox multiplies the event's pixels by the zoom, and scrolls as far as
   // without one.
   it.runIf('currentCSSZoom' in Element.prototype)(
-    'should go on at once under a zoom that the event is multiplied by',
+    "should go from the browser's place after a notch during its own way under a zoom that the event is multiplied by",
     async () => {
       const { goings, notch, scroll } = await createGlide(
         createBox('zoom: 2;'),
       );
-      notch(false, 2 * NOTCH);
-      await scroll(40);
-      await scroll(70);
+      notch(false, { deltaY: 2 * NOTCH });
+      await scroll(60);
+      await scroll(60);
+      await vi.waitFor(() => expect(goings).toStrictEqual([43 * ROW]), {
+        timeout: 3 * REST_MS,
+      });
 
-      await scroll(10);
+      notch(false, { deltaY: 2 * NOTCH });
+      await scroll(36);
+      await scroll(60);
+      await scroll(60);
+      await vi.waitFor(() => expect(goings).toHaveLength(2), {
+        timeout: 3 * REST_MS,
+      });
 
-      expect(goings).toStrictEqual([43 * ROW]);
+      expect(goings.at(-1)).toBe(46 * ROW);
     },
   );
 

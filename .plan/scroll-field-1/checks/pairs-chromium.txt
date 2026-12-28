@@ -1,0 +1,92 @@
+# probes/pairs.ts, before the known limits were marked in the probe: "WRONG" at holding after a write x notch is the known limit.
+
+# chromium 158.0.8127.18
+right at rest x notch | value 43 x3 | middle 43 x3 | ACT 40, input 41, input 42, input 43, change 43 x3
+right at rest x small step | value 41 x3 | middle 41 x3 | ACT 40, input 41, change 41 x3
+right at rest x finger | value 41 x3 | middle 41 x3 | ACT 40, input 41, change 41 x3
+right at rest x key | value 41 x3 | middle 41 x3 | ACT 40, input 41, change 41 x3
+right at rest x press | value 41 x3 | middle 41 x3 | ACT 40, PRESSED 41, input 41, change 41 x3
+right at rest x adjustment | value 41 x3 | middle 41 x3 | ACT 40, input 41, change 41 x3
+right at rest x write | value 600 x3 | middle 600 x3 | ACT 40 x3
+right at rest x disabling | value 40 x3 | middle 40 x3 | ACT 40 x3
+right at rest x CSS zoom | value 40 x3 | middle 40 x3 | ACT 40 x3
+right at rest x the page's zoom | value 40 x3 | middle 40 x3 | ACT 40 x3
+right at rest x hidden and shown | value 40 x3 | middle 40 x3 | ACT 40 x3
+right glide x notch | value 45 x3 | middle 45 x3 | ACT 40, input 41, input 42, input 43, input 44, input 45, change 45 x3
+right glide x small step | value 42 x3 | middle 42 x3 | ACT 40, input 41, input 42, change 42 x3
+right glide x finger | value 44 x3 | middle 44 x3 | ACT 40, input 41, input 42, input 43, input 44, change 44 x3
+right glide x key | value 42 x3 | middle 42 x3 | ACT 40, input 41, change 41, input 42, change 42 x3
+right glide x press | value 42 x3 | middle 42 x3 | ACT 40, PRESSED 41, input 41, change 41, input 42, change 42 x3
+right glide x adjustment | value 42 x3 | middle 42 x3 | ACT 40, input 41, change 41, input 42, change 42 x3
+right glide x write | value 600 x3 | middle 600 x3 | ACT 40 x3
+right glide x disabling | value 40 x3 | middle 40 x3 | ACT 40 x3
+right glide x CSS zoom | value 40 x3 | middle 40 x2; 40 (-1px) | ACT 40 x3
+right glide x the page's zoom | value 40 x3 | middle 40 (-1px) x3 | ACT 40 x3
+right glide x hidden and shown | value 40 x3 | middle 40 x3 | ACT 40 x3
+right 200ms, between two numbers x notch | value 43 x3 | middle 43 x3 | ACT 40, input 41, input 42, input 43, change 43 x3
+right 200ms, between two numbers x small step | value 41 x3 | middle 41 x3 | ACT 40, input 41, change 41 x3
+right 200ms, between two numbers x finger | value 42 x3 | middle 42 x3 | ACT 40, input 41, input 42, change 42 x3
+right 200ms, between two numbers x key | value 41 x3 | middle 41 x3 | ACT 40, input 41, change 41 x3
+right 200ms, between two numbers x press | value 41 x3 | middle 41 x3 | ACT 40, PRESSED 41, input 41, change 41 x3
+right 200ms, between two numbers x adjustment | value 41 x3 | middle 41 x3 | ACT 40, input 41, change 41 x3
+right 200ms, between two numbers x write | value 600 x3 | middle 600 x3 | ACT 40 x3
+right 200ms, between two numbers x disabling | value 40 x3 | middle 40 x3 | ACT 40 x3
+right 200ms, between two numbers x CSS zoom | value 40 x3 | middle 40 x3 | ACT 40 x3
+right 200ms, between two numbers x the page's zoom | value 40 x3 | middle 40 x3 | ACT 40 x3
+right 200ms, between two numbers x hidden and shown | value 40 x3 | middle 40 x3 | ACT 40 x3
+right 200ms, on a number x notch | value 44 x3 | middle 44 x3 | input 41, change 41, ACT 41, input 42, input 43, input 44, change 44 x3
+right 200ms, on a number x small step | value 42 x3 | middle 42 x3 | input 41, change 41, ACT 41, input 42, change 42 x3
+right 200ms, on a number x finger | value 42 x3 | middle 42 x3 | input 41, change 41, ACT 41, input 42, change 42 x3
+right 200ms, on a number x key | value 42 x3 | middle 42 x3 | input 41, change 41, ACT 41, input 42, change 42 x3
+right 200ms, on a number x press | value 42 x3 | middle 42 x3 | input 41, change 41, ACT 41, PRESSED 42, input 42, change 42 x3
+right 200ms, on a number x adjustment | value 42 x3 | middle 42 x3 | input 41, change 41, ACT 41, input 42, change 42 x3
+right 200ms, on a number x write | value 600 x3 | middle 600 x3 | input 41, change 41, ACT 41 x3
+right 200ms, on a number x disabling | value 41 x3 | middle 41 x3 | input 41, change 41, ACT 41 x3
+right 200ms, on a number x CSS zoom | value 41 x3 | middle 41 x3 | input 41, change 41, ACT 41 x3
+right 200ms, on a number x the page's zoom | value 41 x3 | middle 41 x3 | input 41, change 41, ACT 41 x3
+right 200ms, on a number x hidden and shown | value 41 x3 | middle 41 x3 | input 41, change 41, ACT 41 x3
+right own way, after a step x notch | value 44 x3 | middle 44 x3 | input 41, ACT 41, input 42, input 43, input 44, change 44 x3
+right own way, after a step x small step | value 41 x3 | middle 41 x3 | input 41, ACT 41, change 41 x3
+right own way, after a step x finger | value 42 x3 | middle 42 x3 | input 41, ACT 41, input 42, change 42 x3
+right own way, after a step x key | value 42 x3 | middle 42 x3 | input 41, ACT 41, input 42, change 42 x3
+right own way, after a step x press | value 41 x3 | middle 41 x3 | input 41, ACT 41, PRESSED 41, change 41 x3
+right own way, after a step x adjustment | value 42 x3 | middle 42 x3 | input 41, ACT 41, input 42, change 42 x3
+right own way, after a step x write | value 600 x3 | middle 600 x3 | input 41, ACT 41 x3
+right own way, after a step x disabling | value 41 x3 | middle 41 x3 | input 41, ACT 41, change 41 x3
+right own way, after a step x CSS zoom | value 41 x3 | middle 41 x3 | input 41, ACT 41, change 41 x3
+right own way, after a step x the page's zoom | value 41 x3 | middle 41 x3 | input 41, ACT 41, change 41 x3
+right own way, after a step x hidden and shown | value 41 x3 | middle 41 x3 | input 41, ACT 41, change 41 x3
+right own way, after a key x notch | value 44 x3 | middle 44 x3 | input 41, change 41, ACT 41, input 40, input 41, input 42, input 44, change 44 x3
+right own way, after a key x small step | value 41 x3 | middle 41 x3 | input 41, change 41, ACT 41 x3
+right own way, after a key x finger | value 42 x3 | middle 42 x3 | input 41, change 41, ACT 41, input 42, change 42 x3
+right own way, after a key x key | value 42 x3 | middle 42 x3 | input 41, change 41, ACT 41, input 42, change 42 x3
+right own way, after a key x press | value 41 x3 | middle 41 x3 | input 41, change 41, ACT 41, PRESSED 41 x3
+right own way, after a key x adjustment | value 42 x3 | middle 42 x3 | input 41, change 41, ACT 41, input 42, change 42 x3
+right own way, after a key x write | value 600 x3 | middle 600 x3 | input 41, change 41, ACT 41 x3
+right own way, after a key x disabling | value 41 x3 | middle 41 x3 | input 41, change 41, ACT 41 x3
+right own way, after a key x CSS zoom | value 41 x3 | middle 41 x3 | input 41, change 41, ACT 41 x3
+right own way, after a key x the page's zoom | value 41 x3 | middle 41 x3 | input 41, change 41, ACT 41 x3
+right own way, after a key x hidden and shown | value 41 x3 | middle 41 x3 | input 41, change 41, ACT 41 x3
+WRONG holding, after a write x notch | value 504; 505 x2 | middle 504; 505 x2 | ACT 500, input 501, input 502, input 503, input 504, input 505, change 505 x2; ACT 500, input 501, input 502, input 503, input 504, change 504 | not 501 to 503 x3
+right holding, after a write x small step | value 501 x3 | middle 501 x3 | ACT 500, input 501, change 501 x3
+right holding, after a write x finger | value 503 x3 | middle 503 x3 | ACT 500, input 501, input 502, input 503, change 503 x3
+right holding, after a write x key | value 501 x3 | middle 501 x3 | ACT 500, input 501, change 501, input 502, input 501, change 501 x3
+right holding, after a write x press | value 501 x3 | middle 501 x3 | ACT 500, PRESSED 501, input 501, change 501, input 502, input 501, change 501 x2; ACT 500, PRESSED 501, input 501, change 501
+right holding, after a write x adjustment | value 501 x3 | middle 501 x3 | ACT 500, input 501, change 501, input 502, input 501, change 501 x3
+right holding, after a write x write | value 600 x3 | middle 600 x3 | ACT 500 x3
+right holding, after a write x disabling | value 500 x3 | middle 500 x3 | ACT 500 x3
+right holding, after a write x CSS zoom | value 500 x3 | middle 500; 500 (-1px) x2 | ACT 500 x3
+right holding, after a write x the page's zoom | value 500 x3 | middle 500 (-1px) x3 | ACT 500 x3
+right holding, after a write x hidden and shown | value 500 x3 | middle 500 x3 | ACT 500 x3
+right holding, after a zoom x notch | value 40 x3 | middle 40 x3 | ACT 40 x3
+right holding, after a zoom x small step | value 40 x3 | middle 40; 40 (-1px) x2 | ACT 40 x3
+right holding, after a zoom x finger | value 42 x3 | middle 42 x2; 42 (-1px) | ACT 40, input 41, input 42, change 42 x3
+right holding, after a zoom x key | value 41 x3 | middle 41 (-1px) x3 | ACT 40, input 41, change 41 x3
+right holding, after a zoom x press | value 41 x3 | middle 41; 41 (-1px) x2 | ACT 40, PRESSED 41, input 41, change 41 x3
+right holding, after a zoom x adjustment | value 41 x3 | middle 41; 41 (-1px) x2 | ACT 40, input 41, change 41 x3
+right holding, after a zoom x write | value 600 x3 | middle 600; 600 (-1px) x2 | ACT 40 x3
+right holding, after a zoom x disabling | value 40 x3 | middle 40 x2; 40 (-1px) | ACT 40 x3
+right holding, after a zoom x CSS zoom | value 40 x3 | middle 40 x3 | ACT 40 x3
+right holding, after a zoom x the page's zoom | value 40 x3 | middle 40; 40 (-1px) x2 | ACT 40 x3
+right holding, after a zoom x hidden and shown | value 40 x3 | middle 40 x3 | ACT 40 x3
+# marked: 1

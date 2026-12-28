@@ -7,12 +7,15 @@ import {
   createBox,
   createField,
   createPlainScroller,
+  getRange,
   getScroller,
+  glide,
   readMiddle,
   recordEvents,
   REST_MS,
   ROW,
   turnWheel,
+  whenFree,
   whenRested,
   whenStill,
   type Attributes,
@@ -42,6 +45,23 @@ function read(field: ScrollField, log: readonly string[]) {
 
 function unchanged({ value }: Attributes) {
   return { value, text: value, isInMiddle: true, log: [] };
+}
+
+/** Waits until a scroll container stands still for 4 frames. */
+async function whenPaused(scroller: HTMLElement): Promise<number> {
+  let top = scroller.scrollTop;
+
+  for (let still = 0; still < 4; still += 1) {
+    // oxlint-disable-next-line no-await-in-loop -- each frame follows the last
+    await nextFrame();
+
+    if (scroller.scrollTop !== top) {
+      top = scroller.scrollTop;
+      still = 0;
+    }
+  }
+
+  return top;
 }
 
 describe('A field under a CSS zoom', () => {
@@ -121,6 +141,7 @@ describe('A field under a CSS zoom', () => {
       const box = createBox('');
       const field = await createField({ value: '40' }, box);
       const log = recordEvents(field);
+      vi.advanceTimersByTime(REST_MS);
       await move(field);
       await whenStill(getScroller(field));
 
@@ -138,6 +159,176 @@ describe('A field under a CSS zoom', () => {
     },
   );
 });
+
+describe('A field of a fixed size at rest', () => {
+  // Its content box has the same size at each zoom.
+  it.each(ZOOMS)(
+    'should show its number in a list with loop after the zoom becomes %d',
+    async (zoom) => {
+      const box = createBox('');
+      const field = await createField(
+        { value: '40', max: '59', loop: '' },
+        box,
+      );
+      field.style.cssText = 'inline-size: 100px; block-size: 120px;';
+      const log = recordEvents(field);
+      await whenRested(field);
+
+      box.style.zoom = String(zoom);
+      await whenRested(field);
+
+      expect(read(field, log)).toStrictEqual({
+        value: '40',
+        text: '40',
+        isInMiddle: true,
+        log: [],
+      });
+    },
+  );
+});
+
+describe('A zoom that changes during an older scroll', () => {
+  it.each(
+    LISTS.flatMap((list) =>
+      ['', 'zoom: 1; transition: zoom 400ms;'].flatMap((css) =>
+        [0.8, 1.5].map((zoom) => ({ ...list, css, zoom })),
+      ),
+    ),
+  )(
+    'should keep the number that is reached in a list $list as the zoom becomes $zoom with "$css"',
+    async ({ attributes, css, zoom }) => {
+      const box = createBox(css);
+      const field = await createField(attributes, box);
+      const log = recordEvents(field);
+      const start = field.value;
+      await whenFree();
+      await glide(getScroller(field), 13, 4);
+      // Outside a frame's own work, the scroll event comes before the observer.
+      await new Promise((resolve) => {
+        setTimeout(resolve);
+      });
+
+      box.style.zoom = String(zoom);
+      await glide(getScroller(field), 13, 8);
+      await whenRested(field);
+
+      // Three rows are the whole way of the scroll.
+      const { value } = field;
+      expect(value).toBeGreaterThan(start);
+      expect(value).toBeLessThanOrEqual(start + 3);
+      expect(readMiddle(field).text).toBe(String(value));
+      expect(Math.abs(readMiddle(field).offset)).toBeLessThanOrEqual(1);
+      expect(log.at(-1)).toBe(`change ${value}`);
+      expect(countChanges(log)).toBe(1);
+      expect(log).toHaveLength(value - start + 1);
+    },
+  );
+});
+
+// An engine without `currentCSSZoom` doesn't tell the field of the zoom, so the
+// field holds nothing there.
+describe.runIf('currentCSSZoom' in Element.prototype)(
+  'An act after a change of the zoom',
+  () => {
+    const ATTRIBUTES = { value: '5000', max: '10000' };
+
+    const pressKey = (field: ScrollField) => {
+      getRange(field).dispatchEvent(
+        new KeyboardEvent('keydown', {
+          key: 'ArrowDown',
+          bubbles: true,
+          cancelable: true,
+          composed: true,
+        }),
+      );
+    };
+    const pressNext = (field: ScrollField) => {
+      const next = [...getScroller(field).children].find(
+        (cell) =>
+          cell instanceof HTMLElement && cell.dataset['text'] === '5001',
+      )!;
+
+      for (const type of ['mousedown', 'mouseup', 'click']) {
+        next.dispatchEvent(
+          new MouseEvent(type, { bubbles: true, cancelable: true }),
+        );
+      }
+    };
+
+    it.each([
+      { name: 'a key', act: pressKey, frames: 0, when: 'in the same task' },
+      { name: 'a press', act: pressNext, frames: 0, when: 'in the same task' },
+      { name: 'a key', act: pressKey, frames: 3, when: 'some frames later' },
+      { name: 'a press', act: pressNext, frames: 3, when: 'some frames later' },
+    ])(
+      'should put the number of $name in the middle at once, $when',
+      async ({ act, frames }) => {
+        const box = createBox('');
+        const field = await createField(ATTRIBUTES, box);
+        const log = recordEvents(field);
+        await whenFree();
+
+        box.style.zoom = '1.5';
+
+        for (let frame = 0; frame < frames; frame += 1) {
+          // oxlint-disable-next-line no-await-in-loop -- each frame follows the last
+          await nextFrame();
+        }
+
+        act(field);
+        const { text, offset } = readMiddle(field);
+
+        expect({ text, isInMiddle: Math.abs(offset) <= 1 }).toStrictEqual({
+          text: '5001',
+          isInMiddle: true,
+        });
+
+        await glide(getScroller(field), 13, 8);
+        await whenRested(field);
+
+        expect(read(field, log)).toStrictEqual({
+          value: '5001',
+          text: '5001',
+          isInMiddle: true,
+          log: ['input 5001', 'change 5001'],
+        });
+      },
+    );
+
+    it(
+      'should take a notch only after it has stood still',
+      { tags: ['playwright'] },
+      async () => {
+        const box = createBox('');
+        const field = await createField({ value: '40' }, box);
+        const log = recordEvents(field);
+        await whenFree();
+        // The zoom changes as the notch comes, before the field has its event.
+        field.addEventListener(
+          'wheel',
+          () => {
+            box.style.zoom = '1.5';
+            getScroller(field).dispatchEvent(new Event('scroll'));
+          },
+          { once: true, capture: true, passive: true },
+        );
+
+        await turnWheel(field, NOTCH);
+        const held = read(field, [...log]);
+        await turnWheel(field, NOTCH);
+
+        expect(held).toStrictEqual({
+          value: '40',
+          text: '40',
+          isInMiddle: true,
+          log: [],
+        });
+        expect(field.value).toBeGreaterThan(41);
+        expect(countChanges(log)).toBe(1);
+      },
+    );
+  },
+);
 
 describe('A press under a zoom and a transform', () => {
   const STYLES = [
@@ -217,6 +408,7 @@ describe('A press under a zoom and a transform', () => {
   it('should go to a number that is released while the rows move', async () => {
     const field = await createStyled('');
     const [x, y] = centreOf(field);
+    await whenFree();
     await commands.pointerPress(x, y);
     getScroller(field).scrollTo({ top: 42 * ROW, behavior: 'instant' });
     await nextFrame();
@@ -249,6 +441,56 @@ describe('A notch under a CSS zoom', { tags: ['playwright'] }, () => {
       const first = Math.ceil((plain.scrollTop - 1) / ROW);
       expect(first).toBeGreaterThan(40);
       expect([first, first + 1]).toContain(field.value);
+      expect(Math.abs(readMiddle(field).offset)).toBeLessThanOrEqual(1);
+      expect(countChanges(log)).toBe(1);
+    },
+  );
+
+  it.runIf('currentCSSZoom' in Element.prototype).each(
+    [0.5, 0.8, 2].flatMap((zoom) => [
+      { zoom, count: 2 },
+      { zoom, count: 3 },
+    ]),
+  )(
+    "should go as far as the browser at $zoom, or one number more or less, after $count notches that come during the field's own way",
+    async ({ zoom, count }) => {
+      const box = createBox(
+        `display: flex; gap: 8px; inline-size: max-content; zoom: ${zoom};`,
+      );
+      const plain = await createPlainScroller(box);
+      const field = await createField({ value: '40', max: '1000' }, box);
+      const scroller = getScroller(field);
+      const log = recordEvents(field);
+      await commands.wheel(...centreOf(plain), NOTCH);
+      await whenStill(plain);
+
+      for (let notch = 1; notch < count; notch += 1) {
+        const from = scroller.scrollTop;
+        // oxlint-disable no-await-in-loop -- each notch follows the last
+        await commands.wheel(...centreOf(field), NOTCH);
+        // The field is on its own way to a number once it leaves the place that
+        // the notch brought it to.
+        await expect
+          .poll(() => scroller.scrollTop, { interval: 5 })
+          .not.toBe(from);
+        const reached = await whenPaused(scroller);
+        await expect
+          .poll(() => scroller.scrollTop, { interval: 5 })
+          .not.toBe(reached);
+        // oxlint-enable no-await-in-loop
+      }
+
+      await turnWheel(field, NOTCH);
+
+      // Each notch starts from the number that the field was going to.
+      const way = plain.scrollTop - 40 * ROW;
+      let first = 40;
+
+      for (let notch = 0; notch < count; notch += 1) {
+        first = Math.ceil((first * ROW + way - 1) / ROW);
+      }
+
+      expect(Math.abs(field.value - first)).toBeLessThanOrEqual(1);
       expect(Math.abs(readMiddle(field).offset)).toBeLessThanOrEqual(1);
       expect(countChanges(log)).toBe(1);
     },

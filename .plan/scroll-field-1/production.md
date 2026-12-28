@@ -2,7 +2,7 @@
 
 The implementer's report on `mx-scroll-field` (#956), 2026-12-28, by the [plan](scroll-field-plan.md) and [`repo:RD-225`](../decisions/RD-225.md), on `material-x/scroll-field-1`. The prototype's report is [prototype-p1.md](prototype-p1.md).
 
-**Status: done, with the [site's part](#the-sites-part)** (`repo:RD-262`), in #1205. The [feature proof](../reviews/scroll-field-1/feature-proof-claude.md) at `d027aed9d` had four findings, and [their repairs](#the-repairs-after-the-feature-proof) are in. Its recheck is owed.
+**Status: done, with the [site's part](#the-sites-part)** (`repo:RD-262`), in #1205. The [feature proof](../reviews/scroll-field-1/feature-proof-claude.md) at `d027aed9d` had four findings, and [their repairs](#the-repairs-after-the-feature-proof) are in. The [recheck](../reviews/scroll-field-1/recheck-claude.md) had four findings, and [their repairs](#the-repairs-after-the-recheck-unfinished) are unfinished.
 
 ## What is built
 
@@ -105,6 +105,32 @@ Written 2026-12-28, on the plan's [list](scroll-field-plan.md#the-implementers-l
 - In WebKit, Shift with the wheel scrolls a plain container down, so the field follows it there.
 
 **The suites,** in Chromium, Firefox and WebKit: the field's five files, and the suites that go over all elements, among them `axe`, `traits-baseline`, `forwarded-slots`, `reduced-motion`, `forced-colors` and `core/hidden`. The merge left two lines out of the baseline of the elements' shapes, one for the side sheet's trait and one for the field's, because each came on its own branch. They are in now. The site's `components`, `roadmap`, `spec-page` and `home` rows pass. Two needed this unit's text again: 31 components have a page, with the side sheet's, and the check of a tile's preview now passes over a press target whose pseudo-element paints nothing.
+
+## The repairs after the recheck, unfinished
+
+Paused on 2026-12-28 by the owner. They follow the plan's [list](scroll-field-plan.md#the-implementers-list-after-the-recheck) and the fifth amendment of `repo:RD-225`.
+
+**Done:**
+
+- `main` at `2fff6f9a6` is merged. The site has 35 components: the 34 of `repo:RD-272`, and Scroll fields by `repo:RD-262`. Its `components`, `roadmap`, `spec-page` and `home` rows pass. In `search`, one row found no result within its second on a busy machine, and its repeat was stopped.
+- The two rules are in `useScrolling.ts`. `deltaY` is still divided by a zoom above 1, because that is the least that the browser can scroll. The `scrollend` compares the zoom too: in Firefox, a value went back without it.
+- The rows S23, S25, S27, S28 and S29, and the probe `pairs.ts`. The architect decided its marked pairs, and the plan and `RD-225` have his texts.
+- `pairs.ts` in Chromium ([output](checks/pairs-chromium.txt)) and Firefox ([output](checks/pairs-firefox.txt)): only the known limit is marked.
+- 15 of 23 mutations fail a row ([output](checks/hold-mutations.txt)). Two of S27 didn't, and a row for them was added after them. One wasn't applied, and its text is now right. Five of S25 have no result.
+
+**Not verified:**
+
+- **The probes that ran after 22:47:** `pairs.ts` in [WebKit](checks/pairs-webkit.txt), the times of Firefox's pair after a write, `proof-repair.ts` and `recheck-repair.ts` ([output](checks/hold-wheel.txt)). The package that they load was rebuilt while a mutation was in the source. The architect's texts on WebKit's five pairs, and the times in Firefox, rest on them.
+- **Two readings of `recheck-repair.ts` in Firefox are wrong if they come again.** A zoom of 1.5 and ArrowDown in one task ended on 3334 in place of 5001, and on 8 in place of 41 with `loop`. After a disabling, three notches ended on 42 in one of three runs. The mutation without the comparison at a key is the likely cause of the first, which nobody has checked.
+- The row _should give its change within the rest, and stay, during an older scroll that outlasts it on a disabled field_ failed in its only run, which had another mutation in the source.
+
+**Next:**
+
+1. Restore a clean build of material-x. Run nothing that builds it beside `probes/hold-mutations.ts`.
+2. Run the new row on the clean source, then the mutations again, with `offsetHeight` as the row's height in WebKit.
+3. Run the unverified probes again, and `way-back-control.ts`, `second-notch.ts`, `step-in-own-way.ts`, `going-on.ts`, `firefox-finger.ts` and the review's `zoom.ts`. Send WebKit's readings to the architect if they differ.
+4. Run the field's five files, the suites that go over all elements, and the site's `search` rows. Merge `main` again.
+5. Lint, the legacy scan, the status of `RD-225`'s fifth amendment, Firefox's prevented notch in the section above, and the report in place of this section.
 
 ## The site's part
 
