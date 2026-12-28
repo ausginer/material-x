@@ -2,7 +2,7 @@
 
 **Status: decided as [`repo:RD-221`](../decisions/RD-221.md), with [the owner's answers](#the-owners-answers-2026-12-22) to its four questions.** Written by the architect on 2026-12-22, on the coordinator's task for #937, a member of epic #420, on `material-x/side-sheets-1` from `main` at `a016182f9`. **Checked against `main` at `a07c4ddc2` on 2026-12-26** ([what changed](#what-main-changed-by-2026-12-26)). Where the decision and this plan differ, the decision governs. Size: large.
 
-**What comes next:** the implementer's repair, which the [answers to the second recheck](#answers-to-the-second-recheck) state, and then a recheck of it. #1164 [implements](implementation-report.md) this plan, and the [second recheck](../reviews/side-sheets-1/recheck-2-claude.md) of 2026-12-28 found the earlier findings repaired and two new ones, both on this plan. No prototype came first ([why](#no-prototype)), and no question is open.
+**What comes next:** the merge of #1164, once #1165's images are on the branch and `verify` passes on the head after them. [The closure](#the-closure-of-the-units-findings-2026-12-28) is accepted on that condition, and says what is owed afterwards. #1164 [implements](implementation-report.md) this plan. No prototype came first ([why](#no-prototype)), and no question is open.
 
 ## What a page and its users see
 
@@ -517,6 +517,45 @@ By the architect, 2026-12-28, on the [second recheck](../reviews/side-sheets-1/r
 **The recheck** reads S8's and S22's changed rows in the three engines, the witness, and the page's text. It needs no new search for kinds of elements: the promise for a text field and its code don't change.
 
 **What the plan said before these answers,** in full [at `13370fa3f`](https://github.com/ausginer/material-x/blob/13370fa3f/.plan/side-sheets-1/side-sheets-plan.md): _What comes next_ was the repair of the first recheck's findings and a recheck. S8 had focus on the page that `showModal()` _"moves into the sheet"_, and S22 had focus _"on the sheet's first control, and not on the opener"_. The witness on `focusDialog()` didn't exist, and the documentation's bullet named the answers to the first recheck alone.
+
+## The closure of the unit's findings, 2026-12-28
+
+**Accepted by an architect who wrote none of the unit's contracts, at `3e362b8fd`,** the last commit that changes more than records, on the coordinator's task. The head was then `c2a85c36b`, which adds the third recheck. **The condition:** #1165 merges into the branch, and `verify` passes on the head after it. The contract is `repo:RD-221` with its amendments up to the fourth of 2026-12-28, and this plan, as they are at that commit. #937 has no `tier:` label, so no _Accepted for closure_ comment is due on it ([findings.md](../../.agents/docs/findings.md#closing)), and #1164's `Closes #937` closes it.
+
+| Finding | Tier | Repaired, by the review that read it |
+| --- | --- | --- |
+| `reviewer-1`, `reviewer-3`, `reviewer-4` | A | The [recheck](../reviews/side-sheets-1/recheck-claude.md) |
+| `reviewer-2` | A | The same, but for a frame, which `reviewer-9` and `reviewer-11` took over |
+| `reviewer-5`, `reviewer-6` | B | The same |
+| `reviewer-7` | A | The same |
+| `reviewer-8` | C | The same |
+| `reviewer-9`, `reviewer-10` | A | The [second recheck](../reviews/side-sheets-1/recheck-2-claude.md), by the narrower property 7 |
+| `reviewer-11`, `reviewer-12` | B | The same |
+| `reviewer-13` | C | The same |
+| `reviewer-14`, `reviewer-15` | A | The [third recheck](../reviews/side-sheets-1/recheck-3-claude.md) |
+
+**The narrower property 7 is a sound answer, and not a way around the findings.** It keeps the need that the change of variant has, a person who types. For any other focus in the sheet, focus stays in the sheet, and when a change has to move it, no control gets it. The documentation page tells a page what to look at. The date field is the one case known that can still leave a wrong value, when a page changes the variant while the field has focus. A plain `blur()` and `focus()` does the same to it, no API lets the sheet prevent it, and the page is told to leave that change out.
+
+**What it rests on:**
+
+- **The reviews.** The third recheck has no finding. The coordinator says that the owner read the smaller promise and raised nothing.
+- **`verify`.** Run [52260631602](https://github.com/ausginer/material-x/actions/runs/52260631602), on `3e362b8fd`, fails on V1 to V5 alone, for want of their images: 17361 rows pass and 39 are skipped. Its `firefox` and `webkit` jobs don't run on a pull request, so those two engines rest on the third recheck's own runs. The run on `c2a85c36b` was in progress.
+- **The images.** The five files that this run drew have the `sha256sum` of #1165's at `07ebf2152`, which the `baselines` pass approved.
+- **The architect's own reading,** with no test run. In `useDialogLayer.ts`, focus that a change has to move goes to the dialog, in each branch, and `side-sheet.ts` calls `focusDialog()` at an opening alone. S22's rows press Space and Tab after the change. The documentation page has the text of the [answers](#answers-to-the-second-recheck), and no code for a date field.
+- **`main` at `994d493ea`,** which the branch has merged. It was still `main`'s head.
+
+**Known, and with findings of their own:** an `<iframe>` that the page marks with `autofocus` doesn't keep focus when a sheet opens (#1198), and the focus ring of a modal sheet as wide as the window is drawn outside it (#1195). Both name `mx-side-sheet`. The first is a fault of `focusDialog()`, which `main` has, and not of this unit.
+
+**Not covered,** as the reviews say: a screen reader, Safari itself, a real touch device and an input method in Firefox and WebKit.
+
+**Owed, and no reason to hold the merge:**
+
+- **An amendment of #1198, before its repair starts.** Its property 1 says that `RD-221` property 7 promises a field in a frame its typing at a change to the modal sheet. The third amendment of 2026-12-28 took that promise away, so the architect amends or removes that property and its witness.
+- **The links** in #1198 and #944 to this unit's files on `material-x/side-sheets-1`, which the architect amends to `main` after the merge ([findings.md](../../.agents/docs/findings.md#links)). A link breaks if the branch is deleted first.
+- **The [texts for the project's documents](#texts-for-the-projects-documents),** in a unit of their own.
+- **A row of `mx-dialog` that failed once in WebKit** in the third recheck's run, on a busy machine, and then passed four times: _"should focus a text with tabindex="0" at the opening, and scroll from the keyboard"_, from #1196. No open issue names it. If it fails again, it needs one.
+
+Before the acceptance, _What comes next_ said: _"the implementer's repair, which the answers to the second recheck state, and then a recheck of it."_ It also said that the second recheck found the earlier findings repaired and two new ones, both on this plan.
 
 ## Not read
 
