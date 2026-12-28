@@ -1,5 +1,7 @@
 # The focus after a dialog, with no focus moved at a `click`: work list
 
+**On hold since 2026-12-28** with #1170, by the [split](split-work-list.md) of #1189. Nobody implements this list.
+
 By the architect on 2026-12-28, for the implementer of [#1170](https://github.com/ausginer/material-x/issues/1170) r7, on `material-x/focus-and-state-1`. It answers proof-6 to proof-9 of the [second recheck](../reviews/focus-and-state-1/recheck-2-claude.md) and replaces the [last list](lent-focus-work-list.md). The properties are in [`repo:RD-155`](../decisions/RD-155.md) properties 8, 11 and 12, as amended a twenty-fifth time, and in [`repo:RD-263`](../decisions/RD-263.md), as amended a third time. The witnesses are in #1170. This list restates neither.
 
 **The approach:** the element that has the focus keeps it through the `click`. When a dialog closes the tooltip or the menu around it, the closed part keeps its content focusable, unseen, until the browser gives the focus back, and then focuses the anchor or the element that opened the menu. The [form](probes/kept-focus.patch.txt) does it in the three engines ([readings](checks/kept-focus.txt)). It is one form that works, not a draft of the code. It is shorter than the code that it replaces.
