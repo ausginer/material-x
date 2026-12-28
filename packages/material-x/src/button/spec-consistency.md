@@ -74,7 +74,7 @@ Exact match. The press moves on the `md.comp.button.<size>.pressed.container.cor
 
 ### Disabled colors
 
-Spec uses on-surface based disabled tokens; implementation renders container = on-surface @ **10%** and label = on-surface @ **38%** for both filled and elevated. ✅
+Spec uses on-surface based disabled tokens; implementation renders container = on-surface @ **10%** and label = on-surface @ **38%** for both filled and elevated. A checked `mx-switch-button` that is disabled has the same colors in every style. ✅
 
 ## Deltas / gaps ⚠️
 

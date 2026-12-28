@@ -22,9 +22,15 @@ const UNMIRRORED_ARIA: readonly string[] = [
  * Names and describes `input` by the host, and gives it the host's
  * `valuetext` while the host has no `aria-valuetext`.
  *
- * The name's sources, in order, are the host's `aria-labelledby`, the elements
- * assigned to `labelSlot`, the host's `aria-label`, which `useARIA` mirrors, and
+ * The name's sources, in order, are the host's `aria-labelledby`, the content
+ * that reaches `labelSlot`, the host's `aria-label`, which `useARIA` mirrors, and
  * the host's `<label>`s. `label`, the slot's container, names the input.
+ *
+ * Content without text may still have a name, such as an image with an `alt`,
+ * and only the browser knows it. The input then refers to `label` and to what
+ * follows it in the order: the browser adds nothing for a `label` without a
+ * name, and takes the `aria-label` when no referenced element has one. Text that
+ * such content gets later in place is in the name at once.
  */
 export function useSliderARIA(
   host: ControlledElement & SliderLike,
@@ -51,18 +57,22 @@ export function useSliderARIA(
   });
 
   const resolveReferences = useARIAReferences(host, [input], [input], () => {
-    if (labelSlot.assignedElements().length > 0) {
+    const content = labelSlot.assignedNodes({ flatten: true });
+
+    if (content.some(({ textContent }) => textContent?.trim())) {
       return [label];
     }
 
     // oxlint-disable-next-line typescript/no-unsafe-type-assertion
-    return host.ariaLabel?.trim()
-      ? null
+    const labels = host.ariaLabel?.trim()
+      ? []
       : ([...innards.labels] as HTMLLabelElement[]);
+
+    return content.length > 0 ? [label, ...labels] : labels;
   });
 
   labelSlot.addEventListener('slotchange', resolveReferences);
-  // The page may have added a `<label>` or a referenced element since the last
-  // change.
+  // Since the last change, the page may have added a `<label>` or a referenced
+  // element, or changed the slot's text in place.
   input.addEventListener('focus', resolveReferences);
 }

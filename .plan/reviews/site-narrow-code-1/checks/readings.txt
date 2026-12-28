@@ -1,0 +1,44 @@
+Readings of the feature proof of #1162 at bfe39d9b2, 2026-12-26.
+
+== The affected files, unmutated, on one full build of the suite's own global setup
+clean chromium: passed 370/370, failed 0; code-card 24/24 passed, components 224/224 passed, highlight 59/59 passed, narrow-code 63/63 passed
+
+clean firefox: passed 367/370, failed 1; code-card 24/24 passed, components 221/224 failed, highlight 59/59 passed, narrow-code 63/63 passed
+  components: failed: CC4: the section bar should draw as selected only the tab of the section shown in each frame of a load of #accessibility-title that arrives in parts, with the script held :: Error: expected false to be true // Object.is equality /     at Assertion.__VITEST_RESOLVES__ (file://<scratch>/copy/node_modules/vitest/dist/chunks/index.CZzC1gGg.js:2149:33) /     at Assertion.propertyGetter (file://<scratch>/copy/node_modules/chai/index.js:1607:27) /     at Reflect.get (<anonymous>) /     at Object.proxyGetter [as get] (file://<scratch>/copy/node_modules/chai/index.js:1696:22) /
+  components: skipped: #853: the extended FAB opens to the right, to the left and down should open each FAB to its side, its icon still and nothing else moving, and close it, by a pen that hovers :: 
+  components: skipped: #853: the extended FAB opens to the right, to the left and down should open each FAB to its side, its icon still and nothing else moving, and close it, by a pen that can't hover :: 
+
+clean webkit: passed 368/370, failed 0; code-card 24/24 passed, components 222/224 passed, highlight 59/59 passed, narrow-code 63/63 passed
+  components: skipped: #853: the extended FAB opens to the right, to the left and down should open each FAB to its side, its icon still and nothing else moving, and close it, by a pen that hovers :: 
+  components: skipped: #853: the extended FAB opens to the right, to the left and down should open each FAB to its side, its icon still and nothing else moving, and close it, by a pen that can't hover :: 
+
+== The failed CC4 row alone in Firefox, with its two neighbors, five times: 15 of 15 passed, at load averages of 16 to 22
+
+== probes/pieces.ts.txt: 29 pages, a selection at 412px, 35 widths from 360 to 598px, and at 360, 412 and 599px
+the place of each character with the plan's ">" element and rule, and with the texts drawn inline
+gtDiffers and textRuleDiffers count the page and width pairs, of 87, in which a character moved.
+chromium 158.0.8127.18 {"pages":29,"gtDiffers":0,"textRuleDiffers":0,"past":0,"selectionChars":29,"selectionIsMarkup":0,"selectionBreaks":29,"widthsRead":1015}
+firefox 159.0 {"pages":29,"gtDiffers":0,"textRuleDiffers":0,"past":0,"selectionChars":29,"selectionIsMarkup":2,"selectionBreaks":0,"widthsRead":1015}
+webkit 27.2 {"pages":29,"gtDiffers":0,"textRuleDiffers":0,"past":0,"selectionChars":29,"selectionIsMarkup":0,"selectionBreaks":29,"widthsRead":1015}
+
+== probes/columns.ts.txt: the largest distance of a line's first character from its column, in characters, by depth, at 412px
+chromium {"0":0,"1":-0.001,"2":-0.001,"3":-0.002}
+firefox {"0":0,"1":0,"2":0,"3":0}
+webkit {"0":0,"1":-0.09,"2":-0.091,"3":-0.092}
+The same at a device scale of 1 and of 3.
+
+== probes/sh1-cost.ts.txt: the CPU time (ms) of parsing the 115 built pages and walking them three times, and their elements
+with the unit's pieces [3612, 123388], [3700, 123388], [3694, 123388], [4441, 123388]
+without them           [3778, 123012], [4465, 123012], [3625, 123012], [3674, 123012]
+gzip bytes that the pieces add to a component page: mean 29.9, at most 56, over 29 pages
+
+== SH1's first test in verify's chromium job, whose limit is 30000 ms
+51985857424 pull_request repo/coordinator-cancelled-1   17391 ms
+51983222583 merge_group  #1146                          17499 ms
+51976006100 merge_group  #1145                          17569 ms
+51978364436 merge_group  #1134                          17848 ms
+51983088127 pull_request material-x/fab-menu-1          21996 ms
+51981406669 merge_group  #1141                          24618 ms
+51983733370 pull_request repo/documents-1               29469 ms (that branch changes no file of packages/site)
+51984271506 pull_request repo/site-narrow-code-1        timed out at 30084 ms, the run's only failure of 17527 tests
+Here: 3965 ms in Chromium, 5369 ms in Firefox, 4819 ms in WebKit
