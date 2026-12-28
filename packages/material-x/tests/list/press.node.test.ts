@@ -46,9 +46,9 @@ describe('repo:RD-164 properties 5 and 8: the registered names', () => {
       ],
     ],
     [
-      'src/fab/space.runtime.ts',
-      'fab/space.runtime.js',
-      ['fab/styles/default/main.css.js', 'fab/styles/extended/main.css.js'],
+      'src/fab/unfold.runtime.ts',
+      'fab/unfold.runtime.js',
+      ['fab/styles/extended/main.css.js'],
     ],
   ])(
     'should register in %s the names that the built sheets use',

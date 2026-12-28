@@ -1,7 +1,7 @@
 /**
  * How the box of an extended FAB moves between closed and open: its label's
- * column (#1186) and its inline padding (#1177), and from which padding a FAB
- * that becomes extended starts (#1177). The transitions are held at a time, so
+ * column (#1186) and its inline padding (#1177), under a CSS `zoom` too, and
+ * from which padding a FAB that becomes extended starts (#1177). The transitions are held at a time, so
  * a row reads what an engine draws there and not a frame.
  */
 import { afterEach, describe, expect, it } from 'vitest';
@@ -18,16 +18,26 @@ const HELD = [30, 80] as const;
 /** A time, in ms, at which a motion has just started. */
 const STARTED = 20;
 
+const ZOOM = 1.5;
+
 afterEach(() => {
   document.body.replaceChildren();
+  document.body.style.removeProperty('zoom');
 });
 
 async function create(
   tag: 'mx-fab' | 'mx-link-fab',
   size: string,
   extended?: Form,
+  zoomed?: 'ancestor' | 'FAB',
 ): Promise<HTMLElement> {
   const fab = document.createElement(tag);
+
+  if (zoomed) {
+    const target = zoomed === 'FAB' ? fab : document.body;
+    target.style.setProperty('zoom', String(ZOOM));
+  }
+
   fab.innerHTML =
     '<mx-icon slot="icon" aria-hidden="true">add</mx-icon>Compose';
   fab.setAttribute('size', size);
@@ -58,6 +68,18 @@ function paddingOf(fab: HTMLElement): readonly [left: number, right: number] {
   );
 
   return [Number.parseFloat(paddingLeft), Number.parseFloat(paddingRight)];
+}
+
+/**
+ * The FAB's inline padding before its icon and its width, as they are drawn.
+ * A computed length leaves the `zoom` out.
+ */
+function drawnOf(fab: HTMLElement): readonly [padding: number, width: number] {
+  return [
+    fab.querySelector('mx-icon')!.getBoundingClientRect().left -
+      fab.shadowRoot!.querySelector('.host')!.getBoundingClientRect().left,
+    widthOf(fab),
+  ];
 }
 
 /**
@@ -198,4 +220,41 @@ describe.each(
       ),
     ).toEqual([true, true]);
   });
+});
+
+describe('#1177: large mx-fab from closed to open under a zoom', () => {
+  it.each(['ancestor', 'FAB'] as const)(
+    'should have its inline padding and its width at each time multiplied once by a zoom on the %s',
+    async (zoomed) => {
+      const [closed] = drawnOf(await create('mx-fab', 'large', 'closed'));
+      document.body.replaceChildren();
+      const [open] = drawnOf(await create('mx-fab', 'large', 'open'));
+      document.body.replaceChildren();
+      const unzoomed = readHeld(
+        await create('mx-fab', 'large', 'closed'),
+        'open',
+        false,
+        drawnOf,
+      );
+      document.body.replaceChildren();
+
+      const drawn = readHeld(
+        await create('mx-fab', 'large', 'closed', zoomed),
+        'open',
+        false,
+        drawnOf,
+      );
+
+      // The row's condition: the padding is on its way at each time.
+      expect(
+        unzoomed.map(([padding]) => padding < closed && padding > open),
+      ).toEqual([true, true]);
+      expect(drawn).toEqual(
+        unzoomed.map(([padding, width]): unknown => [
+          expect.closeTo(padding * ZOOM, 1),
+          expect.closeTo(width * ZOOM, 0),
+        ]),
+      );
+    },
+  );
 });

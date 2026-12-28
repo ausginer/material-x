@@ -59,7 +59,7 @@ function readTransitions(element: HTMLElement): string[] {
 describe.each(['mx-fab', 'mx-link-fab'] as const)(
   'extended %s transitions',
   (tag) => {
-    it('should transition only the level, the columns, the gap and the inline spaces of its anchor, with the unfold duration and easing', async () => {
+    it('should transition only the level, the columns, the gap and the unfolding of its anchor, with the unfold duration and easing', async () => {
       const element = create(tag, 'open');
       element.style.setProperty('--md-fab-unfold-duration', '123ms');
       element.style.setProperty('--md-fab-unfold-easing', 'linear');
@@ -75,7 +75,7 @@ describe.each(['mx-fab', 'mx-link-fab'] as const)(
         transitionDuration,
         transitionTimingFunction,
       ]).toEqual([
-        '--_level, grid-template-columns, gap, --_inline-start-space, --_inline-end-space',
+        '--_level, grid-template-columns, gap, --_unfolded',
         '0.123s',
         'linear',
       ]);
@@ -92,17 +92,15 @@ describe.each(['mx-fab', 'mx-link-fab'] as const)(
       expect([after === before, readTransitions(element)]).toEqual([false, []]);
     });
 
-    it('should transition the columns, the gap and the inline spaces of its anchor and the opacity of its label when it opens', async () => {
-      // Only the large size's closed padding differs from its open spaces
-      // (#706), so its inline spaces are the ones that have a transition to run.
+    it('should transition the columns, the gap and the unfolding of its anchor and the opacity of its label when it opens', async () => {
+      // The size whose inline padding differs between closed and open (#706).
       const element = create(tag, 'closed', 'large');
       await nextFrame();
       applyStyle(element);
       element.setAttribute('extended', 'open');
 
       expect(readTransitions(element)).toEqual([
-        'host:--_inline-end-space',
-        'host:--_inline-start-space',
+        'host:--_unfolded',
         'host:column-gap',
         'host:grid-template-columns',
         'host:row-gap',
@@ -110,17 +108,15 @@ describe.each(['mx-fab', 'mx-link-fab'] as const)(
       ]);
     });
 
-    it('should transition the columns, the gap and the inline spaces of its anchor and the opacity of its label when it closes', async () => {
-      // Only the large size's closed padding differs from its open spaces
-      // (#706), so its inline spaces are the ones that have a transition to run.
+    it('should transition the columns, the gap and the unfolding of its anchor and the opacity of its label when it closes', async () => {
+      // The size whose inline padding differs between closed and open (#706).
       const element = create(tag, 'open', 'large');
       await nextFrame();
       applyStyle(element);
       element.setAttribute('extended', 'closed');
 
       expect(readTransitions(element)).toEqual([
-        'host:--_inline-end-space',
-        'host:--_inline-start-space',
+        'host:--_unfolded',
         'host:column-gap',
         'host:grid-template-columns',
         'host:row-gap',

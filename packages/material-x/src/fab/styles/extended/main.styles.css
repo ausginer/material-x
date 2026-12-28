@@ -17,11 +17,22 @@
     transition: var(--md-fab-unfold-duration, var(--_unfold-duration))
       var(--md-fab-unfold-easing, var(--_unfold-easing));
     /* The level's transition, which the default sheet declares on this element,
-     * stays in the list. The two spaces move the inline padding, which reads
-     * them in the default sheet. */
-    transition-property:
-      --_level, grid-template-columns, gap, --_inline-start-space,
-      --_inline-end-space;
+     * stays in the list. */
+    transition-property: --_level, grid-template-columns, gap, --_unfolded;
+    /*
+     * Closed, the FAB's square; open, the extended size's spaces (#706). The
+     * registered number moves the inline padding, which has no transition of
+     * its own: while the level moves, WebKit gives a moving padding its end
+     * value at once.
+     */
+    padding-inline: calc(
+        var(--_square-space) + (var(--_leading-space) - var(--_square-space)) *
+          var(--_unfolded)
+      )
+      calc(
+        var(--_square-space) + (var(--_trailing-space) - var(--_square-space)) *
+          var(--_unfolded)
+      );
   }
 
   .icon {
@@ -46,10 +57,7 @@
   .host {
     grid-template-columns: var(--md-fab-icon-size, var(--_icon-size)) 1fr;
     gap: var(--md-fab-icon-label-space, var(--_icon-label-space));
-    /* Open, the box draws the extended size's spaces; closed, the FAB's
-     * square (#706). */
-    --_inline-start-space: var(--_leading-space);
-    --_inline-end-space: var(--_trailing-space);
+    --_unfolded: 1;
   }
 
   .label {
@@ -71,5 +79,6 @@
     --_label-text-line-height: initial;
     --_leading-space: initial;
     --_trailing-space: initial;
+    --_unfolded: initial;
   }
 }
