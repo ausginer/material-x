@@ -1,0 +1,261 @@
+Read at d93f3a0b1 on 2026-12-28, in a copy of slot h, one engine at a time. Other sessions used the machine.
+Chromium 158.0.8127.18, Firefox 159.0, WebKit 27.2.
+
+## 1. The control's name in each engine's own accessibility tree (probes/names.ts.txt), on built packages
+"Page" and "Two" are the <label>s, "Aria" the aria-label, "Ref" the referenced element, "Own" and "Pic" what is in the label slot.
+One value where the three engines agree, else one for each. An empty string is no name; Firefox's null is written as "".
+"before" is the slider's source at 24ce67d9d, and is printed where it differs. The compact table is made from the probe's output.
+<label for> | nothing                                              "Page"
+<label for> | an empty element                                     "Page"   before: ""
+<label for> | a space                                              "Page"   before: ""
+<label for> | a no-break space                                     "  Page"   before: " "
+<label for> | a line break and a comment                           "Page"   before: ""
+<label for> | nested empty elements                                "Page"   before: ""
+<label for> | a <br>                                               chr " Page", ff "Page", wk "Page"   before: ""
+<label for> | two empty elements                                   "Page"   before: ""
+<label for> | an image with an empty alt                           "Page"   before: ""
+<label for> | forwarded twice, white space                         "Page"   before: ""
+<label for> | forwarded, an empty slot in the fallback             "Page"
+<label for> | text                                                 "Own"
+<label for> | an empty element and text                            "Own"
+<label for> | an image and text                                    "Pic Own"
+<label for> | an image inside an element                           "Own Page"   before: "Own"
+<label for> | an image with an alt                                 "Own Page"   before: "Own"
+<label for> | text in its own shadow tree                          "Own Page"   before: "Own"
+<label for> | an svg with a title                                  "Own"
+<label for> | an element with an aria-label                        "Own Page"   before: "Own"
+<label for> | a <label for> with an image                          chr "Own Page Own", ff "Own Page", wk "Own Page Own"   before: "Own"
+<label for> | an empty <label for>                                 "Page"   before: ""
+<label for> | an mx-icon                                           ""
+<label for> | an mx-icon named by aria-label                       "Own"
+<label for> | text in an aria-hidden element                       ""
+<label for> | text in a hidden element                             ""
+<label for> | a <style> in an element                              ""
+<label> around | nothing                                           "Page"
+<label> around | an empty element                                  "Page"   before: ""
+<label> around | a space                                           "Page"   before: ""
+<label> around | a no-break space                                  chr "  Page  ", ff "  Page", wk "  Page  "   before: " "
+<label> around | a line break and a comment                        "Page"   before: ""
+<label> around | nested empty elements                             "Page"   before: ""
+<label> around | a <br>                                            chr " Page ", ff "Page", wk "Page"   before: ""
+<label> around | two empty elements                                "Page"   before: ""
+<label> around | an image with an empty alt                        "Page"   before: ""
+<label> around | forwarded twice, white space                      "Page"   before: ""
+<label> around | forwarded, an empty slot in the fallback          "Page"
+<label> around | text                                              "Own"
+<label> around | an empty element and text                         "Own"
+<label> around | an image and text                                 "Pic Own"
+<label> around | an image inside an element                        chr "Own Page Own", ff "Own Page", wk "Own Page Own"   before: "Own"
+<label> around | an image with an alt                              chr "Own Page Own", ff "Own Page", wk "Own Page Own"   before: "Own"
+<label> around | text in its own shadow tree                       chr "Own Page Own", ff "Own Page", wk "Own Page Own"   before: "Own"
+<label> around | an svg with a title                               "Own"
+<label> around | an element with an aria-label                     chr "Own Page Own", ff "Own Page", wk "Own Page Own"   before: "Own"
+<label> around | a <label for> with an image                       chr "Own Page Own Own", ff "Own Page", wk "Own Page Own Own"   before: "Own"
+<label> around | an empty <label for>                              "Page"   before: ""
+<label> around | an mx-icon                                        ""
+<label> around | an mx-icon named by aria-label                    "Own"
+<label> around | text in an aria-hidden element                    ""
+<label> around | text in a hidden element                          ""
+<label> around | a <style> in an element                           ""
+two <label for> | nothing                                          "Page Two"
+two <label for> | an empty element                                 "Page Two"   before: ""
+two <label for> | a space                                          "Page Two"   before: ""
+two <label for> | a no-break space                                 "  Page Two"   before: " "
+two <label for> | a line break and a comment                       "Page Two"   before: ""
+two <label for> | nested empty elements                            "Page Two"   before: ""
+two <label for> | a <br>                                           chr " Page Two", ff "Page Two", wk "Page Two"   before: ""
+two <label for> | two empty elements                               "Page Two"   before: ""
+two <label for> | an image with an empty alt                       "Page Two"   before: ""
+two <label for> | forwarded twice, white space                     "Page Two"   before: ""
+two <label for> | forwarded, an empty slot in the fallback         "Page Two"
+two <label for> | text                                             "Own"
+two <label for> | an empty element and text                        "Own"
+two <label for> | an image and text                                "Pic Own"
+two <label for> | an image inside an element                       "Own Page Two"   before: "Own"
+two <label for> | an image with an alt                             "Own Page Two"   before: "Own"
+two <label for> | text in its own shadow tree                      "Own Page Two"   before: "Own"
+two <label for> | an svg with a title                              "Own"
+two <label for> | an element with an aria-label                    "Own Page Two"   before: "Own"
+two <label for> | a <label for> with an image                      chr "Own Page Two Own", ff "Own Page Two", wk "Own Page Two Own"   before: "Own"
+two <label for> | an empty <label for>                             "Page Two"   before: ""
+two <label for> | an mx-icon                                       ""
+two <label for> | an mx-icon named by aria-label                   "Own"
+two <label for> | text in an aria-hidden element                   ""
+two <label for> | text in a hidden element                         ""
+two <label for> | a <style> in an element                          ""
+aria-label, <label for> | nothing                                  "Aria"
+aria-label, <label for> | an empty element                         "Aria"
+aria-label, <label for> | a space                                  "Aria"
+aria-label, <label for> | a no-break space                         " "
+aria-label, <label for> | a line break and a comment               "Aria"
+aria-label, <label for> | nested empty elements                    "Aria"
+aria-label, <label for> | a <br>                                   "Aria"
+aria-label, <label for> | two empty elements                       "Aria"
+aria-label, <label for> | an image with an empty alt               "Aria"
+aria-label, <label for> | forwarded twice, white space             "Aria"
+aria-label, <label for> | forwarded, an empty slot in the fallback "Aria"
+aria-label, <label for> | text                                     "Own"
+aria-label, <label for> | an empty element and text                "Own"
+aria-label, <label for> | an image and text                        "Pic Own"
+aria-label, <label for> | an image inside an element               "Own"
+aria-label, <label for> | an image with an alt                     "Own"
+aria-label, <label for> | text in its own shadow tree              "Own"
+aria-label, <label for> | an svg with a title                      "Own"
+aria-label, <label for> | an element with an aria-label            "Own"
+aria-label, <label for> | a <label for> with an image              "Own"
+aria-label, <label for> | an empty <label for>                     "Aria"
+aria-label, <label for> | an mx-icon                               "Aria"
+aria-label, <label for> | an mx-icon named by aria-label           "Own"
+aria-label, <label for> | text in an aria-hidden element           "Aria"
+aria-label, <label for> | text in a hidden element                 "Aria"
+aria-label, <label for> | a <style> in an element                  "Aria"
+blank aria-label, <label for> | nothing                            "Page"
+blank aria-label, <label for> | an empty element                   "Page"   before: ""
+blank aria-label, <label for> | a space                            "Page"   before: ""
+blank aria-label, <label for> | a no-break space                   "  Page"   before: " "
+blank aria-label, <label for> | a line break and a comment         "Page"   before: ""
+blank aria-label, <label for> | nested empty elements              "Page"   before: ""
+blank aria-label, <label for> | a <br>                             chr " Page", ff "Page", wk "Page"   before: ""
+blank aria-label, <label for> | two empty elements                 "Page"   before: ""
+blank aria-label, <label for> | an image with an empty alt         "Page"   before: ""
+blank aria-label, <label for> | forwarded twice, white space       "Page"   before: ""
+blank aria-label, <label for> | forwarded, an empty slot in the fallback "Page"
+blank aria-label, <label for> | text                               "Own"
+blank aria-label, <label for> | an empty element and text          "Own"
+blank aria-label, <label for> | an image and text                  "Pic Own"
+blank aria-label, <label for> | an image inside an element         "Own Page"   before: "Own"
+blank aria-label, <label for> | an image with an alt               "Own Page"   before: "Own"
+blank aria-label, <label for> | text in its own shadow tree        "Own Page"   before: "Own"
+blank aria-label, <label for> | an svg with a title                "Own"
+blank aria-label, <label for> | an element with an aria-label      "Own Page"   before: "Own"
+blank aria-label, <label for> | a <label for> with an image        chr "Own Page Own", ff "Own Page", wk "Own Page Own"   before: "Own"
+blank aria-label, <label for> | an empty <label for>               "Page"   before: ""
+blank aria-label, <label for> | an mx-icon                         ""
+blank aria-label, <label for> | an mx-icon named by aria-label     "Own"
+blank aria-label, <label for> | text in an aria-hidden element     ""
+blank aria-label, <label for> | text in a hidden element           ""
+blank aria-label, <label for> | a <style> in an element            ""
+aria-labelledby, <label for> | nothing                             "Ref"
+aria-labelledby, <label for> | an empty element                    "Ref"
+aria-labelledby, <label for> | a space                             "Ref"
+aria-labelledby, <label for> | a no-break space                    "Ref"
+aria-labelledby, <label for> | a line break and a comment          "Ref"
+aria-labelledby, <label for> | nested empty elements               "Ref"
+aria-labelledby, <label for> | a <br>                              "Ref"
+aria-labelledby, <label for> | two empty elements                  "Ref"
+aria-labelledby, <label for> | an image with an empty alt          "Ref"
+aria-labelledby, <label for> | forwarded twice, white space        "Ref"
+aria-labelledby, <label for> | forwarded, an empty slot in the fallback "Ref"
+aria-labelledby, <label for> | text                                "Ref"
+aria-labelledby, <label for> | an empty element and text           "Ref"
+aria-labelledby, <label for> | an image and text                   "Ref"
+aria-labelledby, <label for> | an image inside an element          "Ref"
+aria-labelledby, <label for> | an image with an alt                "Ref"
+aria-labelledby, <label for> | text in its own shadow tree         "Ref"
+aria-labelledby, <label for> | an svg with a title                 "Ref"
+aria-labelledby, <label for> | an element with an aria-label       "Ref"
+aria-labelledby, <label for> | a <label for> with an image         "Ref"
+aria-labelledby, <label for> | an empty <label for>                "Ref"
+aria-labelledby, <label for> | an mx-icon                          "Ref"
+aria-labelledby, <label for> | an mx-icon named by aria-label      "Ref"
+aria-labelledby, <label for> | text in an aria-hidden element      "Ref"
+aria-labelledby, <label for> | text in a hidden element            "Ref"
+aria-labelledby, <label for> | a <style> in an element             "Ref"
+no other source | nothing                                          ""
+no other source | an empty element                                 ""
+no other source | a space                                          ""
+no other source | a no-break space                                 " "
+no other source | a line break and a comment                       ""
+no other source | nested empty elements                            ""
+no other source | a <br>                                           ""
+no other source | two empty elements                               ""
+no other source | an image with an empty alt                       ""
+no other source | forwarded twice, white space                     ""
+no other source | forwarded, an empty slot in the fallback         ""
+no other source | text                                             "Own"
+no other source | an empty element and text                        "Own"
+no other source | an image and text                                "Pic Own"
+no other source | an image inside an element                       "Own"
+no other source | an image with an alt                             "Own"
+no other source | text in its own shadow tree                      "Own"
+no other source | an svg with a title                              "Own"
+no other source | an element with an aria-label                    "Own"
+no other source | a <label for> with an image                      chr "Own Own", ff "Own", wk "Own Own"   before: "Own"
+no other source | an empty <label for>                             ""
+no other source | an mx-icon                                       ""
+no other source | an mx-icon named by aria-label                   "Own"
+no other source | text in an aria-hidden element                   ""
+no other source | text in a hidden element                         ""
+no other source | a <style> in an element                          ""
+none | in place, no focus                                          "Own"
+none | an element comes in place, no focus                         "Own"
+<label for> | in place, no focus                                   "Own Page"   before: "Own"
+<label for> | in place, focus                                      "Own"
+<label for> | cleared, no focus                                    ""
+<label for> | cleared, focus                                       "Page"   before: ""
+<label for> | textContent emptied, focus                           "Page"   before: ""
+<label for> | image added in place, focus                          "Own Page"   before: "Own"
+<label for> | forwarded fallback typed, focus                      "Own"
+<label for> | forwarded fallback cleared, focus                    "Page"   before: ""
+<label for> | empty element inserted                               "Page"   before: ""
+<label for> | element removed                                      "Page"
+aria-label, <label for> | empty, aria-label removed                "Page"   before: ""
+<label for> | empty, aria-label added                              "Aria"
+no <label> | empty, <label for> later, focus                       "Page"   before: ""
+
+## 2. Mutations (probes/mutate.mjs.txt). Failed rows of forwarded-slots.browser.test.ts and slider/slider.browser.test.ts, -t mx-slider
+Rows that run: Chromium 322, Firefox 250, WebKit 259. Each row that fails in one engine fails in each other engine that runs it.
+"report" is the count in the implementer's report, in Chromium.
+mutation               chr   ff   wk   report
+head                    0    0    0        -
+base                    7    3    6        7
+text-ignored           10    8    9       10
+space-is-text           4    2    3        4
+textless-left-out       6    2    6        6
+container-only          7    3    6        7
+label-first             4    2    4        4
+container-always       21   21   21       21
+aria-label-ignored     10    6    9       10
+no-focus                3    2    3        3
+not-flattened           8    8    8        8
+no-slotchange           6    4    6        -
+blank-aria-label        4    2    2        -
+every-node              0    0    0        -
+own-label-lost          7    2    7        -
+
+head                  no mutation
+base                  useSliderARIA.ts as at 24ce67d9d
+text-ignored          every content taken as without text
+space-is-text         white space taken as text
+textless-left-out     content without text left out
+container-only        only the container for content without text
+label-first           the <label> before the content
+container-always      the container also without content
+aria-label-ignored    the aria-label not asked
+no-focus              no read at the focus
+not-flattened         forwarded content not flattened
+no-slotchange         no read at a slotchange
+blank-aria-label      an empty aria-label, or one of white space, is a source
+every-node            content has text only when each of its nodes has some
+own-label-lost        content without text left out, and the container isn't the input's <label for> either
+
+every-node survives. On built packages in Chromium it gives, beside <label for>: an empty element and text "Own Page", an image and text "Pic Own Page".
+Unmutated, they are "Own" and "Pic Own".
+
+Rows that base fails in Chromium:
+F mx-slider ARIA in a wrapper should be named by a <label> beside a forwarded label with white space alone
+F mx-slider ARIA in a wrapper should be named by a <label> beside a page's own empty slot outside a shadow tree
+S mx-slider name should follow slot text that changes in place when it takes focus
+S mx-slider name in the accessibility tree by its label content should be the <label> with an empty element
+S mx-slider name in the accessibility tree by its label content should be the <label> with an element with a space
+S mx-slider name in the accessibility tree by its label content should be the <label> with a forwarded slot whose fallback is a space
+S mx-slider name in the accessibility tree by its label content should follow text that changes in place beside a <label> after each focus
+Row of property 3 ("should be text that comes later in place, without a focus"): own-label-lost fails it in Chromium and WebKit. Firefox doesn't run it.
+
+## 3. Unmutated
+The 10 files: forwarded-slots, slider/slider, slider/slider.spec, axe, press-target, entered-value, reduced-motion, traits-baseline,
+default-keywords, form-state-restore. Chromium: 1228 passed, 11 skipped. Firefox: 984 passed, 255 skipped. WebKit: 993 passed, 246 skipped.
+
+## 4. Size, just size-reading, with the slider's source at 24ce67d9d and at the head. No other row differs.
+slider/slider   4693 -> 4710
+complete       59929 -> 59981
