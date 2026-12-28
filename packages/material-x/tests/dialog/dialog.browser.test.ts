@@ -13,6 +13,7 @@ import {
 } from 'vitest';
 import { commands, server, userEvent } from 'vitest/browser';
 import { nextFrame, nextPaint } from '../browser.ts';
+import { FRAME_CASES } from '../dialog-frame.fixtures.ts';
 import { SHIFT_TAB, TAB } from '../focus-indicator.ts';
 import {
   CLOSED,
@@ -168,6 +169,18 @@ describe('mx-dialog initial focus (D12)', () => {
 
     expect(deepActiveElement()).toBe(dialog.dialog);
   });
+
+  it.each(FRAME_CASES)(
+    'should focus %s, and no other slotted element',
+    async (_name, create) => {
+      const { content, target, others, loaded } = create();
+      const dialog = await createDialog({ content, actions: [] });
+      await loaded;
+      await open(dialog);
+
+      expect([document.activeElement, others]).toEqual([target, []]);
+    },
+  );
 });
 
 const CLOSINGS = [
