@@ -1,0 +1,22 @@
+// CPU time of SH1's work and gzip size, on the built pages, with the unit's pieces and with them taken out.
+import { readFileSync, readdirSync } from 'node:fs';
+import { gzipSync } from 'node:zlib';
+import { parse } from 'parse5';
+const paths = (readdirSync('dist', { recursive: true }) as string[]).filter((p) => p.endsWith('.html') && !p.startsWith('pagefind'));
+const read = paths.map((p) => [p, readFileSync('dist/' + p, 'utf8')] as const);
+// Takes out the piece spans with their own end tags; keeps playground-tag, which the base has.
+const strip = (html: string) => html.replace(/<pre class="code-block"[^>]*><code[^>]*>[^]*?<\/code><\/pre>/u, (block) => {
+  const stack: boolean[] = [];
+  return block.replace(/<span class="([^"]*)"[^>]*>|<\/span>/gu, (tag, name) => {
+    if (name !== undefined) { const drop = /^playground-(attribute|content|text|end-tag)$/u.test(name); stack.push(drop); return drop ? '' : tag; }
+    return stack.pop() ? '' : tag;
+  });
+});
+const without = read.map(([p, h]) => [p, strip(h)] as const);
+const walk = function* (n: any): Generator<any> { for (const c of n.childNodes ?? []) { if (c.tagName) yield c; yield* walk(c); } };
+const cost = (pages: typeof read) => { const s = process.cpuUsage(); let n = 0; for (const [, h] of pages) { const d = parse(h); for (let i = 0; i < 3; i++) for (const _ of walk(d)) n++; } const u = process.cpuUsage(s); return [Math.round((u.user + u.system) / 1000), n / 3]; };
+cost(read);
+for (let i = 0; i < 4; i++) console.log('with', cost(read), 'without', cost(without));
+const comp = read.map(([p, h], i) => [p, gzipSync(h).length - gzipSync(without[i]![1]).length] as const).filter(([, d]) => d !== 0);
+console.log(comp.length, 'pages differ; gzip bytes: mean', comp.reduce((a, [, d]) => a + d, 0) / comp.length, 'max', Math.max(...comp.map(([, d]) => d)));
+console.log(paths.length, 'pages');

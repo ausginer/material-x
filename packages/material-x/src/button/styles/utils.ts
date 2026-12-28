@@ -185,9 +185,9 @@ const checkedState = pseudoClass('state', 'checked');
 const disabledState = pseudoClass('state', 'disabled');
 
 /**
- * Keeps a hover or press rule off a disabled button. The `disabled` custom
- * state covers both of its sources, its own `disabled` and its group's, and
- * `:where()` leaves the rule's specificity as it is.
+ * Keeps a hover, press or checked rule off a disabled button. The `disabled`
+ * custom state covers both of its sources, its own `disabled` and its group's,
+ * and `:where()` leaves the rule's specificity as it is.
  */
 export const notDisabled: Param = pseudoClass(
   'where',
@@ -254,7 +254,10 @@ export function isPressedGeometry(
  *   - Native form        → `:disabled`  (element's own `disabled` attr)
  *   - Custom-state form  → `:state(disabled)`  (written by the button from its group's value)
  *
- * A hovered or pressed selector also takes {@link notDisabled}.
+ * A hovered or pressed selector also takes {@link notDisabled}, and so does a
+ * selected one that isn't disabled, because the rule for a disabled button of a
+ * scope is as specific as the scope's checked rule and stands in an earlier
+ * sheet.
  *
  * Dimensions 2 and 3 are crossed via `flatMap`, so the output is:
  *   - Default/other tokens:  1 selector  (scope only)
@@ -305,15 +308,18 @@ export function createScopedDeclarationRenderer(
         ? [BUTTON_STATE_MAP['disabled'], disabledState]
         : [state === 'default' ? null : BUTTON_STATE_MAP[state]];
 
+    const guard =
+      selection === 'selected' && state !== 'disabled'
+        ? notDisabled
+        : pointerStateGuard(state);
+
     // Cross all three dimensions to produce all required selectors.
     return {
       path,
       declarations,
       selectors: scopeBases.flatMap((base) =>
         checkedVariants.flatMap((c) =>
-          stateVariants.map((s) =>
-            selector(':host', ...base, c, s, pointerStateGuard(state)),
-          ),
+          stateVariants.map((s) => selector(':host', ...base, c, s, guard)),
         ),
       ),
     };

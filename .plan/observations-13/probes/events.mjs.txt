@@ -1,0 +1,32 @@
+// node events.mjs <worktree> <bundle>: the witness's form, in Playwright's three engines. The focused action gets the two
+// events that Chromium and Firefox fire when the window loses focus and gets it back, while it keeps focus.
+import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+
+const playwright = createRequire(process.argv[2] + '/package.json')('playwright');
+const bundle = readFileSync(process.argv[3], 'utf8');
+
+for (const engine of ['chromium', 'firefox', 'webkit']) {
+  const browser = await playwright[engine].launch();
+  for (const how of ['no event', 'focusout and focusin, no relatedTarget', 'blur() and focus()']) {
+    const page = await browser.newPage();
+    await page.setContent('<body></body>');
+    await page.addScriptTag({ type: 'module', content: bundle });
+    await page.waitForFunction(() => customElements.get('mx-snackbar') && customElements.get('mx-button'));
+    const result = await page.evaluate((how) => {
+      document.body.innerHTML = '<button id=opener>Archive</button><mx-snackbar id=snackbar>Archived<mx-button id=action slot=action color=text>Undo</mx-button></mx-snackbar>';
+      const [opener, snackbar, action] = ['opener', 'snackbar', 'action'].map((id) => document.getElementById(id));
+      opener.focus();
+      snackbar.show();
+      action.focus();
+      if (how.startsWith('focusout')) for (const type of ['focusout', 'focusin']) action.dispatchEvent(new FocusEvent(type, { bubbles: true, composed: true }));
+      if (how.startsWith('blur')) { action.blur(); action.focus(); }
+      const before = document.activeElement.id;
+      snackbar.close();
+      return 'before close(), focus on ' + before + '; after it, on ' + (document.activeElement.id || document.activeElement.localName);
+    }, how);
+    console.log(engine + ' ' + browser.version() + ' | ' + how + ' | ' + result);
+    await page.close();
+  }
+  await browser.close();
+}

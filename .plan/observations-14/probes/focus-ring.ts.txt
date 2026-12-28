@@ -1,0 +1,191 @@
+// The architect's probe for #1195, 2026-12-28: how many pixels the browser's focus ring draws on each dialog and on its scroller.
+//
+// Copy this file to a name without .txt, and run it once per engine and set:
+// node focus-ring.ts <chromium|firefox|webkit> <checkout> <main|side-sheet|date-picker> <cache directory> [the start of a case's name]
+//
+// The checkout has its packages installed and @ydinjs/core built. For the readings "main with #1052's repair", main has
+// dialog-repair.patch.txt applied. WebKit doesn't emulate forced colors, so it has no such reading.
+//
+// Each case opens the element with Enter on a button of the page, and then presses Tab 13 times. At the first stop at the
+// native dialog or at a scroller of the shadow tree, it takes a screenshot, calls blur() and takes another:
+//   px:    the pixels that differ, and in brackets the first and the last column and row that have one, as left,top,right,bottom;
+//   edges: at the middle of the top, right, bottom and left edge of the box, how many pixels across the edge differ, which is
+//          the width of the ring that shows there.
+// "at -3px" is the same with outline-offset: -3px on the element.
+import { createRequire } from 'node:module';
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+
+const [engine, checkout, set, cacheDir, only = ''] = process.argv.slice(2);
+const tree = resolve(checkout);
+const root = tree + '/packages/material-x/';
+const require = createRequire(tree + '/package.json');
+const playwright = await import(pathToFileURL(require.resolve('playwright')).href);
+const { createServer } = await import(tree + '/node_modules/vite/dist/node/index.js');
+
+const server = await createServer({
+  configFile: root + 'vite.config.ts',
+  configLoader: 'native',
+  root,
+  cacheDir: resolve(cacheDir),
+  logLevel: 'error',
+  server: { port: 0, fs: { strict: false }, hmr: false, watch: null },
+});
+await server.listen();
+const url = server.resolvedUrls.local[0];
+
+const text = '<div style="height: 3000px">Terms</div>';
+const title = '<h2 slot="headline">Title</h2>';
+const wide = [1280, 720];
+const narrow = [360, 640];
+const both = [wide, narrow];
+
+// name: [module, markup, windows]
+const sets = {
+  main: {
+    'mx-dialog, basic': ['dialog/dialog.ts', `<mx-dialog id="x">${title}${text}</mx-dialog>`, both],
+    'mx-dialog, full-screen': ['dialog/dialog.ts', `<mx-dialog id="x" layout="full-screen">${title}${text}</mx-dialog>`, both],
+    'mx-search-view, full-screen': ['search/search-view.ts', `<mx-search-view id="x" placeholder="Search">${text}</mx-search-view>`, both],
+    'mx-search-view, docked': [
+      'search/search-view.ts',
+      `<style>#b { anchor-name: --b; position: absolute; left: 300px; top: 40px; width: 400px; height: 56px; } #x::part(impl) { position-anchor: --b; }</style>
+      <mx-search-view id="x" layout="docked" placeholder="Search">${text}</mx-search-view>`,
+      [wide],
+    ],
+    'mx-bottom-sheet': ['bottom-sheet/bottom-sheet.ts', `<mx-bottom-sheet id="x">${text}</mx-bottom-sheet>`, both],
+    'mx-bottom-sheet, handle': ['bottom-sheet/bottom-sheet.ts', `<mx-bottom-sheet id="x" handle handlelabel="Height">${text}</mx-bottom-sheet>`, both],
+  },
+  'side-sheet': {
+    'modal': ['side-sheet/side-sheet.ts', `<mx-side-sheet id="x">${title}${text}</mx-side-sheet>`, both],
+    'modal, no header': ['side-sheet/side-sheet.ts', `<mx-side-sheet id="x">${text}</mx-side-sheet>`, both],
+    'modal, 400px wide': ['side-sheet/side-sheet.ts', `<mx-side-sheet id="x" style="--md-side-sheet-container-width: 400px">${title}${text}</mx-side-sheet>`, [narrow]],
+    'modal, detached': ['side-sheet/side-sheet.ts', `<mx-side-sheet id="x" detached>${title}${text}</mx-side-sheet>`, both],
+    'standard': [
+      'side-sheet/side-sheet.ts',
+      `<style>body { display: flex; height: 100vh; } main { flex: 1; min-width: 0; }</style><main>Body</main><mx-side-sheet id="x" data-standard>${title}${text}</mx-side-sheet>`,
+      both,
+    ],
+  },
+  'date-picker': {
+    'mx-modal-date-picker': [
+      'date-picker/modal-date-picker.ts',
+      '<mx-modal-date-picker id="x" pickerlabel="Calendar" inputlabel="Type"><span slot="label">Select date</span><span slot="empty">Selected date</span>' +
+        '<span slot="cancel">Cancel</span><span slot="confirm">OK</span></mx-modal-date-picker>',
+      [wide, narrow, [320, 400], [320, 180]],
+    ],
+  },
+};
+
+const browser = await (playwright.default ?? playwright)[engine].launch();
+const canvas = await browser.newPage();
+
+const compare = (first, second, box) =>
+  canvas.evaluate(
+    async ([one, two, [left, top, right, bottom]]) => {
+      const read = async (data) => {
+        const image = new Image();
+        image.src = 'data:image/png;base64,' + data;
+        await image.decode();
+        const context = new OffscreenCanvas(image.width, image.height).getContext('2d');
+        context.drawImage(image, 0, 0);
+        return context.getImageData(0, 0, image.width, image.height);
+      };
+      const [a, b] = [await read(one), await read(two)];
+      const differs = (x, y) => {
+        if (x < 0 || y < 0 || x >= a.width || y >= a.height) return false;
+        const i = (y * a.width + x) * 4;
+        return [0, 1, 2].reduce((sum, c) => sum + Math.abs(a.data[i + c] - b.data[i + c]), 0) > 12;
+      };
+      let count = 0;
+      const area = [Infinity, Infinity, -1, -1];
+      for (let y = 0; y < a.height; y++)
+        for (let x = 0; x < a.width; x++)
+          if (differs(x, y)) {
+            count++;
+            area[0] = Math.min(area[0], x);
+            area[1] = Math.min(area[1], y);
+            area[2] = Math.max(area[2], x);
+            area[3] = Math.max(area[3], y);
+          }
+      const middleX = Math.round((left + right) / 2);
+      const middleY = Math.round((top + bottom) / 2);
+      const across = [-8, -7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7];
+      const width = (at) => across.filter((d) => differs(...at(d))).length;
+      const edges = [
+        width((d) => [middleX, top + d]),
+        width((d) => [right + d, middleY]),
+        width((d) => [middleX, bottom + d]),
+        width((d) => [left + d, middleY]),
+      ];
+      return `px ${count}${count ? ` [${area}]` : ''} edges ${edges.join('/')}`;
+    },
+    [first.toString('base64'), second.toString('base64'), box],
+  );
+
+console.log(`=== ${engine} ${browser.version()}, ${set} ===`);
+
+for (const [name, [module, markup, windows]] of Object.entries(sets[set]).filter(([key]) => key.startsWith(only)))
+  for (const [width, height] of windows)
+    for (const forced of engine === 'webkit' ? [false] : [false, true]) {
+      const page = await browser.newPage({ viewport: { width, height } });
+      if (forced) await page.emulateMedia({ forcedColors: 'active' });
+      await page.route('**/probe-page', (route) =>
+        route.fulfill({
+          contentType: 'text/html',
+          body: `<!doctype html><style>body { margin: 0; }</style><button id="b">Open</button>${markup}<script type="module" src="/src/${module}"></script>`,
+        }),
+      );
+      await page.goto(url + 'probe-page');
+      await page.waitForFunction(() => x.matches(':defined'));
+      await page.evaluate(() => {
+        b.onclick = () => ('standard' in x.dataset ? x.show() : x.showModal());
+        b.focus();
+      });
+      await page.keyboard.press('Enter');
+      await page.waitForTimeout(900);
+      console.log(`${name}, ${width}x${height}${forced ? ', forced colors' : ''}`);
+      const stops = [];
+
+      for (let i = 0; i < 14; i++) {
+        const stop = await page.evaluate(() => {
+          let active = document.activeElement;
+          while (active?.shadowRoot?.activeElement) active = active.shadowRoot.activeElement;
+          window.active = active;
+          return active.localName + (active.classList.length ? '.' + active.classList[0] : '');
+        });
+        const measured = await page.evaluate(() => active.matches('dialog, .content, .results, .months, .years'));
+
+        if (measured && !stops.includes(stop)) {
+          const box = await page.evaluate(() => {
+            const { left, top, right, bottom } = active.getBoundingClientRect();
+            return [left, top, right, bottom].map(Math.round);
+          });
+          const read = async (offset) => {
+            await page.evaluate((value) => (active.style.outlineOffset = value), offset);
+            const style = await page.evaluate(() => getComputedStyle(active).outlineStyle + (active.matches(':focus-visible') ? '' : ', not :focus-visible'));
+            const focused = await page.screenshot();
+            await page.evaluate(() => active.blur());
+            const blurred = await page.screenshot();
+            await page.evaluate(() => {
+              active.focus({ focusVisible: true, preventScroll: true });
+              active.style.outlineOffset = '';
+            });
+            return [style, await compare(focused, blurred, box)];
+          };
+          const [style, own] = await read('');
+          const [, inside] = await read('-3px');
+          console.log(`  ${i ? 'Tab ' + i : 'opening'}: ${stop}, box [${box}], outline ${style} | ${own} | at -3px: ${inside}`);
+        }
+
+        if (!stops.includes(stop)) stops.push(stop);
+        await page.keyboard.press('Tab');
+        await page.waitForTimeout(30);
+      }
+
+      console.log('  stops: ' + stops.join(', '));
+      await page.close();
+    }
+
+await browser.close();
+await server.close();
+process.exit(0);

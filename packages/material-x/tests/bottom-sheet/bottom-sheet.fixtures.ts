@@ -57,15 +57,6 @@ export function deepActiveElement(): Element | null {
   return active;
 }
 
-/** A text taller than any height of the sheet, in which nothing takes focus. */
-export function createLongText(): HTMLElement {
-  const text = document.createElement('div');
-  text.textContent = 'Terms';
-  text.style.blockSize = `${LONG}px`;
-
-  return text;
-}
-
 /** A closed sheet in a window of 412px by 800px, after a focused button. */
 export async function createSheet({
   handle = true,

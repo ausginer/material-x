@@ -1,0 +1,18 @@
+import { it } from 'vitest';
+import { commands } from 'vitest/browser';
+import '../../src/button/split-button.ts';
+import '../../src/toolbar/docked-toolbar.ts';
+import { settleAnimations, nextFrame } from '../browser.ts';
+it('reads', { tags: ['playwright'] }, async () => {
+  await commands.emulateForcedColors(true);
+  const out: string[] = [String(matchMedia('(forced-colors: active)').matches)];
+  for (const color of ['', 'filled', 'elevated', 'tonal', 'outlined', 'text']) for (const where of ['own', 'fieldset', 'toolbar']) {
+    const b = '<mx-split-button secondarylabel="M" ' + (color && 'color="' + color + '"') + (where === 'fieldset' ? '' : ' disabled') + '>Save</mx-split-button>';
+    document.body.innerHTML = where === 'fieldset' ? '<fieldset disabled>' + b + '</fieldset>' : where === 'toolbar' ? '<mx-docked-toolbar aria-label="T">' + b + '</mx-docked-toolbar>' : b;
+    await nextFrame(); await settleAnimations(document.body); await nextFrame();
+    const r = document.querySelector('mx-split-button')!.shadowRoot!;
+    out.push([color || '-', where, ...['mx-button', 'mx-icon-button'].map((t) => { const c = getComputedStyle(r.querySelector(t)!.shadowRoot!.querySelector('.host')!); return [c.backgroundColor, c.color, c.borderInlineStartColor].join(' '); })].join(' | '));
+  }
+  await commands.emulateForcedColors(false);
+  await commands.writeFile('./zz-forced.txt', out.join('\n'));
+}, 60000);

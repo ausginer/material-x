@@ -1,0 +1,132 @@
+/**
+ * Probe: what has focus after an opening when a slotted <iframe> has `autofocus` or comes first on
+ * a native <dialog>, mx-dialog and mx-bottom-sheet.
+ *
+ * Copy it to packages/material-x/tests/dialog/zz-probe.browser.test.ts. Every case "fails" with its reading. Run it there,
+ * once for each engine, and read the messages of the JSON report:
+ *
+ * MX_TEST_ENGINES=firefox aube exec vitest run -c vitest.config.ts --project 'browser*' --reporter=json tests/dialog/zz-probe.browser.test.ts
+ *
+ * content: the elements in the dialog, in order. "auto" has `autofocus`, "sandboxed" has another origin.
+ * calls:   the elements that get focus() during the opening, in order.
+ * after:   the document's active element two frames after the opening, and 500 ms after it.
+ * direct:  after the opening, frame.focus(): whether it is the document's active element, and whether it matches :focus.
+ * page:    after the opening, frame.contentWindow.focus(), as a page can call it.
+ */
+import { afterEach, it } from 'vitest';
+import '../../src/bottom-sheet/bottom-sheet.ts';
+import '../../src/dialog/dialog.ts';
+import { nextFrame } from '../browser.ts';
+
+const CONTENT: Record<string, readonly string[]> = {
+  'button, frame auto': ['button', 'frame auto'],
+  'button, frame auto sandboxed': ['button', 'frame auto sandboxed'],
+  'frame, button': ['frame', 'button'],
+  frame: ['frame'],
+  'button, button auto': ['button', 'button auto'],
+};
+
+const HOSTS: ReadonlyArray<readonly [string, string]> = [
+  ['dialog', 'showModal'],
+  ['mx-dialog', 'showModal'],
+  ['mx-bottom-sheet', 'showModal'],
+  ['mx-bottom-sheet', 'show'],
+];
+
+function tell(line: string): never {
+  const error = new Error(line);
+  error.stack = line;
+  throw error;
+}
+
+function create(name: string): HTMLElement {
+  const element = document.createElement(
+    name.startsWith('frame') ? 'iframe' : 'button',
+  );
+  element.id = name;
+  element.toggleAttribute('autofocus', name.includes('auto'));
+
+  if (element instanceof HTMLIFrameElement) {
+    element.toggleAttribute('sandbox', name.includes('sandboxed'));
+    element.srcdoc = '<!doctype html><input>';
+  } else {
+    element.textContent = name;
+  }
+
+  return element;
+}
+
+const active = () =>
+  document.activeElement!.id || document.activeElement!.localName;
+
+async function read(tag: string, method: string, key: string): Promise<void> {
+  const opener = document.createElement('button');
+  opener.id = 'opener';
+  const host = document.createElement(tag) as any;
+  const elements = CONTENT[key]!.map(create);
+  const frame = elements.find((element) => element.localName === 'iframe') as
+    | HTMLIFrameElement
+    | undefined;
+  const loaded =
+    frame &&
+    new Promise((resolve) => {
+      frame.addEventListener('load', resolve);
+    });
+  host.append(...elements);
+  document.body.append(opener, host);
+  await loaded;
+  opener.focus();
+  const calls: string[] = [];
+
+  for (const element of elements) {
+    element.focus = (options) => {
+      calls.push(element.id);
+      HTMLElement.prototype.focus.call(element, options);
+    };
+  }
+
+  host[method]();
+  await nextFrame();
+  await nextFrame();
+  let line =
+    tag +
+    ' ' +
+    method +
+    ', [' +
+    key +
+    ']: calls [' +
+    calls.join(', ') +
+    '], after ' +
+    active();
+  await new Promise((resolve) => {
+    setTimeout(resolve, 500);
+  });
+  line += ' then ' + active();
+
+  if (frame) {
+    HTMLElement.prototype.focus.call(frame);
+    line +=
+      '; direct: active ' +
+      (document.activeElement === frame) +
+      ', :focus ' +
+      frame.matches(':focus');
+    elements.find((element) => element !== frame)?.focus();
+    frame.contentWindow!.focus();
+    await nextFrame();
+    line += '; page: after ' + active();
+  }
+
+  tell(line);
+}
+
+afterEach(() => {
+  document.body.replaceChildren();
+});
+
+for (const [tag, method] of HOSTS) {
+  for (const key of Object.keys(CONTENT)) {
+    it([tag, method, key].join(), async () => {
+      await read(tag, method, key);
+    });
+  }
+}

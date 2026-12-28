@@ -1,0 +1,54 @@
+Computed styles at 58ebc6642 and at 5a498845d, 2026-12-28, by probes/before-and-after.browser.test.ts.txt.
+
+7 elements; no color and the 6 colors; size small and medium; shape round and square; width default and wide for
+an icon button; checked and not; enabled, disabled by its own attribute, by a standard or connected group that gives
+the color, in a toolbar, and in a disabled fieldset. "dark" sets a dark theme's --md-sys-color-* on the page.
+Every standard computed property of .host is compared, with its pseudo-elements, the ripple's and the icon's color.
+
+A line is: scheme / element / color / checked / part of a split button / before => after   [disabled by].
+Every state that isn't listed is the same before and after. No enabled button is listed.
+"standard" isn't a documented color of mx-split-button.
+
+Chromium, Firefox and WebKit: 920 of 5040 readings differ in each, and the lines are the same in the three.
+
+light / mx-icon-button / outlined / - /  / bg: #1a1c16@0.1 => #000000@0   [own,group,connected,toolbar,fieldset]
+light / mx-icon-button / standard / - /  / bg: #1a1c16@0.1 => #000000@0   [own,group,connected,toolbar,fieldset]
+light / mx-link-icon-button / outlined / - /  / bg: #1a1c16@0.1 => #000000@0   [own,group,connected,toolbar]
+light / mx-link-icon-button / standard / - /  / bg: #1a1c16@0.1 => #000000@0   [own,group,connected,toolbar]
+light / mx-switch-button / tonal / checked /  / bg: #586249@0.1 => #1a1c16@0.1 ; color: #ffffff@0.38 => #1a1c16@0.38 ; border-inline-start-color: #ffffff@0.38 => #1a1c16@0.38 ; icon: #ffffff@0.38 => #1a1c16@0.38   [own,group,connected,toolbar,fieldset]
+light / mx-switch-button / elevated / checked /  / bg: #4c662b@0.1 => #1a1c16@0.1 ; color: #ffffff@0.38 => #1a1c16@0.38 ; border-inline-start-color: #ffffff@0.38 => #1a1c16@0.38 ; icon: #ffffff@0.38 => #1a1c16@0.38   [own,group,connected,toolbar,fieldset]
+light / mx-switch-button / outlined / checked /  / color: #f1f2e6@0.38 => #1a1c16@0.38 ; icon: #f1f2e6@0.38 => #1a1c16@0.38   [own,group,connected,toolbar,fieldset]
+light / mx-switch-icon-button / tonal / checked /  / bg: #586249@0.1 => #1a1c16@0.1 ; color: #ffffff@0.38 => #1a1c16@0.38 ; border-inline-start-color: #ffffff@0.38 => #1a1c16@0.38 ; icon: #ffffff@0.38 => #1a1c16@0.38   [own,group,connected,toolbar,fieldset]
+light / mx-switch-icon-button / elevated / checked /  / bg: #4c662b@0.1 => #1a1c16@0.1 ; color: #ffffff@0.38 => #1a1c16@0.38 ; border-inline-start-color: #ffffff@0.38 => #1a1c16@0.38 ; icon: #ffffff@0.38 => #1a1c16@0.38   [own,group,connected,toolbar,fieldset]
+light / mx-switch-icon-button / outlined / - /  / bg: #1a1c16@0.1 => #000000@0   [own,group,connected,toolbar,fieldset]
+light / mx-switch-icon-button / outlined / checked /  / color: #f1f2e6@0.38 => #1a1c16@0.38 ; icon: #f1f2e6@0.38 => #1a1c16@0.38   [own,group,connected,toolbar,fieldset]
+light / mx-switch-icon-button / standard / - /  / bg: #1a1c16@0.1 => #000000@0   [own,group,connected,toolbar,fieldset]
+light / mx-switch-icon-button / standard / checked /  / icon: #4c662b@0.38 => #1a1c16@0.38   [own,group,connected,toolbar,fieldset]
+light / mx-split-button / outlined / - / tail / bg: #1a1c16@0.1 => #000000@0   [own,fieldset]
+light / mx-split-button / standard / - / tail / bg: #1a1c16@0.1 => #000000@0   [own,fieldset]
+dark / mx-icon-button / outlined / - /  / bg: #e6e1e5@0.1 => #000000@0   [own,group,connected,toolbar,fieldset]
+dark / mx-icon-button / standard / - /  / bg: #e6e1e5@0.1 => #000000@0   [own,group,connected,toolbar,fieldset]
+dark / mx-link-icon-button / outlined / - /  / bg: #e6e1e5@0.1 => #000000@0   [own,group,connected,toolbar]
+dark / mx-link-icon-button / standard / - /  / bg: #e6e1e5@0.1 => #000000@0   [own,group,connected,toolbar]
+dark / mx-switch-button / tonal / checked /  / bg: #ccc2dc@0.1 => #e6e1e5@0.1 ; color: #332d41@0.38 => #e6e1e5@0.38 ; border-inline-start-color: #332d41@0.38 => #e6e1e5@0.38 ; icon: #332d41@0.38 => #e6e1e5@0.38   [own,group,connected,toolbar,fieldset]
+dark / mx-switch-button / elevated / checked /  / bg: #d0bcff@0.1 => #e6e1e5@0.1 ; color: #381e72@0.38 => #e6e1e5@0.38 ; border-inline-start-color: #381e72@0.38 => #e6e1e5@0.38 ; icon: #381e72@0.38 => #e6e1e5@0.38   [own,group,connected,toolbar,fieldset]
+dark / mx-switch-button / outlined / checked /  / color: #322f35@0.38 => #e6e1e5@0.38 ; icon: #322f35@0.38 => #e6e1e5@0.38   [own,group,connected,toolbar,fieldset]
+dark / mx-switch-icon-button / tonal / checked /  / bg: #ccc2dc@0.1 => #e6e1e5@0.1 ; color: #332d41@0.38 => #e6e1e5@0.38 ; border-inline-start-color: #332d41@0.38 => #e6e1e5@0.38 ; icon: #332d41@0.38 => #e6e1e5@0.38   [own,group,connected,toolbar,fieldset]
+dark / mx-switch-icon-button / elevated / checked /  / bg: #d0bcff@0.1 => #e6e1e5@0.1 ; color: #381e72@0.38 => #e6e1e5@0.38 ; border-inline-start-color: #381e72@0.38 => #e6e1e5@0.38 ; icon: #381e72@0.38 => #e6e1e5@0.38   [own,group,connected,toolbar,fieldset]
+dark / mx-switch-icon-button / outlined / - /  / bg: #e6e1e5@0.1 => #000000@0   [own,group,connected,toolbar,fieldset]
+dark / mx-switch-icon-button / outlined / checked /  / color: #322f35@0.38 => #e6e1e5@0.38 ; icon: #322f35@0.38 => #e6e1e5@0.38   [own,group,connected,toolbar,fieldset]
+dark / mx-switch-icon-button / standard / - /  / bg: #e6e1e5@0.1 => #000000@0   [own,group,connected,toolbar,fieldset]
+dark / mx-switch-icon-button / standard / checked /  / icon: #d0bcff@0.38 => #e6e1e5@0.38   [own,group,connected,toolbar,fieldset]
+dark / mx-split-button / outlined / - / tail / bg: #e6e1e5@0.1 => #000000@0   [own,fieldset]
+dark / mx-split-button / standard / - / tail / bg: #e6e1e5@0.1 => #000000@0   [own,fieldset]
+
+Forced colors, Chromium alone: 240 of 2520 readings differ. The changed background is Canvas at an alpha, over Canvas.
+
+forced / mx-icon-button / outlined / - /  / bg: rgba(255, 255, 255, 0.1) => rgba(255, 255, 255, 0)   [own,group,connected,toolbar,fieldset]
+forced / mx-icon-button / standard / - /  / bg: rgba(255, 255, 255, 0.1) => rgba(255, 255, 255, 0)   [own,group,connected,toolbar,fieldset]
+forced / mx-link-icon-button / outlined / - /  / bg: rgba(255, 255, 255, 0.1) => rgba(255, 255, 255, 0)   [own,group,connected,toolbar]
+forced / mx-link-icon-button / standard / - /  / bg: rgba(255, 255, 255, 0.1) => rgba(255, 255, 255, 0)   [own,group,connected,toolbar]
+forced / mx-switch-icon-button / outlined / - /  / bg: rgba(255, 255, 255, 0.1) => rgba(255, 255, 255, 0)   [own,group,connected,toolbar,fieldset]
+forced / mx-switch-icon-button / standard / - /  / bg: rgba(255, 255, 255, 0.1) => rgba(255, 255, 255, 0)   [own,group,connected,toolbar,fieldset]
+forced / mx-split-button / outlined / - / tail / bg: rgba(255, 255, 255, 0.1) => rgba(255, 255, 255, 0)   [own,fieldset]
+forced / mx-split-button / standard / - / tail / bg: rgba(255, 255, 255, 0.1) => rgba(255, 255, 255, 0)   [own,fieldset]
