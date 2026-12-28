@@ -1,0 +1,526 @@
+The rows of #1207 r5 and #1215 r1 with their mutations, with the place counted by `repo:RD-154` property 10 as amended a seventh time: readings by
+the implementer, 2026-12-28
+
+Each run is tests/chip/chip-set.browser.test.ts in one engine of Playwright, one engine at a time, with main at 169812a68 merged. Each mutation
+changes useRemovedFocus.ts of the final code. "H" is that file as at 4187411f6, with the new rows. Each line with x is a row that failed. One row
+runs in Chromium alone. D1 and D2 end at the first chip that keeps focus. P8 fails no row, because it changes only runs that also add chips, whose place property 10
+doesn't promise.
+
+=== chromium | baseline ===
+Tests  87 passed (87)
+
+=== chromium | H the hook as at 4187411f6 ===
+Tests  23 failed | 64 passed (87)
+x should focus the chip after the next when the next chip's focus listener takes focus off it to no element
+x should leave focus on a page button and on an iframe that the page focuses after it removes the chip, in one task
+x should leave focus on a page button and on an iframe that the page focuses before it removes the chip, in one task
+x should leave focus on a page button and on an iframe that the page focuses after it takes focus off the chip and b…, in one task
+x should focus the next chip's first action after a removal in a later task than a focusout that names no element, while the chip has focus
+x should focus C when the page answers the remove of B, of A to D, with all chips drawn again from createElement()
+x should focus C when the page answers the remove of D, of A to D, with all chips drawn again from createElement()
+x should focus C when the page answers the remove of B, of A to D, with all chips drawn again from HTML text
+x should focus C when the page answers the remove of D, of A to D, with all chips drawn again from HTML text
+x should focus the new third chip when the page keeps the first and draws the others again from createElement() in place of the third
+x should focus the new third chip when the page keeps the first and draws the others again from HTML text in place of the third
+x should focus the third chip when the page kept the first after its remove and draws all but the second again from createElement() in the remove handler of the second
+x should focus the third chip when the page kept the first after its remove and draws all but the second again from HTML text in the remove handler of the second
+x should focus the third chip when the first two asked before and the page answers the second first and draws the others again from createElement()
+x should focus the third chip when the first two asked before and the page answers the second first and draws the others again from HTML text
+x should focus the fourth chip when the third and then the second asked before and the page draws the first and the fourth again from createElement()
+x should focus the fourth chip when the third and then the second asked before and the page draws the first and the fourth again from HTML text
+x should focus the chip in the place when the page draws the new chips from createElement() before it removes the old ones
+x should focus the chip in the place when the page draws the new chips from HTML text before it removes the old ones
+x should focus the chip in the place when the page draws all chips again from createElement() twice in one task
+x should focus the chip in the place when the page draws all chips again from HTML text twice in one task
+x should focus the third chip after the removal of the second when the set hears no focus event
+x should focus the fourth chip after the removals of the second and then the third, which both asked before, when the set hears no focus events
+
+=== chromium | D1 the set does not read whether an element has focus, and ends at the first chip that keeps it ===
+Tests  9 failed | 78 passed (87)
+x should leave focus on the element that the page focuses before it removes the chip
+x should leave focus on the element that the page focuses after it sets a 0 ms timeout for the re…
+x should leave focus on the element that the page focuses in the next chip's focus listener
+x should leave focus on a button in an iframe that the next chip's focus listener focuses
+x should leave focus on a page button and on an iframe that the page focuses after it removes the chip, in one task
+x should leave focus on a page button and on an iframe that the page focuses before it removes the chip, in one task
+x should leave focus on a page button and on an iframe that the page focuses after it takes focus off the chip and b…, in one task
+x should leave focus on the page element that the page focuses after it drew the chips again from HTML text in the same task, when the first can take focus
+x should leave focus on the page element that the page focuses after it drew the chips again from HTML text in the same task, when the first is disabled
+
+=== chromium | D2 it reads that once, before the first chip ===
+Tests  2 failed | 85 passed (87)
+x should leave focus on the element that the page focuses in the next chip's focus listener
+x should leave focus on a button in an iframe that the next chip's focus listener focuses
+
+=== chromium | D3 it moves focus at the read, and does not wait for the script ===
+Tests  8 failed | 79 passed (87)
+x should focus C when the page answers the remove of B, of A to D, with all chips drawn again from HTML text
+x should focus C when the page answers the remove of D, of A to D, with all chips drawn again from HTML text
+x should focus the new third chip when the page keeps the first and draws the others again from HTML text in place of the third
+x should focus the third chip when the page kept the first after its remove and draws all but the second again from HTML text in the remove handler of the second
+x should focus the third chip when the first two asked before and the page answers the second first and draws the others again from HTML text
+x should focus the fourth chip when the third and then the second asked before and the page draws the first and the fourth again from HTML text
+x should focus the chip in the place when the page draws all chips again from createElement() twice in one task
+x should focus the chip in the place when the page draws all chips again from HTML text twice in one task
+
+=== chromium | D4 it does not note a chip that took focus without a focusin ===
+Tests  1 failed | 86 passed (87)
+x should focus the fourth chip after the removals of the second and then the third, which both asked before, when the set hears no focus events
+
+=== chromium | P1 no chip counts for the place but one that stays ===
+Tests  16 failed | 71 passed (87)
+x should focus C when the page answers the remove of B, of A to D, with all chips drawn again from createElement()
+x should focus C when the page answers the remove of D, of A to D, with all chips drawn again from createElement()
+x should focus C when the page answers the remove of B, of A to D, with all chips drawn again from HTML text
+x should focus C when the page answers the remove of D, of A to D, with all chips drawn again from HTML text
+x should focus the new third chip when the page keeps the first and draws the others again from createElement() in place of the third
+x should focus the new third chip when the page keeps the first and draws the others again from HTML text in place of the third
+x should focus the third chip when the page kept the first after its remove and draws all but the second again from createElement() in the remove handler of the second
+x should focus the third chip when the page kept the first after its remove and draws all but the second again from HTML text in the remove handler of the second
+x should focus the third chip when the first two asked before and the page answers the second first and draws the others again from createElement()
+x should focus the third chip when the first two asked before and the page answers the second first and draws the others again from HTML text
+x should focus the fourth chip when the third and then the second asked before and the page draws the first and the fourth again from createElement()
+x should focus the fourth chip when the third and then the second asked before and the page draws the first and the fourth again from HTML text
+x should focus the chip in the place when the page draws the new chips from createElement() before it removes the old ones
+x should focus the chip in the place when the page draws the new chips from HTML text before it removes the old ones
+x should focus the chip in the place when the page draws all chips again from createElement() twice in one task
+x should focus the chip in the place when the page draws all chips again from HTML text twice in one task
+
+=== chromium | P2 each earlier chip that left counts ===
+Tests  2 failed | 85 passed (87)
+x should focus the first new chip when the first two of four chips asked before and the page draws the last two again from createElement()
+x should focus the first new chip when the first two of four chips asked before and the page draws the last two again from HTML text
+
+=== chromium | P3 a chip that was there before does not end the count ===
+Tests  1 failed | 86 passed (87)
+x should focus the next chip when a chip before it left without a remove in the same task and no chip is new
+
+=== chromium | P4 the place is the old index ===
+Tests  4 failed | 83 passed (87)
+x should focus the third chip after the page removes the first two, which both asked before, in one task
+x should focus the first new chip when the first two of four chips asked before and the page draws the last two again from createElement()
+x should focus the first new chip when the first two of four chips asked before and the page draws the last two again from HTML text
+x should focus the next chip when a chip before it left without a remove in the same task and no chip is new
+
+=== chromium | P5 the place is counted from the last read ===
+Tests  12 failed | 75 passed (87)
+x should focus C when the page answers the remove of B, of A to D, with all chips drawn again from createElement()
+x should focus C when the page answers the remove of B, of A to D, with all chips drawn again from HTML text
+x should focus the first new chip when the first two of four chips asked before and the page draws the last two again from createElement()
+x should focus the first new chip when the first two of four chips asked before and the page draws the last two again from HTML text
+x should focus the third chip when the page kept the first after its remove and draws all but the second again from createElement() in the remove handler of the second
+x should focus the third chip when the page kept the first after its remove and draws all but the second again from HTML text in the remove handler of the second
+x should focus the third chip when the first two asked before and the page answers the second first and draws the others again from createElement()
+x should focus the third chip when the first two asked before and the page answers the second first and draws the others again from HTML text
+x should focus the chip in the place when the page draws the new chips from createElement() before it removes the old ones
+x should focus the chip in the place when the page draws the new chips from HTML text before it removes the old ones
+x should focus the chip in the place when the page draws all chips again from createElement() twice in one task
+x should focus the chip in the place when the page draws all chips again from HTML text twice in one task
+
+=== chromium | P6 each earlier chip that fired remove and left counts as removed (the sixth amendment's rule) ===
+Tests  4 failed | 83 passed (87)
+x should focus the third chip when the page kept the first after its remove and draws all but the second again from createElement() in the remove handler of the second
+x should focus the third chip when the page kept the first after its remove and draws all but the second again from HTML text in the remove handler of the second
+x should focus the third chip when the first two asked before and the page answers the second first and draws the others again from createElement()
+x should focus the third chip when the first two asked before and the page answers the second first and draws the others again from HTML text
+
+=== chromium | P7 an earlier chip counts as removed also when it fired no remove ===
+Tests  2 failed | 85 passed (87)
+x should focus the fourth chip when the third and then the second asked before and the page draws the first and the fourth again from createElement()
+x should focus the fourth chip when the third and then the second asked before and the page draws the first and the fourth again from HTML text
+
+=== chromium | P8 the number of other removals may be negative ===
+Tests  87 passed (87)
+
+=== chromium | C1 focusin is not followed ===
+Tests  3 failed | 84 passed (87)
+x should focus the next chip's first action after a removal that a person confirmed in a modal dialog
+x should focus the next chip's first action after a removal that a person confirmed in a modal mx-dialog
+x should focus the next chip's first action after a real Tab out of the set and back before the removal
+
+=== chromium | C2 a removed chip that asked nothing counts ===
+Tests  1 failed | 86 passed (87)
+x should leave focus where the platform puts it after the removal of a focused chip that fired no remove
+
+=== chromium | C3 the remove event does not ask the chip ===
+Tests  1 failed | 86 passed (87)
+x should focus the next chip's first action when the chip had focus before the set was created
+
+=== chromium | C4 the remove event asks the chip by :focus-within ===
+Tests  1 failed | 86 passed (87)
+x should focus the next chip's first action when the chip had focus before the set was created
+
+=== chromium | C5 a focusout never ends it ===
+Tests  1 failed | 86 passed (87)
+x should leave focus where the platform puts it after the removal of a chip that lost focus to no element in an earlier task
+
+=== chromium | C6 a focusout ends it without asking the chip ===
+Tests  3 failed | 84 passed (87)
+x should focus the next chip's first action after a removal in a later task than a focusout that names no element, while the chip has focus
+x should focus the third chip after the removal of the second, which asked before and got focus from the removal of the first
+x should focus the next chip's first action after the page took focus off the chip and gave it back in one task before the removal
+
+=== chromium | C7 a focusout ends it at once ===
+Tests  48 failed | 39 passed (87)
+x should focus the next chip's first action after a removal in the handler
+x should focus the next chip's first action after a removal in the chip's own remove listener
+x should focus the next chip's first action after Delete on the remove button
+x should focus the previous chip's first action after the removal of the last chip
+x should focus chip 2 after the removal of chip 0, past a chip with disabled
+x should focus chip 0 after the removal of chip 2, past a chip with disabled
+x should focus chip 2 after the removal of chip 0, past a chip with hidden
+x should focus chip 0 after the removal of chip 2, past a chip with hidden
+x should focus chip 2 after the removal of chip 0, past a chip with style="display: none"
+x should focus chip 0 after the removal of chip 2, past a chip with style="display: none"
+x should focus an mx-filter-chip after the removal of the input chip before it
+x should focus the next chip's first action after a removal in a 50 ms timeout
+x should leave focus on the element that the page focuses in the next chip's focus listener
+x should leave focus on a button in an iframe that the next chip's focus listener focuses
+x should focus the chip after the next when the next chip's focus listener takes focus off it to no element
+x should focus the next chip's first action after a removal in a later task than a focusout that names no element, while the chip has focus
+x should focus the next chip's first action after a removal that a person confirmed in a modal dialog
+x should focus the next chip's first action after a removal that a person confirmed in a modal mx-dialog
+x should focus the next chip's first action after a real Tab out of the set and back before the removal
+x should focus the next chip's first action after the page moved focus off the chip and back in the task of the removal
+x should focus the third chip after the page removes the first two, which both asked before, one after the other
+x should focus the third chip after the page removes the first two, which both asked before, in one task
+x should focus the third chip after the removal of the second, which asked before and got focus from the removal of the first
+x should focus the next chip's first action after the page took focus off the chip in the task of the removal
+x should focus the next chip's first action after the page took focus off the chip and gave it back in one task before the removal
+x should pass over a disabled chip after an arrow key moved focus to the chip that is removed
+x should focus the next chip's first action when the chip had focus before the set was created
+x should focus C when the page answers the remove of B, of A to D, with all chips drawn again from createElement()
+x should focus C when the page answers the remove of D, of A to D, with all chips drawn again from createElement()
+x should focus C when the page answers the remove of B, of A to D, with all chips drawn again from HTML text
+x should focus C when the page answers the remove of D, of A to D, with all chips drawn again from HTML text
+x should focus the new third chip when the page keeps the first and draws the others again from createElement() in place of the third
+x should focus the new third chip when the page keeps the first and draws the others again from HTML text in place of the third
+x should focus the first new chip when the first two of four chips asked before and the page draws the last two again from createElement()
+x should focus the first new chip when the first two of four chips asked before and the page draws the last two again from HTML text
+x should focus the third chip when the page kept the first after its remove and draws all but the second again from createElement() in the remove handler of the second
+x should focus the third chip when the page kept the first after its remove and draws all but the second again from HTML text in the remove handler of the second
+x should focus the third chip when the first two asked before and the page answers the second first and draws the others again from createElement()
+x should focus the third chip when the first two asked before and the page answers the second first and draws the others again from HTML text
+x should focus the fourth chip when the third and then the second asked before and the page draws the first and the fourth again from createElement()
+x should focus the fourth chip when the third and then the second asked before and the page draws the first and the fourth again from HTML text
+x should focus the chip in the place when the page draws the new chips from createElement() before it removes the old ones
+x should focus the chip in the place when the page draws the new chips from HTML text before it removes the old ones
+x should focus the chip in the place when the page draws all chips again from createElement() twice in one task
+x should focus the chip in the place when the page draws all chips again from HTML text twice in one task
+x should focus the next chip when a chip before it left without a remove in the same task and no chip is new
+x should leave focus on the chip that has it when the page adds a chip in a later task
+x should focus the third chip after the removal of the second when the set hears no focus event
+
+=== firefox | baseline ===
+Tests  86 passed | 1 skipped (87)
+
+=== firefox | H the hook as at 4187411f6 ===
+Tests  23 failed | 63 passed | 1 skipped (87)
+x should focus the chip after the next when the next chip's focus listener takes focus off it to no element
+x should leave focus on a page button and on an iframe that the page focuses after it removes the chip, in one task
+x should leave focus on a page button and on an iframe that the page focuses before it removes the chip, in one task
+x should leave focus on a page button and on an iframe that the page focuses after it takes focus off the chip and b…, in one task
+x should focus the next chip's first action after a removal in a later task than a focusout that names no element, while the chip has focus
+x should focus C when the page answers the remove of B, of A to D, with all chips drawn again from createElement()
+x should focus C when the page answers the remove of D, of A to D, with all chips drawn again from createElement()
+x should focus C when the page answers the remove of B, of A to D, with all chips drawn again from HTML text
+x should focus C when the page answers the remove of D, of A to D, with all chips drawn again from HTML text
+x should focus the new third chip when the page keeps the first and draws the others again from createElement() in place of the third
+x should focus the new third chip when the page keeps the first and draws the others again from HTML text in place of the third
+x should focus the third chip when the page kept the first after its remove and draws all but the second again from createElement() in the remove handler of the second
+x should focus the third chip when the page kept the first after its remove and draws all but the second again from HTML text in the remove handler of the second
+x should focus the third chip when the first two asked before and the page answers the second first and draws the others again from createElement()
+x should focus the third chip when the first two asked before and the page answers the second first and draws the others again from HTML text
+x should focus the fourth chip when the third and then the second asked before and the page draws the first and the fourth again from createElement()
+x should focus the fourth chip when the third and then the second asked before and the page draws the first and the fourth again from HTML text
+x should focus the chip in the place when the page draws the new chips from createElement() before it removes the old ones
+x should focus the chip in the place when the page draws the new chips from HTML text before it removes the old ones
+x should focus the chip in the place when the page draws all chips again from createElement() twice in one task
+x should focus the chip in the place when the page draws all chips again from HTML text twice in one task
+x should focus the third chip after the removal of the second when the set hears no focus event
+x should focus the fourth chip after the removals of the second and then the third, which both asked before, when the set hears no focus events
+
+=== firefox | D1 the set does not read whether an element has focus, and ends at the first chip that keeps it ===
+Tests  10 failed | 76 passed | 1 skipped (87)
+x should leave focus on the element that the page focuses before it removes the chip
+x should leave focus on the element that the page focuses after it sets a 0 ms timeout for the re…
+x should leave focus on the element that the page focuses in the next chip's focus listener
+x should leave focus on a button in an iframe that the next chip's focus listener focuses
+x should leave focus on a page button and on an iframe that the page focuses after it removes the chip, in one task
+x should leave focus on a page button and on an iframe that the page focuses before it removes the chip, in one task
+x should leave focus on a page button and on an iframe that the page focuses after it takes focus off the chip and b…, in one task
+x should leave focus on the page element after the page moved the chip to another place in the set, which took its focus, before the removal
+x should leave focus on the page element that the page focuses after it drew the chips again from HTML text in the same task, when the first can take focus
+x should leave focus on the page element that the page focuses after it drew the chips again from HTML text in the same task, when the first is disabled
+
+=== firefox | D2 it reads that once, before the first chip ===
+Tests  2 failed | 84 passed | 1 skipped (87)
+x should leave focus on the element that the page focuses in the next chip's focus listener
+x should leave focus on a button in an iframe that the next chip's focus listener focuses
+
+=== firefox | D3 it moves focus at the read, and does not wait for the script ===
+Tests  8 failed | 78 passed | 1 skipped (87)
+x should focus C when the page answers the remove of B, of A to D, with all chips drawn again from HTML text
+x should focus C when the page answers the remove of D, of A to D, with all chips drawn again from HTML text
+x should focus the new third chip when the page keeps the first and draws the others again from HTML text in place of the third
+x should focus the third chip when the page kept the first after its remove and draws all but the second again from HTML text in the remove handler of the second
+x should focus the third chip when the first two asked before and the page answers the second first and draws the others again from HTML text
+x should focus the fourth chip when the third and then the second asked before and the page draws the first and the fourth again from HTML text
+x should focus the chip in the place when the page draws all chips again from createElement() twice in one task
+x should focus the chip in the place when the page draws all chips again from HTML text twice in one task
+
+=== firefox | D4 it does not note a chip that took focus without a focusin ===
+Tests  1 failed | 85 passed | 1 skipped (87)
+x should focus the fourth chip after the removals of the second and then the third, which both asked before, when the set hears no focus events
+
+=== firefox | P1 no chip counts for the place but one that stays ===
+Tests  16 failed | 70 passed | 1 skipped (87)
+x should focus C when the page answers the remove of B, of A to D, with all chips drawn again from createElement()
+x should focus C when the page answers the remove of D, of A to D, with all chips drawn again from createElement()
+x should focus C when the page answers the remove of B, of A to D, with all chips drawn again from HTML text
+x should focus C when the page answers the remove of D, of A to D, with all chips drawn again from HTML text
+x should focus the new third chip when the page keeps the first and draws the others again from createElement() in place of the third
+x should focus the new third chip when the page keeps the first and draws the others again from HTML text in place of the third
+x should focus the third chip when the page kept the first after its remove and draws all but the second again from createElement() in the remove handler of the second
+x should focus the third chip when the page kept the first after its remove and draws all but the second again from HTML text in the remove handler of the second
+x should focus the third chip when the first two asked before and the page answers the second first and draws the others again from createElement()
+x should focus the third chip when the first two asked before and the page answers the second first and draws the others again from HTML text
+x should focus the fourth chip when the third and then the second asked before and the page draws the first and the fourth again from createElement()
+x should focus the fourth chip when the third and then the second asked before and the page draws the first and the fourth again from HTML text
+x should focus the chip in the place when the page draws the new chips from createElement() before it removes the old ones
+x should focus the chip in the place when the page draws the new chips from HTML text before it removes the old ones
+x should focus the chip in the place when the page draws all chips again from createElement() twice in one task
+x should focus the chip in the place when the page draws all chips again from HTML text twice in one task
+
+=== firefox | P2 each earlier chip that left counts ===
+Tests  2 failed | 84 passed | 1 skipped (87)
+x should focus the first new chip when the first two of four chips asked before and the page draws the last two again from createElement()
+x should focus the first new chip when the first two of four chips asked before and the page draws the last two again from HTML text
+
+=== firefox | P3 a chip that was there before does not end the count ===
+Tests  1 failed | 85 passed | 1 skipped (87)
+x should focus the next chip when a chip before it left without a remove in the same task and no chip is new
+
+=== firefox | P4 the place is the old index ===
+Tests  4 failed | 82 passed | 1 skipped (87)
+x should focus the third chip after the page removes the first two, which both asked before, in one task
+x should focus the first new chip when the first two of four chips asked before and the page draws the last two again from createElement()
+x should focus the first new chip when the first two of four chips asked before and the page draws the last two again from HTML text
+x should focus the next chip when a chip before it left without a remove in the same task and no chip is new
+
+=== firefox | P5 the place is counted from the last read ===
+Tests  12 failed | 74 passed | 1 skipped (87)
+x should focus C when the page answers the remove of B, of A to D, with all chips drawn again from createElement()
+x should focus C when the page answers the remove of B, of A to D, with all chips drawn again from HTML text
+x should focus the first new chip when the first two of four chips asked before and the page draws the last two again from createElement()
+x should focus the first new chip when the first two of four chips asked before and the page draws the last two again from HTML text
+x should focus the third chip when the page kept the first after its remove and draws all but the second again from createElement() in the remove handler of the second
+x should focus the third chip when the page kept the first after its remove and draws all but the second again from HTML text in the remove handler of the second
+x should focus the third chip when the first two asked before and the page answers the second first and draws the others again from createElement()
+x should focus the third chip when the first two asked before and the page answers the second first and draws the others again from HTML text
+x should focus the chip in the place when the page draws the new chips from createElement() before it removes the old ones
+x should focus the chip in the place when the page draws the new chips from HTML text before it removes the old ones
+x should focus the chip in the place when the page draws all chips again from createElement() twice in one task
+x should focus the chip in the place when the page draws all chips again from HTML text twice in one task
+
+=== firefox | P6 each earlier chip that fired remove and left counts as removed (the sixth amendment's rule) ===
+Tests  4 failed | 82 passed | 1 skipped (87)
+x should focus the third chip when the page kept the first after its remove and draws all but the second again from createElement() in the remove handler of the second
+x should focus the third chip when the page kept the first after its remove and draws all but the second again from HTML text in the remove handler of the second
+x should focus the third chip when the first two asked before and the page answers the second first and draws the others again from createElement()
+x should focus the third chip when the first two asked before and the page answers the second first and draws the others again from HTML text
+
+=== firefox | P7 an earlier chip counts as removed also when it fired no remove ===
+Tests  2 failed | 84 passed | 1 skipped (87)
+x should focus the fourth chip when the third and then the second asked before and the page draws the first and the fourth again from createElement()
+x should focus the fourth chip when the third and then the second asked before and the page draws the first and the fourth again from HTML text
+
+=== firefox | P8 the number of other removals may be negative ===
+Tests  86 passed | 1 skipped (87)
+
+=== firefox | C1 focusin is not followed ===
+Tests  3 failed | 83 passed | 1 skipped (87)
+x should focus the next chip's first action after a removal that a person confirmed in a modal dialog
+x should focus the next chip's first action after a removal that a person confirmed in a modal mx-dialog
+x should focus the next chip's first action after a real Tab out of the set and back before the removal
+
+=== firefox | C2 a removed chip that asked nothing counts ===
+Tests  1 failed | 85 passed | 1 skipped (87)
+x should leave focus where the platform puts it after the removal of a focused chip that fired no remove
+
+=== firefox | C3 the remove event does not ask the chip ===
+Tests  1 failed | 85 passed | 1 skipped (87)
+x should focus the next chip's first action when the chip had focus before the set was created
+
+=== firefox | C4 the remove event asks the chip by :focus-within ===
+Tests  86 passed | 1 skipped (87)
+
+=== firefox | C5 a focusout never ends it ===
+Tests  1 failed | 85 passed | 1 skipped (87)
+x should leave focus where the platform puts it after the removal of a chip that lost focus to no element in an earlier task
+
+=== firefox | C6 a focusout ends it without asking the chip ===
+Tests  2 failed | 84 passed | 1 skipped (87)
+x should focus the next chip's first action after a removal in a later task than a focusout that names no element, while the chip has focus
+x should focus the next chip's first action after the page took focus off the chip and gave it back in one task before the removal
+
+=== firefox | C7 a focusout ends it at once ===
+Tests  1 failed | 85 passed | 1 skipped (87)
+x should focus the next chip's first action after the page took focus off the chip in the task of the removal
+
+=== webkit | baseline ===
+Tests  86 passed | 1 skipped (87)
+
+=== webkit | H the hook as at 4187411f6 ===
+Tests  23 failed | 63 passed | 1 skipped (87)
+x should focus the chip after the next when the next chip's focus listener takes focus off it to no element
+x should leave focus on a page button and on an iframe that the page focuses after it removes the chip, in one task
+x should leave focus on a page button and on an iframe that the page focuses before it removes the chip, in one task
+x should leave focus on a page button and on an iframe that the page focuses after it takes focus off the chip and b…, in one task
+x should focus the next chip's first action after a removal in a later task than a focusout that names no element, while the chip has focus
+x should focus C when the page answers the remove of B, of A to D, with all chips drawn again from createElement()
+x should focus C when the page answers the remove of D, of A to D, with all chips drawn again from createElement()
+x should focus C when the page answers the remove of B, of A to D, with all chips drawn again from HTML text
+x should focus C when the page answers the remove of D, of A to D, with all chips drawn again from HTML text
+x should focus the new third chip when the page keeps the first and draws the others again from createElement() in place of the third
+x should focus the new third chip when the page keeps the first and draws the others again from HTML text in place of the third
+x should focus the third chip when the page kept the first after its remove and draws all but the second again from createElement() in the remove handler of the second
+x should focus the third chip when the page kept the first after its remove and draws all but the second again from HTML text in the remove handler of the second
+x should focus the third chip when the first two asked before and the page answers the second first and draws the others again from createElement()
+x should focus the third chip when the first two asked before and the page answers the second first and draws the others again from HTML text
+x should focus the fourth chip when the third and then the second asked before and the page draws the first and the fourth again from createElement()
+x should focus the fourth chip when the third and then the second asked before and the page draws the first and the fourth again from HTML text
+x should focus the chip in the place when the page draws the new chips from createElement() before it removes the old ones
+x should focus the chip in the place when the page draws the new chips from HTML text before it removes the old ones
+x should focus the chip in the place when the page draws all chips again from createElement() twice in one task
+x should focus the chip in the place when the page draws all chips again from HTML text twice in one task
+x should focus the third chip after the removal of the second when the set hears no focus event
+x should focus the fourth chip after the removals of the second and then the third, which both asked before, when the set hears no focus events
+
+=== webkit | D1 the set does not read whether an element has focus, and ends at the first chip that keeps it ===
+Tests  10 failed | 76 passed | 1 skipped (87)
+x should leave focus on the element that the page focuses before it removes the chip
+x should leave focus on the element that the page focuses after it sets a 0 ms timeout for the re…
+x should leave focus on the element that the page focuses in the next chip's focus listener
+x should leave focus on a button in an iframe that the next chip's focus listener focuses
+x should leave focus on a page button and on an iframe that the page focuses after it removes the chip, in one task
+x should leave focus on a page button and on an iframe that the page focuses before it removes the chip, in one task
+x should leave focus on a page button and on an iframe that the page focuses after it takes focus off the chip and b…, in one task
+x should leave focus on the page element after the page moved the chip to another place in the set, which took its focus, before the removal
+x should leave focus on the page element that the page focuses after it drew the chips again from HTML text in the same task, when the first can take focus
+x should leave focus on the page element that the page focuses after it drew the chips again from HTML text in the same task, when the first is disabled
+
+=== webkit | D2 it reads that once, before the first chip ===
+Tests  2 failed | 84 passed | 1 skipped (87)
+x should leave focus on the element that the page focuses in the next chip's focus listener
+x should leave focus on a button in an iframe that the next chip's focus listener focuses
+
+=== webkit | D3 it moves focus at the read, and does not wait for the script ===
+Tests  8 failed | 78 passed | 1 skipped (87)
+x should focus C when the page answers the remove of B, of A to D, with all chips drawn again from HTML text
+x should focus C when the page answers the remove of D, of A to D, with all chips drawn again from HTML text
+x should focus the new third chip when the page keeps the first and draws the others again from HTML text in place of the third
+x should focus the third chip when the page kept the first after its remove and draws all but the second again from HTML text in the remove handler of the second
+x should focus the third chip when the first two asked before and the page answers the second first and draws the others again from HTML text
+x should focus the fourth chip when the third and then the second asked before and the page draws the first and the fourth again from HTML text
+x should focus the chip in the place when the page draws all chips again from createElement() twice in one task
+x should focus the chip in the place when the page draws all chips again from HTML text twice in one task
+
+=== webkit | D4 it does not note a chip that took focus without a focusin ===
+Tests  1 failed | 85 passed | 1 skipped (87)
+x should focus the fourth chip after the removals of the second and then the third, which both asked before, when the set hears no focus events
+
+=== webkit | P1 no chip counts for the place but one that stays ===
+Tests  16 failed | 70 passed | 1 skipped (87)
+x should focus C when the page answers the remove of B, of A to D, with all chips drawn again from createElement()
+x should focus C when the page answers the remove of D, of A to D, with all chips drawn again from createElement()
+x should focus C when the page answers the remove of B, of A to D, with all chips drawn again from HTML text
+x should focus C when the page answers the remove of D, of A to D, with all chips drawn again from HTML text
+x should focus the new third chip when the page keeps the first and draws the others again from createElement() in place of the third
+x should focus the new third chip when the page keeps the first and draws the others again from HTML text in place of the third
+x should focus the third chip when the page kept the first after its remove and draws all but the second again from createElement() in the remove handler of the second
+x should focus the third chip when the page kept the first after its remove and draws all but the second again from HTML text in the remove handler of the second
+x should focus the third chip when the first two asked before and the page answers the second first and draws the others again from createElement()
+x should focus the third chip when the first two asked before and the page answers the second first and draws the others again from HTML text
+x should focus the fourth chip when the third and then the second asked before and the page draws the first and the fourth again from createElement()
+x should focus the fourth chip when the third and then the second asked before and the page draws the first and the fourth again from HTML text
+x should focus the chip in the place when the page draws the new chips from createElement() before it removes the old ones
+x should focus the chip in the place when the page draws the new chips from HTML text before it removes the old ones
+x should focus the chip in the place when the page draws all chips again from createElement() twice in one task
+x should focus the chip in the place when the page draws all chips again from HTML text twice in one task
+
+=== webkit | P2 each earlier chip that left counts ===
+Tests  2 failed | 84 passed | 1 skipped (87)
+x should focus the first new chip when the first two of four chips asked before and the page draws the last two again from createElement()
+x should focus the first new chip when the first two of four chips asked before and the page draws the last two again from HTML text
+
+=== webkit | P3 a chip that was there before does not end the count ===
+Tests  1 failed | 85 passed | 1 skipped (87)
+x should focus the next chip when a chip before it left without a remove in the same task and no chip is new
+
+=== webkit | P4 the place is the old index ===
+Tests  4 failed | 82 passed | 1 skipped (87)
+x should focus the third chip after the page removes the first two, which both asked before, in one task
+x should focus the first new chip when the first two of four chips asked before and the page draws the last two again from createElement()
+x should focus the first new chip when the first two of four chips asked before and the page draws the last two again from HTML text
+x should focus the next chip when a chip before it left without a remove in the same task and no chip is new
+
+=== webkit | P5 the place is counted from the last read ===
+Tests  12 failed | 74 passed | 1 skipped (87)
+x should focus C when the page answers the remove of B, of A to D, with all chips drawn again from createElement()
+x should focus C when the page answers the remove of B, of A to D, with all chips drawn again from HTML text
+x should focus the first new chip when the first two of four chips asked before and the page draws the last two again from createElement()
+x should focus the first new chip when the first two of four chips asked before and the page draws the last two again from HTML text
+x should focus the third chip when the page kept the first after its remove and draws all but the second again from createElement() in the remove handler of the second
+x should focus the third chip when the page kept the first after its remove and draws all but the second again from HTML text in the remove handler of the second
+x should focus the third chip when the first two asked before and the page answers the second first and draws the others again from createElement()
+x should focus the third chip when the first two asked before and the page answers the second first and draws the others again from HTML text
+x should focus the chip in the place when the page draws the new chips from createElement() before it removes the old ones
+x should focus the chip in the place when the page draws the new chips from HTML text before it removes the old ones
+x should focus the chip in the place when the page draws all chips again from createElement() twice in one task
+x should focus the chip in the place when the page draws all chips again from HTML text twice in one task
+
+=== webkit | P6 each earlier chip that fired remove and left counts as removed (the sixth amendment's rule) ===
+Tests  4 failed | 82 passed | 1 skipped (87)
+x should focus the third chip when the page kept the first after its remove and draws all but the second again from createElement() in the remove handler of the second
+x should focus the third chip when the page kept the first after its remove and draws all but the second again from HTML text in the remove handler of the second
+x should focus the third chip when the first two asked before and the page answers the second first and draws the others again from createElement()
+x should focus the third chip when the first two asked before and the page answers the second first and draws the others again from HTML text
+
+=== webkit | P7 an earlier chip counts as removed also when it fired no remove ===
+Tests  2 failed | 84 passed | 1 skipped (87)
+x should focus the fourth chip when the third and then the second asked before and the page draws the first and the fourth again from createElement()
+x should focus the fourth chip when the third and then the second asked before and the page draws the first and the fourth again from HTML text
+
+=== webkit | P8 the number of other removals may be negative ===
+Tests  86 passed | 1 skipped (87)
+
+=== webkit | C1 focusin is not followed ===
+Tests  3 failed | 83 passed | 1 skipped (87)
+x should focus the next chip's first action after a removal that a person confirmed in a modal dialog
+x should focus the next chip's first action after a removal that a person confirmed in a modal mx-dialog
+x should focus the next chip's first action after a real Tab out of the set and back before the removal
+
+=== webkit | C2 a removed chip that asked nothing counts ===
+Tests  1 failed | 85 passed | 1 skipped (87)
+x should leave focus where the platform puts it after the removal of a focused chip that fired no remove
+
+=== webkit | C3 the remove event does not ask the chip ===
+Tests  1 failed | 85 passed | 1 skipped (87)
+x should focus the next chip's first action when the chip had focus before the set was created
+
+=== webkit | C4 the remove event asks the chip by :focus-within ===
+Tests  86 passed | 1 skipped (87)
+
+=== webkit | C5 a focusout never ends it ===
+Tests  1 failed | 85 passed | 1 skipped (87)
+x should leave focus where the platform puts it after the removal of a chip that lost focus to no element in an earlier task
+
+=== webkit | C6 a focusout ends it without asking the chip ===
+Tests  2 failed | 84 passed | 1 skipped (87)
+x should focus the next chip's first action after a removal in a later task than a focusout that names no element, while the chip has focus
+x should focus the next chip's first action after the page took focus off the chip and gave it back in one task before the removal
+
+=== webkit | C7 a focusout ends it at once ===
+Tests  1 failed | 85 passed | 1 skipped (87)
+x should focus the next chip's first action after the page took focus off the chip in the task of the removal
