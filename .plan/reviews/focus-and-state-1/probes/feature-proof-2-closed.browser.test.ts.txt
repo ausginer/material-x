@@ -1,0 +1,41 @@
+import { it } from 'vitest';
+import { server, userEvent } from 'vitest/browser';
+import '../src/menu/menu.ts'; import '../src/menu/menu-item.ts'; import '../src/tooltip/rich-tooltip.ts';
+import '../src/button/button.ts'; import '../src/button/split-button.ts'; import '../src/button/icon-button.ts';
+import { nextFrame } from './browser.ts';
+const wait = async (ms: number) => await new Promise((r) => { setTimeout(r, ms); });
+const out = (n: string, v: unknown) => console.log('PROBE ' + server.browser + ' ' + n + ' | ' + JSON.stringify(v));
+const $ = (s: string): any => document.querySelector(s);
+const act = () => { const e = document.activeElement; return e ? e.localName + (e.id ? '#' + e.id : '') : null; };
+const REST = '<input id="f"><dialog id="d"><button id="in">in</button></dialog><div id="p" popover><button id="pin">pin</button></div><button id="after">after</button><p id="o" style="margin-top:300px">outside</p>';
+const TIP = '<mx-rich-tooltip id="t"><button id="b" type="button">b</button><span slot="supporting-text">T</span><button type="button" id="a" slot="action">Go</button></mx-rich-tooltip>';
+const ITEMS = '<mx-menu-item id="a">One</mx-menu-item><mx-menu-item id="c">Two</mx-menu-item>';
+const KINDS: Record<string, string> = { tooltip: TIP, menu: '<button id="b">b</button><mx-menu id="t">' + ITEMS + '</mx-menu>', 'menu passed on': '<button id="b">b</button><x-w id="w">' + ITEMS + '</x-w>' };
+let m: any;
+const mount = async (kind: string) => { document.body.innerHTML = KINDS[kind] + REST; m = $('#t'); if (kind === 'menu passed on') { const r = $('#w').attachShadow({ mode: 'open' }); r.innerHTML = '<mx-menu><slot></slot></mx-menu>'; m = r.firstElementChild; } await nextFrame(); await nextFrame(); };
+const open = async (kind: string) => { $('#b').focus(); if (kind === 'tooltip') m.show(); else m.showPopover(); await wait(400); $('#a').focus(); };
+const isOpen = (kind: string) => (kind === 'tooltip' ? m.open : m.matches(':popover-open'));
+/** What the closed part still lets happen: focus() on its content, and Tab from the opener. */
+const rest = async (kind: string) => { await wait(500); const at = act(), up = isOpen(kind); const box = Math.round($('#a')?.getBoundingClientRect().width ?? -1); const before = document.activeElement; let moved: any = null; if ($('#a') && !up) { $('#a').focus(); moved = document.activeElement !== before ? act() : false; } return { open: up, act: at, box, focusMoves: moved }; };
+const CHANGE: Record<string, (a: any) => void> = { nothing: () => {}, 'disabled': (a) => { a.disabled = true; }, 'hidden': (a) => { a.hidden = true; }, 'removed': (a) => a.remove(), 'replaced': (a) => a.replaceWith(a.cloneNode(true)) };
+it('A', async () => { for (const kind of Object.keys(KINDS)) for (const [how, change] of Object.entries(CHANGE)) for (const when of ['in the click, before showModal', 'in the click, after showModal', 'while the dialog is open']) {
+  await mount(kind); $('#a').addEventListener('click', (e: any) => { const a = $('#a'); if (when.endsWith('before showModal')) change(a); $('#d').showModal(); if (when.endsWith('after showModal')) change(a); });
+  await open(kind); await userEvent.keyboard('{Enter}'); await wait(300); if (when.startsWith('while')) change($('#a')); await wait(50); await userEvent.keyboard('{Escape}'); await wait(300);
+  out('A ' + kind + ', the element is ' + how + ' ' + when, { dialog: $('#d').open, act: act() });
+} }, 300000);
+it('B', async () => { for (const kind of Object.keys(KINDS)) for (const end of ['a press outside', 'Escape', 'hidePopover()', 'Tab, then a press outside']) {
+  await mount(kind); $('#a').addEventListener('click', () => { $('#p').showPopover(); $('#pin').focus(); }); await open(kind); await userEvent.keyboard('{Enter}'); await wait(400); const mid = act();
+  if (end === 'Escape') await userEvent.keyboard('{Escape}'); else if (end === 'hidePopover()') $('#p').hidePopover(); else { if (end.startsWith('Tab')) await userEvent.keyboard('{Tab}'); await userEvent.click($('#o')); }
+  await wait(500); const order: any[] = [act()]; $('#b').focus(); await wait(50); for (let i = 0; i < 3; i++) { await userEvent.keyboard('{Tab}'); await wait(60); order.push(act()); }
+  out('B ' + kind + ', a popover of the page, ' + end, { mid, popover: $('#p').matches(':popover-open'), order });
+  await mount(kind); $('#a').addEventListener('click', () => { $('#p').showPopover(); $('#pin').focus(); }); await open(kind); await userEvent.keyboard('{Enter}'); await wait(400);
+  if (end === 'Escape') await userEvent.keyboard('{Escape}'); else if (end === 'hidePopover()') $('#p').hidePopover(); else { if (end.startsWith('Tab')) await userEvent.keyboard('{Tab}'); await userEvent.click($('#o')); }
+  out('B2 ' + kind + ', ' + end, await rest(kind));
+} }, 300000);
+it('C', async () => { for (const kind of ['menu', 'menu passed on']) { await mount(kind); $('#b').focus(); m.showPopover(); $('#f').focus(); await wait(400); const mid = act(); await userEvent.keyboard('{Escape}'); out('C ' + kind + ', the page focuses a field right after showPopover(), then Escape', { mid, ...(await rest(kind)) });
+  $('#before')?.remove(); await wait(50); }
+  for (const kind of Object.keys(KINDS)) for (const dis of [false, true]) for (const how of ['hide, then focus()', 'click, then focus() in a frame', 'click, then focus() after 1 ms', 'Escape, then focus() in keyup']) { await mount(kind); await open(kind); const hide = () => { if (kind === 'tooltip') m.close(); else m.hidePopover(); };
+    const go = () => $('#f').focus(); if (dis) $('#b').disabled = true;
+    if (how.startsWith('hide')) { hide(); go(); } else if (how.startsWith('Esc')) { document.addEventListener('keyup', go, { once: true }); await userEvent.keyboard('{Escape}'); } else { $('#a').addEventListener('click', () => { if (kind === 'tooltip') m.close(); if (how.includes('frame')) requestAnimationFrame(go); else setTimeout(go, 1); }); await userEvent.keyboard('{Enter}'); }
+    out('D ' + kind + (dis ? ', opener disabled' : '') + ', ' + how, await rest(kind)); }
+}, 300000);

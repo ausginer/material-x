@@ -1,0 +1,16 @@
+import { it } from 'vitest';
+import { server } from 'vitest/browser';
+import '../src/menu/menu.ts'; import '../src/menu/menu-item.ts'; import '../src/tooltip/rich-tooltip.ts';
+import { nextFrame } from './browser.ts';
+const wait = async (ms: number) => await new Promise((r) => { setTimeout(r, ms); });
+const out = (n: string, v: unknown) => console.log('PROBE ' + server.browser + ' ' + n + ' | ' + JSON.stringify(v));
+const $ = (s: string): any => document.querySelector(s);
+const act = () => { const e = document.activeElement; return e ? e.localName + (e.id ? '#' + e.id : '') : null; };
+it('D a script opens the dialog, with no click', async () => {
+  for (const kind of ['tooltip, link in the subhead', 'tooltip, action', 'menu', 'menu, popover=manual', 'menu, cleared by close and opened with nothing focused']) {
+    document.body.innerHTML = (kind.startsWith('tooltip') ? '<mx-rich-tooltip id="t"><button id="b">b</button><a href="#x" id="s" slot="subhead">s</a><span slot="supporting-text">T</span><button type="button" id="a" slot="action">Go</button></mx-rich-tooltip>' : '<button id="b">b</button><mx-menu id="t"' + (kind.includes('manual') ? ' popover="manual"' : '') + '><mx-menu-item id="a">One</mx-menu-item></mx-menu>') + '<dialog id="d"><button>in</button></dialog>'; await nextFrame(); await nextFrame();
+    const open = async () => { if (kind.startsWith('tooltip')) $('#t').show(); else $('#t').showPopover(); await wait(300); $(kind.includes('subhead') ? '#s' : '#a').focus(); };
+    $('#b').focus(); await open(); if (kind.includes('cleared')) { $('#t').hidePopover(); await wait(300); $('#b').blur(); await open(); }
+    $('#d').showModal(); await wait(300); const during = kind.startsWith('tooltip') ? $('#t').open : $('#t').matches(':popover-open'); $('#d').close(); await wait(300); out('D ' + kind, { openDuring: during, act: act() });
+  }
+}, 60000);

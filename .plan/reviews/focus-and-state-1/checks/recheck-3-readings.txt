@@ -1,0 +1,114 @@
+The recheck of #1189's split: readings by the reviewer, 2026-12-28
+
+Read at 5832a7f1a in Playwright's Chromium, Firefox and WebKit on Linux, one engine at a time. Other sessions' runs were
+on the machine. "passed" counts expected failures as passed, and "other" is skipped.
+Script: probes/recheck-3-run.mjs.txt.
+
+# 1. The rows, #1169's two mutations and the probe of the split
+The probe (probes/recheck-3-split.browser.test.ts.txt): an item or an action opens a modal dialog by a key or a press.
+"under" is read while the dialog is open, "after" is the element with the focus once it has closed, "box" is the width of
+the item or the action, "closes" counts the tooltip's close and "toggles" the menu's toggle to "closed".
+"contentTakesFocus" is whether a script's focus() on the item or the action then moves the focus.
+
+head 5832a7f1a611a3d61931f2f1f5c4174f35807c96
+
+
+== tests/menu tests/tooltip tests/select tests/fab-menu, chromium
+chromium exit 0: 0 failed, 1418 passed, 7 other, files 23
+
+== tests/menu tests/tooltip tests/select tests/fab-menu, firefox
+firefox exit 0: 0 failed, 1332 passed, 93 other, files 23
+
+== tests/menu tests/tooltip tests/select tests/fab-menu, webkit
+webkit exit 0: 0 failed, 1328 passed, 97 other, files 23
+
+== tooltip.browser and select.browser, chromium
+chromium exit 0: 0 failed, 398 passed, 3 other, files 2
+
+== tooltip.browser and select.browser, firefox
+firefox exit 0: 0 failed, 394 passed, 7 other, files 2
+
+== tooltip.browser and select.browser, webkit
+webkit exit 0: 0 failed, 392 passed, 9 other, files 2
+
+== tests/forced-colors, chromium
+chromium exit 0: 0 failed, 230 passed, 0 other, files 1
+
+== tests/forced-colors, firefox
+firefox exit 0: 0 failed, 230 passed, 0 other, files 1
+
+## no useUnreportedClose in the tooltips: tests/tooltip/tooltip.browser.test.ts
+chromium exit 0: 0 failed, 107 passed, 0 other, files 1
+firefox exit 0: 0 failed, 107 passed, 0 other, files 1
+webkit exit 1: 3 failed, 104 passed, 0 other, files 1
+    x mx-tooltip that a dialog closes (#1169) should fire one close
+    x mx-rich-tooltip that a dialog closes (#1169) should fire one close
+    x mx-rich-tooltip that a dialog closes with focus on its action (#1169) should fire one close while the dialog is open
+
+## no useUnreportedClose in the select: tests/select/select.browser.test.ts
+chromium exit 0: 0 failed, 291 passed, 3 other, files 1
+firefox exit 0: 0 failed, 287 passed, 7 other, files 1
+webkit exit 1: 4 failed, 281 passed, 9 other, files 1
+    x mx-select whose menu a dialog closes (#1169) should say that its menu is closed under and after a dialog of showModal(), at once, and open on a press then
+    x mx-select whose menu a dialog closes (#1169) should say that its menu is closed under and after a dialog of showModal(), after a frame, and open on a press then
+    x mx-select whose menu a dialog closes (#1169) should say that its menu is closed under and after a dialog of show(), at once, and open on a press then
+    x mx-select whose menu a dialog closes (#1169) should say that its menu is closed under and after a dialog of show(), after a frame, and open on a press then
+
+== probe, chromium
+S tooltip, dialog, Enter | {"under":{"open":false,"box":0,"closes":1},"after":"body","closes":1,"toggles":0,"contentTakesFocus":false}
+S tooltip, dialog, a press | {"under":{"open":false,"box":0,"closes":1},"after":"body","closes":1,"toggles":0,"contentTakesFocus":false}
+S tooltip, mx-dialog, Enter | {"under":{"open":false,"box":0,"closes":1},"after":"body","closes":1,"toggles":0,"contentTakesFocus":false}
+S tooltip, mx-dialog, a press | {"under":{"open":false,"box":0,"closes":1},"after":"body","closes":1,"toggles":0,"contentTakesFocus":false}
+S menu, dialog, Enter | {"under":{"open":false,"box":0,"closes":0},"after":"body","closes":0,"toggles":1,"contentTakesFocus":false}
+S menu, dialog, a press | {"under":{"open":false,"box":0,"closes":0},"after":"body","closes":0,"toggles":1,"contentTakesFocus":false}
+S menu, mx-dialog, Enter | {"under":{"open":false,"box":0,"closes":0},"after":"body","closes":0,"toggles":1,"contentTakesFocus":false}
+S menu, mx-dialog, a press | {"under":{"open":false,"box":0,"closes":0},"after":"body","closes":0,"toggles":1,"contentTakesFocus":false}
+exit 0       Tests  1 passed (1)
+
+== probe, firefox
+S tooltip, dialog, Enter | {"under":{"open":false,"box":0,"closes":1},"after":"body","closes":1,"toggles":0,"contentTakesFocus":false}
+S tooltip, dialog, a press | {"under":{"open":false,"box":0,"closes":1},"after":"body","closes":1,"toggles":0,"contentTakesFocus":false}
+S tooltip, mx-dialog, Enter | {"under":{"open":false,"box":0,"closes":1},"after":"body","closes":1,"toggles":0,"contentTakesFocus":false}
+S tooltip, mx-dialog, a press | {"under":{"open":false,"box":0,"closes":1},"after":"body","closes":1,"toggles":0,"contentTakesFocus":false}
+S menu, dialog, Enter | {"under":{"open":false,"box":0,"closes":0},"after":"body","closes":0,"toggles":1,"contentTakesFocus":false}
+S menu, dialog, a press | {"under":{"open":false,"box":0,"closes":0},"after":"body","closes":0,"toggles":1,"contentTakesFocus":false}
+S menu, mx-dialog, Enter | {"under":{"open":false,"box":0,"closes":0},"after":"body","closes":0,"toggles":1,"contentTakesFocus":false}
+S menu, mx-dialog, a press | {"under":{"open":false,"box":0,"closes":0},"after":"body","closes":0,"toggles":1,"contentTakesFocus":false}
+exit 0       Tests  1 passed (1)
+
+== probe, webkit
+S tooltip, dialog, Enter | {"under":{"open":false,"box":0,"closes":1},"after":"body","closes":1,"toggles":0,"contentTakesFocus":false}
+S tooltip, dialog, a press | {"under":{"open":false,"box":0,"closes":1},"after":"body","closes":1,"toggles":0,"contentTakesFocus":false}
+S tooltip, mx-dialog, Enter | {"under":{"open":false,"box":0,"closes":1},"after":"body","closes":1,"toggles":0,"contentTakesFocus":false}
+S tooltip, mx-dialog, a press | {"under":{"open":false,"box":0,"closes":1},"after":"body","closes":1,"toggles":0,"contentTakesFocus":false}
+S menu, dialog, Enter | {"under":{"open":false,"box":0,"closes":0},"after":"body","closes":0,"toggles":0,"contentTakesFocus":false}
+S menu, dialog, a press | {"under":{"open":false,"box":0,"closes":0},"after":"body","closes":0,"toggles":0,"contentTakesFocus":false}
+S menu, mx-dialog, Enter | {"under":{"open":false,"box":0,"closes":0},"after":"body","closes":0,"toggles":0,"contentTakesFocus":false}
+S menu, mx-dialog, a press | {"under":{"open":false,"box":0,"closes":0},"after":"body","closes":0,"toggles":0,"contentTakesFocus":false}
+exit 0       Tests  1 passed (1)
+DONE
+
+# 2. Fullscreen: part E of probes/feature-proof-2-fullscreen-and-size.browser.test.ts.txt
+"ev" is the menu's beforetoggle and toggle events, and "act" the element with the focus.
+
+== chromium
+E tooltip, the click requests fullscreen | {"full":true,"err":"","open":false,"act":"button#b","box":0,"op":"0","closes":1,"ev":[],"clicksAtNextEnter":0,"then":"button#b"}
+E menu, the click requests fullscreen | {"full":true,"err":"","open":false,"act":"button#b","box":0,"op":"0","closes":0,"ev":["beforetoggle closed","toggle closed"],"clicksAtNextEnter":0,"then":"button#b"}
+E menu, canceled click, the click requests fullscreen | {"full":true,"err":"","open":false,"act":"body","box":0,"op":"0","closes":0,"ev":["beforetoggle closed","toggle closed"],"clicksAtNextEnter":0,"then":"body"}
+E menu passed on, the click requests fullscreen | {"full":true,"err":"","open":false,"act":"body","box":0,"op":"0","closes":0,"ev":["beforetoggle closed","toggle closed"],"clicksAtNextEnter":0,"then":"body"}
+E menu passed on, canceled click, the click requests fullscreen | {"full":true,"err":"","open":false,"act":"body","box":0,"op":"0","closes":0,"ev":["beforetoggle closed","toggle closed"],"clicksAtNextEnter":0,"then":"body"}
+Tests  1 passed (1)
+== firefox
+E tooltip, the click requests fullscreen | {"full":true,"err":"","open":false,"act":"button#b","box":0,"op":"0","closes":1,"ev":[],"clicksAtNextEnter":0,"then":"button#b"}
+E menu, the click requests fullscreen | {"full":true,"err":"","open":false,"act":"button#b","box":0,"op":"0","closes":0,"ev":["beforetoggle closed","toggle closed"],"clicksAtNextEnter":0,"then":"button#b"}
+E menu, canceled click, the click requests fullscreen | {"full":true,"err":"","open":false,"act":"body","box":0,"op":"0","closes":0,"ev":["beforetoggle closed","toggle closed"],"clicksAtNextEnter":0,"then":"body"}
+E menu passed on, the click requests fullscreen | {"full":true,"err":"","open":false,"act":"body","box":0,"op":"0","closes":0,"ev":["beforetoggle closed","toggle closed"],"clicksAtNextEnter":0,"then":"body"}
+E menu passed on, canceled click, the click requests fullscreen | {"full":true,"err":"","open":false,"act":"body","box":0,"op":"0","closes":0,"ev":["beforetoggle closed","toggle closed"],"clicksAtNextEnter":0,"then":"body"}
+Tests  1 passed (1)
+== webkit
+E tooltip, the click requests fullscreen | {"full":true,"err":"","open":false,"act":"body","box":0,"op":"0","closes":1,"ev":[],"clicksAtNextEnter":0,"then":"body"}
+E menu, the click requests fullscreen | {"full":true,"err":"","open":false,"act":"button#b","box":0,"op":"0","closes":0,"ev":["beforetoggle closed","toggle closed"],"clicksAtNextEnter":0,"then":"button#b"}
+E menu, canceled click, the click requests fullscreen | {"full":true,"err":"","open":false,"act":"body","box":0,"op":"0","closes":0,"ev":[],"clicksAtNextEnter":0,"then":"body"}
+E menu passed on, the click requests fullscreen | {"full":true,"err":"","open":false,"act":"body","box":0,"op":"0","closes":0,"ev":["beforetoggle closed","toggle closed"],"clicksAtNextEnter":0,"then":"body"}
+E menu passed on, canceled click, the click requests fullscreen | {"full":true,"err":"","open":false,"act":"body","box":0,"op":"0","closes":0,"ev":[],"clicksAtNextEnter":0,"then":"body"}
+Tests  1 passed (1)

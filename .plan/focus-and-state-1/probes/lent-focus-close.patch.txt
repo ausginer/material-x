@@ -1,0 +1,19 @@
+diff --git a/packages/material-x/src/tooltip/hooks/useActionClickFocus.ts b/packages/material-x/src/tooltip/hooks/useActionClickFocus.ts
+index 2bfe6ba69..d8c2e80c8 100644
+--- a/packages/material-x/src/tooltip/hooks/useActionClickFocus.ts
++++ b/packages/material-x/src/tooltip/hooks/useActionClickFocus.ts
+@@ -69,6 +69,14 @@ export function useActionClickFocus(
+     );
+   }
+ 
++  popover.addEventListener('beforetoggle', ({ newState }) => {
++    if (newState === 'closed' && hadFocus()) {
++      hasMovedFocus = true;
++      setTimeout(() => { setTimeout(() => { hasMovedFocus = false; }); });
++    }
++  }, { capture: true });
++  function hadFocus() { return isActionFocused(); }
++
+   host.addEventListener(
+     'click',
+     (event) => {

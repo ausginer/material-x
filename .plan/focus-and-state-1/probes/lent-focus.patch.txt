@@ -1,0 +1,149 @@
+diff --git a/packages/material-x/src/menu/hooks/useItemClickFocus.ts b/packages/material-x/src/menu/hooks/useItemClickFocus.ts
+index f2ec693ca..4558899a8 100644
+--- a/packages/material-x/src/menu/hooks/useItemClickFocus.ts
++++ b/packages/material-x/src/menu/hooks/useItemClickFocus.ts
+@@ -19,7 +19,9 @@ import type MenuItem from '../menu-item.ts';
+ export function useItemClickFocus(
+   host: ControlledElement,
+   getItems: () => readonly MenuItem[],
+-): void {
++): () => void {
++  let last: { event: Event; opener: HTMLElement; item: HTMLElement; reached?: boolean } | undefined;
++
+   // The element that focus came from at the first `focusin` from outside since
+   // the opening. It is null when nothing had focus, and undefined before that
+   // `focusin`.
+@@ -52,6 +54,7 @@ export function useItemClickFocus(
+       // oxlint-disable-next-line ydin/no-alias -- `opener` is written later
+       const target = opener;
+ 
++      last = { event, opener: target, item: focused };
+       target.focus({ preventScroll: true });
+ 
+       // The menu closes on the `click` in a task that its later listener
+@@ -71,4 +74,25 @@ export function useItemClickFocus(
+     },
+     { capture: true },
+   );
++
++  host.addEventListener('click', () => {
++    if (last) {
++      last.reached = true;
++    }
++  });
++
++  // After a key's click(), whose listeners have all run.
++  return () => {
++    const click = last;
++    last = undefined;
++
++    if (
++      click &&
++      (click.event.defaultPrevented || !click.reached) &&
++      host.matches(':popover-open') &&
++      click.opener.matches(':focus-within')
++    ) {
++      click.item.focus({ preventScroll: true });
++    }
++  };
+ }
+diff --git a/packages/material-x/src/menu/hooks/useMenuKeyboard.ts b/packages/material-x/src/menu/hooks/useMenuKeyboard.ts
+index 65896e7ff..042f4df5d 100644
+--- a/packages/material-x/src/menu/hooks/useMenuKeyboard.ts
++++ b/packages/material-x/src/menu/hooks/useMenuKeyboard.ts
+@@ -14,6 +14,7 @@ export function useMenuKeyboard(
+   host: ControlledElement,
+   slot: HTMLSlotElement,
+   getItems: () => readonly MenuItem[],
++  afterClick: () => void,
+ ): void {
+   const typeahead = new Typeahead<MenuItem>((item) =>
+     menuItemLabels.get(item)!(),
+@@ -71,6 +72,7 @@ export function useMenuKeyboard(
+       (event.key === ' ' && !typeahead.isTyping(event.timeStamp))
+     ) {
+       item.click();
++      afterClick();
+     } else if (isCharacter(event.key)) {
+       next = typeahead.find(event.key, event.timeStamp, items, item);
+     } else {
+diff --git a/packages/material-x/src/menu/menu.ts b/packages/material-x/src/menu/menu.ts
+index ea2f31c36..de667fa3f 100644
+--- a/packages/material-x/src/menu/menu.ts
++++ b/packages/material-x/src/menu/menu.ts
+@@ -209,8 +209,8 @@ export default class Menu extends MenuConstructor {
+       }
+     });
+ 
+-    useItemClickFocus(this, getItems);
+-    useMenuKeyboard(this, slot, getItems);
++    const afterClick = useItemClickFocus(this, getItems);
++    useMenuKeyboard(this, slot, getItems, afterClick);
+   }
+ }
+ 
+diff --git a/packages/material-x/src/tooltip/hooks/useActionClickFocus.ts b/packages/material-x/src/tooltip/hooks/useActionClickFocus.ts
+index 161510368..2bfe6ba69 100644
+--- a/packages/material-x/src/tooltip/hooks/useActionClickFocus.ts
++++ b/packages/material-x/src/tooltip/hooks/useActionClickFocus.ts
+@@ -27,9 +27,6 @@ export function useActionClickFocus(
+   // The `mousedown` of a press on an action, until its `click`. The page's
+   // listeners run after this one, so the `click` reads whether one canceled it.
+   let mousedown: MouseEvent | undefined;
+-  // The last `keydown` in an action. Its `eventPhase` is 0 once its dispatch
+-  // has ended.
+-  let keydown: KeyboardEvent | undefined;
+   // Whether a `click` has moved focus and its two tasks haven't run yet.
+   let hasMovedFocus = false;
+ 
+@@ -51,21 +48,26 @@ export function useActionClickFocus(
+     { capture: true },
+   );
+ 
+-  actionSlot.addEventListener(
+-    'keydown',
+-    (event) => {
+-      keydown = event;
+-
+-      // A key goes to the focused element. One that reaches an action without
+-      // focus was pressed before the `click` moved it: a capture listener above
+-      // the tooltip has clicked the action. With focus in an action, the key is
+-      // a new one, such as a character for a field that the `click` focused.
+-      if (hasMovedFocus && !isActionFocused()) {
++  // While the anchor has the focus for a `click`, no key reaches it. Once the
++  // tooltip has closed, a new press is the anchor's.
++  for (const type of ['keydown', 'keypress', 'keyup'] as const) {
++    host.addEventListener(
++      type,
++      (event) => {
++        const anchor = anchorSlot.assignedElements()[0];
++        if (event.key === 'Escape' || !hasMovedFocus || !anchor || !event.composedPath().includes(anchor)) {
++          return;
++        }
++        if (type === 'keydown' && !event.repeat && !popover.matches(':popover-open')) {
++          hasMovedFocus = false;
++          return;
++        }
+         event.preventDefault();
+-      }
+-    },
+-    { capture: true },
+-  );
++        event.stopImmediatePropagation();
++      },
++      { capture: true },
++    );
++  }
+ 
+   host.addEventListener(
+     'click',
+@@ -97,10 +99,6 @@ export function useActionClickFocus(
+         | HTMLElement
+         | undefined;
+ 
+-      if (keydown?.eventPhase) {
+-        keydown.preventDefault();
+-      }
+-
+       hasMovedFocus = true;
+       anchor?.focus({ preventScroll: true });
