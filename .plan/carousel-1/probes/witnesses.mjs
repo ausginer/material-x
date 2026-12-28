@@ -204,7 +204,7 @@ const MUTATIONS = [
         '      insetInlineStart: `calc(${start} - var(--_grow-start))`,\n      inlineSize: `calc(${size} + var(--_grow-start) + var(--_grow-end))`,\n    };\n  });',
       ],
       [ITEM_CSS, ' - var(--_grow-start)\n', '\n'],
-      [ITEM_CSS, ' +\n        var(--_grow-start) + var(--_grow-end)\n', '\n'],
+      [ITEM_CSS, ' + var(--_grow-start) + var(--_grow-end)\n', '\n'],
     ],
     'firefox',
   ],
@@ -489,6 +489,27 @@ const MUTATIONS = [
     "the items' part in the motion doesn't follow the scroll",
     MOTION,
     [[PLACEMENT, 'shifts: shiftKeyframes,', 'shifts: undefined,']],
+  ],
+  [
+    'RD-265',
+    'the shifts are registered as lengths',
+    MOTION,
+    [
+      [
+        'motion.runtime.ts',
+        "initialValue: '0',",
+        "initialValue: name.startsWith('--_shift') ? '0px' : '0',",
+      ],
+      [
+        'motion.runtime.ts',
+        "syntax: '<number>',",
+        "syntax: name.startsWith('--_shift') ? '<length>' : '<number>',",
+      ],
+      [PLACEMENT, /\?\? 0\}`/gu, '?? 0}px`', true],
+      [ITEM_CSS, /(--_shift-[a-z-]+: 0);/gu, '--_unused: 0;', true],
+      [ITEM_CSS, /\) \*\n\s+1px/gu, ')', true],
+    ],
+    'firefox',
   ],
   [
     'C32',

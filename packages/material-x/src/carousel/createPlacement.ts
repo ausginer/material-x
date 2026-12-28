@@ -9,13 +9,13 @@ import {
 // A whole string literal, which the production build renames with the sheets.
 const MOTION = '--_motion';
 
-/** The declarations of a moving item's shift, or of none. */
+/** The declarations of a moving item's shift in pixels, or of none. */
 function createShiftStyle(shift?: Shift): Readonly<Record<string, string>> {
   return {
-    '--_shift-start': `${shift?.start ?? 0}px`,
-    '--_shift-width': `${shift?.width ?? 0}px`,
-    '--_shift-start-speed': `${shift?.startSpeed ?? 0}px`,
-    '--_shift-width-speed': `${shift?.widthSpeed ?? 0}px`,
+    '--_shift-start': `${shift?.start ?? 0}`,
+    '--_shift-width': `${shift?.width ?? 0}`,
+    '--_shift-start-speed': `${shift?.startSpeed ?? 0}`,
+    '--_shift-width-speed': `${shift?.widthSpeed ?? 0}`,
   };
 }
 

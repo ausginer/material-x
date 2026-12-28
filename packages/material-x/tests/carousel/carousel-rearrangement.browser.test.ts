@@ -7,6 +7,7 @@ import { describe, expect, it, onTestFinished } from 'vitest';
 import { setReducedMotion } from '../browser.ts';
 import {
   arranged,
+  boxOf,
   type CarouselFixture,
   type CarouselOptions,
   createCarousel,
@@ -333,6 +334,64 @@ describe.each(
     );
   },
 );
+
+describe.each([0.75, 1.5, 2])('a motion under a zoom of %f', (zoom) => {
+  type Motion = Readonly<{
+    /** The start and the width of each item as the motion starts. */
+    first: readonly number[];
+    /** The same 60ms into a second motion, which starts at a speed. */
+    second: readonly number[];
+  }>;
+
+  async function readMotion(factor: number): Promise<Motion> {
+    document.body.style.zoom = String(factor);
+    onTestFinished(() => {
+      document.body.style.removeProperty('zoom');
+    });
+    const { carousel, items } = await createCarousel();
+    // In the carousel's own pixels.
+    const read = () => {
+      const { left, width } = carousel.getBoundingClientRect();
+      const scale = width / carousel.offsetWidth;
+
+      return items.slice(0, 6).flatMap((item) => {
+        const box = boxOf(item).getBoundingClientRect();
+        return [(box.left - left) / scale, box.width / scale];
+      });
+    };
+    carousel.style.inlineSize = '600px';
+    await arranged();
+    await holdAt(carousel, 0);
+    const first = read();
+    await holdAt(carousel, 60);
+    carousel.layout = 'hero';
+    await arranged();
+    await holdAt(carousel, 60);
+    const second = read();
+    carousel.remove();
+
+    return { first, second };
+  }
+
+  // The browser rounds a zoomed border to the device's pixels, which moves an
+  // item by up to 2px.
+  const isNear = (values: readonly number[], others: readonly number[]) =>
+    values.every((value, index) => Math.abs(value - others[index]!) < 2);
+
+  it('should start each item where it does without the zoom', async () => {
+    const plain = await readMotion(1);
+    const zoomed = await readMotion(zoom);
+
+    expect(zoomed.first).toSatisfy((places) => isNear(places, plain.first));
+  });
+
+  it('should move the items on from a speed as it does without the zoom', async () => {
+    const plain = await readMotion(1);
+    const zoomed = await readMotion(zoom);
+
+    expect(zoomed.second).toSatisfy((places) => isNear(places, plain.second));
+  });
+});
 
 describe('nothing moves (C19)', () => {
   const STILL: ReadonlyArray<

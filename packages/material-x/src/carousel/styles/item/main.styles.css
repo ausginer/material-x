@@ -11,10 +11,10 @@
   --_yield-after: 0;
   --_grow-start: calc((var(--_press) - var(--_yield-before)) * 4px);
   --_grow-end: calc((var(--_press) - var(--_yield-after)) * 4px);
-  --_shift-start: 0px;
-  --_shift-width: 0px;
-  --_shift-start-speed: 0px;
-  --_shift-width-speed: 0px;
+  --_shift-start: 0;
+  --_shift-width: 0;
+  --_shift-start-speed: 0;
+  --_shift-width-speed: 0;
   display: block;
   position: relative;
   min-inline-size: 0;
@@ -57,13 +57,19 @@
    */
   .host {
     inset-inline-start: calc(
-      var(--_shift-start) * var(--_rearrange) + var(--_shift-start-speed) *
-        var(--_rearrange-speed) - var(--_grow-start)
+      (
+          var(--_shift-start) * var(--_rearrange) + var(--_shift-start-speed) *
+            var(--_rearrange-speed)
+        ) *
+        1px - var(--_grow-start)
     );
     inline-size: calc(
-      100% + var(--_shift-width) * var(--_rearrange) +
-        var(--_shift-width-speed) * var(--_rearrange-speed) +
-        var(--_grow-start) + var(--_grow-end)
+      100% +
+        (
+          var(--_shift-width) * var(--_rearrange) + var(--_shift-width-speed) *
+            var(--_rearrange-speed)
+        ) *
+        1px + var(--_grow-start) + var(--_grow-end)
     );
   }
 }
