@@ -21,9 +21,21 @@ On the [findings](../reviews/carousel-1/feature-proof-claude.md) and the archite
 - **proof-3:** rows C33, C34 and C35. In Firefox, C34 has the computed style alone.
 - **The documentation** says how far `scrollBy()` goes.
 
+## A CSS zoom in Firefox
+
+On the coordinator's task, by `repo:RD-265`: Firefox applies a `zoom` twice to a registered length, and the carousel registered four, an item's distance from its new place and its speed. I read the carousel at `zoom: 0.75`, `1.5` and `2` in the three engines ([output](checks/zoom.txt), [probe](probes/zoom.browser.test.ts.txt)).
+
+|  | At rest | At the start of a motion |
+| --- | --- | --- |
+| Chromium and WebKit | up to 1.6px, by the rounding of the border | the same |
+| Firefox, before | the same | off by up to 57, 163 and 390px at the three zooms |
+| Firefox, after | the same | up to 1.6px |
+
+The four are numbers of pixels now, and the item's sheet multiplies them by `1px`, which is the decision's third property. `RD-222`'s contract doesn't change. Six rows in `carousel-rearrangement.browser.test.ts` read it, two at each zoom, and all six fail in Firefox without it. They have no number in the plan's table.
+
 ## Rows and witnesses
 
-**Every mutation that the plan names for C1 to C35 fails its row:** [output](checks/production-witnesses.txt), and for C1 to C25 and C31 to C35 the [script](probes/witnesses.mjs). C4's and C15a's run in Firefox, and C30's and C31a's in WebKit. C32's to C35's ran in the three engines on `53a888569`, and so did `tests/carousel/` without a mutation. C1 to C31 weren't run again after the repair, but for C20's new one.
+**Every mutation that the plan names for C1 to C35 fails its row:** [output](checks/production-witnesses.txt), and for C1 to C25 and C31 to C35 the [script](probes/witnesses.mjs). C4's and C15a's run in Firefox, and C30's and C31a's in WebKit. C32's to C35's ran in the three engines on `53a888569`, and so did `tests/carousel/` without a mutation. After the repair for a `zoom`, C15, C18 and C31 ran again, because it changes the sheet and the keyframes that they mutate, and C15a's edit follows the new sheet. The other mutations of C1 to C31 weren't run again.
 
 Three rows didn't fail at first, and I changed the rows:
 
@@ -51,12 +63,12 @@ Brotli bytes, with the package's size rows. No row has a ceiling for them, and n
 
 | Element                   |   P3 |  Now |
 | ------------------------- | ---: | ---: |
-| `mx-carousel`             | 6881 | 7102 |
-| `mx-carousel-item`        | 3186 | 3459 |
-| `mx-carousel-button-item` | 5950 | 6211 |
+| `mx-carousel`             | 6881 | 7100 |
+| `mx-carousel-item`        | 3186 | 3440 |
+| `mx-carousel-button-item` | 5950 | 6220 |
 | `mx-carousel-link-item`   | 6176 | 6450 |
 
-I didn't attribute the growth to its causes.
+_Now_ was read after the repairs, and Size Limit prints it to 10 bytes. I didn't attribute the growth to its causes.
 
 ## What the plan didn't foresee
 
@@ -71,7 +83,16 @@ I didn't attribute the growth to its causes.
 
 ## Checks
 
-On the branch with `main` at `58ebc6642` merged:
+After the repairs of 2026-12-28, with `main` merged:
+
+- **`tests/carousel/`** passes in Chromium (226 rows), Firefox (206, 20 skipped) and WebKit (205, 21 skipped), on `1078780a1`.
+- **One Firefox row failed once** and I don't know why: _the focus indicator should be drawn whole beside the first item_ found the item at 13px and not 16, after 4 seconds, with a load of about 45 and a second Vitest run of mine beside it. The next run of all the files passed, and so did four of that file alone, at the same load.
+- **material-x,** every project in Chromium, before the repair for a `zoom`: 11841 rows pass, 26 are skipped. After it, `tests/carousel/` and the suites of the private properties, of `settleAnimations()` and of parents and children ran.
+- **The site's** `components`, `snapshot` and `snapshot-rest` files in Chromium, 320 rows, on a build from before the repair for a `zoom`. They weren't run again: that repair changes nothing that is drawn at rest, and `verify` runs them.
+- **The 13 images** taken here are the same files before and after that repair.
+- Typecheck of the repository, lint of material-x, and the scan for legacy patterns, which finds nothing in the changed files.
+
+Before the feature proof, on the branch with `main` at `58ebc6642` merged:
 
 - **material-x,** every project in Chromium: 11769 rows pass, 26 are skipped. `tests/carousel/` also passes in Firefox and WebKit, where 17 of its 191 rows are for Chromium alone. Those two ran before the merge.
 - **The site,** every file in Chromium. A first run had a configuration of mine without the global setup, and its 24 failures were rows on the output of that setup. The six files with them pass with the site's own configuration, 553 rows.
@@ -80,7 +101,7 @@ On the branch with `main` at `58ebc6642` merged:
 
 ## What I didn't check
 
-- The visual rows, whose images CI records, and the suites in Firefox and WebKit but `tests/carousel/` and row C30.
+- The images that CI records, which the recheck inspects, and the suites in Firefox and WebKit but `tests/carousel/` and row C30.
 - A real device, real Safari, a screen reader and touch.
 - A change of `largemaxwidth` or of the items during a smooth scroll in WebKit, more than once.
 

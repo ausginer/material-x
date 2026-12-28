@@ -504,3 +504,76 @@ C35 webkit: the scroll to a focused item is smooth under reduced motion
   1 of 21 rows of tests/carousel/carousel-focus fail
   - the item with visible focus (C6) should be at the last stop in the frame after End under reduced motion (C35)
     @[native code]
+
+After the repair for a CSS zoom, 2026-12-28, on bd1a4bbf0: its own mutation, and those of C15, C18 and C31, whose sheet or keyframes it changes.
+
+C15a firefox: the keyframes read the press value
+  12 of 18 rows of tests/carousel/carousel-press fail
+  - mx-carousel-button-item, pressed by a pointer (C15) should widen the first item while it is held, and its neighbors give way
+    @http://127.0.0.1:23325/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel-press.browser.test.ts?import&browserv=1798435042109:74:40
+  - mx-carousel-button-item, pressed by a pointer (C15) should widen an item between two others while it is held, and its neighbors give way
+    @http://127.0.0.1:23325/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel-press.browser.test.ts?import&browserv=1798435042109:74:40
+  - mx-carousel-button-item, pressed by a pointer (C15) should widen one of two equally wide items while it is held, and its neighbors give way
+    @http://127.0.0.1:23325/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel-press.browser.test.ts?import&browserv=1798435042109:74:40
+  - mx-carousel-link-item, pressed by a pointer (C15) should widen the first item while it is held, and its neighbors give way
+    @http://127.0.0.1:23325/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel-press.browser.test.ts?import&browserv=1798435042109:74:40
+RD-265 firefox: the shifts are registered as lengths
+  6 of 51 rows of tests/carousel/carousel-rearrangement fail
+  - a motion under a zoom of 0.75 should start each item where it does without the zoom
+    JestExtendError@http://127.0.0.1:23325/node_modules/.vite/vitest/037f49d46fd9503d9beaaf315c2770a30529ab93/deps/index.CZzC1gGg-BLmOKDDB.js?v=9a3163b7:2443:3
+  - a motion under a zoom of 0.75 should move the items on from a speed as it does without the zoom
+    JestExtendError@http://127.0.0.1:23325/node_modules/.vite/vitest/037f49d46fd9503d9beaaf315c2770a30529ab93/deps/index.CZzC1gGg-BLmOKDDB.js?v=9a3163b7:2443:3
+  - a motion under a zoom of 1.5 should start each item where it does without the zoom
+    JestExtendError@http://127.0.0.1:23325/node_modules/.vite/vitest/037f49d46fd9503d9beaaf315c2770a30529ab93/deps/index.CZzC1gGg-BLmOKDDB.js?v=9a3163b7:2443:3
+  - a motion under a zoom of 1.5 should move the items on from a speed as it does without the zoom
+    JestExtendError@http://127.0.0.1:23325/node_modules/.vite/vitest/037f49d46fd9503d9beaaf315c2770a30529ab93/deps/index.CZzC1gGg-BLmOKDDB.js?v=9a3163b7:2443:3
+C15b chromium: items without keyframes don't widen
+  2 of 18 rows of tests/carousel/carousel-press fail
+  - mx-carousel-button-item, pressed by a pointer (C15) should widen one of two equally wide items while it is held, and its neighbors give way
+    AssertionError: expected [ [ [ +0, +0, 186 ] ], …(1) ] to deeply equal [ [ [ +0, …(2) ], [ 1, …(2) ] ], …(1) ]
+  - mx-carousel-link-item, pressed by a pointer (C15) should widen one of two equally wide items while it is held, and its neighbors give way
+    AssertionError: expected [ [ [ +0, +0, 186 ] ], …(1) ] to deeply equal [ [ [ +0, …(2) ], [ 1, …(2) ] ], …(1) ]
+C18a chromium: the motion starts at the new places
+  17 of 51 rows of tests/carousel/carousel-rearrangement fail
+  - when an item is added after the first shown (C18) should start each item where it was drawn, a new one with no width
+    AssertionError: expected [ 776, [ …(3) ], [ 122 ] ] to deeply equal [ NumberCloseTo 776 (1 digit), …(2) ]
+  - when an item is added after the first shown (C18) should be on the way at 60ms
+    AssertionError: expected [ { start: +0, width: 186 }, …(2) ] to not deeply equal [ …(3) ]
+  - when an item is added at the end of two (C18) should start each item where it was drawn, a new one with no width
+    AssertionError: expected [ +0, [ …(2) ], [ 56 ] ] to deeply equal [ NumberCloseTo 0 (1 digit), …(2) ]
+  - when an item is added at the end of two (C18) should be on the way at 60ms
+    AssertionError: expected [ { start: +0, width: 186 }, …(2) ] to not deeply equal [ …(3) ]
+C18b chromium: a second motion starts from rest
+  1 of 51 rows of tests/carousel/carousel-rearrangement fail
+  - a second change at 60ms (C18) should start at the speed that the items have
+    AssertionError: expected 0.4901185770750988 to be greater than 0.5
+C18c chromium: the cells move with the drawing
+  10 of 51 rows of tests/carousel/carousel-rearrangement fail
+  - when the layout changes to hero (C18) should start each item where it was drawn, a new one with no width
+    AssertionError: expected [ 776, [ …(3) ], [] ] to deeply equal [ NumberCloseTo 1296 (1 digit), …(2) ]
+  - when the layout changes to hero (C18) should end each item in its place
+    AssertionError: expected [ { start: -20.59375, …(1) }, …(2) ] to deeply equal [ …(2) ]
+  - when largemaxwidth changes the numbers (C18) should start each item where it was drawn, a new one with no width
+    AssertionError: expected [ 776, [ …(3) ], [] ] to deeply equal [ NumberCloseTo 464 (1 digit), …(2) ]
+  - when the width changes the numbers (C18) should start each item where it was drawn, a new one with no width
+    AssertionError: expected [ 776, …(2) ] to deeply equal [ NumberCloseTo 768 (1 digit), …(2) ]
+C31b chromium: the items' part in the motion doesn't follow the scroll
+  4 of 51 rows of tests/carousel/carousel-rearrangement fail
+  - a scroll after the layout changes to hero, at 60ms (C31) should take the items along by 0.5 of an item
+    AssertionError: expected { position: 1458, openGaps: +0, …(1) } to deeply equal { position: NumberCloseTo{…}, …(2) }
+  - a scroll after the layout changes to hero, at 60ms (C31) should take the items along by 1 of an item
+    AssertionError: expected { position: 1620, openGaps: +0, …(1) } to deeply equal { position: NumberCloseTo{…}, …(2) }
+  - a scroll after the width changes the numbers, at 60ms (C31) should take the items along by 0.5 of an item
+    AssertionError: expected { position: 864, openGaps: +0, …(1) } to deeply equal { position: NumberCloseTo{…}, …(2) }
+  - a scroll after the width changes the numbers, at 60ms (C31) should take the items along by 1 of an item
+    AssertionError: expected { position: 960, openGaps: +0, …(1) } to deeply equal { position: NumberCloseTo{…}, …(2) }
+C31a webkit: the keyframes of the placed box have the numbers of the motion
+  4 of 51 rows of tests/carousel/carousel-rearrangement fail
+  - a scroll after the layout changes to hero, at 60ms (C31) should take the items along by 0.5 of an item
+    @http://127.0.0.1:23319/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel-rearrangement.browser.test.ts:253:13
+  - a scroll after the layout changes to hero, at 60ms (C31) should take the items along by 1 of an item
+    @http://127.0.0.1:23319/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel-rearrangement.browser.test.ts:253:13
+  - a scroll after the width changes the numbers, at 60ms (C31) should take the items along by 0.5 of an item
+    @http://127.0.0.1:23319/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel-rearrangement.browser.test.ts:253:13
+  - a scroll after the width changes the numbers, at 60ms (C31) should take the items along by 1 of an item
+    @http://127.0.0.1:23319/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel-rearrangement.browser.test.ts:253:13
