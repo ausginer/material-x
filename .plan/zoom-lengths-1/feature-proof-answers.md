@@ -36,7 +36,7 @@ The [patch](probes/one-corner.patch.txt) is a probe that gave the readings, and 
 2. **The documentation of `--md-list-item-container-shape`** on `mx-list-button-item` and `mx-list-link-item`: one length or one percentage, for all the corners, and no mix of the two (`RD-269` property 1).
 3. **The buttons:** `RD-268` property 1 for the leading and trailing space and for each corner that a connected group's public inner corner reaches.
 4. **The node row (`reviewer-4`):** it fails for a `CSS.registerProperty()` call or an `@property` rule whose syntax it can't read as a string literal, such as a constant, a shorthand or a loop's variable.
-5. **The rows of `#1201 r4`:** the interrupted changes, a press that starts during a change of the shape, a shape that changes during a press, a removed percentage, and a percentage in the three public lengths of the buttons. Each new row on an interrupted change fails at `e37bc4131`.
+5. **The rows of `#1201 r4`:** the interrupted changes, a press that starts during a change of the shape, a shape that changes during a press, a removed percentage, and a percentage in the three public lengths of the buttons. The body says in which engines each fails at `e37bc4131`.
 6. **The present rows that read a list item's corner:** its computed value is now `calc(0% + 4px)`, so 61 rows of `list-item-press.spec` and `sortable-list.spec` fail in Chromium with the patch. The reading changes and the asserted number doesn't. The rows with `calc(10% + 4px)` go.
 7. **The report and the pull request's description:** they name `RD-266` and its two limits. The mutations of the list item, the size and the comparison at `zoom: 1` are read again. The status sentences of `RD-268` and `RD-269` name #1204.
 
