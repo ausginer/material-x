@@ -1,12 +1,13 @@
 # Components find what a page's own element passes on to them: the report
 
-Contract: [#1142](https://github.com/ausginer/material-x/issues/1142), revision 4, with the [plan](forwarded-parts-plan.md), on the merge of `main` at `8c5457c5d`, and later at `7943425f5`. The [repairs](#the-repairs-after-the-feature-proof) after the [feature proof](../reviews/forwarded-parts-2/feature-proof-claude.md) follow revision 5 of #1142 and the plan's last section, at `df9954dcf`. The implementation adds [#1172](https://github.com/ausginer/material-x/issues/1172)'s part 1, three imports, on the owner's request.
+Contract: [#1142](https://github.com/ausginer/material-x/issues/1142), revision 4, with the [plan](forwarded-parts-plan.md), on the merge of `main` at `8c5457c5d`, and later at `7943425f5`. The [repairs](#the-repairs-after-the-feature-proof) after the [feature proof](../reviews/forwarded-parts-2/feature-proof-claude.md) follow revision 5 of #1142 and the plan's section on them, at `df9954dcf`. The [repairs after the recheck](#the-repairs-after-the-recheck) follow revision 6 and the plan's section _The rulings on the recheck_, at `7a670a336`, and are in `2050d12db`. The implementation adds [#1172](https://github.com/ausginer/material-x/issues/1172)'s part 1, three imports, on the owner's request.
 
 ## What a page's author sees
 
 - An `mx-select`, `mx-tabs`, a chip set, a toolbar, a button group, a navigation element, a list or a search view in an element of the page's own works with the options, tabs or items that the page passes on, through any number of wrappers, with open and closed shadow roots.
 - A tooltip in such an element describes the page's button, and shows and closes on it as on a button of its own. A text that the page passes to a button of the wrapper's own describes it whole, also when it is in no element. A snackbar there gives focus back when it closes.
-- A slot that the wrapper hides takes what it passes on out of the tab stop and the keys, from the start and later.
+- A slot that the wrapper hides takes what it passes on out of the tab stop and the keys, from the start and later. In Safari's engine too, Tab reaches the component when the slot is shown while the component isn't drawn, such as in a closed search view.
+- When the page removes an input chip that has focus, focus goes past each chip that can't take it, also one that a style alone or a hidden slot of a wrapper hides.
 - A page without such wrappers sees one change: a static list item with several elements with `data-handle` takes the first in the order of its slots, and took the first in document order.
 - A page with a text field alone no longer gets `mx-icon` and `mx-icon-button`. A page that uses one of the two and imported only the text field now imports it.
 
@@ -116,7 +117,51 @@ In Chromium, one at a time. The numbers are failed rows, of the 217 and the 142.
 
 In Chromium: core's `browser` project, 592 rows, and material-x's `browser` files of the tooltips, the snackbar, the toolbars, the tabs, the chips, the button groups, the lists, the search view, `roving-children`, the `parent-child` files, `forwarded-slots` and `axe`, 2101 rows. None fails, and 6 are skipped. The two new files passed in a run of their own. Format, lint and typecheck of the two packages pass, and the scan for legacy patterns has no finding. Firefox and WebKit weren't run on the repairs.
 
-### Outside the unit
+## The repairs after the recheck
+
+On the [recheck](../reviews/forwarded-parts-2/recheck-claude.md)'s three findings.
+
+- **`recheck-1`:** `useRovingTabindex` chooses a second time when no item can take focus, by the attributes `disabled` and `hidden` alone: the current item, the one that focus was in last, the first. That is `repo:RD-111` property 3. The second choice leaves out an item that still has focus while a style hides it, because the property names only those three. The architect's trial had it first. The two differ only until that item loses focus.
+- **`recheck-2`:** `useRemovedFocus` focuses the chips in turn and stops at the first that has focus then. It has no check of its own. A page that moves focus away in a chip's own `focus` listener makes the set try the next chip.
+- **`recheck-3`:** a row puts an empty `<slot>` of the document into a tooltip's `supporting-text`.
+- **`main` isn't merged into the branch.** It has moved by six commits, which touch none of these source files and merge without a conflict.
+
+### Rows of these repairs
+
+On the source at `7a670a336`, before the repairs, and after them. The numbers are failed rows of core's roving file, 223 rows, and of the three changed files of material-x, 194 rows.
+
+| Engine   | core, before | material-x, before | After |
+| -------- | -----------: | -----------------: | ----: |
+| Chromium |            6 |                  6 |     0 |
+| Firefox  |            6 |                  6 |     0 |
+| WebKit   |            6 |                 13 |     0 |
+
+The seven more in WebKit are the rows of a component that isn't drawn. The rows for a disabled chip, a chip with `hidden`, the filter chip and the document's `<slot>` pass before the repairs too, and their mutations are below.
+
+### Mutations of these repairs
+
+One at a time. The numbers are failed rows, of the same 223 and 194. A dash is a run that wasn't made: the last three mutations are in material-x alone, and ran in Chromium.
+
+| Mutation | core, Chromium | core, WebKit | material-x, Chromium | material-x, WebKit |
+| --- | --- | --- | --- | --- |
+| no tab stop when no item can take focus | 6 | 6 | 0 | 7 |
+| the first item there in place of the current one | 3 | 3 | 0 | 2 |
+| `hidden` between the item and the host ignored there | 1 | 1 | 0 | 0 |
+| the focused item first there too | 0 | 1 | 0 | 0 |
+| the chip set's check by the chip's own `hidden` and `disabled` | — | — | 6 | — |
+| the chip set's check by `checkVisibility()` | — | — | 1 | — |
+| `getDescribing` without its check of the shadow tree | — | — | 1 | — |
+
+The fourth isn't one of the plan's six. Its row fails in WebKit alone, and why Chromium doesn't show it wasn't read.
+
+### What ran after these repairs
+
+- **In Chromium, Firefox and WebKit:** core's roving file, 223 rows in each, and material-x's `browser` files of the chips, the toolbars, the tabs, the button groups and the search view, with `roving-children`, `forwarded-children` and `tooltip-forwarded`: 1047, 989 and 980 rows. None fails, and 3, 61 and 70 are skipped.
+- **In Chromium:** core's `browser` project, 598 rows.
+- **In WebKit:** the recheck's 64 cases of a component that isn't drawn, and none is skipped by Tab. The plan's [probe](probes/undrawn.browser.test.ts.txt) gives the lines that [`undrawn.txt`](checks/undrawn.txt) has for the trial.
+- Format, lint and typecheck of the two packages pass, and the scan for legacy patterns has no finding. The `spec` and visual rows weren't run.
+
+## Outside the unit
 
 **By the source alone, a snackbar forgets where focus came from when the window loses focus and gets it back.** The `focusin` that follows has no `relatedTarget`, and the snackbar then keeps `null`. `main` does the same. No probe has shown it.
 
@@ -129,15 +174,15 @@ In Chromium: core's `browser` project, 592 rows, and material-x's `browser` file
 
 ## Sizes
 
-`just size`, on `main` at `58ebc6642` and on this branch with the repairs, in Brotli bytes. An element that isn't in the table has the same size. Every budget holds.
+`just size`, on `main` at `58ebc6642` and on this branch with all the repairs, in Brotli bytes. An element that isn't in the table has the same size. Every budget holds.
 
 | Element                               | Before | After | Change |
 | ------------------------------------- | -----: | ----: | -----: |
 | `badge/badge`                         |   1629 |  1647 |    +18 |
-| `button/split-button`                 |  11678 | 11864 |   +186 |
+| `button/split-button`                 |  11678 | 11881 |   +203 |
 | `button-group/button-group`           |   4463 |  4520 |    +57 |
-| `button-group/connected-button-group` |   5697 |  5901 |   +204 |
-| `chip/chip-set`                       |   3817 |  4026 |   +209 |
+| `button-group/connected-button-group` |   5697 |  5920 |   +223 |
+| `chip/chip-set`                       |   3817 |  4055 |   +238 |
 | `menu/menu`                           |   4876 |  4905 |    +29 |
 | `navigation/navigation-bar`           |   1991 |  2042 |    +51 |
 | `navigation/navigation-rail`          |   2884 |  2924 |    +40 |
@@ -145,21 +190,21 @@ In Chromium: core's `browser` project, 592 rows, and material-x's `browser` file
 | `list/list-button-item`               |   8079 |  8094 |    +15 |
 | `list/list-link-item`                 |   8329 |  8352 |    +23 |
 | `list/sortable-list`                  |  10774 | 10814 |    +40 |
-| `search/search-view`                  |   5677 |  5834 |   +157 |
+| `search/search-view`                  |   5677 |  5861 |   +184 |
 | `select/option`                       |   2680 |  2681 |     +1 |
 | `select/select`                       |  10116 | 10198 |    +82 |
 | `snackbar/snackbar`                   |   2741 |  2768 |    +27 |
-| `tabs/tabs`                           |   3708 |  3900 |   +192 |
-| `tabs/link-tabs`                      |   3312 |  3524 |   +212 |
+| `tabs/tabs`                           |   3708 |  3935 |   +227 |
+| `tabs/link-tabs`                      |   3312 |  3530 |   +218 |
 | `text-field/multiline-text-field`     |   5907 |  5903 |     −4 |
 | `text-field/text-field`               |  12511 |  6117 |  −6394 |
-| `toolbar/docked-toolbar`              |   2937 |  3131 |   +194 |
-| `toolbar/floating-toolbar`            |   3339 |  3554 |   +215 |
+| `toolbar/docked-toolbar`              |   2937 |  3159 |   +222 |
+| `toolbar/floating-toolbar`            |   3339 |  3579 |   +240 |
 | `tooltip/rich-tooltip`                |   3914 |  4110 |   +196 |
 | `tooltip/tooltip`                     |   3175 |  3394 |   +219 |
-| `complete`                            |  59874 | 60283 |   +409 |
+| `complete`                            |  59874 | 60273 |   +399 |
 
-`text-field/text-field`, which has 6394 bytes less, is #1172's part. The two imports change nothing in `complete`, which has both elements anyway. The repairs are 174 of the bytes in `complete`. The elements with a tab stop pay about 155 to 215 bytes, for the walk through the forwarded slots and what follows their `hidden`. The snackbar and the sortable list are 2 and 10 bytes smaller than before the repairs.
+`text-field/text-field`, which has 6394 bytes less, is #1172's part. The two imports change nothing in `complete`, which has both elements anyway. The repairs after the feature proof and the recheck are 164 of the bytes in `complete`. The elements with a tab stop pay about 185 to 240 bytes, for the walk through the forwarded slots, what follows their `hidden` and the second choice of the tab stop. The repairs after the recheck add 6 to 35 of these bytes to each, and take 10 from `complete`.
 
 The time of an insertion of 200 to 500 children, and of 20 moves among them, was read on a build of each side, on a loaded machine. The runs of one side differ among themselves by up to two times, and the two sides don't differ by more than that. So there is no figure for a difference.
 
@@ -171,6 +216,10 @@ Under _Tooltips_, _Missing requirements_:
 
 > - **A tooltip's text in the shadow tree of a page's own element doesn't describe an anchor that the page passes on into it,** because an element can't refer to one of a shadow tree that it isn't in. The element's author passes the text on from the page too, or writes an `aria-description` on the anchor (`repo:RD-155` property 12). `[Docs]`
 > - **A tooltip's text that is in no element doesn't describe an anchor that the page passes on together with it,** because an anchor can refer to an element and not to a text. The page puts the text into an element, such as a `<span>` (`repo:RD-155` property 12). `[Docs]`
+
+Under _Chips_, in place of the item on the page that answers `remove`:
+
+> - When the page answers `remove` by removing the chip that has focus, the set focuses the next chip that can take focus, or the previous one after the last.
 
 Under _Tabs_, _Missing requirements_:
 
