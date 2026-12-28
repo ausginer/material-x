@@ -2,6 +2,28 @@
 
 By the implementer, on the coordinator's task for [#1224](https://github.com/ausginer/material-x/issues/1224) r0 and [#1237](https://github.com/ausginer/material-x/issues/1237) r0, from `main` at `f22b69630`. **Status: implemented.**
 
+## Unfinished: the work of the ruling, paused 2026-12-28
+
+The [ruling](feature-proof-ruling.md) replaces the first form with a simpler rule. The sections after this one still describe the first form.
+
+**Done:**
+
+- `main` at `57a768c18` is merged, in `6fba94dd6`. The one conflict was in `RD-196.md`. Both sides stay: `main`'s note that #1170 is on hold, and after it the fifth amendment.
+- The rule is in `f4f243367`, in `hooks/useOpenPart.ts`, beside the FAB's `click` listener, because it is a rule of the FAB's press. `useItemClickFocus.ts` has its code from before the unit again, with a changed JSDoc.
+- The rows of #1224 r1 are written, and the two older rows send real repeats. Two rows of the first form are removed, because they no longer prove anything of their own: <kbd>Shift</kbd> pressed while <kbd>Enter</kbd> is held, and a plain new press after a removed item.
+- `icon-button.mdx` and `extended-fab.mdx` are changed for #1237 r1, properties 2 and 3.
+- In Chromium, `fab-menu.browser.test.ts` passes with 214 rows, and each new witness fails without its part ([readings](checks/repeat-witnesses.txt)). Format, lint and typecheck pass.
+
+**Next:**
+
+1. The same mutations in Firefox and WebKit.
+2. The menu, FAB, FAB menu and shared suites in the three engines, one at a time.
+3. The size, and the scan for legacy patterns.
+4. This report rewritten for the new form, the status of `RD-196`'s fifth amendment, and the title and description of #1238, which still describe the first form.
+5. A last pushed commit without `[noci]`, for the full `verify`.
+
+**Not verified:** anything of the new form in Firefox and WebKit, the suites after the merge, and that Storybook builds with the two changed pages.
+
 ## #1224: the held key
 
 The focus still moves to the FAB at an item's `click`, and goes back two tasks later. The form without that move, from #1189, isn't used. The change is in `packages/material-x/src/fab-menu/hooks/useItemClickFocus.ts` alone:
