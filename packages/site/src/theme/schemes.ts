@@ -71,7 +71,8 @@ export function projectSeed({ hueOffset }: Project, { hex }: Seed): string {
   ).toUpperCase();
 }
 
-function generateScheme(seedHex: string, variant: string): ColorPair[] {
+/** The colors of the scheme that `variant` gives from `seedHex`, by role. */
+export function generateScheme(seedHex: string, variant: string): ColorPair[] {
   const Scheme = SCHEMES[variant]!;
   const source = Hct.fromInt(argbFromHex(seedHex));
   const colors = new MaterialDynamicColors();

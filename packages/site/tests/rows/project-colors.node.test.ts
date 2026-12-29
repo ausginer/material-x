@@ -12,7 +12,7 @@ import { PNG } from 'pngjs';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import '../support/require-build.ts';
 import { MATERIAL_X, PROJECTS } from '../../src/projects/projects.ts';
-import type { Schemes } from '../../src/theme/schemes.ts';
+import { generateScheme, type Schemes } from '../../src/theme/schemes.ts';
 import {
   schemeKey,
   SEEDS,
@@ -59,6 +59,14 @@ const TABLE: Readonly<Record<string, Readonly<Record<string, string>>>> = {
   },
 };
 
+/** Each project's shape, by its name in material-x's shape library (`repo:RD-275`). */
+const SHAPES: Readonly<Record<string, string>> = {
+  'material-x': 'cookie-9-sided',
+  'box-quad': 'square',
+  drag: 'cookie-4-sided',
+  core: 'circle',
+};
+
 /** The version of the twelve schemes that the site had for Material X alone. */
 const MATERIAL_X_VERSION = 'f66e0f720104';
 
@@ -84,6 +92,15 @@ afterAll(async () => {
   await Promise.all([browser.close(), server.close()]);
 });
 
+/** `#rrggbb` as `rgb()`. */
+function toRGB(hex: string): string {
+  const channels = hex
+    .match(/[\da-f]{2}/giu)!
+    .map((channel) => Number.parseInt(channel, 16));
+
+  return `rgb(${channels.join(', ')})`;
+}
+
 /** A role's color in a project's scheme, as `rgb()`. */
 function colorOf(
   project: string,
@@ -94,11 +111,8 @@ function colorOf(
 ): string {
   const pair =
     data.schemes[schemeKey(project, seed, variant)]![data.roles.indexOf(role)]!;
-  const channels = pair[mode === 'light' ? 0 : 1]
-    .match(/[\da-f]{2}/gu)!
-    .map((channel) => Number.parseInt(channel, 16));
 
-  return `rgb(${channels.join(', ')})`;
+  return toRGB(pair[mode === 'light' ? 0 : 1]);
 }
 
 /** A stored entry, as the picker writes it. */
@@ -207,6 +221,16 @@ function readSelection(page: Page) {
   }));
 }
 
+/** Opens the picker, and waits until nothing in it moves. */
+async function openStillPicker(page: Page): Promise<void> {
+  await openPicker(page);
+  await page.waitForFunction(
+    () =>
+      document.querySelector('#picker')!.getAnimations({ subtree: true })
+        .length === 0,
+  );
+}
+
 async function chooseSeed(page: Page, seed: string): Promise<void> {
   await page.locator(`#picker input[value="${seed}"]`).click();
 }
@@ -232,6 +256,24 @@ describe('B-1: the seeds and the schemes', () => {
     }
 
     expect(found).toEqual(TABLE);
+  });
+
+  // The other rows expect the colors of `schemes.json`, which the pages are
+  // built from, so this one alone fails when they are another seed's. The next
+  // row covers `generateScheme` itself.
+  it("should generate each project's schemes from the decision's color", () => {
+    const expected = Object.fromEntries(
+      Object.entries(TABLE).flatMap(([project, colors]) =>
+        Object.entries(colors).flatMap(([seed, hex]) =>
+          VARIANTS.map(({ id: variant }) => [
+            schemeKey(project, seed, variant),
+            generateScheme(hex, variant),
+          ]),
+        ),
+      ),
+    );
+
+    expect(data.schemes).toEqual(expected);
   });
 
   // The version is a hash of the schemes, so an update of the color library or
@@ -419,10 +461,7 @@ describe('B-6: the swatches', () => {
   for (const { id } of PROJECTS) {
     it(`should not draw the swatches of ${id} over one another at any turn`, async () => {
       await withPage(open(id), async (page) => {
-        await openPicker(page);
-        await page.waitForFunction(
-          () => document.querySelector('#picker')!.getAnimations().length === 0,
-        );
+        await openStillPicker(page);
 
         const seeds = page.locator('#picker .seeds');
         const { x, y, width, height } = (await seeds.boundingBox())!;
@@ -474,6 +513,58 @@ describe('B-6: the swatches', () => {
         const runs = [...covered].filter((column) => !covered.has(column - 1));
 
         expect(runs).toHaveLength(SEEDS.length);
+      });
+    });
+  }
+
+  for (const { id } of PROJECTS) {
+    it(`should paint each swatch of ${id} in the project's color`, async () => {
+      await withPage(open(id), async (page) => {
+        await openStillPicker(page);
+
+        const painted: Record<string, string> = {};
+
+        for (const seed of SEEDS) {
+          // oxlint-disable-next-line no-await-in-loop -- one swatch at a time
+          const { x, y } = (await page
+            .locator('#picker .swatch', {
+              has: page.locator(`input[value="${seed.id}"]`),
+            })
+            .boundingBox())!;
+          const { data: pixel } = PNG.sync.read(
+            // A point in the check's box that the check leaves empty.
+            // oxlint-disable-next-line no-await-in-loop -- one swatch at a time
+            await page.screenshot({
+              clip: { x: x + 14, y: y + 14, width: 1, height: 1 },
+            }),
+          );
+
+          painted[seed.id] = `rgb(${[...pixel.subarray(0, 3)].join(', ')})`;
+        }
+
+        expect(painted).toEqual(
+          Object.fromEntries(
+            Object.entries(TABLE[id]!).map(([seed, hex]) => [seed, toRGB(hex)]),
+          ),
+        );
+      });
+    });
+
+    it(`should draw the swatches of ${id} in the project's shape`, async () => {
+      await withPage(open(id), async (page) => {
+        await openStillPicker(page);
+
+        const seeds = page.locator('#picker .seeds');
+        const drawn = await seeds.screenshot();
+
+        // The swatches already have the shape, so setting it changes no pixel.
+        await page.addStyleTag({
+          content: `#picker .swatch .shape, #picker .swatch::before {
+            clip-path: var(--md-shape-${SHAPES[id]!}) !important;
+          }`,
+        });
+
+        expect(drawn.equals(await seeds.screenshot())).toBe(true);
       });
     });
   }
