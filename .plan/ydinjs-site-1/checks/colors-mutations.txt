@@ -27,3 +27,22 @@ B-6  a swatch's name has the project's color alone
      3: the names, for box-quad, drag and core
 B-7  the palette icon's script loads the picker with the page
      1: nothing requested before a press
+
+The answers to the feature proof (colors-1 and colors-2), 2026-12-29
+-------------------------------------------------------------------
+The same steps, in Chromium, Firefox and WebKit, in a copy of the branch. The
+first three mutations passed every row before the answer. Each result is the
+same in the three engines. Without a mutation the file passes, 47 of 47. The
+limit of a test was 120s in place of 30s, because the machine was loaded.
+
+B-1  the schemes of every project are generated from the picked seed
+     1: the schemes from the decision's color
+B-6  each swatch is painted with the picked seed's own color
+     3: the paint, for box-quad, drag and core
+B-6  every swatch has Material X's shape
+     3: the shape, for box-quad, drag and core
+B-1  drag's angle 201 in place of 200
+     5: the decision's color from each seed, the schemes from the decision's
+     color, one pick, and the paint and the names of drag
+B-6  drag's swatch has a side of 44px (the tests of B-6 alone)
+     1: drag's swatches at any turn

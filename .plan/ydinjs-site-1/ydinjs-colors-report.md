@@ -31,16 +31,27 @@ At 44px drag's would be 56.4px wide, and two of them would touch.
 B-1 to B-7 are in `tests/rows/project-colors.node.test.ts`, on a build with a page of each project, `tests/fixture/project-page.astro`. `SITE_PROJECT_PAGE` adds the pages to a build, as `SITE_ICON_PAGE` adds its page.
 
 - **B-1** compares Material X's twelve schemes with the version of the published site's `schemes.json`, `f66e0f720104`, read on 2026-12-29. The version is a hash of the schemes. An update of the color library or of the export that changes a color changes it too, and then the row's constant changes with it.
+- **B-1** also generates the 48 schemes from the decision's table and compares them with `schemes.json`. The other rows take their expected colors from that file, which the pages are built from, so they can't see schemes of a wrong seed. The row uses the site's `generateScheme`, which the comparison of Material X's schemes covers. The site's test projects have Vite transform the color library, as the site's build does.
 - **B-6** draws the swatches at every fifth degree and joins what they cover. The columns between two swatches are free in all the drawings, so no two turns meet.
+- **B-6** also reads the color of a pixel of each swatch, and compares it with the decision's table. For the shape it draws the swatches, sets the project's shape on them, and draws them again: no pixel may change.
 
 | Run                                          | Result           |
 | -------------------------------------------- | ---------------- |
-| The new rows in Chromium, Firefox and WebKit | 38 of 38 in each |
+| The new rows in Chromium, Firefox and WebKit | 47 of 47 in each |
 | The whole site suite in Chromium             | 1220 of 1220     |
 
 **The rows that changed:** those that read a stored entry or the root's inline roles, in `picker`, `back-forward-cache` and `logo`, and those that name a scheme, in `highlight` and `home`. SH7 now reads the code's colors on the surfaces of all 48 schemes, and each has 4.5:1.
 
 **The mutations.** Each of the plan's witnesses fails its row: [`colors-mutations.txt`](checks/colors-mutations.txt).
+
+## The answers to the feature proof
+
+The [feature proof](../reviews/ydinjs-colors-1/feature-proof-claude.md) of `6931c489c` has two findings on the rows. Both are accepted, and the repair is in the rows. No drawn page changes.
+
+- **colors-1:** B-1 compares the schemes with those of the decision's colors. The mutation of the finding, each project's schemes from the picked seed, fails that row.
+- **colors-2:** B-6 reads the paint and the shape of each project's swatches. The two mutations of the finding, the picked seed's own color and Material X's shape on every swatch, each fail the row of box-quad, drag and core.
+
+Each of the three mutations fails in Chromium, Firefox and WebKit, and passed every row before. The whole suite was run before these rows were added, and not again.
 
 ## Sizes
 
