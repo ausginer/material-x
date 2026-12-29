@@ -215,8 +215,11 @@ export async function nextTask(): Promise<void> {
  * so without an indicator, and a row that reads this frame doesn't depend on it.
  */
 export async function indicatorLaidOut(item: HTMLElement): Promise<void> {
+  // The container observes an item that has just joined once it has read its
+  // slot, and Firefox runs the observers in the order in which each began to
+  // observe, not in that of their creation.
+  await slotChanged();
   await new Promise<void>((resolve) => {
-    // The newest observer's callback comes last.
     const observer = new ResizeObserver(([entry]) => {
       if (entry!.contentRect.width > 0) {
         observer.disconnect();
