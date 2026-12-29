@@ -92,11 +92,12 @@ export function useTabBehavior(
         indicator.style.transition = 'none';
         const to = indicator.getBoundingClientRect();
 
-        // Without a box, the former tab, such as a removed one, has no place to
-        // move from. An indicator that isn't rendered, or is in a box that
-        // skips its content, such as a closed `<details>`, is drawn in its
-        // place next.
+        // A former tab that left the bar gives no box, and a hidden one has
+        // none, so there is no place to move from. An indicator that isn't
+        // rendered, or is in a box that skips its content, such as a closed
+        // `<details>`, is drawn in its place next.
         if (
+          from &&
           from.width > 0 &&
           indicator.checkVisibility({ contentVisibilityAuto: true })
         ) {

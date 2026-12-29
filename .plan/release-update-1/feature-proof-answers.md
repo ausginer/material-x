@@ -21,6 +21,8 @@ The architect's answers of 2026-12-29 to the [feature proof](../reviews/release-
 
 **The behavior changes, not the property.** A narrower property would keep a wrong motion that one condition ends. The tabs now ask their slot, at the selection, whether it still has the former tab. That covers a change of the `slot` attribute, a move into another container and a move into any other element, which the finding gives no weight.
 
+**Without the former tab in the slot, the selected tab's own motion ends too.** My first repair (`a639a67a4`) only started no motion, and an older row of a removed tab failed in the three engines: _should draw the indicator in place when the page removes the former tab and selects a tab again during its own motion_. So the tabs now tell the indicator that it has no place to start from. This also changes the finding's reading _"A motion that already runs goes on"_, for a tab that moved to another bar.
+
 **It costs** one read of the slot's elements at a selection that has a former tab. `main` has the defect too, and #1218's property 4 is this unit's own, so it needs no issue of its own.
 
 ## `proof-3`: the witness
@@ -29,6 +31,9 @@ The architect's answers of 2026-12-29 to the [feature proof](../reviews/release-
 
 ## What the merge with #1241 has to keep
 
-#1241 replaces `shown` with `drawn` and changes the same condition. **The joined condition asks the slot, and not `items.get()`,** whether it still has `drawn`. The feature proof's trial used the container's children, which passes the two older rows of #1218 and would fail the two of the `slot` attribute. Where the slot no longer has `drawn`, #1241's own rule for a bar without a drawn tab applies: the indicator is drawn in its place, and a motion that it still has ends.
+#1241 replaces `shown` with `drawn` and changes the same condition. Both branches now give `moveIndicatorFrom` no box when there is no place to start from.
+
+- **The joined code gives the box of `drawn` only when the slot still has `drawn`,** and otherwise none. The feature proof's trial asked `items.get()`, which passes the two older rows of #1218 and fails the two of the `slot` attribute.
+- **#1218's rows then have to wait until a frame has drawn the selected tab,** with #1241's helpers. Until then `drawn` is empty, and the rows would pass without the condition.
 
 Whichever branch comes second keeps the four rows of #1218 in `tabs-reduced-motion.browser.test.ts`. #1241 isn't changed here.

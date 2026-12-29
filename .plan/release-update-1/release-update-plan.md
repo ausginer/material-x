@@ -39,7 +39,7 @@ Each parent that passes `update` or `append` was read at `2b1ffdacf`, and the ca
 ## The approach
 
 1. **The release loses its call of `update`,** and nothing takes its place. The move's `slotchange` is the notice, as for a child that leaves without another parent.
-2. **The tabs start a motion only from a tab that their slot still has.** _(Amended 2026-12-29.)_ They read the slot at the selection. This said _"that they still hold"_, which misses a tab that no other container has taken yet.
+2. **The tabs start a motion only from a tab that their slot still has.** _(Amended 2026-12-29.)_ They read the slot at the selection, and without the tab there, the selected tab's indicator is drawn in its place and a motion that it still has ends, as for a removed tab. This said _"that they still hold"_, which misses a tab that no other container has taken yet.
 3. **The select gives `active` again at each `update`,** beside `selected`, which it already gives there. _(Added 2026-12-29.)_ The existing solution is the sortable list's: its `update` gives `dragged` again to an item that left and came back.
 4. **The texts** follow: the JSDoc of `useChildren`, which also says that `update` gives again what a child can have lost, the comment of `useRemovedFocus` that says its chips are up to date between the reads, and the plan of the parent and child rows.
 
