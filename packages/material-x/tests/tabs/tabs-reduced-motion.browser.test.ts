@@ -17,31 +17,21 @@ import {
   slotChanged,
 } from '../browser.ts';
 import { focusFirst } from '../focus-indicator.ts';
-import { type FrameWindow, openFrame } from '../support/frame-page.ts';
 import {
   barOf,
   createTab,
   createTabs,
   implOf,
+  indicatorDrawn,
   indicatorOf,
+  nextTask,
+  openPrerenderedTabs,
   readFocusedIndicator,
   select,
   type TabsFixture,
   type TabsKind,
   type TabsOptions,
 } from './tabs.fixtures.ts';
-
-/** The modules that define each container and its tab. */
-const MODULES = {
-  tabs: [
-    new URL('../../src/tabs/tabs.ts', import.meta.url).href,
-    new URL('../../src/tabs/tab.ts', import.meta.url).href,
-  ],
-  'link-tabs': [
-    new URL('../../src/tabs/link-tabs.ts', import.meta.url).href,
-    new URL('../../src/tabs/link-tab.ts', import.meta.url).href,
-  ],
-} satisfies Record<TabsKind, readonly string[]>;
 
 const MOTION = 'expressive.fast-spatial' as const;
 const DURATION = Number.parseFloat(motionEffects[`${MOTION}.duration`]);
@@ -87,24 +77,6 @@ async function readOutOfPlace(
   } while (performance.now() < end);
 
   return outOfPlace;
-}
-
-/**
- * Resolves in the frame after the first one that draws the indicator of `item`,
- * from the call on. WebKit can draw a tab that joined without its sheet in its
- * first frame, and so without an indicator.
- */
-async function indicatorDrawn(item: HTMLElement): Promise<void> {
-  await new Promise<void>((resolve) => {
-    const observer = new ResizeObserver(([entry]) => {
-      if (entry!.contentRect.width > 0) {
-        observer.disconnect();
-        resolve();
-      }
-    });
-    observer.observe(indicatorOf(item));
-  });
-  await nextFrame();
 }
 
 /** Resolves when the indicator's next motion starts. */
@@ -342,9 +314,7 @@ describe('mx-tabs indicator motion', () => {
           async (fixture) => {
             // The fixture is ready in a frame's callback. That frame would draw
             // a tab that is added there, so the page adds it in a later task.
-            await new Promise((resolve) => {
-              setTimeout(resolve);
-            });
+            await nextTask();
             deselectThenAppend(fixture);
             // The container has read the added tab, and the next frame's callbacks
             // run before the frame is drawn.
@@ -417,13 +387,6 @@ describe('mx-tabs indicator motion', () => {
   describe.each(['tabs', 'link-tabs'] as const)(
     'mx-%s and the tab that a frame drew last (#1233)',
     (kind) => {
-      /** A task that isn't a frame's callback, so the next frame is a new one. */
-      async function nextTask(): Promise<void> {
-        await new Promise((resolve) => {
-          setTimeout(resolve);
-        });
-      }
-
       const isMoving = (item: HTMLElement) => animationsOf(item).length > 0;
 
       it('should draw the indicator in place when the page adds a container and selects another tab before a frame has drawn it', async () => {
@@ -535,33 +498,13 @@ describe('mx-tabs indicator motion', () => {
       it.each([0, 3])(
         'should move the indicator from the tab at %i, which the markup of a declarative root has selected, when the page selects a third in the task of the upgrade',
         async (selected) => {
-          const { tabs, items } = await createTabs({
+          const { items: upgraded, upgrade } = await openPrerenderedTabs({
             kind,
             selected,
             width: 800,
-            panels: 0,
           });
-          const box = document.createElement('div');
-          tabs.replaceWith(box);
-          box.append(tabs);
-          const markup = box.getHTML({
-            shadowRoots: [tabs, ...items].map((element) => element.shadowRoot!),
-          });
-          box.remove();
-          const { frame } = await openFrame({
-            markup,
-            modules: MODULES[kind],
-            isHeld: true,
-          });
-          const upgraded = [
-            ...frame.contentDocument!.querySelectorAll<HTMLElement>(
-              items[0]!.localName,
-            ),
-          ];
-          await nextPaint();
 
-          // The frame's window has what its module script adds to it.
-          (frame.contentWindow as FrameWindow).release();
+          upgrade();
           const from = indicatorOf(upgraded[selected]!).getBoundingClientRect()
             .left;
           select(upgraded, upgraded[2]!);

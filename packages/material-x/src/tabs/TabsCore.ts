@@ -50,8 +50,8 @@ export type TabsCallbacks = Readonly<{
  *
  * `prerendered` is what `readPrerenderedBar` read before the container's own
  * root replaced the declarative one. The bar starts where the visitor scrolled
- * it there, or else with the selected item in view. The item that is selected
- * there counts as drawn.
+ * it there, unless the page selects an item before the first frame, or else with
+ * the selected item in view. The item that is selected there counts as drawn.
  *
  * @returns The container's items.
  */
@@ -68,7 +68,8 @@ export function useTabsBehavior(
   // an item that the page selects and leaves before a frame, so it isn't one.
   let drawn: TabItem | undefined;
   // The item that the page selected last, while it is an item. It tells which
-  // item is selected while two are.
+  // item is selected while two are, and whether the page selected that one or
+  // added it selected.
   let latest: TabItem | undefined;
   // The item that the markup has selected, until it joins.
   let marked = selectedInMarkup;
@@ -153,6 +154,7 @@ export function useTabsBehavior(
       // Every item that has a box and its sheet has an indicator with a box.
       return box.width > 0 && getIndicatorBox().width === 0 ? undefined : box;
     },
+    () => latest?.selected ?? false,
   );
 
   const change = (item: TabItem) => {

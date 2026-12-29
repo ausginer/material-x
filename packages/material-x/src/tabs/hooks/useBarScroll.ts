@@ -5,6 +5,7 @@ export type BarScroll = Readonly<{
   /**
    * Scrolls the bar along its inline axis, and nothing else, until the selected
    * item is wholly in view, or its start where the item is wider than the bar.
+   * Before the bar has its first scroll position, it does nothing.
    */
   revealSelected: () => void;
   /**
@@ -23,35 +24,30 @@ export type BarScroll = Readonly<{
 }>;
 
 /**
- * The scroll position of a tabs container's `bar`. It starts where the visitor
- * scrolled the bar of the declarative root, and otherwise with the selected
- * item in view.
+ * The scroll position of a tabs container's `bar`. In the first frame that
+ * draws a selected item with its sheet, the item is in view if the page selected
+ * it, or if the visitor hasn't scrolled the bar, before or after the upgrade.
+ * Otherwise the bar stays where the visitor scrolled it. The bar doesn't move
+ * for an item before that frame, so any place but its start is the visitor's.
  *
  * @param scrolled - The `scrollLeft` of the declarative root's bar, or 0.
  * @param getSelectedBox - Reads the box of the selected item, if there is one
  * and it isn't laid out without its sheet.
+ * @param isSelectedByPage - Whether the page selected that item, and didn't add
+ * it selected.
  */
 export function useBarScroll(
   host: ControlledElement,
   bar: HTMLElement,
   scrolled: number,
   getSelectedBox: () => DOMRect | undefined,
+  isSelectedByPage: () => boolean,
 ): BarScroll {
   // The visitor's position, until the new bar has it.
   let kept = scrolled;
   let isStarted = false;
-  // Where the bar itself went before its first position. Anywhere else, the
-  // visitor scrolled it.
-  let own = 0;
 
   const isScrollable = () => host.getAttribute('layout') === 'scrollable';
-
-  const restore = () => {
-    if (kept !== 0) {
-      bar.scrollTo({ left: kept, behavior: 'instant' });
-      kept = 0;
-    }
-  };
 
   // Chromium and WebKit round a scroll position to whole pixels, and Firefox
   // keeps the fraction, so the shift is rounded away from the item's edges: no
@@ -95,13 +91,17 @@ export function useBarScroll(
       return;
     }
 
-    restore();
+    if (kept !== 0) {
+      bar.scrollTo({ left: kept, behavior: 'instant' });
+      kept = 0;
+    }
 
     if (getSelectedBox()) {
       isStarted = true;
       observer.disconnect();
 
-      if (bar.scrollLeft === own) {
+      if (isSelectedByPage() || bar.scrollLeft === 0) {
+        // An animation would still be under way when this frame is drawn.
         reveal('instant');
       }
     }
@@ -109,17 +109,8 @@ export function useBarScroll(
 
   return {
     revealSelected() {
-      if (isScrollable()) {
-        // The visitor's position comes first, so that it doesn't replace this
-        // one in the next frame.
-        restore();
-
-        // The first position has no animation, which could still be under way
-        // in the first frame.
-        reveal(isStarted ? undefined : 'instant');
-        // The item that the page selects comes before the visitor's position,
-        // also when the bar can show it only once it has its sheet.
-        own = bar.scrollLeft;
+      if (isStarted && isScrollable()) {
+        reveal();
       }
     },
     start() {
