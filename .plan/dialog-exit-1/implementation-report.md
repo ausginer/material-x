@@ -43,8 +43,10 @@ Each change was made alone and restored. They ran in Chromium on the dialog's th
 | `returnValue` reset before the hook's opening | 1: the `beforetoggle` row |
 | `showModal()` during the fade by the native method alone | 1: the opening during the fade |
 | `useCloseOnRemoval` kept beside the hook | none. Property 14's rows don't tell the two apart |
+| `max-inline-size`, `max-block-size` or both on the open dialog alone | 1: the box of a basic dialog at its size limits, in Chromium, Firefox and WebKit |
 
 - **The first change** brings back the element's four files. The fixture then read the dialog's own backdrop as the scrim, so that the rows fail for the missing fade and not for the missing layer.
+- **The last change** answers `proof-2` of the [feature proof](../reviews/dialog-exit-1/feature-proof-claude.md). Its row came after `1b26a3781`: a long text opens the dialog at 560px by 608px in a 1280px by 720px window, and the box stays the same during the fade. Each of the three variants ran on `dialog-motion.browser.test.ts` in each engine, where all 18 rows pass without the change.
 - **The second change** first left the row of the opening during the fade passing, because a dialog that is gone and opens from 0 has no jump. The row now also reads that the dialog was partly drawn.
 
 ## What ran
