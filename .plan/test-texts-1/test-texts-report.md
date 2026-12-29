@@ -26,7 +26,7 @@ Written on 2026-12-29, on `repo/test-texts-1` from `2b1ffdacf`, for #1231 r0 and
 | --- | --- | --- | --- |
 | Goes on observing | before the helper | before | before |
 | Observes one more element after the call | before | before | before |
-| Disconnects, or unobserves, and observes again before the call | before | before | before |
+| Disconnects and observes again before the call | before | before | before |
 | Disconnects, or unobserves, and observes again after the call | before | **after** | before |
 | Was created before the call, and first observes after it | before | **after** | **after** |
 | Is created after the call | after | after | after |
