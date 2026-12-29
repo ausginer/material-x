@@ -609,6 +609,18 @@ export function useScrolling(
     { passive: true },
   );
 
+  scroller.addEventListener(
+    'touchmove',
+    () => {
+      // Each move is an act of the user, also when the finger came down before
+      // the page's write.
+      if (hold === 'until-act') {
+        hold = null;
+      }
+    },
+    { passive: true },
+  );
+
   const release = ({ targetTouches }: TouchEvent) => {
     isTouched = targetTouches.length > 0;
     wait();

@@ -987,6 +987,144 @@ describe.runIf(hasTouch)('A finger on a field that gets disabled', () => {
   });
 });
 
+describe.runIf(hasTouch)('A finger and a number that the field holds', () => {
+  type Finger = Readonly<{
+    /** Drags by `way` pixels, up when it is negative. */
+    go(way: number): Promise<void>;
+    lift(): Promise<void>;
+  }>;
+
+  /** Puts a finger on the field's middle. */
+  async function touchDown(field: ScrollField): Promise<Finger> {
+    const [x, y] = centreOf(field);
+    let at = y;
+    await commands.touch('touchStart', [x, at]);
+
+    return {
+      async go(way) {
+        const end = at + way;
+
+        while (at !== end) {
+          at += Math.sign(way) * Math.min(5, Math.abs(end - at));
+          // oxlint-disable-next-line no-await-in-loop -- each point follows the last
+          await commands.touch('touchMove', [x, at]);
+          // oxlint-disable-next-line no-await-in-loop -- each frame follows the last
+          await nextFrame();
+        }
+      },
+      async lift() {
+        await commands.touch('touchEnd');
+        await whenRested(field);
+      },
+    };
+  }
+
+  it('should follow it back from a number that the page keeps', async () => {
+    const field = await createField({ value: '40' });
+    const log = recordEvents(field);
+    field.addEventListener('input', () => {
+      if (field.value > 42) {
+        field.value = 42;
+      }
+    });
+
+    const finger = await touchDown(field);
+    await finger.go(-5 * ROW);
+    await finger.go(8 * ROW);
+    await finger.lift();
+
+    expect({
+      value: field.value,
+      middle: readMiddle(field).text,
+      changes: countChanges(log),
+    }).toStrictEqual({ value: 34, middle: '34', changes: 1 });
+  });
+
+  it('should follow it to the end of a list that the page makes shorter', async () => {
+    const field = await createField({ value: '40' });
+    const log = recordEvents(field);
+    field.addEventListener('input', () => {
+      if (field.value === 42) {
+        field.max = 45;
+      }
+    });
+
+    const finger = await touchDown(field);
+    await finger.go(-5 * ROW);
+    await finger.lift();
+
+    expect({
+      value: field.value,
+      middle: readMiddle(field).text,
+      changes: countChanges(log),
+    }).toStrictEqual({ value: 45, middle: '45', changes: 1 });
+  });
+
+  it("should stay on the page's number while it rests, and follow it when it goes on", async () => {
+    const field = await createField({ value: '40', max: '1000' });
+    const log = recordEvents(field);
+    const finger = await touchDown(field);
+
+    field.value = 500;
+    await glide(getScroller(field), ROW / 4, 4);
+    const resting = { middle: readMiddle(field).text, log: [...log] };
+    await finger.go(-2 * ROW);
+    await finger.lift();
+
+    expect({
+      resting,
+      value: field.value,
+      middle: readMiddle(field).text,
+      changes: countChanges(log),
+    }).toStrictEqual({
+      resting: { middle: '500', log: [] },
+      value: 502,
+      middle: '502',
+      changes: 1,
+    });
+  });
+
+  it('should stay on the number that is reached when the page changes the zoom', async () => {
+    const box = createBox('');
+    const field = await createField({ value: '40' }, box);
+    const log = recordEvents(field);
+    field.addEventListener('input', () => {
+      if (field.value === 42) {
+        box.style.zoom = '1.25';
+      }
+    });
+
+    const finger = await touchDown(field);
+    await finger.go(-5 * ROW);
+    await finger.lift();
+
+    expect({
+      value: field.value,
+      middle: readMiddle(field).text,
+      log,
+    }).toStrictEqual({
+      value: 42,
+      middle: '42',
+      log: ['input 41', 'input 42', 'change 42'],
+    });
+  });
+
+  it('should follow a finger that comes down after a change of the zoom', async () => {
+    const box = createBox('');
+    const field = await createField({ value: '40' }, box);
+    box.style.zoom = '1.25';
+    // The browser tells the field of the zoom.
+    await nextFrame();
+    await nextFrame();
+
+    const finger = await touchDown(field);
+    await finger.go(-3 * 1.25 * ROW);
+    await finger.lift();
+
+    expect([field.value, readMiddle(field).text]).toStrictEqual([43, '43']);
+  });
+});
+
 describe('A number that the field puts in the middle by itself', () => {
   /** Goes on with a glide of three rows after its first `input` and an act. */
   async function glideThrough(
