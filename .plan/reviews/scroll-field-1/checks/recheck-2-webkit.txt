@@ -1,0 +1,74 @@
+# probes/recheck-2.ts in WebKit at 0bb5762b1, with Playwright's wheel, 2026-12-29
+
+## `corrected`, head
+# webkit 27.2
+corrected: one key x a page that does nothing | 41 [input 41, change 41] x3
+corrected: 5 notches 120ms apart x a page that does nothing | 55 [input 41, input 42, input 43, input 44, input 45, input 46, input 45, input 47, input 48, input 49, input 50, input 51, input 52, input 51, input 53, input 54, input 55, change 55]; 55 [input 41, input 42, input 43, input 44, input 45, input 46, input 47, input 48, input 49, input 51, input 52, input 53, input 54, input 55, change 55]; 55 [input 41, input 42, input 43, input 44, input 45, input 46, input 48, input 49, input 50, input 51, input 52, input 53, input 54, input 55, change 55]
+corrected: 20 small steps of 8px, 30ms apart x a page that does nothing | 43 [input 41, input 42, input 43, change 43] x3
+corrected: one key x a page that writes the next even number in each input | 42 [input 41] x3
+corrected: 5 notches 120ms apart x a page that writes the next even number in each input | 52 [input 41, input 43, input 46, input 47, input 49, input 51]; 52 [input 41, input 43, input 45, input 48, input 49, input 51]; 50 [input 41, input 43, input 45, input 47, input 49]
+corrected: 20 small steps of 8px, 30ms apart x a page that writes the next even number in each input | 50 [input 41, input 43, input 45, input 47, input 49] x3
+corrected: one key x a page that keeps the value at 42 or below | 41 [input 41, change 41] x3
+corrected: 5 notches 120ms apart x a page that keeps the value at 42 or below | 42 [input 41, input 42, input 43, input 43, input 44, input 43, input 43]; 42 [input 41, input 42, input 43, input 44, input 44, input 43, input 44]; 42 [input 41, input 42, input 43, input 43, input 43, input 43, input 43]
+corrected: 20 small steps of 8px, 30ms apart x a page that keeps the value at 42 or below | 42 [input 41, input 42, input 43, input 43] x3
+corrected: one key x a page that skips 43 | 41 [input 41, change 41] x3
+corrected: 5 notches 120ms apart x a page that skips 43 | 56 [input 41, input 42, input 43, input 45, input 46, input 47, input 49, input 50, input 52, input 53, input 54, input 55, input 56, change 56]; 56 [input 41, input 42, input 43, input 46, input 47, input 49, input 50, input 52, input 53, input 54, input 55, input 56, change 56]; 56 [input 41, input 42, input 43, input 45, input 46, input 47, input 48, input 49, input 50, input 49, input 51, input 52, input 53, input 54, input 55, input 56, change 56]
+corrected: 20 small steps of 8px, 30ms apart x a page that skips 43 | 45 [input 41, input 42, input 43, input 45, change 45] x3
+corrected: one key x a page that sets the max to 45 at 42 | 41 [input 41, change 41] x3
+corrected: 5 notches 120ms apart x a page that sets the max to 45 at 42 | 45 [input 41, input 42, input 43, input 44, input 45, change 45] x3
+corrected: 20 small steps of 8px, 30ms apart x a page that sets the max to 45 at 42 | 44 [input 41, input 42, input 43, input 44, change 44] x3
+corrected: one key x a page that sets the same max again in each input | 41 [input 41, change 41] x3
+corrected: 5 notches 120ms apart x a page that sets the same max again in each input | 55 [input 41, input 42, input 43, input 45, input 46, input 47, input 48, input 49, input 50, input 51, input 52, input 51, input 52, input 54, input 55, change 55]; 54 [input 41, input 42, input 43, input 44, input 45, input 46, input 45, input 46, input 47, input 48, input 49, input 50, input 51, input 54, change 54]; 55 [input 42, input 43, input 44, input 45, input 46, input 45, input 47, input 48, input 49, input 48, input 50, input 51, input 52, input 53, input 54, input 55, change 55]
+corrected: 20 small steps of 8px, 30ms apart x a page that sets the same max again in each input | 43 [input 41, input 42, input 43, change 43] x3
+corrected: one key x a page that sets another max in each input | 41 [input 41] x3
+corrected: 5 notches 120ms apart x a page that sets another max in each input | 45 [input 41, input 42, input 43, input 44, input 45]; 46 [input 41, input 42, input 43, input 45, input 46]; 48 [input 41, input 43, input 45, input 47, input 48]
+corrected: 20 small steps of 8px, 30ms apart x a page that sets another max in each input | 45 [input 41, input 42, input 43, input 44, input 45] x3
+corrected: one key x a page that writes the value back 60ms later | 41 [input 41, change 41] x3
+corrected: 5 notches 120ms apart x a page that writes the value back 60ms later | 50 [input 41, input 42, input 43, input 44, input 45, input 46, input 47, input 48, input 49, input 50] x2; 51 [input 41, input 42, input 43, input 44, input 45, input 46, input 47, input 48, input 49, input 50, input 51]
+corrected: 20 small steps of 8px, 30ms apart x a page that writes the value back 60ms later | 43 [input 41, input 42, input 43, change 43] x3
+
+## `moment`, head
+# webkit 27.2
+moment: a write | 40 of 40 right
+moment: a disabling | 40 of 40 right
+moment: a disabling that ends in the same task | 40 of 40 right
+moment: a disabling for 50ms | 40 of 40 right
+moment: a CSS zoom of 1.5 | 28 of 40 right
+    1 notches, 0ms: due 40, 41 [ACT 40, input 41, change 41]
+    2 notches, 8ms: due 43, 46 [input 41, input 42, input 43, ACT 43, input 46, change 46]
+    5 notches, 30ms: due 49, 53 [input 41, input 42, input 43, input 45, input 47, input 48, input 49, input 50, input 49, ACT 49, input 50, input 53, change 53]
+    1 notches, 38ms: due 41, 43 [input 41, ACT 41, input 43, change 43]
+    2 notches, 45ms: due 44, 46 [input 41, input 42, input 43, input 44, ACT 44, input 46, change 46]
+    4 notches, 60ms: due 47, 48 [input 41, input 42, input 43, input 44, input 45, input 46, input 47, ACT 47, input 48, change 48]
+    5 notches, 68ms: due 50, 53 [input 41, input 42, input 43, input 44, input 45, input 47, input 48, input 49, input 50, ACT 50, input 53, change 53]
+    2 notches, 83ms: due 44, 45 [input 41, input 42, input 43, input 44, ACT 44, input 45, change 45]
+    4 notches, 98ms: due 49, 50 [input 41, input 42, input 45, input 47, input 48, input 49, ACT 49, input 50, change 50]
+    2 notches, 120ms: due 45, 46 [input 41, input 42, input 43, input 42, input 43, input 44, input 45, ACT 45, input 46, change 46]
+    3 notches, 128ms: due 46, 47 [input 41, input 42, input 44, input 46, ACT 46, input 47, change 47]
+    3 notches, 278ms: due 47, 48 [input 41, input 42, input 43, input 44, input 45, input 47, ACT 47, input 48, change 48]
+moment: two CSS zooms 60ms apart | 27 of 40 right
+    3 notches, 15ms: due 44, 45 [input 41, input 42, input 43, input 44, ACT 44, input 45, change 45]
+    4 notches, 23ms: due 47, 48 [input 41, input 42, input 43, input 44, input 45, input 46, input 47, ACT 47, input 48, change 48]
+    5 notches, 30ms: due 50, 53 [input 41, input 42, input 43, input 44, input 45, input 46, input 47, input 48, input 50, ACT 50, input 53, change 53]
+    1 notches, 38ms: due 41, 42 [input 41, ACT 41, input 42, change 42]
+    1 notches, 75ms: due 42, 43 [input 41, input 42, ACT 42, input 43, change 43]
+    2 notches, 83ms: due 44, 45 [input 41, input 42, input 43, input 44, ACT 44, input 45, change 45]
+    3 notches, 90ms: due 46, 47 [input 41, input 42, input 43, input 44, input 46, ACT 46, input 47, change 47]
+    4 notches, 98ms: due 49, 50 [input 41, input 42, input 43, input 44, input 45, input 46, input 47, input 48, input 49, ACT 49, input 50, change 50]
+    5 notches, 105ms: due 50, 51 [input 41, input 42, input 43, input 44, input 45, input 46, input 47, input 48, input 49, input 50, ACT 50, input 51, change 51]
+    3 notches, 128ms: due 46, 47 [input 41, input 42, input 43, input 44, input 45, input 46, ACT 46, input 47, change 47]
+    4 notches, 135ms: due 49, 50 [input 41, input 42, input 43, input 44, input 46, input 47, input 49, ACT 49, input 50, change 50]
+    5 notches, 143ms: due 51, 52 [input 41, input 42, input 43, input 44, input 45, input 46, input 48, input 49, input 50, input 51, ACT 51, input 52, change 52]
+    4 notches, 173ms: due 49, 50 [input 41, input 42, input 43, input 44, input 45, input 46, input 48, input 49, ACT 49, input 50, change 50]
+moment: a write and a CSS zoom at once | 40 of 40 right
+
+## a key or a press after a write, head
+# webkit 27.2
+after a write: a key 0ms later | 501 [input 501, change 501] x6
+after a write: a key 40ms later | 501 [input 501, change 501] x6
+after a write: a key 80ms later | 501 [input 501, change 501] x6
+after a write: a key 120ms later | 501 [input 501, change 501] x6
+after a write: a press 0ms later | 501 [PRESSED 501, input 501, change 501] x6
+after a write: a press 40ms later | 501 [PRESSED 501, input 501, change 501] x6
+after a write: a press 80ms later | 501 [PRESSED 501, input 501, change 501] x6
+after a write: a press 120ms later | 501 [PRESSED 501, input 501, change 501] x6
