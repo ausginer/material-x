@@ -25,7 +25,7 @@ The rows of the hook (`tests/core/utils/useDialogLayer.browser.test.ts`) and the
 - **The scrim.** The layer's backdrop draws it, from the layer's tokens, which already hold `mx-dialog`'s literal and its fade. The dialog's own backdrop is transparent, and still takes the click of `closedby="any"`. In the full-screen layout the layer's backdrop is transparent too (`RD-151` property 8). One copy of the literal and of the scrim's motion stays, in `core/styles/dialog-layer/` (`repo:RD-205` property 4).
 - **The opening.** `showModal()` keeps its guard for an open dialog, and opens through the hook, which throws before it changes anything. So the reset of `returnValue` comes after the hook, as in `mx-bottom-sheet`: a refused opening leaves the last value. The initial focus stays `focusDialog`'s (`RD-151` property 5).
 - **A move or a removal.** The hook closes the dialog when the browser hides the layer, and keeps it where the browser keeps the layer shown. That is `RD-151` property 14, so `mx-dialog` no longer needs `useCloseOnRemoval`, which stays for the search view. Property 14's rows stay as they are.
-- **The shared code doesn't change.** Neither the hook nor the layer's styles should need a change for this element. If one does, see [Stopping boundary](#stopping-boundary).
+- **The shared code changes in one place,** which the feature proof found: [After the feature proof](#after-the-feature-proof). Nothing else of the hook or of the layer's styles should need a change for this element. If something does, see [Stopping boundary](#stopping-boundary).
 
 ## Rows
 
@@ -94,13 +94,26 @@ No limit applies before the first release (`repo:RD-24`). The report gives Brotl
 - **A page that removes the dialog in its `close` listener cuts the fade,** in every browser, as it does today in Chrome. A framework that renders the dialog only while it is open does that. No event tells the end of the fade, and none is planned here.
 - **`::part(impl)` is still the dialog,** and assistive technologies see only the dialog.
 
+## After the feature proof
+
+On 2026-12-29 the [feature proof](../reviews/dialog-exit-1/feature-proof-claude.md) found that a page's endless animation on `::part(impl)` keeps a closed dialog drawn. The [ruling](../reviews/dialog-exit-1/feature-proof-ruling-claude.md) repairs it here, in the shared hook, and has the implementer's task. The properties are `RD-151` property 11 and `RD-159` property 6, as they were amended that day, and the witnesses are #944's.
+
+This plan had said that the shared code doesn't change, and had listed the case under _Not read_: _"The hook waits for each animation in the layer, so it could keep the layer shown. The sheets share the hook, and nothing in #944 asks for it."_ Property 11 asked for it.
+
+**Changes that the new rows have to catch:**
+
+| Change | Rows that fail |
+| --- | --- |
+| the hook waits for each animation in the layer, as at `1b26a3781` | the rows of an endless animation, on `mx-dialog` and on the hook, and the hook's rows of the calls |
+| the hook leaves out only animations that never end | the hook's row of an animation longer than the closing |
+
 ## Stopping boundary
 
 The implementer stops and returns to the architect if:
 
 - a row needs an engine condition;
 - the fade can't be drawn to its end for one of the ways of closing or one of the layouts, or what was opened over the dialog can't stay over it;
-- `useDialogLayer` or the layer's styles need a change, because the sheets and #1178 use them;
+- `useDialogLayer` or the layer's styles need a change other than the one [after the feature proof](#after-the-feature-proof), because the sheets and #1178 use them;
 - a row of `mx-dialog`, of the hook or of the sheets has to change beyond what [Rows](#rows) says, or a visual row changes;
 - a size limit above is passed.
 
@@ -108,4 +121,4 @@ The implementer stops and returns to the architect if:
 
 - Safari itself. The readings are of Playwright's WebKit.
 - The size, until the report.
-- An endless animation of the page on `::part(impl)` during a close. The hook waits for each animation in the layer, so it could keep the layer shown. The sheets share the hook, and nothing in #944 asks for it.
+- The date pickers with an animation of the page. They use the same hook, and take the repair with `main`.
