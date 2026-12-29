@@ -101,6 +101,8 @@ Two pull requests with the owner's steps between them.
 
 **A1, the copy.** `docs-build` also writes its whole output under `material-x/` in the output. Row: the output has `material-x/index.html` and the same files under both. It merges and deploys with nothing visible.
 
+**Dated 2026-12-29 by the implementer: A1 is implemented by #1256.** The row is in `docs-smoke`, which compares the names and the bytes of the files, and also fails on a page's link into the copy. The output has 924 files on each side. Its tar is 170 MB, 23 MB compressed against 11.5 MB without the copy, and GitHub Pages takes a site of up to 1 GB. Each of these witnesses failed the check: a file renamed in the copy, one with other bytes, no copy, and a link into the copy. A2 removes the copy, the comparison and the rule on that link together.
+
 **The owner's steps** follow, [below](#the-owners-steps-for-the-domain).
 
 **A2, the addresses.** The base is `/`, the site's address is the new domain, the pages move, the old addresses redirect, and A1's copy goes. The links in Storybook, in Typedoc's settings and in box-quad's README change with it. The site's rows that have the old base in them change too. The visitor's stored theme is lost, because the browser keeps it for each domain, and nothing can carry it over.
@@ -222,12 +224,14 @@ Agents can't do these. The names are GitHub's, as read on 2026-12-29. Steps 1 an
 2. **Add the DNS record at name.com:** type `CNAME`, host `ydinjs`, answer `ausginer.github.io`. No repository name, and no wildcard record.
 3. **Wait for the coordinator to say that A1 is deployed.** Changing the domain before it breaks the site.
 4. **Set the domain.** The repository `material-x` → _Settings_ → _Pages_ → _Custom domain_ → `ydinjs.ausginer.com` → _Save_. GitHub checks the DNS. From this moment the old address redirects to the new one.
-5. **Look at `http://ydinjs.ausginer.com/`.** It shows today's site. If it shows GitHub's 404 page after ten minutes, run the `deploy` job of `main`'s last `verify` run again. If it still does, remove the custom domain, which brings the old address back, and tell the coordinator.
+5. **Look at `http://ydinjs.ausginer.com/`.** It shows today's site. If it shows GitHub's 404 page after ten minutes, deploy `main` anew: the repository → _Actions_ → _verify_ → _Run workflow_, with the branch `main`. When that run's `deploy` job has ended, look again. If the page is still a 404, remove the custom domain, which brings the old address back, and tell the coordinator.
 6. **Turn on _Enforce HTTPS_** on the same page, when GitHub has the certificate. That can take from minutes to a day. Until then the site answers over `http`, and a browser warns about `https`.
 7. **Change the website** in the repository's _About_ to `https://ydinjs.ausginer.com/`.
 8. **Tell the coordinator.** A2 merges after step 6.
 
 Step 2 comes before step 4, the other way round from GitHub's general advice. The advice protects a name that isn't verified. After step 1 it is, and with the record in place the old address never redirects to a name that doesn't exist.
+
+**Dated 2026-12-29 by the architect, on `reviewer-2` of the [feature proof](../reviews/ydinjs-move-1/feature-proof-claude.md) of #1256: accepted, and step 5's repair changes.** It said _"run the `deploy` job of `main`'s last `verify` run again"_. That works for one day after the deployment, because the artifact expires then, and never when `main`'s last run is a reduced one, which has no artifact. A run started by hand is always a full one, so it builds the files and deploys them whenever step 4 is done, until A2 merges. This is read from `verify.yml`, `ci-scope.ts` and `deploy-order.ts`. No run started by hand on `main` was found to confirm it.
 
 **The way back:** until A2 merges, removing the custom domain restores the old address. After that, A2's revert has to merge too.
 

@@ -10,6 +10,11 @@
  *   entry of its `index.json`;
  * - every section under `api/` that the site's page `api/` links.
  *
+ * Before that, it compares the output's copy of itself in `material-x/` with the
+ * rest of the output (`repo:RD-276` property 7), and fails on a file that only
+ * one of them has or whose bytes differ. The copy's pages are then the ones that
+ * the check opens, so it opens none of them twice.
+ *
  * A Storybook entry passes when Storybook's preview reports it rendered, and
  * the manager when the preview it embeds reports that; every other page passes
  * on its `load` event. Any uncaught exception, console error, failed or 4xx/5xx
@@ -20,10 +25,11 @@
  * host that serves the docs fails the run when it leaves the base, as a
  * Storybook `LinkTo` without a `story` does (`repo:RD-258` property 5). A link
  * to an address under the base fails the run when `.docs` holds no file for
- * it, when it names an entry that Storybook's index doesn't have, or when only
- * Home's redirect of Storybook's old addresses would bring it to its page. A
- * section of the API reference also fails when its page has no link to `api/`,
- * which only the option `navigationLinks` of its `typedoc.json` gives it.
+ * it, when it leads into the copy, when it names an entry that Storybook's index
+ * doesn't have, or when only Home's redirect of Storybook's old addresses would
+ * bring it to its page. A section of the API reference also fails when its page
+ * has no link to `api/`, which only the option `navigationLinks` of its
+ * `typedoc.json` gives it.
  *
  * The result depends only on the build and the pinned browser: every request
  * outside the server's origin is answered by the check with an empty `200`
@@ -41,19 +47,21 @@
  * missing there. A browser treats loopback as secure, so the server stays on
  * `127.0.0.1` and Chromium resolves the reserved name `mx-docs.test` to it.
  */
-import { readFile, stat } from 'node:fs/promises';
+import { readdir, readFile, stat } from 'node:fs/promises';
 import {
   createServer,
   type IncomingMessage,
   type ServerResponse,
 } from 'node:http';
 import type { AddressInfo } from 'node:net';
-import { extname } from 'node:path';
+import { extname, join, relative } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { chromium, type Browser, type Page } from 'playwright';
 import { root } from '../shared/utils.ts';
 
 const docs = new URL('.docs/', root);
 const storybook = new URL('storybook/', docs);
+const COPY = 'material-x/';
 const PAGE_TIMEOUT = 30_000;
 const CONCURRENCY = 4;
 
@@ -104,6 +112,49 @@ type Target = Readonly<{
 }>;
 
 const started = performance.now();
+
+/** The path of every file under `directory`, relative to it. */
+async function listFiles(directory: URL): Promise<string[]> {
+  const path = fileURLToPath(directory);
+  const found = await readdir(path, { recursive: true, withFileTypes: true });
+  return found
+    .filter((entry) => entry.isFile())
+    .map((entry) => relative(path, join(entry.parentPath, entry.name)));
+}
+
+/** Every file that the copy lacks, has alone or holds with other bytes. */
+async function findCopyFailures(): Promise<string[]> {
+  const copy = new URL(COPY, docs);
+  const originals = new Set(
+    (await listFiles(docs)).filter((path) => !path.startsWith(COPY)),
+  );
+  const copies = new Set(await listFiles(copy));
+  const failures = [
+    ...[...originals.difference(copies)].map((path) => `missing: ${path}`),
+    ...[...copies.difference(originals)].map((path) => `only there: ${path}`),
+  ];
+  for (const path of originals.intersection(copies)) {
+    // oxlint-disable-next-line no-await-in-loop -- holds one pair of files at a time
+    const [original, copied] = await Promise.all([
+      readFile(join(fileURLToPath(docs), path)),
+      readFile(join(fileURLToPath(copy), path)),
+    ]);
+    if (!original.equals(copied)) {
+      failures.push(`different: ${path}`);
+    }
+  }
+  process.stdout.write(
+    `${copies.size} files in ${COPY}, ${originals.size} in the rest of .docs\n`,
+  );
+  return failures;
+}
+
+const copyFailures = await findCopyFailures();
+if (copyFailures.length > 0) {
+  throw new Error(
+    `.docs/${COPY} isn't a copy of the rest of .docs, in ${copyFailures.length} files:\n  ${copyFailures.slice(0, 20).join('\n  ')}`,
+  );
+}
 
 const sitemap = await readFile(new URL('sitemap.xml', docs), 'utf8');
 const addresses = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/gu)].map(
@@ -290,6 +341,9 @@ async function findLinkFailure(link: string): Promise<string | null> {
   const entry = searchParams.get('path');
   if (/^(?:index\.html)?$/u.test(path) && entry?.startsWith('/')) {
     return "only Home's redirect leads to its page";
+  }
+  if (path.startsWith(COPY)) {
+    return 'it leads into the copy of the docs';
   }
   if (!(await findFile(path))) {
     return '.docs holds no file for it';
