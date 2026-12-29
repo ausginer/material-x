@@ -30,6 +30,8 @@
 
 **Amended a fourteenth time 2026-12-29 by the architect,** on the coordinator's task, on the implementer's stop at `f380c8f0c` and the owner's answer to it, with `RD-218`'s fourteenth amendment. [_A month that jumps at rest_](#a-month-that-jumps-at-rest) decides the case and is the implementer's next task, with what is left of [the repair](#the-repair-that-keeps-the-swipe). The rows DP-75 and DP-76 are new. No question is open.
 
+**Amended a fifteenth time 2026-12-29 by the architect,** on the coordinator's task, on the implementer's question on March 1900, with `RD-218`'s fifteenth amendment. [_A far month after a wheel_](#a-far-month-after-a-wheel) answers it: the known limit covers the case, its text was too narrow, and the code doesn't change. No row is new and no question is open.
+
 ## What a page and its users see
 
 - **A date field,** `mx-date-picker`. It works in a form as a text field does.
@@ -602,6 +604,27 @@ The answer to the implementer's [stop](implementation-report.md#a-direction-that
 
 **The stopping rule holds again from here, with its text as it was.** DP-75 and DP-76 are rows of this plan now, so a failure of theirs is repaired. A month that is lost in one more way stops the unit, and it goes to the owner.
 
+#### A far month after a wheel
+
+The answer to the implementer's question of 2026-12-29. The user turns the wheel across, and 40ms later the page changes `dir`, reads the scroll position and changes `dir` back, in one task. In Chromium, the calendar then sometimes ends in March 1900. He read it in 6 of 24 tries with the committed source, in 3 with the [form](probes/repair-10/form.patch.txt) and in 9 with his code.
+
+**The decision: it is the known limit, and nothing is written for it.** The limit named this act of the page, and its text said _"another near month"_, which was wrong for Chromium. The readings of the fourteenth amendment had five tries in each direction and missed it. `RD-218` says it as it is now.
+
+**The readings** at `ded2daaee` in Chromium ([probe](probes/repair-11/direction-during-a-wheel.browser.test.ts.txt), [output](checks/repair-11-direction-during-a-wheel.txt)), with the page's act 40ms after a wheel of 0.8 of a month:
+
+| The page's act | Tries | Another month than September |
+| --- | --- | --- |
+| `dir` there and back in one task, with a read between | 32 | **16, each December 2100** |
+| The same without the read | 16 | none |
+| `dir` back in the next task, one frame later, or 100ms later | 48 | none |
+| `dir` once | 16 | none |
+
+- **What the positions show,** in each try that the output lists: after the first change and the read, the months stand at the calendar's first month, and the change back leaves them there. The next scroll event finds them at the last month. From there some tries come back to September and the others stay. Why the implementer's tries ended in 1900 and these in 2100 wasn't traced.
+- **It isn't a case of the [stopping rule](#the-repair-that-keeps-the-swipe),** whose first two points are about a loss _"without a scroll of the user's"_. Here the user's wheel is under way. The calendar also stands in a month's place, so the third point doesn't apply.
+- **Why it isn't repaired:** the page has to do an act that no known page does, and within the fraction of a second in which the user's scroll runs. What a page may really do, a direction that changes once, holds. A repair would be one more condition on the user's own scroll: a distance above which a scroll event is no longer his. The [repair's list](#the-repair-that-keeps-the-swipe) adds no other rule to this scroll, and the owner's exception was for a loss at rest alone. Such a condition wasn't tried.
+
+**What the implementer does:** he changes no code and adds no row for it. His report names the case with his three numbers, and links this section. The task above goes on as it is.
+
 ### The virtualizer, if the scroll fails again
 
 The [brief](../virtualizer-1/virtualizer-brief.md) of the virtualizer (#1208), read against this case on the owner's word. No code of it exists.
@@ -731,6 +754,8 @@ Read on 2026-12-26.
 **#1157, #937, #938 and the pickers add to the same lists** of the package, its suites and the site, above all `files.json`, `package.json`, `react.ts`, `preflight-restore.css`, the traits' snapshot and the number of the site's pages. Whichever merges second merges `main` and adds its lines. #937 also changes the same item of `RD-172`.
 
 **What the plan said before the fifth amendment:** production waited for #682 and #883, the prototype's code wasn't merged, and the implementer was to find the way for the selection in progress or return. DP-4 was a Node row for each entry and `complete`, which can't run, because Node doesn't evaluate a module that defines a custom element. DP-13, DP-20 and DP-41 were shorter. Each unit changed `architecture.md`, and the first added the date's exception to its paragraph on controlled components. Reading 21, the traps, the engines, the lists, the site's page and this section didn't exist.
+
+**What the plan said before the fifteenth amendment:** the section [_A far month after a wheel_](#a-far-month-after-a-wheel) didn't exist.
 
 **What the plan said before the thirteenth amendment:** DP-71 to DP-74 didn't exist, and unit 1's rows ended at DP-70. The paragraph _Engines_ named three witnesses that fail in another engine, without DP-70's and DP-71's. The stopping rule was that of [_A picker that WebKit moves at rest_](#a-picker-that-webkit-moves-at-rest), which stands there as it was written, and Q6 was open.
 
