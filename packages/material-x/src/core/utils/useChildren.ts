@@ -76,6 +76,8 @@ export type Children<
  * elements it holds, and until that read, what it derived from them can still
  * be from before the move. A child that leaves or that another parent takes
  * loses every value of this one, so a parent has nothing to clean up on it.
+ * One that comes back before the read has lost them too, so `update` gives again
+ * what the parent gave to it alone.
  *
  * @internal
  */
