@@ -1,19 +1,18 @@
 # `mx-dialog`'s fade in every browser — implementation report
 
-By the implementer on 2026-12-29, on the coordinator's task for #944, by the steps of the [plan](dialog-exit-plan.md#work), under [`repo:RD-151`](../decisions/RD-151.md) and [`repo:RD-159`](../decisions/RD-159.md) property 6. The pull request is #1259. The code is at `5f7f5bb5d`.
+By the implementer on 2026-12-29, on the coordinator's task for #944, by the steps of the [plan](dialog-exit-plan.md#work), under [`repo:RD-151`](../decisions/RD-151.md) and [`repo:RD-159`](../decisions/RD-159.md) property 6. The pull request is #1259. The code is at `5f7f5bb5d`, and the repair after the feature proof is [below](#after-the-feature-proof).
 
 **Status: implemented.** The feature proof in the three engines follows. `verify` was pending when this was written.
 
 ## What there is
 
-- **`mx-dialog` is in the layer** of `core/styles/dialog-layer`, and opens through `useDialogLayer`. It no longer uses `useCloseOnRemoval`, which stays for the search view. Neither the hook nor the layer's styles changed.
+- **`mx-dialog` is in the layer** of `core/styles/dialog-layer`, and opens through `useDialogLayer`. It no longer uses `useCloseOnRemoval`, which stays for the search view. The layer's styles didn't change, and the hook changed only [after the feature proof](#after-the-feature-proof).
 - **The dialog's sheet** gives the dialog its place and its `display` in every state, and has no transition of `display` or `overlay`. The scrim's literal and its motion are only in `core/styles/dialog-layer`.
 - **`returnValue`** is reset after the hook's opening, so a refused opening keeps the last value.
 - **The documentation** in `dialog.ts` and `dialog.mdx` has the closing and both limits.
 
 ## Where the rows differ from the plan
 
-- **The click outside with `closedby="any"` has its fade row in the basic layout alone.** #944 asks for each way of closing in both layouts, and a full-screen dialog leaves no window outside it to click (`RD-151` property 8).
 - **The reduced-motion row reads the transitions that run at the close.** It read the computed durations before, because Firefox and WebKit ran none.
 
 ## Size
@@ -61,6 +60,37 @@ Each change was made alone and restored. They ran in Chromium on the dialog's th
 - **The skipped rows** have engine conditions from before this unit, which adds none.
 - **After the Firefox and WebKit runs,** only the row of the opening during the fade gained its extra assertion. It ran again in Chromium.
 - Format, lint, typecheck and the check of American spelling pass. The legacy scan names three listeners or calls of `showModal()` in rows, which no declarative command can replace.
+
+## After the feature proof
+
+The [ruling](../reviews/dialog-exit-1/feature-proof-ruling-claude.md) on `proof-1` and `proof-3` allowed one change of the shared hook.
+
+- **`useDialogLayer` takes the transitions in the layer alone,** in each of the three places that read its animations: the wait for the end of a closing, the calls that end the motion, and the write before the layer is shown again. The repair holds for `mx-dialog` and both sheets. No component and no style changed.
+- **#944's rows on an animation of the page** are new: 2 on `mx-dialog`, and 8 on the hook. No existing row's code changed. The two files' helpers that pause and end the motion now read transitions alone, because `finish()` throws on an endless animation, and the hook's test element has the part `impl`.
+- **No closing uses anything but transitions.** The source folders of the dialog, both sheets and the layer have no keyframes and no `animate()` call.
+
+**Witnesses,** each made alone and restored, in Chromium, on the hook's file and `dialog-motion.browser.test.ts`, whose 96 rows pass without them:
+
+| Change | Rows that fail |
+| --- | --- |
+| the hook waits for each animation in the layer, as at `1b26a3781` | the 10 new rows: `mx-dialog` in both layouts (2), a closing of the hook's modal and standard dialog with an endless and a longer animation (4), the initial opening, the change to each variant (2), the move |
+| the hook leaves out only animations that never end | 2: the hook's closing with an animation longer than its own, modal and standard |
+
+No row reads the write before the layer is shown again on its own. It sets each animation to the time that it already has, and I read no effect of it on the page's animation.
+
+**The affected files, unmutated,** one engine at a time: the files of the dialog, the hook and both sheets, and eight suites that list the elements or hold one of them, without the visual files. They are 20 files with 1665 rows.
+
+| Engine   | Passed | Failed | Skipped |
+| -------- | -----: | -----: | ------: |
+| Chromium |   1665 |      0 |       0 |
+| Firefox  |   1460 |      0 |     205 |
+| WebKit   |   1433 |      0 |     232 |
+
+The new rows run in each engine, with no engine condition.
+
+**Size,** in Brotli bytes: `dialog/dialog` 4660 (−8 from the reading above, +698 with the whole unit), `complete` 68322 (−3, and −10). Both are inside the plan's limits.
+
+Format, lint and typecheck pass, and the legacy scan has no finding in the three files.
 
 ## Not checked
 
