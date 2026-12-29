@@ -231,11 +231,12 @@ describe('mx-linear-progress-indicator', () => {
   });
 
   describe('layout', () => {
-    // A box in the shadow tree is much taller than the indicator.
+    // A box in the shadow tree is wider than this indicator.
     it('should add nothing to the scroll of the box that it fills', () => {
       const indicator = createIndicator({ value: '0.5' });
+      indicator.style.inlineSize = '';
       const scroller = document.createElement('div');
-      scroller.style.cssText = `overflow: auto; inline-size: ${WIDTH}px`;
+      scroller.style.cssText = 'overflow: auto; inline-size: 30px';
       indicator.replaceWith(scroller);
       scroller.append(indicator);
 
@@ -244,6 +245,42 @@ describe('mx-linear-progress-indicator', () => {
         scroller.clientHeight,
       ]);
     });
+
+    it('should give no width of its own to a box that is as wide as its content', () => {
+      const indicator = createIndicator({ value: '0.5' });
+      indicator.style.inlineSize = '';
+
+      expect(indicator.getBoundingClientRect().width).toBe(0);
+    });
+
+    it.each([
+      ['with a value', { value: '0.5' }],
+      ['without a value', {}],
+    ] as const)(
+      'should take only its own height in a block of two columns, %s',
+      (_, attributes) => {
+        const createColumns = (content: HTMLElement) => {
+          const block = document.createElement('div');
+          block.style.cssText = 'columns: 2; inline-size: 600px';
+          const paragraphs = Array.from({ length: 4 }, () => {
+            const paragraph = document.createElement('p');
+            paragraph.style.cssText = 'margin: 0 0 8px; block-size: 40px';
+
+            return paragraph;
+          });
+          block.append(paragraphs[0]!, content, ...paragraphs.slice(1));
+          document.body.append(block);
+
+          return block.getBoundingClientRect().height;
+        };
+        const empty = document.createElement('div');
+        empty.style.blockSize = '4px';
+        const indicator = createIndicator(attributes);
+        indicator.style.inlineSize = '';
+
+        expect(createColumns(indicator)).toBe(createColumns(empty));
+      },
+    );
   });
 
   describe('indeterminate timing', () => {

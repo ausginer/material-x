@@ -878,6 +878,62 @@ describe('the labels in an element with a CSS zoom (#1236)', () => {
   });
 });
 
+describe('the height in a label’s content (#1236)', () => {
+  /** A carousel in a page's own size container, 300px high, and its labels. */
+  const createLabels = async () => {
+    const { carousel, items } = await createCarousel({
+      tags: [
+        'mx-carousel-item',
+        'mx-carousel-button-item',
+        'mx-carousel-link-item',
+      ],
+    });
+    const container = document.createElement('div');
+    container.style.cssText =
+      'container-type: size; inline-size: 500px; block-size: 300px';
+    carousel.replaceWith(container);
+    container.append(carousel);
+
+    return {
+      container,
+      labels: items.map((item) =>
+        item.querySelector<HTMLElement>('[slot="label"]')!,
+      ),
+    };
+  };
+
+  it('should be the page’s container’s for a container unit', async () => {
+    const { labels } = await createLabels();
+
+    for (const label of labels) {
+      label.style.fontSize = '10cqh';
+    }
+
+    await arranged();
+
+    expect(labels.map((label) => getComputedStyle(label).fontSize)).toEqual([
+      '30px',
+      '30px',
+      '30px',
+    ]);
+  });
+
+  it('should be the page’s container’s for a `@container` rule', async () => {
+    const { container, labels } = await createLabels();
+    const style = document.createElement('style');
+    style.textContent =
+      '@container (height: 300px) { [slot="label"] { font-size: 30px } }';
+    container.append(style);
+    await arranged();
+
+    expect(labels.map((label) => getComputedStyle(label).fontSize)).toEqual([
+      '30px',
+      '30px',
+      '30px',
+    ]);
+  });
+});
+
 describe('the label and the cut (C23)', () => {
   it('should show the label at the large and the medium width, and not at the small one', async () => {
     const { carousel, items } = await createCarousel();

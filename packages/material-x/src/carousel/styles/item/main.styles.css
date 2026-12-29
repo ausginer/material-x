@@ -74,8 +74,22 @@
   }
 }
 
+/*
+ * WebKit applies a CSS `zoom` twice to a container unit (#1236). `.place`
+ * measures that error by the ruler's known width, and the label divides by it.
+ * The ruler is outside `.host`, which stays the nearest container of the label
+ * and of the page's slotted content, and it has no height, so it isn't their
+ * container for the height either. A smaller width would make the error less
+ * exact, because layout rounds the width to 1/64px.
+ */
+.ruler {
+  inline-size: 40px;
+  container-type: inline-size;
+}
+
 /* Its inline style has its present place, which its animation covers. */
 .place {
+  --_carousel-unit-error: calc(100cqi / 40px);
   position: absolute;
   inset-block: 0;
   inset-inline-start: 0;
@@ -84,8 +98,8 @@
 
 /*
  * It draws its three shadows in one list, because its `overflow` clips its
- * pseudo-elements' shadows. It is a size container, by which a page's
- * `@container` rules follow the item's width.
+ * pseudo-elements' shadows. It is a size container, by which the label fades
+ * and a page's `@container` rules follow the item's width.
  */
 .host {
   all: unset;
@@ -129,20 +143,6 @@
   }
 }
 
-/*
- * The container that the label measures the item's width by, to fade. Its
- * height is known, because WebKit applies a CSS `zoom` twice to a container
- * unit (#1236): the measured height has the same error as the measured width,
- * and their ratio has none. Layout rounds the measured height, so a large one
- * keeps the ratio exact. `.host` clips it, and it isn't positioned, so the
- * label takes its place from `.host`.
- */
-.ruler {
-  --_measured-height: 1000px;
-  block-size: var(--_measured-height);
-  container-type: size;
-}
-
 .label {
   position: absolute;
   inset-block-end: 0;
@@ -150,7 +150,7 @@
   display: block;
   padding: 16px;
   opacity: progress(
-    100cqi * tan(atan2(var(--_measured-height), 100cqb)),
+    100cqi / var(--_carousel-unit-error),
     var(--_label-hidden-width, 0px),
     var(--_label-shown-width, 1px)
   );
@@ -200,10 +200,10 @@
  * declaration of the element stands above the layer (#217). */
 @layer {
   :host {
+    --_carousel-unit-error: initial;
     --_container-opacity: initial;
     --_content-width: initial;
     --_label-hidden-width: initial;
     --_label-shown-width: initial;
-    --_measured-height: initial;
   }
 }

@@ -1,57 +1,81 @@
 # Container units under a CSS zoom (#1236): the report
 
-**Implemented 2026-12-28 by the implementer, on `material-x/container-units-zoom-1`,** from `main` at `f22b69630`, on the coordinator's task for #1236 r0. [`repo:RD-265`](../decisions/RD-265.md) says that a page with a `zoom` is real. The unit changes no decision.
+**Implemented 2026-12-28 by the implementer, on `material-x/container-units-zoom-1`,** from `main` at `f22b69630`, on the coordinator's task for #1236. **The form changed on 2026-12-29:** this report is of the form of [`repo:RD-274`](../decisions/RD-274.md), on the [ruling](container-units-zoom-ruling.md) at `1d298b63a`. The first form, at `f9bd44c25`, had a box of 1000px in the shadow trees, and its [feature proof](../reviews/container-units-zoom-1/feature-proof-claude.md) didn't accept it.
 
 ## The repair
 
-**Each sheet measures the width against a height that it knows.** In a container of 1000px of height, WebKit gives `100cqh` the same error as `100cqw`. So `100cqw * tan(atan2(1000px, 100cqh))` is the width, in every engine and at every `zoom` that I read ([readings](checks/ratio.txt)). It stays right when WebKit repairs the fault, because the ratio is then 1.
+**Each sheet divides its container unit by the browser's error, which it measures.** A box of a known width, the ruler, is a container. The element in it computes `100cqi` divided by that width, as a registered number, and its parts inherit the number. It is 1 without a `zoom`, and in an engine that scales a container unit once.
 
-- **Percentages, as in the date picker, aren't enough here.** The height of a wavy line's cap is a cosine of its place, and a label's opacity is a number. Both need the width as a number, and Chromium takes no percentage in `atan2()`.
-- **The known height is large because layout rounds it.** With 4px, the height of a flat indicator, a width of 360px at `zoom: 0.8` is 1.1px off, in Chromium too, which is right on `main`. With 1000px no width that I read is off by more than 0.02px.
-- **The tall box changes nothing around it** ([readings](checks/ruler.txt)). It isn't positioned, so the parts take their places from the same box as before.
+| Element | The ruler | The property |
+| --- | --- | --- |
+| `mx-linear-progress-indicator` | `.ruler` around `.indicator`, 64px wide. `.indicator` is now the container of the parts | `--_progress-indicator-unit-error` |
+| The three carousel items | `.ruler` between `.pin` and `.place`, 40px wide. `.host` stays the container of the label and of the page's content | `--_carousel-unit-error` |
 
-| Element | New elements in the shadow tree |
-| --- | --- |
-| `mx-linear-progress-indicator` | `.clip`, which has no height and hides the tall box from the page's scroll, and `.ruler`, the container. The host is no container any more |
-| The three carousel items | `.ruler` around the label's slot. `.host` clips it already, and stays the container of a page's `@container` rules |
-
-**One element fewer in the indicator was possible, and I didn't take it.** `.indicator` could be the container, but then each part has to be mirrored alone in a right-to-left page. That moved some of the antialiasing at `zoom: 1`, mostly at fractional places, in the three engines.
-
-**A page can see one difference.** For a label's content, the nearest container now has a height, of 1000px. So a page's `cqb` or `cqh` there, or a `@container` rule on the height, reads that box and not one outside the carousel. The documentation promises the item's width alone, and that is as it was.
+- **The ruler has no height and isn't positioned,** so the parts take their places from the same boxes as on `main`.
+- **The indicator's host stays a container,** as on `main`. Without that, the ruler's 64px would become the indicator's own width where a page sizes it by its content.
+- **`carousel.mdx` has the sentence of property 6,** after the example under _Labels_.
 
 ## The properties
 
-| Property | Witness | Before | Now |
-| --- | --- | --- | --- |
-| 1, the indicator | `linear-progress-indicator.browser.test.ts`: the runs of the lines, the track and the stop indicator, at 1.25 and 0.8 against 1. At 0.5 and without a value, flat and wavy: 8 rows. For a wavy one also the height of the lines and caps: 4 rows | The 8 rows fail in WebKit, and one of the 4 | Pass in the three engines |
-| 2, the labels | `carousel-layout.browser.test.ts`: the first five labels at 360px, at 1.25 and 0.8, for each kind of item: 6 rows | The 6 rows fail in WebKit | Pass in the three engines |
-| 3, `zoom: 1` | 174 states, compared byte by byte ([readings](checks/zoom-one.txt)) |  | None changed, in the three engines |
+| Property | Witness |
+| --- | --- |
+| 1, the indicator | `linear-progress-indicator.browser.test.ts`: the runs of the lines, the track and the stop indicator, at 1.25 and 0.8 against 1, with a value and without one, flat and wavy: 8 rows. For a wavy one also the height of the lines and caps: 4 rows |
+| 2, the labels | `carousel-layout.browser.test.ts`: the first five labels at 360px, at 1.25 and 0.8, for each kind of item: 6 rows |
+| 3, `zoom: 1` | 576 states of the reviewer's probe, and 180 of the architect's ([readings](checks/form.txt)). Below |
+| 4, the layout | The same file as 1: the height of a block of two columns, with a value and without one: 2 rows. The site's CP6, unchanged |
+| 5, the height in a label | The same file as 2: `10cqh`, and a `@container` rule on the height, in a page's container of 300px, for the three kinds of item: 2 rows |
+| 6, the documentation | It owes no row |
 
-- **An indicator without a value and a wavy one had the fault too,** which #1236 lists as not read.
-- **"Before"** is the new rows on `main`'s source. None fails there in Chromium or Firefox.
-- **One more row** reads that the indicator adds nothing to the scroll of the box that it fills.
-- **The progress indicators' and the carousel's files,** with `private-properties` and `axe`, pass: 708 tests in Chromium, 506 in Firefox and 487 in WebKit, the others skipped there by their own conditions. The visual rows run in CI alone.
-- **The helper `read()` of the indicator's rows** takes a `zoom`, and its white margin is 20px in place of 4. At `zoom: 0.8`, 4px isn't a whole number of pixels, and the rows then read between two.
+**Two more rows on the indicator's layout.** One reads that it adds nothing to the scroll of the box around it. That box is now 30px wide, so the ruler is wider than the indicator. The other is new, and reads that an indicator sized by its content is 0 wide.
+
+**`zoom: 1`:**
+
+- **Firefox:** no state differs.
+- **WebKit:** 48 of the 576 states differ, which are all of the indicator's from left to right. The page has a grid of `auto 1fr`, the exception of property 3. Without that grid, none differs.
+- **Chromium:** 4 of the 576 states differ, all of the indicator's. `main` differs from a copy of itself in the same way: in 12 runs of each, both pictures of each of the four states came from `main`'s source too.
+- **The label's text:** with subpixel text on, the eight carousels of the reviewer's probe are the same as on `main`. The first form differs there in five, the five that failed in `verify`.
+
+## What ran
+
+**The affected files, one engine at a time,** without the visual rows, which run in CI alone. The first line is the two components' folders with `private-properties` and `axe`. The second is the 15 shared files that load the elements, with the two files that this unit changes once more, after the last row was added.
+
+| Files | Chromium    | Firefox                 | WebKit                  |
+| ----- | ----------- | ----------------------- | ----------------------- |
+| 15    | 704 passed  | 502 passed, 202 skipped | 483 passed, 221 skipped |
+| 17    | 1434 passed | 1425 passed, 9 skipped  | 1427 passed, 7 skipped  |
+
+The skipped rows are so by their own conditions. material-x's node project passes, 640 tests.
+
+**The site's component and snapshot rows, in the three engines.** CP6 passes at its four widths in each. In the first run, with the engines side by side on a loaded machine, 9 of 1213 rows failed: five of CC4, on the section bar, and four of PL-1, on links before the upgrade, which timed out. Run again with one worker, every row of CC4 and PL-1 passed in the three engines.
 
 ## Mutations
 
-[`checks/mutations.txt`](checks/mutations.txt) has the failing rows of each of the 11.
+[`checks/mutations.txt`](checks/mutations.txt) has the failing rows of the 15, in Chromium and WebKit.
 
-- **Five put `100cqw` or `100cqi` back** in a place that the rows can see. Each fails in WebKit alone.
-- **Three fail in both engines that I ran:** no clip, a positioned `.ruler`, and a `.ruler` without a known height in the item.
-- **One puts it back in the width itself,** and fails in WebKit alone.
-- **Two survive:**
-  - **`100cqw` in the wavy stop indicator's shrinking.** It shrinks only where the line's end already covers it, in the same color, so nothing drawn changes.
-  - **A known height of 4px in the indicator.** Its error is under the rows' tolerance of 1.25px, which is one pixel at `zoom: 0.8`. The [readings](checks/ratio.txt) show the error.
+- **Six leave a division out:** the width itself, the gap, the lines' ends, the track's pieces, a line's clip, and the label. Each fails in WebKit alone.
+- **Six fail in both:** in the indicator, a ruler 1000px high, a positioned one, a host that is no container, and an error that isn't registered. In the item, an error that isn't registered, and a container of both axes, 1000px high, inside `.host`. The first fails property 4's rows and the last property 5's.
+- **Three survive:**
+  - **The wavy stop indicator without the division.** It shrinks only where the line's end already covers it, in the same color, so nothing drawn changes.
+  - **A ruler 4px wide,** in the indicator and in the item. The ruling accepts this gap.
+
+## What the ruling lists as not verified
+
+- **The serialized form before the upgrade.** On the site's built pages with scripts off, the first eight labels of the carousel's page have the same opacity at 1.25 and 0.8 as at 1, in the three engines. The indicator there has no value and stands at its start, so its reading shows the width that the sheet computes and not the place of a line's end.
+- **The time of a frame.** No clear change, for 200 carousel items and 100 indicators. The machine was loaded and the readings go both ways, so a small cost could be hidden.
+- **The visual rows** run in CI alone. `verify` on the pull request's head has their result.
 
 ## Size
 
-Each changed element grows by 45 to 52 bytes, and every budget holds ([readings](checks/size.txt)). The row `complete` grows by 308. The build renames all private properties together, so unchanged elements move too, from −67 to +39.
+The indicator grows by 44 bytes, and the carousel's items by 27 to 37 ([readings](checks/size.txt)). The row `complete` grows by 93. The build renames all private properties together, so unchanged elements move too, from −80 to +36.
 
 ## Other container units
 
 **None in `packages/material-x/src`.** The two sheets had the only ones, in `.css`, `.ts`, `.tsx`, `.html` and `.mdx` files. `packages/site/src` has two size containers, in `home.styles.css` and `code-card.styles.css`, and no container unit. `mx-modal-date-picker` isn't on `main`, and #1178 repairs it.
 
+## The first form's readings
+
+[`checks/ratio.txt`](checks/ratio.txt), [`checks/ruler.txt`](checks/ruler.txt) and [`checks/zoom-one.txt`](checks/zoom-one.txt) are of the first form, which measured by a known height. `ratio.txt` holds the error of a height of 4px that `repo:RD-274` names.
+
 ## Not read
 
-Safari itself, whether WebKit has a report of the fault, and a vertical writing mode.
+Safari itself, and a vertical writing mode.
