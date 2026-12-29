@@ -221,8 +221,9 @@ describe("mx-menu at an item's click", () => {
   it('should close at the click of an item that a capturing listener on the document removes (#1242)', async () => {
     const fixture = createOwn();
     const { menu, items } = fixture;
-    captureOnDocument(() => items[1]!.remove());
+    // Added once the menu is open, because the opening makes a `click` too.
     await open(fixture);
+    captureOnDocument(() => items[1]!.remove());
     await clickCentre(items[1]!);
     await frameAndTask();
 
@@ -304,10 +305,10 @@ describe('mx-menu and an item with keepopen', () => {
   it('should stay open when a capturing listener on the document sets keepopen at the click (#1170)', async () => {
     const fixture = createOwn();
     const { menu, items } = fixture;
+    await open(fixture);
     captureOnDocument(() => {
       items[1]!.keepopen = true;
     });
-    await open(fixture);
     await clickCentre(items[1]!);
     await frameAndTask();
 
