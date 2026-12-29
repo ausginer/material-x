@@ -1,3 +1,4 @@
+import '../src/button/button.ts';
 import { onTestFinished } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import { nextFrame } from './browser.ts';
@@ -59,15 +60,17 @@ export function createSelectedInput(): HTMLInputElement {
   return input;
 }
 
-/** A button between two long texts, which are all of a sheet's content. */
-export function createDeepButton(): readonly [
-  content: readonly HTMLElement[],
-  button: HTMLButtonElement,
-] {
-  const button = document.createElement('button');
+/** `element` between two long texts, far from both ends of a scroller. */
+export function surroundWithText(element: HTMLElement): readonly HTMLElement[] {
+  return [createLongText(), element, createLongText()];
+}
+
+/** An `mx-button`, whose host has no box. */
+export function createHostWithoutBox(): HTMLElement {
+  const button = document.createElement('mx-button');
   button.textContent = 'Accept';
 
-  return [[createLongText(), button, createLongText()], button];
+  return button;
 }
 
 /** Whether `element` is wholly in the view of `scroller`, but for rounding. */
@@ -76,6 +79,20 @@ export function isInView(element: Element, scroller: Element): boolean {
   const view = scroller.getBoundingClientRect();
 
   return top >= view.top - 1 && bottom <= view.bottom + 1;
+}
+
+/**
+ * Whether the lower edge of `element` is at the lower edge of the view of
+ * `scroller`, but for rounding: where the shortest scroll puts an element from
+ * below the view.
+ */
+export function isAtLowerEdge(element: Element, scroller: Element): boolean {
+  return (
+    Math.abs(
+      element.getBoundingClientRect().bottom -
+        scroller.getBoundingClientRect().bottom,
+    ) <= 1
+  );
 }
 
 /** Whether the browser makes a plain scroller of the page a Tab stop. */

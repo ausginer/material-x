@@ -12,14 +12,16 @@ import {
 import { FRAME_CASES } from '../dialog-frame.fixtures.ts';
 import { SHIFT_TAB, TAB } from '../focus-indicator.ts';
 import {
-  createDeepButton,
+  createHostWithoutBox,
   createLongText,
   createSelectedInput,
   enlargePage,
   isAtEnd,
+  isAtLowerEdge,
   isInView,
   scrollSettled,
   stopsAtScroller,
+  surroundWithText,
 } from '../scroller.fixtures.ts';
 import { findRole } from '../search/search.a11y.ts';
 import {
@@ -56,6 +58,18 @@ function createButton(label: string): HTMLButtonElement {
 
   return button;
 }
+
+/** An element of the page that passes its focus to `control`, far below its top. */
+class TallElement extends HTMLElement {
+  constructor(control: HTMLElement) {
+    super();
+    this.attachShadow({ mode: 'open', delegatesFocus: true }).append(
+      ...surroundWithText(control),
+    );
+  }
+}
+
+customElements.define('test-tall-element', TallElement);
 
 /** Calls `action`, and gives the name of what it throws. */
 function thrownBy(action: () => void): string | null {
@@ -770,9 +784,9 @@ describe('mx-bottom-sheet opening on a page that scrolls (repo:RD-273)', () => {
     },
   );
 
-  it('should bring a button far below into the content’s view, and keep the page where it is (#1230)', async () => {
-    const [content, button] = createDeepButton();
-    const sheet = await createSheet({ content });
+  it('should bring the control of an element without a box to the lower edge of the content’s view, and keep the page where it is (#1230)', async () => {
+    const button = createHostWithoutBox();
+    const sheet = await createSheet({ content: surroundWithText(button) });
     enlargePage();
     sheet.host.showModal();
     await scrollSettled();
@@ -782,8 +796,38 @@ describe('mx-bottom-sheet opening on a page that scrolls (repo:RD-273)', () => {
       window.scrollX,
       window.scrollY,
       document.activeElement,
-      isInView(button, sheet.content),
+      isAtLowerEdge(deepActiveElement()!, sheet.content),
     ]).toEqual([0, 0, button, true]);
+  });
+
+  it('should bring the control far below the top of a tall element of the page into the content’s view (#1230)', async () => {
+    const control = createButton('Accept');
+    const element = new TallElement(control);
+    element.style.display = 'block';
+    const sheet = await createSheet({ content: [element] });
+    enlargePage();
+    sheet.host.showModal();
+    await scrollSettled();
+    await finish(sheet);
+
+    expect([deepActiveElement(), isInView(control, sheet.content)]).toEqual([
+      control,
+      true,
+    ]);
+  });
+
+  it('should bring the whole box of a text field far below into the content’s view (#1230)', async () => {
+    const field = document.createElement('mx-text-field');
+    const sheet = await createSheet({ content: surroundWithText(field) });
+    enlargePage();
+    sheet.host.showModal();
+    await scrollSettled();
+    await finish(sheet);
+
+    expect([document.activeElement, isInView(field, sheet.content)]).toEqual([
+      field,
+      true,
+    ]);
   });
 });
 

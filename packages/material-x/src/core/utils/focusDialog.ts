@@ -62,10 +62,13 @@ export function openDialog(
  * With `slidesIn`, for a dialog that is fixed to the window and starts its
  * motion outside it, the browser doesn't scroll for the focus. WebKit would
  * scroll the page towards the text that is selected in a field, about two frames
- * later, while the field is still outside the window. The element is scrolled
- * into the dialog's view instead, by the least amount. A long text in a field
- * can then have its caret out of view, so another dialog keeps the browser's
- * own scroll.
+ * later, while the field is still outside the window. Instead, the slotted
+ * element is scrolled into the dialog's view by the least amount, and then the
+ * focused element of each open shadow tree inside it, down to the control. The
+ * slotted element isn't enough: it can have no box, as `mx-button` has none, or
+ * be taller than the view. The control alone would cut off the box around it,
+ * such as a text field's. Without the browser's scroll, a long text in a field
+ * can have its caret out of view, so another dialog keeps that scroll.
  */
 export function focusDialog(
   dialog: HTMLDialogElement,
@@ -85,6 +88,12 @@ export function focusDialog(
   if (!focused) {
     dialog.focus({ preventScroll: true });
   } else if (slidesIn) {
-    focused.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    for (
+      let element: Element | null | undefined = focused;
+      element;
+      element = element.shadowRoot?.activeElement
+    ) {
+      element.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    }
   }
 }

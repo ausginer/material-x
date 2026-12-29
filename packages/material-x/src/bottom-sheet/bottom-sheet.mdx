@@ -88,6 +88,11 @@ sheet.querySelector('mx-list-button-item').focus();`;
 export const fieldSnippet = `sheet.showModal();
 field.focus({ preventScroll: true });
 field.scrollIntoView({ block: 'nearest' });`;
+export const closedTreeSnippet = `// In the element's constructor.
+const root = this.attachShadow({ mode: 'closed', delegatesFocus: true });
+root.addEventListener('focusin', (event) => {
+  event.target.scrollIntoView({ block: 'nearest' });
+});`;
 export const longTextSnippet = `<mx-bottom-sheet aria-label="Terms of use">
   <div tabindex="0"><!-- a long text --></div>
 </mx-bottom-sheet>`;
@@ -238,6 +243,10 @@ The sheet is as wide as the window, up to 640px, and centered. In a wider window
 - Safari scrolls the page to the text that is selected in a field that the page focuses this way, and it selects the whole of an untouched `<input>` with a `value`. Focus such a field without the browser's scroll, and then bring it into view:
 
 <Source code={fieldSnippet} language="js" />
+
+- An opening brings the control that has the focus into view in the sheet, unless the control is in a closed shadow tree, which the sheet can't reach. The sheet then brings the element with that tree into view, as far as the element has a box and fits. Such an element scrolls to its control itself:
+
+<Source code={closedTreeSnippet} language="js" />
 
 - A close request fires `cancel`, which the page may prevent to keep the sheet open, and then closes the sheet. `requestClose(value)` is one, on either variant. `close(value)` closes the sheet at once, without `cancel`.
 - A file input in the sheet fires a `cancel` of its own when the user dismisses its picker. It bubbles to the sheet and closes nothing, so check that the event's `target` is the sheet.

@@ -12,14 +12,15 @@ import {
 import { FRAME_CASES } from '../dialog-frame.fixtures.ts';
 import { TAB } from '../focus-indicator.ts';
 import {
-  createDeepButton,
+  createHostWithoutBox,
   createLongText,
   createSelectedInput,
   enlargePage,
   isAtEnd,
-  isInView,
+  isAtLowerEdge,
   scrollSettled,
   stopsAtScroller,
+  surroundWithText,
 } from '../scroller.fixtures.ts';
 import { findRole } from '../search/search.a11y.ts';
 import {
@@ -636,9 +637,12 @@ describe('mx-side-sheet modal opening on a page that scrolls (repo:RD-273)', () 
     ]);
   });
 
-  it('should bring a button far below into the content’s view, and keep the page where it is (#1230)', async () => {
-    const [content, button] = createDeepButton();
-    const sheet = await createSheet({ close: false, content });
+  it('should bring the control of an element without a box to the lower edge of the content’s view, and keep the page where it is (#1230)', async () => {
+    const button = createHostWithoutBox();
+    const sheet = await createSheet({
+      close: false,
+      content: surroundWithText(button),
+    });
     enlargePage();
     start(sheet, true);
     await scrollSettled();
@@ -648,7 +652,7 @@ describe('mx-side-sheet modal opening on a page that scrolls (repo:RD-273)', () 
       window.scrollX,
       window.scrollY,
       document.activeElement,
-      isInView(button, sheet.content),
+      isAtLowerEdge(deepActiveElement()!, sheet.content),
     ]).toEqual([0, 0, button, true]);
   });
 });
