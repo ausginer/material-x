@@ -188,14 +188,28 @@ describe('mx-modal-date-picker whose direction changes (DP-72)', () => {
         await expectRest(picker, [AUGUST]);
 
         const scroller = part(picker, '.months');
-        const start = Math.abs(scroller.scrollLeft);
-        const steps: number[] = [];
+        const start = scroller.scrollLeft;
+        const jumps: number[] = [];
+        let before = start;
+        // It runs before the picker's own listener, and the next one after it.
+        // A slow browser draws no position between the two months.
+        picker.host.shadowRoot!.addEventListener(
+          'scroll',
+          () => {
+            before = scroller.scrollLeft;
+          },
+          { capture: true },
+        );
         scroller.addEventListener('scroll', () => {
-          steps.push(Math.abs(scroller.scrollLeft) - start);
+          if (scroller.scrollLeft !== before) {
+            jumps.push(scroller.scrollLeft - before);
+          }
         });
-        await expectNext(picker);
+        nativeButton(picker, '.next').click();
 
-        expect(steps.some((step) => step > 1 && step < 359)).toBe(true);
+        expect(scroller.scrollLeft).toBe(start);
+        await expectRest(picker, [SEPTEMBER]);
+        expect(jumps).toEqual([]);
       });
 
       it('should go to the next month by a wheel afterwards', async () => {
