@@ -18,3 +18,13 @@ repair load 34.94: passed 24, failed
 before load 38.59: passed 23, failed  #tokens that arrives in parts, with the script held
 repair load 42.97: passed 23, failed  the bare address that arrives in parts, with the script held
 before load 38.12: passed 23, failed  #tokens that arrives in parts, with the script served
+
+WebKit: the same two files: 324 passed, 2 skipped, 6 failed, at a load average of
+40 to 50. Four are rows of the same title as in Firefox. Two ran out of time: the
+row of the previous and next links at 360px, and that of each page's width at
+360px. Each again alone in WebKit, on the build with the repair:
+
+CC9 at 360px load 44.27, 67 s: passed 1, failed none
+CC12 at 360px load 48.96, 94 s: passed 1, failed none
+24 rows load 32.34, 58 s: passed 24, failed none
+24 rows load 29.33, 63 s: passed 24, failed none
