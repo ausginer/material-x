@@ -22,6 +22,12 @@ dev:
 preview *ARGS:
     astro preview {{ ARGS }}
 
+# Serve the trial of a list with a handle for touch only on port 6006, for
+# phones too. It reads the builds of drag and box-quad.
+touch-trial:
+    vite build -c prototypes/touch-handle/vite.config.ts
+    vite preview -c prototypes/touch-handle/vite.config.ts
+
 # Write `roadmap-reading.json` from the public `Work queue` board, for the
 # entries of `roadmap.json` (`repo:RD-169` property 3). No credential is
 # needed. Commit its diff in a pull request.

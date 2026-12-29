@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Touch handle trial</title>
+    <link rel="stylesheet" href="./trial.styles.css" />
+    <script type="module" src="./trial.ts"></script>
+  </head>
+  <body>
+    <header class="status" data-state="none">
+      <p class="status-variant"></p>
+      <p class="status-headline">Touch a row</p>
+      <p class="status-detail">The last touch is shown here.</p>
+    </header>
+    <main>
+      <h1>Touch handle trial</h1>
+      <p class="browser"></p>
+      <nav aria-label="Variants">
+        <a href="?variant=1">1</a>
+        <a href="?variant=2">2</a>
+        <a href="?variant=3">3</a>
+        <a href="#results">Results</a>
+      </nav>
+      <p class="description"></p>
+      <h2>Do this in each variant</h2>
+      <p>
+        Start in the middle of the list, so that the page can scroll both ways.
+        Do steps 1 to 5 five times each.
+      </p>
+      <ol>
+        <li><b>Handle:</b> drag a row by its handle ⠿, up and down.</li>
+        <li><b>Row, slowly:</b> swipe up and down on the text.</li>
+        <li><b>Row, fast:</b> flick up and down on the text.</li>
+        <li><b>Row, sideways:</b> swipe left and right on the text.</li>
+        <li><b>Row, diagonally:</b> swipe on the text.</li>
+        <li>
+          <b>Long press:</b> hold the text for 2 seconds and lift. Hold it again
+          and then move. Do the same on the handle.
+        </li>
+        <li>
+          <b>Second finger:</b> drag by the handle, and touch and move a second
+          finger on another row.
+        </li>
+        <li>
+          <b>Edge:</b> drag by the handle to the top and the bottom of the
+          screen and wait there. The library has no scrolling at an edge.
+        </li>
+      </ol>
+      <p>
+        <b>Note:</b> a row that jumps or flashes when you swipe on its text, a
+        swipe that didn't scroll, a drag by the handle that didn't start or
+        stopped by itself, and any selected text or menu.
+      </p>
+      <ul class="list"></ul>
+      <h2 id="results">Results</h2>
+      <p>
+        <button type="button" class="copy">Copy</button>
+        <button type="button" class="clear">Clear all</button>
+      </p>
+      <pre class="report"></pre>
+    </main>
+  </body>
+</html>

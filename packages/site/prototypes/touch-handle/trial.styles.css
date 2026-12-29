@@ -1,0 +1,132 @@
+:root {
+  color-scheme: light dark;
+  font:
+    18px / 1.4 system-ui,
+    sans-serif;
+}
+
+body {
+  margin: 0;
+}
+
+main {
+  padding: 0 16px 50vh;
+}
+
+/* Its height is fixed, so that a longer text doesn't move the list. */
+.status {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  box-sizing: border-box;
+  height: 172px;
+  padding: 8px 16px;
+  overflow: hidden;
+  color: #fff;
+  background: #444;
+}
+
+.status p {
+  margin: 0;
+}
+
+.status .status-headline {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.status[data-state='running'] {
+  background: #a04000;
+}
+
+.status[data-state='dropped'] {
+  background: #6a1b9a;
+}
+
+.status[data-state='stopped'] {
+  background: #b71c1c;
+}
+
+.status[data-state='scrolled'] {
+  background: #00695c;
+}
+
+.browser {
+  overflow-wrap: anywhere;
+}
+
+nav {
+  display: flex;
+  gap: 8px;
+}
+
+nav a,
+button {
+  box-sizing: border-box;
+  min-width: 56px;
+  min-height: 48px;
+  padding: 8px 16px;
+  border: 2px solid;
+  border-radius: 8px;
+  font: inherit;
+  text-align: center;
+}
+
+nav a[aria-current] {
+  color: Canvas;
+  background: CanvasText;
+}
+
+.list {
+  display: grid;
+  gap: 8px;
+  margin: 24px 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Safari reads only the prefixed property. */
+.row {
+  display: flex;
+  align-items: center;
+  min-height: 64px;
+  border: 1px solid GrayText;
+  border-radius: 8px;
+  color: CanvasText;
+  background: Canvas;
+  cursor: grab;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.handle {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin: 0 8px;
+  border-radius: 8px;
+  font-size: 28px;
+  background: color-mix(in srgb, CanvasText 15%, Canvas);
+  touch-action: none;
+}
+
+.list[data-variant='2'] .row {
+  touch-action: pan-y;
+}
+
+.list[data-variant='3'] .row {
+  touch-action: none;
+}
+
+.list [data-drag-placeholder] {
+  border: 2px dashed;
+  border-radius: 8px;
+}
+
+.report {
+  font-size: 16px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
