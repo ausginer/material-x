@@ -1,0 +1,18 @@
+# node .plan/ydinjs-site-1/probes/colors.mjs, 2026-12-29, at 2b1ffdacf, @material/material-color-utilities 0.4.0, specification 2021
+# (+60) is the angle of a fifth project. "today" is the present twelve schemes.
+## Each project's seed
+Green material-x #63A002  box-quad #0095F0  drag #D463D5  core #E37000  (+60) #00A19B
+Blue material-x #2F6BFF  box-quad #D24721  drag #787C00  core #008581  (+60) #BC43BC
+Coral material-x #F0553C  box-quad #00A03E  drag #0095BF  core #AE64FF  (+60) #AC8400
+Violet material-x #8A4DFF  box-quad #AF6300  drag #198800  core #00809B  (+60) #D53377
+differ from the board: 0
+## The two nearest projects, by CAM16-UCS distance
+primaryContainer 7.7 material-x core Green expressive light #ffd9dc #e5deff
+surfaceContainer 3.8 material-x core Violet tonal-spot dark #211f24 #1b2023
+primary 11.1 material-x core Green expressive dark #ffb2ba #c8bfff
+## The lowest contrast 5.517329063407101 core Coral tonal-spot light surfaceContainer primary
+today, 12 schemes raw 13309 gzip 3434 brotli 2542
+four projects, 48 schemes raw 53065 gzip 12905 brotli 9000
+one stored pick, four projects raw 4411 gzip 1221 brotli 975
+stored entry, with role names, for four projects: 7737 characters; roles 49
+roles of Green/tonal-spot that differ from the export: 0

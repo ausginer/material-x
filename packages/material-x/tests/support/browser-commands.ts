@@ -32,6 +32,14 @@ declare module 'vitest/browser' {
      * button that {@link pointerPress} holds.
      */
     pointerMove(x: number, y: number, steps: number): Promise<void>;
+    /**
+     * Holds a key down, by Playwright's name for it. A call for a key that is
+     * down is a repeat, where `userEvent.keyboard('{Enter>}')` releases the key
+     * first. Playwright only.
+     */
+    keyPress(key: string): Promise<void>;
+    /** Releases the key that {@link keyPress} holds. Playwright only. */
+    keyRelease(key: string): Promise<void>;
     /** Emulates `prefers-reduced-motion`. Playwright only. */
     emulateReducedMotion(reduced: boolean): Promise<void>;
     /** Dispatches one event of a pen at the viewport point. Chromium only. */

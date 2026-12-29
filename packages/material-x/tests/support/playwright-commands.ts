@@ -4,7 +4,7 @@
  * of the gate fails on an untagged one, so the refusal here is in every engine.
  *
  * An emulation lasts until the row that turned it on ends, so a row turns it
- * off only to read what follows.
+ * off only to read what follows. A key that a row holds is released then too.
  */
 import { beforeEach, onTestFinished, TestRunner } from 'vitest';
 import { commands, server } from 'vitest/browser';
@@ -58,6 +58,28 @@ commands.emulateReducedMotion = async (reduced) => {
   // this reads the one of a new element.
   resolveComputed('color', 'red');
   await playwright.emulateReducedMotion(reduced);
+};
+
+const heldKeys = new Set<string>();
+
+commands.keyPress = async (key) => {
+  requireTag('keyPress');
+
+  if (!heldKeys.has(key)) {
+    heldKeys.add(key);
+    onTestFinished(async () => {
+      if (heldKeys.has(key)) {
+        await commands.keyRelease(key);
+      }
+    });
+  }
+
+  await playwright.keyPress(key);
+};
+
+commands.keyRelease = async (key) => {
+  heldKeys.delete(key);
+  await playwright.keyRelease(key);
 };
 
 commands.readFirstContentfulPaint = async (html) => {

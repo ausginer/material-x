@@ -35,17 +35,24 @@ docs-dev:
 # material-x's build, which Nx builds first. Storybook collects every package's
 # stories, and the packages they import resolve to their builds:
 # `_package-builds` builds them first, as it does for the tests.
+#
+# The last line copies the whole output into `.docs/material-x/`. Pages serves
+# this repository under `/material-x/` until the site has its own domain, and at
+# the domain's root from then on, while the pages link `/material-x/` in both
+# places: the copy answers those links at the domain (`repo:RD-276` property 7).
 docs-build: _package-builds
     rm -rf .docs
     nx run @ydinjs/site:build --skipNxCache --tui=false
     cp -R packages/site/dist .docs
     nx run @ydinjs/material-x:docs:build --skipNxCache --tui=false
     nx run-many -t docs:api:build --projects=core,box-quad --skipNxCache --tui=false
+    entries=(.docs/*); mkdir .docs/material-x; cp -R "${entries[@]}" .docs/material-x/
 
 # Load the built docs in Chromium: every page of the site, every Storybook entry,
 # the manager, and every section that the site's page `api/` links. Fails on any
 # page error, on any link between them that leads nowhere (`repo:RD-235`), and on
-# a section without a link back to `api/` (`repo:RD-242`).
+# a section without a link back to `api/` (`repo:RD-242`). It fails first when the
+# copy in `material-x/` differs from the rest of the output (`repo:RD-276`).
 # Reads `.docs` and builds nothing: run `docs-build` first.
 docs-smoke:
     node .scripts/docs/docs-smoke.ts

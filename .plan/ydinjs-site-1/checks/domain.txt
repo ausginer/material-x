@@ -1,0 +1,28 @@
+# Read 2026-12-29 by the architect
+
+## The settings of GitHub Pages (gh api repos/ausginer/material-x/pages)
+cname null; build_type workflow; https_enforced true; protected_domain_state null
+The organization has no ausginer.github.io site (404).
+The newest github-pages artifact: 11,640,850 bytes (2026-12-29T01:51:19Z)
+
+## DNS (dns.google)
+ausginer.com: name servers at name.com; TXT records of a mail service; no A, AAAA, CNAME or CAA record
+ydinjs.ausginer.com: NXDOMAIN for A, AAAA, CNAME, TXT and CAA
+_github-pages-challenge-ausginer.ausginer.com: NXDOMAIN, so the domain isn't verified for Pages
+
+## A project site with a custom domain, asked for at github.io (curl -sI)
+https://tc39.github.io/ecma262/multipage/?a=1   301  https://tc39.es/ecma262/multipage/?a=1
+https://sinonjs.github.io/sinon/releases/?x=1   301  https://sinonjs.org/releases/?x=1
+https://mermaid-js.github.io/mermaid/?a=1       301  https://mermaid.js.org/?a=1
+https://yargs.github.io/yargs/docs/?x=1         301  http://yargs.js.org/yargs/docs/?x=1
+The path after the project's name and the query are kept. sinonjs and mermaid-js drop the project's name,
+as this site will. yargs's redirect goes to http.
+
+## The live site's addresses (sitemap.xml)
+117 pages: Home, 33 under components/, 80 under spec/, get-started/, roadmap/, api/. llms.txt has 79 lines with a .md address.
+
+## GitHub's documentation (docs.github.com, Pages, custom domains)
+- "If you are publishing from a custom GitHub Actions workflow, no CNAME file is created, and any existing CNAME file is ignored and is not required."
+- For a subdomain, the DNS record is a CNAME to <organization>.github.io, without the repository's name.
+- "Make sure you add your custom domain to your GitHub Pages site before configuring your custom domain with your DNS provider", because someone else could take the name. A verified domain prevents that: "only repositories owned by that organization may be used to publish a GitHub Pages site to the verified custom domain or the domain's immediate subdomains."
+- "DNS changes can take up to 24 hours to propagate." Enforce HTTPS: "It can take up to 24 hours before this option is available."
