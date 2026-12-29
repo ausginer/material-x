@@ -2,7 +2,7 @@
 
 By the implementer, on the coordinator's task for #936, by unit 1 of the [plan](date-pickers-plan.md#work), against [`repo:RD-217`](../decisions/RD-217.md) and [`repo:RD-218`](../decisions/RD-218.md). The element, its rows with their witnesses, its documentation and the site's page are here. The field and the range dialog are units 2 and 3.
 
-**Status: implemented** by #1178, and [repaired](#the-repair-after-the-feature-proof) after its [feature proof](../reviews/date-pickers-1/feature-proof-claude.md). After the [second feature proof](../reviews/date-pickers-1/feature-proof-2-claude.md), the [months stand at fixed places](#the-months-at-fixed-places). After the [third](../reviews/date-pickers-1/feature-proof-3-claude.md), [one rule ends every scroll](#one-end-for-every-scroll), with [one known limit in WebKit](#a-picker-that-webkit-moves-at-rest). After the [fourth](../reviews/date-pickers-1/feature-proof-4-claude.md), the owner kept the swipe, and the repair **stopped by its rule** before any of its code was committed: [a direction that changes and changes back](#a-direction-that-changes-and-changes-back).
+**Status: implemented** by #1178, and [repaired](#the-repair-after-the-feature-proof) after its [feature proof](../reviews/date-pickers-1/feature-proof-claude.md). After the [second feature proof](../reviews/date-pickers-1/feature-proof-2-claude.md), the [months stand at fixed places](#the-months-at-fixed-places). After the [third](../reviews/date-pickers-1/feature-proof-3-claude.md), [one rule ends every scroll](#one-end-for-every-scroll), with [one known limit in WebKit](#a-picker-that-webkit-moves-at-rest). After the [fourth](../reviews/date-pickers-1/feature-proof-4-claude.md), the owner kept the swipe. The repair stopped once by its rule, at [a direction that changes and changes back](#a-direction-that-changes-and-changes-back), and is now [done](#the-repair-that-keeps-the-swipe).
 
 ## What there is
 
@@ -255,6 +255,64 @@ By the implementer, 2026-12-28, by the plan's [repair that keeps the swipe](date
 - **No code of points 2 to 4.** The [form](probes/repair-9/form.patch.txt) of points 2 and 4's scroll code was written before the reading and is kept as a patch, without rows or witnesses. It differs from the trial in one place: with the first month at rest, a new direction moves nothing and gives no scroll event, so the trial would take the user's next scroll for the change. That was read in the code and not tried.
 
 **The runs** over the merged code, in Chromium: the picker's seven behavior and spec files, the visual contracts' own rows, `traits-baseline`, the default keywords and axe, 620 rows, pass. The typecheck of material-x and of the site passes, and so do the site's rows of the components and the roadmap, 285. Points 3 to 7, the witnesses, the size, `docs-build`, `docs-smoke` and the images aren't done.
+
+## The repair that keeps the swipe
+
+By the implementer, 2026-12-29, by the plan's [repair](date-pickers-plan.md#the-repair-that-keeps-the-swipe) and its section on [a month that jumps at rest](date-pickers-plan.md#a-month-that-jumps-at-rest), with `main` at `413bec902` merged. **No case of the stopping rule was met.**
+
+**What the code does now,** by `RD-218` properties 10 and 17:
+
+- **The sizes of the months are percentages** (`main.styles.css`), so WebKit keeps the month when the page zooms or changes a box around the picker.
+- **The scroll code knows when the months are at rest** (`useScrollPool.ts`): they have settled, and since then no wheel across, no finger and no code has scrolled them. A scroll event that then finds them more than half a month off places the shown month again, in the same frame.
+- **A direction that changes at rest is such a jump,** so it needs no rule of its own. The comparison of the two directions is for a scroll that is under way, and ends it at the month that was named, or else at the shown one.
+- **Only a finger on the months holds them,** and the watch over a scroll goes on while `content-visibility` hides them.
+- **The page of the element** lost its item on an open picker that the page hides and shows again.
+
+**It differs from the plan's trial** in the second and third point: the trial compared the directions first, also at rest. Here the months at rest keep their snapping through a turn, and a second turn right after the first is also taken back at once. A scroll from rest starts with the present direction, so the first month needs no exception.
+
+**The rows** DP-70 to DP-76 are in `modal-date-picker-rest.browser.test.ts`, with the case of the first month in DP-72. What two files need is in the fixtures. **DP-72's "doesn't jump" reads the scroll events** and not a position between the two months: on a busy machine, WebKit draws a frame each 100 to 700ms, and in some tries it drew none between the two.
+
+**The witnesses** ([readings](checks/repair-12-mutations.txt)), each change made and restored:
+
+| Change | Rows that fail |
+| --- | --- |
+| The month and the track in `100cqi` | DP-70 in WebKit |
+| The same, and a jump at rest stays where it is | DP-71 in WebKit, all 10 |
+| A jump at rest stays where it is | DP-72 and DP-75, in the three engines |
+| The directions aren't compared during a scroll | DP-72's wheel, in Chromium alone |
+| A scroll from rest keeps the direction of the one before | DP-72's first month, in Chromium and WebKit |
+| A turn at rest leaves the direction of the scroll stale | DP-72's press on _next_, which then jumps, in Chromium |
+| Each finger on the screen counts | DP-73 |
+| The watch ends while the months have no size | DP-74, in Chromium. WebKit passes, as the plan says |
+| A jump is taken back also after a wheel | DP-76, in Chromium and Firefox |
+| Those of DP-37, DP-61 to DP-67 and DP-69 | The rows that they name, in Chromium |
+
+- **DP-71 fails under no single change,** where the plan expects it to fail under `100cqi` alone. The rule for a jump at rest also brings back the month that the container units lose. The two keep the property independently.
+- **A return that places no month** fails DP-67 only during the scroll of _next_ now, also in WebKit. At rest, the percentages keep the month there.
+
+**A far month after a wheel.** In Chromium, a page that changes `dir`, reads the scroll position and changes `dir` back in one task, 40ms after a wheel across by 0.8 of a month, can end the calendar in March 1900. Of 24 tries each, it was so in 6 with the source of `167716a6f`, in 3 with the plan's trial and in 9 with this code. The architect [ruled](date-pickers-plan.md#a-far-month-after-a-wheel) that it is `RD-218`'s known limit, and nothing is written for it.
+
+**More cases,** 3 tries each ([probe](probes/repair-12/more.browser.test.ts.txt), [output](checks/repair-12-more.txt)): the plan's probe with four cases more, such as two turns 50ms apart, or a turn under `content-visibility` and then a wheel. No month was lost at rest in the three engines. One case has a reading of its own, because the probe reads it too early in Chromium: the turn there and back in the same task as a press on _next_ ends at September in 12 of 12 tries there, after about 1.6s ([probe](probes/repair-12/same-task.browser.test.ts.txt)). In that run, the far month after a wheel came in 6 of 6. The probes of repair-8, repair-9 and repair-10 pass over `ded2daaee`, but for three tries in WebKit, whose mistake the plan names.
+
+**Rows that fail now and then on a busy machine.** Other sessions used this one. None of the three comes from this repair, and none was changed:
+
+| Row | This code | The source of `167716a6f` |
+| --- | --- | --- |
+| DP-64, a wheel that turns the button's scroll back | 0 of 60 alone, and 1 row in each of 2 runs with other files | 10 of 60 |
+| DP-68, a swipe that starts on a day draws no wave | 7 of 30 | 10 of 30 |
+| DP-63, a turn 5 frames after a finger has left | 5 of 144: the swipe ends in September after another month has passed, October in the two tries that recorded it | 1 of 48: it ends in November |
+
+DP-63's case is the known limit of a swipe that goes on. The cause of the other two wasn't traced.
+
+**The runs:**
+
+- **The picker's eight behavior and spec files and the shared suites that take it,** in Chromium: 1,245 rows pass, and two of the table above fail. The ripple's file then passed alone. The scroll's file, alone, failed DP-63's row once.
+- **The two scroll files,** in Firefox 127 rows (26 skipped) and in WebKit 126 (27 skipped): all pass. The picker's other files didn't run there.
+- **The site's rows** of the components and the roadmap: 296 pass. The typecheck of material-x and of the site passes. The legacy scan has no finding.
+- **`docs-build`** passes, and `docs-smoke` passes all 454 pages.
+- The whole suite of material-x, core's suite and the rest of the site's didn't run here. The visual rows didn't either: their images are recorded on the pushed head.
+
+**Size,** Brotli: `date-picker/modal-date-picker` is 21,027 B, and it was 20,866 B before this repair and the merges of `main` since. `complete` is 75,201 B, with what came in with `main`.
 
 ## Not checked
 
