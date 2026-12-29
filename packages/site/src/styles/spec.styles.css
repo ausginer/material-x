@@ -53,14 +53,16 @@
   }
 
   /*
-   * An image is no wider than the article and keeps its ratio. Material draws
+   * An image is no wider than the article, nor than Material's content at its
+   * widest, and keeps its ratio. The second holds an image whose size the copy
+   * doesn't give, which is drawn at half its file's size. Material draws
    * its diagrams for a light page, so each lies on a light surface in either
    * theme. The alt text lies on that surface until the image loads, so its
    * color is fixed too.
    */
   .spec-image img {
     display: block;
-    max-inline-size: 100%;
+    max-inline-size: min(100%, 1024px);
     block-size: auto;
     border-radius: 12px;
     background-color: #fff;
