@@ -23,13 +23,25 @@ export async function nextFrame(): Promise<void> {
 
 /**
  * Awaited in an animation frame's callback, as after `nextFrame()`, resolves
- * before that frame is drawn, after the resize observers that existed before
- * the call have run. So a row reads what the frame draws.
+ * before that frame is drawn. By then, each resize observer that was observing
+ * an element before the call, and hasn't stopped since, has reported the sizes
+ * that changed before the frame's observers run. So a row reads what those
+ * reports make the frame draw.
+ *
+ * Two reports can come later in the same frame:
+ * - That of an observer that starts observing after the call. One created
+ *   after the call comes later in every browser. Of those created before it,
+ *   one that disconnects and observes again comes later in Firefox alone, and
+ *   one that observes for the first time in Firefox and WebKit. A row whose
+ *   change makes a component observe again awaits `nextFrame()` before the
+ *   call.
+ * - In every browser, that of a size that another observer's callback changes.
  */
 export async function resizeObserved(): Promise<void> {
   await new Promise<void>((resolve) => {
-    // The newest observer's callback comes last, and an observer's first
-    // report comes in the frame that it is created in.
+    // This observer is created in the call, so in every browser its first
+    // report comes in the frame that it starts observing in, after the reports
+    // of the observers that were observing already.
     const observer = new ResizeObserver(() => {
       observer.disconnect();
       resolve();
