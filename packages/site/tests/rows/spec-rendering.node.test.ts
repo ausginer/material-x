@@ -75,7 +75,7 @@ function drawnSize(width: number, height: number): [number, number] {
   return [Math.round(drawn), Math.round((drawn * height) / width)];
 }
 
-/** A grey PNG of `width` by `height`. */
+/** A gray PNG of `width` by `height`. */
 function png(width: number, height: number): Buffer {
   const chunk = (type: string, data: Buffer): Buffer => {
     const length = Buffer.alloc(4);
@@ -86,7 +86,7 @@ function png(width: number, height: number): Buffer {
 
     return Buffer.concat([length, body, checksum]);
   };
-  // Width, height, a depth of 8 bits and greyscale.
+  // Width, height, a depth of 8 bits and grayscale.
   const header = Buffer.alloc(13);
   header.writeUInt32BE(width, 0);
   header.writeUInt32BE(height, 4);
