@@ -1,0 +1,1503 @@
+PR #1189, second recheck: readings at d92c3d7e3, 2026-12-28
+
+Playwright's Chromium, Firefox and WebKit on Linux, one engine at a time. "head" is d92c3d7e3. "main" is the same
+tree without the call of useActionClickFocus in rich-tooltip.ts, and in the menu with useItemClickFocus moving no
+focus. "c52" is the same tree with useActionClickFocus.ts as at c52e4d715, the head of the last recheck. Each change
+was made alone and restored. The commands are in probes/recheck-2-run.mjs.txt, with recheck-config.ts.txt.
+
+# 1. The suites, unmutated (projects browser and spec)
+
+The passed rows of WebKit include 2 that are expected to fail there.
+== suite tests/tooltip tests/menu, chromium
+chromium exit 0: 0 failed, 615 passed, 4 other
+== suite tests/select tests/dialog, chromium
+chromium exit 0: 0 failed, 709 passed, 4 other
+== suite tests/tooltip tests/menu, firefox
+firefox exit 0: 0 failed, 560 passed, 59 other
+== suite tests/select tests/dialog, firefox
+firefox exit 0: 0 failed, 677 passed, 36 other
+== suite tests/tooltip tests/menu, webkit
+webkit exit 0: 0 failed, 558 passed, 61 other
+== suite tests/select tests/dialog, webkit
+webkit exit 0: 0 failed, 668 passed, 45 other
+
+# 2. The mutations
+
+The rows are those of #1170 in rich-tooltip.browser.test.ts (26) and menu.browser.test.ts (14), and those of
+tooltip-forwarded.browser.test.ts "by its action" (6). The failing rows are listed for Chromium.
+
+## no hook
+chromium exit 1: 10 failed, 16 passed
+    x should have focus on the anchor once a dialog that Enter opened in the listener has closed
+    x should have focus on the anchor once a dialog that Enter opened in a task has closed
+    x should have focus on the anchor once a dialog that a press opened in the listener has closed
+    x should have focus on the action again when its click leaves the tooltip open
+    x should have focus on the anchor once a dialog has closed that a press on an action that takes no focus opened
+    x should have focus on a button inside an element in the action slot again when its click leaves the tooltip open
+    x should not click a submit button that is the anchor at Enter on a page's own action whose click closes the tooltip
+    x should not click a submit button that is the anchor at a repeat of the Enter on the action
+    x should not click a submit button that is the anchor at a second Enter right after the first on the action
+    x should not run the keydown listener of a page's own anchor at a repeat of the Enter that clicked the action
+firefox exit 1: 10 failed, 16 passed
+webkit exit 1: 10 failed, 16 passed
+
+## no hook, forwarded
+chromium exit 1: 6 failed, 0 passed
+    x should have focus on the anchor in the click of its action by Enter
+    x should have focus on the anchor in the click of its action by a press, which gives it no focus
+    x should have focus on its action again after a press that gives it none
+    x should have focus on the anchor in the click of its action by Enter
+    x should have focus on the anchor in the click of its action by a press, which gives it no focus
+    x should have focus on its action again after a press that gives it none
+firefox exit 1: 6 failed, 0 passed
+webkit exit 1: 6 failed, 0 passed
+
+## no key kept
+chromium exit 1: 9 failed, 17 passed
+    x should neither click a submit button that is the anchor nor send its form at Enter on a page's own action
+    x should not click a submit button that is the anchor at Enter when a capture listener on the document clicks a page's own action
+    x should not click a submit button that is the anchor at Enter when a capture listener on the document that stops the event clicks a page's own action
+    x should not click a submit button that is the anchor at Enter when a passive listener on the action clicks a page's own action
+    x should type nothing into an <input> that is the anchor at Space on a page's own action
+    x should not click a submit button that is the anchor at Enter on a page's own action whose click closes the tooltip
+    x should not click a submit button that is the anchor at a repeat of the Enter on the action
+    x should not click a submit button that is the anchor at a second Enter right after the first on the action
+    x should not run the keydown listener of a page's own anchor at a repeat of the Enter that clicked the action
+firefox exit 1: 9 failed, 17 passed
+webkit exit 1: 9 failed, 17 passed
+
+## Escape kept too
+chromium exit 1: 1 failed, 25 passed
+    x should close on Escape right after the Enter that clicked the action
+firefox exit 1: 1 failed, 25 passed
+webkit exit 1: 1 failed, 25 passed
+
+## canceled, not stopped
+chromium exit 1: 1 failed, 25 passed
+    x should not run the keydown listener of a page's own anchor at a repeat of the Enter that clicked the action
+firefox exit 1: 1 failed, 25 passed
+webkit exit 1: 1 failed, 25 passed
+
+## stopped, not canceled
+chromium exit 1: 8 failed, 18 passed
+    x should neither click a submit button that is the anchor nor send its form at Enter on a page's own action
+    x should not click a submit button that is the anchor at Enter when a capture listener on the document clicks a page's own action
+    x should not click a submit button that is the anchor at Enter when a capture listener on the document that stops the event clicks a page's own action
+    x should not click a submit button that is the anchor at Enter when a passive listener on the action clicks a page's own action
+    x should type nothing into an <input> that is the anchor at Space on a page's own action
+    x should not click a submit button that is the anchor at Enter on a page's own action whose click closes the tooltip
+    x should not click a submit button that is the anchor at a repeat of the Enter on the action
+    x should not click a submit button that is the anchor at a second Enter right after the first on the action
+firefox exit 1: 8 failed, 18 passed
+webkit exit 1: 8 failed, 18 passed
+
+## a new press after the close kept too
+chromium exit 1: 1 failed, 25 passed
+    x should type a character into an <input> that is the anchor right after the Enter whose click closed the tooltip
+firefox exit 1: 1 failed, 25 passed
+webkit exit 1: 1 failed, 25 passed
+
+## a new press while open lets go
+chromium exit 1: 3 failed, 23 passed
+    x should not click a submit button that is the anchor at a repeat of the Enter on the action
+    x should not click a submit button that is the anchor at a second Enter right after the first on the action
+    x should not run the keydown listener of a page's own anchor at a repeat of the Enter that clicked the action
+firefox exit 1: 3 failed, 23 passed
+webkit exit 1: 3 failed, 23 passed
+
+## every key in the tooltip kept
+chromium exit 1: 1 failed, 25 passed
+    x should type a character into a field in the action slot that the click focuses, right after the Enter that clicked the action
+firefox exit 1: 1 failed, 25 passed
+webkit exit 1: 1 failed, 25 passed
+
+## the time never ends
+chromium exit 1: 1 failed, 25 passed
+    x should click the anchor at Enter on it after the action has its focus again
+firefox exit 1: 1 failed, 25 passed
+webkit exit 1: 1 failed, 25 passed
+
+## the actions assigned alone
+chromium exit 1: 1 failed, 5 passed
+    x should have focus on its action again after a press that gives it none
+firefox exit 1: 1 failed, 5 passed
+webkit exit 1: 1 failed, 5 passed
+
+## the anchor assigned alone
+chromium exit 1: 3 failed, 3 passed
+    x should have focus on the anchor in the click of its action by Enter
+    x should have focus on the anchor in the click of its action by a press, which gives it no focus
+    x should have focus on its action again after a press that gives it none
+firefox exit 1: 3 failed, 3 passed
+webkit exit 1: 3 failed, 3 passed
+
+## mine: a repeat after the close taken for a new press
+chromium exit 0: 0 failed, 26 passed
+firefox exit 0: 0 failed, 26 passed
+webkit exit 0: 0 failed, 26 passed
+
+## mine: keydown alone kept
+chromium exit 1: 6 failed, 20 passed
+    x should neither click a submit button that is the anchor nor send its form at Enter on a page's own action
+    x should not click a submit button that is the anchor at Enter when a capture listener on the document clicks a page's own action
+    x should not click a submit button that is the anchor at Enter when a capture listener on the document that stops the event clicks a page's own action
+    x should not click a submit button that is the anchor at Enter when a passive listener on the action clicks a page's own action
+    x should type nothing into an <input> that is the anchor at Space on a page's own action
+    x should not click a submit button that is the anchor at Enter on a page's own action whose click closes the tooltip
+firefox exit 1: 6 failed, 20 passed
+webkit exit 1: 6 failed, 20 passed
+
+## mine: keyup not kept
+chromium exit 0: 0 failed, 26 passed
+firefox exit 0: 0 failed, 26 passed
+webkit exit 0: 0 failed, 26 passed
+
+## mine: listeners in the bubble phase
+chromium exit 1: 1 failed, 25 passed
+    x should not run the keydown listener of a page's own anchor at a repeat of the Enter that clicked the action
+firefox exit 1: 1 failed, 25 passed
+webkit exit 1: 1 failed, 25 passed
+
+## menu: no return after a key click
+chromium exit 1: 3 failed, 11 passed
+    x should click the item again, and not the button, at a repeat of the Enter on whose click a listener called preventDefault()
+    x should click the item again, and not the button, at a repeat of the Enter on whose click a listener called stopPropagation()
+    x should leave focus on the button that a task of a canceled click by Enter focused
+firefox exit 1: 3 failed, 11 passed
+webkit exit 1: 3 failed, 11 passed
+
+## menu: a stopped click not seen
+chromium exit 1: 1 failed, 13 passed
+    x should click the item again, and not the button, at a repeat of the Enter on whose click a listener called stopPropagation()
+firefox exit 1: 1 failed, 13 passed
+webkit exit 1: 1 failed, 13 passed
+
+## menu: a canceled click not seen
+chromium exit 1: 2 failed, 12 passed
+    x should click the item again, and not the button, at a repeat of the Enter on whose click a listener called preventDefault()
+    x should leave focus on the button that a task of a canceled click by Enter focused
+firefox exit 1: 2 failed, 12 passed
+webkit exit 1: 2 failed, 12 passed
+
+## menu: returned at once after every key click
+chromium exit 1: 1 failed, 13 passed
+    x should return focus to the button after a dialog that Enter opened in a task
+firefox exit 1: 1 failed, 13 passed
+webkit exit 1: 1 failed, 13 passed
+
+## menu: the task gives back again
+chromium exit 1: 1 failed, 13 passed
+    x should leave focus on the button that a task of a canceled click by Enter focused
+firefox exit 1: 1 failed, 13 passed
+webkit exit 1: 1 failed, 13 passed
+
+## mine, menu: the last click never forgotten
+chromium exit 0: 0 failed, 14 passed
+firefox exit 0: 0 failed, 14 passed
+webkit exit 0: 0 failed, 14 passed
+
+## mine, menu: no look at whether it is open
+chromium exit 0: 0 failed, 14 passed
+firefox exit 0: 0 failed, 14 passed
+webkit exit 0: 0 failed, 14 passed
+
+## mine, menu: it moves no focus
+chromium exit 1: 6 failed, 8 passed
+    x should return focus to the button after a dialog that Enter opened in the listener
+    x should return focus to the button after a dialog that a press opened in the listener
+    x should return focus to the button after a dialog that Enter opened in a task
+    x should return focus to the button when the page focused an item right after showPopover()
+    x should have focus on the item, with the menu open, after a click on which a listener called preventDefault()
+    x should have focus on the item, with the menu open, after a click on which a listener called stopPropagation()
+firefox exit 1: 6 failed, 8 passed
+webkit exit 1: 6 failed, 8 passed
+
+## the hook as at c52e4d715
+chromium exit 1: 6 failed, 20 passed
+    x should not click a submit button that is the anchor at Enter when a capture listener on the document that stops the event clicks a page's own action
+    x should not click a submit button that is the anchor at Enter when a passive listener on the action clicks a page's own action
+    x should not click a submit button that is the anchor at a repeat of the Enter on the action
+    x should not click a submit button that is the anchor at a second Enter right after the first on the action
+    x should not run the keydown listener of a page's own anchor at a repeat of the Enter that clicked the action
+    x should close once on Escape and focus the anchor when a listener clicks a page's own action at that key
+firefox exit 1: 6 failed, 20 passed
+webkit exit 1: 6 failed, 20 passed
+
+# 3. An action that disables, removes or hides itself, and other new cases (probes/recheck-2-tooltip.browser.test.ts.txt, N1, N2 and N4)
+
+actions / clicks of the anchor / submits, the anchor's value, the focus afterwards.
+
+== chromium
+N1 disabled, Enter held | action button, anchor submit, busy 0
+   head 1/15/15 button#b | main 1/0/0 body | c52 1/15/15 button#b
+N1 disabled, Enter once | action button, anchor submit, busy 0
+   head 1/0/0 button#b | main 1/0/0 body | c52 1/0/0 button#b
+N1 disabled, Enter twice 300 ms apart | action button, anchor submit, busy 0
+   head 1/1/1 button#b | main 1/0/0 body | c52 1/1/1 button#b
+N1 disabled, Enter held | action button, anchor submit, busy 50
+   head 1/15/15 button#b | main 1/0/0 body | c52 1/15/15 button#b
+N1 disabled, Enter once | action button, anchor submit, busy 50
+   head 1/0/0 button#b | main 1/0/0 body | c52 1/0/0 button#b
+N1 disabled, Enter twice 300 ms apart | action button, anchor submit, busy 50
+   head 1/1/1 button#b | main 1/0/0 body | c52 1/1/1 button#b
+N1 disabled, Enter held | action mx-button, anchor submit, busy 0
+   head 1/15/15 button#b | main 1/0/0 body | c52 1/15/15 button#b
+N1 disabled, Enter once | action mx-button, anchor submit, busy 0
+   head 1/0/0 button#b | main 1/0/0 body | c52 1/0/0 button#b
+N1 disabled, Enter twice 300 ms apart | action mx-button, anchor submit, busy 0
+   head 1/1/1 button#b | main 1/0/0 body | c52 1/1/1 button#b
+N1 disabled, Enter held | action mx-button, anchor submit, busy 50
+   head 1/15/15 button#b | main 1/0/0 body | c52 1/15/15 button#b
+N1 disabled, Enter once | action mx-button, anchor submit, busy 50
+   head 1/0/0 button#b | main 1/0/0 body | c52 1/0/0 button#b
+N1 disabled, Enter twice 300 ms apart | action mx-button, anchor submit, busy 50
+   head 1/1/1 button#b | main 1/0/0 body | c52 1/1/1 button#b
+N1 removed, Enter held | action button, anchor submit, busy 0
+   head 1/15/15 button#b | main 1/0/0 body | c52 1/15/15 button#b
+N1 removed, Enter once | action button, anchor submit, busy 0
+   head 1/0/0 button#b | main 1/0/0 body | c52 1/0/0 button#b
+N1 removed, Enter twice 300 ms apart | action button, anchor submit, busy 0
+   head 1/1/1 button#b | main 1/0/0 body | c52 1/1/1 button#b
+N1 removed, Enter held | action button, anchor submit, busy 50
+   head 1/15/15 button#b | main 1/0/0 body | c52 1/15/15 button#b
+N1 removed, Enter once | action button, anchor submit, busy 50
+   head 1/0/0 button#b | main 1/0/0 body | c52 1/0/0 button#b
+N1 removed, Enter twice 300 ms apart | action button, anchor submit, busy 50
+   head 1/1/1 button#b | main 1/0/0 body | c52 1/1/1 button#b
+N1 removed, Enter held | action mx-button, anchor submit, busy 0
+   head 1/15/15 button#b | main 1/0/0 body | c52 1/15/15 button#b
+N1 removed, Enter once | action mx-button, anchor submit, busy 0
+   head 1/0/0 button#b | main 1/0/0 body | c52 1/0/0 button#b
+N1 removed, Enter twice 300 ms apart | action mx-button, anchor submit, busy 0
+   head 1/1/1 button#b | main 1/0/0 body | c52 1/1/1 button#b
+N1 removed, Enter held | action mx-button, anchor submit, busy 50
+   head 1/15/15 button#b | main 1/0/0 body | c52 1/15/15 button#b
+N1 removed, Enter once | action mx-button, anchor submit, busy 50
+   head 1/0/0 button#b | main 1/0/0 body | c52 1/0/0 button#b
+N1 removed, Enter twice 300 ms apart | action mx-button, anchor submit, busy 50
+   head 1/1/1 button#b | main 1/0/0 body | c52 1/1/1 button#b
+N1 hidden, Enter held | action button, anchor submit, busy 0
+   head 1/15/15 button#b | main 1/0/0 body | c52 1/15/15 button#b
+N1 hidden, Enter once | action button, anchor submit, busy 0
+   head 1/0/0 button#b | main 1/0/0 body | c52 1/0/0 button#b
+N1 hidden, Enter twice 300 ms apart | action button, anchor submit, busy 0
+   head 1/1/1 button#b | main 1/0/0 body | c52 1/1/1 button#b
+N1 hidden, Enter held | action button, anchor submit, busy 50
+   head 1/15/15 button#b | main 1/0/0 body | c52 1/15/15 button#b
+N1 hidden, Enter once | action button, anchor submit, busy 50
+   head 1/0/0 button#b | main 1/0/0 body | c52 1/0/0 button#b
+N1 hidden, Enter twice 300 ms apart | action button, anchor submit, busy 50
+   head 1/1/1 button#b | main 1/0/0 body | c52 1/1/1 button#b
+N1 hidden, Enter held | action mx-button, anchor submit, busy 0
+   head 1/15/15 button#b | main 1/0/0 body | c52 1/15/15 button#b
+N1 hidden, Enter once | action mx-button, anchor submit, busy 0
+   head 1/0/0 button#b | main 1/0/0 body | c52 1/0/0 button#b
+N1 hidden, Enter twice 300 ms apart | action mx-button, anchor submit, busy 0
+   head 1/1/1 button#b | main 1/0/0 body | c52 1/1/1 button#b
+N1 hidden, Enter held | action mx-button, anchor submit, busy 50
+   head 1/15/15 button#b | main 1/0/0 body | c52 1/15/15 button#b
+N1 hidden, Enter once | action mx-button, anchor submit, busy 50
+   head 1/0/0 button#b | main 1/0/0 body | c52 1/0/0 button#b
+N1 hidden, Enter twice 300 ms apart | action mx-button, anchor submit, busy 50
+   head 1/1/1 button#b | main 1/0/0 body | c52 1/1/1 button#b
+N2 Backspace | action div, anchor input, busy 0
+   head 1/0/0 "ac" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 Backspace, capture on document | action div, anchor input, busy 0
+   head 1/0/0 "ac" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 Backspace | action div, anchor textarea, busy 0
+   head 1/0/0 "ac" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 Backspace, capture on document | action div, anchor textarea, busy 0
+   head 1/0/0 "ac" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 Backspace | action div, anchor editable, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 Backspace, capture on document | action div, anchor editable, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 Backspace | action div, anchor mx-text-field, busy 0
+   head 1/0/0 "" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 Backspace, capture on document | action div, anchor mx-text-field, busy 0
+   head 1/0/0 "" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 Delete | action div, anchor input, busy 0
+   head 1/0/0 "ab" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 Delete, capture on document | action div, anchor input, busy 0
+   head 1/0/0 "ab" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 Delete | action div, anchor textarea, busy 0
+   head 1/0/0 "ab" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 Delete, capture on document | action div, anchor textarea, busy 0
+   head 1/0/0 "ab" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 Delete | action div, anchor editable, busy 0
+   head 1/0/0 "bc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 Delete, capture on document | action div, anchor editable, busy 0
+   head 1/0/0 "bc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 Delete | action div, anchor mx-text-field, busy 0
+   head 1/0/0 "" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 Delete, capture on document | action div, anchor mx-text-field, busy 0
+   head 1/0/0 "" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 ArrowLeft | action div, anchor input, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 ArrowLeft, capture on document | action div, anchor input, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 ArrowLeft | action div, anchor textarea, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 ArrowLeft, capture on document | action div, anchor textarea, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 ArrowLeft | action div, anchor editable, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 ArrowLeft, capture on document | action div, anchor editable, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 ArrowLeft | action div, anchor mx-text-field, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 ArrowLeft, capture on document | action div, anchor mx-text-field, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 Enter | action div, anchor input, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 Enter, capture on document | action div, anchor input, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 Enter | action div, anchor textarea, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 Enter, capture on document | action div, anchor textarea, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 Enter | action div, anchor editable, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 Enter, capture on document | action div, anchor editable, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 Enter | action div, anchor mx-text-field, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 Enter, capture on document | action div, anchor mx-text-field, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 Space | action div, anchor input, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 Space, capture on document | action div, anchor input, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 Space | action div, anchor textarea, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 Space, capture on document | action div, anchor textarea, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 Space | action div, anchor editable, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 Space, capture on document | action div, anchor editable, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 Space | action div, anchor mx-text-field, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 Space, capture on document | action div, anchor mx-text-field, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 a | action div, anchor input, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 a, capture on document | action div, anchor input, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 a | action div, anchor textarea, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 a, capture on document | action div, anchor textarea, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 a | action div, anchor editable, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 a, capture on document | action div, anchor editable, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 a | action div, anchor mx-text-field, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 a, capture on document | action div, anchor mx-text-field, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 Tab | action div, anchor input, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" input#out | c52 1/0/0 "abc" div#a
+N2 Tab, capture on document | action div, anchor input, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" input#out | c52 1/0/0 "abc" div#a
+N2 Tab | action div, anchor textarea, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" input#out | c52 1/0/0 "abc" div#a
+N2 Tab, capture on document | action div, anchor textarea, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" input#out | c52 1/0/0 "abc" div#a
+N2 Tab | action div, anchor editable, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" input#out | c52 1/0/0 "abc" div#a
+N2 Tab, capture on document | action div, anchor editable, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" input#out | c52 1/0/0 "abc" div#a
+N2 Tab | action div, anchor mx-text-field, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" input#out | c52 1/0/0 "abc" div#a
+N2 Tab, capture on document | action div, anchor mx-text-field, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" input#out | c52 1/0/0 "abc" div#a
+N4 itself, then x | action button, anchor input, busy 0
+   head 1/0/0 "abc" button#a | main 1/0/0 "abxyc" input#b | c52 1/0/0 "abc" button#a
+N4 itself, then x | action button, anchor input, busy 150
+   head 1/0/0 "abc" button#a | main 1/0/0 "abxyc" input#b | c52 1/0/0 "abxc" button#a
+N4 itself, then x | action button, anchor mx-text-field, busy 0
+   head 1/0/0 "abc" button#a | main 1/0/0 "xy" mx-text-field#b | c52 1/0/0 "abc" button#a
+N4 itself, then x | action button, anchor mx-text-field, busy 150
+   head 1/0/0 "abc" button#a | main 1/0/0 "xy" mx-text-field#b | c52 1/0/0 "x" button#a
+N4 in a task, then x | action button, anchor input, busy 0
+   head 1/0/0 "abc" button#a | main 1/0/0 "abxyc" input#b | c52 1/0/0 "abc" button#a
+N4 in a task, then x | action button, anchor input, busy 150
+   head 1/0/0 "abc" button#a | main 1/0/0 "abyc" input#b | c52 1/0/0 "abxc" button#a
+N4 in a task, then x | action button, anchor mx-text-field, busy 0
+   head 1/0/0 "abc" button#a | main 1/0/0 "xy" mx-text-field#b | c52 1/0/0 "abc" button#a
+N4 in a task, then x | action button, anchor mx-text-field, busy 150
+   head 1/0/0 "abc" button#a | main 1/0/0 "y" mx-text-field#b | c52 1/0/0 "x" button#a
+
+== firefox
+N1 disabled, Enter held | action button, anchor submit, busy 0
+   head 1/15/15 button#b | main 1/0/0 body | c52 1/15/15 button#b
+N1 disabled, Enter once | action button, anchor submit, busy 0
+   head 1/0/0 button#b | main 1/0/0 body | c52 1/0/0 button#b
+N1 disabled, Enter twice 300 ms apart | action button, anchor submit, busy 0
+   head 1/1/1 button#b | main 1/0/0 body | c52 1/1/1 button#b
+N1 disabled, Enter held | action button, anchor submit, busy 50
+   head 1/15/15 button#b | main 1/0/0 body | c52 1/15/15 button#b
+N1 disabled, Enter once | action button, anchor submit, busy 50
+   head 1/0/0 button#b | main 1/0/0 body | c52 1/0/0 button#b
+N1 disabled, Enter twice 300 ms apart | action button, anchor submit, busy 50
+   head 1/1/1 button#b | main 1/0/0 body | c52 1/1/1 button#b
+N1 disabled, Enter held | action mx-button, anchor submit, busy 0
+   head 1/15/15 button#b | main 1/0/0 body | c52 1/15/15 button#b
+N1 disabled, Enter once | action mx-button, anchor submit, busy 0
+   head 1/0/0 button#b | main 1/0/0 body | c52 1/0/0 button#b
+N1 disabled, Enter twice 300 ms apart | action mx-button, anchor submit, busy 0
+   head 1/1/1 button#b | main 1/0/0 body | c52 1/1/1 button#b
+N1 disabled, Enter held | action mx-button, anchor submit, busy 50
+   head 1/15/15 button#b | main 1/0/0 body | c52 1/15/15 button#b
+N1 disabled, Enter once | action mx-button, anchor submit, busy 50
+   head 1/0/0 button#b | main 1/0/0 body | c52 1/0/0 button#b
+N1 disabled, Enter twice 300 ms apart | action mx-button, anchor submit, busy 50
+   head 1/1/1 button#b | main 1/0/0 body | c52 1/1/1 button#b
+N1 removed, Enter held | action button, anchor submit, busy 0
+   head 1/15/15 button#b | main 1/0/0 body | c52 1/15/15 button#b
+N1 removed, Enter once | action button, anchor submit, busy 0
+   head 1/0/0 button#b | main 1/0/0 body | c52 1/0/0 button#b
+N1 removed, Enter twice 300 ms apart | action button, anchor submit, busy 0
+   head 1/1/1 button#b | main 1/0/0 body | c52 1/1/1 button#b
+N1 removed, Enter held | action button, anchor submit, busy 50
+   head 1/15/15 button#b | main 1/0/0 body | c52 1/15/15 button#b
+N1 removed, Enter once | action button, anchor submit, busy 50
+   head 1/0/0 button#b | main 1/0/0 body | c52 1/0/0 button#b
+N1 removed, Enter twice 300 ms apart | action button, anchor submit, busy 50
+   head 1/1/1 button#b | main 1/0/0 body | c52 1/1/1 button#b
+N1 removed, Enter held | action mx-button, anchor submit, busy 0
+   head 1/15/15 button#b | main 1/0/0 body | c52 1/15/15 button#b
+N1 removed, Enter once | action mx-button, anchor submit, busy 0
+   head 1/0/0 button#b | main 1/0/0 body | c52 1/0/0 button#b
+N1 removed, Enter twice 300 ms apart | action mx-button, anchor submit, busy 0
+   head 1/1/1 button#b | main 1/0/0 body | c52 1/1/1 button#b
+N1 removed, Enter held | action mx-button, anchor submit, busy 50
+   head 1/15/15 button#b | main 1/0/0 body | c52 1/15/15 button#b
+N1 removed, Enter once | action mx-button, anchor submit, busy 50
+   head 1/0/0 button#b | main 1/0/0 body | c52 1/0/0 button#b
+N1 removed, Enter twice 300 ms apart | action mx-button, anchor submit, busy 50
+   head 1/1/1 button#b | main 1/0/0 body | c52 1/1/1 button#b
+N1 hidden, Enter held | action button, anchor submit, busy 0
+   head 1/15/15 button#b | main 1/0/0 body | c52 1/15/15 button#b
+N1 hidden, Enter once | action button, anchor submit, busy 0
+   head 1/0/0 button#b | main 1/0/0 body | c52 1/0/0 button#b
+N1 hidden, Enter twice 300 ms apart | action button, anchor submit, busy 0
+   head 1/1/1 button#b | main 1/0/0 body | c52 1/1/1 button#b
+N1 hidden, Enter held | action button, anchor submit, busy 50
+   head 1/15/15 button#b | main 1/0/0 body | c52 1/15/15 button#b
+N1 hidden, Enter once | action button, anchor submit, busy 50
+   head 1/0/0 button#b | main 1/0/0 body | c52 1/0/0 button#b
+N1 hidden, Enter twice 300 ms apart | action button, anchor submit, busy 50
+   head 1/1/1 button#b | main 1/0/0 body | c52 1/1/1 button#b
+N1 hidden, Enter held | action mx-button, anchor submit, busy 0
+   head 1/15/15 button#b | main 1/0/0 body | c52 1/15/15 button#b
+N1 hidden, Enter once | action mx-button, anchor submit, busy 0
+   head 1/0/0 button#b | main 1/0/0 body | c52 1/0/0 button#b
+N1 hidden, Enter twice 300 ms apart | action mx-button, anchor submit, busy 0
+   head 1/1/1 button#b | main 1/0/0 body | c52 1/1/1 button#b
+N1 hidden, Enter held | action mx-button, anchor submit, busy 50
+   head 1/15/15 button#b | main 1/0/0 body | c52 1/15/15 button#b
+N1 hidden, Enter once | action mx-button, anchor submit, busy 50
+   head 1/0/0 button#b | main 1/0/0 body | c52 1/0/0 button#b
+N1 hidden, Enter twice 300 ms apart | action mx-button, anchor submit, busy 50
+   head 1/1/1 button#b | main 1/0/0 body | c52 1/1/1 button#b
+N2 Backspace | action div, anchor input, busy 0
+   head 1/0/0 "ac" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 Backspace, capture on document | action div, anchor input, busy 0
+   head 1/0/0 "ac" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 Backspace | action div, anchor textarea, busy 0
+   head 1/0/0 "ac" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 Backspace, capture on document | action div, anchor textarea, busy 0
+   head 1/0/0 "ac" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 Backspace | action div, anchor editable, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 Backspace, capture on document | action div, anchor editable, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 Backspace | action div, anchor mx-text-field, busy 0
+   head 1/0/0 "ab" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 Backspace, capture on document | action div, anchor mx-text-field, busy 0
+   head 1/0/0 "ab" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 Delete | action div, anchor input, busy 0
+   head 1/0/0 "ab" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 Delete, capture on document | action div, anchor input, busy 0
+   head 1/0/0 "ab" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 Delete | action div, anchor textarea, busy 0
+   head 1/0/0 "ab" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 Delete, capture on document | action div, anchor textarea, busy 0
+   head 1/0/0 "ab" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 Delete | action div, anchor editable, busy 0
+   head 1/0/0 "bc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 Delete, capture on document | action div, anchor editable, busy 0
+   head 1/0/0 "bc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 Delete | action div, anchor mx-text-field, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 Delete, capture on document | action div, anchor mx-text-field, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 ArrowLeft | action div, anchor input, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 ArrowLeft, capture on document | action div, anchor input, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 ArrowLeft | action div, anchor textarea, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 ArrowLeft, capture on document | action div, anchor textarea, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 ArrowLeft | action div, anchor editable, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 ArrowLeft, capture on document | action div, anchor editable, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 ArrowLeft | action div, anchor mx-text-field, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 ArrowLeft, capture on document | action div, anchor mx-text-field, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 Enter | action div, anchor input, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 Enter, capture on document | action div, anchor input, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 Enter | action div, anchor textarea, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 Enter, capture on document | action div, anchor textarea, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 Enter | action div, anchor editable, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 Enter, capture on document | action div, anchor editable, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 Enter | action div, anchor mx-text-field, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 Enter, capture on document | action div, anchor mx-text-field, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 Space | action div, anchor input, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 Space, capture on document | action div, anchor input, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 Space | action div, anchor textarea, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 Space, capture on document | action div, anchor textarea, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 Space | action div, anchor editable, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 Space, capture on document | action div, anchor editable, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 Space | action div, anchor mx-text-field, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 Space, capture on document | action div, anchor mx-text-field, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 a | action div, anchor input, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 a, capture on document | action div, anchor input, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 a | action div, anchor textarea, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 a, capture on document | action div, anchor textarea, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 a | action div, anchor editable, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 a, capture on document | action div, anchor editable, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 a | action div, anchor mx-text-field, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 a, capture on document | action div, anchor mx-text-field, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 Tab | action div, anchor input, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" input#out | c52 1/0/0 "abc" div#a
+N2 Tab, capture on document | action div, anchor input, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" input#out | c52 1/0/0 "abc" div#a
+N2 Tab | action div, anchor textarea, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" input#out | c52 1/0/0 "abc" div#a
+N2 Tab, capture on document | action div, anchor textarea, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" input#out | c52 1/0/0 "abc" div#a
+N2 Tab | action div, anchor editable, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" input#out | c52 1/0/0 "abc" div#a
+N2 Tab, capture on document | action div, anchor editable, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" input#out | c52 1/0/0 "abc" div#a
+N2 Tab | action div, anchor mx-text-field, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" input#out | c52 1/0/0 "abc" div#a
+N2 Tab, capture on document | action div, anchor mx-text-field, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" input#out | c52 1/0/0 "abc" div#a
+N4 itself, then x | action button, anchor input, busy 0
+   head 1/0/0 "abc" button#a | main 1/0/0 "abxyc" input#b | c52 1/0/0 "abc" button#a
+N4 itself, then x | action button, anchor input, busy 150
+   head 1/0/0 "abc" button#a | main 1/0/0 "abxyc" input#b | c52 1/0/0 "abxc" button#a
+N4 itself, then x | action button, anchor mx-text-field, busy 0
+   head 1/0/0 "abc" button#a | main 1/0/0 "abcxy" mx-text-field#b | c52 1/0/0 "abc" button#a
+N4 itself, then x | action button, anchor mx-text-field, busy 150
+   head 1/0/0 "abc" button#a | main 1/0/0 "abcxy" mx-text-field#b | c52 1/0/0 "abcx" button#a
+N4 in a task, then x | action button, anchor input, busy 0
+   head 1/0/0 "abc" button#a | main 1/0/0 "abxyc" input#b | c52 1/0/0 "abc" button#a
+N4 in a task, then x | action button, anchor input, busy 150
+   head 1/0/0 "abc" button#a | main 1/0/0 "abxyc" input#b | c52 1/0/0 "abxc" button#a
+N4 in a task, then x | action button, anchor mx-text-field, busy 0
+   head 1/0/0 "abc" button#a | main 1/0/0 "abcxy" mx-text-field#b | c52 1/0/0 "abc" button#a
+N4 in a task, then x | action button, anchor mx-text-field, busy 150
+   head 1/0/0 "abc" button#a | main 1/0/0 "abcxy" mx-text-field#b | c52 1/0/0 "abcx" button#a
+
+== webkit
+N1 disabled, Enter held | action button, anchor submit, busy 0
+   head 1/15/15 button#b | main 1/0/0 body | c52 1/15/15 button#b
+N1 disabled, Enter once | action button, anchor submit, busy 0
+   head 1/0/0 button#b | main 1/0/0 body | c52 1/0/0 button#b
+N1 disabled, Enter twice 300 ms apart | action button, anchor submit, busy 0
+   head 1/1/1 button#b | main 1/0/0 body | c52 1/1/1 button#b
+N1 disabled, Enter held | action button, anchor submit, busy 50
+   head 1/15/15 button#b | main 1/0/0 body | c52 1/15/15 button#b
+N1 disabled, Enter once | action button, anchor submit, busy 50
+   head 1/0/0 button#b | main 1/0/0 body | c52 1/0/0 button#b
+N1 disabled, Enter twice 300 ms apart | action button, anchor submit, busy 50
+   head 1/1/1 button#b | main 1/0/0 body | c52 1/1/1 button#b
+N1 disabled, Enter held | action mx-button, anchor submit, busy 0
+   head 1/15/15 button#b | main 1/0/0 body | c52 1/15/15 button#b
+N1 disabled, Enter once | action mx-button, anchor submit, busy 0
+   head 1/0/0 button#b | main 1/0/0 body | c52 1/0/0 button#b
+N1 disabled, Enter twice 300 ms apart | action mx-button, anchor submit, busy 0
+   head 1/1/1 button#b | main 1/0/0 body | c52 1/1/1 button#b
+N1 disabled, Enter held | action mx-button, anchor submit, busy 50
+   head 1/15/15 button#b | main 1/0/0 body | c52 1/15/15 button#b
+N1 disabled, Enter once | action mx-button, anchor submit, busy 50
+   head 1/0/0 button#b | main 1/0/0 body | c52 1/0/0 button#b
+N1 disabled, Enter twice 300 ms apart | action mx-button, anchor submit, busy 50
+   head 1/1/1 button#b | main 1/0/0 body | c52 1/1/1 button#b
+N1 removed, Enter held | action button, anchor submit, busy 0
+   head 1/15/15 button#b | main 1/0/0 body | c52 1/15/15 button#b
+N1 removed, Enter once | action button, anchor submit, busy 0
+   head 1/0/0 button#b | main 1/0/0 body | c52 1/0/0 button#b
+N1 removed, Enter twice 300 ms apart | action button, anchor submit, busy 0
+   head 1/1/1 button#b | main 1/0/0 body | c52 1/1/1 button#b
+N1 removed, Enter held | action button, anchor submit, busy 50
+   head 1/15/15 button#b | main 1/0/0 body | c52 1/15/15 button#b
+N1 removed, Enter once | action button, anchor submit, busy 50
+   head 1/0/0 button#b | main 1/0/0 body | c52 1/0/0 button#b
+N1 removed, Enter twice 300 ms apart | action button, anchor submit, busy 50
+   head 1/1/1 button#b | main 1/0/0 body | c52 1/1/1 button#b
+N1 removed, Enter held | action mx-button, anchor submit, busy 0
+   head 1/15/15 button#b | main 1/0/0 body | c52 1/15/15 button#b
+N1 removed, Enter once | action mx-button, anchor submit, busy 0
+   head 1/0/0 button#b | main 1/0/0 body | c52 1/0/0 button#b
+N1 removed, Enter twice 300 ms apart | action mx-button, anchor submit, busy 0
+   head 1/1/1 button#b | main 1/0/0 body | c52 1/1/1 button#b
+N1 removed, Enter held | action mx-button, anchor submit, busy 50
+   head 1/15/15 button#b | main 1/0/0 body | c52 1/15/15 button#b
+N1 removed, Enter once | action mx-button, anchor submit, busy 50
+   head 1/0/0 button#b | main 1/0/0 body | c52 1/0/0 button#b
+N1 removed, Enter twice 300 ms apart | action mx-button, anchor submit, busy 50
+   head 1/1/1 button#b | main 1/0/0 body | c52 1/1/1 button#b
+N1 hidden, Enter held | action button, anchor submit, busy 0
+   head 1/15/15 button#b | main 1/0/0 body | c52 1/15/15 button#b
+N1 hidden, Enter once | action button, anchor submit, busy 0
+   head 1/0/0 button#b | main 1/0/0 body | c52 1/0/0 button#b
+N1 hidden, Enter twice 300 ms apart | action button, anchor submit, busy 0
+   head 1/1/1 button#b | main 1/0/0 body | c52 1/1/1 button#b
+N1 hidden, Enter held | action button, anchor submit, busy 50
+   head 1/15/15 button#b | main 1/0/0 body | c52 1/15/15 button#b
+N1 hidden, Enter once | action button, anchor submit, busy 50
+   head 1/0/0 button#b | main 1/0/0 body | c52 1/0/0 button#b
+N1 hidden, Enter twice 300 ms apart | action button, anchor submit, busy 50
+   head 1/1/1 button#b | main 1/0/0 body | c52 1/1/1 button#b
+N1 hidden, Enter held | action mx-button, anchor submit, busy 0
+   head 1/15/15 button#b | main 1/0/0 body | c52 1/15/15 button#b
+N1 hidden, Enter once | action mx-button, anchor submit, busy 0
+   head 1/0/0 button#b | main 1/0/0 body | c52 1/0/0 button#b
+N1 hidden, Enter twice 300 ms apart | action mx-button, anchor submit, busy 0
+   head 1/1/1 button#b | main 1/0/0 body | c52 1/1/1 button#b
+N1 hidden, Enter held | action mx-button, anchor submit, busy 50
+   head 1/15/15 button#b | main 1/0/0 body | c52 1/15/15 button#b
+N1 hidden, Enter once | action mx-button, anchor submit, busy 50
+   head 1/0/0 button#b | main 1/0/0 body | c52 1/0/0 button#b
+N1 hidden, Enter twice 300 ms apart | action mx-button, anchor submit, busy 50
+   head 1/1/1 button#b | main 1/0/0 body | c52 1/1/1 button#b
+N2 Backspace | action div, anchor input, busy 0
+   head 1/0/0 "ac" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 Backspace, capture on document | action div, anchor input, busy 0
+   head 1/0/0 "ac" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 Backspace | action div, anchor textarea, busy 0
+   head 1/0/0 "ac" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 Backspace, capture on document | action div, anchor textarea, busy 0
+   head 1/0/0 "ac" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 Backspace | action div, anchor editable, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 Backspace, capture on document | action div, anchor editable, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 Backspace | action div, anchor mx-text-field, busy 0
+   head 1/0/0 "ab" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 Backspace, capture on document | action div, anchor mx-text-field, busy 0
+   head 1/0/0 "ab" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 Delete | action div, anchor input, busy 0
+   head 1/0/0 "ab" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 Delete, capture on document | action div, anchor input, busy 0
+   head 1/0/0 "ab" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 Delete | action div, anchor textarea, busy 0
+   head 1/0/0 "ab" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 Delete, capture on document | action div, anchor textarea, busy 0
+   head 1/0/0 "ab" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 Delete | action div, anchor editable, busy 0
+   head 1/0/0 "bc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 Delete, capture on document | action div, anchor editable, busy 0
+   head 1/0/0 "bc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 Delete | action div, anchor mx-text-field, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 Delete, capture on document | action div, anchor mx-text-field, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 ArrowLeft | action div, anchor input, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 ArrowLeft, capture on document | action div, anchor input, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 ArrowLeft | action div, anchor textarea, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 ArrowLeft, capture on document | action div, anchor textarea, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 ArrowLeft | action div, anchor editable, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 ArrowLeft, capture on document | action div, anchor editable, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 ArrowLeft | action div, anchor mx-text-field, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 ArrowLeft, capture on document | action div, anchor mx-text-field, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 Enter | action div, anchor input, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 Enter, capture on document | action div, anchor input, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 Enter | action div, anchor textarea, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 Enter, capture on document | action div, anchor textarea, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 Enter | action div, anchor editable, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 Enter, capture on document | action div, anchor editable, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 Enter | action div, anchor mx-text-field, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 Enter, capture on document | action div, anchor mx-text-field, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 Space | action div, anchor input, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 Space, capture on document | action div, anchor input, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 Space | action div, anchor textarea, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 Space, capture on document | action div, anchor textarea, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 Space | action div, anchor editable, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 Space, capture on document | action div, anchor editable, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 Space | action div, anchor mx-text-field, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 Space, capture on document | action div, anchor mx-text-field, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 a | action div, anchor input, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 a, capture on document | action div, anchor input, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 a | action div, anchor textarea, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 a, capture on document | action div, anchor textarea, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 a | action div, anchor editable, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 a, capture on document | action div, anchor editable, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 a | action div, anchor mx-text-field, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 a, capture on document | action div, anchor mx-text-field, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" div#a | c52 1/0/0 "abc" div#a
+N2 Tab | action div, anchor input, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" input#out | c52 1/0/0 "abc" div#a
+N2 Tab, capture on document | action div, anchor input, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" input#out | c52 1/0/0 "abc" div#a
+N2 Tab | action div, anchor textarea, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" input#out | c52 1/0/0 "abc" div#a
+N2 Tab, capture on document | action div, anchor textarea, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" input#out | c52 1/0/0 "abc" div#a
+N2 Tab | action div, anchor editable, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" input#out | c52 1/0/0 "abc" div#a
+N2 Tab, capture on document | action div, anchor editable, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" input#out | c52 1/0/0 "abc" div#a
+N2 Tab | action div, anchor mx-text-field, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" input#out | c52 1/0/0 "abc" div#a
+N2 Tab, capture on document | action div, anchor mx-text-field, busy 0
+   head 1/0/0 "abc" div#a | main 1/0/0 "abc" input#out | c52 1/0/0 "abc" div#a
+N4 itself, then x | action button, anchor input, busy 0
+   head 1/0/0 "abc" button#a | main 1/0/0 "abxyc" input#b | c52 1/0/0 "abc" button#a
+N4 itself, then x | action button, anchor input, busy 150
+   head 1/0/0 "abc" button#a | main 1/0/0 "abxyc" input#b | c52 1/0/0 "abxc" button#a
+N4 itself, then x | action button, anchor mx-text-field, busy 0
+   head 1/0/0 "abc" button#a | main 1/0/0 "abcxy" mx-text-field#b | c52 1/0/0 "abc" button#a
+N4 itself, then x | action button, anchor mx-text-field, busy 150
+   head 1/0/0 "abc" button#a | main 1/0/0 "abcxy" mx-text-field#b | c52 1/0/0 "abcx" button#a
+N4 in a task, then x | action button, anchor input, busy 0
+   head 1/0/0 "abc" button#a | main 1/0/0 "abxyc" input#b | c52 1/0/0 "abc" button#a
+N4 in a task, then x | action button, anchor input, busy 150
+   head 1/0/0 "abc" button#a | main 1/0/0 "abxyc" input#b | c52 1/0/0 "abc" button#a
+N4 in a task, then x | action button, anchor mx-text-field, busy 0
+   head 1/0/0 "abc" button#a | main 1/0/0 "abcxy" mx-text-field#b | c52 1/0/0 "abc" button#a
+N4 in a task, then x | action button, anchor mx-text-field, busy 150
+   head 1/0/0 "abc" button#a | main 1/0/0 "abcxy" mx-text-field#b | c52 1/0/0 "abcx" button#a
+
+# 4. A page's own element that passes the content on (the same probe, N5)
+
+An open and a closed wrapper, alone and one in another, four anchors, six cases: 96 for each engine.
+chromium: 96 cases, 0 in which the anchor is clicked or its form sent, 0 of a held or a captured key in which it gets a key event, 0 in which Escape leaves the tooltip open, 0 in which a field that is the anchor loses the character typed after a close
+firefox: 96 cases, 0 in which the anchor is clicked or its form sent, 0 of a held or a captured key in which it gets a key event, 0 in which Escape leaves the tooltip open, 0 in which a field that is the anchor loses the character typed after a close
+webkit: 96 cases, 0 in which the anchor is clicked or its form sent, 0 of a held or a captured key in which it gets a key event, 0 in which Escape leaves the tooltip open, 0 in which a field that is the anchor loses the character typed after a close
+
+# 5. The menu (probes/recheck-2-menu.browser.test.ts.txt)
+
+clicks of the item / clicks of the element that opened the menu / submits, the focus afterwards. The cases in which that
+element gets a click, and P2. In the 48 others of P1, it gets no click and no key.
+
+== chromium
+P1 Enter held, busy 50, stopped above the menu
+   head 1/15/15 button#b, closed | main 1/15/15 button#b, closed
+P1 Space held, busy 50, stopped above the menu
+   head 1/1/1 button#b, closed | main 1/1/1 button#b, closed
+P1 Enter held, busy 0, stopped above the menu
+   head 1/15/15 button#b, closed | main 1/15/15 button#b, closed
+P1 Enter held, busy 50, stopped above the menu, items passed on
+   head 1/15/15 button#b, closed | main 1/0/0 body, closed
+P1 Space held, busy 50, stopped above the menu, items passed on
+   head 1/1/1 button#b, closed | main 1/0/0 body, closed
+P1 Enter held, busy 0, stopped above the menu, items passed on
+   head 1/15/15 button#b, closed | main 1/0/0 body, closed
+P1 Enter held, busy 50, canceled, and the item removes itself
+   head 1/15/15 button#b | main 1/0/0 body
+P1 Space held, busy 50, canceled, and the item removes itself
+   head 1/1/1 button#b | main 1/0/0 body
+P1 Enter held, busy 0, canceled, and the item removes itself
+   head 1/15/15 button#b | main 1/0/0 body
+P1 Enter held, busy 50, canceled, and the item removes itself, items passed on
+   head 1/15/15 button#b | main 1/0/0 body
+P1 Space held, busy 50, canceled, and the item removes itself, items passed on
+   head 1/1/1 button#b | main 1/0/0 body
+P1 Enter held, busy 0, canceled, and the item removes itself, items passed on
+   head 1/15/15 button#b | main 1/0/0 body
+P2 itself, by Enter
+   head mx-menu-item#a | main input#b
+P2 itself, by press
+   head mx-menu-item#a | main input#b
+P2 in a task, by Enter
+   head input#b | main input#b
+P2 in a task, by press
+   head mx-menu-item#a | main input#b
+
+== firefox
+P1 Enter held, busy 50, stopped above the menu
+   head 1/15/15 button#b, closed | main 1/15/15 button#b, closed
+P1 Space held, busy 50, stopped above the menu
+   head 1/1/1 button#b, closed | main 1/1/1 button#b, closed
+P1 Enter held, busy 0, stopped above the menu
+   head 1/15/15 button#b, closed | main 1/15/15 button#b, closed
+P1 Enter held, busy 50, stopped above the menu, items passed on
+   head 1/15/15 button#b, closed | main 1/0/0 body, closed
+P1 Space held, busy 50, stopped above the menu, items passed on
+   head 1/1/1 button#b, closed | main 1/0/0 body, closed
+P1 Enter held, busy 0, stopped above the menu, items passed on
+   head 1/15/15 button#b, closed | main 1/0/0 body, closed
+P1 Enter held, busy 50, canceled, and the item removes itself
+   head 1/15/15 button#b | main 1/0/0 body
+P1 Space held, busy 50, canceled, and the item removes itself
+   head 1/1/1 button#b | main 1/0/0 body
+P1 Enter held, busy 0, canceled, and the item removes itself
+   head 1/15/15 button#b | main 1/0/0 body
+P1 Enter held, busy 50, canceled, and the item removes itself, items passed on
+   head 1/15/15 button#b | main 1/0/0 body
+P1 Space held, busy 50, canceled, and the item removes itself, items passed on
+   head 1/1/1 button#b | main 1/0/0 body
+P1 Enter held, busy 0, canceled, and the item removes itself, items passed on
+   head 1/15/15 button#b | main 1/0/0 body
+P2 itself, by Enter
+   head mx-menu-item#a | main input#b
+P2 itself, by press
+   head mx-menu-item#a | main input#b
+P2 in a task, by Enter
+   head input#b | main input#b
+P2 in a task, by press
+   head mx-menu-item#a | main input#b
+
+== webkit
+P1 Enter held, busy 50, stopped above the menu
+   head 1/15/15 button#b, closed | main 1/15/15 button#b, closed
+P1 Space held, busy 50, stopped above the menu
+   head 1/1/1 button#b, closed | main 1/1/1 button#b, closed
+P1 Enter held, busy 0, stopped above the menu
+   head 1/15/15 button#b, closed | main 1/15/15 button#b, closed
+P1 Enter held, busy 50, stopped above the menu, items passed on
+   head 1/15/15 button#b, closed | main 1/0/0 body, closed
+P1 Space held, busy 50, stopped above the menu, items passed on
+   head 1/1/1 button#b, closed | main 1/0/0 body, closed
+P1 Enter held, busy 0, stopped above the menu, items passed on
+   head 1/15/15 button#b, closed | main 1/0/0 body, closed
+P1 Enter held, busy 50, canceled, and the item removes itself
+   head 1/15/15 button#b | main 1/0/0 body
+P1 Space held, busy 50, canceled, and the item removes itself
+   head 1/1/1 button#b | main 1/0/0 body
+P1 Enter held, busy 0, canceled, and the item removes itself
+   head 1/15/15 button#b | main 1/0/0 body
+P1 Enter held, busy 50, canceled, and the item removes itself, items passed on
+   head 1/15/15 button#b | main 1/0/0 body
+P1 Space held, busy 50, canceled, and the item removes itself, items passed on
+   head 1/1/1 button#b | main 1/0/0 body
+P1 Enter held, busy 0, canceled, and the item removes itself, items passed on
+   head 1/15/15 button#b | main 1/0/0 body
+P2 itself, by Enter
+   head mx-menu-item#a | main input#b
+P2 itself, by press
+   head mx-menu-item#a | main input#b
+P2 in a task, by Enter
+   head input#b | main input#b
+P2 in a task, by press
+   head mx-menu-item#a | main input#b
+
+# 6. The last recheck's probes again (probes/recheck-timed.browser.test.ts.txt and recheck.browser.test.ts.txt), at head
+
+Clicks of the anchor / submits in each run.
+
+== chromium, recheck-timed
+T1 Enter held 1 s, action div, click busy 0: 0/0  0/0  0/0
+T1 Enter held 1 s, action div, click busy 20: 0/0  0/0  0/0
+T1 Enter held 1 s, action div, click busy 50: 0/0  0/0  0/0
+T1 Enter held 1 s, action div, click busy 100: 0/0  0/0  0/0
+T1 Enter held 1 s, action button, click busy 0: 0/0  0/0  0/0
+T1 Enter held 1 s, action button, click busy 20: 0/0  0/0  0/0
+T1 Enter held 1 s, action button, click busy 50: 0/0  0/0  0/0
+T1 Enter held 1 s, action button, click busy 100: 0/0  0/0  0/0
+T1 Enter held 1 s, action mx-button, click busy 0: 0/0  0/0  0/0
+T1 Enter held 1 s, action mx-button, click busy 20: 0/0  0/0  0/0
+T1 Enter held 1 s, action mx-button, click busy 50: 0/0  0/0  0/0
+T1 Enter held 1 s, action mx-button, click busy 100: 0/0  0/0  0/0
+T2 Enter twice, 120 ms apart, action div, click busy 0: 0/0  0/0  0/0
+T2 Enter twice, 120 ms apart, action div, click busy 50: 0/0  0/0  0/0
+T2 Enter twice, 120 ms apart, action div, click busy 200: 0/0  0/0  0/0
+T2 Enter twice, 120 ms apart, action button, click busy 0: 0/0  0/0  0/0
+T2 Enter twice, 120 ms apart, action button, click busy 50: 0/0  0/0  0/0
+T2 Enter twice, 120 ms apart, action button, click busy 200: 0/0  0/0  0/0
+T2 Enter twice, 120 ms apart, action mx-button, click busy 0: 0/0  0/0  0/0
+T2 Enter twice, 120 ms apart, action mx-button, click busy 50: 0/0  0/0  0/0
+T2 Enter twice, 120 ms apart, action mx-button, click busy 200: 0/0  0/0  0/0
+T3 Space held 1 s, input as the anchor, action div, click busy 0: 0/0  0/0
+T3 Space held 1 s, input as the anchor, action div, click busy 50: 0/0  0/0
+
+== firefox, recheck-timed
+T1 Enter held 1 s, action div, click busy 0: 0/0  0/0  0/0
+T1 Enter held 1 s, action div, click busy 20: 0/0  0/0  0/0
+T1 Enter held 1 s, action div, click busy 50: 0/0  0/0  0/0
+T1 Enter held 1 s, action div, click busy 100: 0/0  0/0  0/0
+T1 Enter held 1 s, action button, click busy 0: 0/0  0/0  0/0
+T1 Enter held 1 s, action button, click busy 20: 0/0  0/0  0/0
+T1 Enter held 1 s, action button, click busy 50: 0/0  0/0  0/0
+T1 Enter held 1 s, action button, click busy 100: 0/0  0/0  0/0
+T1 Enter held 1 s, action mx-button, click busy 0: 0/0  0/0  0/0
+T1 Enter held 1 s, action mx-button, click busy 20: 0/0  0/0  0/0
+T1 Enter held 1 s, action mx-button, click busy 50: 0/0  0/0  0/0
+T1 Enter held 1 s, action mx-button, click busy 100: 0/0  0/0  0/0
+T2 Enter twice, 120 ms apart, action div, click busy 0: 0/0  0/0  0/0
+T2 Enter twice, 120 ms apart, action div, click busy 50: 0/0  0/0  0/0
+T2 Enter twice, 120 ms apart, action div, click busy 200: 0/0  0/0  0/0
+T2 Enter twice, 120 ms apart, action button, click busy 0: 0/0  0/0  0/0
+T2 Enter twice, 120 ms apart, action button, click busy 50: 0/0  0/0  0/0
+T2 Enter twice, 120 ms apart, action button, click busy 200: 0/0  0/0  0/0
+T2 Enter twice, 120 ms apart, action mx-button, click busy 0: 0/0  0/0  0/0
+T2 Enter twice, 120 ms apart, action mx-button, click busy 50: 0/0  0/0  0/0
+T2 Enter twice, 120 ms apart, action mx-button, click busy 200: 0/0  0/0  0/0
+T3 Space held 1 s, input as the anchor, action div, click busy 0: 0/0  0/0
+T3 Space held 1 s, input as the anchor, action div, click busy 50: 0/0  0/0
+
+== webkit, recheck-timed
+T1 Enter held 1 s, action div, click busy 0: 0/0  0/0  0/0
+T1 Enter held 1 s, action div, click busy 20: 0/0  0/0  0/0
+T1 Enter held 1 s, action div, click busy 50: 0/0  0/0  0/0
+T1 Enter held 1 s, action div, click busy 100: 0/0  0/0  0/0
+T1 Enter held 1 s, action button, click busy 0: 0/0  0/0  0/0
+T1 Enter held 1 s, action button, click busy 20: 0/0  0/0  0/0
+T1 Enter held 1 s, action button, click busy 50: 0/0  0/0  0/0
+T1 Enter held 1 s, action button, click busy 100: 0/0  0/0  0/0
+T1 Enter held 1 s, action mx-button, click busy 0: 0/0  0/0  0/0
+T1 Enter held 1 s, action mx-button, click busy 20: 0/0  0/0  0/0
+T1 Enter held 1 s, action mx-button, click busy 50: 0/0  0/0  0/0
+T1 Enter held 1 s, action mx-button, click busy 100: 0/0  0/0  0/0
+T2 Enter twice, 120 ms apart, action div, click busy 0: 0/0  0/0  0/0
+T2 Enter twice, 120 ms apart, action div, click busy 50: 0/0  0/0  0/0
+T2 Enter twice, 120 ms apart, action div, click busy 200: 0/0  0/0  0/0
+T2 Enter twice, 120 ms apart, action button, click busy 0: 0/0  0/0  0/0
+T2 Enter twice, 120 ms apart, action button, click busy 50: 0/0  0/0  0/0
+T2 Enter twice, 120 ms apart, action button, click busy 200: 0/0  0/0  0/0
+T2 Enter twice, 120 ms apart, action mx-button, click busy 0: 0/0  0/0  0/0
+T2 Enter twice, 120 ms apart, action mx-button, click busy 50: 0/0  0/0  0/0
+T2 Enter twice, 120 ms apart, action mx-button, click busy 200: 0/0  0/0  0/0
+T3 Space held 1 s, input as the anchor, action div, click busy 0: 0/0  0/0
+T3 Space held 1 s, input as the anchor, action div, click busy 50: 0/0  0/0
+
+== chromium, recheck.browser.test.ts
+part 1, one key: 88 cases, 0 in which the anchor gets something of the key
+part 4, a held key, the tooltip stays open: 24 runs, 0 in which the anchor is clicked
+part 2, characters after the key: what the field got / clicks of the anchor
+div, click focuses field in the action slot, busy 0: ∅/1 ∅/1 ∅/1 ∅/1
+div, click focuses field in the action slot, busy 400: ∅/1 ∅/1 ∅/1 ∅/1
+div, click focuses field outside, busy 0: xyz/0 xyz/0 xyz/0 xyz/0
+div, click focuses field outside, busy 400: xyz/0 xyz/0 xyz/0 xyz/0
+div, click focuses nothing, input as the anchor, busy 0: ∅/0 ∅/0 ∅/0 ∅/0
+div, click focuses nothing, input as the anchor, busy 400: ∅/0 ∅/0 ∅/0 ∅/0
+button, click focuses field in the action slot, busy 0: xyz/0 xyz/0 xyz/0 xyz/0
+button, click focuses field in the action slot, busy 400: xyz/0 xyz/0 xyz/0 xyz/0
+button, click focuses field outside, busy 0: xyz/0 xyz/0 xyz/0 xyz/0
+button, click focuses field outside, busy 400: xyz/0 xyz/0 xyz/0 xyz/0
+button, click focuses nothing, input as the anchor, busy 0: ∅/0 ∅/0 ∅/0 ∅/0
+button, click focuses nothing, input as the anchor, busy 400: ∅/0 ∅/0 ∅/0 ∅/0
+mx-button, click focuses field in the action slot, busy 0: xyz/0 xyz/0 xyz/0 xyz/0
+mx-button, click focuses field in the action slot, busy 400: xyz/0 xyz/0 xyz/0 xyz/0
+mx-button, click focuses field outside, busy 0: xyz/0 xyz/0 xyz/0 xyz/0
+mx-button, click focuses field outside, busy 400: xyz/0 xyz/0 xyz/0 xyz/0
+mx-button, click focuses nothing, input as the anchor, busy 0: ∅/0 ∅/0 ∅/0 ∅/0
+mx-button, click focuses nothing, input as the anchor, busy 400: ∅/0 ∅/0 ∅/0 ∅/0
+part 3, a click that focuses a field in the action slot
+3 Enter, the action | {"actions":1,"anchor":1,"submits":1,"field":"","act":"input#i"}
+3 Enter, document capture | {"actions":1,"anchor":1,"submits":1,"field":"","act":"input#i"}
+3 Space, the action | {"actions":1,"anchor":0,"submits":0,"field":" ","act":"input#i"}
+3 Space, document capture | {"actions":1,"anchor":0,"submits":0,"field":" ","act":"input#i"}
+3 r, the action | {"actions":1,"anchor":0,"submits":0,"field":"r","act":"input#i"}
+3 r, document capture | {"actions":1,"anchor":0,"submits":0,"field":"r","act":"input#i"}
+part 3 as on main
+3 Enter, the action | {"actions":1,"anchor":1,"submits":1,"field":"","act":"input#i"}
+3 Enter, document capture | {"actions":1,"anchor":1,"submits":1,"field":"","act":"input#i"}
+3 Space, the action | {"actions":1,"anchor":0,"submits":0,"field":" ","act":"input#i"}
+3 Space, document capture | {"actions":1,"anchor":0,"submits":0,"field":" ","act":"input#i"}
+3 r, the action | {"actions":1,"anchor":0,"submits":0,"field":"r","act":"input#i"}
+3 r, document capture | {"actions":1,"anchor":0,"submits":0,"field":"r","act":"input#i"}
+parts 5 to 9
+5 anchor submit button, action div | {"back":"div#a","after":{"actions":1,"anchor":0,"submits":0},"enter":{"actions":1,"anchor":1,"submits":1,"hash":"","open":true,"act":"button#b"},"space":{"actions":1,"anchor":2,"submits":2,"hash":"","open":true,"act":"button#b"}}
+5 anchor submit button, action button | {"back":"button#a","after":{"actions":1,"anchor":0,"submits":0},"enter":{"actions":1,"anchor":1,"submits":1,"hash":"","open":true,"act":"button#b"},"space":{"actions":1,"anchor":2,"submits":2,"hash":"","open":true,"act":"button#b"}}
+5 anchor submit button, action mx-button | {"back":"mx-button#a","after":{"actions":1,"anchor":0,"submits":0},"enter":{"actions":1,"anchor":1,"submits":1,"hash":"","open":true,"act":"button#b"},"space":{"actions":1,"anchor":2,"submits":2,"hash":"","open":true,"act":"button#b"}}
+5 anchor mx-button submit, action div | {"back":"div#a","after":{"actions":1,"anchor":0,"submits":0},"enter":{"actions":1,"anchor":1,"submits":1,"hash":"","open":true,"act":"mx-button#b"},"space":{"actions":1,"anchor":2,"submits":2,"hash":"","open":true,"act":"mx-button#b"}}
+5 anchor mx-button submit, action button | {"back":"button#a","after":{"actions":1,"anchor":0,"submits":0},"enter":{"actions":1,"anchor":1,"submits":1,"hash":"","open":true,"act":"mx-button#b"},"space":{"actions":1,"anchor":2,"submits":2,"hash":"","open":true,"act":"mx-button#b"}}
+5 anchor mx-button submit, action mx-button | {"back":"mx-button#a","after":{"actions":1,"anchor":0,"submits":0},"enter":{"actions":1,"anchor":1,"submits":1,"hash":"","open":true,"act":"mx-button#b"},"space":{"actions":1,"anchor":2,"submits":2,"hash":"","open":true,"act":"mx-button#b"}}
+5 anchor link, action div | {"back":"div#a","after":{"actions":1,"anchor":0,"submits":0},"enter":{"actions":1,"anchor":1,"submits":0,"hash":"#gone","open":true,"act":"a#b"},"space":{"actions":1,"anchor":1,"submits":0,"hash":"#gone","open":true,"act":"a#b"}}
+5 anchor link, action button | {"back":"button#a","after":{"actions":1,"anchor":0,"submits":0},"enter":{"actions":1,"anchor":1,"submits":0,"hash":"#gone","open":true,"act":"a#b"},"space":{"actions":1,"anchor":1,"submits":0,"hash":"#gone","open":true,"act":"a#b"}}
+5 anchor link, action mx-button | {"back":"mx-button#a","after":{"actions":1,"anchor":0,"submits":0},"enter":{"actions":1,"anchor":1,"submits":0,"hash":"#gone","open":true,"act":"a#b"},"space":{"actions":1,"anchor":1,"submits":0,"hash":"#gone","open":true,"act":"a#b"}}
+5 anchor plain button, action div | {"back":"div#a","after":{"actions":1,"anchor":0,"submits":0},"enter":{"actions":1,"anchor":1,"submits":0,"hash":"","open":true,"act":"button#b"},"space":{"actions":1,"anchor":2,"submits":0,"hash":"","open":true,"act":"button#b"}}
+5 anchor plain button, action button | {"back":"button#a","after":{"actions":1,"anchor":0,"submits":0},"enter":{"actions":1,"anchor":1,"submits":0,"hash":"","open":true,"act":"button#b"},"space":{"actions":1,"anchor":2,"submits":0,"hash":"","open":true,"act":"button#b"}}
+5 anchor plain button, action mx-button | {"back":"mx-button#a","after":{"actions":1,"anchor":0,"submits":0},"enter":{"actions":1,"anchor":1,"submits":0,"hash":"","open":true,"act":"button#b"},"space":{"actions":1,"anchor":2,"submits":0,"hash":"","open":true,"act":"button#b"}}
+5 anchor input, action div | {"back":"div#a","after":{"actions":1,"anchor":0,"submits":0},"enter":{"actions":1,"anchor":0,"submits":1,"hash":"","open":true,"act":"input#b"},"space":{"actions":1,"anchor":0,"submits":1,"hash":"","value":" q","open":true,"act":"input#b"}}
+5 anchor input, action button | {"back":"button#a","after":{"actions":1,"anchor":0,"submits":0},"enter":{"actions":1,"anchor":0,"submits":1,"hash":"","open":true,"act":"input#b"},"space":{"actions":1,"anchor":0,"submits":1,"hash":"","value":" q","open":true,"act":"input#b"}}
+5 anchor input, action mx-button | {"back":"mx-button#a","after":{"actions":1,"anchor":0,"submits":0},"enter":{"actions":1,"anchor":0,"submits":1,"hash":"","open":true,"act":"input#b"},"space":{"actions":1,"anchor":0,"submits":1,"hash":"","value":" q","open":true,"act":"input#b"}}
+5 anchor checkbox, action div | {"back":"div#a","after":{"actions":1,"anchor":0,"submits":0},"enter":{"actions":1,"anchor":0,"submits":0,"hash":"","value":"on","open":true,"act":"input#b"},"space":{"actions":1,"anchor":1,"submits":0,"hash":"","value":"on","checked":true,"open":true,"act":"input#b"}}
+5 anchor checkbox, action button | {"back":"button#a","after":{"actions":1,"anchor":0,"submits":0},"enter":{"actions":1,"anchor":0,"submits":0,"hash":"","value":"on","open":true,"act":"input#b"},"space":{"actions":1,"anchor":1,"submits":0,"hash":"","value":"on","checked":true,"open":true,"act":"input#b"}}
+5 anchor checkbox, action mx-button | {"back":"mx-button#a","after":{"actions":1,"anchor":0,"submits":0},"enter":{"actions":1,"anchor":0,"submits":0,"hash":"","value":"on","open":true,"act":"input#b"},"space":{"actions":1,"anchor":1,"submits":0,"hash":"","value":"on","checked":true,"open":true,"act":"input#b"}}
+5 anchor summary, action div | {"back":"div#a","after":{"actions":1,"anchor":0,"submits":0},"enter":{"actions":1,"anchor":1,"submits":0,"hash":"","details":true,"open":true,"act":"summary"},"space":{"actions":1,"anchor":2,"submits":0,"hash":"","details":false,"open":true,"act":"summary"}}
+5 anchor summary, action button | {"back":"button#a","after":{"actions":1,"anchor":0,"submits":0},"enter":{"actions":1,"anchor":1,"submits":0,"hash":"","details":true,"open":true,"act":"summary"},"space":{"actions":1,"anchor":2,"submits":0,"hash":"","details":false,"open":true,"act":"summary"}}
+5 anchor summary, action mx-button | {"back":"mx-button#a","after":{"actions":1,"anchor":0,"submits":0},"enter":{"actions":1,"anchor":1,"submits":0,"hash":"","details":true,"open":true,"act":"summary"},"space":{"actions":1,"anchor":2,"submits":0,"hash":"","details":false,"open":true,"act":"summary"}}
+5 anchor mx-text-field, action div | {"back":"div#a","after":{"actions":1,"anchor":0,"submits":0},"enter":{"actions":1,"anchor":0,"submits":1,"hash":"","open":true,"act":"mx-text-field#b"},"space":{"actions":1,"anchor":0,"submits":1,"hash":"","value":" q","open":true,"act":"mx-text-field#b"}}
+5 anchor mx-text-field, action button | {"back":"button#a","after":{"actions":1,"anchor":0,"submits":0},"enter":{"actions":1,"anchor":0,"submits":1,"hash":"","open":true,"act":"mx-text-field#b"},"space":{"actions":1,"anchor":0,"submits":1,"hash":"","value":" q","open":true,"act":"mx-text-field#b"}}
+5 anchor mx-text-field, action mx-button | {"back":"mx-button#a","after":{"actions":1,"anchor":0,"submits":0},"enter":{"actions":1,"anchor":0,"submits":1,"hash":"","open":true,"act":"mx-text-field#b"},"space":{"actions":1,"anchor":0,"submits":1,"hash":"","value":" q","open":true,"act":"mx-text-field#b"}}
+6 div , Escape on the action | {"actions":0,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 div , Enter, wait, Escape | {"actions":1,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 div , Enter and Escape in one call | {"actions":1,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 div , Enter and Escape in two calls, busy | {"actions":1,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 div , Escape on the anchor | {"actions":0,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 div , Enter, wait, Tab | {"actions":1,"anchor":0,"submits":0,"closes":0,"open":true,"act":"input#out"}
+6 div , Enter, wait, Shift+Tab | {"actions":1,"anchor":0,"submits":0,"closes":0,"open":true,"act":"a#l"}
+6 div , Escape clicks the action | {"actions":1,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 div persistent, Escape on the action | {"actions":0,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 div persistent, Enter, wait, Escape | {"actions":1,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 div persistent, Enter and Escape in one call | {"actions":1,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 div persistent, Enter and Escape in two calls, busy | {"actions":1,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 div persistent, Escape on the anchor | {"actions":0,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 div persistent, Enter, wait, Tab | {"actions":1,"anchor":0,"submits":0,"closes":0,"open":true,"act":"input#out"}
+6 div persistent, Enter, wait, Shift+Tab | {"actions":1,"anchor":0,"submits":0,"closes":0,"open":true,"act":"a#l"}
+6 div persistent, Escape clicks the action | {"actions":1,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 button , Escape on the action | {"actions":0,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 button , Enter, wait, Escape | {"actions":1,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 button , Enter and Escape in one call | {"actions":1,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 button , Enter and Escape in two calls, busy | {"actions":1,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 button , Escape on the anchor | {"actions":0,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 button , Enter, wait, Tab | {"actions":1,"anchor":0,"submits":0,"closes":0,"open":true,"act":"input#out"}
+6 button , Enter, wait, Shift+Tab | {"actions":1,"anchor":0,"submits":0,"closes":0,"open":true,"act":"a#l"}
+6 button , Escape clicks the action | {"actions":1,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 button persistent, Escape on the action | {"actions":0,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 button persistent, Enter, wait, Escape | {"actions":1,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 button persistent, Enter and Escape in one call | {"actions":1,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 button persistent, Enter and Escape in two calls, busy | {"actions":1,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 button persistent, Escape on the anchor | {"actions":0,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 button persistent, Enter, wait, Tab | {"actions":1,"anchor":0,"submits":0,"closes":0,"open":true,"act":"input#out"}
+6 button persistent, Enter, wait, Shift+Tab | {"actions":1,"anchor":0,"submits":0,"closes":0,"open":true,"act":"a#l"}
+6 button persistent, Escape clicks the action | {"actions":1,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 mx-button , Escape on the action | {"actions":0,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 mx-button , Enter, wait, Escape | {"actions":1,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 mx-button , Enter and Escape in one call | {"actions":1,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 mx-button , Enter and Escape in two calls, busy | {"actions":1,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 mx-button , Escape on the anchor | {"actions":0,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 mx-button , Enter, wait, Tab | {"actions":1,"anchor":0,"submits":0,"closes":0,"open":true,"act":"input#out"}
+6 mx-button , Enter, wait, Shift+Tab | {"actions":1,"anchor":0,"submits":0,"closes":0,"open":true,"act":"a#l"}
+6 mx-button , Escape clicks the action | {"actions":1,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 mx-button persistent, Escape on the action | {"actions":0,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 mx-button persistent, Enter, wait, Escape | {"actions":1,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 mx-button persistent, Enter and Escape in one call | {"actions":1,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 mx-button persistent, Enter and Escape in two calls, busy | {"actions":1,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 mx-button persistent, Escape on the anchor | {"actions":0,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 mx-button persistent, Enter, wait, Tab | {"actions":1,"anchor":0,"submits":0,"closes":0,"open":true,"act":"input#out"}
+6 mx-button persistent, Enter, wait, Shift+Tab | {"actions":1,"anchor":0,"submits":0,"closes":0,"open":true,"act":"a#l"}
+6 mx-button persistent, Escape clicks the action | {"actions":1,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+7 anchor submit button | {"enter":{"actions":0,"anchor":1,"submits":1,"hash":"","open":true,"act":"button#b"},"space":{"actions":0,"anchor":2,"submits":2,"hash":"","open":true,"act":"button#b"},"closes":1,"open":false}
+7 anchor mx-button submit | {"enter":{"actions":0,"anchor":1,"submits":1,"hash":"","open":true,"act":"mx-button#b"},"space":{"actions":0,"anchor":2,"submits":2,"hash":"","open":true,"act":"mx-button#b"},"closes":1,"open":false}
+7 anchor link | {"enter":{"actions":0,"anchor":1,"submits":0,"hash":"#gone","open":true,"act":"a#b"},"space":{"actions":0,"anchor":1,"submits":0,"hash":"#gone","open":true,"act":"a#b"},"closes":1,"open":false}
+7 anchor plain button | {"enter":{"actions":0,"anchor":1,"submits":0,"hash":"","open":true,"act":"button#b"},"space":{"actions":0,"anchor":2,"submits":0,"hash":"","open":true,"act":"button#b"},"closes":1,"open":false}
+7 anchor input | {"enter":{"actions":0,"anchor":0,"submits":1,"hash":"","open":true,"act":"input#b"},"space":{"actions":0,"anchor":0,"submits":1,"hash":"","value":" ","open":true,"act":"input#b"},"closes":1,"open":false}
+7 anchor checkbox | {"enter":{"actions":0,"anchor":0,"submits":0,"hash":"","value":"on","open":true,"act":"input#b"},"space":{"actions":0,"anchor":1,"submits":0,"hash":"","value":"on","checked":true,"open":true,"act":"input#b"},"closes":1,"open":false}
+7 anchor summary | {"enter":{"actions":0,"anchor":1,"submits":0,"hash":"","details":true,"open":true,"act":"summary"},"space":{"actions":0,"anchor":2,"submits":0,"hash":"","details":false,"open":true,"act":"summary"},"closes":1,"open":false}
+7 anchor mx-text-field | {"enter":{"actions":0,"anchor":0,"submits":1,"hash":"","open":true,"act":"mx-text-field#b"},"space":{"actions":0,"anchor":0,"submits":1,"hash":"","value":" ","open":true,"act":"mx-text-field#b"},"closes":1,"open":false}
+8 Enter, the action, dialog at once | {"actions":1,"anchor":0,"submits":0,"ok":1,"dialog":true,"after":"button#b"}
+8 Enter, the action, dialog in a task | {"actions":1,"anchor":0,"submits":0,"ok":0,"dialog":true,"after":"button#b"}
+8 Space, the action, dialog at once | {"actions":1,"anchor":0,"submits":0,"ok":0,"dialog":true,"after":"button#b"}
+8 Space, the action, dialog in a task | {"actions":1,"anchor":0,"submits":0,"ok":0,"dialog":true,"after":"button#b"}
+8 Enter, document capture, dialog at once | {"actions":1,"anchor":0,"submits":0,"ok":1,"dialog":true,"after":"button#b"}
+8 Enter, document capture, dialog in a task | {"actions":1,"anchor":0,"submits":0,"ok":0,"dialog":true,"after":"button#b"}
+8 Space, document capture, dialog at once | {"actions":1,"anchor":0,"submits":0,"ok":0,"dialog":true,"after":"button#b"}
+8 Space, document capture, dialog in a task | {"actions":1,"anchor":0,"submits":0,"ok":0,"dialog":true,"after":"button#b"}
+8 Enter, window capture, dialog at once | {"actions":1,"anchor":0,"submits":0,"ok":1,"dialog":true,"after":"button#b"}
+8 Enter, window capture, dialog in a task | {"actions":1,"anchor":0,"submits":0,"ok":0,"dialog":true,"after":"button#b"}
+8 Space, window capture, dialog at once | {"actions":1,"anchor":0,"submits":0,"ok":0,"dialog":true,"after":"button#b"}
+8 Space, window capture, dialog in a task | {"actions":1,"anchor":0,"submits":0,"ok":0,"dialog":true,"after":"button#b"}
+8 Enter, document capture, propagation stopped, dialog at once | {"actions":1,"anchor":0,"submits":0,"ok":1,"dialog":true,"after":"button#b"}
+8 Enter, document capture, propagation stopped, dialog in a task | {"actions":1,"anchor":0,"submits":0,"ok":0,"dialog":true,"after":"button#b"}
+8 Space, document capture, propagation stopped, dialog at once | {"actions":1,"anchor":0,"submits":0,"ok":0,"dialog":true,"after":"button#b"}
+8 Space, document capture, propagation stopped, dialog in a task | {"actions":1,"anchor":0,"submits":0,"ok":0,"dialog":true,"after":"button#b"}
+9 r in the text, document capture, stays open | {"actions":1,"anchor":0,"submits":0,"hash":"","open":true,"act":"a#l"}
+9 r in the text, document capture, close() | {"actions":1,"anchor":0,"submits":0,"hash":"","value":"r","open":false,"act":"input#b"}
+9 r in the text, window capture, stays open | {"actions":1,"anchor":0,"submits":0,"hash":"","open":true,"act":"a#l"}
+9 r in the text, window capture, close() | {"actions":1,"anchor":0,"submits":0,"hash":"","value":"r","open":false,"act":"input#b"}
+
+== firefox, recheck.browser.test.ts
+part 1, one key: 88 cases, 0 in which the anchor gets something of the key
+part 4, a held key, the tooltip stays open: 24 runs, 0 in which the anchor is clicked
+part 2, characters after the key: what the field got / clicks of the anchor
+div, click focuses field in the action slot, busy 0: ∅/1 ∅/1 ∅/1 ∅/1
+div, click focuses field in the action slot, busy 400: ∅/1 ∅/1 ∅/1 ∅/1
+div, click focuses field outside, busy 0: xyz/0 xyz/0 xyz/0 xyz/0
+div, click focuses field outside, busy 400: xyz/0 xyz/0 xyz/0 xyz/0
+div, click focuses nothing, input as the anchor, busy 0: ∅/0 ∅/0 ∅/0 ∅/0
+div, click focuses nothing, input as the anchor, busy 400: ∅/0 ∅/0 ∅/0 ∅/0
+button, click focuses field in the action slot, busy 0: xyz/0 xyz/0 xyz/0 xyz/0
+button, click focuses field in the action slot, busy 400: xyz/0 xyz/0 xyz/0 xyz/0
+button, click focuses field outside, busy 0: xyz/0 xyz/0 xyz/0 xyz/0
+button, click focuses field outside, busy 400: xyz/0 xyz/0 xyz/0 xyz/0
+button, click focuses nothing, input as the anchor, busy 0: ∅/0 ∅/0 ∅/0 ∅/0
+button, click focuses nothing, input as the anchor, busy 400: ∅/0 ∅/0 ∅/0 ∅/0
+mx-button, click focuses field in the action slot, busy 0: xyz/0 xyz/0 xyz/0 xyz/0
+mx-button, click focuses field in the action slot, busy 400: xyz/0 xyz/0 xyz/0 xyz/0
+mx-button, click focuses field outside, busy 0: xyz/0 xyz/0 xyz/0 xyz/0
+mx-button, click focuses field outside, busy 400: xyz/0 xyz/0 xyz/0 xyz/0
+mx-button, click focuses nothing, input as the anchor, busy 0: ∅/0 ∅/0 ∅/0 ∅/0
+mx-button, click focuses nothing, input as the anchor, busy 400: ∅/0 ∅/0 ∅/0 ∅/0
+part 3, a click that focuses a field in the action slot
+3 Enter, the action | {"actions":1,"anchor":1,"submits":1,"field":"","act":"input#i"}
+3 Enter, document capture | {"actions":1,"anchor":1,"submits":1,"field":"","act":"input#i"}
+3 Space, the action | {"actions":1,"anchor":0,"submits":0,"field":" ","act":"input#i"}
+3 Space, document capture | {"actions":1,"anchor":0,"submits":0,"field":" ","act":"input#i"}
+3 r, the action | {"actions":1,"anchor":0,"submits":0,"field":"r","act":"input#i"}
+3 r, document capture | {"actions":1,"anchor":0,"submits":0,"field":"r","act":"input#i"}
+part 3 as on main
+3 Enter, the action | {"actions":1,"anchor":1,"submits":1,"field":"","act":"input#i"}
+3 Enter, document capture | {"actions":1,"anchor":1,"submits":1,"field":"","act":"input#i"}
+3 Space, the action | {"actions":1,"anchor":0,"submits":0,"field":" ","act":"input#i"}
+3 Space, document capture | {"actions":1,"anchor":0,"submits":0,"field":" ","act":"input#i"}
+3 r, the action | {"actions":1,"anchor":0,"submits":0,"field":"r","act":"input#i"}
+3 r, document capture | {"actions":1,"anchor":0,"submits":0,"field":"r","act":"input#i"}
+parts 5 to 9
+5 anchor submit button, action div | {"back":"div#a","after":{"actions":1,"anchor":0,"submits":0},"enter":{"actions":1,"anchor":1,"submits":1,"hash":"","open":true,"act":"button#b"},"space":{"actions":1,"anchor":2,"submits":2,"hash":"","open":true,"act":"button#b"}}
+5 anchor submit button, action button | {"back":"button#a","after":{"actions":1,"anchor":0,"submits":0},"enter":{"actions":1,"anchor":1,"submits":1,"hash":"","open":true,"act":"button#b"},"space":{"actions":1,"anchor":2,"submits":2,"hash":"","open":true,"act":"button#b"}}
+5 anchor submit button, action mx-button | {"back":"mx-button#a","after":{"actions":1,"anchor":0,"submits":0},"enter":{"actions":1,"anchor":1,"submits":1,"hash":"","open":true,"act":"button#b"},"space":{"actions":1,"anchor":2,"submits":2,"hash":"","open":true,"act":"button#b"}}
+5 anchor mx-button submit, action div | {"back":"div#a","after":{"actions":1,"anchor":0,"submits":0},"enter":{"actions":1,"anchor":1,"submits":1,"hash":"","open":true,"act":"mx-button#b"},"space":{"actions":1,"anchor":2,"submits":2,"hash":"","open":true,"act":"mx-button#b"}}
+5 anchor mx-button submit, action button | {"back":"button#a","after":{"actions":1,"anchor":0,"submits":0},"enter":{"actions":1,"anchor":1,"submits":1,"hash":"","open":true,"act":"mx-button#b"},"space":{"actions":1,"anchor":2,"submits":2,"hash":"","open":true,"act":"mx-button#b"}}
+5 anchor mx-button submit, action mx-button | {"back":"mx-button#a","after":{"actions":1,"anchor":0,"submits":0},"enter":{"actions":1,"anchor":1,"submits":1,"hash":"","open":true,"act":"mx-button#b"},"space":{"actions":1,"anchor":2,"submits":2,"hash":"","open":true,"act":"mx-button#b"}}
+5 anchor link, action div | {"back":"div#a","after":{"actions":1,"anchor":0,"submits":0},"enter":{"actions":1,"anchor":1,"submits":0,"hash":"#gone","open":true,"act":"a#b"},"space":{"actions":1,"anchor":1,"submits":0,"hash":"#gone","open":true,"act":"a#b"}}
+5 anchor link, action button | {"back":"button#a","after":{"actions":1,"anchor":0,"submits":0},"enter":{"actions":1,"anchor":1,"submits":0,"hash":"#gone","open":true,"act":"a#b"},"space":{"actions":1,"anchor":1,"submits":0,"hash":"#gone","open":true,"act":"a#b"}}
+5 anchor link, action mx-button | {"back":"mx-button#a","after":{"actions":1,"anchor":0,"submits":0},"enter":{"actions":1,"anchor":1,"submits":0,"hash":"#gone","open":true,"act":"a#b"},"space":{"actions":1,"anchor":1,"submits":0,"hash":"#gone","open":true,"act":"a#b"}}
+5 anchor plain button, action div | {"back":"div#a","after":{"actions":1,"anchor":0,"submits":0},"enter":{"actions":1,"anchor":1,"submits":0,"hash":"","open":true,"act":"button#b"},"space":{"actions":1,"anchor":2,"submits":0,"hash":"","open":true,"act":"button#b"}}
+5 anchor plain button, action button | {"back":"button#a","after":{"actions":1,"anchor":0,"submits":0},"enter":{"actions":1,"anchor":1,"submits":0,"hash":"","open":true,"act":"button#b"},"space":{"actions":1,"anchor":2,"submits":0,"hash":"","open":true,"act":"button#b"}}
+5 anchor plain button, action mx-button | {"back":"mx-button#a","after":{"actions":1,"anchor":0,"submits":0},"enter":{"actions":1,"anchor":1,"submits":0,"hash":"","open":true,"act":"button#b"},"space":{"actions":1,"anchor":2,"submits":0,"hash":"","open":true,"act":"button#b"}}
+5 anchor input, action div | {"back":"div#a","after":{"actions":1,"anchor":0,"submits":0},"enter":{"actions":1,"anchor":0,"submits":1,"hash":"","open":true,"act":"input#b"},"space":{"actions":1,"anchor":0,"submits":1,"hash":"","value":" q","open":true,"act":"input#b"}}
+5 anchor input, action button | {"back":"button#a","after":{"actions":1,"anchor":0,"submits":0},"enter":{"actions":1,"anchor":0,"submits":1,"hash":"","open":true,"act":"input#b"},"space":{"actions":1,"anchor":0,"submits":1,"hash":"","value":" q","open":true,"act":"input#b"}}
+5 anchor input, action mx-button | {"back":"mx-button#a","after":{"actions":1,"anchor":0,"submits":0},"enter":{"actions":1,"anchor":0,"submits":1,"hash":"","open":true,"act":"input#b"},"space":{"actions":1,"anchor":0,"submits":1,"hash":"","value":" q","open":true,"act":"input#b"}}
+5 anchor checkbox, action div | {"back":"div#a","after":{"actions":1,"anchor":0,"submits":0},"enter":{"actions":1,"anchor":0,"submits":0,"hash":"","value":"on","open":true,"act":"input#b"},"space":{"actions":1,"anchor":1,"submits":0,"hash":"","value":"on","checked":true,"open":true,"act":"input#b"}}
+5 anchor checkbox, action button | {"back":"button#a","after":{"actions":1,"anchor":0,"submits":0},"enter":{"actions":1,"anchor":0,"submits":0,"hash":"","value":"on","open":true,"act":"input#b"},"space":{"actions":1,"anchor":1,"submits":0,"hash":"","value":"on","checked":true,"open":true,"act":"input#b"}}
+5 anchor checkbox, action mx-button | {"back":"mx-button#a","after":{"actions":1,"anchor":0,"submits":0},"enter":{"actions":1,"anchor":0,"submits":0,"hash":"","value":"on","open":true,"act":"input#b"},"space":{"actions":1,"anchor":1,"submits":0,"hash":"","value":"on","checked":true,"open":true,"act":"input#b"}}
+5 anchor summary, action div | {"back":"div#a","after":{"actions":1,"anchor":0,"submits":0},"enter":{"actions":1,"anchor":1,"submits":0,"hash":"","details":true,"open":true,"act":"summary"},"space":{"actions":1,"anchor":2,"submits":0,"hash":"","details":false,"open":true,"act":"summary"}}
+5 anchor summary, action button | {"back":"button#a","after":{"actions":1,"anchor":0,"submits":0},"enter":{"actions":1,"anchor":1,"submits":0,"hash":"","details":true,"open":true,"act":"summary"},"space":{"actions":1,"anchor":2,"submits":0,"hash":"","details":false,"open":true,"act":"summary"}}
+5 anchor summary, action mx-button | {"back":"mx-button#a","after":{"actions":1,"anchor":0,"submits":0},"enter":{"actions":1,"anchor":1,"submits":0,"hash":"","details":true,"open":true,"act":"summary"},"space":{"actions":1,"anchor":2,"submits":0,"hash":"","details":false,"open":true,"act":"summary"}}
+5 anchor mx-text-field, action div | {"back":"div#a","after":{"actions":1,"anchor":0,"submits":0},"enter":{"actions":1,"anchor":0,"submits":1,"hash":"","open":true,"act":"mx-text-field#b"},"space":{"actions":1,"anchor":0,"submits":1,"hash":"","value":" q","open":true,"act":"mx-text-field#b"}}
+5 anchor mx-text-field, action button | {"back":"button#a","after":{"actions":1,"anchor":0,"submits":0},"enter":{"actions":1,"anchor":0,"submits":1,"hash":"","open":true,"act":"mx-text-field#b"},"space":{"actions":1,"anchor":0,"submits":1,"hash":"","value":" q","open":true,"act":"mx-text-field#b"}}
+5 anchor mx-text-field, action mx-button | {"back":"mx-button#a","after":{"actions":1,"anchor":0,"submits":0},"enter":{"actions":1,"anchor":0,"submits":1,"hash":"","open":true,"act":"mx-text-field#b"},"space":{"actions":1,"anchor":0,"submits":1,"hash":"","value":" q","open":true,"act":"mx-text-field#b"}}
+6 div , Escape on the action | {"actions":0,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 div , Enter, wait, Escape | {"actions":1,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 div , Enter and Escape in one call | {"actions":1,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 div , Enter and Escape in two calls, busy | {"actions":1,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 div , Escape on the anchor | {"actions":0,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 div , Enter, wait, Tab | {"actions":1,"anchor":0,"submits":0,"closes":0,"open":true,"act":"input#out"}
+6 div , Enter, wait, Shift+Tab | {"actions":1,"anchor":0,"submits":0,"closes":0,"open":true,"act":"a#l"}
+6 div , Escape clicks the action | {"actions":1,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 div persistent, Escape on the action | {"actions":0,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 div persistent, Enter, wait, Escape | {"actions":1,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 div persistent, Enter and Escape in one call | {"actions":1,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 div persistent, Enter and Escape in two calls, busy | {"actions":1,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 div persistent, Escape on the anchor | {"actions":0,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 div persistent, Enter, wait, Tab | {"actions":1,"anchor":0,"submits":0,"closes":0,"open":true,"act":"input#out"}
+6 div persistent, Enter, wait, Shift+Tab | {"actions":1,"anchor":0,"submits":0,"closes":0,"open":true,"act":"a#l"}
+6 div persistent, Escape clicks the action | {"actions":1,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 button , Escape on the action | {"actions":0,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 button , Enter, wait, Escape | {"actions":1,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 button , Enter and Escape in one call | {"actions":1,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 button , Enter and Escape in two calls, busy | {"actions":1,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 button , Escape on the anchor | {"actions":0,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 button , Enter, wait, Tab | {"actions":1,"anchor":0,"submits":0,"closes":0,"open":true,"act":"input#out"}
+6 button , Enter, wait, Shift+Tab | {"actions":1,"anchor":0,"submits":0,"closes":0,"open":true,"act":"a#l"}
+6 button , Escape clicks the action | {"actions":1,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 button persistent, Escape on the action | {"actions":0,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 button persistent, Enter, wait, Escape | {"actions":1,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 button persistent, Enter and Escape in one call | {"actions":1,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 button persistent, Enter and Escape in two calls, busy | {"actions":1,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 button persistent, Escape on the anchor | {"actions":0,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 button persistent, Enter, wait, Tab | {"actions":1,"anchor":0,"submits":0,"closes":0,"open":true,"act":"input#out"}
+6 button persistent, Enter, wait, Shift+Tab | {"actions":1,"anchor":0,"submits":0,"closes":0,"open":true,"act":"a#l"}
+6 button persistent, Escape clicks the action | {"actions":1,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 mx-button , Escape on the action | {"actions":0,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 mx-button , Enter, wait, Escape | {"actions":1,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 mx-button , Enter and Escape in one call | {"actions":1,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 mx-button , Enter and Escape in two calls, busy | {"actions":1,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 mx-button , Escape on the anchor | {"actions":0,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 mx-button , Enter, wait, Tab | {"actions":1,"anchor":0,"submits":0,"closes":0,"open":true,"act":"input#out"}
+6 mx-button , Enter, wait, Shift+Tab | {"actions":1,"anchor":0,"submits":0,"closes":0,"open":true,"act":"a#l"}
+6 mx-button , Escape clicks the action | {"actions":1,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 mx-button persistent, Escape on the action | {"actions":0,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 mx-button persistent, Enter, wait, Escape | {"actions":1,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 mx-button persistent, Enter and Escape in one call | {"actions":1,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 mx-button persistent, Enter and Escape in two calls, busy | {"actions":1,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 mx-button persistent, Escape on the anchor | {"actions":0,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 mx-button persistent, Enter, wait, Tab | {"actions":1,"anchor":0,"submits":0,"closes":0,"open":true,"act":"input#out"}
+6 mx-button persistent, Enter, wait, Shift+Tab | {"actions":1,"anchor":0,"submits":0,"closes":0,"open":true,"act":"a#l"}
+6 mx-button persistent, Escape clicks the action | {"actions":1,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+7 anchor submit button | {"enter":{"actions":0,"anchor":1,"submits":1,"hash":"","open":true,"act":"button#b"},"space":{"actions":0,"anchor":2,"submits":2,"hash":"","open":true,"act":"button#b"},"closes":1,"open":false}
+7 anchor mx-button submit | {"enter":{"actions":0,"anchor":1,"submits":1,"hash":"","open":true,"act":"mx-button#b"},"space":{"actions":0,"anchor":2,"submits":2,"hash":"","open":true,"act":"mx-button#b"},"closes":1,"open":false}
+7 anchor link | {"enter":{"actions":0,"anchor":1,"submits":0,"hash":"#gone","open":true,"act":"a#b"},"space":{"actions":0,"anchor":1,"submits":0,"hash":"#gone","open":true,"act":"a#b"},"closes":1,"open":false}
+7 anchor plain button | {"enter":{"actions":0,"anchor":1,"submits":0,"hash":"","open":true,"act":"button#b"},"space":{"actions":0,"anchor":2,"submits":0,"hash":"","open":true,"act":"button#b"},"closes":1,"open":false}
+7 anchor input | {"enter":{"actions":0,"anchor":0,"submits":1,"hash":"","open":true,"act":"input#b"},"space":{"actions":0,"anchor":0,"submits":1,"hash":"","value":" ","open":true,"act":"input#b"},"closes":1,"open":false}
+7 anchor checkbox | {"enter":{"actions":0,"anchor":0,"submits":0,"hash":"","value":"on","open":true,"act":"input#b"},"space":{"actions":0,"anchor":1,"submits":0,"hash":"","value":"on","checked":true,"open":true,"act":"input#b"},"closes":1,"open":false}
+7 anchor summary | {"enter":{"actions":0,"anchor":1,"submits":0,"hash":"","details":true,"open":true,"act":"summary"},"space":{"actions":0,"anchor":2,"submits":0,"hash":"","details":false,"open":true,"act":"summary"},"closes":1,"open":false}
+7 anchor mx-text-field | {"enter":{"actions":0,"anchor":0,"submits":1,"hash":"","open":true,"act":"mx-text-field#b"},"space":{"actions":0,"anchor":0,"submits":1,"hash":"","value":" ","open":true,"act":"mx-text-field#b"},"closes":1,"open":false}
+8 Enter, the action, dialog at once | {"actions":1,"anchor":0,"submits":0,"ok":1,"dialog":true,"after":"button#b"}
+8 Enter, the action, dialog in a task | {"actions":1,"anchor":0,"submits":0,"ok":0,"dialog":true,"after":"button#b"}
+8 Space, the action, dialog at once | {"actions":1,"anchor":0,"submits":0,"ok":0,"dialog":true,"after":"button#b"}
+8 Space, the action, dialog in a task | {"actions":1,"anchor":0,"submits":0,"ok":0,"dialog":true,"after":"button#b"}
+8 Enter, document capture, dialog at once | {"actions":1,"anchor":0,"submits":0,"ok":1,"dialog":true,"after":"button#b"}
+8 Enter, document capture, dialog in a task | {"actions":1,"anchor":0,"submits":0,"ok":0,"dialog":true,"after":"button#b"}
+8 Space, document capture, dialog at once | {"actions":1,"anchor":0,"submits":0,"ok":0,"dialog":true,"after":"button#b"}
+8 Space, document capture, dialog in a task | {"actions":1,"anchor":0,"submits":0,"ok":0,"dialog":true,"after":"button#b"}
+8 Enter, window capture, dialog at once | {"actions":1,"anchor":0,"submits":0,"ok":1,"dialog":true,"after":"button#b"}
+8 Enter, window capture, dialog in a task | {"actions":1,"anchor":0,"submits":0,"ok":0,"dialog":true,"after":"button#b"}
+8 Space, window capture, dialog at once | {"actions":1,"anchor":0,"submits":0,"ok":0,"dialog":true,"after":"button#b"}
+8 Space, window capture, dialog in a task | {"actions":1,"anchor":0,"submits":0,"ok":0,"dialog":true,"after":"button#b"}
+8 Enter, document capture, propagation stopped, dialog at once | {"actions":1,"anchor":0,"submits":0,"ok":1,"dialog":true,"after":"button#b"}
+8 Enter, document capture, propagation stopped, dialog in a task | {"actions":1,"anchor":0,"submits":0,"ok":0,"dialog":true,"after":"button#b"}
+8 Space, document capture, propagation stopped, dialog at once | {"actions":1,"anchor":0,"submits":0,"ok":0,"dialog":true,"after":"button#b"}
+8 Space, document capture, propagation stopped, dialog in a task | {"actions":1,"anchor":0,"submits":0,"ok":0,"dialog":true,"after":"button#b"}
+9 r in the text, document capture, stays open | {"actions":1,"anchor":0,"submits":0,"hash":"","open":true,"act":"a#l"}
+9 r in the text, document capture, close() | {"actions":1,"anchor":0,"submits":0,"hash":"","value":"r","open":false,"act":"input#b"}
+9 r in the text, window capture, stays open | {"actions":1,"anchor":0,"submits":0,"hash":"","open":true,"act":"a#l"}
+9 r in the text, window capture, close() | {"actions":1,"anchor":0,"submits":0,"hash":"","value":"r","open":false,"act":"input#b"}
+
+== webkit, recheck.browser.test.ts
+part 1, one key: 88 cases, 0 in which the anchor gets something of the key
+part 4, a held key, the tooltip stays open: 24 runs, 0 in which the anchor is clicked
+part 2, characters after the key: what the field got / clicks of the anchor
+div, click focuses field in the action slot, busy 0: ∅/1 ∅/1 ∅/1 ∅/1
+div, click focuses field in the action slot, busy 400: ∅/1 ∅/1 ∅/1 ∅/1
+div, click focuses field outside, busy 0: xyz/0 xyz/0 xyz/0 xyz/0
+div, click focuses field outside, busy 400: xyz/0 xyz/0 xyz/0 xyz/0
+div, click focuses nothing, input as the anchor, busy 0: ∅/0 ∅/0 ∅/0 ∅/0
+div, click focuses nothing, input as the anchor, busy 400: ∅/0 ∅/0 ∅/0 ∅/0
+button, click focuses field in the action slot, busy 0: xyz/0 xyz/0 xyz/0 xyz/0
+button, click focuses field in the action slot, busy 400: xyz/0 xyz/0 xyz/0 xyz/0
+button, click focuses field outside, busy 0: xyz/0 xyz/0 xyz/0 xyz/0
+button, click focuses field outside, busy 400: xyz/0 xyz/0 xyz/0 xyz/0
+button, click focuses nothing, input as the anchor, busy 0: ∅/0 ∅/0 ∅/0 ∅/0
+button, click focuses nothing, input as the anchor, busy 400: ∅/0 ∅/0 ∅/0 ∅/0
+mx-button, click focuses field in the action slot, busy 0: xyz/0 xyz/0 xyz/0 xyz/0
+mx-button, click focuses field in the action slot, busy 400: xyz/0 xyz/0 xyz/0 xyz/0
+mx-button, click focuses field outside, busy 0: xyz/0 xyz/0 xyz/0 xyz/0
+mx-button, click focuses field outside, busy 400: xyz/0 xyz/0 xyz/0 xyz/0
+mx-button, click focuses nothing, input as the anchor, busy 0: ∅/0 ∅/0 ∅/0 ∅/0
+mx-button, click focuses nothing, input as the anchor, busy 400: ∅/0 ∅/0 ∅/0 ∅/0
+part 3, a click that focuses a field in the action slot
+3 Enter, the action | {"actions":1,"anchor":1,"submits":1,"field":"","act":"input#i"}
+3 Enter, document capture | {"actions":1,"anchor":1,"submits":1,"field":"","act":"input#i"}
+3 Space, the action | {"actions":1,"anchor":0,"submits":0,"field":" ","act":"input#i"}
+3 Space, document capture | {"actions":1,"anchor":0,"submits":0,"field":" ","act":"input#i"}
+3 r, the action | {"actions":1,"anchor":0,"submits":0,"field":"r","act":"input#i"}
+3 r, document capture | {"actions":1,"anchor":0,"submits":0,"field":"r","act":"input#i"}
+part 3 as on main
+3 Enter, the action | {"actions":1,"anchor":1,"submits":1,"field":"","act":"input#i"}
+3 Enter, document capture | {"actions":1,"anchor":1,"submits":1,"field":"","act":"input#i"}
+3 Space, the action | {"actions":1,"anchor":0,"submits":0,"field":" ","act":"input#i"}
+3 Space, document capture | {"actions":1,"anchor":0,"submits":0,"field":" ","act":"input#i"}
+3 r, the action | {"actions":1,"anchor":0,"submits":0,"field":"r","act":"input#i"}
+3 r, document capture | {"actions":1,"anchor":0,"submits":0,"field":"r","act":"input#i"}
+parts 5 to 9
+5 anchor submit button, action div | {"back":"div#a","after":{"actions":1,"anchor":0,"submits":0},"enter":{"actions":1,"anchor":1,"submits":1,"hash":"","open":true,"act":"button#b"},"space":{"actions":1,"anchor":2,"submits":2,"hash":"","open":true,"act":"button#b"}}
+5 anchor submit button, action button | {"back":"button#a","after":{"actions":1,"anchor":0,"submits":0},"enter":{"actions":1,"anchor":1,"submits":1,"hash":"","open":true,"act":"button#b"},"space":{"actions":1,"anchor":2,"submits":2,"hash":"","open":true,"act":"button#b"}}
+5 anchor submit button, action mx-button | {"back":"mx-button#a","after":{"actions":1,"anchor":0,"submits":0},"enter":{"actions":1,"anchor":1,"submits":1,"hash":"","open":true,"act":"button#b"},"space":{"actions":1,"anchor":2,"submits":2,"hash":"","open":true,"act":"button#b"}}
+5 anchor mx-button submit, action div | {"back":"div#a","after":{"actions":1,"anchor":0,"submits":0},"enter":{"actions":1,"anchor":1,"submits":1,"hash":"","open":true,"act":"mx-button#b"},"space":{"actions":1,"anchor":2,"submits":2,"hash":"","open":true,"act":"mx-button#b"}}
+5 anchor mx-button submit, action button | {"back":"button#a","after":{"actions":1,"anchor":0,"submits":0},"enter":{"actions":1,"anchor":1,"submits":1,"hash":"","open":true,"act":"mx-button#b"},"space":{"actions":1,"anchor":2,"submits":2,"hash":"","open":true,"act":"mx-button#b"}}
+5 anchor mx-button submit, action mx-button | {"back":"mx-button#a","after":{"actions":1,"anchor":0,"submits":0},"enter":{"actions":1,"anchor":1,"submits":1,"hash":"","open":true,"act":"mx-button#b"},"space":{"actions":1,"anchor":2,"submits":2,"hash":"","open":true,"act":"mx-button#b"}}
+5 anchor link, action div | {"back":"div#a","after":{"actions":1,"anchor":0,"submits":0},"enter":{"actions":1,"anchor":1,"submits":0,"hash":"#gone","open":true,"act":"a#b"},"space":{"actions":1,"anchor":1,"submits":0,"hash":"#gone","open":true,"act":"a#b"}}
+5 anchor link, action button | {"back":"button#a","after":{"actions":1,"anchor":0,"submits":0},"enter":{"actions":1,"anchor":1,"submits":0,"hash":"#gone","open":true,"act":"a#b"},"space":{"actions":1,"anchor":1,"submits":0,"hash":"#gone","open":true,"act":"a#b"}}
+5 anchor link, action mx-button | {"back":"mx-button#a","after":{"actions":1,"anchor":0,"submits":0},"enter":{"actions":1,"anchor":1,"submits":0,"hash":"#gone","open":true,"act":"a#b"},"space":{"actions":1,"anchor":1,"submits":0,"hash":"#gone","open":true,"act":"a#b"}}
+5 anchor plain button, action div | {"back":"div#a","after":{"actions":1,"anchor":0,"submits":0},"enter":{"actions":1,"anchor":1,"submits":0,"hash":"","open":true,"act":"button#b"},"space":{"actions":1,"anchor":2,"submits":0,"hash":"","open":true,"act":"button#b"}}
+5 anchor plain button, action button | {"back":"button#a","after":{"actions":1,"anchor":0,"submits":0},"enter":{"actions":1,"anchor":1,"submits":0,"hash":"","open":true,"act":"button#b"},"space":{"actions":1,"anchor":2,"submits":0,"hash":"","open":true,"act":"button#b"}}
+5 anchor plain button, action mx-button | {"back":"mx-button#a","after":{"actions":1,"anchor":0,"submits":0},"enter":{"actions":1,"anchor":1,"submits":0,"hash":"","open":true,"act":"button#b"},"space":{"actions":1,"anchor":2,"submits":0,"hash":"","open":true,"act":"button#b"}}
+5 anchor input, action div | {"back":"div#a","after":{"actions":1,"anchor":0,"submits":0},"enter":{"actions":1,"anchor":0,"submits":1,"hash":"","open":true,"act":"input#b"},"space":{"actions":1,"anchor":0,"submits":1,"hash":"","value":" q","open":true,"act":"input#b"}}
+5 anchor input, action button | {"back":"button#a","after":{"actions":1,"anchor":0,"submits":0},"enter":{"actions":1,"anchor":0,"submits":1,"hash":"","open":true,"act":"input#b"},"space":{"actions":1,"anchor":0,"submits":1,"hash":"","value":" q","open":true,"act":"input#b"}}
+5 anchor input, action mx-button | {"back":"mx-button#a","after":{"actions":1,"anchor":0,"submits":0},"enter":{"actions":1,"anchor":0,"submits":1,"hash":"","open":true,"act":"input#b"},"space":{"actions":1,"anchor":0,"submits":1,"hash":"","value":" q","open":true,"act":"input#b"}}
+5 anchor checkbox, action div | {"back":"div#a","after":{"actions":1,"anchor":0,"submits":0},"enter":{"actions":1,"anchor":0,"submits":0,"hash":"","value":"on","open":true,"act":"input#b"},"space":{"actions":1,"anchor":1,"submits":0,"hash":"","value":"on","checked":true,"open":true,"act":"input#b"}}
+5 anchor checkbox, action button | {"back":"button#a","after":{"actions":1,"anchor":0,"submits":0},"enter":{"actions":1,"anchor":0,"submits":0,"hash":"","value":"on","open":true,"act":"input#b"},"space":{"actions":1,"anchor":1,"submits":0,"hash":"","value":"on","checked":true,"open":true,"act":"input#b"}}
+5 anchor checkbox, action mx-button | {"back":"mx-button#a","after":{"actions":1,"anchor":0,"submits":0},"enter":{"actions":1,"anchor":0,"submits":0,"hash":"","value":"on","open":true,"act":"input#b"},"space":{"actions":1,"anchor":1,"submits":0,"hash":"","value":"on","checked":true,"open":true,"act":"input#b"}}
+5 anchor summary, action div | {"back":"div#a","after":{"actions":1,"anchor":0,"submits":0},"enter":{"actions":1,"anchor":1,"submits":0,"hash":"","details":true,"open":true,"act":"summary"},"space":{"actions":1,"anchor":2,"submits":0,"hash":"","details":false,"open":true,"act":"summary"}}
+5 anchor summary, action button | {"back":"button#a","after":{"actions":1,"anchor":0,"submits":0},"enter":{"actions":1,"anchor":1,"submits":0,"hash":"","details":true,"open":true,"act":"summary"},"space":{"actions":1,"anchor":2,"submits":0,"hash":"","details":false,"open":true,"act":"summary"}}
+5 anchor summary, action mx-button | {"back":"mx-button#a","after":{"actions":1,"anchor":0,"submits":0},"enter":{"actions":1,"anchor":1,"submits":0,"hash":"","details":true,"open":true,"act":"summary"},"space":{"actions":1,"anchor":2,"submits":0,"hash":"","details":false,"open":true,"act":"summary"}}
+5 anchor mx-text-field, action div | {"back":"div#a","after":{"actions":1,"anchor":0,"submits":0},"enter":{"actions":1,"anchor":0,"submits":1,"hash":"","open":true,"act":"mx-text-field#b"},"space":{"actions":1,"anchor":0,"submits":1,"hash":"","value":" q","open":true,"act":"mx-text-field#b"}}
+5 anchor mx-text-field, action button | {"back":"button#a","after":{"actions":1,"anchor":0,"submits":0},"enter":{"actions":1,"anchor":0,"submits":1,"hash":"","open":true,"act":"mx-text-field#b"},"space":{"actions":1,"anchor":0,"submits":1,"hash":"","value":" q","open":true,"act":"mx-text-field#b"}}
+5 anchor mx-text-field, action mx-button | {"back":"mx-button#a","after":{"actions":1,"anchor":0,"submits":0},"enter":{"actions":1,"anchor":0,"submits":1,"hash":"","open":true,"act":"mx-text-field#b"},"space":{"actions":1,"anchor":0,"submits":1,"hash":"","value":" q","open":true,"act":"mx-text-field#b"}}
+6 div , Escape on the action | {"actions":0,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 div , Enter, wait, Escape | {"actions":1,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 div , Enter and Escape in one call | {"actions":1,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 div , Enter and Escape in two calls, busy | {"actions":1,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 div , Escape on the anchor | {"actions":0,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 div , Enter, wait, Tab | {"actions":1,"anchor":0,"submits":0,"closes":0,"open":true,"act":"input#out"}
+6 div , Enter, wait, Shift+Tab | {"actions":1,"anchor":0,"submits":0,"closes":0,"open":true,"act":"a#l"}
+6 div , Escape clicks the action | {"actions":1,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 div persistent, Escape on the action | {"actions":0,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 div persistent, Enter, wait, Escape | {"actions":1,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 div persistent, Enter and Escape in one call | {"actions":1,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 div persistent, Enter and Escape in two calls, busy | {"actions":1,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 div persistent, Escape on the anchor | {"actions":0,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 div persistent, Enter, wait, Tab | {"actions":1,"anchor":0,"submits":0,"closes":0,"open":true,"act":"input#out"}
+6 div persistent, Enter, wait, Shift+Tab | {"actions":1,"anchor":0,"submits":0,"closes":0,"open":true,"act":"a#l"}
+6 div persistent, Escape clicks the action | {"actions":1,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 button , Escape on the action | {"actions":0,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 button , Enter, wait, Escape | {"actions":1,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 button , Enter and Escape in one call | {"actions":1,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 button , Enter and Escape in two calls, busy | {"actions":1,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 button , Escape on the anchor | {"actions":0,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 button , Enter, wait, Tab | {"actions":1,"anchor":0,"submits":0,"closes":0,"open":true,"act":"input#out"}
+6 button , Enter, wait, Shift+Tab | {"actions":1,"anchor":0,"submits":0,"closes":0,"open":true,"act":"a#l"}
+6 button , Escape clicks the action | {"actions":1,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 button persistent, Escape on the action | {"actions":0,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 button persistent, Enter, wait, Escape | {"actions":1,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 button persistent, Enter and Escape in one call | {"actions":1,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 button persistent, Enter and Escape in two calls, busy | {"actions":1,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 button persistent, Escape on the anchor | {"actions":0,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 button persistent, Enter, wait, Tab | {"actions":1,"anchor":0,"submits":0,"closes":0,"open":true,"act":"input#out"}
+6 button persistent, Enter, wait, Shift+Tab | {"actions":1,"anchor":0,"submits":0,"closes":0,"open":true,"act":"a#l"}
+6 button persistent, Escape clicks the action | {"actions":1,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 mx-button , Escape on the action | {"actions":0,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 mx-button , Enter, wait, Escape | {"actions":1,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 mx-button , Enter and Escape in one call | {"actions":1,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 mx-button , Enter and Escape in two calls, busy | {"actions":1,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 mx-button , Escape on the anchor | {"actions":0,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 mx-button , Enter, wait, Tab | {"actions":1,"anchor":0,"submits":0,"closes":0,"open":true,"act":"input#out"}
+6 mx-button , Enter, wait, Shift+Tab | {"actions":1,"anchor":0,"submits":0,"closes":0,"open":true,"act":"a#l"}
+6 mx-button , Escape clicks the action | {"actions":1,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 mx-button persistent, Escape on the action | {"actions":0,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 mx-button persistent, Enter, wait, Escape | {"actions":1,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 mx-button persistent, Enter and Escape in one call | {"actions":1,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 mx-button persistent, Enter and Escape in two calls, busy | {"actions":1,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 mx-button persistent, Escape on the anchor | {"actions":0,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 mx-button persistent, Enter, wait, Tab | {"actions":1,"anchor":0,"submits":0,"closes":0,"open":true,"act":"input#out"}
+6 mx-button persistent, Enter, wait, Shift+Tab | {"actions":1,"anchor":0,"submits":0,"closes":0,"open":true,"act":"a#l"}
+6 mx-button persistent, Escape clicks the action | {"actions":1,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+7 anchor submit button | {"enter":{"actions":0,"anchor":1,"submits":1,"hash":"","open":true,"act":"button#b"},"space":{"actions":0,"anchor":2,"submits":2,"hash":"","open":true,"act":"button#b"},"closes":1,"open":false}
+7 anchor mx-button submit | {"enter":{"actions":0,"anchor":1,"submits":1,"hash":"","open":true,"act":"mx-button#b"},"space":{"actions":0,"anchor":2,"submits":2,"hash":"","open":true,"act":"mx-button#b"},"closes":1,"open":false}
+7 anchor link | {"enter":{"actions":0,"anchor":1,"submits":0,"hash":"#gone","open":true,"act":"a#b"},"space":{"actions":0,"anchor":1,"submits":0,"hash":"#gone","open":true,"act":"a#b"},"closes":1,"open":false}
+7 anchor plain button | {"enter":{"actions":0,"anchor":1,"submits":0,"hash":"","open":true,"act":"button#b"},"space":{"actions":0,"anchor":2,"submits":0,"hash":"","open":true,"act":"button#b"},"closes":1,"open":false}
+7 anchor input | {"enter":{"actions":0,"anchor":0,"submits":1,"hash":"","open":true,"act":"input#b"},"space":{"actions":0,"anchor":0,"submits":1,"hash":"","value":" ","open":true,"act":"input#b"},"closes":1,"open":false}
+7 anchor checkbox | {"enter":{"actions":0,"anchor":0,"submits":0,"hash":"","value":"on","open":true,"act":"input#b"},"space":{"actions":0,"anchor":1,"submits":0,"hash":"","value":"on","checked":true,"open":true,"act":"input#b"},"closes":1,"open":false}
+7 anchor summary | {"enter":{"actions":0,"anchor":1,"submits":0,"hash":"","details":true,"open":true,"act":"summary"},"space":{"actions":0,"anchor":2,"submits":0,"hash":"","details":false,"open":true,"act":"summary"},"closes":1,"open":false}
+7 anchor mx-text-field | {"enter":{"actions":0,"anchor":0,"submits":1,"hash":"","open":true,"act":"mx-text-field#b"},"space":{"actions":0,"anchor":0,"submits":1,"hash":"","value":" ","open":true,"act":"mx-text-field#b"},"closes":1,"open":false}
+8 Enter, the action, dialog at once | {"actions":1,"anchor":0,"submits":0,"ok":1,"dialog":true,"after":"button#b"}
+8 Enter, the action, dialog in a task | {"actions":1,"anchor":0,"submits":0,"ok":0,"dialog":true,"after":"button#b"}
+8 Space, the action, dialog at once | {"actions":1,"anchor":0,"submits":0,"ok":0,"dialog":true,"after":"button#b"}
+8 Space, the action, dialog in a task | {"actions":1,"anchor":0,"submits":0,"ok":0,"dialog":true,"after":"button#b"}
+8 Enter, document capture, dialog at once | {"actions":1,"anchor":0,"submits":0,"ok":1,"dialog":true,"after":"button#b"}
+8 Enter, document capture, dialog in a task | {"actions":1,"anchor":0,"submits":0,"ok":0,"dialog":true,"after":"button#b"}
+8 Space, document capture, dialog at once | {"actions":1,"anchor":0,"submits":0,"ok":0,"dialog":true,"after":"button#b"}
+8 Space, document capture, dialog in a task | {"actions":1,"anchor":0,"submits":0,"ok":0,"dialog":true,"after":"button#b"}
+8 Enter, window capture, dialog at once | {"actions":1,"anchor":0,"submits":0,"ok":1,"dialog":true,"after":"button#b"}
+8 Enter, window capture, dialog in a task | {"actions":1,"anchor":0,"submits":0,"ok":0,"dialog":true,"after":"button#b"}
+8 Space, window capture, dialog at once | {"actions":1,"anchor":0,"submits":0,"ok":0,"dialog":true,"after":"button#b"}
+8 Space, window capture, dialog in a task | {"actions":1,"anchor":0,"submits":0,"ok":0,"dialog":true,"after":"button#b"}
+8 Enter, document capture, propagation stopped, dialog at once | {"actions":1,"anchor":0,"submits":0,"ok":1,"dialog":true,"after":"button#b"}
+8 Enter, document capture, propagation stopped, dialog in a task | {"actions":1,"anchor":0,"submits":0,"ok":0,"dialog":true,"after":"button#b"}
+8 Space, document capture, propagation stopped, dialog at once | {"actions":1,"anchor":0,"submits":0,"ok":0,"dialog":true,"after":"button#b"}
+8 Space, document capture, propagation stopped, dialog in a task | {"actions":1,"anchor":0,"submits":0,"ok":0,"dialog":true,"after":"button#b"}
+9 r in the text, document capture, stays open | {"actions":1,"anchor":0,"submits":0,"hash":"","open":true,"act":"a#l"}
+9 r in the text, document capture, close() | {"actions":1,"anchor":0,"submits":0,"hash":"","value":"r","open":false,"act":"input#b"}
+9 r in the text, window capture, stays open | {"actions":1,"anchor":0,"submits":0,"hash":"","open":true,"act":"a#l"}
+9 r in the text, window capture, close() | {"actions":1,"anchor":0,"submits":0,"hash":"","value":"r","open":false,"act":"input#b"}
+
+# 7. The architect's probe (.plan/focus-and-state-1/probes/lent-focus.browser.test.ts.txt), K1, K2, K4, K6 and K7, at head
+
+== chromium
+K1 and K2: 66 cases, 0 in which the anchor gets a key event, a click or a submit
+K4 Enter held, the click closes, busy 0, action div , anchor submit | {"actions":1,"anchor":15,"submits":15,"closes":1,"seen":46,"open":false,"act":"button#b"}
+K4 Enter held, the click closes, busy 50, action div , anchor submit | {"actions":1,"anchor":15,"submits":15,"closes":1,"seen":46,"open":false,"act":"button#b"}
+K4 Enter held, the click closes, busy 0, action button , anchor submit | {"actions":1,"anchor":15,"submits":15,"closes":1,"seen":46,"open":false,"act":"button#b"}
+K4 Enter held, the click closes, busy 50, action button , anchor submit | {"actions":1,"anchor":15,"submits":15,"closes":1,"seen":46,"open":false,"act":"button#b"}
+K4 Enter held, the click closes, busy 0, action div persistent, anchor submit | {"actions":1,"anchor":15,"submits":15,"closes":8,"seen":46,"open":true,"act":"button#b"}
+K4 Enter held, the click closes, busy 50, action div persistent, anchor submit | {"actions":1,"anchor":15,"submits":15,"closes":8,"seen":46,"open":true,"act":"button#b"}
+K4 Enter held, the click closes, busy 0, action button persistent, anchor submit | {"actions":1,"anchor":15,"submits":15,"closes":8,"seen":46,"open":true,"act":"button#b"}
+K4 Enter held, the click closes, busy 50, action button persistent, anchor submit | {"actions":1,"anchor":15,"submits":15,"closes":8,"seen":46,"open":true,"act":"button#b"}
+K6 Enter, busy 200, then Escape, anchor input | {"actions":1,"anchor":0,"submits":0,"closes":1,"seen":2,"open":false,"act":"input#b"}
+K6 Enter, busy 200, then Tab, anchor input | {"actions":1,"anchor":0,"submits":0,"closes":0,"seen":0,"open":true,"act":"div#a"}
+K6 Enter, busy 200, then Enter, anchor input | {"actions":1,"anchor":0,"submits":0,"closes":0,"seen":0,"open":true,"act":"div#a"}
+K6 Enter, busy 200, then x, anchor input | {"actions":1,"anchor":0,"submits":0,"closes":0,"seen":0,"open":true,"act":"div#a"}
+K6 Escape clicks the action, anchor submit | {"actions":1,"anchor":0,"submits":0,"closes":1,"seen":1,"open":false,"act":"button#b"}
+K7 Enter, listener on action, anchor submit | {"actions":1,"anchor":1,"submits":1,"closes":0,"seen":1,"open":true,"act":"input#i"}
+K7 Enter, listener on document capture, anchor submit | {"actions":1,"anchor":1,"submits":1,"closes":0,"seen":1,"open":true,"act":"input#i"}
+K7 Space, listener on action, anchor submit | {"actions":1,"anchor":0,"submits":0,"closes":0,"field":" ","seen":0,"open":true,"act":"input#i"}
+K7 Space, listener on document capture, anchor submit | {"actions":1,"anchor":0,"submits":0,"closes":0,"field":" ","seen":0,"open":true,"act":"input#i"}
+
+== firefox
+K1 and K2: 66 cases, 0 in which the anchor gets a key event, a click or a submit
+K4 Enter held, the click closes, busy 0, action div , anchor submit | {"actions":1,"anchor":15,"submits":15,"closes":1,"seen":46,"open":false,"act":"button#b"}
+K4 Enter held, the click closes, busy 50, action div , anchor submit | {"actions":1,"anchor":15,"submits":15,"closes":1,"seen":46,"open":false,"act":"button#b"}
+K4 Enter held, the click closes, busy 0, action button , anchor submit | {"actions":1,"anchor":15,"submits":15,"closes":1,"seen":46,"open":false,"act":"button#b"}
+K4 Enter held, the click closes, busy 50, action button , anchor submit | {"actions":1,"anchor":15,"submits":15,"closes":1,"seen":46,"open":false,"act":"button#b"}
+K4 Enter held, the click closes, busy 0, action div persistent, anchor submit | {"actions":1,"anchor":15,"submits":15,"closes":8,"seen":46,"open":true,"act":"button#b"}
+K4 Enter held, the click closes, busy 50, action div persistent, anchor submit | {"actions":1,"anchor":15,"submits":15,"closes":8,"seen":46,"open":true,"act":"button#b"}
+K4 Enter held, the click closes, busy 0, action button persistent, anchor submit | {"actions":1,"anchor":15,"submits":15,"closes":8,"seen":46,"open":true,"act":"button#b"}
+K4 Enter held, the click closes, busy 50, action button persistent, anchor submit | {"actions":1,"anchor":15,"submits":15,"closes":8,"seen":46,"open":true,"act":"button#b"}
+K6 Enter, busy 200, then Escape, anchor input | {"actions":1,"anchor":0,"submits":0,"closes":1,"seen":2,"open":false,"act":"input#b"}
+K6 Enter, busy 200, then Tab, anchor input | {"actions":1,"anchor":0,"submits":0,"closes":0,"seen":0,"open":true,"act":"div#a"}
+K6 Enter, busy 200, then Enter, anchor input | {"actions":1,"anchor":0,"submits":0,"closes":0,"seen":0,"open":true,"act":"div#a"}
+K6 Enter, busy 200, then x, anchor input | {"actions":1,"anchor":0,"submits":0,"closes":0,"seen":0,"open":true,"act":"div#a"}
+K6 Escape clicks the action, anchor submit | {"actions":1,"anchor":0,"submits":0,"closes":1,"seen":1,"open":false,"act":"button#b"}
+K7 Enter, listener on action, anchor submit | {"actions":1,"anchor":1,"submits":1,"closes":0,"seen":1,"open":true,"act":"input#i"}
+K7 Enter, listener on document capture, anchor submit | {"actions":1,"anchor":1,"submits":1,"closes":0,"seen":1,"open":true,"act":"input#i"}
+K7 Space, listener on action, anchor submit | {"actions":1,"anchor":0,"submits":0,"closes":0,"field":" ","seen":0,"open":true,"act":"input#i"}
+K7 Space, listener on document capture, anchor submit | {"actions":1,"anchor":0,"submits":0,"closes":0,"field":" ","seen":0,"open":true,"act":"input#i"}
+
+== webkit
+K1 and K2: 66 cases, 0 in which the anchor gets a key event, a click or a submit
+K4 Enter held, the click closes, busy 0, action div , anchor submit | {"actions":1,"anchor":15,"submits":15,"closes":1,"seen":46,"open":false,"act":"button#b"}
+K4 Enter held, the click closes, busy 50, action div , anchor submit | {"actions":1,"anchor":15,"submits":15,"closes":1,"seen":46,"open":false,"act":"button#b"}
+K4 Enter held, the click closes, busy 0, action button , anchor submit | {"actions":1,"anchor":15,"submits":15,"closes":1,"seen":46,"open":false,"act":"button#b"}
+K4 Enter held, the click closes, busy 50, action button , anchor submit | {"actions":1,"anchor":15,"submits":15,"closes":1,"seen":46,"open":false,"act":"button#b"}
+K4 Enter held, the click closes, busy 0, action div persistent, anchor submit | {"actions":1,"anchor":15,"submits":15,"closes":8,"seen":46,"open":true,"act":"button#b"}
+K4 Enter held, the click closes, busy 50, action div persistent, anchor submit | {"actions":1,"anchor":15,"submits":15,"closes":8,"seen":46,"open":true,"act":"button#b"}
+K4 Enter held, the click closes, busy 0, action button persistent, anchor submit | {"actions":1,"anchor":15,"submits":15,"closes":8,"seen":46,"open":true,"act":"button#b"}
+K4 Enter held, the click closes, busy 50, action button persistent, anchor submit | {"actions":1,"anchor":15,"submits":15,"closes":8,"seen":46,"open":true,"act":"button#b"}
+K6 Enter, busy 200, then Escape, anchor input | {"actions":1,"anchor":0,"submits":0,"closes":1,"seen":1,"open":false,"act":"input#b"}
+K6 Enter, busy 200, then Tab, anchor input | {"actions":1,"anchor":0,"submits":0,"closes":0,"seen":0,"open":true,"act":"input#i"}
+K6 Enter, busy 200, then Enter, anchor input | {"actions":1,"anchor":0,"submits":0,"closes":0,"seen":0,"open":true,"act":"div#a"}
+K6 Enter, busy 200, then x, anchor input | {"actions":1,"anchor":0,"submits":0,"closes":0,"seen":0,"open":true,"act":"div#a"}
+K6 Escape clicks the action, anchor submit | {"actions":1,"anchor":0,"submits":0,"closes":1,"seen":1,"open":false,"act":"button#b"}
+K7 Enter, listener on action, anchor submit | {"actions":1,"anchor":1,"submits":1,"closes":0,"seen":1,"open":true,"act":"input#i"}
+K7 Enter, listener on document capture, anchor submit | {"actions":1,"anchor":1,"submits":1,"closes":0,"seen":1,"open":true,"act":"input#i"}
+K7 Space, listener on action, anchor submit | {"actions":1,"anchor":0,"submits":0,"closes":0,"field":" ","seen":0,"open":true,"act":"input#i"}
+K7 Space, listener on document capture, anchor submit | {"actions":1,"anchor":0,"submits":0,"closes":0,"field":" ","seen":0,"open":true,"act":"input#i"}

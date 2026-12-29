@@ -1,0 +1,39 @@
+import { it } from 'vitest';
+import { server, userEvent } from 'vitest/browser';
+import '../src/menu/menu.ts'; import '../src/menu/menu-item.ts';
+const wait = async (ms: number) => await new Promise((r) => { setTimeout(r, ms); });
+it('fullscreen over an open menu', async () => {
+  for (const kind of ['mx-menu', 'div popover']) for (const cancel of [true, false]) {
+    document.body.innerHTML = kind === 'mx-menu'
+      ? '<mx-menu id="m"><mx-menu-item id="a">One</mx-menu-item></mx-menu>'
+      : '<div popover id="m"><button id="a">One</button></div>';
+    await wait(100);
+    const m = document.querySelector<HTMLElement>('#m')!;
+    const ev: string[] = [];
+    m.addEventListener('beforetoggle', (e: any) => ev.push('beforetoggle ' + e.newState));
+    m.addEventListener('toggle', (e: any) => ev.push('toggle ' + e.newState));
+    m.showPopover(); await wait(300); ev.length = 0;
+    const a = document.querySelector<HTMLElement>('#a')!;
+    a.addEventListener('click', (e) => { if (cancel) e.preventDefault(); void document.documentElement.requestFullscreen().catch(() => {}); });
+    await userEvent.click(a);
+    await wait(600);
+    console.log('PROBE ' + server.browser + ' ' + kind + (cancel ? ', canceled click' : ', plain click') + ' | ' + JSON.stringify({ full: !!document.fullscreenElement, open: m.matches(':popover-open'), ev }));
+    if (document.fullscreenElement) { await document.exitFullscreen(); await wait(300); }
+  }
+}, 60000);
+it('a dialog over an open menu, and both with popover="manual"', async () => {
+  for (const attr of ['', 'popover="manual"']) for (const what of ['dialog', 'fullscreen']) {
+    document.body.innerHTML = '<mx-menu id="m" ' + attr + '><mx-menu-item id="a">One</mx-menu-item></mx-menu><dialog><button>x</button></dialog>';
+    await wait(100);
+    const m = document.querySelector<HTMLElement>('#m')!, d = document.querySelector('dialog')!;
+    const ev: string[] = [];
+    m.addEventListener('beforetoggle', (e: any) => ev.push('beforetoggle ' + e.newState));
+    m.addEventListener('toggle', (e: any) => ev.push('toggle ' + e.newState));
+    m.showPopover(); await wait(300); ev.length = 0;
+    const a = document.querySelector<HTMLElement>('#a')!;
+    a.addEventListener('click', (e) => { e.preventDefault(); if (what === 'dialog') d.showModal(); else void document.documentElement.requestFullscreen().catch(() => {}); });
+    await userEvent.click(a); await wait(600);
+    console.log('PROBE ' + server.browser + ' mx-menu ' + (attr || 'default') + ', ' + what + ' | ' + JSON.stringify({ full: !!document.fullscreenElement, open: m.matches(':popover-open'), ev }));
+    d.close(); if (document.fullscreenElement) { await document.exitFullscreen(); await wait(300); }
+  }
+}, 60000);

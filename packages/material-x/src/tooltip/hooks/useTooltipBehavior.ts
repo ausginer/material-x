@@ -2,6 +2,7 @@ import { useConnected } from '@ydinjs/core/controllers/useConnected.js';
 import { use, type ControlledElement } from '@ydinjs/core/element.js';
 import { descriptionContext } from '../../core/utils/descriptionContext.ts';
 import { useChildren } from '../../core/utils/useChildren.ts';
+import { useUnreportedClose } from '../../core/utils/useUnreportedClose.ts';
 
 /** What a tooltip element's public members call. */
 export type TooltipControl = Readonly<{
@@ -95,7 +96,8 @@ function getDescribing(slot: HTMLSlotElement): readonly Element[] {
  * opens, it focuses the anchor: the platform returns focus only from a
  * popover's own descendants, and only on a close request or `hidePopover()`.
  * A press outside has already moved focus when the platform closes the
- * tooltip.
+ * tooltip. When it closes during a `keydown`, it also cancels that `keydown`,
+ * so the key doesn't act at the anchor.
  *
  * The anchor's `ariaDescribedByElements` is the text slots' elements, or the
  * forwarded slot of a text that is in no element, that are in the anchor's tree
@@ -154,6 +156,8 @@ export function useTooltipBehavior(
   // Whether the tooltip was open at the pointer's press on the anchor, before
   // an `auto` popover's light dismiss closes it, and until the `click`.
   let openAtPress: boolean | undefined;
+  // The last `keydown` in the tooltip.
+  let lastKeydown: KeyboardEvent | undefined;
 
   const isOpen = () => popover.matches(':popover-open');
 
@@ -457,6 +461,16 @@ export function useTooltipBehavior(
     }
   });
 
+  // The capture phase comes before the page's listeners on the slotted elements,
+  // which can close the tooltip or stop the event.
+  host.addEventListener(
+    'keydown',
+    (event) => {
+      lastKeydown = event;
+    },
+    { capture: true },
+  );
+
   // The popover's `beforetoggle` and `toggle` don't reach the host.
   popover.addEventListener('beforetoggle', ({ newState }) => {
     if (
@@ -468,17 +482,27 @@ export function useTooltipBehavior(
       )
     ) {
       anchor?.focus();
+      // The browser runs a key's default action at the element that has focus
+      // once the `keydown` listeners have run, which is now the anchor: `Enter`
+      // would click a button there (#1203). On a `keydown` whose listeners have
+      // all run, this has no effect.
+      lastKeydown?.preventDefault();
     }
   });
+  const fireClose = () => {
+    host.dispatchEvent(new Event('close'));
+  };
+
   // The platform queues no `toggle` for a popover that is removed from the
   // document while open. It merges the `toggle` events of a popover that shows
   // again before the first has fired, in the same task or in a later one, into
   // one to `open`. Neither fires `close`.
   popover.addEventListener('toggle', ({ newState }) => {
     if (newState === 'closed') {
-      host.dispatchEvent(new Event('close'));
+      fireClose();
     }
   });
+  useUnreportedClose(host, popover, fireClose);
 
   return { isOpen, show, close };
 }

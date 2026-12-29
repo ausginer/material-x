@@ -1,0 +1,65 @@
+
+import { it, vi } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import { clickCentre, centreOf } from '../browser.ts';
+import { deepActiveElement, frameAndTask } from '../tooltip/tooltip.fixtures.ts';
+import { isOpen, markup, open, render } from './fab-menu.fixtures.ts';
+const T = { tags: ['playwright'] };
+const B = '<button id="before" style="position: fixed; top: 0; left: 0">Before</button><iframe id="fr" style="position:fixed;top:40px;left:0;width:80px;height:40px" srcdoc="<button id=q>q</button>"></iframe>';
+const out = (n: string, v: unknown) => console.log('PROBE|' + server.browser + '|' + n + '|' + JSON.stringify(v));
+const setup = async (leave: (i: HTMLElement, m: HTMLElement) => void = (i) => i.remove(), cancel = true) => {
+  const parts = await render(B + markup());
+  const item = parts.items[1]!;
+  item.addEventListener('click', (e) => { if (cancel) e.preventDefault(); leave(item, parts.menu); });
+  await open(parts);
+  const c = vi.fn<() => void>();
+  parts.fab.addEventListener('click', c);
+  item.focus();
+  return { parts, c, n: () => c.mock.calls.length };
+};
+const settleT = async () => { await frameAndTask(); await frameAndTask(); };
+const hold = async (k = 'Enter') => { await commands.keyPress(k); await settleT(); };
+const rep = async (k: string, n = 3) => { for (let i = 0; i < n; i++) await commands.keyPress(k); };
+const onFab = (p: any) => deepActiveElement() === p.fab;
+
+
+const click = async () => { };
+for (const k of ['Enter', 'Space'])
+  it('N1 a closed FAB, held ' + k, T, async () => {
+    const parts = await render(B + markup()); const c = vi.fn(); parts.fab.addEventListener('click', c); parts.fab.focus();
+    await commands.keyPress(k); await rep(k, 4); const a = [c.mock.calls.length, isOpen(parts)]; await commands.keyRelease(k); await settleT();
+    const b = [c.mock.calls.length, isOpen(parts)]; await userEvent.keyboard(k === 'Enter' ? '{Enter}' : '[Space]'); await settleT();
+    out('N1 closed FAB ' + k + ' [held][released][new press]', [a, b, [c.mock.calls.length, isOpen(parts)]]);
+  });
+it('N2 an item that closes, Enter held', T, async () => {
+  const { parts, n } = await setup(() => {}, false); await hold(); const o = [isOpen(parts), onFab(parts)]; await rep('Enter', 5);
+  const a = [n(), isOpen(parts)]; await commands.keyRelease('Enter'); await userEvent.keyboard('{Enter}'); await settleT();
+  out('N2 item closes [closed,fab][held][new press]', [o, a, [n(), isOpen(parts)]]);
+});
+for (const [what, leave, cancel] of [['removed', (i: HTMLElement) => i.remove(), true], ['closes', () => {}, false], ['stays', () => {}, true]] as const)
+  for (const reps of [0, 3])
+    for (const stopped of [false, true])
+      it('N4 ' + what + reps + stopped, T, async () => {
+        const { parts, n } = await setup(leave as never, cancel); const item = parts.items[1]!;
+        const h = (e: KeyboardEvent) => { if (stopped) e.stopPropagation(); if (!e.repeat && e.key === ' ') item.click(); };
+        const ac = new AbortController(); window.addEventListener('keydown', h, { capture: true, signal: ac.signal });
+        await hold('Space'); const f = onFab(parts); await rep('Space', reps); await commands.keyRelease('Space'); await settleT(); ac.abort();
+        const a = [n(), isOpen(parts)];
+        out('N4 Space held since a page keydown clicked the item; item ' + what + ', repeats ' + reps + ', keydown stopped ' + stopped, [f, a]);
+      });
+it('N6 the page stops keydown, Enter held on removed item', T, async () => {
+  const { parts, n } = await setup(); const ac = new AbortController(); window.addEventListener('keydown', (e) => e.stopPropagation(), { capture: true, signal: ac.signal });
+  await hold(); await rep('Enter'); const a = [n(), isOpen(parts)]; await commands.keyRelease('Enter'); await userEvent.keyboard('{Enter}'); await settleT(); ac.abort();
+  out('N6 keydown stopped [held 0,true][new 1,false]', [a, [n(), isOpen(parts)]]);
+});
+it('N8 a page button that focuses the FAB menu, Enter held', T, async () => {
+  const parts = await render(B + markup()); const c = vi.fn(); parts.fab.addEventListener('click', c);
+  const b = document.querySelector<HTMLElement>('#before')!; b.addEventListener('click', () => parts.menu.focus()); b.focus();
+  await commands.keyPress('Enter'); await rep('Enter', 3); const a = [c.mock.calls.length, isOpen(parts)]; await commands.keyRelease('Enter'); await userEvent.keyboard('{Enter}');
+  out('N8 focus by another button [held][new press]', [a, [c.mock.calls.length, isOpen(parts)]]);
+});
+it('N9 held Tab passes the FAB', T, async () => {
+  const { parts } = await setup(); await hold(); await commands.keyRelease('Enter'); document.querySelector<HTMLElement>('#before')!.focus();
+  const seen: unknown[] = []; for (let i = 0; i < 6; i++) { await commands.keyPress('Tab'); seen.push(onFab(parts) ? 'FAB' : document.activeElement?.tagName); } await commands.keyRelease('Tab');
+  out('N9 Tab held', seen);
+});

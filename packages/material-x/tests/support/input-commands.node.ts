@@ -1,6 +1,7 @@
 /**
- * Real pointer input that `userEvent` can't express: a press held across an
- * observation, and a move while it is held. Also the reduced-motion
+ * Real input that `userEvent` can't express: a pointer press held across an
+ * observation, a move while it is held, and the repeats of a held key across an
+ * observation. Also the reduced-motion
  * emulation, which only Playwright performs. Node side; `tests/support/browser-commands.ts` declares these
  * for the browser.
  *
@@ -19,6 +20,11 @@ interface Mouse {
   ): Promise<void>;
   down(options: Readonly<{ button: Button }>): Promise<void>;
   up(options: Readonly<{ button: Button }>): Promise<void>;
+}
+
+interface Keyboard {
+  down(key: string): Promise<void>;
+  up(key: string): Promise<void>;
 }
 
 interface ActionChain {
@@ -41,6 +47,7 @@ interface CdpSession {
 
 interface Page {
   readonly mouse: Mouse;
+  readonly keyboard: Keyboard;
   emulateMedia(options: Readonly<Record<string, string>>): Promise<void>;
   context(): { newCDPSession(page: Page): Promise<CdpSession> };
 }
@@ -146,6 +153,28 @@ export const inputBrowserCommands: Readonly<
       }
 
       await page.emulateMedia({ forcedColors: forced ? 'active' : 'none' });
+    },
+  ),
+  keyPress: defineBrowserCommand<[string]>(
+    async (context, key): Promise<void> => {
+      const { provider, page } = context as unknown as Context;
+
+      if (provider.name !== 'playwright') {
+        throw new Error('keyPress needs Playwright');
+      }
+
+      await page.keyboard.down(key);
+    },
+  ),
+  keyRelease: defineBrowserCommand<[string]>(
+    async (context, key): Promise<void> => {
+      const { provider, page } = context as unknown as Context;
+
+      if (provider.name !== 'playwright') {
+        throw new Error('keyRelease needs Playwright');
+      }
+
+      await page.keyboard.up(key);
     },
   ),
   // `Input.dispatchTouchEvent` goes through Chromium's own gesture recognition,

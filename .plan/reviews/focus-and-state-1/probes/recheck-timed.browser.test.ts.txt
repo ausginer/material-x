@@ -1,0 +1,31 @@
+import { it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import '../src/button/button.ts';
+import '../src/tooltip/rich-tooltip.ts';
+import { nextFrame } from './browser.ts';
+// Keys at the times of a real keyboard: the sender doesn't wait for the page.
+const keys = (commands as any).timedKeys as (steps: Array<[string, string, number]>) => Promise<void>;
+const wait = async (ms: number) => await new Promise((r) => { setTimeout(r, ms); });
+const $ = (s: string): any => document.querySelector(s);
+const act = () => { const e = document.activeElement; return e ? e.localName + (e.id ? '#' + e.id : '') : null; };
+const out = (n: string, v: unknown) => console.log('PROBE ' + server.browser + ' ' + n + ' | ' + JSON.stringify(v));
+const ACTIONS: Record<string, string> = { div: '<div id="a" slot="action" role="button" tabindex="0">Go</div>', button: '<button type="button" id="a" slot="action">Go</button>', 'mx-button': '<mx-button type="button" id="a" slot="action">Go</mx-button>' };
+let ends: AbortController | undefined;
+async function run(name: string, anchor: string, action: string, busy: number, steps: Array<[string, string, number]>, key = 'Enter') {
+  ends?.abort(); ends = new AbortController();
+  document.body.innerHTML = '<form id="f"><mx-rich-tooltip id="t">' + anchor + '<span slot="supporting-text">T</span>' + ACTIONS[action] + '</mx-rich-tooltip></form>';
+  await nextFrame(); await nextFrame();
+  const n = { actions: 0, anchor: 0, submits: 0 }; const at: string[] = [];
+  $('#f').addEventListener('submit', (e: Event) => { e.preventDefault(); n.submits++; }); $('#b').addEventListener('click', () => n.anchor++);
+  $('#a').addEventListener('click', () => { n.actions++; const end = performance.now() + busy; while (performance.now() < end); });
+  if (action === 'div') $('#a').addEventListener('keydown', (e: KeyboardEvent) => { if (e.key === key) $('#a').click(); });
+  window.addEventListener('keydown', (e) => { at.push((e.target as HTMLElement).id); }, { signal: ends.signal, capture: true });
+  $('#t').show(); await wait(250); $('#a').focus(); await keys(steps); await wait(200 + busy);
+  out(name + ', action ' + action + ', click busy ' + busy, { ...n, value: $('#b').value || undefined, keydownsAt: at.join(''), open: $('#t').open, act: act() });
+}
+const SUBMIT = '<button id="b">b</button>', INPUT = '<input id="b">';
+const held = (key: string): Array<[string, string, number]> => [['down', key, 500], ...Array.from({ length: 15 }, (): [string, string, number] => ['down', key, 33]), ['up', key, 0]];
+const twice: Array<[string, string, number]> = [['down', 'Enter', 60], ['up', 'Enter', 60], ['down', 'Enter', 60], ['up', 'Enter', 0]];
+it('held', async () => { for (const a of Object.keys(ACTIONS)) for (const busy of [0, 20, 50, 100]) for (let i = 0; i < 3; i++) await run('T1 Enter held 1 s #' + i, SUBMIT, a, busy, held('Enter')); }, 300000);
+it('twice', async () => { for (const a of Object.keys(ACTIONS)) for (const busy of [0, 50, 200]) for (let i = 0; i < 3; i++) await run('T2 Enter twice, 120 ms apart #' + i, SUBMIT, a, busy, twice); }, 200000);
+it('Space held, an input as the anchor', async () => { for (const busy of [0, 50]) for (let i = 0; i < 2; i++) await run('T3 Space held 1 s, input as the anchor #' + i, INPUT, 'div', busy, held(' '), ' '); }, 60000);

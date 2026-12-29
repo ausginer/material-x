@@ -1,0 +1,687 @@
+PR #1245, the key that closes a rich tooltip: readings by the reviewer, 2026-12-29
+
+Read at 577da0806 in Playwright's Chromium, Firefox and WebKit on Linux, one engine at a time.
+
+# 1. The affected files, unmutated
+MX_TEST_ENGINES=<engine> aube exec just test <files>, in packages/material-x:
+  tests/axe.browser.test.ts
+  tests/button-group/button-group-focus.spec.browser.test.ts
+  tests/button/split-button.browser.test.ts
+  tests/chip/chip.browser.test.ts
+  tests/closing-place.browser.test.ts
+  tests/core/hidden.browser.test.ts
+  tests/core/utils/useFocusVisible.browser.test.ts
+  tests/fab-menu/fab-menu-a11y.browser.test.ts
+  tests/fab-menu/fab-menu.browser.test.ts
+  tests/first-paint.browser.test.ts
+  tests/forwarded-children.browser.test.ts
+  tests/forwarded-slots.browser.test.ts
+  tests/reduced-motion.browser.test.ts
+  tests/tooltip/rich-tooltip.browser.test.ts
+  tests/tooltip/rich-tooltip.spec.browser.test.ts
+  tests/tooltip/tooltip-copy.browser.test.ts
+  tests/tooltip/tooltip-description.browser.test.ts
+  tests/tooltip/tooltip-forwarded.browser.test.ts
+  tests/tooltip/tooltip-motion.browser.test.ts
+  tests/tooltip/tooltip-open-anchor.browser.test.ts
+  tests/tooltip/tooltip-press.browser.test.ts
+  tests/tooltip/tooltip.browser.test.ts
+  tests/tooltip/tooltip.spec.browser.test.ts
+  tests/traits-baseline.browser.test.ts
+
+chromium: 24 files passed; 2110 passed, 2 skipped
+firefox:  22 files passed, 2 skipped; 1838 passed, 11 expected failures, 263 skipped
+webkit:   22 files passed, 2 skipped; 1845 passed, 2 expected failures, 265 skipped
+
+# 2. The mutations of useTooltipBehavior.ts, on tests/tooltip/rich-tooltip.browser.test.ts
+Each was made alone and restored.
+  m1  the line "lastKeydown?.preventDefault();" removed
+  m2  the host's keydown listener with "capture: false"
+  m3  the listener also cancels each keydown that comes while the tooltip is closed
+  m4  the line "anchor?.focus();" removed
+  m5  the cancellation only when lastKeydown.key is "Enter"
+  m6  the listener also cancels each keydown that isn't in the anchor
+  m7  the cancellation for each key but "Tab"
+
+== chromium m1-no-preventDefault exit 1       Tests  4 failed | 96 passed (100)
+mx-rich-tooltip that a key closes from an action (#1203) > should click the submit button once at a second Enter
+mx-rich-tooltip that a key closes from an action (#1203) > should not click a submit button that is the anchor at the Enter whose keydown listener calls click()
+mx-rich-tooltip that a key closes from an action (#1203) > should not click a submit button that is the anchor at the Enter whose keydown listener calls close()
+mx-rich-tooltip that a key closes from an action (#1203) > should type nothing in an <input> that is the anchor at the Space that closes the tooltip
+== chromium m2-bubble-listener exit 1       Tests  4 failed | 96 passed (100)
+mx-rich-tooltip that a key closes from an action (#1203) > should click the submit button once at a second Enter
+mx-rich-tooltip that a key closes from an action (#1203) > should not click a submit button that is the anchor at the Enter whose keydown listener calls click()
+mx-rich-tooltip that a key closes from an action (#1203) > should not click a submit button that is the anchor at the Enter whose keydown listener calls close()
+mx-rich-tooltip that a key closes from an action (#1203) > should type nothing in an <input> that is the anchor at the Space that closes the tooltip
+== chromium m3-cancels-later-keys exit 1       Tests  1 failed | 99 passed (100)
+mx-rich-tooltip that a key closes from an action (#1203) > should click the submit button once at a second Enter
+== chromium m4-no-anchor-focus exit 1       Tests  7 failed | 93 passed (100)
+mx-rich-tooltip focus order (T14) > should close on Escape on an action and focus the anchor
+mx-rich-tooltip focus order (T14) > should focus the anchor on close() with focus on an action
+mx-rich-tooltip focus order (T14) > should focus the anchor when a plain tooltip that opens on hover closes it with focus on an action
+mx-rich-tooltip that a key closes from an action (#1203) > should click the submit button once at a second Enter
+mx-rich-tooltip that a key closes from an action (#1203) > should not click a submit button that is the anchor at the Enter whose keydown listener calls click()
+mx-rich-tooltip that a key closes from an action (#1203) > should not click a submit button that is the anchor at the Enter whose keydown listener calls close()
+mx-rich-tooltip that a key closes from an action (#1203) > should type nothing in an <input> that is the anchor at the Space that closes the tooltip
+== chromium m5-Enter-only exit 1       Tests  1 failed | 99 passed (100)
+mx-rich-tooltip that a key closes from an action (#1203) > should type nothing in an <input> that is the anchor at the Space that closes the tooltip
+== chromium m6-cancels-every-key-in-tooltip exit 1       Tests  3 failed | 97 passed (100)
+mx-rich-tooltip focus order (T14) > should close on Escape on an action and focus the anchor
+mx-rich-tooltip focus order (T14) > should go back the same way by Shift+Tab
+mx-rich-tooltip focus order (T14) > should reach the anchor, the two actions and the page button by Tab, and stay open until 1500 ms after focus leaves
+== chromium m7-Tab-not-canceled exit 0       Tests  100 passed (100)
+== firefox m1-no-preventDefault exit 1       Tests  4 failed | 88 passed | 8 skipped (100)
+mx-rich-tooltip that a key closes from an action (#1203) > should click the submit button once at a second Enter
+mx-rich-tooltip that a key closes from an action (#1203) > should not click a submit button that is the anchor at the Enter whose keydown listener calls click()
+mx-rich-tooltip that a key closes from an action (#1203) > should not click a submit button that is the anchor at the Enter whose keydown listener calls close()
+mx-rich-tooltip that a key closes from an action (#1203) > should type nothing in an <input> that is the anchor at the Space that closes the tooltip
+== firefox m2-bubble-listener exit 1       Tests  4 failed | 88 passed | 8 skipped (100)
+mx-rich-tooltip that a key closes from an action (#1203) > should click the submit button once at a second Enter
+mx-rich-tooltip that a key closes from an action (#1203) > should not click a submit button that is the anchor at the Enter whose keydown listener calls click()
+mx-rich-tooltip that a key closes from an action (#1203) > should not click a submit button that is the anchor at the Enter whose keydown listener calls close()
+mx-rich-tooltip that a key closes from an action (#1203) > should type nothing in an <input> that is the anchor at the Space that closes the tooltip
+== firefox m3-cancels-later-keys exit 1       Tests  1 failed | 91 passed | 8 skipped (100)
+mx-rich-tooltip that a key closes from an action (#1203) > should click the submit button once at a second Enter
+== firefox m4-no-anchor-focus exit 1       Tests  7 failed | 85 passed | 8 skipped (100)
+mx-rich-tooltip focus order (T14) > should close on Escape on an action and focus the anchor
+mx-rich-tooltip focus order (T14) > should focus the anchor on close() with focus on an action
+mx-rich-tooltip focus order (T14) > should focus the anchor when a plain tooltip that opens on hover closes it with focus on an action
+mx-rich-tooltip that a key closes from an action (#1203) > should click the submit button once at a second Enter
+mx-rich-tooltip that a key closes from an action (#1203) > should not click a submit button that is the anchor at the Enter whose keydown listener calls click()
+mx-rich-tooltip that a key closes from an action (#1203) > should not click a submit button that is the anchor at the Enter whose keydown listener calls close()
+mx-rich-tooltip that a key closes from an action (#1203) > should type nothing in an <input> that is the anchor at the Space that closes the tooltip
+== firefox m5-Enter-only exit 1       Tests  1 failed | 91 passed | 8 skipped (100)
+mx-rich-tooltip that a key closes from an action (#1203) > should type nothing in an <input> that is the anchor at the Space that closes the tooltip
+== firefox m6-cancels-every-key-in-tooltip exit 1       Tests  3 failed | 89 passed | 8 skipped (100)
+mx-rich-tooltip focus order (T14) > should close on Escape on an action and focus the anchor
+mx-rich-tooltip focus order (T14) > should go back the same way by Shift+Tab
+mx-rich-tooltip focus order (T14) > should reach the anchor, the two actions and the page button by Tab, and stay open until 1500 ms after focus leaves
+== firefox m7-Tab-not-canceled exit 0       Tests  92 passed | 8 skipped (100)
+== webkit m1-no-preventDefault exit 1       Tests  4 failed | 88 passed | 8 skipped (100)
+mx-rich-tooltip that a key closes from an action (#1203) > should click the submit button once at a second Enter
+mx-rich-tooltip that a key closes from an action (#1203) > should not click a submit button that is the anchor at the Enter whose keydown listener calls click()
+mx-rich-tooltip that a key closes from an action (#1203) > should not click a submit button that is the anchor at the Enter whose keydown listener calls close()
+mx-rich-tooltip that a key closes from an action (#1203) > should type nothing in an <input> that is the anchor at the Space that closes the tooltip
+== webkit m2-bubble-listener exit 1       Tests  4 failed | 88 passed | 8 skipped (100)
+mx-rich-tooltip that a key closes from an action (#1203) > should click the submit button once at a second Enter
+mx-rich-tooltip that a key closes from an action (#1203) > should not click a submit button that is the anchor at the Enter whose keydown listener calls click()
+mx-rich-tooltip that a key closes from an action (#1203) > should not click a submit button that is the anchor at the Enter whose keydown listener calls close()
+mx-rich-tooltip that a key closes from an action (#1203) > should type nothing in an <input> that is the anchor at the Space that closes the tooltip
+== webkit m3-cancels-later-keys exit 1       Tests  1 failed | 91 passed | 8 skipped (100)
+mx-rich-tooltip that a key closes from an action (#1203) > should click the submit button once at a second Enter
+== webkit m4-no-anchor-focus exit 1       Tests  7 failed | 85 passed | 8 skipped (100)
+mx-rich-tooltip focus order (T14) > should close on Escape on an action and focus the anchor
+mx-rich-tooltip focus order (T14) > should focus the anchor on close() with focus on an action
+mx-rich-tooltip focus order (T14) > should focus the anchor when a plain tooltip that opens on hover closes it with focus on an action
+mx-rich-tooltip that a key closes from an action (#1203) > should click the submit button once at a second Enter
+mx-rich-tooltip that a key closes from an action (#1203) > should not click a submit button that is the anchor at the Enter whose keydown listener calls click()
+mx-rich-tooltip that a key closes from an action (#1203) > should not click a submit button that is the anchor at the Enter whose keydown listener calls close()
+mx-rich-tooltip that a key closes from an action (#1203) > should type nothing in an <input> that is the anchor at the Space that closes the tooltip
+== webkit m5-Enter-only exit 1       Tests  1 failed | 91 passed | 8 skipped (100)
+mx-rich-tooltip that a key closes from an action (#1203) > should type nothing in an <input> that is the anchor at the Space that closes the tooltip
+== webkit m6-cancels-every-key-in-tooltip exit 1       Tests  3 failed | 89 passed | 8 skipped (100)
+mx-rich-tooltip focus order (T14) > should close on Escape on an action and focus the anchor
+mx-rich-tooltip focus order (T14) > should go back the same way by Shift+Tab
+mx-rich-tooltip focus order (T14) > should reach the anchor, the two actions and the page button by Tab, and stay open until 1500 ms after focus leaves
+== webkit m7-Tab-not-canceled exit 0       Tests  92 passed | 8 skipped (100)
+
+# 3. The probe of the closing key, on the head and with the hook of 57a768c18
+Probe: ../probes/closing-key-proof.browser.test.ts.txt, copied to packages/material-x/tests/ and removed after the runs.
+"head" is the unit's hook, "base" the hook of 57a768c18. One line when the three engines agree, and otherwise C, F and W
+for Chromium, Firefox and WebKit. "b" is the anchor, "a" the action. "prevented" is defaultPrevented as a listener on
+<body> reads it. In part B, "path" is the focus after each of three presses. What comes after the page's last or first
+button there, "body", "last" or "next", is the browser's and varies between runs.
+In part A, "details" says nothing about focus: <details> itself takes none. In part C, the <mx-button> action has no
+type="button", so its own click submits the form, on both hooks.
+
+A button submit "{Enter}"
+   head {"clicks":0,"submits":0,"value":"","hash":"","state":false,"open":false,"focus":"b"}
+   base {"clicks":1,"submits":1,"value":"","hash":"","state":false,"open":false,"focus":"b"}
+A button submit " "
+   head {"clicks":0,"submits":0,"value":"","hash":"","state":false,"open":false,"focus":"b"}
+   base same
+A input "{Enter}"
+   head {"clicks":0,"submits":0,"value":"x","checked":false,"hash":"","state":false,"open":false,"focus":"b"}
+   base {"clicks":0,"submits":1,"value":"x","checked":false,"hash":"","state":false,"open":false,"focus":"b"}
+A input " "
+   head {"clicks":0,"submits":0,"value":"x","checked":false,"hash":"","state":false,"open":false,"focus":"b"}
+   base C {"clicks":0,"submits":0,"value":" x","checked":false,"hash":"","state":false,"open":false,"focus":"b"}
+      F {"clicks":0,"submits":0,"value":" x","checked":false,"hash":"","state":false,"open":false,"focus":"b"}
+      W {"clicks":0,"submits":0,"value":" ","checked":false,"hash":"","state":false,"open":false,"focus":"b"}
+A input "a"
+   head {"clicks":0,"submits":0,"value":"x","checked":false,"hash":"","state":false,"open":false,"focus":"b"}
+   base C {"clicks":0,"submits":0,"value":"ax","checked":false,"hash":"","state":false,"open":false,"focus":"b"}
+      F {"clicks":0,"submits":0,"value":"ax","checked":false,"hash":"","state":false,"open":false,"focus":"b"}
+      W {"clicks":0,"submits":0,"value":"a","checked":false,"hash":"","state":false,"open":false,"focus":"b"}
+A input "{Backspace}"
+   head {"clicks":0,"submits":0,"value":"x","checked":false,"hash":"","state":false,"open":false,"focus":"b"}
+   base C {"clicks":0,"submits":0,"value":"x","checked":false,"hash":"","state":false,"open":false,"focus":"b"}
+      F {"clicks":0,"submits":0,"value":"x","checked":false,"hash":"","state":false,"open":false,"focus":"b"}
+      W {"clicks":0,"submits":0,"value":"","checked":false,"hash":"","state":false,"open":false,"focus":"b"}
+A textarea "{Enter}"
+   head {"clicks":0,"submits":0,"value":"x","hash":"","state":false,"open":false,"focus":"b"}
+   base {"clicks":0,"submits":0,"value":"\nx","hash":"","state":false,"open":false,"focus":"b"}
+A textarea " "
+   head {"clicks":0,"submits":0,"value":"x","hash":"","state":false,"open":false,"focus":"b"}
+   base {"clicks":0,"submits":0,"value":" x","hash":"","state":false,"open":false,"focus":"b"}
+A textarea "a"
+   head {"clicks":0,"submits":0,"value":"x","hash":"","state":false,"open":false,"focus":"b"}
+   base {"clicks":0,"submits":0,"value":"ax","hash":"","state":false,"open":false,"focus":"b"}
+A checkbox "{Enter}"
+   head {"clicks":0,"submits":0,"value":"on","checked":false,"hash":"","state":false,"open":false,"focus":"b"}
+   base same
+A checkbox " "
+   head {"clicks":0,"submits":0,"value":"on","checked":false,"hash":"","state":false,"open":false,"focus":"b"}
+   base same
+A link "{Enter}"
+   head {"clicks":0,"submits":0,"hash":"","state":false,"open":false,"focus":"b"}
+   base C {"clicks":0,"submits":0,"hash":"","state":false,"open":false,"focus":"b"}
+      F {"clicks":1,"submits":0,"hash":"#went","state":false,"open":false,"focus":"b"}
+      W {"clicks":0,"submits":0,"hash":"","state":false,"open":false,"focus":"b"}
+A link " "
+   head {"clicks":0,"submits":0,"hash":"","state":false,"open":false,"focus":"b"}
+   base same
+A details "{Enter}"
+   head {"clicks":0,"submits":0,"detailsOpen":false,"hash":"","state":false,"open":false,"focus":"body"}
+   base same
+A details " "
+   head {"clicks":0,"submits":0,"detailsOpen":false,"hash":"","state":false,"open":false,"focus":"body"}
+   base same
+A select "{Enter}"
+   head {"clicks":0,"submits":0,"value":"1","hash":"","state":false,"open":false,"focus":"b"}
+   base same
+A select " "
+   head {"clicks":0,"submits":0,"value":"1","hash":"","state":false,"open":false,"focus":"b"}
+   base same
+A select "{ArrowDown}"
+   head {"clicks":0,"submits":0,"value":"1","hash":"","state":false,"open":false,"focus":"b"}
+   base same
+A mx-button submit "{Enter}"
+   head {"clicks":0,"submits":0,"hash":"","state":false,"open":false,"focus":"b"}
+   base {"clicks":1,"submits":1,"hash":"","state":false,"open":false,"focus":"b"}
+A mx-button submit " "
+   head {"clicks":0,"submits":0,"hash":"","state":false,"open":false,"focus":"b"}
+   base same
+A mx-icon-button "{Enter}"
+   head {"clicks":0,"submits":0,"hash":"","state":false,"open":false,"focus":"b"}
+   base {"clicks":1,"submits":1,"hash":"","state":false,"open":false,"focus":"b"}
+A mx-icon-button " "
+   head {"clicks":0,"submits":0,"hash":"","state":false,"open":false,"focus":"b"}
+   base same
+A mx-checkbox "{Enter}"
+   head {"clicks":0,"submits":0,"value":null,"checked":false,"hash":"","state":false,"open":false,"focus":"b"}
+   base same
+A mx-checkbox " "
+   head {"clicks":0,"submits":0,"value":null,"checked":false,"hash":"","state":false,"open":false,"focus":"b"}
+   base same
+A mx-switch "{Enter}"
+   head {"clicks":0,"submits":0,"value":null,"checked":false,"hash":"","state":false,"open":false,"focus":"b"}
+   base same
+A mx-switch " "
+   head {"clicks":0,"submits":0,"value":null,"checked":false,"hash":"","state":false,"open":false,"focus":"b"}
+   base same
+A mx-select "{Enter}"
+   head {"clicks":0,"submits":0,"value":null,"hash":"","state":false,"open":false,"focus":"b"}
+   base same
+A mx-select " "
+   head {"clicks":0,"submits":0,"value":null,"hash":"","state":false,"open":false,"focus":"b"}
+   base same
+A mx-select "{ArrowDown}"
+   head {"clicks":0,"submits":0,"value":null,"hash":"","state":false,"open":false,"focus":"b"}
+   base same
+A mx-text-field "{Enter}"
+   head {"clicks":0,"submits":0,"value":"","hash":"","state":false,"open":false,"focus":"b"}
+   base {"clicks":0,"submits":1,"value":"","hash":"","state":false,"open":false,"focus":"b"}
+A mx-text-field " "
+   head {"clicks":0,"submits":0,"value":"","hash":"","state":false,"open":false,"focus":"b"}
+   base {"clicks":0,"submits":0,"value":" ","hash":"","state":false,"open":false,"focus":"b"}
+A mx-text-field "a"
+   head {"clicks":0,"submits":0,"value":"","hash":"","state":false,"open":false,"focus":"b"}
+   base {"clicks":0,"submits":0,"value":"a","hash":"","state":false,"open":false,"focus":"b"}
+B button submit, transient, no listener, Tab
+   head {"path":["next (open)","last (open)","body (open)"],"clicks":0,"submits":0}
+   base same
+B button submit, transient, no listener, Shift+Tab
+   head C {"path":["b (open)","before (open)","last (open)"],"clicks":0,"submits":0}
+      F {"path":["b (open)","before (open)","body (open)"],"clicks":0,"submits":0}
+      W {"path":["b (open)","before (open)","body (open)"],"clicks":0,"submits":0}
+   base same
+B button submit, persistent, no listener, Tab
+   head C {"path":["next (open)","last (open)","body (open)"],"clicks":0,"submits":0}
+      F {"path":["next (open)","last (open)","last (open)"],"clicks":0,"submits":0}
+      W {"path":["next (open)","last (open)","body (open)"],"clicks":0,"submits":0}
+   base same
+B button submit, persistent, no listener, Shift+Tab
+   head C {"path":["b (open)","before (open)","last (open)"],"clicks":0,"submits":0}
+      F {"path":["b (open)","before (open)","body (open)"],"clicks":0,"submits":0}
+      W {"path":["b (open)","before (open)","body (open)"],"clicks":0,"submits":0}
+   base same
+B button submit, transient, closes on Tab, Tab
+   head {"path":["b","next","last"],"clicks":0,"submits":0}
+   base C {"path":["next","last","body"],"clicks":0,"submits":0}
+      F {"path":["next","last","last"],"clicks":0,"submits":0}
+      W {"path":["next","last","body"],"clicks":0,"submits":0}
+B button submit, transient, closes on Tab, Shift+Tab
+   head {"path":["b","before","body"],"clicks":0,"submits":0}
+   base C {"path":["before","last","next"],"clicks":0,"submits":0}
+      F {"path":["before","body","last"],"clicks":0,"submits":0}
+      W {"path":["before","body","last"],"clicks":0,"submits":0}
+B button submit, persistent, closes on Tab, Tab
+   head {"path":["b","next","last"],"clicks":0,"submits":0}
+   base C {"path":["next","last","body"],"clicks":0,"submits":0}
+      F {"path":["next","last","last"],"clicks":0,"submits":0}
+      W {"path":["next","last","body"],"clicks":0,"submits":0}
+B button submit, persistent, closes on Tab, Shift+Tab
+   head {"path":["b","before","body"],"clicks":0,"submits":0}
+   base C {"path":["before","last","next"],"clicks":0,"submits":0}
+      F {"path":["before","body","last"],"clicks":0,"submits":0}
+      W {"path":["before","body","last"],"clicks":0,"submits":0}
+B button submit, transient, closes on any key, Tab
+   head {"path":["b","next","last"],"clicks":0,"submits":0}
+   base C {"path":["next","last","body"],"clicks":0,"submits":0}
+      F {"path":["next","last","last"],"clicks":0,"submits":0}
+      W {"path":["next","last","body"],"clicks":0,"submits":0}
+B button submit, transient, closes on any key, Shift+Tab
+   head {"path":["before","body","last"],"clicks":0,"submits":0}
+   base C {"path":["before","last","next"],"clicks":0,"submits":0}
+      F {"path":["before","body","last"],"clicks":0,"submits":0}
+      W {"path":["before","body","last"],"clicks":0,"submits":0}
+B button submit, persistent, closes on any key, Tab
+   head {"path":["b","next","last"],"clicks":0,"submits":0}
+   base C {"path":["next","last","body"],"clicks":0,"submits":0}
+      F {"path":["next","last","last"],"clicks":0,"submits":0}
+      W {"path":["next","last","body"],"clicks":0,"submits":0}
+B button submit, persistent, closes on any key, Shift+Tab
+   head {"path":["before","body","last"],"clicks":0,"submits":0}
+   base C {"path":["before","last","next"],"clicks":0,"submits":0}
+      F {"path":["before","body","last"],"clicks":0,"submits":0}
+      W {"path":["before","body","last"],"clicks":0,"submits":0}
+B mx-button submit, transient, no listener, Tab
+   head C {"path":["next (open)","last (open)","body (open)"],"clicks":0,"submits":0}
+      F {"path":["next (open)","last (open)","last (open)"],"clicks":0,"submits":0}
+      W {"path":["next (open)","last (open)","body (open)"],"clicks":0,"submits":0}
+   base same
+B mx-button submit, transient, no listener, Shift+Tab
+   head {"path":["b (open)","before (open)","body (open)"],"clicks":0,"submits":0}
+   base C {"path":["b (open)","before (open)","last (open)"],"clicks":0,"submits":0}
+      F {"path":["b (open)","before (open)","body (open)"],"clicks":0,"submits":0}
+      W {"path":["b (open)","before (open)","body (open)"],"clicks":0,"submits":0}
+B mx-button submit, persistent, no listener, Tab
+   head C {"path":["next (open)","last (open)","body (open)"],"clicks":0,"submits":0}
+      F {"path":["next (open)","last (open)","last (open)"],"clicks":0,"submits":0}
+      W {"path":["next (open)","last (open)","body (open)"],"clicks":0,"submits":0}
+   base same
+B mx-button submit, persistent, no listener, Shift+Tab
+   head {"path":["b (open)","before (open)","body (open)"],"clicks":0,"submits":0}
+   base C {"path":["b (open)","before (open)","last (open)"],"clicks":0,"submits":0}
+      F {"path":["b (open)","before (open)","body (open)"],"clicks":0,"submits":0}
+      W {"path":["b (open)","before (open)","body (open)"],"clicks":0,"submits":0}
+B mx-button submit, transient, closes on Tab, Tab
+   head {"path":["b","next","last"],"clicks":0,"submits":0}
+   base C {"path":["next","last","body"],"clicks":0,"submits":0}
+      F {"path":["next","last","last"],"clicks":0,"submits":0}
+      W {"path":["next","last","body"],"clicks":0,"submits":0}
+B mx-button submit, transient, closes on Tab, Shift+Tab
+   head C {"path":["b","before","last"],"clicks":0,"submits":0}
+      F {"path":["b","before","body"],"clicks":0,"submits":0}
+      W {"path":["b","before","body"],"clicks":0,"submits":0}
+   base C {"path":["before","last","next"],"clicks":0,"submits":0}
+      F {"path":["before","body","last"],"clicks":0,"submits":0}
+      W {"path":["before","body","last"],"clicks":0,"submits":0}
+B mx-button submit, persistent, closes on Tab, Tab
+   head {"path":["b","next","last"],"clicks":0,"submits":0}
+   base C {"path":["next","last","body"],"clicks":0,"submits":0}
+      F {"path":["next","last","last"],"clicks":0,"submits":0}
+      W {"path":["next","last","body"],"clicks":0,"submits":0}
+B mx-button submit, persistent, closes on Tab, Shift+Tab
+   head {"path":["b","before","body"],"clicks":0,"submits":0}
+   base C {"path":["before","last","next"],"clicks":0,"submits":0}
+      F {"path":["before","body","last"],"clicks":0,"submits":0}
+      W {"path":["before","body","last"],"clicks":0,"submits":0}
+B mx-button submit, transient, closes on any key, Tab
+   head {"path":["b","next","last"],"clicks":0,"submits":0}
+   base C {"path":["next","last","body"],"clicks":0,"submits":0}
+      F {"path":["next","last","last"],"clicks":0,"submits":0}
+      W {"path":["next","last","body"],"clicks":0,"submits":0}
+B mx-button submit, transient, closes on any key, Shift+Tab
+   head {"path":["before","body","last"],"clicks":0,"submits":0}
+   base C {"path":["before","last","next"],"clicks":0,"submits":0}
+      F {"path":["before","body","last"],"clicks":0,"submits":0}
+      W {"path":["before","body","last"],"clicks":0,"submits":0}
+B mx-button submit, persistent, closes on any key, Tab
+   head {"path":["b","next","last"],"clicks":0,"submits":0}
+   base C {"path":["next","last","body"],"clicks":0,"submits":0}
+      F {"path":["next","last","last"],"clicks":0,"submits":0}
+      W {"path":["next","last","body"],"clicks":0,"submits":0}
+B mx-button submit, persistent, closes on any key, Shift+Tab
+   head {"path":["before","body","last"],"clicks":0,"submits":0}
+   base C {"path":["before","last","next"],"clicks":0,"submits":0}
+      F {"path":["before","body","last"],"clicks":0,"submits":0}
+      W {"path":["before","body","last"],"clicks":0,"submits":0}
+B input, transient, no listener, Tab
+   head C {"path":["next (open)","last (open)","body (open)"],"clicks":0,"submits":0}
+      F {"path":["next (open)","last (open)","last (open)"],"clicks":0,"submits":0}
+      W {"path":["next (open)","last (open)","body (open)"],"clicks":0,"submits":0}
+   base same
+B input, transient, no listener, Shift+Tab
+   head {"path":["b (open)","before (open)","body (open)"],"clicks":0,"submits":0}
+   base C {"path":["b (open)","before (open)","last (open)"],"clicks":0,"submits":0}
+      F {"path":["b (open)","before (open)","body (open)"],"clicks":0,"submits":0}
+      W {"path":["b (open)","before (open)","body (open)"],"clicks":0,"submits":0}
+B input, persistent, no listener, Tab
+   head C {"path":["next (open)","last (open)","body (open)"],"clicks":0,"submits":0}
+      F {"path":["next (open)","last (open)","last (open)"],"clicks":0,"submits":0}
+      W {"path":["next (open)","last (open)","body (open)"],"clicks":0,"submits":0}
+   base same
+B input, persistent, no listener, Shift+Tab
+   head {"path":["b (open)","before (open)","body (open)"],"clicks":0,"submits":0}
+   base C {"path":["b (open)","before (open)","last (open)"],"clicks":0,"submits":0}
+      F {"path":["b (open)","before (open)","body (open)"],"clicks":0,"submits":0}
+      W {"path":["b (open)","before (open)","body (open)"],"clicks":0,"submits":0}
+B input, transient, closes on Tab, Tab
+   head {"path":["b","next","last"],"clicks":0,"submits":0}
+   base C {"path":["next","last","body"],"clicks":0,"submits":0}
+      F {"path":["next","last","last"],"clicks":0,"submits":0}
+      W {"path":["next","last","body"],"clicks":0,"submits":0}
+B input, transient, closes on Tab, Shift+Tab
+   head {"path":["b","before","body"],"clicks":0,"submits":0}
+   base C {"path":["before","last","next"],"clicks":0,"submits":0}
+      F {"path":["before","body","b (open)"],"clicks":0,"submits":0}
+      W {"path":["before","body","last"],"clicks":0,"submits":0}
+B input, persistent, closes on Tab, Tab
+   head {"path":["b","next","last"],"clicks":0,"submits":0}
+   base C {"path":["next","last","body"],"clicks":0,"submits":0}
+      F {"path":["next","last","last"],"clicks":0,"submits":0}
+      W {"path":["next","last","body"],"clicks":0,"submits":0}
+B input, persistent, closes on Tab, Shift+Tab
+   head C {"path":["b","before","last"],"clicks":0,"submits":0}
+      F {"path":["b","before","body"],"clicks":0,"submits":0}
+      W {"path":["b","before","body"],"clicks":0,"submits":0}
+   base C {"path":["before","last","next"],"clicks":0,"submits":0}
+      F {"path":["before","body","b"],"clicks":0,"submits":0}
+      W {"path":["before","body","last"],"clicks":0,"submits":0}
+B input, transient, closes on any key, Tab
+   head {"path":["b","next","last"],"clicks":0,"submits":0}
+   base C {"path":["next","last","body"],"clicks":0,"submits":0}
+      F {"path":["next","last","last"],"clicks":0,"submits":0}
+      W {"path":["next","last","body"],"clicks":0,"submits":0}
+B input, transient, closes on any key, Shift+Tab
+   head C {"path":["before","body","last"],"clicks":0,"submits":0}
+      F {"path":["before","body","b (open)"],"clicks":0,"submits":0}
+      W {"path":["before","body","last"],"clicks":0,"submits":0}
+   base C {"path":["before","last","next"],"clicks":0,"submits":0}
+      F {"path":["before","body","b (open)"],"clicks":0,"submits":0}
+      W {"path":["before","body","last"],"clicks":0,"submits":0}
+B input, persistent, closes on any key, Tab
+   head {"path":["b","next","last"],"clicks":0,"submits":0}
+   base C {"path":["next","last","body"],"clicks":0,"submits":0}
+      F {"path":["next","last","last"],"clicks":0,"submits":0}
+      W {"path":["next","last","body"],"clicks":0,"submits":0}
+B input, persistent, closes on any key, Shift+Tab
+   head C {"path":["before","body","last"],"clicks":0,"submits":0}
+      F {"path":["before","body","b"],"clicks":0,"submits":0}
+      W {"path":["before","body","last"],"clicks":0,"submits":0}
+   base C {"path":["before","last","next"],"clicks":0,"submits":0}
+      F {"path":["before","body","b"],"clicks":0,"submits":0}
+      W {"path":["before","body","last"],"clicks":0,"submits":0}
+B Tab held, keydowns: 2
+   head {"focus":"next","open":false}
+   base {"focus":"last","open":false}
+B Tab held, keydowns: 3
+   head {"focus":"last","open":false}
+   base C {"focus":"body","open":false}
+      F {"focus":"last","open":false}
+      W {"focus":"body","open":false}
+B from Before, Tab five times, the action closes on Tab
+   head {"path":["b (open)","a (open)","b","next","last"]}
+   base {"path":["b (open)","a (open)","next","last","body"]}
+C button "{Enter}" keydown closes
+   head {"clicks":0,"submits":0,"actionClicks":0,"prevented":["Enter:true"],"hash":"","open":false,"focus":"b"}
+   base {"clicks":1,"submits":1,"actionClicks":0,"prevented":["Enter:false"],"hash":"","open":false,"focus":"b"}
+C button "{Enter}" click closes
+   head {"clicks":0,"submits":0,"actionClicks":1,"prevented":["Enter:false"],"hash":"","open":false,"focus":"b"}
+   base same
+C button " " keydown closes
+   head {"clicks":0,"submits":0,"actionClicks":0,"prevented":[" :true"],"hash":"","open":false,"focus":"b"}
+   base {"clicks":0,"submits":0,"actionClicks":0,"prevented":[" :false"],"hash":"","open":false,"focus":"b"}
+C button " " click closes
+   head {"clicks":0,"submits":0,"actionClicks":1,"prevented":[" :false"],"hash":"","open":false,"focus":"b"}
+   base same
+C link "{Enter}" keydown closes
+   head {"clicks":0,"submits":0,"actionClicks":0,"prevented":["Enter:true"],"hash":"","open":false,"focus":"b"}
+   base {"clicks":1,"submits":1,"actionClicks":0,"prevented":["Enter:false"],"hash":"","open":false,"focus":"b"}
+C link "{Enter}" click closes
+   head {"clicks":0,"submits":0,"actionClicks":1,"prevented":["Enter:false"],"hash":"#act","open":false,"focus":"b"}
+   base same
+C link " " keydown closes
+   head {"clicks":0,"submits":0,"actionClicks":0,"prevented":[" :true"],"hash":"","open":false,"focus":"b"}
+   base {"clicks":0,"submits":0,"actionClicks":0,"prevented":[" :false"],"hash":"","open":false,"focus":"b"}
+C link " " click closes
+   head {"clicks":0,"submits":0,"actionClicks":0,"prevented":[" :false"],"hash":"","open":true,"focus":"a"}
+   base same
+C mx-button "{Enter}" keydown closes
+   head {"clicks":0,"submits":0,"actionClicks":0,"prevented":["Enter:true"],"hash":"","open":false,"focus":"b"}
+   base {"clicks":1,"submits":1,"actionClicks":0,"prevented":["Enter:false"],"hash":"","open":false,"focus":"b"}
+C mx-button "{Enter}" click closes
+   head {"clicks":0,"submits":1,"actionClicks":1,"prevented":["Enter:false"],"hash":"","open":false,"focus":"b"}
+   base same
+C mx-button " " keydown closes
+   head {"clicks":0,"submits":0,"actionClicks":0,"prevented":[" :true"],"hash":"","open":false,"focus":"b"}
+   base {"clicks":0,"submits":0,"actionClicks":0,"prevented":[" :false"],"hash":"","open":false,"focus":"b"}
+C mx-button " " click closes
+   head {"clicks":0,"submits":1,"actionClicks":1,"prevented":[" :false"],"hash":"","open":false,"focus":"b"}
+   base same
+D stopPropagation, then close, button submit "{Enter}"
+   head {"clicks":0,"submits":0,"actionClicks":0,"prevented":[],"value":"","open":false,"focus":"b"}
+   base {"clicks":1,"submits":1,"actionClicks":0,"prevented":[],"value":"","open":false,"focus":"b"}
+D stopPropagation, then close, button submit " "
+   head {"clicks":0,"submits":0,"actionClicks":0,"prevented":[],"value":"","open":false,"focus":"b"}
+   base same
+D stopPropagation, then close, input "{Enter}"
+   head {"clicks":0,"submits":0,"actionClicks":0,"prevented":[],"value":"x","open":false,"focus":"b"}
+   base {"clicks":0,"submits":1,"actionClicks":0,"prevented":[],"value":"x","open":false,"focus":"b"}
+D stopPropagation, then close, input " "
+   head {"clicks":0,"submits":0,"actionClicks":0,"prevented":[],"value":"x","open":false,"focus":"b"}
+   base C {"clicks":0,"submits":0,"actionClicks":0,"prevented":[],"value":" x","open":false,"focus":"b"}
+      F {"clicks":0,"submits":0,"actionClicks":0,"prevented":[],"value":" x","open":false,"focus":"b"}
+      W {"clicks":0,"submits":0,"actionClicks":0,"prevented":[],"value":" ","open":false,"focus":"b"}
+D close in a microtask, button submit "{Enter}"
+   head C {"clicks":0,"submits":0,"actionClicks":0,"prevented":["Enter:true"],"value":"","open":false,"focus":"b"}
+      F {"clicks":0,"submits":0,"actionClicks":0,"prevented":["Enter:false"],"value":"","open":false,"focus":"b"}
+      W {"clicks":0,"submits":0,"actionClicks":0,"prevented":["Enter:true"],"value":"","open":false,"focus":"b"}
+   base C {"clicks":1,"submits":1,"actionClicks":0,"prevented":["Enter:false"],"value":"","open":false,"focus":"b"}
+      F {"clicks":0,"submits":0,"actionClicks":0,"prevented":["Enter:false"],"value":"","open":false,"focus":"b"}
+      W {"clicks":1,"submits":1,"actionClicks":0,"prevented":["Enter:false"],"value":"","open":false,"focus":"b"}
+D close in a microtask, button submit " "
+   head C {"clicks":0,"submits":0,"actionClicks":0,"prevented":[" :true"],"value":"","open":false,"focus":"b"}
+      F {"clicks":0,"submits":0,"actionClicks":0,"prevented":[" :false"],"value":"","open":false,"focus":"b"}
+      W {"clicks":0,"submits":0,"actionClicks":0,"prevented":[" :true"],"value":"","open":false,"focus":"b"}
+   base {"clicks":0,"submits":0,"actionClicks":0,"prevented":[" :false"],"value":"","open":false,"focus":"b"}
+D close in a microtask, input "{Enter}"
+   head C {"clicks":0,"submits":0,"actionClicks":0,"prevented":["Enter:true"],"value":"x","open":false,"focus":"b"}
+      F {"clicks":0,"submits":0,"actionClicks":0,"prevented":["Enter:false"],"value":"x","open":false,"focus":"b"}
+      W {"clicks":0,"submits":0,"actionClicks":0,"prevented":["Enter:true"],"value":"x","open":false,"focus":"b"}
+   base C {"clicks":0,"submits":1,"actionClicks":0,"prevented":["Enter:false"],"value":"x","open":false,"focus":"b"}
+      F {"clicks":0,"submits":0,"actionClicks":0,"prevented":["Enter:false"],"value":"x","open":false,"focus":"b"}
+      W {"clicks":0,"submits":1,"actionClicks":0,"prevented":["Enter:false"],"value":"x","open":false,"focus":"b"}
+D close in a microtask, input " "
+   head C {"clicks":0,"submits":0,"actionClicks":0,"prevented":[" :true"],"value":"x","open":false,"focus":"b"}
+      F {"clicks":0,"submits":0,"actionClicks":0,"prevented":[" :false"],"value":"x","open":false,"focus":"b"}
+      W {"clicks":0,"submits":0,"actionClicks":0,"prevented":[" :true"],"value":"x","open":false,"focus":"b"}
+   base C {"clicks":0,"submits":0,"actionClicks":0,"prevented":[" :false"],"value":" x","open":false,"focus":"b"}
+      F {"clicks":0,"submits":0,"actionClicks":0,"prevented":[" :false"],"value":"x","open":false,"focus":"b"}
+      W {"clicks":0,"submits":0,"actionClicks":0,"prevented":[" :false"],"value":" ","open":false,"focus":"b"}
+D close in a task, button submit "{Enter}"
+   head {"clicks":0,"submits":0,"actionClicks":0,"prevented":["Enter:false"],"value":"","open":false,"focus":"b"}
+   base same
+D close in a task, button submit " "
+   head {"clicks":0,"submits":0,"actionClicks":0,"prevented":[" :false"],"value":"","open":false,"focus":"b"}
+   base same
+D close in a task, input "{Enter}"
+   head {"clicks":0,"submits":0,"actionClicks":0,"prevented":["Enter:false"],"value":"x","open":false,"focus":"b"}
+   base same
+D close in a task, input " "
+   head {"clicks":0,"submits":0,"actionClicks":0,"prevented":[" :false"],"value":"x","open":false,"focus":"b"}
+   base same
+D close in a listener on the tooltip, button submit "{Enter}"
+   head {"clicks":0,"submits":0,"actionClicks":0,"prevented":["Enter:true"],"value":"","open":false,"focus":"b"}
+   base {"clicks":1,"submits":1,"actionClicks":0,"prevented":["Enter:false"],"value":"","open":false,"focus":"b"}
+D close in a listener on the tooltip, button submit " "
+   head {"clicks":0,"submits":0,"actionClicks":0,"prevented":[" :true"],"value":"","open":false,"focus":"b"}
+   base {"clicks":0,"submits":0,"actionClicks":0,"prevented":[" :false"],"value":"","open":false,"focus":"b"}
+D close in a listener on the tooltip, input "{Enter}"
+   head {"clicks":0,"submits":0,"actionClicks":0,"prevented":["Enter:true"],"value":"x","open":false,"focus":"b"}
+   base {"clicks":0,"submits":1,"actionClicks":0,"prevented":["Enter:false"],"value":"x","open":false,"focus":"b"}
+D close in a listener on the tooltip, input " "
+   head {"clicks":0,"submits":0,"actionClicks":0,"prevented":[" :true"],"value":"x","open":false,"focus":"b"}
+   base C {"clicks":0,"submits":0,"actionClicks":0,"prevented":[" :false"],"value":" x","open":false,"focus":"b"}
+      F {"clicks":0,"submits":0,"actionClicks":0,"prevented":[" :false"],"value":" x","open":false,"focus":"b"}
+      W {"clicks":0,"submits":0,"actionClicks":0,"prevented":[" :false"],"value":" ","open":false,"focus":"b"}
+D close in a listener on document, button submit "{Enter}"
+   head {"clicks":0,"submits":0,"actionClicks":0,"prevented":["Enter:false"],"value":"","open":false,"focus":"b"}
+   base {"clicks":1,"submits":1,"actionClicks":0,"prevented":["Enter:false"],"value":"","open":false,"focus":"b"}
+D close in a listener on document, button submit " "
+   head {"clicks":0,"submits":0,"actionClicks":0,"prevented":[" :false"],"value":"","open":false,"focus":"b"}
+   base same
+D close in a listener on document, input "{Enter}"
+   head {"clicks":0,"submits":0,"actionClicks":0,"prevented":["Enter:false"],"value":"x","open":false,"focus":"b"}
+   base {"clicks":0,"submits":1,"actionClicks":0,"prevented":["Enter:false"],"value":"x","open":false,"focus":"b"}
+D close in a listener on document, input " "
+   head {"clicks":0,"submits":0,"actionClicks":0,"prevented":[" :false"],"value":"x","open":false,"focus":"b"}
+   base C {"clicks":0,"submits":0,"actionClicks":0,"prevented":[" :false"],"value":" x","open":false,"focus":"b"}
+      F {"clicks":0,"submits":0,"actionClicks":0,"prevented":[" :false"],"value":" x","open":false,"focus":"b"}
+      W {"clicks":0,"submits":0,"actionClicks":0,"prevented":[" :false"],"value":" ","open":false,"focus":"b"}
+D close in a capture listener on document, button submit "{Enter}"
+   head {"clicks":1,"submits":1,"actionClicks":0,"prevented":["Enter:false"],"value":"","open":false,"focus":"b"}
+   base same
+D close in a capture listener on document, button submit " "
+   head {"clicks":0,"submits":0,"actionClicks":0,"prevented":[" :false"],"value":"","open":false,"focus":"b"}
+   base same
+D close in a capture listener on document, input "{Enter}"
+   head {"clicks":0,"submits":1,"actionClicks":0,"prevented":["Enter:false"],"value":"x","open":false,"focus":"b"}
+   base same
+D close in a capture listener on document, input " "
+   head C {"clicks":0,"submits":0,"actionClicks":0,"prevented":[" :false"],"value":" x","open":false,"focus":"b"}
+      F {"clicks":0,"submits":0,"actionClicks":0,"prevented":[" :false"],"value":" x","open":false,"focus":"b"}
+      W {"clicks":0,"submits":0,"actionClicks":0,"prevented":[" :false"],"value":" ","open":false,"focus":"b"}
+   base same
+D close on keypress, button submit "{Enter}"
+   head {"clicks":0,"submits":0,"actionClicks":0,"prevented":["Enter:false"],"value":"","open":false,"focus":"b"}
+   base same
+D close on keypress, button submit " "
+   head {"clicks":0,"submits":0,"actionClicks":0,"prevented":[" :false"],"value":"","open":false,"focus":"b"}
+   base same
+D close on keypress, input "{Enter}"
+   head C {"clicks":0,"submits":0,"actionClicks":0,"prevented":["Enter:false"],"value":"x","open":false,"focus":"b"}
+      F {"clicks":0,"submits":0,"actionClicks":0,"prevented":["Enter:false"],"value":"x","open":false,"focus":"b"}
+      W {"clicks":0,"submits":1,"actionClicks":0,"prevented":["Enter:false"],"value":"x","open":false,"focus":"b"}
+   base same
+D close on keypress, input " "
+   head C {"clicks":0,"submits":0,"actionClicks":0,"prevented":[" :false"],"value":" x","open":false,"focus":"b"}
+      F {"clicks":0,"submits":0,"actionClicks":0,"prevented":[" :false"],"value":"x","open":false,"focus":"b"}
+      W {"clicks":0,"submits":0,"actionClicks":0,"prevented":[" :false"],"value":" ","open":false,"focus":"b"}
+   base same
+D close on keyup, button submit "{Enter}"
+   head {"clicks":0,"submits":0,"actionClicks":0,"prevented":["Enter:false"],"value":"","open":false,"focus":"b"}
+   base same
+D close on keyup, button submit " "
+   head {"clicks":0,"submits":0,"actionClicks":0,"prevented":[" :false"],"value":"","open":false,"focus":"b"}
+   base same
+D close on keyup, input "{Enter}"
+   head {"clicks":0,"submits":0,"actionClicks":0,"prevented":["Enter:false"],"value":"x","open":false,"focus":"b"}
+   base same
+D close on keyup, input " "
+   head {"clicks":0,"submits":0,"actionClicks":0,"prevented":[" :false"],"value":"x","open":false,"focus":"b"}
+   base same
+D a removal of the tooltip, button submit "{Enter}"
+   head {"clicks":0,"submits":0,"actionClicks":0,"prevented":["Enter:false"],"value":"","open":false,"focus":"body"}
+   base same
+D a removal of the tooltip, button submit " "
+   head {"clicks":0,"submits":0,"actionClicks":0,"prevented":[" :false"],"value":"","open":false,"focus":"body"}
+   base same
+D a removal of the tooltip, input "{Enter}"
+   head {"clicks":0,"submits":0,"actionClicks":0,"prevented":["Enter:false"],"value":"x","open":false,"focus":"body"}
+   base same
+D a removal of the tooltip, input " "
+   head {"clicks":0,"submits":0,"actionClicks":0,"prevented":[" :false"],"value":"x","open":false,"focus":"body"}
+   base same
+D a plain show() of a second tooltip, button submit "{Enter}"
+   head {"clicks":0,"submits":0,"actionClicks":0,"prevented":["Enter:true"],"value":"","open":false,"focus":"b"}
+   base {"clicks":1,"submits":1,"actionClicks":0,"prevented":["Enter:false"],"value":"","open":false,"focus":"b"}
+D a plain show() of a second tooltip, button submit " "
+   head {"clicks":0,"submits":0,"actionClicks":0,"prevented":[" :true"],"value":"","open":false,"focus":"b"}
+   base {"clicks":0,"submits":0,"actionClicks":0,"prevented":[" :false"],"value":"","open":false,"focus":"b"}
+D a plain show() of a second tooltip, input "{Enter}"
+   head {"clicks":0,"submits":0,"actionClicks":0,"prevented":["Enter:true"],"value":"x","open":false,"focus":"b"}
+   base {"clicks":0,"submits":1,"actionClicks":0,"prevented":["Enter:false"],"value":"x","open":false,"focus":"b"}
+D a plain show() of a second tooltip, input " "
+   head {"clicks":0,"submits":0,"actionClicks":0,"prevented":[" :true"],"value":"x","open":false,"focus":"b"}
+   base C {"clicks":0,"submits":0,"actionClicks":0,"prevented":[" :false"],"value":" x","open":false,"focus":"b"}
+      F {"clicks":0,"submits":0,"actionClicks":0,"prevented":[" :false"],"value":" x","open":false,"focus":"b"}
+      W {"clicks":0,"submits":0,"actionClicks":0,"prevented":[" :false"],"value":" ","open":false,"focus":"b"}
+E persistent "{Enter}"
+   head {"clicks":0,"open":false,"focus":"b"}
+   base {"clicks":1,"open":true,"focus":"b"}
+E persistent " "
+   head {"clicks":0,"open":false,"focus":"b"}
+   base same
+E persistent "{Enter}{Enter}"
+   head {"clicks":1,"open":true,"focus":"b"}
+   base {"clicks":2,"open":false,"focus":"b"}
+E persistent "{Enter>3/}"
+   head {"clicks":2,"open":false,"focus":"b"}
+   base {"clicks":3,"open":true,"focus":"b"}
+F typing in an <input> action
+   head {"value":"ab c","open":true}
+   base same
+F key a, close() by a script, then Enter
+   head {"clicks":1,"submits":1,"focus":"b"}
+   base same
+F close() by a script while Enter is held, then a new Enter
+   head {"clicks":1,"submits":1,"focus":"b"}
+   base same
+G Escape twice in a <dialog>, no listener
+   head [{"tooltip":false,"dialog":true,"focus":"b"},{"tooltip":false,"dialog":false,"focus":"body"}]
+   base same
+G Escape twice in a <dialog>, the action closes the tooltip on Escape
+   head [{"tooltip":false,"dialog":true,"focus":"b"},{"tooltip":false,"dialog":false,"focus":"body"}]
+   base [{"tooltip":false,"dialog":false,"focus":"body"},{"tooltip":false,"dialog":false,"focus":"body"}]
+H an action forwarded through a slot, Enter
+   head {"clicks":0,"open":false,"focus":"b"}
+   base {"clicks":1,"open":false,"focus":"b"}
+I keydown opens a <dialog> "{Enter}"
+   head C {"clicks":0,"inDialog":0,"open":false,"focus":"d"}
+      F {"clicks":0,"inDialog":0,"open":false,"focus":"d"}
+      W {"clicks":0,"inDialog":1,"open":false,"focus":"d"}
+   base {"clicks":0,"inDialog":1,"open":false,"focus":"d"}
+I keydown opens a <dialog> " "
+   head {"clicks":0,"inDialog":0,"open":false,"focus":"d"}
+   base same
+
+# 4. What closes an open menu, and its events
+Probe: ../probes/menu-exceptions.browser.test.ts.txt, whose first part is the architect's. "ev" lists the events after the opening.
+
+PROBE chromium mx-menu, canceled click | {"full":true,"open":false,"ev":["beforetoggle closed","toggle closed"]}
+PROBE chromium mx-menu, plain click | {"full":true,"open":false,"ev":["beforetoggle closed","toggle closed"]}
+PROBE chromium div popover, canceled click | {"full":true,"open":false,"ev":["beforetoggle closed","toggle closed"]}
+PROBE chromium div popover, plain click | {"full":true,"open":false,"ev":["beforetoggle closed","toggle closed"]}
+PROBE chromium mx-menu default, dialog | {"full":false,"open":false,"ev":["beforetoggle closed","toggle closed"]}
+PROBE chromium mx-menu default, fullscreen | {"full":true,"open":false,"ev":["beforetoggle closed","toggle closed"]}
+PROBE chromium mx-menu popover="manual", dialog | {"full":false,"open":true,"ev":[]}
+PROBE chromium mx-menu popover="manual", fullscreen | {"full":true,"open":true,"ev":[]}
+PROBE firefox mx-menu, canceled click | {"full":true,"open":false,"ev":["beforetoggle closed","toggle closed"]}
+PROBE firefox mx-menu, plain click | {"full":true,"open":false,"ev":["beforetoggle closed","toggle closed"]}
+PROBE firefox div popover, canceled click | {"full":true,"open":false,"ev":["beforetoggle closed","toggle closed"]}
+PROBE firefox div popover, plain click | {"full":true,"open":false,"ev":["beforetoggle closed","toggle closed"]}
+PROBE firefox mx-menu default, dialog | {"full":false,"open":false,"ev":["beforetoggle closed","toggle closed"]}
+PROBE firefox mx-menu default, fullscreen | {"full":true,"open":false,"ev":["beforetoggle closed","toggle closed"]}
+PROBE firefox mx-menu popover="manual", dialog | {"full":false,"open":true,"ev":[]}
+PROBE firefox mx-menu popover="manual", fullscreen | {"full":true,"open":true,"ev":[]}
+PROBE webkit mx-menu, canceled click | {"full":true,"open":false,"ev":[]}
+PROBE webkit mx-menu, plain click | {"full":true,"open":false,"ev":["beforetoggle closed","toggle closed"]}
+PROBE webkit div popover, canceled click | {"full":true,"open":false,"ev":[]}
+PROBE webkit div popover, plain click | {"full":true,"open":false,"ev":[]}
+PROBE webkit mx-menu default, dialog | {"full":false,"open":false,"ev":[]}
+PROBE webkit mx-menu default, fullscreen | {"full":true,"open":false,"ev":[]}
+PROBE webkit mx-menu popover="manual", dialog | {"full":false,"open":true,"ev":[]}
+PROBE webkit mx-menu popover="manual", fullscreen | {"full":true,"open":true,"ev":[]}

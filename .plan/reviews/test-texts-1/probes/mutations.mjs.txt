@@ -1,0 +1,24 @@
+
+import { readFileSync, writeFileSync, existsSync, rmSync } from 'node:fs'; import { execSync, spawnSync } from 'node:child_process';
+const R='<root>/packages/site/', S='<scratch>/';
+const ST='src/components/status.ts', CG='src/roadmap/CoverageGlyphs.astro', CFG='zz-review.vitest.config.ts', SET='zz-review.setup.ts';
+const L=[
+ ['planned-and-not-started-swapped',[[ST,"  planned: 'planned',\n  'not-started': 'not started',","  planned: 'not started',\n  'not-started': 'planned',"]]],
+ ['available-and-in-progress-swapped',[[ST,"  available: 'available',\n  'in-progress': 'in progress',","  available: 'in progress',\n  'in-progress': 'available',"]]],
+ ['planned-and-not-started-swapped-in-the-glyphs-alone',[[CG,"{title}: {STATUS_LABELS[status]}","{title}: {STATUS_LABELS[status === 'planned' ? 'not-started' : status === 'not-started' ? 'planned' : status]}"]]],
+ ['planned-and-not-started-swapped-in-the-legend-alone',[[CG,"      {STATUS_LABELS[status]}\n    </li>","      {STATUS_LABELS[status === 'planned' ? 'not-started' : status === 'not-started' ? 'planned' : status]}\n    </li>"]]],
+];
+if (execSync('git status --porcelain -- .',{cwd:R}).toString()) { console.log('dirty'); process.exit(1); }
+writeFileSync(R+SET,"export function setup(p: any): void { for (const k of ['siteBuildFailure','fixtureFailOutput','roadmapFailOutput','iconFailOutput','roadmapIconFailOutput','contentFailOutput','releaseFailOutput','excerptFailOutput','tilesFailOutput','categoriesFailOutput']) p.provide(k, null); }\n");
+writeFileSync(R+CFG,"import { createSiteTestConfig } from '../../.scripts/vitest/vitest-config.ts';\nconst c: any = createSiteTestConfig(new URL('./', import.meta.url));\nfor (const p of c.test.projects) p.test.globalSetup = ['./"+SET+"'];\nexport default c;\n");
+const b=(out,env)=>{const r=spawnSync('aube',['exec','--','astro','build',...(out?['--outDir',out]:[])],{cwd:R,env:{...process.env,ASTRO_TELEMETRY_DISABLED:'1',MX_SNAPSHOT:'off',MX_STAR_COUNT:'',...env},encoding:'utf8',maxBuffer:1e9});return r.status===0?'ok':'failed '+(r.stdout+r.stderr).slice(-600);};
+const build=()=>[b(null,{}),b('tests/fixture/dist/roadmap',{SITE_ROADMAP:'tests/fixture/roadmap'})];
+const rows=()=>{ for (const e of ['chromium','firefox','webkit']) { const out=S+'m.json'; rmSync(out,{force:true}); const r=spawnSync('aube',['exec','--','vitest','run','-c',CFG,'tests/rows/roadmap.node.test.ts','-t','RM5|#1231','--reporter=json','--outputFile.json='+out],{cwd:R,env:{...process.env,MX_TEST_ENGINES:e},encoding:'utf8',maxBuffer:1e9});
+ if(!existsSync(out)){console.log('  no output',(r.stdout+r.stderr).slice(-1500));continue;} const ran=JSON.parse(readFileSync(out,'utf8')).testResults.flatMap(x=>x.assertionResults).filter(x=>x.status==='passed'||x.status==='failed'); const f=ran.filter(x=>x.status==='failed'); console.log('  '+e+': '+f.length+' of '+ran.length+' fail'); for(const x of f) console.log('    x '+x.fullName+' :: '+(x.failureMessages[0]??'').split('\n')[0].slice(0,140)); } };
+try { console.log('unmutated'); console.log('  build',JSON.stringify(build())); rows();
+ for (const [name,eds] of L) { const keep=new Map([ST,CG].map(f=>[f,readFileSync(R+f,'utf8')]));
+  try { let bad=false; for (const [f,a,c] of eds){const s=readFileSync(R+f,'utf8'); if(s.split(a).length!==2){console.log(name,'MATCHES',s.split(a).length-1,f);bad=true;} writeFileSync(R+f,s.replace(a,()=>c));} if(bad) continue;
+    console.log(name); const r=build(); console.log('  build',JSON.stringify(r)); if(r.every(x=>x==='ok')) rows();
+  } finally { for(const [f,s] of keep) writeFileSync(R+f,s); } } }
+finally { console.log('restored build',JSON.stringify(build())); rmSync(R+CFG,{force:true}); rmSync(R+SET,{force:true}); }
+console.log('git:',execSync('git status --porcelain',{cwd:R}).toString()||'clean');

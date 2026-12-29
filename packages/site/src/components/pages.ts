@@ -111,49 +111,37 @@ export function componentPath(address: string): string {
   return `components/${nameOf(address)}/`;
 }
 
-/** Whether a component has a page: it is available and the copy holds its page. */
-export function hasPage({ status, held }: ComponentState): boolean {
-  return status === 'available' && held;
+/** Whether a component has a page: it is available. */
+export function hasPage({ status }: ComponentState): boolean {
+  return status === 'available';
 }
 
 /**
- * The component whose page or spec page a tile leads to, and whose preview it
- * shows: the component that the copy names instead of one that it leaves out,
- * or the component itself.
+ * The path under the site's base that a component's tile leads to: its page, or
+ * its spec page when it has none.
  */
-export function tileTarget(
-  state: ComponentState,
-  states: readonly ComponentState[],
-): ComponentState {
-  const instead = state.held
-    ? undefined
-    : states.find(({ address }) => address === state.instead);
-
-  return instead ?? state;
-}
-
-/** The path under the site's base that a tile leads to. */
-export function tilePath(
-  state: ComponentState,
-  states: readonly ComponentState[],
-): string {
-  const target = tileTarget(state, states);
-
-  return hasPage(target)
-    ? componentPath(target.address)
-    : pagePath(target.address);
+export function tilePath(state: ComponentState): string {
+  return hasPage(state)
+    ? componentPath(state.address)
+    : pagePath(state.address);
 }
 
 async function readComponents(): Promise<Components> {
-  const [states, { pages: specPages }, declarations, entries, icons, sizes] =
-    await Promise.all([
-      readComponentStates(),
-      readSpecCopy(),
-      readDeclarations(),
-      readContentEntries(),
-      readIcons(),
-      readSizes(),
-    ]);
+  const [
+    states,
+    { pages: specPages, replaced },
+    declarations,
+    entries,
+    icons,
+    sizes,
+  ] = await Promise.all([
+    readComponentStates(),
+    readSpecCopy(),
+    readDeclarations(),
+    readContentEntries(),
+    readIcons(),
+    readSizes(),
+  ]);
   const withPage = states.filter(hasPage);
   const stories = await readStories(
     states.flatMap(({ elements }) =>
@@ -164,6 +152,7 @@ async function readComponents(): Promise<Components> {
   checkContent(entries, {
     pages: withPage,
     addresses: states.map(({ address }) => address),
+    replaced,
     attributes: new Map(
       [...declarations].map(([tag, { attributes }]) => [tag, attributes]),
     ),
@@ -242,25 +231,19 @@ async function readComponents(): Promise<Components> {
       next: neighbor(withPage[index + 1]),
     };
   });
-  const previewOf = (address: string) =>
-    entries.get(nameOf(address))?.entry.preview ?? null;
 
   return {
     pages,
-    tiles: states.map((state) => {
-      const target = tileTarget(state, states);
-
-      return {
-        address: state.address,
-        title: state.title,
-        category: state.category,
-        status: state.status,
-        firstElement: state.elements[0] ?? null,
-        href: url(tilePath(state, states)),
-        preview: hasPage(target) ? previewOf(target.address) : null,
-        icon: icons[state.address]!,
-      };
-    }),
+    tiles: states.map((state) => ({
+      address: state.address,
+      title: state.title,
+      category: state.category,
+      status: state.status,
+      firstElement: state.elements[0] ?? null,
+      href: url(tilePath(state)),
+      preview: entries.get(nameOf(state.address))?.entry.preview ?? null,
+      icon: icons[state.address]!,
+    })),
   };
 }
 

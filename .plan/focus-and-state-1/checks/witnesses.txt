@@ -1,0 +1,161 @@
+Witnesses of #1167, #1169, #1170 and #1171, by the implementer, 2026-12-27 and, for
+#1170 property 1, 2026-12-28.
+
+Each part is one change to the source, made alone and restored, with the rows of
+its finding run. The engine is in the line that names the file. No row failed
+for "#1171 button rule for a checked one too" then. The last part has two rows that do.
+
+## #1169 select without the hook
+### webkit tests/select/select.browser.test.ts exit 1
+     × should say that its menu is closed under and after a dialog of showModal(), at once, and open on a press then 1888ms
+     × should say that its menu is closed under and after a dialog of showModal(), after a frame, and open on a press then 1772ms
+     × should say that its menu is closed under and after a dialog of show(), at once, and open on a press then 1295ms
+     × should say that its menu is closed under and after a dialog of show(), after a frame, and open on a press then 1673ms
+AssertionError: expected { isMenuOpen: false, …(4) } to deeply equal { isMenuOpen: false, …(4) }
+Caused by: Error: Matcher did not succeed in time.
+      Tests  4 failed | 290 skipped (294)
+
+## #1169 tooltips without the hook
+### webkit tests/tooltip/tooltip.browser.test.ts exit 1
+     × should fire one close 1542ms
+     × should fire one close 1244ms
+AssertionError: expected +0 to be 1 // Object.is equality
+Caused by: Error: Matcher did not succeed in time.
+      Tests  2 failed | 94 skipped (96)
+
+## #1170 without the hook
+### chromium tests/tooltip/rich-tooltip.browser.test.ts exit 1
+AssertionError: expected <body class="mx-test-body">…(2)</body> to be <mx-button …(2)></mx-button> // Object.is equality
+AssertionError: expected <body class="mx-test-body">…(2)</body> to be <mx-button …(2)></mx-button> // Object.is equality
+AssertionError: expected [ true, …(1) ] to deeply equal [ true, …(1) ]
+      Tests  4 failed | 2 passed | 92 skipped (98)
+
+## #1167 close 100 ms late (must pass)
+### chromium tests/search/search-view.browser.test.ts exit 0
+      Tests  5 passed | 96 skipped (101)
+
+## #1167 no close
+### chromium tests/search/search-view.browser.test.ts exit 1
+     × should fire close once at the host 15910ms
+     × should fire close once at the host 15274ms
+     × should fire close once at the host 15127ms
+     × should fire close once at the host 15200ms
+     × should fire close once at the host 15307ms
+Error: Test timed out in 15000ms.
+      Tests  5 failed | 96 skipped (101)
+
+## #1167 two closes
+### chromium tests/search/search-view.browser.test.ts exit 1
+     × should fire close once at the host 832ms
+     × should fire close once at the host 268ms
+     × should fire close once at the host 254ms
+     × should fire close once at the host 241ms
+     × should fire close once at the host 331ms
+AssertionError: expected "vi.fn()" to be called once, but got 2 times
+      Tests  5 failed | 96 skipped (101)
+
+## #1171 without the rules
+### chromium tests/forced-colors exit 1
+       × should paint it in mx-fab  in the color of an mx-icon there 773ms
+       × should paint it in mx-icon-button  in the color of an mx-icon there 331ms
+       × should paint it in mx-button  in the color of an mx-icon there 340ms
+       × should paint it in mx-assist-chip  in the color of an mx-icon there 323ms
+       × should paint it in mx-input-chip  in the color of an mx-icon there 313ms
+AssertionError: expected 'rgb(255, 255, 255)' to be 'rgb(0, 0, 0)' // Object.is equality
+AssertionError: expected 'rgb(76, 102, 43)' to be 'rgb(0, 0, 0)' // Object.is equality
+AssertionError: expected 'rgb(68, 72, 61)' to be 'rgb(0, 0, 0)' // Object.is equality
+      Tests  5 failed | 4 passed | 215 skipped (224)
+
+## #1171 button rule for a checked one too
+### chromium tests/forced-colors exit 0
+      Tests  9 passed | 215 skipped (224)
+
+## #1170 menu: no hook
+### chromium tests/menu/menu.browser.test.ts exit 1
+AssertionError: expected [ false, …(1) ] to deeply equal [ false, <button …(1)></button> ]
+AssertionError: expected [ true, [ …(1) ], …(1) ] to deeply equal [ true, …(2) ]
+      Tests  6 failed | 3 passed | 91 skipped (100)
+
+## #1170 menu: the element of the last focusin, an item included
+### chromium tests/menu/menu.browser.test.ts exit 1
+     × should return focus to the button when the page focused an item right after showPopover() 468ms
+AssertionError: expected <body class="mx-test-body">…(4)</body> to be <button popovertarget="menu"></button> // Object.is equality
+      Tests  1 failed | 8 passed | 91 skipped (100)
+
+## #1170 menu: no focus given back to the item
+### chromium tests/menu/menu.browser.test.ts exit 1
+     × should have focus on the item, with the menu open, after a click on which a listener called preventDefault() 309ms
+     × should have focus on the item, with the menu open, after a click on which a listener called stopPropagation() 170ms
+AssertionError: expected [ true, …(2) ] to deeply equal [ true, …(2) ]
+      Tests  2 failed | 7 passed | 91 skipped (100)
+
+## #1170 menu: focus given back without a look at where it is
+### chromium tests/menu/menu.browser.test.ts exit 1
+     × should leave focus on a field that the listener of a canceled click focused 346ms
+AssertionError: expected [ true, …(1) ] to deeply equal [ true, <input></input> ]
+      Tests  1 failed | 8 passed | 91 skipped (100)
+
+## #1170 menu: acts whatever has focus
+### chromium tests/menu/menu.browser.test.ts exit 1
+     × should leave focus on a field at a click() of an item by a script 383ms
+AssertionError: expected [ <button …(1)></button>, 1 ] to deeply equal [ <input></input>, +0 ]
+      Tests  1 failed | 8 passed | 91 skipped (100)
+
+## #1170 menu: the element of an earlier opening kept
+### chromium tests/menu/menu.browser.test.ts exit 1
+     × should not focus the button of an earlier opening after a dialog, when nothing had focus at this one 656ms
+AssertionError: expected <button popovertarget="menu"></button> not to be <button popovertarget="menu"></button> // Object.is equality
+      Tests  1 failed | 8 passed | 91 skipped (100)
+
+# The repairs of a canceled mousedown (#1170) and of a checked button (#1171), 2026-12-28
+
+## #1170 rich tooltip: the condition on event.detail alone, as before
+### chromium tests/tooltip/rich-tooltip.browser.test.ts exit 1
+AssertionError: expected [ true, 1, …(1) ] to deeply equal [ true, 1, <input></input> ]
+      Tests  3 failed | 9 passed | 92 skipped (104)
+
+## #1170 rich tooltip: no rule for a press
+### chromium tests/tooltip/rich-tooltip.browser.test.ts exit 1
+AssertionError: expected <body class="mx-test-body">…(2)</body> to be <mx-button …(2)></mx-button> // Object.is equality
+      Tests  1 failed | 11 passed | 92 skipped (104)
+
+## #1170 rich tooltip: no look at event.detail
+### chromium tests/tooltip/rich-tooltip.browser.test.ts exit 1
+AssertionError: expected [ <mx-button …(2)></mx-button>, 1 ] to deeply equal [ <input></input>, +0 ]
+      Tests  1 failed | 11 passed | 92 skipped (104)
+
+## #1170 rich tooltip: an earlier mousedown kept
+### chromium tests/tooltip/rich-tooltip.browser.test.ts exit 1
+AssertionError: expected [ true, 1, …(1) ] to deeply equal [ true, 1, <input></input> ]
+      Tests  1 failed | 11 passed | 92 skipped (104)
+
+## #1170 rich tooltip: focus given back to the slotted element alone
+### chromium tests/tooltip/rich-tooltip.browser.test.ts exit 1
+AssertionError: expected <mx-button …(2)></mx-button> to be <button></button> // Object.is equality
+      Tests  1 failed | 11 passed | 92 skipped (104)
+
+## #1171 button rule for a checked one too
+### chromium tests/forced-colors exit 1
+       × should have the color of an mx-icon there while mx-switch-button becomes checked 694ms
+       × should have the color of an mx-icon there while mx-switch-icon-button becomes checked 216ms
+AssertionError: expected 'rgb(0, 0, 0)' to be 'rgb(220, 221, 219)' // Object.is equality
+      Tests  2 failed | 9 passed | 215 skipped (226)
+
+# A field inside the menu (#1170, repo:RD-263 as amended), 2026-12-28
+
+## #1170 menu: it acts when anything in the menu has focus, the hook of 16e9a14ae
+### chromium tests/menu/menu.browser.test.ts exit 1
+     × should leave focus on a field inside the menu at a canceled click from a click() by a script 909ms
+     × should leave focus on a field inside the menu at a canceled click from a press with a canceled mousedown 321ms
+AssertionError: expected [ true, 1, …(2) ] to deeply equal [ true, 1, <input></input>, +0 ]
+      Tests  2 failed | 9 passed | 91 skipped (102)
+### firefox tests/menu/menu.browser.test.ts exit 1
+     × should leave focus on a field inside the menu at a canceled click from a click() by a script 918ms
+     × should leave focus on a field inside the menu at a canceled click from a press with a canceled mousedown 895ms
+AssertionError: expected [ true, 1, …(2) ] to deeply equal [ true, 1, <input></input>, +0 ]
+      Tests  2 failed | 9 passed | 91 skipped (102)
+### webkit tests/menu/menu.browser.test.ts exit 1
+     × should leave focus on a field inside the menu at a canceled click from a click() by a script 1238ms
+     × should leave focus on a field inside the menu at a canceled click from a press with a canceled mousedown 811ms
+AssertionError: expected [ true, 1, …(2) ] to deeply equal [ true, 1, <input></input>, +0 ]
+      Tests  2 failed | 9 passed | 91 skipped (102)

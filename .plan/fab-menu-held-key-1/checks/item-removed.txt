@@ -1,0 +1,80 @@
+An item that is gone when its click reaches the host, 2026-12-28, Playwright's Chromium, Firefox and WebKit on Linux.
+The probe is ../probes/item-removed.browser.test.ts.txt, copied into packages/material-x/tests/fab-menu/.
+Each line: engine | what the item's click listener does, and what clicked | whether each element is open after it, and what has the focus.
+"b" is the button that opened the mx-menu.
+
+1. The unit at c4c202899. core/utils/useCloseOnItemClick.ts and src/menu/ are those of main at f22b69630
+chromium|the listener does nothing, by mouse|{"mx-menu":{"open":false,"focus":"b"},"mx-fab-menu":{"open":false,"focus":"FAB"}}
+chromium|the listener does nothing, by Enter|{"mx-menu":{"open":false,"focus":"b"},"mx-fab-menu":{"open":false,"focus":"FAB"}}
+chromium|the listener removes the item, by mouse|{"mx-menu":{"open":true,"focus":"body"},"mx-fab-menu":{"open":true,"focus":"FAB"}}
+chromium|the listener removes the item, by Enter|{"mx-menu":{"open":true,"focus":"body"},"mx-fab-menu":{"open":true,"focus":"FAB"}}
+chromium|the listener replaces the item in a microtask, by mouse|{"mx-menu":{"open":true,"focus":"body"},"mx-fab-menu":{"open":true,"focus":"FAB"}}
+chromium|the listener replaces the item in a microtask, by Enter|{"mx-menu":{"open":false,"focus":"body"},"mx-fab-menu":{"open":true,"focus":"FAB"}}
+chromium|the listener removes the item in a task, by mouse|{"mx-menu":{"open":false,"focus":"body"},"mx-fab-menu":{"open":false,"focus":"FAB"}}
+chromium|the listener removes the item in a task, by Enter|{"mx-menu":{"open":false,"focus":"body"},"mx-fab-menu":{"open":false,"focus":"FAB"}}
+chromium|the listener removes the item and cancels, by mouse|{"mx-menu":{"open":true,"focus":"body"},"mx-fab-menu":{"open":true,"focus":"FAB"}}
+chromium|the listener removes the item and cancels, by Enter|{"mx-menu":{"open":true,"focus":"body"},"mx-fab-menu":{"open":true,"focus":"FAB"}}
+chromium|the listener removes the item and stops, by mouse|{"mx-menu":{"open":true,"focus":"body"},"mx-fab-menu":{"open":true,"focus":"FAB"}}
+chromium|the listener removes the item and stops, by Enter|{"mx-menu":{"open":true,"focus":"body"},"mx-fab-menu":{"open":true,"focus":"FAB"}}
+firefox|the listener does nothing, by mouse|{"mx-menu":{"open":false,"focus":"b"},"mx-fab-menu":{"open":false,"focus":"FAB"}}
+firefox|the listener does nothing, by Enter|{"mx-menu":{"open":false,"focus":"b"},"mx-fab-menu":{"open":false,"focus":"FAB"}}
+firefox|the listener removes the item, by mouse|{"mx-menu":{"open":true,"focus":"body"},"mx-fab-menu":{"open":true,"focus":"FAB"}}
+firefox|the listener removes the item, by Enter|{"mx-menu":{"open":true,"focus":"body"},"mx-fab-menu":{"open":true,"focus":"FAB"}}
+firefox|the listener replaces the item in a microtask, by mouse|{"mx-menu":{"open":true,"focus":"body"},"mx-fab-menu":{"open":true,"focus":"FAB"}}
+firefox|the listener replaces the item in a microtask, by Enter|{"mx-menu":{"open":false,"focus":"body"},"mx-fab-menu":{"open":false,"focus":"FAB"}}
+firefox|the listener removes the item in a task, by mouse|{"mx-menu":{"open":false,"focus":"body"},"mx-fab-menu":{"open":false,"focus":"FAB"}}
+firefox|the listener removes the item in a task, by Enter|{"mx-menu":{"open":false,"focus":"body"},"mx-fab-menu":{"open":false,"focus":"FAB"}}
+firefox|the listener removes the item and cancels, by mouse|{"mx-menu":{"open":true,"focus":"body"},"mx-fab-menu":{"open":true,"focus":"FAB"}}
+firefox|the listener removes the item and cancels, by Enter|{"mx-menu":{"open":true,"focus":"body"},"mx-fab-menu":{"open":true,"focus":"FAB"}}
+firefox|the listener removes the item and stops, by mouse|{"mx-menu":{"open":true,"focus":"body"},"mx-fab-menu":{"open":true,"focus":"FAB"}}
+firefox|the listener removes the item and stops, by Enter|{"mx-menu":{"open":true,"focus":"body"},"mx-fab-menu":{"open":true,"focus":"FAB"}}
+webkit|the listener does nothing, by mouse|{"mx-menu":{"open":false,"focus":"b"},"mx-fab-menu":{"open":false,"focus":"FAB"}}
+webkit|the listener does nothing, by Enter|{"mx-menu":{"open":false,"focus":"b"},"mx-fab-menu":{"open":false,"focus":"FAB"}}
+webkit|the listener removes the item, by mouse|{"mx-menu":{"open":true,"focus":"body"},"mx-fab-menu":{"open":true,"focus":"FAB"}}
+webkit|the listener removes the item, by Enter|{"mx-menu":{"open":true,"focus":"body"},"mx-fab-menu":{"open":true,"focus":"FAB"}}
+webkit|the listener replaces the item in a microtask, by mouse|{"mx-menu":{"open":true,"focus":"body"},"mx-fab-menu":{"open":true,"focus":"FAB"}}
+webkit|the listener replaces the item in a microtask, by Enter|{"mx-menu":{"open":false,"focus":"body"},"mx-fab-menu":{"open":true,"focus":"FAB"}}
+webkit|the listener removes the item in a task, by mouse|{"mx-menu":{"open":false,"focus":"body"},"mx-fab-menu":{"open":false,"focus":"FAB"}}
+webkit|the listener removes the item in a task, by Enter|{"mx-menu":{"open":false,"focus":"body"},"mx-fab-menu":{"open":false,"focus":"FAB"}}
+webkit|the listener removes the item and cancels, by mouse|{"mx-menu":{"open":true,"focus":"body"},"mx-fab-menu":{"open":true,"focus":"FAB"}}
+webkit|the listener removes the item and cancels, by Enter|{"mx-menu":{"open":true,"focus":"body"},"mx-fab-menu":{"open":true,"focus":"FAB"}}
+webkit|the listener removes the item and stops, by mouse|{"mx-menu":{"open":true,"focus":"body"},"mx-fab-menu":{"open":true,"focus":"FAB"}}
+webkit|the listener removes the item and stops, by Enter|{"mx-menu":{"open":true,"focus":"body"},"mx-fab-menu":{"open":true,"focus":"FAB"}}
+
+2. The same with ../probes/item-removed.patch.txt: whether an item was clicked is read before the page's listeners run
+chromium|the listener does nothing, by mouse|{"mx-menu":{"open":false,"focus":"b"},"mx-fab-menu":{"open":false,"focus":"FAB"}}
+chromium|the listener does nothing, by Enter|{"mx-menu":{"open":false,"focus":"b"},"mx-fab-menu":{"open":false,"focus":"FAB"}}
+chromium|the listener removes the item, by mouse|{"mx-menu":{"open":false,"focus":"body"},"mx-fab-menu":{"open":false,"focus":"FAB"}}
+chromium|the listener removes the item, by Enter|{"mx-menu":{"open":false,"focus":"body"},"mx-fab-menu":{"open":false,"focus":"FAB"}}
+chromium|the listener replaces the item in a microtask, by mouse|{"mx-menu":{"open":false,"focus":"body"},"mx-fab-menu":{"open":false,"focus":"FAB"}}
+chromium|the listener replaces the item in a microtask, by Enter|{"mx-menu":{"open":false,"focus":"body"},"mx-fab-menu":{"open":false,"focus":"FAB"}}
+chromium|the listener removes the item in a task, by mouse|{"mx-menu":{"open":false,"focus":"body"},"mx-fab-menu":{"open":false,"focus":"FAB"}}
+chromium|the listener removes the item in a task, by Enter|{"mx-menu":{"open":false,"focus":"body"},"mx-fab-menu":{"open":false,"focus":"FAB"}}
+chromium|the listener removes the item and cancels, by mouse|{"mx-menu":{"open":true,"focus":"body"},"mx-fab-menu":{"open":true,"focus":"FAB"}}
+chromium|the listener removes the item and cancels, by Enter|{"mx-menu":{"open":true,"focus":"body"},"mx-fab-menu":{"open":true,"focus":"FAB"}}
+chromium|the listener removes the item and stops, by mouse|{"mx-menu":{"open":true,"focus":"body"},"mx-fab-menu":{"open":true,"focus":"FAB"}}
+chromium|the listener removes the item and stops, by Enter|{"mx-menu":{"open":true,"focus":"body"},"mx-fab-menu":{"open":true,"focus":"FAB"}}
+firefox|the listener does nothing, by mouse|{"mx-menu":{"open":false,"focus":"b"},"mx-fab-menu":{"open":false,"focus":"FAB"}}
+firefox|the listener does nothing, by Enter|{"mx-menu":{"open":false,"focus":"b"},"mx-fab-menu":{"open":false,"focus":"FAB"}}
+firefox|the listener removes the item, by mouse|{"mx-menu":{"open":false,"focus":"body"},"mx-fab-menu":{"open":false,"focus":"FAB"}}
+firefox|the listener removes the item, by Enter|{"mx-menu":{"open":false,"focus":"body"},"mx-fab-menu":{"open":false,"focus":"FAB"}}
+firefox|the listener replaces the item in a microtask, by mouse|{"mx-menu":{"open":false,"focus":"body"},"mx-fab-menu":{"open":false,"focus":"FAB"}}
+firefox|the listener replaces the item in a microtask, by Enter|{"mx-menu":{"open":false,"focus":"body"},"mx-fab-menu":{"open":false,"focus":"FAB"}}
+firefox|the listener removes the item in a task, by mouse|{"mx-menu":{"open":false,"focus":"body"},"mx-fab-menu":{"open":false,"focus":"FAB"}}
+firefox|the listener removes the item in a task, by Enter|{"mx-menu":{"open":false,"focus":"body"},"mx-fab-menu":{"open":false,"focus":"FAB"}}
+firefox|the listener removes the item and cancels, by mouse|{"mx-menu":{"open":true,"focus":"body"},"mx-fab-menu":{"open":true,"focus":"FAB"}}
+firefox|the listener removes the item and cancels, by Enter|{"mx-menu":{"open":true,"focus":"body"},"mx-fab-menu":{"open":true,"focus":"FAB"}}
+firefox|the listener removes the item and stops, by mouse|{"mx-menu":{"open":true,"focus":"body"},"mx-fab-menu":{"open":true,"focus":"FAB"}}
+firefox|the listener removes the item and stops, by Enter|{"mx-menu":{"open":true,"focus":"body"},"mx-fab-menu":{"open":true,"focus":"FAB"}}
+webkit|the listener does nothing, by mouse|{"mx-menu":{"open":false,"focus":"b"},"mx-fab-menu":{"open":false,"focus":"FAB"}}
+webkit|the listener does nothing, by Enter|{"mx-menu":{"open":false,"focus":"b"},"mx-fab-menu":{"open":false,"focus":"FAB"}}
+webkit|the listener removes the item, by mouse|{"mx-menu":{"open":false,"focus":"body"},"mx-fab-menu":{"open":false,"focus":"FAB"}}
+webkit|the listener removes the item, by Enter|{"mx-menu":{"open":false,"focus":"body"},"mx-fab-menu":{"open":false,"focus":"FAB"}}
+webkit|the listener replaces the item in a microtask, by mouse|{"mx-menu":{"open":false,"focus":"body"},"mx-fab-menu":{"open":false,"focus":"FAB"}}
+webkit|the listener replaces the item in a microtask, by Enter|{"mx-menu":{"open":false,"focus":"body"},"mx-fab-menu":{"open":false,"focus":"FAB"}}
+webkit|the listener removes the item in a task, by mouse|{"mx-menu":{"open":false,"focus":"body"},"mx-fab-menu":{"open":false,"focus":"FAB"}}
+webkit|the listener removes the item in a task, by Enter|{"mx-menu":{"open":false,"focus":"body"},"mx-fab-menu":{"open":false,"focus":"FAB"}}
+webkit|the listener removes the item and cancels, by mouse|{"mx-menu":{"open":true,"focus":"body"},"mx-fab-menu":{"open":true,"focus":"FAB"}}
+webkit|the listener removes the item and cancels, by Enter|{"mx-menu":{"open":true,"focus":"body"},"mx-fab-menu":{"open":true,"focus":"FAB"}}
+webkit|the listener removes the item and stops, by mouse|{"mx-menu":{"open":true,"focus":"body"},"mx-fab-menu":{"open":true,"focus":"FAB"}}
+webkit|the listener removes the item and stops, by Enter|{"mx-menu":{"open":true,"focus":"body"},"mx-fab-menu":{"open":true,"focus":"FAB"}}

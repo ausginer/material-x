@@ -26,6 +26,10 @@ export type OpenPart = Readonly<{
  * which only a closed FAB takes from the host. Each opening scrolls the items to
  * their end, which is next to the FAB.
  *
+ * A held Enter or Space presses the FAB at most once. A native button acts at
+ * each repeat of Enter, so a held key would open and close the FAB menu in turn,
+ * also when it was first pressed on an item whose `click` moved focus to the FAB.
+ *
  * An `auto` popover leaves the top layer when it closes, before its closing is
  * drawn. So the layer around it stays shown until the motion has ended, and
  * the FAB menu is closing while the layer is shown without the state `open`.
@@ -114,6 +118,18 @@ export function useOpenPart(
       reflectOpen(isPopoverOpen());
     },
   });
+
+  // The other keys repeat: a held Tab moves focus on from the FAB.
+  const cancelRepeat = (event: KeyboardEvent) => {
+    if (event.repeat && (event.key === 'Enter' || event.key === ' ')) {
+      event.preventDefault();
+    }
+  };
+
+  fab.addEventListener('keydown', cancelRepeat);
+  // When the page stops a repeat's `keydown`, only its `keypress` reaches the
+  // FAB.
+  fab.addEventListener('keypress', cancelRepeat);
 
   fab.addEventListener('click', () => {
     if (isPopoverOpen()) {

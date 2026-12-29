@@ -1,0 +1,287 @@
+When mx-rich-tooltip moves focus at the click of an action: readings by the architect,
+2026-12-28, for #1170 and repo:RD-155
+
+In Playwright's Chromium, Firefox and WebKit on Linux, with the tooltip's code of main at
+58ebc6642 ("main") and of material-x/focus-and-state-1 at 7451cb35e ("head"). The probe is
+probes/tooltip-action-focus.browser.test.ts.txt, run from packages/material-x as
+tests/zz-tooltip-focus.browser.test.ts:
+
+  MX_TEST_ENGINES=<engine> aube exec vitest run -c vitest.config.ts --reporter=default \
+    --project 'browser*' tests/zz-tooltip-focus.browser.test.ts
+
+"act" is the focused element at the end of the case, and "tip" whether the tooltip is open
+then. In 1, "o" is whether the dialog opened, "under" whether the tooltip was open under it,
+and "later" whether it is open 2 s after "tip". In 2, "at" is the focused element that the
+click's listener finds, and "log" the anchor's focus events. In 4, "during" is the focused
+element before the dialog is closed. button#b is the anchor, mx-button#a or button#a the
+action, input#x a field of the page outside the tooltip.
+
+== main, chromium
+
+1 transient Enter, the dialog closed by Escape {"o":true,"under":false,"act":"body","tip":false,"later":false}
+1 transient Enter, the dialog closed by press {"o":true,"under":false,"act":"body","tip":false,"later":false}
+1 transient press, the dialog closed by Escape {"o":true,"under":false,"act":"body","tip":false,"later":false}
+1 transient press, the dialog closed by press {"o":true,"under":false,"act":"body","tip":false,"later":false}
+2 transient Enter, the click opens nothing {"clicks":1,"at":"mx-button#a","act":"mx-button#a","tip":true,"log":[]}
+2 transient press, the click opens nothing {"clicks":1,"at":"mx-button#a","act":"mx-button#a","tip":true,"log":["blur"]}
+3 transient Enter, an action in a wrapper, dialog true {"act":"body","tip":false}
+3 transient Enter, an action in a wrapper, dialog false {"act":"button#a","tip":true}
+3 transient press, an action in a wrapper, dialog true {"act":"body","tip":false}
+3 transient press, an action in a wrapper, dialog false {"act":"button#a","tip":true}
+4 transient focus in a field, a press, mousedown prevented true, dialog true {"during":"button#ok","act":"input#x","tip":false}
+4 transient focus in a field, a press, mousedown prevented true, dialog false {"during":"input#x","act":"input#x","tip":true}
+4 transient focus in a field, a press, mousedown prevented false, dialog true {"during":"button#ok","act":"body","tip":false}
+4 transient focus in a field, a press, mousedown prevented false, dialog false {"during":"mx-button#a","act":"mx-button#a","tip":true}
+5 transient the anchor is a focused text field, a press, mousedown prevented {"act":"mx-text-field#b","tip":true}
+6 transient a script clicks, focus in a field {"act":"input#x"}
+7 transient a listener focuses a field {"act":"input#x","tip":true}
+8 transient a listener closes the tooltip {"act":"button#b","tip":false}
+9 transient an anchor that takes no focus, dialog {"act":"body"}
+9b transient the same, no dialog {"act":"mx-button#a","tip":true}
+10 transient a link in the text opens the dialog {"act":"body"}
+1 persistent Enter, the dialog closed by Escape {"o":true,"under":false,"act":"body","tip":false,"later":false}
+1 persistent Enter, the dialog closed by press {"o":true,"under":false,"act":"body","tip":false,"later":false}
+1 persistent press, the dialog closed by Escape {"o":true,"under":false,"act":"body","tip":false,"later":false}
+1 persistent press, the dialog closed by press {"o":true,"under":false,"act":"body","tip":false,"later":false}
+2 persistent Enter, the click opens nothing {"clicks":1,"at":"mx-button#a","act":"mx-button#a","tip":true,"log":[]}
+2 persistent press, the click opens nothing {"clicks":1,"at":"mx-button#a","act":"mx-button#a","tip":true,"log":["blur"]}
+3 persistent Enter, an action in a wrapper, dialog true {"act":"body","tip":false}
+3 persistent Enter, an action in a wrapper, dialog false {"act":"button#a","tip":true}
+3 persistent press, an action in a wrapper, dialog true {"act":"body","tip":false}
+3 persistent press, an action in a wrapper, dialog false {"act":"button#a","tip":true}
+4 persistent focus in a field, a press, mousedown prevented true, dialog true {"during":"button#ok","act":"input#x","tip":false}
+4 persistent focus in a field, a press, mousedown prevented true, dialog false {"during":"input#x","act":"input#x","tip":true}
+4 persistent focus in a field, a press, mousedown prevented false, dialog true {"during":"button#ok","act":"body","tip":false}
+4 persistent focus in a field, a press, mousedown prevented false, dialog false {"during":"mx-button#a","act":"mx-button#a","tip":true}
+5 persistent the anchor is a focused text field, a press, mousedown prevented {"act":"mx-text-field#b","tip":true}
+6 persistent a script clicks, focus in a field {"act":"input#x"}
+7 persistent a listener focuses a field {"act":"input#x","tip":true}
+8 persistent a listener closes the tooltip {"act":"button#b","tip":false}
+9 persistent an anchor that takes no focus, dialog {"act":"body"}
+9b persistent the same, no dialog {"act":"mx-button#a","tip":true}
+10 persistent a link in the text opens the dialog {"act":"body"}
+
+== main, firefox
+
+1 transient Enter, the dialog closed by Escape {"o":true,"under":false,"act":"body","tip":false,"later":false}
+1 transient Enter, the dialog closed by press {"o":true,"under":false,"act":"body","tip":false,"later":false}
+1 transient press, the dialog closed by Escape {"o":true,"under":false,"act":"body","tip":false,"later":false}
+1 transient press, the dialog closed by press {"o":true,"under":false,"act":"body","tip":false,"later":false}
+2 transient Enter, the click opens nothing {"clicks":1,"at":"mx-button#a","act":"mx-button#a","tip":true,"log":[]}
+2 transient press, the click opens nothing {"clicks":1,"at":"mx-button#a","act":"mx-button#a","tip":true,"log":["blur"]}
+3 transient Enter, an action in a wrapper, dialog true {"act":"body","tip":false}
+3 transient Enter, an action in a wrapper, dialog false {"act":"button#a","tip":true}
+3 transient press, an action in a wrapper, dialog true {"act":"body","tip":false}
+3 transient press, an action in a wrapper, dialog false {"act":"button#a","tip":true}
+4 transient focus in a field, a press, mousedown prevented true, dialog true {"during":"button#ok","act":"input#x","tip":false}
+4 transient focus in a field, a press, mousedown prevented true, dialog false {"during":"input#x","act":"input#x","tip":true}
+4 transient focus in a field, a press, mousedown prevented false, dialog true {"during":"button#ok","act":"body","tip":false}
+4 transient focus in a field, a press, mousedown prevented false, dialog false {"during":"mx-button#a","act":"mx-button#a","tip":true}
+5 transient the anchor is a focused text field, a press, mousedown prevented {"act":"mx-text-field#b","tip":true}
+6 transient a script clicks, focus in a field {"act":"input#x"}
+7 transient a listener focuses a field {"act":"input#x","tip":true}
+8 transient a listener closes the tooltip {"act":"button#b","tip":false}
+9 transient an anchor that takes no focus, dialog {"act":"body"}
+9b transient the same, no dialog {"act":"mx-button#a","tip":true}
+10 transient a link in the text opens the dialog {"act":"body"}
+1 persistent Enter, the dialog closed by Escape {"o":true,"under":false,"act":"body","tip":false,"later":false}
+1 persistent Enter, the dialog closed by press {"o":true,"under":false,"act":"body","tip":false,"later":false}
+1 persistent press, the dialog closed by Escape {"o":true,"under":false,"act":"body","tip":false,"later":false}
+1 persistent press, the dialog closed by press {"o":true,"under":false,"act":"body","tip":false,"later":false}
+2 persistent Enter, the click opens nothing {"clicks":1,"at":"mx-button#a","act":"mx-button#a","tip":true,"log":[]}
+2 persistent press, the click opens nothing {"clicks":1,"at":"mx-button#a","act":"mx-button#a","tip":true,"log":["blur"]}
+3 persistent Enter, an action in a wrapper, dialog true {"act":"body","tip":false}
+3 persistent Enter, an action in a wrapper, dialog false {"act":"button#a","tip":true}
+3 persistent press, an action in a wrapper, dialog true {"act":"body","tip":false}
+3 persistent press, an action in a wrapper, dialog false {"act":"button#a","tip":true}
+4 persistent focus in a field, a press, mousedown prevented true, dialog true {"during":"button#ok","act":"input#x","tip":false}
+4 persistent focus in a field, a press, mousedown prevented true, dialog false {"during":"input#x","act":"input#x","tip":true}
+4 persistent focus in a field, a press, mousedown prevented false, dialog true {"during":"button#ok","act":"body","tip":false}
+4 persistent focus in a field, a press, mousedown prevented false, dialog false {"during":"mx-button#a","act":"mx-button#a","tip":true}
+5 persistent the anchor is a focused text field, a press, mousedown prevented {"act":"mx-text-field#b","tip":true}
+6 persistent a script clicks, focus in a field {"act":"input#x"}
+7 persistent a listener focuses a field {"act":"input#x","tip":true}
+8 persistent a listener closes the tooltip {"act":"button#b","tip":false}
+9 persistent an anchor that takes no focus, dialog {"act":"body"}
+9b persistent the same, no dialog {"act":"mx-button#a","tip":true}
+10 persistent a link in the text opens the dialog {"act":"body"}
+
+== main, webkit
+
+1 transient Enter, the dialog closed by Escape {"o":true,"under":false,"act":"body","tip":false,"later":false}
+1 transient Enter, the dialog closed by press {"o":true,"under":false,"act":"body","tip":false,"later":false}
+1 transient press, the dialog closed by Escape {"o":true,"under":false,"act":"body","tip":false,"later":false}
+1 transient press, the dialog closed by press {"o":true,"under":false,"act":"body","tip":false,"later":false}
+2 transient Enter, the click opens nothing {"clicks":1,"at":"mx-button#a","act":"mx-button#a","tip":true,"log":[]}
+2 transient press, the click opens nothing {"clicks":1,"at":"mx-button#a","act":"mx-button#a","tip":true,"log":["blur"]}
+3 transient Enter, an action in a wrapper, dialog true {"act":"body","tip":false}
+3 transient Enter, an action in a wrapper, dialog false {"act":"button#a","tip":true}
+3 transient press, an action in a wrapper, dialog true {"act":"body","tip":false}
+3 transient press, an action in a wrapper, dialog false {"act":"button#a","tip":true}
+4 transient focus in a field, a press, mousedown prevented true, dialog true {"during":"button#ok","act":"input#x","tip":false}
+4 transient focus in a field, a press, mousedown prevented true, dialog false {"during":"input#x","act":"input#x","tip":true}
+4 transient focus in a field, a press, mousedown prevented false, dialog true {"during":"button#ok","act":"body","tip":false}
+4 transient focus in a field, a press, mousedown prevented false, dialog false {"during":"mx-button#a","act":"mx-button#a","tip":true}
+5 transient the anchor is a focused text field, a press, mousedown prevented {"act":"mx-text-field#b","tip":true}
+6 transient a script clicks, focus in a field {"act":"input#x"}
+7 transient a listener focuses a field {"act":"input#x","tip":true}
+8 transient a listener closes the tooltip {"act":"button#b","tip":false}
+9 transient an anchor that takes no focus, dialog {"act":"body"}
+9b transient the same, no dialog {"act":"mx-button#a","tip":true}
+10 transient a link in the text opens the dialog {"act":"body"}
+1 persistent Enter, the dialog closed by Escape {"o":true,"under":false,"act":"body","tip":false,"later":false}
+1 persistent Enter, the dialog closed by press {"o":true,"under":false,"act":"body","tip":false,"later":false}
+1 persistent press, the dialog closed by Escape {"o":true,"under":false,"act":"body","tip":false,"later":false}
+1 persistent press, the dialog closed by press {"o":true,"under":false,"act":"body","tip":false,"later":false}
+2 persistent Enter, the click opens nothing {"clicks":1,"at":"mx-button#a","act":"mx-button#a","tip":true,"log":[]}
+2 persistent press, the click opens nothing {"clicks":1,"at":"mx-button#a","act":"mx-button#a","tip":true,"log":["blur"]}
+3 persistent Enter, an action in a wrapper, dialog true {"act":"body","tip":false}
+3 persistent Enter, an action in a wrapper, dialog false {"act":"button#a","tip":true}
+3 persistent press, an action in a wrapper, dialog true {"act":"body","tip":false}
+3 persistent press, an action in a wrapper, dialog false {"act":"button#a","tip":true}
+4 persistent focus in a field, a press, mousedown prevented true, dialog true {"during":"button#ok","act":"input#x","tip":false}
+4 persistent focus in a field, a press, mousedown prevented true, dialog false {"during":"input#x","act":"input#x","tip":true}
+4 persistent focus in a field, a press, mousedown prevented false, dialog true {"during":"button#ok","act":"body","tip":false}
+4 persistent focus in a field, a press, mousedown prevented false, dialog false {"during":"mx-button#a","act":"mx-button#a","tip":true}
+5 persistent the anchor is a focused text field, a press, mousedown prevented {"act":"mx-text-field#b","tip":true}
+6 persistent a script clicks, focus in a field {"act":"input#x"}
+7 persistent a listener focuses a field {"act":"input#x","tip":true}
+8 persistent a listener closes the tooltip {"act":"button#b","tip":false}
+9 persistent an anchor that takes no focus, dialog {"act":"body"}
+9b persistent the same, no dialog {"act":"mx-button#a","tip":true}
+10 persistent a link in the text opens the dialog {"act":"body"}
+
+== head, chromium
+
+1 transient Enter, the dialog closed by Escape {"o":true,"under":false,"act":"button#b","tip":true,"later":true}
+1 transient Enter, the dialog closed by press {"o":true,"under":false,"act":"button#b","tip":true,"later":true}
+1 transient press, the dialog closed by Escape {"o":true,"under":false,"act":"button#b","tip":true,"later":true}
+1 transient press, the dialog closed by press {"o":true,"under":false,"act":"button#b","tip":false,"later":false}
+2 transient Enter, the click opens nothing {"clicks":1,"at":"button#b","act":"mx-button#a","tip":true,"log":["focus","blur"]}
+2 transient press, the click opens nothing {"clicks":1,"at":"button#b","act":"mx-button#a","tip":true,"log":["blur","focus","blur"]}
+3 transient Enter, an action in a wrapper, dialog true {"act":"button#b","tip":true}
+3 transient Enter, an action in a wrapper, dialog false {"act":"button#a","tip":true}
+3 transient press, an action in a wrapper, dialog true {"act":"button#b","tip":true}
+3 transient press, an action in a wrapper, dialog false {"act":"button#a","tip":true}
+4 transient focus in a field, a press, mousedown prevented true, dialog true {"during":"button#ok","act":"button#b","tip":false}
+4 transient focus in a field, a press, mousedown prevented true, dialog false {"during":"mx-button#a","act":"mx-button#a","tip":true}
+4 transient focus in a field, a press, mousedown prevented false, dialog true {"during":"button#ok","act":"button#b","tip":false}
+4 transient focus in a field, a press, mousedown prevented false, dialog false {"during":"mx-button#a","act":"mx-button#a","tip":true}
+5 transient the anchor is a focused text field, a press, mousedown prevented {"act":"mx-button#a","tip":true}
+6 transient a script clicks, focus in a field {"act":"input#x"}
+7 transient a listener focuses a field {"act":"input#x","tip":true}
+8 transient a listener closes the tooltip {"act":"button#b","tip":false}
+9 transient an anchor that takes no focus, dialog {"act":"body"}
+9b transient the same, no dialog {"act":"mx-button#a","tip":true}
+10 transient a link in the text opens the dialog {"act":"body"}
+1 persistent Enter, the dialog closed by Escape {"o":true,"under":false,"act":"button#b","tip":false,"later":false}
+1 persistent Enter, the dialog closed by press {"o":true,"under":false,"act":"button#b","tip":false,"later":false}
+1 persistent press, the dialog closed by Escape {"o":true,"under":false,"act":"button#b","tip":false,"later":false}
+1 persistent press, the dialog closed by press {"o":true,"under":false,"act":"button#b","tip":false,"later":false}
+2 persistent Enter, the click opens nothing {"clicks":1,"at":"button#b","act":"mx-button#a","tip":true,"log":["focus","blur"]}
+2 persistent press, the click opens nothing {"clicks":1,"at":"button#b","act":"mx-button#a","tip":true,"log":["blur","focus","blur"]}
+3 persistent Enter, an action in a wrapper, dialog true {"act":"button#b","tip":false}
+3 persistent Enter, an action in a wrapper, dialog false {"act":"button#a","tip":true}
+3 persistent press, an action in a wrapper, dialog true {"act":"button#b","tip":false}
+3 persistent press, an action in a wrapper, dialog false {"act":"button#a","tip":true}
+4 persistent focus in a field, a press, mousedown prevented true, dialog true {"during":"button#ok","act":"button#b","tip":false}
+4 persistent focus in a field, a press, mousedown prevented true, dialog false {"during":"mx-button#a","act":"mx-button#a","tip":true}
+4 persistent focus in a field, a press, mousedown prevented false, dialog true {"during":"button#ok","act":"button#b","tip":false}
+4 persistent focus in a field, a press, mousedown prevented false, dialog false {"during":"mx-button#a","act":"mx-button#a","tip":true}
+5 persistent the anchor is a focused text field, a press, mousedown prevented {"act":"mx-button#a","tip":true}
+6 persistent a script clicks, focus in a field {"act":"input#x"}
+7 persistent a listener focuses a field {"act":"input#x","tip":true}
+8 persistent a listener closes the tooltip {"act":"button#b","tip":false}
+9 persistent an anchor that takes no focus, dialog {"act":"body"}
+9b persistent the same, no dialog {"act":"mx-button#a","tip":true}
+10 persistent a link in the text opens the dialog {"act":"body"}
+
+== head, firefox
+
+1 transient Enter, the dialog closed by Escape {"o":true,"under":false,"act":"button#b","tip":true,"later":true}
+1 transient Enter, the dialog closed by press {"o":true,"under":false,"act":"button#b","tip":true,"later":true}
+1 transient press, the dialog closed by Escape {"o":true,"under":false,"act":"button#b","tip":false,"later":false}
+1 transient press, the dialog closed by press {"o":true,"under":false,"act":"button#b","tip":false,"later":false}
+2 transient Enter, the click opens nothing {"clicks":1,"at":"button#b","act":"mx-button#a","tip":true,"log":["focus","blur"]}
+2 transient press, the click opens nothing {"clicks":1,"at":"button#b","act":"mx-button#a","tip":true,"log":["blur","focus","blur"]}
+3 transient Enter, an action in a wrapper, dialog true {"act":"button#b","tip":true}
+3 transient Enter, an action in a wrapper, dialog false {"act":"button#a","tip":true}
+3 transient press, an action in a wrapper, dialog true {"act":"button#b","tip":false}
+3 transient press, an action in a wrapper, dialog false {"act":"button#a","tip":true}
+4 transient focus in a field, a press, mousedown prevented true, dialog true {"during":"button#ok","act":"button#b","tip":false}
+4 transient focus in a field, a press, mousedown prevented true, dialog false {"during":"mx-button#a","act":"mx-button#a","tip":true}
+4 transient focus in a field, a press, mousedown prevented false, dialog true {"during":"button#ok","act":"button#b","tip":false}
+4 transient focus in a field, a press, mousedown prevented false, dialog false {"during":"mx-button#a","act":"mx-button#a","tip":true}
+5 transient the anchor is a focused text field, a press, mousedown prevented {"act":"mx-button#a","tip":true}
+6 transient a script clicks, focus in a field {"act":"input#x"}
+7 transient a listener focuses a field {"act":"input#x","tip":true}
+8 transient a listener closes the tooltip {"act":"button#b","tip":false}
+9 transient an anchor that takes no focus, dialog {"act":"body"}
+9b transient the same, no dialog {"act":"mx-button#a","tip":true}
+10 transient a link in the text opens the dialog {"act":"body"}
+1 persistent Enter, the dialog closed by Escape {"o":true,"under":false,"act":"button#b","tip":false,"later":false}
+1 persistent Enter, the dialog closed by press {"o":true,"under":false,"act":"button#b","tip":false,"later":false}
+1 persistent press, the dialog closed by Escape {"o":true,"under":false,"act":"button#b","tip":false,"later":false}
+1 persistent press, the dialog closed by press {"o":true,"under":false,"act":"button#b","tip":false,"later":false}
+2 persistent Enter, the click opens nothing {"clicks":1,"at":"button#b","act":"mx-button#a","tip":true,"log":["focus","blur"]}
+2 persistent press, the click opens nothing {"clicks":1,"at":"button#b","act":"mx-button#a","tip":true,"log":["blur","focus","blur"]}
+3 persistent Enter, an action in a wrapper, dialog true {"act":"button#b","tip":false}
+3 persistent Enter, an action in a wrapper, dialog false {"act":"button#a","tip":true}
+3 persistent press, an action in a wrapper, dialog true {"act":"button#b","tip":false}
+3 persistent press, an action in a wrapper, dialog false {"act":"button#a","tip":true}
+4 persistent focus in a field, a press, mousedown prevented true, dialog true {"during":"button#ok","act":"button#b","tip":false}
+4 persistent focus in a field, a press, mousedown prevented true, dialog false {"during":"mx-button#a","act":"mx-button#a","tip":true}
+4 persistent focus in a field, a press, mousedown prevented false, dialog true {"during":"button#ok","act":"button#b","tip":false}
+4 persistent focus in a field, a press, mousedown prevented false, dialog false {"during":"mx-button#a","act":"mx-button#a","tip":true}
+5 persistent the anchor is a focused text field, a press, mousedown prevented {"act":"mx-button#a","tip":true}
+6 persistent a script clicks, focus in a field {"act":"input#x"}
+7 persistent a listener focuses a field {"act":"input#x","tip":true}
+8 persistent a listener closes the tooltip {"act":"button#b","tip":false}
+9 persistent an anchor that takes no focus, dialog {"act":"body"}
+9b persistent the same, no dialog {"act":"mx-button#a","tip":true}
+10 persistent a link in the text opens the dialog {"act":"body"}
+
+== head, webkit
+
+1 transient Enter, the dialog closed by Escape {"o":true,"under":false,"act":"button#b","tip":true,"later":true}
+1 transient Enter, the dialog closed by press {"o":true,"under":false,"act":"button#b","tip":true,"later":true}
+1 transient press, the dialog closed by Escape {"o":true,"under":false,"act":"button#b","tip":true,"later":true}
+1 transient press, the dialog closed by press {"o":true,"under":false,"act":"button#b","tip":true,"later":true}
+2 transient Enter, the click opens nothing {"clicks":1,"at":"button#b","act":"mx-button#a","tip":true,"log":["focus","blur"]}
+2 transient press, the click opens nothing {"clicks":1,"at":"button#b","act":"mx-button#a","tip":true,"log":["blur","focus","blur"]}
+3 transient Enter, an action in a wrapper, dialog true {"act":"button#b","tip":true}
+3 transient Enter, an action in a wrapper, dialog false {"act":"button#a","tip":true}
+3 transient press, an action in a wrapper, dialog true {"act":"button#b","tip":true}
+3 transient press, an action in a wrapper, dialog false {"act":"button#a","tip":true}
+4 transient focus in a field, a press, mousedown prevented true, dialog true {"during":"button#ok","act":"button#b","tip":true}
+4 transient focus in a field, a press, mousedown prevented true, dialog false {"during":"mx-button#a","act":"mx-button#a","tip":true}
+4 transient focus in a field, a press, mousedown prevented false, dialog true {"during":"button#ok","act":"button#b","tip":true}
+4 transient focus in a field, a press, mousedown prevented false, dialog false {"during":"mx-button#a","act":"mx-button#a","tip":true}
+5 transient the anchor is a focused text field, a press, mousedown prevented {"act":"mx-button#a","tip":true}
+6 transient a script clicks, focus in a field {"act":"input#x"}
+7 transient a listener focuses a field {"act":"input#x","tip":true}
+8 transient a listener closes the tooltip {"act":"button#b","tip":false}
+9 transient an anchor that takes no focus, dialog {"act":"body"}
+9b transient the same, no dialog {"act":"mx-button#a","tip":true}
+10 transient a link in the text opens the dialog {"act":"body"}
+1 persistent Enter, the dialog closed by Escape {"o":true,"under":false,"act":"button#b","tip":false,"later":false}
+1 persistent Enter, the dialog closed by press {"o":true,"under":false,"act":"button#b","tip":false,"later":false}
+1 persistent press, the dialog closed by Escape {"o":true,"under":false,"act":"button#b","tip":false,"later":false}
+1 persistent press, the dialog closed by press {"o":true,"under":false,"act":"button#b","tip":false,"later":false}
+2 persistent Enter, the click opens nothing {"clicks":1,"at":"button#b","act":"mx-button#a","tip":true,"log":["focus","blur"]}
+2 persistent press, the click opens nothing {"clicks":1,"at":"button#b","act":"mx-button#a","tip":true,"log":["blur","focus","blur"]}
+3 persistent Enter, an action in a wrapper, dialog true {"act":"button#b","tip":false}
+3 persistent Enter, an action in a wrapper, dialog false {"act":"button#a","tip":true}
+3 persistent press, an action in a wrapper, dialog true {"act":"button#b","tip":false}
+3 persistent press, an action in a wrapper, dialog false {"act":"button#a","tip":true}
+4 persistent focus in a field, a press, mousedown prevented true, dialog true {"during":"button#ok","act":"button#b","tip":false}
+4 persistent focus in a field, a press, mousedown prevented true, dialog false {"during":"mx-button#a","act":"mx-button#a","tip":true}
+4 persistent focus in a field, a press, mousedown prevented false, dialog true {"during":"button#ok","act":"button#b","tip":false}
+4 persistent focus in a field, a press, mousedown prevented false, dialog false {"during":"mx-button#a","act":"mx-button#a","tip":true}
+5 persistent the anchor is a focused text field, a press, mousedown prevented {"act":"mx-button#a","tip":true}
+6 persistent a script clicks, focus in a field {"act":"input#x"}
+7 persistent a listener focuses a field {"act":"input#x","tip":true}
+8 persistent a listener closes the tooltip {"act":"button#b","tip":false}
+9 persistent an anchor that takes no focus, dialog {"act":"body"}
+9b persistent the same, no dialog {"act":"mx-button#a","tip":true}
+10 persistent a link in the text opens the dialog {"act":"body"}

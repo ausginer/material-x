@@ -1,0 +1,678 @@
+Readings of the recheck of proof-1 and proof-2 of PR #1189 at 221bfaef2, by the reviewer, 2026-12-28.
+Playwright's Chromium, Firefox and WebKit on Linux, one engine at a time. "head" is 221bfaef2. "main" is the
+same tree without the call of useActionClickFocus in rich-tooltip.ts, so without the hook on the click, as on main.
+
+# 1. The suites, unmutated (projects browser and spec)
+== suite tests/tooltip, chromium
+chromium exit 0: 0 failed, 371 passed, 2 other
+
+== suite tests/tooltip, firefox
+firefox exit 0: 0 failed, 331 passed, 42 other
+
+== suite tests/tooltip, webkit
+webkit exit 0: 0 failed, 329 passed, 44 other
+DONE suite 
+
+== suite tests/forced-colors, chromium
+chromium exit 0: 0 failed, 226 passed, 0 other
+
+== suite tests/forced-colors, firefox
+firefox exit 0: 0 failed, 226 passed, 0 other
+DONE suite
+In WebKit, 2 of the 44 are the expected failures of proof-2, and the rest are skipped.
+
+# 2. The mutations (probes/recheck-run.mjs.txt)
+The rows of rich-tooltip.browser.test.ts with #1170 in the title, and the whole tooltip.browser.test.ts for the last two.
+## no hook
+chromium exit 1: 7 failed, 10 passed, 92 other
+    x should have focus on the anchor once a dialog that Enter opened in the listener has closed
+    x should have focus on the anchor once a dialog that Enter opened in a task has closed
+    x should have focus on the anchor once a dialog that a press opened in the listener has closed
+    x should have focus on the action again when its click leaves the tooltip open
+    x should have focus on the anchor once a dialog has closed that a press on an action that takes no focus opened
+    x should have focus on a button inside an element in the action slot again when its click leaves the tooltip open
+    x should not click a submit button that is the anchor at Enter on a page's own action whose click closes the tooltip
+firefox exit 1: 7 failed, 10 passed, 92 other
+    x should have focus on the anchor once a dialog that Enter opened in the listener has closed
+    x should have focus on the anchor once a dialog that Enter opened in a task has closed
+    x should have focus on the anchor once a dialog that a press opened in the listener has closed
+    x should have focus on the action again when its click leaves the tooltip open
+    x should have focus on the anchor once a dialog has closed that a press on an action that takes no focus opened
+    x should have focus on a button inside an element in the action slot again when its click leaves the tooltip open
+    x should not click a submit button that is the anchor at Enter on a page's own action whose click closes the tooltip
+webkit exit 1: 7 failed, 10 passed, 92 other
+    x should have focus on the anchor once a dialog that Enter opened in the listener has closed
+    x should have focus on the anchor once a dialog that Enter opened in a task has closed
+    x should have focus on the anchor once a dialog that a press opened in the listener has closed
+    x should have focus on the action again when its click leaves the tooltip open
+    x should have focus on the anchor once a dialog has closed that a press on an action that takes no focus opened
+    x should have focus on a button inside an element in the action slot again when its click leaves the tooltip open
+    x should not click a submit button that is the anchor at Enter on a page's own action whose click closes the tooltip
+
+## a dispatching keydown not canceled
+chromium exit 1: 3 failed, 14 passed, 92 other
+    x should neither click a submit button that is the anchor nor send its form at Enter on a page's own action
+    x should type nothing into an <input> that is the anchor at Space on a page's own action
+    x should not click a submit button that is the anchor at Enter on a page's own action whose click closes the tooltip
+firefox exit 1: 3 failed, 14 passed, 92 other
+    x should neither click a submit button that is the anchor nor send its form at Enter on a page's own action
+    x should type nothing into an <input> that is the anchor at Space on a page's own action
+    x should not click a submit button that is the anchor at Enter on a page's own action whose click closes the tooltip
+webkit exit 1: 3 failed, 14 passed, 92 other
+    x should neither click a submit button that is the anchor nor send its form at Enter on a page's own action
+    x should type nothing into an <input> that is the anchor at Space on a page's own action
+    x should not click a submit button that is the anchor at Enter on a page's own action whose click closes the tooltip
+
+## a keydown after the click not canceled
+chromium exit 1: 1 failed, 16 passed, 92 other
+    x should not click a submit button that is the anchor at Enter when a capture listener on the document clicks a page's own action
+firefox exit 1: 1 failed, 16 passed, 92 other
+    x should not click a submit button that is the anchor at Enter when a capture listener on the document clicks a page's own action
+webkit exit 1: 1 failed, 16 passed, 92 other
+    x should not click a submit button that is the anchor at Enter when a capture listener on the document clicks a page's own action
+
+## a focused action's keydown canceled too
+chromium exit 1: 1 failed, 16 passed, 92 other
+    x should type a character into a field in the action slot that the click focuses, right after the Enter that clicked the action
+firefox exit 1: 1 failed, 16 passed, 92 other
+    x should type a character into a field in the action slot that the click focuses, right after the Enter that clicked the action
+webkit exit 1: 1 failed, 16 passed, 92 other
+    x should type a character into a field in the action slot that the click focuses, right after the Enter that clicked the action
+
+## mine: the flag alone replaced by the focus
+chromium exit 0: 0 failed, 17 passed, 92 other
+firefox exit 0: 0 failed, 17 passed, 92 other
+webkit exit 0: 0 failed, 17 passed, 92 other
+
+## mine: the flag never cleared
+chromium exit 0: 0 failed, 17 passed, 92 other
+firefox exit 0: 0 failed, 17 passed, 92 other
+webkit exit 0: 0 failed, 17 passed, 92 other
+
+## mine: every keydown in an action canceled
+chromium exit 1: 6 failed, 11 passed, 92 other
+    x should have focus on the anchor once a dialog that Enter opened in the listener has closed
+    x should have focus on the anchor once a dialog that Enter opened in a task has closed
+    x should have focus on the action again when its click leaves the tooltip open
+    x should leave focus where a listener of the click puts it
+    x should have focus on a button inside an element in the action slot again when its click leaves the tooltip open
+    x should type a character into a field in the action slot that the click focuses, right after the Enter that clicked the action
+firefox exit 1: 6 failed, 11 passed, 92 other
+    x should have focus on the anchor once a dialog that Enter opened in the listener has closed
+    x should have focus on the anchor once a dialog that Enter opened in a task has closed
+    x should have focus on the action again when its click leaves the tooltip open
+    x should leave focus where a listener of the click puts it
+    x should have focus on a button inside an element in the action slot again when its click leaves the tooltip open
+    x should type a character into a field in the action slot that the click focuses, right after the Enter that clicked the action
+webkit exit 1: 6 failed, 11 passed, 92 other
+    x should have focus on the anchor once a dialog that Enter opened in the listener has closed
+    x should have focus on the anchor once a dialog that Enter opened in a task has closed
+    x should have focus on the action again when its click leaves the tooltip open
+    x should leave focus where a listener of the click puts it
+    x should have focus on a button inside an element in the action slot again when its click leaves the tooltip open
+    x should type a character into a field in the action slot that the click focuses, right after the Enter that clicked the action
+
+## mine: the keydown canceled whatever its phase
+chromium exit 0: 0 failed, 17 passed, 92 other
+firefox exit 0: 0 failed, 17 passed, 92 other
+webkit exit 0: 0 failed, 17 passed, 92 other
+
+## mine: no unreported close
+chromium exit 0: 0 failed, 98 passed, 0 other
+firefox exit 0: 0 failed, 98 passed, 0 other
+webkit exit 1: 2 failed, 96 passed, 0 other
+    x should fire one close
+    x should fire one close
+
+## mine: close fired when a closed tooltip leaves
+chromium exit 1: 4 failed, 94 passed, 0 other
+    x should fire one close once closed and removed from the document in the same task (#840)
+    x should be closed with no close once removed from the document while open
+    x should fire one close once removed in the task of showModal()
+    x should fire one close once removed in the task of showModal()
+firefox exit 1: 4 failed, 94 passed, 0 other
+    x should fire one close once closed and removed from the document in the same task (#840)
+    x should be closed with no close once removed from the document while open
+    x should fire one close once removed in the task of showModal()
+    x should fire one close once removed in the task of showModal()
+webkit exit 1: 4 failed, 94 passed, 0 other
+    x should fire one close once closed and removed from the document in the same task (#840)
+    x should be closed with no close once removed from the document while open
+    x should fire one close once removed in the task of showModal()
+    x should fire one close once removed in the task of showModal()
+DONE mut
+
+# 3. Keys at the times of a real keyboard (probes/recheck-timed.browser.test.ts.txt, with recheck-config.ts.txt)
+The first repeat comes after 500 ms, and the next ones each 33 ms, 15 repeats in all. The anchor is a submit button in
+a form, and an <input> for Space. "click busy" is the time in ms that the click listener of the action takes. Each
+value is one run: the clicks at the anchor / the submits of its form, and /vN for N characters in the <input>.
+
+head, chromium | T1 Enter held 1 s, action div, click busy 0: 0/0  0/0  0/0
+head, chromium | T1 Enter held 1 s, action div, click busy 20: 0/0  0/0  0/0
+head, chromium | T1 Enter held 1 s, action div, click busy 50: 7/7  7/7  7/7
+head, chromium | T1 Enter held 1 s, action div, click busy 100: 11/11  11/11  11/11
+head, chromium | T1 Enter held 1 s, action button, click busy 0: 0/0  0/0  0/0
+head, chromium | T1 Enter held 1 s, action button, click busy 20: 0/0  0/0  0/0
+head, chromium | T1 Enter held 1 s, action button, click busy 50: 7/7  7/7  7/7
+head, chromium | T1 Enter held 1 s, action button, click busy 100: 11/11  10/10  11/11
+head, chromium | T1 Enter held 1 s, action mx-button, click busy 0: 0/0  0/0  0/0
+head, chromium | T1 Enter held 1 s, action mx-button, click busy 20: 4/4  1/1  1/1
+head, chromium | T1 Enter held 1 s, action mx-button, click busy 50: 7/7  7/7  8/8
+head, chromium | T1 Enter held 1 s, action mx-button, click busy 100: 11/11  11/11  11/11
+head, chromium | T2 Enter twice, 120 ms apart, action div, click busy 0: 0/0  0/0  0/0
+head, chromium | T2 Enter twice, 120 ms apart, action div, click busy 50: 0/0  0/0  0/0
+head, chromium | T2 Enter twice, 120 ms apart, action div, click busy 200: 1/1  1/1  1/1
+head, chromium | T2 Enter twice, 120 ms apart, action button, click busy 0: 0/0  0/0  0/0
+head, chromium | T2 Enter twice, 120 ms apart, action button, click busy 50: 0/0  0/0  0/0
+head, chromium | T2 Enter twice, 120 ms apart, action button, click busy 200: 1/1  1/1  1/1
+head, chromium | T2 Enter twice, 120 ms apart, action mx-button, click busy 0: 0/0  0/0  0/0
+head, chromium | T2 Enter twice, 120 ms apart, action mx-button, click busy 50: 0/0  0/0  0/0
+head, chromium | T2 Enter twice, 120 ms apart, action mx-button, click busy 200: 1/1  1/1  1/1
+head, chromium | T3 Space held 1 s, input as the anchor, action div, click busy 0: 0/0  0/0
+head, chromium | T3 Space held 1 s, input as the anchor, action div, click busy 50: 0/0/v7  0/0/v7
+head, chromium EXIT: exit 0       Tests  3 passed (3)
+main, chromium | T1 Enter held 1 s, action div, click busy 0: 0/0  0/0  0/0
+main, chromium | T1 Enter held 1 s, action div, click busy 20: 0/0  0/0  0/0
+main, chromium | T1 Enter held 1 s, action div, click busy 50: 0/0  0/0  0/0
+main, chromium | T1 Enter held 1 s, action div, click busy 100: 0/0  0/0  0/0
+main, chromium | T1 Enter held 1 s, action button, click busy 0: 0/0  0/0  0/0
+main, chromium | T1 Enter held 1 s, action button, click busy 20: 0/0  0/0  0/0
+main, chromium | T1 Enter held 1 s, action button, click busy 50: 0/0  0/0  0/0
+main, chromium | T1 Enter held 1 s, action button, click busy 100: 0/0  0/0  0/0
+main, chromium | T1 Enter held 1 s, action mx-button, click busy 0: 0/0  0/0  0/0
+main, chromium | T1 Enter held 1 s, action mx-button, click busy 20: 0/0  0/0  0/0
+main, chromium | T1 Enter held 1 s, action mx-button, click busy 50: 0/0  0/0  0/0
+main, chromium | T1 Enter held 1 s, action mx-button, click busy 100: 0/0  0/0  0/0
+main, chromium | T2 Enter twice, 120 ms apart, action div, click busy 0: 0/0  0/0  0/0
+main, chromium | T2 Enter twice, 120 ms apart, action div, click busy 50: 0/0  0/0  0/0
+main, chromium | T2 Enter twice, 120 ms apart, action div, click busy 200: 0/0  0/0  0/0
+main, chromium | T2 Enter twice, 120 ms apart, action button, click busy 0: 0/0  0/0  0/0
+main, chromium | T2 Enter twice, 120 ms apart, action button, click busy 50: 0/0  0/0  0/0
+main, chromium | T2 Enter twice, 120 ms apart, action button, click busy 200: 0/0  0/0  0/0
+main, chromium | T2 Enter twice, 120 ms apart, action mx-button, click busy 0: 0/0  0/0  0/0
+main, chromium | T2 Enter twice, 120 ms apart, action mx-button, click busy 50: 0/0  0/0  0/0
+main, chromium | T2 Enter twice, 120 ms apart, action mx-button, click busy 200: 0/0  0/0  0/0
+main, chromium | T3 Space held 1 s, input as the anchor, action div, click busy 0: 0/0  0/0
+main, chromium | T3 Space held 1 s, input as the anchor, action div, click busy 50: 0/0  0/0
+main, chromium EXIT: exit 0       Tests  3 passed (3)
+head, firefox | T1 Enter held 1 s, action div, click busy 0: 0/0  0/0  0/0
+head, firefox | T1 Enter held 1 s, action div, click busy 20: 0/0  0/0  0/0
+head, firefox | T1 Enter held 1 s, action div, click busy 50: 7/7  7/7  7/7
+head, firefox | T1 Enter held 1 s, action div, click busy 100: 11/11  10/10  10/10
+head, firefox | T1 Enter held 1 s, action button, click busy 0: 0/0  0/0  0/0
+head, firefox | T1 Enter held 1 s, action button, click busy 20: 0/0  0/0  0/0
+head, firefox | T1 Enter held 1 s, action button, click busy 50: 7/7  7/7  7/7
+head, firefox | T1 Enter held 1 s, action button, click busy 100: 10/10  11/11  10/10
+head, firefox | T1 Enter held 1 s, action mx-button, click busy 0: 0/0  0/0  0/0
+head, firefox | T1 Enter held 1 s, action mx-button, click busy 20: 1/1  1/1  0/0
+head, firefox | T1 Enter held 1 s, action mx-button, click busy 50: 7/7  7/7  7/7
+head, firefox | T1 Enter held 1 s, action mx-button, click busy 100: 11/11  11/11  11/11
+head, firefox | T2 Enter twice, 120 ms apart, action div, click busy 0: 0/0  0/0  0/0
+head, firefox | T2 Enter twice, 120 ms apart, action div, click busy 50: 0/0  0/0  0/0
+head, firefox | T2 Enter twice, 120 ms apart, action div, click busy 200: 1/1  1/1  1/1
+head, firefox | T2 Enter twice, 120 ms apart, action button, click busy 0: 0/0  0/0  0/0
+head, firefox | T2 Enter twice, 120 ms apart, action button, click busy 50: 0/0  0/0  0/0
+head, firefox | T2 Enter twice, 120 ms apart, action button, click busy 200: 1/1  1/1  1/1
+head, firefox | T2 Enter twice, 120 ms apart, action mx-button, click busy 0: 0/0  0/0  0/0
+head, firefox | T2 Enter twice, 120 ms apart, action mx-button, click busy 50: 0/0  0/0  0/0
+head, firefox | T2 Enter twice, 120 ms apart, action mx-button, click busy 200: 1/1  1/1  1/1
+head, firefox | T3 Space held 1 s, input as the anchor, action div, click busy 0: 0/0  0/0
+head, firefox | T3 Space held 1 s, input as the anchor, action div, click busy 50: 0/0/v7  0/0/v8
+head, firefox EXIT: exit 0       Tests  3 passed (3)
+head, webkit | T1 Enter held 1 s, action div, click busy 0: 0/0  0/0  0/0
+head, webkit | T1 Enter held 1 s, action div, click busy 20: 0/0  0/0  1/1
+head, webkit | T1 Enter held 1 s, action div, click busy 50: 7/7  7/7  7/7
+head, webkit | T1 Enter held 1 s, action div, click busy 100: 9/9  8/8  9/9
+head, webkit | T1 Enter held 1 s, action button, click busy 0: 0/0  0/0  0/0
+head, webkit | T1 Enter held 1 s, action button, click busy 20: 0/0  0/0  3/3
+head, webkit | T1 Enter held 1 s, action button, click busy 50: 7/7  6/6  8/8
+head, webkit | T1 Enter held 1 s, action button, click busy 100: 8/8  9/9  6/6
+head, webkit | T1 Enter held 1 s, action mx-button, click busy 0: 0/0  0/0  0/0
+head, webkit | T1 Enter held 1 s, action mx-button, click busy 20: 6/6  6/6  6/6
+head, webkit | T1 Enter held 1 s, action mx-button, click busy 50: 8/8  8/8  8/8
+head, webkit | T1 Enter held 1 s, action mx-button, click busy 100: 10/10  11/11  11/11
+head, webkit | T2 Enter twice, 120 ms apart, action div, click busy 0: 0/0  0/0  0/0
+head, webkit | T2 Enter twice, 120 ms apart, action div, click busy 50: 0/0  0/0  0/0
+head, webkit | T2 Enter twice, 120 ms apart, action div, click busy 200: 0/0  1/1  0/0
+head, webkit | T2 Enter twice, 120 ms apart, action button, click busy 0: 0/0  0/0  0/0
+head, webkit | T2 Enter twice, 120 ms apart, action button, click busy 50: 0/0  0/0  0/0
+head, webkit | T2 Enter twice, 120 ms apart, action button, click busy 200: 0/0  1/1  1/1
+head, webkit | T2 Enter twice, 120 ms apart, action mx-button, click busy 0: 0/0  0/0  0/0
+head, webkit | T2 Enter twice, 120 ms apart, action mx-button, click busy 50: 0/0  0/0  0/0
+head, webkit | T2 Enter twice, 120 ms apart, action mx-button, click busy 200: 1/1  1/1  0/0
+head, webkit | T3 Space held 1 s, input as the anchor, action div, click busy 0: 0/0  0/0
+head, webkit | T3 Space held 1 s, input as the anchor, action div, click busy 50: 0/0/v9  0/0/v8
+head, webkit EXIT: exit 0       Tests  3 passed (3)
+main, firefox | T1 Enter held 1 s, action div, click busy 0: 0/0  0/0  0/0
+main, firefox | T1 Enter held 1 s, action div, click busy 20: 0/0  0/0  0/0
+main, firefox | T1 Enter held 1 s, action div, click busy 50: 0/0  0/0  0/0
+main, firefox | T1 Enter held 1 s, action div, click busy 100: 0/0  0/0  0/0
+main, firefox | T1 Enter held 1 s, action button, click busy 0: 0/0  0/0  0/0
+main, firefox | T1 Enter held 1 s, action button, click busy 20: 0/0  0/0  0/0
+main, firefox | T1 Enter held 1 s, action button, click busy 50: 0/0  0/0  0/0
+main, firefox | T1 Enter held 1 s, action button, click busy 100: 0/0  0/0  0/0
+main, firefox | T1 Enter held 1 s, action mx-button, click busy 0: 0/0  0/0  0/0
+main, firefox | T1 Enter held 1 s, action mx-button, click busy 20: 0/0  0/0  0/0
+main, firefox | T1 Enter held 1 s, action mx-button, click busy 50: 0/0  0/0  0/0
+main, firefox | T1 Enter held 1 s, action mx-button, click busy 100: 0/0  0/0  0/0
+main, firefox | T2 Enter twice, 120 ms apart, action div, click busy 0: 0/0  0/0  0/0
+main, firefox | T2 Enter twice, 120 ms apart, action div, click busy 50: 0/0  0/0  0/0
+main, firefox | T2 Enter twice, 120 ms apart, action div, click busy 200: 0/0  0/0  0/0
+main, firefox | T2 Enter twice, 120 ms apart, action button, click busy 0: 0/0  0/0  0/0
+main, firefox | T2 Enter twice, 120 ms apart, action button, click busy 50: 0/0  0/0  0/0
+main, firefox | T2 Enter twice, 120 ms apart, action button, click busy 200: 0/0  0/0  0/0
+main, firefox | T2 Enter twice, 120 ms apart, action mx-button, click busy 0: 0/0  0/0  0/0
+main, firefox | T2 Enter twice, 120 ms apart, action mx-button, click busy 50: 0/0  0/0  0/0
+main, firefox | T2 Enter twice, 120 ms apart, action mx-button, click busy 200: 0/0  0/0  0/0
+main, firefox | T3 Space held 1 s, input as the anchor, action div, click busy 0: 0/0  0/0
+main, firefox | T3 Space held 1 s, input as the anchor, action div, click busy 50: 0/0  0/0
+main, firefox EXIT: exit 0       Tests  3 passed (3)
+main, webkit | T1 Enter held 1 s, action div, click busy 0: 0/0  0/0  0/0
+main, webkit | T1 Enter held 1 s, action div, click busy 20: 0/0  0/0  0/0
+main, webkit | T1 Enter held 1 s, action div, click busy 50: 0/0  0/0  0/0
+main, webkit | T1 Enter held 1 s, action div, click busy 100: 0/0  0/0  0/0
+main, webkit | T1 Enter held 1 s, action button, click busy 0: 0/0  0/0  0/0
+main, webkit | T1 Enter held 1 s, action button, click busy 20: 0/0  0/0  0/0
+main, webkit | T1 Enter held 1 s, action button, click busy 50: 0/0  0/0  0/0
+main, webkit | T1 Enter held 1 s, action button, click busy 100: 0/0  0/0  0/0
+main, webkit | T1 Enter held 1 s, action mx-button, click busy 0: 0/0  0/0  0/0
+main, webkit | T1 Enter held 1 s, action mx-button, click busy 20: 0/0  0/0  0/0
+main, webkit | T1 Enter held 1 s, action mx-button, click busy 50: 0/0  0/0  0/0
+main, webkit | T1 Enter held 1 s, action mx-button, click busy 100: 0/0  0/0  0/0
+main, webkit | T2 Enter twice, 120 ms apart, action div, click busy 0: 0/0  0/0  0/0
+main, webkit | T2 Enter twice, 120 ms apart, action div, click busy 50: 0/0  0/0  0/0
+main, webkit | T2 Enter twice, 120 ms apart, action div, click busy 200: 0/0  0/0  0/0
+main, webkit | T2 Enter twice, 120 ms apart, action button, click busy 0: 0/0  0/0  0/0
+main, webkit | T2 Enter twice, 120 ms apart, action button, click busy 50: 0/0  0/0  0/0
+main, webkit | T2 Enter twice, 120 ms apart, action button, click busy 200: 0/0  0/0  0/0
+main, webkit | T2 Enter twice, 120 ms apart, action mx-button, click busy 0: 0/0  0/0  0/0
+main, webkit | T2 Enter twice, 120 ms apart, action mx-button, click busy 50: 0/0  0/0  0/0
+main, webkit | T2 Enter twice, 120 ms apart, action mx-button, click busy 200: 0/0  0/0  0/0
+main, webkit | T3 Space held 1 s, input as the anchor, action div, click busy 0: 0/0  0/0
+main, webkit | T3 Space held 1 s, input as the anchor, action div, click busy 50: 0/0  0/0
+main, webkit EXIT: exit 0       Tests  3 passed (3)
+
+# 4. One key, by listener and anchor (probes/recheck.browser.test.ts.txt, part 1)
+
+== chromium: 88 cases, 10 in which the anchor gets something of the key
+1 Enter, document capture, propagation stopped, stays open,  anchor submit button
+   head {"actions":1,"anchor":1,"submits":1,"hash":"","open":true,"act":"div#a"}
+   main {"actions":1,"anchor":0,"submits":0,"hash":"","open":true,"act":"div#a"}
+1 Enter, document capture, propagation stopped, close(),  anchor submit button
+   head {"actions":1,"anchor":1,"submits":1,"hash":"","open":false,"act":"button#b"}
+   main {"actions":1,"anchor":1,"submits":1,"hash":"","open":false,"act":"button#b"}
+1 Enter, document capture, propagation stopped, stays open, persistent anchor submit button
+   head {"actions":1,"anchor":1,"submits":1,"hash":"","open":false,"act":"button#b"}
+   main {"actions":1,"anchor":0,"submits":0,"hash":"","open":true,"act":"div#a"}
+1 Enter, document capture, propagation stopped, close(), persistent anchor submit button
+   head {"actions":1,"anchor":1,"submits":1,"hash":"","open":true,"act":"div#a"}
+   main {"actions":1,"anchor":1,"submits":1,"hash":"","open":true,"act":"button#b"}
+1 Enter, document capture, propagation stopped, stays open,  anchor mx-button submit
+   head {"actions":1,"anchor":1,"submits":1,"hash":"","open":true,"act":"div#a"}
+   main {"actions":1,"anchor":0,"submits":0,"hash":"","open":true,"act":"div#a"}
+1 Enter, document capture, propagation stopped, stays open,  anchor plain button
+   head {"actions":1,"anchor":1,"submits":0,"hash":"","open":true,"act":"div#a"}
+   main {"actions":1,"anchor":0,"submits":0,"hash":"","open":true,"act":"div#a"}
+1 Enter, document capture, propagation stopped, stays open,  anchor input
+   head {"actions":1,"anchor":0,"submits":1,"hash":"","open":true,"act":"div#a"}
+   main {"actions":1,"anchor":0,"submits":0,"hash":"","open":true,"act":"div#a"}
+1 Enter, document capture, propagation stopped, stays open,  anchor mx-text-field
+   head {"actions":1,"anchor":0,"submits":1,"hash":"","open":true,"act":"div#a"}
+   main {"actions":1,"anchor":0,"submits":0,"hash":"","open":true,"act":"div#a"}
+1 Space, document capture, propagation stopped, stays open,  anchor input
+   head {"actions":1,"anchor":0,"submits":0,"hash":"","value":" ","open":true,"act":"div#a"}
+   main {"actions":1,"anchor":0,"submits":0,"hash":"","open":true,"act":"div#a"}
+1 Space, document capture, propagation stopped, stays open,  anchor mx-text-field
+   head {"actions":1,"anchor":0,"submits":0,"hash":"","value":" ","open":true,"act":"div#a"}
+   main {"actions":1,"anchor":0,"submits":0,"hash":"","open":true,"act":"div#a"}
+
+== firefox: 88 cases, 11 in which the anchor gets something of the key
+1 Enter, document capture, propagation stopped, stays open,  anchor submit button
+   head {"actions":1,"anchor":1,"submits":1,"hash":"","open":true,"act":"div#a"}
+   main {"actions":1,"anchor":0,"submits":0,"hash":"","open":true,"act":"div#a"}
+1 Enter, document capture, propagation stopped, close(),  anchor submit button
+   head {"actions":1,"anchor":1,"submits":1,"hash":"","open":false,"act":"button#b"}
+   main {"actions":1,"anchor":1,"submits":1,"hash":"","open":false,"act":"button#b"}
+1 Enter, document capture, propagation stopped, stays open, persistent anchor submit button
+   head {"actions":1,"anchor":1,"submits":1,"hash":"","open":false,"act":"button#b"}
+   main {"actions":1,"anchor":0,"submits":0,"hash":"","open":true,"act":"div#a"}
+1 Enter, document capture, propagation stopped, close(), persistent anchor submit button
+   head {"actions":1,"anchor":1,"submits":1,"hash":"","open":true,"act":"div#a"}
+   main {"actions":1,"anchor":1,"submits":1,"hash":"","open":true,"act":"button#b"}
+1 Enter, document capture, propagation stopped, stays open,  anchor mx-button submit
+   head {"actions":1,"anchor":1,"submits":1,"hash":"","open":true,"act":"div#a"}
+   main {"actions":1,"anchor":0,"submits":0,"hash":"","open":true,"act":"div#a"}
+1 Enter, document capture, propagation stopped, stays open,  anchor link
+   head {"actions":1,"anchor":1,"submits":0,"hash":"#gone","open":true,"act":"div#a"}
+   main {"actions":1,"anchor":0,"submits":0,"hash":"","open":true,"act":"div#a"}
+1 Enter, document capture, propagation stopped, stays open,  anchor plain button
+   head {"actions":1,"anchor":1,"submits":0,"hash":"","open":true,"act":"div#a"}
+   main {"actions":1,"anchor":0,"submits":0,"hash":"","open":true,"act":"div#a"}
+1 Enter, document capture, propagation stopped, stays open,  anchor input
+   head {"actions":1,"anchor":0,"submits":1,"hash":"","open":true,"act":"div#a"}
+   main {"actions":1,"anchor":0,"submits":0,"hash":"","open":true,"act":"div#a"}
+1 Enter, document capture, propagation stopped, stays open,  anchor mx-text-field
+   head {"actions":1,"anchor":0,"submits":1,"hash":"","open":true,"act":"div#a"}
+   main {"actions":1,"anchor":0,"submits":0,"hash":"","open":true,"act":"div#a"}
+1 Space, document capture, propagation stopped, stays open,  anchor input
+   head {"actions":1,"anchor":0,"submits":0,"hash":"","value":" ","open":true,"act":"div#a"}
+   main {"actions":1,"anchor":0,"submits":0,"hash":"","open":true,"act":"div#a"}
+1 Space, document capture, propagation stopped, stays open,  anchor mx-text-field
+   head {"actions":1,"anchor":0,"submits":0,"hash":"","value":" ","open":true,"act":"div#a"}
+   main {"actions":1,"anchor":0,"submits":0,"hash":"","open":true,"act":"div#a"}
+
+== webkit: 88 cases, 10 in which the anchor gets something of the key
+1 Enter, document capture, propagation stopped, stays open,  anchor submit button
+   head {"actions":1,"anchor":1,"submits":1,"hash":"","open":true,"act":"div#a"}
+   main {"actions":1,"anchor":0,"submits":0,"hash":"","open":true,"act":"div#a"}
+1 Enter, document capture, propagation stopped, close(),  anchor submit button
+   head {"actions":1,"anchor":1,"submits":1,"hash":"","open":false,"act":"button#b"}
+   main {"actions":1,"anchor":1,"submits":1,"hash":"","open":false,"act":"button#b"}
+1 Enter, document capture, propagation stopped, stays open, persistent anchor submit button
+   head {"actions":1,"anchor":1,"submits":1,"hash":"","open":false,"act":"button#b"}
+   main {"actions":1,"anchor":0,"submits":0,"hash":"","open":true,"act":"div#a"}
+1 Enter, document capture, propagation stopped, close(), persistent anchor submit button
+   head {"actions":1,"anchor":1,"submits":1,"hash":"","open":true,"act":"div#a"}
+   main {"actions":1,"anchor":1,"submits":1,"hash":"","open":true,"act":"button#b"}
+1 Enter, document capture, propagation stopped, stays open,  anchor mx-button submit
+   head {"actions":1,"anchor":1,"submits":1,"hash":"","open":true,"act":"div#a"}
+   main {"actions":1,"anchor":0,"submits":0,"hash":"","open":true,"act":"div#a"}
+1 Enter, document capture, propagation stopped, stays open,  anchor plain button
+   head {"actions":1,"anchor":1,"submits":0,"hash":"","open":true,"act":"div#a"}
+   main {"actions":1,"anchor":0,"submits":0,"hash":"","open":true,"act":"div#a"}
+1 Enter, document capture, propagation stopped, stays open,  anchor input
+   head {"actions":1,"anchor":0,"submits":1,"hash":"","open":true,"act":"div#a"}
+   main {"actions":1,"anchor":0,"submits":0,"hash":"","open":true,"act":"div#a"}
+1 Enter, document capture, propagation stopped, stays open,  anchor mx-text-field
+   head {"actions":1,"anchor":0,"submits":1,"hash":"","open":true,"act":"div#a"}
+   main {"actions":1,"anchor":0,"submits":0,"hash":"","open":true,"act":"div#a"}
+1 Space, document capture, propagation stopped, stays open,  anchor input
+   head {"actions":1,"anchor":0,"submits":0,"hash":"","value":" ","open":true,"act":"div#a"}
+   main {"actions":1,"anchor":0,"submits":0,"hash":"","open":true,"act":"div#a"}
+1 Space, document capture, propagation stopped, stays open,  anchor mx-text-field
+   head {"actions":1,"anchor":0,"submits":0,"hash":"","value":" ","open":true,"act":"div#a"}
+   main {"actions":1,"anchor":0,"submits":0,"hash":"","open":true,"act":"div#a"}
+
+# 5. Characters typed right after the key (part 2), a field that the click focuses
+chromium: 48 cases, 48 have "xyz" in the field
+firefox: 48 cases, 48 have "xyz" in the field
+webkit: 48 cases, 48 have "xyz" in the field
+
+# 6. The click focuses a field in the action slot, by listener (part 3)
+== chromium
+3 Enter, the action
+   head {"actions":1,"anchor":0,"submits":0,"field":"","act":"input#i"}
+   main {"actions":1,"anchor":1,"submits":1,"field":"","act":"input#i"}
+3 Enter, document capture
+   head {"actions":1,"anchor":1,"submits":1,"field":"","act":"input#i"}
+   main {"actions":1,"anchor":1,"submits":1,"field":"","act":"input#i"}
+3 Space, the action
+   head {"actions":1,"anchor":0,"submits":0,"field":"","act":"input#i"}
+   main {"actions":1,"anchor":0,"submits":0,"field":" ","act":"input#i"}
+3 Space, document capture
+   head {"actions":1,"anchor":0,"submits":0,"field":" ","act":"input#i"}
+   main {"actions":1,"anchor":0,"submits":0,"field":" ","act":"input#i"}
+3 r, the action
+   head {"actions":1,"anchor":0,"submits":0,"field":"","act":"input#i"}
+   main {"actions":1,"anchor":0,"submits":0,"field":"r","act":"input#i"}
+3 r, document capture
+   head {"actions":1,"anchor":0,"submits":0,"field":"r","act":"input#i"}
+   main {"actions":1,"anchor":0,"submits":0,"field":"r","act":"input#i"}
+== firefox
+3 Enter, the action
+   head {"actions":1,"anchor":0,"submits":0,"field":"","act":"input#i"}
+   main {"actions":1,"anchor":1,"submits":1,"field":"","act":"input#i"}
+3 Enter, document capture
+   head {"actions":1,"anchor":1,"submits":1,"field":"","act":"input#i"}
+   main {"actions":1,"anchor":1,"submits":1,"field":"","act":"input#i"}
+3 Space, the action
+   head {"actions":1,"anchor":0,"submits":0,"field":"","act":"input#i"}
+   main {"actions":1,"anchor":0,"submits":0,"field":" ","act":"input#i"}
+3 Space, document capture
+   head {"actions":1,"anchor":0,"submits":0,"field":" ","act":"input#i"}
+   main {"actions":1,"anchor":0,"submits":0,"field":" ","act":"input#i"}
+3 r, the action
+   head {"actions":1,"anchor":0,"submits":0,"field":"","act":"input#i"}
+   main {"actions":1,"anchor":0,"submits":0,"field":"r","act":"input#i"}
+3 r, document capture
+   head {"actions":1,"anchor":0,"submits":0,"field":"r","act":"input#i"}
+   main {"actions":1,"anchor":0,"submits":0,"field":"r","act":"input#i"}
+== webkit
+3 Enter, the action
+   head {"actions":1,"anchor":0,"submits":0,"field":"","act":"input#i"}
+   main {"actions":1,"anchor":1,"submits":1,"field":"","act":"input#i"}
+3 Enter, document capture
+   head {"actions":1,"anchor":1,"submits":1,"field":"","act":"input#i"}
+   main {"actions":1,"anchor":1,"submits":1,"field":"","act":"input#i"}
+3 Space, the action
+   head {"actions":1,"anchor":0,"submits":0,"field":"","act":"input#i"}
+   main {"actions":1,"anchor":0,"submits":0,"field":" ","act":"input#i"}
+3 Space, document capture
+   head {"actions":1,"anchor":0,"submits":0,"field":" ","act":"input#i"}
+   main {"actions":1,"anchor":0,"submits":0,"field":" ","act":"input#i"}
+3 r, the action
+   head {"actions":1,"anchor":0,"submits":0,"field":"","act":"input#i"}
+   main {"actions":1,"anchor":0,"submits":0,"field":"r","act":"input#i"}
+3 r, document capture
+   head {"actions":1,"anchor":0,"submits":0,"field":"r","act":"input#i"}
+   main {"actions":1,"anchor":0,"submits":0,"field":"r","act":"input#i"}
+
+With the condition on the focus taken out, as at c0cf9ff5e:
+== a focused action's keydown canceled too, chromium
+3 Enter, the action | {"actions":1,"anchor":0,"submits":0,"field":"","act":"input#i"}
+3 Enter, document capture | {"actions":1,"anchor":0,"submits":0,"field":"","act":"input#i"}
+3 Space, the action | {"actions":1,"anchor":0,"submits":0,"field":"","act":"input#i"}
+3 Space, document capture | {"actions":1,"anchor":0,"submits":0,"field":"","act":"input#i"}
+3 r, the action | {"actions":1,"anchor":0,"submits":0,"field":"","act":"input#i"}
+3 r, document capture | {"actions":1,"anchor":0,"submits":0,"field":"","act":"input#i"}
+exit 0       Tests  1 passed | 8 skipped (9)
+
+== a focused action's keydown canceled too, firefox
+3 Enter, the action | {"actions":1,"anchor":0,"submits":0,"field":"","act":"input#i"}
+3 Enter, document capture | {"actions":1,"anchor":0,"submits":0,"field":"","act":"input#i"}
+3 Space, the action | {"actions":1,"anchor":0,"submits":0,"field":"","act":"input#i"}
+3 Space, document capture | {"actions":1,"anchor":0,"submits":0,"field":"","act":"input#i"}
+3 r, the action | {"actions":1,"anchor":0,"submits":0,"field":"","act":"input#i"}
+3 r, document capture | {"actions":1,"anchor":0,"submits":0,"field":"","act":"input#i"}
+exit 0       Tests  1 passed | 8 skipped (9)
+
+== a focused action's keydown canceled too, webkit
+3 Enter, the action | {"actions":1,"anchor":0,"submits":0,"field":"","act":"input#i"}
+3 Enter, document capture | {"actions":1,"anchor":0,"submits":0,"field":"","act":"input#i"}
+3 Space, the action | {"actions":1,"anchor":0,"submits":0,"field":"","act":"input#i"}
+3 Space, document capture | {"actions":1,"anchor":0,"submits":0,"field":"","act":"input#i"}
+3 r, the action | {"actions":1,"anchor":0,"submits":0,"field":"","act":"input#i"}
+3 r, document capture | {"actions":1,"anchor":0,"submits":0,"field":"","act":"input#i"}
+exit 0       Tests  1 passed | 8 skipped (9)
+DONE probe
+
+# 7. The anchor's own keys, Escape and Tab, and mx-tooltip (parts 5, 6 and 7)
+== chromium: 80 cases, 6 differ from main
+6 div , Escape clicks the action
+   head {"actions":1,"anchor":0,"submits":0,"closes":0,"open":true,"act":"div#a"}
+   main {"actions":1,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 div persistent, Escape clicks the action
+   head {"actions":1,"anchor":0,"submits":0,"closes":0,"open":true,"act":"div#a"}
+   main {"actions":1,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 button , Escape clicks the action
+   head {"actions":1,"anchor":0,"submits":0,"closes":0,"open":true,"act":"button#a"}
+   main {"actions":1,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 button persistent, Escape clicks the action
+   head {"actions":1,"anchor":0,"submits":0,"closes":0,"open":true,"act":"button#a"}
+   main {"actions":1,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 mx-button , Escape clicks the action
+   head {"actions":1,"anchor":0,"submits":0,"closes":0,"open":true,"act":"mx-button#a"}
+   main {"actions":1,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 mx-button persistent, Escape clicks the action
+   head {"actions":1,"anchor":0,"submits":0,"closes":0,"open":true,"act":"mx-button#a"}
+   main {"actions":1,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+== firefox: 80 cases, 6 differ from main
+6 div , Escape clicks the action
+   head {"actions":1,"anchor":0,"submits":0,"closes":0,"open":true,"act":"div#a"}
+   main {"actions":1,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 div persistent, Escape clicks the action
+   head {"actions":1,"anchor":0,"submits":0,"closes":0,"open":true,"act":"div#a"}
+   main {"actions":1,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 button , Escape clicks the action
+   head {"actions":1,"anchor":0,"submits":0,"closes":0,"open":true,"act":"button#a"}
+   main {"actions":1,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 button persistent, Escape clicks the action
+   head {"actions":1,"anchor":0,"submits":0,"closes":0,"open":true,"act":"button#a"}
+   main {"actions":1,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 mx-button , Escape clicks the action
+   head {"actions":1,"anchor":0,"submits":0,"closes":0,"open":true,"act":"mx-button#a"}
+   main {"actions":1,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 mx-button persistent, Escape clicks the action
+   head {"actions":1,"anchor":0,"submits":0,"closes":0,"open":true,"act":"mx-button#a"}
+   main {"actions":1,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+== webkit: 80 cases, 6 differ from main
+6 div , Escape clicks the action
+   head {"actions":1,"anchor":0,"submits":0,"closes":0,"open":true,"act":"div#a"}
+   main {"actions":1,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 div persistent, Escape clicks the action
+   head {"actions":1,"anchor":0,"submits":0,"closes":0,"open":true,"act":"div#a"}
+   main {"actions":1,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 button , Escape clicks the action
+   head {"actions":1,"anchor":0,"submits":0,"closes":0,"open":true,"act":"button#a"}
+   main {"actions":1,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 button persistent, Escape clicks the action
+   head {"actions":1,"anchor":0,"submits":0,"closes":0,"open":true,"act":"button#a"}
+   main {"actions":1,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 mx-button , Escape clicks the action
+   head {"actions":1,"anchor":0,"submits":0,"closes":0,"open":true,"act":"mx-button#a"}
+   main {"actions":1,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+6 mx-button persistent, Escape clicks the action
+   head {"actions":1,"anchor":0,"submits":0,"closes":0,"open":true,"act":"mx-button#a"}
+   main {"actions":1,"anchor":0,"submits":0,"closes":1,"open":false,"act":"button#b"}
+
+# 8. A dialog that the click opens (part 8), and a shortcut with focus in the text (part 9), head
+== chromium
+8 Enter, the action, dialog at once | {"actions":1,"anchor":0,"submits":0,"ok":0,"dialog":true,"after":"button#b"}
+8 Enter, the action, dialog in a task | {"actions":1,"anchor":0,"submits":0,"ok":0,"dialog":true,"after":"button#b"}
+8 Space, the action, dialog at once | {"actions":1,"anchor":0,"submits":0,"ok":0,"dialog":true,"after":"button#b"}
+8 Space, the action, dialog in a task | {"actions":1,"anchor":0,"submits":0,"ok":0,"dialog":true,"after":"button#b"}
+8 Enter, document capture, dialog at once | {"actions":1,"anchor":0,"submits":0,"ok":0,"dialog":true,"after":"button#b"}
+8 Enter, document capture, dialog in a task | {"actions":1,"anchor":0,"submits":0,"ok":0,"dialog":true,"after":"button#b"}
+8 Space, document capture, dialog at once | {"actions":1,"anchor":0,"submits":0,"ok":0,"dialog":true,"after":"button#b"}
+8 Space, document capture, dialog in a task | {"actions":1,"anchor":0,"submits":0,"ok":0,"dialog":true,"after":"button#b"}
+8 Enter, window capture, dialog at once | {"actions":1,"anchor":0,"submits":0,"ok":0,"dialog":true,"after":"button#b"}
+8 Enter, window capture, dialog in a task | {"actions":1,"anchor":0,"submits":0,"ok":0,"dialog":true,"after":"button#b"}
+8 Space, window capture, dialog at once | {"actions":1,"anchor":0,"submits":0,"ok":0,"dialog":true,"after":"button#b"}
+8 Space, window capture, dialog in a task | {"actions":1,"anchor":0,"submits":0,"ok":0,"dialog":true,"after":"button#b"}
+8 Enter, document capture, propagation stopped, dialog at once | {"actions":1,"anchor":0,"submits":0,"ok":1,"dialog":true,"after":"button#b"}
+8 Enter, document capture, propagation stopped, dialog in a task | {"actions":1,"anchor":1,"submits":1,"ok":0,"dialog":true,"after":"button#b"}
+8 Space, document capture, propagation stopped, dialog at once | {"actions":1,"anchor":0,"submits":0,"ok":0,"dialog":true,"after":"button#b"}
+8 Space, document capture, propagation stopped, dialog in a task | {"actions":1,"anchor":0,"submits":0,"ok":0,"dialog":true,"after":"button#b"}
+9 r in the text, document capture, stays open | {"actions":1,"anchor":0,"submits":0,"hash":"","open":true,"act":"a#l"}
+9 r in the text, document capture, close() | {"actions":1,"anchor":0,"submits":0,"hash":"","value":"r","open":false,"act":"input#b"}
+9 r in the text, window capture, stays open | {"actions":1,"anchor":0,"submits":0,"hash":"","open":true,"act":"a#l"}
+9 r in the text, window capture, close() | {"actions":1,"anchor":0,"submits":0,"hash":"","value":"r","open":false,"act":"input#b"}
+== firefox
+8 Enter, the action, dialog at once | {"actions":1,"anchor":0,"submits":0,"ok":0,"dialog":true,"after":"button#b"}
+8 Enter, the action, dialog in a task | {"actions":1,"anchor":0,"submits":0,"ok":0,"dialog":true,"after":"button#b"}
+8 Space, the action, dialog at once | {"actions":1,"anchor":0,"submits":0,"ok":0,"dialog":true,"after":"button#b"}
+8 Space, the action, dialog in a task | {"actions":1,"anchor":0,"submits":0,"ok":0,"dialog":true,"after":"button#b"}
+8 Enter, document capture, dialog at once | {"actions":1,"anchor":0,"submits":0,"ok":0,"dialog":true,"after":"button#b"}
+8 Enter, document capture, dialog in a task | {"actions":1,"anchor":0,"submits":0,"ok":0,"dialog":true,"after":"button#b"}
+8 Space, document capture, dialog at once | {"actions":1,"anchor":0,"submits":0,"ok":0,"dialog":true,"after":"button#b"}
+8 Space, document capture, dialog in a task | {"actions":1,"anchor":0,"submits":0,"ok":0,"dialog":true,"after":"button#b"}
+8 Enter, window capture, dialog at once | {"actions":1,"anchor":0,"submits":0,"ok":0,"dialog":true,"after":"button#b"}
+8 Enter, window capture, dialog in a task | {"actions":1,"anchor":0,"submits":0,"ok":0,"dialog":true,"after":"button#b"}
+8 Space, window capture, dialog at once | {"actions":1,"anchor":0,"submits":0,"ok":0,"dialog":true,"after":"button#b"}
+8 Space, window capture, dialog in a task | {"actions":1,"anchor":0,"submits":0,"ok":0,"dialog":true,"after":"button#b"}
+8 Enter, document capture, propagation stopped, dialog at once | {"actions":1,"anchor":0,"submits":0,"ok":1,"dialog":true,"after":"button#b"}
+8 Enter, document capture, propagation stopped, dialog in a task | {"actions":1,"anchor":1,"submits":1,"ok":0,"dialog":true,"after":"button#b"}
+8 Space, document capture, propagation stopped, dialog at once | {"actions":1,"anchor":0,"submits":0,"ok":0,"dialog":true,"after":"button#b"}
+8 Space, document capture, propagation stopped, dialog in a task | {"actions":1,"anchor":0,"submits":0,"ok":0,"dialog":true,"after":"button#b"}
+9 r in the text, document capture, stays open | {"actions":1,"anchor":0,"submits":0,"hash":"","open":true,"act":"a#l"}
+9 r in the text, document capture, close() | {"actions":1,"anchor":0,"submits":0,"hash":"","value":"r","open":false,"act":"input#b"}
+9 r in the text, window capture, stays open | {"actions":1,"anchor":0,"submits":0,"hash":"","open":true,"act":"a#l"}
+9 r in the text, window capture, close() | {"actions":1,"anchor":0,"submits":0,"hash":"","value":"r","open":false,"act":"input#b"}
+== webkit
+8 Enter, the action, dialog at once | {"actions":1,"anchor":0,"submits":0,"ok":0,"dialog":true,"after":"button#b"}
+8 Enter, the action, dialog in a task | {"actions":1,"anchor":0,"submits":0,"ok":0,"dialog":true,"after":"button#b"}
+8 Space, the action, dialog at once | {"actions":1,"anchor":0,"submits":0,"ok":0,"dialog":true,"after":"button#b"}
+8 Space, the action, dialog in a task | {"actions":1,"anchor":0,"submits":0,"ok":0,"dialog":true,"after":"button#b"}
+8 Enter, document capture, dialog at once | {"actions":1,"anchor":0,"submits":0,"ok":0,"dialog":true,"after":"button#b"}
+8 Enter, document capture, dialog in a task | {"actions":1,"anchor":0,"submits":0,"ok":0,"dialog":true,"after":"button#b"}
+8 Space, document capture, dialog at once | {"actions":1,"anchor":0,"submits":0,"ok":0,"dialog":true,"after":"button#b"}
+8 Space, document capture, dialog in a task | {"actions":1,"anchor":0,"submits":0,"ok":0,"dialog":true,"after":"button#b"}
+8 Enter, window capture, dialog at once | {"actions":1,"anchor":0,"submits":0,"ok":0,"dialog":true,"after":"button#b"}
+8 Enter, window capture, dialog in a task | {"actions":1,"anchor":0,"submits":0,"ok":0,"dialog":true,"after":"button#b"}
+8 Space, window capture, dialog at once | {"actions":1,"anchor":0,"submits":0,"ok":0,"dialog":true,"after":"button#b"}
+8 Space, window capture, dialog in a task | {"actions":1,"anchor":0,"submits":0,"ok":0,"dialog":true,"after":"button#b"}
+8 Enter, document capture, propagation stopped, dialog at once | {"actions":1,"anchor":0,"submits":0,"ok":1,"dialog":true,"after":"button#b"}
+8 Enter, document capture, propagation stopped, dialog in a task | {"actions":1,"anchor":1,"submits":1,"ok":0,"dialog":true,"after":"button#b"}
+8 Space, document capture, propagation stopped, dialog at once | {"actions":1,"anchor":0,"submits":0,"ok":0,"dialog":true,"after":"button#b"}
+8 Space, document capture, propagation stopped, dialog in a task | {"actions":1,"anchor":0,"submits":0,"ok":0,"dialog":true,"after":"button#b"}
+9 r in the text, document capture, stays open | {"actions":1,"anchor":0,"submits":0,"hash":"","open":true,"act":"a#l"}
+9 r in the text, document capture, close() | {"actions":1,"anchor":0,"submits":0,"hash":"","value":"r","open":false,"act":"input#b"}
+9 r in the text, window capture, stays open | {"actions":1,"anchor":0,"submits":0,"hash":"","open":true,"act":"a#l"}
+9 r in the text, window capture, close() | {"actions":1,"anchor":0,"submits":0,"hash":"","value":"r","open":false,"act":"input#b"}
+
+# 9. The architect's probe of action-key-and-leaving at the head
+part A, chromium: 60 cases, 60 in which the anchor gets nothing
+part A, firefox: 60 cases, 60 in which the anchor gets nothing
+part A, webkit: 60 cases, 60 in which the anchor gets nothing
+== head, chromium
+B {Enter} native action button | {"actions":1,"anchorClicks":0,"hash":"","act":"button#a"}
+B {Enter} native action mx-button | {"actions":1,"anchorClicks":0,"hash":"","act":"mx-button#a"}
+B {Enter} native action link | {"actions":1,"anchorClicks":0,"hash":"#there","act":"a#a"}
+B [Space] native action button | {"actions":1,"anchorClicks":0,"hash":"","act":"button#a"}
+B [Space] native action mx-button | {"actions":1,"anchorClicks":0,"hash":"","act":"mx-button#a"}
+B [Space] native action link | {"actions":0,"anchorClicks":0,"hash":"","act":"a#a"}
+D mx-tooltip, closed by nothing (open), removed | {"closes":0,"open":false}
+D mx-tooltip, closed by nothing (open), moved | {"closes":0,"open":false}
+D mx-tooltip, closed by nothing (open), removed after two frames | {"closes":0,"open":false}
+D mx-tooltip, closed by dialog, removed | {"closes":1,"open":false}
+D mx-tooltip, closed by dialog, moved | {"closes":1,"open":false}
+D mx-tooltip, closed by dialog, removed after two frames | {"closes":1,"open":false}
+D mx-rich-tooltip, closed by nothing (open), removed | {"closes":0,"open":false}
+D mx-rich-tooltip, closed by nothing (open), moved | {"closes":0,"open":false}
+D mx-rich-tooltip, closed by nothing (open), removed after two frames | {"closes":0,"open":false}
+D mx-rich-tooltip, closed by dialog, removed | {"closes":1,"open":false}
+D mx-rich-tooltip, closed by dialog, moved | {"closes":1,"open":false}
+D mx-rich-tooltip, closed by dialog, removed after two frames | {"closes":1,"open":false}
+exit 0       Tests  4 passed (4)
+== head, firefox
+B {Enter} native action button | {"actions":1,"anchorClicks":0,"hash":"","act":"button#a"}
+B {Enter} native action mx-button | {"actions":1,"anchorClicks":0,"hash":"","act":"mx-button#a"}
+B {Enter} native action link | {"actions":1,"anchorClicks":0,"hash":"#there","act":"a#a"}
+B [Space] native action button | {"actions":1,"anchorClicks":0,"hash":"","act":"button#a"}
+B [Space] native action mx-button | {"actions":1,"anchorClicks":0,"hash":"","act":"mx-button#a"}
+B [Space] native action link | {"actions":0,"anchorClicks":0,"hash":"","act":"a#a"}
+D mx-tooltip, closed by nothing (open), removed | {"closes":0,"open":false}
+D mx-tooltip, closed by nothing (open), moved | {"closes":0,"open":false}
+D mx-tooltip, closed by nothing (open), removed after two frames | {"closes":0,"open":false}
+D mx-tooltip, closed by dialog, removed | {"closes":1,"open":false}
+D mx-tooltip, closed by dialog, moved | {"closes":1,"open":false}
+D mx-tooltip, closed by dialog, removed after two frames | {"closes":1,"open":false}
+D mx-rich-tooltip, closed by nothing (open), removed | {"closes":0,"open":false}
+D mx-rich-tooltip, closed by nothing (open), moved | {"closes":0,"open":false}
+D mx-rich-tooltip, closed by nothing (open), removed after two frames | {"closes":0,"open":false}
+D mx-rich-tooltip, closed by dialog, removed | {"closes":1,"open":false}
+D mx-rich-tooltip, closed by dialog, moved | {"closes":1,"open":false}
+D mx-rich-tooltip, closed by dialog, removed after two frames | {"closes":1,"open":false}
+exit 0       Tests  4 passed (4)
+== head, webkit
+B {Enter} native action button | {"actions":1,"anchorClicks":0,"hash":"","act":"button#a"}
+B {Enter} native action mx-button | {"actions":1,"anchorClicks":0,"hash":"","act":"mx-button#a"}
+B {Enter} native action link | {"actions":1,"anchorClicks":0,"hash":"#there","act":"a#a"}
+B [Space] native action button | {"actions":1,"anchorClicks":0,"hash":"","act":"button#a"}
+B [Space] native action mx-button | {"actions":1,"anchorClicks":0,"hash":"","act":"mx-button#a"}
+B [Space] native action link | {"actions":0,"anchorClicks":0,"hash":"","act":"a#a"}
+D mx-tooltip, closed by nothing (open), removed | {"closes":0,"open":false}
+D mx-tooltip, closed by nothing (open), moved | {"closes":0,"open":false}
+D mx-tooltip, closed by nothing (open), removed after two frames | {"closes":0,"open":false}
+D mx-tooltip, closed by dialog, removed | {"closes":0,"open":false}
+D mx-tooltip, closed by dialog, moved | {"closes":0,"open":false}
+D mx-tooltip, closed by dialog, removed after two frames | {"closes":1,"open":false}
+D mx-rich-tooltip, closed by nothing (open), removed | {"closes":0,"open":false}
+D mx-rich-tooltip, closed by nothing (open), moved | {"closes":0,"open":false}
+D mx-rich-tooltip, closed by nothing (open), removed after two frames | {"closes":0,"open":false}
+D mx-rich-tooltip, closed by dialog, removed | {"closes":0,"open":false}
+D mx-rich-tooltip, closed by dialog, moved | {"closes":0,"open":false}
+D mx-rich-tooltip, closed by dialog, removed after two frames | {"closes":1,"open":false}
+exit 0       Tests  4 passed (4)
+
+In the architect's probe of second-key, the field has "xyz" in each case, in the three engines.
