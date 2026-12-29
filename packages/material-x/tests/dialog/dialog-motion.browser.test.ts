@@ -60,8 +60,11 @@ async function openSettled(dialog: Dialog): Promise<void> {
   await settleAnimations(dialog.host);
 }
 
-function animations({ host }: Dialog): Animation[] {
-  return host.shadowRoot!.getAnimations();
+/** The running transitions of the dialog's shadow tree, without the page's animations. */
+function animations({ host }: Dialog): CSSTransition[] {
+  return host
+    .shadowRoot!.getAnimations()
+    .filter((animation) => animation instanceof CSSTransition);
 }
 
 /**
@@ -70,7 +73,6 @@ function animations({ host }: Dialog): Animation[] {
  */
 function transitions(dialog: Dialog): Transition[] {
   return animations(dialog)
-    .filter((animation) => animation instanceof CSSTransition)
     .map((animation) => {
       const effect = animation.effect as KeyframeEffect;
       const timing = effect.getTiming();
@@ -328,6 +330,25 @@ describe.each(LAYOUTS)('mx-dialog exit, %s layout (#944)', (name, layout) => {
       targets[0],
       dialog.host.contains(targets[1] as Node),
     ]).toEqual([false, true, dialog.opener, dialog.opener, 2, cover, false]);
+  });
+
+  it('should have a box during the fade, and none after it, with an endless animation of the page on its part', async () => {
+    const style = document.createElement('style');
+    style.textContent = `
+      @keyframes page-pulse { from { opacity: 1; } to { opacity: 0.9; } }
+      mx-dialog::part(impl) { animation: page-pulse 300ms infinite alternate; }
+    `;
+    document.body.append(style);
+    const dialog = await createDialog({ layout });
+    await openSettled(dialog);
+    dialog.host.close();
+    await pauseExit(dialog);
+    await nextFrame();
+    const during = hasBox(dialog);
+    await settleAnimations(dialog.host);
+
+    expect(during).toBe(true);
+    await expect.poll(() => hasBox(dialog)).toBe(false);
   });
 });
 
