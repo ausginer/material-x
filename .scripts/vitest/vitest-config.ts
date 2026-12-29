@@ -584,7 +584,7 @@ function createPlaywrightTag(engine: Engine): readonly TestTagDefinition[] {
     {
       name: 'playwright',
       description:
-        'Emulates a media feature or requests a garbage collection, which only Playwright performs. Skipped in Safari.',
+        'Emulates a media feature, repeats a held key or requests a garbage collection, which only Playwright performs. Skipped in Safari.',
       ...(engine === 'safari' ? { skip: true } : {}),
     },
   ];

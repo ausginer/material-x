@@ -5,8 +5,9 @@
  * closed. An item whose `click` leaves the FAB menu open gets its focus back.
  *
  * Until then, no key but Escape acts at the FAB. The person's focus is on the
- * item, and a key that is held, or that comes while a listener still runs, would
- * press the FAB and close the FAB menu.
+ * item, and a key that comes while a listener still runs would press the FAB and
+ * close the FAB menu. An item that a listener has removed, hidden or made inert
+ * can't take its focus back, and the FAB keeps it.
  *
  * @param getItems - Returns the FAB menu's items.
  */
