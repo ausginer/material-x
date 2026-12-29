@@ -1,0 +1,167 @@
+Read 2026-12-29 by the architect, with probes/material.mjs.txt, in Chromium at 1440x1000, on m3.material.io.
+55 tabs of 16 pages, chosen for the copy's widths that aren't Material's widths times two, with buttons and cards as controls:
+
+components — Tab 1
+components/buttons — Overview
+components/buttons — Specs
+components/buttons — Guidelines
+components/buttons — Accessibility
+components/cards — Overview
+components/cards — Specs
+components/cards — Guidelines
+components/cards — Accessibility
+components/dialogs — Overview
+components/dialogs — Specs
+components/dialogs — Guidelines
+components/dialogs — Accessibility
+components/fab-menu — Overview
+components/fab-menu — Specs
+components/fab-menu — Guidelines
+components/fab-menu — Accessibility
+components/lists — Overview
+components/lists — Specs
+components/lists — Guidelines
+components/lists — Accessibility
+foundations — Tab 1
+foundations/desktop — Overview
+foundations/desktop — Layout
+foundations/desktop — Components
+foundations/desktop — Interaction
+foundations/layout/breakpoints — Overview
+foundations/layout/breakpoints — Compact
+foundations/layout/breakpoints — Medium
+foundations/layout/breakpoints — Expanded
+foundations/layout/breakpoints — Large & extra-large
+foundations/layout/canonical-examples — Overview
+foundations/layout/canonical-examples — Feed
+foundations/layout/canonical-examples — List-detail
+foundations/layout/canonical-examples — Supporting pane
+foundations/layout/layout-overview — Overview
+foundations/layout/layout-overview — Parts of layout
+foundations/layout/layout-overview — Adaptive design
+foundations/layout/scaffold — Overview
+foundations/layout/scaffold — Bars
+foundations/layout/scaffold — Rails
+foundations/layout/scaffold — Panes
+foundations/usability — Overview
+foundations/usability — Applying M3 Expressive
+foundations/xr/components — Overview
+foundations/xr/components — App bars
+foundations/xr/components — Dialogs
+foundations/xr/components — Nav bar
+foundations/xr/components — Nav rail
+foundations/xr/components — Toolbars
+foundations/xr/design — Overview
+foundations/xr/design — Interaction
+foundations/xr/design — Layout
+foundations/xr/design — Accessibility
+styles — Tab 1
+
+Each image of the tab once scrolled to its end: file width → drawn width, with count. (The three index pages draw their
+tiles as CSS backgrounds, so they have no image here; see index-tiles.txt.)
+
+1352: {"301":5,"462":3,"621":1,"623":80}
+2048: {"623":3,"944":79}
+656: {"301":59}
+2704: {"623":48}
+1004: {"462":34,"623":1}
+4096: {"623":1,"944":15}
+40: {"301":3,"462":2,"623":4,"944":3}
+1304: {"301":9}
+2900: {"623":6}
+1212: {"623":4}
+2624: {"301":4}
+4056: {"623":4}
+5408: {"623":3}
+1312: {"301":2}
+1540: {"462":2}
+3012: {"623":2}
+676: {"623":1}
+1005: {"462":1}
+1390: {"623":1}
+1398: {"462":1}
+1600: {"462":1}
+2028: {"944":1}
+2049: {"944":1}
+2672: {"944":1}
+5204: {"623":1}
+
+At this window Material's cells are 301, 462, 623 and 944: a third, a half, two thirds and the whole of 944px.
+Scaled to Material's widest content (1024px) they are 328, 502, 676 and 1024.
+
+Three rules for the drawn width, from the file width alone, against Material's cell at 1024px, for the 374 images of
+300px or more in a cell above (probes/rules.mjs.txt). "wide" is drawn wider than Material's cell by more than 2px.
+
+R1, W / 2, at most 1024 (the mock-up's sizes):
+{
+ "n": 374,
+ "wide": 96,
+ "narrow": 7,
+ "wideList": {
+  "1352→676 vs 328": 5,
+  "1352→676 vs 502": 3,
+  "2704→1024 vs 676": 48,
+  "1304→652 vs 328": 9,
+  "2048→1024 vs 676": 3,
+  "1312→656 vs 328": 2,
+  "5408→1024 vs 676": 3,
+  "5204→1024 vs 676": 1,
+  "2900→1024 vs 676": 6,
+  "1390→695 vs 676": 1,
+  "4056→1024 vs 676": 4,
+  "2624→1024 vs 328": 4,
+  "4096→1024 vs 676": 1,
+  "3012→1024 vs 676": 2,
+  "1600→800 vs 502": 1,
+  "1398→699 vs 502": 1,
+  "1540→770 vs 502": 2
+ }
+}
+
+R2, W / density, density the smallest of 2, 4, 8 at which W / density <= 1280, at most 1024 (RD-282 property 1):
+{
+ "n": 374,
+ "wide": 44,
+ "narrow": 9,
+ "wideList": {
+  "1352→676 vs 328": 5,
+  "1352→676 vs 502": 3,
+  "1304→652 vs 328": 9,
+  "2048→1024 vs 676": 3,
+  "1312→656 vs 328": 2,
+  "2900→725 vs 676": 6,
+  "1390→695 vs 676": 1,
+  "4056→1014 vs 676": 4,
+  "2624→656 vs 328": 4,
+  "4096→1024 vs 676": 1,
+  "3012→753 vs 676": 2,
+  "1600→800 vs 502": 1,
+  "1398→699 vs 502": 1,
+  "1540→770 vs 502": 2
+ }
+}
+
+R3, the cell of 328, 502, 676 or 1024 that W / 2, 4 or 8 is within 3% of, else R2:
+{
+ "n": 374,
+ "wide": 34,
+ "narrow": 8,
+ "wideList": {
+  "1352→676 vs 328": 5,
+  "1352→676 vs 502": 3,
+  "2048→1024 vs 676": 3,
+  "1312→676 vs 328": 2,
+  "2900→725 vs 676": 6,
+  "4056→1024 vs 676": 4,
+  "2624→676 vs 328": 4,
+  "4096→1024 vs 676": 1,
+  "3012→753 vs 676": 2,
+  "1600→800 vs 502": 1,
+  "1398→699 vs 502": 1,
+  "1540→770 vs 502": 2
+ }
+}
+
+What R2 leaves wide is an image in a narrower cell than its file: a 1352 file in a third or a half, a 2048 file in two
+thirds, the dialogs' 1304 files and the scaffold's 2624 files in thirds, layout-overview's 4056 files in two thirds.
+The file's width doesn't say which cell holds it. Material's content file does: each row's cells and their shares.

@@ -1,0 +1,8 @@
+#!/bin/bash
+u="$1"
+h=$(curl -s -r 0-31 --max-time 20 "$u" | od -An -tx1 -v -N32 | tr -d ' \n')
+case "$h" in
+  89504e47*) w=$((16#${h:32:8})); ht=$((16#${h:40:8})); echo "png $w $ht $u";;
+  47494638*) w=$((16#${h:14:2}${h:12:2})); ht=$((16#${h:18:2}${h:16:2})); echo "gif $w $ht $u";;
+  *) echo "other ${h:0:16} - $u";;
+esac
