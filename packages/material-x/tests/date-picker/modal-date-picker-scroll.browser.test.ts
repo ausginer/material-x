@@ -10,16 +10,22 @@ import { nextFrame } from '../browser.ts';
 import {
   createPicker,
   deepActiveElement,
+  expectRest,
   frames,
   LOW,
   monthName,
+  monthsInView,
   nativeButton,
   offsetOfMonth,
   open,
   openPicker,
   part,
   PHONE,
+  startNext,
+  turnAcross,
   type Picker,
+  wait,
+  watchMonths,
 } from './modal-date-picker.fixtures.ts';
 
 const VALUE = { value: '2025-08-17' };
@@ -63,55 +69,6 @@ async function openInWindow(dir: string, size: Size): Promise<Picker> {
   return picker;
 }
 
-/** The names of the months that are in view, from the left. */
-function monthsInView(picker: Picker): Array<string | null> {
-  const scroller = part(picker, '.months');
-  const { left, right } = scroller.getBoundingClientRect();
-
-  return [...scroller.querySelectorAll('.month')]
-    .map((month) => ({ month, box: month.getBoundingClientRect() }))
-    .filter(({ box }) => box.right > left + 1 && box.left < right - 1)
-    .toSorted((a, b) => a.box.left - b.box.left)
-    .map(({ month }) => month.ariaLabel);
-}
-
-/**
- * The months that come into view until the calendar has stood still for
- * `time`, each once, with `null` for a frame without one.
- */
-async function watchMonths(
-  picker: Picker,
-  time = 400,
-): Promise<ReadonlySet<string | null>> {
-  const seen = new Set<string | null>();
-  const scroller = part(picker, '.months');
-  const start = performance.now();
-  let position = NaN;
-  let since = start;
-
-  while (performance.now() - since < time) {
-    // A calendar that runs away never stands still.
-    if (performance.now() - start > 8000) {
-      throw new Error(`The months still scroll, at ${monthName(picker)}`);
-    }
-
-    // oxlint-disable-next-line no-await-in-loop -- one frame after another
-    await nextFrame();
-    const months = monthsInView(picker);
-
-    for (const month of months.length > 0 ? months : [null]) {
-      seen.add(month);
-    }
-
-    if (scroller.scrollLeft !== position) {
-      position = scroller.scrollLeft;
-      since = performance.now();
-    }
-  }
-
-  return seen;
-}
-
 /**
  * Expects the calendar to come to rest at one of the months `ends`, in its
  * place and named by the header, with no month but `passed` on the way.
@@ -128,34 +85,8 @@ async function expectEnd(
   expect([
     monthsInView(picker),
     Math.abs(offsetOfMonth(picker)) < 0.1,
-    [...seen].filter((month) => !passed.includes(month!)),
+    [...seen].filter((month) => !passed.includes(month)),
   ]).toEqual([[name], true, []]);
-}
-
-/**
- * Expects the calendar to come to rest at one of the months `ends`, in view
- * alone, less than 1px from its place and named by the header, whatever passed
- * on the way.
- */
-async function expectRest(
-  picker: Picker,
-  ends: readonly string[],
-): Promise<void> {
-  await watchMonths(picker);
-  const name = monthName(picker);
-
-  expect(ends).toContain(name);
-  expect([
-    monthsInView(picker),
-    Math.abs(offsetOfMonth(picker)) < 1,
-    part(picker, '.months').classList.contains('free'),
-  ]).toEqual([[name], true, false]);
-}
-
-async function wait(time: number): Promise<void> {
-  await new Promise((resolve) => {
-    setTimeout(resolve, time);
-  });
 }
 
 /** Hides the picker by the page's style for 300ms, and runs `meanwhile`. */
@@ -167,30 +98,6 @@ async function hide(
   await wait(300);
   meanwhile();
   host.style.display = '';
-}
-
-/** Presses _next_ and returns once its scroll has moved the months. */
-async function startNext(picker: Picker): Promise<void> {
-  const scroller = part(picker, '.months');
-  const start = scroller.scrollLeft;
-  nativeButton(picker, '.next').click();
-
-  while (scroller.scrollLeft === start) {
-    // oxlint-disable-next-line no-await-in-loop -- one frame after another
-    await nextFrame();
-  }
-}
-
-/** Turns the wheel over the months, across by a share of their width. */
-async function turnAcross(
-  picker: Picker,
-  dir: string,
-  share: number,
-): Promise<void> {
-  const scroller = part(picker, '.months');
-  await userEvent.wheel(scroller, {
-    delta: { x: (dir === 'rtl' ? -1 : 1) * share * scroller.clientWidth },
-  });
 }
 
 /** A finger on the months, which goes toward the next month. */

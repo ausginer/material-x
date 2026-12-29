@@ -56,6 +56,9 @@ const TOLERANCE = 0.5;
  * moves no row and changes no scroll. A container that is drawn again, after a
  * view or the page hid it, gets its row placed again.
  *
+ * A horizontal container keeps its row when the direction changes: a browser
+ * then counts the scroll position from the other side, and can't keep it.
+ *
  * A horizontal container snaps to a row that has an element, and one rule ends
  * its every scroll, whoever started it and whatever stopped it: rows that stand
  * still off a row's place go on to one. From a scroll that code started until
@@ -101,6 +104,15 @@ export function useScrollPool(
    * place that isn't the target's, which can take the focus away.
    */
   let isFocusLost = false;
+  /**
+   * Whether the columns have come to rest at the shown one, and since then
+   * nothing is known to scroll them.
+   */
+  let isResting = false;
+  /** Whether the scroll that is under way started from right to left. */
+  let isRTL = false;
+
+  const isRightToLeft = () => host.matches(':dir(rtl)');
 
   const getPosition = () =>
     Math.abs(horizontal ? scroller.scrollLeft : scroller.scrollTop) / rowSize;
@@ -159,10 +171,10 @@ export function useScrollPool(
 
   const moveTo = (row: number, behavior: 'instant' | 'smooth') => {
     const offset = row * rowSize;
+    isRTL = horizontal && isRightToLeft();
 
     scroller.scrollTo({
-      [horizontal ? 'left' : 'top']:
-        horizontal && host.matches(':dir(rtl)') ? -offset : offset,
+      [horizontal ? 'left' : 'top']: isRTL ? -offset : offset,
       behavior,
     });
   };
@@ -173,6 +185,7 @@ export function useScrollPool(
 
     if (horizontal) {
       target = row;
+      isResting = false;
       scroller.classList.add('free');
     }
 
@@ -183,6 +196,14 @@ export function useScrollPool(
     moveTo(row, isSmooth ? 'smooth' : 'instant');
     show(row, false, hadFocus);
     watch();
+  };
+
+  /** A scroll that code didn't start begins. */
+  const leaveRest = () => {
+    if (isResting) {
+      isResting = false;
+      isRTL = isRightToLeft();
+    }
   };
 
   /** Starts the time of standing still again. The rows of a list can stop anywhere. */
@@ -201,8 +222,15 @@ export function useScrollPool(
    */
   const settle = () => {
     // The end of the touch starts the time again, and so does the next drawing
-    // of a container that isn't drawn, which has no position.
-    if (isTouched || !scroller.clientHeight) {
+    // of a container that isn't drawn.
+    if (isTouched || !isDrawn) {
+      return;
+    }
+
+    // What `content-visibility` hides has no position either, and neither an
+    // event nor the observer tells when it is back.
+    if (!scroller.clientHeight) {
+      watch();
       return;
     }
 
@@ -220,6 +248,7 @@ export function useScrollPool(
     }
 
     target = null;
+    isResting = true;
     scroller.classList.remove('free');
 
     if (isFocusLost) {
@@ -257,6 +286,28 @@ export function useScrollPool(
     watch();
     sentFrom = NaN;
     const position = getPosition();
+
+    if (isResting) {
+      const distance = Math.abs(position - shown);
+
+      // No wheel and no finger moved the columns this far, so the browser lost
+      // their place, as when the page changes the direction, also when it
+      // changes it back in the same task. A scroll that starts in smaller steps
+      // is the user's, such as one by an assistive technology.
+      if (distance > 0.5) {
+        moveTo(shown, 'instant');
+        return;
+      }
+
+      if (distance * rowSize > TOLERANCE) {
+        leaveRest();
+      }
+    } else if (horizontal && isRTL !== isRightToLeft()) {
+      // The direction changed during the scroll, which ends here.
+      scrollTo(target ?? shown, 'instant');
+      return;
+    }
+
     const row = horizontal ? Math.round(position) : Math.floor(position + 0.01);
     const hadFocus = hasFocus();
 
@@ -283,6 +334,7 @@ export function useScrollPool(
     ({ deltaX, shiftKey }) => {
       if (deltaX || shiftKey) {
         target = null;
+        leaveRest();
         watch();
       }
     },
@@ -293,12 +345,17 @@ export function useScrollPool(
     () => {
       isTouched = true;
       target = null;
+      leaveRest();
     },
     { passive: true },
   );
 
   const releaseTouch = ({ touches }: TouchEvent) => {
-    isTouched = touches.length > 0;
+    // A finger elsewhere on the screen holds no rows.
+    isTouched = [...touches].some(({ target: touched }) =>
+      // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- a finger is on a node
+      scroller.contains(touched as Node),
+    );
     watch();
   };
   scroller.addEventListener('touchend', releaseTouch);

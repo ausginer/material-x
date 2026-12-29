@@ -199,12 +199,12 @@
  * every window, so a new width of the calendar moves none of them. Where the
  * calendar is narrower, the rest is empty space between them, which only a
  * scroll shows. The track ends with the last month, so that one can stand at the
- * start too. */
+ * start too. No size here is in container units: with them, WebKit goes to
+ * another month when the page zooms or draws the picker again. */
 .months {
   /* `MONTH_DISTANCE` of `useDateDialog`. */
   --_month-distance: 360px;
 
-  container-type: inline-size;
   justify-self: center;
   inline-size: 100%;
   max-inline-size: var(--_month-distance);
@@ -220,7 +220,7 @@
 
   .track {
     block-size: 100%;
-    inline-size: calc((var(--_rows) - 1) * var(--_month-distance) + 100cqi);
+    inline-size: calc((var(--_rows) - 1) * var(--_month-distance) + 100%);
   }
 }
 
@@ -229,7 +229,8 @@
   inset-block: 0;
   inset-inline-start: calc(var(--_row) * var(--_month-distance));
   box-sizing: border-box;
-  inline-size: 100cqi;
+  /* As wide as the calendar: the track without the distances of the months. */
+  inline-size: calc(100% - (var(--_rows) - 1) * var(--_month-distance));
   padding-inline: 12px;
   scroll-snap-align: start;
 }
