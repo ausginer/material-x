@@ -167,5 +167,26 @@
     "      Math.round(Number.parseFloat(getComputedStyle(chosen!).height)),",
     "      chosen!.offsetHeight,",
     "rows.ts"
+  ],
+  [
+    "S30 a finger's move does not end the hold",
+    "chromium",
+    "scrolling",
+    "      if (hold === 'until-act') {\n        hold = null;\n      }",
+    "      // Nothing."
+  ],
+  [
+    "S30 a write does not hold the field under a finger",
+    "chromium",
+    "scrolling",
+    "    hold ??= 'until-act';",
+    "    if (!isTouched) {\n      hold ??= 'until-act';\n    }"
+  ],
+  [
+    "S30 a finger's move ends the hold after a zoom too",
+    "chromium",
+    "scrolling",
+    "      if (hold === 'until-act') {\n        hold = null;\n      }",
+    "      hold = null;"
   ]
 ]

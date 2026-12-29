@@ -2,7 +2,7 @@
 
 The implementer's report on `mx-scroll-field` (#956), 2026-12-28, by the [plan](scroll-field-plan.md) and [`repo:RD-225`](../decisions/RD-225.md), on `material-x/scroll-field-1`. The prototype's report is [prototype-p1.md](prototype-p1.md).
 
-**Status: done, with the [site's part](#the-sites-part)** (`repo:RD-262`), in #1205. The [feature proof](../reviews/scroll-field-1/feature-proof-claude.md) at `d027aed9d` had four findings, and [their repairs](#the-repairs-after-the-feature-proof) are in. The [recheck](../reviews/scroll-field-1/recheck-claude.md) had four findings, and [their repairs](#the-repairs-after-the-recheck) are in. The last recheck is owed.
+**Status: done, with the [site's part](#the-sites-part)** (`repo:RD-262`), in #1205. The [feature proof](../reviews/scroll-field-1/feature-proof-claude.md) at `d027aed9d` had four findings, and [their repairs](#the-repairs-after-the-feature-proof) are in. The [recheck](../reviews/scroll-field-1/recheck-claude.md) had four findings, and [their repairs](#the-repairs-after-the-recheck) are in. The [second recheck](../reviews/scroll-field-1/recheck-2-claude.md) had one finding that held the unit, and [its repair](#the-repair-after-the-second-recheck) is in. The last recheck is owed.
 
 ## What is built
 
@@ -119,7 +119,6 @@ Written 2026-12-29, on the plan's [list](scroll-field-plan.md#the-implementers-l
 - **`deltaY` is still divided by a zoom above 1.** The plan's list says that the division goes. Without it, what a notch asks for under such a zoom is more than Firefox scrolls, and so it isn't the least. A mutation holds it.
 - **`scrollend` compares the zoom too.** The plan doesn't name it. In Firefox, S28's row went from 41 back to 27 without it, when the page writes the zoom in an `input`.
 - The guard of a disabled field, the comparison on each frame, and the check for a disabled field at the end of the 200ms are gone.
-- **A finger that is already down is held too,** until it stands still. A new touch ends the hold.
 
 **The rows.** S23, S25, S28 and S29 are in `scroll-field-zoom.browser.test.ts` and `scroll-field-scrolling.browser.test.ts`, and S27 in the second. More than the plan asks for: a scroll that outlasts the 200ms on a disabled field, and a notch's glide during the hold after a zoom. Three mutations had no row without them. S25's row for a notch during the field's own way has a zoom of 0.5 beside 2, because the division by a zoom below 1 had no row either. S25 compares each notch with the place that the notch before it was going to.
 
@@ -138,6 +137,24 @@ Written 2026-12-29, on the plan's [list](scroll-field-plan.md#the-implementers-l
 **One warning for whoever runs these:** the site's `just test` builds material-x. A probe that runs beside it and beside a mutation reads the mutated package. That happened here once, and every reading above is from a run without it.
 
 **The suites:** the field's scrolling and zoom rows pass in Chromium, Firefox and WebKit, and its other three files and the suites that go over all elements in Chromium. The merge left three lines out of the baseline of the elements' shapes, because the FAB menu's trait and the field's each came on its own branch, and they are in now. The site's `components`, `roadmap`, `spec-page`, `home` and `search` rows pass.
+
+## The repair after the second recheck
+
+Written 2026-12-29, on the plan's [list for (c)](scroll-field-plan.md#the-implementers-list-for-c), for `recheck-2-1` and the second amendment of `repo:RD-225` of that day. `main` is merged at `413bec902`, without a conflict.
+
+**What the code does,** in `useScrolling.ts`: a page's write still holds the field, also under a finger that is down, and each `touchmove` ends that hold. It leaves the hold after a change of the zoom and the one of a disabled field. Nothing else changes.
+
+**The rows.** S30's four are in `scroll-field-scrolling.browser.test.ts`, in Chromium, the one engine that takes a dispatched touch. A fifth is more than the plan asks for: a finger that comes down after a change of the zoom is followed. A finger's move now ends the hold after a write too, so the row that held the end of the hold at a new touch no longer does.
+
+**Mutations** ([output](checks/finger-repair-mutations.txt)): each of S30's three fails a row. Without the end of the hold at a finger's move, (a), (b) and (c) fail. Without the hold under a finger, (c) fails. When a move ends the hold after a zoom too, (d) fails. S28's mutation on a new touch fails the fifth row alone.
+
+**The probes,** on the final build and without a trial, in [Chromium](checks/finger-repair-chromium.txt) and with a native finger in [Firefox](checks/finger-repair-firefox.txt), give what the plan's trial `move` gives, with one difference. A page that writes the next even number ends on 54 or 56 in Chromium after a drag of 5 rows from 40, 56 in 1 of 3 runs, and in 2 of 3 when the finger then goes back. The plan's table has 54, and the known limit of `RD-225` 50 to 54. `pairs.ts` with `finger` marks none of its 8 pairs.
+
+**The suites:** the field's files without the visual one: 299 passed and 14 skipped in Firefox, and 283 passed and 28 skipped in WebKit. In Chromium, 321 passed with `traits-baseline` and `css-properties`. None failed.
+
+**A row that fails at times, and not by this repair:** _should go as far with a fling as a scroll container without snapping_, in Chromium on a busy machine. It failed in 2 of the first 3 runs of its file, by one and by two numbers. Alone and in turn, it failed in 3 of 8 runs without the repair and in 1 of 8 with it ([output](checks/finger-repair-fling.txt)). It compares two flings, and I didn't read the cause.
+
+**Not read:** a real phone, a finger in WebKit, and the probes of the wheel, because the repair has no code for a wheel.
 
 ## The site's part
 
