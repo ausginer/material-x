@@ -143,6 +143,7 @@ const BottomSheetConstructor: Composed<
 export default class BottomSheet extends BottomSheetConstructor {
   readonly #dialog: HTMLDialogElement;
   readonly #slot: HTMLSlotElement;
+  readonly #content: HTMLElement;
   readonly #openLayer: OpenDialogLayer;
 
   constructor() {
@@ -151,6 +152,7 @@ export default class BottomSheet extends BottomSheetConstructor {
 
     this.#dialog = root.querySelector<HTMLDialogElement>('.host')!;
     this.#slot = root.querySelector('slot')!;
+    this.#content = root.querySelector<HTMLElement>('.content')!;
     const handle = root.querySelector<HTMLButtonElement>('.handle')!;
 
     useARIA(this, this.#dialog, withoutReferences);
@@ -248,7 +250,7 @@ export default class BottomSheet extends BottomSheetConstructor {
     this.#dialog.setAttribute('closedby', modal ? 'any' : 'none');
 
     if (!initial) {
-      focusDialog(this.#dialog, [this.#slot], true);
+      focusDialog(this.#dialog, [this.#slot], this.#content);
     }
   }
 }

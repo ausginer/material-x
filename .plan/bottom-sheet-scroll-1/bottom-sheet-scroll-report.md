@@ -86,7 +86,7 @@ The three behavior files, and a set of 29 files with the three elements' directo
 
 ### After the feature proof
 
-The [feature proof](../reviews/bottom-sheet-scroll-1/feature-proof-claude.md) found that an element without a box, such as `mx-button`, and a control in a tall element of the page opened out of view. The [answers](feature-proof-answers.md) and `RD-273` as amended ask for the control itself. The contract is #1230, revision 3.
+The [feature proof](../reviews/bottom-sheet-scroll-1/feature-proof-claude.md) found that an element without a box, such as `mx-button`, and a control in a tall element of the page opened out of view. The [answers](feature-proof-answers.md) and `RD-273` as amended ask for the control itself. The contract is #1230, revision 3. This section describes `4ccf864ba`: the scroll and two of the rows have changed since.
 
 - **The source:** with `slidesIn`, `focusDialog` scrolls the slotted element into view, and then the focused element of each open shadow tree inside it, down to the control, each by the least amount. The focus is unchanged.
 - **The documentation:** `bottom-sheet.mdx` and `side-sheet.mdx` say that the sheet can't reach a control in a closed shadow tree, and how such an element scrolls to its control itself.
@@ -110,3 +110,37 @@ The mutations, on the three behavior files. _Page_ is the three rows of a field 
 - **The feature proof's [probe](../reviews/bottom-sheet-scroll-1/probes/into-view.browser.test.ts.txt)** reads the control in view in each of its 66 openings, in each engine, and the page never scrolls.
 - **Unmutated,** the three behavior files pass in the three engines, and a wider set of 26 files passes in Chromium. The size rows pass. Both changed MDX pages compile with Storybook's loader. The scan for legacy patterns names the same two lines of `dialog.browser.test.ts` as before.
 - **Not read:** Safari itself, and the new documentation snippet as it is written. The architect's probe read an element that scrolls itself in the same way.
+
+### After the recheck
+
+The [recheck](../reviews/bottom-sheet-scroll-1/recheck-claude.md) found that an opening scrolled a sheet's heading out of view above an element whose control was in view already, that the documentation's snippet left an `mx-button` out of view, and that no row read a control in a tree inside the slotted element's tree. The [answers](recheck-answers.md) and `RD-273` as amended a second time let the control decide. The contract is #1230, revision 4.
+
+- **The source:** `focusDialog` takes the content's scroller, `content`, in place of `slidesIn`, because it has to know the view. After the focus it scrolls to the control. Only when that moved the content does it scroll to each element around the control that fits in the view, from the slotted element inward, and to the control last. A control that is larger than the view and partly in it moves nothing.
+- **Why it reads whether the content moved,** and doesn't compare the control's box with the view: a control can be out of view in a scroller of its own element, which then scrolls, while the content needn't.
+- **The documentation:** the snippet for a closed tree, in both pages, scrolls to `event.composedPath()[0]`. The text before it says when the sheet scrolls to the element with that tree.
+- **The rows,** in `bottom-sheet.browser.test.ts`: a new row of three cases for a control that is in view, below a block of 100px that stands for the heading, and a new form of the row of the tall element, with an `mx-button` that is read at the edge. The three cases also read that the element isn't wholly in view, so a change of the window's size can't make them pass for nothing.
+
+The mutations, on the rows of the three behavior files that name #1230, `RD-271` or `RD-273`. _Page_, _edge_ and _field_ are the rows of the table above, _tall_ is the row of the tall element in its new form, and _open_, _closed_ and _fits_ are the three cases of a control in view. The failing rows are in the [readings](checks/repair-control-in-view.txt).
+
+| Mutation | Chromium | Firefox | WebKit |
+| --- | --- | --- | --- |
+| 0. The source at `4ccf864ba` | Open, closed, fits, tall | The same | The same |
+| 1. The browser's own `focus()` in both sheets | Edge, tall | Edge, tall | Page, edge, tall, field |
+| 2. `preventScroll`, and no `scrollIntoView()` | Edge, tall, field | The same | The same |
+| 3. `mx-dialog` focuses as the sheets do | Its long text | The same | The same |
+| 4. The standard side sheet focuses as the modal one does | None | `RD-271`'s action below the window's edge | None |
+| 5. `scrollIntoView()` on the slotted element alone | Edge, open, closed, fits, tall | The same | The same |
+| 6. `scrollIntoView()` on the control alone | Field | Field | Field |
+| 7. The same scrolls with `block: 'center'` | Edge, tall | Edge, tall | Edge, tall |
+| 8. The same scrolls, and then the control to the middle | Edge, tall | Edge, tall | Edge, tall |
+| 9. The browser's own `focus()`, and then the same scrolls | Edge, tall | Edge, tall | Page |
+| 10. No scroll below the first open tree | Tall | Tall | Tall |
+| 11. A scroll to each element that fits, also when the control is in view | Fits | Fits | Fits |
+| 12. A scroll also to a control larger than the view that is partly in it | Closed | Closed | Closed |
+| 13. A scroll also to an element that doesn't fit, when the control is out of view | Tall | Tall | Tall |
+
+- **Every mutation that #1230 names fails its rows,** in the engines that it names.
+- **The architect's [probe](probes/control-in-view.browser.test.ts.txt)** reads the same with this source as with its own rule, in its 52 cases in each engine. One case differs by 1px in WebKit, where the browser itself scrolls: the old snippet with an `mx-button`.
+- **The recheck's [probe](../reviews/bottom-sheet-scroll-1/probes/recheck-scroll.browser.test.ts.txt),** with the snippet taken from the MDX page: the page never scrolls in its 69 openings, in each engine, and each control is in view, with two exceptions that the base has too. A text of 1200px that takes the focus is larger than the view, and WebKit scrolls to its top by itself, so the heading is gone there. In Firefox, an element without a box and with a closed tree takes no focus.
+- **Unmutated,** the three behavior files pass in the three engines, and a wider set of 28 files passes in Chromium. The size rows were built and run without an error. Both changed MDX pages compile with Storybook's loader. The scan for legacy patterns finds nothing.
+- **Not read:** Safari itself, a sheet that opens again after its content was scrolled, right-to-left, and the visual rows, which run in `verify`.

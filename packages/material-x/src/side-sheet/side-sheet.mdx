@@ -130,7 +130,8 @@ sheet.querySelector('mx-text-field').focus();`;
 export const closedTreeSnippet = `// In the element's constructor.
 const root = this.attachShadow({ mode: 'closed', delegatesFocus: true });
 root.addEventListener('focusin', (event) => {
-  event.target.scrollIntoView({ block: 'nearest' });
+  // Not the target, which can have no box, such as an mx-button.
+  event.composedPath()[0].scrollIntoView({ block: 'nearest' });
 });`;
 export const labelSnippet = `<mx-side-sheet aria-label="Filters"><!-- … --></mx-side-sheet>`;
 export const longTextSnippet = `<mx-side-sheet>
@@ -294,7 +295,7 @@ With `divider`, the sheet draws a line above its actions, when it has any, and a
 
 <Source code={focusSnippet} language="js" />
 
-- An opening of the modal sheet brings the control that has the focus into view in the sheet, unless the control is in a closed shadow tree, which the sheet can't reach. The sheet then brings the element with that tree into view, as far as the element has a box and fits. Such an element scrolls to its control itself:
+- An opening of the modal sheet brings the control that has the focus into view in the sheet, unless the control is in a closed shadow tree, which the sheet can't reach. The sheet then brings the element with that tree into view instead, if it has a box, and doesn't scroll for one that is larger than the view and already partly in it. Such an element scrolls to its control itself:
 
 <Source code={closedTreeSnippet} language="js" />
 

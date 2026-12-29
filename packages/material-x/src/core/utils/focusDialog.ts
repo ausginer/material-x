@@ -1,3 +1,6 @@
+/** The least scroll that brings an element into view. */
+const NEAREST: ScrollIntoViewOptions = { block: 'nearest', inline: 'nearest' };
+
 /**
  * Focuses `element`, with the browser's own scroll or without it, and tells
  * whether it took focus. It asks the element's tree, because an `<iframe>` that
@@ -54,26 +57,81 @@ export function openDialog(
 }
 
 /**
+ * Brings the control that has the focus, which is `slotted` or an element in
+ * the open shadow trees inside it, into the view of `content`, the scroller
+ * around `slotted`, by the least amount.
+ *
+ * The control decides whether the content moves. `slotted` can have no box, as
+ * `mx-button` has none, be larger than the view, or reach below it while its
+ * control is in view, and a scroll to it would then hide the control or what is
+ * above it, such as a heading. Only when the content has to move do the elements
+ * around the control that fit in the view come into it too, because a scroll to
+ * the control alone cuts off the box around it, such as a text field's.
+ */
+function bringIntoView(slotted: Element, content: HTMLElement): void {
+  const elements: Element[] = [];
+
+  for (
+    let element: Element | null | undefined = slotted;
+    element;
+    element = element.shadowRoot?.activeElement
+  ) {
+    elements.push(element);
+  }
+
+  const control = elements.at(-1)!;
+  const view = content.getBoundingClientRect();
+  const box = control.getBoundingClientRect();
+  const fits = ({ width, height }: DOMRect) =>
+    width <= view.width && height <= view.height;
+
+  // A scroll to a control that is larger than the view moves it also when a part
+  // of it is in view.
+  if (
+    !fits(box) &&
+    box.top < view.bottom &&
+    box.bottom > view.top &&
+    box.left < view.right &&
+    box.right > view.left
+  ) {
+    return;
+  }
+
+  // Read before the scroll, which changes them.
+  const left = content.scrollLeft;
+  const top = content.scrollTop;
+  control.scrollIntoView(NEAREST);
+
+  if (content.scrollLeft === left && content.scrollTop === top) {
+    return;
+  }
+
+  // The control is the last, so it is in view when another element can't be.
+  for (const element of elements) {
+    if (element === control || fits(element.getBoundingClientRect())) {
+      element.scrollIntoView(NEAREST);
+    }
+  }
+}
+
+/**
  * Moves focus into `dialog`, the native dialog of a shadow tree, once it has
  * opened: to the first element assigned to `slots` that has `autofocus`, else
  * to the first one that takes focus, else to the dialog. The browser scrolls to
  * a slotted element that is out of view, and not to the dialog.
  *
- * With `slidesIn`, for a dialog that is fixed to the window and starts its
- * motion outside it, the browser doesn't scroll for the focus. WebKit would
- * scroll the page towards the text that is selected in a field, about two frames
- * later, while the field is still outside the window. Instead, the slotted
- * element is scrolled into the dialog's view by the least amount, and then the
- * focused element of each open shadow tree inside it, down to the control. The
- * slotted element isn't enough: it can have no box, as `mx-button` has none, or
- * be taller than the view. The control alone would cut off the box around it,
- * such as a text field's. Without the browser's scroll, a long text in a field
- * can have its caret out of view, so another dialog keeps that scroll.
+ * With `content`, the scroller of a dialog that is fixed to the window and
+ * starts its motion outside it, the browser doesn't scroll for the focus. WebKit
+ * would scroll the page towards the text that is selected in a field, about two
+ * frames later, while the field is still outside the window. Instead, the
+ * control that has the focus decides whether `content` scrolls. Without the
+ * browser's scroll, a long text in a field can have its caret out of view, so
+ * another dialog keeps that scroll.
  */
 export function focusDialog(
   dialog: HTMLDialogElement,
   slots: readonly HTMLSlotElement[],
-  slidesIn = false,
+  content?: HTMLElement,
 ): void {
   const elements = slots.flatMap(
     // oxlint-disable-next-line typescript/no-unsafe-type-assertion
@@ -81,19 +139,13 @@ export function focusDialog(
   );
   const marked = elements.find((element) => element.hasAttribute('autofocus'));
   const focused =
-    marked && focuses(marked, slidesIn)
+    marked && focuses(marked, !!content)
       ? marked
-      : elements.find((element) => focuses(element, slidesIn));
+      : elements.find((element) => focuses(element, !!content));
 
   if (!focused) {
     dialog.focus({ preventScroll: true });
-  } else if (slidesIn) {
-    for (
-      let element: Element | null | undefined = focused;
-      element;
-      element = element.shadowRoot?.activeElement
-    ) {
-      element.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-    }
+  } else if (content) {
+    bringIntoView(focused, content);
   }
 }

@@ -91,7 +91,8 @@ field.scrollIntoView({ block: 'nearest' });`;
 export const closedTreeSnippet = `// In the element's constructor.
 const root = this.attachShadow({ mode: 'closed', delegatesFocus: true });
 root.addEventListener('focusin', (event) => {
-  event.target.scrollIntoView({ block: 'nearest' });
+  // Not the target, which can have no box, such as an mx-button.
+  event.composedPath()[0].scrollIntoView({ block: 'nearest' });
 });`;
 export const longTextSnippet = `<mx-bottom-sheet aria-label="Terms of use">
   <div tabindex="0"><!-- a long text --></div>
@@ -244,7 +245,7 @@ The sheet is as wide as the window, up to 640px, and centered. In a wider window
 
 <Source code={fieldSnippet} language="js" />
 
-- An opening brings the control that has the focus into view in the sheet, unless the control is in a closed shadow tree, which the sheet can't reach. The sheet then brings the element with that tree into view, as far as the element has a box and fits. Such an element scrolls to its control itself:
+- An opening brings the control that has the focus into view in the sheet, unless the control is in a closed shadow tree, which the sheet can't reach. The sheet then brings the element with that tree into view instead, if it has a box, and doesn't scroll for one that is larger than the view and already partly in it. Such an element scrolls to its control itself:
 
 <Source code={closedTreeSnippet} language="js" />
 

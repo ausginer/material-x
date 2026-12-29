@@ -142,6 +142,7 @@ export default class SideSheet extends SideSheetConstructor {
 
   readonly #dialog: HTMLDialogElement;
   readonly #slots: readonly HTMLSlotElement[];
+  readonly #content: HTMLElement;
   readonly #openLayer: OpenDialogLayer;
 
   constructor() {
@@ -150,6 +151,7 @@ export default class SideSheet extends SideSheetConstructor {
 
     this.#dialog = root.querySelector<HTMLDialogElement>('.host')!;
     this.#slots = [...root.querySelectorAll('slot')];
+    this.#content = root.querySelector<HTMLElement>('.content')!;
 
     useHasSlottedPolyfill(this, this.#slots);
 
@@ -246,7 +248,7 @@ export default class SideSheet extends SideSheetConstructor {
     this.#dialog.returnValue = '';
 
     if (!initial) {
-      focusDialog(this.#dialog, this.#slots, modal);
+      focusDialog(this.#dialog, this.#slots, modal ? this.#content : undefined);
     }
   }
 }

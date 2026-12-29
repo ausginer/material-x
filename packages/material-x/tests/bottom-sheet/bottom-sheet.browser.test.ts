@@ -59,17 +59,24 @@ function createButton(label: string): HTMLButtonElement {
   return button;
 }
 
-/** An element of the page that passes its focus to `control`, far below its top. */
-class TallElement extends HTMLElement {
-  constructor(control: HTMLElement) {
+/** An element of the page that passes its focus into its shadow tree. */
+class PageElement extends HTMLElement {
+  constructor(mode: ShadowRootMode, content: readonly HTMLElement[]) {
     super();
-    this.attachShadow({ mode: 'open', delegatesFocus: true }).append(
-      ...surroundWithText(control),
-    );
+    this.style.display = 'block';
+    this.attachShadow({ mode, delegatesFocus: true }).append(...content);
   }
 }
 
-customElements.define('test-tall-element', TallElement);
+customElements.define('test-page-element', PageElement);
+
+/** A block of the content, `blockSize` pixels tall, that takes no focus. */
+function createBlock(blockSize: number): HTMLElement {
+  const block = document.createElement('div');
+  block.style.blockSize = `${blockSize}px`;
+
+  return block;
+}
 
 /** Calls `action`, and gives the name of what it throws. */
 function thrownBy(action: () => void): string | null {
@@ -800,20 +807,51 @@ describe('mx-bottom-sheet opening on a page that scrolls (repo:RD-273)', () => {
     ]).toEqual([0, 0, button, true]);
   });
 
-  it('should bring the control far below the top of a tall element of the page into the content’s view (#1230)', async () => {
-    const control = createButton('Accept');
-    const element = new TallElement(control);
-    element.style.display = 'block';
-    const sheet = await createSheet({ content: [element] });
-    enlargePage();
+  // The content's view is 400px tall, and the first block stands for a heading.
+  it.each([
+    ['a taller element with an open shadow tree', 'open', 1200],
+    ['a taller element with a closed shadow tree', 'closed', 1200],
+    ['an element that fits and reaches below the view', 'open', 330],
+  ] as const)(
+    'should keep the content where it is when the control is in view at the top of %s (#1230)',
+    async (_element, mode, blockSize) => {
+      const control = createButton('Accept');
+      const element = new PageElement(mode, [control, createBlock(blockSize)]);
+      const sheet = await createSheet({
+        handle: false,
+        content: [createBlock(100), element],
+      });
+      sheet.host.showModal();
+      await scrollSettled();
+      await finish(sheet);
+
+      expect([
+        control.matches(':focus'),
+        sheet.content.scrollTop,
+        isInView(element, sheet.content),
+      ]).toEqual([true, 0, false]);
+    },
+  );
+
+  it('should bring the control of an element without a box in a tall element of the page to the lower edge of the content’s view (#1230)', async () => {
+    const button = createHostWithoutBox();
+    const element = new PageElement('open', [
+      createBlock(300),
+      button,
+      createBlock(1200),
+    ]);
+    const sheet = await createSheet({
+      handle: false,
+      content: [createBlock(150), element],
+    });
     sheet.host.showModal();
     await scrollSettled();
     await finish(sheet);
 
-    expect([deepActiveElement(), isInView(control, sheet.content)]).toEqual([
-      control,
-      true,
-    ]);
+    expect([
+      button.matches(':focus'),
+      isAtLowerEdge(deepActiveElement()!, sheet.content),
+    ]).toEqual([true, true]);
   });
 
   it('should bring the whole box of a text field far below into the content’s view (#1230)', async () => {
