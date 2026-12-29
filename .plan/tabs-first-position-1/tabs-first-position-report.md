@@ -63,7 +63,7 @@ Forty-four rows are new, 187 in the three files. All but the two of _a former ta
 
 On `6262be76c`, four of them fail, for each element: the fewer tabs, the two of a scrolled bar with a tab that the page left, and the upgrade. The others pass, as #1234 says.
 
-**The row of `proof-3`,** the first of these, now reads the first frame that has the tab's sheet, through `indicatorLaidOut()` in [`tabs.fixtures.ts`](../../packages/material-x/tests/tabs/tabs.fixtures.ts). So does every other row of the group _the first frame of a scrollable_ that reads the first frame of a selected tab. One of them waited for a later task, because #1234 said that a tab isn't hit there. The wait is gone.
+**The row of `proof-3`,** a tab left in the task that appends a selected one, now reads the first frame that has the tab's sheet, through `indicatorLaidOut()` in [`tabs.fixtures.ts`](../../packages/material-x/tests/tabs/tabs.fixtures.ts). So does every other row of the group _the first frame of a scrollable_ that reads the first frame of a selected tab. One of them waited for a later task, because #1234 said that a tab isn't hit there. The wait is gone.
 
 **Older rows that changed.** Their fixture now waits until a frame has drawn the selected tab, through `createDrawnTabs()` in [`tabs-reduced-motion.browser.test.ts`](../../packages/material-x/tests/tabs/tabs-reduced-motion.browser.test.ts). `createTabs()` itself didn't change, because the rows of the first frame need it as it is. Two rows also wait for a frame after each of their selections, because they read a motion that starts at a tab in its own motion, and the visitor must have seen that tab:
 
