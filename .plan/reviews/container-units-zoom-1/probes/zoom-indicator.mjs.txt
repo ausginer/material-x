@@ -1,0 +1,24 @@
+
+import {pw,doc,engines} from './lib.mjs';
+// runs of color along a set of rows, in CSS px at zoom 1
+const wrap=(z,inner,dir)=>{const zs=[].concat(z.outer??[]);return zs.map(q=>'<div style="zoom:'+q+'">').join('')+'<div id=f dir='+dir+' style="display:inline-block;padding:20px 0;width:360px;background:#fff;line-height:0">'+inner+'</div>'+zs.map(()=>'</div>').join('')};
+const Z={ '1':{t:1}, '1.25':{outer:[1.25],t:1.25}, '0.8':{outer:[0.8],t:0.8}, 'nested1.25x1.6':{outer:[1.25,1.6],t:2}, 'nested2x0.5':{outer:[2,0.5],t:1}, 'nested1.5x0.5':{outer:[1.5,0.5],t:.75},'self1.5':{self:1.5,t:1.5},'outer1.25self0.8':{outer:[1.25],self:.8,t:1,}, 'changing':{outer:[1],change:1.5,t:1.5}, '3':{outer:[3],t:3}, '0.5':{outer:[.5],t:.5},'0.3':{outer:[.3],t:.3}};
+for(const n of engines){const b=await pw[n].launch();const helper=await b.newPage();
+ for(const v of ['base','head']){const p=await b.newPage({viewport:{width:1300,height:500}});
+ for(const dir of ['ltr','rtl'])for(const attrs of ['value=0.5','value=0.5 wavy','','value=0.97 wavy']){let ref;const bad=[];
+ for(const [k,z] of Object.entries(Z)){
+  await p.setContent(doc(v,wrap(z,'<mx-linear-progress-indicator '+attrs+' style="'+(z.self?'zoom:'+z.self+';':'')+'inline-size:'+(z.self?360/z.self:360)+'px"></mx-linear-progress-indicator>',dir)));
+  await p.evaluate(async()=>{await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))});
+  if(z.change){await p.evaluate(async c=>{f.parentElement.style.zoom=c;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))},z.change);}
+  await p.evaluate(async t=>{const e=document.querySelector('mx-linear-progress-indicator');for(const a of e.shadowRoot.getAnimations()){a.pause();a.currentTime=t}await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))},attrs===''?1000:attrs.includes('0.97')?0:0);
+  const box=await p.evaluate(()=>{const r=f.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height}});
+  const shot=await p.screenshot({clip:box});
+  const runs=await helper.evaluate(async([d,t])=>{const i=new Image();i.src='data:image/png;base64,'+d;await i.decode();const c=new OffscreenCanvas(i.width,i.height);const x=c.getContext('2d');x.drawImage(i,0,0);const D=x.getImageData(0,0,i.width,i.height).data;const out={a:[],t:[]};for(const [key,f] of [['a',(r,g,b)=>(r-g)/255],['t',(r,g,b)=>(b-r)/255]]){let s=null;for(let X=0;X<=i.width;X++){let m=0;if(X<i.width)for(let Y=0;Y<i.height;Y++){const q=(Y*i.width+X)*4;m=Math.max(m,f(D[q],D[q+1],D[q+2]))}if(m>=.5&&s===null)s=X;if(m<.5&&s!==null){out[key].push([s/t,X/t]);s=null}}}return out},[shot.toString('base64'),z.t]);
+  // self zoom: the drawing's own lengths scale by self, the box's width doesn't: only the share is checked
+  if(k==='1'){ref=runs;continue}
+  const flat=r=>[...r.a,...r.t].flat();const A=flat(ref),B=flat(runs);
+  const err=A.length===B.length?Math.max(...A.map((q,i)=>Math.abs(q-B[i]))):Infinity;
+  const tol=1/z.t+.3+(z.self?6*Math.abs(z.self-1)+1:0);
+  if(err>tol)bad.push(k+':'+(err===Infinity?JSON.stringify(runs):err.toFixed(2)));}
+ console.log(n,v,dir,attrs||'(none)',bad.length?'BAD '+bad.join(' | ').slice(0,900):'ok');}}
+ await b.close();}
