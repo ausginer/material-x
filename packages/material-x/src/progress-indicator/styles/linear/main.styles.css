@@ -17,9 +17,12 @@
  * CSS `zoom` twice (#1236). `.indicator` measures that error by the known
  * width of `.ruler`, and the parts divide by it. The ruler has no height, so it
  * adds nothing to the page's layout or scroll, and it isn't positioned, so
- * `.indicator` takes its place from the host. A smaller width would make the
- * error less exact, because layout rounds the width to 1/64px. The host is a
- * container so that its own width doesn't come from the ruler's.
+ * `.indicator` takes its place from the host. Its margin puts it on the host's
+ * start side, where a box doesn't scroll. Without that, a host narrower than the
+ * ruler would scroll, and could be a tab stop, where a page makes it a scroll
+ * container. A smaller width would make the error less exact, because layout
+ * rounds the width to 1/64px. The host is a container so that its own width
+ * doesn't come from the ruler's.
  */
 :host {
   display: block;
@@ -34,6 +37,7 @@
 
 .ruler {
   inline-size: 64px;
+  margin-inline-start: -64px;
   container-type: inline-size;
 }
 

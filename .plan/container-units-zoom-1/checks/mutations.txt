@@ -123,3 +123,17 @@ chromium: Tests  2 failed | 16 passed | 94 skipped (112)
 webkit: Tests  2 failed | 16 passed | 94 skipped (112)
     × should be the page’s container’s for a container unit
     × should be the page’s container’s for a `@container` rule
+## the indicator’s ruler without its margin, 2026-12-29, all three engines, the rows whose name matches "layout"
+chromium: Tests  2 failed | 4 passed | 57 skipped (63)
+    × should have nothing to scroll as a scroll container, ltr
+    × should have nothing to scroll as a scroll container, rtl
+firefox: Tests  2 failed | 4 passed | 57 skipped (63)
+    × should have nothing to scroll as a scroll container, ltr
+    × should have nothing to scroll as a scroll container, rtl
+webkit: Tests  2 failed | 4 passed | 57 skipped (63)
+    × should have nothing to scroll as a scroll container, ltr
+    × should have nothing to scroll as a scroll container, rtl
+## the ruler’s margin as margin-left, in place of the start margin, the same rows
+chromium: Tests  6 passed | 57 skipped (63)
+firefox: Tests  6 passed | 57 skipped (63)
+webkit: Tests  6 passed | 57 skipped (63)

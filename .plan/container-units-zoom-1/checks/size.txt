@@ -66,3 +66,8 @@ tooltip/rich-tooltip: 4098 -> 4098 (0)
 tooltip/tooltip: 3394 -> 3395 (+1)
 top-app-bar/top-app-bar: 1917 -> 1916 (-1)
 complete: 68043 -> 68136 (+93)
+
+just size, in bytes, the sheet without the ruler's margin against the sheet with it, 2026-12-29, from a clean build of each. The rows that differ:
+
+progress-indicator/linear-progress-indicator: 3243 -> 3259 (+16)
+complete: 68136 -> 68185 (+49)

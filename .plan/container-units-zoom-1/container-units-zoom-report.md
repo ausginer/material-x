@@ -1,6 +1,6 @@
 # Container units under a CSS zoom (#1236): the report
 
-**Implemented 2026-12-28 by the implementer, on `material-x/container-units-zoom-1`,** from `main` at `f22b69630`, on the coordinator's task for #1236. **The form changed on 2026-12-29:** this report is of the form of [`repo:RD-274`](../decisions/RD-274.md), on the [ruling](container-units-zoom-ruling.md) at `1d298b63a`. The first form, at `f9bd44c25`, had a box of 1000px in the shadow trees, and its [feature proof](../reviews/container-units-zoom-1/feature-proof-claude.md) didn't accept it.
+**Implemented 2026-12-28 by the implementer, on `material-x/container-units-zoom-1`,** from `main` at `f22b69630`, on the coordinator's task for #1236. **The form changed on 2026-12-29:** this report is of the form of [`repo:RD-274`](../decisions/RD-274.md), on the [ruling](container-units-zoom-ruling.md) at `1d298b63a`. The first form, at `f9bd44c25`, had a box of 1000px in the shadow trees, and its [feature proof](../reviews/container-units-zoom-1/feature-proof-claude.md) didn't accept it. After the [recheck](../reviews/container-units-zoom-1/recheck-claude.md) of `338f10d58`, the indicator's ruler has a margin, on the [ruling](container-units-zoom-ruling.md#the-recheck) at `5436aac41`.
 
 ## The repair
 
@@ -12,6 +12,7 @@
 | The three carousel items | `.ruler` between `.pin` and `.place`, 40px wide. `.host` stays the container of the label and of the page's content | `--_carousel-unit-error` |
 
 - **The ruler has no height and isn't positioned,** so the parts take their places from the same boxes as on `main`.
+- **The indicator's ruler has a start margin of minus its width,** so it lies on the host's start side, where a box doesn't scroll. An indicator narrower than 64px that a page makes a scroll container has nothing to scroll. The carousel items don't have the fault, so their sheet has no margin.
 - **The indicator's host stays a container,** as on `main`. Without that, the ruler's 64px would become the indicator's own width where a page sizes it by its content.
 - **`carousel.mdx` has the sentence of property 6,** after the example under _Labels_.
 
@@ -25,13 +26,14 @@
 | 4, the layout | The same file as 1: the height of a block of two columns, with a value and without one: 2 rows. The site's CP6, unchanged |
 | 5, the height in a label | The same file as 2: `10cqh`, and a `@container` rule on the height, in a page's container of 300px, for the three kinds of item: 2 rows |
 | 6, the documentation | It owes no row |
+| 7, the indicator's own scroll | The same file as 1: the `scrollWidth` and `scrollHeight` of an indicator of 30px with `overflow: auto`, from left to right and from right to left: 2 rows |
 
 **Two more rows on the indicator's layout.** One reads that it adds nothing to the scroll of the box around it. That box is now 30px wide, so the ruler is wider than the indicator. The other is new, and reads that an indicator sized by its content is 0 wide.
 
-**`zoom: 1`:**
+**`zoom: 1`,** read before the ruler had its margin:
 
 - **Firefox:** no state differs.
-- **WebKit:** 48 of the 576 states differ, which are all of the indicator's from left to right. The page has a grid of `auto 1fr`, the exception of property 3. Without that grid, none differs.
+- **WebKit:** 48 of the 576 states differ, which are all of the indicator's from left to right. The page has a grid of `auto 1fr`, the exception of property 3. There the indicator has its column's width from the first layout, as in the other two engines. On `main` it has the whole grid's width until the grid's width changes, and the recheck found the same in each column that it tried, `1fr 1fr` among them. Without that grid, none differs.
 - **Chromium:** 4 of the 576 states differ, all of the indicator's. `main` differs from a copy of itself in the same way: in 12 runs of each, both pictures of each of the four states came from `main`'s source too.
 - **The label's text:** with subpixel text on, the eight carousels of the reviewer's probe are the same as on `main`. The first form differs there in five, the five that failed in `verify`.
 
@@ -46,15 +48,21 @@
 
 The skipped rows are so by their own conditions. material-x's node project passes, 640 tests.
 
+**With the ruler's margin,** the indicators' folder again, one engine at a time and without the visual rows: 213 passed in Chromium, 209 with 4 skipped in Firefox, and 204 with 9 skipped in WebKit. The other files weren't run again.
+
 **The site's component and snapshot rows, in the three engines.** CP6 passes at its four widths in each. In the first run, with the engines side by side on a loaded machine, 9 of 1213 rows failed: five of CC4, on the section bar, and four of PL-1, on links before the upgrade, which timed out. Run again with one worker, every row of CC4 and PL-1 passed in the three engines.
+
+**With the margin,** the site's rows that draw the indicator, or a page with it, pass in the three engines, 42 in each: CP6, CC16, CR1, CR4 and PL-2 to PL-4. They ran with one worker, on a fresh build.
 
 ## Mutations
 
-[`checks/mutations.txt`](checks/mutations.txt) has the failing rows of the 15, in Chromium and WebKit.
+[`checks/mutations.txt`](checks/mutations.txt) has the failing rows of the first 15, in Chromium and WebKit, and of the two on the margin, in the three engines.
 
 - **Six leave a division out:** the width itself, the gap, the lines' ends, the track's pieces, a line's clip, and the label. Each fails in WebKit alone.
 - **Six fail in both:** in the indicator, a ruler 1000px high, a positioned one, a host that is no container, and an error that isn't registered. In the item, an error that isn't registered, and a container of both axes, 1000px high, inside `.host`. The first fails property 4's rows and the last property 5's.
-- **Three survive:**
+- **The ruler without its margin** fails both of property 7's rows, and no other row on the layout, in the three engines: the `scrollWidth` is 64 in place of 30.
+- **Four survive:**
+  - **The margin as `margin-left`,** which from right to left is on the other side. Property 7's rows pass, in the three engines, so they read that the margin is there and not its side.
   - **The wavy stop indicator without the division.** It shrinks only where the line's end already covers it, in the same color, so nothing drawn changes.
   - **A ruler 4px wide,** in the indicator and in the item. The ruling accepts this gap.
 
@@ -66,7 +74,7 @@ The skipped rows are so by their own conditions. material-x's node project passe
 
 ## Size
 
-The indicator grows by 44 bytes, and the carousel's items by 27 to 37 ([readings](checks/size.txt)). The row `complete` grows by 93. The build renames all private properties together, so unchanged elements move too, from −80 to +36.
+The indicator grows by 60 bytes, 16 of them for the margin, and the carousel's items by 27 to 37 ([readings](checks/size.txt)). The row `complete` grows by 142, 49 of them for the margin. The build renames all private properties together, so unchanged elements move too, from −80 to +36.
 
 ## Other container units
 

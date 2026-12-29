@@ -246,6 +246,21 @@ describe('mx-linear-progress-indicator', () => {
       ]);
     });
 
+    // A box in the shadow tree is wider than this indicator.
+    it.each(['ltr', 'rtl'])(
+      'should have nothing to scroll as a scroll container, %s',
+      (dir) => {
+        const indicator = createIndicator({ value: '0.5', dir });
+        indicator.style.inlineSize = '30px';
+        indicator.style.overflow = 'auto';
+
+        expect([indicator.scrollWidth, indicator.scrollHeight]).toStrictEqual([
+          indicator.clientWidth,
+          indicator.clientHeight,
+        ]);
+      },
+    );
+
     it('should give no width of its own to a box that is as wide as its content', () => {
       const indicator = createIndicator({ value: '0.5' });
       indicator.style.inlineSize = '';
