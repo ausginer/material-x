@@ -213,8 +213,8 @@ export async function nextTask(): Promise<void> {
  * on, before that frame is drawn and after the container's observers have run.
  * WebKit can draw a tab that joined without its sheet in its first frame, and
  * so without an indicator, and a row that reads this frame doesn't depend on it.
- * WebKit then draws no other frame until something asks for one (#1234), so the
- * call asks for each frame until the indicator is there.
+ * WebKit can then draw no other frame until something asks for one (#1234), so
+ * the call asks for each frame until the indicator is there.
  */
 export async function indicatorLaidOut(item: HTMLElement): Promise<void> {
   // The container observes an item that has just joined once it has read its
