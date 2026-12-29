@@ -8,7 +8,7 @@
 
 **Amended 2026-12-28 again by the architect, on the recheck:** [its findings](#the-rechecks-findings) are accepted, two rules answer them, and [_When the rechecks end_](#when-the-rechecks-end) says what the next recheck can still hold the unit for. The rows S28 and S29 are new, and S23, S25 and S27 are stricter.
 
-**Amended 2026-12-29 by the architect, on the second recheck:** [its five findings](#the-second-rechecks-findings) are answered. `recheck-2-1` waits for the owner, with (c) recommended and its task written. S19 says 35 components, and said 37.
+**Amended 2026-12-29 by the architect, on the second recheck:** [its five findings](#the-second-rechecks-findings) are answered. The owner chose (c) for `recheck-2-1` that day, and [its list](#the-implementers-list-for-c) comes next. The row S30 is new. S19 says 35 components, and said 37.
 
 **Amended 2026-12-26 by the architect:** a page's `enterkeyhint` reaches the text field, by `RD-225` property 7. The row S18 is new. Production waits for nothing more than before.
 
@@ -534,7 +534,7 @@ On `material-x/scroll-field-1`, in this order:
 
 ## The second recheck's findings
 
-Added 2026-12-29 by an architect who didn't write this plan, on the coordinator's task, on the [second recheck](../reviews/scroll-field-1/recheck-2-claude.md) of `0bb5762b1`. **`recheck-2-1` to `recheck-2-5` are accepted, with their tiers.** `recheck-2-1` holds the unit, so it goes to the owner by [_When the rechecks end_](#when-the-rechecks-end). **The recommendation is (c).** `RD-225` says nothing of it until he has chosen.
+Added 2026-12-29 by an architect who didn't write this plan, on the coordinator's task, on the [second recheck](../reviews/scroll-field-1/recheck-2-claude.md) of `0bb5762b1`. **`recheck-2-1` to `recheck-2-5` are accepted, with their tiers.** `recheck-2-1` holds the unit, so it went to the owner by [_When the rechecks end_](#when-the-rechecks-end). **He chose (c) on 2026-12-29,** the recommended one, relayed by the coordinator, and `RD-225` has it.
 
 ### recheck-2-1: a finger that goes on after a page's write
 
@@ -584,7 +584,7 @@ Added 2026-12-29 by an architect who didn't write this plan, on the coordinator'
 
 **The other pairs with a finger end right with `move`,** 8 of 8 in Chromium. Of the field's four files of behavior, one row of a fling failed once in Chromium, by 1px, and its file passed twice after that. In Firefox the row of `recheck-2-4` failed, as it does without the trial. In WebKit two rows of the wheel failed and passed in the next run, and no finger is in them ([output](checks/finger-after-write-suites.txt)). The probes of the wheel weren't run again, because the trial has no code for a wheel.
 
-**What stays with (c),** as known limits:
+**What stays with (c).** `RD-225` has the first as a known limit:
 
 - When a page changes the number or the list in each `input`, the number is in the middle again each time, so the next one comes after half a row. The field then goes farther than the finger, as it did before the hold.
 - When the page writes after the finger has left, the fling ends on the page's number. That is property 6. When it changes only the list, the fling ends too, and #1271 has that.
@@ -594,24 +594,14 @@ Added 2026-12-29 by an architect who didn't write this plan, on the coordinator'
 
 ### The implementer's list for (c)
 
-**Only when the owner has chosen (c).** The architect first records his answer in `RD-225`, with the text below. Then, on `material-x/scroll-field-1`, in this order:
+The owner chose (c) on 2026-12-29, and `RD-225` property 6 has the property. On `material-x/scroll-field-1`, in this order:
 
 1. **Merge `main`.**
 2. **The repair,** in `useScrolling.ts`. A page's write still holds the field, also under a finger that is down. The finger's next move ends that hold. It doesn't end the hold after a change of the zoom, nor the one of a disabled field.
-3. **The row S30,** below, with its mutations. It joins the [table](#required-properties-and-their-witnesses).
+3. **The row S30** of the [table](#required-properties-and-their-witnesses), with its mutations.
 4. **The probes,** on the final build and without a trial: `finger-after-write.ts` in Chromium, and the reviewer's `recheck-2.ts` with `corrected: a finger` and `recheck-2-firefox-finger.ts`. They give what `move` gives in the tables above. `pairs.ts` with `finger` marks none.
 5. **The suites:** the field's files in the three engines, one engine at a time.
-6. **The texts:** the status of `RD-225`'s new amendment. `production.md` loses _"A finger that is already down is held too"_ and gets the repair.
-
-| # | Property (`RD-225`) | Witness |
-| --- | --- | --- |
-| S30 | **A finger that goes on after a page's write** (6). From 40, while the finger is down: **(a)** the page keeps the value at 42 or below, and the finger goes up by 5 rows and back by 8: 34, with one `change`. **(b)** The page sets `max` to 45 at 42, and the finger goes up by 5 rows: 45, with one `change`. **(c)** The finger rests, the page writes 500, and the container is scrolled by one row without the finger: 500 is in the middle, with no `input`. The finger then goes up by 2 rows: 502, with one `change`. **(d)** The page changes the CSS zoom at 42 while the finger goes on by 3 rows: 42, with one `change`, where the engine tells the page its zoom | Browser rows with dispatched touches. (a) and (b) fail at `20ec0fcae`, as the probes read. Not run yet, and due: the end of (c) fails there too, its first part fails when a write doesn't hold the field under a finger at all, and (d) fails when the finger's move ends the hold after a zoom too. S27 has the disabled field |
-
-**The text for property 6,** after _"A new act of the user ends that sooner."_:
-
-> **A finger that moves is such an act at each move,** also when it came down before the page's write. The field then goes on from the page's number and follows the finger. A finger that rests isn't one.
-
-and the first of the known limits above.
+6. **The texts:** the status of `RD-225`'s second amendment of 2026-12-29. `production.md` loses _"A finger that is already down is held too"_ and gets the repair.
 
 **Stop and return to the architect if** the finger's moves come too seldom in an engine for the numbers of the tables, or the repair needs more than the hold's own condition.
 
@@ -661,6 +651,7 @@ and the first of the known limits above.
 | S27 | **Disabled during a movement** (11). The field, and a `<fieldset>` around it, disabled in the first `input` of three notches, of a key and of a finger that goes on: the value and the number in the middle stay those of that `input`, no `input` follows, and one `change` comes, after a listener that was added later has had the `input`. A finger that stays down for 600ms after it doesn't hold the `change` back | Browser rows with real input, the finger with dispatched touches. They fail without the stop, and with a stop that takes the `change` away |
 | S28 | **The field holds a number that it has put there itself** (6). The container scrolls smoothly by three rows, and during that the page writes a value, the zoom changes, or the field is disabled: the number and the value stay, no `input` follows, and no event is fired for the scroll. After a change of the zoom and a disabling, an `input` from before still gets its `change`. After the write, a notch isn't held: it goes its whole way at least, and at once. A value that the page corrects in each `input` ends on a corrected value. The cases with a change of the zoom hold where the engine tells the page its zoom. | Browser rows, where a script scrolls the container. They fail without the hold, and the notch's fails if a new act doesn't end it |
 | S29 | **An act after a change of the zoom** (6). Within the hold, ArrowDown and a press choose their number, which is in the middle at once, and a notch changes nothing. After 200ms of standing still, a notch goes its way The cases with a change of the zoom hold where the engine tells the page its zoom. | Browser rows. The key's fails with a smooth scroll in place of the placing. With a real wheel, the report has the pairs of the probe |
+| S30 | **A finger that goes on after a page's write** (6). From 40, while the finger is down: **(a)** the page keeps the value at 42 or below, and the finger goes up by 5 rows and back by 8: 34, with one `change`. **(b)** The page sets `max` to 45 at 42, and the finger goes up by 5 rows: 45, with one `change`. **(c)** The finger rests, the page writes 500, and the container is scrolled by one row without the finger: 500 is in the middle, with no `input`. The finger then goes up by 2 rows: 502, with one `change`. **(d)** The page changes the CSS zoom at 42 while the finger goes on by 3 rows: 42, with one `change`, where the engine tells the page its zoom | Browser rows with dispatched touches. (a) and (b) fail at `20ec0fcae`, as the probes read. Not run yet, and due: the end of (c) fails there too, its first part fails when a write doesn't hold the field under a finger at all, and (d) fails when the finger's move ends the hold after a zoom too. S27 has the disabled field |
 
 **Mutations for the implementer's report:** the hint's transfer left out (S18), the placing at the first box removed (S3), `change` fired from each `scrollend` (S9), the value calculated by adding steps (S1), `overscroll-behavior` removed (S2), the prevented default of Escape removed (S7), the refusal by the range of numbers alone (S6), each of the two rules of S16, the wait without a glide (S17), each of the two conditions of [_After production's readings_](#after-productions-readings) (S17), the end of the field's own way at a leap (S17), the old count of the hook's hosts (S10), the rows drawn again around the value (S14), the update of the names at focus (S8), the second selection (S6), each least width (S11), and those that S23 to S29 name.
 
