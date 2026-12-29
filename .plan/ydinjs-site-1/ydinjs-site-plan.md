@@ -117,6 +117,27 @@ Two pull requests with the owner's steps between them.
 | A-6 | `docs-smoke` fails on a loaded page with a link to an old address | such a link added |
 | A-7 | no built file has `ausginer.github.io` in it, except the copies of published texts | one link left |
 
+**Dated 2026-12-29 by the implementer: A2 is implemented on `repo/ydinjs-move-2`.** An integration of the site writes the redirects after the build, so Astro never has them as pages. The rows A-1, A-2, A-3 and A-5 are in `packages/site/tests/rows/move.node.test.ts`. A-4 is PB1 of `publish.node.test.ts`, and PB2 there reads the sitemap for A-5. `docs-smoke` holds A-6 and A-7. The fixture is the old site's sitemap of that day: 117 addresses, of which 115 move, the first one, `/`, among them. After the owner's steps, the live site's sitemap had the same 117.
+
+| Row | Witness | What failed |
+| --- | --- | --- |
+| A-1 | `components/buttons/` left out of the redirects | A-1, and the rows of A-2, A-3 and A-5 that read this address |
+| A-2 | the fragment dropped | the query and the fragment |
+| A-2 | an entry added with `history.pushState` | Back |
+| A-3 | no `<noscript>` refresh | both addresses with scripts disabled |
+| A-3 | no link | the link |
+| A-4 | the order of the two swapped | the Storybook addresses, and `/` |
+| A-4 | `path` ignored | the Storybook addresses |
+| A-5 | a redirect in the sitemap | PB2 |
+| A-5 | a redirect in the search index | the search |
+| A-5 | no canonical address | the canonical address |
+| A-6 | Storybook's _Reference/API_ page, which still linked `/components/` | `docs-smoke`, naming the page and the link |
+| A-7 | a link to `ausginer.github.io/material-x/roadmap/` on the roadmap | `docs-smoke`, naming the file |
+
+`location.assign` in place of `location.replace` fails no row in Chromium, because the browser gives no entry of its own to a page that leaves while it loads. The witness for the history therefore adds the entry itself.
+
+No file of the output has `ausginer.github.io` in it, so A-7 needs no exception. The README that npm has for `@ydinjs/box-quad` 1.0.0 keeps its old link, which GitHub redirects. The addresses that the site shows as text are longer by `/material-x`: on the roadmap's cards and in Home's excerpt they take two lines at 1280px, and three at 320px, and break after `/material-`. Nothing overflows at 320, 360, 700 and 1280px.
+
 **After A2's deployment** the implementer reads the live site with `curl`, following redirects: each address of the fixture at `ausginer.github.io/material-x/`, box-quad's README link, `llms.txt`, a Storybook address with `?path=`, and one address that never existed, which gives 404. The reading goes in the record.
 
 **Stop and report** when the live domain doesn't serve the files that A1 deployed.
