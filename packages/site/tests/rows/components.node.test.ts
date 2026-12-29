@@ -2305,7 +2305,7 @@ describe('CC7: variants', () => {
     try {
       for (const { address } of withPage) {
         // oxlint-disable-next-line no-await-in-loop -- one page at a time
-        await load(page, `${address}/#variants`);
+        await load(page, `material-x/${address}/#variants`);
         // oxlint-disable-next-line no-await-in-loop -- read after the load
         const empty = await page.evaluate(() => {
           const { subject: tag } =
@@ -2584,7 +2584,7 @@ describe('CC9: previous and next', () => {
       try {
         for (const { address } of withPage) {
           // oxlint-disable-next-line no-await-in-loop -- one page at a time
-          await load(page, `${address}/`);
+          await load(page, `material-x/${address}/`);
           // oxlint-disable-next-line no-await-in-loop -- read after the load
           const links = await page.evaluate(() => {
             const cards = ['previous', 'next'].map((name) => {
@@ -3090,7 +3090,7 @@ describe('CC11: the build refuses a mismatch', () => {
 describe('CC12: columns', () => {
   const PAGES = [
     'material-x/components/',
-    ...withPage.map(({ address }) => `${address}/`),
+    ...withPage.map(({ address }) => `material-x/${address}/`),
   ];
 
   /** Whether the tree is beside the article, or a closed disclosure above it. */
@@ -3643,7 +3643,9 @@ describe("CC15: the tooltip's description", () => {
   const TOOLTIPS = 'components/tooltips';
 
   it("should not describe the playground's anchor with the tooltip's text, which is its name (#1028)", async () => {
-    const page = await openComponents(1280, { path: `${TOOLTIPS}/` });
+    const page = await openComponents(1280, {
+      path: `material-x/${TOOLTIPS}/`,
+    });
 
     try {
       await expect(
@@ -3743,7 +3745,9 @@ describe("#824: the playground's text field", () => {
 
   for (const width of [360, 1280]) {
     it(`should keep the field one width of at least 200px inside its area, with its label inside it, empty, typed and outlined, at ${width}px`, async () => {
-      const page = await openComponents(width, { path: `${TEXT_FIELDS}/` });
+      const page = await openComponents(width, {
+        path: `material-x/${TEXT_FIELDS}/`,
+      });
       const field = page.locator(FIELD);
       const outlined = page.locator(
         '.control mx-switch[data-attribute="outlined"]',
@@ -4205,7 +4209,7 @@ describe('CG4: every icon', () => {
     try {
       for (const path of [
         'material-x/components/',
-        ...withPage.map(({ address }) => `${address}/`),
+        ...withPage.map(({ address }) => `material-x/${address}/`),
       ]) {
         const check = async (choices?: string) => {
           const { missing, count } = await readMissing(page, choices);
