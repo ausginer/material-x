@@ -101,6 +101,8 @@ Two pull requests with the owner's steps between them.
 
 **A1, the copy.** `docs-build` also writes its whole output under `material-x/` in the output. Row: the output has `material-x/index.html` and the same files under both. It merges and deploys with nothing visible.
 
+**Dated 2026-12-29 by the implementer: A1 is implemented by #1256.** The row is in `docs-smoke`, which compares the names and the bytes of the files, and also fails on a page's link into the copy. The output has 924 files on each side. Its tar is 170 MB, 23 MB compressed against 11.5 MB without the copy, and GitHub Pages takes a site of up to 1 GB. Each of these witnesses failed the check: a file renamed in the copy, one with other bytes, no copy, and a link into the copy. A2 removes the copy, the comparison and the rule on that link together.
+
 **The owner's steps** follow, [below](#the-owners-steps-for-the-domain).
 
 **A2, the addresses.** The base is `/`, the site's address is the new domain, the pages move, the old addresses redirect, and A1's copy goes. The links in Storybook, in Typedoc's settings and in box-quad's README change with it. The site's rows that have the old base in them change too. The visitor's stored theme is lost, because the browser keeps it for each domain, and nothing can carry it over.
