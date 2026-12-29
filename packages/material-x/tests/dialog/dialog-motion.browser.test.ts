@@ -119,14 +119,34 @@ function hasBox({ dialog }: Dialog): boolean {
   return dialog.getClientRects().length > 0;
 }
 
-/** Resolves once the exit has begun, with its fade paused partway. */
-async function pauseExit(dialog: Dialog): Promise<void> {
-  await expect.poll(() => dialog.host.open).toBe(false);
-
+function pauseFade(dialog: Dialog): void {
   for (const animation of animations(dialog)) {
     animation.pause();
     animation.currentTime = duration(EXIT) / 4;
   }
+}
+
+/**
+ * Resolves once the exit has begun, with its fade paused partway. It is for a
+ * close by the page's own call. A real press can return after the fade's end,
+ * and takes `pauseExitOnClose`.
+ */
+async function pauseExit(dialog: Dialog): Promise<void> {
+  await expect.poll(() => dialog.host.open).toBe(false);
+  pauseFade(dialog);
+}
+
+/**
+ * Pauses the coming exit's fade partway when the dialog closes, however long
+ * the press that closes it takes to return. The observer's callback runs before
+ * the next frame, so the fade hasn't run.
+ */
+function pauseExitOnClose(dialog: Dialog): void {
+  const observer = new MutationObserver(() => {
+    observer.disconnect();
+    pauseFade(dialog);
+  });
+  observer.observe(dialog.dialog, { attributeFilter: ['open'] });
 }
 
 type Color = readonly number[];
@@ -277,8 +297,9 @@ describe.each(LAYOUTS)('mx-dialog exit, %s layout (#944)', (name, layout) => {
       await openSettled(dialog);
       const box = dialog.dialog.getBoundingClientRect().toJSON();
       const cover = coverPadding(dialog);
+      pauseExitOnClose(dialog);
       await close(dialog);
-      await pauseExit(dialog);
+      await expect.poll(() => dialog.host.open).toBe(false);
 
       const opacity = opacityOf(dialog);
       const scrim = scrimOpacityOf(dialog);

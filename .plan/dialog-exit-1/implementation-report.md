@@ -92,6 +92,32 @@ The new rows run in each engine, with no engine condition.
 
 Format, lint and typecheck pass, and the legacy scan has no finding in the three files.
 
+## After the recheck
+
+This answers `proof-4` of the [recheck](../reviews/dialog-exit-1/feature-proof-recheck-claude.md) of `8cac70fc2`. Only `dialog-motion.browser.test.ts` changed, and no source.
+
+- **The row that draws the fading dialog pauses the fade when the dialog closes,** in an observer's callback on the native dialog's `open`, and not after the press has returned. The callback runs before the next frame, so the result doesn't depend on the time that the press takes. It is one row in seven cases, by each way of closing in each layout. The cases of Escape and the click outside had the defect.
+- **The file's other rows** close the dialog by a call in the page, `close()`. They pause the fade with no frame in between, because the first read of `expect.poll` follows in microtasks, as I read in Vitest's code. They didn't change.
+
+**A slow return,** forced by a wait of 1 s between the close and the reading, in a scratch copy of the file as it was and as it is. The row's seven cases:
+
+| Engine   | Before      | After    |
+| -------- | ----------- | -------- |
+| Chromium | 7 of 7 fail | all pass |
+| Firefox  | 7 of 7 fail | all pass |
+| WebKit   | 7 of 7 fail | all pass |
+
+**Witnesses,** each made alone and restored, on the repaired file without the wait. All 20 of its rows pass in each engine without a change.
+
+| Change | Engines | Rows that fail |
+| --- | --- | --- |
+| no transition of the closing dialog or its scrim | all three | 18, with the row's 7 cases |
+| no transition of the closing dialog alone | all three | 10, with the 7 cases |
+| no transition of the closing scrim alone | all three | 11, with the 7 cases |
+| the layer hidden at the close | Chromium | 16, with the 7 cases |
+
+Format, lint and typecheck pass, and the legacy scan has no finding. The wait stands for a slow return: no run had a real press that was slow by itself, and the busy machine was not reproduced.
+
 ## Not checked
 
 - The visual rows and the documentation's build, which `verify` runs. No image should change.
