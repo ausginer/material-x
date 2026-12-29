@@ -1,0 +1,119 @@
+# probes/resize-observed.mjs.txt: the helper of tests/browser.ts at 8ce158b15, ten readings of each case.
+# S2: the second sentence. B1 and B2: the two bullets. A1: the advice to await nextFrame().
+# "other(a:50)" is a report of the other observer, of element a at 50px. HELPER is the helper's resolution, in the call's frame unless LATE FRAME follows.
+== chromium 158.0.8127.18
+  S2 observing, size changed before the call: 10x other(a:50) HELPER |next frame
+  S2 observing, size changed after the call: 10x other(a:50) HELPER |next frame
+  S2 first observes just before the call: 10x other(a:100) HELPER |next frame
+  S2 created just before the call: 10x other(a:100) HELPER |next frame
+  S2 disconnected and observing again before the call: 10x other(a:100) HELPER |next frame
+  S2 observes a second element after the call: 10x other(b:100) HELPER |next frame
+  S2 of two elements, unobserves one and observes it again after: 10x other(a:100) HELPER |next frame
+  S2 observes the same element with another box after: 10x other(a:100) HELPER |next frame
+  S2 its element is hidden and shown again, before and after: 10x other(a:40) HELPER |next frame
+  S2 its element is hidden after: 10x other(a:0) HELPER |next frame
+  S2 its element is removed after: 10x other(a:0) HELPER |next frame
+  S2 observes the root element, which changes: 10x other(html:300) HELPER |next frame
+  S2 observes a deep element in a shadow tree: 10x other(a:50) HELPER |next frame
+  B1 created after the call: 10x HELPER other(a:100) |next frame
+  B1 created after the call, in a microtask: 10x HELPER other(a:100) |next frame
+  B1 disconnects and observes again after: 10x other(a:100) HELPER |next frame
+  B1 the same, in a microtask: 10x other(a:100) HELPER |next frame
+  B1 unobserves its one element and observes it again after: 10x other(a:100) HELPER |next frame
+  B1 disconnects and observes another element after: 10x other(b:100) HELPER |next frame
+  B1 disconnected frames before the call, observes again after: 10x other(a:100) HELPER |next frame
+  B1 disconnected before the call in its task, observes again after: 10x other(a:100) HELPER |next frame
+  B1 first observes after: 10x other(a:100) HELPER |next frame
+  B2 an older observer changes its element: 10x HELPER other(a:70) |next frame
+  B2 a newer observer changes its element: 10x HELPER other(a:70) |next frame
+  B2 an older observer changes its element, which had changed already: 10x other(a:50) HELPER other(a:70) |next frame
+  A1 observes again in a microtask, then nextFrame, then the call: 10x other(a:100) |frame HELPER |next frame
+  A1 first observes in a microtask, then nextFrame, then the call: 10x other(a:100) |frame HELPER |next frame
+== firefox 159.0
+  S2 observing, size changed before the call: 10x other(a:50) HELPER |next frame
+  S2 observing, size changed after the call: 10x other(a:50) HELPER |next frame
+  S2 first observes just before the call: 10x other(a:100) HELPER |next frame
+  S2 created just before the call: 10x other(a:100) HELPER |next frame
+  S2 disconnected and observing again before the call: 10x other(a:100) HELPER |next frame
+  S2 observes a second element after the call: 10x other(b:100) HELPER |next frame
+  S2 of two elements, unobserves one and observes it again after: 10x other(a:100) HELPER |next frame
+  S2 observes the same element with another box after: 10x other(a:100) HELPER |next frame
+  S2 its element is hidden and shown again, before and after: 10x other(a:40) HELPER |next frame
+  S2 its element is hidden after: 10x other(a:0) HELPER |next frame
+  S2 its element is removed after: 10x other(a:0) HELPER |next frame
+  S2 observes the root element, which changes: 10x other(html:300) HELPER |next frame
+  S2 observes a deep element in a shadow tree: 10x other(a:50) HELPER |next frame
+  B1 created after the call: 10x HELPER other(a:100) |next frame
+  B1 created after the call, in a microtask: 10x HELPER other(a:100) |next frame
+  B1 disconnects and observes again after: 10x HELPER other(a:100) |next frame
+  B1 the same, in a microtask: 10x HELPER other(a:100) |next frame
+  B1 unobserves its one element and observes it again after: 10x HELPER other(a:100) |next frame
+  B1 disconnects and observes another element after: 10x HELPER other(b:100) |next frame
+  B1 disconnected frames before the call, observes again after: 10x HELPER other(a:100) |next frame
+  B1 disconnected before the call in its task, observes again after: 10x HELPER other(a:100) |next frame
+  B1 first observes after: 10x HELPER other(a:100) |next frame
+  B2 an older observer changes its element: 10x HELPER other(a:70) |next frame
+  B2 a newer observer changes its element: 10x HELPER other(a:70) |next frame
+  B2 an older observer changes its element, which had changed already: 10x other(a:50) HELPER other(a:70) |next frame
+  A1 observes again in a microtask, then nextFrame, then the call: 10x other(a:100) |frame HELPER |next frame
+  A1 first observes in a microtask, then nextFrame, then the call: 10x other(a:100) |frame HELPER |next frame
+== webkit 27.2
+  S2 observing, size changed before the call: 10x other(a:50) HELPER |next frame
+  S2 observing, size changed after the call: 10x other(a:50) HELPER |next frame
+  S2 first observes just before the call: 10x other(a:100) HELPER |next frame
+  S2 created just before the call: 10x other(a:100) HELPER |next frame
+  S2 disconnected and observing again before the call: 10x other(a:100) HELPER |next frame
+  S2 observes a second element after the call: 10x other(b:100) HELPER |next frame
+  S2 of two elements, unobserves one and observes it again after: 10x other(a:100) HELPER |next frame
+  S2 observes the same element with another box after: 10x other(a:100) HELPER |next frame
+  S2 its element is hidden and shown again, before and after: 10x other(a:40) HELPER |next frame
+  S2 its element is hidden after: 10x other(a:0) HELPER |next frame
+  S2 its element is removed after: 10x other(a:0) HELPER |next frame
+  S2 observes the root element, which changes: 10x other(html:300) HELPER |next frame
+  S2 observes a deep element in a shadow tree: 10x other(a:50) HELPER |next frame
+  B1 created after the call: 10x HELPER other(a:100) |next frame
+  B1 created after the call, in a microtask: 10x HELPER other(a:100) |next frame
+  B1 disconnects and observes again after: 10x other(a:100) HELPER |next frame
+  B1 the same, in a microtask: 10x other(a:100) HELPER |next frame
+  B1 unobserves its one element and observes it again after: 10x other(a:100) HELPER |next frame
+  B1 disconnects and observes another element after: 10x other(b:100) HELPER |next frame
+  B1 disconnected frames before the call, observes again after: 10x other(a:100) HELPER |next frame
+  B1 disconnected before the call in its task, observes again after: 10x other(a:100) HELPER |next frame
+  B1 first observes after: 10x HELPER other(a:100) |next frame
+  B2 an older observer changes its element: 10x HELPER other(a:70) |next frame
+  B2 a newer observer changes its element: 10x HELPER other(a:70) |next frame
+  B2 an older observer changes its element, which had changed already: 10x other(a:50) HELPER other(a:70) |next frame
+  A1 observes again in a microtask, then nextFrame, then the call: 10x other(a:100) |frame HELPER |next frame
+  A1 first observes in a microtask, then nextFrame, then the call: 10x other(a:100) |frame HELPER |next frame
+
+# probes/first-report-order.mjs.txt: the comment inside the helper. "already" observed before the frame, and its element's size changes in it. "starter" starts observing in that frame.
+== chromium 158.0.8127.18
+  the starter was created in the frame: 10x already starter |next frame
+  the starter was created before, observes for the first time: 10x starter already |next frame
+  the starter was observed before, and disconnected: 10x starter already |next frame
+== firefox 159.0
+  the starter was created in the frame: 10x already starter |next frame
+  the starter was created before, observes for the first time: 10x already starter |next frame
+  the starter was observed before, and disconnected: 10x already starter |next frame
+== webkit 27.2
+  the starter was created in the frame: 10x already starter |next frame
+  the starter was created before, observes for the first time: 10x already starter |next frame
+  the starter was observed before, and disconnected: 10x starter already |next frame
+
+# mx-tabs and mx-link-tabs in the row "should stay at its start when it selects a hidden tab, dir rtl", which calls the helper with no nextFrame() after its change.
+# Each observe() and each report from the change on. The bar's observer doesn't observe again.
+== chromium
+PROBE tabs as the row does: CALL | observe html | report bar | report html | READ 0 | later 0
+PROBE tabs with nextFrame: report bar | CALL | observe html | report html | READ 0 | later 0
+PROBE link-tabs as the row does: CALL | observe html | report bar | report html | READ 0 | later 0
+PROBE link-tabs with nextFrame: report bar | CALL | observe html | report html | READ 0 | later 0
+== firefox
+PROBE tabs as the row does: CALL | observe html | report bar | report html | READ 0 | later 0
+PROBE tabs with nextFrame: report bar | CALL | observe html | report html | READ 0 | later 0
+PROBE link-tabs as the row does: CALL | observe html | report bar | report html | READ 0 | later 0
+PROBE link-tabs with nextFrame: report bar | CALL | observe html | report html | READ 0 | later 0
+== webkit
+PROBE tabs as the row does: CALL | observe html | report bar | report html | READ 0 | later 0
+PROBE tabs with nextFrame: report bar | CALL | observe html | report html | READ 0 | later 0
+PROBE link-tabs as the row does: CALL | observe html | report bar | report html | READ 0 | later 0
+PROBE link-tabs with nextFrame: report bar | CALL | observe html | report html | READ 0 | later 0
