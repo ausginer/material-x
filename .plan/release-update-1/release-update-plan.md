@@ -49,7 +49,7 @@ Each parent that passes `update` or `append` was read at `2b1ffdacf`, and the ca
 
 #1218 names them. The new row is in `packages/material-x/tests/tabs/tabs-reduced-motion.browser.test.ts`, with the other rows of the indicator's motion, for `mx-tabs` and `mx-link-tabs`. Its mutation is the tabs' test of approach 2 taken out.
 
-The files of the parents that #1218 lists as not read, `list/`, `navigation/` and `tooltip/`, run too, and `select/` with them.
+The files of the other parents, `list/`, `navigation/`, `tooltip/` and `select/`, run too. The [results](checks/rows.txt) of every file and of the mutation are read after the implementation.
 
 ## Stopping boundary
 
