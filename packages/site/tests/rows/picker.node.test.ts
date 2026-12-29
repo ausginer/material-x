@@ -1799,7 +1799,7 @@ describe("PK12: Home's bar", () => {
           await page.waitForFunction(() => window.__frames!.length > 0);
           await route.fallback();
         });
-        await page.goto(held.url, { waitUntil: 'commit' });
+        await page.goto(`${held.url}material-x/`, { waitUntil: 'commit' });
         await page.waitForFunction(() => document.querySelector('main'));
         await expect(page.locator(BAR).count()).resolves.toBe(0);
 

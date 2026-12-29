@@ -363,7 +363,7 @@ describe.runIf(ENGINE === 'chromium')(
       });
     });
 
-    it('should keep a theme and a scheme picked on it at / without storage', async () => {
+    it('should keep a theme and a scheme picked on it at /material-x/ without storage', async () => {
       const page = await open('material-x/', denyStorage);
       const requests: string[] = [];
 
@@ -373,7 +373,7 @@ describe.runIf(ENGINE === 'chromium')(
         await page.locator('#picker mx-switch-button[value="vibrant"]').click();
         await page.keyboard.press('Escape');
         await pressSchemeButton(page);
-        await leaveAndReturn(page, '', (second) => {
+        await leaveAndReturn(page, 'material-x/', (second) => {
           // From the step back on, each request of the context counts, apart
           // from the browser's request for the page's icon (`readPageRequests`).
           second.context().on('request', (request) => {
@@ -398,7 +398,7 @@ describe.runIf(ENGINE === 'chromium')(
       }
     });
 
-    it('should keep the default theme picked on it after another at / without storage', async () => {
+    it('should keep the default theme picked on it after another at /material-x/ without storage', async () => {
       const page = await open('material-x/', denyStorage);
       const requests: string[] = [];
 
@@ -407,7 +407,7 @@ describe.runIf(ENGINE === 'chromium')(
         await page.locator('#picker input[value="coral"]').click();
         await page.locator('#picker input[value="green"]').click();
         await page.keyboard.press('Escape');
-        await leaveAndReturn(page, '', (second) => {
+        await leaveAndReturn(page, 'material-x/', (second) => {
           // From the step back on, each request of the context counts, apart
           // from the browser's request for the page's icon (`readPageRequests`).
           second.context().on('request', (request) => {

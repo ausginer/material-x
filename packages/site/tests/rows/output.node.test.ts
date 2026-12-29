@@ -20,8 +20,8 @@ describe('G2: no client runtime', () => {
       'material-x/components/index.html',
       'material-x/get-started/index.html',
       'material-x/index.html',
-      'roadmap/index.html',
       'material-x/spec/index.html',
+      'roadmap/index.html',
     ]);
   });
 

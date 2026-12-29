@@ -447,7 +447,9 @@ describe('SH5: the Markdown view', () => {
 
       await page.locator('mx-switch-button[value="rendered"]').click();
       await chooseMarkdown(page);
-      expect(readRequests()).toEqual([`spec/${RAIL}.highlighted.txt`]);
+      expect(readRequests()).toEqual([
+        `material-x/spec/${RAIL}.highlighted.txt`,
+      ]);
     } finally {
       await page.context().close();
     }
@@ -458,7 +460,7 @@ describe('SH5: the Markdown view', () => {
       PAGES.map(async ({ address }) => [
         textOf(
           parse(
-            `<!doctype html><code>${await readBuiltFile(`spec/${address}.highlighted.txt`)}</code>`,
+            `<!doctype html><code>${await readBuiltFile(`material-x/spec/${address}.highlighted.txt`)}</code>`,
           ),
         ),
         await readCopyPage(address),
@@ -692,7 +694,7 @@ describe('SH7: the colors', () => {
     );
 
     for (const path of [
-      '',
+      'material-x/',
       'material-x/get-started/',
       'material-x/components/buttons/',
       `material-x/spec/${RAIL}/`,

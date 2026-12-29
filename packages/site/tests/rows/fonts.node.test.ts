@@ -35,7 +35,7 @@ process.env['PW_TEST_SCREENSHOT_NO_FONTS_READY'] = '1';
 
 /** The pages whose text the rows read, one for each layout of the site. */
 const PATHS = [
-  '',
+  'material-x/',
   'material-x/get-started/',
   'material-x/components/',
   'roadmap/',
@@ -332,11 +332,11 @@ describe("FN1: every font is the site's", () => {
     }
   });
 
-  it('should load the four files that every page draws with, and nothing from another origin, on /', async () => {
+  it('should load the four files that every page draws with, and nothing from another origin, on /material-x/', async () => {
     const requests: string[] = [];
 
     await withPage(
-      '',
+      'material-x/',
       {
         prepare: (page) => {
           page.on('request', (request) => requests.push(request.url()));
@@ -681,9 +681,9 @@ describe('FN4: the wait', () => {
 });
 
 describe('FN5: a font that fails', () => {
-  it('should keep each place of / at 412px when Roboto Flex is missing and Roboto comes after 1.2 s', async () => {
+  it('should keep each place of /material-x/ at 412px when Roboto Flex is missing and Roboto comes after 1.2 s', async () => {
     await withPage(
-      '',
+      'material-x/',
       {
         width: 412,
         hold: (file) =>
@@ -738,7 +738,7 @@ describe('FN6: an icon that the font lacks', () => {
 });
 
 describe('FN7: the typefaces', () => {
-  it('should load the six faces of /, and draw a line in each text font as wide as that font does', async () => {
+  it('should load the six faces of /material-x/, and draw a line in each text font as wide as that font does', async () => {
     // The page's timers don't run, so its limit on the wait can't turn the text
     // fonts off when a busy machine is late with the page.
     const prepare = async (page: Page) => {
@@ -746,7 +746,7 @@ describe('FN7: the typefaces', () => {
       await page.clock.pauseAt(1000);
     };
 
-    await withPage('', { prepare }, async (page) => {
+    await withPage('material-x/', { prepare }, async (page) => {
       await waitForFonts(page);
 
       const readLoadedFaces = async () => {
@@ -795,7 +795,7 @@ describe('FN7: the typefaces', () => {
 describe('FN8: scripts disabled', () => {
   it('should draw no indicator while the fonts are held', async () => {
     await withPage(
-      '',
+      'material-x/',
       {
         hold: (file) => (isFont(file) ? never : undefined),
         context: { javaScriptEnabled: false },
@@ -823,7 +823,7 @@ describe('FN9: reduced motion', () => {
     const scripts = Promise.withResolvers<null>();
 
     await withPage(
-      '',
+      'material-x/',
       {
         hold: (file) =>
           isScript(file)
@@ -1093,7 +1093,7 @@ describe('#895: a wait that ends before the first frame', () => {
   // WebKit first paints when the rest arrives, and this row fails. With text in
   // place of both SVGs, WebKit reports no first contentful paint, even once the
   // whole page has arrived, and this row fails too.
-  it('should draw / before the rest of its HTML arrives when its wait ends after the engine has read the page up to the end of its footer', async () => {
+  it('should draw /material-x/ before the rest of its HTML arrives when its wait ends after the engine has read the page up to the end of its footer', async () => {
     const { promise: waitEnded, resolve: endWait } =
       Promise.withResolvers<undefined>();
     let restSent = Infinity;

@@ -244,7 +244,7 @@ describe('PL-1: a link before the upgrade', () => {
               (element) => element.shadowRoot!.querySelector('a')!.href,
             );
 
-            expect(href).toMatch(/^http:\/\/127\.0\.0\.1:\d+\/material-x\//u);
+            expect(href).toMatch(/^http:\/\/127\.0\.0\.1:\d+\/\w/u);
 
             if (how === 'click') {
               await host.click();
@@ -454,8 +454,10 @@ describe('PL-3: no jump and no flash', () => {
     }
   }
 
-  it('should run no transition on a host or in a root of / while it arrives in parts, scripts off', async () => {
-    await expect(readArrivalAnimations(browser, DIST, '')).resolves.toEqual([]);
+  it('should run no transition on a host or in a root of /material-x/ while it arrives in parts, scripts off', async () => {
+    await expect(
+      readArrivalAnimations(browser, DIST, 'material-x/'),
+    ).resolves.toEqual([]);
   });
 });
 

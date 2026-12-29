@@ -64,14 +64,16 @@ afterAll(async () => {
  * returns where the tab ends.
  */
 async function follow(page: Page, path: string): Promise<string> {
+  const start = page.url();
   await page.evaluate((address) => {
     location.href = address;
   }, `${server.url}${path}`);
   // A page that goes nowhere stays at its address, and the row reads that.
   await page
-    .waitForURL(({ pathname }) => !hasMoved(pathname.slice(1)), {
-      timeout: 5000,
-    })
+    .waitForURL(
+      ({ href, pathname }) => href !== start && !hasMoved(pathname.slice(1)),
+      { timeout: 5000 },
+    )
     .catch(() => {});
 
   return page.url().slice(server.url.length);
