@@ -1,5 +1,3 @@
-# probes/pairs.ts. Not verified: the run began after 22:47 on 2026-12-28, while a mutation run changed the source and the site's suite rebuilt the package that this probe loads. It has to run again.
-
 # webkit 27.2
 right at rest x notch | value 43 x5 | middle 43 x5 | ACT 40, input 41, input 42, input 43, change 43 x5
 right at rest x small step | value 41 x5 | middle 41 x5 | ACT 40, input 41, change 41 x5
@@ -16,11 +14,11 @@ right glide x notch | value 45 x5 | middle 45 x5 | input 41, ACT 41, input 42, i
 right glide x small step | value 42 x5 | middle 42 x5 | input 41, ACT 41, input 42, change 42 x5
 glide x finger | NOT GIVEN: only Chromium takes a dispatched touch
 right glide x key | value 42 x5 | middle 42 x5 | input 41, ACT 41, input 42, change 42 x5
-right glide x press | value 42 x2; 43 x3 | middle 42 x2; 43 x3 | input 41, ACT 41, input 42, PRESSED 43, input 43, change 43 x2; input 41, ACT 41, PRESSED 42, input 42, change 42 x2; input 41, ACT 41, input 42, input 43, PRESSED 43, change 43
+right glide x press | value 42; 43 x4 | middle 42; 43 x4 | input 41, ACT 41, input 42, PRESSED 43, input 43, change 43 x4; input 41, ACT 41, PRESSED 42, input 42, change 42
 right glide x adjustment | value 42 x5 | middle 42 x5 | input 41, ACT 41, input 42, change 42 x5
 right glide x write | value 600 x5 | middle 600 x5 | input 41, ACT 41 x5
 right glide x disabling | value 41 x5 | middle 41 x5 | input 41, ACT 41, change 41 x5
-right glide x CSS zoom | value 41 x5 | middle 41 x4; 41 (1px) | input 41, ACT 41, change 41 x5
+right glide x CSS zoom | value 41 x5 | middle 41 x5 | input 41, ACT 41, change 41 x5
 glide x the page's zoom | NOT GIVEN: Playwright gives WebKit no key for it
 right glide x hidden and shown | value 41 x5 | middle 41 x5 | input 41, ACT 41, change 41 x5
 right 200ms, between two numbers x notch | value 43 x5 | middle 43 x5 | ACT 40, input 41, input 42, input 43, change 43 x5
@@ -56,7 +54,7 @@ right own way, after a step x disabling | value 41 x5 | middle 41 x5 | input 41,
 right own way, after a step x CSS zoom | value 41 x5 | middle 41 x5 | input 41, ACT 41, change 41 x5
 own way, after a step x the page's zoom | NOT GIVEN: Playwright gives WebKit no key for it
 right own way, after a step x hidden and shown | value 41 x5 | middle 41 x5 | input 41, ACT 41, change 41 x5
-right own way, after a key x notch | value 44 x5 | middle 44 x5 | input 41, change 41, ACT 41, input 43, input 44, change 44 x2; input 41, change 41, ACT 41, input 42, input 43, input 44, change 44 x3
+right own way, after a key x notch | value 44 x5 | middle 44 x5 | input 41, change 41, ACT 41, input 42, input 43, input 44, change 44 x5
 right own way, after a key x small step | value 42 x5 | middle 42 x5 | input 41, change 41, ACT 41, input 42, change 42 x5
 own way, after a key x finger | NOT GIVEN: only Chromium takes a dispatched touch
 right own way, after a key x key | value 42 x5 | middle 42 x5 | input 41, change 41, ACT 41, input 42, change 42 x5
@@ -68,25 +66,25 @@ right own way, after a key x CSS zoom | value 41 x5 | middle 41 x5 | input 41, c
 own way, after a key x the page's zoom | NOT GIVEN: Playwright gives WebKit no key for it
 right own way, after a key x hidden and shown | value 41 x5 | middle 41 x5 | input 41, change 41, ACT 41 x5
 right holding, after a write x notch | value 503 x5 | middle 503 x5 | input 41, ACT 500, input 501, input 502, input 503, change 503 x5
-right holding, after a write x small step | value 501 x5 | middle 501 x5 | input 41, ACT 500, input 501, change 501 x4; input 41, input 42, ACT 500, input 501, change 501
+right holding, after a write x small step | value 501 x5 | middle 501 x5 | input 41, ACT 500, input 501, change 501 x5
 holding, after a write x finger | NOT GIVEN: only Chromium takes a dispatched touch
 right holding, after a write x key | value 501 x5 | middle 501 x5 | input 41, ACT 500, input 501, change 501 x5
-right holding, after a write x press | value 501 x5 | middle 501 x5 | input 41, ACT 500, PRESSED 501, input 501, change 501 x4; input 41, input 42, ACT 500, PRESSED 501, input 501, change 501
+right holding, after a write x press | value 501 x5 | middle 501 x5 | input 41, ACT 500, PRESSED 501, input 501, change 501 x5
 right holding, after a write x adjustment | value 501 x5 | middle 501 x5 | input 41, ACT 500, input 501, change 501 x5
 right holding, after a write x write | value 600 x5 | middle 600 x5 | input 41, ACT 500 x5
 right holding, after a write x disabling | value 500 x5 | middle 500 x5 | input 41, ACT 500 x5
-right holding, after a write x CSS zoom | value 500 x5 | middle 500 x5 | input 41, ACT 500 x4; input 41, input 42, ACT 500
+right holding, after a write x CSS zoom | value 500 x5 | middle 500 x5 | input 41, ACT 500 x5
 holding, after a write x the page's zoom | NOT GIVEN: Playwright gives WebKit no key for it
 right holding, after a write x hidden and shown | value 500 x5 | middle 500 x5 | input 41, ACT 500 x5
 KNOWN LIMIT holding, after a zoom x notch | value 43 x5 | middle 43 x5 | input 41, ACT 41, input 42, input 43, change 43 x5
 right holding, after a zoom x small step | value 41 x5 | middle 41 x5 | input 41, ACT 41, change 41 x5
 holding, after a zoom x finger | NOT GIVEN: only Chromium takes a dispatched touch
 right holding, after a zoom x key | value 42 x5 | middle 42 x5 | input 41, ACT 41, input 42, change 42 x5
-right holding, after a zoom x press | value 42 x4; 44 | middle 42 x4; 44 | input 41, input 43, ACT 43, PRESSED 44, input 44, change 44; input 41, ACT 41, PRESSED 42, input 42, change 42 x4
+right holding, after a zoom x press | value 42 x5 | middle 42 x5 | input 41, ACT 41, PRESSED 42, input 42, change 42 x5
 right holding, after a zoom x adjustment | value 42 x5 | middle 42 x5 | input 41, ACT 41, input 42, change 42 x5
-right holding, after a zoom x write | value 600 x5 | middle 600 x5 | input 41, ACT 41 x4; input 41, input 43, ACT 43
+right holding, after a zoom x write | value 600 x5 | middle 600 x5 | input 41, ACT 41 x5
 right holding, after a zoom x disabling | value 41 x5 | middle 41 x5 | input 41, ACT 41, change 41 x5
-right holding, after a zoom x CSS zoom | value 41 x4; 43 | middle 41; 41 (1px) x3; 43 (1px) | input 41, ACT 41, change 41 x4; input 41, input 42, input 43, ACT 43, change 43
+right holding, after a zoom x CSS zoom | value 41 x5 | middle 41 x3; 41 (1px) x2 | input 41, ACT 41, change 41 x5
 holding, after a zoom x the page's zoom | NOT GIVEN: Playwright gives WebKit no key for it
 right holding, after a zoom x hidden and shown | value 41 x5 | middle 41 x5 | input 41, ACT 41, change 41 x5
 # marked: 0

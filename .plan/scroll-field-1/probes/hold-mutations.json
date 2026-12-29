@@ -159,5 +159,13 @@
     "scrolling",
     " || event.deltaMode !== 0",
     ""
+  ],
+  [
+    "S23 the row's height by offsetHeight",
+    "webkit",
+    "zoom",
+    "      Math.round(Number.parseFloat(getComputedStyle(chosen!).height)),",
+    "      chosen!.offsetHeight,",
+    "rows.ts"
   ]
 ]

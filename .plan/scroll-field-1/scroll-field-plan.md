@@ -495,9 +495,15 @@ The rounds before this one each found some of these 55 pairs. So the next one re
 
 **Everything else is no reason for a round:** a stop, a number more or less under a zoom, a value that goes back for a moment on the way and ends right, or a page that does two of the acts at once. The reviewer proposes a known limit for it, and the architect adds it to `RD-225`.
 
-**One pair is decided already:** holding after a page's write, and a notch, in Chromium and Firefox. It can end up to 2 numbers farther than one notch goes from the written number, by the known limit in `RD-225`, and isn't a finding ([Chromium](checks/pairs-chromium.txt), [Firefox](checks/pairs-firefox.txt)). It is one if the field goes back, ends farther away than the rest of the earlier notches explains, or shows a number that isn't the value.
+**Two pairs are decided already:** holding after a page's write, and a notch or a small step, in Chromium and Firefox. The field can end up to 2 numbers farther from the written number than the notch goes alone, and up to 1 farther than the step does, by the known limit in `RD-225`, and that isn't a finding ([Chromium](checks/pairs-chromium.txt), [Firefox](checks/pairs-firefox.txt)). They are findings if the field goes back, ends farther away than the rest of the earlier notches explains, or shows a number that isn't the value.
 
-**Five pairs in WebKit are decided too,** all with a CSS `zoom`: a change of it during a glide, in the 200ms between two numbers and while the field would hold after an earlier change, and a notch and a small step while the field would hold after it. WebKit doesn't tell the zoom, so the field goes on from where the browser's scroll ends, by the known limit in `RD-225` ([output](checks/pairs-webkit.txt)). They are findings if the field ends on a number that this doesn't explain, or if the value, the number in the middle and the events don't agree.
+**Five pairs in WebKit are decided too,** all with a CSS `zoom`. WebKit doesn't tell the zoom, so nothing holds there, and the known limit in `RD-225` covers them.
+
+- **In each run** ([output](checks/pairs-webkit.txt)): a change of the zoom in the 200ms between two numbers, and a notch while the field would hold after a change. The movement or the notch goes its ordinary way.
+- **By the time of the change:** a change during a glide. The field stays on the number that it has reached, or goes on to the number that the notch asked for ([output](checks/recheck-repair-webkit.txt)).
+- **Not seen in a verified run, and possible for the same reason:** a second change, and a small step, while the field would hold after a change.
+
+They are findings if the field ends on a number that this doesn't explain, or if the value, the number in the middle and the events don't agree.
 
 **If that recheck has a finding that holds the unit, nobody repairs it first.** The unit goes to the owner with the finding and this question:
 

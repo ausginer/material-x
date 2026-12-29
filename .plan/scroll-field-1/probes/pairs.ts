@@ -323,7 +323,7 @@ const tally = (list) =>
 /** What is wrong with a run, by the plan's list. */
 function judge(
   { value, text, off, log, target },
-  { way, holds, isRest },
+  { way, holds, isRest, isLimit },
   { adds, atRest, isWheel, isPress, value: given, text: script },
 ) {
   const wrong = [];
@@ -362,7 +362,7 @@ function judge(
   const inputs = log
     .filter((entry) => entry.startsWith('input'))
     .map((entry) => Number(entry.slice(6)));
-  if (isWheel && inputs.some((each, i) => i && each < inputs[i - 1]))
+  if (isLimit && inputs.some((each, i) => i && each < inputs[i - 1]))
     wrong.push('an input goes back');
   if (isOwed && !(holds === 'act' && !later.length)) wrong.push('no change');
   return wrong;
@@ -371,14 +371,14 @@ function judge(
 /**
  * The state and the act as a known limit of `RD-225` has them, or none. After
  * a page's write, up to 2 numbers of the notch before it are added to the next
- * one, except in WebKit. WebKit doesn't tell a CSS zoom, so there the movement
- * and the act go their way as without one.
+ * one, and 1 to a small step, except in WebKit. WebKit doesn't tell a CSS zoom,
+ * so there the movement and the act go their way as without one.
  */
 function readLimit(state, act) {
   if (name !== 'webkit')
     return (
       state.holds === 'act' &&
-      act.act === 'notch' && [{ ...state, way: 2 }, act]
+      act.isWheel && [{ ...state, way: act.act === 'notch' ? 2 : 1 }, act]
     );
   if (act.act === 'CSS zoom')
     // The rest of the notch or of the step is up to 2 numbers.
@@ -435,7 +435,11 @@ for (const state of STATES)
     const limit = readLimit(state, act);
     const isLimit =
       limit &&
-      all.every((run) => !run.wrong.length || !judge(run, ...limit).length);
+      all.every(
+        (run) =>
+          !run.wrong.length ||
+          !judge(run, { ...limit[0], isLimit: true }, limit[1]).length,
+      );
     const wrong = isLimit ? [] : all.flatMap((r) => r.wrong);
     if (wrong.length) marked += 1;
     console.log(

@@ -2,7 +2,7 @@
 
 The implementer's report on `mx-scroll-field` (#956), 2026-12-28, by the [plan](scroll-field-plan.md) and [`repo:RD-225`](../decisions/RD-225.md), on `material-x/scroll-field-1`. The prototype's report is [prototype-p1.md](prototype-p1.md).
 
-**Status: done, with the [site's part](#the-sites-part)** (`repo:RD-262`), in #1205. The [feature proof](../reviews/scroll-field-1/feature-proof-claude.md) at `d027aed9d` had four findings, and [their repairs](#the-repairs-after-the-feature-proof) are in. The [recheck](../reviews/scroll-field-1/recheck-claude.md) had four findings, and [their repairs](#the-repairs-after-the-recheck-unfinished) are unfinished.
+**Status: done, with the [site's part](#the-sites-part)** (`repo:RD-262`), in #1205. The [feature proof](../reviews/scroll-field-1/feature-proof-claude.md) at `d027aed9d` had four findings, and [their repairs](#the-repairs-after-the-feature-proof) are in. The [recheck](../reviews/scroll-field-1/recheck-claude.md) had four findings, and [their repairs](#the-repairs-after-the-recheck) are in. The last recheck is owed.
 
 ## What is built
 
@@ -85,7 +85,7 @@ Written 2026-12-28, on the plan's [list](scroll-field-plan.md#the-implementers-l
 - **A wheel that the page prevents** is forgotten, with what it had replaced. **After the 200ms** the field goes on from the scroll position, as the plan says.
 - **A disabled field:** the hook has `setDisabled`, which makes the scroll container `inert`, puts the number in the middle and starts the 200ms for the `change`.
 
-**A reading that the plan doesn't have: Firefox tells the page that a notch is prevented, and scrolls by it.** That is so when the notch before it still glides: the event is cancelable and its `defaultPrevented` is true, and a plain scroll container goes 252px for the two. Chromium's event isn't cancelable there. A first form of the repair forgot such a notch at once, and Firefox then stood still for 238ms in 4 of 4 runs, where the trial didn't. So a prevented notch that didn't interrupt the field's own way counts until the field has stood still, and then the scroll position tells.
+**A reading that the plan doesn't have: Firefox tells the page that a notch is prevented, and scrolls by it.** That is so up to more than a second after the notch before it, also when nothing glides any more ([readings](scroll-field-plan.md#the-rechecks-findings)): the event is cancelable and its `defaultPrevented` is true, and a plain scroll container goes 252px for the two. Chromium's event isn't cancelable there. A first form of the repair forgot such a notch at once, and Firefox then stood still for 238ms in 4 of 4 runs, where the trial didn't. So a prevented notch that didn't interrupt the field's own way counts until the field has stood still, and then the scroll position tells.
 
 **The rows.** S23 to S25 are in `scroll-field-zoom.browser.test.ts`, S26 and S27 in `scroll-field-scrolling.browser.test.ts`, and S6, S8, S11 and S14 are stricter where they were. More than the plan asks for:
 
@@ -106,31 +106,38 @@ Written 2026-12-28, on the plan's [list](scroll-field-plan.md#the-implementers-l
 
 **The suites,** in Chromium, Firefox and WebKit: the field's five files, and the suites that go over all elements, among them `axe`, `traits-baseline`, `forwarded-slots`, `reduced-motion`, `forced-colors` and `core/hidden`. The merge left two lines out of the baseline of the elements' shapes, one for the side sheet's trait and one for the field's, because each came on its own branch. They are in now. The site's `components`, `roadmap`, `spec-page` and `home` rows pass. Two needed this unit's text again: 31 components have a page, with the side sheet's, and the check of a tile's preview now passes over a press target whose pseudo-element paints nothing.
 
-## The repairs after the recheck, unfinished
+## The repairs after the recheck
 
-Paused on 2026-12-28 by the owner. They follow the plan's [list](scroll-field-plan.md#the-implementers-list-after-the-recheck) and the fifth amendment of `repo:RD-225`.
+Written 2026-12-29, on the plan's [list](scroll-field-plan.md#the-implementers-list-after-the-recheck) and the fifth amendment of `repo:RD-225`.
 
-**Done:**
+**`main` is merged at `57a768c18`. Its one later commit, `2b1ffdacf`, changes no code.** The site has 35 components: the 34 of `repo:RD-272`, and Scroll fields, whose page the copy's _Components_ page leaves out (`repo:RD-262`). A category for an address that is no component gets #1235's message, so the message that this branch had for it is gone.
 
-- `main` at `2fff6f9a6` is merged. The site has 35 components: the 34 of `repo:RD-272`, and Scroll fields by `repo:RD-262`. Its `components`, `roadmap`, `spec-page` and `home` rows pass. In `search`, one row found no result within its second on a busy machine, and its repeat was stopped.
-- The two rules are in `useScrolling.ts`. `deltaY` is still divided by a zoom above 1, because that is the least that the browser can scroll. The `scrollend` compares the zoom too: in Firefox, a value went back without it.
-- The rows S23, S25, S27, S28 and S29, and the probe `pairs.ts`. The architect decided its marked pairs, and the plan and `RD-225` have his texts.
-- `pairs.ts` in Chromium ([output](checks/pairs-chromium.txt)) and Firefox ([output](checks/pairs-firefox.txt)): only the known limit is marked.
-- 14 of 23 mutations fail a row ([output](checks/hold-mutations.txt)). Two of S27 didn't, and a row for them was added after them. _S29 a notch ends the hold after a zoom_ didn't in Chromium either: it needs a row that shows it, or another engine. One wasn't applied, and its text is now right. Five of S25 have no result.
+**What the code does now,** in `useScrolling.ts`:
 
-**Not verified:**
+- **One hold for a number that the field puts in the middle by itself.** It ends when the field has stood still for 200ms, or at the user's next act. After a change of the zoom, a key and a press put their number in the middle at once, and a step of the wheel does nothing. A disabled field keeps its hold, and its `change` doesn't wait for a scroll that goes on.
+- **The least that a browser can scroll.** Under a CSS `zoom`, and for an event in lines, what a notch asks for no longer ends its glide early.
+- **`deltaY` is still divided by a zoom above 1.** The plan's list says that the division goes. Without it, what a notch asks for under such a zoom is more than Firefox scrolls, and so it isn't the least. A mutation holds it.
+- **`scrollend` compares the zoom too.** The plan doesn't name it. In Firefox, S28's row went from 41 back to 27 without it, when the page writes the zoom in an `input`.
+- The guard of a disabled field, the comparison on each frame, and the check for a disabled field at the end of the 200ms are gone.
+- **A finger that is already down is held too,** until it stands still. A new touch ends the hold.
 
-- **The probes that ran after 22:47:** `pairs.ts` in [WebKit](checks/pairs-webkit.txt), the times of Firefox's pair after a write, `proof-repair.ts` and `recheck-repair.ts` ([output](checks/hold-wheel.txt)). The package that they load was rebuilt while a mutation was in the source. The architect's texts on WebKit's five pairs, and the times in Firefox, rest on them.
-- **Two readings of `recheck-repair.ts` in Firefox are wrong if they come again.** A zoom of 1.5 and ArrowDown in one task ended on 3334 in place of 5001, and on 8 in place of 41 with `loop`. After a disabling, three notches ended on 42 in one of three runs. The mutation without the comparison at a key is the likely cause of the first, which nobody has checked.
-- The row _should give its change within the rest, and stay, during an older scroll that outlasts it on a disabled field_ failed in its only run, which had another mutation in the source.
+**The rows.** S23, S25, S28 and S29 are in `scroll-field-zoom.browser.test.ts` and `scroll-field-scrolling.browser.test.ts`, and S27 in the second. More than the plan asks for: a scroll that outlasts the 200ms on a disabled field, and a notch's glide during the hold after a zoom. Three mutations had no row without them. S25's row for a notch during the field's own way has a zoom of 0.5 beside 2, because the division by a zoom below 1 had no row either. S25 compares each notch with the place that the notch before it was going to.
 
-**Next:**
+**Mutations** ([output](checks/hold-mutations.txt)): each of the 24 fails a row. Those of S23 show in Firefox, `offsetHeight` as the row's height in WebKit, and the others in Chromium.
 
-1. Restore a clean build of material-x. Run nothing that builds it beside `probes/hold-mutations.ts`.
-2. Run the new row on the clean source, then the mutations again, with `offsetHeight` as the row's height in WebKit.
-3. Run the unverified probes again, and `way-back-control.ts`, `second-notch.ts`, `step-in-own-way.ts`, `going-on.ts`, `firefox-finger.ts` and the review's `zoom.ts`. Send WebKit's readings to the architect if they differ.
-4. Run the field's five files, the suites that go over all elements, and the site's `search` rows. Merge `main` again.
-5. Lint, the legacy scan, the status of `RD-225`'s fifth amendment, Firefox's prevented notch in the section above, and the report in place of this section.
+**The pairs** (`probes/pairs.ts`), in [Chromium](checks/pairs-chromium.txt), [Firefox](checks/pairs-firefox.txt) and [WebKit](checks/pairs-webkit.txt): 88 combinations of eight states and eleven acts. 87 end right in Chromium, 70 in Firefox and 70 in WebKit. The others are the known limits of `RD-225`, by the architect's rulings: a notch after a page's write in Chromium and Firefox, a small step after it in Firefox, and two pairs with a CSS `zoom` in WebKit. By the time of the act, the small step has the limit in Chromium too ([times](checks/pairs-after-a-write.txt)). Firefox and WebKit can't be given a dispatched touch, nor by these tools the keys of the page's zoom, so 16 combinations in each are named and not read. In Chromium and Firefox, a notch or a small step on the field's own way from 40 to 41 can give `input 40` first, while 40 is still nearer to the middle, and it ends right.
+
+**The probes again,** on the final build ([output](checks/hold-wheel.txt)):
+
+- `proof-repair.ts` in Firefox: 60 series of 20 notches end on 89, none goes back, and the longest pause is 44ms.
+- `second-notch.ts` loses no notch in 96 runs, and `going-on.ts` goes the same distances as before. `step-in-own-way.ts` goes back in none of 40 series.
+- `way-back-control.ts` has 80 series of 20 notches and 200 single notches, and none goes back or stops for 100ms. In `firefox-finger.ts` each fling ends with one `change` and no jump back.
+- `recheck-repair.ts` without a trial, with S25's two and three notches by a real wheel: the cases that the architect's trial has end as they did there ([output](checks/hold-recheck-repair.txt)). Eight differ by one to three numbers, by what the field had reached when the zoom changed. Under a zoom of 0.5, two notches end on 45 or 46, and three on 49 in Chromium and 48 in Firefox. None of these goes back.
+- The review's `zoom.ts` ([output](checks/hold-zoom.txt)): the number is within 1px of the middle and no event comes, in the three engines.
+
+**One warning for whoever runs these:** the site's `just test` builds material-x. A probe that runs beside it and beside a mutation reads the mutated package. That happened here once, and every reading above is from a run without it.
+
+**The suites:** the field's scrolling and zoom rows pass in Chromium, Firefox and WebKit, and its other three files and the suites that go over all elements in Chromium. The merge left three lines out of the baseline of the elements' shapes, because the FAB menu's trait and the field's each came on its own branch, and they are in now. The site's `components`, `roadmap`, `spec-page`, `home` and `search` rows pass.
 
 ## The site's part
 

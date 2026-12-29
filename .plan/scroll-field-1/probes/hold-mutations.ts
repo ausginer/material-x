@@ -1,24 +1,32 @@
-// Runs the mutations of hold-mutations.json on useScrolling.ts, each with the rows that it names, and restores the file at the end.
+// Runs the mutations of hold-mutations.json, each in one engine with the rows that it names, and restores the source after each.
 // It changes the source in place, so nothing that reads or builds material-x may run beside it: the site's suite rebuilds the package.
 //   node .plan/scroll-field-1/probes/hold-mutations.ts <output> [a part of the names]
 // @ts-nocheck
 import { spawnSync } from 'node:child_process';
 import { appendFileSync, readFileSync, writeFileSync } from 'node:fs';
 
-const HOOK = 'packages/material-x/src/scroll-field/hooks/useScrolling.ts';
+const SOURCE = 'packages/material-x/src/scroll-field/';
 const [, , out, only = ''] = process.argv;
-const source = readFileSync(HOOK, 'utf8');
 writeFileSync(out, '');
-try {
-  for (const [name, engine, files, from, to] of JSON.parse(
-    readFileSync(new URL('hold-mutations.json', import.meta.url), 'utf8'),
-  )) {
-    if (!name.includes(only)) continue;
-    if (source.split(from).length !== 2) {
-      appendFileSync(out, '## ' + name + ' | NOT APPLIED\n\n');
-      continue;
-    }
-    writeFileSync(HOOK, source.split(from).join(to));
+for (const [
+  name,
+  engine,
+  files,
+  from,
+  to,
+  path = 'hooks/useScrolling.ts',
+] of JSON.parse(
+  readFileSync(new URL('hold-mutations.json', import.meta.url), 'utf8'),
+)) {
+  if (!name.includes(only)) continue;
+  const target = SOURCE + path;
+  const source = readFileSync(target, 'utf8');
+  if (source.split(from).length !== 2) {
+    appendFileSync(out, '## ' + name + ' | NOT APPLIED\n\n');
+    continue;
+  }
+  try {
+    writeFileSync(target, source.split(from).join(to));
     const { stdout, stderr } = spawnSync(
       'timeout',
       [
@@ -58,7 +66,7 @@ try {
         '',
       ].join('\n'),
     );
+  } finally {
+    writeFileSync(target, source);
   }
-} finally {
-  writeFileSync(HOOK, source);
 }
