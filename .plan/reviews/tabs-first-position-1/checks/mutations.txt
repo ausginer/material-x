@@ -1,5 +1,5 @@
 The three behavior files of the tabs at 57e475cfd, by probes/mutate.mjs, 2026-12-28.
-UNFINISHED: stopped for the owner's pause, in Firefox after "a read keeps a drawn item that left". WebKit has no run.
+Each mutation is one edit, reverted after its run. Firefox ran in two parts, because the first run was stopped.
 
 # chromium
 
@@ -313,3 +313,404 @@ Tests  2 failed | 166 passed | 7 skipped (175)
 - mx-tabs indicator motion > mx-link-tabs and the tab that a frame drew last (#1233) > should draw the indicator in place when the page moved the drawn tab to another container
 - mx-tabs indicator motion > mx-tabs and the tab that a frame drew last (#1233) > should draw the indicator in place when the page moved the drawn tab to another container
 
+# firefox, resumed
+
+== unmutated
+Tests  168 passed | 7 skipped (175)
+
+== a read keeps a latest item that left
+Tests  168 passed | 7 skipped (175)
+
+== an item without its sheet has a box for the bar
+Tests  4 failed | 164 passed | 7 skipped (175)
+- the first frame of a scrollable mx-link-tabs > whose page appends a selected tab that the first frame draws without its sheets (#1234) > should show the whole tab once a frame draws it with them
+- the first frame of a scrollable mx-link-tabs > whose page appends a selected tab that the first frame draws without its sheets (#1234) > should show the whole tab once a frame draws it with them, when the page selected it again without them
+- the first frame of a scrollable mx-tabs > whose page appends a selected tab that the first frame draws without its sheets (#1234) > should show the whole tab once a frame draws it with them
+- the first frame of a scrollable mx-tabs > whose page appends a selected tab that the first frame draws without its sheets (#1234) > should show the whole tab once a frame draws it with them, when the page selected it again without them
+
+== the indicator's frame gives the bar no position
+Tests  4 failed | 164 passed | 7 skipped (175)
+- the first frame of a scrollable mx-link-tabs > whose page appends a selected tab that the first frame draws without its sheets (#1234) > should show the whole tab once a frame draws it with them
+- the first frame of a scrollable mx-link-tabs > whose page appends a selected tab that the first frame draws without its sheets (#1234) > should show the whole tab once a frame draws it with them, when the page selected it again without them
+- the first frame of a scrollable mx-tabs > whose page appends a selected tab that the first frame draws without its sheets (#1234) > should show the whole tab once a frame draws it with them
+- the first frame of a scrollable mx-tabs > whose page appends a selected tab that the first frame draws without its sheets (#1234) > should show the whole tab once a frame draws it with them, when the page selected it again without them
+
+== an indicator without a box counts
+Tests  4 failed | 164 passed | 7 skipped (175)
+- mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the first tab when the appended, selected tab is hidden
+- mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the first tab when the appended, selected tab is hidden
+- the first frame of a scrollable mx-link-tabs > should show the whole selected tab in the first frame of a shown element
+- the first frame of a scrollable mx-tabs > should show the whole selected tab in the first frame of a shown element
+
+== the selected item is the first one, without latest
+Tests  2 failed | 166 passed | 7 skipped (175)
+- the scroll position of a scrollable mx-link-tabs > should bring a tab into view that the page selects before it deselects the former one
+- the scroll position of a scrollable mx-tabs > should bring a tab into view that the page selects before it deselects the former one
+
+== no search for the selected item
+Tests  61 failed | 107 passed | 7 skipped (175)
+- mx-tabs indicator motion > a former tab without a box > should draw the indicator in place when the page removes the former tab and selects a tab again during its own motion
+- mx-tabs indicator motion > a former tab without a box > should draw the indicator in place when the page selects a tab again during its own motion, after the container has read that the former tab is gone
+- mx-tabs indicator motion > mx-link-tabs and the tab that a frame drew last (#1233) > should move the indicator from the first tab of a new container once a frame has drawn it
+- mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from a selected tab that the page inserts before the others
+- mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page deselects the first tab a frame later and selects a third
+- mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page deselects the first tab two frames before the append and selects a third
+- mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page removed the first tab in place of deselecting it
+- mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page selects a third tab
+- mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page selects the first tab again
+- mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the first tab when the appended tab is unselected
+- mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the first tab when the appended, selected tab is hidden
+- mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the first tab when the page appends a selected tab, deselects the first and selects a third in one task
+- mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the first tab when the page deselects the first tab and appends a selected one, and selects a third before a frame is drawn
+- mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the first tab when the page deselects the first tab, appends a selected one and selects a third in one task
+- mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the first tab when the page deselects the first tab, inserts a selected one before the others and selects a third in one task
+- mx-tabs indicator motion > mx-tabs and the tab that a frame drew last (#1233) > should move the indicator from the first tab of a new container once a frame has drawn it
+- mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from a selected tab that the page inserts before the others
+- mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page deselects the first tab a frame later and selects a third
+- mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page deselects the first tab two frames before the append and selects a third
+- mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page removed the first tab in place of deselecting it
+- mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page selects a third tab
+- mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page selects the first tab again
+- mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the first tab when the appended tab is unselected
+- mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the first tab when the appended, selected tab is hidden
+- mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the first tab when the page appends a selected tab, deselects the first and selects a third in one task
+- mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the first tab when the page deselects the first tab and appends a selected one, and selects a third before a frame is drawn
+- mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the first tab when the page deselects the first tab, appends a selected one and selects a third in one task
+- mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the first tab when the page deselects the first tab, inserts a selected one before the others and selects a third in one task
+- mx-tabs indicator motion > secondary tabs in a primary tab’s panel, after the motion > should draw the indicator in place when the primary tab is selected again
+- mx-tabs indicator motion > secondary tabs in a primary tab’s panel, during the motion > should draw the indicator in place when the primary tab is selected again
+- mx-tabs indicator motion > should draw the indicator of mx-tabs in place when its container is removed once the motion has started, and it returns 0 frames later
+- mx-tabs indicator motion > should draw the indicator of mx-tabs in place when its panel is hidden once the motion has started, and it returns 3 frames later
+- mx-tabs indicator motion > should move it from the former tab when the page selects a tab again during its own motion
+- mx-tabs indicator motion > should move the indicator from the former tab's place and width in expressive.fast-spatial's duration
+- mx-tabs indicator motion > tabs in a <details> > should draw the indicator in place when the page selects a tab again while it is closed, during the tab’s own motion
+- the first frame of a scrollable mx-link-tabs > should follow the smooth scroll of the page's part bar when the page selects a tab after it
+- the first frame of a scrollable mx-link-tabs > should leave the page where it is when the bar is below the end of the window
+- the first frame of a scrollable mx-link-tabs > should show a selected tab that the page appends in the task in which it selected another and left it
+- the first frame of a scrollable mx-link-tabs > should show a selected tab that the page appends to a bar without one
+- the first frame of a scrollable mx-link-tabs > should show an appended selected tab once a fixed layout becomes scrollable, when the page deselects the former tab a frame after the append
+- the first frame of a scrollable mx-link-tabs > should show an appended selected tab once a fixed layout becomes scrollable, when the page deselects the former tab, appends and changes the layout in one task
+- the first frame of a scrollable mx-link-tabs > should show the whole selected tab at once where the page's part bar scrolls smoothly
+- the first frame of a scrollable mx-link-tabs > should show the whole selected tab in the first frame of a shown element
+- the first frame of a scrollable mx-link-tabs > should show the whole selected tab in the first frame of an opened details
+- the first frame of a scrollable mx-link-tabs > should show the whole selected tab once a fixed layout becomes scrollable
+- the first frame of a scrollable mx-link-tabs > should show the whole selected tab, ltr
+- the first frame of a scrollable mx-link-tabs > should show the whole selected tab, rtl
+- the first frame of a scrollable mx-link-tabs > whose page appends a selected tab that the first frame draws without its sheets (#1234) > should show the whole tab once a frame draws it with them
+- the first frame of a scrollable mx-tabs > should follow the smooth scroll of the page's part bar when the page selects a tab after it
+- the first frame of a scrollable mx-tabs > should leave the page where it is when the bar is below the end of the window
+- the first frame of a scrollable mx-tabs > should show a selected tab that the page appends in the task in which it selected another and left it
+- the first frame of a scrollable mx-tabs > should show a selected tab that the page appends to a bar without one
+- the first frame of a scrollable mx-tabs > should show an appended selected tab once a fixed layout becomes scrollable, when the page deselects the former tab a frame after the append
+- the first frame of a scrollable mx-tabs > should show an appended selected tab once a fixed layout becomes scrollable, when the page deselects the former tab, appends and changes the layout in one task
+- the first frame of a scrollable mx-tabs > should show the whole selected tab at once where the page's part bar scrolls smoothly
+- the first frame of a scrollable mx-tabs > should show the whole selected tab in the first frame of a shown element
+- the first frame of a scrollable mx-tabs > should show the whole selected tab in the first frame of an opened details
+- the first frame of a scrollable mx-tabs > should show the whole selected tab once a fixed layout becomes scrollable
+- the first frame of a scrollable mx-tabs > should show the whole selected tab, ltr
+- the first frame of a scrollable mx-tabs > should show the whole selected tab, rtl
+- the first frame of a scrollable mx-tabs > whose page appends a selected tab that the first frame draws without its sheets (#1234) > should show the whole tab once a frame draws it with them
+
+== the bar doesn't keep where it went itself
+Tests  2 failed | 166 passed | 7 skipped (175)
+- the first frame of a scrollable mx-link-tabs > should show a selected tab that the page appends in the task in which it selected another and left it
+- the first frame of a scrollable mx-tabs > should show a selected tab that the page appends in the task in which it selected another and left it
+
+== every place is the bar's own
+Tests  2 failed | 166 passed | 7 skipped (175)
+- the first frame of a scrollable mx-link-tabs > whose page appends a selected tab that the first frame draws without its sheets (#1234) > should stay where the user scrolled it before a frame draws the tab with them
+- the first frame of a scrollable mx-tabs > whose page appends a selected tab that the first frame draws without its sheets (#1234) > should stay where the user scrolled it before a frame draws the tab with them
+
+== the first position is animated
+Tests  168 passed | 7 skipped (175)
+
+== every selection scrolls at once
+Tests  2 failed | 166 passed | 7 skipped (175)
+- the first frame of a scrollable mx-link-tabs > should follow the smooth scroll of the page's part bar when the page selects a tab after it
+- the first frame of a scrollable mx-tabs > should follow the smooth scroll of the page's part bar when the page selects a tab after it
+
+== TabCore: its own motion counts in its place
+Tests  39 failed | 129 passed | 7 skipped (175)
+- mx-tabs indicator motion > a former tab without a box > should draw the indicator in place when the page removes the former tab and selects a tab again during its own motion
+- mx-tabs indicator motion > a former tab without a box > should draw the indicator in place when the page selects a tab again during its own motion, after the container has read that the former tab is gone
+- mx-tabs indicator motion > mx-link-tabs and the tab that a frame drew last (#1233) > should move the indicator from a tab that the page selected, left and selected again
+- mx-tabs indicator motion > mx-link-tabs and the tab that a frame drew last (#1233) > should move the indicator from the first tab of a new container once a frame has drawn it
+- mx-tabs indicator motion > mx-link-tabs and the tab that a frame drew last (#1233) > should move the indicator from the tab at 0, which the markup of a declarative root has selected, when the page selects a third in the task of the upgrade
+- mx-tabs indicator motion > mx-link-tabs and the tab that a frame drew last (#1233) > should move the indicator from the tab at 3, which the markup of a declarative root has selected, when the page selects a third in the task of the upgrade
+- mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from a selected tab that the page inserts before the others
+- mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page deselects the first tab a frame later and selects a third
+- mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page deselects the first tab two frames before the append and selects a third
+- mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page removed the first tab in place of deselecting it
+- mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page selects a third tab
+- mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page selects the first tab again
+- mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the first tab when the appended tab is unselected
+- mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the first tab when the appended, selected tab is hidden
+- mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the first tab when the page appends a selected tab, deselects the first and selects a third in one task
+- mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the first tab when the page deselects the first tab and appends a selected one, and selects a third before a frame is drawn
+- mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the first tab when the page deselects the first tab, appends a selected one and selects a third in one task
+- mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the first tab when the page deselects the first tab, inserts a selected one before the others and selects a third in one task
+- mx-tabs indicator motion > mx-tabs and the tab that a frame drew last (#1233) > should move the indicator from a tab that the page selected, left and selected again
+- mx-tabs indicator motion > mx-tabs and the tab that a frame drew last (#1233) > should move the indicator from the first tab of a new container once a frame has drawn it
+- mx-tabs indicator motion > mx-tabs and the tab that a frame drew last (#1233) > should move the indicator from the tab at 0, which the markup of a declarative root has selected, when the page selects a third in the task of the upgrade
+- mx-tabs indicator motion > mx-tabs and the tab that a frame drew last (#1233) > should move the indicator from the tab at 3, which the markup of a declarative root has selected, when the page selects a third in the task of the upgrade
+- mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from a selected tab that the page inserts before the others
+- mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page deselects the first tab a frame later and selects a third
+- mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page deselects the first tab two frames before the append and selects a third
+- mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page removed the first tab in place of deselecting it
+- mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page selects a third tab
+- mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page selects the first tab again
+- mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the first tab when the appended tab is unselected
+- mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the first tab when the appended, selected tab is hidden
+- mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the first tab when the page appends a selected tab, deselects the first and selects a third in one task
+- mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the first tab when the page deselects the first tab and appends a selected one, and selects a third before a frame is drawn
+- mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the first tab when the page deselects the first tab, appends a selected one and selects a third in one task
+- mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the first tab when the page deselects the first tab, inserts a selected one before the others and selects a third in one task
+- mx-tabs indicator motion > should move it again when the page selects another tab during the motion
+- mx-tabs indicator motion > should move it from the former tab when the page selects a tab again during its own motion
+- mx-tabs indicator motion > should move it from the tab that the page selected last, also after the page hid the former tab before it deselected it
+- mx-tabs indicator motion > should move the indicator from the former tab's place and width in expressive.fast-spatial's duration
+- mx-tabs indicator motion > tabs in a <details> > should draw the indicator in place when the page selects a tab again while it is closed, during the tab’s own motion
+
+== TabCore: without a place to start from, its own motion goes on
+Tests  2 failed | 166 passed | 7 skipped (175)
+- mx-tabs indicator motion > a former tab without a box > should draw the indicator in place when the page removes the former tab and selects a tab again during its own motion
+- mx-tabs indicator motion > a former tab without a box > should draw the indicator in place when the page selects a tab again during its own motion, after the container has read that the former tab is gone
+
+# webkit
+
+== unmutated
+Tests  163 passed | 12 skipped (175)
+
+== base: the source of f22b69630
+Tests  20 failed | 143 passed | 12 skipped (175)
+- mx-tabs indicator motion > a former tab without a box > should draw the indicator in place when the former tab is hidden and the page selects two tabs in one task
+- mx-tabs indicator motion > a former tab without a box > should draw the indicator in place when the page selects a tab again during its own motion, after the container has read that the former tab is gone
+- mx-tabs indicator motion > mx-link-tabs and the tab that a frame drew last (#1233) > should draw the indicator in place when the page adds a container and selects another tab before a frame has drawn it
+- mx-tabs indicator motion > mx-link-tabs and the tab that a frame drew last (#1233) > should draw the indicator in place when the page replaces the selected tab with a selected one and selects a third before a frame has drawn it
+- mx-tabs indicator motion > mx-link-tabs and the tab that a frame drew last (#1233) > should draw the indicator in place when the page selects the first tab and then a third in one task, where none was selected
+- mx-tabs indicator motion > mx-link-tabs and the tab that a frame drew last (#1233) > should move the indicator from the tab at 3, which the markup of a declarative root has selected, when the page selects a third in the task of the upgrade
+- mx-tabs indicator motion > mx-link-tabs and the tab that a frame drew last (#1233) > should start no motion when the page selects another tab and the drawn one again in one task
+- mx-tabs indicator motion > mx-tabs and the tab that a frame drew last (#1233) > should draw the indicator in place when the page adds a container and selects another tab before a frame has drawn it
+- mx-tabs indicator motion > mx-tabs and the tab that a frame drew last (#1233) > should draw the indicator in place when the page replaces the selected tab with a selected one and selects a third before a frame has drawn it
+- mx-tabs indicator motion > mx-tabs and the tab that a frame drew last (#1233) > should draw the indicator in place when the page selects the first tab and then a third in one task, where none was selected
+- mx-tabs indicator motion > mx-tabs and the tab that a frame drew last (#1233) > should move the indicator from the tab at 3, which the markup of a declarative root has selected, when the page selects a third in the task of the upgrade
+- mx-tabs indicator motion > mx-tabs and the tab that a frame drew last (#1233) > should start no motion when the page selects another tab and the drawn one again in one task
+- the first frame of a scrollable mx-link-tabs > should show a selected tab that the page appends in the task in which it selected another and left it
+- the first frame of a scrollable mx-link-tabs > should show the whole tab at once that the page selects first, where the page's part bar scrolls smoothly
+- the first frame of a scrollable mx-link-tabs > whose page appends a selected tab that the first frame draws without its sheets (#1234) > should show the whole tab once a frame draws it with them
+- the first frame of a scrollable mx-link-tabs > whose page appends a selected tab that the first frame draws without its sheets (#1234) > should show the whole tab once a frame draws it with them, when the page selected it again without them
+- the first frame of a scrollable mx-tabs > should show a selected tab that the page appends in the task in which it selected another and left it
+- the first frame of a scrollable mx-tabs > should show the whole tab at once that the page selects first, where the page's part bar scrolls smoothly
+- the first frame of a scrollable mx-tabs > whose page appends a selected tab that the first frame draws without its sheets (#1234) > should show the whole tab once a frame draws it with them
+- the first frame of a scrollable mx-tabs > whose page appends a selected tab that the first frame draws without its sheets (#1234) > should show the whole tab once a frame draws it with them, when the page selected it again without them
+
+== the markup's item isn't counted
+Tests  4 failed | 159 passed | 12 skipped (175)
+- mx-tabs indicator motion > mx-link-tabs and the tab that a frame drew last (#1233) > should move the indicator from the tab at 0, which the markup of a declarative root has selected, when the page selects a third in the task of the upgrade
+- mx-tabs indicator motion > mx-link-tabs and the tab that a frame drew last (#1233) > should move the indicator from the tab at 3, which the markup of a declarative root has selected, when the page selects a third in the task of the upgrade
+- mx-tabs indicator motion > mx-tabs and the tab that a frame drew last (#1233) > should move the indicator from the tab at 0, which the markup of a declarative root has selected, when the page selects a third in the task of the upgrade
+- mx-tabs indicator motion > mx-tabs and the tab that a frame drew last (#1233) > should move the indicator from the tab at 3, which the markup of a declarative root has selected, when the page selects a third in the task of the upgrade
+
+== an item that joins at the end is only looked at
+Tests  2 failed | 161 passed | 12 skipped (175)
+- mx-tabs indicator motion > mx-link-tabs and the tab that a frame drew last (#1233) > should move the indicator from the tab at 3, which the markup of a declarative root has selected, when the page selects a third in the task of the upgrade
+- mx-tabs indicator motion > mx-tabs and the tab that a frame drew last (#1233) > should move the indicator from the tab at 3, which the markup of a declarative root has selected, when the page selects a third in the task of the upgrade
+
+== the markup's item counts also when it isn't selected any more
+Tests  163 passed | 12 skipped (175)
+
+== the observer isn't disconnected before it observes
+Tests  5 failed | 158 passed | 12 skipped (175)
+- mx-tabs indicator motion > mx-link-tabs and the tab that a frame drew last (#1233) > should move the indicator from a tab that the page selected, left and selected again
+- mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page removed the first tab in place of deselecting it
+- mx-tabs indicator motion > mx-tabs and the tab that a frame drew last (#1233) > should move the indicator from a tab that the page selected, left and selected again
+- mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page removed the first tab in place of deselecting it
+- mx-tabs indicator motion > should move it from the tab that the page selected last, also after the page hid the former tab before it deselected it
+
+== no call without a drawn item
+Tests  1 failed | 162 passed | 12 skipped (175)
+- mx-tabs indicator motion > a former tab without a box > should draw the indicator in place when the page selects a tab again during its own motion, after the container has read that the former tab is gone
+
+== a selection counts as drawn when one was drawn
+Tests  3 failed | 160 passed | 12 skipped (175)
+- mx-tabs indicator motion > a former tab without a box > should draw the indicator in place when the former tab is hidden and the page selects two tabs in one task
+- mx-tabs indicator motion > mx-link-tabs and the tab that a frame drew last (#1233) > should start no motion when the page selects another tab and the drawn one again in one task
+- mx-tabs indicator motion > mx-tabs and the tab that a frame drew last (#1233) > should start no motion when the page selects another tab and the drawn one again in one task
+
+== a selection always counts as drawn
+Tests  5 failed | 158 passed | 12 skipped (175)
+- mx-tabs indicator motion > a former tab without a box > should draw the indicator in place when the former tab is hidden and the page selects two tabs in one task
+- mx-tabs indicator motion > mx-link-tabs and the tab that a frame drew last (#1233) > should draw the indicator in place when the page selects the first tab and then a third in one task, where none was selected
+- mx-tabs indicator motion > mx-link-tabs and the tab that a frame drew last (#1233) > should start no motion when the page selects another tab and the drawn one again in one task
+- mx-tabs indicator motion > mx-tabs and the tab that a frame drew last (#1233) > should draw the indicator in place when the page selects the first tab and then a third in one task, where none was selected
+- mx-tabs indicator motion > mx-tabs and the tab that a frame drew last (#1233) > should start no motion when the page selects another tab and the drawn one again in one task
+
+== the drawn item moves from itself
+Tests  2 failed | 161 passed | 12 skipped (175)
+- mx-tabs indicator motion > mx-link-tabs and the tab that a frame drew last (#1233) > should start no motion when the page selects another tab and the drawn one again in one task
+- mx-tabs indicator motion > mx-tabs and the tab that a frame drew last (#1233) > should start no motion when the page selects another tab and the drawn one again in one task
+
+== a read keeps a drawn item that left
+Tests  2 failed | 161 passed | 12 skipped (175)
+- mx-tabs indicator motion > mx-link-tabs and the tab that a frame drew last (#1233) > should draw the indicator in place when the page moved the drawn tab to another container
+- mx-tabs indicator motion > mx-tabs and the tab that a frame drew last (#1233) > should draw the indicator in place when the page moved the drawn tab to another container
+
+== a read keeps a latest item that left
+Tests  163 passed | 12 skipped (175)
+
+== an item without its sheet has a box for the bar
+Tests  4 failed | 159 passed | 12 skipped (175)
+- the first frame of a scrollable mx-link-tabs > whose page appends a selected tab that the first frame draws without its sheets (#1234) > should show the whole tab once a frame draws it with them
+- the first frame of a scrollable mx-link-tabs > whose page appends a selected tab that the first frame draws without its sheets (#1234) > should show the whole tab once a frame draws it with them, when the page selected it again without them
+- the first frame of a scrollable mx-tabs > whose page appends a selected tab that the first frame draws without its sheets (#1234) > should show the whole tab once a frame draws it with them
+- the first frame of a scrollable mx-tabs > whose page appends a selected tab that the first frame draws without its sheets (#1234) > should show the whole tab once a frame draws it with them, when the page selected it again without them
+
+== the indicator's frame gives the bar no position
+Tests  4 failed | 159 passed | 12 skipped (175)
+- the first frame of a scrollable mx-link-tabs > whose page appends a selected tab that the first frame draws without its sheets (#1234) > should show the whole tab once a frame draws it with them
+- the first frame of a scrollable mx-link-tabs > whose page appends a selected tab that the first frame draws without its sheets (#1234) > should show the whole tab once a frame draws it with them, when the page selected it again without them
+- the first frame of a scrollable mx-tabs > whose page appends a selected tab that the first frame draws without its sheets (#1234) > should show the whole tab once a frame draws it with them
+- the first frame of a scrollable mx-tabs > whose page appends a selected tab that the first frame draws without its sheets (#1234) > should show the whole tab once a frame draws it with them, when the page selected it again without them
+
+== an indicator without a box counts
+Tests  4 failed | 159 passed | 12 skipped (175)
+- mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the first tab when the appended, selected tab is hidden
+- mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the first tab when the appended, selected tab is hidden
+- the first frame of a scrollable mx-link-tabs > should show the whole selected tab in the first frame of a shown element
+- the first frame of a scrollable mx-tabs > should show the whole selected tab in the first frame of a shown element
+
+== the selected item is the first one, without latest
+Tests  2 failed | 161 passed | 12 skipped (175)
+- the scroll position of a scrollable mx-link-tabs > should bring a tab into view that the page selects before it deselects the former one
+- the scroll position of a scrollable mx-tabs > should bring a tab into view that the page selects before it deselects the former one
+
+== no search for the selected item
+Tests  61 failed | 102 passed | 12 skipped (175)
+- mx-tabs indicator motion > a former tab without a box > should draw the indicator in place when the page removes the former tab and selects a tab again during its own motion
+- mx-tabs indicator motion > a former tab without a box > should draw the indicator in place when the page selects a tab again during its own motion, after the container has read that the former tab is gone
+- mx-tabs indicator motion > mx-link-tabs and the tab that a frame drew last (#1233) > should move the indicator from the first tab of a new container once a frame has drawn it
+- mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from a selected tab that the page inserts before the others
+- mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page deselects the first tab a frame later and selects a third
+- mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page deselects the first tab two frames before the append and selects a third
+- mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page removed the first tab in place of deselecting it
+- mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page selects a third tab
+- mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page selects the first tab again
+- mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the first tab when the appended tab is unselected
+- mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the first tab when the appended, selected tab is hidden
+- mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the first tab when the page appends a selected tab, deselects the first and selects a third in one task
+- mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the first tab when the page deselects the first tab and appends a selected one, and selects a third before a frame is drawn
+- mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the first tab when the page deselects the first tab, appends a selected one and selects a third in one task
+- mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the first tab when the page deselects the first tab, inserts a selected one before the others and selects a third in one task
+- mx-tabs indicator motion > mx-tabs and the tab that a frame drew last (#1233) > should move the indicator from the first tab of a new container once a frame has drawn it
+- mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from a selected tab that the page inserts before the others
+- mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page deselects the first tab a frame later and selects a third
+- mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page deselects the first tab two frames before the append and selects a third
+- mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page removed the first tab in place of deselecting it
+- mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page selects a third tab
+- mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page selects the first tab again
+- mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the first tab when the appended tab is unselected
+- mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the first tab when the appended, selected tab is hidden
+- mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the first tab when the page appends a selected tab, deselects the first and selects a third in one task
+- mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the first tab when the page deselects the first tab and appends a selected one, and selects a third before a frame is drawn
+- mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the first tab when the page deselects the first tab, appends a selected one and selects a third in one task
+- mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the first tab when the page deselects the first tab, inserts a selected one before the others and selects a third in one task
+- mx-tabs indicator motion > secondary tabs in a primary tab’s panel, after the motion > should draw the indicator in place when the primary tab is selected again
+- mx-tabs indicator motion > secondary tabs in a primary tab’s panel, during the motion > should draw the indicator in place when the primary tab is selected again
+- mx-tabs indicator motion > should draw the indicator of mx-tabs in place when its container is removed once the motion has started, and it returns 0 frames later
+- mx-tabs indicator motion > should draw the indicator of mx-tabs in place when its panel is hidden once the motion has started, and it returns 3 frames later
+- mx-tabs indicator motion > should move it from the former tab when the page selects a tab again during its own motion
+- mx-tabs indicator motion > should move the indicator from the former tab's place and width in expressive.fast-spatial's duration
+- mx-tabs indicator motion > tabs in a <details> > should draw the indicator in place when the page selects a tab again while it is closed, during the tab’s own motion
+- the first frame of a scrollable mx-link-tabs > should follow the smooth scroll of the page's part bar when the page selects a tab after it
+- the first frame of a scrollable mx-link-tabs > should leave the page where it is when the bar is below the end of the window
+- the first frame of a scrollable mx-link-tabs > should show a selected tab that the page appends in the task in which it selected another and left it
+- the first frame of a scrollable mx-link-tabs > should show a selected tab that the page appends to a bar without one
+- the first frame of a scrollable mx-link-tabs > should show an appended selected tab once a fixed layout becomes scrollable, when the page deselects the former tab a frame after the append
+- the first frame of a scrollable mx-link-tabs > should show an appended selected tab once a fixed layout becomes scrollable, when the page deselects the former tab, appends and changes the layout in one task
+- the first frame of a scrollable mx-link-tabs > should show the whole selected tab at once where the page's part bar scrolls smoothly
+- the first frame of a scrollable mx-link-tabs > should show the whole selected tab in the first frame of a shown element
+- the first frame of a scrollable mx-link-tabs > should show the whole selected tab in the first frame of an opened details
+- the first frame of a scrollable mx-link-tabs > should show the whole selected tab once a fixed layout becomes scrollable
+- the first frame of a scrollable mx-link-tabs > should show the whole selected tab, ltr
+- the first frame of a scrollable mx-link-tabs > should show the whole selected tab, rtl
+- the first frame of a scrollable mx-link-tabs > whose page appends a selected tab that the first frame draws without its sheets (#1234) > should show the whole tab once a frame draws it with them
+- the first frame of a scrollable mx-tabs > should follow the smooth scroll of the page's part bar when the page selects a tab after it
+- the first frame of a scrollable mx-tabs > should leave the page where it is when the bar is below the end of the window
+- the first frame of a scrollable mx-tabs > should show a selected tab that the page appends in the task in which it selected another and left it
+- the first frame of a scrollable mx-tabs > should show a selected tab that the page appends to a bar without one
+- the first frame of a scrollable mx-tabs > should show an appended selected tab once a fixed layout becomes scrollable, when the page deselects the former tab a frame after the append
+- the first frame of a scrollable mx-tabs > should show an appended selected tab once a fixed layout becomes scrollable, when the page deselects the former tab, appends and changes the layout in one task
+- the first frame of a scrollable mx-tabs > should show the whole selected tab at once where the page's part bar scrolls smoothly
+- the first frame of a scrollable mx-tabs > should show the whole selected tab in the first frame of a shown element
+- the first frame of a scrollable mx-tabs > should show the whole selected tab in the first frame of an opened details
+- the first frame of a scrollable mx-tabs > should show the whole selected tab once a fixed layout becomes scrollable
+- the first frame of a scrollable mx-tabs > should show the whole selected tab, ltr
+- the first frame of a scrollable mx-tabs > should show the whole selected tab, rtl
+- the first frame of a scrollable mx-tabs > whose page appends a selected tab that the first frame draws without its sheets (#1234) > should show the whole tab once a frame draws it with them
+
+== the bar doesn't keep where it went itself
+Tests  2 failed | 161 passed | 12 skipped (175)
+- the first frame of a scrollable mx-link-tabs > should show a selected tab that the page appends in the task in which it selected another and left it
+- the first frame of a scrollable mx-tabs > should show a selected tab that the page appends in the task in which it selected another and left it
+
+== every place is the bar's own
+Tests  2 failed | 161 passed | 12 skipped (175)
+- the first frame of a scrollable mx-link-tabs > whose page appends a selected tab that the first frame draws without its sheets (#1234) > should stay where the user scrolled it before a frame draws the tab with them
+- the first frame of a scrollable mx-tabs > whose page appends a selected tab that the first frame draws without its sheets (#1234) > should stay where the user scrolled it before a frame draws the tab with them
+
+== the first position is animated
+Tests  2 failed | 161 passed | 12 skipped (175)
+- the first frame of a scrollable mx-link-tabs > should show the whole tab at once that the page selects first, where the page's part bar scrolls smoothly
+- the first frame of a scrollable mx-tabs > should show the whole tab at once that the page selects first, where the page's part bar scrolls smoothly
+
+== every selection scrolls at once
+Tests  2 failed | 161 passed | 12 skipped (175)
+- the first frame of a scrollable mx-link-tabs > should follow the smooth scroll of the page's part bar when the page selects a tab after it
+- the first frame of a scrollable mx-tabs > should follow the smooth scroll of the page's part bar when the page selects a tab after it
+
+== TabCore: its own motion counts in its place
+Tests  39 failed | 124 passed | 12 skipped (175)
+- mx-tabs indicator motion > a former tab without a box > should draw the indicator in place when the page removes the former tab and selects a tab again during its own motion
+- mx-tabs indicator motion > a former tab without a box > should draw the indicator in place when the page selects a tab again during its own motion, after the container has read that the former tab is gone
+- mx-tabs indicator motion > mx-link-tabs and the tab that a frame drew last (#1233) > should move the indicator from a tab that the page selected, left and selected again
+- mx-tabs indicator motion > mx-link-tabs and the tab that a frame drew last (#1233) > should move the indicator from the first tab of a new container once a frame has drawn it
+- mx-tabs indicator motion > mx-link-tabs and the tab that a frame drew last (#1233) > should move the indicator from the tab at 0, which the markup of a declarative root has selected, when the page selects a third in the task of the upgrade
+- mx-tabs indicator motion > mx-link-tabs and the tab that a frame drew last (#1233) > should move the indicator from the tab at 3, which the markup of a declarative root has selected, when the page selects a third in the task of the upgrade
+- mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from a selected tab that the page inserts before the others
+- mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page deselects the first tab a frame later and selects a third
+- mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page deselects the first tab two frames before the append and selects a third
+- mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page removed the first tab in place of deselecting it
+- mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page selects a third tab
+- mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page selects the first tab again
+- mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the first tab when the appended tab is unselected
+- mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the first tab when the appended, selected tab is hidden
+- mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the first tab when the page appends a selected tab, deselects the first and selects a third in one task
+- mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the first tab when the page deselects the first tab and appends a selected one, and selects a third before a frame is drawn
+- mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the first tab when the page deselects the first tab, appends a selected one and selects a third in one task
+- mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the first tab when the page deselects the first tab, inserts a selected one before the others and selects a third in one task
+- mx-tabs indicator motion > mx-tabs and the tab that a frame drew last (#1233) > should move the indicator from a tab that the page selected, left and selected again
+- mx-tabs indicator motion > mx-tabs and the tab that a frame drew last (#1233) > should move the indicator from the first tab of a new container once a frame has drawn it
+- mx-tabs indicator motion > mx-tabs and the tab that a frame drew last (#1233) > should move the indicator from the tab at 0, which the markup of a declarative root has selected, when the page selects a third in the task of the upgrade
+- mx-tabs indicator motion > mx-tabs and the tab that a frame drew last (#1233) > should move the indicator from the tab at 3, which the markup of a declarative root has selected, when the page selects a third in the task of the upgrade
+- mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from a selected tab that the page inserts before the others
+- mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page deselects the first tab a frame later and selects a third
+- mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page deselects the first tab two frames before the append and selects a third
+- mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page removed the first tab in place of deselecting it
+- mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page selects a third tab
+- mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page selects the first tab again
+- mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the first tab when the appended tab is unselected
+- mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the first tab when the appended, selected tab is hidden
+- mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the first tab when the page appends a selected tab, deselects the first and selects a third in one task
+- mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the first tab when the page deselects the first tab and appends a selected one, and selects a third before a frame is drawn
+- mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the first tab when the page deselects the first tab, appends a selected one and selects a third in one task
+- mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the first tab when the page deselects the first tab, inserts a selected one before the others and selects a third in one task
+- mx-tabs indicator motion > should move it again when the page selects another tab during the motion
+- mx-tabs indicator motion > should move it from the former tab when the page selects a tab again during its own motion
+- mx-tabs indicator motion > should move it from the tab that the page selected last, also after the page hid the former tab before it deselected it
+- mx-tabs indicator motion > should move the indicator from the former tab's place and width in expressive.fast-spatial's duration
+- mx-tabs indicator motion > tabs in a <details> > should draw the indicator in place when the page selects a tab again while it is closed, during the tab’s own motion
+
+== TabCore: without a place to start from, its own motion goes on
+Tests  2 failed | 161 passed | 12 skipped (175)
+- mx-tabs indicator motion > a former tab without a box > should draw the indicator in place when the page removes the former tab and selects a tab again during its own motion
+- mx-tabs indicator motion > a former tab without a box > should draw the indicator in place when the page selects a tab again during its own motion, after the container has read that the former tab is gone

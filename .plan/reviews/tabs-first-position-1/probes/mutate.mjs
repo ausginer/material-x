@@ -1,6 +1,8 @@
 import { spawnSync, execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync, appendFileSync } from 'node:fs';
 const [, , out, engines, only] = process.argv;
+// The number of mutations that the first engine skips, to resume a stopped run.
+let skip = Number(process.env.SKIP ?? 0);
 const T = 'packages/material-x/src/tabs/',
   C = T + 'TabsCore.ts',
   H = T + 'hooks/useBarScroll.ts',
@@ -183,6 +185,7 @@ for (const engine of engines.split(',')) {
       '\n',
   );
   for (const [name, path, from, to] of M) {
+    if (skip-- > 0) continue;
     if (only && !name.includes(only)) continue;
     try {
       if (!path) git('checkout', 'f22b69630', '--', T);
