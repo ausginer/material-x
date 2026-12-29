@@ -1,6 +1,6 @@
 # The site of ydinjs
 
-**Status: planned 2026-12-29 by the architect, on the coordinator's task for #1211, on `repo/ydinjs-site-1` from `origin/main` at `2b1ffdacf`.** The decisions are [`repo:RD-275`](../decisions/RD-275.md) (the two levels and Home), [`repo:RD-276`](../decisions/RD-276.md) (the addresses and the move), [`repo:RD-277`](../decisions/RD-277.md) (the colors), [`repo:RD-278`](../decisions/RD-278.md) (the package pages) and [`repo:RD-279`](../decisions/RD-279.md) (the roadmap). Nothing is implemented. This branch holds the plan alone, and each unit below has its own branch and pull request. Two questions are the owner's, under [_Questions for the owner_](#questions-for-the-owner).
+**Status: planned 2026-12-29 by the architect, on the coordinator's task for #1211, on `repo/ydinjs-site-1` from `origin/main` at `2b1ffdacf`.** The decisions are [`repo:RD-275`](../decisions/RD-275.md) (the two levels and Home), [`repo:RD-276`](../decisions/RD-276.md) (the addresses and the move), [`repo:RD-277`](../decisions/RD-277.md) (the colors), [`repo:RD-278`](../decisions/RD-278.md) (the package pages) and [`repo:RD-279`](../decisions/RD-279.md) (the roadmap). Nothing is implemented. This branch holds the plan alone, and each unit below has its own branch and pull request. The owner answered the plan's two questions on the same day, under [_The owner's answers_](#the-owners-answers), and none is open.
 
 ## What changes for a visitor
 
@@ -80,16 +80,16 @@ In this order, and in one column on a phone:
 | Unit | Issue | What it delivers | After | Size |
 | --- | --- | --- | --- | --- |
 | **A** | #1212 | the domain, the addresses, the redirects | nothing | large |
-| **B** | new | each project's colors, and the picker on a project's page | nothing; it merges with C or before it | medium |
-| **C** | new | the chrome on two levels, the search by project, and the three pages of each package without demos | A, B | large |
-| **D** | new | box-quad's three demos | C | medium |
-| **E** | new | the trial on phones of a list with a handle for touch only | nothing | small |
+| **B** | #1248 | each project's colors, and the picker on a project's page | nothing; it merges with C or before it | medium |
+| **C** | #1249 | the chrome on two levels, the search by project, and the three pages of each package without demos | A, B | large |
+| **D** | #1250 | box-quad's three demos | C | medium |
+| **E** | #1251 | the trial on phones of a list with a handle for touch only | nothing | small |
 | **F** | #1213 | drag's seven demos | C, E | large |
-| **G** | new | the Home of ydinjs, and Material X's Home as a project | C | large |
-| **H** | new | one roadmap for all projects | B, C | medium |
-| later | #765 | the published documentation beside `main`'s, under `/next/` | A, and before the first release that `main` moves away from | large |
+| **G** | #1252 | the Home of ydinjs, and Material X's Home as a project | C | large |
+| **H** | #1253 | one roadmap for all projects | B, C | medium |
+| later | #765 | the published documentation beside `main`'s, under `/next/` | A. It is due once `main` differs from a released package, and no release waits for it | large |
 
-- **Only A has a date:** before material-x's first release.
+- **Only A has to be ready before material-x's first release,** as the owner answered. No other unit holds the release.
 - **The recommended order is** A, B, C, G, H, D, F, with E at any time before F. G comes early because until then `/` only leads to Material X. D, G and H can run at the same time after C.
 - G's cards for drag and box-quad are small and don't wait for D or F.
 - A, B, C, D, G and H can go to an implementer with this plan. F needs an architect's answer to E's result first.
@@ -119,7 +119,7 @@ Two pull requests with the owner's steps between them.
 
 **Stop and report** when the live domain doesn't serve the files that A1 deployed.
 
-### B: the colors
+### B: the colors (#1248)
 
 Contract: `RD-277`. Nothing changes for a visitor until C gives a page to a package, so its rows use pages of a fixture.
 
@@ -133,7 +133,7 @@ Contract: `RD-277`. Nothing changes for a visitor until C gives a page to a pack
 | B-6 | the swatches' drawn shapes don't overlap at any turn, and each has its two colors in its name | the board's size and gap |
 | B-7 | a visitor who doesn't open the picker loads neither its script nor the schemes | an eager import |
 
-### C: the chrome and the package pages
+### C: the chrome and the package pages (#1249)
 
 Contract: `RD-275` properties 1 to 7 and `RD-278` properties 1 to 5. `/drag/`, `/box-quad/` and `/core/` appear, and `/` still leads to `/material-x/`. The Overview has everything but the demos. The switcher's _All of ydinjs_ appears with G, because until then `/` isn't a page of its own. drag's README gets the headings that its Guide names.
 
@@ -154,7 +154,7 @@ Contract: `RD-275` properties 1 to 7 and `RD-278` properties 1 to 5. `/drag/`, `
 
 **Stop and report** when a README can't be the Guide without a change to what it says, beyond its headings.
 
-### D: box-quad's demos
+### D: box-quad's demos (#1250)
 
 Contract: `RD-278` property 6. The three demos call `@ydinjs/box-quad` and draw what it returns. The build owes repair 4.
 
@@ -166,12 +166,12 @@ Contract: `RD-278` property 6. The three demos call `@ydinjs/box-quad` and draw 
 | D-4 | no label or arrow overlaps a caption or crosses its area, at 360 and 1280px | the board's layout |
 | D-5 | each slider works by keyboard, and the readout is text | a readout drawn as an image |
 
-### E: the trial on phones
+### E: the trial on phones (#1251)
 
 **A prototype for an implementer.** It answers one question: can a list on `@ydinjs/drag` as it is be dragged by the row with a mouse and by the handle with a finger, while a finger on the rest of the row scrolls the page?
 
 - **Build** one page with a list longer than the screen, in three variants: (1) `sortable` without `handle`, with `touch-action: none` on the handle alone; (2) as 1, with `touch-action: pan-y` on the row; (3) as the README says today, with `touch-action: none` on the row. Show on the page each drag that starts and how it ends.
-- **Try on** a real iPhone and a real Android phone, and with a mouse on a desktop: a drag by the handle; a swipe up and down on the row, slow and fast; a sideways and a diagonal swipe on the row; a long press on the text and on the handle; a second finger during a drag; and a drag by the handle that scrolls the page at its edge.
+- **Try on** the owner's iPhone and his Android phone, and with a mouse on a desktop: a drag by the handle; a swipe up and down on the row, slow and fast; a sideways and a diagonal swipe on the row; a long press on the text and on the handle; a second finger during a drag; and a drag by the handle that scrolls the page at its edge.
 - **Variant 1 or 2 is enough when** no swipe on the row starts a drag or loses its scroll, and every drag by the handle works. Then drag needs no change: its README gets the pattern, and F uses it. A sideways swipe is the likeliest failure, because the browser may leave it to the page.
 - **When neither is enough,** the architect decides in drag's register between a handle that knows the pointer and another way, before F. The trial recommends nothing on drag's API.
 - **Deliver** it as [Architecture prototypes](../../.agents/docs/agent-workflow.md#architecture-prototypes) says, with the readings by device and browser version, and stop. A lift by a long press is `repo:RQ-3` and isn't part of it.
@@ -189,7 +189,7 @@ Contract: `RD-278` properties 6 and 7, and the architect's answer to E. Demo 07 
 | F-5 | a refused save returns the item, and the demo says so in text | the refusal shown by motion alone |
 | F-6 | at 360px demos 01 and 03 are shown and each of the others can be opened, and nothing covers a handle or a label | the tag at the board's place |
 
-### G: the Home of ydinjs
+### G: the Home of ydinjs (#1252)
 
 Contract: `RD-275` properties 8 and 9. `/` becomes a page, and A-4's second half changes with it. A person who comes from the old site's first address now lands on ydinjs's Home, one press from Material X. The build owes repairs 1 and 2. The unit also draws the shared picture with the new heading.
 
@@ -203,7 +203,7 @@ Contract: `RD-275` properties 8 and 9. `/` becomes a page, and A-4's second half
 | G-6 | Material X's Home has no eyebrow and no packages table, and its teaser has only its own entries | an entry of drag in the teaser |
 | G-7 | `/?path=…` still leads to Storybook before `/` draws anything | the script moved to the end of the page |
 
-### H: the roadmap
+### H: the roadmap (#1253)
 
 Contract: `RD-279`.
 
@@ -231,10 +231,12 @@ Step 2 comes before step 4, the other way round from GitHub's general advice. Th
 
 **The way back:** until A2 merges, removing the custom domain restores the old address. After that, A2's revert has to merge too.
 
-## Questions for the owner
+## The owner's answers
 
-1. **Which phones can you try unit E on?** The trial needs one iPhone and one Android phone, because emulation doesn't show how a real finger scrolls. If only one is at hand, I recommend starting with it, and leaving the claim for the other out of the page until someone tries it. E and F wait for this.
-2. **Does anything besides the move have to be ready before material-x's first release?** I recommend nothing else. The release then comes out with its final addresses, and `/` leads to Material X until the new Home is there. The other choice is to hold the release for C and G, so that its first visitors see ydinjs whole. Only the order of the queue waits for this.
+Both on 2026-12-29, relayed by the coordinator.
+
+1. **Which phones can he try unit E on?** An iPhone and an Android phone, so the trial reads both.
+2. **Does anything besides the move have to be ready before material-x's first release?** No, only the move (A). Until G, `/` leads to Material X. The other choice was to hold the release for C and G, so that its first visitors see ydinjs whole.
 
 ## Not decided
 
