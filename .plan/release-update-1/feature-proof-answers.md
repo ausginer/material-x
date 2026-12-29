@@ -33,7 +33,17 @@ The architect's answers of 2026-12-29 to the [feature proof](../reviews/release-
 
 #1241 replaces `shown` with `drawn` and changes the same condition. Both branches now give `moveIndicatorFrom` no box when there is no place to start from.
 
-- **The joined code gives the box of `drawn` only when the slot still has `drawn`,** and otherwise none. The feature proof's trial asked `items.get()`, which passes the two older rows of #1218 and fails the two of the `slot` attribute.
-- **#1218's rows then have to wait until a frame has drawn the selected tab,** with #1241's helpers. Until then `drawn` is empty, and the rows would pass without the condition.
+- **The joined code gives the box of `drawn` only when the slot still has `drawn`,** and otherwise none. The feature proof's trial asked `items.get()`. With that, the two rows of the `slot` attribute fail.
+- **#1218's rows then have to wait until a frame has drawn the selected tab,** with #1241's helpers. Until then `drawn` can be empty, and the rows would pass without the condition.
+- **The first read in `moveIndicatorFrom` stays.** #1241 can also call it without a box, and WebKit needs the read there.
+
+I tried this in a merge that I aborted ([readings](checks/feature-proof-answers.txt), part 5): all 280 rows of the tabs' files pass in Chromium, and those of the indicator's motion in WebKit.
 
 Whichever branch comes second keeps the four rows of #1218 in `tabs-reduced-motion.browser.test.ts`. #1241 isn't changed here.
+
+## Runs
+
+[The readings](checks/feature-proof-answers.txt) have the feature proof's probe, the affected files and the mutations in the three engines.
+
+- **The affected files:** 5547 rows in each engine ran at `dff07ff96`. One failure was a defect in WebKit, repaired since. Four others, in the navigation rail and the carousel, are in files that this unit doesn't change, and pass alone at `e24d97dbf`. After the last change, which is one read in `TabCore.ts`, the tabs' files ran again in the three engines. All pass.
+- **The mutations:** each fails the rows that #1218 names for it, and no other. The first also fails the select's row, because the former parent's second `update` clears the active option, as on `main`.

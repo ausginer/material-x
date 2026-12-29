@@ -8,3 +8,5 @@ webkit    88 files and 1 skipped, 5319 passed, 0 failed, 2 expected to fail, 211
 
 The mutation of #1218's property 4, in Chromium, before the commit, with the same source: "&& items.get().includes(shown)" removed from change() of packages/material-x/src/tabs/TabsCore.ts.
 tests/tabs/tabs-reduced-motion.browser.test.ts: 2 of 59 fail, the new row for mx-tabs and for mx-link-tabs. Without the mutation, 59 pass.
+
+The rows, the mutations and the runs after the feature proof are in feature-proof-answers.txt.
