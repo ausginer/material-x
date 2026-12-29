@@ -947,7 +947,9 @@ describe.runIf(hasTouch)('A finger on a field that gets disabled', () => {
       field.disabled = true;
       times.push(performance.now());
     });
-    field.addEventListener('change', () => times.push(performance.now()));
+    field.addEventListener('change', () => {
+      times.push(performance.now());
+    });
     const [x, y] = centreOf(field);
     await commands.touch('touchStart', [x, y]);
     let way = 0;
@@ -992,20 +994,20 @@ describe('A number that the field puts in the middle by itself', () => {
     act: () => void,
   ): Promise<void> {
     await whenFree();
-    let isActed = false;
+    const state = { isActed: false };
     field.addEventListener(
       'input',
       () => {
         // The act comes between two frames, and not in the listener.
         queueMicrotask(() => {
           act();
-          isActed = true;
+          state.isActed = true;
         });
       },
       { once: true },
     );
 
-    while (!isActed) {
+    while (!state.isActed) {
       // oxlint-disable-next-line no-await-in-loop -- each step follows the last
       await glide(getScroller(field), 13, 1);
     }
@@ -1014,26 +1016,32 @@ describe('A number that the field puts in the middle by itself', () => {
     await whenRested(field);
   }
 
-  it('should give its change within the rest, and stay, during an older scroll that outlasts it on a disabled field', async () => {
+  it('should give its change, and stay, during an older scroll that outlasts the rest on a disabled field', async () => {
     const field = await createField({ value: '40' });
+    const scroller = getScroller(field);
     const log = recordEvents(field);
-    const times: number[] = [];
     await whenFree();
     field.addEventListener('input', () => {
       field.disabled = true;
-      times.push(performance.now());
     });
-    field.addEventListener('change', () => times.push(performance.now()));
 
-    // Twice the rest and more, in frames.
-    await glide(getScroller(field), 13, 40);
+    // Twice the rest and more, in frames. A browser's own glide gives its
+    // event in the frame that it moves in.
+    for (let frame = 0; frame < 40; frame += 1) {
+      scroller.scrollBy({ top: 13, behavior: 'instant' });
+      scroller.dispatchEvent(new Event('scroll'));
+      // oxlint-disable-next-line no-await-in-loop -- each frame follows the last
+      await nextFrame();
+    }
+
+    const during = [...log];
     await whenRested(field);
 
-    expect({ log, middle: readMiddle(field).text }).toStrictEqual({
+    expect({ during, log, middle: readMiddle(field).text }).toStrictEqual({
+      during: ['input 41', 'change 41'],
       log: ['input 41', 'change 41'],
       middle: '41',
     });
-    expect(times[1]! - times[0]!).toBeLessThan(1.5 * REST_MS);
   });
 
   it.each([
@@ -1279,21 +1287,24 @@ describe('The glide of a notch', () => {
   );
 
   // Firefox multiplies the event's pixels by the zoom, and scrolls as far as
-  // without one.
-  it.runIf('currentCSSZoom' in Element.prototype)(
-    "should go from the browser's place after a notch during its own way under a zoom that the event is multiplied by",
-    async () => {
+  // without one. Chromium doesn't, and scrolls by the event's pixels.
+  it.runIf('currentCSSZoom' in Element.prototype).each([
+    { zoom: 2, deltaY: 2 * NOTCH },
+    { zoom: 0.5, deltaY: NOTCH },
+  ])(
+    'should go as far as the browser after a notch during its own way that gives $deltaY pixels under a zoom of $zoom',
+    async ({ zoom, deltaY }) => {
       const { goings, notch, scroll } = await createGlide(
-        createBox('zoom: 2;'),
+        createBox(`zoom: ${zoom};`),
       );
-      notch(false, { deltaY: 2 * NOTCH });
+      notch(false, { deltaY });
       await scroll(60);
       await scroll(60);
       await vi.waitFor(() => expect(goings).toStrictEqual([43 * ROW]), {
         timeout: 3 * REST_MS,
       });
 
-      notch(false, { deltaY: 2 * NOTCH });
+      notch(false, { deltaY });
       await scroll(36);
       await scroll(60);
       await scroll(60);

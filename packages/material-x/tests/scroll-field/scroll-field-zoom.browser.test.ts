@@ -295,6 +295,27 @@ describe.runIf('currentCSSZoom' in Element.prototype)(
       },
     );
 
+    it('should not follow the glide of a notch that comes while it holds', async () => {
+      const box = createBox('');
+      const field = await createField({ value: '40' }, box);
+      const scroller = getScroller(field);
+      const log = recordEvents(field);
+      await whenFree();
+
+      box.style.zoom = '1.5';
+      scroller.dispatchEvent(new Event('scroll'));
+      scroller.dispatchEvent(new WheelEvent('wheel', { deltaY: NOTCH }));
+      await glide(scroller, 13, 9);
+      await whenRested(field);
+
+      expect(read(field, [...log])).toStrictEqual({
+        value: '40',
+        text: '40',
+        isInMiddle: true,
+        log: [],
+      });
+    });
+
     it(
       'should take a notch only after it has stood still',
       { tags: ['playwright'] },
