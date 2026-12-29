@@ -8,6 +8,8 @@
 
 **Amended 2026-12-28 again by the architect, on the recheck:** [its findings](#the-rechecks-findings) are accepted, two rules answer them, and [_When the rechecks end_](#when-the-rechecks-end) says what the next recheck can still hold the unit for. The rows S28 and S29 are new, and S23, S25 and S27 are stricter.
 
+**Amended 2026-12-29 by the architect, on the second recheck:** [its five findings](#the-second-rechecks-findings) are answered. `recheck-2-1` waits for the owner, with (c) recommended and its task written. S19 says 35 components, and said 37.
+
 **Amended 2026-12-26 by the architect:** a page's `enterkeyhint` reaches the text field, by `RD-225` property 7. The row S18 is new. Production waits for nothing more than before.
 
 ## Readings
@@ -530,6 +532,100 @@ On `material-x/scroll-field-1`, in this order:
 
 **Not read:** Firefox's page zoom, because neither the keys nor Control and the wheel changed it under the X server. Also a real Safari, a phone, a real trackpad, macOS and Windows, and most of the 55 pairs.
 
+## The second recheck's findings
+
+Added 2026-12-29 by an architect who didn't write this plan, on the coordinator's task, on the [second recheck](../reviews/scroll-field-1/recheck-2-claude.md) of `0bb5762b1`. **`recheck-2-1` to `recheck-2-5` are accepted, with their tiers.** `recheck-2-1` holds the unit, so it goes to the owner by [_When the rechecks end_](#when-the-rechecks-end). **The recommendation is (c).** `RD-225` says nothing of it until he has chosen.
+
+### recheck-2-1: a finger that goes on after a page's write
+
+**What should happen:** when the page changes the number, or the highest number, while a user drags the field, the field goes on from the page's number and keeps following the finger. The user doesn't have to lift it. A finger that only rests on the field changes nothing.
+
+**Why this and not the hold.** A finger that moves is an act of the user at each moment, and the page's write doesn't end it. The hold is there for a scroll that nobody makes any more, such as the glide of a wheel. Property 6 already ends it at _"a new act of the user"_, and the code counts only a finger that comes down as one. So this narrows the rule of the fifth amendment and doesn't take it back.
+
+**The question for the owner:**
+
+> When a page changes the field's number, or its highest number, while you drag the field with a finger, the field stands still until you lift the finger or rest it for 200ms. A page that keeps the number at 42 or below does that: you drag past 42 and back down, and the field stays on 42. The cause is our own code and not a browser. What do you prefer?
+>
+> - **(a)** The field ships with this as a known limit, and an issue is opened.
+> - **(b)** The field makes the wheel's whole way itself. The wheel no longer feels as your system's does, and you would try it in a prototype first.
+> - **(c)** One more repair and recheck. **Recommended.**
+
+|  | What it gives | What it costs |
+| --- | --- | --- |
+| (a) | The unit is ready for acceptance now, once #1206 is merged and `verify` passes | On a phone, a field whose page corrects its number or its list in `input` stops under the finger. A page avoids that only when it corrects at `change` |
+| (b) | Nothing for this case: a finger isn't a wheel | A prototype, his evaluation, new code for the wheel in three engines, and a full review. The glide of his system and the momentum of a trackpad are given up |
+| (c) | The finger is followed again | One condition in `useScrolling.ts`, one row with three mutations, and one recheck of these alone |
+
+**Why (c).** The defect came with the repairs, a finger is the field's main way of use, and the trial of the repair is one listener that changes nothing for a wheel, a key or a press. (a) would ship something worse than the field had before the repairs, to save the smallest of them.
+
+**The repair doesn't bring back what the earlier rounds repaired.** Three trials were read at `20ec0fcae` by [`probes/finger-trial.ts`](probes/finger-trial.ts) and [`probes/finger-after-write.ts`](probes/finger-after-write.ts), in [Chromium](checks/finger-after-write-chromium.txt) and with a native finger in [Firefox](checks/finger-after-write-firefox.txt). They are readings and no code to copy.
+
+- **`move`, the one recommended:** a page's write holds the field also under a finger, and the finger's next move ends that.
+- **`finger`:** a page's write doesn't hold the field under a finger at all. It is as small, and it loses a repair: when a notch still glides as the finger comes down, a written 500 became 501 or 502 in 3 of 5 runs.
+- **`offset`:** as `finger`, and the finger keeps the part of a row that it has gone past the number. The page's number is then not in the middle during the drag, and it needs more code.
+
+| From 40, 5 rows up, 3 runs a case and engine | Before the hold | Now | `move`, Chromium | `move`, Firefox |
+| --- | --- | --- | --- | --- |
+| No page | 45 | 45 | 45 | 45 |
+| 42 or below, and then back by 8 | 34 | 42 | 34 | 34 |
+| `max` is set to 45 at 42 | 45 | 42 | 45 | 45 |
+| The same, and then back by 8 | 37 | 42 | 37 | 37 |
+| Another `max` each time | 48 | 41 | 47 | 46 or 47 |
+| The next even number | 56, once 54 | 42 | 54 | 50 to 54 |
+
+| What the earlier rounds repaired, in Chromium, 5 runs each | Now | `move` |
+| --- | --- | --- |
+| A notch glides, a finger comes down, the page writes 500, the finger rests | 500, no `input` | 500, no `input` |
+| The same, and the finger goes on by 3 rows | 500 | 503, with its `change` |
+| A finger rests or has dragged, the page writes 500, the finger lifts | 500, no `input` | 500, no `input` |
+| A finger flings, and the page writes 500 after it left | 500, no `input` | 500, no `input` |
+| The page changes the CSS zoom at 42 under a finger that goes on | 42, with its `change` | 42, with its `change` |
+| The page disables the field at 42 under a finger that goes on | 42, with its `change` | 42, with its `change` |
+
+**The other pairs with a finger end right with `move`,** 8 of 8 in Chromium. Of the field's four files of behavior, one row of a fling failed once in Chromium, by 1px, and its file passed twice after that. In Firefox the row of `recheck-2-4` failed, as it does without the trial. In WebKit two rows of the wheel failed and passed in the next run, and no finger is in them ([output](checks/finger-after-write-suites.txt)). The probes of the wheel weren't run again, because the trial has no code for a wheel.
+
+**What stays with (c),** as known limits:
+
+- When a page changes the number or the list in each `input`, the number is in the middle again each time, so the next one comes after half a row. The field then goes farther than the finger, as it did before the hold.
+- When the page writes after the finger has left, the fling ends on the page's number. That is property 6. When it changes only the list, the fling ends too, and #1271 has that.
+- When a page changes the zoom under a finger, the field stays on its number until the finger lifts or rests for 200ms, as property 6 says.
+
+**Not read:** a real phone, where a browser can send a page the finger's moves less often while the field scrolls, and a finger in WebKit, which nothing here can give.
+
+### The implementer's list for (c)
+
+**Only when the owner has chosen (c).** The architect first records his answer in `RD-225`, with the text below. Then, on `material-x/scroll-field-1`, in this order:
+
+1. **Merge `main`.**
+2. **The repair,** in `useScrolling.ts`. A page's write still holds the field, also under a finger that is down. The finger's next move ends that hold. It doesn't end the hold after a change of the zoom, nor the one of a disabled field.
+3. **The row S30,** below, with its mutations. It joins the [table](#required-properties-and-their-witnesses).
+4. **The probes,** on the final build and without a trial: `finger-after-write.ts` in Chromium, and the reviewer's `recheck-2.ts` with `corrected: a finger` and `recheck-2-firefox-finger.ts`. They give what `move` gives in the tables above. `pairs.ts` with `finger` marks none.
+5. **The suites:** the field's files in the three engines, one engine at a time.
+6. **The texts:** the status of `RD-225`'s new amendment. `production.md` loses _"A finger that is already down is held too"_ and gets the repair.
+
+| # | Property (`RD-225`) | Witness |
+| --- | --- | --- |
+| S30 | **A finger that goes on after a page's write** (6). From 40, while the finger is down: **(a)** the page keeps the value at 42 or below, and the finger goes up by 5 rows and back by 8: 34, with one `change`. **(b)** The page sets `max` to 45 at 42, and the finger goes up by 5 rows: 45, with one `change`. **(c)** The finger rests, the page writes 500, and the container is scrolled by one row without the finger: 500 is in the middle, with no `input`. The finger then goes up by 2 rows: 502, with one `change`. **(d)** The page changes the CSS zoom at 42 while the finger goes on by 3 rows: 42, with one `change`, where the engine tells the page its zoom | Browser rows with dispatched touches. (a) and (b) fail at `20ec0fcae`, as the probes read. Not run yet, and due: the end of (c) fails there too, its first part fails when a write doesn't hold the field under a finger at all, and (d) fails when the finger's move ends the hold after a zoom too. S27 has the disabled field |
+
+**The text for property 6,** after _"A new act of the user ends that sooner."_:
+
+> **A finger that moves is such an act at each move,** also when it came down before the page's write. The field then goes on from the page's number and follows the finger. A finger that rests isn't one.
+
+and the first of the known limits above.
+
+**Stop and return to the architect if** the finger's moves come too seldom in an engine for the numbers of the tables, or the repair needs more than the hold's own condition.
+
+**The recheck after it is the last.** It reads the change since `20ec0fcae`, S30 with its mutations and the probes of step 4. It holds the unit only if a finger that meets a page's write ends wrongly by the list of [_When the rechecks end_](#when-the-rechecks-end), beyond the limits above, or if something else is worse than at `20ec0fcae`. Whatever it finds, the unit then goes to the owner.
+
+### The other findings
+
+- **`recheck-2-2`: a known limit.** `RD-225` now names a key and a press beside the notch and the step. It is Chromium's, it is right again 40ms after the write, and it is better than before the hold, where each run was wrong at 0ms. The value, the number and the events agree.
+- **`recheck-2-3`: a finding of its own,** #1271, and no known limit: a page that saves at `change` misses the user's number, and can't know it. It isn't part of (c), because it was there before the repairs and has another cause: the code treats a change of the list as a new number of the page's.
+- **`recheck-2-4`: a finding of its own,** #1272, for both the numbers and the row. The row is right, because it shows the defect, so it stays as it is. Until the repair, a failure of that row in Firefox with 49 to 52 in place of 48 is that finding and not a defect of the unit that met it.
+- **`recheck-2-5`: the three texts are corrected.** `RD-225` says that the division stays for a zoom above 1, and by how much the position can go back. S19 has 35. Point 2 of [the list after the recheck](#the-implementers-list-after-the-recheck) said that the division goes, and that part no longer holds.
+- **The implementer's two differences are right,** by the recheck's readings.
+- **35 components, and not 37.** `RD-262` property 2 said 37, and is amended. It counted Navigation drawer and Segmented buttons, which `repo:RD-272` took off the site: 34 entries of the copy's _Components_ page have a page, and Scroll fields is the 35th. The site's rows already say 35.
+
 ## Required properties and their witnesses
 
 **Fixed on 2026-12-25,** after P1. Rows name no engine. S15 and S17 have the owner's answer to Q7.
@@ -554,7 +650,7 @@ On `material-x/scroll-field-1`, in this order:
 | S16 | **The user's scrolling wins** (6). While the field is on its way to a number, its scroll container scrolls on to the end of the list with no event of a finger or a wheel, once smoothly and once at once. The field rests on the end's value, with one `change`, and doesn't return. After a scroll that stops between two numbers in one leap, the field's step begins 200ms later and not at once, and after a fling that runs out it begins at once. A notch of a wheel that comes just after the last step began goes its whole way | Browser rows, where a script scrolls the container. The first fails at `d94d466f1` with 41.0 in place of 30.0. The report also has `probes/firefox-finger.ts`, because no suite can give Firefox a finger: two and three flicks end where the scrolling ends. It has `probes/second-notch.ts` too, because a suite's wheel has no glide in Firefox: with the last step of Q7, no run of two notches 350 to 460ms apart rests on fewer numbers than two single notches go |
 | S17 | **The last step after a notch** (6). A notch of more than a row, up and down, ends on the first number that isn't before the place that it asked for, and no frame goes against the wheel. 40 such notches at most 65ms apart end on the first number that isn't before their sum, with one `change`. A small step after a notch ends the movement as in S15. A finger, a key and a press after a notch do what they do without it. At the last value of a list, a notch ends on that value | Browser rows with real input. It fails if each notch is rounded, as in P1's (b): 120 numbers in place of 93. The report also has `probes/going-on.ts`, because a suite's wheel can have no glide. With a real wheel, 8 runs of 8 quick notches have no pause above 67ms after the last notch. By `probes/way-back-control.ts`, none of 80 series of 20 notches 165ms apart goes back, and none of 200 single notches stops for more than 100ms. **Two more browser rows,** in which a script gives the wheel's event, the scroll positions and the `scrollend`: a `scrollend` a row or more before the place that the notch asked for makes no scroll of the field's own, and a glide whose last step to that place is 10px goes on at once and not after 200ms. **One more:** a leap of a whole notch during the field's own way ends that way at the place that it reached, and the field makes no smooth scroll in the 200ms after it. By `probes/step-in-own-way.ts`, none of 56 series goes back in Chromium |
 | S18 | **What the Enter key shows** (7). The native text field has the host's `enterkeyhint` after it is set and after a change, and none after its removal or without one, in `scroll` and in `input`. `enterKeyHint` set on the host is the text field's. The hint stays through a change of `mode`. The manifest lists the attribute with its seven keywords and its description | A browser row and a Node row. It fails without the transfer, with the name left out of `observedAttributes`, and without the `@attr` line |
-| S19 | **A component of the site** (`RD-262` 1 and 2). `/components/` and the map have 37 components, with Scroll fields between Radio button and Sliders in _Selection_, available, with `<mx-scroll-field>` on its tile. Its page exists, is between its neighbors, and links to _Selection/Scroll field_ in Storybook. `/spec/components/scroll-fields/` has the stamp _Selection_ and the fact _Available_ with a link. All buttons has none of these | The site's rows, extended. They fail with the components from the _Components_ page alone, and with every page under `components/` as a component, which gives All buttons a tile |
+| S19 | **A component of the site** (`RD-262` 1 and 2). `/components/` and the map have 35 components, with Scroll fields between Radio button and Sliders in _Selection_, available, with `<mx-scroll-field>` on its tile. Its page exists, is between its neighbors, and links to _Selection/Scroll field_ in Storybook. `/spec/components/scroll-fields/` has the stamp _Selection_ and the fact _Available_ with a link. All buttons has none of these | The site's rows, extended. They fail with the components from the _Components_ page alone, and with every page under `components/` as a component, which gives All buttons a tile |
 | S20 | **Nothing is missed** (`RD-262` 3). The build fails and names an address in the table that the copy has nowhere, and one that the copy has outside `components/`. The pages under `components/` that are no component are All buttons alone | The site's rows, extended. They fail with the check removed, and with the category of Scroll fields removed |
 | S21 | **Before the upgrade** (`repo:RD-143` 3). `/components/` and `/components/scroll-fields/` draw each field before its upgrade as after it, with scripts disabled and with the definitions held back, at 599px and 1280px. **Each field has its number in its middle** (`RD-225` 6), in every section of the page, in both states and after its upgrade. So does a field that was prerendered without a box | The site's row _CG1: no jump, no flash, no runtime_ of `components.node.test.ts`, with one path more. That isn't CG1 of `RD-258`'s plan. A row of its own reads the number, because the comparison passes on two empty fields. The element's own rows have the field without a box. They fail with the element's rule removed, and if the rows of numbers wait for a box |
 | S22 | **The published package** (`RD-225` 6). No built script or sheet reads a private custom property under its name in the sources, so the published field draws its numbers | A Node row over the package's built files, and S21's row on the built site. Both fail with `var(--_row-height)` inside a longer string of a script |
