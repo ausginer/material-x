@@ -1,0 +1,68 @@
+The architect's run for the ruling on the recheck of #1241, 2026-12-29, at 22d49fb15, with nothing changed in packages/ but the helper below.
+WebKit alone, on 12 cores with a load of 42 from other work. In packages/material-x/tests/browser.ts, nextFrame() kept the page busy for 500ms before it asked for the frame:
+
+    const busy = performance.now();
+    while (performance.now() - busy < 500);
+
+The change was reverted after the run.
+
+$ MX_TEST_ENGINES=webkit aube exec just test tests/tabs/tabs-reduced-motion.browser.test.ts
+vitest run -c vitest.config.ts tests/tabs/tabs-reduced-motion.browser.test.ts
+
+ RUN  v5.1.0 /workspaces/worktrees/n/packages/material-x
+
+ ❯ |browser/webkit (webkit)| tests/tabs/tabs-reduced-motion.browser.test.ts (77 tests | 2 failed | 5 skipped) 173705ms
+   ❯ mx-tabs indicator motion (70)
+     × should move the indicator from the former tab's place and width in expressive.fast-spatial's duration 2029ms
+     × should move it again when the page selects another tab during the motion 2389ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |browser/webkit (webkit)| tests/tabs/tabs-reduced-motion.browser.test.ts:137 > mx-tabs indicator motion > should move the indicator from the former tab's place and width in expressive.fast-spatial's duration
+TypeError: undefined is not an object (evaluating 'animation.pause')
+ ❯ tests/tabs/tabs-reduced-motion.browser.test.ts:145:5
+    143|     await nextFrame();
+    144|     const [animation] = animationsOf(items[2]!);
+    145|     animation!.pause();
+       |     ^
+    146|     // The easing overshoots the end past its middle: an early sample …
+    147|     // between the two.
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +3ms     153ms  tests/support/browser-setup.ts:77:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |browser/webkit (webkit)| tests/tabs/tabs-reduced-motion.browser.test.ts:160 > mx-tabs indicator motion > should move it again when the page selects another tab during the motion
+AssertionError: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ tests/tabs/tabs-reduced-motion.browser.test.ts:169:44
+    167|
+    168|     // The former tab's motion, hidden with its indicator, runs out.
+    169|     expect(animationsOf(items[1]!).length).toBe(1);
+       |                                            ^
+    170|   });
+    171|
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +2ms     158ms  tests/support/browser-setup.ts:77:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 70 passed | 5 skipped (77)
+   Start at  22:43:44
+   Duration  179.71s (tests 98%, worker 1%, import 1%)
+
+error: recipe `test` failed on line 73 with exit code 1
