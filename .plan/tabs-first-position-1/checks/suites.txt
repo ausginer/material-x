@@ -1,3 +1,8 @@
+# On the source and the rows of b96519667, 2026-12-29
+
+== the tabs' three behavior files
+chromium: Tests  193 passed (193)
+
 # At 3184ed68e, 2026-12-29
 
 == packages/material-x: tests/tabs tests/parent-child.browser.test.ts tests/parent-child-sequences.browser.test.ts tests/roving-children.browser.test.ts tests/forwarded-slots.browser.test.ts tests/axe.browser.test.ts tests/forwarded-children.browser.test.ts tests/default-keywords.browser.test.ts tests/reduced-motion.browser.test.ts tests/core/hidden tests/first-paint.browser.test.ts

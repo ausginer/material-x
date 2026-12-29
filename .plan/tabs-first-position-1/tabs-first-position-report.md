@@ -1,6 +1,6 @@
 # The tabs' indicator and the bar's first position wait for the frame that draws the selected tab (#1233, #1234)
 
-Contracts: [#1233](https://github.com/ausginer/material-x/issues/1233) and [#1234](https://github.com/ausginer/material-x/issues/1234), both at revision 1, with [`repo:RD-160`](../decisions/RD-160.md) property 8 and [`repo:RD-270`](../decisions/RD-270.md) properties 2 to 4, and their rulings of 2026-12-28 and 2026-12-29. The base is `f22b69630`. The first position is as the [ruling](feature-proof-ruling.md) on the [feature proof](../reviews/tabs-first-position-1/feature-proof-claude.md) asks, and `6262be76c` is the source that the feature proof read.
+Contracts: [#1233](https://github.com/ausginer/material-x/issues/1233) and [#1234](https://github.com/ausginer/material-x/issues/1234), at revisions 1 and 3, with [`repo:RD-160`](../decisions/RD-160.md) property 8 and [`repo:RD-270`](../decisions/RD-270.md) properties 2 to 4, and their rulings of 2026-12-28 and 2026-12-29. Two older rows are repaired for [#1274](https://github.com/ausginer/material-x/issues/1274) at revision 0. The base is `f22b69630`. The first position is as the [ruling](feature-proof-ruling.md) on the [feature proof](../reviews/tabs-first-position-1/feature-proof-claude.md) asks, and `6262be76c` is the source that the feature proof read.
 
 ## The indicator (#1233)
 
@@ -33,7 +33,7 @@ So the bar has no position of its own to remember, and a tab that the page selec
 
 ## Rows
 
-Forty-four rows are new, 187 in the three files. All but the two of _a former tab without a box_ are for each element.
+Fifty rows are new, 193 in the three files. All but the two of _a former tab without a box_ are for each element.
 
 | Row | From | On `f22b69630` |
 | --- | --- | --- |
@@ -60,6 +60,9 @@ Forty-four rows are new, 187 in the three files. All but the two of _a former ta
 | An upgrade of a scrolled bar, and a tab in view replaced by a selected one | #1234, `proof-1` | Passes |
 | A first selection in a bar that scrolls smoothly | #1234, case 3 | Fails in WebKit alone |
 | A later selection in a bar that scrolls smoothly | This unit | Not run there |
+| An upgrade of a scrolled bar without a selected tab, scrolled again, and a selected tab appended | #1234, `recheck-1` | Passes, as #1234 says |
+| A hidden tab selected, and shown after a frame | #1234, `recheck-1` | Passes, as #1234 says |
+| A hidden, selected tab appended, and shown after a frame | #1234, `recheck-1` | Passes, as #1234 says |
 
 On `6262be76c`, four of them fail, for each element: the fewer tabs, the two of a scrolled bar with a tab that the page left, and the upgrade. The others pass, as #1234 says.
 
@@ -70,9 +73,16 @@ On `6262be76c`, four of them fail, for each element: the fewer tabs, the two of 
 - _should move it from the former tab when the page selects a tab again during its own motion_;
 - _should draw the indicator in place when the page removes the former tab and selects a tab again during its own motion_.
 
+**The two rows of #1274** no longer read a motion after a frame that can come late:
+
+- _should move the indicator from the former tab's place and width in expressive.fast-spatial's duration_ takes the motion in the task of the selection.
+- _should move it again when the page selects another tab during the motion_ holds the first motion halfway until the second selection, and reads the second motion in that selection's task.
+
+With each `nextFrame()` 500ms late, their file passes in WebKit: 72 rows, and 5 that the engine skips ([readings](checks/late-frames.txt)). Both failed there [before](checks/recheck-ruling-late-frames.txt).
+
 ## Mutations
 
-In Chromium, unless the table names an engine, with 187 rows at `3184ed68e` ([readings](checks/mutations.txt), [script](probes/mutate.mjs)).
+In Chromium, unless the table names an engine, with 187 rows at `3184ed68e` ([readings](checks/mutations.txt), [script](probes/mutate.mjs)). The last four ran with 193 rows, on the source and the rows of `b96519667`. So did `6262be76c` and _the bar doesn't take over the declarative root's position_ again, with the same counts, because their row on an upgrade now shares its fixture with a new one.
 
 | Mutation | Failing rows |
 | --- | --: |
@@ -96,6 +106,10 @@ In Chromium, unless the table names an engine, with 187 rows at `3184ed68e` ([re
 | The bar doesn't take over the declarative root's position | 2 |
 | The first position is animated | 4 |
 | Every later selection scrolls at once | 2 |
+| The bar takes over the declarative root's position in each frame | 2, the new row on an upgrade |
+| A selection doesn't ask the bar for its first position | 2, the row of a hidden tab that is selected |
+| A read of the items doesn't ask the bar for its first position | 2, the row of a hidden tab that is appended |
+| A selection starts no motion | 43, both rows of #1274 among them |
 
 ## Each case first in its page
 
@@ -124,15 +138,17 @@ In 48 of WebKit's 96 pages, the first frame drew the tab without its sheet.
 | Files | Engine | Passed | Skipped by an engine condition | Failed |
 | --- | --- | --: | --: | --: |
 | The tabs' behavior files and visual contracts, and the shared files that use the tabs | Chromium | 1394 | 0 | 0 |
-| The tabs' three behavior files | Firefox | 180 | 7 | 0 |
+| The tabs' three behavior files, with the rows of `recheck-1` and #1274 | Chromium | 193 | 0 | 0 |
+| The tabs' three behavior files, before those rows | Firefox | 180 | 7 | 0 |
 | The same, in eight runs | WebKit | 175 | 12 | 0 |
 
-After these runs only a comment in `tabs.fixtures.ts` changed. Format, lint and typecheck of the package are clean, and the legacy scan finds nothing.
+The runs before the rows of `recheck-1` were at `3184ed68e`. In `src/`, only a comment in `TabsCore.ts` has changed since. Format, lint and typecheck of the package are clean, and the legacy scan finds nothing.
 
 **Size:** `tabs/tabs` grows from 4211 to 4316 bytes, `tabs/link-tabs` from 3814 to 3956, and the complete package from 68043 to 68116. `tabs/tab` and `tabs/link-tab` lose 7 and 32.
 
 ## Not run
 
+- The three rows of `recheck-1` in Firefox and WebKit, which the recheck runs, and the two of #1274 in Firefox with late frames.
 - The other files of the package and of the site, which `verify` runs in Chromium.
 - The visual contracts and the shared files in Firefox and WebKit, and the site's rows of a scrolled bar, on the bar's present code.
 - Safari itself, and the painted pixels.

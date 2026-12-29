@@ -1,0 +1,18 @@
+The two rows of #1274 with late frames, 2026-12-29, on the source and the rows of b96519667.
+WebKit alone, on 12 cores with a load of about 40 from other work. In packages/material-x/tests/browser.ts, nextFrame() kept the page busy for 500ms before it asked for the frame, as in recheck-ruling-late-frames.txt:
+
+    const busy = performance.now();
+    while (performance.now() - busy < 500);
+
+The change was reverted after the run.
+
+$ MX_TEST_ENGINES=webkit aube exec just test tests/tabs/tabs-reduced-motion.browser.test.ts
+vitest run -c vitest.config.ts tests/tabs/tabs-reduced-motion.browser.test.ts
+
+ RUN  v5.1.0 /workspaces/worktrees/n/packages/material-x
+
+
+ Test Files  1 passed (1)
+      Tests  72 passed | 5 skipped (77)
+   Start at  22:57:57
+   Duration  178.81s (tests 97%, import 2%, worker 1%)
