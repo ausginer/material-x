@@ -140,7 +140,8 @@ describe('mx-tabs indicator motion', () => {
     const to = indicatorOf(items[2]!).getBoundingClientRect();
 
     select(items, items[2]!);
-    await nextFrame();
+    // The motion is read in the task of the selection, because it can end before
+    // a late frame.
     const [animation] = animationsOf(items[2]!);
     animation!.pause();
     // The easing overshoots the end past its middle: an early sample lies
@@ -161,11 +162,12 @@ describe('mx-tabs indicator motion', () => {
     const { items } = await createDrawnTabs({ selected: 0, width: 800 });
 
     select(items, items[2]!);
-    await nextFrame();
-    select(items, items[1]!);
-    await nextFrame();
+    // A late frame doesn't end a motion that is held.
+    holdMotion(items[2]!, DURATION / 2);
+    await nextPaint();
 
-    // The former tab's motion, hidden with its indicator, runs out.
+    select(items, items[1]!);
+
     expect(animationsOf(items[1]!).length).toBe(1);
   });
 

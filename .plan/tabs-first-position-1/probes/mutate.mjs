@@ -114,6 +114,30 @@ const M = [
     '        reveal();',
     "        reveal('instant');",
   ],
+  [
+    "the bar takes over the declarative root's position in each frame",
+    H,
+    '      kept = 0;\n',
+    '',
+  ],
+  [
+    "a selection doesn't ask the bar for its first position",
+    C,
+    'revealSelected();\n      start();',
+    'revealSelected();',
+  ],
+  [
+    "a read of the items doesn't ask the bar for its first position",
+    C,
+    'observeSelected();\n        start();',
+    'observeSelected();',
+  ],
+  [
+    'a selection starts no motion',
+    C,
+    'if (item !== drawn) {',
+    'if (item === host) {',
+  ],
 ];
 const FILES = ['tabs', 'link-tabs', 'tabs-reduced-motion'].map(
   (name) => `tests/tabs/${name}.browser.test.ts`,

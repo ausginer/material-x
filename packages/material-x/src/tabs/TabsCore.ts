@@ -50,8 +50,10 @@ export type TabsCallbacks = Readonly<{
  *
  * `prerendered` is what `readPrerenderedBar` read before the container's own
  * root replaced the declarative one. The bar starts where the visitor scrolled
- * it there, unless the page selects an item before the first frame, or else with
- * the selected item in view. The item that is selected there counts as drawn.
+ * it there, unless the page selected the item that is selected in the first
+ * frame. Then, and where the visitor didn't scroll it, the bar starts with that
+ * item in view. The item that is selected in the declarative root counts as
+ * drawn.
  *
  * @returns The container's items.
  */

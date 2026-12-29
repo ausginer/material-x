@@ -380,6 +380,43 @@ describe.each(['tabs', 'link-tabs'] as const)(
       };
     };
 
+    /**
+     * A bar of 20 tabs in a declarative root that the user has scrolled to 300px.
+     * `added` is a selected tab for the page to add.
+     */
+    const openScrolledBar = async (selected?: number) => {
+      const { tabs, items, upgrade } = await openPrerenderedTabs({
+        kind,
+        labels: Array.from({ length: 20 }, (_, index) => `Tab ${index}`),
+        layout: 'scrollable',
+        width: 400,
+        selected,
+      });
+      // The declarative roots have no style sheets, which a page's own have.
+      barOf(tabs).style.cssText =
+        'display: flex; overflow-x: auto; inline-size: 400px';
+      for (const item of items) {
+        item.style.cssText = 'flex: none; inline-size: 75px';
+      }
+      barOf(tabs).scrollLeft = 300;
+      await nextPaint();
+      const added = tabs.ownerDocument.createElement(items[0]!.localName);
+      added.textContent = 'Added';
+      added.toggleAttribute('selected', true);
+
+      return {
+        tabs,
+        items,
+        added,
+        upgrade: () => {
+          upgrade();
+          for (const item of items) {
+            item.style.cssText = '';
+          }
+        },
+      };
+    };
+
     for (const dir of ['ltr', 'rtl'] as const) {
       it(`should show the whole selected tab, ${dir}`, async () => {
         const { tabs, items } = await createBar({ dir });
@@ -560,35 +597,53 @@ describe.each(['tabs', 'link-tabs'] as const)(
     });
 
     it('should stay where the user scrolled the bar of a declarative root when the page selects a tab that is in view and replaces it with a selected one in the task of the upgrade', async () => {
-      const { tabs, items, upgrade } = await openPrerenderedTabs({
-        kind,
-        labels: Array.from({ length: 20 }, (_, index) => `Tab ${index}`),
-        layout: 'scrollable',
-        width: 400,
-        selected: 0,
-      });
-      // The declarative roots have no style sheets, which a page's own have.
-      barOf(tabs).style.cssText =
-        'display: flex; overflow-x: auto; inline-size: 400px';
-      for (const item of items) {
-        item.style.cssText = 'flex: none; inline-size: 75px';
-      }
-      barOf(tabs).scrollLeft = 300;
-      await nextPaint();
-      const added = tabs.ownerDocument.createElement(items[0]!.localName);
-      added.textContent = 'Added';
-      added.toggleAttribute('selected', true);
+      const { tabs, items, added, upgrade } = await openScrolledBar(0);
 
       upgrade();
-      for (const item of items) {
-        item.style.cssText = '';
-      }
       select(items, items[6]!);
       items[6]!.remove();
       tabs.append(added);
       await indicatorDrawn(added);
 
       expect(Math.abs(barOf(tabs).scrollLeft - 300)).toBeLessThanOrEqual(1);
+    });
+
+    it('should stay where the user scrolled it after the upgrade of a scrolled declarative root when the page then appends a selected tab', async () => {
+      const { tabs, added, upgrade } = await openScrolledBar();
+      upgrade();
+      await nextPaint();
+      barOf(tabs).scrollLeft = 100;
+      await nextPaint();
+
+      tabs.append(added);
+      await indicatorDrawn(added);
+
+      expect(barOf(tabs).scrollLeft).toBe(100);
+    });
+
+    it('should stay at its start when the page selects a hidden tab and shows it after a frame', async () => {
+      const { tabs, items } = await createDrawnBar();
+      items[19]!.hidden = true;
+      items[19]!.toggleAttribute('selected', true);
+      await nextPaint();
+
+      items[19]!.hidden = false;
+      await indicatorDrawn(items[19]!);
+
+      expect(barOf(tabs).scrollLeft).toBe(0);
+    });
+
+    it('should stay at its start when the page appends a hidden, selected tab and shows it after a frame', async () => {
+      const { tabs } = await createDrawnBar();
+      const added = createSelectedTab();
+      added.hidden = true;
+      tabs.append(added);
+      await nextPaint();
+
+      added.hidden = false;
+      await indicatorDrawn(added);
+
+      expect(barOf(tabs).scrollLeft).toBe(0);
     });
 
     it('should show the whole selected tab once a fixed layout becomes scrollable', async () => {
