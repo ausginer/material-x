@@ -393,6 +393,31 @@ describe("RM5: the components' status", () => {
   });
 });
 
+// The texts are the row's own, because RM5 takes them from the map that the
+// page draws with. The legend has every status, whichever the components have.
+describe("#1231: the statuses' texts", () => {
+  it('should give each status its own text in the legend', () => {
+    const legend = find(built, (element) =>
+      hasClass(element, 'coverage-legend'),
+    )!;
+
+    expect(
+      findAll(legend, ({ tagName }) => tagName === 'li').map((item) => [
+        attribute(
+          find(item, (element) => hasClass(element, 'glyph'))!,
+          'data-status',
+        ),
+        text(item),
+      ]),
+    ).toEqual([
+      ['available', 'available'],
+      ['in-progress', 'in progress'],
+      ['planned', 'planned'],
+      ['not-started', 'not started'],
+    ]);
+  });
+});
+
 describe('RM6: every element is classified', () => {
   it("should give each element of material-x's manifest to a component or list it as none", async () => {
     const declared = await readDeclaredElements(MANIFEST);
