@@ -88,7 +88,10 @@ export function useTabBehavior(
       },
       moveIndicatorFrom(from) {
         // Ends a motion that still runs, so that `to` is the indicator's own
-        // place and not one on its way there.
+        // place and not one on its way there. WebKit doesn't end it when one
+        // style update has both this and the selection, so the first read
+        // computes the style before it.
+        indicator.getBoundingClientRect();
         indicator.style.transition = 'none';
         const to = indicator.getBoundingClientRect();
 
