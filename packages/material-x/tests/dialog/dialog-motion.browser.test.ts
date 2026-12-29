@@ -10,7 +10,7 @@
  */
 import motionEffects from '@ydinjs/tproc/default/motion-effects.js';
 import { describe, expect, it } from 'vitest';
-import { commands, userEvent } from 'vitest/browser';
+import { commands, page, userEvent } from 'vitest/browser';
 import '../../src/snackbar/snackbar.ts';
 import {
   capture,
@@ -328,6 +328,23 @@ describe.each(LAYOUTS)('mx-dialog exit, %s layout (#944)', (name, layout) => {
       targets[0],
       dialog.host.contains(targets[1] as Node),
     ]).toEqual([false, true, dialog.opener, dialog.opener, 2, cover, false]);
+  });
+});
+
+describe('mx-dialog exit at its size limits, basic layout (#944)', () => {
+  it('should keep its box during the fade', async () => {
+    await page.viewport(1280, 720);
+    const dialog = await createDialog({ content: createParagraph(200) });
+    await openSettled(dialog);
+    const box = dialog.dialog.getBoundingClientRect();
+    dialog.host.close();
+    await pauseExit(dialog);
+
+    // The widest container, and the window's height less its two 56px margins.
+    expect([box.width, box.height]).toEqual([560, 720 - 2 * 56]);
+    expect(dialog.dialog.getBoundingClientRect().toJSON()).toEqual(
+      box.toJSON(),
+    );
   });
 });
 
