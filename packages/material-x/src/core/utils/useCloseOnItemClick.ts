@@ -5,17 +5,28 @@
  *
  * @param host - The element that hears the items' events: the popover itself,
  *   or the host of the shadow tree that holds it.
- * @param getItems - Returns the popover's items.
+ * @param slot - The slot of the popover's items.
+ * @param itemClass - The class of the items. Other slotted content closes
+ *   nothing.
  */
 export function useCloseOnItemClick(
   host: HTMLElement,
   popover: HTMLElement,
-  getItems: () => readonly HTMLElement[],
+  slot: HTMLSlotElement,
+  itemClass: abstract new () => HTMLElement,
 ): void {
   host.addEventListener('click', (event) => {
-    const items: readonly EventTarget[] = getItems();
+    // The path is the one at the start of the dispatch, so it has the item also
+    // when a listener has removed it from the slot since (#1242).
+    const path = event.composedPath();
+    const slotIndex = path.indexOf(slot);
+    // The slot's own content comes before it in the path, with only the slots
+    // that forward it between the two.
+    const clicked = path.findLast(
+      (node, index) => index < slotIndex && !(node instanceof HTMLSlotElement),
+    );
 
-    if (!event.composedPath().some((node) => items.includes(node))) {
+    if (!(clicked instanceof itemClass)) {
       return;
     }
 

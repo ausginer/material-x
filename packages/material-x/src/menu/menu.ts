@@ -50,8 +50,9 @@ const MenuConstructor: Composed<
  * it is open, alone or with an element around it, closes and fires neither
  * event. A move is such a removal. A move by `moveBefore()` can close the menu
  * in that way too, or leave it open. In WebKit, Safari's engine, a dialog that
- * opens over the menu closes it, and so does an element that goes fullscreen
- * while the menu is open. Neither event fires in either case.
+ * opens over a menu without `popover="manual"` closes it, and so does an
+ * element that goes fullscreen while such a menu is open. Neither event fires in
+ * either case. A menu with `popover="manual"` stays open in both cases.
  *
  * ```html
  * <button popovertarget="actions">Actions</button>
@@ -182,7 +183,7 @@ export default class Menu extends MenuConstructor {
       }
     });
 
-    useCloseOnItemClick(this, this, getItems);
+    useCloseOnItemClick(this, this, slot, MenuItem);
     useCloseOnTab(this, this);
     useMenuKeyboard(this, slot, getItems);
   }

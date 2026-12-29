@@ -395,6 +395,70 @@ describe('mx-menu activation and closing', () => {
     expect(isOpen(menu)).toBe(true);
   });
 
+  /** Each way in which a user activates an item. */
+  const ACTIVATIONS: ReadonlyArray<
+    readonly [way: string, activate: (item: MenuItem) => Promise<void>]
+  > = [
+    ['a press', async (item) => await userEvent.click(item)],
+    [
+      'Enter',
+      async (item) => {
+        item.focus();
+        await userEvent.keyboard('{Enter}');
+      },
+    ],
+  ];
+
+  it.each(ACTIVATIONS)(
+    'should close by %s on an item whose listener removes it (#1242)',
+    async (_, activate) => {
+      const { button, menu, items } = createMenu();
+      await open(button, menu);
+      items[2]!.addEventListener('click', () => items[2]!.remove());
+
+      await activate(items[2]!);
+      await afterDispatch();
+
+      expect([items[2]!.isConnected, isOpen(menu)]).toEqual([false, false]);
+    },
+  );
+
+  it.each(ACTIVATIONS)(
+    'should stay open by %s on an item whose listener cancels the click and removes it (#1242)',
+    async (_, activate) => {
+      const { button, menu, items } = createMenu();
+      await open(button, menu);
+      items[2]!.addEventListener('click', (event) => {
+        event.preventDefault();
+        items[2]!.remove();
+      });
+
+      await activate(items[2]!);
+      await afterDispatch();
+
+      expect([items[2]!.isConnected, isOpen(menu)]).toEqual([false, true]);
+    },
+  );
+
+  // As a framework that renders after the listener does.
+  it.each(ACTIVATIONS)(
+    'should close by %s on an item whose listener replaces it in a microtask (#1242)',
+    async (_, activate) => {
+      const { button, menu, items } = createMenu();
+      await open(button, menu);
+      items[2]!.addEventListener('click', () => {
+        queueMicrotask(() => {
+          items[2]!.replaceWith(document.createElement('mx-menu-item'));
+        });
+      });
+
+      await activate(items[2]!);
+      await afterDispatch();
+
+      expect([items[2]!.isConnected, isOpen(menu)]).toEqual([false, false]);
+    },
+  );
+
   it('should fire nothing at a pressed disabled item', async () => {
     const { button, menu, items } = createMenu({ disabled: ['Paste'] });
     await open(button, menu);
@@ -937,6 +1001,33 @@ describe('mx-menu composed by another element', () => {
     await showMenu(composing.menu);
 
     await userEvent.click(composing.querySelector('div')!);
+    await afterDispatch();
+
+    expect(isOpen(composing.menu)).toBe(true);
+  });
+
+  it('should close on a press on an item that its slot forwards', async () => {
+    const composing = createComposing(2);
+    const item = document.createElement('mx-menu-item');
+    item.textContent = 'Item';
+    composing.prepend(item);
+    await showMenu(composing.menu);
+
+    await userEvent.click(item);
+    await afterDispatch();
+
+    expect(isOpen(composing.menu)).toBe(false);
+  });
+
+  // Such an item isn't the menu's own.
+  it('should stay open on a press on an item inside foreign content', async () => {
+    const composing = createComposing(2);
+    const item = document.createElement('mx-menu-item');
+    item.textContent = 'Item';
+    composing.querySelector('div')!.replaceChildren(item);
+    await showMenu(composing.menu);
+
+    await userEvent.click(item);
     await afterDispatch();
 
     expect(isOpen(composing.menu)).toBe(true);

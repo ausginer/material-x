@@ -361,6 +361,78 @@ describe('mx-fab-menu closing', () => {
     expect(onClick).toHaveBeenCalledOnce();
   });
 
+  /** Each way in which a user activates the second item. */
+  const ACTIVATIONS: ReadonlyArray<
+    readonly [way: string, activate: (parts: FABMenuParts) => Promise<void>]
+  > = [
+    ['a press', async ({ buttons }) => await clickCentre(buttons[1]!)],
+    [
+      'Enter',
+      async ({ items }) => {
+        items[1]!.focus();
+        await userEvent.keyboard('{Enter}');
+      },
+    ],
+  ];
+
+  it.each(ACTIVATIONS)(
+    'should close by %s on an item whose listener removes it, with focus on the FAB (#1242)',
+    async (_, activate) => {
+      const parts = await render();
+      const item = parts.items[1]!;
+      item.addEventListener('click', () => item.remove());
+      await open(parts);
+      await activate(parts);
+      await frameAndTask();
+
+      expect([item.isConnected, isOpen(parts), hasFocus(parts.fab)]).toEqual([
+        false,
+        false,
+        true,
+      ]);
+    },
+  );
+
+  it.each(ACTIVATIONS)(
+    'should stay open by %s on an item whose listener cancels the click and removes it (#1242)',
+    async (_, activate) => {
+      const parts = await render();
+      const item = parts.items[1]!;
+      item.addEventListener('click', (event) => {
+        event.preventDefault();
+        item.remove();
+      });
+      await open(parts);
+      await activate(parts);
+      await frameAndTask();
+
+      expect([item.isConnected, isOpen(parts)]).toEqual([false, true]);
+    },
+  );
+
+  // As a framework that renders after the listener does.
+  it.each(ACTIVATIONS)(
+    'should close by %s on an item whose listener replaces it in a microtask, with focus on the FAB (#1242)',
+    async (_, activate) => {
+      const parts = await render();
+      const item = parts.items[1]!;
+      item.addEventListener('click', () => {
+        queueMicrotask(() => {
+          item.replaceWith(document.createElement('mx-fab-menu-item'));
+        });
+      });
+      await open(parts);
+      await activate(parts);
+      await frameAndTask();
+
+      expect([item.isConnected, isOpen(parts), hasFocus(parts.fab)]).toEqual([
+        false,
+        false,
+        true,
+      ]);
+    },
+  );
+
   const CANCELS: ReadonlyArray<
     readonly [how: string, cancel: (parts: FABMenuParts) => void]
   > = [

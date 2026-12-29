@@ -1,0 +1,113 @@
+The rows of #1242 and the two rows on the path, 2026-12-29, by the implementer, on material-x/removed-item-click-1 from main at 0788e76a6.
+MX_TEST_ENGINES=<engine> aube exec -- vitest run -c vitest.config.ts tests/menu/menu.browser.test.ts tests/fab-menu/fab-menu.browser.test.ts -t '1242|slot forwards|inside foreign'
+Only the failures, their assertions and the totals are kept. An assertion follows the rows that share it.
+
+== The unit's source | chromium
+Tests  14 passed | 305 skipped (319)
+
+== The unit's source | firefox
+Tests  14 passed | 305 skipped (319)
+
+== The unit's source | webkit
+Tests  14 passed | 305 skipped (319)
+
+== useCloseOnItemClick.ts, menu.ts and fab-menu.ts as at 0788e76a6 | chromium
+FAIL  |browser (chromium)| tests/fab-menu/fab-menu.browser.test.ts:379 > mx-fab-menu closing > should close by a press on an item whose listener removes it, with focus on the FAB (#1242)
+FAIL  |browser (chromium)| tests/fab-menu/fab-menu.browser.test.ts:379 > mx-fab-menu closing > should close by Enter on an item whose listener removes it, with focus on the FAB (#1242)
+AssertionError: expected [ false, true, true ] to deeply equal [ false, false, true ]
+FAIL  |browser (chromium)| tests/fab-menu/fab-menu.browser.test.ts:415 > mx-fab-menu closing > should close by a press on an item whose listener replaces it in a microtask, with focus on the FAB (#1242)
+FAIL  |browser (chromium)| tests/fab-menu/fab-menu.browser.test.ts:415 > mx-fab-menu closing > should close by Enter on an item whose listener replaces it in a microtask, with focus on the FAB (#1242)
+AssertionError: expected [ false, true, true ] to deeply equal [ false, false, true ]
+FAIL  |browser (chromium)| tests/menu/menu.browser.test.ts:413 > mx-menu activation and closing > should close by a press on an item whose listener removes it (#1242)
+FAIL  |browser (chromium)| tests/menu/menu.browser.test.ts:413 > mx-menu activation and closing > should close by Enter on an item whose listener removes it (#1242)
+AssertionError: expected [ false, true ] to deeply equal [ false, false ]
+FAIL  |browser (chromium)| tests/menu/menu.browser.test.ts:445 > mx-menu activation and closing > should close by a press on an item whose listener replaces it in a microtask (#1242)
+AssertionError: expected [ false, true ] to deeply equal [ false, false ]
+Tests  7 failed | 7 passed | 305 skipped (319)
+
+== useCloseOnItemClick.ts, menu.ts and fab-menu.ts as at 0788e76a6 | firefox
+FAIL  |browser/firefox (firefox)| tests/fab-menu/fab-menu.browser.test.ts:379 > mx-fab-menu closing > should close by a press on an item whose listener removes it, with focus on the FAB (#1242)
+FAIL  |browser/firefox (firefox)| tests/fab-menu/fab-menu.browser.test.ts:379 > mx-fab-menu closing > should close by Enter on an item whose listener removes it, with focus on the FAB (#1242)
+AssertionError: expected [ false, true, true ] to deeply equal [ false, false, true ]
+FAIL  |browser/firefox (firefox)| tests/fab-menu/fab-menu.browser.test.ts:415 > mx-fab-menu closing > should close by a press on an item whose listener replaces it in a microtask, with focus on the FAB (#1242)
+AssertionError: expected [ false, true, true ] to deeply equal [ false, false, true ]
+FAIL  |browser/firefox (firefox)| tests/menu/menu.browser.test.ts:413 > mx-menu activation and closing > should close by a press on an item whose listener removes it (#1242)
+AssertionError: expected [ false, true ] to deeply equal [ false, false ]
+FAIL  |browser/firefox (firefox)| tests/menu/menu.browser.test.ts:413 > mx-menu activation and closing > should close by Enter on an item whose listener removes it (#1242)
+AssertionError: expected [ false, true ] to deeply equal [ false, false ]
+FAIL  |browser/firefox (firefox)| tests/menu/menu.browser.test.ts:445 > mx-menu activation and closing > should close by a press on an item whose listener replaces it in a microtask (#1242)
+AssertionError: expected [ false, true ] to deeply equal [ false, false ]
+Tests  6 failed | 8 passed | 305 skipped (319)
+
+== useCloseOnItemClick.ts, menu.ts and fab-menu.ts as at 0788e76a6 | webkit
+FAIL  |browser/webkit (webkit)| tests/fab-menu/fab-menu.browser.test.ts:379 > mx-fab-menu closing > should close by a press on an item whose listener removes it, with focus on the FAB (#1242)
+AssertionError: expected [ false, true, true ] to deeply equal [ false, false, true ]
+FAIL  |browser/webkit (webkit)| tests/fab-menu/fab-menu.browser.test.ts:379 > mx-fab-menu closing > should close by Enter on an item whose listener removes it, with focus on the FAB (#1242)
+AssertionError: expected [ false, true, true ] to deeply equal [ false, false, true ]
+FAIL  |browser/webkit (webkit)| tests/fab-menu/fab-menu.browser.test.ts:415 > mx-fab-menu closing > should close by a press on an item whose listener replaces it in a microtask, with focus on the FAB (#1242)
+FAIL  |browser/webkit (webkit)| tests/fab-menu/fab-menu.browser.test.ts:415 > mx-fab-menu closing > should close by Enter on an item whose listener replaces it in a microtask, with focus on the FAB (#1242)
+AssertionError: expected [ false, true, true ] to deeply equal [ false, false, true ]
+FAIL  |browser/webkit (webkit)| tests/menu/menu.browser.test.ts:413 > mx-menu activation and closing > should close by a press on an item whose listener removes it (#1242)
+AssertionError: expected [ false, true ] to deeply equal [ false, false ]
+FAIL  |browser/webkit (webkit)| tests/menu/menu.browser.test.ts:413 > mx-menu activation and closing > should close by Enter on an item whose listener removes it (#1242)
+AssertionError: expected [ false, true ] to deeply equal [ false, false ]
+FAIL  |browser/webkit (webkit)| tests/menu/menu.browser.test.ts:445 > mx-menu activation and closing > should close by a press on an item whose listener replaces it in a microtask (#1242)
+AssertionError: expected [ false, true ] to deeply equal [ false, false ]
+Tests  7 failed | 7 passed | 305 skipped (319)
+
+== M1: a removed item always closes | chromium
+FAIL  |browser (chromium)| tests/fab-menu/fab-menu.browser.test.ts:397 > mx-fab-menu closing > should stay open by a press on an item whose listener cancels the click and removes it (#1242)
+FAIL  |browser (chromium)| tests/fab-menu/fab-menu.browser.test.ts:397 > mx-fab-menu closing > should stay open by Enter on an item whose listener cancels the click and removes it (#1242)
+AssertionError: expected [ false, false ] to deeply equal [ false, true ]
+FAIL  |browser (chromium)| tests/menu/menu.browser.test.ts:427 > mx-menu activation and closing > should stay open by a press on an item whose listener cancels the click and removes it (#1242)
+FAIL  |browser (chromium)| tests/menu/menu.browser.test.ts:427 > mx-menu activation and closing > should stay open by Enter on an item whose listener cancels the click and removes it (#1242)
+AssertionError: expected [ false, false ] to deeply equal [ false, true ]
+Tests  4 failed | 10 passed | 305 skipped (319)
+
+== M1: a removed item always closes | firefox
+FAIL  |browser/firefox (firefox)| tests/fab-menu/fab-menu.browser.test.ts:397 > mx-fab-menu closing > should stay open by a press on an item whose listener cancels the click and removes it (#1242)
+FAIL  |browser/firefox (firefox)| tests/fab-menu/fab-menu.browser.test.ts:397 > mx-fab-menu closing > should stay open by Enter on an item whose listener cancels the click and removes it (#1242)
+AssertionError: expected [ false, false ] to deeply equal [ false, true ]
+FAIL  |browser/firefox (firefox)| tests/menu/menu.browser.test.ts:427 > mx-menu activation and closing > should stay open by a press on an item whose listener cancels the click and removes it (#1242)
+FAIL  |browser/firefox (firefox)| tests/menu/menu.browser.test.ts:427 > mx-menu activation and closing > should stay open by Enter on an item whose listener cancels the click and removes it (#1242)
+AssertionError: expected [ false, false ] to deeply equal [ false, true ]
+Tests  4 failed | 10 passed | 305 skipped (319)
+
+== M1: a removed item always closes | webkit
+FAIL  |browser/webkit (webkit)| tests/fab-menu/fab-menu.browser.test.ts:397 > mx-fab-menu closing > should stay open by a press on an item whose listener cancels the click and removes it (#1242)
+FAIL  |browser/webkit (webkit)| tests/fab-menu/fab-menu.browser.test.ts:397 > mx-fab-menu closing > should stay open by Enter on an item whose listener cancels the click and removes it (#1242)
+AssertionError: expected [ false, false ] to deeply equal [ false, true ]
+FAIL  |browser/webkit (webkit)| tests/menu/menu.browser.test.ts:427 > mx-menu activation and closing > should stay open by a press on an item whose listener cancels the click and removes it (#1242)
+FAIL  |browser/webkit (webkit)| tests/menu/menu.browser.test.ts:427 > mx-menu activation and closing > should stay open by Enter on an item whose listener cancels the click and removes it (#1242)
+AssertionError: expected [ false, false ] to deeply equal [ false, true ]
+Tests  4 failed | 10 passed | 305 skipped (319)
+
+== M2: no forwarding slot is passed over | chromium
+FAIL  |browser (chromium)| tests/menu/menu.browser.test.ts:1009 > mx-menu composed by another element > should close on a press on an item that its slot forwards
+AssertionError: expected true to be false // Object.is equality
+Tests  1 failed | 13 passed | 305 skipped (319)
+
+== M2: no forwarding slot is passed over | firefox
+FAIL  |browser/firefox (firefox)| tests/menu/menu.browser.test.ts:1009 > mx-menu composed by another element > should close on a press on an item that its slot forwards
+AssertionError: expected true to be false // Object.is equality
+Tests  1 failed | 13 passed | 305 skipped (319)
+
+== M2: no forwarding slot is passed over | webkit
+FAIL  |browser/webkit (webkit)| tests/menu/menu.browser.test.ts:1009 > mx-menu composed by another element > should close on a press on an item that its slot forwards
+AssertionError: expected true to be false // Object.is equality
+Tests  1 failed | 13 passed | 305 skipped (319)
+
+== M3: any item in the path closes | chromium
+FAIL  |browser (chromium)| tests/menu/menu.browser.test.ts:1023 > mx-menu composed by another element > should stay open on a press on an item inside foreign content
+AssertionError: expected false to be true // Object.is equality
+Tests  1 failed | 13 passed | 305 skipped (319)
+
+== M3: any item in the path closes | firefox
+FAIL  |browser/firefox (firefox)| tests/menu/menu.browser.test.ts:1023 > mx-menu composed by another element > should stay open on a press on an item inside foreign content
+AssertionError: expected false to be true // Object.is equality
+Tests  1 failed | 13 passed | 305 skipped (319)
+
+== M3: any item in the path closes | webkit
+FAIL  |browser/webkit (webkit)| tests/menu/menu.browser.test.ts:1023 > mx-menu composed by another element > should stay open on a press on an item inside foreign content
+AssertionError: expected false to be true // Object.is equality
+Tests  1 failed | 13 passed | 305 skipped (319)

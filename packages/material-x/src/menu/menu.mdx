@@ -95,11 +95,13 @@ The menu is a popover. A `<button>` with `popovertarget`, or with `commandfor` a
 
 **A menu that is removed from the document while it is open,** alone or with an element around it, closes and fires neither event. A move is such a removal. A move by `moveBefore()` can close the menu in that way too, or leave it open.
 
-**In WebKit, Safari's engine, a dialog that opens over the menu closes it,** and neither event fires.
+**In WebKit, Safari's engine, a dialog that opens over a menu without `popover="manual"` closes it,** and neither event fires.
 
-**In WebKit, an element that goes fullscreen while the menu is open closes it,** and neither event fires.
+**In WebKit, an element that goes fullscreen while such a menu is open closes it,** and neither event fires.
 
-In the other browsers, a dialog and fullscreen close the menu too, and both events fire. A page that keeps the menu's state elsewhere, such as in the `aria-expanded` of its own button, reads `menu.matches(':popover-open')` once it has opened the dialog or the element has gone fullscreen.
+In the other browsers, a dialog and fullscreen close such a menu too, and both events fire. A page that keeps the menu's state elsewhere, such as in the `aria-expanded` of its own button, reads `menu.matches(':popover-open')` once it has opened the dialog or the element has gone fullscreen.
+
+A menu with `popover="manual"` stays open in every browser when a dialog opens over it and when an element goes fullscreen. A page that wants it closed then calls `hidePopover()`.
 
 A second press on that `<button>` closes the menu. A press elsewhere, `Escape`, and `Tab` that moves focus out of the menu close it too. Focus that a script moves out of the menu leaves it open. A press elsewhere and `Escape` don't close a menu with `popover="manual"`.
 

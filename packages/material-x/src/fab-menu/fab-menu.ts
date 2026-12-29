@@ -148,7 +148,7 @@ export default class FABMenu extends FABMenuConstructor {
     useRevealedFocus(this, list);
     useCloseOnTab(this, popover);
     useItemClickFocus(this, fab, popover, list, getItems);
-    useCloseOnItemClick(this, popover, getItems);
+    useCloseOnItemClick(this, popover, slot, FABMenuItem);
   }
 }
 
