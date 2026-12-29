@@ -1,0 +1,37 @@
+
+const pw=require('/workspaces/material-x/node_modules/playwright');
+const page0=(mode,dir)=>`<!doctype html><style>
+.s{left:0;width:336px;height:300px;overflow:auto hidden;scroll-snap-type:x mandatory;position:relative;scrollbar-width:none}
+.t{height:100%;width:calc(2411*360px + 100%)}
+.m{position:absolute;inset-block:0;inset-inline-start:calc(var(--r)*360px);width:336px}
+.snap{scroll-snap-align:start}
+</style><main style="width:336px;position:absolute;left:0;top:0" dir="${dir}"><div id=wrap><div class=s><div class=t></div><div class=m></div><div class=m></div><div class=m></div></div></div></main><script>
+const mode='${mode}', s=document.querySelector('.s'), ms=[...document.querySelectorAll('.m')], main=document.querySelector('main');
+let shown=1507, open=false, t;
+const rtl=()=>s.matches(':dir(rtl)');
+const pos=()=>Math.abs(s.scrollLeft)/360;
+const draw=(all)=>{ms.forEach((m,i)=>{const st=shown-1;const r=st+(((i-st)%3)+3)%3;m.style.setProperty('--r',r);m.classList.toggle('snap',mode==='all'||all||r===shown)})};
+const rest=()=>{ clearTimeout(t); t=setTimeout(()=>{ if(touch) return; open=false; draw(false)},200)};
+let touch=false;
+const unlock=()=>{open=true;draw(true);rest()};
+draw(false); s.scrollLeft=(rtl()?-1:1)*shown*360;
+s.addEventListener('scroll',()=>{const p=pos(); if(Math.abs(p-shown)*360<1&&!open) return; shown=Math.round(p); if(mode!=='all') unlock(); else draw()});
+s.addEventListener('wheel',e=>{if(e.deltaX&&mode!=='all')unlock()},{passive:true});
+s.addEventListener('touchstart',()=>{touch=true;if(mode!=='all')unlock()},{passive:true});
+addEventListener('touchend',()=>{touch=false;if(mode!=='all')rest()});
+</script>`;
+const acts={
+
+ 'dir there and back, read':p=>p.evaluate(()=>{const o=main.dir;main.dir=o==='rtl'?'ltr':'rtl';void s.scrollLeft;main.dir=o;void s.scrollLeft}),
+ 'dir back next frame':p=>p.evaluate(async()=>{const o=main.dir;main.dir=o==='rtl'?'ltr':'rtl';await new Promise(requestAnimationFrame);main.dir=o}),
+ 'dir once':p=>p.evaluate(()=>{main.dir=main.dir==='rtl'?'ltr':'rtl'}),
+ 'hide+show one task':p=>p.evaluate(()=>{wrap.style.display='none';void s.scrollLeft;wrap.style.display='';void s.scrollLeft}),
+ 'scrollBy next':p=>p.evaluate(()=>s.scrollBy({left:(rtl()?-1:1)*360,behavior:'smooth'})),
+ 'wheel 0.7':async p=>{const d=await p.evaluate(()=>rtl()?-1:1);await p.mouse.move(100,100);for(let i=0;i<6;i++){await p.mouse.wheel(d*42,0);await p.waitForTimeout(16)}},
+ 'wheel 0.3':async p=>{const d=await p.evaluate(()=>rtl()?-1:1);await p.mouse.move(100,100);for(let i=0;i<3;i++){await p.mouse.wheel(d*36,0);await p.waitForTimeout(16)}},
+ 'touch 0.6 (chromium)':async(p,e)=>{if(e!=='chromium')return;const d=await p.evaluate(()=>rtl()?-1:1);const c=await p.context().newCDPSession(p);let x=d>0?310:30;const T=(type,pts)=>c.send('Input.dispatchTouchEvent',{type,touchPoints:pts});await T('touchStart',[{x,y:100}]);for(let i=0;i<12;i++){x-=d*18;await T('touchMove',[{x,y:100}]);await p.waitForTimeout(16)}await p.waitForTimeout(100);await T('touchEnd',[])},
+};
+Promise.all(['chromium','firefox','webkit'].map(async e=>{const b=await pw[e].launch();const ctx=await b.newContext({hasTouch:true});
+ for(const mode of ['all','one']) for(const dir of ['ltr','rtl']){const out=[];for(const [n,a] of Object.entries(acts)){const r=[];for(let k=0;k<4;k++){const p=await ctx.newPage();await p.setContent(page0(mode,dir));await p.waitForTimeout(400);await a(p,e);await p.waitForTimeout(1200);r.push(await p.evaluate(()=>(shown-1507)+(Math.abs(pos()-shown)*360<1.5?'':'!off'+((pos()-shown)*360).toFixed(0))));await p.close()}out.push(n+': '+[...new Set(r)].join('/'))}
+ console.log(e,mode,dir,'| '+out.join(' | '))}
+ await b.close()}));
