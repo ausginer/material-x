@@ -24,6 +24,7 @@ import {
   hoverAway,
   tabOnto,
 } from '../tooltip/tooltip.fixtures.ts';
+import { createWrapper } from '../wrapper.fixtures.ts';
 import {
   CORNER,
   isOpen,
@@ -385,119 +386,195 @@ describe('mx-fab-menu closing', () => {
   ];
 
   it.each(CANCELS)(
-    "should stay open with focus on the item when the item's click is %s",
+    "should close with focus on the FAB when the item's click is %s (#1170)",
     async (_, cancel) => {
       const parts = await render();
       await open(parts);
       cancel(parts);
       await clickCentre(parts.buttons[1]!);
-      // The focus returns two tasks after the click.
-      await frameAndTask();
       await frameAndTask();
 
-      expect([isOpen(parts), hasFocus(parts.buttons[1]!)]).toEqual([
-        true,
-        true,
-      ]);
+      expect([isOpen(parts), hasFocus(parts.fab)]).toEqual([false, true]);
     },
   );
 
-  /** Holds the tasks of a `click` until the test runs them. */
-  const holdTasks = () => {
-    onTestFinished(() => {
-      vi.useRealTimers();
+  /** Runs `listener` at each `click`, before the FAB menu's own listener. */
+  const captureOnDocument = (listener: (event: Event) => void) => {
+    const controller = new AbortController();
+    onTestFinished(() => controller.abort());
+    document.addEventListener('click', listener, {
+      capture: true,
+      signal: controller.signal,
     });
-    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
   };
 
-  const NEXT_KEYS: ReadonlyArray<
-    readonly [next: string, keys: readonly string[], isOpenAfter: boolean]
-  > = [
-    ['a second Enter', ['{/Enter}', '{Enter}'], true],
-    ['Escape', ['{/Enter}', '{Escape}'], false],
-  ];
-
-  it.each(
-    CANCELS.flatMap(([how, cancel]) =>
-      NEXT_KEYS.map(
-        ([next, keys, isOpenAfter]) =>
-          [
-            isOpenAfter ? 'stay open' : 'close',
-            next,
-            how,
-            cancel,
-            keys,
-            isOpenAfter,
-          ] as const,
-      ),
-    ),
-  )(
-    "should %s by %s before the tasks of an item's click that is %s",
-    async (_, _next, _how, cancel, keys, isOpenAfter) => {
-      const parts = await render();
-      await open(parts);
-      cancel(parts);
-      parts.items[1]!.focus();
-      holdTasks();
-      await userEvent.keyboard('{Enter>}');
-      const isFocusOnFAB = hasFocus(parts.fab);
-
-      for (const key of keys) {
-        // oxlint-disable-next-line no-await-in-loop -- each key follows the last
-        await userEvent.keyboard(key);
-      }
-
-      expect([isFocusOnFAB, isOpen(parts)]).toEqual([true, isOpenAfter]);
-    },
-  );
-
-  it.each(CANCELS)(
-    "should stay open by a repeat of the key before the tasks of an item's click that is %s",
-    { tags: ['playwright'] },
-    async (_, cancel) => {
-      const parts = await render();
-      await open(parts);
-      cancel(parts);
-      parts.items[1]!.focus();
-      holdTasks();
-      await commands.keyPress('Enter');
-      const isFocusOnFAB = hasFocus(parts.fab);
-      await commands.keyPress('Enter');
-      await commands.keyRelease('Enter');
-
-      expect([isFocusOnFAB, isOpen(parts)]).toEqual([true, true]);
-    },
-  );
-
-  it('should stay open with focus on the item when a keydown listener of the page clicks it at Enter and its click is canceled', async () => {
+  it("should stay open when a capturing listener on the document stops the item's click (#1170)", async () => {
     const parts = await render();
-    const item = parts.items[1]!;
-    item.addEventListener('click', (event) => event.preventDefault());
-    item.addEventListener('keydown', ({ key }) => {
-      if (key === 'Enter') {
-        item.click();
-      }
-    });
     await open(parts);
-    item.focus();
-    await userEvent.keyboard('{Enter}');
-    await frameAndTask();
+    captureOnDocument((event) => event.stopPropagation());
+    await clickCentre(parts.buttons[1]!);
     await frameAndTask();
 
-    expect([isOpen(parts), hasFocus(parts.buttons[1]!)]).toEqual([true, true]);
+    expect(isOpen(parts)).toBe(true);
   });
 
-  /** Opens a FAB menu and focuses its second item, whose `click` is canceled. */
-  const openWithCanceledClick = async (): Promise<FABMenuParts> => {
+  const ACTIVATIONS: ReadonlyArray<
+    readonly [
+      how: string,
+      activate: (parts: FABMenuParts, index: number) => Promise<void>,
+    ]
+  > = [
+    [
+      'Enter',
+      async ({ items }, index) => {
+        items[index]!.focus();
+        await userEvent.keyboard('{Enter}');
+      },
+    ],
+    [
+      'a press',
+      async ({ buttons }, index) => await clickCentre(buttons[index]!),
+    ],
+  ];
+
+  it.each(ACTIVATIONS)(
+    'should be closed with focus on the FAB when the listener of an item activated by %s runs (#1170)',
+    async (_, activate) => {
+      const parts = await render();
+      const readings: unknown[] = [];
+      parts.items[1]!.addEventListener('click', () => {
+        readings.push([isOpen(parts), hasFocus(parts.fab)]);
+      });
+      await open(parts);
+      await activate(parts, 1);
+
+      expect(readings).toEqual([[false, true]]);
+    },
+  );
+
+  it.each(ACTIVATIONS)(
+    'should close at the click of an item that a listener on it removes, by %s, with focus on the FAB (#1242)',
+    async (_, activate) => {
+      const parts = await render();
+      parts.items[1]!.addEventListener('click', () => parts.items[1]!.remove());
+      await open(parts);
+      await activate(parts, 1);
+      await frameAndTask();
+
+      expect([isOpen(parts), hasFocus(parts.fab)]).toEqual([false, true]);
+    },
+  );
+
+  it('should close at the click of an item that a microtask of its listener replaces (#1242)', async () => {
     const parts = await render();
-    parts.items[1]!.addEventListener('click', (event) =>
-      event.preventDefault(),
+    const item = parts.items[1]!;
+    item.addEventListener('click', () => {
+      queueMicrotask(() => {
+        item.replaceWith(item.cloneNode(true));
+      });
+    });
+    await open(parts);
+    await clickCentre(parts.buttons[1]!);
+    await frameAndTask();
+
+    expect(isOpen(parts)).toBe(false);
+  });
+
+  it('should close at the click of an item that a capturing listener on the document removes (#1242)', async () => {
+    const parts = await render();
+    await open(parts);
+    captureOnDocument(() => parts.items[1]!.remove());
+    await clickCentre(parts.buttons[1]!);
+    await frameAndTask();
+
+    expect(isOpen(parts)).toBe(false);
+  });
+
+  it.each(ACTIVATIONS)(
+    "should close at the click of an item that a page's element passes on and a listener removes, by %s (#1242)",
+    async (_, activate) => {
+      const { find, findAll } = createWrapper(
+        `<mx-fab-menu aria-label="Actions" style="${CORNER}"><slot></slot></mx-fab-menu>`,
+        LABELS.map(
+          (label) => `<mx-fab-menu-item>${label}</mx-fab-menu-item>`,
+        ).join(''),
+      );
+      await nextFrame();
+      const parts = partsOf(find('mx-fab-menu'), findAll('mx-fab-menu-item'));
+      parts.items[1]!.addEventListener('click', () => parts.items[1]!.remove());
+      await open(parts);
+      await activate(parts, 1);
+      await frameAndTask();
+
+      expect(isOpen(parts)).toBe(false);
+    },
+  );
+
+  it('should stay open at a click in slotted content that is no item, also on an item inside it (#1242)', async () => {
+    const parts = await render(
+      `<mx-fab-menu aria-label="Actions" style="${CORNER}"><div><span>Text</span><mx-fab-menu-item>Inside</mx-fab-menu-item></div><mx-fab-menu-item>Item</mx-fab-menu-item></mx-fab-menu>`,
     );
     await open(parts);
-    parts.items[1]!.focus();
+    document.querySelector('span')!.click();
+    const afterText = isOpen(parts);
+    parts.items[0]!.click();
+    await frameAndTask();
+
+    expect([afterText, isOpen(parts)]).toEqual([true, true]);
+  });
+
+  /** A FAB menu whose second item has `keepopen`. */
+  const renderKeepOpen = async (html?: string): Promise<FABMenuParts> => {
+    const parts = await render(html);
+    parts.items[1]!.toggleAttribute('keepopen', true);
 
     return parts;
   };
+
+  it.each(ACTIVATIONS)(
+    'should stay open with focus on an item with keepopen, which gets one click, by %s, and close by Escape (#1170)',
+    async (_, activate) => {
+      const parts = await renderKeepOpen();
+      const onClick = vi.fn<() => void>();
+      parts.items[1]!.addEventListener('click', onClick);
+      await open(parts);
+      await activate(parts, 1);
+      await frameAndTask();
+      const kept = [
+        isOpen(parts),
+        hasFocus(parts.buttons[1]!),
+        onClick.mock.calls.length,
+      ];
+      await userEvent.keyboard('{Escape}');
+
+      expect({ kept, closed: [isOpen(parts), hasFocus(parts.fab)] }).toEqual({
+        kept: [true, true, 1],
+        closed: [false, true],
+      });
+    },
+  );
+
+  it('should stay open when a capturing listener on the document sets keepopen at the click (#1170)', async () => {
+    const parts = await render();
+    await open(parts);
+    captureOnDocument(() => {
+      parts.items[1]!.toggleAttribute('keepopen', true);
+    });
+    await clickCentre(parts.buttons[1]!);
+    await frameAndTask();
+
+    expect(isOpen(parts)).toBe(true);
+  });
+
+  it('should stay open when the listener of an item with keepopen removes it (#1242)', async () => {
+    const parts = await renderKeepOpen();
+    parts.items[1]!.addEventListener('click', () => parts.items[1]!.remove());
+    await open(parts);
+    await clickCentre(parts.buttons[1]!);
+    await frameAndTask();
+
+    expect(isOpen(parts)).toBe(true);
+  });
 
   const PRESS_KEYS = [
     ['Enter', '{Enter}'],
@@ -505,12 +582,12 @@ describe('mx-fab-menu closing', () => {
   ] as const;
 
   it.each(PRESS_KEYS)(
-    "should close by %s at the FAB after the tasks of an item's canceled click",
+    'should close by %s at the FAB after the click of an item with keepopen',
     async (_, key) => {
-      const parts = await openWithCanceledClick();
+      const parts = await renderKeepOpen();
+      await open(parts);
+      parts.items[1]!.focus();
       await userEvent.keyboard('{Enter}');
-      await frameAndTask();
-      await frameAndTask();
       const isFocusOnItem = hasFocus(parts.buttons[1]!);
       parts.fab.focus();
       await userEvent.keyboard(key);
@@ -520,14 +597,12 @@ describe('mx-fab-menu closing', () => {
   );
 
   it.each(PRESS_KEYS)(
-    "should open by %s at the FAB after the tasks of an item's click that closed it",
+    "should open by %s at the FAB after an item's click that closed it",
     async (_, key) => {
       const parts = await render();
       await open(parts);
       parts.items[1]!.focus();
       await userEvent.keyboard('{Enter}');
-      await frameAndTask();
-      await frameAndTask();
       const isClosed = !isOpen(parts);
       const isFocusOnFAB = hasFocus(parts.fab);
       await userEvent.keyboard(key);
@@ -540,107 +615,20 @@ describe('mx-fab-menu closing', () => {
     },
   );
 
-  it("should stay open by Enter between the two tasks of an item's canceled click", async () => {
-    const parts = await openWithCanceledClick();
-    holdTasks();
-    await userEvent.keyboard('{Enter}');
-    // The first task queues the second one, which this call leaves.
-    vi.advanceTimersToNextTimer();
-    const isFocusOnFAB = hasFocus(parts.fab);
-    await userEvent.keyboard('{Enter}');
-
-    expect([isFocusOnFAB, isOpen(parts)]).toEqual([true, true]);
-  });
-
-  it("should keep focus on the FAB by Tab before the tasks of an item's canceled click", async () => {
-    const parts = await openWithCanceledClick();
-    holdTasks();
-    await userEvent.keyboard('{Enter}');
-    const isFocusOnFAB = hasFocus(parts.fab);
-    await userEvent.keyboard(TAB);
-
-    expect([isFocusOnFAB, hasFocus(parts.fab)]).toEqual([true, true]);
-  });
-
-  it(
-    "should stay open by the release of a held Space whose keydown a listener of the page stops and turns into an item's canceled click",
-    { tags: ['playwright'] },
-    async () => {
-      const parts = await openWithCanceledClick();
-      const controller = new AbortController();
-      onTestFinished(() => controller.abort());
-      document.addEventListener(
-        'keydown',
-        (event) => {
-          if (event.key === ' ') {
-            event.stopPropagation();
-            parts.items[1]!.click();
-          }
-        },
-        { capture: true, signal: controller.signal },
-      );
-      holdTasks();
-      await commands.keyPress('Space');
-      const isFocusOnFAB = hasFocus(parts.fab);
-      // The repeat's keydown is stopped too, and still gives the FAB a press to
-      // release.
-      await commands.keyPress('Space');
-      await commands.keyRelease('Space');
-
-      expect([isFocusOnFAB, isOpen(parts)]).toEqual([true, true]);
-    },
-  );
-
-  const LEAVINGS: ReadonlyArray<
-    readonly [how: string, leave: (item: HTMLElement) => void]
-  > = [
-    ['removes it', (item) => item.remove()],
-    [
-      'hides it',
-      (item) => {
-        item.style.display = 'none';
-      },
-    ],
-    [
-      'makes it inert',
-      (item) => {
-        item.inert = true;
-      },
-    ],
-    [
-      'removes it in a task',
-      (item) => {
-        setTimeout(() => item.remove());
-      },
-    ],
-  ];
-
-  /**
-   * Opens a FAB menu and focuses its second item. A listener cancels the item's
-   * `click`, and then `leave` makes the item unable to take the focus back.
-   */
-  const openWithLeavingItem = async (
-    leave: (item: HTMLElement) => void = (item) => item.remove(),
-    html?: string,
-  ) => {
+  /** Opens a FAB menu, focuses its second item and counts the FAB's clicks. */
+  const openAtItem = async (html?: string) => {
     const parts = await render(html);
-    const item = parts.items[1]!;
     const onFABClick = vi.fn<() => void>();
-    item.addEventListener('click', (event) => {
-      event.preventDefault();
-      leave(item);
-    });
     await open(parts);
     parts.fab.addEventListener('click', onFABClick);
-    item.focus();
+    parts.items[1]!.focus();
 
     return { parts, onFABClick };
   };
 
-  /** Holds `key` down, and waits for the tasks of the `click` that it makes. */
+  /** Holds `key` down, and waits for a frame and a task. */
   const holdKey = async (key: string) => {
     await commands.keyPress(key);
-    await frameAndTask();
     await frameAndTask();
   };
 
@@ -654,11 +642,13 @@ describe('mx-fab-menu closing', () => {
     await commands.keyPress(key);
   };
 
-  it.each(LEAVINGS)(
-    "should stay open by a held Enter after an item's click whose listener cancels it and %s (#1224)",
+  it(
+    'should stay open by a held Enter after the click of an item with keepopen whose listener focuses the FAB (#1224)',
     { tags: ['playwright'] },
-    async (_, leave) => {
-      const { parts, onFABClick } = await openWithLeavingItem(leave);
+    async () => {
+      const { parts, onFABClick } = await openAtItem();
+      parts.items[1]!.toggleAttribute('keepopen', true);
+      parts.items[1]!.addEventListener('click', () => parts.fab.focus());
       await holdKey('Enter');
       const isFocusOnFAB = hasFocus(parts.fab);
       await repeatKey('Enter');
@@ -672,11 +662,10 @@ describe('mx-fab-menu closing', () => {
   );
 
   it(
-    'should stay open by a held Enter when focus leaves the FAB and comes back after the click of a removed item (#1224)',
+    "should stay closed by a held Enter when focus leaves the FAB and comes back after an item's click (#1224)",
     { tags: ['playwright'] },
     async () => {
-      const { parts, onFABClick } = await openWithLeavingItem(
-        undefined,
+      const { parts, onFABClick } = await openAtItem(
         `${PAGE_BUTTONS}${markup()}`,
       );
       await holdKey('Enter');
@@ -684,15 +673,15 @@ describe('mx-fab-menu closing', () => {
       parts.fab.focus();
       await repeatKey('Enter');
 
-      expect([onFABClick.mock.calls.length, isOpen(parts)]).toEqual([0, true]);
+      expect([onFABClick.mock.calls.length, isOpen(parts)]).toEqual([0, false]);
     },
   );
 
   it.each(PRESS_KEYS)(
-    'should stay open by a held Enter after the click of a removed item, and close by a new press of %s, when the page stops each keydown (#1224)',
+    "should stay closed by a held Enter after an item's click, and open by a new press of %s, when the page stops each keydown (#1224)",
     { tags: ['playwright'] },
     async (_, key) => {
-      const { parts, onFABClick } = await openWithLeavingItem();
+      const { parts, onFABClick } = await openAtItem();
       const controller = new AbortController();
       onTestFinished(() => controller.abort());
       window.addEventListener('keydown', (event) => event.stopPropagation(), {
@@ -710,15 +699,15 @@ describe('mx-fab-menu closing', () => {
         isFocusOnFAB,
         held,
         pressed: [onFABClick.mock.calls.length, isOpen(parts)],
-      }).toEqual({ isFocusOnFAB: true, held: [0, true], pressed: [1, false] });
+      }).toEqual({ isFocusOnFAB: true, held: [0, false], pressed: [1, true] });
     },
   );
 
   it(
-    "should stay open by a held Space whose keydown a listener of the page turns into a removed item's click (#1224)",
+    "should stay closed by a held Space whose keydown a listener of the page turns into an item's click (#1224)",
     { tags: ['playwright'] },
     async () => {
-      const { parts, onFABClick } = await openWithLeavingItem();
+      const { parts, onFABClick } = await openAtItem();
       const item = parts.items[1]!;
       item.addEventListener('keydown', () => item.click(), { once: true });
       await holdKey('Space');
@@ -730,7 +719,7 @@ describe('mx-fab-menu closing', () => {
         isFocusOnFAB,
         onFABClick.mock.calls.length,
         isOpen(parts),
-      ]).toEqual([true, 0, true]);
+      ]).toEqual([true, 0, false]);
     },
   );
 
@@ -738,11 +727,7 @@ describe('mx-fab-menu closing', () => {
     "should stay closed by a held Enter after an item's click that closed it (#1224)",
     { tags: ['playwright'] },
     async () => {
-      const parts = await render();
-      const onFABClick = vi.fn<() => void>();
-      await open(parts);
-      parts.fab.addEventListener('click', onFABClick);
-      parts.items[1]!.focus();
+      const { parts, onFABClick } = await openAtItem();
       await holdKey('Enter');
       const isFocusOnFAB = hasFocus(parts.fab);
       await repeatKey('Enter');
@@ -789,16 +774,12 @@ describe('mx-fab-menu closing', () => {
     },
   );
 
-  it('should leave focus where a listener on the item puts it, while it stays open', async () => {
-    const parts = await render(`${PAGE_BUTTONS}${markup()}`);
+  it('should leave focus where the listener of an item with keepopen puts it', async () => {
+    const parts = await renderKeepOpen(`${PAGE_BUTTONS}${markup()}`);
     const button = document.querySelector<HTMLElement>('#before')!;
-    parts.items[1]!.addEventListener('click', (event) => {
-      event.stopPropagation();
-      button.focus();
-    });
+    parts.items[1]!.addEventListener('click', () => button.focus());
     await open(parts);
     await clickCentre(parts.buttons[1]!);
-    await frameAndTask();
     await frameAndTask();
 
     expect([isOpen(parts), hasFocus(button)]).toEqual([true, true]);
@@ -934,6 +915,40 @@ describe('mx-fab-menu and a dialog', () => {
         false,
         true,
       ]);
+    },
+  );
+
+  const OTHER_OPENINGS: typeof OPENINGS = [
+    [
+      'the listener of an item with keepopen',
+      async ({ items, buttons }, dialog) => {
+        items[1]!.toggleAttribute('keepopen', true);
+        items[1]!.addEventListener('click', () => dialog.showModal());
+        await clickCentre(buttons[1]!);
+      },
+    ],
+    [
+      'a script',
+      async ({ items }, dialog) => {
+        items[1]!.focus();
+        dialog.showModal();
+        await Promise.resolve();
+      },
+    ],
+  ];
+
+  it.each(OTHER_OPENINGS)(
+    'should have focus on its FAB by focus() at the close event of a dialog that %s opens',
+    async (_, act) => {
+      const { parts, dialog } = await renderWithDialog();
+      dialog.addEventListener('close', () => parts.menu.focus());
+      await open(parts);
+      await act(parts, dialog);
+      await expectClosed(parts);
+      dialog.close();
+      await frameAndTask();
+
+      expect([isOpen(parts), hasFocus(parts.fab)]).toEqual([false, true]);
     },
   );
 });

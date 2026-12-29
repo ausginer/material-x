@@ -18,7 +18,6 @@ import FABMenuItem from './fab-menu-item.ts';
 import type { FABMenuLike, FABMenuLikeProps } from './fab-menu-like.ts';
 import './fab-menu.runtime.ts';
 import template from './fab-menu.tpl.html' with { type: 'html' };
-import { useItemClickFocus } from './hooks/useItemClickFocus.ts';
 import { useOpenPart } from './hooks/useOpenPart.ts';
 import { useRevealedFocus } from './hooks/useRevealedFocus.ts';
 import defaultStyles from './styles/default/main.css.ts' with { type: 'css' };
@@ -73,11 +72,28 @@ const FABMenuConstructor: Composed<
  *
  * **Closing.** A press on the FAB, `Escape`, a press outside, `Tab` out of the
  * FAB menu and an item's `click` close it, and focus that was in an item returns
- * to the FAB. A `click` that a listener cancels, or stops before it reaches the
- * FAB menu, leaves it open. An item's `click` listener can open a modal dialog,
- * and focus returns to the FAB when the dialog closes. A page that opens a dialog
- * by itself, without an item's `click`, while the FAB menu is open calls
- * `focus()` on the FAB menu at the dialog's `close` event.
+ * to the FAB.
+ *
+ * **Activation.** An item's `click` closes the FAB menu before the page's
+ * listeners on the item and on the FAB menu run. Canceling or stopping the
+ * `click` there doesn't keep the FAB menu open. `keepopen` on an item does.
+ *
+ * ```html
+ * <mx-fab-menu-item keepopen>Add another</mx-fab-menu-item>
+ * ```
+ *
+ * So an item's `click` listener can open a modal dialog, and focus returns to
+ * the FAB when the dialog closes. A page that opens a dialog in another way while
+ * focus is in an item, or in the `click` listener of an item with `keepopen`,
+ * calls `focus()` on the FAB menu at the dialog's `close` event. Otherwise focus
+ * is lost after the dialog. A capturing listener above the FAB menu, such as on
+ * the document, runs before the FAB menu closes, so a page opens no dialog and
+ * removes no item there.
+ *
+ * In the `click` listener the item may have no box any more, because the FAB menu
+ * is closed. A page that places something at the item measures it earlier, or
+ * uses the FAB menu. A page that removes an item with `keepopen` in its `click`
+ * listener focuses the next item.
  *
  * **Name.** Give the FAB menu a name with `aria-label` or `aria-labelledby` that
  * describes its actions. The FAB has it, open and closed, and has the element's
@@ -122,10 +138,6 @@ export default class FABMenu extends FABMenuConstructor {
     const list = root.querySelector<HTMLElement>('.items')!;
     const slot = root.querySelector<HTMLSlotElement>('.items > slot')!;
     const innards = internals(this);
-    const getItems = () =>
-      slot
-        .assignedElements({ flatten: true })
-        .filter((element) => element instanceof FABMenuItem);
 
     useAttributes(this, {
       size: (oldValue, newValue) => switchState(innards, oldValue, newValue),
@@ -147,8 +159,7 @@ export default class FABMenu extends FABMenuConstructor {
     });
     useRevealedFocus(this, list);
     useCloseOnTab(this, popover);
-    useItemClickFocus(this, fab, popover, list, getItems);
-    useCloseOnItemClick(this, popover, getItems);
+    useCloseOnItemClick(this, popover, slot, FABMenuItem);
   }
 }
 

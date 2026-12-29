@@ -83,6 +83,18 @@ const RichTooltipConstructor: Composed<
  * cancels that `keydown`, so the key doesn't also press the anchor or type in
  * it.
  *
+ * An action that opens a dialog calls `close()` on the tooltip first. The anchor
+ * then has focus when the dialog opens, and gets it back when the dialog closes.
+ * Otherwise focus is lost after the dialog, because the action is in a closed
+ * tooltip by then.
+ *
+ * ```js
+ * action.addEventListener('click', () => {
+ *   tooltip.close();
+ *   dialog.showModal();
+ * });
+ * ```
+ *
  * The anchor's `ariaDescribedByElements` is the slotted subhead and text, so a
  * screen reader reads them with the anchor, while the tooltip is closed too.
  * An anchor that has the page's `aria-describedby` or
