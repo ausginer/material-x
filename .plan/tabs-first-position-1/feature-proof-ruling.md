@@ -75,6 +75,24 @@ Each is right by the decisions, as the feature proof says. #1233 now names cases
 
 **A recheck follows,** in the three engines: the change of the bar, the new rows and their mutations, the reviewer's cases "visitor", "shorter" and "scrolled by the visitor", and #1174's rows of the site. In WebKit the row of `proof-3` runs often enough to meet a frame without the sheet. The proof of #1233 stands while the code of the indicator doesn't change.
 
+## A frame that doesn't come
+
+Ruled 2026-12-29 by another architect, on the implementer's question at `2f711e512`, on the coordinator's task. In one task, a page selects a tab of a drawn bar, leaves it and appends a selected one, and nothing asks for a frame after that. WebKit sometimes draws the appended tab without its sheet and then draws no other frame. The bar waits at its start, with the selected tab out of view: in 26 of 120 readings, and in 192 of 250 of another run ([readings](checks/idle-page.txt)).
+
+**The bar asks for no frame,** by [`RD-270`](../decisions/RD-270.md)'s second ruling of 2026-12-29. The code doesn't change.
+
+- **The decision holds.** The first frame is the one that draws the tab with its sheet, and it hasn't come. When it comes, it shows the tab, in each of these readings.
+- **It isn't worse than `f22b69630`,** which never shows the tab after these steps, in 250 of 250.
+- **#1234's main case doesn't have it:** the page created the tab before the container, and it joins in a frame's callback. I read 20 pages that ask for no frame ([readings](checks/idle-first-in-page.txt), [probe](probes/idle-first-in-page.browser.test.ts.txt)). WebKit left the sheet out in 14, and drew the next frame without being asked. The bar showed the tab in all 20, and with the tabs' source of `f22b69630` it stayed cut off in 18.
+- **The step alone isn't enough.** In 60 more pages the tab also joins in a frame's callback, and the page created it after the container, or selects and leaves another tab first, or both. WebKit left the sheet out in 32, and the bar showed the tab in all 60.
+- **Without the tab that the page selects and leaves,** the implementer read it in none of 400.
+
+**Rejected: the bar asks for frames while the selected tab has no sheet.** The implementer would take this, because the bar draws no scrollbar and the selected tab is out of sight. One request showed 48 of 49 such tabs. Asking until the sheet is there needs an end for a hidden tab, which never has a box. No row would fail each time without that code, and the missing frame was read only in Playwright's headless WebKit.
+
+**The rows** ask for frames until the selected tab has its sheet, and #1234 says so. No row is owed for this case.
+
+**Not read:** Safari itself, a page that isn't in an iframe, the painted pixels, and whether other elements are drawn without their sheet in the same way.
+
 ## Not read
 
 - Safari itself, and the painted pixels.
