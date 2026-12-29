@@ -1,18 +1,19 @@
 /**
- * `/spec/manifest.json`: the spec copy's pages for a tool, in the order of
- * the copy's index (`repo:RD-162` property 10). It leaves out the copy's own
- * manifest's internal fields, such as its content files and timestamps.
+ * `/material-x/spec/manifest.json`: the spec copy's pages for a tool, in the
+ * order of the copy's index (`repo:RD-162` property 10). It leaves out the
+ * copy's own manifest's internal fields, such as its content files and
+ * timestamps.
  */
 import { createHash } from 'node:crypto';
 import type { APIRoute } from 'astro';
-import { absoluteURL } from '../../spec/addresses.ts';
+import { absoluteURL } from '../../../spec/addresses.ts';
 import {
   LICENSE_URL,
   markdownPath,
   pagePath,
   readPageFile,
   readSpecCopy,
-} from '../../spec/copy.ts';
+} from '../../../spec/copy.ts';
 
 /** The format's version, raised when a field changes meaning or goes. */
 const VERSION = 1;

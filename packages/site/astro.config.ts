@@ -5,20 +5,19 @@ import { iconCheckIntegration } from './src/fonts/icon-check.ts';
 import { fontLicensesIntegration } from './src/fonts/licenses.ts';
 import { renderPickerMotion } from './src/picker/motion.ts';
 import { previewIntegration } from './src/preview/integration.ts';
+import { redirectsIntegration } from './src/redirects/integration.ts';
 import { sitemapIntegration } from './src/sitemap.ts';
 import { snapshotIntegration } from './src/snapshot/integration.ts';
 import { specHastPlugins, specMdastPlugins } from './src/spec/markdown.ts';
 
-const site = 'https://ausginer.github.io';
-const base = '/material-x/';
+const site = 'https://ydinjs.ausginer.com';
 
-// Static pages under the Pages base, each at `<route>/index.html`. The pages
+// Static pages at the root of the site's domain, each at `<route>/index.html`. The pages
 // ship no Astro client runtime (`repo:RD-134`, `repo:RD-138`): the
 // integrations run at the end of the build, and add no client code. The check
 // of the icons reads the pages before the snapshot changes them.
 const config: AstroUserConfig = defineConfig({
   site,
-  base,
   trailingSlash: 'always',
   output: 'static',
   build: { format: 'directory' },
@@ -29,12 +28,13 @@ const config: AstroUserConfig = defineConfig({
     previewIntegration(),
     sitemapIntegration(),
     snapshotIntegration(),
+    redirectsIntegration(),
   ],
   // The site's transforms of the spec copy's pages (`repo:RD-162` property 3).
   markdown: {
     processor: satteri({
       mdastPlugins: specMdastPlugins,
-      hastPlugins: specHastPlugins(new URL(base, site)),
+      hastPlugins: specHastPlugins(new URL(site)),
       // The copy's text as it writes it, quotes and apostrophes too.
       features: { smartPunctuation: false },
     }),

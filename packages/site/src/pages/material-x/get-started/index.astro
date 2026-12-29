@@ -1,7 +1,7 @@
 ---
 /** Get started (`repo:RD-173` property 10). */
-import LinkCards from '../../cards/LinkCards.astro';
-import CodeCard from '../../code/CodeCard.astro';
+import LinkCards from '../../../cards/LinkCards.astro';
+import CodeCard from '../../../code/CodeCard.astro';
 import {
   FRAMEWORK_SNIPPETS,
   IMPORT_SNIPPETS,
@@ -9,11 +9,11 @@ import {
   THEME_SNIPPETS,
   USE_SNIPPETS,
   type Snippet,
-} from '../../code/snippets.ts';
-import Page from '../../layouts/Page.astro';
-import { readPreReleaseCopy } from '../../packages/pre-release.ts';
-import { GET_STARTED, REPOSITORY_URL } from '../../site.ts';
-import '../../styles/get-started.styles.css';
+} from '../../../code/snippets.ts';
+import Page from '../../../layouts/Page.astro';
+import { readPreReleaseCopy } from '../../../packages/pre-release.ts';
+import { GET_STARTED, REPOSITORY_URL } from '../../../site.ts';
+import '../../../styles/get-started.styles.css';
 
 const { banner, install } = await readPreReleaseCopy();
 
@@ -59,13 +59,13 @@ const NEXT = [
     icon: 'widgets',
     title: 'Components',
     text: 'Every element, with a live playground.',
-    path: 'components/',
+    path: 'material-x/components/',
   },
   {
     icon: 'menu_book',
     title: 'Spec',
     text: 'Material 3, as Markdown with tokens.',
-    path: 'spec/',
+    path: 'material-x/spec/',
   },
   {
     icon: 'auto_stories',
@@ -119,5 +119,5 @@ const NEXT = [
   </section>
 </Page>
 <script>
-  import '../../get-started/get-started-entry.ts';
+  import '../../../get-started/get-started-entry.ts';
 </script>

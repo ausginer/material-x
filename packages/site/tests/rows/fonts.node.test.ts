@@ -21,6 +21,7 @@ import {
 import {
   DIST,
   ENGINE,
+  isRedirect,
   launchBrowser,
   openPage,
   readBuiltFile,
@@ -35,11 +36,11 @@ process.env['PW_TEST_SCREENSHOT_NO_FONTS_READY'] = '1';
 /** The pages whose text the rows read, one for each layout of the site. */
 const PATHS = [
   '',
-  'get-started/',
-  'components/',
+  'material-x/get-started/',
+  'material-x/components/',
   'roadmap/',
-  'spec/',
-  'spec/components/navigation-rail/',
+  'material-x/spec/',
+  'material-x/spec/components/navigation-rail/',
 ];
 
 const isFont = (path: string) => path.endsWith('.woff2');
@@ -292,7 +293,10 @@ const readFrames = (page: Page) => page.evaluate(() => window.__fontFrames!);
 describe("FN1: every font is the site's", () => {
   it('should name no other origin for a font or for a style sheet, and open no connection to one ahead of time, on any page', async () => {
     const files = (await readdir(DIST, { recursive: true })).filter(
-      (file) => /\.(?:html|css)$/u.test(file) && !file.startsWith('pagefind'),
+      (file) =>
+        /\.(?:html|css)$/u.test(file) &&
+        !file.startsWith('pagefind') &&
+        !isRedirect(file),
     );
 
     expect(files.length).toBeGreaterThan(80);
@@ -314,7 +318,7 @@ describe("FN1: every font is the site's", () => {
         file,
       ).toEqual([]);
       expect(
-        faces.filter(([face]) => !face.includes('src:url(/material-x/_astro/')),
+        faces.filter(([face]) => !face.includes('src:url(/_astro/')),
         file,
       ).toEqual([]);
 
@@ -381,14 +385,14 @@ describe("FN1: every font is the site's", () => {
 
 describe('FN2: no font moves the page', () => {
   for (const [path, width] of [
-    // At these widths, / and /get-started/ move in every engine when the three
-    // text fonts replace their fallbacks late together. Roboto Flex moves
-    // nothing here when it alone is late.
-    ['', 1000],
-    ['get-started/', 700],
+    // At these widths, / and /material-x/get-started/ move in every engine when
+    // the three text fonts replace their fallbacks late together. Roboto Flex
+    // moves nothing here when it alone is late.
+    ['material-x/', 1000],
+    ['material-x/get-started/', 700],
     ['roadmap/', 1280],
-    ['spec/', 1280],
-    ['spec/components/navigation-rail/', 700],
+    ['material-x/spec/', 1280],
+    ['material-x/spec/components/navigation-rail/', 700],
   ] as const) {
     for (const [when, delay] of [
       ['within the limit', 1000],
@@ -494,8 +498,9 @@ describe('FN3: the text without an answer', () => {
 });
 
 describe('FN4: the wait', () => {
-  // `/get-started/` has a selected tab, whose bar is visible in its own root.
-  for (const path of ['', 'get-started/']) {
+  // `/material-x/get-started/` has a selected tab, whose bar is visible in its
+  // own root.
+  for (const path of ['material-x/', 'material-x/get-started/']) {
     it(`should draw the surface alone on /${path} for 200 ms, and then the moving indicator`, async () => {
       await withPage(
         path,
@@ -852,9 +857,9 @@ describe('FN9: reduced motion', () => {
     );
   });
 
-  it('should give each indicator of /components/loading-indicator/ the rotation alone with scripts disabled', async () => {
+  it('should give each indicator of /material-x/components/loading-indicator/ the rotation alone with scripts disabled', async () => {
     await withPage(
-      'components/loading-indicator/',
+      'material-x/components/loading-indicator/',
       { context: { javaScriptEnabled: false, reducedMotion: 'reduce' } },
       async (page) => {
         await page.waitForLoadState();
@@ -898,9 +903,19 @@ describe("FN10: the document's sheets", () => {
 describe("FN11: the display text's letters", () => {
   for (const [place, selector, pseudo, paths] of [
     ['the page titles', 'main h1', null, PATHS],
-    ["Home's figures", '.why-figures strong', null, ['']],
-    ['the coverage figures', '.coverage-counts strong', null, ['', 'roadmap/']],
-    ['the step numbers', '.steps > li', '::before', ['get-started/']],
+    ["Home's figures", '.why-figures strong', null, ['material-x/']],
+    [
+      'the coverage figures',
+      '.coverage-counts strong',
+      null,
+      ['material-x/', 'roadmap/'],
+    ],
+    [
+      'the step numbers',
+      '.steps > li',
+      '::before',
+      ['material-x/get-started/'],
+    ],
   ] as const) {
     for (const width of [360, 1280]) {
       it(`should give ${place} Roboto Flex at weight 680 with a tracking of -0.02em at ${width}px`, async () => {
@@ -943,9 +958,9 @@ describe("FN11: the display text's letters", () => {
 });
 
 describe('#860: an address with a fragment', () => {
-  /** A heading of `/spec/` below the first screen. */
+  /** A heading of `/material-x/spec/` below the first screen. */
   const readId = async () => {
-    const html = await readBuiltFile('spec/index.html');
+    const html = await readBuiltFile('material-x/spec/index.html');
 
     return [
       ...html
@@ -958,9 +973,9 @@ describe('#860: an address with a fragment', () => {
       () => document.querySelector(':target')!.getBoundingClientRect().top,
     );
   /**
-   * Opens `/spec/` at the address of the heading `id` with the text fonts
-   * held by `hold`, without `withPage`'s record of each frame: its reads of the
-   * layout in every frame change when WebKit scrolls to the heading.
+   * Opens `/material-x/spec/` at the address of the heading `id` with the text
+   * fonts held by `hold`, without `withPage`'s record of each frame: its reads
+   * of the layout in every frame change when WebKit scrolls to the heading.
    */
   const read = async (
     id: string,
@@ -986,7 +1001,9 @@ describe('#860: an address with a fragment', () => {
 
         requestAnimationFrame(record);
       });
-      await page.goto(`${server.url}spec/#${id}`, { waitUntil: 'commit' });
+      await page.goto(`${server.url}material-x/spec/#${id}`, {
+        waitUntil: 'commit',
+      });
       await inspect(page);
     } finally {
       await Promise.all([page.context().close(), server.close()]);
@@ -1120,7 +1137,7 @@ describe('#895: a wait that ends before the first frame', () => {
       });
 
       const start = Date.now();
-      await page.goto(server.url, { waitUntil: 'commit' });
+      await page.goto(`${server.url}material-x/`, { waitUntil: 'commit' });
       await page.waitForLoadState('domcontentloaded');
 
       const readPaint = () =>

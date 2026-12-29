@@ -138,7 +138,7 @@ async function leaveAndReturn(
   path: string,
   change: (page: Page) => Promise<void> | void = () => {},
 ): Promise<void> {
-  await page.goto(`${server.url}components/`);
+  await page.goto(`${server.url}material-x/components/`);
   await waitForChrome(page);
   await change(page);
   await page.goBack({ waitUntil: 'commit' });
@@ -256,7 +256,7 @@ function readAllControls(
 
 /** Home, with the picker's popover mounted, and a page without either. */
 const PAGES = [
-  { path: '', controls: ['#picker', '.recolor'] },
+  { path: 'material-x/', controls: ['#picker', '.recolor'] },
   { path: 'roadmap/', controls: [] },
 ] as const;
 
@@ -364,7 +364,7 @@ describe.runIf(ENGINE === 'chromium')(
     });
 
     it('should keep a theme and a scheme picked on it at / without storage', async () => {
-      const page = await open('', denyStorage);
+      const page = await open('material-x/', denyStorage);
       const requests: string[] = [];
 
       try {
@@ -399,7 +399,7 @@ describe.runIf(ENGINE === 'chromium')(
     });
 
     it('should keep the default theme picked on it after another at / without storage', async () => {
-      const page = await open('', denyStorage);
+      const page = await open('material-x/', denyStorage);
       const requests: string[] = [];
 
       try {
