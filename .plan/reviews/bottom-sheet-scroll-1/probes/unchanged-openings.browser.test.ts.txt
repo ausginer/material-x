@@ -1,0 +1,52 @@
+/**
+ * Probe of the feature proof of #1244: the openings that stay as they are, the documentation's snippet, a
+ * reopening during the closing, and a busy main thread.
+ *
+ * Copy it to packages/material-x/tests/bottom-sheet/zz-probe.browser.test.ts. Every case "fails" with its
+ * reading. Run it in packages/material-x, once for each engine:
+ *
+ * MX_TEST_ENGINES=webkit aube exec vitest run -c vitest.config.ts --reporter=json tests/bottom-sheet/zz-probe.browser.test.ts
+ */
+import '../../src/dialog/dialog.ts';
+import { afterEach, it } from 'vitest';
+import { page } from 'vitest/browser';
+import '../../src/bottom-sheet/bottom-sheet.ts';
+import '../../src/side-sheet/side-sheet.ts';
+import '../../src/text-field/text-field.ts';
+import '../../src/text-field/multiline-text-field.ts';
+import '../../src/button/button.ts';
+import '../../src/button/icon-button.ts';
+import '../../src/button/switch-button.ts';
+import '../../src/button/split-button.ts';
+import '../../src/chip/assist-chip.ts';
+import '../../src/fab/fab.ts';
+import '../../src/switch/switch.ts';
+import '../../src/list/list-button-item.ts';
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+const frame = () => new Promise((r) => requestAnimationFrame(r));
+afterEach(() => { document.body.replaceChildren(); document.body.removeAttribute('style'); document.documentElement.removeAttribute('style'); window.scrollTo(0, 0); });
+const say = (s: string) => { const e = new Error(s); e.stack = s; throw e; };
+
+const GAP = '<div style="height:1200px">text</div>';
+const LINES = 'A line of a long text.\n'.repeat(60);
+const inner = () => { let a: any = document.activeElement; while (a?.shadowRoot?.activeElement) a = a.shadowRoot.activeElement; return a as HTMLElement; };
+const K: Record<string, string> = {
+  'deep <button>': GAP + '<button id="x">Accept</button>' + GAP,
+  'deep mx-button': GAP + '<mx-button id="x">Accept</mx-button>' + GAP,
+  'input, selected': '<input id="x" value="abcdef">',
+  'deep input, selected': GAP + '<input id="x" value="abcdef">' + GAP,
+  'textarea, caret at the end': '<textarea id="x"></textarea>',
+  'text alone': '<p id="x">text</p>',
+};
+const prepare = (x: any) => { if (x.localName === 'input') x.setSelectionRange(1, 3); if (x.localName === 'textarea') { x.value = LINES; x.setSelectionRange(LINES.length, LINES.length); } };
+const place = (tag: string, html: string) => tag === 'mx-dialog'
+  ? '<div style="inline-size:3000px;block-size:3000px"></div><mx-dialog>' + html + '</mx-dialog>'
+  : '<header style="block-size:64px"></header><div style="display:flex;align-items:flex-start"><main style="flex:1;block-size:3000px"></main><div style="position:sticky;top:0;display:flex;block-size:100vh"><mx-side-sheet>' + html + '</mx-side-sheet></div></div>';
+async function setup(html: string, tag: string) { await page.viewport(1000, 600); document.body.style.margin = '0'; document.body.innerHTML = html; await wait(60); return document.querySelector(tag) as any; }
+function reading(h: any) { const c = h.shadowRoot.querySelector('.content') as HTMLElement; const v = c.getBoundingClientRect(); const f = inner(); const b = f.getBoundingClientRect(); return 'page ' + Math.round(scrollX) + ',' + Math.round(scrollY) + ', focus on ' + f.localName + ' ' + Math.round(b.top) + '..' + Math.round(b.bottom) + ' in ' + Math.round(v.top) + '..' + Math.round(v.bottom) + ', content ' + Math.round(c.scrollTop) + ', own ' + (f.localName === 'textarea' ? Math.round(f.scrollTop) : '-'); }
+for (const [tag, m] of [['mx-dialog', 'showModal'], ['mx-side-sheet', 'show']] as const) for (const [k, html] of Object.entries(K)) it('unchanged | ' + tag + ' ' + m + ' | ' + k, async () => { const h = await setup(place(tag, html), tag); prepare(h.querySelector('#x')); h[m](); for (let i = 0; i < 20; i++) await frame(); await wait(700); say(reading(h)); });
+it('unchanged | mx-side-sheet show({ initial: true }) | input, selected', async () => { const h = await setup(place('mx-side-sheet', K['input, selected']!), 'mx-side-sheet'); prepare(h.querySelector('#x')); h.show({ initial: true }); await wait(500); say('page ' + scrollY + ', active ' + document.activeElement?.localName); });
+const PAGE = '<div style="inline-size:3000px;block-size:3000px"></div>';
+for (const [k, html] of [['input value in a form', '<form><input id="x" value="abcdef"></form>'], ['deep input value in a form', '<form>' + GAP + '<input id="x" value="abcdef">' + GAP + '</form>'], ['deep mx-text-field in a form, selected', '<form>' + GAP + '<mx-text-field id="x" value="abcdef"></mx-text-field>' + GAP + '</form>']] as const) for (const way of ['focus()', 'the snippet']) it('documentation | ' + k + ' | ' + way, async () => { const h = await setup(PAGE + '<mx-bottom-sheet>' + html + '</mx-bottom-sheet>', 'mx-bottom-sheet'); const x = h.querySelector('#x'); x.shadowRoot?.querySelector('input').setSelectionRange(1, 3); h.showModal(); if (way === 'focus()') x.focus(); else { x.focus({ preventScroll: true }); x.scrollIntoView({ block: 'nearest' }); } for (let i = 0; i < 20; i++) await frame(); await wait(700); say(reading(h)); });
+for (const tag of ['mx-bottom-sheet', 'mx-side-sheet']) it('reopened during the closing | ' + tag, async () => { const out = []; for (const at of [30, 100, 200]) { const h = await setup(PAGE + '<' + tag + '><input id="x" value="abcdef"></' + tag + '>', tag); prepare(h.querySelector('#x')); h.showModal(); await wait(700); h.close(); await wait(at); h.showModal(); for (let i = 0; i < 20; i++) await frame(); await wait(500); out.push(reading(h)); } say(out.join('\n    ')); });
+for (const tag of ['mx-bottom-sheet', 'mx-side-sheet']) for (const at of [0, 1, 2]) it('main thread busy for 80ms in frame ' + at + ' | ' + tag, async () => { const out = []; for (let k = 0; k < 4; k++) { const h = await setup(PAGE + '<' + tag + '><input id="x" value="abcdef"></' + tag + '>', tag); prepare(h.querySelector('#x')); h.showModal(); for (let i = 0; i < 30; i++) { if (i === at) { const t = performance.now(); while (performance.now() - t < 80); } await frame(); } out.push(scrollX + ',' + scrollY); } say('page ' + out.join(' ')); });
