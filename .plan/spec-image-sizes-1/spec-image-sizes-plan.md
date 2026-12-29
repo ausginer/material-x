@@ -43,3 +43,5 @@ The form of the code is the implementer's.
 3. Rows 1 to 3, and the mutations of the table, each of which fails its row.
 4. The three engines, one at a time, for the rows of _SP6_.
 5. `RD-282`'s status sentence, once the pull request has its number.
+
+The runs, the mutations and the heights of the built pages are in [`checks/rows.txt`](checks/rows.txt).
