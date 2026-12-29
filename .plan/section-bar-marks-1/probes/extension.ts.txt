@@ -1,0 +1,110 @@
+// What the section bar's script does on a built component page when something
+// else adds elements to the page (#1263), and what Home's recolor bar does.
+//
+// Copy it to a file that ends in .ts and run it with Node:
+//   node extension.ts <repository> <darkreader.js> <engine> [built|marked]
+// <repository> has a built packages/site/dist. <darkreader.js> is that file of
+// the npm package darkreader, whose dynamic theme is the extension's own.
+//
+// "built" serves the page as the build wrote it. "marked" gives the two style
+// elements an id in the served HTML, and makes the script find them by it.
+import { readFile } from 'node:fs/promises';
+import { createRequire } from 'node:module';
+
+const [, , root, darkReaderFile, engine, onlyMode] = process.argv;
+const { serveSite } = await import(`${root}/packages/site/tests/support/serve.ts`);
+const playwright = createRequire(`${root}/packages/site/package.json`)('playwright');
+const darkReader = await readFile(darkReaderFile, 'utf8');
+const site = await serveSite(`${root}/packages/site/dist`);
+
+// Each stands for an extension's script, which runs before the page's.
+const additions = {
+  none: '',
+  // A style after each style, as Dark Reader adds them.
+  'style after each style': `new MutationObserver((records) => {
+    for (const { addedNodes } of records) for (const node of addedNodes)
+      if (node.localName === 'style' && !('added' in node.dataset)) {
+        const style = document.createElement('style');
+        style.dataset.added = '';
+        node.after(style);
+      }
+  }).observe(document, { childList: true, subtree: true });`,
+  'Dark Reader': `${darkReader};(() => {
+    const enable = () => {
+      DarkReader.setFetchMethod(window.fetch);
+      DarkReader.enable({ brightness: 100, contrast: 90 });
+    };
+    if (document.documentElement) enable();
+    else new MutationObserver((_, observer) => {
+      if (document.documentElement) { observer.disconnect(); enable(); }
+    }).observe(document, { childList: true });
+  })();`,
+};
+const besideRecolor = `new MutationObserver((records) => {
+  for (const { addedNodes } of records) for (const node of addedNodes)
+    if (node.nodeType === 1 && node.classList.contains('recolor'))
+      node.after(document.createElement('span'));
+}).observe(document, { childList: true, subtree: true });`;
+
+const mark = (html) => {
+  const marked = html
+    .replace('<style>@media screen and (scripting:enabled){.section-bar', '<style id="hold">@media screen and (scripting:enabled){.section-bar')
+    .replace('<style>#playground{display:block}', '<style id="shown">#playground{display:block}')
+    .replace('document.currentScript.previousElementSibling', 'document.querySelector("#shown")')
+    .replace('rule.previousElementSibling.previousElementSibling.sheet', 'document.querySelector("#hold").sheet');
+  if (marked === html) throw new Error('nothing marked');
+  return marked;
+};
+const read = (page) => page.evaluate(() => {
+  const bar = document.querySelector('.section-bar');
+  return [
+    `opacity ${getComputedStyle(bar).opacity}`,
+    `shown ${[...document.querySelectorAll('.component-section')].filter((section) => getComputedStyle(section).display !== 'none').map(({ id }) => id).join()}`,
+    `tab ${[...bar.querySelectorAll('[aria-current]')].map((tab) => tab.getAttribute('href')).join()}`,
+  ].join('; ');
+});
+const browser = await playwright[engine].launch(engine === 'chromium' ? { channel: 'chromium' } : {});
+const open = async (script) => {
+  const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  await context.route(({ hostname }) => hostname !== '127.0.0.1', (route) => route.abort());
+  if (script) await context.addInitScript({ content: script });
+  const page = await context.newPage();
+  const errors = [];
+  page.on('pageerror', ({ message }) => errors.push(message));
+  return { context, page, errors };
+};
+
+for (const mode of onlyMode ? [onlyMode] : ['built', 'marked']) {
+  for (const [name, script] of Object.entries(additions)) {
+    for (const hash of ['', '#tokens', '#accessibility-title', '#no-such-id']) {
+      const { context, page, errors } = await open(script);
+      if (mode === 'marked') {
+        await context.route('**/components/buttons/', async (route) => {
+          const response = await route.fetch();
+          await route.fulfill({ response, body: mark(await response.text()) });
+        });
+      }
+      await page.goto(`${site.url}components/buttons/${hash}`);
+      await page.waitForTimeout(700);
+      const load = await read(page);
+      await page.locator('.section-bar mx-link-tab[href="#variants"]').click({ force: true });
+      await page.waitForTimeout(200);
+      const press = await read(page);
+      await page.goBack();
+      await page.waitForTimeout(200);
+      console.log(`${engine}, ${mode}, ${name}, ${hash || 'no fragment'}\n  load:             ${load}\n  press on Variants: ${press}\n  Back:             ${await read(page)}\n  errors:           ${errors.join(' | ') || 'none'}`);
+      await context.close();
+    }
+  }
+}
+
+for (const [name, script] of Object.entries({ ...additions, 'an element after the recolor bar': besideRecolor })) {
+  const { context, page, errors } = await open(script);
+  await page.goto(site.url);
+  await page.waitForTimeout(700);
+  console.log(`${engine}, Home, ${name}: controls ${await page.evaluate(() => getComputedStyle(document.querySelector('.recolor .controls')).display)}, errors ${errors.length}`);
+  await context.close();
+}
+
+await browser.close();
+await site.close();
