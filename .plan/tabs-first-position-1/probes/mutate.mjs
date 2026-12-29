@@ -11,42 +11,140 @@ const H = T + 'hooks/useBarScroll.ts';
 const M = [
   ['the source of f22b69630', 'f22b69630'],
   ['the source of 6262be76c', '6262be76c'],
-  ["the markup's item doesn't count as drawn", C, 'let marked = selectedInMarkup;', 'let marked = (selectedInMarkup, undefined as Element | undefined);'],
-  ["an item that joins at the end isn't compared with the markup's", C, 'append: join,', 'append: look,'],
-  ["the observer isn't disconnected before it observes again", C, "isn't reported again.\n    observer.disconnect();", "isn't reported again."],
-  ['no drawn item: the indicator is left as it is', C, 'if (item !== drawn) {', 'if (drawn && item !== drawn) {'],
-  ['a selection counts as drawn when the bar has a drawn item', C, 'latest = item;', 'latest = item; drawn &&= item;'],
-  ['a selection always counts as drawn', C, 'latest = item;', 'latest = item; drawn = item;'],
-  ['the drawn item moves from itself when it is selected again', C, 'if (item !== drawn) {', 'if (item.selected) {'],
-  ['a read keeps a drawn that has left the bar', C, 'drawn && !current.includes(drawn)', 'false'],
-  ['a read keeps a latest that has left the bar', C, 'latest && !current.includes(latest)', 'false'],
-  ['a tab without its sheet has a box for the bar', C, 'return box.width > 0 && getIndicatorBox().width === 0 ? undefined : box;', 'return getIndicatorBox().width < 0 ? undefined : box;'],
-  ["the indicator's frame gives the bar no position", C, '      takePosition();\n', ''],
-  ['an indicator without a box counts', C, 'entry!.contentRect.width > 0', 'entry'],
-  ['the bar also moves before its first frame', H, 'if (isStarted && isScrollable()) {\n        reveal();', "if (isScrollable()) {\n        reveal(isStarted ? undefined : 'instant');"],
-  ["the page's selection doesn't come before the visitor's place", H, 'isSelectedByPage() || bar.scrollLeft === 0', '(isSelectedByPage, bar.scrollLeft === 0)'],
-  ["no place is the visitor's", H, 'isSelectedByPage() || bar.scrollLeft === 0', '(isSelectedByPage, true)'],
-  ["the bar doesn't take over the declarative root's position", H, 'if (kept !== 0) {', 'if (kept < -1e9) {'],
+  [
+    "the markup's item doesn't count as drawn",
+    C,
+    'let marked = selectedInMarkup;',
+    'let marked = (selectedInMarkup, undefined as Element | undefined);',
+  ],
+  [
+    "an item that joins at the end isn't compared with the markup's",
+    C,
+    'append: join,',
+    'append: look,',
+  ],
+  [
+    "the observer isn't disconnected before it observes again",
+    C,
+    "isn't reported again.\n    observer.disconnect();",
+    "isn't reported again.",
+  ],
+  [
+    'no drawn item: the indicator is left as it is',
+    C,
+    'if (item !== drawn) {',
+    'if (drawn && item !== drawn) {',
+  ],
+  [
+    'a selection counts as drawn when the bar has a drawn item',
+    C,
+    'latest = item;',
+    'latest = item; drawn &&= item;',
+  ],
+  [
+    'a selection always counts as drawn',
+    C,
+    'latest = item;',
+    'latest = item; drawn = item;',
+  ],
+  [
+    'the drawn item moves from itself when it is selected again',
+    C,
+    'if (item !== drawn) {',
+    'if (item.selected) {',
+  ],
+  [
+    'a read keeps a drawn that has left the bar',
+    C,
+    'drawn && !current.includes(drawn)',
+    'false',
+  ],
+  [
+    'a read keeps a latest that has left the bar',
+    C,
+    'latest && !current.includes(latest)',
+    'false',
+  ],
+  [
+    'a tab without its sheet has a box for the bar',
+    C,
+    'return box.width > 0 && getIndicatorBox().width === 0 ? undefined : box;',
+    'return getIndicatorBox().width < 0 ? undefined : box;',
+  ],
+  [
+    "the indicator's frame gives the bar no position",
+    C,
+    '      takePosition();\n',
+    '',
+  ],
+  [
+    'an indicator without a box counts',
+    C,
+    'entry!.contentRect.width > 0',
+    'entry',
+  ],
+  [
+    'the bar also moves before its first frame',
+    H,
+    'if (isStarted && isScrollable()) {\n        reveal();',
+    "if (isScrollable()) {\n        reveal(isStarted ? undefined : 'instant');",
+  ],
+  [
+    "the page's selection doesn't come before the visitor's place",
+    H,
+    'isSelectedByPage() || bar.scrollLeft === 0',
+    '(isSelectedByPage, bar.scrollLeft === 0)',
+  ],
+  [
+    "no place is the visitor's",
+    H,
+    'isSelectedByPage() || bar.scrollLeft === 0',
+    '(isSelectedByPage, true)',
+  ],
+  [
+    "the bar doesn't take over the declarative root's position",
+    H,
+    'if (kept !== 0) {',
+    'if (kept < -1e9) {',
+  ],
   ['the first position is animated', H, "reveal('instant');", 'reveal();'],
-  ['every selection scrolls at once', H, '        reveal();', "        reveal('instant');"],
+  [
+    'every selection scrolls at once',
+    H,
+    '        reveal();',
+    "        reveal('instant');",
+  ],
 ];
-const FILES = ['tabs', 'link-tabs', 'tabs-reduced-motion'].map((name) => `tests/tabs/${name}.browser.test.ts`);
+const FILES = ['tabs', 'link-tabs', 'tabs-reduced-motion'].map(
+  (name) => `tests/tabs/${name}.browser.test.ts`,
+);
 
 const run = (engine) => {
-  const { stdout, stderr } = spawnSync('aube', ['exec', '--', 'vitest', 'run', '-c', 'vitest.config.ts', ...FILES], {
-    cwd: 'packages/material-x',
-    encoding: 'utf8',
-    maxBuffer: 1e9,
-    env: { ...process.env, MX_TEST_ENGINES: engine },
-  });
+  const { stdout, stderr } = spawnSync(
+    'aube',
+    ['exec', '--', 'vitest', 'run', '-c', 'vitest.config.ts', ...FILES],
+    {
+      cwd: 'packages/material-x',
+      encoding: 'utf8',
+      maxBuffer: 1e9,
+      env: { ...process.env, MX_TEST_ENGINES: engine },
+    },
+  );
   const text = (stdout + stderr).replace(/\x1b\[[0-9;]*m/g, '');
   // Rows that fail alike are listed together, with their error after them.
   const rows = text
     .split('\n')
     .filter((line) => /^\s*FAIL |^\w*Error: /.test(line))
-    .map((line) => line.replace(/^\s*FAIL\s+(\|[^|]*\|)?\s*/, 'FAIL ').replace(/^FAIL tests\/tabs\/[\w.-]+(:\d+)* > /, 'FAIL '));
+    .map((line) =>
+      line
+        .replace(/^\s*FAIL\s+(\|[^|]*\|)?\s*/, 'FAIL ')
+        .replace(/^FAIL tests\/tabs\/[\w.-]+(:\d+)* > /, 'FAIL '),
+    );
 
-  return [/^\s*Tests .*/m.exec(text)?.[0].trim() ?? 'NO RESULT ' + text.slice(-600), ...rows].join('\n');
+  return [
+    /^\s*Tests .*/m.exec(text)?.[0].trim() ?? 'NO RESULT ' + text.slice(-600),
+    ...rows,
+  ].join('\n');
 };
 
 for (const engine of engines.split(',')) {
@@ -75,7 +173,10 @@ for (const engine of engines.split(',')) {
         result = 'NOT ONE PLACE';
       } else {
         try {
-          writeFileSync(path, source.replace(from, () => to));
+          writeFileSync(
+            path,
+            source.replace(from, () => to),
+          );
           result = run(engine);
         } finally {
           writeFileSync(path, source);
