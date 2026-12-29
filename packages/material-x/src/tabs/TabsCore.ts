@@ -120,7 +120,9 @@ export function useTabsBehavior(
 
   const change = (item: TabItem) => {
     if (item.selected && !selected.has(item)) {
-      if (shown && shown !== item) {
+      // Another container can hold `shown` since the last read, and its box is
+      // then in that container's bar.
+      if (shown && shown !== item && items.get().includes(shown)) {
         items
           .actionsOf(item)
           .moveIndicatorFrom(items.actionsOf(shown).getIndicatorBox());

@@ -380,6 +380,26 @@ describe('mx-tabs indicator motion', () => {
     },
   );
 
+  it.each(['tabs', 'link-tabs'] as const)(
+    'should start no motion when the page moves the selected tab to another mx-%s and selects another tab in one task (#1218)',
+    async (kind) => {
+      const { items } = await createTabs({ kind, selected: 0, width: 800 });
+      const other = await createTabs({ kind, width: 800 });
+      const rest = indicatorOf(items[2]!).getBoundingClientRect().width;
+
+      other.tabs.append(items[0]!);
+      items[2]!.toggleAttribute('selected', true);
+
+      // The moved tab has a box in the other bar, which a motion could start
+      // from.
+      expect([
+        indicatorOf(items[0]!).getBoundingClientRect().width > 0,
+        animationsOf(items[2]!),
+        indicatorOf(items[2]!).getBoundingClientRect().width,
+      ]).toEqual([true, [], rest]);
+    },
+  );
+
   it('should start no motion when the page hides and shows the selected tab', async () => {
     const { items } = await createTabs({ selected: 0, width: 800 });
     select(items, items[2]!);
