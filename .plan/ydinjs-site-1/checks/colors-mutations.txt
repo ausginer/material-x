@@ -1,0 +1,29 @@
+The mutations of unit B's rows (#1248), Chromium, 2026-12-29.
+Each one is an edit of the site, a build of the project pages from it, and a run
+of the row's tests in packages/site/tests/rows/project-colors.node.test.ts. The
+edit is then taken back. Without a mutation the file passes, 38 of 38.
+
+Mutation, and the tests that failed
+-----------------------------------
+B-1  drag's angle 201 in place of 200
+     1: the decision's color from each seed
+B-2  the head's script gives every project Material X's stored colors
+     6: a stored pick, light and dark, for box-quad, drag and core
+B-2  the root doesn't name its project
+     12: with a pick and without, light and dark, for box-quad, drag and core
+B-3  the projects' rules match the root alone
+     2: a part's material-x element, with a pick and without
+B-4  the pick is stored under a key of the page's project
+     1: one pick on drag's page and then box-quad's
+B-5  the names of the entry's projects aren't checked
+     4: an entry without a project, for each project
+B-5  the colors of core aren't checked
+     1: a value that is CSS, for core
+B-6  drag's swatch has a side of 44px, as Material X's has
+     1: drag's swatches at any turn
+B-6  drag's swatch has a side of 52px, near the board's
+     1: drag's swatches at any turn
+B-6  a swatch's name has the project's color alone
+     3: the names, for box-quad, drag and core
+B-7  the palette icon's script loads the picker with the page
+     1: nothing requested before a press
