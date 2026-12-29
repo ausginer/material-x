@@ -1,0 +1,11 @@
+import {pw,doc,src,engines} from '../lib.mjs';
+const pi='<mx-linear-progress-indicator value=.5></mx-linear-progress-indicator>';
+const grid=g=>'<div id=g style="display:grid;grid-template-columns:'+g+';width:200px">'+pi+'<span>label</span></div>';
+const w=p=>p.evaluate(()=>document.querySelector('#g>*').getBoundingClientRect().width.toFixed(1));
+for(const n of ['webkit','chromium']){const b=await pw[n].launch();for(const v of ['base','head'])for(const g of ['1fr 1fr','auto 1fr','100px 1fr']){const o=[];
+ let p=await b.newPage();await p.setContent(doc(v,grid(g)));await p.waitForTimeout(500);o.push('upgraded after the parse '+await w(p));await p.close();
+ p=await b.newPage();await p.setContent('<!doctype html><script>'+src(v).replaceAll('</script','<\\/script')+'</script><body>'+grid(g));await p.waitForTimeout(500);o.push('defined before '+await w(p));await p.close();
+ p=await b.newPage();await p.setContent('<!doctype html><script>'+src(v).replaceAll('</script','<\\/script')+'</script><body>');await p.evaluate(h=>{document.body.innerHTML=h},grid(g));await p.waitForTimeout(500);o.push('inserted later '+await w(p));await p.close();
+ console.log(n,v,g,o.join(' | '));}
+ await b.close();}
+for(const n of engines){const b=await pw[n].launch();for(const v of ['base','head'])for(const o of ['auto','hidden']){const p=await b.newPage();await p.setContent(doc(v,'<button id=a>a</button><mx-linear-progress-indicator id=m value=.5 style="overflow:'+o+';width:30px"></mx-linear-progress-indicator><button id=z>z</button>'));await p.waitForTimeout(150);await p.focus('#a');await p.keyboard.press('Tab');console.log(n,v,'overflow:'+o,'Tab from a goes to',await p.evaluate(()=>document.activeElement.id));await p.close();}await b.close();}
