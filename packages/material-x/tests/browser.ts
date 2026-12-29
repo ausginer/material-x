@@ -39,8 +39,9 @@ export async function nextFrame(): Promise<void> {
  */
 export async function resizeObserved(): Promise<void> {
   await new Promise<void>((resolve) => {
-    // An observer's first report comes in the frame that it starts observing
-    // in, after the reports of the observers that were observing already.
+    // This observer is created in the call, so in every browser its first
+    // report comes in the frame that it starts observing in, after the reports
+    // of the observers that were observing already.
     const observer = new ResizeObserver(() => {
       observer.disconnect();
       resolve();

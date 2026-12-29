@@ -32,7 +32,9 @@ Written on 2026-12-29, on `repo/test-texts-1` from `2b1ffdacf`, for #1231 r0 and
 | Is created after the call | after | after | after |
 | Reports a size that another observer's callback changed | after | after | after |
 
-The fourth line agrees with the readings that the issue names. The old comment was also wrong in the fifth line, for Firefox and WebKit, and in the last line, for all three. The new comment states each line that comes later, and the comment inside the helper no longer says that the newest observer's callback comes last.
+The fourth line agrees with the readings that the issue names. The old comment was also wrong in the fifth line, for Firefox and WebKit, and in the last line, for all three. The new comment states each line that comes later.
+
+**The comment inside the helper** speaks of the helper's own observer alone, which is created in the call: its first report comes after those of the observers that were observing already, in the three engines. That doesn't hold for every observer that starts observing. One that was created earlier and observes for the first time reports before them in Chromium, and one that disconnected and observes again does so in Chromium and WebKit ([the review's readings](../reviews/test-texts-1/checks/resize-observers.txt), its finding `reviewer-1`).
 
 **No row changes.** The helper's code is as it was.
 
