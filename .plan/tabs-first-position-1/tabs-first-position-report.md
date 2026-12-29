@@ -1,6 +1,6 @@
 # The tabs' indicator and the bar's first position wait for the frame that draws the selected tab (#1233, #1234)
 
-Contracts: [#1233](https://github.com/ausginer/material-x/issues/1233) and [#1234](https://github.com/ausginer/material-x/issues/1234), both at revision 0, with [`repo:RD-160`](../decisions/RD-160.md) property 8 and its second ruling of 2026-12-28, and [`repo:RD-270`](../decisions/RD-270.md) properties 2 to 4 and their ruling of that day. The base is `f22b69630`.
+Contracts: [#1233](https://github.com/ausginer/material-x/issues/1233) and [#1234](https://github.com/ausginer/material-x/issues/1234), both at revision 1, with [`repo:RD-160`](../decisions/RD-160.md) property 8 and [`repo:RD-270`](../decisions/RD-270.md) properties 2 to 4, and their rulings of 2026-12-28 and 2026-12-29. The base is `f22b69630`. The first position is as the [ruling](feature-proof-ruling.md) on the [feature proof](../reviews/tabs-first-position-1/feature-proof-claude.md) asks, and `6262be76c` is the source that the feature proof read.
 
 ## The indicator (#1233)
 
@@ -13,25 +13,27 @@ The repair is in [`TabsCore.ts`](../../packages/material-x/src/tabs/TabsCore.ts)
 
 ## The first position (#1234)
 
-The repair is in [`useBarScroll.ts`](../../packages/material-x/src/tabs/hooks/useBarScroll.ts):
+The repair is in [`useBarScroll.ts`](../../packages/material-x/src/tabs/hooks/useBarScroll.ts). **Before its first frame, the bar doesn't move,** also when the page selects a tab. That is the first frame that draws the selected tab with its sheet: the bar waits while the tab has a box and its indicator has none. In that frame it decides once:
 
-- **The bar waits** while the selected tab has a box and its indicator has none, which is a tab without its sheet. The observer of the indicator then gives the bar its position, in the frame that draws the tab with its sheet.
-- **The bar keeps where it went itself** before its first position. At any other place, the visitor scrolled it, and it stays there. It used to take every place but the start for the visitor's.
-- **A selection by the page before the first position scrolls at once,** also where the page's bar scrolls smoothly. In WebKit, the animation was still under way in the first frame, and the tab was cut off there.
+- **It shows the selected tab** when the page selected that tab, or when the bar is at its start. The container knows the first from `latest`, which is empty again once that tab has left the bar.
+- **Otherwise it stays where it is,** because only the visitor or a script has moved it. After an upgrade, the bar first takes over the position of the declarative root, in the same frame.
+- **It has no animation,** also where the page's bar scrolls smoothly.
+
+So the bar has no position of its own to remember, and a tab that the page selected and left has no effect.
 
 ## Cases that the contracts don't name
 
-The architect may want each of these in a finding or a decision.
+#1233 now names cases 1, 4 and 5, and #1234 cases 2 and 3, as the [ruling](feature-proof-ruling.md#the-reports-five-cases) says. Cases 2 and 3 need no code of their own, because the bar doesn't move before its first frame.
 
 1. **A prerendered container whose selected tab isn't the first.** When the page selects another tab in the task of the upgrade, `main` has no motion, for both elements in the three engines. #1233 reads this case only for the first tab. `RD-160`'s ruling covers it, and it is repaired.
-2. **The page selects a tab, leaves it and appends a selected one, in one task, before the first position.** On `main` the bar stays at the tab that the page left. `RD-270`'s ruling covers it with _"A position that the bar took before that frame isn't the visitor's"_, and it is repaired.
+2. **The page selects a tab, leaves it and appends a selected one, in one task, before the first position.** On `main` the bar stays at the tab that the page left. `RD-270`'s ruling of 2026-12-29 covers it, and it is repaired.
 3. **The smooth scroll in WebKit,** above. `RD-270` property 2 covers it, and it is repaired.
 4. **The drawn tab is hidden, and the page selects two tabs in one task.** On `main` the motion starts at the first of the two, which nobody saw. It is repaired.
 5. **The page removes the former tab and selects one that is still in its own motion,** after the container has read the removal. On `main` that motion went on. It is repaired.
 
 ## Rows
 
-Thirty-two rows are new, 175 in the three files. All but the two of _a former tab without a box_ are for each element.
+Forty-four rows are new, 187 in the three files. All but the two of _a former tab without a box_ are for each element.
 
 | Row | From | On `f22b69630` |
 | --- | --- | --- |
@@ -49,9 +51,19 @@ Thirty-two rows are new, 175 in the three files. All but the two of _a former ta
 | A tab without its sheets for a frame | #1234 | Fails |
 | The same, selected again without them | This unit | Fails |
 | The same, and the visitor scrolls before the sheets | `RD-270` property 3 | Passes, a guard |
-| A tab left in the task that appends a selected one | This unit, case 2 | Fails |
-| A first selection in a bar that scrolls smoothly | This unit, case 3 | Fails in WebKit alone |
+| A tab left in the task that appends a selected one | #1234, case 2 | Fails |
+| A tab removed in the task that appends a selected one | #1234, `proof-4` | Fails |
+| The last tab selected, and all replaced by fewer | #1234, `proof-2` | Fails |
+| A scrolled bar, and a tab in view left in the task that appends a selected one | #1234, `proof-1` | Passes |
+| The same with a tab out of view | #1234 | Fails |
+| A scrolled bar, and a selected tab without its sheets for a frame | #1234 | Fails |
+| An upgrade of a scrolled bar, and a tab in view replaced by a selected one | #1234, `proof-1` | Passes |
+| A first selection in a bar that scrolls smoothly | #1234, case 3 | Fails in WebKit alone |
 | A later selection in a bar that scrolls smoothly | This unit | Not run there |
+
+On `6262be76c`, four of them fail, for each element: the fewer tabs, the two of a scrolled bar with a tab that the page left, and the upgrade. The others pass, as #1234 says.
+
+**The row of `proof-3`,** the first of these, now reads the first frame that has the tab's sheet, through `indicatorLaidOut()` in [`tabs.fixtures.ts`](../../packages/material-x/tests/tabs/tabs.fixtures.ts). So does every other row of the group _the first frame of a scrollable_ that reads the first frame of a selected tab. One of them waited for a later task, because #1234 said that a tab isn't hit there. The wait is gone.
 
 **Older rows that changed.** Their fixture now waits until a frame has drawn the selected tab, through `createDrawnTabs()` in [`tabs-reduced-motion.browser.test.ts`](../../packages/material-x/tests/tabs/tabs-reduced-motion.browser.test.ts). `createTabs()` itself didn't change, because the rows of the first frame need it as it is. Two rows also wait for a frame after each of their selections, because they read a motion that starts at a tab in its own motion, and the visitor must have seen that tab:
 
@@ -60,34 +72,34 @@ Thirty-two rows are new, 175 in the three files. All but the two of _a former ta
 
 ## Mutations
 
-In Chromium, unless the table names an engine ([readings](checks/mutations.txt)). The first group ran at `2c4676569` with 167 rows, and the second with 173 or 175.
+In Chromium, unless the table names an engine, with 187 rows at `3184ed68e` ([readings](checks/mutations.txt), [script](probes/mutate.mjs)).
 
 | Mutation | Failing rows |
 | --- | --: |
-| The source of `f22b69630`, 173 rows | 18, and 20 in WebKit |
+| The source of `f22b69630` | 26, also in Firefox, and 28 in WebKit |
+| The source of `6262be76c` | 8 in each engine |
 | The markup's item doesn't count as drawn, so only frames since the upgrade do | 4 |
 | An item that joins at the end isn't compared with the markup's | 2 |
 | The observer isn't disconnected before it observes again | 5 |
 | No drawn item: the indicator is left as it is | 1 |
-| A selection counts as drawn when the bar has a drawn item | 1 |
-| A selection always counts as drawn | 3 |
-| A tab without its sheet has a box for the bar | 4 |
-| The indicator's frame gives the bar no position | 4 |
-| An indicator without a box counts | 4 |
-| A read keeps a `latest` that has left the bar | 2 |
-| **The second group** |  |
+| A selection counts as drawn when the bar has a drawn item | 3 |
+| A selection always counts as drawn | 5 |
 | The drawn item moves from itself when it is selected again | 2 |
 | A read keeps a `drawn` that has left the bar | 2 |
-| The bar doesn't keep where it went itself | 2 |
-| Every place is the bar's own | 2 |
-| The first position is animated | 2 in WebKit |
-| Every selection scrolls at once | 2 |
-
-In the first group's run, four mutations failed nothing. Three of them are in the second group, with the rows that now catch them. The fourth, in which the observer didn't set `latest` too, showed code that nothing needs, and it is gone.
+| A read keeps a `latest` that has left the bar, which is `proof-4` | 2 |
+| A tab without its sheet has a box for the bar | 6 |
+| The indicator's frame gives the bar no position | 6 |
+| An indicator without a box counts | 4 |
+| The bar also moves before its first frame | 8 |
+| The page's selection doesn't come before the visitor's place | 2 |
+| No place is the visitor's | 8 |
+| The bar doesn't take over the declarative root's position | 2 |
+| The first position is animated | 4 |
+| Every later selection scrolls at once | 2 |
 
 ## Each case first in its page
 
-The probes of #1228's reviews, unchanged, with one page for each reading ([readings](checks/pages.txt)):
+The probes of #1228's reviews, unchanged, with one page for each reading ([readings](checks/pages.txt)). **They ran before the feature proof,** and weren't repeated on the bar's present code:
 
 | Engine | Pages | Readings of a motion that are as the rulings say | Tabs that stay cut off |
 | --- | --: | --: | --: |
@@ -99,22 +111,29 @@ In 48 of WebKit's 96 pages, the first frame drew the tab without its sheet.
 
 **A tab that the page appends and then selects in a frame's callback, in a bar that has its first position,** has its sheet at the selection in 48 WebKit pages of 48 ([probe](probes/select-appended.browser.test.ts.txt)). So `RD-270` property 1 needs no wait.
 
+## WebKit's frame without the sheet
+
+**The row of `proof-3`,** 160 times for each element in WebKit ([readings](checks/suites.txt), [probe](probes/row-first-sheet.browser.test.ts.txt)). The first frame had no sheet in 34 and in 89 of them. The former reading fails in each of these, and the present one passes in all 320.
+
+**A case that isn't covered:** after such a frame, WebKit can draw no other until something asks for one. In a page that asks for none, the bar then stays at its start, with the selected tab out of view ([readings](checks/idle-page.txt)). The architect ruled that the bar asks for no frame, and [`RD-270`](../decisions/RD-270.md) names the case. The rows ask for frames themselves.
+
 ## Suites
 
-The tabs' behavior files and visual contracts, and the shared files that use the tabs ([readings](checks/suites.txt)):
+([readings](checks/suites.txt))
 
-| Engine   | Passed | Skipped by an engine condition | Failed |
-| -------- | -----: | -----------------------------: | -----: |
-| Chromium |   1382 |                              0 |      0 |
-| Firefox  |   1191 |                            191 |      0 |
-| WebKit   |   1186 |                            196 |      0 |
+| Files | Engine | Passed | Skipped by an engine condition | Failed |
+| --- | --- | --: | --: | --: |
+| The tabs' behavior files and visual contracts, and the shared files that use the tabs | Chromium | 1394 | 0 | 0 |
+| The tabs' three behavior files | Firefox | 180 | 7 | 0 |
+| The same, in eight runs | WebKit | 175 | 12 | 0 |
 
-The site's six rows of a scrolled bar and rail before the upgrade pass in each engine. After these runs only a comment in `useBarScroll.ts` changed. Format, lint and typecheck of the package are clean, and the legacy scan finds nothing.
+After these runs only a comment in `tabs.fixtures.ts` changed. Format, lint and typecheck of the package are clean, and the legacy scan finds nothing.
 
-**Size:** `tabs/tabs` grows from 4211 to 4322 bytes, `tabs/link-tabs` from 3814 to 3945, and the complete package from 68043 to 68246. `tabs/tab` and `tabs/link-tab` lose 7 and 32.
+**Size:** `tabs/tabs` grows from 4211 to 4316 bytes, `tabs/link-tabs` from 3814 to 3956, and the complete package from 68043 to 68116. `tabs/tab` and `tabs/link-tab` lose 7 and 32.
 
 ## Not run
 
 - The other files of the package and of the site, which `verify` runs in Chromium.
+- The visual contracts and the shared files in Firefox and WebKit, and the site's rows of a scrolled bar, on the bar's present code.
 - Safari itself, and the painted pixels.
 - Why WebKit lays the tab out without its sheet wasn't read.

@@ -1,3 +1,31 @@
+# At 3184ed68e, 2026-12-29
+
+== packages/material-x: tests/tabs tests/parent-child.browser.test.ts tests/parent-child-sequences.browser.test.ts tests/roving-children.browser.test.ts tests/forwarded-slots.browser.test.ts tests/axe.browser.test.ts tests/forwarded-children.browser.test.ts tests/default-keywords.browser.test.ts tests/reduced-motion.browser.test.ts tests/core/hidden tests/first-paint.browser.test.ts
+chromium: Tests  1394 passed (1394)
+
+== the tabs' three behavior files
+firefox: Tests  180 passed | 7 skipped (187)
+webkit, each of eight runs: Tests  175 passed | 12 skipped (187)
+
+== the row of proof-3, probes/row-first-sheet.browser.test.ts.txt, webkit
+mx-tabs {
+ "one frame: sheet, shown | laid out: shown": 126,
+ "one frame: NO sheet, cut off | laid out: shown": 34
+}
+mx-link-tabs {
+ "one frame: NO sheet, cut off | laid out: shown": 89,
+ "one frame: sheet, shown | laid out: shown": 71
+}
+
+== size-limit in packages/material-x, bytes: f22b69630, and this unit
+tabs/tabs 4211 4316
+tabs/tab 5129 5122
+tabs/link-tabs 3814 3956
+tabs/link-tab 5188 5156
+complete 68043 68116
+
+# Before the feature proof, with the first version of the bar's code
+
 The rows at the commit that adds the rows for the smooth scroll, 2026-12-28, one engine at a time.
 
 == packages/material-x: tests/tabs tests/parent-child.browser.test.ts tests/parent-child-sequences.browser.test.ts tests/roving-children.browser.test.ts tests/forwarded-slots.browser.test.ts tests/axe.browser.test.ts tests/forwarded-children.browser.test.ts tests/default-keywords.browser.test.ts tests/reduced-motion.browser.test.ts tests/core/hidden tests/first-paint.browser.test.ts
