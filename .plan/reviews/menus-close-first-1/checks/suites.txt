@@ -1,0 +1,23 @@
+Read at d00cd2021 on 2026-12-29 and 2026-12-30, in Playwright's engines. "main" is the same probe with origin/main's src/menu, src/fab-menu and useCloseOnItemClick.ts.
+
+SUITE chromium {"m":10502,"s":723,"exit":0,"sum":"Test Files  37 passed (37) / Tests  2590 passed | 18 skipped (2608)","fails":[]}
+SUITE firefox {"m":9893,"s":1204,"exit":0,"sum":"Test Files  35 passed | 2 skipped (37) / Tests  2298 passed | 11 expected fail | 299 skipped (2608)","fails":[]}
+SUITE webkit {"m":10948,"s":1450,"exit":1,"sum":"Test Files  3 failed | 32 passed | 2 skipped (37) / Tests  5 failed | 2298 passed | 2 expected fail | 303 skipped (2608)","fails":["× should be closed under a dialog that opens and after it by showModal() in a script, and open by the next press","× should have no step in the size and shape of a regular button when the pointer arrives and the press follows","× should have no step in the size and shape of a regular button when the pointer leaves after the press","× should show on a real Tab onto mx-navigation-item","× should open on a press on its button after Tab moved focus out, and close on the next"]}
+
+The five WebKit failures, again:
+- tests/menu/menu.browser: 89 passed, 2 skipped.
+- tests/tooltip/rich-tooltip.browser: 92 passed, 8 skipped.
+- tests/fab-menu/fab-menu.browser: 1 failed ("should end by itself") and 216 passed at a load of about 58 to 70, then 217 passed.
+- The rows alone, three times at a load of 67 to 71: 12 passed; 11 passed and 1 failed (large, pointer arrives); 11 passed and 1 failed (regular, pointer leaves).
+- main's motion rows, once: 78 passed.
+- The two motion rows alternated (WebKit | result | failures | load):
+  head | Tests  8 passed | 209 skipped (217) |  | 37.79
+  main | Tests  8 passed | 209 skipped (217) |  | 35.51
+  head | Tests  8 passed | 209 skipped (217) |  | 33.40
+  main | Tests  8 passed | 209 skipped (217) |  | 32.74
+  head | Tests  8 passed | 209 skipped (217) |  | 33.43
+  main | Tests  8 passed | 209 skipped (217) |  | 32.92
+  head | Tests  8 passed | 209 skipped (217) |  | 33.68
+  main | Tests  8 passed | 209 skipped (217) |  | 32.12
+  head | Tests  8 passed | 209 skipped (217) |  | 28.92
+  main | Tests  8 passed | 209 skipped (217) |  | 29.85
