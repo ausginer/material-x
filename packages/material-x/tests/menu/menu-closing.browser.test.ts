@@ -517,9 +517,9 @@ describe('mx-menu return of focus (#1225)', () => {
     },
   );
 
-  // Fails without the rule only in WebKit, where the item of the closed menu
-  // keeps the focus long enough for a second press of the key.
-  it('should give an item one click by three presses of Enter when its button is disabled by then', async () => {
+  // The item of the closed menu keeps the focus only for a moment, and a real
+  // key can come after it, so the row dispatches both presses in one task.
+  it('should give an item one click by two presses of Enter when its button is disabled by then', async () => {
     const fixture = createOwn();
     const { opener, items } = fixture;
     const item = items[1]!;
@@ -528,10 +528,19 @@ describe('mx-menu return of focus (#1225)', () => {
     await open(fixture);
     item.focus();
     opener.toggleAttribute('disabled', true);
-    await userEvent.keyboard('{Enter}{Enter}{Enter}');
-    await frameAndTask();
+    const pressEnterOnItem = () =>
+      item.dispatchEvent(
+        new KeyboardEvent('keydown', {
+          key: 'Enter',
+          bubbles: true,
+          cancelable: true,
+        }),
+      );
+    pressEnterOnItem();
+    const keepsFocus = hasFocus(item);
+    pressEnterOnItem();
 
-    expect(onClick).toHaveBeenCalledOnce();
+    expect([keepsFocus, onClick.mock.calls.length]).toEqual([true, 1]);
   });
 
   it('should scroll nothing', async () => {

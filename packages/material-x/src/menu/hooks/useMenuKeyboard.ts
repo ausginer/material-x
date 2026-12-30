@@ -7,9 +7,8 @@ import { isCharacter, menuItemLabels } from '../utils.ts';
 /**
  * Handles the menu's keys: they move focus between the items that `getItems`
  * returns, and activate the focused one while the menu is open. A key that a
- * listener of the page has canceled by then does neither. A held Enter or Space
- * activates an item once: its repeats do nothing at an item, also when the key
- * was first pressed on the button that opened the menu (#1260).
+ * listener of the page has canceled by then does neither. The repeats of a held
+ * Enter or Space do nothing at an item (#1260).
  *
  * @param slot - The menu's slot, which is its scroll container.
  */

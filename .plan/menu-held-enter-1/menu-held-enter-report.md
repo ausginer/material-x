@@ -26,7 +26,7 @@ Six rows of `tests/menu/menu-closing.browser.test.ts` read it: five are new, in 
 | <kbd>Space</kbd> held on an item with `keepopen` scrolls nothing | No, `main` cancels the key too | Without the cancellation, in Firefox and WebKit only |
 
 - **The runs:** `main`'s hook and the missing cancellation were read in the three engines. The other mutations of the rule were read in Chromium only.
-- **The changed row** was _a held Enter when its button is disabled by then_. With the new rule it no longer proved that a closed menu's item gets no `click`. It has three presses now, and fails in WebKit without that check, in both of two runs.
+- **The changed row** was _a held Enter when its button is disabled by then_. With the new rule it no longer proved that a closed menu's item gets no `click`. It has two presses now, which the row dispatches itself in one task, because a real key can come after the item has lost the focus. Without the check that the menu is open, it fails in each of 12 WebKit runs, and in the one run in Chromium and in Firefox ([output](checks/closed-menu-row.txt)).
 - **The typed row dispatches its events itself,** because a pause of half a second between real keys would end the typed text.
 
 ## Readings
