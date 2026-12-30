@@ -121,3 +121,30 @@ It reported three sentences that name no action for the reader. None is a findin
 
 - The JSDoc of `Spring` and its constructor wasn't judged again, beyond the agent's reading.
 - The probe of `finished` and this review's own probe didn't run again. The code is the same, and their readings stand.
+
+## Recheck of the sentence on a paused `Animation`, at `b51bcfaa5`
+
+- **Reviewed:** `b51bcfaa5` on `core/spring-jsdoc-1`, 2026-12-30, against `f496f8758`.
+- **Scope:** one new sentence in the JSDoc of `animation`, _"Play it again before you await `finished`."_, which the owner asked for, and the lines on it in `spring-trial.md` and `spring-hover.txt`.
+- **Verdict: accepted, with no finding.** `verify` passes on this head.
+
+**The sentence is true in the three engines** ([readings](checks/recheck-play-again.txt), [probe](probes/paused.browser.test.ts.txt)). While the `Animation` is paused, `finished` is still pending after 100 ms. After `play()` it resolves:
+
+| Paused | What `play()` does to the value |
+| --- | --- |
+| In the middle of the motion | It goes on from there |
+| At the end, by a seek or after it finished | It goes back to the start and moves to the target a second time |
+| After `set` | It stays |
+
+- **For the owner, and no finding: from the end, the motion is seen twice.** The sentence before the new one names that case, _"even at the end of the motion"_, and the JSDoc doesn't say that playing it again there repeats the motion. The implementer's record says so. The advice still gives what it promises, one action that is right for all the cases, and a pause at the end is rare.
+- **It is at its place.** It follows the fact that it answers, at the member where the case arises, and gives the action that the last recheck found missing from the text.
+- **No condition is lost.** The change adds the sentence and removes nothing.
+- **The `comments` agent** read `packages/core/src/utils/spring.ts`, whole at the head, and the rules. It has no finding. It named the repeated motion as something that it couldn't check, and the probe above answers it. The line of its growth report:
+
+  ```
+  packages/core/src/utils/spring.ts | Spring.animation | 131 -> 138 words (+7) | no growth on main before it
+  ```
+
+- **What ran:** the probe and `spring.browser.test.ts` pass in Chromium, Firefox and WebKit, one at a time. One row skips in Firefox and one in WebKit, as before. Other sessions' tests ran on the machine at the same time. `fmt-check` and `lint` on `spring.ts` and `git diff --check` pass.
+- **Mutations and baselines:** none is owed, because only a comment changes.
+- **Not covered:** the rest of the JSDoc wasn't judged again. The hover probe and the comparison of the program didn't run again. The saved hover differs from the last one by this sentence only, and so does `spring.ts`.
