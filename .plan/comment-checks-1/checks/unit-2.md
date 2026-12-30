@@ -15,6 +15,8 @@ Read 2026-12-30 by the implementer, with TypeScript 6.0.2's package, oxlint 1.93
 
 **On the sources:** before the repairs, the examples check failed at `spring.ts` (both examples), `select.ts`, `format.ts` and `declaration-doc.ts`. The lint rule reported eight places in `bind.ts`, `variable.ts`, `declaration-doc.ts` and the three constructors. The declarations check reported `focus-forwarding.d.ts:10` and `:12`, and `schema.d.ts:242`. All of them pass now. One mistake put into each of the examples of `Spring`, `startTogether`, `mx-menu`, `ref` and `MutationFile`, and two into `mx-select`'s, gave seven errors, each at its line.
 
+**`main` had a new failure at the merge** of `62552e821`: the example of `mx-rich-tooltip` uses `action`, `tooltip` and `dialog`, which only its text names. The branch gives them their types. A branch that adds such an example and was made before this unit fails the same way when it merges, in the merge queue at the latest.
+
 ## The mutations
 
 [`unit-2.mutations.ts`](../unit-2.mutations.ts) has 30, and each fails the rows that it predicts: 28 at `7db3f2a52`, and `strings` and `no example tag` at `7b9959067`. At `7db3f2a52` these two didn't match, because of a row that couldn't fail, now deleted, and of a wrong replacement.

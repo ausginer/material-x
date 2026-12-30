@@ -88,7 +88,7 @@ const RichTooltipConstructor: Composed<
  * Otherwise focus is lost after the dialog, because the action is in a closed
  * tooltip by then.
  *
- * ```js
+ * ```js given action: HTMLElement, tooltip: RichTooltip, dialog: HTMLDialogElement
  * action.addEventListener('click', () => {
  *   tooltip.close();
  *   dialog.showModal();
