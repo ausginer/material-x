@@ -518,29 +518,21 @@ describe('mx-menu return of focus (#1225)', () => {
   );
 
   // Fails without the rule only in WebKit, where the item of the closed menu
-  // keeps the focus long enough for a repeat of the key.
-  it(
-    'should give an item one click by a held Enter when its button is disabled by then',
-    { tags: ['playwright'] },
-    async () => {
-      const fixture = createOwn();
-      const { opener, items } = fixture;
-      const item = items[1]!;
-      const onClick = vi.fn<() => void>();
-      item.addEventListener('click', onClick);
-      await open(fixture);
-      item.focus();
-      opener.toggleAttribute('disabled', true);
-      await commands.keyPress('Enter');
-      await commands.keyPress('Enter');
-      await commands.keyPress('Enter');
-      await commands.keyPress('Enter');
-      await commands.keyRelease('Enter');
-      await frameAndTask();
+  // keeps the focus long enough for a second press of the key.
+  it('should give an item one click by three presses of Enter when its button is disabled by then', async () => {
+    const fixture = createOwn();
+    const { opener, items } = fixture;
+    const item = items[1]!;
+    const onClick = vi.fn<() => void>();
+    item.addEventListener('click', onClick);
+    await open(fixture);
+    item.focus();
+    opener.toggleAttribute('disabled', true);
+    await userEvent.keyboard('{Enter}{Enter}{Enter}');
+    await frameAndTask();
 
-      expect(onClick).toHaveBeenCalledOnce();
-    },
-  );
+    expect(onClick).toHaveBeenCalledOnce();
+  });
 
   it('should scroll nothing', async () => {
     const button = addButton();
@@ -557,5 +549,123 @@ describe('mx-menu return of focus (#1225)', () => {
     await nextFrame();
 
     expect([hasFocus(button), window.scrollY]).toEqual([true, 1500]);
+  });
+});
+
+describe('mx-menu and a held key (#1260)', { tags: ['playwright'] }, () => {
+  /**
+   * Holds `key` for four `keydown` events, three of them repeats. The menu
+   * opens or closes and moves the focus between two events, as it does at a
+   * keyboard's rate.
+   */
+  const holdKey = async (key: string): Promise<void> => {
+    for (let index = 0; index < 4; index++) {
+      // oxlint-disable-next-line no-await-in-loop -- each event follows the last
+      await commands.keyPress(key);
+      // oxlint-disable-next-line no-await-in-loop -- as above
+      await frameAndTask();
+    }
+
+    await commands.keyRelease(key);
+    await frameAndTask();
+  };
+
+  /** Counts the `click`s that the menu's items get. */
+  const countClicks = ({ menu }: Fixture) => {
+    const onClick = vi.fn<() => void>();
+    menu.addEventListener('click', onClick);
+
+    return onClick;
+  };
+
+  it('should give an item one click by Enter held on it', async () => {
+    const fixture = createOwn();
+    const onClick = countClicks(fixture);
+    await open(fixture);
+    await holdKey('Enter');
+
+    expect(onClick).toHaveBeenCalledOnce();
+  });
+
+  it('should give no item a click by Enter held on its button, and stay open', async () => {
+    const fixture = createOwn();
+    const { opener, menu, items } = fixture;
+    const onClick = countClicks(fixture);
+    opener.focus();
+    await holdKey('Enter');
+
+    expect([
+      onClick.mock.calls.length,
+      isOpen(menu),
+      hasFocus(items[0]!),
+    ]).toEqual([0, true, true]);
+  });
+
+  it('should give an item with keepopen one click for each hold of Enter and of Space', async () => {
+    const fixture = createOwn();
+    const { menu, items } = fixture;
+    const onClick = countClicks(fixture);
+    items[0]!.toggleAttribute('keepopen', true);
+    await open(fixture);
+    await holdKey('Enter');
+    const afterEnter = onClick.mock.calls.length;
+    await holdKey('Space');
+
+    expect([afterEnter, onClick.mock.calls.length, isOpen(menu)]).toEqual([
+      1,
+      2,
+      true,
+    ]);
+  });
+
+  it('should type one space by Space held while a label is typed', async () => {
+    const fixture = createOwn(
+      ['Cut', 'New file', 'New window']
+        .map((label) => `<mx-menu-item>${label}</mx-menu-item>`)
+        .join(''),
+    );
+    const onClick = countClicks(fixture);
+    await open(fixture);
+
+    // A pause of half a second ends the typed text, and real keys can be that
+    // slow on a busy machine, so the row dispatches the events itself.
+    for (const [key, repeat] of [
+      ['n', false],
+      ['e', false],
+      ['w', false],
+      [' ', false],
+      [' ', true],
+      [' ', true],
+      ['w', false],
+    ] as const) {
+      deepActiveElement()!.dispatchEvent(
+        new KeyboardEvent('keydown', {
+          key,
+          repeat,
+          bubbles: true,
+          cancelable: true,
+        }),
+      );
+    }
+
+    expect([onClick.mock.calls.length, hasFocus(fixture.items[2]!)]).toEqual([
+      0,
+      true,
+    ]);
+  });
+
+  // Fails without the cancellation of a repeat only in Firefox and WebKit.
+  // Chromium scrolls no page for a key in the menu.
+  it('should scroll nothing by Space held on an item with keepopen', async () => {
+    const spacer = document.createElement('div');
+    spacer.style.height = '3000px';
+    document.body.append(spacer);
+    const fixture = createOwn();
+    fixture.items[0]!.toggleAttribute('keepopen', true);
+    await open(fixture);
+    onTestFinished(() => window.scrollTo(0, 0));
+    await holdKey('Space');
+
+    expect(window.scrollY).toBe(0);
   });
 });
