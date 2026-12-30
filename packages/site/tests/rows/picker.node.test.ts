@@ -13,9 +13,11 @@ import type { Browser, BrowserContextOptions, Locator, Page } from 'playwright';
 import { PNG } from 'pngjs';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import theme from '../../material-theme.json' with { type: 'json' };
+import { MATERIAL_X, PROJECTS } from '../../src/projects/projects.ts';
 import { SCHEME_KEY } from '../../src/theme/apply-stored-scheme.ts';
 import type { ColorPair, Schemes } from '../../src/theme/schemes.ts';
 import {
+  PICKED_THEME_ID,
   schemeKey,
   SEEDS,
   STARTING_SEED,
@@ -40,6 +42,7 @@ import {
   waitForFonts,
 } from '../support/site.ts';
 import { readAnimations } from '../support/snapshot.ts';
+import { stringifyEntry } from '../support/theme.ts';
 
 let browser: Browser;
 let server: SiteServer;
@@ -85,7 +88,7 @@ function expectedColors(
 }
 
 function schemeOf(seed: string, variant: string): readonly ColorPair[] {
-  return data.schemes[schemeKey(seed, variant)]!;
+  return data.schemes[schemeKey(MATERIAL_X.id, seed, variant)]!;
 }
 
 /** The export's roles under `mode`, as `rgb()`, by role. */
@@ -100,16 +103,7 @@ function exportColors(mode: Mode): Record<string, string> {
 
 /** A stored entry, as the picker writes it. */
 function entryOf(seed: string, variant: string): string {
-  const pairs = schemeOf(seed, variant);
-
-  return JSON.stringify({
-    version: data.version,
-    seed,
-    variant,
-    colors: Object.fromEntries(
-      data.roles.map((role, index) => [role, pairs[index]]),
-    ),
-  });
+  return stringifyEntry(data, seed, variant);
 }
 
 type OpenOptions = Readonly<{
@@ -121,7 +115,7 @@ type OpenOptions = Readonly<{
 }>;
 
 async function open({
-  path = 'components/',
+  path = 'material-x/components/',
   context = {},
   entry,
   hasStorage = true,
@@ -187,12 +181,11 @@ function readColors(page: Page): Promise<Record<string, string>> {
   }, data.roles);
 }
 
-/** The `--md-sys-color-` properties that the root's style sets. */
-function readRootRoles(page: Page): Promise<string[]> {
-  return page.evaluate(() =>
-    [...document.documentElement.style].filter((name) =>
-      name.startsWith('--md-sys-color-'),
-    ),
+/** The style sheet of the picked theme. */
+function readPickedCSS(page: Page): Promise<string> {
+  return page.evaluate(
+    (id) => document.getElementById(id)!.textContent,
+    PICKED_THEME_ID,
   );
 }
 
@@ -261,10 +254,12 @@ async function withPage(
 }
 
 describe('PK1: the schemes', () => {
-  it('should have a scheme for each seed and variant', () => {
+  it('should have a scheme for each project, seed and variant', () => {
     expect(Object.keys(data.schemes).sort()).toEqual(
-      SEEDS.flatMap((seed) =>
-        VARIANTS.map((variant) => schemeKey(seed.id, variant.id)),
+      PROJECTS.flatMap((project) =>
+        SEEDS.flatMap((seed) =>
+          VARIANTS.map((variant) => schemeKey(project.id, seed.id, variant.id)),
+        ),
       ).sort(),
     );
   });
@@ -298,7 +293,7 @@ describe('PK1: the schemes', () => {
 
   it('should derive the version from the schemes', async () => {
     const { roles, schemes } = data;
-    const html = await readBuiltFile('components/index.html');
+    const html = await readBuiltFile('material-x/components/index.html');
 
     expect(data.version).toBe(
       createHash('sha256')
@@ -345,8 +340,9 @@ describe('PK2: nothing before use', () => {
     expect(found).toEqual([]);
   });
 
-  // `/components/` shares the picker's elements, and `/roadmap/` doesn't.
-  it.each(['components/', 'roadmap/'])(
+  // `/material-x/components/` shares the picker's elements, and `/roadmap/`
+  // doesn't.
+  it.each(['material-x/components/', 'roadmap/'])(
     "should request neither the picker's script nor the schemes on /%s before a press",
     async (path) => {
       const start = server.requests.length;
@@ -370,7 +366,7 @@ describe('PK2: nothing before use', () => {
     },
   );
 
-  // `/components/` defines these elements for its own controls.
+  // `/material-x/components/` defines these elements for its own controls.
   it("should leave the picker's elements undefined before a press on a page that draws none", async () => {
     await withPage(await open({ path: 'roadmap/' }), async (page) => {
       await waitForEarlyLoads(page);
@@ -916,7 +912,7 @@ describe('PK6: reset', () => {
         await chooseVariant(page, STARTING_VARIANT);
 
         await expect(readEntry(page)).resolves.toBeNull();
-        await expect(readRootRoles(page)).resolves.toEqual([]);
+        await expect(readPickedCSS(page)).resolves.toBe('');
         await expect(readColors(page)).resolves.toEqual(exportColors('light'));
       },
     );
@@ -927,7 +923,7 @@ declare global {
   interface Window {
     /** The body's background at the first frame that has a body. */
     firstBackground?: string;
-    /** The root's `--md-sys-color-surface` when the body is inserted. */
+    /** The picked theme's `surface` on the root when the body is inserted. */
     surfaceAtBody?: string;
   }
 }
@@ -951,15 +947,19 @@ function recordFirstBackground(): void {
 }
 
 /**
- * Records the root's own `--md-sys-color-surface` once the parser has
- * inserted the body, before the scripts that wait for the end of parsing.
+ * Records the `surface` of the picked theme's rule for the root once the parser
+ * has inserted the body, before the scripts that wait for the end of parsing.
  */
-function recordSurfaceAtBody(): void {
+function recordSurfaceAtBody(styleId: string): void {
   const observer = new MutationObserver(() => {
     if (document.querySelector('body')) {
-      window.surfaceAtBody = document.documentElement.style.getPropertyValue(
-        '--md-sys-color-surface',
-      );
+      const { sheet } = document.getElementById(styleId) as HTMLStyleElement;
+      const [rule] = sheet!.cssRules;
+
+      window.surfaceAtBody =
+        (rule as CSSStyleRule | undefined)?.style.getPropertyValue(
+          '--md-sys-color-surface',
+        ) ?? '';
       observer.disconnect();
     }
   });
@@ -985,8 +985,8 @@ describe('PK7: theme before paint', () => {
         [THEME_KEY, entryOf('blue', 'vibrant')] as const,
       );
       await page.addInitScript(recordFirstBackground);
-      await page.addInitScript(recordSurfaceAtBody);
-      await page.goto(`${server.url}components/`);
+      await page.addInitScript(recordSurfaceAtBody, PICKED_THEME_ID);
+      await page.goto(`${server.url}material-x/components/`);
       await page.waitForFunction(
         () => window.firstBackground && window.surfaceAtBody !== undefined,
       );
@@ -995,13 +995,31 @@ describe('PK7: theme before paint', () => {
         toRGB(dark),
       );
       await expect(page.evaluate(() => window.surfaceAtBody)).resolves.toBe(
-        `light-dark(${light}, ${dark})`,
+        `light-dark(${light},${dark})`,
       );
     });
   });
 });
 
 type StoredEntry = Readonly<{ colors: Readonly<Record<string, unknown>> }>;
+
+/** Gives `change` the entry with the colors of Material X alone. */
+function changeMaterialX(
+  text: string,
+  change: (entry: StoredEntry) => object,
+): string {
+  const { colors, ...entry } = JSON.parse(text) as StoredEntry;
+  const { [MATERIAL_X.id]: own, ...others } = colors;
+  const changed = change({
+    ...entry,
+    colors: own as StoredEntry['colors'],
+  }) as StoredEntry;
+
+  return JSON.stringify({
+    ...changed,
+    colors: { [MATERIAL_X.id]: changed.colors, ...others },
+  });
+}
 
 /** Each change that makes the head's script refuse an entry, by its name. */
 const BAD_ENTRIES: Readonly<Record<string, (entry: StoredEntry) => object>> = {
@@ -1045,12 +1063,10 @@ const BAD_ENTRIES: Readonly<Record<string, (entry: StoredEntry) => object>> = {
 describe('PK8: the entry is checked', () => {
   for (const [name, change] of Object.entries(BAD_ENTRIES)) {
     it(`should refuse and remove an entry with ${name}`, async () => {
-      const entry = JSON.stringify(
-        change(JSON.parse(entryOf('blue', 'vibrant')) as StoredEntry),
-      );
+      const entry = changeMaterialX(entryOf('blue', 'vibrant'), change);
 
       await withPage(await open({ entry }), async (page) => {
-        await expect(readRootRoles(page)).resolves.toEqual([]);
+        await expect(readPickedCSS(page)).resolves.toBe('');
         await expect(readEntry(page)).resolves.toBeNull();
         await expect(readColors(page)).resolves.toEqual(exportColors('light'));
       });
@@ -1286,7 +1302,7 @@ async function readPaletteBoxes(
   const after = await open({ context: { viewport } });
 
   try {
-    await before.goto(`${server.url}components/`);
+    await before.goto(`${server.url}material-x/components/`);
     await waitForFonts(before);
 
     return await Promise.all([readPaletteBox(before), readPaletteBox(after)]);
@@ -1352,7 +1368,7 @@ function isPickerFile(path: string): boolean {
 
 describe("PK12: Home's bar", () => {
   it("should have the popover's controls", async () => {
-    await withPage(await open({ path: '' }), async (page) => {
+    await withPage(await open({ path: 'material-x/' }), async (page) => {
       await openPicker(page);
 
       const [bar, popover] = await Promise.all(
@@ -1377,7 +1393,7 @@ describe("PK12: Home's bar", () => {
   });
 
   it("should show a change in the bar in the popover and in the page's colors", async () => {
-    await withPage(await open({ path: '' }), async (page) => {
+    await withPage(await open({ path: 'material-x/' }), async (page) => {
       await page.locator(`${BAR} input[value="coral"]`).click();
       await page.locator(`${BAR} mx-switch-button[value="vibrant"]`).click();
       await page.locator(`${BAR} mx-switch`).click();
@@ -1400,7 +1416,7 @@ describe("PK12: Home's bar", () => {
   });
 
   it('should show a change in the popover in the bar', async () => {
-    await withPage(await open({ path: '' }), async (page) => {
+    await withPage(await open({ path: 'material-x/' }), async (page) => {
       await openPicker(page);
       await chooseSeed(page, 'violet');
       await chooseVariant(page, 'expressive');
@@ -1697,7 +1713,7 @@ describe("PK12: Home's bar", () => {
         seed === STARTING_SEED ? null : entryOf(seed, STARTING_VARIANT);
 
       await recordFrames(page);
-      await page.goto(server.url);
+      await page.goto(`${server.url}material-x/`);
       await waitForChrome(page);
       await blue.click();
       await expect.poll(() => readEntry(page)).toBe(blueEntry);
@@ -1705,7 +1721,7 @@ describe("PK12: Home's bar", () => {
       const elsewhere =
         way === 'a step back' ? page : await page.context().newPage();
 
-      await elsewhere.goto(`${server.url}components/`);
+      await elsewhere.goto(`${server.url}material-x/components/`);
       await waitForChrome(elsewhere);
       await openPicker(elsewhere);
       await chooseSeed(elsewhere, seed);
@@ -1798,7 +1814,7 @@ describe("PK12: Home's bar", () => {
           await page.waitForFunction(() => window.__frames!.length > 0);
           await route.fallback();
         });
-        await page.goto(held.url, { waitUntil: 'commit' });
+        await page.goto(`${held.url}material-x/`, { waitUntil: 'commit' });
         await page.waitForFunction(() => document.querySelector('main'));
         await expect(page.locator(BAR).count()).resolves.toBe(0);
 
@@ -1896,7 +1912,7 @@ describe("PK12: Home's bar", () => {
   }
 
   it('should draw the check on the selected swatch alone', async () => {
-    await withPage(await open({ path: '' }), async (page) => {
+    await withPage(await open({ path: 'material-x/' }), async (page) => {
       const whites = await Promise.all(
         (await page.locator(`${BAR} .swatch`).all()).map(async (swatch) => {
           // The center, where the check is and the shape has one color.
@@ -1931,7 +1947,7 @@ describe('HM9: the recolor bar loads nothing before its first pick', () => {
     const readRequests = () =>
       server.requests.slice(start).filter(isPickerFile).length;
 
-    await withPage(await open({ path: '' }), async (page) => {
+    await withPage(await open({ path: 'material-x/' }), async (page) => {
       await waitForEarlyLoads(page);
       expect(readRequests()).toBe(0);
 
@@ -1965,7 +1981,7 @@ describe('HM9: the recolor bar loads nothing before its first pick', () => {
     const start = server.requests.length;
 
     await withPage(
-      await open({ path: '', entry: entryOf('violet', 'vibrant') }),
+      await open({ path: 'material-x/', entry: entryOf('violet', 'vibrant') }),
       async (page) => {
         await waitForEarlyLoads(page);
 
@@ -1986,7 +2002,7 @@ describe.skipIf(ENGINE === 'webkit')(
     /** Home with forced colors on, and with the popover open. */
     const openForced = async (colorScheme: Mode): Promise<Page> => {
       const page = await open({
-        path: '',
+        path: 'material-x/',
         context: { colorScheme, forcedColors: 'active' },
       });
 
@@ -2016,31 +2032,36 @@ describe.skipIf(ENGINE === 'webkit')(
       it(`should draw each seed's color around its check in the ${colorScheme} scheme`, async () => {
         const context = { colorScheme, forcedColors: 'active' } as const;
 
-        await withPage(await open({ path: '', context }), async (page) => {
-          const swatches = await page.locator(`${BAR} .swatch`).all();
+        await withPage(
+          await open({ path: 'material-x/', context }),
+          async (page) => {
+            const swatches = await page.locator(`${BAR} .swatch`).all();
 
-          for (const [index, swatch] of swatches.entries()) {
-            // A point in the check's box that the check leaves empty.
-            // oxlint-disable-next-line no-await-in-loop -- one swatch at a time
-            const { x, y } = (await swatch.boundingBox())!;
-            const { data: pixel } = PNG.sync.read(
+            for (const [index, swatch] of swatches.entries()) {
+              // A point in the check's box that the check leaves empty.
               // oxlint-disable-next-line no-await-in-loop -- one swatch at a time
-              await page.screenshot({
-                clip: { x: x + 14, y: y + 14, width: 1, height: 1 },
-              }),
-            );
+              const { x, y } = (await swatch.boundingBox())!;
+              const { data: pixel } = PNG.sync.read(
+                // oxlint-disable-next-line no-await-in-loop -- one swatch at a time
+                await page.screenshot({
+                  clip: { x: x + 14, y: y + 14, width: 1, height: 1 },
+                }),
+              );
 
-            expect(`rgb(${[...pixel.subarray(0, 3)].join(', ')})`).toBe(
-              toRGB(SEEDS[index]!.hex),
-            );
-          }
+              expect(`rgb(${[...pixel.subarray(0, 3)].join(', ')})`).toBe(
+                toRGB(SEEDS[index]!.hex),
+              );
+            }
 
-          // A screenshot can turn the emulation off.
-          await expect(
-            page.evaluate(() => matchMedia('(forced-colors: active)').matches),
-          ).resolves.toBe(true);
-          expect(swatches).toHaveLength(SEEDS.length);
-        });
+            // A screenshot can turn the emulation off.
+            await expect(
+              page.evaluate(
+                () => matchMedia('(forced-colors: active)').matches,
+              ),
+            ).resolves.toBe(true);
+            expect(swatches).toHaveLength(SEEDS.length);
+          },
+        );
       });
 
       for (const [name, root] of [
@@ -2165,42 +2186,45 @@ describe('#1057: the tick of the chosen swatch in each state', () => {
         it(`should be at 3:1 or more with what is drawn under it, and each state should draw its layer, in ${name} in the ${colorScheme} scheme with forced colors ${forcedColors}`, async () => {
           const context = { colorScheme, forcedColors } as const;
 
-          await withPage(await open({ path: '', context }), async (page) => {
-            if (root === '#picker') {
-              await openPicker(page);
-              await waitForMotion(page);
-            }
+          await withPage(
+            await open({ path: 'material-x/', context }),
+            async (page) => {
+              if (root === '#picker') {
+                await openPicker(page);
+                await waitForMotion(page);
+              }
 
-            const faint: string[] = [];
-            const unlayered: string[] = [];
+              const faint: string[] = [];
+              const unlayered: string[] = [];
 
-            for (const { id } of SEEDS) {
-              const swatch = page.locator(`${root} .swatch`, {
-                has: page.locator(`input[value="${id}"]`),
-              });
-              // oxlint-disable-next-line no-await-in-loop -- one seed at a time
-              const ticks = await readStates(page, swatch);
+              for (const { id } of SEEDS) {
+                const swatch = page.locator(`${root} .swatch`, {
+                  has: page.locator(`input[value="${id}"]`),
+                });
+                // oxlint-disable-next-line no-await-in-loop -- one seed at a time
+                const ticks = await readStates(page, swatch);
 
-              for (const [state, { under, ratio }] of Object.entries(ticks)) {
-                if (ratio < 3) {
-                  faint.push(`${id}, ${state}: ${ratio.toFixed(2)}`);
-                }
+                for (const [state, { under, ratio }] of Object.entries(ticks)) {
+                  if (ratio < 3) {
+                    faint.push(`${id}, ${state}: ${ratio.toFixed(2)}`);
+                  }
 
-                if (state !== 'rest' && under === ticks.rest.under) {
-                  unlayered.push(`${id}, ${state}`);
+                  if (state !== 'rest' && under === ticks.rest.under) {
+                    unlayered.push(`${id}, ${state}`);
+                  }
                 }
               }
-            }
 
-            expect(faint).toEqual([]);
-            expect(unlayered).toEqual([]);
-            // A screenshot can turn the emulation off.
-            await expect(
-              page.evaluate(
-                () => matchMedia('(forced-colors: active)').matches,
-              ),
-            ).resolves.toBe(forcedColors === 'active');
-          });
+              expect(faint).toEqual([]);
+              expect(unlayered).toEqual([]);
+              // A screenshot can turn the emulation off.
+              await expect(
+                page.evaluate(
+                  () => matchMedia('(forced-colors: active)').matches,
+                ),
+              ).resolves.toBe(forcedColors === 'active');
+            },
+          );
           // Sixteen screenshots, which take up to 21 s in WebKit on a busy machine.
         }, 60_000);
       }
@@ -2394,63 +2418,69 @@ describe('#1071: the line around each swatch', () => {
       it(`should have the theme's outline color all around, 1 to 2px wide and at 3:1 or more with what is beside it, in each state in ${name} in the ${colorScheme} scheme`, async () => {
         const context = { colorScheme, deviceScaleFactor: SCALE };
 
-        await withPage(await open({ path: '', context }), async (page) => {
-          if (root === '#picker') {
-            await openPicker(page);
-          }
+        await withPage(
+          await open({ path: 'material-x/', context }),
+          async (page) => {
+            if (root === '#picker') {
+              await openPicker(page);
+            }
 
-          const wrong: string[] = [];
+            const wrong: string[] = [];
 
-          for (const [index, { id }] of SEEDS.entries()) {
-            const colors = lineColors(id, STARTING_VARIANT, colorScheme);
-            const other = SEEDS[(index + 1) % SEEDS.length]!.id;
-            const chosenSwatch = swatchOf(page, root, id);
-            const otherSwatch = swatchOf(page, root, other);
-            const radio = chosenSwatch.locator('input');
-            const readChosen = () => readLine(page, root, chosenSwatch, colors);
+            for (const [index, { id }] of SEEDS.entries()) {
+              const colors = lineColors(id, STARTING_VARIANT, colorScheme);
+              const other = SEEDS[(index + 1) % SEEDS.length]!.id;
+              const chosenSwatch = swatchOf(page, root, id);
+              const otherSwatch = swatchOf(page, root, other);
+              const radio = chosenSwatch.locator('input');
+              const readChosen = () =>
+                readLine(page, root, chosenSwatch, colors);
 
-            /* oxlint-disable no-await-in-loop -- one seed at a time */
-            await radio.click();
-            await radio.blur();
-            const pointerStates = await readPointerStates(
-              page,
-              chosenSwatch,
-              readChosen,
-            );
+              /* oxlint-disable no-await-in-loop -- one seed at a time */
+              await radio.click();
+              await radio.blur();
+              const pointerStates = await readPointerStates(
+                page,
+                chosenSwatch,
+                readChosen,
+              );
 
-            await focusWithKeys(page, radio);
-            const chosen = { ...pointerStates, focus: await readChosen() };
+              await focusWithKeys(page, radio);
+              const chosen = { ...pointerStates, focus: await readChosen() };
 
-            await radio.blur();
-            const unchosen = await readPointerStates(page, otherSwatch, () =>
-              readLine(page, root, otherSwatch, colors),
-            );
-            /* oxlint-enable no-await-in-loop */
+              await radio.blur();
+              const unchosen = await readPointerStates(page, otherSwatch, () =>
+                readLine(page, root, otherSwatch, colors),
+              );
+              /* oxlint-enable no-await-in-loop */
 
-            for (const [swatch, states] of [
-              [`${id}, chosen`, chosen],
-              [`${other}, not chosen beside ${id}`, unchosen],
-            ] as const) {
-              for (const [state, reading] of Object.entries(states)) {
-                const { beside, line, widths, fill } = reading;
+              for (const [swatch, states] of [
+                [`${id}, chosen`, chosen],
+                [`${other}, not chosen beside ${id}`, unchosen],
+              ] as const) {
+                for (const [state, reading] of Object.entries(states)) {
+                  const { beside, line, widths, fill } = reading;
 
-                if (
-                  line.join() !== colors.outline ||
-                  beside.join() !== colors.container ||
-                  contrast(line[0]!, beside[0]!) < 3 ||
-                  widths[0] < 1 ||
-                  widths[1] > 2 ||
-                  // The state's layer shows that the swatch is in the state.
-                  (state !== 'rest' && fill === states.rest.fill)
-                ) {
-                  wrong.push(`${swatch}, ${state}: ${JSON.stringify(reading)}`);
+                  if (
+                    line.join() !== colors.outline ||
+                    beside.join() !== colors.container ||
+                    contrast(line[0]!, beside[0]!) < 3 ||
+                    widths[0] < 1 ||
+                    widths[1] > 2 ||
+                    // The state's layer shows that the swatch is in the state.
+                    (state !== 'rest' && fill === states.rest.fill)
+                  ) {
+                    wrong.push(
+                      `${swatch}, ${state}: ${JSON.stringify(reading)}`,
+                    );
+                  }
                 }
               }
             }
-          }
 
-          expect(wrong).toEqual([]);
-        });
+            expect(wrong).toEqual([]);
+          },
+        );
         // 28 screenshots.
       }, 120_000);
     }
@@ -2474,7 +2504,7 @@ describe('#1071: the line around each swatch', () => {
 
   for (const [name, root] of PLACES) {
     it(`should take no room from the swatches of ${name}`, async () => {
-      await withPage(await open({ path: '' }), async (page) => {
+      await withPage(await open({ path: 'material-x/' }), async (page) => {
         if (root === '#picker') {
           await openPicker(page);
         }

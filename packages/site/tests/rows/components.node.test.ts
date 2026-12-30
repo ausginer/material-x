@@ -56,6 +56,7 @@ import {
   DIST,
   ENGINE,
   launchBrowser,
+  listPages,
   openPage,
   openPicker,
   waitForFonts,
@@ -81,8 +82,9 @@ const MATERIAL_X = resolve(SITE, '../material-x');
 const MANIFEST = resolve(MATERIAL_X, 'custom-elements.json');
 const FIXTURE_DIST = resolve(SITE, 'tests/fixture/dist/roadmap');
 const REPOSITORY = 'https://github.com/ausginer/material-x';
-const BASE = '/material-x/';
+const BASE = '/';
 const BUTTONS = 'components/buttons';
+const BUTTONS_PATH = `material-x/${BUTTONS}`;
 
 /** One frame of a component page's tabs, as `openWithScripts` records it. */
 type TabFrame = Readonly<{
@@ -157,14 +159,15 @@ const withPageByCategory = CATEGORIES.map(
 );
 const nameOf = (address: string) => address.slice(address.lastIndexOf('/') + 1);
 const [index, fixtureIndex, buttons] = await Promise.all([
-  readPage('components'),
-  readPage('components', FIXTURE_DIST),
-  readPage(BUTTONS),
+  readPage('material-x/components'),
+  readPage('material-x/components', FIXTURE_DIST),
+  readPage(BUTTONS_PATH),
 ]);
 const pages = new Map(
   await Promise.all(
     withPage.map(
-      async ({ address }) => [address, await readPage(address)] as const,
+      async ({ address }) =>
+        [address, await readPage(`material-x/${address}`)] as const,
     ),
   ),
 );
@@ -236,9 +239,9 @@ describe('RC1: the components that the spec copy leaves out', () => {
   });
 
   it.each([
-    ['/components/', 'components'],
+    ['/material-x/components/', 'material-x/components'],
     ['/roadmap/', 'roadmap'],
-    ['Home', ''],
+    ['Home', 'material-x'],
   ])('should have no tile and no glyph on %s', async (_, path) => {
     const document = await readPage(path);
     const drawn = [
@@ -298,11 +301,15 @@ async function load(page: Page, path: string): Promise<void> {
 }
 
 /**
- * `/components/` at `width`, with its elements defined.
+ * `/material-x/components/` at `width`, with its elements defined.
  */
 async function openComponents(
   width: number,
-  { javaScriptEnabled = true, hasTouch = false, path = 'components/' } = {},
+  {
+    javaScriptEnabled = true,
+    hasTouch = false,
+    path = 'material-x/components/',
+  } = {},
 ): Promise<Page> {
   const page = await openPage(browser, {
     viewport: { width, height: 900 },
@@ -507,10 +514,10 @@ describe('CP3: previews', () => {
       // An inert element takes no pointer event, so the press is at its
       // place and reaches the card.
       const box = (await page
-        .locator(`.tile[href="${BASE}${BUTTONS}/"] .tile-preview`)
+        .locator(`.tile[href="${BASE}${BUTTONS_PATH}/"] .tile-preview`)
         .boundingBox())!;
       await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
-      await page.waitForURL(`${server.url}components/buttons/`);
+      await page.waitForURL(`${server.url}material-x/components/buttons/`);
     } finally {
       await page.context().close();
     }
@@ -669,7 +676,7 @@ describe('CP6: whole previews', () => {
 
 describe('#1086: the examples in the tiles', () => {
   const previewOf = (name: string) =>
-    `.tile[href="${BASE}components/${name}/"] .tile-preview`;
+    `.tile[href="${BASE}material-x/components/${name}/"] .tile-preview`;
 
   it('should draw the label of the select in the tile of Menus', async () => {
     const page = await openComponents(1280);
@@ -852,8 +859,8 @@ describe("CP5: the sources' line", () => {
 });
 
 describe('CC1: routes', () => {
-  it('should build a page for each component with a page, and no other route under /components/', async () => {
-    const files = await readdir(resolve(DIST, 'components'), {
+  it('should build a page for each component with a page, and no other route under /material-x/components/', async () => {
+    const files = await readdir(resolve(DIST, 'material-x/components'), {
       recursive: true,
     });
     const built = files
@@ -873,7 +880,7 @@ describe('CC1: routes', () => {
     const fixtureButtons = fixture.find(({ address }) => address === BUTTONS)!;
 
     expect(hasPage(fixtureButtons)).toBe(false);
-    expect(tilePath(fixtureButtons)).toBe(`spec/${BUTTONS}/`);
+    expect(tilePath(fixtureButtons)).toBe(`material-x/spec/${BUTTONS}/`);
   });
 });
 
@@ -921,8 +928,8 @@ describe('CC2: the header card', () => {
     ]);
     expect(status).toBe('Available');
     expect(links).toEqual({
-      'spec-link': `${BASE}spec/components/buttons/`,
-      'spec-markdown-link': `${BASE}spec/components/buttons.md`,
+      'spec-link': `${BASE}material-x/spec/components/buttons/`,
+      'spec-markdown-link': `${BASE}material-x/spec/components/buttons.md`,
       'storybook-link': `${BASE}storybook/?path=/docs/${title.toLowerCase().replaceAll(/[^a-z0-9]+/gu, '-')}--docs`,
       'source-link': `${REPOSITORY}/tree/main/packages/material-x/src/button/`,
       'original-link': copy.pages.find(({ address }) => address === BUTTONS)!
@@ -1060,8 +1067,8 @@ describe('CC4: the section bar', () => {
   const PRESSES = ['tokens', 'accessibility', 'variants', 'playground'];
 
   /**
-   * `/components/buttons/` with its module scripts held, which never arrive,
-   * refused, or served.
+   * `/material-x/components/buttons/` with its module scripts held, which never
+   * arrive, refused, or served.
    */
   async function openWithScripts(
     script: 'held' | 'refused' | 'served',
@@ -1070,11 +1077,14 @@ describe('CC4: the section bar', () => {
       height = HEIGHT,
       site = server,
       media = 'screen',
+      addition,
     }: Readonly<{
       hash?: string;
       height?: number;
       site?: SiteServer;
       media?: 'screen' | 'print';
+      /** Runs before the page's own scripts, as an extension's script does. */
+      addition?: () => void;
     }> = {},
   ): Promise<Page> {
     const page = await openPage(browser, {
@@ -1095,6 +1105,10 @@ describe('CC4: the section bar', () => {
           await route.abort();
         }
       });
+    }
+
+    if (addition) {
+      await context.addInitScript(addition);
     }
 
     // Each frame's displayed sections, from the page's first frame, and its
@@ -1165,7 +1179,7 @@ describe('CC4: the section bar', () => {
       requestAnimationFrame(record);
     });
     // A held module script holds `DOMContentLoaded` too.
-    await page.goto(`${site.url}${BUTTONS}/${hash}`, {
+    await page.goto(`${site.url}${BUTTONS_PATH}/${hash}`, {
       waitUntil: 'commit',
     });
     await page.waitForSelector('#accessibility', { state: 'attached' });
@@ -1178,7 +1192,7 @@ describe('CC4: the section bar', () => {
   }
 
   it('should show the section of each pressed tab in place of the other one, with its address, from a scrolled page', async () => {
-    const page = await openComponents(1280, { path: `${BUTTONS}/` });
+    const page = await openComponents(1280, { path: `${BUTTONS_PATH}/` });
 
     try {
       await expect(readView(page)).resolves.toMatchObject({
@@ -1206,7 +1220,7 @@ describe('CC4: the section bar', () => {
   // sets `scrollRestoration` to `manual`. Firefox and WebKit leave the page
   // where it is either way, so this row reads that setting in Chromium alone.
   it('should show the section of the address that Back and Forward return to, with the tabs in place', async () => {
-    const page = await openComponents(1280, { path: `${BUTTONS}/` });
+    const page = await openComponents(1280, { path: `${BUTTONS_PATH}/` });
 
     try {
       const bar = await scrollToBar(page);
@@ -1242,7 +1256,9 @@ describe('CC4: the section bar', () => {
     });
 
     try {
-      await page.goto(`${server.url}components/buttons/#accessibility`);
+      await page.goto(
+        `${server.url}material-x/components/buttons/#accessibility`,
+      );
       await page.waitForFunction(() => customElements.get('mx-link-tabs'));
       await waitForFonts(page);
 
@@ -1281,7 +1297,7 @@ describe('CC4: the section bar', () => {
   });
 
   it('should show the section of a tab opened in a new browser tab', async () => {
-    const page = await openComponents(1280, { path: `${BUTTONS}/` });
+    const page = await openComponents(1280, { path: `${BUTTONS_PATH}/` });
 
     try {
       const [opened] = await Promise.all([
@@ -1305,7 +1321,7 @@ describe('CC4: the section bar', () => {
   });
 
   it("should keep the playground's subject, controls and code after a change, another tab and Back", async () => {
-    const page = await openComponents(1280, { path: `${BUTTONS}/` });
+    const page = await openComponents(1280, { path: `${BUTTONS_PATH}/` });
     const readPlayground = () =>
       page.evaluate(() => ({
         subject: document.querySelector('.playground-instance > mx-button')!
@@ -1434,7 +1450,7 @@ describe('CC4: the section bar', () => {
   }
 
   it('should show the section that holds the element of an address changed on the page, with the tabs and the element in the window', async () => {
-    const page = await openComponents(1280, { path: `${BUTTONS}/` });
+    const page = await openComponents(1280, { path: `${BUTTONS_PATH}/` });
 
     try {
       // From the page's end, where the tabs are above the window. Firefox and
@@ -1620,7 +1636,7 @@ describe('CC4: the section bar', () => {
    * them, in no order.
    */
   async function readTabTags(page: Page) {
-    const html = await readFile(`${DIST}/${BUTTONS}/index.html`, 'utf8');
+    const html = await readFile(`${DIST}/${BUTTONS_PATH}/index.html`, 'utf8');
 
     return await page.evaluate((built) => {
       const read = (root: Document) =>
@@ -1764,7 +1780,7 @@ describe('CC4: the section bar', () => {
 
   it('should draw the tabs with scripts disabled (`repo:RD-202` property 1)', async () => {
     const page = await openComponents(1280, {
-      path: `${BUTTONS}/`,
+      path: `${BUTTONS_PATH}/`,
       javaScriptEnabled: false,
     });
 
@@ -1813,7 +1829,10 @@ describe('CC4: the section bar', () => {
       await page.waitForFunction(
         () => !document.documentElement.hasAttribute('data-fonts'),
       );
-      const built = await readFile(`${DIST}/${BUTTONS}/index.html`, 'utf8');
+      const built = await readFile(
+        `${DIST}/${BUTTONS_PATH}/index.html`,
+        'utf8',
+      );
       // The light DOM that the build wrote, without the declarative roots,
       // which the running page holds as shadow roots.
       const written = await page.evaluate(
@@ -1909,9 +1928,70 @@ describe('CC4: the section bar', () => {
     }
   });
 
+  /**
+   * Adds an empty style before and after each style of the page as the parser
+   * adds it, as Dark Reader adds one after it, and records the page's errors.
+   */
+  const addStyles = () => {
+    const errors: string[] = [];
+    const added = new Set<Node>();
+
+    Object.defineProperty(window, '__errors', { value: errors });
+    addEventListener('error', ({ message }) => {
+      errors.push(message);
+    });
+    new MutationObserver((records) => {
+      for (const node of records.flatMap(({ addedNodes }) => [...addedNodes])) {
+        if (node instanceof HTMLStyleElement && !added.has(node)) {
+          const before = document.createElement('style');
+          const after = document.createElement('style');
+
+          added.add(before).add(after);
+          node.before(before);
+          node.after(after);
+        }
+      }
+    }).observe(document, { childList: true, subtree: true });
+  };
+
+  for (const [hash, id] of [
+    ['', 'playground'],
+    ['#tokens', 'tokens'],
+    ['#accessibility-title', 'accessibility'],
+  ] as const) {
+    it(`should draw the tabs, and only the section of ${hash || 'the bare address'} with its tab selected, on a load, after a press on a tab and after Back, when an extension adds styles beside the page's own (#1263)`, async () => {
+      const page = await openWithScripts('served', {
+        hash,
+        addition: addStyles,
+      });
+
+      try {
+        await waitForFonts(page);
+        const loaded = await readDrawnTabs(page);
+        await tab(page, 'variants').click();
+        const pressed = await readDrawnTabs(page);
+        await page.goBack();
+        const returned = await readDrawnTabs(page);
+
+        expect({ loaded, pressed, returned }).toMatchObject({
+          loaded: drawnTabs(id),
+          pressed: drawnTabs('variants'),
+          returned: drawnTabs(id),
+        });
+        await expect(
+          page.evaluate(
+            () => (window as unknown as { __errors: string[] }).__errors,
+          ),
+        ).resolves.toEqual([]);
+      } finally {
+        await page.context().close();
+      }
+    });
+  }
+
   it('should show every section in order with scripts disabled, and a tab should lead to its section', async () => {
     const page = await openComponents(1280, {
-      path: `${BUTTONS}/`,
+      path: `${BUTTONS_PATH}/`,
       javaScriptEnabled: false,
     });
 
@@ -1942,7 +2022,7 @@ describe('CC4: the section bar', () => {
   });
 
   it('should show every section in order in print', async () => {
-    const page = await openComponents(1280, { path: `${BUTTONS}/` });
+    const page = await openComponents(1280, { path: `${BUTTONS_PATH}/` });
 
     try {
       await tab(page, 'tokens').click();
@@ -1995,7 +2075,7 @@ describe('CC4: the section bar', () => {
   }
 
   it('should draw the instances of Variants after a press as on a load of #variants', async () => {
-    const page = await openComponents(1280, { path: `${BUTTONS}/` });
+    const page = await openComponents(1280, { path: `${BUTTONS_PATH}/` });
 
     try {
       await tab(page, 'variants').click();
@@ -2004,7 +2084,7 @@ describe('CC4: the section bar', () => {
       const pressed = await readVariants(page);
 
       await page.goto('about:blank');
-      await load(page, `${BUTTONS}/#variants`);
+      await load(page, `${BUTTONS_PATH}/#variants`);
       await page.waitForTimeout(500);
 
       expect(pressed.length).toBeGreaterThan(0);
@@ -2166,7 +2246,7 @@ describe('CC6: a control changes the subject', () => {
       .filter({ hasText: label });
 
   it('should set color="tonal", remove it by Filled, and set disabled on the subject and in the code', async () => {
-    const page = await openComponents(1280, { path: `${BUTTONS}/` });
+    const page = await openComponents(1280, { path: `${BUTTONS_PATH}/` });
 
     try {
       await choice(page, 'color', 'Tonal').click();
@@ -2197,7 +2277,7 @@ describe('CC6: a control changes the subject', () => {
   });
 
   it('should copy the code as shown', async () => {
-    const page = await openComponents(1280, { path: `${BUTTONS}/` });
+    const page = await openComponents(1280, { path: `${BUTTONS_PATH}/` });
 
     try {
       await page.evaluate(() => {
@@ -2225,7 +2305,7 @@ describe('CC6: a control changes the subject', () => {
 
   it("should show the entry's markup as the code with scripts disabled", async () => {
     const page = await openComponents(1280, {
-      path: `${BUTTONS}/`,
+      path: `${BUTTONS_PATH}/`,
       javaScriptEnabled: false,
     });
 
@@ -2293,7 +2373,7 @@ describe('CC7: variants', () => {
     try {
       for (const { address } of withPage) {
         // oxlint-disable-next-line no-await-in-loop -- one page at a time
-        await load(page, `${address}/#variants`);
+        await load(page, `material-x/${address}/#variants`);
         // oxlint-disable-next-line no-await-in-loop -- read after the load
         const empty = await page.evaluate(() => {
           const { subject: tag } =
@@ -2477,7 +2557,7 @@ describe('CC8: tokens', () => {
       });
 
       try {
-        await page.goto(`${server.url}${BUTTONS}/`);
+        await page.goto(`${server.url}${BUTTONS_PATH}/`);
         const samples = await page.evaluate(() =>
           [...document.querySelectorAll<HTMLElement>('.color-sample')].map(
             (sample) => {
@@ -2511,7 +2591,9 @@ describe('CC8: tokens', () => {
   });
 
   it("should copy each row's token's full name", async () => {
-    const page = await openComponents(1280, { path: `${BUTTONS}/#tokens` });
+    const page = await openComponents(1280, {
+      path: `${BUTTONS_PATH}/#tokens`,
+    });
 
     try {
       await page.evaluate(() => {
@@ -2547,7 +2629,7 @@ describe('CC8: tokens', () => {
 });
 
 describe('CC9: previous and next', () => {
-  it("should lead each page's previous and next to its neighbors through all the categories, and the ends to /components/", () => {
+  it("should lead each page's previous and next to its neighbors through all the categories, and the ends to /material-x/components/", () => {
     const ordered = withPageByCategory.flatMap(([, members]) => members);
     const read = ordered.map(({ address }) =>
       ['previous', 'next'].map((name) =>
@@ -2556,8 +2638,8 @@ describe('CC9: previous and next', () => {
     );
     const path = (index: number) =>
       ordered[index]
-        ? `${BASE}components/${nameOf(ordered[index].address)}/`
-        : `${BASE}components/`;
+        ? `${BASE}material-x/components/${nameOf(ordered[index].address)}/`
+        : `${BASE}material-x/components/`;
 
     expect(ordered).toHaveLength(withPage.length);
     expect(read).toEqual(ordered.map((_, at) => [path(at - 1), path(at + 1)]));
@@ -2570,7 +2652,7 @@ describe('CC9: previous and next', () => {
       try {
         for (const { address } of withPage) {
           // oxlint-disable-next-line no-await-in-loop -- one page at a time
-          await load(page, `${address}/`);
+          await load(page, `material-x/${address}/`);
           // oxlint-disable-next-line no-await-in-loop -- read after the load
           const links = await page.evaluate(() => {
             const cards = ['previous', 'next'].map((name) => {
@@ -2634,7 +2716,7 @@ describe('CC10: the tree', () => {
           group,
           open: members.some((member) => member.address === address),
           links: members.map((member) => [
-            `${BASE}components/${nameOf(member.address)}/`,
+            `${BASE}material-x/components/${nameOf(member.address)}/`,
             member.address === address ? 'page' : null,
           ]),
         })),
@@ -2644,7 +2726,7 @@ describe('CC10: the tree', () => {
 
   it("should hold each of the tree's links as an <a> with its href, with scripts disabled", async () => {
     const page = await openComponents(1280, {
-      path: `${BUTTONS}/`,
+      path: `${BUTTONS_PATH}/`,
       javaScriptEnabled: false,
     });
 
@@ -2665,13 +2747,13 @@ describe('CC10: the tree', () => {
 });
 
 describe("#1163: a component page's category", () => {
-  it("should be its stamp, and its breadcrumb, which leads to the category's heading on /components/", () => {
+  it("should be its stamp, and its breadcrumb, which leads to the category's heading on /material-x/components/", () => {
     const headings = new Map(
       byClass(index, 'components-group').map((section) => {
         const heading = find(section, ({ tagName }) => tagName === 'h2')!;
 
         return [
-          `${BASE}components/#${attribute(heading, 'id')}`,
+          `${BASE}material-x/components/#${attribute(heading, 'id')}`,
           text(heading).replace(/ \d+ of \d+ available$/u, ''),
         ];
       }),
@@ -3075,8 +3157,8 @@ describe('CC11: the build refuses a mismatch', () => {
 
 describe('CC12: columns', () => {
   const PAGES = [
-    'components/',
-    ...withPage.map(({ address }) => `${address}/`),
+    'material-x/components/',
+    ...withPage.map(({ address }) => `material-x/${address}/`),
   ];
 
   /** Whether the tree is beside the article, or a closed disclosure above it. */
@@ -3118,9 +3200,9 @@ describe('CC12: columns', () => {
       [840, 'beside'],
       [1280, 'beside'],
     ] as const) {
-      it(`should lay out /components/buttons/ ${layout} at ${width}px${off}`, async () => {
+      it(`should lay out /material-x/components/buttons/ ${layout} at ${width}px${off}`, async () => {
         const page = await openComponents(width, {
-          path: `${BUTTONS}/`,
+          path: `${BUTTONS_PATH}/`,
           javaScriptEnabled,
         });
 
@@ -3221,7 +3303,7 @@ describe('CC12: columns', () => {
     }, 120_000);
   }
 
-  for (const path of ['components/', `${BUTTONS}/`]) {
+  for (const path of ['material-x/components/', `${BUTTONS_PATH}/`]) {
     it(`should show the last choice's focus indicator whole at the end of each row of choices on /${path} at 360px`, async () => {
       const page = await openComponents(360, { path });
 
@@ -3305,7 +3387,7 @@ describe('CC13: opening and closing', () => {
     ] as const) {
       it(`should open ${layout ? `a ${layout}` : 'the'} ${tag} by Show, close it by each of its buttons and open it again, by ${way}`, async () => {
         const page = await openComponents(1280, {
-          path: `components/${name}/`,
+          path: `material-x/components/${name}/`,
           hasTouch: way === 'touch',
         });
 
@@ -3350,7 +3432,7 @@ describe('CC13: opening and closing', () => {
   for (const [way, press] of Object.entries(ways)) {
     it(`should change the bottom sheet's height by its handle, and leave it open as a modal sheet, by ${way}`, async () => {
       const page = await openComponents(1280, {
-        path: 'components/bottom-sheets/',
+        path: 'material-x/components/bottom-sheets/',
         hasTouch: way === 'touch',
       });
 
@@ -3561,8 +3643,10 @@ describe("CC14: the instance's state", () => {
   }
 
   for (const [name, presses] of Object.entries(INSTANCE_PRESSES)) {
-    it(`should keep the state of each press in /components/${name}/'s playground, in its code and in its controls`, async () => {
-      const page = await openComponents(1280, { path: `components/${name}/` });
+    it(`should keep the state of each press in /material-x/components/${name}/'s playground, in its code and in its controls`, async () => {
+      const page = await openComponents(1280, {
+        path: `material-x/components/${name}/`,
+      });
       const { markup } = entries.get(name)!.entry.playground;
 
       try {
@@ -3603,7 +3687,9 @@ describe("CC14: the instance's state", () => {
   }
 
   it("should show the pressed tab's panel, and select in the pressed variant instance alone", async () => {
-    const page = await openComponents(1280, { path: 'components/tabs/' });
+    const page = await openComponents(1280, {
+      path: 'material-x/components/tabs/',
+    });
     const readSelected = () =>
       page.evaluate(() =>
         [
@@ -3648,7 +3734,9 @@ describe("CC15: the tooltip's description", () => {
   const TOOLTIPS = 'components/tooltips';
 
   it("should not describe the playground's anchor with the tooltip's text, which is its name (#1028)", async () => {
-    const page = await openComponents(1280, { path: `${TOOLTIPS}/` });
+    const page = await openComponents(1280, {
+      path: `material-x/${TOOLTIPS}/`,
+    });
 
     try {
       await expect(
@@ -3689,15 +3777,15 @@ describe('CC16: width', () => {
 
       try {
         for (const [path, count] of [
-          ['components/', 2],
-          ['components/sliders/', 6],
-          ['components/progress-indicators/', 1],
+          ['material-x/components/', 2],
+          ['material-x/components/sliders/', 6],
+          ['material-x/components/progress-indicators/', 1],
         ] as const) {
           const widths: number[] = [];
 
           // A component page shows its playground, and its variants at their
           // address.
-          for (const [hash, areas] of path === 'components/'
+          for (const [hash, areas] of path === 'material-x/components/'
             ? [['', '.tile-preview']]
             : [
                 ['', '.playground-instance'],
@@ -3748,7 +3836,9 @@ describe("#824: the playground's text field", () => {
 
   for (const width of [360, 1280]) {
     it(`should keep the field one width of at least 200px inside its area, with its label inside it, empty, typed and outlined, at ${width}px`, async () => {
-      const page = await openComponents(width, { path: `${TEXT_FIELDS}/` });
+      const page = await openComponents(width, {
+        path: `material-x/${TEXT_FIELDS}/`,
+      });
       const field = page.locator(FIELD);
       const outlined = page.locator(
         '.control mx-switch[data-attribute="outlined"]',
@@ -3847,7 +3937,7 @@ describe("#824: the playground's text field", () => {
 describe('CS1: the status fact', () => {
   /** The spec page's _Material X_ fact: its text and its link. */
   async function readFact(address: string) {
-    const document = await readPage(`spec/${address}`);
+    const document = await readPage(`material-x/spec/${address}`);
     const fact = byClass(document, 'fact-status')[0]!;
     const link = find(fact, ({ tagName }) => tagName === 'a');
 
@@ -3860,7 +3950,7 @@ describe('CS1: the status fact', () => {
   it("should say available on Buttons' spec page and link its component page", async () => {
     await expect(readFact(BUTTONS)).resolves.toEqual([
       'Available',
-      `${BASE}components/buttons/`,
+      `${BASE}material-x/components/buttons/`,
     ]);
   });
 
@@ -3940,10 +4030,10 @@ describe('CG1: no jump, no flash, no runtime', () => {
   }
 
   for (const path of [
-    'components/',
-    `${BUTTONS}/`,
+    'material-x/components/',
+    `${BUTTONS_PATH}/`,
     // The items' places come from a script (`repo:RD-256` property 2).
-    'components/carousel/',
+    'material-x/components/carousel/',
   ]) {
     for (const width of [599, 1280]) {
       for (const state of ['off', 'held'] as const) {
@@ -3960,7 +4050,7 @@ describe('CG1: no jump, no flash, no runtime', () => {
 
   it('should carry no script but the chrome and the components entry', async () => {
     const pages = await Promise.all(
-      ['components', BUTTONS].map(
+      ['material-x/components', BUTTONS_PATH].map(
         async (path) =>
           [
             path,
@@ -4050,10 +4140,9 @@ describe('CG3: no finite animation on load', () => {
 
   /** Every page that the build writes, by its path under the base. */
   async function readPaths(): Promise<string[]> {
-    const files = await readdir(DIST, { recursive: true });
+    const files = await listPages();
 
     return files
-      .filter((file) => file.endsWith('.html'))
       .map((file) =>
         file.endsWith('index.html')
           ? file.slice(0, -'index.html'.length)
@@ -4210,8 +4299,8 @@ describe('CG4: every icon', () => {
 
     try {
       for (const path of [
-        'components/',
-        ...withPage.map(({ address }) => `${address}/`),
+        'material-x/components/',
+        ...withPage.map(({ address }) => `material-x/${address}/`),
       ]) {
         const check = async (choices?: string) => {
           const { missing, count } = await readMissing(page, choices);
@@ -4273,9 +4362,9 @@ describe('CG2: search', () => {
   }
 
   // _morph_ is only in Buttons' summary, among the site's own text.
-  it('should find /components/buttons/ by a word of its summary, in the section Components', async () => {
+  it('should find /material-x/components/buttons/ by a word of its summary, in the section Components', async () => {
     await expect(search('morph')).resolves.toContainEqual([
-      `${BASE}components/buttons/`,
+      `${BASE}material-x/components/buttons/`,
       'Components',
     ]);
   });
@@ -4289,7 +4378,9 @@ describe('CG2: search', () => {
     ];
 
     expect(
-      results.filter(([href]) => href?.startsWith(`${BASE}components/`)),
+      results.filter(([href]) =>
+        href?.startsWith(`${BASE}material-x/components/`),
+      ),
     ).toEqual([]);
   });
 });
@@ -4614,7 +4705,7 @@ describe('#853: the extended FAB opens to the right, to the left and down', () =
       `should open each FAB to its side, its icon still and nothing else moving, and close it, by ${way}`,
       async () => {
         const page = await openComponents(1280, {
-          path: 'components/extended-fab/#variants',
+          path: 'material-x/components/extended-fab/#variants',
           hasTouch,
         });
 
@@ -4721,7 +4812,7 @@ describe('#853: the extended FAB opens to the right, to the left and down', () =
 
   it('should open each FAB after a mouse is released over it, by a press beside it, a press on it that slips off and back, and a press on it released outside, and close it after the mouse leaves, with a click between', async () => {
     const page = await openComponents(1280, {
-      path: 'components/extended-fab/#variants',
+      path: 'material-x/components/extended-fab/#variants',
       hasTouch: false,
     });
 
@@ -4906,9 +4997,12 @@ describe('#853: the extended FAB opens to the right, to the left and down', () =
     });
 
     try {
-      await page.goto(`${parts.url}components/extended-fab/#variants`, {
-        waitUntil: 'commit',
-      });
+      await page.goto(
+        `${parts.url}material-x/components/extended-fab/#variants`,
+        {
+          waitUntil: 'commit',
+        },
+      );
       await page.waitForSelector('[style*="vertical-rl"]', {
         state: 'attached',
       });
@@ -4973,9 +5067,9 @@ describe('#853: the extended FAB opens to the right, to the left and down', () =
 
 describe("#851: a component page's tables fit from 600px", () => {
   const PATHS = [
-    'components/buttons/',
-    'components/lists/',
-    'components/progress-indicators/',
+    'material-x/components/buttons/',
+    'material-x/components/lists/',
+    'material-x/components/progress-indicators/',
   ];
 
   type Cell = Readonly<{
@@ -5233,8 +5327,8 @@ describe("#851: a component page's tables fit from 600px", () => {
 
 describe("#1079: the token tables' color samples", () => {
   const PATHS = [
-    'components/loading-indicator/',
-    'components/progress-indicators/',
+    'material-x/components/loading-indicator/',
+    'material-x/components/progress-indicators/',
   ];
 
   /** `path`'s page at `width`, which shows its token tables. */
@@ -5246,7 +5340,9 @@ describe("#1079: the token tables' color samples", () => {
     const page = await openPage(browser, {
       viewport: { width: 1280, height: 900 },
     });
-    await page.goto(`${server.url}spec/${path}`);
+    await page.goto(
+      `${server.url}${path.replace('/components/', '/spec/components/')}`,
+    );
 
     return page;
   };

@@ -1,0 +1,109 @@
+
+import { readFile, writeFile } from 'node:fs/promises';
+import { chromium, firefox, webkit } from 'playwright';
+import { serveSite } from './tests/support/serve.ts';
+import { waitForChrome, openPicker, pressSchemeButton } from './tests/support/site.ts';
+import { stringifyEntry } from './tests/support/theme.ts';
+import { PROJECTS } from './src/projects/projects.ts';
+const [engine, dist, out] = process.argv.slice(2) as [string,string,string];
+const T = { chromium, firefox, webkit }[engine]!;
+const browser = await T.launch(engine === 'chromium' ? { channel: 'chromium', ignoreDefaultArgs: ['--disable-back-forward-cache'] } : {});
+const server = await serveSite(dist);
+const data = JSON.parse(await readFile(dist + '/schemes.json', 'utf8'));
+const res: any = { engine };
+const KEY = 'mx-site-theme';
+const rgb = (h: string) => 'rgb(' + [1,3,5].map((i) => parseInt(h.slice(i, i+2), 16)).join(', ') + ')';
+const col = (p: string, role: string, mode: number, s='green', v='tonal-spot') => rgb(data.schemes[p+'/'+s+'/'+v][data.roles.indexOf(role)][mode]);
+async function ctx(opts: any = {}, init?: string) {
+  const c = await browser.newContext({ viewport: { width: 1280, height: 900 }, colorScheme: 'light', ...opts });
+  await c.route(({hostname, protocol}) => protocol.startsWith('http') && hostname !== '127.0.0.1', (r) => r.abort());
+  if (init !== undefined) await c.addInitScript(([k, v]) => { if (!sessionStorage.getItem('s')) { sessionStorage.setItem('s','1'); localStorage.setItem(k!, v!); } }, [KEY, init]);
+  await c.addInitScript(() => {
+    const seen: string[] = []; (window as any).seen = seen;
+    const f = () => { const b = document.body; if (b) { const parts = [...document.querySelectorAll('.part')].map((p) => (p as HTMLElement).dataset.project + '=' + getComputedStyle(p).backgroundColor);
+      const all = ['body=' + getComputedStyle(b).backgroundColor, ...parts]; for (const a of all) if (!seen.includes(a)) seen.push(a); } if (performance.now() < 6000) requestAnimationFrame(f); };
+    requestAnimationFrame(f);
+  });
+  return c;
+}
+const drawn = (page: any) => page.evaluate(() => ({ body: getComputedStyle(document.body).backgroundColor, seed: document.documentElement.dataset.seed ?? null, parts: Object.fromEntries([...document.querySelectorAll('.part')].map((p) => [(p as HTMLElement).dataset.project, getComputedStyle(p).backgroundColor + ' / ' + getComputedStyle(p.querySelector('mx-button')!.shadowRoot!.querySelector('button')!).backgroundColor])) }));
+const expectDrawn = (page: string, mode: number, s?: string, v?: string) => ({ body: col(page,'surface',mode,s,v), parts: Object.fromEntries(PROJECTS.map(({id}) => [id, col(id,'surface-container',mode,s,v)+' / '+col(id,'primary',mode,s,v)])) });
+const same = (a: any, b: any) => a.body === b.body && JSON.stringify(a.parts) === JSON.stringify(b.parts);
+// 1. every frame while loading, page sent in parts, every project, all four combinations
+res.frames = [];
+{ const split = await serveSite(dist, undefined, { splitPage: (h) => { const i = h.indexOf('class="parts"'); return i > 0 ? [h.indexOf('</head>'), h.indexOf('<main'), i, h.indexOf('data-project="drag"', i)] : []; }, pause: 120, isWithoutExpect: true });
+  for (const { id } of PROJECTS) for (const mode of [0,1]) for (const pick of [null, ['blue','vibrant']] as const) {
+    const c = await ctx({ colorScheme: mode ? 'dark' : 'light' }, pick ? stringifyEntry(data, pick[0], pick[1]) : undefined);
+    const page = await c.newPage(); await page.goto(split.url + 'projects/' + id + '/'); await waitForChrome(page); await page.waitForTimeout(300);
+    const e = expectDrawn(id, mode, ...(pick ?? []) as any);
+    const want = ['body=' + e.body, ...PROJECTS.map((p) => p.id + '=' + e.parts[p.id]!.split(' / ')[0])].sort();
+    const seen = (await page.evaluate(() => (window as any).seen)).sort();
+    res.frames.push([id, mode, pick?.join(), JSON.stringify(want) === JSON.stringify(seen) ? 'only the right colors' : { want, seen }]);
+    await c.close(); }
+  await split.close(); }
+// 2. stored entries
+res.entries = {};
+const good = JSON.parse(stringifyEntry(data, 'blue', 'vibrant'));
+const cl = () => structuredClone(good);
+const oldRoles = good.colors['material-x'];
+const E: Record<string,string> = {
+  good: JSON.stringify(good),
+  'published format, its version': JSON.stringify({ version: 'f66e0f720104', seed: 'blue', variant: 'vibrant', colors: oldRoles }),
+  'published format, this version': JSON.stringify({ version: data.version, seed: 'blue', variant: 'vibrant', colors: oldRoles }),
+  'not JSON': '{"version":', 'empty text': '', 'null': 'null', 'number': '3', 'array': '[]', 'object': '{}',
+  'cut in the middle': JSON.stringify(good).slice(0, 4000),
+  'colors null': JSON.stringify({ ...good, colors: null }), 'colors missing': JSON.stringify({ version: data.version, seed: 'blue', variant: 'vibrant' }),
+  'colors array': JSON.stringify({ ...good, colors: Object.values(good.colors) }),
+};
+{ let g = cl(); g.colors = Object.fromEntries(Object.entries(g.colors).reverse()); E['projects in another order'] = JSON.stringify(g);
+  g = cl(); g.colors['fifth'] = g.colors.drag; E['an extra project'] = JSON.stringify(g);
+  g = cl(); delete g.colors.drag.primary; E['drag without primary'] = JSON.stringify(g);
+  g = cl(); g.colors.core = null; E['core null'] = JSON.stringify(g);
+  g = cl(); g.colors.core.primary = ['#FFFFFF', '#000000']; E['upper case color'] = JSON.stringify(g);
+  g = cl(); g.colors.core.primary = ['#ffffff']; E['one color in a pair'] = JSON.stringify(g);
+  g = cl(); g.colors['drag"],*{display:none}['] = g.colors.drag; delete g.colors.drag; E['a project name that is CSS'] = JSON.stringify(g);
+  g = cl(); g.colors.core.primary = ['#ffffff', '#000000\n']; E['a newline after a color'] = JSON.stringify(g);
+  g = cl(); g.seed = 'purple'; E['an unknown seed with good colors'] = JSON.stringify(g);
+  g = cl(); g.seed = 'violet'; E['another seed with blue colors'] = JSON.stringify(g);
+  g = cl(); delete g.seed; E['no seed with good colors'] = JSON.stringify(g); }
+for (const [name, text] of Object.entries(E)) {
+  const c = await ctx({}, text); const page = await c.newPage(); const errors: string[] = []; page.on('pageerror', (e: any) => errors.push(String(e)));
+  await page.goto(server.url + 'projects/drag/'); await waitForChrome(page); await page.waitForTimeout(250);
+  const read = async () => { const d = await drawn(page); const stored = await page.evaluate((k) => localStorage.getItem(k), KEY); return { drawn: same(d, expectDrawn('drag',0)) ? 'default' : same(d, expectDrawn('drag',0,'blue','vibrant')) ? 'blue/vibrant' : d, stored: stored === null ? 'removed' : stored === text ? 'kept' : 'rewritten' }; };
+  const before = await read(); await openPicker(page); await page.waitForTimeout(400);
+  const lines = await page.evaluate(() => [...document.querySelectorAll('#picker .selection')].map((l) => l.textContent!.trim()));
+  res.entries[name] = { before, afterOpening: await read(), lines, errors }; await c.close(); }
+// 3. swatches
+res.swatches = {};
+for (const { id, shape } of PROJECTS) { const c = await ctx(); const page = await c.newPage(); await page.goto(server.url + 'projects/' + id + '/'); await waitForChrome(page); await openPicker(page); await page.waitForTimeout(700);
+  res.swatches[id] = await page.evaluate((shape) => { const probe = document.createElement('i'); probe.style.clipPath = 'var(--md-shape-' + shape + ')'; document.body.append(probe); const want = getComputedStyle(probe).clipPath; probe.remove();
+    return [...document.querySelectorAll('#picker .swatch')].map((s) => { const sh = getComputedStyle(s.querySelector('.shape')!); return { paint: sh.backgroundColor, ownShape: sh.clipPath === want && want !== 'none', size: sh.width, rotate: sh.rotate, line: getComputedStyle(s, '::before').scale, name: s.querySelector('input')!.getAttribute('aria-label') }; }); }, shape);
+  await page.locator('#picker').screenshot({ path: out + '/' + engine + '-picker-' + id + '.png' }); await c.close(); }
+// 4. narrow window, longest text
+res.narrow = {};
+for (const width of [320, 360]) for (const id of ['box-quad', 'material-x']) { const c = await ctx({ viewport: { width, height: 700 } }); const page = await c.newPage(); await page.goto(server.url + 'projects/' + id + '/'); await waitForChrome(page); await openPicker(page); await page.waitForTimeout(500);
+  await page.locator('#picker mx-switch-button').last().click(); await page.waitForTimeout(500);
+  res.narrow[id + ' ' + width] = await page.evaluate(() => { const p = document.querySelector('#picker')!; const r = p.getBoundingClientRect(); return { popover: [r.left, r.right], overflow: p.scrollWidth - p.clientWidth, doc: document.documentElement.scrollWidth, lines: [...p.querySelectorAll('.selection')].map((l) => { const b = l.getBoundingClientRect(); return [l.textContent!.trim(), Math.round(b.left), Math.round(b.right), b.height]; }) }; });
+  await page.screenshot({ path: out + '/' + engine + '-narrow-' + id + '-' + width + '.png' }); await c.close(); }
+// 5. a pick on one page, then navigation, back, a second tab, the reset
+{ const c = await ctx(); const page = await c.newPage(); const log: any[] = []; await page.addInitScript(() => addEventListener('pageshow', (e) => { (window as any).persisted = e.persisted; }));
+  const at = async (step: string, project: string, s?: string, v?: string, p: any = page) => { await p.waitForTimeout(400); const d = await drawn(p); log.push([step, same(d, expectDrawn(project, 0, s, v)) ? 'right' : d, 'persisted ' + await p.evaluate(() => (window as any).persisted)]); };
+  await page.goto(server.url + 'projects/drag/'); await waitForChrome(page); await at('drag at rest', 'drag');
+  await page.goto(server.url + 'projects/core/'); await waitForChrome(page); await openPicker(page); await page.locator('#picker input[value="violet"]').click(); await at('core after violet', 'core', 'violet', 'tonal-spot');
+  await page.locator('#picker mx-switch-button').last().click(); await at('core after expressive', 'core', 'violet', 'expressive');
+  await page.goBack({ waitUntil: 'commit' }); await page.waitForTimeout(500); await waitForChrome(page); await at('back on drag', 'drag', 'violet', 'expressive');
+  await openPicker(page); await page.waitForTimeout(300); log.push(await page.evaluate(() => [...document.querySelectorAll('#picker .selection')].map((l) => l.textContent!.trim())));
+  const tab = await c.newPage(); await tab.goto(server.url + 'projects/box-quad/'); await waitForChrome(tab); await at('second tab', 'box-quad', 'violet', 'expressive', tab);
+  await openPicker(tab); await tab.locator('#picker input[value="green"]').click(); await tab.locator('#picker mx-switch-button').first().click(); await at('second tab after the reset', 'box-quad', undefined, undefined, tab);
+  log.push(['stored after the reset', await tab.evaluate((k) => localStorage.getItem(k), KEY), await tab.evaluate(() => document.getElementById('picked-theme')!.textContent)]);
+  await page.reload(); await waitForChrome(page); await at('first tab after a reload', 'drag');
+  await pressSchemeButton(page); await page.waitForTimeout(400); const d = await drawn(page); log.push(['dark by the button', same(d, expectDrawn('drag', 1)) ? 'right' : d]);
+  res.flow = log; await c.close(); }
+// 6. no storage
+{ const c = await browser.newContext({ viewport: { width: 1280, height: 900 }, colorScheme: 'light' }); await c.addInitScript(() => Object.defineProperty(window, 'localStorage', { get() { throw new DOMException('no', 'SecurityError'); } }));
+  const page = await c.newPage(); const errors: string[] = []; page.on('pageerror', (e: any) => errors.push(String(e))); await page.goto(server.url + 'projects/drag/'); await waitForChrome(page); const a = same(await drawn(page), expectDrawn('drag', 0));
+  await openPicker(page); await page.locator('#picker input[value="coral"]').click(); await page.waitForTimeout(400); res.noStorage = { atRest: a, afterPick: same(await drawn(page), expectDrawn('drag', 0, 'coral', 'tonal-spot')), errors }; await c.close(); }
+// 7. forced colors and print keep the page readable: the swatches keep their paint
+{ const c = await ctx({ forcedColors: 'active' }); const page = await c.newPage(); await page.goto(server.url + 'projects/drag/'); await waitForChrome(page); await openPicker(page); await page.waitForTimeout(500); res.forced = await page.evaluate(() => [...document.querySelectorAll('#picker .swatch .shape')].map((s) => getComputedStyle(s).backgroundColor)); await page.locator('#picker').screenshot({ path: out + '/' + engine + '-forced-drag.png' }); await c.close(); }
+await writeFile(out + '/' + engine + '-probe.json', JSON.stringify(res, null, 1));
+await browser.close(); await server.close();

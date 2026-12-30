@@ -68,12 +68,12 @@ describe('AL1: the list', () => {
         [
           '@ydinjs/core',
           'Controllers and traits for custom elements.',
-          '/material-x/api/core/',
+          '/api/core/',
         ],
         [
           '@ydinjs/box-quad',
           'Border-box quads of transformed elements.',
-          '/material-x/api/box-quad/',
+          '/api/box-quad/',
         ],
       ]);
     } finally {
@@ -107,7 +107,7 @@ describe('AL2: the search', () => {
       await page.keyboard.type('box-quad');
 
       const result = page.locator(
-        'mx-search-view mx-list-link-item[href="/material-x/api/"]',
+        'mx-search-view mx-list-link-item[href="/api/"]',
       );
 
       await expect

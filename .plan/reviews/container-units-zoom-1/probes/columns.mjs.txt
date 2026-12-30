@@ -1,0 +1,16 @@
+
+import {pw,doc,engines} from './lib.mjs';
+const li='<p style="margin:0 0 8px;height:40px;background:#ddd">text</p>';
+const pi='<mx-linear-progress-indicator value=0.5></mx-linear-progress-indicator>';
+const cases={
+ columns2:['<div id=c style="columns:2;width:600px;background:#efe">'+li+pi+li+li+li+'</div>',''],
+ columns2_inavoid:['<div id=c style="columns:2;width:600px;background:#efe">'+('<section style="break-inside:avoid">'+li+pi+'</section>').repeat(4)+'</div>',''],
+ indet:['<div id=c style="columns:2;width:600px;background:#efe">'+li+pi.replace(' value=0.5','')+li+li+li+'</div>',''],
+ zoom125:['<div id=c style="zoom:1.25;columns:2;width:600px;background:#efe">'+li+pi+li+li+li+'</div>',''],
+ car:['<div id=c style="columns:2;width:600px;background:#efe">'+li+'<mx-carousel aria-label=x style="inline-size:290px;block-size:120px"><mx-carousel-item><div></div><span slot=label>L</span></mx-carousel-item><mx-carousel-item><div></div><span slot=label>L</span></mx-carousel-item></mx-carousel>'+li+li+li+'</div>',''],
+};
+for(const n of engines){const b=await pw[n].launch();for(const v of ['base','head']){const p=await b.newPage({viewport:{width:700,height:400}});
+ for(const [k,[c,css]] of Object.entries(cases)){await p.setContent(doc(v,c,css));await p.waitForTimeout(300);
+  await p.screenshot({path:'<scratch>/f2-'+n+'-'+v+'-'+k+'.png',animations:'disabled'});
+  console.log(n,v,k,await p.evaluate(()=>JSON.stringify({block:[c.getBoundingClientRect().width,c.getBoundingClientRect().height,c.scrollWidth],kids:[...c.querySelectorAll('p,mx-linear-progress-indicator,mx-carousel')].map(e=>{const r=e.getBoundingClientRect();return [r.x,r.y,r.height].map(Math.round).join()})})));}
+ }await b.close();}

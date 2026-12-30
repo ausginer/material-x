@@ -1,0 +1,6 @@
+import {pw,doc,engines} from './lib.mjs';
+const pi=(a,s='')=>'<mx-linear-progress-indicator '+a+' style="'+s+'"></mx-linear-progress-indicator>';
+for(const n of engines){const b=await pw[n].launch();for(const v of ['base','head','alt']){const p=await b.newPage({viewport:{width:900,height:600}});
+ for(const dir of ['ltr','rtl'])for(const od of ['ltr','rtl']){await p.setContent(doc(v,'<div dir='+od+'>'+[3,30,63,64,200].map(w=>'<div class=s style="overflow:auto;width:'+w+'px;height:4px"><div dir='+dir+'>'+pi('value=.5')+'</div></div>').join('')+'<div class=s style="width:max-content">'+pi('value=.5')+'</div><div style="display:flex">'+pi('value=.5')+'x</div><div style="display:grid;grid-template-columns:auto 1fr">'+pi('value=.5')+pi('value=.5')+'</div><button style="zoom:.67">'+pi('value=.5')+'</button></div>'));
+ console.log(n,v,dir,'in',od,await p.evaluate(()=>JSON.stringify({scroll:[...document.querySelectorAll('.s')].map(e=>e.scrollWidth+'/'+e.clientWidth+' '+e.scrollHeight+'/'+e.clientHeight),w:[...document.querySelectorAll('mx-linear-progress-indicator')].map(e=>+e.getBoundingClientRect().width.toFixed(2))})));}
+ await p.close();}await b.close();}

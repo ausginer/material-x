@@ -19,6 +19,8 @@ For a prototype task, read [Architecture prototypes](../../.agents/docs/agent-wo
 
 **You design the code.** The plan gives you the properties, their witnesses and the chosen approach with its reason. A probe's code is evidence and not a model: write the production code anew. Writing it is also a review of the plan, so argue when the plan is wrong, too wide or more complicated than its properties need. The argument is a question for the plan's architect, and it goes the same way.
 
+**Before you write or change a comment or a JSDoc,** read `.agents/docs/documentation.md` §5. Its §5.4 says how a JSDoc is built.
+
 **When you answer a review's finding,** read `.agents/docs/answering-findings.md` first. You may answer with a repair or with an argument.
 
 **Operational rules:**

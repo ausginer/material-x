@@ -51,6 +51,8 @@ class TestChild extends ControlledElement {
 class TestParent extends ControlledElement {
   readonly link: Children<Values, Actions, TestChild>;
   readonly changed: TestChild[] = [];
+  /** The children at each `update`. */
+  readonly updates: Array<readonly TestChild[]> = [];
 
   constructor() {
     super();
@@ -63,6 +65,9 @@ class TestParent extends ControlledElement {
       {
         change: (child) => {
           this.changed.push(child);
+        },
+        update: (children) => {
+          this.updates.push([...children]);
         },
       },
     );
@@ -194,6 +199,19 @@ describe('useChildContext', () => {
     child.report();
 
     expect([first.changed, second.changed]).toEqual([[child], [child]]);
+  });
+
+  it('should update the former parent of a moved child once (#1218)', async () => {
+    const [moved, kept] = [new TestChild(), new TestChild()];
+    const first = createParent(moved, kept);
+    const second = createParent();
+    await slotChanged();
+    first.updates.length = 0;
+
+    second.append(moved);
+    await slotChanged();
+
+    expect(first.updates).toEqual([[kept]]);
   });
 
   it('should answer a question of the parent', () => {

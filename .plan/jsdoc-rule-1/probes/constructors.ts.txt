@@ -1,0 +1,7 @@
+/** Class doc. */
+export class NoCtorDoc { constructor(el: string) {} }
+/** Class doc. */
+export class CtorSentence {
+  /** Ctor sentence.
+   * @param el - x */
+  constructor(el: string) {} }

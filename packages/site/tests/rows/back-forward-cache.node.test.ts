@@ -11,9 +11,14 @@
 import { chromium, type Browser, type Page } from 'playwright';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import theme from '../../material-theme.json' with { type: 'json' };
+import { MATERIAL_X, PROJECTS } from '../../src/projects/projects.ts';
 import { SCHEME_KEY } from '../../src/theme/apply-stored-scheme.ts';
 import type { Schemes } from '../../src/theme/schemes.ts';
-import { schemeKey, THEME_KEY } from '../../src/theme/seeds.ts';
+import {
+  PICKED_THEME_ID,
+  schemeKey,
+  THEME_KEY,
+} from '../../src/theme/seeds.ts';
 import { serveSite, type SiteServer } from '../support/serve.ts';
 import {
   CHOOSES_DARK,
@@ -28,6 +33,7 @@ import {
   waitForChrome,
 } from '../support/site.ts';
 import { refuseOtherOrigins } from '../support/snapshot.ts';
+import { stringifyEntry } from '../support/theme.ts';
 
 declare global {
   interface Window {
@@ -51,23 +57,16 @@ function toRGB(hex: string): string {
 /** The surface of a picked scheme, as `rgb()`. */
 function pickedSurface(seed: string, variant: string, dark: boolean): string {
   const pair =
-    data.schemes[schemeKey(seed, variant)]![data.roles.indexOf('surface')]!;
+    data.schemes[schemeKey(MATERIAL_X.id, seed, variant)]![
+      data.roles.indexOf('surface')
+    ]!;
 
   return toRGB(pair[dark ? 1 : 0]);
 }
 
 /** A stored entry, as the picker writes it. */
 function entryOf(seed: string, variant: string): string {
-  const pairs = data.schemes[schemeKey(seed, variant)]!;
-
-  return JSON.stringify({
-    version: data.version,
-    seed,
-    variant,
-    colors: Object.fromEntries(
-      data.roles.map((role, index) => [role, pairs[index]]),
-    ),
-  });
+  return stringifyEntry(data, seed, variant);
 }
 
 type Stored = Readonly<{ entry: string; scheme: string }>;
@@ -138,7 +137,7 @@ async function leaveAndReturn(
   path: string,
   change: (page: Page) => Promise<void> | void = () => {},
 ): Promise<void> {
-  await page.goto(`${server.url}components/`);
+  await page.goto(`${server.url}material-x/components/`);
   await waitForChrome(page);
   await change(page);
   await page.goBack({ waitUntil: 'commit' });
@@ -174,24 +173,24 @@ type Restored = Readonly<{
   surface: string;
   /** The root's `color-scheme` as the page computes it. */
   scheme: string;
-  /** How many `--md-sys-color-` properties the root's style sets. */
-  inlineRoles: number;
+  /** How many roles the picked theme's style element sets. */
+  pickedRoles: number;
   button: SchemeButton;
 }>;
 
 async function readRestored(page: Page): Promise<Restored> {
-  const restored = await page.evaluate(() => {
+  const restored = await page.evaluate((styleId) => {
     const root = document.documentElement;
 
     return {
       persisted: window.pageShows?.at(-1),
       surface: getComputedStyle(document.body).backgroundColor,
       scheme: getComputedStyle(root).colorScheme,
-      inlineRoles: [...root.style].filter((name) =>
-        name.startsWith('--md-sys-color-'),
-      ).length,
+      pickedRoles:
+        document.getElementById(styleId)!.textContent.split('--md-sys-color-')
+          .length - 1,
     };
-  });
+  }, PICKED_THEME_ID);
 
   return { ...restored, button: await readSchemeButton(page) };
 }
@@ -256,7 +255,7 @@ function readAllControls(
 
 /** Home, with the picker's popover mounted, and a page without either. */
 const PAGES = [
-  { path: '', controls: ['#picker', '.recolor'] },
+  { path: 'material-x/', controls: ['#picker', '.recolor'] },
   { path: 'roadmap/', controls: [] },
 ] as const;
 
@@ -294,7 +293,7 @@ describe.runIf(ENGINE === 'chromium')(
             persisted: true,
             surface: pickedSurface('coral', 'vibrant', true),
             scheme: 'dark',
-            inlineRoles: data.roles.length,
+            pickedRoles: data.roles.length * PROJECTS.length,
             button: CHOOSES_LIGHT,
           });
           await expect(readAllControls(page, controls)).resolves.toEqual(
@@ -321,7 +320,7 @@ describe.runIf(ENGINE === 'chromium')(
             persisted: true,
             surface: toRGB(theme.schemes.light.surface),
             scheme: 'light dark',
-            inlineRoles: 0,
+            pickedRoles: 0,
             button: CHOOSES_DARK,
           });
           await expect(readAllControls(page, controls)).resolves.toEqual(
@@ -353,7 +352,7 @@ describe.runIf(ENGINE === 'chromium')(
             persisted: true,
             surface: pickedSurface('coral', 'vibrant', true),
             scheme: 'dark',
-            inlineRoles: data.roles.length,
+            pickedRoles: data.roles.length * PROJECTS.length,
             button: CHOOSES_LIGHT,
           });
           await expect(readPageRequests(page, requests)).resolves.toEqual([]);
@@ -363,8 +362,8 @@ describe.runIf(ENGINE === 'chromium')(
       });
     });
 
-    it('should keep a theme and a scheme picked on it at / without storage', async () => {
-      const page = await open('', denyStorage);
+    it('should keep a theme and a scheme picked on it at /material-x/ without storage', async () => {
+      const page = await open('material-x/', denyStorage);
       const requests: string[] = [];
 
       try {
@@ -373,7 +372,7 @@ describe.runIf(ENGINE === 'chromium')(
         await page.locator('#picker mx-switch-button[value="vibrant"]').click();
         await page.keyboard.press('Escape');
         await pressSchemeButton(page);
-        await leaveAndReturn(page, '', (second) => {
+        await leaveAndReturn(page, 'material-x/', (second) => {
           // From the step back on, each request of the context counts, apart
           // from the browser's request for the page's icon (`readPageRequests`).
           second.context().on('request', (request) => {
@@ -386,7 +385,7 @@ describe.runIf(ENGINE === 'chromium')(
           persisted: true,
           surface: pickedSurface('coral', 'vibrant', true),
           scheme: 'dark',
-          inlineRoles: data.roles.length,
+          pickedRoles: data.roles.length * PROJECTS.length,
           button: CHOOSES_LIGHT,
         });
         await expect(
@@ -398,8 +397,8 @@ describe.runIf(ENGINE === 'chromium')(
       }
     });
 
-    it('should keep the default theme picked on it after another at / without storage', async () => {
-      const page = await open('', denyStorage);
+    it('should keep the default theme picked on it after another at /material-x/ without storage', async () => {
+      const page = await open('material-x/', denyStorage);
       const requests: string[] = [];
 
       try {
@@ -407,7 +406,7 @@ describe.runIf(ENGINE === 'chromium')(
         await page.locator('#picker input[value="coral"]').click();
         await page.locator('#picker input[value="green"]').click();
         await page.keyboard.press('Escape');
-        await leaveAndReturn(page, '', (second) => {
+        await leaveAndReturn(page, 'material-x/', (second) => {
           // From the step back on, each request of the context counts, apart
           // from the browser's request for the page's icon (`readPageRequests`).
           second.context().on('request', (request) => {
@@ -420,7 +419,7 @@ describe.runIf(ENGINE === 'chromium')(
           persisted: true,
           surface: toRGB(theme.schemes.light.surface),
           scheme: 'light dark',
-          inlineRoles: 0,
+          pickedRoles: 0,
           button: CHOOSES_DARK,
         });
         await expect(

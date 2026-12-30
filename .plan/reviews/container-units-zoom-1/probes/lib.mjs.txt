@@ -1,0 +1,8 @@
+// <scratch>/base.js and <scratch>/head.js are bundles, by esbuild as an IIFE, of the build (`just build-lib`) of
+// linear-progress-indicator, carousel and its three items, from the sources at f22b69630 and f9bd44c25.
+import {createRequire} from 'node:module';
+export const pw=createRequire('<worktree>/package.json')('playwright');
+import fs from 'node:fs';
+export const src=v=>fs.readFileSync('<scratch>/'+v+'.js','utf8');
+export const doc=(v,body,css='')=>'<!doctype html><style>body{margin:0;background:#fff}mx-linear-progress-indicator{--md-progress-indicator-color:rgb(255,0,0);--md-progress-indicator-track-color:rgb(0,0,255)}'+css+'</style><body>'+body+'<script>'+src(v).replaceAll('</script','<\\/script')+'</script>';
+export const engines=process.env.E?process.env.E.split(','):['chromium','firefox','webkit'];

@@ -1,0 +1,13 @@
+import fs from 'node:fs'; import path from 'node:path';
+const S='<scratch>', src='<repository>/packages/site/dist';
+const once=(h,a,b)=>{ if(h.split(a).length!==2) throw new Error('not once: '+a); return h.replace(a,()=>b); };
+const RULE='document.querySelector(`#${ruleId}`)', HOLD='document.querySelector(`#${holdId}`)';
+const byHold=h=>once(h,HOLD,'rule.previousElementSibling.previousElementSibling');
+const byRule=h=>once(h,RULE,'document.currentScript.previousElementSibling');
+const base=h=>once(once(byHold(byRule(h)),'<style id="tabs-hold">','<style>'),'<style id="shown-section">','<style>');
+for (const [name,f] of Object.entries({head:h=>h,hold:byHold,rule:byRule,base})) {
+  const d=path.join(S,'dist-'+name); if (fs.existsSync(d)) throw new Error('exists '+d);
+  fs.cpSync(src,d,{recursive:true}); let n=0;
+  for (const c of fs.readdirSync(d+'/components')) { const p=d+'/components/'+c+'/index.html'; if(!fs.existsSync(p)) continue; const h=fs.readFileSync(p,'utf8'); fs.writeFileSync(p,f(h)); n++; }
+  console.log(name,n);
+}

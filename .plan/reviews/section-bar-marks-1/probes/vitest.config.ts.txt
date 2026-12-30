@@ -1,0 +1,40 @@
+import { createSiteTestConfig } from '<repository>/.scripts/vitest/vitest-config.ts';
+
+// The site's rows from slot o against a chosen copy of the built site, without
+// the global setup's builds. FP_GATE ends each pause of serveInParts once the
+// page has drawn two frames after its wait for the fonts, as #1075 recommends.
+const dist = process.env['FP_DIST']!;
+const config: any = createSiteTestConfig(new URL('file://<repository>/packages/site/'));
+const nil = Object.fromEntries(['siteBuildFailure','fixtureFailOutput','roadmapFailOutput','iconFailOutput','roadmapIconFailOutput','contentFailOutput','releaseFailOutput','excerptFailOutput','tilesFailOutput','categoriesFailOutput'].map((k) => [k, null]));
+const swap = (code: string, from: string, to: string) => {
+  if (code.split(from).length !== 2) throw new Error('not once: ' + from);
+  return code.replace(from, () => to);
+};
+for (const project of config.test.projects) {
+  project.test.fsModuleCache = false;
+  project.test.globalSetup = [];
+  project.test.provide = nil;
+  project.plugins = [...(project.plugins ?? []), {
+    name: 'fp', enforce: 'pre',
+    transform(code: string, id: string) {
+      if (id.endsWith('/tests/support/site.ts')) {
+        console.error('FP: DIST is '+dist); return { code: swap(code, "resolve(import.meta.dirname, '../../dist')", JSON.stringify(dist)), map: null };
+      }
+      if (process.env['FP_GATE'] && id.endsWith('/tests/rows/components.node.test.ts')) {
+        let out = swap(code, 'const context = page.context();\n\n    await page.emulateMedia', '(globalThis as any).__fpPage = page;\n    const context = page.context();\n\n    await page.emulateMedia');
+        const at = out.indexOf('const serveInParts');
+        const p = out.indexOf('pause: 200,', at);
+        out = out.slice(0, p) + `pause: async () => {
+          const read = () => (globalThis as any).__fpPage.evaluate(() => document.documentElement.hasAttribute('data-fonts') ? -1 : ((window as any).__tabFrames?.length ?? -1)).catch(() => -1);
+          const end = Date.now() + 12000; let first = -1;
+          while (Date.now() < end) { const n = await read(); if (n >= 0 && first < 0) first = n; if (first >= 0 && n >= first + 2) return; await new Promise((r) => setTimeout(r, 20)); }
+          console.log('FP: the page was not seen to stop');
+        },` + out.slice(p + 11);
+        console.error('FP: gate on');
+        return { code: out, map: null };
+      }
+      return null;
+    },
+  }];
+}
+export default config;

@@ -6,8 +6,9 @@
  * so its press target is a 48×48px area centred on its icon, above the
  * primary button's.
  *
- * An input chip that has a primary action is at least 88px wide, so that the primary button keeps a part of the chip
- * outside the remove icon's target (Material's guidelines, "Trailing icon").
+ * An input chip that has a primary action is at least 88px wide, so that the
+ * primary button keeps a part of the chip outside the remove icon's target
+ * (Material's guidelines, "Trailing icon").
  */
 :host {
   /* A spring moves the press here, on the chip's box. */

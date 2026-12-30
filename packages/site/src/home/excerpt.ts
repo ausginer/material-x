@@ -1,7 +1,7 @@
 /**
- * The lines of the spec copy that Home's `/spec/` band shows (`repo:RD-173`
- * property 7): the start of a page's token section, as its `.md` file writes
- * it.
+ * The lines of the spec copy that Home's `/material-x/spec/` band shows
+ * (`repo:RD-173` property 7): the start of a page's token section, as its `.md`
+ * file writes it.
  */
 import { readPageFile, readSpecCopy, type SpecPage } from '../spec/copy.ts';
 

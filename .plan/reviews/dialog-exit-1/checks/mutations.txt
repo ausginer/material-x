@@ -1,0 +1,143 @@
+The mutations of the feature proof of #1259 at ea66d645e. Each made alone in the worktree and restored.
+Columns: failed / passed / skipped rows of the files that ran.
+
+m01_old_exit: the four files of the element as at 3d324fb60; the fixture reads the dialog as the layer
+  files: tests/dialog/dialog-motion.browser.test.ts
+  chromium: 2 / 15 / 0
+  firefox: 15 / 2 / 0
+  webkit: 15 / 2 / 0
+    firefox+webkit: dialog/dialog-motion.browser.test.ts › mx-dialog exit cut short (#944) should open again from what is drawn, over what was opened over it, on showModal() during the fade
+    firefox+webkit: dialog/dialog-motion.browser.test.ts › mx-dialog exit under what is open over it (#944) should fade out under a modal dialog that opens during the fade
+    firefox+webkit: dialog/dialog-motion.browser.test.ts › mx-dialog exit under what is open over it (#944) should fade out under a modal dialog that was opened over it
+    firefox+webkit: dialog/dialog-motion.browser.test.ts › mx-dialog exit under what is open over it (#944) should fade out under an mx-snackbar that was opened over it
+    firefox+webkit: dialog/dialog-motion.browser.test.ts › mx-dialog exit, basic layout (#944) should draw the fading dialog at its place, above the page, and then nothing, on Escape
+    firefox+webkit: dialog/dialog-motion.browser.test.ts › mx-dialog exit, basic layout (#944) should draw the fading dialog at its place, above the page, and then nothing, on a click outside with closedby="any"
+    firefox+webkit: dialog/dialog-motion.browser.test.ts › mx-dialog exit, basic layout (#944) should draw the fading dialog at its place, above the page, and then nothing, on close()
+    firefox+webkit: dialog/dialog-motion.browser.test.ts › mx-dialog exit, basic layout (#944) should draw the fading dialog at its place, above the page, and then nothing, on requestClose()
+    firefox+webkit: dialog/dialog-motion.browser.test.ts › mx-dialog exit, basic layout (#944) should have closed, fired close and returned focus before the fade ends, and leave each press and the focus to the page
+    firefox+webkit: dialog/dialog-motion.browser.test.ts › mx-dialog exit, full-screen layout (#944) should draw the fading dialog at its place, above the page, and then nothing, on Escape
+    firefox+webkit: dialog/dialog-motion.browser.test.ts › mx-dialog exit, full-screen layout (#944) should draw the fading dialog at its place, above the page, and then nothing, on close()
+    firefox+webkit: dialog/dialog-motion.browser.test.ts › mx-dialog exit, full-screen layout (#944) should draw the fading dialog at its place, above the page, and then nothing, on requestClose()
+    firefox+webkit: dialog/dialog-motion.browser.test.ts › mx-dialog exit, full-screen layout (#944) should have closed, fired close and returned focus before the fade ends, and leave each press and the focus to the page
+    all: dialog/dialog-motion.browser.test.ts › mx-dialog fade (D18) should fade the dialog and its scrim out on closing, and animate nothing else
+    all: dialog/dialog-motion.browser.test.ts › mx-dialog fade (D18) should keep the durations under reduced motion
+
+m02_hide_at_close: the hook hides the layer at the close
+  files: tests/dialog/dialog-motion.browser.test.ts
+  chromium: 13 / 4 / 0
+  firefox: 13 / 4 / 0
+  webkit: 13 / 4 / 0
+    all: dialog/dialog-motion.browser.test.ts › mx-dialog exit cut short (#944) should open again from what is drawn, over what was opened over it, on showModal() during the fade
+    all: dialog/dialog-motion.browser.test.ts › mx-dialog exit under what is open over it (#944) should fade out under a modal dialog that opens during the fade
+    all: dialog/dialog-motion.browser.test.ts › mx-dialog exit under what is open over it (#944) should fade out under a modal dialog that was opened over it
+    all: dialog/dialog-motion.browser.test.ts › mx-dialog exit under what is open over it (#944) should fade out under an mx-snackbar that was opened over it
+    all: dialog/dialog-motion.browser.test.ts › mx-dialog exit, basic layout (#944) should draw the fading dialog at its place, above the page, and then nothing, on Escape
+    all: dialog/dialog-motion.browser.test.ts › mx-dialog exit, basic layout (#944) should draw the fading dialog at its place, above the page, and then nothing, on a click outside with closedby="any"
+    all: dialog/dialog-motion.browser.test.ts › mx-dialog exit, basic layout (#944) should draw the fading dialog at its place, above the page, and then nothing, on close()
+    all: dialog/dialog-motion.browser.test.ts › mx-dialog exit, basic layout (#944) should draw the fading dialog at its place, above the page, and then nothing, on requestClose()
+    all: dialog/dialog-motion.browser.test.ts › mx-dialog exit, basic layout (#944) should have closed, fired close and returned focus before the fade ends, and leave each press and the focus to the page
+    all: dialog/dialog-motion.browser.test.ts › mx-dialog exit, full-screen layout (#944) should draw the fading dialog at its place, above the page, and then nothing, on Escape
+    all: dialog/dialog-motion.browser.test.ts › mx-dialog exit, full-screen layout (#944) should draw the fading dialog at its place, above the page, and then nothing, on close()
+    all: dialog/dialog-motion.browser.test.ts › mx-dialog exit, full-screen layout (#944) should draw the fading dialog at its place, above the page, and then nothing, on requestClose()
+    all: dialog/dialog-motion.browser.test.ts › mx-dialog exit, full-screen layout (#944) should have closed, fired close and returned focus before the fade ends, and leave each press and the focus to the page
+
+m03_reshown: the hook hides and shows the layer again at the close, so that it enters the top layer anew
+  files: tests/dialog/dialog-motion.browser.test.ts
+  chromium: 2 / 15 / 0
+  firefox: 2 / 15 / 0
+  webkit: 2 / 15 / 0
+    all: dialog/dialog-motion.browser.test.ts › mx-dialog exit under what is open over it (#944) should fade out under a modal dialog that was opened over it
+    all: dialog/dialog-motion.browser.test.ts › mx-dialog exit under what is open over it (#944) should fade out under an mx-snackbar that was opened over it
+
+m04_no_place: .host without position: fixed and inset: 0
+  files: tests/dialog/dialog-motion.browser.test.ts
+  chromium: 7 / 10 / 0
+  firefox: 7 / 10 / 0
+  webkit: 7 / 10 / 0
+    all: dialog/dialog-motion.browser.test.ts › mx-dialog exit, basic layout (#944) should draw the fading dialog at its place, above the page, and then nothing, on Escape
+    all: dialog/dialog-motion.browser.test.ts › mx-dialog exit, basic layout (#944) should draw the fading dialog at its place, above the page, and then nothing, on a click outside with closedby="any"
+    all: dialog/dialog-motion.browser.test.ts › mx-dialog exit, basic layout (#944) should draw the fading dialog at its place, above the page, and then nothing, on close()
+    all: dialog/dialog-motion.browser.test.ts › mx-dialog exit, basic layout (#944) should draw the fading dialog at its place, above the page, and then nothing, on requestClose()
+    all: dialog/dialog-motion.browser.test.ts › mx-dialog exit, full-screen layout (#944) should draw the fading dialog at its place, above the page, and then nothing, on Escape
+    all: dialog/dialog-motion.browser.test.ts › mx-dialog exit, full-screen layout (#944) should draw the fading dialog at its place, above the page, and then nothing, on close()
+    all: dialog/dialog-motion.browser.test.ts › mx-dialog exit, full-screen layout (#944) should draw the fading dialog at its place, above the page, and then nothing, on requestClose()
+
+m05_not_inert: the hook leaves the closed dialog not inert
+  files: tests/dialog/dialog-motion.browser.test.ts
+  chromium: 2 / 15 / 0
+  firefox: 2 / 15 / 0
+  webkit: 2 / 15 / 0
+    all: dialog/dialog-motion.browser.test.ts › mx-dialog exit, basic layout (#944) should have closed, fired close and returned focus before the fade ends, and leave each press and the focus to the page
+    all: dialog/dialog-motion.browser.test.ts › mx-dialog exit, full-screen layout (#944) should have closed, fired close and returned focus before the fade ends, and leave each press and the focus to the page
+
+m06_fs_scrim: the full-screen layout's rule on .layer::backdrop removed
+  files: tests/dialog/dialog.spec.browser.test.ts
+  chromium: 2 / 50 / 0
+  firefox: 2 / 50 / 0
+  webkit: 2 / 46 / 4
+    all: dialog/dialog.spec.browser.test.ts › mx-dialog full-screen container, 412x915 (D6) should cover the window in its colour, with square corners, no shadow and no visible backdrop
+    all: dialog/dialog.spec.browser.test.ts › mx-dialog full-screen container, 800x600 (D6) should cover the window in its colour, with square corners, no shadow and no visible backdrop
+
+m07_scrim_literal: the token scrim.color as '#000000'
+  files: tests/dialog/dialog.spec.browser.test.ts
+  chromium: 1 / 51 / 0
+  firefox: 1 / 51 / 0
+  webkit: 1 / 47 / 4
+    all: dialog/dialog.spec.browser.test.ts › mx-dialog scrim (D5) should draw the scrim in the --md-sys-color-scrim set on the dialog
+
+m08_reset_first: returnValue = '' before the hook's opening
+  files: tests/dialog/dialog.browser.test.ts
+  chromium: 1 / 98 / 0
+  firefox: 1 / 94 / 4
+  webkit: 1 / 91 / 7
+    all: dialog/dialog.browser.test.ts › mx-dialog opening (D11) should throw in another popover’s beforetoggle and change nothing, and open in its toggle
+
+m09_native_reopen: showModal() during the fade by the native method alone
+  files: tests/dialog/dialog-motion.browser.test.ts
+  chromium: 1 / 16 / 0
+  firefox: 1 / 16 / 0
+  webkit: 1 / 16 / 0
+    all: dialog/dialog-motion.browser.test.ts › mx-dialog exit cut short (#944) should open again from what is drawn, over what was opened over it, on showModal() during the fade
+
+m10_both_hooks: useCloseOnRemoval kept beside the hook
+  files: tests/dialog/dialog.browser.test.ts, tests/dialog/dialog-motion.browser.test.ts
+  chromium: 0 / 116 / 0
+  firefox: 0 / 112 / 4
+  webkit: 0 / 109 / 7
+
+m11_no_close_on_removal: the reviewer's: the hook's disconnected callback neither closes nor ends
+  files: tests/dialog/dialog.browser.test.ts, tests/dialog/dialog-motion.browser.test.ts
+  chromium: 22 / 94 / 0
+  firefox: 24 / 88 / 4
+  webkit: 22 / 87 / 7
+    all: dialog/dialog.browser.test.ts › mx-dialog moved or removed while open, basic layout (#1045) should be closed as remove() returns, and fire one close
+    firefox: dialog/dialog.browser.test.ts › mx-dialog moved or removed while open, basic layout (#1045) should stay open after moveBefore() where the browser keeps a dialog modal, and otherwise close
+    all: dialog/dialog.browser.test.ts › mx-dialog moved or removed while open, basic layout (#1045) should throw nothing when it moves with an infinite animation of the page on its part
+    all: dialog/dialog.browser.test.ts › mx-dialog moved or removed while open, basic layout (#1045) when it is appended elsewhere alone should be closed with no box as the call returns
+    all: dialog/dialog.browser.test.ts › mx-dialog moved or removed while open, basic layout (#1045) when it is appended elsewhere alone should fire one close at the host, and no cancel
+    all: dialog/dialog.browser.test.ts › mx-dialog moved or removed while open, basic layout (#1045) when it is appended elsewhere alone should open as a modal dialog again on showModal()
+    all: dialog/dialog.browser.test.ts › mx-dialog moved or removed while open, basic layout (#1045) when it is appended elsewhere with a parent that reads its layout should be closed with no box as the call returns
+    all: dialog/dialog.browser.test.ts › mx-dialog moved or removed while open, basic layout (#1045) when it is appended elsewhere with a parent that reads its layout should fire one close at the host, and no cancel
+    all: dialog/dialog.browser.test.ts › mx-dialog moved or removed while open, basic layout (#1045) when it is appended elsewhere with a parent that reads its layout should open as a modal dialog again on showModal()
+    all: dialog/dialog.browser.test.ts › mx-dialog moved or removed while open, basic layout (#1045) when it is appended elsewhere with its parent should be closed with no box as the call returns
+    all: dialog/dialog.browser.test.ts › mx-dialog moved or removed while open, basic layout (#1045) when it is appended elsewhere with its parent should fire one close at the host, and no cancel
+    all: dialog/dialog.browser.test.ts › mx-dialog moved or removed while open, basic layout (#1045) when it is appended elsewhere with its parent should open as a modal dialog again on showModal()
+    all: dialog/dialog.browser.test.ts › mx-dialog moved or removed while open, full-screen layout (#1045) should be closed as remove() returns, and fire one close
+    firefox: dialog/dialog.browser.test.ts › mx-dialog moved or removed while open, full-screen layout (#1045) should stay open after moveBefore() where the browser keeps a dialog modal, and otherwise close
+    all: dialog/dialog.browser.test.ts › mx-dialog moved or removed while open, full-screen layout (#1045) should throw nothing when it moves with an infinite animation of the page on its part
+    all: dialog/dialog.browser.test.ts › mx-dialog moved or removed while open, full-screen layout (#1045) when it is appended elsewhere alone should be closed with no box as the call returns
+    all: dialog/dialog.browser.test.ts › mx-dialog moved or removed while open, full-screen layout (#1045) when it is appended elsewhere alone should fire one close at the host, and no cancel
+    all: dialog/dialog.browser.test.ts › mx-dialog moved or removed while open, full-screen layout (#1045) when it is appended elsewhere alone should open as a modal dialog again on showModal()
+    all: dialog/dialog.browser.test.ts › mx-dialog moved or removed while open, full-screen layout (#1045) when it is appended elsewhere with a parent that reads its layout should be closed with no box as the call returns
+    all: dialog/dialog.browser.test.ts › mx-dialog moved or removed while open, full-screen layout (#1045) when it is appended elsewhere with a parent that reads its layout should fire one close at the host, and no cancel
+    all: dialog/dialog.browser.test.ts › mx-dialog moved or removed while open, full-screen layout (#1045) when it is appended elsewhere with a parent that reads its layout should open as a modal dialog again on showModal()
+    all: dialog/dialog.browser.test.ts › mx-dialog moved or removed while open, full-screen layout (#1045) when it is appended elsewhere with its parent should be closed with no box as the call returns
+    all: dialog/dialog.browser.test.ts › mx-dialog moved or removed while open, full-screen layout (#1045) when it is appended elsewhere with its parent should fire one close at the host, and no cancel
+    all: dialog/dialog.browser.test.ts › mx-dialog moved or removed while open, full-screen layout (#1045) when it is appended elsewhere with its parent should open as a modal dialog again on showModal()
+
+m12_limits_open_only: the reviewer's: max-inline-size and max-block-size on .host[open] alone
+  files: tests/dialog/dialog-motion.browser.test.ts, tests/dialog/dialog.spec.browser.test.ts
+  chromium: 0 / 69 / 0
+  firefox: 0 / 69 / 0
+  webkit: 0 / 65 / 4
+

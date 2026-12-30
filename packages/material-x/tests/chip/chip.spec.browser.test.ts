@@ -76,7 +76,8 @@ type Direction = (typeof DIRECTIONS)[number];
  * source: Material 3, Chips, Guidelines, "Suggestion chips", "Placement":
  *   "Keep an 8dp minimum space between chips", and its figure
  *   `guidelines-49` for the 16dp between rows
- *   (`m3-spec/pages/components/chips.md`); `RD-154` property 7.
+ *   (`m3-spec/pages/components/chips.md` at release 2026-11-19_06-20-01);
+ *   `RD-154` property 7.
  * reviewed: 2026-12-10
  * reason: no Material token gives either: `md.comp.chips.gap.horizontal` is
  *   the space inside a chip (`RD-287` property 8).

@@ -57,10 +57,7 @@
 
   /*
    * An image or a video fills its cell, or the article up to Material's content
-   * at its widest, and keeps its ratio. Material draws its diagrams for a light
-   * page, so each lies on a light surface in either theme. The alt text lies on
-   * that surface until the image loads, so its color is fixed too, and so are a
-   * video's controls.
+   * at its widest, and keeps its ratio.
    */
   .spec-media :is(img, video) {
     display: block;
@@ -68,12 +65,31 @@
     max-inline-size: 1024px;
     block-size: auto;
     border-radius: 12px;
+  }
+
+  /*
+   * Material draws its diagrams for a light page, so each image lies on a light
+   * surface in either theme. The alt text lies on that surface until the image
+   * loads, so its color and its color scheme are fixed too.
+   */
+  .spec-media img {
     background-color: #fff;
     color: #1f1f1f;
     color-scheme: light;
   }
 
-  /* Chromium's controls paint a dark box over a video that hasn't loaded. */
+  /*
+   * A video loads nothing before it plays. A black box with the browser's
+   * controls reads as a video that plays when pressed, in either theme.
+   */
+  .spec-media video {
+    background-color: #000;
+  }
+
+  /*
+   * Chromium's controls paint a dark gray box over a video that hasn't loaded,
+   * which would cover the black one.
+   */
   .spec-media video::-webkit-media-controls {
     background-color: transparent;
   }
@@ -567,7 +583,7 @@
   }
 }
 
-/* `/spec/` itself: its purpose, the card, and the groups' lists */
+/* `/material-x/spec/` itself: its purpose, the card, and the groups' lists */
 
 .spec-index {
   /* The notice's address is longer than a narrow window's line, and breaks. */
