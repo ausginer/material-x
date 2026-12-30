@@ -86,7 +86,7 @@ const SelectConstructor: Composed<
  * option with that value and shows its label. Choosing the selected option
  * fires nothing.
  *
- * ```js
+ * ```js given select: { addEventListener(type: 'change', listener: (event: { target: { value: string } }) => void): void } & Select
  * select.addEventListener('change', (event) => {
  *   select.value = event.target.value;
  * });
