@@ -42,6 +42,14 @@ import {
   waitForFonts,
 } from '../support/site.ts';
 import { readAnimations } from '../support/snapshot.ts';
+import {
+  isWholeSwatch,
+  readFlatColors,
+  readLineColor,
+  readSwatch,
+  SWATCH_SCALE,
+  type DrawnSwatch,
+} from '../support/swatch.ts';
 import { stringifyEntry } from '../support/theme.ts';
 
 let browser: Browser;
@@ -2068,6 +2076,54 @@ describe.skipIf(ENGINE === 'webkit')(
         ["Home's bar", BAR],
         ['the popover', '#picker'],
       ] as const) {
+        it(`should draw only the visitor's background around the seed's color on each swatch of ${name} in the ${colorScheme} scheme`, async () => {
+          const context = {
+            colorScheme,
+            forcedColors: 'active',
+            deviceScaleFactor: SWATCH_SCALE,
+          } as const;
+
+          await withPage(
+            await open({ path: 'material-x/', context }),
+            async (page) => {
+              if (root === '#picker') {
+                await openPicker(page);
+                await waitForMotion(page);
+              }
+
+              await page.mouse.move(2, 2);
+              const background = await page.evaluate(() => {
+                const probe = document.createElement('div');
+
+                probe.style.backgroundColor = 'Canvas';
+                document.body.append(probe);
+                const color = getComputedStyle(probe).backgroundColor;
+
+                probe.remove();
+                return color;
+              });
+              const drawn: Array<ReadonlySet<string>> = [];
+
+              for (const swatch of await page
+                .locator(`${root} .swatch`)
+                .all()) {
+                // oxlint-disable-next-line no-await-in-loop -- one swatch at a time
+                drawn.push(await readFlatColors(page, swatch));
+              }
+
+              // A screenshot can turn the emulation off.
+              await expect(
+                page.evaluate(
+                  () => matchMedia('(forced-colors: active)').matches,
+                ),
+              ).resolves.toBe(true);
+              expect(drawn).toEqual(
+                SEEDS.map(({ hex }) => new Set([background, toRGB(hex)])),
+              );
+            },
+          );
+        });
+
         it(`should show each swatch of ${name} in its seed's color in the ${colorScheme} scheme`, async () => {
           await withPage(await openForced(colorScheme), async (page) => {
             const swatches = await readSwatches(page, root);
@@ -2232,66 +2288,23 @@ describe('#1057: the tick of the chosen swatch in each state', () => {
   }
 });
 
-type SwatchLine = Readonly<{
-  /** The colors drawn just outside the line, all around the shape. */
-  beside: readonly string[];
-  /** The colors drawn in the middle of the line, all around the shape. */
-  line: readonly string[];
-  /** The line's least and greatest width, in CSS pixels. */
-  widths: readonly [number, number];
-  /** The color drawn inside the line, beside the check. */
-  fill: string;
-}>;
-
-type LineColors = Readonly<{ container: string; outline: string }>;
-
-describe('#1071: the line around each swatch', () => {
-  /** Image pixels to a CSS pixel, so that the line covers whole pixels. */
-  const SCALE = 4;
-  /** The CSS pixels that a screenshot has around the swatch's box. */
-  const MARGIN = 4;
+describe('#1261: the line and the gap of each swatch', () => {
   const PLACES = [
     ["Home's bar", BAR],
     ['the popover', '#picker'],
   ] as const;
-
-  const lineColors = (
-    seed: string,
-    variant: string,
-    mode: Mode,
-  ): LineColors => {
-    const colors = expectedColors(schemeOf(seed, variant), mode);
-
-    return {
-      container: colors['surface-container-high']!,
-      outline: colors['outline']!,
-    };
-  };
-
-  const distance = (first: string, second: string): number => {
-    const [a, b] = [first, second].map((color) =>
-      color.match(/\d+/gu)!.map(Number),
-    ) as [number[], number[]];
-
-    return Math.hypot(...a.map((channel, index) => channel - b[index]!));
-  };
 
   const swatchOf = (page: Page, root: string, id: string): Locator =>
     page.locator(`${root} .swatch`, {
       has: page.locator(`input[value="${id}"]`),
     });
 
-  /**
-   * The line as `swatch` draws it, once nothing in `root` moves. From each
-   * degree around the shape, this goes inwards to the last pixel of the
-   * container, and from there to the nearest pixel of the seed's fill.
-   */
-  const readLine = async (
+  /** Reads `swatch` once nothing in `root` moves. */
+  const readStill = async (
     page: Page,
     root: string,
     swatch: Locator,
-    { container, outline }: LineColors,
-  ): Promise<SwatchLine> => {
+  ): Promise<DrawnSwatch> => {
     await page.waitForFunction(
       (selector) =>
         document.querySelector(selector)!.getAnimations({ subtree: true })
@@ -2299,103 +2312,23 @@ describe('#1071: the line around each swatch', () => {
       root,
     );
 
-    const { x, y, width: box } = (await swatch.boundingBox())!;
-    // An engine rounds a clip that isn't at a whole pixel.
-    const clip = {
-      x: Math.floor(x) - MARGIN,
-      y: Math.floor(y) - MARGIN,
-      width: box + 2 * MARGIN + 1,
-      height: box + 2 * MARGIN + 1,
-    };
-    const { data: pixels, width } = PNG.sync.read(
-      await page.screenshot({ clip }),
-    );
-    const centerX = x - clip.x + box / 2;
-    const centerY = y - clip.y + box / 2;
-    const colorAt = (left: number, top: number): string => {
-      const start = (top * width + left) * 4;
-
-      return `rgb(${[...pixels.subarray(start, start + 3)].join(', ')})`;
-    };
-    // The corner of the check's box, which the check leaves empty.
-    const fill = colorAt(
-      Math.floor((centerX - 10) * SCALE),
-      Math.floor((centerY - 10) * SCALE),
-    );
-    // A pixel on an edge mixes two colors, and belongs to the nearer one.
-    const isNearest = (color: string, target: string): boolean =>
-      [container, outline, fill].every(
-        (other) => distance(color, target) <= distance(color, other),
-      );
-    const beside = new Set<string>();
-    const line = new Set<string>();
-    const widths: number[] = [];
-
-    for (let degree = 0; degree < 360; degree++) {
-      const angle = (degree * Math.PI) / 180;
-      const pointAt = (radius: number): readonly [number, number] => [
-        Math.floor(centerX * SCALE + radius * Math.cos(angle)),
-        Math.floor(centerY * SCALE + radius * Math.sin(angle)),
-      ];
-      // Between the line and the focus ring.
-      let radius = (box / 2 + 1) * SCALE;
-
-      while (
-        radius > 0 &&
-        isNearest(colorAt(...pointAt(radius - 1)), container)
-      ) {
-        radius -= 1;
-      }
-
-      const [left, top] = pointAt(radius);
-      const reach = 3 * SCALE;
-      let nearest = Infinity;
-      let middle = colorAt(left, top);
-
-      for (let down = -reach; down <= reach; down++) {
-        for (let right = -reach; right <= reach; right++) {
-          const length = Math.hypot(right, down);
-
-          if (
-            length < nearest &&
-            isNearest(colorAt(left + right, top + down), fill)
-          ) {
-            nearest = length;
-            middle = colorAt(
-              Math.round(left + right / 2),
-              Math.round(top + down / 2),
-            );
-          }
-        }
-      }
-
-      beside.add(colorAt(...pointAt(radius + 2)));
-      line.add(middle);
-      widths.push((nearest - 1) / SCALE);
-    }
-
-    return {
-      beside: [...beside],
-      line: [...line],
-      widths: [Math.min(...widths), Math.max(...widths)],
-      fill,
-    };
+    return await readSwatch(page, swatch);
   };
 
-  /** Reads the line of `swatch` at rest, under the pointer and when pressed. */
+  /** Reads `swatch` at rest, under the pointer and when pressed. */
   const readPointerStates = async (
     page: Page,
+    root: string,
     swatch: Locator,
-    read: () => Promise<SwatchLine>,
-  ): Promise<Readonly<Record<Exclude<State, 'focus'>, SwatchLine>>> => {
+  ): Promise<Readonly<Record<Exclude<State, 'focus'>, DrawnSwatch>>> => {
     await page.mouse.move(2, 2);
-    const rest = await read();
+    const rest = await readStill(page, root, swatch);
 
     await swatch.hover();
-    const hover = await read();
+    const hover = await readStill(page, root, swatch);
 
     await page.mouse.down();
-    const pressed = await read();
+    const pressed = await readStill(page, root, swatch);
 
     // This chooses the swatch.
     await page.mouse.up();
@@ -2415,8 +2348,8 @@ describe('#1071: the line around each swatch', () => {
 
   for (const colorScheme of ['light', 'dark'] as const) {
     for (const [name, root] of PLACES) {
-      it(`should have the theme's outline color all around, 1 to 2px wide and at 3:1 or more with what is beside it, in each state in ${name} in the ${colorScheme} scheme`, async () => {
-        const context = { colorScheme, deviceScaleFactor: SCALE };
+      it(`should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in ${name} in the ${colorScheme} scheme`, async () => {
+        const context = { colorScheme, deviceScaleFactor: SWATCH_SCALE };
 
         await withPage(
           await open({ path: 'material-x/', context }),
@@ -2427,52 +2360,60 @@ describe('#1071: the line around each swatch', () => {
 
             const wrong: string[] = [];
 
-            for (const [index, { id }] of SEEDS.entries()) {
-              const colors = lineColors(id, STARTING_VARIANT, colorScheme);
-              const other = SEEDS[(index + 1) % SEEDS.length]!.id;
+            for (const [index, { id, hex }] of SEEDS.entries()) {
+              const other = SEEDS[(index + 1) % SEEDS.length]!;
               const chosenSwatch = swatchOf(page, root, id);
-              const otherSwatch = swatchOf(page, root, other);
               const radio = chosenSwatch.locator('input');
-              const readChosen = () =>
-                readLine(page, root, chosenSwatch, colors);
 
               /* oxlint-disable no-await-in-loop -- one seed at a time */
               await radio.click();
               await radio.blur();
               const pointerStates = await readPointerStates(
                 page,
+                root,
                 chosenSwatch,
-                readChosen,
               );
 
               await focusWithKeys(page, radio);
-              const chosen = { ...pointerStates, focus: await readChosen() };
+              const chosen = {
+                ...pointerStates,
+                focus: await readStill(page, root, chosenSwatch),
+              };
 
               await radio.blur();
-              const unchosen = await readPointerStates(page, otherSwatch, () =>
-                readLine(page, root, otherSwatch, colors),
+              const unchosen = await readPointerStates(
+                page,
+                root,
+                swatchOf(page, root, other.id),
+              );
+              const chosenLine = await readLineColor(page, hex, colorScheme);
+              const unchosenLine = await readLineColor(
+                page,
+                other.hex,
+                colorScheme,
               );
               /* oxlint-enable no-await-in-loop */
+              // The panel has the color of the chosen seed's theme.
+              const panel = expectedColors(
+                schemeOf(id, STARTING_VARIANT),
+                colorScheme,
+              )['surface-container-high']!;
 
-              for (const [swatch, states] of [
-                [`${id}, chosen`, chosen],
-                [`${other}, not chosen beside ${id}`, unchosen],
+              for (const [swatch, line, states] of [
+                [`${id}, chosen`, chosenLine, chosen],
+                [
+                  `${other.id}, not chosen beside ${id}`,
+                  unchosenLine,
+                  unchosen,
+                ],
               ] as const) {
-                for (const [state, reading] of Object.entries(states)) {
-                  const { beside, line, widths, fill } = reading;
-
+                for (const [state, drawn] of Object.entries(states)) {
                   if (
-                    line.join() !== colors.outline ||
-                    beside.join() !== colors.container ||
-                    contrast(line[0]!, beside[0]!) < 3 ||
-                    widths[0] < 1 ||
-                    widths[1] > 2 ||
+                    !isWholeSwatch(drawn, panel, line) ||
                     // The state's layer shows that the swatch is in the state.
-                    (state !== 'rest' && fill === states.rest.fill)
+                    (state !== 'rest' && drawn.middle === states.rest.middle)
                   ) {
-                    wrong.push(
-                      `${swatch}, ${state}: ${JSON.stringify(reading)}`,
-                    );
+                    wrong.push(`${swatch}, ${state}: ${JSON.stringify(drawn)}`);
                   }
                 }
               }
@@ -2484,26 +2425,10 @@ describe('#1071: the line around each swatch', () => {
         // 28 screenshots.
       }, 120_000);
     }
-
-    it(`should have an outline color at 3:1 or more with the bar and the popover in each theme in the ${colorScheme} scheme`, () => {
-      const ratios = SEEDS.flatMap((seed) =>
-        VARIANTS.map((variant) => {
-          const { container, outline } = lineColors(
-            seed.id,
-            variant.id,
-            colorScheme,
-          );
-
-          return contrast(outline, container);
-        }),
-      );
-
-      expect(Math.min(...ratios)).toBeGreaterThanOrEqual(3);
-    });
   }
 
   for (const [name, root] of PLACES) {
-    it(`should take no room from the swatches of ${name}`, async () => {
+    it(`should keep the boxes of the swatches of ${name} at 48px and 56px apart`, async () => {
       await withPage(await open({ path: 'material-x/' }), async (page) => {
         if (root === '#picker') {
           await openPicker(page);
@@ -2512,23 +2437,16 @@ describe('#1071: the line around each swatch', () => {
         const boxes = await page
           .locator(`${root} .swatch`)
           .evaluateAll((swatches) =>
-            (swatches as HTMLElement[]).map((swatch) => {
-              const shape = swatch.querySelector<HTMLElement>('.shape')!;
-
-              return {
-                left:
-                  swatch.offsetLeft - (swatches[0] as HTMLElement).offsetLeft,
-                box: [swatch.offsetWidth, swatch.offsetHeight],
-                fill: [shape.offsetWidth, shape.offsetHeight],
-              };
-            }),
+            (swatches as HTMLElement[]).map((swatch) => ({
+              left: swatch.offsetLeft - (swatches[0] as HTMLElement).offsetLeft,
+              box: [swatch.offsetWidth, swatch.offsetHeight],
+            })),
           );
 
         expect(boxes).toEqual(
           SEEDS.map((_, index) => ({
             left: index * 56,
             box: [48, 48],
-            fill: [44, 44],
           })),
         );
       });

@@ -1,0 +1,54 @@
+The rows of picker.node.test.ts and project-colors.node.test.ts, 2026-12-30, with origin/main at eee5b7d84 merged and
+the row of the line and the gap in forced colors. One build, and one browser run at a time.
+
+=== 1. Both files, with no mutation
+
+## chromium, both files
+152 pass, 0 fail
+## firefox, both files
+151 pass, 0 fail, 1 skipped or not selected
+## webkit, both files
+133 pass, 0 fail, 15 skipped or not selected
+
+=== 2. #1042's and #1057's rows, with one mutation of the built style at a time: forced-color-adjust: none on the part
+
+## chromium, none
+22 pass, 0 fail, 130 skipped or not selected
+## chromium, the line keeps its color
+18 pass, 4 fail, 130 skipped or not selected
+  - #1042: the swatches in forced colors should draw only the visitor's background around the seed's color on each swatch of Home's bar in the light scheme
+  - #1042: the swatches in forced colors should draw only the visitor's background around the seed's color on each swatch of the popover in the light scheme
+  - #1042: the swatches in forced colors should draw only the visitor's background around the seed's color on each swatch of Home's bar in the dark scheme
+  - #1042: the swatches in forced colors should draw only the visitor's background around the seed's color on each swatch of the popover in the dark scheme
+## chromium, the gap keeps its color
+18 pass, 4 fail, 130 skipped or not selected
+  - #1042: the swatches in forced colors should draw only the visitor's background around the seed's color on each swatch of Home's bar in the light scheme
+  - #1042: the swatches in forced colors should draw only the visitor's background around the seed's color on each swatch of the popover in the light scheme
+  - #1042: the swatches in forced colors should draw only the visitor's background around the seed's color on each swatch of Home's bar in the dark scheme
+  - #1042: the swatches in forced colors should draw only the visitor's background around the seed's color on each swatch of the popover in the dark scheme
+## chromium, both keep their colors
+18 pass, 4 fail, 130 skipped or not selected
+  - #1042: the swatches in forced colors should draw only the visitor's background around the seed's color on each swatch of Home's bar in the light scheme
+  - #1042: the swatches in forced colors should draw only the visitor's background around the seed's color on each swatch of the popover in the light scheme
+  - #1042: the swatches in forced colors should draw only the visitor's background around the seed's color on each swatch of Home's bar in the dark scheme
+  - #1042: the swatches in forced colors should draw only the visitor's background around the seed's color on each swatch of the popover in the dark scheme
+## firefox, none
+22 pass, 0 fail, 130 skipped or not selected
+## firefox, the line keeps its color
+18 pass, 4 fail, 130 skipped or not selected
+  - #1042: the swatches in forced colors should draw only the visitor's background around the seed's color on each swatch of Home's bar in the light scheme
+  - #1042: the swatches in forced colors should draw only the visitor's background around the seed's color on each swatch of the popover in the light scheme
+  - #1042: the swatches in forced colors should draw only the visitor's background around the seed's color on each swatch of Home's bar in the dark scheme
+  - #1042: the swatches in forced colors should draw only the visitor's background around the seed's color on each swatch of the popover in the dark scheme
+## firefox, the gap keeps its color
+18 pass, 4 fail, 130 skipped or not selected
+  - #1042: the swatches in forced colors should draw only the visitor's background around the seed's color on each swatch of Home's bar in the light scheme
+  - #1042: the swatches in forced colors should draw only the visitor's background around the seed's color on each swatch of the popover in the light scheme
+  - #1042: the swatches in forced colors should draw only the visitor's background around the seed's color on each swatch of Home's bar in the dark scheme
+  - #1042: the swatches in forced colors should draw only the visitor's background around the seed's color on each swatch of the popover in the dark scheme
+## firefox, both keep their colors
+18 pass, 4 fail, 130 skipped or not selected
+  - #1042: the swatches in forced colors should draw only the visitor's background around the seed's color on each swatch of Home's bar in the light scheme
+  - #1042: the swatches in forced colors should draw only the visitor's background around the seed's color on each swatch of the popover in the light scheme
+  - #1042: the swatches in forced colors should draw only the visitor's background around the seed's color on each swatch of Home's bar in the dark scheme
+  - #1042: the swatches in forced colors should draw only the visitor's background around the seed's color on each swatch of the popover in the dark scheme
