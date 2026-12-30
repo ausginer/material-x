@@ -1,0 +1,37 @@
+## history 0 
+
+## record 24 
+material-x/src/button-group/styles/utils.ts MEMBER_PATH: …hich the member's press mixes in and moves (`repo:RD-156` properties 2 and 4). The token contract ke…
+material-x/src/button/ButtonCore.ts useButtonBehavior: …'s `--_press`, because the host has no box (`repo:RD-156`, `repo:RD-168` property 2). It ends when t…
+material-x/src/button/hooks/useGroupMember.ts useGroupMember: …t, which has a box where the host has none (`repo:RD-168` property 3). `onGroupDisabled` takes wheth…
+material-x/src/button/styles/utils.ts pressAtRest: …essed by the press, which the spring moves (`repo:RD-156` properties 2 and 4). @param setName - A bu…
+material-x/src/core/animations/press/press.ts usePress: …s`, 0 at rest and 1 pressed, with a spring (`repo:RD-156` properties 2 and 3, `repo:RD-164` properti…
+material-x/src/core/animations/ripple/ripple.ts TOUCH_DELAY_MS: …nteraction. A button's press waits as long (`repo:RD-156`). /…
+## issue 1 
+material-x/src/core/utils/focusDialog.ts openDialog: … takes no focus itself, which would then keep it (#1219). - With the dialog's children inert, the br…
+## growth up/down/firstWords/lastWords 38
+9 1 364 745 material-x/src/list/sortable-list.ts SortableList
+9 0 226 572 material-x/src/text-field/multiline-text-field.ts MultilineTextField
+9 0 232 642 material-x/src/text-field/text-field.ts TextField
+8 0 206 479 material-x/src/checkbox/checkbox.ts Checkbox
+8 0 83 400 material-x/src/list/list-button-item.ts ListButtonItem
+8 0 100 417 material-x/src/list/list-link-item.ts ListLinkItem
+7 0 136 600 core/src/controllers/useRovingTabindex.ts useRovingTabindex
+7 2 190 311 material-x/src/button/split-button.ts SplitButton
+7 2 171 357 material-x/src/button/switch-button.ts SwitchButton
+7 2 174 364 material-x/src/button/switch-icon-button.ts SwitchIconButton
+7 0 350 723 material-x/src/menu/menu.ts Menu
+6 2 144 234 material-x/src/button/button.ts Button
+6 0 370 630 material-x/src/dialog/dialog.ts Dialog
+5 0 66 178 core/src/traits/linkable.ts useDisableableLinkable
+5 2 141 212 material-x/src/button/icon-button.ts IconButton
+5 0 175 391 material-x/src/core/utils/useChildren.ts useChildren
+5 1 152 237 material-x/src/fab/fab.ts FAB
+5 0 167 261 material-x/src/fab/link-fab.ts LinkFAB
+5 0 59 211 material-x/src/list/list-item.ts ListItem
+5 0 152 384 material-x/src/radio/radio.ts Radio
+5 0 556 646 material-x/src/select/select.ts Select
+5 1 435 623 material-x/src/tooltip/rich-tooltip.ts RichTooltip
+4 0 164 401 core/src/utils/spring.ts Spring
+4 3 168 227 material-x/src/button/ButtonCore.ts useButtonBehavior
+4 1 1 171 material-x/src/button/styles/utils.ts createScopedDeclarationRenderer

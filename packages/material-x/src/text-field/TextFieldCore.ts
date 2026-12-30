@@ -116,6 +116,11 @@ const TextFieldCoreConstructor: Composed<
 > = compose(ControlledElement);
 
 export let input: (element: TextFieldCore) => InputElement;
+/**
+ * Writes the populated state and the form value again. A subclass calls it
+ * after a change of the internal field that can change the field's value.
+ */
+export let sync: (element: TextFieldCore) => void;
 
 export class TextFieldCore extends TextFieldCoreConstructor {
   static override readonly observedAttributes: readonly string[] = [
@@ -124,6 +129,7 @@ export class TextFieldCore extends TextFieldCoreConstructor {
 
   static {
     input = (element: TextFieldCore): InputElement => element.#input;
+    sync = (element: TextFieldCore): void => element.#sync();
   }
 
   readonly #input: InputElement;
@@ -150,6 +156,10 @@ export class TextFieldCore extends TextFieldCoreConstructor {
     const innards = internals(this);
 
     this.#input = root.querySelector<InputElement>('.input')!;
+    // The styles read `:placeholder-shown`, which matches only a control that
+    // has a placeholder. The template can't carry an empty one, because the
+    // build's HTML minifier removes it.
+    this.#input.placeholder = '';
 
     // The user's edit in a prerendered field is a value that the user entered:
     // it is dirty, and kept without an event.

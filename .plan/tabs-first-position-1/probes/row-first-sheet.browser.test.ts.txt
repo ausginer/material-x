@@ -1,0 +1,32 @@
+// The row of `proof-3`, 160 times in one page for each element: it selects a tab, leaves it and appends
+// a selected one, in a task of its own. "one frame" is how the row read before, and "laid out" how it
+// reads now. It ran as a file of packages/material-x/tests/tabs/, with Vitest's JSON reporter, which
+// prints each test's `meta`.
+import { it } from 'vitest';
+import { nextFrame, nextPaint, resizeObserved } from '../browser.ts';
+import { createTab, createTabs, cutOf, indicatorLaidOut, indicatorOf, nextTask } from './tabs.fixtures.ts';
+
+for (const kind of ['tabs', 'link-tabs'] as const) {
+  it(kind, { timeout: 120_000 }, async ({ task }) => {
+    const tally: Record<string, number> = {};
+    for (let i = 0; i < 160; i++) {
+      const { tabs, items } = await createTabs({ kind, labels: Array.from({ length: 20 }, (_, n) => 'Tab ' + n), layout: 'scrollable', width: 400 });
+      await nextPaint();
+      await nextTask();
+      const added = createTab(kind, 'Added');
+      added.toggleAttribute('selected', true);
+      items[10]!.toggleAttribute('selected', true);
+      items[10]!.toggleAttribute('selected', false);
+      tabs.append(added);
+      const cut = () => (cutOf(tabs, added).every((side) => side === 0) ? 'shown' : 'cut off');
+      const [now, before] = await Promise.all([
+        indicatorLaidOut(added).then(cut),
+        nextFrame().then(resizeObserved).then(() => (indicatorOf(added).getBoundingClientRect().width > 0 ? 'sheet' : 'NO sheet') + ', ' + cut()),
+      ]);
+      const reading = 'one frame: ' + before + ' | laid out: ' + now;
+      tally[reading] = (tally[reading] ?? 0) + 1;
+      tabs.remove();
+    }
+    (task.meta as Record<string, unknown>)['reading'] = tally;
+  });
+}

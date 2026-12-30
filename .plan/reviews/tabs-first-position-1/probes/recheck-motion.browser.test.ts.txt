@@ -1,0 +1,31 @@
+import { it } from 'vitest';
+import { nextFrame } from '../browser.ts';
+import { createTabs, indicatorDrawn, indicatorOf, select } from './tabs.fixtures.ts';
+
+// The recheck's probe of the older row "should move the indicator from the former tab's place and width", which failed once
+// in WebKit in a run whose mutation it can't meet. It reads whether the motion runs in the task of the selection, which is
+// the component's part, and in the next frame's callback, where the row reads it.
+const isMoving = (item: HTMLElement) => item.shadowRoot!.getAnimations().some(({ effect }) => (effect as KeyframeEffect).target === indicatorOf(item));
+
+for (const isBlocked of [false, true]) {
+  it(isBlocked ? 'the page is busy for 500ms after the selection' : 'nothing else runs', { timeout: 200_000 }, async ({ task }) => {
+    const tally: Record<string, number> = {};
+    let longest = 0;
+    for (let i = 0; i < (isBlocked ? 10 : 400); i++) {
+      const { tabs, items } = await createTabs({ selected: 0, width: 800 });
+      await indicatorDrawn(items[0]!);
+      select(items, items[2]!);
+      const starts = isMoving(items[2]!);
+      const start = performance.now();
+      while (isBlocked && performance.now() - start < 500);
+      await nextFrame();
+      const wait = performance.now() - start;
+      const reading = (starts ? 'a motion starts' : 'NO MOTION STARTS') + ', in the next frame ' + (isMoving(items[2]!) ? 'it runs' : 'it is over, after ' + (wait > 350 ? 'more' : 'LESS') + ' than 350ms');
+      tally[reading] = (tally[reading] ?? 0) + 1;
+      longest = Math.max(longest, wait);
+      tabs.remove();
+    }
+    tally['the longest wait for that frame, ms'] = Math.round(longest);
+    (task.meta as Record<string, unknown>)['reading'] = tally;
+  });
+}

@@ -1,0 +1,28 @@
+import { expect, it } from 'vitest';
+import { nextPaint, resizeObserved } from '../browser.ts';
+import { createTab, createTabs, cutOf, implOf, indicatorOf } from './tabs.fixtures.ts';
+
+// The review's probe, with the timing of recheck-ruling-first-position: in a
+// frame's callback, the page appends two tabs, the second of them selected. Each
+// file is a page of its own. It fails on purpose: the message has the reading.
+const KIND = '%KIND%' as 'tabs' | 'link-tabs';
+const CASE = '%CASE%' as string;
+
+it('reads the first position', async () => {
+  const create = () => {
+    const pair = [createTab(KIND, 'Sibling'), createTab(KIND, 'Added')] as const;
+    pair[1].toggleAttribute('selected', true);
+    return pair;
+  };
+  let pair = CASE.includes('created before') ? create() : undefined;
+  const { tabs, items } = await createTabs({ kind: KIND, labels: Array.from({ length: 20 }, (_, i) => 'Tab ' + i), width: 400, layout: 'scrollable' });
+  pair ??= create();
+  if (CASE.includes('selected first')) items[19]!.after(pair[1], pair[0]);
+  else items[19]!.after(...pair);
+  await resizeObserved();
+  const bare = pair.map((item) => (indicatorOf(item).getBoundingClientRect().width > 0 ? 'sheet' : 'NO sheet')).join(', ');
+  await nextPaint();
+  await nextPaint();
+  const [left, right] = cutOf(tabs, pair[1]);
+  expect.fail('READING ' + KIND + ' | ' + CASE + ' | sibling, selected: ' + bare + ' | later: ' + (left + right > 0 ? 'cut off by ' + (left + right) + 'px of ' + Math.round(implOf(pair[1]).getBoundingClientRect().width) : 'shown') + ' ENDR');
+});

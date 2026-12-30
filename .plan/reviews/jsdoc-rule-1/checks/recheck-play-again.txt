@@ -1,0 +1,37 @@
+Local runs at b51bcfaa5 on 2026-12-30, one engine at a time.
+zz-paused is ../probes/paused.browser.test.ts.txt. It ran in packages/core/tests/utils/ and was removed.
+
+== chromium: zz-paused, spring.browser
+vitest run -c vitest.config.ts --reporter=verbose tests/utils/zz-paused.browser.test.ts tests/utils/spring.browser.test.ts
+ ✓ |browser (chromium)| tests/utils/zz-paused.browser.test.ts:15 > P1 paused in the middle: play() goes on from there, and finished resolves 267ms
+ ✓ |browser (chromium)| tests/utils/zz-paused.browser.test.ts:30 > P2 paused at the end: play() starts the motion again, and finished resolves 400ms
+ ✓ |browser (chromium)| tests/utils/zz-paused.browser.test.ts:45 > P3 paused after it finished: play() starts the motion again, and finished resolves 738ms
+ ✓ |browser (chromium)| tests/utils/zz-paused.browser.test.ts:58 > P4 the Animation of set, paused: play() keeps the value, and finished resolves 104ms
+ Test Files  2 passed (2)
+      Tests  73 passed (73)
+Type Errors  no errors
+exit 0
+
+== firefox: zz-paused, spring.browser
+vitest run -c vitest.config.ts --reporter=verbose tests/utils/zz-paused.browser.test.ts tests/utils/spring.browser.test.ts
+ ✓ |browser/firefox (firefox)| tests/utils/zz-paused.browser.test.ts:15 > P1 paused in the middle: play() goes on from there, and finished resolves 270ms
+ ✓ |browser/firefox (firefox)| tests/utils/zz-paused.browser.test.ts:30 > P2 paused at the end: play() starts the motion again, and finished resolves 433ms
+ ✓ |browser/firefox (firefox)| tests/utils/zz-paused.browser.test.ts:45 > P3 paused after it finished: play() starts the motion again, and finished resolves 729ms
+ ✓ |browser/firefox (firefox)| tests/utils/zz-paused.browser.test.ts:58 > P4 the Animation of set, paused: play() keeps the value, and finished resolves 109ms
+ ↓ |browser/firefox (firefox)| tests/utils/spring.browser.test.ts:857 > #1030: startTogether > should update the style at most 5 times for 40 springs on 40 elements
+ Test Files  2 passed (2)
+      Tests  72 passed | 1 skipped (73)
+Type Errors  no errors
+exit 0
+
+== webkit: zz-paused, spring.browser
+vitest run -c vitest.config.ts --reporter=verbose tests/utils/zz-paused.browser.test.ts tests/utils/spring.browser.test.ts
+ ✓ |browser/webkit (webkit)| tests/utils/zz-paused.browser.test.ts:15 > P1 paused in the middle: play() goes on from there, and finished resolves 272ms
+ ↓ |browser/webkit (webkit)| tests/utils/spring.browser.test.ts:857 > #1030: startTogether > should update the style at most 5 times for 40 springs on 40 elements
+ ✓ |browser/webkit (webkit)| tests/utils/zz-paused.browser.test.ts:30 > P2 paused at the end: play() starts the motion again, and finished resolves 418ms
+ ✓ |browser/webkit (webkit)| tests/utils/zz-paused.browser.test.ts:45 > P3 paused after it finished: play() starts the motion again, and finished resolves 717ms
+ ✓ |browser/webkit (webkit)| tests/utils/zz-paused.browser.test.ts:58 > P4 the Animation of set, paused: play() keeps the value, and finished resolves 102ms
+ Test Files  2 passed (2)
+      Tests  72 passed | 1 skipped (73)
+Type Errors  no errors
+exit 0

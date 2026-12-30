@@ -1,0 +1,67 @@
+---
+// #819's fields, whose text a row types or deletes: each text field, filled and
+// outlined, without a value and with one, with a label, a prefix and a suffix.
+// It is a page of its own, because #748's rows count the roots of fields.astro
+// and #742's list the hosts of values.astro. The button takes the focus from a
+// field. Astro writes a boolean on a custom element as a text, so the values of
+// `outlined` are the attribute's own.
+const VARIANTS = [
+  { outlined: undefined, value: undefined },
+  { outlined: undefined, value: '42' },
+  { outlined: '', value: undefined },
+  { outlined: '', value: '42' },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Typed</title>
+    <style>
+      body {
+        margin: 8px;
+        font-family: sans-serif;
+      }
+      section {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: start;
+        gap: 16px;
+        margin-block-end: 16px;
+      }
+      .field {
+        inline-size: 280px;
+      }
+    </style>
+  </head>
+  <body>
+    <section>
+      {VARIANTS.map(({ outlined, value }) => (
+        <mx-text-field class="field" outlined={outlined} value={value}>
+          <span slot="label">Weight</span>
+          <span slot="prefix">~</span>
+          <span slot="suffix">kg</span>
+        </mx-text-field>
+      ))}
+    </section>
+    <section>
+      {VARIANTS.map(({ outlined, value }) => (
+        <mx-multiline-text-field
+          class="field"
+          outlined={outlined}
+          value={value}
+        >
+          <span slot="label">Weight</span>
+          <span slot="prefix">~</span>
+          <span slot="suffix">kg</span>
+        </mx-multiline-text-field>
+      ))}
+    </section>
+    <button type="button">Next</button>
+    <script>
+      import '@ydinjs/material-x/text-field/multiline-text-field.js';
+      import '@ydinjs/material-x/text-field/text-field.js';
+    </script>
+  </body>
+</html>

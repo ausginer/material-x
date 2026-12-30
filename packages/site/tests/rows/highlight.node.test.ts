@@ -95,8 +95,8 @@ afterAll(async () => {
 const [content, schemes, home, getStarted] = await Promise.all([
   readContentEntries(resolve(SITE, 'src/components/content')),
   readBuiltFile('schemes.json').then((text) => JSON.parse(text) as Schemes),
-  readPage(''),
-  readPage('get-started/'),
+  readPage('material-x/'),
+  readPage('material-x/get-started/'),
 ]);
 
 const channelsOf = (hex: string) =>
@@ -197,7 +197,7 @@ describe('SH1: every code block is highlighted by the build', () => {
       without: [
         '404.html',
         'api/index.html',
-        'components/index.html',
+        'material-x/components/index.html',
         'roadmap/index.html',
       ],
     });
@@ -205,7 +205,7 @@ describe('SH1: every code block is highlighted by the build', () => {
 
   it('should leave the code of a live example plain', async () => {
     const instance = byClass(
-      await readPage('components/tabs/'),
+      await readPage('material-x/components/tabs/'),
       'playground-instance',
     )[0]!;
     const blocks = byTag(instance, 'pre');
@@ -341,7 +341,7 @@ describe('SH4: the text stays as it is', () => {
   it("should show each playground's markup, with each start tag in an element of its own", async () => {
     const shown = await Promise.all(
       [...content].map(async ([name]) => {
-        const page = await readPage(`components/${name}/`);
+        const page = await readPage(`material-x/components/${name}/`);
         const [block] = byClass(page, 'code-block');
 
         return [
@@ -366,7 +366,10 @@ describe('SH4: the text stays as it is', () => {
   it('should show the whole lines of the spec excerpt and the start of llms.txt', async () => {
     const excerpt = textOf(byTag(byClass(home, 'spec-excerpt')[0]!, 'pre')[0]!);
     const start = textOf(
-      byTag(byClass(await readPage('spec/'), 'agents-card')[0]!, 'pre')[0]!,
+      byTag(
+        byClass(await readPage('material-x/spec/'), 'agents-card')[0]!,
+        'pre',
+      )[0]!,
     );
 
     expect(excerpt.split('\n')).toHaveLength(14);
@@ -426,7 +429,7 @@ describe('SH5: the Markdown view', () => {
 
   it('should request the highlighted file when Markdown is first chosen, once, and the .md file never', async () => {
     const before = server.requests.length;
-    const page = await open(`spec/${RAIL}/`);
+    const page = await open(`material-x/spec/${RAIL}/`);
     const readRequests = () =>
       server.requests
         .slice(before)
@@ -445,7 +448,9 @@ describe('SH5: the Markdown view', () => {
 
       await page.locator('mx-switch-button[value="rendered"]').click();
       await chooseMarkdown(page);
-      expect(readRequests()).toEqual([`spec/${RAIL}.highlighted.txt`]);
+      expect(readRequests()).toEqual([
+        `material-x/spec/${RAIL}.highlighted.txt`,
+      ]);
     } finally {
       await page.context().close();
     }
@@ -456,7 +461,7 @@ describe('SH5: the Markdown view', () => {
       PAGES.map(async ({ address }) => [
         textOf(
           parse(
-            `<!doctype html><code>${await readBuiltFile(`spec/${address}.highlighted.txt`)}</code>`,
+            `<!doctype html><code>${await readBuiltFile(`material-x/spec/${address}.highlighted.txt`)}</code>`,
           ),
         ),
         await readCopyPage(address),
@@ -473,7 +478,11 @@ describe('SH5: the Markdown view', () => {
     const fixture = await serveSite(FIXTURE_DIST);
 
     try {
-      const page = await open('spec/components/fixture/', {}, fixture);
+      const page = await open(
+        'material-x/spec/components/fixture/',
+        {},
+        fixture,
+      );
 
       try {
         await chooseMarkdown(page);
@@ -514,7 +523,9 @@ describe('SH5: the Markdown view', () => {
 
   it('should name the highlighted files in no list of the site', async () => {
     const lists = await Promise.all(
-      ['sitemap.xml', 'spec/manifest.json', 'llms.txt'].map(readBuiltFile),
+      ['sitemap.xml', 'material-x/spec/manifest.json', 'llms.txt'].map(
+        readBuiltFile,
+      ),
     );
 
     expect(lists.filter((list) => list.includes('highlighted'))).toEqual([]);
@@ -558,8 +569,8 @@ describe('SH6: a start tag that the script writes', () => {
   });
 
   for (const [name] of content) {
-    it(`should have the build's colors on /components/${name}/ after each change of a control and each press`, async () => {
-      const page = await open(`components/${name}/`);
+    it(`should have the build's colors on /material-x/components/${name}/ after each change of a control and each press`, async () => {
+      const page = await open(`material-x/components/${name}/`);
 
       try {
         await page.waitForFunction(
@@ -687,10 +698,10 @@ describe('SH7: the colors', () => {
     );
 
     for (const path of [
-      '',
-      'get-started/',
-      'components/buttons/',
-      `spec/${RAIL}/`,
+      'material-x/',
+      'material-x/get-started/',
+      'material-x/components/buttons/',
+      `material-x/spec/${RAIL}/`,
     ]) {
       // oxlint-disable-next-line no-await-in-loop -- one page at a time
       const page = await open(path, { colorScheme: 'light' });
@@ -743,8 +754,8 @@ describe('SH7: the colors', () => {
 
   for (const [path, absent] of [
     // The excerpt is in a band that gives the comments' role another color.
-    ['', ['syntax-constant']],
-    ['get-started/', []],
+    ['material-x/', ['syntax-constant']],
+    ['material-x/get-started/', []],
   ] as ReadonlyArray<readonly [string, readonly string[]]>) {
     for (const [index, mode] of MODES.entries()) {
       it(`should draw each kind on /${path} in its color in the ${mode} scheme, and in the same one after another seed is picked`, async () => {

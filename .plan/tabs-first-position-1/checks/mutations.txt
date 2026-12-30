@@ -1,0 +1,512 @@
+The three behavior files of the tabs at 3184ed68e, 187 rows, 2026-12-29. probes/mutate.mjs, one edit for each mutation, reverted after its run.
+The readings of the first version of the bar's code are in this file at 6262be76c.
+
+# chromium
+
+== unmutated
+Tests  187 passed (187)
+
+== the source of f22b69630
+Tests  26 failed | 161 passed (187)
+FAIL mx-tabs indicator motion > mx-tabs and the tab that a frame drew last (#1233) > should draw the indicator in place when the page adds a container and selects another tab before a frame has drawn it
+FAIL mx-tabs indicator motion > mx-link-tabs and the tab that a frame drew last (#1233) > should draw the indicator in place when the page adds a container and selects another tab before a frame has drawn it
+AssertionError: expected true to be false // Object.is equality
+FAIL mx-tabs indicator motion > mx-tabs and the tab that a frame drew last (#1233) > should draw the indicator in place when the page replaces the selected tab with a selected one and selects a third before a frame has drawn it
+FAIL mx-tabs indicator motion > mx-link-tabs and the tab that a frame drew last (#1233) > should draw the indicator in place when the page replaces the selected tab with a selected one and selects a third before a frame has drawn it
+AssertionError: expected true to be false // Object.is equality
+FAIL mx-tabs indicator motion > mx-tabs and the tab that a frame drew last (#1233) > should draw the indicator in place when the page selects the first tab and then a third in one task, where none was selected
+FAIL mx-tabs indicator motion > mx-link-tabs and the tab that a frame drew last (#1233) > should draw the indicator in place when the page selects the first tab and then a third in one task, where none was selected
+AssertionError: expected true to be false // Object.is equality
+FAIL mx-tabs indicator motion > mx-tabs and the tab that a frame drew last (#1233) > should start no motion when the page selects another tab and the drawn one again in one task
+FAIL mx-tabs indicator motion > mx-link-tabs and the tab that a frame drew last (#1233) > should start no motion when the page selects another tab and the drawn one again in one task
+AssertionError: expected true to be false // Object.is equality
+FAIL mx-tabs indicator motion > mx-tabs and the tab that a frame drew last (#1233) > should move the indicator from the tab at 3, which the markup of a declarative root has selected, when the page selects a third in the task of the upgrade
+FAIL mx-tabs indicator motion > mx-link-tabs and the tab that a frame drew last (#1233) > should move the indicator from the tab at 3, which the markup of a declarative root has selected, when the page selects a third in the task of the upgrade
+TypeError: Cannot read properties of undefined (reading 'pause')
+FAIL mx-tabs indicator motion > a former tab without a box > should draw the indicator in place when the page selects a tab again during its own motion, after the container has read that the former tab is gone
+AssertionError: expected [ { …(2) }, { …(2) }, { …(2) }, …(18) ] to deeply equal []
+FAIL mx-tabs indicator motion > a former tab without a box > should draw the indicator in place when the former tab is hidden and the page selects two tabs in one task
+AssertionError: expected [ { shift: -75.140625, …(1) }, …(20) ] to deeply equal []
+FAIL the first frame of a scrollable mx-tabs > whose page appends a selected tab that the first frame draws without its sheets (#1234) > should show the whole tab once a frame draws it with them
+AssertionError: expected [ +0, 18 ] to deeply equal [ +0, +0 ]
+FAIL the first frame of a scrollable mx-tabs > whose page appends a selected tab that the first frame draws without its sheets (#1234) > should show the whole tab once a frame draws it with them, when the page selected it again without them
+AssertionError: expected [ +0, 18 ] to deeply equal [ +0, +0 ]
+FAIL the first frame of a scrollable mx-tabs > should show a selected tab that the page appends in the task in which it selected another and left it
+FAIL the first frame of a scrollable mx-link-tabs > should show a selected tab that the page appends in the task in which it selected another and left it
+AssertionError: expected [ +0, 748 ] to deeply equal [ +0, +0 ]
+FAIL the first frame of a scrollable mx-tabs > should show a selected tab that the page appends in the task in which it selected another and removed it
+FAIL the first frame of a scrollable mx-link-tabs > should show a selected tab that the page appends in the task in which it selected another and removed it
+AssertionError: expected [ +0, 673 ] to deeply equal [ +0, +0 ]
+FAIL the first frame of a scrollable mx-tabs > should show the selected first of the fewer tabs that replace all others in the task in which the page selected the last
+FAIL the first frame of a scrollable mx-link-tabs > should show the selected first of the fewer tabs that replace all others in the task in which the page selected the last
+AssertionError: expected [ 174, +0 ] to deeply equal [ +0, +0 ]
+FAIL the first frame of a scrollable mx-tabs > should stay where the user scrolled it when the page selects a tab that is out of view, leaves it and appends a selected one in one task
+FAIL the first frame of a scrollable mx-link-tabs > should stay where the user scrolled it when the page selects a tab that is out of view, leaves it and appends a selected one in one task
+AssertionError: expected { isInView: false, scrollLeft: 871 } to deeply equal { isInView: false, scrollLeft: 300 }
+FAIL the first frame of a scrollable mx-tabs > should show the whole tab that the page selects without its sheets after the user scrolled the bar, once a frame draws it with them
+AssertionError: expected [ +0, 37 ] to deeply equal [ +0, +0 ]
+FAIL the first frame of a scrollable mx-link-tabs > whose page appends a selected tab that the first frame draws without its sheets (#1234) > should show the whole tab once a frame draws it with them
+AssertionError: expected [ +0, 27 ] to deeply equal [ +0, +0 ]
+FAIL the first frame of a scrollable mx-link-tabs > whose page appends a selected tab that the first frame draws without its sheets (#1234) > should show the whole tab once a frame draws it with them, when the page selected it again without them
+AssertionError: expected [ +0, 27 ] to deeply equal [ +0, +0 ]
+FAIL the first frame of a scrollable mx-link-tabs > should show the whole tab that the page selects without its sheets after the user scrolled the bar, once a frame draws it with them
+AssertionError: expected [ +0, 49 ] to deeply equal [ +0, +0 ]
+
+== the source of 6262be76c
+Tests  8 failed | 179 passed (187)
+FAIL the first frame of a scrollable mx-tabs > should show the selected first of the fewer tabs that replace all others in the task in which the page selected the last
+FAIL the first frame of a scrollable mx-link-tabs > should show the selected first of the fewer tabs that replace all others in the task in which the page selected the last
+AssertionError: expected [ 174, +0 ] to deeply equal [ +0, +0 ]
+FAIL the first frame of a scrollable mx-tabs > should stay where the user scrolled it when the page selects a tab that is in view, leaves it and appends a selected one in one task
+FAIL the first frame of a scrollable mx-link-tabs > should stay where the user scrolled it when the page selects a tab that is in view, leaves it and appends a selected one in one task
+AssertionError: expected { isInView: true, scrollLeft: 1093 } to deeply equal { isInView: true, scrollLeft: 300 }
+FAIL the first frame of a scrollable mx-tabs > should stay where the user scrolled it when the page selects a tab that is out of view, leaves it and appends a selected one in one task
+FAIL the first frame of a scrollable mx-link-tabs > should stay where the user scrolled it when the page selects a tab that is out of view, leaves it and appends a selected one in one task
+AssertionError: expected { isInView: false, scrollLeft: 1093 } to deeply equal { isInView: false, scrollLeft: 300 }
+FAIL the first frame of a scrollable mx-tabs > should stay where the user scrolled the bar of a declarative root when the page selects a tab that is in view and replaces it with a selected one in the task of the upgrade
+FAIL the first frame of a scrollable mx-link-tabs > should stay where the user scrolled the bar of a declarative root when the page selects a tab that is in view and replaces it with a selected one in the task of the upgrade
+AssertionError: expected 652 to be less than or equal to 1
+
+== the markup's item doesn't count as drawn
+Tests  4 failed | 183 passed (187)
+FAIL mx-tabs indicator motion > mx-tabs and the tab that a frame drew last (#1233) > should move the indicator from the tab at 0, which the markup of a declarative root has selected, when the page selects a third in the task of the upgrade
+FAIL mx-tabs indicator motion > mx-tabs and the tab that a frame drew last (#1233) > should move the indicator from the tab at 3, which the markup of a declarative root has selected, when the page selects a third in the task of the upgrade
+FAIL mx-tabs indicator motion > mx-link-tabs and the tab that a frame drew last (#1233) > should move the indicator from the tab at 0, which the markup of a declarative root has selected, when the page selects a third in the task of the upgrade
+FAIL mx-tabs indicator motion > mx-link-tabs and the tab that a frame drew last (#1233) > should move the indicator from the tab at 3, which the markup of a declarative root has selected, when the page selects a third in the task of the upgrade
+TypeError: Cannot read properties of undefined (reading 'pause')
+
+== an item that joins at the end isn't compared with the markup's
+Tests  2 failed | 185 passed (187)
+FAIL mx-tabs indicator motion > mx-tabs and the tab that a frame drew last (#1233) > should move the indicator from the tab at 3, which the markup of a declarative root has selected, when the page selects a third in the task of the upgrade
+FAIL mx-tabs indicator motion > mx-link-tabs and the tab that a frame drew last (#1233) > should move the indicator from the tab at 3, which the markup of a declarative root has selected, when the page selects a third in the task of the upgrade
+TypeError: Cannot read properties of undefined (reading 'pause')
+
+== the observer isn't disconnected before it observes again
+Tests  5 failed | 182 passed (187)
+FAIL mx-tabs indicator motion > should move it from the tab that the page selected last, also after the page hid the former tab before it deselected it
+TypeError: Cannot read properties of undefined (reading 'pause')
+FAIL mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page removed the first tab in place of deselecting it
+FAIL mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page removed the first tab in place of deselecting it
+TypeError: Cannot read properties of undefined (reading 'pause')
+FAIL mx-tabs indicator motion > mx-tabs and the tab that a frame drew last (#1233) > should move the indicator from a tab that the page selected, left and selected again
+FAIL mx-tabs indicator motion > mx-link-tabs and the tab that a frame drew last (#1233) > should move the indicator from a tab that the page selected, left and selected again
+TypeError: Cannot read properties of undefined (reading 'pause')
+
+== no drawn item: the indicator is left as it is
+Tests  1 failed | 186 passed (187)
+FAIL mx-tabs indicator motion > a former tab without a box > should draw the indicator in place when the page selects a tab again during its own motion, after the container has read that the former tab is gone
+AssertionError: expected [ { …(2) }, { …(2) }, { …(2) }, …(19) ] to deeply equal []
+
+== a selection counts as drawn when the bar has a drawn item
+Tests  3 failed | 184 passed (187)
+FAIL mx-tabs indicator motion > mx-tabs and the tab that a frame drew last (#1233) > should start no motion when the page selects another tab and the drawn one again in one task
+FAIL mx-tabs indicator motion > mx-link-tabs and the tab that a frame drew last (#1233) > should start no motion when the page selects another tab and the drawn one again in one task
+AssertionError: expected true to be false // Object.is equality
+FAIL mx-tabs indicator motion > a former tab without a box > should draw the indicator in place when the former tab is hidden and the page selects two tabs in one task
+AssertionError: expected [ { shift: -75.140625, …(1) }, …(20) ] to deeply equal []
+
+== a selection always counts as drawn
+Tests  5 failed | 182 passed (187)
+FAIL mx-tabs indicator motion > mx-tabs and the tab that a frame drew last (#1233) > should draw the indicator in place when the page selects the first tab and then a third in one task, where none was selected
+FAIL mx-tabs indicator motion > mx-link-tabs and the tab that a frame drew last (#1233) > should draw the indicator in place when the page selects the first tab and then a third in one task, where none was selected
+AssertionError: expected true to be false // Object.is equality
+FAIL mx-tabs indicator motion > mx-tabs and the tab that a frame drew last (#1233) > should start no motion when the page selects another tab and the drawn one again in one task
+FAIL mx-tabs indicator motion > mx-link-tabs and the tab that a frame drew last (#1233) > should start no motion when the page selects another tab and the drawn one again in one task
+AssertionError: expected true to be false // Object.is equality
+FAIL mx-tabs indicator motion > a former tab without a box > should draw the indicator in place when the former tab is hidden and the page selects two tabs in one task
+AssertionError: expected [ { shift: -75.140625, …(1) }, …(20) ] to deeply equal []
+
+== the drawn item moves from itself when it is selected again
+Tests  2 failed | 185 passed (187)
+FAIL mx-tabs indicator motion > mx-tabs and the tab that a frame drew last (#1233) > should start no motion when the page selects another tab and the drawn one again in one task
+FAIL mx-tabs indicator motion > mx-link-tabs and the tab that a frame drew last (#1233) > should start no motion when the page selects another tab and the drawn one again in one task
+AssertionError: expected true to be false // Object.is equality
+
+== a read keeps a drawn that has left the bar
+Tests  2 failed | 185 passed (187)
+FAIL mx-tabs indicator motion > mx-tabs and the tab that a frame drew last (#1233) > should draw the indicator in place when the page moved the drawn tab to another container
+FAIL mx-tabs indicator motion > mx-link-tabs and the tab that a frame drew last (#1233) > should draw the indicator in place when the page moved the drawn tab to another container
+AssertionError: expected true to be false // Object.is equality
+
+== a read keeps a latest that has left the bar
+Tests  2 failed | 185 passed (187)
+FAIL the first frame of a scrollable mx-tabs > should show a selected tab that the page appends in the task in which it selected another and removed it
+FAIL the first frame of a scrollable mx-link-tabs > should show a selected tab that the page appends in the task in which it selected another and removed it
+AssertionError: expected [ +0, 1018 ] to deeply equal [ +0, +0 ]
+
+== a tab without its sheet has a box for the bar
+Tests  6 failed | 181 passed (187)
+FAIL the first frame of a scrollable mx-tabs > whose page appends a selected tab that the first frame draws without its sheets (#1234) > should show the whole tab once a frame draws it with them
+AssertionError: expected [ +0, 18 ] to deeply equal [ +0, +0 ]
+FAIL the first frame of a scrollable mx-tabs > whose page appends a selected tab that the first frame draws without its sheets (#1234) > should show the whole tab once a frame draws it with them, when the page selected it again without them
+AssertionError: expected [ +0, 18 ] to deeply equal [ +0, +0 ]
+FAIL the first frame of a scrollable mx-tabs > should show the whole tab that the page selects without its sheets after the user scrolled the bar, once a frame draws it with them
+AssertionError: expected [ +0, 37 ] to deeply equal [ +0, +0 ]
+FAIL the first frame of a scrollable mx-link-tabs > whose page appends a selected tab that the first frame draws without its sheets (#1234) > should show the whole tab once a frame draws it with them
+AssertionError: expected [ +0, 27 ] to deeply equal [ +0, +0 ]
+FAIL the first frame of a scrollable mx-link-tabs > whose page appends a selected tab that the first frame draws without its sheets (#1234) > should show the whole tab once a frame draws it with them, when the page selected it again without them
+AssertionError: expected [ +0, 27 ] to deeply equal [ +0, +0 ]
+FAIL the first frame of a scrollable mx-link-tabs > should show the whole tab that the page selects without its sheets after the user scrolled the bar, once a frame draws it with them
+AssertionError: expected [ +0, 49 ] to deeply equal [ +0, +0 ]
+
+== the indicator's frame gives the bar no position
+Tests  6 failed | 181 passed (187)
+FAIL the first frame of a scrollable mx-tabs > whose page appends a selected tab that the first frame draws without its sheets (#1234) > should show the whole tab once a frame draws it with them
+FAIL the first frame of a scrollable mx-link-tabs > whose page appends a selected tab that the first frame draws without its sheets (#1234) > should show the whole tab once a frame draws it with them
+AssertionError: expected [ +0, 1093 ] to deeply equal [ +0, +0 ]
+FAIL the first frame of a scrollable mx-tabs > whose page appends a selected tab that the first frame draws without its sheets (#1234) > should show the whole tab once a frame draws it with them, when the page selected it again without them
+FAIL the first frame of a scrollable mx-link-tabs > whose page appends a selected tab that the first frame draws without its sheets (#1234) > should show the whole tab once a frame draws it with them, when the page selected it again without them
+AssertionError: expected [ +0, 1093 ] to deeply equal [ +0, +0 ]
+FAIL the first frame of a scrollable mx-tabs > should show the whole tab that the page selects without its sheets after the user scrolled the bar, once a frame draws it with them
+FAIL the first frame of a scrollable mx-link-tabs > should show the whole tab that the page selects without its sheets after the user scrolled the bar, once a frame draws it with them
+AssertionError: expected [ +0, 720 ] to deeply equal [ +0, +0 ]
+
+== an indicator without a box counts
+Tests  4 failed | 183 passed (187)
+FAIL mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the first tab when the appended, selected tab is hidden
+FAIL mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the first tab when the appended, selected tab is hidden
+TypeError: Cannot read properties of undefined (reading 'pause')
+FAIL the first frame of a scrollable mx-tabs > should show the whole selected tab in the first frame of a shown element
+FAIL the first frame of a scrollable mx-link-tabs > should show the whole selected tab in the first frame of a shown element
+AssertionError: expected [ +0, 1020 ] to deeply equal [ +0, +0 ]
+
+== the bar also moves before its first frame
+Tests  8 failed | 179 passed (187)
+FAIL the first frame of a scrollable mx-tabs > should show a selected tab that the page appends in the task in which it selected another and left it
+FAIL the first frame of a scrollable mx-link-tabs > should show a selected tab that the page appends in the task in which it selected another and left it
+AssertionError: expected [ +0, 748 ] to deeply equal [ +0, +0 ]
+FAIL the first frame of a scrollable mx-tabs > should show a selected tab that the page appends in the task in which it selected another and removed it
+FAIL the first frame of a scrollable mx-link-tabs > should show a selected tab that the page appends in the task in which it selected another and removed it
+AssertionError: expected [ +0, 673 ] to deeply equal [ +0, +0 ]
+FAIL the first frame of a scrollable mx-tabs > should show the selected first of the fewer tabs that replace all others in the task in which the page selected the last
+FAIL the first frame of a scrollable mx-link-tabs > should show the selected first of the fewer tabs that replace all others in the task in which the page selected the last
+AssertionError: expected [ 174, +0 ] to deeply equal [ +0, +0 ]
+FAIL the first frame of a scrollable mx-tabs > should stay where the user scrolled it when the page selects a tab that is out of view, leaves it and appends a selected one in one task
+FAIL the first frame of a scrollable mx-link-tabs > should stay where the user scrolled it when the page selects a tab that is out of view, leaves it and appends a selected one in one task
+AssertionError: expected { isInView: false, scrollLeft: 871 } to deeply equal { isInView: false, scrollLeft: 300 }
+
+== the page's selection doesn't come before the visitor's place
+Tests  2 failed | 185 passed (187)
+FAIL the first frame of a scrollable mx-tabs > should show the whole tab that the page selects without its sheets after the user scrolled the bar, once a frame draws it with them
+FAIL the first frame of a scrollable mx-link-tabs > should show the whole tab that the page selects without its sheets after the user scrolled the bar, once a frame draws it with them
+AssertionError: expected [ +0, 720 ] to deeply equal [ +0, +0 ]
+
+== no place is the visitor's
+Tests  8 failed | 179 passed (187)
+FAIL the first frame of a scrollable mx-tabs > whose page appends a selected tab that the first frame draws without its sheets (#1234) > should stay where the user scrolled it before a frame draws the tab with them
+FAIL the first frame of a scrollable mx-link-tabs > whose page appends a selected tab that the first frame draws without its sheets (#1234) > should stay where the user scrolled it before a frame draws the tab with them
+AssertionError: expected 1093 to be 100 // Object.is equality
+FAIL the first frame of a scrollable mx-tabs > should stay where the user scrolled it when the page selects a tab that is in view, leaves it and appends a selected one in one task
+FAIL the first frame of a scrollable mx-link-tabs > should stay where the user scrolled it when the page selects a tab that is in view, leaves it and appends a selected one in one task
+AssertionError: expected { isInView: true, scrollLeft: 1093 } to deeply equal { isInView: true, scrollLeft: 300 }
+FAIL the first frame of a scrollable mx-tabs > should stay where the user scrolled it when the page selects a tab that is out of view, leaves it and appends a selected one in one task
+FAIL the first frame of a scrollable mx-link-tabs > should stay where the user scrolled it when the page selects a tab that is out of view, leaves it and appends a selected one in one task
+AssertionError: expected { isInView: false, scrollLeft: 1093 } to deeply equal { isInView: false, scrollLeft: 300 }
+FAIL the first frame of a scrollable mx-tabs > should stay where the user scrolled the bar of a declarative root when the page selects a tab that is in view and replaces it with a selected one in the task of the upgrade
+FAIL the first frame of a scrollable mx-link-tabs > should stay where the user scrolled the bar of a declarative root when the page selects a tab that is in view and replaces it with a selected one in the task of the upgrade
+AssertionError: expected 652 to be less than or equal to 1
+
+== the bar doesn't take over the declarative root's position
+Tests  2 failed | 185 passed (187)
+FAIL the first frame of a scrollable mx-tabs > should stay where the user scrolled the bar of a declarative root when the page selects a tab that is in view and replaces it with a selected one in the task of the upgrade
+FAIL the first frame of a scrollable mx-link-tabs > should stay where the user scrolled the bar of a declarative root when the page selects a tab that is in view and replaces it with a selected one in the task of the upgrade
+AssertionError: expected 652 to be less than or equal to 1
+
+== the first position is animated
+Tests  4 failed | 183 passed (187)
+FAIL the first frame of a scrollable mx-tabs > should show the whole selected tab at once where the page's part bar scrolls smoothly
+FAIL the first frame of a scrollable mx-link-tabs > should show the whole selected tab at once where the page's part bar scrolls smoothly
+AssertionError: expected [ +0, 1020 ] to deeply equal [ +0, +0 ]
+FAIL the first frame of a scrollable mx-tabs > should show the whole tab at once that the page selects first, where the page's part bar scrolls smoothly
+FAIL the first frame of a scrollable mx-link-tabs > should show the whole tab at once that the page selects first, where the page's part bar scrolls smoothly
+AssertionError: expected [ +0, 1020 ] to deeply equal [ +0, +0 ]
+
+== every selection scrolls at once
+Tests  2 failed | 185 passed (187)
+FAIL the first frame of a scrollable mx-tabs > should follow the smooth scroll of the page's part bar when the page selects a tab after it
+FAIL the first frame of a scrollable mx-link-tabs > should follow the smooth scroll of the page's part bar when the page selects a tab after it
+AssertionError: expected 1020 to be +0 // Object.is equality
+
+
+# firefox
+
+== unmutated
+Tests  180 passed | 7 skipped (187)
+
+# firefox
+
+== the source of f22b69630
+Tests  26 failed | 154 passed | 7 skipped (187)
+FAIL mx-tabs indicator motion > mx-tabs and the tab that a frame drew last (#1233) > should draw the indicator in place when the page adds a container and selects another tab before a frame has drawn it
+FAIL mx-tabs indicator motion > mx-link-tabs and the tab that a frame drew last (#1233) > should draw the indicator in place when the page adds a container and selects another tab before a frame has drawn it
+AssertionError: expected true to be false // Object.is equality
+FAIL mx-tabs indicator motion > mx-tabs and the tab that a frame drew last (#1233) > should draw the indicator in place when the page replaces the selected tab with a selected one and selects a third before a frame has drawn it
+AssertionError: expected true to be false // Object.is equality
+FAIL mx-tabs indicator motion > mx-tabs and the tab that a frame drew last (#1233) > should draw the indicator in place when the page selects the first tab and then a third in one task, where none was selected
+FAIL mx-tabs indicator motion > mx-link-tabs and the tab that a frame drew last (#1233) > should draw the indicator in place when the page selects the first tab and then a third in one task, where none was selected
+AssertionError: expected true to be false // Object.is equality
+FAIL mx-tabs indicator motion > mx-tabs and the tab that a frame drew last (#1233) > should start no motion when the page selects another tab and the drawn one again in one task
+FAIL mx-tabs indicator motion > mx-link-tabs and the tab that a frame drew last (#1233) > should start no motion when the page selects another tab and the drawn one again in one task
+AssertionError: expected true to be false // Object.is equality
+FAIL mx-tabs indicator motion > mx-tabs and the tab that a frame drew last (#1233) > should move the indicator from the tab at 3, which the markup of a declarative root has selected, when the page selects a third in the task of the upgrade
+FAIL mx-tabs indicator motion > mx-link-tabs and the tab that a frame drew last (#1233) > should move the indicator from the tab at 3, which the markup of a declarative root has selected, when the page selects a third in the task of the upgrade
+TypeError: can't access property "pause", animation is undefined
+FAIL mx-tabs indicator motion > mx-link-tabs and the tab that a frame drew last (#1233) > should draw the indicator in place when the page replaces the selected tab with a selected one and selects a third before a frame has drawn it
+AssertionError: expected true to be false // Object.is equality
+FAIL mx-tabs indicator motion > a former tab without a box > should draw the indicator in place when the page selects a tab again during its own motion, after the container has read that the former tab is gone
+AssertionError: expected [ …(22) ] to deeply equal []
+FAIL mx-tabs indicator motion > a former tab without a box > should draw the indicator in place when the former tab is hidden and the page selects two tabs in one task
+AssertionError: expected [ { …(2) }, { …(2) }, { …(2) }, …(18) ] to deeply equal []
+FAIL the first frame of a scrollable mx-tabs > whose page appends a selected tab that the first frame draws without its sheets (#1234) > should show the whole tab once a frame draws it with them
+AssertionError: expected [ +0, 24 ] to deeply equal [ +0, +0 ]
+FAIL the first frame of a scrollable mx-tabs > whose page appends a selected tab that the first frame draws without its sheets (#1234) > should show the whole tab once a frame draws it with them, when the page selected it again without them
+AssertionError: expected [ +0, 24 ] to deeply equal [ +0, +0 ]
+FAIL the first frame of a scrollable mx-tabs > should show a selected tab that the page appends in the task in which it selected another and left it
+FAIL the first frame of a scrollable mx-link-tabs > should show a selected tab that the page appends in the task in which it selected another and left it
+AssertionError: expected [ +0, 747 ] to deeply equal [ +0, +0 ]
+FAIL the first frame of a scrollable mx-tabs > should show a selected tab that the page appends in the task in which it selected another and removed it
+FAIL the first frame of a scrollable mx-link-tabs > should show a selected tab that the page appends in the task in which it selected another and removed it
+AssertionError: expected [ +0, 672 ] to deeply equal [ +0, +0 ]
+FAIL the first frame of a scrollable mx-tabs > should show the selected first of the fewer tabs that replace all others in the task in which the page selected the last
+FAIL the first frame of a scrollable mx-link-tabs > should show the selected first of the fewer tabs that replace all others in the task in which the page selected the last
+AssertionError: expected [ 174, +0 ] to deeply equal [ +0, +0 ]
+FAIL the first frame of a scrollable mx-tabs > should stay where the user scrolled it when the page selects a tab that is out of view, leaves it and appends a selected one in one task
+FAIL the first frame of a scrollable mx-link-tabs > should stay where the user scrolled it when the page selects a tab that is out of view, leaves it and appends a selected one in one task
+AssertionError: expected { isInView: false, scrollLeft: 870 } to deeply equal { isInView: false, scrollLeft: 300 }
+FAIL the first frame of a scrollable mx-tabs > should show the whole tab that the page selects without its sheets after the user scrolled the bar, once a frame draws it with them
+AssertionError: expected [ +0, 41 ] to deeply equal [ +0, +0 ]
+FAIL the first frame of a scrollable mx-link-tabs > whose page appends a selected tab that the first frame draws without its sheets (#1234) > should show the whole tab once a frame draws it with them
+AssertionError: expected [ +0, 26 ] to deeply equal [ +0, +0 ]
+FAIL the first frame of a scrollable mx-link-tabs > whose page appends a selected tab that the first frame draws without its sheets (#1234) > should show the whole tab once a frame draws it with them, when the page selected it again without them
+AssertionError: expected [ +0, 26 ] to deeply equal [ +0, +0 ]
+FAIL the first frame of a scrollable mx-link-tabs > should show the whole tab that the page selects without its sheets after the user scrolled the bar, once a frame draws it with them
+AssertionError: expected [ +0, 48 ] to deeply equal [ +0, +0 ]
+
+== the source of 6262be76c
+Tests  8 failed | 172 passed | 7 skipped (187)
+FAIL the first frame of a scrollable mx-tabs > should show the selected first of the fewer tabs that replace all others in the task in which the page selected the last
+FAIL the first frame of a scrollable mx-link-tabs > should show the selected first of the fewer tabs that replace all others in the task in which the page selected the last
+AssertionError: expected [ 174, +0 ] to deeply equal [ +0, +0 ]
+FAIL the first frame of a scrollable mx-tabs > should stay where the user scrolled it when the page selects a tab that is in view, leaves it and appends a selected one in one task
+FAIL the first frame of a scrollable mx-link-tabs > should stay where the user scrolled it when the page selects a tab that is in view, leaves it and appends a selected one in one task
+AssertionError: expected { isInView: true, …(1) } to deeply equal { isInView: true, scrollLeft: 300 }
+FAIL the first frame of a scrollable mx-tabs > should stay where the user scrolled it when the page selects a tab that is out of view, leaves it and appends a selected one in one task
+FAIL the first frame of a scrollable mx-link-tabs > should stay where the user scrolled it when the page selects a tab that is out of view, leaves it and appends a selected one in one task
+AssertionError: expected { isInView: false, …(1) } to deeply equal { isInView: false, scrollLeft: 300 }
+FAIL the first frame of a scrollable mx-tabs > should stay where the user scrolled the bar of a declarative root when the page selects a tab that is in view and replaces it with a selected one in the task of the upgrade
+FAIL the first frame of a scrollable mx-link-tabs > should stay where the user scrolled the bar of a declarative root when the page selects a tab that is in view and replaces it with a selected one in the task of the upgrade
+AssertionError: expected 732.3333740234375 to be less than or equal to 1
+
+
+# webkit
+
+== unmutated
+Tests  175 passed | 12 skipped (187)
+
+# webkit
+
+== unmutated
+Tests  175 passed | 12 skipped (187)
+
+# webkit
+
+== unmutated
+Tests  175 passed | 12 skipped (187)
+
+# webkit
+
+== unmutated
+Tests  175 passed | 12 skipped (187)
+
+# webkit
+
+== unmutated
+Tests  175 passed | 12 skipped (187)
+
+# webkit
+
+== unmutated
+Tests  175 passed | 12 skipped (187)
+
+# webkit
+
+== unmutated
+Tests  175 passed | 12 skipped (187)
+
+# webkit
+
+== unmutated
+Tests  175 passed | 12 skipped (187)
+
+# webkit
+
+== the source of f22b69630
+Tests  28 failed | 147 passed | 12 skipped (187)
+FAIL mx-tabs indicator motion > mx-tabs and the tab that a frame drew last (#1233) > should draw the indicator in place when the page adds a container and selects another tab before a frame has drawn it
+FAIL mx-tabs indicator motion > mx-link-tabs and the tab that a frame drew last (#1233) > should draw the indicator in place when the page adds a container and selects another tab before a frame has drawn it
+AssertionError: expected true to be false // Object.is equality
+FAIL mx-tabs indicator motion > mx-tabs and the tab that a frame drew last (#1233) > should draw the indicator in place when the page replaces the selected tab with a selected one and selects a third before a frame has drawn it
+FAIL mx-tabs indicator motion > mx-link-tabs and the tab that a frame drew last (#1233) > should draw the indicator in place when the page replaces the selected tab with a selected one and selects a third before a frame has drawn it
+AssertionError: expected true to be false // Object.is equality
+FAIL mx-tabs indicator motion > mx-tabs and the tab that a frame drew last (#1233) > should draw the indicator in place when the page selects the first tab and then a third in one task, where none was selected
+FAIL mx-tabs indicator motion > mx-link-tabs and the tab that a frame drew last (#1233) > should draw the indicator in place when the page selects the first tab and then a third in one task, where none was selected
+AssertionError: expected true to be false // Object.is equality
+FAIL mx-tabs indicator motion > mx-tabs and the tab that a frame drew last (#1233) > should start no motion when the page selects another tab and the drawn one again in one task
+FAIL mx-tabs indicator motion > mx-link-tabs and the tab that a frame drew last (#1233) > should start no motion when the page selects another tab and the drawn one again in one task
+AssertionError: expected true to be false // Object.is equality
+FAIL mx-tabs indicator motion > mx-tabs and the tab that a frame drew last (#1233) > should move the indicator from the tab at 3, which the markup of a declarative root has selected, when the page selects a third in the task of the upgrade
+FAIL mx-tabs indicator motion > mx-link-tabs and the tab that a frame drew last (#1233) > should move the indicator from the tab at 3, which the markup of a declarative root has selected, when the page selects a third in the task of the upgrade
+TypeError: undefined is not an object (evaluating 'animation.pause')
+FAIL mx-tabs indicator motion > a former tab without a box > should draw the indicator in place when the page selects a tab again during its own motion, after the container has read that the former tab is gone
+AssertionError: expected [ { …(2) }, { …(2) }, { …(2) }, …(19) ] to deeply equal []
+FAIL mx-tabs indicator motion > a former tab without a box > should draw the indicator in place when the former tab is hidden and the page selects two tabs in one task
+AssertionError: expected [ { shift: -75.140625, …(1) }, …(21) ] to deeply equal []
+FAIL the first frame of a scrollable mx-tabs > whose page appends a selected tab that the first frame draws without its sheets (#1234) > should show the whole tab once a frame draws it with them
+AssertionError: expected [ +0, 13 ] to deeply equal [ +0, +0 ]
+FAIL the first frame of a scrollable mx-tabs > whose page appends a selected tab that the first frame draws without its sheets (#1234) > should show the whole tab once a frame draws it with them, when the page selected it again without them
+AssertionError: expected [ +0, 13 ] to deeply equal [ +0, +0 ]
+FAIL the first frame of a scrollable mx-tabs > should show a selected tab that the page appends in the task in which it selected another and left it
+FAIL the first frame of a scrollable mx-link-tabs > should show a selected tab that the page appends in the task in which it selected another and left it
+AssertionError: expected [ +0, 748 ] to deeply equal [ +0, +0 ]
+FAIL the first frame of a scrollable mx-tabs > should show a selected tab that the page appends in the task in which it selected another and removed it
+FAIL the first frame of a scrollable mx-link-tabs > should show a selected tab that the page appends in the task in which it selected another and removed it
+AssertionError: expected [ +0, 673 ] to deeply equal [ +0, +0 ]
+FAIL the first frame of a scrollable mx-tabs > should show the selected first of the fewer tabs that replace all others in the task in which the page selected the last
+FAIL the first frame of a scrollable mx-link-tabs > should show the selected first of the fewer tabs that replace all others in the task in which the page selected the last
+AssertionError: expected [ 174, +0 ] to deeply equal [ +0, +0 ]
+FAIL the first frame of a scrollable mx-tabs > should stay where the user scrolled it when the page selects a tab that is out of view, leaves it and appends a selected one in one task
+FAIL the first frame of a scrollable mx-link-tabs > should stay where the user scrolled it when the page selects a tab that is out of view, leaves it and appends a selected one in one task
+AssertionError: expected { isInView: false, scrollLeft: 871 } to deeply equal { isInView: false, scrollLeft: 300 }
+FAIL the first frame of a scrollable mx-tabs > should show the whole tab that the page selects without its sheets after the user scrolled the bar, once a frame draws it with them
+AssertionError: expected [ +0, 34 ] to deeply equal [ +0, +0 ]
+FAIL the first frame of a scrollable mx-tabs > should show the whole tab at once that the page selects first, where the page's part bar scrolls smoothly
+AssertionError: expected [ +0, 963 ] to deeply equal [ +0, +0 ]
+FAIL the first frame of a scrollable mx-link-tabs > whose page appends a selected tab that the first frame draws without its sheets (#1234) > should show the whole tab once a frame draws it with them
+AssertionError: expected [ +0, 27 ] to deeply equal [ +0, +0 ]
+FAIL the first frame of a scrollable mx-link-tabs > whose page appends a selected tab that the first frame draws without its sheets (#1234) > should show the whole tab once a frame draws it with them, when the page selected it again without them
+AssertionError: expected [ +0, 27 ] to deeply equal [ +0, +0 ]
+FAIL the first frame of a scrollable mx-link-tabs > should show the whole tab that the page selects without its sheets after the user scrolled the bar, once a frame draws it with them
+AssertionError: expected [ +0, 49 ] to deeply equal [ +0, +0 ]
+FAIL the first frame of a scrollable mx-link-tabs > should show the whole tab at once that the page selects first, where the page's part bar scrolls smoothly
+AssertionError: expected [ +0, 961 ] to deeply equal [ +0, +0 ]
+
+== the source of 6262be76c
+Tests  8 failed | 167 passed | 12 skipped (187)
+FAIL the first frame of a scrollable mx-tabs > should show the selected first of the fewer tabs that replace all others in the task in which the page selected the last
+FAIL the first frame of a scrollable mx-link-tabs > should show the selected first of the fewer tabs that replace all others in the task in which the page selected the last
+AssertionError: expected [ 174, +0 ] to deeply equal [ +0, +0 ]
+FAIL the first frame of a scrollable mx-tabs > should stay where the user scrolled it when the page selects a tab that is in view, leaves it and appends a selected one in one task
+FAIL the first frame of a scrollable mx-link-tabs > should stay where the user scrolled it when the page selects a tab that is in view, leaves it and appends a selected one in one task
+AssertionError: expected { isInView: true, scrollLeft: 1093 } to deeply equal { isInView: true, scrollLeft: 300 }
+FAIL the first frame of a scrollable mx-tabs > should stay where the user scrolled it when the page selects a tab that is out of view, leaves it and appends a selected one in one task
+FAIL the first frame of a scrollable mx-link-tabs > should stay where the user scrolled it when the page selects a tab that is out of view, leaves it and appends a selected one in one task
+AssertionError: expected { isInView: false, scrollLeft: 1093 } to deeply equal { isInView: false, scrollLeft: 300 }
+FAIL the first frame of a scrollable mx-tabs > should stay where the user scrolled the bar of a declarative root when the page selects a tab that is in view and replaces it with a selected one in the task of the upgrade
+AssertionError: expected 732 to be less than or equal to 1
+FAIL the first frame of a scrollable mx-link-tabs > should stay where the user scrolled the bar of a declarative root when the page selects a tab that is in view and replaces it with a selected one in the task of the upgrade
+AssertionError: expected 732 to be less than or equal to 1
+
+# chromium, with 193 rows, on the source and the rows of b96519667, 2026-12-29
+
+== the bar takes over the declarative root's position in each frame
+Tests  2 failed | 191 passed (193)
+FAIL the first frame of a scrollable mx-tabs > should stay where the user scrolled it after the upgrade of a scrolled declarative root when the page then appends a selected tab
+FAIL the first frame of a scrollable mx-link-tabs > should stay where the user scrolled it after the upgrade of a scrolled declarative root when the page then appends a selected tab
+AssertionError: expected 300 to be 100 // Object.is equality
+
+== a selection doesn't ask the bar for its first position
+Tests  2 failed | 191 passed (193)
+FAIL the first frame of a scrollable mx-tabs > should stay at its start when the page selects a hidden tab and shows it after a frame
+FAIL the first frame of a scrollable mx-link-tabs > should stay at its start when the page selects a hidden tab and shows it after a frame
+AssertionError: expected 1020 to be +0 // Object.is equality
+
+== a read of the items doesn't ask the bar for its first position
+Tests  2 failed | 191 passed (193)
+FAIL the first frame of a scrollable mx-tabs > should stay at its start when the page appends a hidden, selected tab and shows it after a frame
+FAIL the first frame of a scrollable mx-link-tabs > should stay at its start when the page appends a hidden, selected tab and shows it after a frame
+AssertionError: expected 1093 to be +0 // Object.is equality
+
+== a selection starts no motion
+Tests  43 failed | 150 passed (193)
+FAIL mx-tabs indicator motion > should move the indicator from the former tab's place and width in expressive.fast-spatial's duration
+TypeError: Cannot read properties of undefined (reading 'pause')
+FAIL mx-tabs indicator motion > should move it again when the page selects another tab during the motion
+TypeError: Cannot read properties of undefined (reading 'pause')
+FAIL mx-tabs indicator motion > should move it from the former tab when the page selects a tab again during its own motion
+TypeError: Cannot read properties of undefined (reading 'pause')
+FAIL mx-tabs indicator motion > should move it from the tab that the page selected last, also after the page hid the former tab before it deselected it
+TypeError: Cannot read properties of undefined (reading 'pause')
+FAIL mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page selects a third tab
+FAIL mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page deselects the first tab a frame later and selects a third
+FAIL mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page deselects the first tab two frames before the append and selects a third
+FAIL mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page selects the first tab again
+FAIL mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page selects a third tab
+FAIL mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page deselects the first tab a frame later and selects a third
+FAIL mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page deselects the first tab two frames before the append and selects a third
+FAIL mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page selects the first tab again
+TypeError: Cannot read properties of undefined (reading 'pause')
+FAIL mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the first tab when the page deselects the first tab, appends a selected one and selects a third in one task
+FAIL mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the first tab when the page appends a selected tab, deselects the first and selects a third in one task
+FAIL mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the first tab when the page deselects the first tab, inserts a selected one before the others and selects a third in one task
+FAIL mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the first tab when the page deselects the first tab and appends a selected one, and selects a third before a frame is drawn
+FAIL mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the first tab when the page deselects the first tab, appends a selected one and selects a third in one task
+FAIL mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the first tab when the page appends a selected tab, deselects the first and selects a third in one task
+FAIL mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the first tab when the page deselects the first tab, inserts a selected one before the others and selects a third in one task
+FAIL mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the first tab when the page deselects the first tab and appends a selected one, and selects a third before a frame is drawn
+TypeError: Cannot read properties of undefined (reading 'pause')
+FAIL mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from a selected tab that the page inserts before the others
+FAIL mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from a selected tab that the page inserts before the others
+TypeError: Cannot read properties of undefined (reading 'pause')
+FAIL mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page removed the first tab in place of deselecting it
+FAIL mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page removed the first tab in place of deselecting it
+TypeError: Cannot read properties of undefined (reading 'pause')
+FAIL mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the first tab when the appended, selected tab is hidden
+FAIL mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the first tab when the appended, selected tab is hidden
+TypeError: Cannot read properties of undefined (reading 'pause')
+FAIL mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the first tab when the appended tab is unselected
+FAIL mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the first tab when the appended tab is unselected
+TypeError: Cannot read properties of undefined (reading 'pause')
+FAIL mx-tabs indicator motion > mx-tabs and the tab that a frame drew last (#1233) > should move the indicator from the first tab of a new container once a frame has drawn it
+FAIL mx-tabs indicator motion > mx-link-tabs and the tab that a frame drew last (#1233) > should move the indicator from the first tab of a new container once a frame has drawn it
+TypeError: Cannot read properties of undefined (reading 'pause')
+FAIL mx-tabs indicator motion > mx-tabs and the tab that a frame drew last (#1233) > should move the indicator from a tab that the page selected, left and selected again
+FAIL mx-tabs indicator motion > mx-link-tabs and the tab that a frame drew last (#1233) > should move the indicator from a tab that the page selected, left and selected again
+TypeError: Cannot read properties of undefined (reading 'pause')
+FAIL mx-tabs indicator motion > mx-tabs and the tab that a frame drew last (#1233) > should move the indicator from the tab at 0, which the markup of a declarative root has selected, when the page selects a third in the task of the upgrade
+FAIL mx-tabs indicator motion > mx-tabs and the tab that a frame drew last (#1233) > should move the indicator from the tab at 3, which the markup of a declarative root has selected, when the page selects a third in the task of the upgrade
+FAIL mx-tabs indicator motion > mx-link-tabs and the tab that a frame drew last (#1233) > should move the indicator from the tab at 0, which the markup of a declarative root has selected, when the page selects a third in the task of the upgrade
+FAIL mx-tabs indicator motion > mx-link-tabs and the tab that a frame drew last (#1233) > should move the indicator from the tab at 3, which the markup of a declarative root has selected, when the page selects a third in the task of the upgrade
+TypeError: Cannot read properties of undefined (reading 'pause')
+FAIL mx-tabs indicator motion > secondary tabs in a primary tab’s panel, after the motion > should draw the indicator in place when the primary tab is selected again
+FAIL mx-tabs indicator motion > secondary tabs in a primary tab’s panel, during the motion > should draw the indicator in place when the primary tab is selected again
+Error: Test timed out in 15000ms.
+FAIL mx-tabs indicator motion > should draw the indicator of mx-tabs in place when its panel is hidden once the motion has started, and it returns 3 frames later
+FAIL mx-tabs indicator motion > should draw the indicator of mx-tabs in place when its container is removed once the motion has started, and it returns 0 frames later
+Error: Test timed out in 15000ms.
+FAIL mx-tabs indicator motion > a former tab without a box > should draw the indicator in place when the page removes the former tab and selects a tab again during its own motion
+TypeError: Cannot read properties of undefined (reading 'pause')
+FAIL mx-tabs indicator motion > a former tab without a box > should draw the indicator in place when the page selects a tab again during its own motion, after the container has read that the former tab is gone
+TypeError: Cannot read properties of undefined (reading 'pause')
+FAIL mx-tabs indicator motion > tabs in a <details> > should draw the indicator in place when the page selects a tab again while it is closed, during the tab’s own motion
+TypeError: Cannot read properties of undefined (reading 'pause')
+
+== the source of 6262be76c
+Tests  8 failed | 185 passed (193)
+FAIL the first frame of a scrollable mx-tabs > should show the selected first of the fewer tabs that replace all others in the task in which the page selected the last
+FAIL the first frame of a scrollable mx-link-tabs > should show the selected first of the fewer tabs that replace all others in the task in which the page selected the last
+AssertionError: expected [ 174, +0 ] to deeply equal [ +0, +0 ]
+FAIL the first frame of a scrollable mx-tabs > should stay where the user scrolled it when the page selects a tab that is in view, leaves it and appends a selected one in one task
+FAIL the first frame of a scrollable mx-link-tabs > should stay where the user scrolled it when the page selects a tab that is in view, leaves it and appends a selected one in one task
+AssertionError: expected { isInView: true, scrollLeft: 1093 } to deeply equal { isInView: true, scrollLeft: 300 }
+FAIL the first frame of a scrollable mx-tabs > should stay where the user scrolled it when the page selects a tab that is out of view, leaves it and appends a selected one in one task
+FAIL the first frame of a scrollable mx-link-tabs > should stay where the user scrolled it when the page selects a tab that is out of view, leaves it and appends a selected one in one task
+AssertionError: expected { isInView: false, scrollLeft: 1093 } to deeply equal { isInView: false, scrollLeft: 300 }
+FAIL the first frame of a scrollable mx-tabs > should stay where the user scrolled the bar of a declarative root when the page selects a tab that is in view and replaces it with a selected one in the task of the upgrade
+FAIL the first frame of a scrollable mx-link-tabs > should stay where the user scrolled the bar of a declarative root when the page selects a tab that is in view and replaces it with a selected one in the task of the upgrade
+AssertionError: expected 652 to be less than or equal to 1
+
+== the bar doesn't take over the declarative root's position
+Tests  2 failed | 191 passed (193)
+FAIL the first frame of a scrollable mx-tabs > should stay where the user scrolled the bar of a declarative root when the page selects a tab that is in view and replaces it with a selected one in the task of the upgrade
+FAIL the first frame of a scrollable mx-link-tabs > should stay where the user scrolled the bar of a declarative root when the page selects a tab that is in view and replaces it with a selected one in the task of the upgrade
+AssertionError: expected 652 to be less than or equal to 1

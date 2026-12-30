@@ -1,0 +1,49 @@
+
+import ts from '/workspaces/worktrees/l/node_modules/typescript/lib/typescript.js';
+import { execFileSync as x } from 'node:child_process';
+import { mkdtempSync, mkdirSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { readJSDocGrowth } from '/tmp/claude-1000/s/028179144040/scratchpad/new/jsdoc-growth.ts';
+const env={...process.env,GIT_CONFIG_GLOBAL:'/dev/null',GIT_AUTHOR_NAME:'F',GIT_AUTHOR_EMAIL:'f@e.invalid',GIT_COMMITTER_NAME:'F',GIT_COMMITTER_EMAIL:'f@e.invalid'};
+const re=/^packages\/[^/]+\/src\/.*(?<!\.d|\.stories)\.tsx?$/u;
+const files=x('git',['ls-files','packages'],{cwd:'/workspaces/worktrees/l',encoding:'utf8',maxBuffer:1e9}).split('\n').filter(f=>re.test(f));
+const root=mkdtempSync('/tmp/claude-1000/s/028179144040/scratchpad/fx/c-');const g=(...a)=>x('git',a,{cwd:root,env,stdio:'pipe',maxBuffer:1e9});
+g('init','-q','-b','main');
+const src=new Map(files.map(f=>[f,readFileSync(join('/workspaces/worktrees/l',f),'utf8')]));
+const put=m=>{for(const [f,s] of m){mkdirSync(dirname(join(root,f)),{recursive:true});writeFileSync(join(root,f),s)}g('add','-A');g('commit','-q','-m','c')};
+put(src);g('update-ref','refs/remotes/origin/main','HEAD');g('switch','-q','-c','grown');
+// Independent list: the JSDoc of what the module's own exports declare, and of the members in it, outside function bodies.
+const prog=ts.createProgram(files.map(f=>join('/workspaces/worktrees/l',f)),{noResolve:true,noLib:true,target:99,module:99,jsx:1});
+const ck=prog.getTypeChecker();
+const docOf=n=>ts.getJSDocCommentsAndTags(n).findLast(p=>ts.isJSDoc(p)&&p.parent===n);
+const want=new Map();const edits=new Map();
+for(const f of files){const s=prog.getSourceFile(join('/workspaces/worktrees/l',f));const set=new Set();const all=[];
+ const every=n=>{for(const p of n.jsDoc??[])all.push(p);ts.forEachChild(n,every)};every(s);
+ edits.set(f,[...new Set(all)].sort((a,b)=>b.end-a.end));
+ const m=ck.getSymbolAtLocation(s);
+ if(m)for(const e of ck.getExportsOfModule(m)){let sym=e;if(e.flags&ts.SymbolFlags.Alias){try{sym=ck.getAliasedSymbol(e)}catch{}}
+  for(const d of [...(sym.declarations??[]),...(e.declarations??[])]){if(d.getSourceFile()!==s)continue;
+   let st=d;while(st.parent&&!ts.isSourceFile(st.parent))st=st.parent;
+   if(ts.isExportDeclaration(st))continue;
+   if(docOf(st))set.add(docOf(st).pos);
+   const w=n=>{ts.forEachChild(n,c=>{if(ts.isFunctionLike(n)&&n.body===c)return;const nm=c.name?.getText?.()??'';if(ts.isPrivateIdentifier(c.name??c))return;const k=docOf(c);if(k)set.add(k.pos);w(c)})};w(d);}}
+ want.set(f,{s,set});}
+const apply=fn=>new Map(files.map(f=>{let t=src.get(f);for(const p of edits.get(f))t=t.slice(0,p.pos)+fn(t.slice(p.pos,p.end))+t.slice(p.end);return [f,t]}));
+put(apply(d=>d.slice(0,-2).trimEnd()+' alpha beta gamma delta epsilon zeta eta */'));
+const grown=await readJSDocGrowth(root);
+g('switch','-q','-c','removed','main');put(apply(()=>''));
+const removed=await readJSDocGrowth(root);
+g('update-ref','refs/remotes/origin/main','HEAD');g('switch','-q','-c','added');put(src);
+const added=await readJSDocGrowth(root);
+const key=r=>r.path+' '+r.name;
+const A=new Set(grown.map(key)),B=new Set(removed.map(key)),C=new Set(added.map(key));
+console.log(JSON.stringify({files:files.length,jsdocs:[...edits.values()].flat().length,expected:[...want.values()].reduce((a,v)=>a+v.set.size,0),grown:A.size,removed:B.size,added:C.size,grownNotRemoved:[...A].filter(k=>!B.has(k)),removedNotGrown:[...B].filter(k=>!A.has(k)),addedDiff:[...B].filter(k=>!C.has(k)).length}));
+// Names of each expected JSDoc, matched with the report by path and last name part.
+const by=new Map();for(const r of grown){(by.get(r.path)??by.set(r.path,new Set()).get(r.path)).add(r.name)}
+const miss=[];
+for(const [f,{s,set}] of want){const names=by.get(f)??new Set();
+ const v=n=>{const k=docOf(n);if(k&&set.has(k.pos)){const d=ts.isVariableStatement(n)?n.declarationList.declarations[0]:n;const nm=ts.isConstructorDeclaration(d)?'constructor':d.name?.getText?.()??(ts.isTypeElement(d)?ts.SyntaxKind[d.kind]:'default');
+  if(![...names].some(x=>x===nm||x.endsWith('.'+nm)))miss.push(f+':'+(s.getLineAndCharacterOfPosition(n.getStart()).line+1)+' '+nm+' '+ts.SyntaxKind[n.kind])}ts.forEachChild(n,v)};v(s)}
+console.log('not in the report: '+miss.length);console.log(miss.join('\n'));
+const nm0=grown.filter(r=>r.after-r.before!==7);console.log('a growth other than 7 words: '+nm0.length);console.log(nm0.slice(0,15).map(r=>JSON.stringify(r)).join('\n'));
+rmSync(root,{recursive:true,force:true});

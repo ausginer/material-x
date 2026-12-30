@@ -23,7 +23,7 @@ preview *ARGS:
     astro preview {{ ARGS }}
 
 # Build the site with a page of each project and serve it: open
-# `/material-x/projects/drag/`, whose links lead to the other three. The pages
+# `/projects/drag/`, whose links lead to the other three. The pages
 # are `tests/fixture/project-page.astro`, and no deployed build has them
 # (`repo:RD-277`). It reads material-x's build: build that package first. The
 # build takes about two minutes.

@@ -1,0 +1,22 @@
+Read 2026-12-30 with probes/recheck-mutations.ts, in a scratch clone at e6f7bf6a5, with the 26 rows of next-id.node.test.ts.
+
+none: 26 of 26 pass
+m1 the maximum is computed from arguments: 25 of 26 pass
+  fails: should hand out the next number of a family with 200,000 numbers (#1282)
+    AssertionError: expected { out: '', …(1) } to deeply equal { out: 'repo:RD-200001\n', err: '' }
+m2 the output is limited to 64 MiB: 25 of 26 pass
+  fails: should read the last branch when the headings of all branches exceed 64 MiB (#1282)
+    AssertionError: expected '' to be 'repo:RD-16\n' // Object.is equality
+m3 a stopped git has the status 1: 25 of 26 pass
+  fails: should reserve nothing when git is stopped while it reads the branches (#1282)
+    AssertionError: expected +0 to be 1 // Object.is equality
+m4 standard error is ignored when git grep exits 0 or 1: 25 of 26 pass
+  fails: should reserve nothing when git can't read a file on a branch (#1282)
+    AssertionError: expected +0 to be 1 // Object.is equality
+m5 only standard error is checked, not the status: 25 of 26 pass
+  fails: should reserve nothing when git is stopped while it reads the branches (#1282)
+    AssertionError: expected +0 to be 1 // Object.is equality
+m6 git's text is left out of the message: 25 of 26 pass
+  fails: should reserve nothing when git can't read a file on a branch (#1282)
+    AssertionError: expected 'git grep failed, so nothing is reserv…' to contain '30ebad6489219901addfc5836ffa3e4f948b9…'
+m7 standard error counts only when git grep exits 0: 26 of 26 pass
