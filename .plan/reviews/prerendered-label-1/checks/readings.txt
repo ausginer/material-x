@@ -1,0 +1,195 @@
+Feature proof of #819 r2 at 886a4bef5, 2026-12-30, in the development container.
+Chromium, Firefox and WebKit are Playwright's. One engine ran at a time.
+
+== verify, run 52658449513, on 886a4bef5
+
+static         failed at "aube exec just fmt-check":
+                 tests/fixture/pass/pages/typed.astro
+                 Format issues found in above 1 files.
+               lint, typecheck, typecheck-declarations and m3-spec-check were skipped.
+chromium       passed, with the visual project, which compares the committed images.
+site-chromium  passed, 28 files, 1202 rows. Of them:
+                 should serialize the site to the same bytes a second time          67513ms
+                 should serialize the site to the same bytes with the network ...   70132ms
+docs, windows, measurements passed. firefox, webkit, site-firefox and site-webkit don't run
+on a pull request.
+
+Local: oxfmt --check on the unit's files names typed.astro alone. What oxfmt writes there is
+one tag, <mx-multiline-text-field>, with an attribute on each line. just lint on the unit's
+.ts files in material-x and site, and just typecheck in both packages, pass.
+
+== The affected files, unmutated
+
+mx-*: tests/text-field, tests/select but its visual file, the forced-colors spec,
+private-properties, entered-value, form-state-restore, first-paint, reduced-motion, axe,
+custom-states-collected, slotted-content, validatable, aria-own-value, forwarded-slots,
+fieldset-disabled, core/polyfills/has-slotted. Chromium: read from verify.
+site-fixture-*: rows/snapshot-fixture. site-snap-*: rows/snapshot and rows/snapshot-rest.
+The site's local runs used a global setup that builds nothing. They read the implementer's
+last build, whose material-x files are, byte for byte, those that a build of 886a4bef5 gives.
+
+mx-webkit               Test Files 23 passed | 2 skipped (25) | Tests 2118 passed | 459 skipped (2577)
+mx-firefox              Test Files 24 passed | 1 skipped (25) | Tests 2348 passed | 229 skipped (2577)
+site-fixture-chromium   Test Files 1 passed (1) | Tests 79 passed (79)
+site-fixture-firefox    Test Files 1 passed (1) | Tests 77 passed | 2 skipped (79)
+site-fixture-webkit     Test Files 1 passed (1) | Tests 77 passed | 2 skipped (79)
+site-snap-firefox       Test Files 2 passed (2) | Tests 92 passed (92)
+site-snap-webkit        Test Files 2 passed (2) | Tests 92 passed (92)
+pl7                     Test Files 1 failed (1) | Tests 10 failed | 24 passed (34)
+
+pl7 is snapshot.node.test.ts in Chromium. Its 10 failures are the rows of "a build that
+fails", which read the outputs of failed builds, and the scratch setup gives none. They pass
+in verify. The two whole-site rows passed in 64616ms and 60497ms.
+
+== Mutations, in Chromium, Firefox and WebKit. Rows that fail, in each engine
+
+                      text-field.browser.test.ts, #819   snapshot-fixture, #819, after a build
+no-placeholder        0 of the group                     8, each deleted text
+state-alone           2, the label's place at 12e        16, all
+state-beside          0                                  8, each deleted text
+gap-by-state          0                                  8, each outlined one
+outline-before        0                                  4, each outlined typed text
+no-suffix             0                                  8, each typed text
+order-0               2, the background                  not run
+populated-bad-input   2, the value and the state         not run
+space                 WebKit 2, the name without a       not run
+                      label. Chromium 0. The rows
+                      don't run in Firefox
+select-by-control     In Chromium alone, select.browser.test.ts and select.spec: 5 fail
+
+== agree.browser.test.ts: does the label's place follow the text that the control shows?
+   The same 84 readings in the three engines. "up" is the label's place
+
+mx-text-field | value then type number | value="" | populated=true | up=false | prefix=hidden | agree
+mx-text-field | type number then value | value="" | populated=false | up=false | prefix=hidden | agree
+mx-text-field | type set later on abc | value="" | populated=true | up=false | prefix=hidden | agree
+mx-text-field | script value | value="x" | populated=true | up=true | prefix=visible | agree
+mx-text-field | script value emptied | value="" | populated=false | up=false | prefix=hidden | agree
+mx-text-field | script null | value="" | populated=false | up=false | prefix=hidden | agree
+mx-text-field | attr changed | value="q" | populated=true | up=true | prefix=visible | agree
+mx-text-field | attr removed | value="" | populated=false | up=false | prefix=hidden | agree
+mx-text-field | reset to empty | value="" | populated=false | up=false | prefix=hidden | agree
+mx-text-field | reset to value | value="d" | populated=true | up=true | prefix=visible | agree
+mx-text-field | spaces | value="  " | populated=true | up=true | prefix=visible | agree
+mx-text-field | newline | value="" | populated=false | up=false | prefix=hidden | agree
+mx-text-field | readonly value | value="a" | populated=true | up=true | prefix=visible | agree
+mx-text-field | disabled value | value="a" | populated=true | up=true | prefix=visible | agree
+mx-text-field | disabled empty | value="" | populated=false | up=false | prefix=hidden | agree
+mx-text-field | outlined later | value="a" | populated=true | up=true | prefix=visible | agree
+mx-text-field | 12e then script empty | value="" | populated=false | up=false | prefix=hidden | agree
+mx-text-field | 12e then reset | value="" | populated=false | up=false | prefix=hidden | agree
+mx-text-field | execCommand insert | value="hey" | populated=true | up=true | prefix=visible | agree
+mx-text-field | setRangeText | value="hey" | populated=false | up=true | prefix=visible | agree
+mx-text-field | clone | value="a" | populated=true | up=true | prefix=visible | agree
+mx-text-field outlined | value then type number | value="" | populated=true | up=false | prefix=hidden | agree
+mx-text-field outlined | type number then value | value="" | populated=false | up=false | prefix=hidden | agree
+mx-text-field outlined | type set later on abc | value="" | populated=true | up=false | prefix=hidden | agree
+mx-text-field outlined | script value | value="x" | populated=true | up=true | prefix=visible | agree
+mx-text-field outlined | script value emptied | value="" | populated=false | up=false | prefix=hidden | agree
+mx-text-field outlined | script null | value="" | populated=false | up=false | prefix=hidden | agree
+mx-text-field outlined | attr changed | value="q" | populated=true | up=true | prefix=visible | agree
+mx-text-field outlined | attr removed | value="" | populated=false | up=false | prefix=hidden | agree
+mx-text-field outlined | reset to empty | value="" | populated=false | up=false | prefix=hidden | agree
+mx-text-field outlined | reset to value | value="d" | populated=true | up=true | prefix=visible | agree
+mx-text-field outlined | spaces | value="  " | populated=true | up=true | prefix=visible | agree
+mx-text-field outlined | newline | value="" | populated=false | up=false | prefix=hidden | agree
+mx-text-field outlined | readonly value | value="a" | populated=true | up=true | prefix=visible | agree
+mx-text-field outlined | disabled value | value="a" | populated=true | up=true | prefix=visible | agree
+mx-text-field outlined | disabled empty | value="" | populated=false | up=false | prefix=hidden | agree
+mx-text-field outlined | outlined later | value="a" | populated=true | up=true | prefix=visible | agree
+mx-text-field outlined | 12e then script empty | value="" | populated=false | up=false | prefix=hidden | agree
+mx-text-field outlined | 12e then reset | value="" | populated=false | up=false | prefix=hidden | agree
+mx-text-field outlined | execCommand insert | value="hey" | populated=true | up=true | prefix=visible | agree
+mx-text-field outlined | setRangeText | value="hey" | populated=false | up=true | prefix=visible | agree
+mx-text-field outlined | clone | value="a" | populated=true | up=true | prefix=visible | agree
+mx-multiline-text-field | value then type number | value="abc" | populated=true | up=true | prefix=visible | agree
+mx-multiline-text-field | type number then value | value="abc" | populated=true | up=true | prefix=visible | agree
+mx-multiline-text-field | type set later on abc | value="abc" | populated=true | up=true | prefix=visible | agree
+mx-multiline-text-field | script value | value="x" | populated=true | up=true | prefix=visible | agree
+mx-multiline-text-field | script value emptied | value="" | populated=false | up=false | prefix=hidden | agree
+mx-multiline-text-field | script null | value="" | populated=false | up=false | prefix=hidden | agree
+mx-multiline-text-field | attr changed | value="q" | populated=true | up=true | prefix=visible | agree
+mx-multiline-text-field | attr removed | value="" | populated=false | up=false | prefix=hidden | agree
+mx-multiline-text-field | reset to empty | value="" | populated=false | up=false | prefix=hidden | agree
+mx-multiline-text-field | reset to value | value="d" | populated=true | up=true | prefix=visible | agree
+mx-multiline-text-field | spaces | value="  " | populated=true | up=true | prefix=visible | agree
+mx-multiline-text-field | newline | value="\n" | populated=true | up=true | prefix=visible | agree
+mx-multiline-text-field | readonly value | value="a" | populated=true | up=true | prefix=visible | agree
+mx-multiline-text-field | disabled value | value="a" | populated=true | up=true | prefix=visible | agree
+mx-multiline-text-field | disabled empty | value="" | populated=false | up=false | prefix=hidden | agree
+mx-multiline-text-field | outlined later | value="a" | populated=true | up=true | prefix=visible | agree
+mx-multiline-text-field | 12e then script empty | value="" | populated=false | up=false | prefix=hidden | agree
+mx-multiline-text-field | 12e then reset | value="" | populated=false | up=false | prefix=hidden | agree
+mx-multiline-text-field | execCommand insert | value="hey" | populated=true | up=true | prefix=visible | agree
+mx-multiline-text-field | setRangeText | value="hey" | populated=false | up=true | prefix=visible | agree
+mx-multiline-text-field | clone | value="a" | populated=true | up=true | prefix=visible | agree
+mx-multiline-text-field outlined | value then type number | value="abc" | populated=true | up=true | prefix=visible | agree
+mx-multiline-text-field outlined | type number then value | value="abc" | populated=true | up=true | prefix=visible | agree
+mx-multiline-text-field outlined | type set later on abc | value="abc" | populated=true | up=true | prefix=visible | agree
+mx-multiline-text-field outlined | script value | value="x" | populated=true | up=true | prefix=visible | agree
+mx-multiline-text-field outlined | script value emptied | value="" | populated=false | up=false | prefix=hidden | agree
+mx-multiline-text-field outlined | script null | value="" | populated=false | up=false | prefix=hidden | agree
+mx-multiline-text-field outlined | attr changed | value="q" | populated=true | up=true | prefix=visible | agree
+mx-multiline-text-field outlined | attr removed | value="" | populated=false | up=false | prefix=hidden | agree
+mx-multiline-text-field outlined | reset to empty | value="" | populated=false | up=false | prefix=hidden | agree
+mx-multiline-text-field outlined | reset to value | value="d" | populated=true | up=true | prefix=visible | agree
+mx-multiline-text-field outlined | spaces | value="  " | populated=true | up=true | prefix=visible | agree
+mx-multiline-text-field outlined | newline | value="\n" | populated=true | up=true | prefix=visible | agree
+mx-multiline-text-field outlined | readonly value | value="a" | populated=true | up=true | prefix=visible | agree
+mx-multiline-text-field outlined | disabled value | value="a" | populated=true | up=true | prefix=visible | agree
+mx-multiline-text-field outlined | disabled empty | value="" | populated=false | up=false | prefix=hidden | agree
+mx-multiline-text-field outlined | outlined later | value="a" | populated=true | up=true | prefix=visible | agree
+mx-multiline-text-field outlined | 12e then script empty | value="" | populated=false | up=false | prefix=hidden | agree
+mx-multiline-text-field outlined | 12e then reset | value="" | populated=false | up=false | prefix=hidden | agree
+mx-multiline-text-field outlined | execCommand insert | value="hey" | populated=true | up=true | prefix=visible | agree
+mx-multiline-text-field outlined | setRangeText | value="hey" | populated=false | up=true | prefix=visible | agree
+mx-multiline-text-field outlined | clone | value="a" | populated=true | up=true | prefix=visible | agree
+
+With main's raising rules (the mutation state-alone), what differs from the above, apart from
+the two cases that write to the control inside the root (setRangeText):
+
+chromium mx-text-field | value then type number | value="" | populated=true | up=true | prefix=visible | DIFFER
+chromium mx-text-field | type set later on abc | value="" | populated=true | up=true | prefix=visible | DIFFER
+chromium mx-text-field outlined | value then type number | value="" | populated=true | up=true | prefix=visible | DIFFER
+chromium mx-text-field outlined | type set later on abc | value="" | populated=true | up=true | prefix=visible | DIFFER
+firefox mx-text-field | value then type number | value="" | populated=true | up=true | prefix=visible | DIFFER
+firefox mx-text-field | type set later on abc | value="" | populated=true | up=true | prefix=visible | DIFFER
+firefox mx-text-field outlined | value then type number | value="" | populated=true | up=true | prefix=visible | DIFFER
+firefox mx-text-field outlined | type set later on abc | value="" | populated=true | up=true | prefix=visible | DIFFER
+webkit mx-text-field | value then type number | value="" | populated=true | up=true | prefix=visible | DIFFER
+webkit mx-text-field | type set later on abc | value="" | populated=true | up=true | prefix=visible | DIFFER
+webkit mx-text-field outlined | value then type number | value="" | populated=true | up=true | prefix=visible | DIFFER
+webkit mx-text-field outlined | type set later on abc | value="" | populated=true | up=true | prefix=visible | DIFFER
+
+== sanitized-value.browser.test.ts: an mx-text-field and a native input with the same
+   attributes, in one form
+
+chromium | name=f value=abc type=number | value="" form="abc" populated=true | native form=""
+chromium | name=f type=number value=abc | value="" form="" populated=false | native form=""
+chromium | name=f value=" a@b.c " type=email | value="a@b.c" form=" a@b.c " populated=true | native form="a@b.c"
+chromium | name=f type=email value=" a@b.c " | value="a@b.c" form="a@b.c" populated=true | native form="a@b.c"
+firefox | name=f value=abc type=number | value="" form="abc" populated=true | native form=""
+firefox | name=f type=number value=abc | value="" form="" populated=false | native form=""
+firefox | name=f value=" a@b.c " type=email | value="a@b.c" form=" a@b.c " populated=true | native form="a@b.c"
+firefox | name=f type=email value=" a@b.c " | value="a@b.c" form="a@b.c" populated=true | native form="a@b.c"
+webkit | name=f value=abc type=number | value="" form="abc" populated=true | native form=""
+webkit | name=f type=number value=abc | value="" form="" populated=false | native form=""
+webkit | name=f value=" a@b.c " type=email | value="a@b.c" form=" a@b.c " populated=true | native form="a@b.c"
+webkit | name=f type=email value=" a@b.c " | value="a@b.c" form="a@b.c" populated=true | native form="a@b.c"
+
+== Size, in Brotli bytes
+
+                                 the report        verify's reading   this proof
+                                 before  after     base    head       413bec902  886a4bef5
+text-field/text-field              6131   6160     6114    6160       6114       6160
+text-field/multiline-text-field    5921   5952     5903    5952       5903       5952
+select/select                     10270  10298    10276   10298      10276      10298
+complete                          68127  68121    68332   68416      68094      68121
+
+This proof built each source with collect-props and tsdown, and then ran size-limit.
+
+== :placeholder-shown with an empty placeholder in Safari
+
+WebKit bug 311002, "Fix :placeholder-shown to match elements with empty placeholder
+attributes", is fixed in 310781@main, 2026-04-08. Safari 27's release notes list it
+(173604635).
