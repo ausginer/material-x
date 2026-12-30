@@ -1,6 +1,6 @@
 # The tabs' indicator and the bar's first position wait for the frame that draws the selected tab (#1233, #1234)
 
-Contracts: [#1233](https://github.com/ausginer/material-x/issues/1233) and [#1234](https://github.com/ausginer/material-x/issues/1234), at revisions 1 and 3, with [`repo:RD-160`](../decisions/RD-160.md) property 8 and [`repo:RD-270`](../decisions/RD-270.md) properties 2 to 4, and their rulings of 2026-12-28 and 2026-12-29. Two older rows are repaired for [#1274](https://github.com/ausginer/material-x/issues/1274) at revision 0. The base is `f22b69630`. The first position is as the [ruling](feature-proof-ruling.md) on the [feature proof](../reviews/tabs-first-position-1/feature-proof-claude.md) asks, and `6262be76c` is the source that the feature proof read.
+Contracts: [#1233](https://github.com/ausginer/material-x/issues/1233) and [#1234](https://github.com/ausginer/material-x/issues/1234), at revisions 2 and 3, with [`repo:RD-160`](../decisions/RD-160.md) property 8 and [`repo:RD-270`](../decisions/RD-270.md) properties 2 to 4, and their rulings of 2026-12-28 to 2026-12-30. Two older rows are repaired for [#1274](https://github.com/ausginer/material-x/issues/1274) at revision 0. The base is `f22b69630`. The first position is as the [ruling](feature-proof-ruling.md) on the [feature proof](../reviews/tabs-first-position-1/feature-proof-claude.md) asks, and `6262be76c` is the source that the feature proof read.
 
 ## The indicator (#1233)
 
@@ -119,7 +119,7 @@ In Chromium, unless the table names an engine, with 187 rows at `3184ed68e` ([re
 - **The first read in `moveIndicatorFrom` stays,** because WebKit needs it.
 - **#1218's four rows stay,** and wait until a frame has drawn the selected tab.
 
-**The slot's check took the witness of one line.** Without the line that forgets a `drawn` that has left the bar, two rows failed before the merge, and none did after it. The line still matters when the page removes the drawn tab and puts it back unselected: without it, the next motion starts there, although no tab had the line in between. By `RD-160`'s ruling on a bar whose drawn item the page removed, I read this as a selection without a motion, and the merge adds a row for it, for each element. It fails without the line.
+**The slot's check took the witness of one line.** Without the line that forgets a `drawn` that has left the bar, two rows failed before the merge, and none did after it. The line still matters when the page removes the drawn tab and puts it back unselected: without it, the next motion starts there, although no tab had the line in between. By `RD-160`'s ruling on a bar whose drawn item the page removed, I read this as a selection without a motion, and the merge adds a row for it, for each element. It fails without the line. **The architect [ruled](recheck-3-ruling.md) on 2026-12-30** that the property holds, for another reason: the container has read its slot without the tab. Whether a frame had the line doesn't decide it.
 
 The files pass in the three engines ([readings](checks/merge-1255.txt), [script](probes/merge-1255.mjs)):
 
@@ -176,7 +176,7 @@ The runs before the rows of `recheck-1` were at `3184ed68e`. In `src/`, only a c
 ## Not run
 
 - The two rows of #1274 in Firefox with late frames.
-- The size after the merge, and the row that the merge adds on the sources before it.
+- The size after the merge. The row that the merge adds passes on both sources before it, as the [recheck](../reviews/tabs-first-position-1/recheck-3-claude.md) read.
 - The other files of the package and of the site, which `verify` runs in Chromium.
 - The visual contracts and the shared files in Firefox and WebKit, and the site's rows of a scrolled bar, on the bar's present code.
 - Safari itself, and the painted pixels.
