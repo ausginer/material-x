@@ -4,7 +4,7 @@ The plan of [#1170](https://github.com/ausginer/material-x/issues/1170), [#1225]
 
 ## State of the plan
 
-**An implementer can start on [what the feature proof left](#what-the-feature-proof-left).** The rest of the work is done, in #1268. Nothing is open for the owner: he answered `RD-280` Q1 on 2026-12-29, and the attribute of property 2 is `keepopen`.
+**An implementer can start on [what the recheck left](#what-the-recheck-left).** Item 5 of [what the feature proof left](#what-the-feature-proof-left) waits for the merge of #1280's branch. The rest of the work is done, in #1268. Nothing is open for the owner: he answered `RD-280` Q1 on 2026-12-29, and the attribute of property 2 is `keepopen`.
 
 ## The approach
 
@@ -61,6 +61,20 @@ The [feature proof](../reviews/menus-close-first-1/feature-proof-claude.md) of #
 **The recheck** is of these parts. The tests that can fail for item 1 are those of `tests/menu` and `tests/select`.
 
 **#1260 stays a unit of its own,** after this one. Item 1 doesn't repair it: there, the menu is open again when the repeat comes.
+
+## What the recheck left
+
+The [recheck](../reviews/menus-close-first-1/recheck-claude.md) of #1268 has one finding, recheck-1. The architect ruled on it on 2026-12-30: the code changes, and the text with it. The reasons are in `RD-280`, at the end. #1170 is at revision 11.
+
+1. **`RD-280` property 9,** for `mx-menu`. Its witnesses are in #1170. [One condition](probes/canceled-key.patch.txt) was enough in the [readings](checks/canceled-key.txt). It is evidence and not a draft.
+2. **The text on a `keydown` listener that calls an item's `click()`,** for the fifth limit of property 7. It keeps what it says and becomes true for an item with `keepopen`:
+   - `menu.mdx` and the JSDoc of `mx-menu`: with `keepopen` the menu stays open, and a key that isn't canceled activates the item a second time. The listener is on the item, because one on the menu runs after the menu has activated the item.
+   - `fab-menu.mdx` and the JSDoc of `mx-fab-menu`: the first of the two alone. There, a cancellation works wherever the listener is.
+3. **The report** gets the new rows and mutations, and `RD-280`'s second amendment its status.
+
+**The implementer can do it now.** It doesn't wait for item 5 of the list above, and both go into #1268. `mx-fab-menu` needs no code and no row.
+
+**The recheck** is of these parts. The tests that can fail for item 1 are those of `tests/menu` and `tests/select`.
 
 ## Pull request #1257 and #1247
 
