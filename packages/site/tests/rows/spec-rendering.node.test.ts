@@ -627,7 +627,7 @@ describe('SP6: images', () => {
                     ? route.continue()
                     : route.abort('blockedbyclient'),
                 );
-              await page.goto(`${server.url}spec/${address}/`);
+              await page.goto(`${server.url}material-x/spec/${address}/`);
 
               return await page.evaluate(() =>
                 [...document.querySelectorAll('.spec-article img')].map(
@@ -681,7 +681,7 @@ describe('SP6: images', () => {
           await route.abort('blockedbyclient');
         }
       });
-      await page.goto(`${server.url}spec/${address}/`);
+      await page.goto(`${server.url}material-x/spec/${address}/`);
 
       const boxes = await page.evaluate(
         async (sources) =>
