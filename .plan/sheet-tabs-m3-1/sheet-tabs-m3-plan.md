@@ -59,6 +59,30 @@ The existing rows that state 22px, a 48px button box, a tab at the whole contain
 
 **Not read:** the site's code card with the new bar. No site row was run here.
 
+## After the feature proof
+
+**Amended 2026-12-30 by the architect, at `8d5735707`,** on the coordinator's task after [the feature proof](../reviews/sheet-tabs-m3-1/feature-proof-claude.md). `RD-291` gains properties 6 and 7, and `RD-290` rewrites properties 3 and 5. #1336 and #1337, older than the unit, are repaired here, because they change images that the unit records again.
+
+| Finding | Answer |
+| --- | --- |
+| `reviewer-1` | The implementer's. Each site row that states a sheet's height with the handle states the new one |
+| `reviewer-2` | `RD-291` property 7. The cause is the tab's odd height: centred in 47px or 63px, a content of an even height starts at half a pixel |
+| `reviewer-3` | `RD-95` property 1 holds for a tab, and the code changes: `RD-291` property 6 |
+| `reviewer-4` | `RD-290` property 5, for the page |
+| `reviewer-5` | `RD-291`'s first reason stands on the figure, and names the sentence that disagrees |
+| `reviewer-6` | #1336 |
+| `reviewer-7` | #1337. The figure gives the vertical place, not T10 |
+
+**The approach for properties 6 and 7.** The tab keeps its box of 47px or 63px, so its outline, state layer and indicator stay above the divider as they are. An area of the native element with no paint, as the sheet's handle has, reaches over the divider. The content takes the divider's thickness above it, so that it is centred where the bar's whole height centres it. The forced colors' border isn't in the bar's padding box, and a scrollable bar clips at that box. So in forced colors the area must still reach the bar's last pixel, and the bar must still have nothing to scroll in its block axis.
+
+| Row | Property | Witness |
+| --- | --- | --- |
+| **T4.** A press at a tab's inline centre on the bar's last pixel clicks that tab, and a press on the pixel below the bar doesn't. This holds in `mx-tabs` and `mx-link-tabs`, for primary and secondary tabs, fixed and scrollable, and in forced colors. A scrollable bar's `scrollHeight` is its `clientHeight`, in forced colors too | `RD-291` 6 | Without the area; the area 1px taller |
+| **T5.** In each variant, the content starts at the whole pixel that centres it in the bar's height: a label of one line 14px below the bar's top edge, a badge after it 16px below it, and on a primary tab with an icon and a label, the icon 10px below it | `RD-291` 7 | The content centred in the tab's box |
+
+- **The page's advice** (`RD-290` property 5) is checked with the review's [probe](../reviews/sheet-tabs-m3-1/probes/columns-and-sheet.browser.test.ts.txt), recorded in `checks/`: with the advice's margin and `top: 12px`, a press 1px below the sticky button's top edge clicks the button at `scrollTop` 0 and 100.
+- **The images.** The proposal is recorded again after these repairs. The tabs' nine images can change, by property 7, #1336 and #1337, and the baselines pass reads them again. The sheet's five don't change.
+
 ## Questions for the owner
 
 None.
