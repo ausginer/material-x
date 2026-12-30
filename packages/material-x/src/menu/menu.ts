@@ -12,6 +12,7 @@ import { useCloseOnItemClick } from '../core/utils/useCloseOnItemClick.ts';
 import { useCloseOnTab } from '../core/utils/useCloseOnTab.ts';
 import { useCore } from '../core/utils/useCore.ts';
 import { useDefaultAttributes } from '../core/utils/useDefaultAttributes.ts';
+import { useFocusReturn } from './hooks/useFocusReturn.ts';
 import { useMenuKeyboard } from './hooks/useMenuKeyboard.ts';
 import MenuItem from './menu-item.ts';
 import type { MenuLike, MenuLikeProps } from './menu-like.ts';
@@ -49,9 +50,12 @@ const MenuConstructor: Composed<
  * property of the menu sets it. A menu that is removed from the document while
  * it is open, alone or with an element around it, closes and fires neither
  * event. A move is such a removal. A move by `moveBefore()` can close the menu
- * in that way too, or leave it open. In WebKit, Safari's engine, a dialog that
- * opens over the menu closes it, and so does an element that goes fullscreen
- * while the menu is open. Neither event fires in either case.
+ * in that way too, or leave it open.
+ *
+ * A dialog that opens over a menu with the default `popover="auto"` closes it,
+ * and so does an element that goes fullscreen while such a menu is open. In
+ * WebKit, Safari's engine, neither event fires in either case. A menu with
+ * `popover="manual"` stays open in both.
  *
  * ```html
  * <button popovertarget="actions">Actions</button>
@@ -116,15 +120,44 @@ const MenuConstructor: Composed<
  * `ArrowUp` focus the next and the previous item, and wrap. `Home` and `End`
  * focus the first and the last. A typed character focuses the next item whose
  * label starts with the typed text. `Enter` and `Space` activate the focused
- * item. `Escape` closes the menu and returns focus to the element that had it.
- * `Tab` closes the menu, and focus moves on. A disabled item takes focus and
- * isn't activated. The menu itself takes no focus.
+ * item. `Escape` closes the menu. `Tab` closes the menu, and focus moves on. A
+ * disabled item takes focus and isn't activated. The menu itself takes no
+ * focus. When the menu closes with focus in it, by `Escape`, `hidePopover()` or
+ * an item's `click`, focus returns to the element that had it when the menu
+ * opened.
  *
- * **Activation.** Activating an enabled item fires `click` at it. When that
- * `click` reaches the menu, the menu closes, unless a listener canceled it. A
- * listener that stops the `click` before it reaches the menu keeps the menu
- * open: close it with `hidePopover()`. The menu listens to nothing outside
- * itself.
+ * **Activation.** Activating an enabled item fires `click` at it, and closes the
+ * menu before the page's listeners on the item and on the menu run. Canceling or
+ * stopping the `click` there doesn't keep the menu open. `keepopen` on an item
+ * does.
+ *
+ * ```html
+ * <mx-menu-item keepopen>Zoom in</mx-menu-item>
+ * ```
+ *
+ * So focus is back when an item's `click` listener opens a dialog, and returns
+ * to the same element after it. With the default `popover="auto"`, a page that
+ * opens a dialog in another way while focus is in the menu, or in the `click`
+ * listener of an item with `keepopen`, calls `hidePopover()` on the menu first.
+ * Otherwise the dialog closes the menu, and focus is lost after the dialog. A
+ * menu with `popover="manual"` stays open, and its item has focus again after
+ * the dialog, so the page needs no `hidePopover()`. A capturing listener above
+ * the menu, such as on the document, runs before the menu closes, so a page
+ * opens no dialog and removes no item there.
+ *
+ * A `keydown` listener of the page that calls an item's `click()` cancels the
+ * key with `preventDefault()`. The menu closes in that listener, and the key
+ * then acts at the element that has focus. For example, `Backspace` deletes
+ * text in the field that had focus when the menu opened. With `keepopen` on the
+ * item the menu stays open, and `Enter` or `Space` that isn't canceled
+ * activates the item a second time. The page adds the listener to the item: one
+ * on the menu runs after `Enter` or `Space` has activated the item, so its
+ * `click()` is a second one.
+ *
+ * In the `click` listener the item may have no box any more, because the menu is
+ * closed. A page that places something at the item measures it earlier, or
+ * uses the button. A page that removes an item with `keepopen` in its `click`
+ * listener focuses the next item.
  *
  * **Content.** The keys, focus and activation apply to the menu's
  * `mx-menu-item` children. Put an `mx-divider` with `role="separator"`
@@ -182,7 +215,8 @@ export default class Menu extends MenuConstructor {
       }
     });
 
-    useCloseOnItemClick(this, this, getItems);
+    useFocusReturn(this);
+    useCloseOnItemClick(this, this, slot, MenuItem);
     useCloseOnTab(this, this);
     useMenuKeyboard(this, slot, getItems);
   }

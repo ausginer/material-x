@@ -1,0 +1,38 @@
+import { expect, it } from 'vitest';
+import { nextPaint } from '../browser.ts';
+import { createTab, createTabs, cutOf, indicatorOf, select } from './tabs.fixtures.ts';
+
+// The review's probe of a read that keeps a `latest` that has left the bar. The
+// page selects a tab, removes it while it is selected, and appends a selected
+// one. It fails on purpose: the message has the reading.
+const KIND = '%KIND%' as 'tabs' | 'link-tabs';
+const CASE = '%CASE%' as string;
+
+it('reads', async () => {
+  const added = createTab(KIND, 'Added');
+  added.toggleAttribute('selected', true);
+  let reading = '';
+  if (CASE.startsWith('motion')) {
+    const { items } = await createTabs({ kind: KIND, labels: ['Fl', 'Trips and more', 'Explore', 'M'], selected: 0, width: 800 });
+    await nextPaint();
+    select(items, items[3]!);
+    await nextPaint();
+    items[3]!.remove();
+    items[2]!.after(added);
+    await nextPaint(); await nextPaint();
+    const from = indicatorOf(added).getBoundingClientRect().left;
+    select([...items, added], items[1]!);
+    const motion = items[1]!.shadowRoot!.getAnimations().find(({ effect }) => (effect as KeyframeEffect).target === indicatorOf(items[1]!));
+    if (motion) { motion.pause(); motion.currentTime = 0; reading = Math.abs(indicatorOf(items[1]!).getBoundingClientRect().left - from) < 1 ? 'starts at the appended tab' : 'starts elsewhere'; } else reading = 'no motion';
+  } else {
+    const { tabs, items } = await createTabs({ kind: KIND, labels: Array.from({ length: 20 }, (_, i) => 'Tab ' + i), width: 400, layout: 'scrollable' });
+    await nextPaint();
+    await new Promise((resolve) => { setTimeout(resolve); });
+    items[2]!.toggleAttribute('selected', true);
+    items[2]!.remove();
+    items[19]!.after(added);
+    await nextPaint(); await nextPaint();
+    reading = 'cut off by ' + cutOf(tabs, added).join('/');
+  }
+  expect.fail('READING ' + KIND + ' | ' + CASE + ' | ' + reading + ' ENDR');
+});

@@ -248,7 +248,7 @@ export default class BottomSheet extends BottomSheetConstructor {
     this.#dialog.setAttribute('closedby', modal ? 'any' : 'none');
 
     if (!initial) {
-      focusDialog(this.#dialog, [this.#slot]);
+      focusDialog(this.#dialog, [this.#slot], true);
     }
   }
 }

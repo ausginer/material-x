@@ -1,0 +1,49 @@
+// The architect's probe for the ruling on the feature proof of #1241. It ran as a file of
+// packages/material-x/tests/tabs/, with Vitest's JSON reporter, which prints each test's `meta`.
+import { it } from 'vitest';
+import { nextFrame, nextPaint, resizeObserved } from '../browser.ts';
+import { barOf, createTab, createTabs, cutOf, indicatorOf } from './tabs.fixtures.ts';
+const task = async () => { await new Promise((r) => { setTimeout(r); }); };
+const twenty = Array.from({ length: 20 }, (_, i) => 'Tab ' + i);
+const on = (item: HTMLElement) => item.toggleAttribute('selected', true);
+const off = (item: HTMLElement) => item.toggleAttribute('selected', false);
+const CASES = ['visitor, selects in view and replaces it', 'visitor, selects in view and leaves, appends', 'visitor, selects out of view and leaves, appends', 'visitor, selects in view', 'visitor, selects out of view', 'visitor, selects a tab without its sheets', 'visitor, appends',
+ 'start, selects and leaves, appends', 'start, selects and removes it, appends', 'shorter', 'shorter, a layout read between', 'shorter, two steps with layout reads', 'smooth, selects the last',
+ 'the page observer on the container selects the last', 'the page observer on a deep element selects the last'];
+for (const kind of ['tabs', 'link-tabs'] as const) for (const dir of ['ltr', 'rtl'] as const) for (const name of CASES)
+it(kind + dir + name, async ({ task: self }) => {
+  document.documentElement.dir = dir;
+  const { tabs, items } = await createTabs({ kind, labels: twenty, width: 400, layout: 'scrollable' });
+  const bar = barOf(tabs); const sign = dir === 'rtl' ? -1 : 1;
+  await nextPaint();
+  if (name.startsWith('visitor')) { bar.scrollLeft = 300 * sign; await nextPaint(); }
+  if (name.startsWith('smooth')) bar.style.scrollBehavior = 'smooth';
+  await task();
+  const near = items.find((item) => cutOf(tabs, item).every((n) => n === 0))!;
+  const added = createTab(kind, 'Added'); on(added);
+  let target: HTMLElement = added;
+  let sheets: CSSStyleSheet[] | undefined;
+  const eight = () => { const next = Array.from({ length: 8 }, (_, i) => createTab(kind, 'New ' + i)); on(next[0]!); target = next[0]!; return next; };
+  if (name.endsWith('selects in view and replaces it')) { on(near); near.remove(); tabs.append(added); }
+  else if (name.endsWith('selects in view and leaves, appends')) { on(near); off(near); tabs.append(added); }
+  else if (name.endsWith('selects out of view and leaves, appends')) { on(items[17]!); off(items[17]!); tabs.append(added); }
+  else if (name === 'visitor, selects in view') { on(near); target = near; }
+  else if (name === 'visitor, selects out of view') { on(items[19]!); target = items[19]!; }
+  else if (name === 'visitor, selects a tab without its sheets') { target = items[19]!; const root = target.shadowRoot!; sheets = [...root.adoptedStyleSheets]; root.adoptedStyleSheets = []; on(target); }
+  else if (name === 'visitor, appends') tabs.append(added);
+  else if (name === 'start, selects and leaves, appends') { on(items[10]!); off(items[10]!); tabs.append(added); }
+  else if (name === 'start, selects and removes it, appends') { on(items[10]!); items[10]!.remove(); tabs.append(added); }
+  else if (name === 'shorter') { on(items[19]!); items.forEach((i) => i.remove()); tabs.append(...eight()); }
+  else if (name === 'shorter, a layout read between') { on(items[19]!); items.forEach((i) => i.remove()); void bar.scrollLeft; tabs.append(...eight()); }
+  else if (name === 'shorter, two steps with layout reads') { on(items[19]!); items.slice(8).forEach((i) => i.remove()); void bar.scrollLeft; items.slice(0, 8).forEach((i) => i.remove()); tabs.append(...eight(), ...Array.from({ length: 6 }, () => createTab(kind, 'More'))); }
+  else if (name.startsWith('smooth')) { on(items[19]!); target = items[19]!; }
+  else { target = items[19]!; const o = new ResizeObserver(() => { o.disconnect(); on(target); }); o.observe(name.includes('deep') ? items[3]!.shadowRoot!.querySelector('.host')!.firstElementChild! : tabs); }
+  await nextFrame(); await resizeObserved();
+  const read = () => { const c = cutOf(tabs, target); return (indicatorOf(target).getBoundingClientRect().width ? '' : 'NO SHEET ') + (c[0] + c[1] ? 'cut ' + c.join('/') : 'shown') + ' at ' + Math.round(bar.scrollLeft); };
+  const inFrame = read(); await nextFrame(); const first = inFrame + ' | drawn: ' + read();
+  if (sheets) { await nextPaint(); target.shadowRoot!.adoptedStyleSheets = sheets; }
+  await nextPaint(); await nextPaint();
+  const later = read();
+  document.documentElement.dir = '';
+  (self.meta as any).reading = ('READING ' + dir + ' | ' + name + ' | first: ' + first + ' | later: ' + later + ' ENDR ' + kind + ' ');
+});

@@ -1,0 +1,41 @@
+import { expect, it } from 'vitest';
+import { nextFrame, nextPaint, resizeObserved } from '../browser.ts';
+import { barOf, createTab, createTabs, cutOf, implOf, indicatorOf } from './tabs.fixtures.ts';
+
+// The review's probe of rows that append a selected tab in a task and read the
+// first frame. Each file takes forty readings in one page, and fails on
+// purpose: the message has the tally.
+const KIND = '%KIND%' as 'tabs' | 'link-tabs';
+const CASE = '%CASE%' as string;
+const labels = Array.from({ length: 20 }, (_, i) => 'Tab ' + i);
+
+it('reads the first frames', { timeout: 60_000 }, async () => {
+  const tally = new Map<string, number>();
+  for (let i = 0; i < 40; i++) {
+    const isLeft = CASE.startsWith('left');
+    const { tabs, items } = await createTabs({ kind: KIND, labels, width: 400, layout: isLeft ? 'scrollable' : undefined, selected: isLeft ? undefined : 0 });
+    await nextPaint();
+    await new Promise((resolve) => { setTimeout(resolve); });
+    const added = createTab(KIND, 'Added');
+    added.toggleAttribute('selected', true);
+    if (isLeft) {
+      items[10]!.toggleAttribute('selected', true);
+      items[10]!.toggleAttribute('selected', false);
+    } else {
+      items[0]!.toggleAttribute('selected', false);
+      tabs.setAttribute('layout', 'scrollable');
+    }
+    items[19]!.after(added);
+    await nextFrame();
+    await resizeObserved();
+    const first = cutOf(tabs, added);
+    const sheet = indicatorOf(added).getBoundingClientRect().width > 0 ? 'sheet' : 'NO sheet, ' + Math.round(implOf(added).getBoundingClientRect().width) + 'px wide';
+    await nextPaint();
+    await nextPaint();
+    const last = cutOf(tabs, added);
+    const reading = 'x' + (i === 0 ? ' | first in page' : ' | later in page') + ' | first frame: ' + sheet + ', cut off by ' + first.join('/') + ' | later: cut off by ' + last.join('/') + (barOf(tabs).scrollLeft > 0 ? '' : ', at its start');
+    tally.set(reading, (tally.get(reading) ?? 0) + 1);
+    tabs.remove();
+  }
+  expect.fail([...tally].map(([reading, n]) => 'READING ' + KIND + ' | ' + CASE + reading.slice(1) + ' ##' + n + ' ENDR').join(' '));
+});

@@ -1,0 +1,13 @@
+// Reviewer's probe for #1268: the documented order for a tooltip's action, and a menu inside a menu's page element.
+import { it } from 'vitest';
+import { server, userEvent } from 'vitest/browser';
+import '../src/tooltip/rich-tooltip.ts';
+import { clickCentre, nextFrame } from './browser.ts';
+const task = async (ms = 0) => { await new Promise((r) => { setTimeout(r, ms); }); };
+for (const first of [true, false]) for (const by of ['press', 'Enter', 'Space']) it('Q ' + first + by, async () => {
+  document.body.innerHTML = '<div style="position:absolute;top:200px;left:200px"><mx-rich-tooltip persistent><button id="anchor">A</button><span slot="text">Text</span><button id="action" slot="action">Do</button></mx-rich-tooltip></div><dialog><button>In</button></dialog>'; await nextFrame(); await task(50);
+  const t = document.querySelector('mx-rich-tooltip')! as HTMLElement & { show(): void; close(): void }; const a = document.querySelector<HTMLElement>('#action')!; const d = document.querySelector('dialog')!; const anchor = document.querySelector<HTMLElement>('#anchor')!; let n = 0; anchor.addEventListener('click', () => { n++; }); let inL = '';
+  a.addEventListener('click', () => { if (first) t.close(); inL = document.activeElement!.id || document.activeElement!.localName; d.showModal(); }); anchor.focus(); t.show(); await task(400);
+  if (by === 'press') await clickCentre(a); else { a.focus(); await userEvent.keyboard(by === 'Enter' ? '{Enter}' : '[Space]'); } await task(50); const open = d.open; d.close(); await task(50);
+  console.log('PROBE|' + server.browser + '|Q ' + [first ? 'close() first' : 'no close()', by].join() + '|' + JSON.stringify({ inListener: inL, dialogOpened: open, after: document.activeElement!.id || document.activeElement!.localName, anchorClicks: n }));
+});

@@ -56,6 +56,19 @@
 
 **The merge conflicts, so the acceptance doesn't carry over by itself** ([`coordinator.md`](../../.agents/docs/coordinator.md#arm-a-pull-request)). A recheck reads the resolution, the addresses and the line of `RD-262`, and `verify` passes on the new head. When that diff outside `.plan/` is the merge of `main` and this list alone, the closure needs no new acceptance.
 
+## After #1268
+
+#1268 is on `main` as `62552e821`, and the merge queue refused the branch for it. The architect merged `main` on 2026-12-30.
+
+- **One conflict, in `RD-125`.** Both units named an eighth exception in property 2. `mx-menu`'s was on `main` first and stays the eighth, unchanged. The scroll field's is now the ninth, in the amendment's line, in property 2 and in the [report](production.md). Its text is unchanged but for the number and the amendment's status. The reviews keep the number that they read.
+- **The two exceptions don't contradict each other, and each is what its code does.** `useFocusReturn.ts` reads the document's focused element, down through the open shadow roots, when the menu opens. `useDecimalSeparator.ts` reads the nearest `lang` when the field connects and when its own `lang` changes. Neither component uses the other's exception.
+- **Git merged `traits-baseline.json` without a conflict, and the result was wrong.** #1268 adds the trait `KeepOpen` to the list that every element is tested against, and `mx-scroll-field`'s entry had no line for it. The row failed on that line alone. The file was written again with `-u`, which added `"KeepOpen": false` to that entry and changed nothing else. `traits-baseline.browser.test.ts` keeps both units' traits.
+- **No source file and no other test changes.** No other file is changed by both sides.
+
+**What ran on the merged tree,** in Chromium: 29 files of material-x, with 2,014 rows passed and 6 skipped. They are the scroll field's, the menus', the text fields' and the tooltips' behavior rows, and the suites that list elements. The 24 rows of `useImplicitSubmission`, the 80 rows of `css-properties` and `manifest-exports` in Node, and material-x's typecheck pass too. Firefox, WebKit, the visual rows and the site's rows weren't run, and `verify` runs them.
+
+**The merge conflicted, so the acceptance doesn't carry over by itself** ([`coordinator.md`](../../.agents/docs/coordinator.md#arm-a-pull-request)). A recheck reads `RD-125` and the line of the snapshot, and `verify` passes on the new head.
+
 ## Owed after the merge
 
 - **The links** of #1271, #1272, #1277, #1291 and #1292 to files on `material-x/scroll-field-1`. The architect amends those of each finding that is still open to `main` ([`findings.md`](../../.agents/docs/findings.md#links)). A link breaks if the branch is deleted first.

@@ -1,0 +1,15 @@
+diff --git a/packages/material-x/src/menu/hooks/useMenuKeyboard.ts b/packages/material-x/src/menu/hooks/useMenuKeyboard.ts
+index 40ad23f3a..5bc48c2a4 100644
+--- a/packages/material-x/src/menu/hooks/useMenuKeyboard.ts
++++ b/packages/material-x/src/menu/hooks/useMenuKeyboard.ts
+@@ -47,7 +47,9 @@ export function useMenuKeyboard(
+       event.key === 'Enter' ||
+       (event.key === ' ' && !typeahead.isTyping(event.timeStamp))
+     ) {
+-      item.click();
++      if (host.matches(':popover-open')) {
++        item.click();
++      }
+     } else if (isCharacter(event.key)) {
+       next = typeahead.find(event.key, event.timeStamp, items, item);
+     } else {

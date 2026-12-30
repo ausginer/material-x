@@ -1,0 +1,104 @@
+WebKit at 57e475cfd, 2026-12-28 and 29.
+
+######## probes/first-in-page-rows.mjs webkit 2: each row alone in its page, twice. Two of the 34 rows are older: "should show the whole selected tab at once where ..."
+      1 34 rows
+      2 Tests  1 passed | 76 skipped (77) | mx-tabs indicator motion > a former tab without a box > should draw the indicator in place when the former tab is hidden and the page selects two tabs in one task
+      2 Tests  1 passed | 76 skipped (77) | mx-tabs indicator motion > a former tab without a box > should draw the indicator in place when the page selects a tab again during its own motion, after the container has read that the former tab is gone
+      2 Tests  1 passed | 76 skipped (77) | mx-tabs indicator motion > mx-link-tabs and the tab that a frame drew last (#1233) > should draw the indicator in place when the page adds a container and selects another tab before a frame has drawn it
+      2 Tests  1 passed | 76 skipped (77) | mx-tabs indicator motion > mx-link-tabs and the tab that a frame drew last (#1233) > should draw the indicator in place when the page moved the drawn tab to another container
+      2 Tests  1 passed | 76 skipped (77) | mx-tabs indicator motion > mx-link-tabs and the tab that a frame drew last (#1233) > should draw the indicator in place when the page replaces the selected tab with a selected one and selects a third before a frame has drawn it
+      2 Tests  1 passed | 76 skipped (77) | mx-tabs indicator motion > mx-link-tabs and the tab that a frame drew last (#1233) > should draw the indicator in place when the page selects the first tab and then a third in one task, where none was selected
+      2 Tests  1 passed | 76 skipped (77) | mx-tabs indicator motion > mx-link-tabs and the tab that a frame drew last (#1233) > should move the indicator from a tab that the page selected, left and selected again
+      2 Tests  1 passed | 76 skipped (77) | mx-tabs indicator motion > mx-link-tabs and the tab that a frame drew last (#1233) > should move the indicator from the first tab of a new container once a frame has drawn it
+      2 Tests  1 passed | 76 skipped (77) | mx-tabs indicator motion > mx-link-tabs and the tab that a frame drew last (#1233) > should move the indicator from the tab at 0, which the markup of a declarative root has selected, when the page selects a third in the task of the upgrade
+      2 Tests  1 passed | 76 skipped (77) | mx-tabs indicator motion > mx-link-tabs and the tab that a frame drew last (#1233) > should move the indicator from the tab at 3, which the markup of a declarative root has selected, when the page selects a third in the task of the upgrade
+      2 Tests  1 passed | 76 skipped (77) | mx-tabs indicator motion > mx-link-tabs and the tab that a frame drew last (#1233) > should start no motion when the page selects another tab and the drawn one again in one task
+      2 Tests  1 passed | 76 skipped (77) | mx-tabs indicator motion > mx-tabs and the tab that a frame drew last (#1233) > should draw the indicator in place when the page adds a container and selects another tab before a frame has drawn it
+      2 Tests  1 passed | 76 skipped (77) | mx-tabs indicator motion > mx-tabs and the tab that a frame drew last (#1233) > should draw the indicator in place when the page moved the drawn tab to another container
+      2 Tests  1 passed | 76 skipped (77) | mx-tabs indicator motion > mx-tabs and the tab that a frame drew last (#1233) > should draw the indicator in place when the page replaces the selected tab with a selected one and selects a third before a frame has drawn it
+      2 Tests  1 passed | 76 skipped (77) | mx-tabs indicator motion > mx-tabs and the tab that a frame drew last (#1233) > should draw the indicator in place when the page selects the first tab and then a third in one task, where none was selected
+      2 Tests  1 passed | 76 skipped (77) | mx-tabs indicator motion > mx-tabs and the tab that a frame drew last (#1233) > should move the indicator from a tab that the page selected, left and selected again
+      2 Tests  1 passed | 76 skipped (77) | mx-tabs indicator motion > mx-tabs and the tab that a frame drew last (#1233) > should move the indicator from the first tab of a new container once a frame has drawn it
+      2 Tests  1 passed | 76 skipped (77) | mx-tabs indicator motion > mx-tabs and the tab that a frame drew last (#1233) > should move the indicator from the tab at 0, which the markup of a declarative root has selected, when the page selects a third in the task of the upgrade
+      2 Tests  1 passed | 76 skipped (77) | mx-tabs indicator motion > mx-tabs and the tab that a frame drew last (#1233) > should move the indicator from the tab at 3, which the markup of a declarative root has selected, when the page selects a third in the task of the upgrade
+      2 Tests  1 passed | 76 skipped (77) | mx-tabs indicator motion > mx-tabs and the tab that a frame drew last (#1233) > should start no motion when the page selects another tab and the drawn one again in one task
+      2 Tests  1 passed | 87 skipped (88) | the first frame of a scrollable mx-link-tabs > should follow the smooth scroll of the page's part bar when the page selects a tab after it
+      2 Tests  1 passed | 87 skipped (88) | the first frame of a scrollable mx-link-tabs > should show a selected tab that the page appends in the task in which it selected another and left it
+      2 Tests  1 passed | 87 skipped (88) | the first frame of a scrollable mx-link-tabs > should show the whole selected tab at once where the page's part bar scrolls smoothly
+      2 Tests  1 passed | 87 skipped (88) | the first frame of a scrollable mx-link-tabs > should show the whole tab at once that the page selects first, where the page's part bar scrolls smoothly
+      2 Tests  1 passed | 87 skipped (88) | the first frame of a scrollable mx-link-tabs > whose page appends a selected tab that the first frame draws without its sheets (#1234) > should show the whole tab once a frame draws it with them
+      2 Tests  1 passed | 87 skipped (88) | the first frame of a scrollable mx-link-tabs > whose page appends a selected tab that the first frame draws without its sheets (#1234) > should show the whole tab once a frame draws it with them, when the page selected it again without them
+      2 Tests  1 passed | 87 skipped (88) | the first frame of a scrollable mx-link-tabs > whose page appends a selected tab that the first frame draws without its sheets (#1234) > should stay where the user scrolled it before a frame draws the tab with them
+      2 Tests  1 passed | 87 skipped (88) | the first frame of a scrollable mx-tabs > should follow the smooth scroll of the page's part bar when the page selects a tab after it
+      2 Tests  1 passed | 87 skipped (88) | the first frame of a scrollable mx-tabs > should show a selected tab that the page appends in the task in which it selected another and left it
+      2 Tests  1 passed | 87 skipped (88) | the first frame of a scrollable mx-tabs > should show the whole selected tab at once where the page's part bar scrolls smoothly
+      2 Tests  1 passed | 87 skipped (88) | the first frame of a scrollable mx-tabs > should show the whole tab at once that the page selects first, where the page's part bar scrolls smoothly
+      2 Tests  1 passed | 87 skipped (88) | the first frame of a scrollable mx-tabs > whose page appends a selected tab that the first frame draws without its sheets (#1234) > should show the whole tab once a frame draws it with them
+      2 Tests  1 passed | 87 skipped (88) | the first frame of a scrollable mx-tabs > whose page appends a selected tab that the first frame draws without its sheets (#1234) > should show the whole tab once a frame draws it with them, when the page selected it again without them
+      2 Tests  1 passed | 87 skipped (88) | the first frame of a scrollable mx-tabs > whose page appends a selected tab that the first frame draws without its sheets (#1234) > should stay where the user scrolled it before a frame draws the tab with them
+
+######## The probes of #1228's reviews, unchanged, a page for each reading:
+######## recheck-first-in-page, recheck-ruling-first-selection, recheck-ruling-prerendered and recheck-ruling-first-position
+== webkit, 234 pages, 234 readings
+3 x link-tabs | container without display, then shown and drawn | starts at added
+6 x link-tabs | created after | scrollable from the start | a former tab | first frame | later: shown
+6 x link-tabs | created after | scrollable from the start | no former tab | first frame | later: shown
+6 x link-tabs | created after | scrollable with the append | a former tab | first frame | later: shown
+6 x link-tabs | created after | scrollable with the append | no former tab | first frame | later: shown
+6 x link-tabs | created before | scrollable from the start | a former tab | first frame | later: shown
+6 x link-tabs | created before | scrollable from the start | no former tab | first frame | later: shown
+6 x link-tabs | created before | scrollable with the append | a former tab | first frame | later: shown
+6 x link-tabs | created before | scrollable with the append | no former tab | first frame | later: shown
+3 x link-tabs | declarative root | after two frames | starts at first
+3 x link-tabs | declarative root | in a microtask | starts at first
+3 x link-tabs | declarative root | in the next frame callback | starts at first
+3 x link-tabs | declarative root | in the same task | starts at first
+3 x link-tabs | drawn, then deselected for two frames | starts at added
+3 x link-tabs | hidden, then shown and drawn | starts at added
+3 x link-tabs | hidden: deselect, append hidden | starts at first
+3 x link-tabs | late: deselect, two frames, append, drawn | starts at added
+3 x link-tabs | new container, undrawn: microtask | no motion
+3 x link-tabs | new container, undrawn: next frame callback | no motion
+3 x link-tabs | new container: drawn | starts at first
+3 x link-tabs | none selected, the first and then the third in one task | no motion
+3 x link-tabs | r3 drawn: append, deselect a frame later | starts at added
+3 x link-tabs | r3 drawn: deselect, append | starts at added
+3 x link-tabs | r3 drawn: deselect, append, back to the first | starts at added
+3 x link-tabs | r3 undrawn: append, deselect, one task | starts at first
+3 x link-tabs | r3 undrawn: deselect, append, next frame callback | starts at first
+3 x link-tabs | r3 undrawn: deselect, append, one task | starts at first
+3 x link-tabs | r3 undrawn: deselect, prepend, one task | starts at first
+3 x link-tabs | removed first, undrawn: microtask | no motion
+3 x link-tabs | removed first, undrawn: next frame callback | no motion
+3 x link-tabs | removed first, undrawn: one task | no motion
+3 x tabs | container without display, then shown and drawn | starts at added
+6 x tabs | created after | scrollable from the start | a former tab | first frame | later: shown
+6 x tabs | created after | scrollable from the start | no former tab | first frame | later: shown
+6 x tabs | created after | scrollable with the append | a former tab | first frame | later: shown
+6 x tabs | created after | scrollable with the append | no former tab | first frame | later: shown
+6 x tabs | created before | scrollable from the start | a former tab | first frame | later: shown
+6 x tabs | created before | scrollable from the start | no former tab | first frame | later: shown
+6 x tabs | created before | scrollable with the append | a former tab | first frame | later: shown
+6 x tabs | created before | scrollable with the append | no former tab | first frame | later: shown
+3 x tabs | declarative root | after two frames | starts at first
+3 x tabs | declarative root | in a microtask | starts at first
+3 x tabs | declarative root | in the next frame callback | starts at first
+3 x tabs | declarative root | in the same task | starts at first
+3 x tabs | drawn, then deselected for two frames | starts at added
+3 x tabs | hidden, then shown and drawn | starts at added
+3 x tabs | hidden: deselect, append hidden | starts at first
+3 x tabs | late: deselect, two frames, append, drawn | starts at added
+3 x tabs | new container, undrawn: microtask | no motion
+3 x tabs | new container, undrawn: next frame callback | no motion
+3 x tabs | new container: drawn | starts at first
+3 x tabs | none selected, the first and then the third in one task | no motion
+3 x tabs | r3 drawn: append, deselect a frame later | starts at added
+3 x tabs | r3 drawn: deselect, append | starts at added
+3 x tabs | r3 drawn: deselect, append, back to the first | starts at added
+3 x tabs | r3 undrawn: append, deselect, one task | starts at first
+3 x tabs | r3 undrawn: deselect, append, next frame callback | starts at first
+3 x tabs | r3 undrawn: deselect, append, one task | starts at first
+3 x tabs | r3 undrawn: deselect, prepend, one task | starts at first
+3 x tabs | removed first, undrawn: microtask | no motion
+3 x tabs | removed first, undrawn: next frame callback | no motion
+3 x tabs | removed first, undrawn: one task | no motion

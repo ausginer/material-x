@@ -13,7 +13,7 @@ The implementer's report on `mx-scroll-field` (#956), 2026-12-28, by the [plan](
 | The typing | `hooks/useTyping.ts` |
 | The keys and an assistive technology's adjustment | `range.ts` |
 | The list and the reading of a typed text | `utils.ts` |
-| The documentation | `scroll-field.mdx`, the package's `README.md`, and `repo:RD-125`'s eighth exception. The texts for `accessibility.md` and `architecture.md` are [below](#texts-for-the-projects-documents) |
+| The documentation | `scroll-field.mdx`, the package's `README.md`, and `repo:RD-125`'s ninth exception. The texts for `accessibility.md` and `architecture.md` are [below](#texts-for-the-projects-documents) |
 | The rows | `packages/material-x/tests/scroll-field/`, and the suites that list elements |
 
 ## What the code decides that the plan doesn't

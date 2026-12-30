@@ -1,0 +1,239 @@
+The architect's readings for the ruling on the feature proof of #1241, 2026-12-29. Playwright's engines, one at a time.
+"head" is src/tabs/ of 6262be76c, "base" is that of f22b69630, and "trial" is the head with the approach of ../feature-proof-ruling.md.
+Each state was reverted, and the trial isn't proposed as the code.
+
+# 1. The bar's first position
+probes/feature-proof-ruling.browser.test.ts.txt, one file for each engine, so a reading isn't the first in its page. The last four cases are the reviewer's
+probe of an upgrade (.plan/reviews/tabs-first-position-1/probes/upgrade.browser.test.ts.txt), a page for each.
+"first" is read in the frame after the change, before it is drawn. The bar's observer can run after that reading. "drawn" is read at the start of the next frame, and "later" two paints later.
+"cut a/b" is the pixels cut off at the left and the right, "at" is scrollLeft. In brackets, the engine (c, f, w) and the element (T mx-tabs, L mx-link-tabs).
+
+ltr | visitor, selects in view and replaces it
+  trial first: cut 0/725 at 300 | drawn: cut 0/725 at 300 | later: cut 0/725 at 300  [fT fL]
+  trial first: cut 0/726 at 300 | drawn: cut 0/726 at 300 | later: cut 0/726 at 300  [wT wL cT cL]
+  head  first: shown at 1026 | drawn: shown at 1026 | later: shown at 1026  [fT fL wT wL cT cL]
+  base  first: cut 0/725 at 300 | drawn: cut 0/725 at 300 | later: cut 0/725 at 300  [fT fL]
+  base  first: cut 0/726 at 300 | drawn: cut 0/726 at 300 | later: cut 0/726 at 300  [wT wL cT cL]
+ltr | visitor, selects in view and leaves, appends
+  trial first: cut 0/792 at 300 | drawn: cut 0/792 at 300 | later: cut 0/792 at 300  [fT fL]
+  trial first: NO SHEET cut 0/779 at 300 | drawn: cut 0/793 at 300 | later: cut 0/793 at 300  [wT]
+  trial first: cut 0/793 at 300 | drawn: cut 0/793 at 300 | later: cut 0/793 at 300  [wL cT cL]
+  head  first: shown at 1093 | drawn: shown at 1093 | later: shown at 1093  [fT fL wT wL cT cL]
+  base  first: cut 0/792 at 300 | drawn: cut 0/792 at 300 | later: cut 0/792 at 300  [fT fL]
+  base  first: cut 0/793 at 300 | drawn: cut 0/793 at 300 | later: cut 0/793 at 300  [wT wL cT cL]
+ltr | visitor, selects out of view and leaves, appends
+  trial first: cut 0/792 at 300 | drawn: cut 0/792 at 300 | later: cut 0/792 at 300  [fT fL]
+  trial first: cut 0/793 at 300 | drawn: cut 0/793 at 300 | later: cut 0/793 at 300  [wT wL cT cL]
+  head  first: shown at 1093 | drawn: shown at 1093 | later: shown at 1093  [fT fL wT wL cT cL]
+  base  first: cut 0/222 at 870 | drawn: cut 0/222 at 870 | later: cut 0/222 at 870  [fT fL]
+  base  first: cut 0/222 at 871 | drawn: cut 0/222 at 871 | later: cut 0/222 at 871  [wT wL cT cL]
+ltr | visitor, selects in view
+  trial first: shown at 300 | drawn: shown at 300 | later: shown at 300  [fT fL wT wL cT cL]
+  head  first: shown at 300 | drawn: shown at 300 | later: shown at 300  [fT fL wT wL cT cL]
+  base  first: shown at 300 | drawn: shown at 300 | later: shown at 300  [fT fL wT wL cT cL]
+ltr | visitor, selects out of view
+  trial first: shown at 1020 | drawn: shown at 1020 | later: shown at 1020  [fT fL wT wL cT cL]
+  head  first: shown at 1020 | drawn: shown at 1020 | later: shown at 1020  [fT fL wT wL cT cL]
+  base  first: shown at 1020 | drawn: shown at 1020 | later: shown at 1020  [fT fL wT wL cT cL]
+ltr | visitor, selects a tab without its sheets
+  trial first: NO SHEET cut 0/677 at 300 | drawn: NO SHEET cut 0/677 at 300 | later: shown at 1020  [fT]
+  trial first: NO SHEET cut 0/671 at 300 | drawn: NO SHEET cut 0/671 at 300 | later: shown at 1020  [fL wL cL]
+  trial first: NO SHEET cut 0/686 at 300 | drawn: NO SHEET cut 0/686 at 300 | later: shown at 1020  [wT]
+  trial first: NO SHEET cut 0/682 at 300 | drawn: NO SHEET cut 0/682 at 300 | later: shown at 1020  [cT]
+  head  first: NO SHEET cut 0/677 at 300 | drawn: NO SHEET cut 0/677 at 300 | later: shown at 1020  [fT]
+  head  first: NO SHEET cut 0/671 at 300 | drawn: NO SHEET cut 0/671 at 300 | later: shown at 1020  [fL wL cL]
+  head  first: NO SHEET cut 0/686 at 300 | drawn: NO SHEET cut 0/686 at 300 | later: shown at 1020  [wT]
+  head  first: NO SHEET cut 0/682 at 300 | drawn: NO SHEET cut 0/682 at 300 | later: shown at 1020  [cT]
+  base  first: NO SHEET shown at 978 | drawn: NO SHEET shown at 978 | later: cut 0/41 at 978  [fT]
+  base  first: NO SHEET shown at 971 | drawn: NO SHEET shown at 971 | later: cut 0/48 at 971  [fL]
+  base  first: NO SHEET shown at 986 | drawn: NO SHEET shown at 986 | later: cut 0/34 at 986  [wT]
+  base  first: NO SHEET shown at 971 | drawn: NO SHEET shown at 971 | later: cut 0/49 at 971  [wL cL]
+  base  first: NO SHEET shown at 983 | drawn: NO SHEET shown at 983 | later: cut 0/37 at 983  [cT]
+ltr | visitor, appends
+  trial first: cut 0/792 at 300 | drawn: cut 0/792 at 300 | later: cut 0/792 at 300  [fT fL]
+  trial first: cut 0/793 at 300 | drawn: cut 0/793 at 300 | later: cut 0/793 at 300  [wT wL cT cL]
+  head  first: cut 0/792 at 300 | drawn: cut 0/792 at 300 | later: cut 0/792 at 300  [fT fL]
+  head  first: cut 0/793 at 300 | drawn: cut 0/793 at 300 | later: cut 0/793 at 300  [wT wL cT cL]
+  base  first: cut 0/792 at 300 | drawn: cut 0/792 at 300 | later: cut 0/792 at 300  [fT fL]
+  base  first: cut 0/793 at 300 | drawn: cut 0/793 at 300 | later: cut 0/793 at 300  [wT wL cT cL]
+ltr | start, selects and leaves, appends
+  trial first: shown at 1093 | drawn: shown at 1093 | later: shown at 1093  [fT fL wT wL cT cL]
+  head  first: shown at 1093 | drawn: shown at 1093 | later: shown at 1093  [fT fL wT wL cT cL]
+  base  first: cut 0/747 at 345 | drawn: cut 0/747 at 345 | later: cut 0/747 at 345  [fT fL]
+  base  first: cut 0/748 at 345 | drawn: cut 0/748 at 345 | later: cut 0/748 at 345  [wT wL cT cL]
+ltr | start, selects and removes it, appends
+  trial first: shown at 1018 | drawn: shown at 1018 | later: shown at 1018  [fT fL wL cT cL]
+  trial first: NO SHEET cut 0/1004 at 0 | drawn: cut 0/1018 at 0 | later: shown at 1018  [wT]
+  head  first: shown at 1018 | drawn: shown at 1018 | later: shown at 1018  [fT fL wT wL cT cL]
+  base  first: cut 0/672 at 345 | drawn: cut 0/672 at 345 | later: cut 0/672 at 345  [fT fL]
+  base  first: cut 0/673 at 345 | drawn: cut 0/673 at 345 | later: cut 0/673 at 345  [wT wL cT cL]
+ltr | shorter
+  trial first: shown at 0 | drawn: shown at 0 | later: shown at 0  [fT fL wT wL cT cL]
+  head  first: cut 174/0 at 174 | drawn: cut 174/0 at 174 | later: cut 174/0 at 174  [fT fL wT wL cT cL]
+  base  first: cut 174/0 at 174 | drawn: cut 174/0 at 174 | later: cut 174/0 at 174  [fT fL wT wL cT cL]
+ltr | shorter, a layout read between
+  trial first: shown at 0 | drawn: shown at 0 | later: shown at 0  [fT fL wT wL cT cL]
+  head  first: shown at 0 | drawn: shown at 0 | later: shown at 0  [fT fL wT wL cT cL]
+  base  first: shown at 0 | drawn: shown at 0 | later: shown at 0  [fT fL wT wL cT cL]
+ltr | shorter, two steps with layout reads
+  trial first: shown at 0 | drawn: shown at 0 | later: shown at 0  [fT fL wT wL cT cL]
+  head  first: cut 135/0 at 136 | drawn: cut 135/0 at 136 | later: cut 135/0 at 136  [fT fL]
+  head  first: cut 136/0 at 136 | drawn: cut 136/0 at 136 | later: cut 136/0 at 136  [wT wL cT cL]
+  base  first: cut 135/0 at 136 | drawn: cut 135/0 at 136 | later: cut 135/0 at 136  [fT fL]
+  base  first: cut 136/0 at 136 | drawn: cut 136/0 at 136 | later: cut 136/0 at 136  [wT wL cT cL]
+ltr | smooth, selects the last
+  trial first: shown at 1020 | drawn: shown at 1020 | later: shown at 1020  [fT fL wT wL cT cL]
+  head  first: shown at 1020 | drawn: shown at 1020 | later: shown at 1020  [fT fL wT wL cT cL]
+  base  first: shown at 1020 | drawn: shown at 1020 | later: shown at 1020  [fT fL cT cL]
+  base  first: cut 0/964 at 56 | drawn: cut 0/829 at 191 | later: cut 0/230 at 790  [wT]
+  base  first: cut 0/963 at 57 | drawn: cut 0/806 at 214 | later: cut 0/228 at 792  [wL]
+ltr | the page observer on the container selects the last
+  trial first: cut 0/1019 at 0 | drawn: shown at 1020 | later: shown at 1020  [fT fL]
+  trial first: cut 0/1020 at 0 | drawn: shown at 1020 | later: shown at 1020  [wT wL cT cL]
+  head  first: shown at 1020 | drawn: shown at 1020 | later: shown at 1020  [fT fL wT wL cT cL]
+  base  first: shown at 1020 | drawn: shown at 1020 | later: shown at 1020  [fT fL wT wL cT cL]
+ltr | the page observer on a deep element selects the last
+  trial first: cut 0/1019 at 0 | drawn: shown at 1020 | later: shown at 1020  [fT fL]
+  trial first: cut 0/1020 at 0 | drawn: shown at 1020 | later: shown at 1020  [wT wL cT cL]
+  head  first: shown at 1020 | drawn: shown at 1020 | later: shown at 1020  [fT fL wT wL cT cL]
+  base  first: shown at 1020 | drawn: shown at 1020 | later: shown at 1020  [fT fL wT wL cT cL]
+rtl | visitor, selects in view and replaces it
+  trial first: cut 725/0 at -300 | drawn: cut 725/0 at -300 | later: cut 725/0 at -300  [fT fL]
+  trial first: cut 726/0 at -300 | drawn: cut 726/0 at -300 | later: cut 726/0 at -300  [wT cT cL]
+  trial first: NO SHEET cut 699/0 at -300 | drawn: cut 726/0 at -300 | later: cut 726/0 at -300  [wL]
+  head  first: shown at -1026 | drawn: shown at -1026 | later: shown at -1026  [fT fL cT cL]
+  head  first: NO SHEET cut 712/0 at -300 | drawn: cut 726/0 at -300 | later: shown at -1026  [wT]
+  head  first: NO SHEET cut 699/0 at -300 | drawn: cut 726/0 at -300 | later: shown at -1026  [wL]
+  base  first: cut 725/0 at -300 | drawn: cut 725/0 at -300 | later: cut 725/0 at -300  [fT fL]
+  base  first: cut 726/0 at -300 | drawn: cut 726/0 at -300 | later: cut 726/0 at -300  [wT cT cL]
+  base  first: NO SHEET cut 699/0 at -300 | drawn: cut 726/0 at -300 | later: cut 726/0 at -300  [wL]
+rtl | visitor, selects in view and leaves, appends
+  trial first: cut 792/0 at -300 | drawn: cut 792/0 at -300 | later: cut 792/0 at -300  [fT fL]
+  trial first: NO SHEET cut 779/0 at -300 | drawn: cut 793/0 at -300 | later: cut 793/0 at -300  [wT]
+  trial first: cut 793/0 at -300 | drawn: cut 793/0 at -300 | later: cut 793/0 at -300  [wL cT cL]
+  head  first: shown at -1093 | drawn: shown at -1093 | later: shown at -1093  [fT fL wT cT cL]
+  head  first: NO SHEET cut 766/0 at -300 | drawn: cut 793/0 at -300 | later: shown at -1093  [wL]
+  base  first: cut 792/0 at -300 | drawn: cut 792/0 at -300 | later: cut 792/0 at -300  [fT fL]
+  base  first: cut 793/0 at -300 | drawn: cut 793/0 at -300 | later: cut 793/0 at -300  [wT wL cT cL]
+rtl | visitor, selects out of view and leaves, appends
+  trial first: cut 792/0 at -300 | drawn: cut 792/0 at -300 | later: cut 792/0 at -300  [fT fL]
+  trial first: NO SHEET cut 779/0 at -300 | drawn: cut 793/0 at -300 | later: cut 793/0 at -300  [wT]
+  trial first: cut 793/0 at -300 | drawn: cut 793/0 at -300 | later: cut 793/0 at -300  [wL cT cL]
+  head  first: shown at -1093 | drawn: shown at -1093 | later: shown at -1093  [fT fL cT cL]
+  head  first: NO SHEET cut 208/0 at -871 | drawn: cut 222/0 at -871 | later: shown at -1093  [wT]
+  head  first: NO SHEET cut 195/0 at -871 | drawn: cut 222/0 at -871 | later: shown at -1093  [wL]
+  base  first: cut 222/0 at -870 | drawn: cut 222/0 at -870 | later: cut 222/0 at -870  [fT fL]
+  base  first: cut 222/0 at -871 | drawn: cut 222/0 at -871 | later: cut 222/0 at -871  [wT wL cT cL]
+rtl | visitor, selects in view
+  trial first: shown at -300 | drawn: shown at -300 | later: shown at -300  [fT fL wT wL cT cL]
+  head  first: shown at -300 | drawn: shown at -300 | later: shown at -300  [fT fL wT wL cT cL]
+  base  first: shown at -300 | drawn: shown at -300 | later: shown at -300  [fT fL wT wL cT cL]
+rtl | visitor, selects out of view
+  trial first: shown at -1020 | drawn: shown at -1020 | later: shown at -1020  [fT fL wT wL cT cL]
+  head  first: shown at -1020 | drawn: shown at -1020 | later: shown at -1020  [fT fL wT wL cT cL]
+  base  first: shown at -1020 | drawn: shown at -1020 | later: shown at -1020  [fT fL wT wL cT cL]
+rtl | visitor, selects a tab without its sheets
+  trial first: NO SHEET cut 677/0 at -300 | drawn: NO SHEET cut 677/0 at -300 | later: shown at -1020  [fT]
+  trial first: NO SHEET cut 671/0 at -300 | drawn: NO SHEET cut 671/0 at -300 | later: shown at -1020  [fL wL cL]
+  trial first: NO SHEET cut 686/0 at -300 | drawn: NO SHEET cut 686/0 at -300 | later: shown at -1020  [wT]
+  trial first: NO SHEET cut 682/0 at -300 | drawn: NO SHEET cut 682/0 at -300 | later: shown at -1020  [cT]
+  head  first: NO SHEET cut 677/0 at -300 | drawn: NO SHEET cut 677/0 at -300 | later: shown at -1020  [fT]
+  head  first: NO SHEET cut 671/0 at -300 | drawn: NO SHEET cut 671/0 at -300 | later: shown at -1020  [fL wL cL]
+  head  first: NO SHEET cut 686/0 at -300 | drawn: NO SHEET cut 686/0 at -300 | later: shown at -1020  [wT]
+  head  first: NO SHEET cut 682/0 at -300 | drawn: NO SHEET cut 682/0 at -300 | later: shown at -1020  [cT]
+  base  first: NO SHEET shown at -978 | drawn: NO SHEET shown at -978 | later: cut 41/0 at -978  [fT]
+  base  first: NO SHEET shown at -971 | drawn: NO SHEET shown at -971 | later: cut 48/0 at -971  [fL]
+  base  first: NO SHEET shown at -986 | drawn: NO SHEET shown at -986 | later: cut 34/0 at -986  [wT]
+  base  first: NO SHEET shown at -971 | drawn: NO SHEET shown at -971 | later: cut 49/0 at -971  [wL cL]
+  base  first: NO SHEET shown at -982 | drawn: NO SHEET shown at -982 | later: cut 38/0 at -982  [cT]
+rtl | visitor, appends
+  trial first: cut 792/0 at -300 | drawn: cut 792/0 at -300 | later: cut 792/0 at -300  [fT fL]
+  trial first: cut 793/0 at -300 | drawn: cut 793/0 at -300 | later: cut 793/0 at -300  [wT wL cT cL]
+  head  first: cut 792/0 at -300 | drawn: cut 792/0 at -300 | later: cut 792/0 at -300  [fT fL]
+  head  first: cut 793/0 at -300 | drawn: cut 793/0 at -300 | later: cut 793/0 at -300  [wT wL cT cL]
+  base  first: cut 792/0 at -300 | drawn: cut 792/0 at -300 | later: cut 792/0 at -300  [fT fL]
+  base  first: cut 793/0 at -300 | drawn: cut 793/0 at -300 | later: cut 793/0 at -300  [wT wL cT cL]
+rtl | start, selects and leaves, appends
+  trial first: shown at -1093 | drawn: shown at -1093 | later: shown at -1093  [fT fL cT cL]
+  trial first: NO SHEET cut 1079/0 at 0 | drawn: cut 1093/0 at 0 | later: shown at -1093  [wT]
+  trial first: NO SHEET cut 1066/0 at 0 | drawn: cut 1093/0 at 0 | later: shown at -1093  [wL]
+  head  first: shown at -1093 | drawn: shown at -1093 | later: shown at -1093  [fT fL cT cL]
+  head  first: NO SHEET cut 734/0 at -345 | drawn: cut 748/0 at -345 | later: shown at -1093  [wT]
+  head  first: NO SHEET cut 721/0 at -345 | drawn: cut 748/0 at -345 | later: shown at -1093  [wL]
+  base  first: cut 747/0 at -345 | drawn: cut 747/0 at -345 | later: cut 747/0 at -345  [fT fL]
+  base  first: NO SHEET cut 734/0 at -345 | drawn: cut 748/0 at -345 | later: cut 748/0 at -345  [wT]
+  base  first: NO SHEET cut 721/0 at -345 | drawn: cut 748/0 at -345 | later: cut 748/0 at -345  [wL]
+  base  first: cut 748/0 at -345 | drawn: cut 748/0 at -345 | later: cut 748/0 at -345  [cT cL]
+rtl | start, selects and removes it, appends
+  trial first: shown at -1018 | drawn: shown at -1018 | later: shown at -1018  [fT fL wL cT cL]
+  trial first: NO SHEET cut 1004/0 at 0 | drawn: cut 1018/0 at 0 | later: shown at -1018  [wT]
+  head  first: shown at -1018 | drawn: shown at -1018 | later: shown at -1018  [fT fL wT cT cL]
+  head  first: NO SHEET cut 646/0 at -345 | drawn: cut 673/0 at -345 | later: shown at -1018  [wL]
+  base  first: cut 672/0 at -345 | drawn: cut 672/0 at -345 | later: cut 672/0 at -345  [fT fL]
+  base  first: cut 673/0 at -345 | drawn: cut 673/0 at -345 | later: cut 673/0 at -345  [wT wL cT cL]
+rtl | shorter
+  trial first: shown at 0 | drawn: shown at 0 | later: shown at 0  [fT fL wT wL cT cL]
+  head  first: cut 0/174 at -174 | drawn: cut 0/174 at -174 | later: cut 0/174 at -174  [fT fL wT wL cT cL]
+  base  first: cut 0/174 at -174 | drawn: cut 0/174 at -174 | later: cut 0/174 at -174  [fT fL wT wL cT cL]
+rtl | shorter, a layout read between
+  trial first: shown at 0 | drawn: shown at 0 | later: shown at 0  [fT fL wT wL cT cL]
+  head  first: shown at 0 | drawn: shown at 0 | later: shown at 0  [fT fL wT wL cT cL]
+  base  first: shown at 0 | drawn: shown at 0 | later: shown at 0  [fT fL wT wL cT cL]
+rtl | shorter, two steps with layout reads
+  trial first: shown at 0 | drawn: shown at 0 | later: shown at 0  [fT fL wT wL cT cL]
+  head  first: cut 0/135 at -136 | drawn: cut 0/135 at -136 | later: cut 0/135 at -136  [fT fL]
+  head  first: cut 0/136 at -136 | drawn: cut 0/136 at -136 | later: cut 0/136 at -136  [wT wL]
+  head  first: cut 0/135 at -135 | drawn: cut 0/135 at -135 | later: cut 0/135 at -135  [cT cL]
+  base  first: cut 0/135 at -136 | drawn: cut 0/135 at -136 | later: cut 0/135 at -136  [fT fL]
+  base  first: cut 0/136 at -136 | drawn: cut 0/136 at -136 | later: cut 0/136 at -136  [wT wL]
+  base  first: cut 0/135 at -135 | drawn: cut 0/135 at -135 | later: cut 0/135 at -135  [cT cL]
+rtl | smooth, selects the last
+  trial first: shown at -1020 | drawn: shown at -1020 | later: shown at -1020  [fT fL wT wL cT cL]
+  head  first: shown at -1020 | drawn: shown at -1020 | later: shown at -1020  [fT fL wT wL cT cL]
+  base  first: shown at -1020 | drawn: shown at -1020 | later: shown at -1020  [fT fL cT cL]
+  base  first: cut 966/0 at -54 | drawn: cut 832/0 at -188 | later: cut 218/0 at -802  [wT]
+  base  first: cut 973/0 at -47 | drawn: cut 844/0 at -176 | later: cut 240/0 at -780  [wL]
+rtl | the page observer on the container selects the last
+  trial first: cut 1019/0 at 0 | drawn: shown at -1020 | later: shown at -1020  [fT fL]
+  trial first: cut 1020/0 at 0 | drawn: shown at -1020 | later: shown at -1020  [wT wL cT cL]
+  head  first: shown at -1020 | drawn: shown at -1020 | later: shown at -1020  [fT fL wT wL cT cL]
+  base  first: shown at -1020 | drawn: shown at -1020 | later: shown at -1020  [fT fL wT wL cT cL]
+rtl | the page observer on a deep element selects the last
+  trial first: cut 1019/0 at 0 | drawn: shown at -1020 | later: shown at -1020  [fT fL]
+  trial first: cut 1020/0 at 0 | drawn: shown at -1020 | later: shown at -1020  [wT wL cT cL]
+  head  first: shown at -1020 | drawn: shown at -1020 | later: shown at -1020  [fT fL wT wL cT cL]
+  base  first: shown at -1020 | drawn: shown at -1020 | later: shown at -1020  [fT fL wT wL cT cL]
+scrolled by the visitor: upgrade alone
+  trial before 300, after 300  [fT fL wT wL cT cL]
+  head  before 300, after 300  [fT fL wT wL cT cL]
+  base  before 300, after 300  [fT fL wT wL cT cL]
+scrolled by the visitor: the page selects a tab in view
+  trial before 300, after 300  [fT fL wT wL cT cL]
+  head  before 300, after 300  [fT fL wT wL cT cL]
+  base  before 300, after 300  [fT fL wT wL cT cL]
+scrolled by the visitor: the page selects a tab out of view
+  trial before 300, after 1029  [fT fL wT wL]
+  trial before 300, after 946  [cT cL]
+  head  before 300, after 1029  [fT fL wT wL]
+  head  before 300, after 946  [cT cL]
+  base  before 300, after 1029  [fT fL wT wL]
+  base  before 300, after 946  [cT cL]
+scrolled by the visitor: the page selects a tab in view and replaces the tabs, the last selected
+  trial before 300, after 300  [fT fL wT wL cT cL]
+  head  before 300, after 1029  [fT fL wT wL]
+  head  before 300, after 946  [cT cL]
+  base  before 300, after 300  [fT fL wT wL cT cL]
+
+In WebKit, 19 of the 72 readings with a tab that the page created after the container and appended in a task of its own have "NO SHEET" in the first frame.
+
+# 2. The rows of tabs.browser.test.ts and tabs-reduced-motion.browser.test.ts with the trial
+chromium: 165 passed, 0 failed, 0 skipped
+firefox: 160 passed, 0 failed, 5 skipped
+webkit: 155 passed, 0 failed, 10 skipped
+
+# 3. The trial, with a latest item that has left the bar kept, in Chromium
+The rows of the two files: 165 passed, 0 failed
+ltr | start, selects and removes it, appends | first: cut 0/1018 at 0 | drawn: cut 0/1018 at 0 | later: cut 0/1018 at 0  | tabs 
+rtl | start, selects and removes it, appends | first: cut 1018/0 at 0 | drawn: cut 1018/0 at 0 | later: cut 1018/0 at 0  | tabs 
+ltr | start, selects and removes it, appends | first: cut 0/1018 at 0 | drawn: cut 0/1018 at 0 | later: cut 0/1018 at 0  | link-tabs 
+rtl | start, selects and removes it, appends | first: cut 1018/0 at 0 | drawn: cut 1018/0 at 0 | later: cut 1018/0 at 0  | link-tabs 

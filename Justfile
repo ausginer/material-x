@@ -229,6 +229,13 @@ lint-fix:
 legacy-scan +PATHS:
     modern-web-guidance legacy-scan {{ PATHS }}
 
+# Report how the JSDoc that a branch changes has grown (`repo:RD-286`): the words
+# before and after, and how many times in a row it had grown on `main`. The base
+# is `origin/main` by default. It judges nothing, and no other recipe and no
+# workflow runs it.
+jsdoc-growth *ARGS:
+    node .scripts/checks/jsdoc-growth.ts {{ ARGS }}
+
 # ---------------------------------------------------------------------------
 # Misc
 # ---------------------------------------------------------------------------
