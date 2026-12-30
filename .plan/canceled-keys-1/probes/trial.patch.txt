@@ -1,0 +1,78 @@
+diff --git a/packages/material-x/src/core/animations/press/press.ts b/packages/material-x/src/core/animations/press/press.ts
+index 952e32774..ca6ca0d6a 100644
+--- a/packages/material-x/src/core/animations/press/press.ts
++++ b/packages/material-x/src/core/animations/press/press.ts
+@@ -202,9 +202,14 @@ export function usePress(
+   });
+ 
+   if (target instanceof HTMLButtonElement) {
+-    target.addEventListener('keydown', ({ key: name, repeat }) => {
+-      if (name === ' ' && !repeat) {
++    target.addEventListener('keydown', (event) => {
++      if (event.key === ' ' && !event.repeat) {
+         key(true);
++        setTimeout(() => {
++          if (event.defaultPrevented) {
++            stop('key');
++          }
++        });
+       }
+     });
+     target.addEventListener('keyup', ({ key: name }) => {
+diff --git a/packages/material-x/src/core/elements/CheckableCore.ts b/packages/material-x/src/core/elements/CheckableCore.ts
+index f64460036..b9d931c31 100644
+--- a/packages/material-x/src/core/elements/CheckableCore.ts
++++ b/packages/material-x/src/core/elements/CheckableCore.ts
+@@ -189,6 +189,10 @@ export function useCheckableBehavior(
+   useDefaultAttributes(host, { tabindex: '0' });
+ 
+   host.addEventListener('keydown', (event) => {
++    if (event.defaultPrevented) {
++      return;
++    }
++
+     if (event.key === ' ') {
+       // The page doesn't scroll.
+       event.preventDefault();
+@@ -207,11 +211,15 @@ export function useCheckableBehavior(
+   });
+   host.addEventListener('keyup', (event) => {
+     if (event.key === ' ') {
++      const isCanceled = event.defaultPrevented;
+       event.preventDefault();
+ 
+       if (isSpaceDown) {
+         releaseSpace();
+-        activator.click();
++
++        if (!isCanceled) {
++          activator.click();
++        }
+       }
+     }
+   });
+diff --git a/packages/material-x/src/select/hooks/useSelectKeyboard.ts b/packages/material-x/src/select/hooks/useSelectKeyboard.ts
+index c41506d96..ef8c86e97 100644
+--- a/packages/material-x/src/select/hooks/useSelectKeyboard.ts
++++ b/packages/material-x/src/select/hooks/useSelectKeyboard.ts
+@@ -91,6 +91,7 @@ export function useSelectKeyboard(
+ 
+   host.addEventListener('keydown', (event) => {
+     if (
++      !event.defaultPrevented &&
+       !event.ctrlKey &&
+       !event.metaKey &&
+       (isOpen() ? pressOpen(event) : pressClosed(event))
+diff --git a/packages/material-x/src/snackbar/snackbar.ts b/packages/material-x/src/snackbar/snackbar.ts
+index eddc44497..7cc226527 100644
+--- a/packages/material-x/src/snackbar/snackbar.ts
++++ b/packages/material-x/src/snackbar/snackbar.ts
+@@ -105,7 +105,7 @@ export default class Snackbar extends SnackbarConstructor {
+ 
+     // A modal dialog that holds the snackbar stays open.
+     this.#popover.addEventListener('keydown', (event) => {
+-      if (event.key === 'Escape') {
++      if (event.key === 'Escape' && !event.defaultPrevented) {
+         event.preventDefault();
+         this.close();
+       }
