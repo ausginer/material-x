@@ -230,3 +230,112 @@ export function renderTextFieldStylesInOrder(
     ),
   ).join('\n\n');
 }
+
+/** A rule's selector: each of `parts` after each of `conditions`. */
+function selectParts(
+  conditions: readonly string[],
+  ...parts: readonly string[]
+): string {
+  return conditions
+    .flatMap((condition) => parts.map((part) => `${condition} ${part}`))
+    .join(',\n');
+}
+
+/**
+ * The rules that raise the label and show the prefix and the suffix, while the
+ * field has the focus or shows a value.
+ *
+ * @param populated - The start of a selector that matches while the field shows
+ * a value. The selector of a part of the field follows it.
+ */
+export function renderRaisedLabel(populated: string): string {
+  const conditions = [':host(:focus-within)', populated];
+
+  /*
+   * The label scales from its bottom edge, so its line box ends at its resting
+   * bottom plus the translation, and is its resting line height scaled. The
+   * translation centres that box in the band of the populated line height,
+   * which starts at the filled padding (#162):
+   *
+   *   padding + (populated line height + scale × line height) / 2
+   *     − (margin + line height)
+   *
+   * TODO: restore after https://bugzilla.mozilla.org/show_bug.cgi?id=1827404
+   * is closed.
+   *
+   * scale: calc(var(--_label-text-populated-size) / var(--_label-text-size));
+   */
+  return `
+${selectParts(conditions, '.prefix', '.suffix')} {
+  transform: scaleY(1);
+  visibility: visible;
+}
+
+${selectParts(conditions, '.label :has-slotted')} {
+  translate: 0
+    calc(
+      var(--_filled-padding-block-start) +
+        (
+          var(--_label-text-populated-line-height) +
+            var(--_label-text-populated-scale) *
+            var(--_label-text-line-height)
+        ) /
+        2 - var(--_label-margin-block) - var(--_label-text-line-height)
+    );
+  scale: var(--_label-text-populated-scale);
+}`;
+}
+
+/**
+ * The rules that place the raised label of an outlined field on the outline and
+ * open the outline's gap for it. They follow `renderRaisedLabel()`'s.
+ *
+ * @param populated - As `renderRaisedLabel()`'s, for an outlined field.
+ * @param gap - The selector of the element that opens the gap while the field
+ * shows a value: the outline, or an element that it inherits from.
+ */
+export function renderRaisedOutlinedLabel(
+  populated: string,
+  gap: string,
+): string {
+  const focused = ':host([outlined]:focus-within)';
+
+  /*
+   * Since the populated label should be placed at the border of the text
+   * field, we have to do some sophisticated computations here.
+   *
+   * So, the idea, considering the schema of the outlined sheet, is the
+   * following:
+   * - move label to the left edge of the field (x1 = -1 * (b + I + c)); no
+   * `o` here because border is _inside_ the padding (border-box).
+   * - move label back to where the notch is placed (x = x1 + b + e)
+   *
+   * So, the final formula is the following:
+   * x = b + e - b - I - c       | b is removed; let's reduce.
+   *
+   * x = e - I - c               | note that `I` could be 0 if there is no
+   *                             | leading icon.
+   *
+   * `translate` is physical, so in right-to-left text x has the opposite sign.
+   */
+  return `
+${focused},
+${gap} {
+  --_notched-outline-notch-open: 1;
+}
+
+${selectParts([focused, populated], '.label :has-slotted')} {
+  translate: calc(
+      var(--_label-translate-direction, 1) *
+        (
+          var(--_label-populated-padding) -
+            var(
+              --md-text-field-leading-icon-size,
+              var(--_leading-icon-size-actual, 0px)
+            ) -
+            var(--_leading-icon-gap, 0px)
+        )
+    )
+    calc(-1 * (var(--_placement-height) / 2) - var(--_outline-width-max));
+}`;
+}

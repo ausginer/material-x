@@ -1,0 +1,137 @@
+Read 2026-12-30 in fixture repositories with ledgers of their own, git 2.47.3, with probes/recheck.ts.
+Each fixture has the number 1 of repo:RD on main, and the number 15 of the family on the branch "broken".
+
+== The script at e6f7bf6a5
+
+nothing is spoiled (repo:RD)
+    exit 0, prints "repo:RD-16\n", ledger repo:RD-16
+    stderr: []
+the object is missing (repo:RD)
+    exit 1, prints "", ledger empty
+    stderr: ["git grep failed, so nothing is reserved","error: 'refs/heads/broken:.plan/decisions/RD-15.md': unable to read 2dbccde0a55be6fa4cdcf7ee0452ea0711094baa","error: 'refs/heads/broken:.plan/decisions/RD-15.md': unable to read 2dbccde0a55be6fa4cdcf7ee0452ea0711094baa"]
+the object is missing, and no other file has the family (drag:DRO)
+    exit 1, prints "", ledger empty
+    stderr: ["git grep failed, so nothing is reserved","error: 'refs/heads/broken:packages/drag/.plan/decisions/DRO-15.md': unable to read ce24195644469173bc0d1a12db42b373e2adde92","error: 'refs/heads/broken:packages/drag/.plan/decisions/DRO-15.md': unable to read ce24195644469173bc0d1a12db42b373e2adde92"]
+git may not open the object (repo:RD)
+    exit 1, prints "", ledger empty
+    stderr: ["git grep failed, so nothing is reserved","error: unable to open loose object 2dbccde0a55be6fa4cdcf7ee0452ea0711094baa: Permission denied","error: 'refs/heads/broken:.plan/decisions/RD-15.md': unable to read 2dbccde0a55be6fa4cdcf7ee0452ea0711094baa"]
+git may not open the object, and no other file has the family (drag:DRO)
+    exit 1, prints "", ledger empty
+    stderr: ["git grep failed, so nothing is reserved","error: unable to open loose object ce24195644469173bc0d1a12db42b373e2adde92: Permission denied","error: 'refs/heads/broken:packages/drag/.plan/decisions/DRO-15.md': unable to read ce24195644469173bc0d1a12db42b373e2adde92"]
+the object is damaged (repo:RD)
+    exit 1, prints "", ledger empty
+    stderr: ["git grep failed, so nothing is reserved","error: inflate: data stream error (incorrect header check)","error: unable to unpack 2dbccde0a55be6fa4cdcf7ee0452ea0711094baa header"]
+the branch's commit is missing (repo:RD)
+    exit 1, prints "", ledger empty
+    stderr: ["git fetch origin failed twice, so nothing is reserved","fatal: bad object refs/heads/broken","error: /tmp/next-id-recheck-X/origin.git did not send all necessary objects"]
+no file anywhere has the family (drag:DRI)
+    exit 0, prints "drag:DRI-1\n", ledger drag:DRI-1
+    stderr: []
+git writes a trace to standard error (repo:RD)
+    exit 1, prints "", ledger empty
+    stderr: ["git grep failed, so nothing is reserved","17:15:37.982025 git.c:479               trace: built-in: git grep -h -E '^#### RD-[0-9]+' refs/heads/broken refs/heads/main refs/r"]
+the branch's ref file is empty (repo:RD)
+    exit 1, prints "", ledger empty
+    stderr: ["git fetch origin failed twice, so nothing is reserved","fatal: bad object refs/heads/broken","error: /tmp/next-id-recheck-X/origin.git did not send all necessary objects"]
+    for-each-ref: exit 0, stderr ["warning: ignoring broken ref refs/heads/broken"]
+the branch's ref file is damaged (repo:RD)
+    exit 1, prints "", ledger empty
+    stderr: ["git fetch origin failed twice, so nothing is reserved","fatal: bad object refs/heads/broken","error: /tmp/next-id-recheck-X/origin.git did not send all necessary objects"]
+    for-each-ref: exit 0, stderr ["warning: ignoring broken ref refs/heads/broken"]
+the ref file of origin's branch is empty, and the fetch doesn't ask for it (repo:RD)
+    exit 1, prints "", ledger empty
+    stderr: ["git fetch origin failed twice, so nothing is reserved","fatal: bad object refs/remotes/origin/broken","error: /tmp/next-id-recheck-X/origin.git did not send all necessary objects"]
+    for-each-ref: exit 0, stderr ["warning: ignoring broken ref refs/remotes/origin/broken"]
+git may not open the branch's ref file (repo:RD)
+    exit 1, prints "", ledger empty
+    stderr: ["git fetch origin failed twice, so nothing is reserved","fatal: bad object refs/heads/broken","error: /tmp/next-id-recheck-X/origin.git did not send all necessary objects"]
+    for-each-ref: exit 0, stderr ["warning: ignoring broken ref refs/heads/broken"]
+git may not open the directory of the branch's ref (repo:RD)
+    exit 0, prints "repo:RD-2\n", ledger repo:RD-2
+    stderr: []
+the branch's name is not a valid one (repo:RD)
+    exit 1, prints "", ledger empty
+    stderr: ["git fetch origin failed twice, so nothing is reserved","fatal: bad object refs/heads/bro..ken","error: /tmp/next-id-recheck-X/origin.git did not send all necessary objects"]
+    for-each-ref: exit 0, stderr ["warning: ignoring ref with broken name refs/heads/bro..ken"]
+origin/HEAD names a branch that doesn't exist (repo:RD)
+    exit 0, prints "repo:RD-16\n", ledger repo:RD-16
+    stderr: []
+
+== The script at 4b4bfb99f, before the change
+
+nothing is spoiled (repo:RD)
+    exit 0, prints "repo:RD-16\n", ledger repo:RD-16
+    stderr: []
+the object is missing (repo:RD)
+    exit 0, prints "repo:RD-2\n", ledger repo:RD-2
+    stderr: []
+the object is missing, and no other file has the family (drag:DRO)
+    exit 0, prints "drag:DRO-1\n", ledger drag:DRO-1
+    stderr: []
+git may not open the object (repo:RD)
+    exit 0, prints "repo:RD-2\n", ledger repo:RD-2
+    stderr: []
+git may not open the object, and no other file has the family (drag:DRO)
+    exit 0, prints "drag:DRO-1\n", ledger drag:DRO-1
+    stderr: []
+the object is damaged (repo:RD)
+    exit 1, prints "", ledger empty
+    stderr: ["git grep failed, so nothing is reserved","error: inflate: data stream error (incorrect header check)","error: unable to unpack 2dbccde0a55be6fa4cdcf7ee0452ea0711094baa header"]
+the branch's commit is missing (repo:RD)
+    exit 1, prints "", ledger empty
+    stderr: ["git fetch origin failed twice, so nothing is reserved","fatal: bad object refs/heads/broken","error: /tmp/next-id-recheck-X/origin.git did not send all necessary objects"]
+no file anywhere has the family (drag:DRI)
+    exit 0, prints "drag:DRI-1\n", ledger drag:DRI-1
+    stderr: []
+git writes a trace to standard error (repo:RD)
+    exit 0, prints "repo:RD-16\n", ledger repo:RD-16
+    stderr: []
+the branch's ref file is empty (repo:RD)
+    exit 1, prints "", ledger empty
+    stderr: ["git fetch origin failed twice, so nothing is reserved","fatal: bad object refs/heads/broken","error: /tmp/next-id-recheck-X/origin.git did not send all necessary objects"]
+    for-each-ref: exit 0, stderr ["warning: ignoring broken ref refs/heads/broken"]
+the branch's ref file is damaged (repo:RD)
+    exit 1, prints "", ledger empty
+    stderr: ["git fetch origin failed twice, so nothing is reserved","fatal: bad object refs/heads/broken","error: /tmp/next-id-recheck-X/origin.git did not send all necessary objects"]
+    for-each-ref: exit 0, stderr ["warning: ignoring broken ref refs/heads/broken"]
+the ref file of origin's branch is empty, and the fetch doesn't ask for it (repo:RD)
+    exit 1, prints "", ledger empty
+    stderr: ["git fetch origin failed twice, so nothing is reserved","fatal: bad object refs/remotes/origin/broken","error: /tmp/next-id-recheck-X/origin.git did not send all necessary objects"]
+    for-each-ref: exit 0, stderr ["warning: ignoring broken ref refs/remotes/origin/broken"]
+git may not open the branch's ref file (repo:RD)
+    exit 1, prints "", ledger empty
+    stderr: ["git fetch origin failed twice, so nothing is reserved","fatal: bad object refs/heads/broken","error: /tmp/next-id-recheck-X/origin.git did not send all necessary objects"]
+    for-each-ref: exit 0, stderr ["warning: ignoring broken ref refs/heads/broken"]
+git may not open the directory of the branch's ref (repo:RD)
+    exit 0, prints "repo:RD-2\n", ledger repo:RD-2
+    stderr: []
+the branch's name is not a valid one (repo:RD)
+    exit 1, prints "", ledger empty
+    stderr: ["git fetch origin failed twice, so nothing is reserved","fatal: bad object refs/heads/bro..ken","error: /tmp/next-id-recheck-X/origin.git did not send all necessary objects"]
+    for-each-ref: exit 0, stderr ["warning: ignoring ref with broken name refs/heads/bro..ken"]
+origin/HEAD names a branch that doesn't exist (repo:RD)
+    exit 0, prints "repo:RD-16\n", ledger repo:RD-16
+    stderr: []
+
+== This repository, with the unit's probe dry-run.ts, which reserves nothing
+
+The shared ledger had 221 lines before and after, and its highest number was repo:RD-285.
+
+$ dry-run.ts e6f7bf6a5 repo:RD
+repo:RD-286
+exit 0
+$ dry-run.ts e6f7bf6a5 drag:DRD
+drag:DRD-84
+exit 0
+$ dry-run.ts e6f7bf6a5 drag:DRO
+drag:DRO-24
+exit 0
+$ dry-run.ts e6f7bf6a5 drag:DRI
+drag:DRI-23
+exit 0
+$ dry-run.ts e6f7bf6a5 repo:RD --kill-grep
+git grep failed, so nothing is reserved
+
+exit 1
+
+git grep for repo:RD over the 833 refs: exit 0, 18,975,731 bytes on standard output, 0 on standard error.

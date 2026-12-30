@@ -1,0 +1,24 @@
+Read 2026-12-30 in slot o, on a machine with 18 worktrees. No reading reserved a number.
+
+$ node .plan/next-id-stack-1/probes/headings.ts
+RD: 121347 headings on 821 branches, 18464598 bytes
+DRD: 62582 headings on 821 branches, 6078155 bytes
+Math.max with 124000 arguments: RangeError: Maximum call stack size exceeded
+
+$ node .plan/next-id-stack-1/probes/dry-run.ts c55101975 repo:RD
+file:///tmp/next-id-dry-run-CK5Rut/next-id.ts:273
+const highest = Math.max(
+                     ^
+
+RangeError: Maximum call stack size exceeded
+
+Node.js v26.13.1
+exit 1
+
+$ node .plan/next-id-stack-1/probes/dry-run.ts c55101975 drag:DRD
+drag:DRD-84
+exit 0
+
+$ node .plan/next-id-stack-1/probes/dry-run.ts c55101975 drag:DRD --kill-grep
+drag:DRD-84
+exit 0

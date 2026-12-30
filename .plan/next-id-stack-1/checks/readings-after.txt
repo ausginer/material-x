@@ -1,0 +1,61 @@
+Read 2026-12-30 in slot o, after the repair. No reading reserved a number. The ledger's highest number was repo:RD-283.
+
+$ node .plan/next-id-stack-1/probes/dry-run.ts 59f6dbdb5 repo:RD
+repo:RD-284
+exit 0
+
+$ node .plan/next-id-stack-1/probes/dry-run.ts 59f6dbdb5 drag:DRD
+drag:DRD-84
+exit 0
+
+$ node .plan/next-id-stack-1/probes/dry-run.ts 59f6dbdb5 drag:DRO
+drag:DRO-24
+exit 0
+
+$ node .plan/next-id-stack-1/probes/dry-run.ts 59f6dbdb5 drag:DRI
+drag:DRI-23
+exit 0
+
+$ node .plan/next-id-stack-1/probes/dry-run.ts 59f6dbdb5 drag:DRD --kill-grep
+git grep failed, so nothing is reserved
+
+exit 1
+
+Read 2026-12-30 in slot o, after the fourth change, at 54c24e047. No reading reserved a number in the shared ledger. Its highest number was repo:RD-285, and it had 221 lines before and after.
+
+$ node .plan/next-id-stack-1/probes/dry-run.ts 54c24e047 repo:RD
+repo:RD-286
+exit 0
+
+$ node .plan/next-id-stack-1/probes/dry-run.ts 54c24e047 drag:DRD
+drag:DRD-84
+exit 0
+
+$ node .plan/next-id-stack-1/probes/dry-run.ts 54c24e047 drag:DRO
+drag:DRO-24
+exit 0
+
+$ node .plan/next-id-stack-1/probes/dry-run.ts 54c24e047 drag:DRI
+drag:DRI-23
+exit 0
+
+$ node .plan/next-id-stack-1/probes/dry-run.ts 54c24e047 drag:DRD --kill-grep
+git grep failed, so nothing is reserved
+
+exit 1
+
+In fixture repositories with ledgers of their own:
+
+$ node .plan/reviews/next-id-stack-1/probes/edges.ts . 'grep exits 2' '20,000 branches' '45,000 branches' 'the highest number is in a file whose object is missing'
+grep exits 2
+    exit 1, prints "", ledger empty, 0.3 s
+    stderr: ["git grep failed, so nothing is reserved"]
+20,000 branches
+    exit 0, prints "repo:RD-2\n", ledger "repo:RD-2", 5.7 s
+    stderr: []
+45,000 branches
+    exit 1, prints "", ledger empty, 0.4 s
+    stderr: ["Error: spawn E2BIG"]
+the highest number is in a file whose object is missing
+    exit 1, prints "", ledger empty, 0.3 s
+    stderr: ["git grep failed, so nothing is reserved","error: 'refs/heads/broken:.plan/decisions/RD-15.md': unable to read 2dbccde0a55be6fa4cdcf7ee0452ea0711094baa","error: 'refs/heads/broken:.plan/decisions/RD-15.md': unable to read 2dbccde0a55be6fa4cdcf7ee0452ea0711094baa"]

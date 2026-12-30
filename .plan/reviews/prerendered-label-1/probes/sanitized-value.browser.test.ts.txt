@@ -1,0 +1,13 @@
+import { expect, it } from 'vitest';
+import { server } from 'vitest/browser';
+import '../../src/text-field/text-field.ts';
+it('stale', () => {
+ const out: string[]=[];
+ for (const a of ['name=f value=abc type=number','name=f type=number value=abc','name=f value=" a@b.c " type=email','name=f type=email value=" a@b.c "']) {
+  const f=document.createElement('form'); f.innerHTML='<mx-text-field '+a+'></mx-text-field><input '+a.replace('name=f','name=n')+'>'; document.body.append(f);
+  const e: any=f.firstElementChild; const d=new FormData(f);
+  out.push('@@'+server.browser+' | '+a+' | value='+JSON.stringify(e.value)+' form='+JSON.stringify(d.get('f'))+' populated='+e.matches(':state(populated)')+' | native form='+JSON.stringify(d.get('n')));
+  f.remove();
+ }
+ console.log(out.join('\n')); expect(1).toBe(1);
+});

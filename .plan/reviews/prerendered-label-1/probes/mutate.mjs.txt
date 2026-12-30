@@ -1,0 +1,19 @@
+import { readFileSync, writeFileSync } from 'node:fs';
+// Run it with node from the repository's root, with a mutation's name. Restore with git.
+const R='packages/material-x/src/';
+const sub=(f,...prs)=>{let t=readFileSync(R+f,'utf8');for(const [a,b] of prs){if(!t.includes(a))throw new Error(f+': '+a);t=t.replaceAll(a,b);}writeFileSync(R+f,t);};
+const core='text-field/TextFieldCore.ts',U='core/styles/field/utils.ts',D='text-field/styles/default/main.css.ts',O='text-field/styles/outlined/main.css.ts';
+const T='renderRaisedOutlinedLabel(populated, `${populated} .notched-outline`)';
+const M={
+ 'no-placeholder':()=>sub(core,["this.#input.placeholder = '';",""]),
+ 'state-alone':()=>{sub(D,['renderRaisedLabel(TEXT_SHOWN)',"renderRaisedLabel(':host(:state(populated))')"]);sub(O,[T,"renderRaisedOutlinedLabel(':host([outlined]:state(populated))', ':host([outlined]:state(populated))')"]);},
+ 'state-beside':()=>sub(U,["const conditions = [':host(:focus-within)', populated];","const conditions = [':host(:focus-within)', populated, ':host(:state(populated))'];"],["${gap} {","${gap},\n:host([outlined]:state(populated)) {"],["selectParts([focused, populated]","selectParts([focused, populated, ':host([outlined]:state(populated))']"]),
+ 'gap-by-state':()=>sub(O,[T,"renderRaisedOutlinedLabel(populated, ':host([outlined]:state(populated))')"]),
+ 'outline-before':()=>{for(const f of ['text-field/text-field.tpl.html','text-field/multiline-text-field.tpl.html']){const l=readFileSync(R+f,'utf8').trimEnd().split('\n');if(l.length!==2)throw new Error(f);writeFileSync(R+f,l.reverse().join('\n')+'\n');}},
+ 'no-suffix':()=>sub(U,["selectParts(conditions, '.prefix', '.suffix')","selectParts(conditions, '.prefix')"]),
+ 'order-0':()=>sub('text-field/styles/default/input.styles.css',['order: -1','order: 0']),
+ 'populated-bad-input':()=>sub(core,["'populated', !!this.#input.value)","'populated', !!this.#input.value || this.#input.validity.badInput)"]),
+ 'space':()=>sub(core,["placeholder = ''","placeholder = ' '"]),
+ 'select-by-control':()=>sub('select/styles/default/main.css.ts',["renderRaisedLabel(':host(:state(populated))')","renderRaisedLabel('.input:not(:placeholder-shown) ~')"]),
+};
+M[process.argv[2]]();console.log('applied',process.argv[2]);
