@@ -1,0 +1,67 @@
+import { it } from 'vitest';
+import { server } from 'vitest/browser';
+import { nextFrame } from '../browser.ts';
+import { arranged, boxOf, createCarousel, createItem, finishMotion, holdAt, scrollInline, springsOf } from './carousel.fixtures.ts';
+type Host = 'ancestor' | 'host';
+const r3 = (n: number) => Math.round(n * 1000) / 1000;
+// Each shown box as [start, width], in the carousel's own pixels, by its order.
+function read(carousel: HTMLElement) {
+  const o = carousel.getBoundingClientRect();
+  const k = o.width / carousel.offsetWidth;
+  const rtl = getComputedStyle(carousel).direction === 'rtl';
+  return [...carousel.children].filter((i) => !(i as HTMLElement).hidden).map((i) => {
+    const b = boxOf(i).getBoundingClientRect();
+    return [(rtl ? o.right - b.right : b.left - o.left) / k, b.width / k] as const;
+  }).filter(([s, w]) => s + w > 16.5 && s < carousel.offsetWidth - 16.5);
+}
+const gapOff = (b: ReadonlyArray<readonly [number, number]>, skip = -1) =>
+  Math.max(0, ...b.slice(1).map(([s], i) => (i + 1 === skip || i === skip ? 0 : Math.abs(s - b[i]![0] - b[i]![1] - 8))));
+type Reading = Record<string, ReadonlyArray<readonly [number, number]>>;
+async function run(zoom: number, where: Host, dir: 'ltr' | 'rtl', layout: 'multi-browse' | 'hero' | 'center-aligned-hero') {
+  const { carousel, items } = await createCarousel({ dir, layout });
+  const outer = document.createElement('div');
+  carousel.before(outer); outer.append(carousel);
+  (where === 'host' ? carousel : outer).style.zoom = String(zoom);
+  await arranged(); await arranged();
+  const out: Reading = { rest: read(carousel) };
+  const pitch = carousel.scrollWidth && parseFloat(getComputedStyle(carousel.children[0]!).inlineSize) + 8;
+  carousel.style.scrollSnapType = 'none';
+  for (const s of [0.5, 2.25, 4]) { await scrollInline(carousel, s * pitch); out['stop ' + s] = read(carousel); }
+  carousel.style.removeProperty('scroll-snap-type'); await arranged();
+  // A motion from rest, one from a speed, and the scroll during it.
+  items[4]!.remove(); await arranged();
+  for (const ms of [0, 40, 120, 250]) { await holdAt(carousel, ms); out['removed ' + ms] = read(carousel); }
+  await holdAt(carousel, 40);
+  carousel.setAttribute('largemaxwidth', '130'); await arranged();
+  for (const ms of [0, 40, 120]) { await holdAt(carousel, ms); out['then narrower ' + ms] = read(carousel); }
+  carousel.style.scrollSnapType = 'none';
+  carousel.scrollBy({ left: (dir === 'rtl' ? -1 : 1) * 70, behavior: 'instant' }); await arranged();
+  await holdAt(carousel, 40); out['scrolled in it'] = read(carousel);
+  await finishMotion(carousel); await arranged(); out['end'] = read(carousel);
+  // A motion that runs by itself: the greatest gap off 8 in any frame.
+  carousel.removeAttribute('largemaxwidth'); await arranged();
+  let free = 0; let frames = 0;
+  while (springsOf(carousel).some((s) => s.playState === 'running') && frames < 200) { free = Math.max(free, gapOff(read(carousel))); frames++; await nextFrame(); }
+  outer.remove();
+  return { out, free: r3(free), frames };
+}
+it('zoom', async () => {
+  const lines: string[] = [];
+  for (const layout of ['multi-browse', 'hero', 'center-aligned-hero'] as const)
+  for (const dir of ['ltr', 'rtl'] as const) {
+    const plain = await run(1, 'ancestor', dir, layout);
+    lines.push('PLAIN ' + layout + ' ' + dir + ' ' + JSON.stringify(Object.fromEntries(Object.entries(plain.out).map(([k, v]) => [k, v.map((b) => b.map(r3))]))));
+    for (const where of ['ancestor', 'host'] as const) for (const zoom of [0.75, 1.5, 2]) {
+      const z = await run(zoom, where, dir, layout);
+      let worst = 0; let at = ''; let rest = 0; let counts = '';
+      for (const [k, boxes] of Object.entries(plain.out)) {
+        const other = z.out[k]!;
+        if (other.length !== boxes.length) counts += ' ' + k + ':' + boxes.length + '/' + other.length;
+        boxes.forEach((b, i) => { if (!other[i] || other.length !== boxes.length) return; const d = Math.max(Math.abs(b[0] - other[i]![0]), Math.abs(b[1] - other[i]![1])); if (/^(rest|stop|end)/u.test(k)) rest = Math.max(rest, d); else if (d > worst) { worst = d; at = k; } });
+      }
+      const gaps = Math.max(...Object.values(z.out).map((b) => gapOff(b)));
+      lines.push(layout + ' ' + dir + ' zoom ' + zoom + ' on the ' + where + ': rest ' + rest.toFixed(2) + ', motion ' + worst.toFixed(2) + ' (' + at + '), gap off 8 ' + gaps.toFixed(2) + ', free motion gap off 8 ' + z.free + ' in ' + z.frames + ' frames' + (counts && ', COUNTS' + counts));
+    }
+  }
+  throw new Error('PROBE ' + server.browser + '\n' + lines.join('\n') + '\nENDPROBE');
+}, 240_000);

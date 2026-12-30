@@ -1,0 +1,388 @@
+Readings of 2026-12-28 of the repair after the feature proof, with main at 6e7add69e merged. Playwright's three engines, one at a time.
+
+# 1. The review's probe of the scroll position, ../reviews/slotted-focus-1/probes/sheet-scroll.browser.test.ts.txt
+
+## chromium, this repair
+64 | documented | from 0 | close button
+    0->0 max 0 x closed 0 ; again 0->0 max 0 x closed 0
+64 | documented | from 0 | text alone
+    0->0 max 0 mx-side-sheet closed 0 ; again 0->0 max 0 mx-side-sheet closed 0
+64 | documented | from 30 | close button
+    30->30 max 30 x closed 30 ; again 30->30 max 30 x closed 30
+64 | documented | from 30 | text alone
+    30->30 max 30 mx-side-sheet closed 30 ; again 30->30 max 30 mx-side-sheet closed 30
+64 | window | from 0 | close button
+    0->0 max 0 x closed 0 ; again 0->0 max 0 x closed 0
+64 | window | from 0 | text alone
+    0->0 max 0 mx-side-sheet closed 0 ; again 0->0 max 0 mx-side-sheet closed 0
+64 | window | from 30 | close button
+    30->30 max 30 x closed 30 ; again 30->30 max 30 x closed 30
+64 | window | from 30 | text alone
+    30->30 max 30 mx-side-sheet closed 30 ; again 30->30 max 30 mx-side-sheet closed 30
+64 | short | from 0 | close button
+    0->0 max 0 x closed 0 ; again 0->0 max 0 x closed 0
+64 | short | from 0 | text alone
+    0->0 max 0 mx-side-sheet closed 0 ; again 0->0 max 0 mx-side-sheet closed 0
+64 | short | from 30 | close button
+    30->30 max 30 x closed 30 ; again 30->30 max 30 x closed 30
+64 | short | from 30 | text alone
+    30->30 max 30 mx-side-sheet closed 30 ; again 30->30 max 30 mx-side-sheet closed 30
+64 | scroller | from 0 | close button
+    0->0 max 0 x closed 0 ; again 0->0 max 0 x closed 0
+64 | scroller | from 0 | text alone
+    0->0 max 0 mx-side-sheet closed 0 ; again 0->0 max 0 mx-side-sheet closed 0
+64 | scroller | from 30 | close button
+    30->30 max 30 x closed 30 ; again 30->30 max 30 x closed 30
+64 | scroller | from 30 | text alone
+    30->30 max 30 mx-side-sheet closed 30 ; again 30->30 max 30 mx-side-sheet closed 30
+300 | documented | from 0 | close button
+    0->0 max 0 x closed 0 ; again 0->0 max 0 x closed 0
+300 | documented | from 0 | text alone
+    0->0 max 0 mx-side-sheet closed 0 ; again 0->0 max 0 mx-side-sheet closed 0
+300 | documented | from 30 | close button
+    30->30 max 30 x closed 30 ; again 30->30 max 30 x closed 30
+300 | documented | from 30 | text alone
+    30->30 max 30 mx-side-sheet closed 30 ; again 30->30 max 30 mx-side-sheet closed 30
+300 | window | from 0 | close button
+    0->0 max 0 x closed 0 ; again 0->0 max 0 x closed 0
+300 | window | from 0 | text alone
+    0->0 max 0 mx-side-sheet closed 0 ; again 0->0 max 0 mx-side-sheet closed 0
+300 | window | from 30 | close button
+    30->30 max 30 x closed 30 ; again 30->30 max 30 x closed 30
+300 | window | from 30 | text alone
+    30->30 max 30 mx-side-sheet closed 30 ; again 30->30 max 30 mx-side-sheet closed 30
+300 | short | from 0 | close button
+    0->0 max 0 x closed 0 ; again 0->0 max 0 x closed 0
+300 | short | from 0 | text alone
+    0->0 max 0 mx-side-sheet closed 0 ; again 0->0 max 0 mx-side-sheet closed 0
+300 | short | from 30 | close button
+    30->30 max 30 x closed 30 ; again 30->30 max 30 x closed 30
+300 | short | from 30 | text alone
+    30->30 max 30 mx-side-sheet closed 30 ; again 30->30 max 30 mx-side-sheet closed 30
+300 | scroller | from 0 | close button
+    0->0 max 0 x closed 0 ; again 0->0 max 0 x closed 0
+300 | scroller | from 0 | text alone
+    0->0 max 0 mx-side-sheet closed 0 ; again 0->0 max 0 mx-side-sheet closed 0
+300 | scroller | from 30 | close button
+    30->30 max 30 x closed 30 ; again 30->30 max 30 x closed 30
+300 | scroller | from 30 | text alone
+    30->30 max 30 mx-side-sheet closed 30 ; again 30->30 max 30 mx-side-sheet closed 30
+
+## firefox, this repair
+64 | documented | from 0 | close button
+    0->0 max 0 x closed 0 ; again 0->0 max 0 x closed 0
+64 | documented | from 0 | text alone
+    0->0 max 0 mx-side-sheet closed 0 ; again 0->0 max 0 mx-side-sheet closed 0
+64 | documented | from 30 | close button
+    30->30 max 30 x closed 30 ; again 30->30 max 30 x closed 30
+64 | documented | from 30 | text alone
+    30->30 max 30 mx-side-sheet closed 30 ; again 30->30 max 30 mx-side-sheet closed 30
+64 | window | from 0 | close button
+    0->0 max 0 x closed 0 ; again 0->0 max 0 x closed 0
+64 | window | from 0 | text alone
+    0->0 max 0 mx-side-sheet closed 0 ; again 0->0 max 0 mx-side-sheet closed 0
+64 | window | from 30 | close button
+    30->30 max 30 x closed 30 ; again 30->30 max 30 x closed 30
+64 | window | from 30 | text alone
+    30->30 max 30 mx-side-sheet closed 30 ; again 30->30 max 30 mx-side-sheet closed 30
+64 | short | from 0 | close button
+    0->0 max 0 x closed 0 ; again 0->0 max 0 x closed 0
+64 | short | from 0 | text alone
+    0->0 max 0 mx-side-sheet closed 0 ; again 0->0 max 0 mx-side-sheet closed 0
+64 | short | from 30 | close button
+    30->30 max 30 x closed 30 ; again 30->30 max 30 x closed 30
+64 | short | from 30 | text alone
+    30->30 max 30 mx-side-sheet closed 30 ; again 30->30 max 30 mx-side-sheet closed 30
+64 | scroller | from 0 | close button
+    0->0 max 0 x closed 0 ; again 0->0 max 0 x closed 0
+64 | scroller | from 0 | text alone
+    0->0 max 0 mx-side-sheet closed 0 ; again 0->0 max 0 mx-side-sheet closed 0
+64 | scroller | from 30 | close button
+    30->30 max 30 x closed 30 ; again 30->30 max 30 x closed 30
+64 | scroller | from 30 | text alone
+    30->30 max 30 mx-side-sheet closed 30 ; again 30->30 max 30 mx-side-sheet closed 30
+300 | documented | from 0 | close button
+    0->0 max 0 x closed 0 ; again 0->0 max 0 x closed 0
+300 | documented | from 0 | text alone
+    0->0 max 0 mx-side-sheet closed 0 ; again 0->0 max 0 mx-side-sheet closed 0
+300 | documented | from 30 | close button
+    30->30 max 30 x closed 30 ; again 30->30 max 30 x closed 30
+300 | documented | from 30 | text alone
+    30->30 max 30 mx-side-sheet closed 30 ; again 30->30 max 30 mx-side-sheet closed 30
+300 | window | from 0 | close button
+    0->0 max 0 x closed 0 ; again 0->0 max 0 x closed 0
+300 | window | from 0 | text alone
+    0->0 max 0 mx-side-sheet closed 0 ; again 0->0 max 0 mx-side-sheet closed 0
+300 | window | from 30 | close button
+    30->30 max 30 x closed 30 ; again 30->30 max 30 x closed 30
+300 | window | from 30 | text alone
+    30->30 max 30 mx-side-sheet closed 30 ; again 30->30 max 30 mx-side-sheet closed 30
+300 | short | from 0 | close button
+    0->0 max 0 x closed 0 ; again 0->0 max 0 x closed 0
+300 | short | from 0 | text alone
+    0->0 max 0 mx-side-sheet closed 0 ; again 0->0 max 0 mx-side-sheet closed 0
+300 | short | from 30 | close button
+    30->30 max 30 x closed 30 ; again 30->30 max 30 x closed 30
+300 | short | from 30 | text alone
+    30->30 max 30 mx-side-sheet closed 30 ; again 30->30 max 30 mx-side-sheet closed 30
+300 | scroller | from 0 | close button
+    0->0 max 0 x closed 0 ; again 0->0 max 0 x closed 0
+300 | scroller | from 0 | text alone
+    0->0 max 0 mx-side-sheet closed 0 ; again 0->0 max 0 mx-side-sheet closed 0
+300 | scroller | from 30 | close button
+    30->30 max 30 x closed 30 ; again 30->30 max 30 x closed 30
+300 | scroller | from 30 | text alone
+    30->30 max 30 mx-side-sheet closed 30 ; again 30->30 max 30 mx-side-sheet closed 30
+
+## webkit, this repair
+64 | documented | from 0 | close button
+    0->0 max 0 x closed 0 ; again 0->0 max 0 x closed 0
+64 | documented | from 0 | text alone
+    0->0 max 0 mx-side-sheet closed 0 ; again 0->0 max 0 mx-side-sheet closed 0
+64 | documented | from 30 | close button
+    30->30 max 30 x closed 30 ; again 30->30 max 30 x closed 30
+64 | documented | from 30 | text alone
+    30->30 max 30 mx-side-sheet closed 30 ; again 30->30 max 30 mx-side-sheet closed 30
+64 | window | from 0 | close button
+    0->0 max 0 x closed 0 ; again 0->0 max 0 x closed 0
+64 | window | from 0 | text alone
+    0->0 max 0 mx-side-sheet closed 0 ; again 0->0 max 0 mx-side-sheet closed 0
+64 | window | from 30 | close button
+    30->30 max 30 x closed 30 ; again 30->30 max 30 x closed 30
+64 | window | from 30 | text alone
+    30->30 max 30 mx-side-sheet closed 30 ; again 30->30 max 30 mx-side-sheet closed 30
+64 | short | from 0 | close button
+    0->0 max 0 x closed 0 ; again 0->0 max 0 x closed 0
+64 | short | from 0 | text alone
+    0->0 max 0 mx-side-sheet closed 0 ; again 0->0 max 0 mx-side-sheet closed 0
+64 | short | from 30 | close button
+    30->30 max 30 x closed 30 ; again 30->30 max 30 x closed 30
+64 | short | from 30 | text alone
+    30->30 max 30 mx-side-sheet closed 30 ; again 30->30 max 30 mx-side-sheet closed 30
+64 | scroller | from 0 | close button
+    0->0 max 0 x closed 0 ; again 0->0 max 0 x closed 0
+64 | scroller | from 0 | text alone
+    0->0 max 0 mx-side-sheet closed 0 ; again 0->0 max 0 mx-side-sheet closed 0
+64 | scroller | from 30 | close button
+    30->30 max 30 x closed 30 ; again 30->30 max 30 x closed 30
+64 | scroller | from 30 | text alone
+    30->30 max 30 mx-side-sheet closed 30 ; again 30->30 max 30 mx-side-sheet closed 30
+300 | documented | from 0 | close button
+    0->0 max 0 x closed 0 ; again 0->0 max 0 x closed 0
+300 | documented | from 0 | text alone
+    0->0 max 0 mx-side-sheet closed 0 ; again 0->0 max 0 mx-side-sheet closed 0
+300 | documented | from 30 | close button
+    30->30 max 30 x closed 30 ; again 30->30 max 30 x closed 30
+300 | documented | from 30 | text alone
+    30->30 max 30 mx-side-sheet closed 30 ; again 30->30 max 30 mx-side-sheet closed 30
+300 | window | from 0 | close button
+    0->0 max 0 x closed 0 ; again 0->0 max 0 x closed 0
+300 | window | from 0 | text alone
+    0->0 max 0 mx-side-sheet closed 0 ; again 0->0 max 0 mx-side-sheet closed 0
+300 | window | from 30 | close button
+    30->30 max 30 x closed 30 ; again 30->30 max 30 x closed 30
+300 | window | from 30 | text alone
+    30->30 max 30 mx-side-sheet closed 30 ; again 30->30 max 30 mx-side-sheet closed 30
+300 | short | from 0 | close button
+    0->0 max 0 x closed 0 ; again 0->0 max 0 x closed 0
+300 | short | from 0 | text alone
+    0->0 max 0 mx-side-sheet closed 0 ; again 0->0 max 0 mx-side-sheet closed 0
+300 | short | from 30 | close button
+    30->30 max 30 x closed 30 ; again 30->30 max 30 x closed 30
+300 | short | from 30 | text alone
+    30->30 max 30 mx-side-sheet closed 30 ; again 30->30 max 30 mx-side-sheet closed 30
+300 | scroller | from 0 | close button
+    0->0 max 0 x closed 0 ; again 0->0 max 0 x closed 0
+300 | scroller | from 0 | text alone
+    0->0 max 0 mx-side-sheet closed 0 ; again 0->0 max 0 mx-side-sheet closed 0
+300 | scroller | from 30 | close button
+    30->30 max 30 x closed 30 ; again 30->30 max 30 x closed 30
+300 | scroller | from 30 | text alone
+    30->30 max 30 mx-side-sheet closed 30 ; again 30->30 max 30 mx-side-sheet closed 30
+
+# 2. probes/chip-removal.browser.test.ts.txt
+
+## chromium, this repair
+open, remove | mx-dialog | showModal
+    fired=true active=b [in , in b]
+open, remove | mx-bottom-sheet | showModal
+    fired=true active=b [in , in b]
+open, remove | mx-bottom-sheet | show
+    fired=true active=b [in , in b]
+open, remove | mx-side-sheet | showModal
+    fired=true active=b [in , in b]
+open, remove | mx-side-sheet | show
+    fired=true active=b [in b]
+remove, open | mx-dialog | showModal
+    fired=true active=b [in , in b]
+remove, open | mx-bottom-sheet | showModal
+    fired=true active=b [in , in b]
+remove, open | mx-bottom-sheet | show
+    fired=true active=b [in , in b]
+remove, open | mx-side-sheet | showModal
+    fired=true active=b [in , in b]
+remove, open | mx-side-sheet | show
+    fired=true active=b [in b]
+open, await, remove | mx-dialog | showModal
+    fired=true active=b [in , in b]
+open, await, remove | mx-bottom-sheet | showModal
+    fired=true active=b [in , in b]
+open, await, remove | mx-bottom-sheet | show
+    fired=true active=b [in , in b]
+open, await, remove | mx-side-sheet | showModal
+    fired=true active=b [in , in b]
+open, await, remove | mx-side-sheet | show
+    fired=true active=b [in b]
+
+## firefox, this repair
+open, remove | mx-dialog | showModal
+    fired=true active=b [in , in b]
+open, remove | mx-bottom-sheet | showModal
+    fired=true active=b [in , in b]
+open, remove | mx-bottom-sheet | show
+    fired=true active=b [in , in b]
+open, remove | mx-side-sheet | showModal
+    fired=true active=b [in , in b]
+open, remove | mx-side-sheet | show
+    fired=true active=b [in b]
+remove, open | mx-dialog | showModal
+    fired=true active=b [in , in b]
+remove, open | mx-bottom-sheet | showModal
+    fired=true active=b [in , in b]
+remove, open | mx-bottom-sheet | show
+    fired=true active=b [in , in b]
+remove, open | mx-side-sheet | showModal
+    fired=true active=b [in , in b]
+remove, open | mx-side-sheet | show
+    fired=true active=b [in b]
+open, await, remove | mx-dialog | showModal
+    fired=true active=b [in , in b]
+open, await, remove | mx-bottom-sheet | showModal
+    fired=true active=b [in , in b]
+open, await, remove | mx-bottom-sheet | show
+    fired=true active=b [in , in b]
+open, await, remove | mx-side-sheet | showModal
+    fired=true active=b [in , in b]
+open, await, remove | mx-side-sheet | show
+    fired=true active=b [in b]
+
+## webkit, this repair
+open, remove | mx-dialog | showModal
+    fired=true active=b [in , in b]
+open, remove | mx-bottom-sheet | showModal
+    fired=true active=b [in , in b]
+open, remove | mx-bottom-sheet | show
+    fired=true active=b [in , in b]
+open, remove | mx-side-sheet | showModal
+    fired=true active=b [in , in b]
+open, remove | mx-side-sheet | show
+    fired=true active=b [in b]
+remove, open | mx-dialog | showModal
+    fired=true active=b [in , in b]
+remove, open | mx-bottom-sheet | showModal
+    fired=true active=b [in , in b]
+remove, open | mx-bottom-sheet | show
+    fired=true active=b [in , in b]
+remove, open | mx-side-sheet | showModal
+    fired=true active=b [in , in b]
+remove, open | mx-side-sheet | show
+    fired=true active=b [in b]
+open, await, remove | mx-dialog | showModal
+    fired=true active=b [in , in b]
+open, await, remove | mx-bottom-sheet | showModal
+    fired=true active=b [in , in b]
+open, await, remove | mx-bottom-sheet | show
+    fired=true active=b [in , in b]
+open, await, remove | mx-side-sheet | showModal
+    fired=true active=b [in , in b]
+open, await, remove | mx-side-sheet | show
+    fired=true active=b [in b]
+
+# 3. Mutations, on the behavior files of the three elements, and the first three on that of mx-side-sheet alone
+
+contentInert: the content inert at the opening of the standard side sheet
+dialogScrolls: the dialog's focus() without preventScroll
+neverScrolls: each slotted element's focus() with preventScroll
+base: no inert element, as at the base
+dialogInert: the dialog inert at every opening
+dialogFocus: no inert element, and the dialog's focus() right after the native opening
+frameFocused: every frame counts as focused
+
+## contentInert chromium
+passed 92, failed 3, skipped 0
+    side-sheet should keep the page where it is when the close button in view gets the focus, in a sticky column
+    side-sheet should keep the page where it is when the close button in view gets the focus, in a sticky column with a transform
+    side-sheet should keep the page where it is when the sheet itself gets the focus
+
+## dialogScrolls chromium
+passed 94, failed 1, skipped 0
+    side-sheet should keep the page where it is when the sheet itself gets the focus
+
+## neverScrolls chromium
+passed 94, failed 1, skipped 0
+    side-sheet should bring an action with autofocus below the window’s edge into view
+
+## contentInert firefox
+passed 89, failed 0, skipped 6
+
+
+## dialogScrolls firefox
+passed 89, failed 0, skipped 6
+
+
+## neverScrolls firefox
+passed 88, failed 1, skipped 6
+    side-sheet should bring an action with autofocus below the window’s edge into view
+
+## contentInert webkit
+passed 86, failed 1, skipped 8
+    side-sheet should keep the page where it is when the sheet itself gets the focus
+
+## dialogScrolls webkit
+passed 86, failed 1, skipped 8
+    side-sheet should keep the page where it is when the sheet itself gets the focus
+
+## neverScrolls webkit
+passed 86, failed 1, skipped 8
+    side-sheet should bring an action with autofocus below the window’s edge into view
+
+## base chromium
+passed 264, failed 16, skipped 0
+    bottom-sheet a modal sheet should focus the button after a page’s element that has a button in it
+    bottom-sheet a modal sheet should focus the button after a page’s element that has a frame in it
+    bottom-sheet a modal sheet should focus the dialog around a page’s element alone that has a button in it
+    bottom-sheet a standard sheet should focus the button after a page’s element that has a button in it
+    bottom-sheet a standard sheet should focus the button after a page’s element that has a frame in it
+    bottom-sheet a standard sheet should focus the dialog around a page’s element alone that has a button in it
+    dialog should focus the button after a page’s element that has a button in it
+    dialog should focus the button after a page’s element that has a frame in it
+    dialog should focus the dialog around a page’s element alone that has a button in it
+    side-sheet a modal sheet should focus the button after a page’s element that has a button in it
+    side-sheet a modal sheet should focus the button after a page’s element that has a frame in it
+    side-sheet a modal sheet should focus the dialog around a page’s element alone that has a button in it
+    side-sheet a standard sheet should focus the button after a page’s element that has a button in it
+    side-sheet a standard sheet should focus the button after a page’s element that has a frame in it
+    side-sheet a standard sheet should focus the dialog around a page’s element alone that has a button in it
+    side-sheet should keep the page where it is when the sheet itself gets the focus
+
+## dialogInert chromium
+passed 278, failed 2, skipped 0
+    bottom-sheet a modal sheet should take the focus from the opener, whose blur event names the sheet
+    bottom-sheet a standard sheet should take the focus from the opener, whose blur event names the sheet
+
+## dialogFocus chromium
+passed 274, failed 6, skipped 0
+    bottom-sheet a modal sheet should focus a text field with no blur event on it
+    bottom-sheet a standard sheet should focus a text field with no blur event on it
+    dialog should focus a text field with no blur event on it
+    side-sheet a modal sheet should focus a text field with no blur event on it
+    side-sheet a standard sheet should focus a text field with no blur event on it
+    side-sheet should keep the page where it is when the sheet itself gets the focus
+
+## frameFocused chromium
+passed 275, failed 5, skipped 0
+    bottom-sheet a modal sheet should focus the button before a hidden frame with autofocus, and no other slotted element
+    bottom-sheet a standard sheet should focus the button before a hidden frame with autofocus, and no other slotted element
+    dialog should focus the button before a hidden frame with autofocus, and no other slotted element
+    side-sheet a modal sheet should focus the button before a hidden frame with autofocus, and no other slotted element
+    side-sheet a standard sheet should focus the button before a hidden frame with autofocus, and no other slotted element

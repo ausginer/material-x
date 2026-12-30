@@ -1,0 +1,198 @@
+// The slider's name beside an oracle that doesn't use a flattened read, for
+// static fixtures and for changes at run time. No step focuses the slider.
+import { it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import '../src/slider/slider.ts';
+
+const out: string[] = [];
+let wrong = 0;
+let total = 0;
+const settle = () => new Promise<void>((r) => requestAnimationFrame(() => setTimeout(r, 0)));
+const later = () => new Promise<void>((r) => setTimeout(r, 20));
+const inShadow = (n: Node) => n.getRootNode() instanceof ShadowRoot;
+const mk = (tag: string, attrs: Record<string, string> = {}, ...kids: (Node | string)[]) => {
+  const e = document.createElement(tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]!);
+  e.append(...kids);
+  return e;
+};
+/** The nodes that reach a slot, from the assigned nodes and the fallback alone. */
+const reach = (slot: HTMLSlotElement, own = false): Node[] => {
+  const a = slot.assignedNodes();
+  const list = a.length || own ? a : [...slot.childNodes].filter((n) => n.nodeType === 1 || n.nodeType === 3);
+  return list.flatMap((n) => (n instanceof HTMLSlotElement && inShadow(n) ? reach(n) : [n]));
+};
+const root = (s: Element) => s.shadowRoot!;
+const input = (s: Element) => root(s).querySelector('input')!;
+const nameOf = (e: Element, s: Element) => (e === root(s).querySelector('.label') ? 'SLOT' : e.localName === 'label' ? 'LABEL' : e.id || e.localName);
+const read = (s: Element) => {
+  const i = input(s);
+  const by = i.ariaLabelledByElements;
+  return by ? by.map((e) => nameOf(e, s)).join('+') || 'EMPTY LIST' : 'aria:' + (i.getAttribute('aria-label') ?? '');
+};
+const oracle = (s: HTMLElement) => {
+  const by = s.ariaLabelledByElements;
+  if (by?.length) return by.map((e) => nameOf(e, s)).join('+');
+  if (reach(root(s).querySelector<HTMLSlotElement>('slot[name=label]')!, true).length) return 'SLOT';
+  if (s.ariaLabel?.trim()) return 'aria:' + s.ariaLabel;
+  const scope = s.getRootNode() as Document | ShadowRoot;
+  const labels = [...scope.querySelectorAll('label')].filter((l) => (l.htmlFor ? l.htmlFor === s.id : l.contains(s)));
+  return labels.length ? labels.map(() => 'LABEL').join('+') : 'aria:' + (s.ariaLabel ?? '');
+};
+const check = (what: string, s: HTMLElement, say = false) => {
+  total += 1;
+  const got = read(s);
+  const want = oracle(s);
+  if (got !== want) { wrong += 1; out.push('WRONG ' + what + ': ' + got + ', expected ' + want); }
+  else if (say) out.push('ok    ' + what + ': ' + got);
+};
+
+const CONTENT: Record<string, () => { fallback: Node[]; light: Node[] }> = {
+  empty: () => ({ fallback: [], light: [] }),
+  element: () => ({ fallback: [], light: [mk('span', { slot: 'label' }, 'N')] }),
+  'an empty element': () => ({ fallback: [], light: [mk('span', { slot: 'label' })] }),
+  'content of another slot': () => ({ fallback: [], light: [mk('span', { slot: 'other' }, 'N')] }),
+  'text without a slot': () => ({ fallback: [], light: [new Text('N')] }),
+  'fallback text': () => ({ fallback: [new Text('N')], light: [] }),
+  'fallback white space': () => ({ fallback: [new Text('\n  ')], light: [] }),
+  'fallback element': () => ({ fallback: [mk('b', {}, 'N')], light: [] }),
+  'a comment alone': () => ({ fallback: [new Comment('N')], light: [] }),
+  'an empty slot in the fallback': () => ({ fallback: [mk('slot', { name: 'alt' })], light: [] }),
+  'a filled slot in the fallback': () => ({ fallback: [mk('slot', { name: 'alt' })], light: [mk('span', { slot: 'alt' }, 'N')] }),
+};
+const SOURCES = ['none', 'for', 'around', 'two labels', 'aria-label', 'aria-label and for', 'white aria-label and for', 'aria-labelledby and for'] as const;
+const ORDERS = ['in the usual order', 'filled after the insertion', 'built before, outside the document', 'built before, in the document', 'parsed with shadow roots'] as const;
+
+const build = async (order: string, depth: number, content: string, source: string, mode: ShadowRootMode) => {
+  const { fallback, light } = CONTENT[content]!();
+  const s = mk('mx-slider', { id: 'slider' });
+  if (source.includes('aria-label and')) s.setAttribute('aria-label', source.startsWith('white') ? ' ' : 'A');
+  if (source === 'aria-label') s.setAttribute('aria-label', 'A');
+  if (source.startsWith('aria-labelledby')) s.setAttribute('aria-labelledby', 'ref');
+  const early = order.startsWith('built before');
+  const slot = (last: boolean) => mk('slot', { name: 'label', slot: 'label' }, ...(last ? fallback : []));
+  s.append(slot(depth === 1));
+  if (early) {
+    if (order.endsWith('in the document')) document.body.append(s);
+    await later();
+  }
+  let wrapper = mk('div');
+  const put = (w: Element, ...n: Node[]) => w.attachShadow({ mode }).append(...n);
+  const beside: Node[] = [];
+  if (/for$/.test(source) || source === 'two labels') beside.push(mk('label', { for: 'slider' }, 'L'));
+  if (source === 'two labels') beside.push(mk('label', { for: 'slider' }, 'M'));
+  if (source.startsWith('aria-labelledby')) beside.push(mk('span', { id: 'ref' }, 'R'));
+  const placed = source === 'around' ? mk('label', {}, s) : s;
+  if (early) document.body.append(wrapper);
+  put(wrapper, ...beside, placed);
+  for (let d = 2; d <= depth; d++) {
+    wrapper.append(slot(d === depth));
+    const outer = mk('div');
+    wrapper.replaceWith(outer);
+    if (!outer.isConnected && early) document.body.append(outer);
+    put(outer, wrapper);
+    wrapper = outer;
+  }
+  if (order === 'filled after the insertion') {
+    document.body.append(wrapper);
+    await settle();
+    check([order, depth, content, source, mode, 'before'].join(', '), s);
+    wrapper.append(...light);
+  } else {
+    wrapper.append(...light);
+    document.body.append(wrapper);
+  }
+  await settle();
+  return { s, wrapper };
+};
+
+it('static', async () => {
+  for (const order of ORDERS.slice(0, 4)) for (const depth of [1, 2, 3]) for (const content of Object.keys(CONTENT)) for (const source of SOURCES) for (const mode of depth === 2 ? (['open', 'closed'] as const) : (['open'] as const)) {
+    const { s, wrapper } = await build(order, depth, content, source, mode);
+    check([order, depth, content, source, mode].join(', '), s, order === 'built before, outside the document' && depth === 1 && ['for', 'aria-label and for'].includes(source));
+    wrapper.remove();
+  }
+  out.push('static readings ' + total + ', wrong ' + wrong);
+  const t0 = total, w0 = wrong;
+  // Declarative shadow trees, and a slider that is defined later is the same path.
+  for (const fallback of ['', 'N', ' ']) for (const light of ['', '<b slot=label>N</b>']) for (const aria of ['', ' aria-label=A']) {
+    const box = mk('div');
+    (box as any).setHTMLUnsafe('<div><template shadowrootmode=open><label for=slider>L</label><mx-slider id=slider' + aria + '><slot name=label slot=label>' + fallback + '</slot></mx-slider></template>' + light + '</div>');
+    document.body.append(box);
+    await settle();
+    check('declarative "' + fallback + '" ' + light + aria, box.firstElementChild!.shadowRoot!.querySelector('mx-slider')!, true);
+    box.remove();
+  }
+  out.push('declarative readings ' + (total - t0) + ', wrong ' + (wrong - w0));
+}, 300000);
+
+it('dynamic', async () => {
+  const t0 = total, w0 = wrong;
+  for (const depth of [1, 2]) for (const aria of [false, true]) {
+    const { s, wrapper } = await build('in the usual order', depth, 'empty', aria ? 'aria-label and for' : 'for', 'open');
+    let outerSlot = s.querySelector('slot')!;
+    if (depth === 2) outerSlot = wrapper.shadowRoot!.querySelector<HTMLSlotElement>('div > slot')!;
+    const inner = s.querySelector('slot')!;
+    const steps: [string, () => unknown][] = [
+      ['content is added', () => wrapper.append(mk('span', { slot: 'label', class: 'c' }, 'N'))],
+      ['its text goes', () => { wrapper.querySelector('.c')!.textContent = ''; }],
+      ['its slot is another', () => wrapper.querySelector('.c')!.setAttribute('slot', 'x')],
+      ['the forwarded slot is renamed to it', () => outerSlot.setAttribute('name', 'x')],
+      ['and renamed back', () => outerSlot.setAttribute('name', 'label')],
+      ['its slot is the label', () => wrapper.querySelector('.c')!.setAttribute('slot', 'label')],
+      ['a second one is added', () => wrapper.append(mk('i', { slot: 'label', class: 'd' }, 'N'))],
+      ['the first goes', () => wrapper.querySelector('.c')!.remove()],
+      ['the second goes', () => wrapper.querySelector('.d')!.remove()],
+      ['fallback text is added', () => outerSlot.append('N')],
+      ['content over the fallback', () => wrapper.append(mk('span', { slot: 'label', class: 'c' }, 'N'))],
+      ['the fallback goes under content', () => outerSlot.replaceChildren()],
+      ['the content goes', () => wrapper.querySelector('.c')!.remove()],
+      ['fallback element is added', () => outerSlot.append(mk('b', {}, 'N'))],
+      ['and goes', () => outerSlot.replaceChildren()],
+      ['an empty slot in the fallback', () => outerSlot.append(mk('slot', { name: 'alt' }))],
+      ['which is filled', () => wrapper.append(mk('span', { slot: 'alt', class: 'c' }, 'N'))],
+      ['and emptied', () => wrapper.querySelector('.c')!.remove()],
+      ['and goes', () => outerSlot.replaceChildren()],
+      ['a label of the slider itself is added', () => s.append(mk('span', { slot: 'label', class: 'own' }, 'N'))],
+      ['the forwarded slot goes', () => inner.remove()],
+      ["the slider's own label goes", () => s.querySelector('.own')!.remove()],
+      ['the empty forwarded slot comes back', () => s.append(inner)],
+      ['the forwarded slot moves to no slot', () => inner.removeAttribute('slot')],
+      ['and back', () => { inner.slot = 'label'; }],
+      ['the wrapper leaves and returns', () => { wrapper.remove(); document.body.append(wrapper); }],
+      ['the wrapper is filled while it is out', async () => { wrapper.remove(); wrapper.append(mk('span', { slot: 'label', class: 'c' }, 'N')); await later(); document.body.append(wrapper); }],
+      ['the wrapper is emptied while it is out', async () => { wrapper.remove(); wrapper.querySelector('.c')!.remove(); await later(); document.body.append(wrapper); }],
+      ['the slider leaves the shadow tree', () => document.body.append(s)],
+      ['and returns to it', () => { wrapper.shadowRoot!.append(s); }],
+      ['it moves to a filled wrapper', () => { const w = mk('div', { class: 'w2' }, mk('span', { slot: 'label' }, 'N')); document.body.append(w); w.attachShadow({ mode: 'open' }).append(s); }],
+      ['and to an empty one', () => { const w = mk('div', { class: 'w2' }); document.body.append(w); w.attachShadow({ mode: 'open' }).append(mk('label', { for: 'slider' }, 'L'), s); }],
+      ['moveBefore() to the document', () => ('moveBefore' in document.body ? (document.body as any).moveBefore(s, null) : document.body.append(s))],
+      ['moveBefore() to the empty wrapper', () => { const r = document.querySelectorAll('.w2')[1]!.shadowRoot!; if ('moveBefore' in r) (r as any).moveBefore(s, null); else (r as any).append(s); }],
+    ];
+    for (const [what, step] of steps) {
+      await step();
+      await settle();
+      check(['step', depth, aria ? 'aria-label' : 'label', what].join(', '), s, depth === 1 && !aria);
+    }
+    if (document.activeElement !== document.body) out.push('FOCUS moved');
+    wrapper.remove(); s.remove(); document.querySelectorAll('.w2').forEach((w) => w.remove());
+  }
+  // Slots that a script assigns.
+  {
+    const s = mk('mx-slider', { id: 'slider' }), slot = mk('slot', { slot: 'label' }) as HTMLSlotElement, w = mk('div'), c = mk('b', {}, 'N');
+    s.append(slot); w.append(c);
+    w.attachShadow({ mode: 'open', slotAssignment: 'manual' }).append(mk('label', { for: 'slider' }, 'L'), s);
+    document.body.append(w); await settle(); check('manual, nothing assigned', s, true);
+    slot.assign(c); await settle(); check('manual, assigned', s, true);
+    slot.assign(); await settle(); check('manual, none again', s, true);
+    w.remove();
+  }
+  // A page's own slot outside a shadow tree, empty, and removed again.
+  {
+    const s = mk('mx-slider', { id: 'slider' }), slot = mk('slot', { slot: 'label' }), l = mk('label', { for: 'slider' }, 'L');
+    s.append(slot); document.body.append(l, s); await settle(); check("a page's own empty slot", s, true);
+    slot.remove(); await settle(); check('and without it', s, true); l.remove(); s.remove();
+  }
+  out.push('dynamic readings ' + (total - t0) + ', wrong ' + (wrong - w0));
+  await commands.writeFile('zz-out/NAME.txt', '# ' + server.browser + ' ' + navigator.userAgent.split(' ').slice(-2).join(' ') + '\n' + out.join('\n') + '\n');
+}, 300000);

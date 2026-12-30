@@ -15,3 +15,16 @@ export type SyntaxKind =
 export function syntaxClass(kind: SyntaxKind): string {
   return `syntax-${kind}`;
 }
+
+/**
+ * The pieces of a playground's code that a narrow window draws as blocks
+ * (`repo:RD-255` property 1): an element's start tag, in it each attribute with
+ * the space before it, what the element holds, and the end tag.
+ * `components.styles.css` lays them out.
+ */
+export type PieceKind = 'tag' | 'attribute' | 'content' | 'end-tag';
+
+/** The class of a `<span>` that holds a piece of `kind`. */
+export function pieceClass(kind: PieceKind): string {
+  return `playground-${kind}`;
+}

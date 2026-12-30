@@ -1,0 +1,166 @@
+/**
+ * Probe for the way out that property 7's first limit of repo:RD-221 gives a page (#1164), on mx-side-sheet itself.
+ *
+ * Copy it to packages/material-x/tests/side-sheet/zz-probe.browser.test.ts and run it as frame-cases says.
+ *
+ * how:   element: the frame's focus(). window: its contentWindow.focus(). sequence: contentWindow.focus(), and then the
+ *        frame's focus() only if the frame isn't the document's active element. "later" checks that 100 ms later.
+ *        none: no call.
+ * at:    the active element right after the call, and 200 ms later. got: whether the frame's window fired focus.
+ * Then a press in the frame's field puts the caret at 3 in "abcdef", the sheet changes its variant, and X is typed.
+ * after: the page's active element after the change. inner: the active element of the frame's document, whether the field
+ *        matches :focus, and how many blur events the field had at the change.
+ * again: before X, the frame's own script calls the field's focus().
+ * other: the frame is sandboxed without allow-same-origin, so its origin is another one.
+ */
+import { afterEach, it } from 'vitest';
+import { userEvent } from 'vitest/browser';
+import { clickCentre, nextFrame } from '../browser.ts';
+import { createSheet, open, start } from './side-sheet.fixtures.ts';
+
+const wait = async (ms: number) => {
+  await new Promise((resolve) => {
+    setTimeout(resolve, ms);
+  });
+};
+
+function tell(line: string): never {
+  const error = new Error(line);
+  error.stack = line;
+  throw error;
+}
+
+const active = () => document.activeElement!.localName;
+
+async function read(
+  isOther: boolean,
+  how: string,
+  inClick: boolean,
+  modal = true,
+  isAgain = false,
+): Promise<void> {
+  const frame = document.createElement('iframe');
+  frame.style.cssText = 'inline-size: 200px; block-size: 60px; border: 0;';
+
+  if (isOther) {
+    frame.setAttribute('sandbox', 'allow-scripts');
+  }
+
+  frame.srcdoc =
+    '<!doctype html><style>* { margin: 0; box-sizing: border-box; } input { inline-size: 200px; block-size: 60px; }</style><input value="abcdef"><script>const f = document.querySelector("input"); f.onclick = () => f.setSelectionRange(3, 3); f.oninput = () => parent.postMessage("value:" + f.value, "*"); addEventListener("focus", () => parent.postMessage("focus", "*")); let blurs = 0; f.onblur = () => { blurs += 1; }; addEventListener("message", ({ data }) => { if (data === "reset") blurs = 0; else if (data === "again") f.focus(); else parent.postMessage("inner:" + document.activeElement.localName + " " + f.matches(":focus") + " " + blurs, "*"); });<' +
+    '/script>';
+  const loaded = new Promise((resolve) => {
+    frame.addEventListener('load', resolve);
+  });
+  let value = 'abcdef';
+  let hasFocus = false;
+  let inner = '';
+  const listener = ({ data }: MessageEvent) => {
+    if (data === 'focus') {
+      hasFocus = true;
+    } else if (String(data).startsWith('value:')) {
+      value = data.slice(6);
+    } else if (String(data).startsWith('inner:')) {
+      inner = data.slice(6);
+    }
+  };
+  addEventListener('message', listener);
+  const sheet = await createSheet({ content: [frame] });
+  await loaded;
+  await open(sheet, !modal);
+  let line = '';
+  const focusFrame = async () => {
+    if (how === 'element') {
+      frame.focus();
+    } else if (how !== 'none') {
+      frame.contentWindow!.focus();
+
+      if (how === 'sequence later') {
+        await wait(100);
+      }
+
+      if (how.startsWith('sequence') && document.activeElement !== frame) {
+        line = ', frame.focus() called';
+        frame.focus();
+      }
+    }
+
+    line += ', at ' + active();
+  };
+
+  if (inClick) {
+    sheet.opener.addEventListener('click', focusFrame);
+    await clickCentre(sheet.opener);
+  } else {
+    await focusFrame();
+  }
+
+  await wait(200);
+  line += ' then ' + active() + ', got ' + hasFocus;
+  await clickCentre(frame);
+  await wait(100);
+  frame.contentWindow!.postMessage('reset', '*');
+  await wait(50);
+  start(sheet, modal);
+  await nextFrame();
+  await wait(100);
+  frame.contentWindow!.postMessage('read', '*');
+  await wait(100);
+  line +=
+    '; to ' +
+    (modal ? 'modal' : 'standard') +
+    ', after ' +
+    active() +
+    ', inner ' +
+    inner;
+
+  if (isAgain) {
+    line += ', again';
+    frame.contentWindow!.postMessage('again', '*');
+    await wait(100);
+  }
+
+  await userEvent.keyboard('X');
+  await wait(200);
+  removeEventListener('message', listener);
+  tell(
+    (isOther ? 'other' : 'same') +
+      ' origin, ' +
+      how +
+      (inClick ? ', in a click' : '') +
+      line +
+      ', field ' +
+      value,
+  );
+}
+
+afterEach(() => {
+  document.body.replaceChildren();
+});
+
+for (const isOther of [false, true]) {
+  for (const how of [
+    'none',
+    'element',
+    'window',
+    'sequence',
+    'sequence later',
+  ]) {
+    for (const inClick of [false, true]) {
+      it([isOther, how, inClick].join(), async () => {
+        await read(isOther, how, inClick);
+      });
+    }
+  }
+
+  for (const [how, modal, isAgain] of [
+    ['none', false, false],
+    ['element', false, false],
+    ['none', false, true],
+    ['element', true, true],
+  ] as const) {
+    it([isOther, how, modal, isAgain].join(), async () => {
+      await read(isOther, how, false, modal, isAgain);
+    });
+  }
+}

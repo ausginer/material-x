@@ -1,0 +1,72 @@
+Held frames, 2026-12-28: 9c8ee1d3c against main.styles.css and fab-menu.runtime.ts of 9bd77541d, without a zoom.
+proof-3-held-frames.browser.test.ts.txt. Each size, solid and tonal, opening and closing, with a pointer that rests, arrives with the press
+or leaves after it, at 12 times from 0 to 400 ms: 432 frames in each engine. A frame has the width, the height, the corner, the elevation
+level, the button's color, the opacity and the angle of the two icons, the width of an item and a hash of a screenshot.
+The press wave has its own clock, and is taken out of the picture.
+
+Values: none of the 432 frames differs in any engine.
+Pictures: none differs in Firefox and WebKit. Six differ in Chromium, each medium at 84 ms of the closing:
+  - and tonal, with the pointer at rest, arriving and leaving. They are the six of the implementer's step-5-frames.txt, which
+  read 5 or 6 pixels in each, by at most 4 of 255. I didn't read their pixels again.
+
+One case, large, solid, closing, pointer at rest, new:
+chromium
+  0/56.00/56.00/28.00/8.00/rgb(56,102,99)/0.000,90deg/1.000,0deg/143.3/811b6f96
+  17/57.84/57.84/28.00/8.00/rgb(56,102,99)/0.149,85.8429deg/0.851,-4.15711deg/140.6/3a101fe6
+  34/62.16/62.16/28.00/8.00/rgb(56,102,99)/0.394,76.1476deg/0.606,-13.8524deg/134.4/93264435
+  50/67.19/67.19/28.00/8.00/rgb(56,102,99)/0.594,64.7634deg/0.406,-25.2366deg/127.2/1d56dfb4
+  84/78.03/78.03/28.00/8.00/rgb(56,102,99)/0.848,40.4182deg/0.152,-49.5818deg/111.7/ea065a5e
+  117/86.25/86.25/28.00/8.00/rgb(56,102,99)/0.947,21.8947deg/0.053,-68.1053deg/99.9/73e7fcc
+  150/91.63/91.63/28.00/8.00/rgb(56,102,99)/0.982,9.8096deg/0.018,-80.1904deg/92.2/490a4d8e
+  200/95.50/95.50/28.00/8.00/rgb(56,102,99)/0.998,1.09721deg/0.002,-88.9028deg/86.7/a3ad2a8e
+  250/96.50/96.50/28.00/8.00/rgb(56,102,99)/1.000,-1.19307deg/0.000,-91.1931deg/85.2/f74b764c
+  300/96.50/96.50/28.00/8.00/rgb(56,102,99)/1.000,-1.16764deg/0.000,-91.1676deg/85.2/a6305ebe
+  350/96.28/96.28/28.00/8.00/rgb(56,102,99)/1.000,-0.651932deg/0.000,-90.6519deg/85.5/fb15539b
+  400/96.03/96.03/28.00/8.00/rgb(56,102,99)/1.000,-0.125825deg/0.000,-90.1258deg/85.9/4f8fc5af
+firefox
+  0/56.00/56.00/28.00/8.00/rgb(56,102,99)/0.000,90deg/1.000,0deg/143.3/7a8361dc
+  17/57.83/57.83/28.00/8.00/rgb(56,102,99)/0.149,85.8429deg/0.851,-4.15711deg/140.6/d491cf61
+  34/62.17/62.17/28.00/8.00/rgb(56,102,99)/0.394,76.1476deg/0.606,-13.8524deg/134.5/7ab2b69
+  50/67.20/67.20/28.00/8.00/rgb(56,102,99)/0.594,64.7634deg/0.406,-25.2366deg/127.2/3712e320
+  84/78.03/78.03/28.00/8.00/rgb(56,102,99)/0.848,40.4182deg/0.152,-49.5818deg/111.7/f82b25e7
+  117/86.27/86.27/28.00/8.00/rgb(56,102,99)/0.947,21.8947deg/0.053,-68.1053deg/99.9/1bd96acf
+  150/91.63/91.63/28.00/8.00/rgb(56,102,99)/0.982,9.8096deg/0.018,-80.1904deg/92.2/3956a005
+  200/95.50/95.50/28.00/8.00/rgb(56,102,99)/0.998,1.09722deg/0.002,-88.9028deg/86.7/5c2fd86e
+  250/96.53/96.53/28.00/8.00/rgb(56,102,99)/1.000,-1.19307deg/0.000,-91.1931deg/85.2/b3d4c3d3
+  300/96.53/96.53/28.00/8.00/rgb(56,102,99)/1.000,-1.16764deg/0.000,-91.1676deg/85.2/762bed65
+  350/96.30/96.30/28.00/8.00/rgb(56,102,99)/1.000,-0.651938deg/0.000,-90.6519deg/85.6/6fc34f94
+  400/96.07/96.07/28.00/8.00/rgb(56,102,99)/1.000,-0.125828deg/0.000,-90.1258deg/85.9/82b49a6c
+webkit
+  0/56.00/56.00/28.00/8.00/rgb(56,102,99)/0.000,90deg/1.000,0deg/143.3/c3cea5d8
+  17/57.84/57.84/28.00/8.00/rgb(56,102,99)/0.149,85.842888deg/0.851,-4.157112deg/140.6/7577a2a4
+  34/62.16/62.16/28.00/8.00/rgb(56,102,99)/0.394,76.147555deg/0.606,-13.852445deg/134.4/e6e74c19
+  50/67.19/67.19/28.00/8.00/rgb(56,102,99)/0.594,64.763388deg/0.406,-25.236612deg/127.2/40859553
+  84/78.03/78.03/28.00/8.00/rgb(56,102,99)/0.848,40.418158deg/0.152,-49.581842deg/111.7/6c7abd47
+  117/86.25/86.25/28.00/8.00/rgb(56,102,99)/0.947,21.894715deg/0.053,-68.105285deg/99.9/587cdccd
+  150/91.63/91.63/28.00/8.00/rgb(56,102,99)/0.982,9.809602deg/0.018,-80.190398deg/92.2/c1896244
+  200/95.50/95.50/28.00/8.00/rgb(56,102,99)/0.998,1.097214deg/0.002,-88.902786deg/86.7/ac616af9
+  250/96.50/96.50/28.00/8.00/rgb(56,102,99)/1.000,-1.193068deg/0.000,-91.193068deg/85.2/1dbd52d2
+  300/96.50/96.50/28.00/8.00/rgb(56,102,99)/1.000,-1.167641deg/0.000,-91.167641deg/85.2/f1dc7593
+  350/96.28/96.28/28.00/8.00/rgb(56,102,99)/1.000,-0.651932deg/0.000,-90.651932deg/85.5/3285112d
+  400/96.03/96.03/28.00/8.00/rgb(56,102,99)/1.000,-0.125825deg/0.000,-90.125825deg/85.9/6973d66d
+
+The closing by a real press, three times each. "layerGone": the layer is hidden. "iconsDone": the last frame in which the FAB's icon is not
+opaque. "without": frames in which the two icons have less than 0.5 of opacity together. The machine was loaded.
+  new chromium regular [{"layerGone":461,"iconsDone":241,"without":0,"end":56},{"layerGone":458,"iconsDone":245,"without":0,"end":56},{"layerGone":453,"iconsDone":237,"without":0,"end":56}]
+  new chromium medium [{"layerGone":435,"iconsDone":216,"without":0,"end":80},{"layerGone":477,"iconsDone":258,"without":0,"end":80},{"layerGone":430,"iconsDone":214,"without":0,"end":80}]
+  new chromium large [{"layerGone":450,"iconsDone":240,"without":0,"end":96},{"layerGone":457,"iconsDone":241,"without":0,"end":96},{"layerGone":451,"iconsDone":240,"without":0,"end":96}]
+  new firefox regular [{"layerGone":459,"iconsDone":241,"without":0,"end":56},{"layerGone":463,"iconsDone":236,"without":0,"end":56},{"layerGone":450,"iconsDone":220,"without":0,"end":56}]
+  new firefox medium [{"layerGone":422,"iconsDone":205,"without":0,"end":80},{"layerGone":460,"iconsDone":238,"without":0,"end":80},{"layerGone":446,"iconsDone":234,"without":0,"end":80}]
+  new firefox large [{"layerGone":428,"iconsDone":221,"without":0,"end":96},{"layerGone":429,"iconsDone":233,"without":0,"end":96},{"layerGone":473,"iconsDone":212,"without":0,"end":96}]
+  new webkit regular [{"layerGone":485,"iconsDone":222,"without":0,"end":56},{"layerGone":478,"iconsDone":203,"without":0,"end":56},{"layerGone":455,"iconsDone":185,"without":0,"end":56}]
+  new webkit medium [{"layerGone":447,"iconsDone":186,"without":0,"end":80},{"layerGone":443,"iconsDone":88,"without":0,"end":80},{"layerGone":436,"iconsDone":126,"without":0,"end":80}]
+  new webkit large [{"layerGone":430,"iconsDone":185,"without":0,"end":96},{"layerGone":438,"iconsDone":170,"without":0,"end":96},{"layerGone":464,"iconsDone":173,"without":0,"end":96}]
+  old chromium regular [{"layerGone":447,"iconsDone":229,"without":0,"end":56},{"layerGone":427,"iconsDone":212,"without":0,"end":56},{"layerGone":431,"iconsDone":214,"without":0,"end":56}]
+  old chromium medium [{"layerGone":450,"iconsDone":225,"without":0,"end":80},{"layerGone":477,"iconsDone":255,"without":0,"end":80},{"layerGone":436,"iconsDone":219,"without":0,"end":80}]
+  old chromium large [{"layerGone":465,"iconsDone":247,"without":0,"end":96},{"layerGone":429,"iconsDone":220,"without":0,"end":96},{"layerGone":432,"iconsDone":212,"without":0,"end":96}]
+  old firefox regular [{"layerGone":425,"iconsDone":208,"without":0,"end":56},{"layerGone":427,"iconsDone":208,"without":0,"end":56},{"layerGone":416,"iconsDone":198,"without":0,"end":56}]
+  old firefox medium [{"layerGone":426,"iconsDone":209,"without":0,"end":80},{"layerGone":428,"iconsDone":210,"without":0,"end":80},{"layerGone":415,"iconsDone":195,"without":0,"end":80}]
+  old firefox large [{"layerGone":420,"iconsDone":201,"without":0,"end":96},{"layerGone":414,"iconsDone":196,"without":0,"end":96},{"layerGone":428,"iconsDone":210,"without":0,"end":96}]
+  old webkit regular [{"layerGone":436,"iconsDone":208,"without":0,"end":56},{"layerGone":433,"iconsDone":216,"without":0,"end":56},{"layerGone":435,"iconsDone":184,"without":0,"end":56}]
+  old webkit medium [{"layerGone":423,"iconsDone":200,"without":0,"end":80},{"layerGone":462,"iconsDone":214,"without":0,"end":80},{"layerGone":436,"iconsDone":195,"without":0,"end":80}]
+  old webkit large [{"layerGone":436,"iconsDone":205,"without":0,"end":96},{"layerGone":438,"iconsDone":201,"without":0,"end":96},{"layerGone":440,"iconsDone":204,"without":0,"end":96}]

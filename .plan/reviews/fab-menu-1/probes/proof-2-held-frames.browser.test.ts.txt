@@ -1,0 +1,31 @@
+import { it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import { capture, nextFrame } from '../browser.ts';
+import { hoverAway } from '../tooltip/tooltip.fixtures.ts';
+import { CORNER, markup, open, render, settle, stopAt } from './fab-menu.fixtures.ts';
+const hash = (d: Uint8ClampedArray) => { let h = 5381; for (const v of d) h = ((h * 33) ^ v) >>> 0; return h.toString(16); };
+for (const size of ['regular', 'medium', 'large']) for (const tonal of ['', 'tonal']) for (const way of ['opening', 'closing']) for (const order of ['rest', 'arrive', 'leave']) it([size, tonal, way, order].join(' '), async () => {
+  await hoverAway();
+  const p = await render('<div id="shot" style="position:fixed;right:0;bottom:0;width:240px;height:320px;background:#fff"></div>' + markup('size="' + size + '" ' + tonal + ' style="' + CORNER + '"'));
+  const shot = document.querySelector<HTMLElement>('#shot')!;
+  if (way === 'closing') await open(p);
+  const { right, top } = p.menu.getBoundingClientRect();
+  const at = [right - 20, top + 20] as const;
+  if (order !== 'arrive') await commands.pointerMove(...at, 1); else await hoverAway();
+  await new Promise((r) => { setTimeout(r, 450); });
+  await settle(p);
+  p.fab.addEventListener('transitionrun', () => { stopAt(p, 0); });
+  if (order === 'arrive') await commands.pointerMove(...at, 1);
+  await commands.pointerPress(...at); await commands.pointerRelease();
+  if (order === 'leave') await hoverAway();
+  await nextFrame(); await nextFrame(); await nextFrame();
+  // The press wave has its own clock, so it isn't part of the picture.
+  for (const a of p.fab.querySelector('.ripple')!.getAnimations({ subtree: true })) a.cancel();
+  const o: string[] = [];
+  for (const t of [0, 17, 34, 50, 84, 117, 150, 200, 250, 300, 350, 400]) {
+    stopAt(p, t); await nextFrame();
+    const c = getComputedStyle(p.fab); const b = p.fab.getBoundingClientRect();
+    o.push([t, b.width.toFixed(2), b.height.toFixed(2), parseFloat(c.borderTopLeftRadius).toFixed(2), Number(c.getPropertyValue('--_level')).toFixed(2), hash((await capture(shot)).data)].join('/'));
+  }
+  console.log('PROBE ' + [server.browser, size, tonal || '-', way, order].join(' ') + ' ' + o.join(' '));
+});

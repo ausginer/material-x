@@ -9,7 +9,7 @@ import type { SnackbarLayout } from './snackbar.ts';
 import './snackbar.ts';
 
 const meta: Meta = {
-  title: 'Snackbar',
+  title: 'Communication/Snackbar',
 };
 
 export default meta;

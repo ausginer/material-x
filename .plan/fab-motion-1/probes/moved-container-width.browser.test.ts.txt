@@ -1,0 +1,23 @@
+import { it } from 'vitest';
+import { server } from 'vitest/browser';
+import '../../src/fab/fab.ts';
+import '../../src/icon/icon.ts';
+import { nextFrame } from '../browser.ts';
+CSS.registerProperty({ name: '--probe-width', syntax: '<length>', inherits: true, initialValue: '0px' });
+for (const level of [false, true]) it('menu ' + level, async () => {
+  const style = document.createElement('style');
+  style.textContent = '.f::part(impl) { --probe-width: 96px; --md-fab-container-width: var(--probe-width); --md-fab-container-height: var(--probe-width); transition: --probe-width 200ms linear, --_level 200ms linear; } .f.small::part(impl) { --probe-width: 56px; }';
+  document.head.append(style);
+  const f = document.createElement('mx-fab');
+  f.className = 'f'; f.style.setProperty('--md-fab-level', '3');
+  f.innerHTML = '<mx-icon slot="icon" aria-hidden="true">add</mx-icon>';
+  document.body.append(f); await nextFrame(); await nextFrame();
+  const b = f.shadowRoot!.querySelector<HTMLElement>('.host')!;
+  const read = () => { const s = getComputedStyle(b); const r = b.getBoundingClientRect(); return [r.width, r.height, s.paddingLeft, s.paddingRight, s.paddingTop].join('/'); };
+  const before = read(); f.classList.add('small'); if (level) f.style.setProperty('--md-fab-level', '4'); read();
+  const a = f.shadowRoot!.getAnimations() as CSSTransition[]; for (const x of a) x.pause();
+  const at = [0, 50, 100, 150].map((t) => { for (const x of a) x.currentTime = t; return t + 'ms ' + read(); });
+  for (const x of a) x.finish();
+  console.log('PROBE ' + server.browser + ' | menu level moves ' + level + ' | ' + JSON.stringify({ before, names: a.map((x) => x.transitionProperty).sort(), at, end: read() }));
+  document.body.replaceChildren(); style.remove();
+});

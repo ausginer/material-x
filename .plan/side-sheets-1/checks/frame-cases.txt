@@ -1,0 +1,79 @@
+$ probes/frame-cases.browser.test.ts.txt, once for each engine, on a59616c03
+chromium
+  input, press, to modal: opened on button, after iframe, field abcXdef
+  input, element, to modal: opened on button, after iframe, field abcdef
+  input, window, to modal: opened on button, after iframe, field abcXdef
+  input, autofocus, to modal: opened on button, after iframe, field abcXdef
+  input, tab, to modal: opened on button, after iframe, field abcXdef
+  textarea, tab, to modal: opened on button, after iframe, field abcXdef
+  contenteditable, tab, to modal: opened on button, after iframe, field abcXdef
+  input, press, to standard: opened on button, after iframe, field abcdef
+  input, element, to standard: opened on button, after iframe, field abcdef
+  input, window, to standard: opened on button, after iframe, field abcdef
+  input, autofocus, to standard: opened on button, after iframe, field abcdef
+  input, tab, to standard: opened on button, after iframe, field abcdef
+  textarea, tab, to standard: opened on button, after iframe, field abcdef
+  contenteditable, tab, to standard: opened on button, after iframe, field abcdef
+  input, element, before display, to modal: opened on button, after iframe, field abcdef
+  input, element, before inert, to modal: opened on button, after iframe, field abcdef
+  input, element, before blur, to modal: opened on button, after mx-icon-button, field abcdef
+  input, element, before window, to modal: opened on button, after iframe, field abcdef
+  input, element, before none, to modal: opened on button, after iframe, field abcXdef
+  input, tab, before none, to modal: opened on button, after iframe, field abcXdef
+  contenteditable, tab, before none, to modal: opened on button, after iframe, field abcXdef
+  forward, open, to modal: heard true, after iframe, field abcXdef
+  forward, open, in a div, to modal: heard true, after iframe, field abcXdef
+  forward, closed, to modal: heard true, after mx-icon-button, field abcdef
+  forward, closed, in a div, to modal: heard true, after mx-icon-button, field abcdef
+firefox
+  input, press, to modal: opened on button, after iframe, field abcXdef
+  input, element, to modal: opened on button, after iframe, field abcXdef
+  input, window, to modal: opened on button, after iframe, field abcXdef
+  input, autofocus, to modal: opened on button, after iframe, field abcXdef
+  input, tab, to modal: opened on button, after iframe, field X
+  textarea, tab, to modal: opened on button, after iframe, field abcXdef
+  contenteditable, tab, to modal: opened on button, after iframe, field Xabcdef
+  input, press, to standard: opened on button, after iframe, field abcXdef
+  input, element, to standard: opened on button, after iframe, field abcXdef
+  input, window, to standard: opened on button, after iframe, field abcXdef
+  input, autofocus, to standard: opened on button, after iframe, field abcXdef
+  input, tab, to standard: opened on button, after iframe, field X
+  textarea, tab, to standard: opened on button, after iframe, field abcXdef
+  contenteditable, tab, to standard: opened on button, after iframe, field Xabcdef
+  input, element, before display, to modal: opened on button, after iframe, field abcXdef
+  input, element, before inert, to modal: opened on button, after iframe, field abcXdef
+  input, element, before blur, to modal: opened on button, after mx-icon-button, field abcdef
+  input, element, before window, to modal: opened on button, after iframe, field abcXdef
+  input, element, before none, to modal: opened on button, after iframe, field abcXdef
+  input, tab, before none, to modal: opened on button, after iframe, field abcXdef
+  contenteditable, tab, before none, to modal: opened on button, after iframe, field abcXdef
+  forward, open, to modal: heard true, after iframe, field abcXdef
+  forward, open, in a div, to modal: heard true, after iframe, field abcXdef
+  forward, closed, to modal: heard true, after mx-icon-button, field abcdef
+  forward, closed, in a div, to modal: heard true, after mx-icon-button, field abcdef
+webkit
+  input, press, to modal: opened on button, after iframe, field abcXdef
+  input, element, to modal: opened on button, after iframe, field abcXdef
+  input, window, to modal: opened on button, after iframe, field abcXdef
+  input, autofocus, to modal: opened on button, after iframe, field abcXdef
+  input, tab, to modal: opened on button, after iframe, field abcXdef
+  textarea, tab, to modal: opened on button, after iframe, field abcXdef
+  contenteditable, tab, to modal: opened on button, after iframe, field abcXdef
+  input, press, to standard: opened on button, after iframe, field abcXdef
+  input, element, to standard: opened on button, after iframe, field abcXdef
+  input, window, to standard: opened on button, after iframe, field abcXdef
+  input, autofocus, to standard: opened on button, after iframe, field abcXdef
+  input, tab, to standard: opened on button, after iframe, field abcXdef
+  textarea, tab, to standard: opened on button, after iframe, field abcXdef
+  contenteditable, tab, to standard: opened on button, after iframe, field abcXdef
+  input, element, before display, to modal: opened on button, after iframe, field abcXdef
+  input, element, before inert, to modal: opened on button, after iframe, field abcXdef
+  input, element, before blur, to modal: opened on button, after mx-icon-button, field abcdef
+  input, element, before window, to modal: opened on button, after iframe, field abcXdef
+  input, element, before none, to modal: opened on button, after iframe, field abcXdef
+  input, tab, before none, to modal: opened on button, after iframe, field abcXdef
+  contenteditable, tab, before none, to modal: opened on button, after iframe, field abcXdef
+  forward, open, to modal: heard true, after iframe, field abcXdef
+  forward, open, in a div, to modal: heard true, after iframe, field abcXdef
+  forward, closed, to modal: heard true, after mx-icon-button, field abcdef
+  forward, closed, in a div, to modal: heard true, after mx-icon-button, field abcdef

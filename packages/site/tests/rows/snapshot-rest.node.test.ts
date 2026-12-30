@@ -227,6 +227,77 @@ ${body}\`;
   });
 });
 
+describe('C26: rest with an animation on a scroll timeline (repo:RD-256)', () => {
+  /** A page with a scroller whose child follows it, and `body` beside it. */
+  async function openScroller(
+    follow: 'script' | 'sheet',
+    body = '',
+  ): Promise<Page> {
+    const page = await openPage(browser);
+    await page.setContent(`<style>
+  @keyframes follow { to { translate: 40px; } }
+  .scroller { inline-size: 100px; overflow: auto; }
+  .long { inline-size: 400px; }
+  .sheet { animation: follow linear both; animation-timeline: scroll(inline); }
+  .moved {
+    transition: translate 800ms;
+    @starting-style { translate: 40px; }
+  }
+</style>
+<div class="scroller"><div class="long ${follow}">follows</div></div>
+${body}
+<script>
+  const long = document.querySelector('.script');
+  long?.animate([{ translate: '0px' }, { translate: '40px' }], {
+    fill: 'both',
+    timeline: new ScrollTimeline({ source: long.parentElement, axis: 'inline' }),
+  });
+</script>`);
+
+    return page;
+  }
+
+  /** The animations that the page has, by their constructors, once checked. */
+  async function readFollowing(page: Page) {
+    try {
+      const rest = await readRest(page, BOUND);
+      const left = await page.evaluate(() =>
+        document
+          .getAnimations()
+          .map(({ constructor, playState }) => [constructor.name, playState]),
+      );
+
+      return { ...rest, left };
+    } finally {
+      await page.context().close();
+    }
+  }
+
+  for (const [follow, name] of [
+    ['script', 'Animation'],
+    ['sheet', 'CSSAnimation'],
+  ] as const) {
+    it(`should report rest before the bound while a ${follow}'s animation follows a scroll`, async () => {
+      const { runningAnimations, took, left } = await readFollowing(
+        await openScroller(follow),
+      );
+
+      expect(left).toEqual([[name, 'running']]);
+      expect(runningAnimations).toEqual([]);
+      expect(took).toBeLessThan(BOUND);
+    });
+
+    it(`should still wait for a transition beside a ${follow}'s`, async () => {
+      const { runningAnimations, left } = await readFollowing(
+        await openScroller(follow, '<div class="moved">moved</div>'),
+      );
+
+      expect(runningAnimations).toEqual([]);
+      expect(left).toEqual([[name, 'running']]);
+    });
+  }
+});
+
 describe("CR4: the upgrade doesn't restart the animation", () => {
   type Kept = Readonly<{ before: number; kept: number }>;
 

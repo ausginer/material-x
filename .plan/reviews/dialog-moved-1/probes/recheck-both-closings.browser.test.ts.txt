@@ -1,0 +1,62 @@
+import { afterAll, afterEach, it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import { nextFrame, nextPaint, settleAnimations } from '../browser.ts';
+import { createView } from '../search/search.fixtures.ts';
+import { createDialog } from './dialog.fixtures.ts';
+
+// Run as a file of packages/material-x/tests/dialog/. It asserts nothing. Which close events reach the host of a moved element
+// that holds an element with a bubbling close of its own (#1118), and a moved mx-dialog around a view.
+const lines: string[] = [];
+class Notice extends HTMLElement {
+  disconnectedCallback() { if (this.hasAttribute('leaves')) this.dispatchEvent(new Event('close', { bubbles: true })); }
+}
+customElements.define('x-notice', Notice);
+const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+const state = (d: HTMLDialogElement) => (d.open ? 'open' : 'closed') + (d.matches(':modal') ? ' modal' : '') + (d.getClientRects().length ? ' BOX' : ' no box');
+const make = async (kind: string) => {
+  if (kind.startsWith('dialog')) { const d = await createDialog(kind === 'dialog full' ? { layout: 'full-screen' } : {}); return { host: d.host as any, dialog: d.dialog }; }
+  const v = await createView(kind === 'view docked' ? { layout: 'docked' } : {}); return { host: v.view as any, dialog: v.dialog };
+};
+afterEach(async () => { document.body.replaceChildren(); await nextFrame(); });
+afterAll(async () => { await commands.writeFile('./zz-inter.txt', lines.join('\n') + '\n'); });
+for (const kind of ['dialog basic', 'dialog full', 'view full', 'view docked']) {
+  for (const way of ['appended', 'removed', 'moveBefore()']) it(kind + way, async () => {
+    if (way === 'moveBefore()' && !('moveBefore' in Element.prototype)) return;
+    const x = await make(kind);
+    const notice = document.createElement('x-notice'); notice.textContent = 'n'; notice.setAttribute('leaves', '');
+    x.host.append(notice);
+    const events: string[] = [];
+    for (const type of ['cancel', 'close']) x.host.addEventListener(type, (e: Event) => events.push(type + ' of ' + (e.target as Element).localName));
+    const to = document.createElement('div'); document.body.append(to);
+    x.host.showModal(); await nextFrame(); await settleAnimations(x.host);
+    if (way === 'appended') to.append(x.host); else if (way === 'removed') x.host.remove(); else (to as any).moveBefore(x.host, null);
+    const at = state(x.dialog);
+    await nextPaint(); await wait(80);
+    const moved = events.splice(0).join(', ');
+    notice.dispatchEvent(new Event('close', { bubbles: true }));
+    await wait(80);
+    const later = events.splice(0).join(', ');
+    if (way === 'removed') document.body.append(x.host);
+    if (!x.dialog.open) x.host.showModal();
+    notice.dispatchEvent(new Event('close', { bubbles: true }));
+    const again = state(x.dialog) + ', ' + events.splice(0).join(', ');
+    x.host.close(); await wait(300);
+    lines.push([kind, way, at, 'events: ' + (moved || 'none'), "the notice's close afterwards: " + later, 'opened again: ' + again, 'then close(): ' + events.join(', ')].join(' | '));
+  });
+}
+it('nested', async () => {
+  const outer = await make('dialog basic'); const inner = await make('view docked');
+  outer.host.append(inner.host);
+  const events: string[] = [];
+  for (const h of [outer.host, inner.host]) h.addEventListener('close', (e: Event) => events.push(h.localName + ' hears ' + (e.target as Element).localName));
+  const to = document.createElement('div'); document.body.append(to);
+  outer.host.showModal(); await nextFrame(); await settleAnimations(outer.host);
+  inner.host.showModal(); await nextFrame(); await settleAnimations(inner.host);
+  to.append(inner.host); // the view alone leaves the dialog
+  const at = 'dialog ' + state(outer.dialog) + ', view ' + state(inner.dialog); await wait(80);
+  lines.push('a view leaves the open dialog around it | ' + at + ' | ' + events.splice(0).join(', '));
+  outer.host.append(inner.host); inner.host.showModal(); await nextFrame(); await settleAnimations(inner.host);
+  to.append(outer.host);
+  const both = 'dialog ' + state(outer.dialog) + ', view ' + state(inner.dialog); await wait(80);
+  lines.push('both move together | ' + both + ' | ' + events.splice(0).join(', '));
+});

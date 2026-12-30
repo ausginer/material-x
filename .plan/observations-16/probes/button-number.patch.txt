@@ -1,0 +1,84 @@
+diff --git a/packages/material-x/src/button/press.runtime.ts b/packages/material-x/src/button/press.runtime.ts
+index 44beeae34..7c54df550 100644
+--- a/packages/material-x/src/button/press.runtime.ts
++++ b/packages/material-x/src/button/press.runtime.ts
+@@ -30,9 +30,9 @@ for (const name of [
+ ]) {
+   CSS.registerProperty({
+     inherits: true,
+-    initialValue: '0px',
++    initialValue: '0',
+     name,
+-    syntax: '<length>',
++    syntax: '<number>',
+   });
+ }
+ 
+diff --git a/packages/material-x/src/button/styles/default/main.styles.css b/packages/material-x/src/button/styles/default/main.styles.css
+index fbc7b4604..af8bbddee 100644
+--- a/packages/material-x/src/button/styles/default/main.styles.css
++++ b/packages/material-x/src/button/styles/default/main.styles.css
+@@ -96,32 +96,30 @@
+    * a split button sets its `--_inner-<corner>` to 1. The outer corner is the
+    * button's shape unless the group gives its own.
+    */
+-  --_rest-outer-corner: var(--_outer-corner, var(--_container-shape));
+-  --_pressed-outer-corner: var(
++  --_rest-outer-corner: calc(var(--_outer-corner, var(--_container-shape)) / 1px);
++  --_pressed-outer-corner: calc(var(
+     --_outer-corner-pressed,
+     var(--_container-shape-pressed, var(--_container-shape))
+-  );
+-  --_rest-inner-corner: var(
++  ) / 1px);
++  --_rest-inner-corner: calc(var(
+     --_inner-corner,
+     var(--_outer-corner, var(--_container-shape))
+-  );
+-  --_pressed-inner-corner: var(
++  ) / 1px);
++  --_pressed-inner-corner: calc(var(
+     --_inner-corner-pressed,
+     var(--_inner-corner, var(--_outer-corner, var(--_container-shape)))
+-  );
+-  --_rest-leading-space: var(--md-button-leading-space, var(--_leading-space));
+-  --_rest-trailing-space: var(
++  ) / 1px);
++  --_rest-leading-space: calc(var(--md-button-leading-space, var(--_leading-space)) / 1px);
++  --_rest-trailing-space: calc(var(
+     --md-button-trailing-space,
+     var(--_trailing-space)
+-  );
+-  --_outer: calc(
++  ) / 1px);
++  --_outer: calc((
+     var(--_rest-outer-corner) +
+-      (var(--_pressed-outer-corner) - var(--_rest-outer-corner)) * var(--_press)
+-  );
+-  --_inner: calc(
++      (var(--_pressed-outer-corner) - var(--_rest-outer-corner)) * var(--_press)) * 1px);
++  --_inner: calc((
+     var(--_rest-inner-corner) +
+-      (var(--_pressed-inner-corner) - var(--_rest-inner-corner)) * var(--_press)
+-  );
++      (var(--_pressed-inner-corner) - var(--_rest-inner-corner)) * var(--_press)) * 1px);
+   border-radius: calc(
+       var(--_outer) + (var(--_inner) - var(--_outer)) *
+         var(--_inner-top-left, 0)
+@@ -146,14 +144,14 @@
+    * multiplier is 0.
+    */
+   padding-inline: calc(
+-      var(--_rest-leading-space) *
++      var(--_rest-leading-space) * 1px *
+         (
+           1 + var(--_width-multiplier, 0) *
+             (var(--_press) * var(--_has-before, 0) - var(--_squeeze-before))
+         )
+     )
+     calc(
+-      var(--_rest-trailing-space) *
++      var(--_rest-trailing-space) * 1px *
+         (
+           1 + var(--_width-multiplier, 0) *
+             (var(--_press) * var(--_has-after, 0) - var(--_squeeze-after))

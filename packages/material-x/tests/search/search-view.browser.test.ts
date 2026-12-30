@@ -8,8 +8,24 @@ import {
   type Mock,
 } from 'vitest';
 import { cdp, commands, page, server, userEvent } from 'vitest/browser';
-import { nextFrame } from '../browser.ts';
+import { nextFrame, nextPaint } from '../browser.ts';
 import { TAB } from '../focus-indicator.ts';
+import {
+  CLOSED,
+  keepsModal,
+  LAYOUT_READING_MOVE,
+  moveBefore,
+  MOVES,
+  OPEN,
+  openAndMove,
+  readDialog,
+  recordClosing,
+} from '../moved-dialog.fixtures.ts';
+import {
+  createLongText,
+  isAtEnd,
+  stopsAtScroller,
+} from '../scroller.fixtures.ts';
 import { findRole } from './search.a11y.ts';
 import {
   createPageText,
@@ -144,11 +160,20 @@ describe.each(CLOSINGS)(
     it('should fire close once at the host', async () => {
       const view = await createView({ layout });
       const close: Mock<EventListener> = vi.fn();
-      view.view.addEventListener('close', close);
+      // The browser fires a dialog's `close` in a task of its own, which can
+      // come after any number of frames.
+      const closed = new Promise<void>((resolve) => {
+        view.view.addEventListener('close', (event) => {
+          close(event);
+          resolve();
+        });
+      });
       await open(view);
       await userEvent.keyboard('abc');
       await closeBy(how, view);
-      await nextFrame();
+      await closed;
+      // A second `close` would come in these.
+      await nextPaint();
 
       expect(close).toHaveBeenCalledOnce();
     });
@@ -363,7 +388,7 @@ describe('mx-search-view results', () => {
     const listBox = list.getBoundingClientRect();
 
     expect([
-      view.results.assignedElements(),
+      view.results.querySelector('slot')!.assignedElements(),
       statusBox.top >= results.top,
       listBox.top >= statusBox.bottom,
     ]).toEqual([[status, list], true, true]);
@@ -387,6 +412,45 @@ describe('mx-search-view results', () => {
       view.view.querySelector('mx-icon-button'),
       items[0],
     ]);
+  });
+});
+
+describe.each([
+  ['full-screen', undefined],
+  ['docked', 'docked'],
+] as const)('mx-search-view long text, %s (#1051)', (_, layout) => {
+  it('should scroll from the keyboard after Tab from the field, where the browser stops at a scroller', async ({
+    skip,
+  }) => {
+    skip(!(await stopsAtScroller()), 'the browser stops at no scroller');
+    const view = await createView({ layout });
+    view.view.append(createLongText());
+    await open(view);
+    await userEvent.keyboard(TAB);
+
+    expect(deepActiveElement()).toBe(view.results);
+
+    await userEvent.keyboard('{End}');
+    await expect.poll(() => isAtEnd(view.results)).toBe(true);
+  });
+
+  it('should move Tab from the field to a text with tabindex="0", and scroll from the keyboard', async () => {
+    const text = createLongText();
+    text.tabIndex = 0;
+    const view = await createView({ layout });
+    view.view.append(text);
+    await open(view);
+    await userEvent.keyboard(TAB);
+
+    // Firefox makes the scroller a stop also when an element in it takes focus.
+    if (deepActiveElement() === view.results) {
+      await userEvent.keyboard(TAB);
+    }
+
+    expect(deepActiveElement()).toBe(text);
+
+    await userEvent.keyboard('{End}');
+    await expect.poll(() => isAtEnd(view.results)).toBe(true);
   });
 });
 
@@ -778,6 +842,108 @@ describe.runIf(server.browser === 'chromium')(
       );
 
       expect(links.map((link) => link.name)).toEqual(['Result 1', 'Result 2']);
+    });
+  },
+);
+
+describe.each([
+  ['full-screen', undefined],
+  ['docked', 'docked'],
+] as const)(
+  'mx-search-view moved or removed while open, %s layout (#1045)',
+  (_, layout) => {
+    describe.each(MOVES)('when it is appended elsewhere $way', (move) => {
+      it('should be closed with no box as the call returns', async () => {
+        const view = await createView({ layout });
+        await openAndMove(view.view, move);
+
+        expect(readDialog(view.dialog)).toEqual(CLOSED);
+      });
+
+      it('should fire one close at the host, and no cancel', async () => {
+        const view = await createView({ layout });
+        const events = recordClosing(view.view);
+        await openAndMove(view.view, move);
+        await nextPaint();
+
+        expect(events).toEqual(['close']);
+      });
+
+      it('should open as a modal dialog again on showModal()', async () => {
+        const view = await createView({ layout });
+        await openAndMove(view.view, move);
+        view.view.showModal();
+
+        expect(readDialog(view.dialog)).toEqual(OPEN);
+      });
+    });
+
+    it('should be closed as remove() returns, and fire one close', async () => {
+      const view = await createView({ layout });
+      const events = recordClosing(view.view);
+      await open(view);
+      view.view.remove();
+      const removed = readDialog(view.dialog);
+      await nextPaint();
+
+      expect([removed, events]).toEqual([CLOSED, ['close']]);
+    });
+
+    it('should fire one close and return the focus when the page closes it before the removal', async () => {
+      const view = await createView({ layout });
+      const events = recordClosing(view.view);
+      await open(view);
+      view.view.close();
+      view.view.remove();
+      await nextPaint();
+
+      expect([events, document.activeElement]).toEqual([
+        ['close'],
+        view.opener,
+      ]);
+    });
+
+    // The browsers differ: Chromium keeps the dialog modal, and Firefox doesn't.
+    it.runIf('moveBefore' in Element.prototype)(
+      'should stay open after moveBefore() where the browser keeps a dialog modal, and otherwise close',
+      async () => {
+        const kept = keepsModal();
+        const view = await createView({ layout });
+        const events = recordClosing(view.view);
+        await open(view);
+        moveBefore(view.view);
+        const moved = readDialog(view.dialog);
+        await nextPaint();
+        const fired = [...events];
+        view.view.showModal();
+
+        expect([moved, fired, readDialog(view.dialog)]).toEqual([
+          kept ? OPEN : CLOSED,
+          kept ? [] : ['close'],
+          OPEN,
+        ]);
+      },
+    );
+
+    it('should throw nothing when it moves with an infinite animation of the page on its part', async () => {
+      const view = await createView({ layout });
+      const style = document.createElement('style');
+      style.textContent = `
+        @keyframes page-pulse { to { outline-color: red; } }
+        mx-search-view::part(impl) { animation: page-pulse 1s infinite; }
+      `;
+      document.body.append(style);
+      const failed: Mock<(event: ErrorEvent) => void> = vi.fn(
+        (event: ErrorEvent) => event.preventDefault(),
+      );
+      window.addEventListener('error', failed);
+      onTestFinished(() => window.removeEventListener('error', failed));
+      await openAndMove(view.view, LAYOUT_READING_MOVE);
+
+      expect([failed.mock.calls.length, readDialog(view.dialog)]).toEqual([
+        0,
+        CLOSED,
+      ]);
     });
   },
 );

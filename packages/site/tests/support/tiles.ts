@@ -24,14 +24,16 @@ export function readTiles(
     const status = byClass(tile, 'tile-status')[0]!;
     const [code] = byTag(status, 'code');
     const tag = code ? plainText(code) : null;
+    const name = byClass(tile, 'tile-name')[0]!;
 
     return {
-      name: plainText(byClass(tile, 'tile-name')[0]!),
+      name: plainText(name),
       status: plainText(status)
         .slice(0, tag ? -tag.length : undefined)
         .trim(),
       tag,
-      glyph: attribute(byClass(tile, 'glyph')[0]!, 'data-status'),
+      // The preview comes first, and its elements can have a `glyph` too.
+      glyph: attribute(byClass(name, 'glyph')[0]!, 'data-status'),
       href: attribute(tile, 'href'),
       preview: byClass(tile, 'tile-preview')[0]!,
     };
@@ -79,8 +81,12 @@ export function findCutPreviews(page: Page, list: string): Promise<string[]> {
         // An icon counts by its element's box: its name in letters, which
         // the icon font draws as one glyph, is wider. An SVG's shapes are
         // in its own viewport. A text clipped to nothing is read and not
-        // painted, as a badge's label.
-        if (element.matches('mx-icon, svg') || clipPath !== 'none') {
+        // painted, as a badge's label. A carousel cuts its items and has some
+        // out of view.
+        if (
+          element.matches('mx-icon, svg, mx-carousel') ||
+          clipPath !== 'none'
+        ) {
           continue;
         }
 

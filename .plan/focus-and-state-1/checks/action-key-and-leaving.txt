@@ -1,0 +1,858 @@
+What a key does after a page's own action has clicked itself, and what a tooltip can read
+when it leaves the document: readings by the architect, 2026-12-28, for #1170 and #1169, on
+proof-1 and proof-2 of the feature proof of #1189
+
+In Playwright's Chromium, Firefox and WebKit on Linux, at 5d82650fe. "head" is that commit,
+"no hook" is it without useActionClickFocus in mx-rich-tooltip, as on main, and "repair" is it
+with probes/action-key.patch.txt. The probe is probes/action-key-and-leaving.browser.test.ts.txt,
+run from packages/material-x as tests/zz-arch.browser.test.ts:
+
+  MX_TEST_ENGINES=<engine> aube exec -- vitest run -c vitest.config.ts --silent=false \
+    --project 'browser*' tests/zz-arch.browser.test.ts
+
+A: a <div role="button"> in the action slot whose listener calls click() and doesn't cancel the
+key. "actions" counts its clicks. The tooltip is in a form, and "submits" counts what the form
+sends. "value" is the anchor's text. With "close()", the action's click closes the tooltip.
+B: a native action, with no listener of its own.
+C: a plain element with a popover in its shadow tree. The list is what it gets and reads, in
+order: SHOWN right after showModal(), LEFT in its disconnectedCallback.
+D: the tooltips, and how often close fires.
+
+Not read: Safari itself, and an action that is a native button whose own keydown calls click().
+
+== head, chromium
+
+A Enter, keydown on the action, stays open, anchor button | {"actions":1,"anchorClicks":1,"submits":1,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keydown on the action, close(), anchor button | {"actions":1,"anchorClicks":1,"submits":1,"hash":"","value":"","open":false,"act":"button#b"}
+A Enter, keydown on the action, stays open, anchor mx-button | {"actions":1,"anchorClicks":1,"submits":1,"hash":"","value":null,"open":true,"act":"div#a"}
+A Enter, keydown on the action, close(), anchor mx-button | {"actions":1,"anchorClicks":1,"submits":1,"hash":"","value":null,"open":false,"act":"mx-button#b"}
+A Enter, keydown on the action, stays open, anchor link | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Enter, keydown on the action, close(), anchor link | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":false,"act":"a#b"}
+A Enter, keydown on the action, stays open, anchor input | {"actions":1,"anchorClicks":0,"submits":1,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keydown on the action, close(), anchor input | {"actions":1,"anchorClicks":0,"submits":1,"hash":"","value":"","open":false,"act":"input#b"}
+A Enter, keydown on the action, stays open, anchor textarea | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"\n","open":true,"act":"div#a"}
+A Enter, keydown on the action, close(), anchor textarea | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"\n","open":false,"act":"textarea#b"}
+A Enter, keydown on the document, stays open, anchor button | {"actions":1,"anchorClicks":1,"submits":1,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keydown on the document, stays open, anchor mx-button | {"actions":1,"anchorClicks":1,"submits":1,"hash":"","value":null,"open":true,"act":"div#a"}
+A Enter, keydown on the document, stays open, anchor link | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Enter, keydown on the document, stays open, anchor input | {"actions":1,"anchorClicks":0,"submits":1,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keydown on the document, stays open, anchor textarea | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"\n","open":true,"act":"div#a"}
+A Enter, keydown, in a microtask, stays open, anchor button | {"actions":1,"anchorClicks":1,"submits":1,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keydown, in a microtask, stays open, anchor mx-button | {"actions":1,"anchorClicks":1,"submits":1,"hash":"","value":null,"open":true,"act":"div#a"}
+A Enter, keydown, in a microtask, stays open, anchor link | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Enter, keydown, in a microtask, stays open, anchor input | {"actions":1,"anchorClicks":0,"submits":1,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keydown, in a microtask, stays open, anchor textarea | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"\n","open":true,"act":"div#a"}
+A Enter, keydown, in a task, stays open, anchor button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keydown, in a task, stays open, anchor mx-button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Enter, keydown, in a task, stays open, anchor link | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Enter, keydown, in a task, stays open, anchor input | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keydown, in a task, stays open, anchor textarea | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keyup on the action, stays open, anchor button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keyup on the action, stays open, anchor mx-button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Enter, keyup on the action, stays open, anchor link | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Enter, keyup on the action, stays open, anchor input | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keyup on the action, stays open, anchor textarea | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keydown on the action, stays open, anchor button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keydown on the action, close(), anchor button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":false,"act":"button#b"}
+A Space, keydown on the action, stays open, anchor mx-button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Space, keydown on the action, close(), anchor mx-button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":false,"act":"mx-button#b"}
+A Space, keydown on the action, stays open, anchor link | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Space, keydown on the action, close(), anchor link | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":false,"act":"a#b"}
+A Space, keydown on the action, stays open, anchor input | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":" ","open":true,"act":"div#a"}
+A Space, keydown on the action, close(), anchor input | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":" ","open":false,"act":"input#b"}
+A Space, keydown on the action, stays open, anchor textarea | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":" ","open":true,"act":"div#a"}
+A Space, keydown on the action, close(), anchor textarea | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":" ","open":false,"act":"textarea#b"}
+A Space, keydown on the document, stays open, anchor button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keydown on the document, stays open, anchor mx-button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Space, keydown on the document, stays open, anchor link | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Space, keydown on the document, stays open, anchor input | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":" ","open":true,"act":"div#a"}
+A Space, keydown on the document, stays open, anchor textarea | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":" ","open":true,"act":"div#a"}
+A Space, keydown, in a microtask, stays open, anchor button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keydown, in a microtask, stays open, anchor mx-button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Space, keydown, in a microtask, stays open, anchor link | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Space, keydown, in a microtask, stays open, anchor input | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":" ","open":true,"act":"div#a"}
+A Space, keydown, in a microtask, stays open, anchor textarea | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":" ","open":true,"act":"div#a"}
+A Space, keydown, in a task, stays open, anchor button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keydown, in a task, stays open, anchor mx-button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Space, keydown, in a task, stays open, anchor link | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Space, keydown, in a task, stays open, anchor input | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keydown, in a task, stays open, anchor textarea | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keyup on the action, stays open, anchor button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keyup on the action, stays open, anchor mx-button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Space, keyup on the action, stays open, anchor link | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Space, keyup on the action, stays open, anchor input | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keyup on the action, stays open, anchor textarea | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+B {Enter} native action button | {"actions":1,"anchorClicks":0,"hash":"","act":"button#a"}
+B {Enter} native action mx-button | {"actions":1,"anchorClicks":0,"hash":"","act":"mx-button#a"}
+B {Enter} native action link | {"actions":1,"anchorClicks":0,"hash":"#there","act":"a#a"}
+B [Space] native action button | {"actions":1,"anchorClicks":0,"hash":"","act":"button#a"}
+B [Space] native action mx-button | {"actions":1,"anchorClicks":0,"hash":"","act":"mx-button#a"}
+B [Space] native action link | {"actions":0,"anchorClicks":0,"hash":"","act":"a#a"}
+C auto, removed while open | ["LEFT open=false box=0 display= animations=0"]
+C auto, dialog, removed in the task | ["p beforetoggle closed","SHOWN open=false","LEFT open=false box=0 display= animations=0","p toggle closed"]
+C auto, dialog, removed in the next task | ["p beforetoggle closed","SHOWN open=false","p toggle closed","LEFT open=false box=0 display= animations=0"]
+C auto, dialog, stays | ["p beforetoggle closed","SHOWN open=false","p toggle closed"]
+C hint, removed while open | ["LEFT open=false box=0 display= animations=0"]
+C hint, dialog, removed in the task | ["p beforetoggle closed","SHOWN open=false","LEFT open=false box=0 display= animations=0","p toggle closed"]
+C hint, dialog, removed in the next task | ["p beforetoggle closed","SHOWN open=false","p toggle closed","LEFT open=false box=0 display= animations=0"]
+C hint, dialog, stays | ["p beforetoggle closed","SHOWN open=false","p toggle closed"]
+C manual, removed while open | ["LEFT open=false box=0 display= animations=0"]
+C manual, dialog, removed in the task | ["SHOWN open=true","LEFT open=false box=0 display= animations=0"]
+C manual, dialog, removed in the next task | ["SHOWN open=true","LEFT open=false box=0 display= animations=0"]
+C manual, dialog, stays | ["SHOWN open=true"]
+D mx-tooltip, closed by nothing (open), removed | {"closes":0,"open":false}
+D mx-tooltip, closed by nothing (open), moved | {"closes":0,"open":false}
+D mx-tooltip, closed by nothing (open), removed after two frames | {"closes":0,"open":false}
+D mx-tooltip, closed by dialog, removed | {"closes":1,"open":false}
+D mx-tooltip, closed by dialog, moved | {"closes":1,"open":false}
+D mx-tooltip, closed by dialog, removed after two frames | {"closes":1,"open":false}
+D mx-rich-tooltip, closed by nothing (open), removed | {"closes":0,"open":false}
+D mx-rich-tooltip, closed by nothing (open), moved | {"closes":0,"open":false}
+D mx-rich-tooltip, closed by nothing (open), removed after two frames | {"closes":0,"open":false}
+D mx-rich-tooltip, closed by dialog, removed | {"closes":1,"open":false}
+D mx-rich-tooltip, closed by dialog, moved | {"closes":1,"open":false}
+D mx-rich-tooltip, closed by dialog, removed after two frames | {"closes":1,"open":false}
+
+== head, firefox
+
+A Enter, keydown on the action, stays open, anchor button | {"actions":1,"anchorClicks":1,"submits":1,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keydown on the action, close(), anchor button | {"actions":1,"anchorClicks":1,"submits":1,"hash":"","value":"","open":false,"act":"button#b"}
+A Enter, keydown on the action, stays open, anchor mx-button | {"actions":1,"anchorClicks":1,"submits":1,"hash":"","value":null,"open":true,"act":"div#a"}
+A Enter, keydown on the action, close(), anchor mx-button | {"actions":1,"anchorClicks":1,"submits":1,"hash":"","value":null,"open":false,"act":"mx-button#b"}
+A Enter, keydown on the action, stays open, anchor link | {"actions":1,"anchorClicks":1,"submits":0,"hash":"#gone","value":null,"open":true,"act":"div#a"}
+A Enter, keydown on the action, close(), anchor link | {"actions":1,"anchorClicks":1,"submits":0,"hash":"#gone","value":null,"open":false,"act":"a#b"}
+A Enter, keydown on the action, stays open, anchor input | {"actions":1,"anchorClicks":0,"submits":1,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keydown on the action, close(), anchor input | {"actions":1,"anchorClicks":0,"submits":1,"hash":"","value":"","open":false,"act":"input#b"}
+A Enter, keydown on the action, stays open, anchor textarea | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"\n","open":true,"act":"div#a"}
+A Enter, keydown on the action, close(), anchor textarea | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"\n","open":false,"act":"textarea#b"}
+A Enter, keydown on the document, stays open, anchor button | {"actions":1,"anchorClicks":1,"submits":1,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keydown on the document, stays open, anchor mx-button | {"actions":1,"anchorClicks":1,"submits":1,"hash":"","value":null,"open":true,"act":"div#a"}
+A Enter, keydown on the document, stays open, anchor link | {"actions":1,"anchorClicks":1,"submits":0,"hash":"#gone","value":null,"open":true,"act":"div#a"}
+A Enter, keydown on the document, stays open, anchor input | {"actions":1,"anchorClicks":0,"submits":1,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keydown on the document, stays open, anchor textarea | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"\n","open":true,"act":"div#a"}
+A Enter, keydown, in a microtask, stays open, anchor button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keydown, in a microtask, stays open, anchor mx-button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Enter, keydown, in a microtask, stays open, anchor link | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Enter, keydown, in a microtask, stays open, anchor input | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keydown, in a microtask, stays open, anchor textarea | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keydown, in a task, stays open, anchor button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keydown, in a task, stays open, anchor mx-button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Enter, keydown, in a task, stays open, anchor link | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Enter, keydown, in a task, stays open, anchor input | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keydown, in a task, stays open, anchor textarea | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keyup on the action, stays open, anchor button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keyup on the action, stays open, anchor mx-button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Enter, keyup on the action, stays open, anchor link | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Enter, keyup on the action, stays open, anchor input | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keyup on the action, stays open, anchor textarea | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keydown on the action, stays open, anchor button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keydown on the action, close(), anchor button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":false,"act":"button#b"}
+A Space, keydown on the action, stays open, anchor mx-button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Space, keydown on the action, close(), anchor mx-button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":false,"act":"mx-button#b"}
+A Space, keydown on the action, stays open, anchor link | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Space, keydown on the action, close(), anchor link | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":false,"act":"a#b"}
+A Space, keydown on the action, stays open, anchor input | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":" ","open":true,"act":"div#a"}
+A Space, keydown on the action, close(), anchor input | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":" ","open":false,"act":"input#b"}
+A Space, keydown on the action, stays open, anchor textarea | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":" ","open":true,"act":"div#a"}
+A Space, keydown on the action, close(), anchor textarea | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":" ","open":false,"act":"textarea#b"}
+A Space, keydown on the document, stays open, anchor button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keydown on the document, stays open, anchor mx-button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Space, keydown on the document, stays open, anchor link | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Space, keydown on the document, stays open, anchor input | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":" ","open":true,"act":"div#a"}
+A Space, keydown on the document, stays open, anchor textarea | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":" ","open":true,"act":"div#a"}
+A Space, keydown, in a microtask, stays open, anchor button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keydown, in a microtask, stays open, anchor mx-button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Space, keydown, in a microtask, stays open, anchor link | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Space, keydown, in a microtask, stays open, anchor input | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keydown, in a microtask, stays open, anchor textarea | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keydown, in a task, stays open, anchor button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keydown, in a task, stays open, anchor mx-button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Space, keydown, in a task, stays open, anchor link | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Space, keydown, in a task, stays open, anchor input | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keydown, in a task, stays open, anchor textarea | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keyup on the action, stays open, anchor button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keyup on the action, stays open, anchor mx-button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Space, keyup on the action, stays open, anchor link | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Space, keyup on the action, stays open, anchor input | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keyup on the action, stays open, anchor textarea | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+B {Enter} native action button | {"actions":1,"anchorClicks":0,"hash":"","act":"button#a"}
+B {Enter} native action mx-button | {"actions":1,"anchorClicks":0,"hash":"","act":"mx-button#a"}
+B {Enter} native action link | {"actions":1,"anchorClicks":0,"hash":"#there","act":"a#a"}
+B [Space] native action button | {"actions":1,"anchorClicks":0,"hash":"","act":"button#a"}
+B [Space] native action mx-button | {"actions":1,"anchorClicks":0,"hash":"","act":"mx-button#a"}
+B [Space] native action link | {"actions":0,"anchorClicks":0,"hash":"","act":"a#a"}
+C auto, removed while open | ["LEFT open=false box=0 display= animations=0"]
+C auto, dialog, removed in the task | ["p beforetoggle closed","SHOWN open=false","LEFT open=false box=0 display= animations=0","p toggle closed"]
+C auto, dialog, removed in the next task | ["p beforetoggle closed","SHOWN open=false","p toggle closed","LEFT open=false box=0 display= animations=0"]
+C auto, dialog, stays | ["p beforetoggle closed","SHOWN open=false","p toggle closed"]
+C hint, removed while open | ["LEFT open=false box=0 display= animations=0"]
+C hint, dialog, removed in the task | ["p beforetoggle closed","SHOWN open=false","LEFT open=false box=0 display= animations=0","p toggle closed"]
+C hint, dialog, removed in the next task | ["p beforetoggle closed","SHOWN open=false","p toggle closed","LEFT open=false box=0 display= animations=0"]
+C hint, dialog, stays | ["p beforetoggle closed","SHOWN open=false","p toggle closed"]
+C manual, removed while open | ["LEFT open=false box=0 display= animations=0"]
+C manual, dialog, removed in the task | ["SHOWN open=true","LEFT open=false box=0 display= animations=0"]
+C manual, dialog, removed in the next task | ["SHOWN open=true","LEFT open=false box=0 display= animations=0"]
+C manual, dialog, stays | ["SHOWN open=true"]
+D mx-tooltip, closed by nothing (open), removed | {"closes":0,"open":false}
+D mx-tooltip, closed by nothing (open), moved | {"closes":0,"open":false}
+D mx-tooltip, closed by nothing (open), removed after two frames | {"closes":0,"open":false}
+D mx-tooltip, closed by dialog, removed | {"closes":1,"open":false}
+D mx-tooltip, closed by dialog, moved | {"closes":1,"open":false}
+D mx-tooltip, closed by dialog, removed after two frames | {"closes":1,"open":false}
+D mx-rich-tooltip, closed by nothing (open), removed | {"closes":0,"open":false}
+D mx-rich-tooltip, closed by nothing (open), moved | {"closes":0,"open":false}
+D mx-rich-tooltip, closed by nothing (open), removed after two frames | {"closes":0,"open":false}
+D mx-rich-tooltip, closed by dialog, removed | {"closes":1,"open":false}
+D mx-rich-tooltip, closed by dialog, moved | {"closes":1,"open":false}
+D mx-rich-tooltip, closed by dialog, removed after two frames | {"closes":1,"open":false}
+
+== head, webkit
+
+A Enter, keydown on the action, stays open, anchor button | {"actions":1,"anchorClicks":1,"submits":1,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keydown on the action, close(), anchor button | {"actions":1,"anchorClicks":1,"submits":1,"hash":"","value":"","open":false,"act":"button#b"}
+A Enter, keydown on the action, stays open, anchor mx-button | {"actions":1,"anchorClicks":1,"submits":1,"hash":"","value":null,"open":true,"act":"div#a"}
+A Enter, keydown on the action, close(), anchor mx-button | {"actions":1,"anchorClicks":1,"submits":1,"hash":"","value":null,"open":false,"act":"mx-button#b"}
+A Enter, keydown on the action, stays open, anchor link | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Enter, keydown on the action, close(), anchor link | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":false,"act":"a#b"}
+A Enter, keydown on the action, stays open, anchor input | {"actions":1,"anchorClicks":0,"submits":1,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keydown on the action, close(), anchor input | {"actions":1,"anchorClicks":0,"submits":1,"hash":"","value":"","open":false,"act":"input#b"}
+A Enter, keydown on the action, stays open, anchor textarea | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"\n","open":true,"act":"div#a"}
+A Enter, keydown on the action, close(), anchor textarea | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"\n","open":false,"act":"textarea#b"}
+A Enter, keydown on the document, stays open, anchor button | {"actions":1,"anchorClicks":1,"submits":1,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keydown on the document, stays open, anchor mx-button | {"actions":1,"anchorClicks":1,"submits":1,"hash":"","value":null,"open":true,"act":"div#a"}
+A Enter, keydown on the document, stays open, anchor link | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Enter, keydown on the document, stays open, anchor input | {"actions":1,"anchorClicks":0,"submits":1,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keydown on the document, stays open, anchor textarea | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"\n","open":true,"act":"div#a"}
+A Enter, keydown, in a microtask, stays open, anchor button | {"actions":1,"anchorClicks":1,"submits":1,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keydown, in a microtask, stays open, anchor mx-button | {"actions":1,"anchorClicks":1,"submits":1,"hash":"","value":null,"open":true,"act":"div#a"}
+A Enter, keydown, in a microtask, stays open, anchor link | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Enter, keydown, in a microtask, stays open, anchor input | {"actions":1,"anchorClicks":0,"submits":1,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keydown, in a microtask, stays open, anchor textarea | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"\n","open":true,"act":"div#a"}
+A Enter, keydown, in a task, stays open, anchor button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keydown, in a task, stays open, anchor mx-button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Enter, keydown, in a task, stays open, anchor link | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Enter, keydown, in a task, stays open, anchor input | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keydown, in a task, stays open, anchor textarea | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keyup on the action, stays open, anchor button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keyup on the action, stays open, anchor mx-button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Enter, keyup on the action, stays open, anchor link | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Enter, keyup on the action, stays open, anchor input | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keyup on the action, stays open, anchor textarea | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keydown on the action, stays open, anchor button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keydown on the action, close(), anchor button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":false,"act":"button#b"}
+A Space, keydown on the action, stays open, anchor mx-button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Space, keydown on the action, close(), anchor mx-button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":false,"act":"mx-button#b"}
+A Space, keydown on the action, stays open, anchor link | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Space, keydown on the action, close(), anchor link | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":false,"act":"a#b"}
+A Space, keydown on the action, stays open, anchor input | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":" ","open":true,"act":"div#a"}
+A Space, keydown on the action, close(), anchor input | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":" ","open":false,"act":"input#b"}
+A Space, keydown on the action, stays open, anchor textarea | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":" ","open":true,"act":"div#a"}
+A Space, keydown on the action, close(), anchor textarea | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":" ","open":false,"act":"textarea#b"}
+A Space, keydown on the document, stays open, anchor button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keydown on the document, stays open, anchor mx-button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Space, keydown on the document, stays open, anchor link | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Space, keydown on the document, stays open, anchor input | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":" ","open":true,"act":"div#a"}
+A Space, keydown on the document, stays open, anchor textarea | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":" ","open":true,"act":"div#a"}
+A Space, keydown, in a microtask, stays open, anchor button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keydown, in a microtask, stays open, anchor mx-button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Space, keydown, in a microtask, stays open, anchor link | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Space, keydown, in a microtask, stays open, anchor input | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":" ","open":true,"act":"div#a"}
+A Space, keydown, in a microtask, stays open, anchor textarea | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":" ","open":true,"act":"div#a"}
+A Space, keydown, in a task, stays open, anchor button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keydown, in a task, stays open, anchor mx-button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Space, keydown, in a task, stays open, anchor link | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Space, keydown, in a task, stays open, anchor input | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keydown, in a task, stays open, anchor textarea | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keyup on the action, stays open, anchor button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keyup on the action, stays open, anchor mx-button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Space, keyup on the action, stays open, anchor link | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Space, keyup on the action, stays open, anchor input | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keyup on the action, stays open, anchor textarea | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+B {Enter} native action button | {"actions":1,"anchorClicks":0,"hash":"","act":"button#a"}
+B {Enter} native action mx-button | {"actions":1,"anchorClicks":0,"hash":"","act":"mx-button#a"}
+B {Enter} native action link | {"actions":1,"anchorClicks":0,"hash":"#there","act":"a#a"}
+B [Space] native action button | {"actions":1,"anchorClicks":0,"hash":"","act":"button#a"}
+B [Space] native action mx-button | {"actions":1,"anchorClicks":0,"hash":"","act":"mx-button#a"}
+B [Space] native action link | {"actions":0,"anchorClicks":0,"hash":"","act":"a#a"}
+C auto, removed while open | ["LEFT open=false box=0 display= animations=0"]
+C auto, dialog, removed in the task | ["SHOWN open=false","LEFT open=false box=0 display= animations=0"]
+C auto, dialog, removed in the next task | ["SHOWN open=false","LEFT open=false box=0 display= animations=0"]
+C auto, dialog, stays | ["SHOWN open=false"]
+C hint, removed while open | ["LEFT open=false box=0 display= animations=0"]
+C hint, dialog, removed in the task | ["SHOWN open=false","LEFT open=false box=0 display= animations=0"]
+C hint, dialog, removed in the next task | ["SHOWN open=false","LEFT open=false box=0 display= animations=0"]
+C hint, dialog, stays | ["SHOWN open=false"]
+C manual, removed while open | ["LEFT open=false box=0 display= animations=0"]
+C manual, dialog, removed in the task | ["SHOWN open=true","LEFT open=false box=0 display= animations=0"]
+C manual, dialog, removed in the next task | ["SHOWN open=true","LEFT open=false box=0 display= animations=0"]
+C manual, dialog, stays | ["SHOWN open=true"]
+D mx-tooltip, closed by nothing (open), removed | {"closes":0,"open":false}
+D mx-tooltip, closed by nothing (open), moved | {"closes":0,"open":false}
+D mx-tooltip, closed by nothing (open), removed after two frames | {"closes":0,"open":false}
+D mx-tooltip, closed by dialog, removed | {"closes":0,"open":false}
+D mx-tooltip, closed by dialog, moved | {"closes":0,"open":false}
+D mx-tooltip, closed by dialog, removed after two frames | {"closes":1,"open":false}
+D mx-rich-tooltip, closed by nothing (open), removed | {"closes":0,"open":false}
+D mx-rich-tooltip, closed by nothing (open), moved | {"closes":0,"open":false}
+D mx-rich-tooltip, closed by nothing (open), removed after two frames | {"closes":0,"open":false}
+D mx-rich-tooltip, closed by dialog, removed | {"closes":0,"open":false}
+D mx-rich-tooltip, closed by dialog, moved | {"closes":0,"open":false}
+D mx-rich-tooltip, closed by dialog, removed after two frames | {"closes":1,"open":false}
+
+== no hook, chromium
+
+A Enter, keydown on the action, stays open, anchor button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keydown on the action, close(), anchor button | {"actions":1,"anchorClicks":1,"submits":1,"hash":"","value":"","open":false,"act":"button#b"}
+A Enter, keydown on the action, stays open, anchor mx-button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Enter, keydown on the action, close(), anchor mx-button | {"actions":1,"anchorClicks":1,"submits":1,"hash":"","value":null,"open":false,"act":"mx-button#b"}
+A Enter, keydown on the action, stays open, anchor link | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Enter, keydown on the action, close(), anchor link | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":false,"act":"a#b"}
+A Enter, keydown on the action, stays open, anchor input | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keydown on the action, close(), anchor input | {"actions":1,"anchorClicks":0,"submits":1,"hash":"","value":"","open":false,"act":"input#b"}
+A Enter, keydown on the action, stays open, anchor textarea | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keydown on the action, close(), anchor textarea | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"\n","open":false,"act":"textarea#b"}
+A Enter, keydown on the document, stays open, anchor button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keydown on the document, stays open, anchor mx-button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Enter, keydown on the document, stays open, anchor link | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Enter, keydown on the document, stays open, anchor input | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keydown on the document, stays open, anchor textarea | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keydown, in a microtask, stays open, anchor button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keydown, in a microtask, stays open, anchor mx-button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Enter, keydown, in a microtask, stays open, anchor link | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Enter, keydown, in a microtask, stays open, anchor input | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keydown, in a microtask, stays open, anchor textarea | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keydown, in a task, stays open, anchor button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keydown, in a task, stays open, anchor mx-button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Enter, keydown, in a task, stays open, anchor link | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Enter, keydown, in a task, stays open, anchor input | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keydown, in a task, stays open, anchor textarea | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keyup on the action, stays open, anchor button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keyup on the action, stays open, anchor mx-button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Enter, keyup on the action, stays open, anchor link | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Enter, keyup on the action, stays open, anchor input | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keyup on the action, stays open, anchor textarea | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keydown on the action, stays open, anchor button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keydown on the action, close(), anchor button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":false,"act":"button#b"}
+A Space, keydown on the action, stays open, anchor mx-button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Space, keydown on the action, close(), anchor mx-button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":false,"act":"mx-button#b"}
+A Space, keydown on the action, stays open, anchor link | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Space, keydown on the action, close(), anchor link | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":false,"act":"a#b"}
+A Space, keydown on the action, stays open, anchor input | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keydown on the action, close(), anchor input | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":" ","open":false,"act":"input#b"}
+A Space, keydown on the action, stays open, anchor textarea | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keydown on the action, close(), anchor textarea | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":" ","open":false,"act":"textarea#b"}
+A Space, keydown on the document, stays open, anchor button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keydown on the document, stays open, anchor mx-button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Space, keydown on the document, stays open, anchor link | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Space, keydown on the document, stays open, anchor input | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keydown on the document, stays open, anchor textarea | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keydown, in a microtask, stays open, anchor button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keydown, in a microtask, stays open, anchor mx-button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Space, keydown, in a microtask, stays open, anchor link | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Space, keydown, in a microtask, stays open, anchor input | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keydown, in a microtask, stays open, anchor textarea | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keydown, in a task, stays open, anchor button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keydown, in a task, stays open, anchor mx-button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Space, keydown, in a task, stays open, anchor link | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Space, keydown, in a task, stays open, anchor input | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keydown, in a task, stays open, anchor textarea | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keyup on the action, stays open, anchor button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keyup on the action, stays open, anchor mx-button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Space, keyup on the action, stays open, anchor link | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Space, keyup on the action, stays open, anchor input | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keyup on the action, stays open, anchor textarea | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+B {Enter} native action button | {"actions":1,"anchorClicks":0,"hash":"","act":"button#a"}
+B {Enter} native action mx-button | {"actions":1,"anchorClicks":0,"hash":"","act":"mx-button#a"}
+B {Enter} native action link | {"actions":1,"anchorClicks":0,"hash":"#there","act":"a#a"}
+B [Space] native action button | {"actions":1,"anchorClicks":0,"hash":"","act":"button#a"}
+B [Space] native action mx-button | {"actions":1,"anchorClicks":0,"hash":"","act":"mx-button#a"}
+B [Space] native action link | {"actions":0,"anchorClicks":0,"hash":"","act":"a#a"}
+C auto, removed while open | ["LEFT open=false box=0 display= animations=0"]
+C auto, dialog, removed in the task | ["p beforetoggle closed","SHOWN open=false","LEFT open=false box=0 display= animations=0","p toggle closed"]
+C auto, dialog, removed in the next task | ["p beforetoggle closed","SHOWN open=false","p toggle closed","LEFT open=false box=0 display= animations=0"]
+C auto, dialog, stays | ["p beforetoggle closed","SHOWN open=false","p toggle closed"]
+C hint, removed while open | ["LEFT open=false box=0 display= animations=0"]
+C hint, dialog, removed in the task | ["p beforetoggle closed","SHOWN open=false","LEFT open=false box=0 display= animations=0","p toggle closed"]
+C hint, dialog, removed in the next task | ["p beforetoggle closed","SHOWN open=false","p toggle closed","LEFT open=false box=0 display= animations=0"]
+C hint, dialog, stays | ["p beforetoggle closed","SHOWN open=false","p toggle closed"]
+C manual, removed while open | ["LEFT open=false box=0 display= animations=0"]
+C manual, dialog, removed in the task | ["SHOWN open=true","LEFT open=false box=0 display= animations=0"]
+C manual, dialog, removed in the next task | ["SHOWN open=true","LEFT open=false box=0 display= animations=0"]
+C manual, dialog, stays | ["SHOWN open=true"]
+D mx-tooltip, closed by nothing (open), removed | {"closes":0,"open":false}
+D mx-tooltip, closed by nothing (open), moved | {"closes":0,"open":false}
+D mx-tooltip, closed by nothing (open), removed after two frames | {"closes":0,"open":false}
+D mx-tooltip, closed by dialog, removed | {"closes":1,"open":false}
+D mx-tooltip, closed by dialog, moved | {"closes":1,"open":false}
+D mx-tooltip, closed by dialog, removed after two frames | {"closes":1,"open":false}
+D mx-rich-tooltip, closed by nothing (open), removed | {"closes":0,"open":false}
+D mx-rich-tooltip, closed by nothing (open), moved | {"closes":0,"open":false}
+D mx-rich-tooltip, closed by nothing (open), removed after two frames | {"closes":0,"open":false}
+D mx-rich-tooltip, closed by dialog, removed | {"closes":1,"open":false}
+D mx-rich-tooltip, closed by dialog, moved | {"closes":1,"open":false}
+D mx-rich-tooltip, closed by dialog, removed after two frames | {"closes":1,"open":false}
+
+== no hook, firefox
+
+A Enter, keydown on the action, stays open, anchor button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keydown on the action, close(), anchor button | {"actions":1,"anchorClicks":1,"submits":1,"hash":"","value":"","open":false,"act":"button#b"}
+A Enter, keydown on the action, stays open, anchor mx-button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Enter, keydown on the action, close(), anchor mx-button | {"actions":1,"anchorClicks":1,"submits":1,"hash":"","value":null,"open":false,"act":"mx-button#b"}
+A Enter, keydown on the action, stays open, anchor link | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Enter, keydown on the action, close(), anchor link | {"actions":1,"anchorClicks":1,"submits":0,"hash":"#gone","value":null,"open":false,"act":"a#b"}
+A Enter, keydown on the action, stays open, anchor input | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keydown on the action, close(), anchor input | {"actions":1,"anchorClicks":0,"submits":1,"hash":"","value":"","open":false,"act":"input#b"}
+A Enter, keydown on the action, stays open, anchor textarea | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keydown on the action, close(), anchor textarea | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"\n","open":false,"act":"textarea#b"}
+A Enter, keydown on the document, stays open, anchor button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keydown on the document, stays open, anchor mx-button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Enter, keydown on the document, stays open, anchor link | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Enter, keydown on the document, stays open, anchor input | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keydown on the document, stays open, anchor textarea | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keydown, in a microtask, stays open, anchor button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keydown, in a microtask, stays open, anchor mx-button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Enter, keydown, in a microtask, stays open, anchor link | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Enter, keydown, in a microtask, stays open, anchor input | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keydown, in a microtask, stays open, anchor textarea | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keydown, in a task, stays open, anchor button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keydown, in a task, stays open, anchor mx-button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Enter, keydown, in a task, stays open, anchor link | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Enter, keydown, in a task, stays open, anchor input | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keydown, in a task, stays open, anchor textarea | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keyup on the action, stays open, anchor button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keyup on the action, stays open, anchor mx-button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Enter, keyup on the action, stays open, anchor link | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Enter, keyup on the action, stays open, anchor input | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keyup on the action, stays open, anchor textarea | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keydown on the action, stays open, anchor button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keydown on the action, close(), anchor button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":false,"act":"button#b"}
+A Space, keydown on the action, stays open, anchor mx-button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Space, keydown on the action, close(), anchor mx-button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":false,"act":"mx-button#b"}
+A Space, keydown on the action, stays open, anchor link | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Space, keydown on the action, close(), anchor link | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":false,"act":"a#b"}
+A Space, keydown on the action, stays open, anchor input | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keydown on the action, close(), anchor input | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":" ","open":false,"act":"input#b"}
+A Space, keydown on the action, stays open, anchor textarea | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keydown on the action, close(), anchor textarea | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":" ","open":false,"act":"textarea#b"}
+A Space, keydown on the document, stays open, anchor button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keydown on the document, stays open, anchor mx-button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Space, keydown on the document, stays open, anchor link | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Space, keydown on the document, stays open, anchor input | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keydown on the document, stays open, anchor textarea | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keydown, in a microtask, stays open, anchor button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keydown, in a microtask, stays open, anchor mx-button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Space, keydown, in a microtask, stays open, anchor link | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Space, keydown, in a microtask, stays open, anchor input | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keydown, in a microtask, stays open, anchor textarea | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keydown, in a task, stays open, anchor button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keydown, in a task, stays open, anchor mx-button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Space, keydown, in a task, stays open, anchor link | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Space, keydown, in a task, stays open, anchor input | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keydown, in a task, stays open, anchor textarea | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keyup on the action, stays open, anchor button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keyup on the action, stays open, anchor mx-button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Space, keyup on the action, stays open, anchor link | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Space, keyup on the action, stays open, anchor input | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keyup on the action, stays open, anchor textarea | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+B {Enter} native action button | {"actions":1,"anchorClicks":0,"hash":"","act":"button#a"}
+B {Enter} native action mx-button | {"actions":1,"anchorClicks":0,"hash":"","act":"mx-button#a"}
+B {Enter} native action link | {"actions":1,"anchorClicks":0,"hash":"#there","act":"a#a"}
+B [Space] native action button | {"actions":1,"anchorClicks":0,"hash":"","act":"button#a"}
+B [Space] native action mx-button | {"actions":1,"anchorClicks":0,"hash":"","act":"mx-button#a"}
+B [Space] native action link | {"actions":0,"anchorClicks":0,"hash":"","act":"a#a"}
+C auto, removed while open | ["LEFT open=false box=0 display= animations=0"]
+C auto, dialog, removed in the task | ["p beforetoggle closed","SHOWN open=false","LEFT open=false box=0 display= animations=0","p toggle closed"]
+C auto, dialog, removed in the next task | ["p beforetoggle closed","SHOWN open=false","p toggle closed","LEFT open=false box=0 display= animations=0"]
+C auto, dialog, stays | ["p beforetoggle closed","SHOWN open=false","p toggle closed"]
+C hint, removed while open | ["LEFT open=false box=0 display= animations=0"]
+C hint, dialog, removed in the task | ["p beforetoggle closed","SHOWN open=false","LEFT open=false box=0 display= animations=0","p toggle closed"]
+C hint, dialog, removed in the next task | ["p beforetoggle closed","SHOWN open=false","p toggle closed","LEFT open=false box=0 display= animations=0"]
+C hint, dialog, stays | ["p beforetoggle closed","SHOWN open=false","p toggle closed"]
+C manual, removed while open | ["LEFT open=false box=0 display= animations=0"]
+C manual, dialog, removed in the task | ["SHOWN open=true","LEFT open=false box=0 display= animations=0"]
+C manual, dialog, removed in the next task | ["SHOWN open=true","LEFT open=false box=0 display= animations=0"]
+C manual, dialog, stays | ["SHOWN open=true"]
+D mx-tooltip, closed by nothing (open), removed | {"closes":0,"open":false}
+D mx-tooltip, closed by nothing (open), moved | {"closes":0,"open":false}
+D mx-tooltip, closed by nothing (open), removed after two frames | {"closes":0,"open":false}
+D mx-tooltip, closed by dialog, removed | {"closes":1,"open":false}
+D mx-tooltip, closed by dialog, moved | {"closes":1,"open":false}
+D mx-tooltip, closed by dialog, removed after two frames | {"closes":1,"open":false}
+D mx-rich-tooltip, closed by nothing (open), removed | {"closes":0,"open":false}
+D mx-rich-tooltip, closed by nothing (open), moved | {"closes":0,"open":false}
+D mx-rich-tooltip, closed by nothing (open), removed after two frames | {"closes":0,"open":false}
+D mx-rich-tooltip, closed by dialog, removed | {"closes":1,"open":false}
+D mx-rich-tooltip, closed by dialog, moved | {"closes":1,"open":false}
+D mx-rich-tooltip, closed by dialog, removed after two frames | {"closes":1,"open":false}
+
+== no hook, webkit
+
+A Enter, keydown on the action, stays open, anchor button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keydown on the action, close(), anchor button | {"actions":1,"anchorClicks":1,"submits":1,"hash":"","value":"","open":false,"act":"button#b"}
+A Enter, keydown on the action, stays open, anchor mx-button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Enter, keydown on the action, close(), anchor mx-button | {"actions":1,"anchorClicks":1,"submits":1,"hash":"","value":null,"open":false,"act":"mx-button#b"}
+A Enter, keydown on the action, stays open, anchor link | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Enter, keydown on the action, close(), anchor link | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":false,"act":"a#b"}
+A Enter, keydown on the action, stays open, anchor input | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keydown on the action, close(), anchor input | {"actions":1,"anchorClicks":0,"submits":1,"hash":"","value":"","open":false,"act":"input#b"}
+A Enter, keydown on the action, stays open, anchor textarea | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keydown on the action, close(), anchor textarea | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"\n","open":false,"act":"textarea#b"}
+A Enter, keydown on the document, stays open, anchor button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keydown on the document, stays open, anchor mx-button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Enter, keydown on the document, stays open, anchor link | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Enter, keydown on the document, stays open, anchor input | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keydown on the document, stays open, anchor textarea | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keydown, in a microtask, stays open, anchor button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keydown, in a microtask, stays open, anchor mx-button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Enter, keydown, in a microtask, stays open, anchor link | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Enter, keydown, in a microtask, stays open, anchor input | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keydown, in a microtask, stays open, anchor textarea | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keydown, in a task, stays open, anchor button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keydown, in a task, stays open, anchor mx-button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Enter, keydown, in a task, stays open, anchor link | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Enter, keydown, in a task, stays open, anchor input | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keydown, in a task, stays open, anchor textarea | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keyup on the action, stays open, anchor button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keyup on the action, stays open, anchor mx-button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Enter, keyup on the action, stays open, anchor link | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Enter, keyup on the action, stays open, anchor input | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keyup on the action, stays open, anchor textarea | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keydown on the action, stays open, anchor button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keydown on the action, close(), anchor button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":false,"act":"button#b"}
+A Space, keydown on the action, stays open, anchor mx-button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Space, keydown on the action, close(), anchor mx-button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":false,"act":"mx-button#b"}
+A Space, keydown on the action, stays open, anchor link | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Space, keydown on the action, close(), anchor link | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":false,"act":"a#b"}
+A Space, keydown on the action, stays open, anchor input | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keydown on the action, close(), anchor input | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":" ","open":false,"act":"input#b"}
+A Space, keydown on the action, stays open, anchor textarea | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keydown on the action, close(), anchor textarea | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":" ","open":false,"act":"textarea#b"}
+A Space, keydown on the document, stays open, anchor button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keydown on the document, stays open, anchor mx-button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Space, keydown on the document, stays open, anchor link | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Space, keydown on the document, stays open, anchor input | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keydown on the document, stays open, anchor textarea | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keydown, in a microtask, stays open, anchor button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keydown, in a microtask, stays open, anchor mx-button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Space, keydown, in a microtask, stays open, anchor link | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Space, keydown, in a microtask, stays open, anchor input | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keydown, in a microtask, stays open, anchor textarea | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keydown, in a task, stays open, anchor button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keydown, in a task, stays open, anchor mx-button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Space, keydown, in a task, stays open, anchor link | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Space, keydown, in a task, stays open, anchor input | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keydown, in a task, stays open, anchor textarea | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keyup on the action, stays open, anchor button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keyup on the action, stays open, anchor mx-button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Space, keyup on the action, stays open, anchor link | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Space, keyup on the action, stays open, anchor input | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keyup on the action, stays open, anchor textarea | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+B {Enter} native action button | {"actions":1,"anchorClicks":0,"hash":"","act":"button#a"}
+B {Enter} native action mx-button | {"actions":1,"anchorClicks":0,"hash":"","act":"mx-button#a"}
+B {Enter} native action link | {"actions":1,"anchorClicks":0,"hash":"#there","act":"a#a"}
+B [Space] native action button | {"actions":1,"anchorClicks":0,"hash":"","act":"button#a"}
+B [Space] native action mx-button | {"actions":1,"anchorClicks":0,"hash":"","act":"mx-button#a"}
+B [Space] native action link | {"actions":0,"anchorClicks":0,"hash":"","act":"a#a"}
+C auto, removed while open | ["LEFT open=false box=0 display= animations=0"]
+C auto, dialog, removed in the task | ["SHOWN open=false","LEFT open=false box=0 display= animations=0"]
+C auto, dialog, removed in the next task | ["SHOWN open=false","LEFT open=false box=0 display= animations=0"]
+C auto, dialog, stays | ["SHOWN open=false"]
+C hint, removed while open | ["LEFT open=false box=0 display= animations=0"]
+C hint, dialog, removed in the task | ["SHOWN open=false","LEFT open=false box=0 display= animations=0"]
+C hint, dialog, removed in the next task | ["SHOWN open=false","LEFT open=false box=0 display= animations=0"]
+C hint, dialog, stays | ["SHOWN open=false"]
+C manual, removed while open | ["LEFT open=false box=0 display= animations=0"]
+C manual, dialog, removed in the task | ["SHOWN open=true","LEFT open=false box=0 display= animations=0"]
+C manual, dialog, removed in the next task | ["SHOWN open=true","LEFT open=false box=0 display= animations=0"]
+C manual, dialog, stays | ["SHOWN open=true"]
+D mx-tooltip, closed by nothing (open), removed | {"closes":0,"open":false}
+D mx-tooltip, closed by nothing (open), moved | {"closes":0,"open":false}
+D mx-tooltip, closed by nothing (open), removed after two frames | {"closes":0,"open":false}
+D mx-tooltip, closed by dialog, removed | {"closes":0,"open":false}
+D mx-tooltip, closed by dialog, moved | {"closes":0,"open":false}
+D mx-tooltip, closed by dialog, removed after two frames | {"closes":1,"open":false}
+D mx-rich-tooltip, closed by nothing (open), removed | {"closes":0,"open":false}
+D mx-rich-tooltip, closed by nothing (open), moved | {"closes":0,"open":false}
+D mx-rich-tooltip, closed by nothing (open), removed after two frames | {"closes":0,"open":false}
+D mx-rich-tooltip, closed by dialog, removed | {"closes":0,"open":false}
+D mx-rich-tooltip, closed by dialog, moved | {"closes":0,"open":false}
+D mx-rich-tooltip, closed by dialog, removed after two frames | {"closes":1,"open":false}
+
+== repair, chromium
+
+A Enter, keydown on the action, stays open, anchor button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keydown on the action, close(), anchor button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":false,"act":"button#b"}
+A Enter, keydown on the action, stays open, anchor mx-button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Enter, keydown on the action, close(), anchor mx-button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":false,"act":"mx-button#b"}
+A Enter, keydown on the action, stays open, anchor link | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Enter, keydown on the action, close(), anchor link | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":false,"act":"a#b"}
+A Enter, keydown on the action, stays open, anchor input | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keydown on the action, close(), anchor input | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":false,"act":"input#b"}
+A Enter, keydown on the action, stays open, anchor textarea | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keydown on the action, close(), anchor textarea | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":false,"act":"textarea#b"}
+A Enter, keydown on the document, stays open, anchor button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keydown on the document, stays open, anchor mx-button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Enter, keydown on the document, stays open, anchor link | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Enter, keydown on the document, stays open, anchor input | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keydown on the document, stays open, anchor textarea | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keydown, in a microtask, stays open, anchor button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keydown, in a microtask, stays open, anchor mx-button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Enter, keydown, in a microtask, stays open, anchor link | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Enter, keydown, in a microtask, stays open, anchor input | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keydown, in a microtask, stays open, anchor textarea | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keydown, in a task, stays open, anchor button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keydown, in a task, stays open, anchor mx-button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Enter, keydown, in a task, stays open, anchor link | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Enter, keydown, in a task, stays open, anchor input | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keydown, in a task, stays open, anchor textarea | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keyup on the action, stays open, anchor button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keyup on the action, stays open, anchor mx-button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Enter, keyup on the action, stays open, anchor link | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Enter, keyup on the action, stays open, anchor input | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keyup on the action, stays open, anchor textarea | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keydown on the action, stays open, anchor button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keydown on the action, close(), anchor button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":false,"act":"button#b"}
+A Space, keydown on the action, stays open, anchor mx-button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Space, keydown on the action, close(), anchor mx-button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":false,"act":"mx-button#b"}
+A Space, keydown on the action, stays open, anchor link | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Space, keydown on the action, close(), anchor link | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":false,"act":"a#b"}
+A Space, keydown on the action, stays open, anchor input | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keydown on the action, close(), anchor input | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":false,"act":"input#b"}
+A Space, keydown on the action, stays open, anchor textarea | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keydown on the action, close(), anchor textarea | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":false,"act":"textarea#b"}
+A Space, keydown on the document, stays open, anchor button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keydown on the document, stays open, anchor mx-button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Space, keydown on the document, stays open, anchor link | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Space, keydown on the document, stays open, anchor input | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keydown on the document, stays open, anchor textarea | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keydown, in a microtask, stays open, anchor button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keydown, in a microtask, stays open, anchor mx-button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Space, keydown, in a microtask, stays open, anchor link | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Space, keydown, in a microtask, stays open, anchor input | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keydown, in a microtask, stays open, anchor textarea | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keydown, in a task, stays open, anchor button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keydown, in a task, stays open, anchor mx-button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Space, keydown, in a task, stays open, anchor link | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Space, keydown, in a task, stays open, anchor input | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keydown, in a task, stays open, anchor textarea | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keyup on the action, stays open, anchor button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keyup on the action, stays open, anchor mx-button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Space, keyup on the action, stays open, anchor link | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Space, keyup on the action, stays open, anchor input | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keyup on the action, stays open, anchor textarea | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+B {Enter} native action button | {"actions":1,"anchorClicks":0,"hash":"","act":"button#a"}
+B {Enter} native action mx-button | {"actions":1,"anchorClicks":0,"hash":"","act":"mx-button#a"}
+B {Enter} native action link | {"actions":1,"anchorClicks":0,"hash":"#there","act":"a#a"}
+B [Space] native action button | {"actions":1,"anchorClicks":0,"hash":"","act":"button#a"}
+B [Space] native action mx-button | {"actions":1,"anchorClicks":0,"hash":"","act":"mx-button#a"}
+B [Space] native action link | {"actions":0,"anchorClicks":0,"hash":"","act":"a#a"}
+C auto, removed while open | ["LEFT open=false box=0 display= animations=0"]
+C auto, dialog, removed in the task | ["p beforetoggle closed","SHOWN open=false","LEFT open=false box=0 display= animations=0","p toggle closed"]
+C auto, dialog, removed in the next task | ["p beforetoggle closed","SHOWN open=false","p toggle closed","LEFT open=false box=0 display= animations=0"]
+C auto, dialog, stays | ["p beforetoggle closed","SHOWN open=false","p toggle closed"]
+C hint, removed while open | ["LEFT open=false box=0 display= animations=0"]
+C hint, dialog, removed in the task | ["p beforetoggle closed","SHOWN open=false","LEFT open=false box=0 display= animations=0","p toggle closed"]
+C hint, dialog, removed in the next task | ["p beforetoggle closed","SHOWN open=false","p toggle closed","LEFT open=false box=0 display= animations=0"]
+C hint, dialog, stays | ["p beforetoggle closed","SHOWN open=false","p toggle closed"]
+C manual, removed while open | ["LEFT open=false box=0 display= animations=0"]
+C manual, dialog, removed in the task | ["SHOWN open=true","LEFT open=false box=0 display= animations=0"]
+C manual, dialog, removed in the next task | ["SHOWN open=true","LEFT open=false box=0 display= animations=0"]
+C manual, dialog, stays | ["SHOWN open=true"]
+D mx-tooltip, closed by nothing (open), removed | {"closes":0,"open":false}
+D mx-tooltip, closed by nothing (open), moved | {"closes":0,"open":false}
+D mx-tooltip, closed by nothing (open), removed after two frames | {"closes":0,"open":false}
+D mx-tooltip, closed by dialog, removed | {"closes":1,"open":false}
+D mx-tooltip, closed by dialog, moved | {"closes":1,"open":false}
+D mx-tooltip, closed by dialog, removed after two frames | {"closes":1,"open":false}
+D mx-rich-tooltip, closed by nothing (open), removed | {"closes":0,"open":false}
+D mx-rich-tooltip, closed by nothing (open), moved | {"closes":0,"open":false}
+D mx-rich-tooltip, closed by nothing (open), removed after two frames | {"closes":0,"open":false}
+D mx-rich-tooltip, closed by dialog, removed | {"closes":1,"open":false}
+D mx-rich-tooltip, closed by dialog, moved | {"closes":1,"open":false}
+D mx-rich-tooltip, closed by dialog, removed after two frames | {"closes":1,"open":false}
+
+== repair, firefox
+
+A Enter, keydown on the action, stays open, anchor button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keydown on the action, close(), anchor button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":false,"act":"button#b"}
+A Enter, keydown on the action, stays open, anchor mx-button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Enter, keydown on the action, close(), anchor mx-button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":false,"act":"mx-button#b"}
+A Enter, keydown on the action, stays open, anchor link | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Enter, keydown on the action, close(), anchor link | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":false,"act":"a#b"}
+A Enter, keydown on the action, stays open, anchor input | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keydown on the action, close(), anchor input | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":false,"act":"input#b"}
+A Enter, keydown on the action, stays open, anchor textarea | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keydown on the action, close(), anchor textarea | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":false,"act":"textarea#b"}
+A Enter, keydown on the document, stays open, anchor button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keydown on the document, stays open, anchor mx-button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Enter, keydown on the document, stays open, anchor link | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Enter, keydown on the document, stays open, anchor input | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keydown on the document, stays open, anchor textarea | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keydown, in a microtask, stays open, anchor button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keydown, in a microtask, stays open, anchor mx-button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Enter, keydown, in a microtask, stays open, anchor link | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Enter, keydown, in a microtask, stays open, anchor input | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keydown, in a microtask, stays open, anchor textarea | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keydown, in a task, stays open, anchor button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keydown, in a task, stays open, anchor mx-button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Enter, keydown, in a task, stays open, anchor link | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Enter, keydown, in a task, stays open, anchor input | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keydown, in a task, stays open, anchor textarea | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keyup on the action, stays open, anchor button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keyup on the action, stays open, anchor mx-button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Enter, keyup on the action, stays open, anchor link | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Enter, keyup on the action, stays open, anchor input | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keyup on the action, stays open, anchor textarea | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keydown on the action, stays open, anchor button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keydown on the action, close(), anchor button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":false,"act":"button#b"}
+A Space, keydown on the action, stays open, anchor mx-button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Space, keydown on the action, close(), anchor mx-button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":false,"act":"mx-button#b"}
+A Space, keydown on the action, stays open, anchor link | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Space, keydown on the action, close(), anchor link | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":false,"act":"a#b"}
+A Space, keydown on the action, stays open, anchor input | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keydown on the action, close(), anchor input | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":false,"act":"input#b"}
+A Space, keydown on the action, stays open, anchor textarea | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keydown on the action, close(), anchor textarea | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":false,"act":"textarea#b"}
+A Space, keydown on the document, stays open, anchor button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keydown on the document, stays open, anchor mx-button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Space, keydown on the document, stays open, anchor link | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Space, keydown on the document, stays open, anchor input | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keydown on the document, stays open, anchor textarea | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keydown, in a microtask, stays open, anchor button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keydown, in a microtask, stays open, anchor mx-button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Space, keydown, in a microtask, stays open, anchor link | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Space, keydown, in a microtask, stays open, anchor input | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keydown, in a microtask, stays open, anchor textarea | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keydown, in a task, stays open, anchor button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keydown, in a task, stays open, anchor mx-button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Space, keydown, in a task, stays open, anchor link | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Space, keydown, in a task, stays open, anchor input | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keydown, in a task, stays open, anchor textarea | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keyup on the action, stays open, anchor button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keyup on the action, stays open, anchor mx-button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Space, keyup on the action, stays open, anchor link | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Space, keyup on the action, stays open, anchor input | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keyup on the action, stays open, anchor textarea | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+B {Enter} native action button | {"actions":1,"anchorClicks":0,"hash":"","act":"button#a"}
+B {Enter} native action mx-button | {"actions":1,"anchorClicks":0,"hash":"","act":"mx-button#a"}
+B {Enter} native action link | {"actions":1,"anchorClicks":0,"hash":"#there","act":"a#a"}
+B [Space] native action button | {"actions":1,"anchorClicks":0,"hash":"","act":"button#a"}
+B [Space] native action mx-button | {"actions":1,"anchorClicks":0,"hash":"","act":"mx-button#a"}
+B [Space] native action link | {"actions":0,"anchorClicks":0,"hash":"","act":"a#a"}
+C auto, removed while open | ["LEFT open=false box=0 display= animations=0"]
+C auto, dialog, removed in the task | ["p beforetoggle closed","SHOWN open=false","LEFT open=false box=0 display= animations=0","p toggle closed"]
+C auto, dialog, removed in the next task | ["p beforetoggle closed","SHOWN open=false","p toggle closed","LEFT open=false box=0 display= animations=0"]
+C auto, dialog, stays | ["p beforetoggle closed","SHOWN open=false","p toggle closed"]
+C hint, removed while open | ["LEFT open=false box=0 display= animations=0"]
+C hint, dialog, removed in the task | ["p beforetoggle closed","SHOWN open=false","LEFT open=false box=0 display= animations=0","p toggle closed"]
+C hint, dialog, removed in the next task | ["p beforetoggle closed","SHOWN open=false","p toggle closed","LEFT open=false box=0 display= animations=0"]
+C hint, dialog, stays | ["p beforetoggle closed","SHOWN open=false","p toggle closed"]
+C manual, removed while open | ["LEFT open=false box=0 display= animations=0"]
+C manual, dialog, removed in the task | ["SHOWN open=true","LEFT open=false box=0 display= animations=0"]
+C manual, dialog, removed in the next task | ["SHOWN open=true","LEFT open=false box=0 display= animations=0"]
+C manual, dialog, stays | ["SHOWN open=true"]
+D mx-tooltip, closed by nothing (open), removed | {"closes":0,"open":false}
+D mx-tooltip, closed by nothing (open), moved | {"closes":0,"open":false}
+D mx-tooltip, closed by nothing (open), removed after two frames | {"closes":0,"open":false}
+D mx-tooltip, closed by dialog, removed | {"closes":1,"open":false}
+D mx-tooltip, closed by dialog, moved | {"closes":1,"open":false}
+D mx-tooltip, closed by dialog, removed after two frames | {"closes":1,"open":false}
+D mx-rich-tooltip, closed by nothing (open), removed | {"closes":0,"open":false}
+D mx-rich-tooltip, closed by nothing (open), moved | {"closes":0,"open":false}
+D mx-rich-tooltip, closed by nothing (open), removed after two frames | {"closes":0,"open":false}
+D mx-rich-tooltip, closed by dialog, removed | {"closes":1,"open":false}
+D mx-rich-tooltip, closed by dialog, moved | {"closes":1,"open":false}
+D mx-rich-tooltip, closed by dialog, removed after two frames | {"closes":1,"open":false}
+
+== repair, webkit
+
+A Enter, keydown on the action, stays open, anchor button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keydown on the action, close(), anchor button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":false,"act":"button#b"}
+A Enter, keydown on the action, stays open, anchor mx-button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Enter, keydown on the action, close(), anchor mx-button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":false,"act":"mx-button#b"}
+A Enter, keydown on the action, stays open, anchor link | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Enter, keydown on the action, close(), anchor link | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":false,"act":"a#b"}
+A Enter, keydown on the action, stays open, anchor input | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keydown on the action, close(), anchor input | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":false,"act":"input#b"}
+A Enter, keydown on the action, stays open, anchor textarea | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keydown on the action, close(), anchor textarea | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":false,"act":"textarea#b"}
+A Enter, keydown on the document, stays open, anchor button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keydown on the document, stays open, anchor mx-button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Enter, keydown on the document, stays open, anchor link | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Enter, keydown on the document, stays open, anchor input | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keydown on the document, stays open, anchor textarea | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keydown, in a microtask, stays open, anchor button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keydown, in a microtask, stays open, anchor mx-button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Enter, keydown, in a microtask, stays open, anchor link | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Enter, keydown, in a microtask, stays open, anchor input | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keydown, in a microtask, stays open, anchor textarea | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keydown, in a task, stays open, anchor button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keydown, in a task, stays open, anchor mx-button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Enter, keydown, in a task, stays open, anchor link | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Enter, keydown, in a task, stays open, anchor input | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keydown, in a task, stays open, anchor textarea | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keyup on the action, stays open, anchor button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keyup on the action, stays open, anchor mx-button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Enter, keyup on the action, stays open, anchor link | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Enter, keyup on the action, stays open, anchor input | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Enter, keyup on the action, stays open, anchor textarea | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keydown on the action, stays open, anchor button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keydown on the action, close(), anchor button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":false,"act":"button#b"}
+A Space, keydown on the action, stays open, anchor mx-button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Space, keydown on the action, close(), anchor mx-button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":false,"act":"mx-button#b"}
+A Space, keydown on the action, stays open, anchor link | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Space, keydown on the action, close(), anchor link | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":false,"act":"a#b"}
+A Space, keydown on the action, stays open, anchor input | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keydown on the action, close(), anchor input | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":false,"act":"input#b"}
+A Space, keydown on the action, stays open, anchor textarea | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keydown on the action, close(), anchor textarea | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":false,"act":"textarea#b"}
+A Space, keydown on the document, stays open, anchor button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keydown on the document, stays open, anchor mx-button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Space, keydown on the document, stays open, anchor link | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Space, keydown on the document, stays open, anchor input | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keydown on the document, stays open, anchor textarea | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keydown, in a microtask, stays open, anchor button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keydown, in a microtask, stays open, anchor mx-button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Space, keydown, in a microtask, stays open, anchor link | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Space, keydown, in a microtask, stays open, anchor input | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keydown, in a microtask, stays open, anchor textarea | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keydown, in a task, stays open, anchor button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keydown, in a task, stays open, anchor mx-button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Space, keydown, in a task, stays open, anchor link | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Space, keydown, in a task, stays open, anchor input | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keydown, in a task, stays open, anchor textarea | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keyup on the action, stays open, anchor button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keyup on the action, stays open, anchor mx-button | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Space, keyup on the action, stays open, anchor link | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":null,"open":true,"act":"div#a"}
+A Space, keyup on the action, stays open, anchor input | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+A Space, keyup on the action, stays open, anchor textarea | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","value":"","open":true,"act":"div#a"}
+B {Enter} native action button | {"actions":1,"anchorClicks":0,"hash":"","act":"button#a"}
+B {Enter} native action mx-button | {"actions":1,"anchorClicks":0,"hash":"","act":"mx-button#a"}
+B {Enter} native action link | {"actions":1,"anchorClicks":0,"hash":"#there","act":"a#a"}
+B [Space] native action button | {"actions":1,"anchorClicks":0,"hash":"","act":"button#a"}
+B [Space] native action mx-button | {"actions":1,"anchorClicks":0,"hash":"","act":"mx-button#a"}
+B [Space] native action link | {"actions":0,"anchorClicks":0,"hash":"","act":"a#a"}
+C auto, removed while open | ["LEFT open=false box=0 display= animations=0"]
+C auto, dialog, removed in the task | ["SHOWN open=false","LEFT open=false box=0 display= animations=0"]
+C auto, dialog, removed in the next task | ["SHOWN open=false","LEFT open=false box=0 display= animations=0"]
+C auto, dialog, stays | ["SHOWN open=false"]
+C hint, removed while open | ["LEFT open=false box=0 display= animations=0"]
+C hint, dialog, removed in the task | ["SHOWN open=false","LEFT open=false box=0 display= animations=0"]
+C hint, dialog, removed in the next task | ["SHOWN open=false","LEFT open=false box=0 display= animations=0"]
+C hint, dialog, stays | ["SHOWN open=false"]
+C manual, removed while open | ["LEFT open=false box=0 display= animations=0"]
+C manual, dialog, removed in the task | ["SHOWN open=true","LEFT open=false box=0 display= animations=0"]
+C manual, dialog, removed in the next task | ["SHOWN open=true","LEFT open=false box=0 display= animations=0"]
+C manual, dialog, stays | ["SHOWN open=true"]
+D mx-tooltip, closed by nothing (open), removed | {"closes":0,"open":false}
+D mx-tooltip, closed by nothing (open), moved | {"closes":0,"open":false}
+D mx-tooltip, closed by nothing (open), removed after two frames | {"closes":0,"open":false}
+D mx-tooltip, closed by dialog, removed | {"closes":0,"open":false}
+D mx-tooltip, closed by dialog, moved | {"closes":0,"open":false}
+D mx-tooltip, closed by dialog, removed after two frames | {"closes":1,"open":false}
+D mx-rich-tooltip, closed by nothing (open), removed | {"closes":0,"open":false}
+D mx-rich-tooltip, closed by nothing (open), moved | {"closes":0,"open":false}
+D mx-rich-tooltip, closed by nothing (open), removed after two frames | {"closes":0,"open":false}
+D mx-rich-tooltip, closed by dialog, removed | {"closes":0,"open":false}
+D mx-rich-tooltip, closed by dialog, moved | {"closes":0,"open":false}
+D mx-rich-tooltip, closed by dialog, removed after two frames | {"closes":1,"open":false}

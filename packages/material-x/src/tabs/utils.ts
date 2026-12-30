@@ -21,12 +21,15 @@ export type TabActions = Readonly<{
   getBox: () => DOMRect;
   /** The box of the tab's active indicator, in the viewport. */
   getIndicatorBox: () => DOMRect;
+  /** Observes the size of the tab's active indicator with `observer`. */
+  observeIndicator: (observer: ResizeObserver) => void;
   /**
    * Moves the tab's indicator into its place from `from`, the box of the
-   * indicator of the item that was selected before it. Without a width there,
-   * the indicator is drawn in its place, and a motion that it has ends.
+   * indicator of the item that was selected before it. Without one, or without
+   * a width there, the indicator is drawn in its place, and a motion that it
+   * has ends.
    */
-  moveIndicatorFrom: (from: DOMRect) => void;
+  moveIndicatorFrom: (from: DOMRect | undefined) => void;
 }>;
 
 /** What an `mx-tabs` gives its panel. */
@@ -38,6 +41,15 @@ export type PanelValues = {
 };
 
 export type TabContext = ChildContext<TabValues, TabActions>;
+
+/**
+ * Reads where the visitor scrolled the bar of the container's declarative root.
+ * The container calls it before its own root replaces that one. Without a
+ * declarative root, it reads no layout and returns 0.
+ */
+export function readBarScroll({ shadowRoot }: HTMLElement): number {
+  return shadowRoot?.querySelector('.bar')?.scrollLeft ?? 0;
+}
 
 /**
  * The `mx-tab` elements, which an `mx-tabs` finds its tabs by.

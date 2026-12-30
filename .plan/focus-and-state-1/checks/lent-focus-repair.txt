@@ -1,0 +1,530 @@
+The keys while an element has focus only for a click (#1170 r6, repo:RD-155 property 8 and
+repo:RD-263 property 2): readings by the implementer, 2026-12-28
+
+In Playwright's Chromium, Firefox and WebKit on Linux, one engine at a time. Part 1 is on the merge
+with main at a3782fd28, with a build of @ydinjs/core from before that merge. Parts 2 and 3 are at
+ae244d131, with main at 994d493ea and with core built anew. Each change was made alone and restored. The rows are those of
+#1170 in rich-tooltip.browser.test.ts (26) and in menu.browser.test.ts (14), and those of
+tooltip-forwarded.browser.test.ts "by its action" (6). The failing rows are listed for Chromium. The
+numbers of failing rows are the same in the three engines.
+
+# 1. The hooks as at c52e4d715, and each part of the repair changed alone
+
+In the first part, the three runs of each engine are the rich tooltip, the menu and the rows "by its
+action".
+
+## the hooks as at c52e4d715, with main merged
+chromium exit 1: 6 failed, 20 passed, 92 skipped
+  x should not click a submit button that is the anchor at Enter when a capture listener on the document that stops the event clicks a page's own action
+      AssertionError: expected [ 1, 1 ] to deeply equal [ 1, +0 ]
+  x should not click a submit button that is the anchor at Enter when a passive listener on the action clicks a page's own action
+      AssertionError: expected [ 1, 1 ] to deeply equal [ 1, +0 ]
+  x should not click a submit button that is the anchor at a repeat of the Enter on the action
+      AssertionError: expected [ 1, 1 ] to deeply equal [ 1, +0 ]
+  x should not click a submit button that is the anchor at a second Enter right after the first on the action
+      AssertionError: expected [ 1, 1 ] to deeply equal [ 1, +0 ]
+  x should not run the keydown listener of a page's own anchor at a repeat of the Enter that clicked the action
+      AssertionError: expected [ 1, 1 ] to deeply equal [ 1, +0 ]
+  x should close once on Escape and focus the anchor when a listener clicks a page's own action at that key
+      Error: expected +0 to be 1 // Object.is equality
+chromium exit 1: 3 failed, 11 passed, 91 skipped
+  x should click the item again, and not the button, at a repeat of the Enter on whose click a listener called preventDefault()
+      AssertionError: expected [ 1, 1, false ] to deeply equal [ 2, +0, true ]
+  x should click the item again, and not the button, at a repeat of the Enter on whose click a listener called stopPropagation()
+      AssertionError: expected [ 1, 1, false ] to deeply equal [ 2, +0, true ]
+  x should leave focus on the button that a task of a canceled click by Enter focused
+      AssertionError: expected [ true, …(1) ] to deeply equal [ true, <button …(1)></button> ]
+chromium exit 1: 3 failed, 3 passed, 52 skipped
+  x should have focus on the anchor in the click of its action by Enter
+      AssertionError: expected [ false ] to deeply equal [ true ]
+  x should have focus on the anchor in the click of its action by a press, which gives it no focus
+      AssertionError: expected [ false ] to deeply equal [ true ]
+  x should have focus on its action again after a press that gives it none
+      AssertionError: expected false to be true // Object.is equality
+firefox exit 1: 6 failed, 20 passed, 92 skipped
+firefox exit 1: 3 failed, 11 passed, 91 skipped
+firefox exit 1: 3 failed, 3 passed, 52 skipped
+webkit exit 1: 6 failed, 20 passed, 92 skipped
+webkit exit 1: 3 failed, 11 passed, 91 skipped
+webkit exit 1: 3 failed, 3 passed, 52 skipped
+
+## no hook in the rich tooltip
+chromium exit 1: 10 failed, 16 passed, 92 skipped
+  x should have focus on the anchor once a dialog that Enter opened in the listener has closed
+      AssertionError: expected <body class="mx-test-body">…(2)</body> to be <mx-button …(2)></mx-button> // Object.is equality
+  x should have focus on the anchor once a dialog that Enter opened in a task has closed
+      AssertionError: expected <body class="mx-test-body">…(2)</body> to be <mx-button …(2)></mx-button> // Object.is equality
+  x should have focus on the anchor once a dialog that a press opened in the listener has closed
+      AssertionError: expected <body class="mx-test-body">…(2)</body> to be <mx-button …(2)></mx-button> // Object.is equality
+  x should have focus on the action again when its click leaves the tooltip open
+      AssertionError: expected [ true, …(1) ] to deeply equal [ true, …(1) ]
+  x should have focus on the anchor once a dialog has closed that a press on an action that takes no focus opened
+      AssertionError: expected <body class="mx-test-body">…(2)</body> to be <mx-button …(2)></mx-button> // Object.is equality
+  x should have focus on a button inside an element in the action slot again when its click leaves the tooltip open
+      AssertionError: expected [ true, [ <button></button> ] ] to deeply equal [ true, …(1) ]
+  x should not click a submit button that is the anchor at Enter on a page's own action whose click closes the tooltip
+      AssertionError: expected [ false, 1 ] to deeply equal [ false, +0 ]
+  x should not click a submit button that is the anchor at a repeat of the Enter on the action
+      AssertionError: expected [ 2, +0 ] to deeply equal [ 1, +0 ]
+  x should not click a submit button that is the anchor at a second Enter right after the first on the action
+      AssertionError: expected [ 2, +0 ] to deeply equal [ 1, +0 ]
+  x should not run the keydown listener of a page's own anchor at a repeat of the Enter that clicked the action
+      AssertionError: expected [ 2, +0 ] to deeply equal [ 1, +0 ]
+firefox exit 1: 10 failed, 16 passed, 92 skipped
+webkit exit 1: 10 failed, 16 passed, 92 skipped
+
+## no key kept from the anchor
+chromium exit 1: 9 failed, 17 passed, 92 skipped
+  x should neither click a submit button that is the anchor nor send its form at Enter on a page's own action
+      AssertionError: expected [ 1, 1, 1 ] to deeply equal [ 1, +0, +0 ]
+  x should not click a submit button that is the anchor at Enter when a capture listener on the document clicks a page's own action
+      AssertionError: expected [ 1, 1 ] to deeply equal [ 1, +0 ]
+  x should not click a submit button that is the anchor at Enter when a capture listener on the document that stops the event clicks a page's own action
+      AssertionError: expected [ 1, 1 ] to deeply equal [ 1, +0 ]
+  x should not click a submit button that is the anchor at Enter when a passive listener on the action clicks a page's own action
+      AssertionError: expected [ 1, 1 ] to deeply equal [ 1, +0 ]
+  x should type nothing into an <input> that is the anchor at Space on a page's own action
+      AssertionError: expected [ 1, ' ' ] to deeply equal [ 1, '' ]
+  x should not click a submit button that is the anchor at Enter on a page's own action whose click closes the tooltip
+      AssertionError: expected [ false, 1 ] to deeply equal [ false, +0 ]
+  x should not click a submit button that is the anchor at a repeat of the Enter on the action
+      AssertionError: expected [ 1, 1 ] to deeply equal [ 1, +0 ]
+  x should not click a submit button that is the anchor at a second Enter right after the first on the action
+      AssertionError: expected [ 1, 1 ] to deeply equal [ 1, +0 ]
+  x should not run the keydown listener of a page's own anchor at a repeat of the Enter that clicked the action
+      AssertionError: expected [ 1, 1 ] to deeply equal [ 1, +0 ]
+firefox exit 1: 9 failed, 17 passed, 92 skipped
+webkit exit 1: 9 failed, 17 passed, 92 skipped
+
+## Escape kept too
+chromium exit 1: 1 failed, 25 passed, 92 skipped
+  x should close on Escape right after the Enter that clicked the action
+      AssertionError: expected [ true, true ] to deeply equal [ true, false ]
+firefox exit 1: 1 failed, 25 passed, 92 skipped
+webkit exit 1: 1 failed, 25 passed, 92 skipped
+
+## canceled, not stopped
+chromium exit 1: 1 failed, 25 passed, 92 skipped
+  x should not run the keydown listener of a page's own anchor at a repeat of the Enter that clicked the action
+      AssertionError: expected [ 1, 1 ] to deeply equal [ 1, +0 ]
+firefox exit 1: 1 failed, 25 passed, 92 skipped
+webkit exit 1: 1 failed, 25 passed, 92 skipped
+
+## stopped, not canceled
+chromium exit 1: 8 failed, 18 passed, 92 skipped
+  x should neither click a submit button that is the anchor nor send its form at Enter on a page's own action
+      AssertionError: expected [ 1, 1, 1 ] to deeply equal [ 1, +0, +0 ]
+  x should not click a submit button that is the anchor at Enter when a capture listener on the document clicks a page's own action
+      AssertionError: expected [ 1, 1 ] to deeply equal [ 1, +0 ]
+  x should not click a submit button that is the anchor at Enter when a capture listener on the document that stops the event clicks a page's own action
+      AssertionError: expected [ 1, 1 ] to deeply equal [ 1, +0 ]
+  x should not click a submit button that is the anchor at Enter when a passive listener on the action clicks a page's own action
+      AssertionError: expected [ 1, 1 ] to deeply equal [ 1, +0 ]
+  x should type nothing into an <input> that is the anchor at Space on a page's own action
+      AssertionError: expected [ 1, ' ' ] to deeply equal [ 1, '' ]
+  x should not click a submit button that is the anchor at Enter on a page's own action whose click closes the tooltip
+      AssertionError: expected [ false, 1 ] to deeply equal [ false, +0 ]
+  x should not click a submit button that is the anchor at a repeat of the Enter on the action
+      AssertionError: expected [ 1, 1 ] to deeply equal [ 1, +0 ]
+  x should not click a submit button that is the anchor at a second Enter right after the first on the action
+      AssertionError: expected [ 1, 1 ] to deeply equal [ 1, +0 ]
+firefox exit 1: 8 failed, 18 passed, 92 skipped
+webkit exit 1: 8 failed, 18 passed, 92 skipped
+
+## a new press after the close kept too
+chromium exit 1: 1 failed, 25 passed, 92 skipped
+  x should type a character into an <input> that is the anchor right after the Enter whose click closed the tooltip
+      AssertionError: expected '' to be 'x' // Object.is equality
+firefox exit 1: 1 failed, 25 passed, 92 skipped
+webkit exit 1: 1 failed, 25 passed, 92 skipped
+
+## a new press while open lets go
+chromium exit 1: 3 failed, 23 passed, 92 skipped
+  x should not click a submit button that is the anchor at a repeat of the Enter on the action
+      AssertionError: expected [ 1, 1 ] to deeply equal [ 1, +0 ]
+  x should not click a submit button that is the anchor at a second Enter right after the first on the action
+      AssertionError: expected [ 1, 1 ] to deeply equal [ 1, +0 ]
+  x should not run the keydown listener of a page's own anchor at a repeat of the Enter that clicked the action
+      AssertionError: expected [ 1, 1 ] to deeply equal [ 1, +0 ]
+firefox exit 1: 3 failed, 23 passed, 92 skipped
+webkit exit 1: 3 failed, 23 passed, 92 skipped
+
+## every key in the tooltip kept
+chromium exit 1: 1 failed, 25 passed, 92 skipped
+  x should type a character into a field in the action slot that the click focuses, right after the Enter that clicked the action
+      AssertionError: expected '' to be 'x' // Object.is equality
+firefox exit 1: 1 failed, 25 passed, 92 skipped
+webkit exit 1: 1 failed, 25 passed, 92 skipped
+
+## time never ends
+chromium exit 1: 1 failed, 25 passed, 92 skipped
+  x should click the anchor at Enter on it after the action has its focus again
+      AssertionError: expected +0 to be 1 // Object.is equality
+firefox exit 1: 1 failed, 25 passed, 92 skipped
+webkit exit 1: 1 failed, 25 passed, 92 skipped
+
+## actions assigned alone
+chromium exit 1: 1 failed, 5 passed, 52 skipped
+  x should have focus on its action again after a press that gives it none
+      AssertionError: expected false to be true // Object.is equality
+firefox exit 1: 1 failed, 5 passed, 52 skipped
+webkit exit 1: 1 failed, 5 passed, 52 skipped
+
+## anchor assigned alone
+chromium exit 1: 3 failed, 3 passed, 52 skipped
+  x should have focus on the anchor in the click of its action by Enter
+      AssertionError: expected [ false ] to deeply equal [ true ]
+  x should have focus on the anchor in the click of its action by a press, which gives it no focus
+      AssertionError: expected [ false ] to deeply equal [ true ]
+  x should have focus on its action again after a press that gives it none
+      AssertionError: expected false to be true // Object.is equality
+firefox exit 1: 3 failed, 3 passed, 52 skipped
+webkit exit 1: 3 failed, 3 passed, 52 skipped
+
+## menu: no return after a key click
+chromium exit 1: 3 failed, 11 passed, 91 skipped
+  x should click the item again, and not the button, at a repeat of the Enter on whose click a listener called preventDefault()
+      AssertionError: expected [ 1, 1, false ] to deeply equal [ 2, +0, true ]
+  x should click the item again, and not the button, at a repeat of the Enter on whose click a listener called stopPropagation()
+      AssertionError: expected [ 1, 1, false ] to deeply equal [ 2, +0, true ]
+  x should leave focus on the button that a task of a canceled click by Enter focused
+      AssertionError: expected [ true, …(1) ] to deeply equal [ true, <button …(1)></button> ]
+firefox exit 1: 3 failed, 11 passed, 91 skipped
+webkit exit 1: 3 failed, 11 passed, 91 skipped
+
+## menu: a stopped click not seen
+chromium exit 1: 1 failed, 13 passed, 91 skipped
+  x should click the item again, and not the button, at a repeat of the Enter on whose click a listener called stopPropagation()
+      AssertionError: expected [ 1, 1, false ] to deeply equal [ 2, +0, true ]
+firefox exit 1: 1 failed, 13 passed, 91 skipped
+webkit exit 1: 1 failed, 13 passed, 91 skipped
+
+## menu: a canceled click not seen
+chromium exit 1: 2 failed, 12 passed, 91 skipped
+  x should click the item again, and not the button, at a repeat of the Enter on whose click a listener called preventDefault()
+      AssertionError: expected [ 1, 1, false ] to deeply equal [ 2, +0, true ]
+  x should leave focus on the button that a task of a canceled click by Enter focused
+      AssertionError: expected [ true, …(1) ] to deeply equal [ true, <button …(1)></button> ]
+firefox exit 1: 2 failed, 12 passed, 91 skipped
+webkit exit 1: 2 failed, 12 passed, 91 skipped
+
+## menu: returned at once after every key click
+chromium exit 1: 1 failed, 13 passed, 91 skipped
+  x should return focus to the button after a dialog that Enter opened in a task
+      AssertionError: expected [ false, …(1) ] to deeply equal [ false, <button …(1)></button> ]
+firefox exit 1: 1 failed, 13 passed, 91 skipped
+webkit exit 1: 1 failed, 13 passed, 91 skipped
+
+## menu: the task gives back again
+chromium exit 1: 1 failed, 13 passed, 91 skipped
+  x should leave focus on the button that a task of a canceled click by Enter focused
+      AssertionError: expected [ true, …(1) ] to deeply equal [ true, <button …(1)></button> ]
+firefox exit 1: 1 failed, 13 passed, 91 skipped
+webkit exit 1: 1 failed, 13 passed, 91 skipped
+
+# 2. The suites, unmutated
+
+The two rows that are expected to fail in WebKit count as passed.
+chromium tests/tooltip tests/menu exit 0: 0 failed, 615 passed, 4 skipped
+chromium tests/select tests/dialog exit 0: 0 failed, 709 passed, 4 skipped
+firefox tests/tooltip tests/menu exit 0: 0 failed, 560 passed, 59 skipped
+firefox tests/select tests/dialog exit 0: 0 failed, 677 passed, 36 skipped
+webkit tests/tooltip tests/menu exit 0: 0 failed, 558 passed, 61 skipped
+webkit tests/select tests/dialog exit 0: 0 failed, 668 passed, 45 skipped
+chromium tests/fab tests/forced-colors tests/forwarded-children.browser.test.ts tests/axe.browser.test.ts tests/search tests/chip tests/button/split-button tests/toolbar exit 0: 0 failed, 2132 passed, 3 skipped
+
+# 3. The architect's probe (probes/lent-focus.browser.test.ts.txt), by engine: C, F and W
+
+In K1 and K2, 198 readings, the anchor gets no key event and no click. In the 48 readings of K8 and K9
+whose click a listener cancels, the element that opened the menu gets no click and sends no form. K4,
+K5, K7 and the uncanceled clicks of K8 and K9 are the limits of the decisions and #1203.
+
+K1 Enter held, busy 50, action div, anchor submit
+  CFW: {actions:9,anchor:0,submits:0,closes:0,seen:0,open:true,act:div#a}
+K1 Enter held, busy 50, action button, anchor submit
+  CFW: {actions:9,anchor:0,submits:0,closes:0,seen:0,open:true,act:button#a}
+K1 Enter held, busy 50, action div, anchor plain
+  CFW: {actions:9,anchor:0,submits:0,closes:0,seen:0,open:true,act:div#a}
+K1 Enter held, busy 50, action button, anchor plain
+  CFW: {actions:9,anchor:0,submits:0,closes:0,seen:0,open:true,act:button#a}
+K1 Enter held, busy 50, action div, anchor mx-button submit
+  CFW: {actions:9,anchor:0,submits:0,closes:0,seen:0,open:true,act:div#a}
+K1 Enter held, busy 50, action button, anchor mx-button submit
+  CFW: {actions:9,anchor:0,submits:0,closes:0,seen:0,open:true,act:button#a}
+K1 Enter held, busy 50, action div, anchor input
+  CF: {actions:9,anchor:0,submits:0,closes:0,seen:0,open:true,act:div#a}
+  W: {actions:8,anchor:0,submits:0,closes:0,seen:0,open:true,act:div#a}
+K1 Enter held, busy 50, action button, anchor input
+  CF: {actions:9,anchor:0,submits:0,closes:0,seen:0,open:true,act:button#a}
+  W: {actions:8,anchor:0,submits:0,closes:0,seen:0,open:true,act:button#a}
+K1 Enter held, busy 50, action div, anchor link
+  CFW: {actions:9,anchor:0,submits:0,closes:0,seen:0,open:true,act:div#a}
+K1 Enter held, busy 50, action button, anchor link
+  CFW: {actions:9,anchor:0,submits:0,closes:0,seen:0,open:true,act:button#a}
+K1 Enter held, busy 50, action div, anchor select
+  CFW: {actions:9,anchor:0,submits:0,closes:0,value:1,seen:0,open:true,act:div#a}
+K1 Enter held, busy 50, action button, anchor select
+  CFW: {actions:9,anchor:0,submits:0,closes:0,value:1,seen:0,open:true,act:button#a}
+K1 Enter held, busy 50, action div, anchor mx-select
+  CW: {actions:9,anchor:0,submits:0,closes:0,seen:0,open:true,act:div#a}
+  F: {actions:8,anchor:0,submits:0,closes:0,seen:0,open:true,act:div#a}
+K1 Enter held, busy 50, action button, anchor mx-select
+  CW: {actions:9,anchor:0,submits:0,closes:0,seen:0,open:true,act:button#a}
+  F: {actions:8,anchor:0,submits:0,closes:0,seen:0,open:true,act:button#a}
+K1 Enter held, busy 50, action div, anchor summary
+  CFW: {actions:16,anchor:0,submits:0,closes:0,seen:0,open:true,act:div#a}
+K1 Enter held, busy 50, action button, anchor summary
+  CFW: {actions:16,anchor:0,submits:0,closes:0,seen:0,open:true,act:button#a}
+K1 Enter held, busy 50, action div, anchor checkbox
+  CFW: {actions:9,anchor:0,submits:0,closes:0,value:on,seen:0,open:true,act:div#a}
+K1 Enter held, busy 50, action button, anchor checkbox
+  CFW: {actions:9,anchor:0,submits:0,closes:0,value:on,seen:0,open:true,act:button#a}
+K1 Enter held, busy 50, action div, anchor own div with a keydown listener
+  CFW: {actions:9,anchor:0,submits:0,closes:0,seen:0,open:true,act:div#a}
+K1 Enter held, busy 50, action button, anchor own div with a keydown listener
+  CFW: {actions:9,anchor:0,submits:0,closes:0,seen:0,open:true,act:button#a}
+K1 Enter held, busy 50, action div, anchor mx-text-field
+  CF: {actions:9,anchor:0,submits:0,closes:0,seen:0,open:true,act:div#a}
+  W: {actions:8,anchor:0,submits:0,closes:0,seen:0,open:true,act:div#a}
+K1 Enter held, busy 50, action button, anchor mx-text-field
+  CF: {actions:9,anchor:0,submits:0,closes:0,seen:0,open:true,act:button#a}
+  W: {actions:8,anchor:0,submits:0,closes:0,seen:0,open:true,act:button#a}
+K2 Enter stopped, anchor submit
+  CFW: {actions:1,anchor:0,submits:0,closes:0,seen:0,open:true,act:div#a}
+K2 Enter passive, anchor submit
+  CFW: {actions:1,anchor:0,submits:0,closes:0,seen:0,open:true,act:div#a}
+K2 Enter stopped, anchor plain
+  CFW: {actions:1,anchor:0,submits:0,closes:0,seen:0,open:true,act:div#a}
+K2 Enter passive, anchor plain
+  CFW: {actions:1,anchor:0,submits:0,closes:0,seen:0,open:true,act:div#a}
+K2 Enter stopped, anchor mx-button submit
+  CFW: {actions:1,anchor:0,submits:0,closes:0,seen:0,open:true,act:div#a}
+K2 Enter passive, anchor mx-button submit
+  CFW: {actions:1,anchor:0,submits:0,closes:0,seen:0,open:true,act:div#a}
+K2 Enter stopped, anchor input
+  CFW: {actions:1,anchor:0,submits:0,closes:0,seen:0,open:true,act:div#a}
+K2 Enter passive, anchor input
+  CFW: {actions:1,anchor:0,submits:0,closes:0,seen:0,open:true,act:div#a}
+K2 Enter stopped, anchor link
+  CFW: {actions:1,anchor:0,submits:0,closes:0,seen:0,open:true,act:div#a}
+K2 Enter passive, anchor link
+  CFW: {actions:1,anchor:0,submits:0,closes:0,seen:0,open:true,act:div#a}
+K2 Enter stopped, anchor select
+  CFW: {actions:1,anchor:0,submits:0,closes:0,value:1,seen:0,open:true,act:div#a}
+K2 Enter passive, anchor select
+  CFW: {actions:1,anchor:0,submits:0,closes:0,value:1,seen:0,open:true,act:div#a}
+K2 Enter stopped, anchor mx-select
+  CFW: {actions:1,anchor:0,submits:0,closes:0,seen:0,open:true,act:div#a}
+K2 Enter passive, anchor mx-select
+  CFW: {actions:1,anchor:0,submits:0,closes:0,seen:0,open:true,act:div#a}
+K2 Enter stopped, anchor summary
+  CFW: {actions:1,anchor:0,submits:0,closes:0,seen:0,open:true,act:div#a}
+K2 Enter passive, anchor summary
+  CFW: {actions:1,anchor:0,submits:0,closes:0,seen:0,open:true,act:div#a}
+K2 Enter stopped, anchor checkbox
+  CFW: {actions:1,anchor:0,submits:0,closes:0,value:on,seen:0,open:true,act:div#a}
+K2 Enter passive, anchor checkbox
+  CFW: {actions:1,anchor:0,submits:0,closes:0,value:on,seen:0,open:true,act:div#a}
+K2 Enter stopped, anchor own div with a keydown listener
+  CFW: {actions:1,anchor:0,submits:0,closes:0,seen:0,open:true,act:div#a}
+K2 Enter passive, anchor own div with a keydown listener
+  CFW: {actions:1,anchor:0,submits:0,closes:0,seen:0,open:true,act:div#a}
+K2 Enter stopped, anchor mx-text-field
+  CFW: {actions:1,anchor:0,submits:0,closes:0,seen:0,open:true,act:div#a}
+K2 Enter passive, anchor mx-text-field
+  CFW: {actions:1,anchor:0,submits:0,closes:0,seen:0,open:true,act:div#a}
+K2 Space stopped, anchor submit
+  CFW: {actions:1,anchor:0,submits:0,closes:0,seen:0,open:true,act:div#a}
+K2 Space passive, anchor submit
+  CFW: {actions:1,anchor:0,submits:0,closes:0,seen:0,open:true,act:div#a}
+K2 Space stopped, anchor plain
+  CFW: {actions:1,anchor:0,submits:0,closes:0,seen:0,open:true,act:div#a}
+K2 Space passive, anchor plain
+  CFW: {actions:1,anchor:0,submits:0,closes:0,seen:0,open:true,act:div#a}
+K2 Space stopped, anchor mx-button submit
+  CFW: {actions:1,anchor:0,submits:0,closes:0,seen:0,open:true,act:div#a}
+K2 Space passive, anchor mx-button submit
+  CFW: {actions:1,anchor:0,submits:0,closes:0,seen:0,open:true,act:div#a}
+K2 Space stopped, anchor input
+  CFW: {actions:1,anchor:0,submits:0,closes:0,seen:0,open:true,act:div#a}
+K2 Space passive, anchor input
+  CFW: {actions:1,anchor:0,submits:0,closes:0,seen:0,open:true,act:div#a}
+K2 Space stopped, anchor link
+  CFW: {actions:1,anchor:0,submits:0,closes:0,seen:0,open:true,act:div#a}
+K2 Space passive, anchor link
+  CFW: {actions:1,anchor:0,submits:0,closes:0,seen:0,open:true,act:div#a}
+K2 Space stopped, anchor select
+  CFW: {actions:1,anchor:0,submits:0,closes:0,value:1,seen:0,open:true,act:div#a}
+K2 Space passive, anchor select
+  CFW: {actions:1,anchor:0,submits:0,closes:0,value:1,seen:0,open:true,act:div#a}
+K2 Space stopped, anchor mx-select
+  CFW: {actions:1,anchor:0,submits:0,closes:0,seen:0,open:true,act:div#a}
+K2 Space passive, anchor mx-select
+  CFW: {actions:1,anchor:0,submits:0,closes:0,seen:0,open:true,act:div#a}
+K2 Space stopped, anchor summary
+  CFW: {actions:1,anchor:0,submits:0,closes:0,seen:0,open:true,act:div#a}
+K2 Space passive, anchor summary
+  CFW: {actions:1,anchor:0,submits:0,closes:0,seen:0,open:true,act:div#a}
+K2 Space stopped, anchor checkbox
+  CFW: {actions:1,anchor:0,submits:0,closes:0,value:on,seen:0,open:true,act:div#a}
+K2 Space passive, anchor checkbox
+  CFW: {actions:1,anchor:0,submits:0,closes:0,value:on,seen:0,open:true,act:div#a}
+K2 Space stopped, anchor own div with a keydown listener
+  CFW: {actions:1,anchor:0,submits:0,closes:0,seen:0,open:true,act:div#a}
+K2 Space passive, anchor own div with a keydown listener
+  CFW: {actions:1,anchor:0,submits:0,closes:0,seen:0,open:true,act:div#a}
+K2 Space stopped, anchor mx-text-field
+  CFW: {actions:1,anchor:0,submits:0,closes:0,seen:0,open:true,act:div#a}
+K2 Space passive, anchor mx-text-field
+  CFW: {actions:1,anchor:0,submits:0,closes:0,seen:0,open:true,act:div#a}
+K3 Enter clicks and closes, then xy, busy 0 , anchor input
+  CFW: {actions:1,anchor:0,submits:0,closes:1,value:xy,seen:7,open:false,act:input#b}
+K3 Enter clicks and closes, then xy, busy 200 , anchor input
+  CFW: {actions:1,anchor:0,submits:0,closes:1,value:xy,seen:6,open:false,act:input#b}
+K3 Enter clicks and closes, then xy, busy 0 , anchor mx-text-field
+  CFW: {actions:1,anchor:0,submits:0,closes:1,value:xy,seen:7,open:false,act:mx-text-field#b}
+K3 Enter clicks and closes, then xy, busy 200 , anchor mx-text-field
+  CFW: {actions:1,anchor:0,submits:0,closes:1,value:xy,seen:6,open:false,act:mx-text-field#b}
+K3 Enter clicks and closes, then xy, busy 0 persistent, anchor input
+  CFW: {actions:1,anchor:0,submits:0,closes:1,value:xy,seen:7,open:false,act:input#b}
+K3 Enter clicks and closes, then xy, busy 200 persistent, anchor input
+  CFW: {actions:1,anchor:0,submits:0,closes:1,value:xy,seen:6,open:false,act:input#b}
+K3 Enter clicks and closes, then xy, busy 0 persistent, anchor mx-text-field
+  CFW: {actions:1,anchor:0,submits:0,closes:1,value:xy,seen:7,open:false,act:mx-text-field#b}
+K3 Enter clicks and closes, then xy, busy 200 persistent, anchor mx-text-field
+  CFW: {actions:1,anchor:0,submits:0,closes:1,value:xy,seen:6,open:false,act:mx-text-field#b}
+K4 Enter held, the click closes, busy 0, action div , anchor submit
+  CFW: {actions:1,anchor:15,submits:15,closes:1,seen:46,open:false,act:button#b}
+K4 Enter held, the click closes, busy 50, action div , anchor submit
+  CFW: {actions:1,anchor:15,submits:15,closes:1,seen:46,open:false,act:button#b}
+K4 Enter held, the click closes, busy 0, action button , anchor submit
+  CFW: {actions:1,anchor:15,submits:15,closes:1,seen:46,open:false,act:button#b}
+K4 Enter held, the click closes, busy 50, action button , anchor submit
+  CFW: {actions:1,anchor:15,submits:15,closes:1,seen:46,open:false,act:button#b}
+K4 Enter held, the click closes, busy 0, action div persistent, anchor submit
+  CFW: {actions:1,anchor:15,submits:15,closes:8,seen:46,open:true,act:button#b}
+K4 Enter held, the click closes, busy 50, action div persistent, anchor submit
+  CFW: {actions:1,anchor:15,submits:15,closes:8,seen:46,open:true,act:button#b}
+K4 Enter held, the click closes, busy 0, action button persistent, anchor submit
+  CFW: {actions:1,anchor:15,submits:15,closes:8,seen:46,open:true,act:button#b}
+K4 Enter held, the click closes, busy 50, action button persistent, anchor submit
+  CFW: {actions:1,anchor:15,submits:15,closes:8,seen:46,open:true,act:button#b}
+K5 Enter closes, anchor submit
+  CFW: {actions:0,anchor:1,submits:1,closes:1,seen:3,open:false,act:button#b}
+K5 Enter closes then Enter again, anchor submit
+  CFW: {actions:0,anchor:2,submits:2,closes:1,seen:7,open:false,act:button#b}
+K5 Enter closes then x, anchor submit
+  CFW: {actions:0,anchor:1,submits:1,closes:1,seen:6,open:false,act:button#b}
+K5 Space closes, anchor input
+  CFW: {actions:0,anchor:0,submits:0,closes:1,value: ,seen:2,open:false,act:input#b}
+K5 Space closes then Enter again, anchor input
+  CFW: {actions:0,anchor:0,submits:0,closes:1,value: ,seen:5,open:false,act:input#b}
+K5 Space closes then x, anchor input
+  CFW: {actions:0,anchor:0,submits:0,closes:1,value: x,seen:5,open:false,act:input#b}
+K5 Enter closes, anchor link
+  CW: {actions:0,anchor:0,submits:0,closes:1,seen:2,open:false,act:a#b}
+  F: {actions:0,anchor:1,submits:0,closes:1,hash:#gone,seen:3,open:false,act:a#b}
+K5 Enter closes then Enter again, anchor link
+  CW: {actions:0,anchor:1,submits:0,closes:1,hash:#gone,seen:5,open:false,act:a#b}
+  F: {actions:0,anchor:2,submits:0,closes:1,hash:#gone,seen:7,open:false,act:a#b}
+K5 Enter closes then x, anchor link
+  CW: {actions:0,anchor:0,submits:0,closes:1,seen:5,open:false,act:a#b}
+  F: {actions:0,anchor:1,submits:0,closes:1,hash:#gone,seen:6,open:false,act:a#b}
+K5 Enter closes, anchor input
+  CFW: {actions:0,anchor:0,submits:0,closes:1,seen:2,open:false,act:input#b}
+K5 Enter closes then Enter again, anchor input
+  CFW: {actions:0,anchor:0,submits:0,closes:1,seen:5,open:false,act:input#b}
+K5 Enter closes then x, anchor input
+  CFW: {actions:0,anchor:0,submits:0,closes:1,value:x,seen:5,open:false,act:input#b}
+K6 Enter, busy 200, then Escape, anchor input
+  CFW: {actions:1,anchor:0,submits:0,closes:1,seen:2,open:false,act:input#b}
+K6 Enter, busy 200, then Tab, anchor input
+  CF: {actions:1,anchor:0,submits:0,closes:0,seen:0,open:true,act:div#a}
+  W: {actions:1,anchor:0,submits:0,closes:0,seen:0,open:true,act:input#i}
+K6 Enter, busy 200, then Enter, anchor input
+  CFW: {actions:1,anchor:0,submits:0,closes:0,seen:0,open:true,act:div#a}
+K6 Enter, busy 200, then x, anchor input
+  CFW: {actions:1,anchor:0,submits:0,closes:0,seen:0,open:true,act:div#a}
+K6 Escape clicks the action, anchor submit
+  CFW: {actions:1,anchor:0,submits:0,closes:1,seen:1,open:false,act:button#b}
+K7 Enter, listener on action, anchor submit
+  CFW: {actions:1,anchor:1,submits:1,closes:0,seen:1,open:true,act:input#i}
+K7 Enter, listener on document capture, anchor submit
+  CFW: {actions:1,anchor:1,submits:1,closes:0,seen:1,open:true,act:input#i}
+K7 Space, listener on action, anchor submit
+  CFW: {actions:1,anchor:0,submits:0,closes:0,field: ,seen:0,open:true,act:input#i}
+K7 Space, listener on document capture, anchor submit
+  CFW: {actions:1,anchor:0,submits:0,closes:0,field: ,seen:0,open:true,act:input#i}
+K8 Enter held on an item, click canceled, busy 0, opener submit #0
+  CFW: {items:16,opener:0,submits:0,toggles:1,open:true,act:mx-menu-item#a}
+K8 Enter held on an item, click canceled, busy 0, opener submit #1
+  CFW: {items:16,opener:0,submits:0,toggles:1,open:true,act:mx-menu-item#a}
+K8 Enter held on an item, click canceled, busy 0, opener plain with popovertarget #0
+  CFW: {items:16,opener:0,submits:0,toggles:1,open:true,act:mx-menu-item#a}
+K8 Enter held on an item, click canceled, busy 0, opener plain with popovertarget #1
+  CFW: {items:16,opener:0,submits:0,toggles:1,open:true,act:mx-menu-item#a}
+K8 Enter held on an item, click canceled, busy 50, opener submit #0
+  CFW: {items:16,opener:0,submits:0,toggles:1,open:true,act:mx-menu-item#a}
+K8 Enter held on an item, click canceled, busy 50, opener submit #1
+  CFW: {items:16,opener:0,submits:0,toggles:1,open:true,act:mx-menu-item#a}
+K8 Enter held on an item, click canceled, busy 50, opener plain with popovertarget #0
+  CFW: {items:16,opener:0,submits:0,toggles:1,open:true,act:mx-menu-item#a}
+K8 Enter held on an item, click canceled, busy 50, opener plain with popovertarget #1
+  CFW: {items:16,opener:0,submits:0,toggles:1,open:true,act:mx-menu-item#a}
+K8 Enter held on an item, click canceled, busy 100, opener submit #0
+  CFW: {items:16,opener:0,submits:0,toggles:1,open:true,act:mx-menu-item#a}
+K8 Enter held on an item, click canceled, busy 100, opener submit #1
+  CFW: {items:16,opener:0,submits:0,toggles:1,open:true,act:mx-menu-item#a}
+K8 Enter held on an item, click canceled, busy 100, opener plain with popovertarget #0
+  CFW: {items:16,opener:0,submits:0,toggles:1,open:true,act:mx-menu-item#a}
+K8 Enter held on an item, click canceled, busy 100, opener plain with popovertarget #1
+  CFW: {items:16,opener:0,submits:0,toggles:1,open:true,act:mx-menu-item#a}
+K8 Enter held on an item, click plain, busy 0, opener submit #0
+  CFW: {items:1,opener:15,submits:15,toggles:2,open:false,act:button#b}
+K8 Enter held on an item, click plain, busy 0, opener submit #1
+  CFW: {items:1,opener:15,submits:15,toggles:2,open:false,act:button#b}
+K8 Enter held on an item, click plain, busy 0, opener plain with popovertarget #0
+  CFW: {items:8,opener:8,submits:0,toggles:17,open:true,act:mx-menu-item#a}
+K8 Enter held on an item, click plain, busy 0, opener plain with popovertarget #1
+  CF: {items:8,opener:8,submits:0,toggles:17,open:true,act:mx-menu-item#a}
+  W: {items:8,opener:8,submits:0,toggles:16,open:false,act:button#b}
+K8 Enter held on an item, click plain, busy 50, opener submit #0
+  CFW: {items:1,opener:15,submits:15,toggles:2,open:false,act:button#b}
+K8 Enter held on an item, click plain, busy 50, opener submit #1
+  CFW: {items:1,opener:15,submits:15,toggles:2,open:false,act:button#b}
+K8 Enter held on an item, click plain, busy 50, opener plain with popovertarget #0
+  C: {items:6,opener:10,submits:0,toggles:12,open:false,act:button#b}
+  F: {items:8,opener:8,submits:0,toggles:10,open:true,act:mx-menu-item#a}
+  W: {items:6,opener:10,submits:0,toggles:11,open:true,act:mx-menu-item#a}
+K8 Enter held on an item, click plain, busy 50, opener plain with popovertarget #1
+  C: {items:6,opener:10,submits:0,toggles:12,open:false,act:button#b}
+  F: {items:8,opener:8,submits:0,toggles:10,open:true,act:mx-menu-item#a}
+  W: {items:7,opener:9,submits:0,toggles:12,open:false,act:button#b}
+K8 Enter held on an item, click plain, busy 100, opener submit #0
+  CFW: {items:1,opener:15,submits:15,toggles:2,open:false,act:button#b}
+K8 Enter held on an item, click plain, busy 100, opener submit #1
+  CFW: {items:1,opener:15,submits:15,toggles:2,open:false,act:button#b}
+K8 Enter held on an item, click plain, busy 100, opener plain with popovertarget #0
+  C: {items:4,opener:12,submits:0,toggles:8,open:false,act:button#b}
+  F: {items:5,opener:11,submits:0,toggles:7,open:true,act:mx-menu-item#a}
+  W: {items:5,opener:11,submits:0,toggles:11,open:true,act:mx-menu-item#a}
+K8 Enter held on an item, click plain, busy 100, opener plain with popovertarget #1
+  C: {items:4,opener:12,submits:0,toggles:8,open:false,act:button#b}
+  F: {items:5,opener:11,submits:0,toggles:7,open:true,act:mx-menu-item#a}
+  W: {items:5,opener:11,submits:0,toggles:11,open:false,act:button#b}
+K9 Space held, click canceled, busy 100, opener input
+  CFW: {items:16,submits:0,toggles:1,value:,open:true,act:mx-menu-item#a}
+K9 Space held, click plain, busy 100, opener input
+  CFW: {items:1,submits:0,toggles:2,value:               ,open:false,act:input#b}
+K9 Enter twice, click canceled, busy 100, opener input
+  CFW: {items:2,submits:0,toggles:1,value:,open:true,act:mx-menu-item#a}
+K9 Enter twice, click plain, busy 100, opener input
+  CFW: {items:1,submits:1,toggles:2,value:,open:false,act:input#b}
+K9 Enter then Escape, click canceled, busy 100, opener input
+  CFW: {items:1,submits:0,toggles:2,value:,open:false,act:input#b}
+K9 Enter then Escape, click plain, busy 100, opener input
+  CFW: {items:1,submits:0,toggles:2,value:,open:false,act:input#b}
+K9 Enter then x, click canceled, busy 100, opener input
+  CFW: {items:1,submits:0,toggles:1,value:,open:true,act:mx-menu-item#a}
+K9 Enter then x, click plain, busy 100, opener input
+  CFW: {items:1,submits:0,toggles:2,value:x,open:false,act:input#b}

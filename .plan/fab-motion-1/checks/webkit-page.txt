@@ -1,0 +1,119 @@
+What WebKit draws while a registered custom property moves (../probes/webkit-page.mjs.txt), 2026-12-28.
+Each transition is linear and held at half. "<-- differs": the value with --n moving isn't the value without it.
+
+chromium 158.0.8127.18
+  width by var | alone: 100px > 150px > 200px | with --n moving: 100px > 150px > 200px
+  inline-size by var | alone: 100px > 150px > 200px | with --n moving: 100px > 150px > 200px
+  width literal | alone: 100px > 150px > 200px | with --n moving: 100px > 150px > 200px
+  inline-size literal | alone: 100px > 150px > 200px | with --n moving: 100px > 150px > 200px
+  width by var, replaced by a literal | alone: 100px > 150px > 200px | with --n moving: 100px > 150px > 200px
+  width literal, replaced by var | alone: 100px > 150px > 200px | with --n moving: 100px > 150px > 200px
+  inline-size by var, replaced by a literal | alone: 100px > 150px > 200px | with --n moving: 100px > 150px > 200px
+  inline-size literal, replaced by var | alone: 100px > 150px > 200px | with --n moving: 100px > 150px > 200px
+  margin-left by var | alone: 100px > 150px > 200px | with --n moving: 100px > 150px > 200px
+  margin-inline-start by var | alone: 100px > 150px > 200px | with --n moving: 100px > 150px > 200px
+  padding-left by var | alone: 100px > 150px > 200px | with --n moving: 100px > 150px > 200px
+  padding by var, one side moves | alone: 100px > 150px > 200px | with --n moving: 100px > 150px > 200px
+  padding by var, all sides move | alone: 100px > 150px > 200px | with --n moving: 100px > 150px > 200px
+  padding literal | alone: 100px > 150px > 200px | with --n moving: 100px > 150px > 200px
+  padding-left by var, over a lower padding shorthand by var | alone: 100px > 150px > 200px | with --n moving: 100px > 150px > 200px
+  padding-left by var, over a lower constant padding shorthand by var | alone: 100px > 150px > 200px | with --n moving: 100px > 150px > 200px
+  padding-left by var, over a lower literal padding shorthand | alone: 100px > 150px > 200px | with --n moving: 100px > 150px > 200px
+  padding-left by var, transition-property: padding-inline-start | alone: 100px > 150px > 200px | with --n moving: 100px > 150px > 200px
+  padding-left by var, over a lower padding-inline-start by var | alone: 100px > 150px > 200px | with --n moving: 100px > 150px > 200px
+  padding-left by var, with all: unset in the rule | alone: 100px > 150px > 200px | with --n moving: 100px > 150px > 200px
+  width by var, with all: unset in the rule | alone: 100px > 150px > 200px | with --n moving: 100px > 150px > 200px
+  padding literal, over a lower padding shorthand by var | alone: 100px > 150px > 200px | with --n moving: 100px > 150px > 200px
+  margin-left by var, over a lower padding shorthand by var | alone: 100px > 150px > 200px | with --n moving: 100px > 150px > 200px
+  padding-left by a registered length that moves, over a lower padding shorthand by var | alone: 100px > 150px > 200px | with --n moving: 100px > 150px > 200px
+  padding-inline by a registered length that moves | alone: 100px > 150px > 200px | with --n moving: 100px > 150px > 200px
+  padding-inline by a registered length-percentage that moves | alone: 100px > 150px > 200px | with --n moving: 100px > 150px > 200px
+  column-gap by var | alone: 100px > 150px > 200px | with --n moving: 100px > 150px > 200px
+  opacity by var | alone: 0 > 0.5 > 1 | with --n moving: 0 > 0.5 > 1
+  color by var | alone: rgb(0, 0, 0) > rgb(100, 100, 100) > rgb(200, 200, 200) | with --n moving: rgb(0, 0, 0) > rgb(100, 100, 100) > rgb(200, 200, 200)
+  width by a registered length that moves | alone: 100px > 150px > 200px | with --n moving: 100px > 150px > 200px
+  width by a registered length-percentage that moves | alone: 100px > 150px > 200px | with --n moving: 100px > 150px > 200px
+firefox 159.0
+  width by var | alone: 100px > 150px > 200px | with --n moving: 100px > 150px > 200px
+  inline-size by var | alone: 100px > 150px > 200px | with --n moving: 100px > 150px > 200px
+  width literal | alone: 100px > 150px > 200px | with --n moving: 100px > 150px > 200px
+  inline-size literal | alone: 100px > 150px > 200px | with --n moving: 100px > 150px > 200px
+  width by var, replaced by a literal | alone: 100px > 150px > 200px | with --n moving: 100px > 150px > 200px
+  width literal, replaced by var | alone: 100px > 150px > 200px | with --n moving: 100px > 150px > 200px
+  inline-size by var, replaced by a literal | alone: 100px > 150px > 200px | with --n moving: 100px > 150px > 200px
+  inline-size literal, replaced by var | alone: 100px > 150px > 200px | with --n moving: 100px > 150px > 200px
+  margin-left by var | alone: 100px > 150px > 200px | with --n moving: 100px > 150px > 200px
+  margin-inline-start by var | alone: 100px > 150px > 200px | with --n moving: 100px > 150px > 200px
+  padding-left by var | alone: 100px > 150px > 200px | with --n moving: 100px > 150px > 200px
+  padding by var, one side moves | alone: 100px > 150px > 200px | with --n moving: 100px > 150px > 200px
+  padding by var, all sides move | alone: 100px > 150px > 200px | with --n moving: 100px > 150px > 200px
+  padding literal | alone: 100px > 150px > 200px | with --n moving: 100px > 150px > 200px
+  padding-left by var, over a lower padding shorthand by var | alone: 100px > 150px > 200px | with --n moving: 100px > 150px > 200px
+  padding-left by var, over a lower constant padding shorthand by var | alone: 100px > 150px > 200px | with --n moving: 100px > 150px > 200px
+  padding-left by var, over a lower literal padding shorthand | alone: 100px > 150px > 200px | with --n moving: 100px > 150px > 200px
+  padding-left by var, transition-property: padding-inline-start | alone: 100px > 150px > 200px | with --n moving: 100px > 150px > 200px
+  padding-left by var, over a lower padding-inline-start by var | alone: 100px > 150px > 200px | with --n moving: 100px > 150px > 200px
+  padding-left by var, with all: unset in the rule | alone: 100px > 150px > 200px | with --n moving: 100px > 150px > 200px
+  width by var, with all: unset in the rule | alone: 100px > 150px > 200px | with --n moving: 100px > 150px > 200px
+  padding literal, over a lower padding shorthand by var | alone: 100px > 150px > 200px | with --n moving: 100px > 150px > 200px
+  margin-left by var, over a lower padding shorthand by var | alone: 100px > 150px > 200px | with --n moving: 100px > 150px > 200px
+  padding-left by a registered length that moves, over a lower padding shorthand by var | alone: 100px > 150px > 200px | with --n moving: 100px > 150px > 200px
+  padding-inline by a registered length that moves | alone: 100px > 150px > 200px | with --n moving: 100px > 150px > 200px
+  padding-inline by a registered length-percentage that moves | alone: 100px > 150px > 200px | with --n moving: 100px > 150px > 200px
+  column-gap by var | alone: 100px > 150px > 200px | with --n moving: 100px > 150px > 200px
+  opacity by var | alone: 0 > 0.5 > 1 | with --n moving: 0 > 0.5 > 1
+  color by var | alone: rgb(0, 0, 0) > rgb(100, 100, 100) > rgb(200, 200, 200) | with --n moving: rgb(0, 0, 0) > rgb(100, 100, 100) > rgb(200, 200, 200)
+  width by a registered length that moves | alone: 100px > 150px > 200px | with --n moving: 100px > 150px > 200px
+  width by a registered length-percentage that moves | alone: 100px > 150px > 200px | with --n moving: 100px > 150px > 200px
+webkit 27.2
+  width by var | alone: 100px > 150px > 200px | with --n moving: 100px > 150px > 200px
+  inline-size by var | alone: 100px > 150px > 200px | with --n moving: 100px > 200px > 200px   <-- differs
+  width literal | alone: 100px > 150px > 200px | with --n moving: 100px > 150px > 200px
+  inline-size literal | alone: 100px > 150px > 200px | with --n moving: 100px > 150px > 200px
+  width by var, replaced by a literal | alone: 100px > 150px > 200px | with --n moving: 100px > 150px > 200px
+  width literal, replaced by var | alone: 100px > 150px > 200px | with --n moving: 100px > 150px > 200px
+  inline-size by var, replaced by a literal | alone: 100px > 150px > 200px | with --n moving: 100px > 200px > 200px   <-- differs
+  inline-size literal, replaced by var | alone: 100px > 150px > 200px | with --n moving: 100px > 200px > 200px   <-- differs
+  margin-left by var | alone: 100px > 150px > 200px | with --n moving: 100px > 150px > 200px
+  margin-inline-start by var | alone: 100px > 150px > 200px | with --n moving: 100px > 200px > 200px   <-- differs
+  padding-left by var | alone: 100px > 150px > 200px | with --n moving: 100px > 150px > 200px
+  padding by var, one side moves | alone: 100px > 150px > 200px | with --n moving: 100px > 200px > 200px   <-- differs
+  padding by var, all sides move | alone: 100px > 150px > 200px | with --n moving: 100px > 150px > 200px
+  padding literal | alone: 100px > 150px > 200px | with --n moving: 100px > 150px > 200px
+  padding-left by var, over a lower padding shorthand by var | alone: 100px > 150px > 200px | with --n moving: 100px > 150px > 200px
+  padding-left by var, over a lower constant padding shorthand by var | alone: 100px > 150px > 200px | with --n moving: 100px > 200px > 200px   <-- differs
+  padding-left by var, over a lower literal padding shorthand | alone: 100px > 150px > 200px | with --n moving: 100px > 150px > 200px
+  padding-left by var, transition-property: padding-inline-start | alone: 100px > 150px > 200px | with --n moving: 100px > 150px > 200px
+  padding-left by var, over a lower padding-inline-start by var | alone: 100px > 150px > 200px | with --n moving: 100px > 200px > 200px   <-- differs
+  padding-left by var, with all: unset in the rule | alone: 100px > 150px > 200px | with --n moving: 100px > 150px > 200px
+  width by var, with all: unset in the rule | alone: 100px > 150px > 200px | with --n moving: 100px > 150px > 200px
+  padding literal, over a lower padding shorthand by var | alone: 100px > 150px > 200px | with --n moving: 100px > 200px > 200px   <-- differs
+  margin-left by var, over a lower padding shorthand by var | alone: 100px > 150px > 200px | with --n moving: 100px > 200px > 200px   <-- differs
+  padding-left by a registered length that moves, over a lower padding shorthand by var | alone: 100px > 150px > 200px | with --n moving: 100px > 150px > 200px
+  padding-inline by a registered length that moves | alone: 100px > 150px > 200px | with --n moving: 100px > 150px > 200px
+  padding-inline by a registered length-percentage that moves | alone: 100px > 150px > 200px | with --n moving: 100px > 150px > 200px
+  column-gap by var | alone: 100px > 150px > 200px | with --n moving: 100px > 150px > 200px
+  opacity by var | alone: 0 > 0.5 > 1 | with --n moving: 0 > 0.5 > 1
+  color by var | alone: rgb(0, 0, 0) > rgb(100, 100, 100) > rgb(200, 200, 200) | with --n moving: rgb(0, 0, 0) > rgb(100, 100, 100) > rgb(200, 200, 200)
+  width by a registered length that moves | alone: 100px > 150px > 200px | with --n moving: 100px > 150px > 200px
+  width by a registered length-percentage that moves | alone: 100px > 150px > 200px | with --n moving: 100px > 150px > 200px
+The page of the report to WebKit (../webkit-report-page.html), read after 1 s:
+
+chromium 158.0.8127.18
+A: 198px after 1 s, expected about 200px
+B: 198px after 1 s, expected about 200px
+C: 198px after 1 s, expected about 200px
+D: 198px after 1 s, expected about 200px
+E: 198px after 1 s, expected about 200px
+firefox 159.0
+A: 198px after 1 s, expected about 200px
+B: 198px after 1 s, expected about 200px
+C: 198px after 1 s, expected about 200px
+D: 198px after 1 s, expected about 200px
+E: 198px after 1 s, expected about 200px
+webkit 27.2
+A: 200px after 1 s, expected about 200px
+B: 300px after 1 s, expected about 200px
+C: 200px after 1 s, expected about 200px
+D: 300px after 1 s, expected about 200px
+E: 200px after 1 s, expected about 200px

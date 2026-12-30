@@ -1,0 +1,36 @@
+When the close event of a dialog comes, against the fixed wait of the row that reads it.
+By the architect on 2026-12-26, at 3b0272e1b, whose source is fc5eb925b's, in Playwright's Firefox on 12 cores.
+Other sessions' runs kept the load at 24 to 38. Every event came in the end, and each came once.
+"Early" is a read that found no close event yet.
+
+# Run 1: probes/fixed-waits.browser.test.ts.txt, 60 times each
+
+The steps of each row that reads the event after a fixed wait. "view" is mx-search-view with "abc" typed before the closing,
+as its row has it. "dialog" is mx-dialog with nothing typed, as its rows have it.
+
+dialog, Escape, 1 frame                    0 of 60 early
+dialog, Escape, no frame                   0 of 60
+dialog, a click on the scrim, 1 frame      0 of 60
+dialog, close(), 1 frame                   0 of 60
+dialog, requestClose(), 1 frame            0 of 60
+view docked, Escape, 2 frames              0 of 60
+view docked, a click on the scrim, 2 frames  0 of 60
+view docked, close(), 2 frames             0 of 60
+view full-screen, Escape, 2 frames         0 of 60
+view full-screen, close(), 2 frames        0 of 60
+
+# Run 2: the four cases of the same probe that a script closes, 150 times each in each of three copies of the file
+
+dialog, close(), 1 frame                   0, 0, 0 of 150 early
+dialog, requestClose(), 1 frame            0, 0, 0 of 150
+view docked, close(), 2 frames             5, 7, 8 of 150
+view full-screen, close(), 2 frames        5, 5, 2 of 150
+
+# Run 3: probes/typed-before.browser.test.ts.txt, 150 times each in each of two copies of the file
+
+What the typing before the closing does, for both elements.
+
+view docked, typed in, close(), 2 frames       3, 0 of 150 early
+view docked, nothing typed, close(), 2 frames  0, 0 of 150
+dialog, typed in, close(), 1 frame             31, 25 of 150
+dialog, typed in, close(), 2 frames            1, 0 of 150

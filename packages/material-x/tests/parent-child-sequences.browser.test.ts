@@ -4,6 +4,8 @@ import '../src/button-group/button-group.ts';
 import '../src/button-group/connected-button-group.ts';
 import '../src/button/icon-button.ts';
 import '../src/button/switch-button.ts';
+import '../src/carousel/carousel-button-item.ts';
+import '../src/carousel/carousel.ts';
 import '../src/chip/chip-set.ts';
 import '../src/chip/filter-chip.ts';
 import '../src/list/list-item.ts';
@@ -189,6 +191,17 @@ const LINKS: readonly Link[] = [
     expected: expectedTabIndex,
   },
   {
+    name: 'the carousel and its items',
+    parents: {
+      A: '<mx-carousel><mx-carousel-button-item>X</mx-carousel-button-item><mx-carousel-button-item>A</mx-carousel-button-item></mx-carousel>',
+      B: '<mx-carousel><mx-carousel-button-item>B</mx-carousel-button-item></mx-carousel>',
+      C: '<mx-carousel><mx-carousel-button-item>C</mx-carousel-button-item></mx-carousel>',
+    },
+    n: '<mx-carousel-button-item>N</mx-carousel-button-item>',
+    observe: tabIndexOf,
+    expected: expectedTabIndex,
+  },
+  {
     name: 'the sortable list and its items',
     parents: {
       A: '<mx-sortable-list><mx-list-item>X</mx-list-item><mx-list-item>A</mx-list-item></mx-sortable-list>',
@@ -253,6 +266,13 @@ function expectedTabIndex(
 function tabIndexOf(button: Element): string | null {
   return button.shadowRoot!.querySelector('.host')!.getAttribute('tabindex');
 }
+
+/**
+ * How many sequences have their fixtures in the document at a time. A frame of
+ * WebKit takes the longer the more components the document holds, and with all
+ * of a link's sequences at once a row comes near its time limit.
+ */
+const GROUP_SIZE = 60;
 
 const OPERATIONS: readonly Operation[] = [
   'into A',
@@ -436,38 +456,14 @@ describe('a child moved by every sequence of up to three operations in one task'
   it.each(LINKS)(
     'should have the values of the parent it is assigned to in $name',
     async (link) => {
-      const root = document.createElement('div');
-      document.body.append(root);
-      const fixtures = sequences(link).map(
-        (sequence) => [sequence, build(link, root)] as const,
-      );
-      await nextFrame();
-      await nextFrame();
+      const all = sequences(link);
+      const found: string[] = [];
 
-      for (const [sequence, fixture] of fixtures) {
-        for (const operation of sequence) {
-          fixture.run(operation);
-        }
-      }
-      await nextFrame();
-
-      const found = mismatches(link, fixtures, 'after the task');
-
-      if (link.change) {
-        for (const name of ['A', 'B', 'C'] as const) {
-          for (const [, fixture] of fixtures) {
-            link.change(fixture.parents[name]);
-          }
-          // oxlint-disable-next-line no-await-in-loop
-          await nextFrame();
-          found.push(
-            ...mismatches(link, fixtures, `after a change of ${name}'s value`),
-          );
-        }
-      }
-
-      if (link.name === 'the select and its options') {
-        found.push(...(await labels(fixtures)));
+      for (let start = 0; start < all.length; start += GROUP_SIZE) {
+        found.push(
+          // oxlint-disable-next-line no-await-in-loop -- one group in the document at a time
+          ...(await runGroup(link, all.slice(start, start + GROUP_SIZE))),
+        );
       }
 
       expect(found).toEqual([]);
@@ -475,6 +471,51 @@ describe('a child moved by every sequence of up to three operations in one task'
     60_000,
   );
 });
+
+/**
+ * Runs each of `group`'s sequences on a fixture of its own, all in one task,
+ * and gives what is wrong after it and after a change of each parent's value.
+ */
+async function runGroup(
+  link: Link,
+  group: readonly Operation[][],
+): Promise<string[]> {
+  const root = document.createElement('div');
+  document.body.replaceChildren(root);
+  const fixtures = group.map(
+    (sequence) => [sequence, build(link, root)] as const,
+  );
+  await nextFrame();
+  await nextFrame();
+
+  for (const [sequence, fixture] of fixtures) {
+    for (const operation of sequence) {
+      fixture.run(operation);
+    }
+  }
+  await nextFrame();
+
+  const found = mismatches(link, fixtures, 'after the task');
+
+  if (link.change) {
+    for (const name of ['A', 'B', 'C'] as const) {
+      for (const [, fixture] of fixtures) {
+        link.change(fixture.parents[name]);
+      }
+      // oxlint-disable-next-line no-await-in-loop
+      await nextFrame();
+      found.push(
+        ...mismatches(link, fixtures, `after a change of ${name}'s value`),
+      );
+    }
+  }
+
+  if (link.name === 'the select and its options') {
+    found.push(...(await labels(fixtures)));
+  }
+
+  return found;
+}
 
 /**
  * With each select's `value` at X's, a change of X's label reaches the field

@@ -1,0 +1,24 @@
+import { afterAll, afterEach, it } from 'vitest';
+import { commands } from 'vitest/browser';
+import { nextPaint } from '../browser.ts';
+import { MOVES, openAndMove, recordClosing } from '../moved-dialog.fixtures.ts';
+import { createView, open } from '../search/search.fixtures.ts';
+import { createDialog, open as openDialog } from './dialog.fixtures.ts';
+
+// Run as a file of packages/material-x/tests/dialog/. It asserts nothing. The steps of the #1045 rows that read the close event
+// two frames after a move or a removal, with the number of close events then and 500 ms later.
+const seen: Record<string, number> = {};
+afterEach(() => { document.body.replaceChildren(); });
+for (let i = 0; i < 60; i += 1) for (const kind of ['dialog', 'view']) for (const way of ['moved', 'removed', 'closed first']) it([kind, way, i].join(' '), async () => {
+  const x: any = kind === 'dialog' ? await createDialog() : await createView({ layout: 'docked' });
+  const host = x.host ?? x.view;
+  const events = recordClosing(host);
+  if (way === 'moved') await openAndMove(host, MOVES[i % 3]!);
+  else { await (kind === 'dialog' ? openDialog(x) : open(x)); if (way === 'closed first') host.close(); host.remove(); }
+  await nextPaint();
+  const read = events.join();
+  if (read !== 'close') await new Promise((resolve) => setTimeout(resolve, 500));
+  const key = way + ': read [' + read + '], in the end [' + events.join() + ']';
+  seen[key] = (seen[key] ?? 0) + 1;
+});
+afterAll(async () => { await commands.writeFile('./zz-rowu.txt', Object.entries(seen).map(([k, v]) => v + ' x ' + k).join('\n') + '\n'); });

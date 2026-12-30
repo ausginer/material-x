@@ -1,12 +1,13 @@
 import type MenuItem from './menu-item.ts';
 
 /**
- * The text of an item's label: its default slot's text, with the white space
- * collapsed, as a native `<option>`'s. Typeahead matches it.
+ * The text of an item's label: the text that reaches its default slot, also
+ * through a forwarded slot, with the white space collapsed, as a native
+ * `<option>`'s. Typeahead matches it.
  */
 export function readLabel(slot: HTMLSlotElement): string {
   return slot
-    .assignedNodes()
+    .assignedNodes({ flatten: true })
     .map((node) => node.textContent)
     .join('')
     .replace(/\s+/gu, ' ')

@@ -1,0 +1,166 @@
+Read at 5d9e8e8c2 on 2026-12-26, in a copy of slot h, one engine at a time. Other sessions used the machine.
+
+## 1. Each engine's own accessibility tree (probes/accessibility-names.ts.txt), on built packages
+"Page" is the <label>, "Volume" and "Tip" the forwarded label, "Aria" the aria-label, "Ref" the referenced element.
+# chromium 158.0.8127.18
+no name, empty forwarded                             {"name":"","height":44}
+<label for>                                          {"name":"Page","labelledBy":"label","height":44}
+<label for>, empty forwarded                         {"name":"Page","labelledBy":"label","height":44}
+<label> around, empty forwarded                      {"name":"Page","labelledBy":"label","height":44}
+aria-label, <label for>, empty forwarded             {"name":"Aria","height":44}
+aria-labelledby, <label for>, empty forwarded        {"name":"Ref","labelledBy":"span","height":44}
+<label for>, forwarded element                       {"name":"Volume","labelledBy":"label","height":62}
+<label for>, forwarded fallback text                 {"name":"Volume","labelledBy":"label","height":62}
+aria-label, forwarded element                        {"name":"Volume","labelledBy":"label","height":62}
+<label for>, forwarded filled later                  {"name":"Tip","labelledBy":"label","height":62}
+<label for>, forwarded emptied later                 {"name":"Page","labelledBy":"label","height":44}
+<label for>, forwarded white space                   {"name":"","labelledBy":"label","height":44}
+# firefox 159.0
+no name, empty forwarded                             {"name":null,"description":"","height":44}
+<label for>                                          {"name":"Page","description":"","labelledBy":"label","height":44}
+<label for>, empty forwarded                         {"name":"Page","description":"","labelledBy":"label","height":44}
+<label> around, empty forwarded                      {"name":"Page","description":"","labelledBy":"label","height":44}
+aria-label, <label for>, empty forwarded             {"name":"Aria","description":"","height":44}
+aria-labelledby, <label for>, empty forwarded        {"name":"Ref","description":"","labelledBy":"span","height":44}
+<label for>, forwarded element                       {"name":"Volume","description":"","labelledBy":"label","height":65}
+<label for>, forwarded fallback text                 {"name":"Volume","description":"","labelledBy":"label","height":65}
+aria-label, forwarded element                        {"name":"Volume","description":"","labelledBy":"label","height":65}
+<label for>, forwarded filled later                  {"name":"Tip","description":"","labelledBy":"label","height":65}
+<label for>, forwarded emptied later                 {"name":"Page","description":"","labelledBy":"label","height":44}
+<label for>, forwarded white space                   {"name":null,"description":"","labelledBy":"label","height":44}
+# webkit 27.2
+no name, empty forwarded                             {"name":"","height":44}
+  every property that WebKit gives: exists label role nodeId focused parentNodeId required
+<label for>                                          {"name":"Page","labelledBy":"label","height":44}
+<label for>, empty forwarded                         {"name":"Page","labelledBy":"label","height":44}
+<label> around, empty forwarded                      {"name":"Page","labelledBy":"label","height":44}
+aria-label, <label for>, empty forwarded             {"name":"Aria","height":44}
+aria-labelledby, <label for>, empty forwarded        {"name":"Ref","labelledBy":"span","height":44}
+<label for>, forwarded element                       {"name":"Volume","labelledBy":"label","height":65}
+<label for>, forwarded fallback text                 {"name":"Volume","labelledBy":"label","height":65}
+aria-label, forwarded element                        {"name":"Volume","labelledBy":"label","height":65}
+<label for>, forwarded filled later                  {"name":"Tip","labelledBy":"label","height":65}
+<label for>, forwarded emptied later                 {"name":"Page","labelledBy":"label","height":44}
+<label for>, forwarded white space                   {"name":"","labelledBy":"label","height":44}
+
+## 2. The references of the slider's input beside an oracle (probes/names.browser.test.ts.txt)
+Chromium 158, Firefox 159 and WebKit 27.2 print the same lines. SLOT is the slider's label container, LABEL a <label>.
+Order, wrappers, content, other sources, mode of the shadow root. Of the static readings, only a wrong one and a part of the right ones are printed.
+ok    built before, outside the document, 1, empty, for, open: LABEL
+ok    built before, outside the document, 1, empty, aria-label and for, open: aria:A
+ok    built before, outside the document, 1, element, for, open: SLOT
+ok    built before, outside the document, 1, element, aria-label and for, open: SLOT
+ok    built before, outside the document, 1, an empty element, for, open: SLOT
+ok    built before, outside the document, 1, an empty element, aria-label and for, open: SLOT
+ok    built before, outside the document, 1, content of another slot, for, open: LABEL
+ok    built before, outside the document, 1, content of another slot, aria-label and for, open: aria:A
+ok    built before, outside the document, 1, text without a slot, for, open: LABEL
+ok    built before, outside the document, 1, text without a slot, aria-label and for, open: aria:A
+ok    built before, outside the document, 1, fallback text, for, open: SLOT
+ok    built before, outside the document, 1, fallback text, aria-label and for, open: SLOT
+ok    built before, outside the document, 1, fallback white space, for, open: SLOT
+ok    built before, outside the document, 1, fallback white space, aria-label and for, open: SLOT
+ok    built before, outside the document, 1, fallback element, for, open: SLOT
+ok    built before, outside the document, 1, fallback element, aria-label and for, open: SLOT
+ok    built before, outside the document, 1, a comment alone, for, open: LABEL
+ok    built before, outside the document, 1, a comment alone, aria-label and for, open: aria:A
+ok    built before, outside the document, 1, an empty slot in the fallback, for, open: LABEL
+ok    built before, outside the document, 1, an empty slot in the fallback, aria-label and for, open: aria:A
+ok    built before, outside the document, 1, a filled slot in the fallback, for, open: SLOT
+ok    built before, outside the document, 1, a filled slot in the fallback, aria-label and for, open: SLOT
+static readings 1760, wrong 0
+ok    declarative "" : LABEL
+ok    declarative ""  aria-label=A: aria:A
+ok    declarative "" <b slot=label>N</b>: SLOT
+ok    declarative "" <b slot=label>N</b> aria-label=A: SLOT
+ok    declarative "N" : SLOT
+ok    declarative "N"  aria-label=A: SLOT
+ok    declarative "N" <b slot=label>N</b>: SLOT
+ok    declarative "N" <b slot=label>N</b> aria-label=A: SLOT
+ok    declarative " " : SLOT
+ok    declarative " "  aria-label=A: SLOT
+ok    declarative " " <b slot=label>N</b>: SLOT
+ok    declarative " " <b slot=label>N</b> aria-label=A: SLOT
+declarative readings 12, wrong 0
+ok    step, 1, label, content is added: SLOT
+ok    step, 1, label, its text goes: SLOT
+ok    step, 1, label, its slot is another: LABEL
+ok    step, 1, label, the forwarded slot is renamed to it: SLOT
+ok    step, 1, label, and renamed back: LABEL
+ok    step, 1, label, its slot is the label: SLOT
+ok    step, 1, label, a second one is added: SLOT
+ok    step, 1, label, the first goes: SLOT
+ok    step, 1, label, the second goes: LABEL
+ok    step, 1, label, fallback text is added: SLOT
+ok    step, 1, label, content over the fallback: SLOT
+ok    step, 1, label, the fallback goes under content: SLOT
+ok    step, 1, label, the content goes: LABEL
+ok    step, 1, label, fallback element is added: SLOT
+ok    step, 1, label, and goes: LABEL
+ok    step, 1, label, an empty slot in the fallback: LABEL
+ok    step, 1, label, which is filled: SLOT
+ok    step, 1, label, and emptied: LABEL
+ok    step, 1, label, and goes: LABEL
+ok    step, 1, label, a label of the slider itself is added: SLOT
+ok    step, 1, label, the forwarded slot goes: SLOT
+ok    step, 1, label, the slider's own label goes: LABEL
+ok    step, 1, label, the empty forwarded slot comes back: LABEL
+ok    step, 1, label, the forwarded slot moves to no slot: LABEL
+ok    step, 1, label, and back: LABEL
+ok    step, 1, label, the wrapper leaves and returns: LABEL
+ok    step, 1, label, the wrapper is filled while it is out: SLOT
+ok    step, 1, label, the wrapper is emptied while it is out: LABEL
+ok    step, 1, label, the slider leaves the shadow tree: SLOT
+ok    step, 1, label, and returns to it: LABEL
+ok    step, 1, label, it moves to a filled wrapper: SLOT
+ok    step, 1, label, and to an empty one: LABEL
+ok    step, 1, label, moveBefore() to the document: SLOT
+ok    step, 1, label, moveBefore() to the empty wrapper: LABEL
+ok    manual, nothing assigned: LABEL
+ok    manual, assigned: SLOT
+ok    manual, none again: LABEL
+ok    a page's own empty slot: SLOT
+ok    and without it: LABEL
+dynamic readings 141, wrong 0
+
+With assignedElements(), as before the repair, in each engine: static 784 of 1760 wrong, declarative 2 of 12, dynamic 62 of 141.
+
+## 3. Mutations (probes/mutate.mjs.txt). Failed rows of forwarded-slots.browser.test.ts and slider/slider.browser.test.ts
+443 rows, of which Firefox and WebKit skip 68. "own" is how many of Chromium's are the unit's new rows.
+The engines fail the same rows, except rows of slider.browser.test.ts that read Chromium's accessibility tree and run there alone.
+mutation                   chr    ff    wk   own
+base                         7     7     7     7
+forwarded-left-out           5     5     5     5
+elements-only                2     2     2     2
+no-white-space               2     2     2     2
+every-slot-left-out          1     1     1     1
+one-wrapper-only             1     1     1     1
+aria-label-first             5     3     3     0
+label-over-aria-label        7     6     6     1
+never-container             17    14    14     6
+no-slotchange                3     3     3     2
+own-slotchange               2     2     2     2
+no-connection                3     2     2     2
+first-connection             2     1     1     1
+
+base                    assignedElements(), as before the repair
+forwarded-left-out      forwarded content doesn't count, a page's own <slot> does
+elements-only           text doesn't count
+no-white-space          white space, and an element without text, don't count
+every-slot-left-out     a page's own <slot> doesn't count either
+one-wrapper-only        an empty slot of a second wrapper counts
+aria-label-first        the host's aria-label before the slot
+label-over-aria-label   a <label> before the aria-label
+never-container         the slot never names
+no-slotchange           no read at slotchange
+own-slotchange          no read at the slotchange of a forwarded slot
+no-connection           one read after the construction, none at a connection
+first-connection        a read at the first connection only
+
+Runs that aren't counted: four runs had rows that timed out on the busy machine, or lost WebKit, and were repeated alone
+(aria-label-first and no-slotchange in Chromium, never-container and no-connection in WebKit). WebKit's 13 mutations were first
+run two at a time in one copy by mistake, and were all repeated one at a time.
+
+## 4. Unmutated
+The 10 files: forwarded-slots, slider/slider, slider/slider.spec, axe, press-target, entered-value, reduced-motion, traits-baseline,
+default-keywords, form-state-restore. Chromium: 1217 passed, 11 skipped. Firefox: 983 passed, 245 skipped. WebKit: 983 passed, 245 skipped.

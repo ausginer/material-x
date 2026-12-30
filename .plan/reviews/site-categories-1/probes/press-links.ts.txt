@@ -1,0 +1,56 @@
+// Presses each LinkTo to another page, on the five pages that had dead ones, in the built docs' Storybook.
+// Usage: node press-links.ts <slot> ; reads <slot>/.docs
+import { createServer } from 'node:http';
+import { readFile, stat } from 'node:fs/promises';
+import { createRequire } from 'node:module';
+import { extname, join } from 'node:path';
+const slot = process.argv[2]!;
+const require = createRequire(slot + '/packages/site/package.json');
+const playwright = require('playwright');
+const BASE = '/material-x/';
+const TYPES: Record<string, string> = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };
+const server = createServer(async (request, response) => {
+  const { pathname } = new URL(request.url!, 'http://x');
+  let file = join(slot, '.docs', decodeURIComponent(pathname.slice(BASE.length)));
+  try {
+    if ((await stat(file)).isDirectory()) file = join(file, 'index.html');
+    response.writeHead(200, { 'content-type': TYPES[extname(file)] ?? 'application/octet-stream' }).end(await readFile(file));
+  } catch { response.writeHead(404).end(); }
+});
+await new Promise<void>((done) => server.listen(0, '127.0.0.1', done));
+const origin = 'http://127.0.0.1:' + (server.address() as { port: number }).port;
+const PAGES = ['navigation-navigation-bar', 'navigation-navigation-rail', 'actions-toolbar-docked', 'actions-toolbar-floating'];
+for (const engine of ['chromium', 'firefox', 'webkit']) {
+  const browser = await playwright[engine].launch();
+  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  let good = 0;
+  for (const id of PAGES) {
+    const address = origin + BASE + 'storybook/?path=/docs/' + id + '--docs';
+    const open = async () => {
+      await page.goto(address);
+      const frame = page.frameLocator('#storybook-preview-iframe');
+      const links = frame.locator('.sbdocs a[href*="?path=/story/"], .sbdocs a[href="/"]');
+      await links.first().waitFor({ timeout: 60000 });
+      return links;
+    };
+    const count = await (await open()).count();
+    for (let i = 0; i < count; i++) {
+      const links = await open();
+      const text = (await links.nth(i).textContent()).trim();
+      const href = await links.nth(i).getAttribute('href');
+      const want = new URL(href, origin).searchParams.get('path');
+      await links.nth(i).click();
+      const arrived = await page.waitForURL((url: URL) => url.searchParams.get('path') === want, { timeout: 30000 }).then(() => true, () => false);
+      const missing = arrived ? await page.frameLocator('#storybook-preview-iframe').getByText("Couldn't find story").isVisible() : null;
+      good += Number(arrived && !missing && want !== null);
+      console.log(engine, id, '|', text, '|', want, '| arrived', arrived, '| missing', missing);
+    }
+  }
+  if (engine) {
+    await page.goto(origin + BASE + 'storybook/');
+    await page.waitForURL((url: URL) => url.searchParams.has('path'), { timeout: 60000 });
+    console.log(engine, 'opens on', new URL(page.url()).searchParams.get('path'), '| sections', JSON.stringify(await page.locator('.sidebar-subheading').allTextContents()), '| good presses', good);
+  }
+  await browser.close();
+}
+server.close();

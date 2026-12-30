@@ -1,0 +1,17 @@
+The 13 images of #1182 at 82b820678, recorded at 5848d465d, read 2026-12-28.
+
+The file at 82b820678 is compared with the one at 8c3f86b4d, which the second recheck read, and with what verify's run 52295930286 drew on 5848d465d.
+
+49989fdc59af8964  carousel-center-aligned-hero-between  same as 8c3f86b4d  same as the run
+90a79a35e0ffcb3a  carousel-center-aligned-hero  same as 8c3f86b4d  same as the run
+3dfffa47bb0a4f83  carousel-forced-colors  changed  same as the run
+c9edc67df04ce709  carousel-full-screen-between  same as 8c3f86b4d  same as the run
+0d7e8e5c5d95a778  carousel-full-screen  same as 8c3f86b4d  same as the run
+727b660b603985d7  carousel-hero-between  same as 8c3f86b4d  same as the run
+4684842b4a331a5c  carousel-hero  same as 8c3f86b4d  same as the run
+fb219ab0c7d13e49  carousel-multi-browse-between  same as 8c3f86b4d  same as the run
+04b52494bc7b75e4  carousel-multi-browse  same as 8c3f86b4d  same as the run
+6b0e37aad046028c  carousel-rtl  same as 8c3f86b4d  same as the run
+7c8a5103a9e596a5  carousel-states  same as 8c3f86b4d  same as the run
+0772c608e4bcc237  carousel-uncontained-between  same as 8c3f86b4d  same as the run
+1d7f271b4947ef41  carousel-uncontained  same as 8c3f86b4d  same as the run

@@ -20,7 +20,7 @@ import type BottomSheet from './bottom-sheet.ts';
 import './bottom-sheet.ts';
 
 const meta: Meta = {
-  title: 'Bottom sheet',
+  title: 'Containment/Bottom sheet',
   parameters: {
     layout: 'fullscreen',
     // A frame of its own in the docs page, because the sheet takes its place and

@@ -1,0 +1,117 @@
+/**
+ * Probe for the third recheck of #1164 at 3e362b8fd, by the reviewer: a Space and an Enter after a change of variant (D),
+ * a page's own element around the sheet (W), and a change that the page leaves out for a date field (T).
+ *
+ * Copy it to packages/material-x/tests/side-sheet/zz-recheck.browser.test.ts and run that file with MX_TEST_ENGINES set
+ * to one engine. Each row throws its reading, so that the run prints it.
+ */
+import '../../src/menu/menu.ts';
+import '../../src/menu/menu-item.ts';
+import '../../src/chip/input-chip.ts';
+import '../../src/text-field/multiline-text-field.ts';
+import '../../src/text-field/text-field.ts';
+import { afterEach, describe, it } from 'vitest';
+import { commands, page, server, userEvent } from 'vitest/browser';
+import { clickCentre, nextFrame } from '../browser.ts';
+import { TAB } from '../focus-indicator.ts';
+import { createButton, animations, createSheet, deepActiveElement, finish, open, pauseAt, start, VARIANTS } from './side-sheet.fixtures.ts';
+const out = (name: string, value: unknown): never => { const line = 'PROBE|' + server.browser + '|' + name + '|' + JSON.stringify(value); const error = new Error(line); error.stack = line; throw error; };
+const nameOf = (e: Element | null) => e ? e.localName + (e.id ? '#' + e.id : '') + (e.className ? '.' + e.className : '') + (e.slot ? '@' + e.slot : '') : null;
+const wait = async (ms: number) => { await new Promise((r) => { setTimeout(r, ms); }); };
+afterEach(async () => { await commands.pointerRelease().catch(() => {}); document.body.replaceChildren(); });
+function holder(mode: 'open' | 'closed', child: Element) { const h = document.createElement('div'); h.attachShadow({ mode }).append(child); return h; }
+const KINDS = ['text', 'search', 'password', 'email', 'number', 'tel', 'url', 'textarea', 'mx-text-field', 'mx-multiline-text-field', 'open tree', 'nested open trees', 'sheet in closed', 'forwarded open', 'forwarded closed', 'mx in closed'];
+async function build(kind: string, opts: object = {}) {
+  const isMx = kind.startsWith('mx-');
+  const field = document.createElement(kind === 'mx in closed' ? 'mx-text-field' : isMx || kind === 'textarea' ? kind : 'input') as HTMLInputElement;
+  if (!isMx && kind !== 'textarea' && !kind.includes(' ')) field.type = kind;
+  const before = createButton('Before');
+  let sheet: Awaited<ReturnType<typeof createSheet>>;
+  if (kind.startsWith('forwarded')) {
+    sheet = await createSheet({ content: [] });
+    const h = holder(kind === 'forwarded open' ? 'open' : 'closed', sheet.host); h.append(before, field); sheet.row.append(h); sheet.host.append(document.createElement('slot'));
+  } else if (kind.endsWith('in closed')) {
+    sheet = await createSheet({ content: [before, field], ...opts }); sheet.row.append(holder('closed', sheet.host));
+  } else sheet = await createSheet({ content: [before, kind === 'open tree' ? holder('open', field) : kind === 'nested open trees' ? holder('open', holder('open', field)) : field], ...opts });
+  await nextFrame();
+  return { field, before, sheet };
+}
+const reach = async (how: string, field: HTMLElement, before: HTMLElement) => { if (how === 'press') await clickCentre(field); else { before.focus(); await userEvent.keyboard(TAB); } };
+
+describe.each(VARIANTS)('to %s', (variant, modal) => {
+  for (const kind of ['frame', 'scrolled text', 'mx-menu', 'auto popover', 'closed tree', 'closed tree, focusable inside only', 'closed tree with a frame', 'frame forwarded through a closed tree', 'removed on blur', 'disabled on blur', 'dialog alone', 'a button of the page', 'nothing', 'a page dialog', 'back button first'])
+    for (const key of [' ', '{Enter}']) it('D ' + kind + key, async () => {
+      const trigger = createButton('Menu'); trigger.id = 'trigger';
+      let content: HTMLElement[] = []; let target: HTMLElement; let prep = async () => { target.focus(); };
+      const button = createButton('B'); button.id = 'b'; target = button;
+      const frame = document.createElement('iframe'); frame.srcdoc = '<input value="abc">';
+      let closeBtn = true; let after = async () => {};
+      let sheetOverride: any;
+      if (kind === 'frame') { content = [frame]; target = frame; prep = async () => { await clickCentre(frame); }; }
+      else if (kind === 'scrolled text') { const t = document.createElement('div'); t.style.blockSize = '2000px'; t.textContent = 'T'; content = [t]; prep = async () => { (document.querySelector('[slot=close]') as HTMLElement).focus(); await userEvent.keyboard(TAB); }; }
+      else if (kind === 'mx-menu' || kind === 'auto popover') {
+        const pop = document.createElement(kind === 'mx-menu' ? 'mx-menu' : 'div'); if (kind !== 'mx-menu') pop.popover = 'auto';
+        const item = kind === 'mx-menu' ? document.createElement('mx-menu-item') : createButton('Item'); item.id = 'item'; item.textContent = 'One'; pop.append(item);
+        trigger.addEventListener('click', () => { (pop as any).showPopover({ source: trigger }); item.focus(); });
+        const box = document.createElement('div'); box.append(trigger, pop); content = [box];
+        prep = async () => { trigger.focus(); await userEvent.keyboard('{Enter}'); await wait(300); };
+      } else if (kind.startsWith('closed tree')) { const h = holder('closed', kind.endsWith('frame') ? frame : button); content = [h]; prep = kind.endsWith('frame') ? async () => { await clickCentre(h); } : async () => { button.focus(); }; }
+      else if (kind === 'frame forwarded through a closed tree') { content = []; }
+      else if (kind === 'removed on blur') { content = [button]; button.addEventListener('blur', () => { setTimeout(() => button.remove()); button.remove(); }, { once: true }); }
+      else if (kind === 'disabled on blur') { content = [button]; button.addEventListener('blur', () => { button.disabled = true; }); }
+      else { content = [document.createElement('p')]; closeBtn = false; }
+      const loaded = new Promise((r) => { frame.addEventListener('load', r); });
+      const sheet = await createSheet({ content: content.length ? content : [button], close: closeBtn, back: kind === 'back button first' });
+      if (kind === 'a button of the page') prep = async () => { const b = createButton('P'); b.id = 'page'; sheet.body.append(b); if (!sheet.dialog.matches(':modal')) b.focus(); };
+      if (kind === 'nothing') prep = async () => { (deepActiveElement() as HTMLElement).blur(); };
+      if (kind === 'a page dialog') prep = async () => { const c = document.createElement('dialog'); const b = createButton('C'); b.id = 'confirm'; c.append(b); document.body.append(c); c.showModal(); b.focus(); };
+      if (kind === 'back button first') { const inner = createButton('I'); const h = holder('closed', inner); h.id = 'holder'; sheet.host.append(h); prep = async () => { inner.focus(); }; }
+      let backs = 0; sheet.host.querySelector('[slot=back]')?.addEventListener('click', () => { backs += 1; });
+      if (kind.includes('forwarded')) { const h = holder('closed', sheet.host); sheet.row.append(h); h.append(frame); sheet.host.append(document.createElement('slot')); prep = async () => { await clickCentre(frame); }; }
+      if (kind.includes('frame')) { await loaded; await wait(60); }
+      let presses = 0; sheet.host.querySelector('[slot=close]')?.addEventListener('click', () => { presses += 1; sheet.host.requestClose(); });
+      let opener = 0; sheet.opener.addEventListener('click', () => { opener += 1; });
+      await open(sheet, !modal);
+      if (kind !== 'dialog alone') await prep();
+      const reads: unknown[] = [nameOf(deepActiveElement())];
+      for (const m of [modal, !modal]) {
+        if (!sheet.host.open) break;
+        start(sheet, m); await nextFrame(); await wait(kind === 'mx-menu' ? 300 : 40);
+        reads.push([nameOf(deepActiveElement()), 'in dialog ' + (sheet.dialog.matches(':focus-within') || document.activeElement === frame)]);
+        await userEvent.keyboard(key); await wait(40);
+        reads.push('key: open ' + sheet.host.open + ', close pressed ' + presses + ', opener pressed ' + opener + ', back pressed ' + backs);
+      }
+      reads.push('then Tab: ' + (sheet.host.open ? (await userEvent.keyboard(TAB), nameOf(deepActiveElement())) : 'closed'));
+      out('D ' + (key === ' ' ? 'Space' : 'Enter') + ', ' + kind + ', first to ' + variant, reads);
+    });
+
+
+  for (const mode of ['open', 'closed'] as const) for (const kind of ['passed on', 'fallback', 'hidden slot first', 'two wrappers', 'autofocus passed on', 'passed on late'])
+    it('W ' + mode + kind, async () => {
+      const first = createButton('F'); first.id = 'first'; const second = createButton('S'); second.id = 'second'; if (kind.startsWith('autofocus')) second.setAttribute('autofocus', '');
+      const sheet = await createSheet({ headline: false, close: false, content: [document.createElement('p')] }); sheet.host.replaceChildren();
+      const outer = document.createElement('div'); const root = outer.attachShadow({ mode }); const slot = document.createElement('slot'); let top: HTMLElement = outer;
+      sheet.host.append(slot); root.append(sheet.host);
+      if (kind === 'fallback') slot.append(first, second);
+      else if (kind === 'hidden slot first') { slot.name = 'a'; slot.hidden = true; first.slot = 'a'; sheet.host.append(document.createElement('slot')); outer.append(first, second); }
+      else if (kind === 'two wrappers') { const o2 = document.createElement('div'); outer.append(document.createElement('slot')); o2.attachShadow({ mode }).append(outer); o2.append(first, second); top = o2; }
+      else if (kind !== 'passed on late') outer.append(first, second);
+      sheet.row.append(top); await nextFrame(); if (kind === 'passed on late') outer.append(first, second);
+      const seen: string[] = []; for (const b of [first, second]) b.addEventListener('focus', () => seen.push(b.id));
+      sheet.opener.focus(); await open(sheet, !modal); const opened = seen.join(); second.focus(); start(sheet, modal); await nextFrame();
+      const r = { opened, seen: seen.join(), inside: sheet.dialog.matches(':focus-within'), kept: second.matches(':focus') }; sheet.host.close(); await nextFrame();
+      out('W ' + mode + ' wrapper, ' + kind + ', opened ' + (modal ? 'standard' : 'modal') + ' then changed', { ...r, back: document.activeElement === sheet.opener });
+    });
+  for (const where of ['a button of the page', 'the page itself'])
+    it('T ' + where, async () => {
+      const field = document.createElement('input'); field.type = 'date'; field.value = '2026-01-15';
+      const sheet = await createSheet({ content: [field] }); const clicks: string[] = []; sheet.opener.addEventListener('click', () => clicks.push('opener'));
+      await page.viewport(modal ? 1000 : 500, 600); const wide = matchMedia('(width >= 840px)'); const openSheet = () => { if (wide.matches) sheet.host.show(); else sheet.host.showModal(); };
+      const listener = () => { if (sheet.host.open && document.activeElement !== field) openSheet(); }; wide.addEventListener('change', listener);
+      await open(sheet, !modal); field.focus(); await userEvent.keyboard('12'); await page.viewport(modal ? 500 : 1000, 600); await nextFrame(); await nextFrame(); await userEvent.keyboard('25'); const value = field.value;
+      const el = where === 'the page itself' ? sheet.body : sheet.opener; const box = el.getBoundingClientRect(); await commands.pointerPress(box.left + Math.min(box.width / 2, 60), box.top + box.height / 2); await wait(80); await commands.pointerRelease(); await wait(150);
+      const r: Record<string, unknown> = { value, open: sheet.host.open, modal: sheet.dialog.matches(':modal'), clicks, events: [...sheet.events] };
+      sheet.host.close(); await finish(sheet); openSheet(); await finish(sheet); r['next opening modal'] = sheet.dialog.matches(':modal'); wide.removeEventListener('change', listener); sheet.host.close();
+      out('T date field, the change to ' + variant + ' left out, press on ' + where, r);
+    });
+});

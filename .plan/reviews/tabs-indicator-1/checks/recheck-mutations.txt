@@ -1,0 +1,144 @@
+Mutations of packages/material-x/src/tabs/TabsCore.ts at 4bd0af7a1, 2026-12-28, one engine at a time.
+Files: tabs-reduced-motion, tabs and link-tabs .browser.test.ts in packages/material-x/tests/tabs/, 141 rows.
+Each line: passed / failed / skipped. The rows that fail are the same in the three engines.
+
+== TabsCore.ts of main, 6e7add69e
+chromium: 131 / 10 / 0
+firefox: 124 / 10 / 7
+webkit: 119 / 10 / 12
+  - mx-tabs indicator motion mx-tabs whose page adds a tab should move the indicator from the appended, selected tab when the page selects a third tab
+  - mx-tabs indicator motion mx-tabs whose page adds a tab should move the indicator from the appended, selected tab when the page deselects the first tab a frame later and selects a third
+  - mx-tabs indicator motion mx-tabs whose page adds a tab should move the indicator from the appended, selected tab when the page deselects the first tab two frames before the append and selects a third
+  - mx-tabs indicator motion mx-tabs whose page adds a tab should move the indicator from the appended, selected tab when the page selects the first tab again
+  - mx-tabs indicator motion mx-tabs whose page adds a tab should move the indicator from a selected tab that the page inserts before the others
+  - mx-tabs indicator motion mx-link-tabs whose page adds a tab should move the indicator from the appended, selected tab when the page selects a third tab
+  - mx-tabs indicator motion mx-link-tabs whose page adds a tab should move the indicator from the appended, selected tab when the page deselects the first tab a frame later and selects a third
+  - mx-tabs indicator motion mx-link-tabs whose page adds a tab should move the indicator from the appended, selected tab when the page deselects the first tab two frames before the append and selects a third
+  - mx-tabs indicator motion mx-link-tabs whose page adds a tab should move the indicator from the appended, selected tab when the page selects the first tab again
+  - mx-tabs indicator motion mx-link-tabs whose page adds a tab should move the indicator from a selected tab that the page inserts before the others
+
+== TabsCore.ts of a38d66492, the first repair
+chromium: 131 / 10 / 0
+firefox: 124 / 10 / 7
+webkit: 119 / 10 / 12
+  - mx-tabs indicator motion mx-tabs whose page adds a tab should move the indicator from the first tab when the page deselects the first tab, appends a selected one and selects a third in one task
+  - mx-tabs indicator motion mx-tabs whose page adds a tab should move the indicator from the first tab when the page appends a selected tab, deselects the first and selects a third in one task
+  - mx-tabs indicator motion mx-tabs whose page adds a tab should move the indicator from the first tab when the page deselects the first tab, inserts a selected one before the others and selects a third in one task
+  - mx-tabs indicator motion mx-tabs whose page adds a tab should move the indicator from the first tab when the page deselects the first tab and appends a selected one, and selects a third before a frame is drawn
+  - mx-tabs indicator motion mx-tabs whose page adds a tab should move the indicator from the first tab when the appended, selected tab is hidden
+  - mx-tabs indicator motion mx-link-tabs whose page adds a tab should move the indicator from the first tab when the page deselects the first tab, appends a selected one and selects a third in one task
+  - mx-tabs indicator motion mx-link-tabs whose page adds a tab should move the indicator from the first tab when the page appends a selected tab, deselects the first and selects a third in one task
+  - mx-tabs indicator motion mx-link-tabs whose page adds a tab should move the indicator from the first tab when the page deselects the first tab, inserts a selected one before the others and selects a third in one task
+  - mx-tabs indicator motion mx-link-tabs whose page adds a tab should move the indicator from the first tab when the page deselects the first tab and appends a selected one, and selects a third before a frame is drawn
+  - mx-tabs indicator motion mx-link-tabs whose page adds a tab should move the indicator from the first tab when the appended, selected tab is hidden
+
+== `shown` becomes the added tab at a read
+chromium: 135 / 6 / 0
+firefox: 128 / 6 / 7
+webkit: 123 / 6 / 12
+  - mx-tabs indicator motion mx-tabs whose page adds a tab should move the indicator from the first tab when the page deselects the first tab, inserts a selected one before the others and selects a third in one task
+  - mx-tabs indicator motion mx-tabs whose page adds a tab should move the indicator from the first tab when the page deselects the first tab and appends a selected one, and selects a third before a frame is drawn
+  - mx-tabs indicator motion mx-tabs whose page adds a tab should move the indicator from the first tab when the appended, selected tab is hidden
+  - mx-tabs indicator motion mx-link-tabs whose page adds a tab should move the indicator from the first tab when the page deselects the first tab, inserts a selected one before the others and selects a third in one task
+  - mx-tabs indicator motion mx-link-tabs whose page adds a tab should move the indicator from the first tab when the page deselects the first tab and appends a selected one, and selects a third before a frame is drawn
+  - mx-tabs indicator motion mx-link-tabs whose page adds a tab should move the indicator from the first tab when the appended, selected tab is hidden
+
+== `shown` becomes the added tab at a report
+chromium: 139 / 2 / 0
+firefox: 132 / 2 / 7
+webkit: 127 / 2 / 12
+  - mx-tabs indicator motion mx-tabs whose page adds a tab should move the indicator from the first tab when the page appends a selected tab, deselects the first and selects a third in one task
+  - mx-tabs indicator motion mx-link-tabs whose page adds a tab should move the indicator from the first tab when the page appends a selected tab, deselects the first and selects a third in one task
+
+== A read doesn't observe the selected item
+chromium: 133 / 8 / 0
+firefox: 126 / 8 / 7
+webkit: 121 / 8 / 12
+  - mx-tabs indicator motion mx-tabs whose page adds a tab should move the indicator from the appended, selected tab when the page selects a third tab
+  - mx-tabs indicator motion mx-tabs whose page adds a tab should move the indicator from the appended, selected tab when the page deselects the first tab two frames before the append and selects a third
+  - mx-tabs indicator motion mx-tabs whose page adds a tab should move the indicator from the appended, selected tab when the page selects the first tab again
+  - mx-tabs indicator motion mx-tabs whose page adds a tab should move the indicator from a selected tab that the page inserts before the others
+  - mx-tabs indicator motion mx-link-tabs whose page adds a tab should move the indicator from the appended, selected tab when the page selects a third tab
+  - mx-tabs indicator motion mx-link-tabs whose page adds a tab should move the indicator from the appended, selected tab when the page deselects the first tab two frames before the append and selects a third
+  - mx-tabs indicator motion mx-link-tabs whose page adds a tab should move the indicator from the appended, selected tab when the page selects the first tab again
+  - mx-tabs indicator motion mx-link-tabs whose page adds a tab should move the indicator from a selected tab that the page inserts before the others
+
+== A report doesn't observe the selected item
+chromium: 139 / 2 / 0
+firefox: 132 / 2 / 7
+webkit: 127 / 2 / 12
+  - mx-tabs indicator motion mx-tabs whose page adds a tab should move the indicator from the appended, selected tab when the page deselects the first tab a frame later and selects a third
+  - mx-tabs indicator motion mx-link-tabs whose page adds a tab should move the indicator from the appended, selected tab when the page deselects the first tab a frame later and selects a third
+
+== One frame callback in place of the observer
+chromium: 137 / 4 / 0
+firefox: 130 / 4 / 7
+webkit: 125 / 4 / 12
+  - mx-tabs indicator motion mx-tabs whose page adds a tab should move the indicator from the first tab when the page deselects the first tab and appends a selected one, and selects a third before a frame is drawn
+  - mx-tabs indicator motion mx-tabs whose page adds a tab should move the indicator from the first tab when the appended, selected tab is hidden
+  - mx-tabs indicator motion mx-link-tabs whose page adds a tab should move the indicator from the first tab when the page deselects the first tab and appends a selected one, and selects a third before a frame is drawn
+  - mx-tabs indicator motion mx-link-tabs whose page adds a tab should move the indicator from the first tab when the appended, selected tab is hidden
+
+== Two frame callbacks in place of the observer
+chromium: 131 / 10 / 0
+firefox: 124 / 10 / 7
+webkit: 119 / 10 / 12
+  - mx-tabs indicator motion mx-tabs whose page adds a tab should move the indicator from the appended, selected tab when the page selects a third tab
+  - mx-tabs indicator motion mx-tabs whose page adds a tab should move the indicator from the appended, selected tab when the page deselects the first tab a frame later and selects a third
+  - mx-tabs indicator motion mx-tabs whose page adds a tab should move the indicator from the appended, selected tab when the page deselects the first tab two frames before the append and selects a third
+  - mx-tabs indicator motion mx-tabs whose page adds a tab should move the indicator from the appended, selected tab when the page selects the first tab again
+  - mx-tabs indicator motion mx-tabs whose page adds a tab should move the indicator from a selected tab that the page inserts before the others
+  - mx-tabs indicator motion mx-link-tabs whose page adds a tab should move the indicator from the appended, selected tab when the page selects a third tab
+  - mx-tabs indicator motion mx-link-tabs whose page adds a tab should move the indicator from the appended, selected tab when the page deselects the first tab a frame later and selects a third
+  - mx-tabs indicator motion mx-link-tabs whose page adds a tab should move the indicator from the appended, selected tab when the page deselects the first tab two frames before the append and selects a third
+  - mx-tabs indicator motion mx-link-tabs whose page adds a tab should move the indicator from the appended, selected tab when the page selects the first tab again
+  - mx-tabs indicator motion mx-link-tabs whose page adds a tab should move the indicator from a selected tab that the page inserts before the others
+
+== An indicator without a box counts
+chromium: 139 / 2 / 0
+firefox: 132 / 2 / 7
+webkit: 127 / 2 / 12
+  - mx-tabs indicator motion mx-tabs whose page adds a tab should move the indicator from the first tab when the appended, selected tab is hidden
+  - mx-tabs indicator motion mx-link-tabs whose page adds a tab should move the indicator from the first tab when the appended, selected tab is hidden
+
+== A read keeps a `shown` that has left the bar
+chromium: 139 / 2 / 0
+firefox: 132 / 2 / 7
+webkit: 127 / 2 / 12
+  - mx-tabs indicator motion mx-tabs whose page adds a tab should move the indicator from the appended, selected tab when the page removed the first tab in place of deselecting it
+  - mx-tabs indicator motion mx-link-tabs whose page adds a tab should move the indicator from the appended, selected tab when the page removed the first tab in place of deselecting it
+
+== A read drops an unselected `shown`
+chromium: 133 / 8 / 0
+firefox: 126 / 8 / 7
+webkit: 121 / 8 / 12
+  - mx-tabs indicator motion mx-tabs whose page adds a tab should move the indicator from the first tab when the page deselects the first tab, inserts a selected one before the others and selects a third in one task
+  - mx-tabs indicator motion mx-tabs whose page adds a tab should move the indicator from the first tab when the page deselects the first tab and appends a selected one, and selects a third before a frame is drawn
+  - mx-tabs indicator motion mx-tabs whose page adds a tab should move the indicator from the first tab when the appended, selected tab is hidden
+  - mx-tabs indicator motion mx-tabs whose page adds a tab should move the indicator from the first tab when the appended tab is unselected
+  - mx-tabs indicator motion mx-link-tabs whose page adds a tab should move the indicator from the first tab when the page deselects the first tab, inserts a selected one before the others and selects a third in one task
+  - mx-tabs indicator motion mx-link-tabs whose page adds a tab should move the indicator from the first tab when the page deselects the first tab and appends a selected one, and selects a third before a frame is drawn
+  - mx-tabs indicator motion mx-link-tabs whose page adds a tab should move the indicator from the first tab when the appended, selected tab is hidden
+  - mx-tabs indicator motion mx-link-tabs whose page adds a tab should move the indicator from the first tab when the appended tab is unselected
+
+== The scroll reads a `shown` that isn't selected
+chromium: 139 / 2 / 0
+firefox: 132 / 2 / 7
+webkit: 127 / 2 / 12
+  - the first frame of a scrollable mx-tabs should stay at its start once a fixed layout becomes scrollable, when the page deselected its last tab
+  - the first frame of a scrollable mx-link-tabs should stay at its start once a fixed layout becomes scrollable, when the page deselected its last tab
+
+== The scroll reads `shown` alone, without the search
+chromium: 141 / 0 / 0
+firefox: 134 / 0 / 7
+webkit: 129 / 0 / 12
+
+== Mine: the container's observer is made after the scroll's
+chromium: 141 / 0 / 0
+firefox: 134 / 0 / 7
+webkit: 129 / 0 / 12
+
+== Mine: the same, and without the search
+chromium: 141 / 0 / 0
+firefox: 134 / 0 / 7
+webkit: 129 / 0 / 12

@@ -22,6 +22,7 @@ import defaultStyles from './styles/default/main.css.ts' with { type: 'css' };
 import extendedStyles from './styles/extended/main.css.ts' with { type: 'css' };
 import sizeStyles from './styles/size/main.css.ts' with { type: 'css' };
 import tonalStyles from './styles/tonal/main.css.ts' with { type: 'css' };
+import './unfold.runtime.ts';
 
 export type FABCSSProperties = Readonly<{
   '--md-fab-container-height'?: string;

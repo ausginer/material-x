@@ -1,0 +1,297 @@
+Where the next motion starts, at 4bd0af7a1, 2026-12-28, Playwright's engines, one at a time. Each reading is a
+file and a page of its own. "main" is TabsCore.ts of 6e7add69e, and a38d66492 is the first repair's.
+
+# 1. probes/recheck-first-in-page.browser.test.ts.txt. The added tab joins in a task of its own.
+
+== chromium, 4bd0af7a1, 36 pages
+1 x link-tabs | container without display, then shown and drawn | starts at added
+1 x link-tabs | drawn, then deselected for two frames | starts at added
+1 x link-tabs | hidden, then shown and drawn | starts at added
+1 x link-tabs | hidden: deselect, append hidden | starts at first
+1 x link-tabs | late: deselect, two frames, append, drawn | starts at added
+1 x link-tabs | new container, undrawn: microtask | starts at first
+1 x link-tabs | new container, undrawn: next frame callback | starts at first
+1 x link-tabs | new container: drawn | starts at first
+1 x link-tabs | r3 drawn: append, deselect a frame later | starts at added
+1 x link-tabs | r3 drawn: deselect, append | starts at added
+1 x link-tabs | r3 drawn: deselect, append, back to the first | starts at added
+1 x link-tabs | r3 undrawn: append, deselect, one task | starts at first
+1 x link-tabs | r3 undrawn: deselect, append, next frame callback | starts at first
+1 x link-tabs | r3 undrawn: deselect, append, one task | starts at first
+1 x link-tabs | r3 undrawn: deselect, prepend, one task | starts at first
+1 x link-tabs | removed first, undrawn: microtask | starts at added
+1 x link-tabs | removed first, undrawn: next frame callback | starts at added
+1 x link-tabs | removed first, undrawn: one task | no motion
+1 x tabs | container without display, then shown and drawn | starts at added
+1 x tabs | drawn, then deselected for two frames | starts at added
+1 x tabs | hidden, then shown and drawn | starts at added
+1 x tabs | hidden: deselect, append hidden | starts at first
+1 x tabs | late: deselect, two frames, append, drawn | starts at added
+1 x tabs | new container, undrawn: microtask | starts at first
+1 x tabs | new container, undrawn: next frame callback | starts at first
+1 x tabs | new container: drawn | starts at first
+1 x tabs | r3 drawn: append, deselect a frame later | starts at added
+1 x tabs | r3 drawn: deselect, append | starts at added
+1 x tabs | r3 drawn: deselect, append, back to the first | starts at added
+1 x tabs | r3 undrawn: append, deselect, one task | starts at first
+1 x tabs | r3 undrawn: deselect, append, next frame callback | starts at first
+1 x tabs | r3 undrawn: deselect, append, one task | starts at first
+1 x tabs | r3 undrawn: deselect, prepend, one task | starts at first
+1 x tabs | removed first, undrawn: microtask | starts at added
+1 x tabs | removed first, undrawn: next frame callback | starts at added
+1 x tabs | removed first, undrawn: one task | no motion
+
+== chromium, main, 36 pages
+1 x link-tabs | container without display, then shown and drawn | starts at first
+1 x link-tabs | drawn, then deselected for two frames | starts at first
+1 x link-tabs | hidden, then shown and drawn | starts at first
+1 x link-tabs | hidden: deselect, append hidden | starts at first
+1 x link-tabs | late: deselect, two frames, append, drawn | starts at first
+1 x link-tabs | new container, undrawn: microtask | starts at first
+1 x link-tabs | new container, undrawn: next frame callback | starts at first
+1 x link-tabs | new container: drawn | starts at first
+1 x link-tabs | r3 drawn: append, deselect a frame later | starts at first
+1 x link-tabs | r3 drawn: deselect, append | starts at first
+1 x link-tabs | r3 drawn: deselect, append, back to the first | no motion
+1 x link-tabs | r3 undrawn: append, deselect, one task | starts at first
+1 x link-tabs | r3 undrawn: deselect, append, next frame callback | starts at first
+1 x link-tabs | r3 undrawn: deselect, append, one task | starts at first
+1 x link-tabs | r3 undrawn: deselect, prepend, one task | starts at first
+1 x link-tabs | removed first, undrawn: microtask | starts at added
+1 x link-tabs | removed first, undrawn: next frame callback | starts at added
+1 x link-tabs | removed first, undrawn: one task | no motion
+1 x tabs | container without display, then shown and drawn | starts at first
+1 x tabs | drawn, then deselected for two frames | starts at first
+1 x tabs | hidden, then shown and drawn | starts at first
+1 x tabs | hidden: deselect, append hidden | starts at first
+1 x tabs | late: deselect, two frames, append, drawn | starts at first
+1 x tabs | new container, undrawn: microtask | starts at first
+1 x tabs | new container, undrawn: next frame callback | starts at first
+1 x tabs | new container: drawn | starts at first
+1 x tabs | r3 drawn: append, deselect a frame later | starts at first
+1 x tabs | r3 drawn: deselect, append | starts at first
+1 x tabs | r3 drawn: deselect, append, back to the first | no motion
+1 x tabs | r3 undrawn: append, deselect, one task | starts at first
+1 x tabs | r3 undrawn: deselect, append, next frame callback | starts at first
+1 x tabs | r3 undrawn: deselect, append, one task | starts at first
+1 x tabs | r3 undrawn: deselect, prepend, one task | starts at first
+1 x tabs | removed first, undrawn: microtask | starts at added
+1 x tabs | removed first, undrawn: next frame callback | starts at added
+1 x tabs | removed first, undrawn: one task | no motion
+
+== firefox, 4bd0af7a1, 36 pages
+1 x link-tabs | container without display, then shown and drawn | starts at added
+1 x link-tabs | drawn, then deselected for two frames | starts at added
+1 x link-tabs | hidden, then shown and drawn | starts at added
+1 x link-tabs | hidden: deselect, append hidden | starts at first
+1 x link-tabs | late: deselect, two frames, append, drawn | starts at added
+1 x link-tabs | new container, undrawn: microtask | starts at first
+1 x link-tabs | new container, undrawn: next frame callback | starts at first
+1 x link-tabs | new container: drawn | starts at first
+1 x link-tabs | r3 drawn: append, deselect a frame later | starts at added
+1 x link-tabs | r3 drawn: deselect, append | starts at added
+1 x link-tabs | r3 drawn: deselect, append, back to the first | starts at added
+1 x link-tabs | r3 undrawn: append, deselect, one task | starts at first
+1 x link-tabs | r3 undrawn: deselect, append, next frame callback | starts at first
+1 x link-tabs | r3 undrawn: deselect, append, one task | starts at first
+1 x link-tabs | r3 undrawn: deselect, prepend, one task | starts at first
+1 x link-tabs | removed first, undrawn: microtask | starts at added
+1 x link-tabs | removed first, undrawn: next frame callback | starts at added
+1 x link-tabs | removed first, undrawn: one task | no motion
+1 x tabs | container without display, then shown and drawn | starts at added
+1 x tabs | drawn, then deselected for two frames | starts at added
+1 x tabs | hidden, then shown and drawn | starts at added
+1 x tabs | hidden: deselect, append hidden | starts at first
+1 x tabs | late: deselect, two frames, append, drawn | starts at added
+1 x tabs | new container, undrawn: microtask | starts at first
+1 x tabs | new container, undrawn: next frame callback | starts at first
+1 x tabs | new container: drawn | starts at first
+1 x tabs | r3 drawn: append, deselect a frame later | starts at added
+1 x tabs | r3 drawn: deselect, append | starts at added
+1 x tabs | r3 drawn: deselect, append, back to the first | starts at added
+1 x tabs | r3 undrawn: append, deselect, one task | starts at first
+1 x tabs | r3 undrawn: deselect, append, next frame callback | starts at first
+1 x tabs | r3 undrawn: deselect, append, one task | starts at first
+1 x tabs | r3 undrawn: deselect, prepend, one task | starts at first
+1 x tabs | removed first, undrawn: microtask | starts at added
+1 x tabs | removed first, undrawn: next frame callback | starts at added
+1 x tabs | removed first, undrawn: one task | no motion
+
+== firefox, main, 12 pages
+1 x link-tabs | new container, undrawn: microtask | starts at first
+1 x link-tabs | new container, undrawn: next frame callback | starts at first
+1 x link-tabs | new container: drawn | starts at first
+1 x link-tabs | removed first, undrawn: microtask | starts at added
+1 x link-tabs | removed first, undrawn: next frame callback | starts at added
+1 x link-tabs | removed first, undrawn: one task | no motion
+1 x tabs | new container, undrawn: microtask | starts at first
+1 x tabs | new container, undrawn: next frame callback | starts at first
+1 x tabs | new container: drawn | starts at first
+1 x tabs | removed first, undrawn: microtask | starts at added
+1 x tabs | removed first, undrawn: next frame callback | starts at added
+1 x tabs | removed first, undrawn: one task | no motion
+
+== webkit, 4bd0af7a1, 240 pages
+10 x link-tabs | container without display, then shown and drawn | starts at added
+10 x link-tabs | drawn, then deselected for two frames | starts at added
+10 x link-tabs | hidden, then shown and drawn | starts at added
+10 x link-tabs | hidden: deselect, append hidden | starts at first
+10 x link-tabs | late: deselect, two frames, append, drawn | starts at added
+10 x link-tabs | r3 drawn: append, deselect a frame later | starts at added
+10 x link-tabs | r3 drawn: deselect, append | starts at added
+10 x link-tabs | r3 drawn: deselect, append, back to the first | starts at added
+10 x link-tabs | r3 undrawn: append, deselect, one task | starts at first
+10 x link-tabs | r3 undrawn: deselect, append, next frame callback | starts at first
+10 x link-tabs | r3 undrawn: deselect, append, one task | starts at first
+10 x link-tabs | r3 undrawn: deselect, prepend, one task | starts at first
+10 x tabs | container without display, then shown and drawn | starts at added
+10 x tabs | drawn, then deselected for two frames | starts at added
+10 x tabs | hidden, then shown and drawn | starts at added
+10 x tabs | hidden: deselect, append hidden | starts at first
+10 x tabs | late: deselect, two frames, append, drawn | starts at added
+10 x tabs | r3 drawn: append, deselect a frame later | starts at added
+10 x tabs | r3 drawn: deselect, append | starts at added
+10 x tabs | r3 drawn: deselect, append, back to the first | starts at added
+10 x tabs | r3 undrawn: append, deselect, one task | starts at first
+10 x tabs | r3 undrawn: deselect, append, next frame callback | starts at first
+10 x tabs | r3 undrawn: deselect, append, one task | starts at first
+10 x tabs | r3 undrawn: deselect, prepend, one task | starts at first
+
+== webkit, 4bd0af7a1, not named, 48 pages
+4 x link-tabs | new container, undrawn: microtask | starts at first
+4 x link-tabs | new container, undrawn: next frame callback | starts at first
+4 x link-tabs | new container: drawn | starts at first
+4 x link-tabs | removed first, undrawn: microtask | starts at added
+4 x link-tabs | removed first, undrawn: next frame callback | starts at added
+4 x link-tabs | removed first, undrawn: one task | no motion
+4 x tabs | new container, undrawn: microtask | starts at first
+4 x tabs | new container, undrawn: next frame callback | starts at first
+4 x tabs | new container: drawn | starts at first
+4 x tabs | removed first, undrawn: microtask | starts at added
+4 x tabs | removed first, undrawn: next frame callback | starts at added
+4 x tabs | removed first, undrawn: one task | no motion
+
+== webkit, main, not named, 48 pages
+4 x link-tabs | new container, undrawn: microtask | starts at first
+4 x link-tabs | new container, undrawn: next frame callback | starts at first
+4 x link-tabs | new container: drawn | starts at first
+4 x link-tabs | removed first, undrawn: microtask | starts at added
+4 x link-tabs | removed first, undrawn: next frame callback | starts at added
+4 x link-tabs | removed first, undrawn: one task | no motion
+4 x tabs | new container, undrawn: microtask | starts at first
+4 x tabs | new container, undrawn: next frame callback | starts at first
+4 x tabs | new container: drawn | starts at first
+4 x tabs | removed first, undrawn: microtask | starts at added
+4 x tabs | removed first, undrawn: next frame callback | starts at added
+4 x tabs | removed first, undrawn: one task | no motion
+
+== webkit, a38d66492, 80 pages
+10 x link-tabs | r3 undrawn: append, deselect, one task | starts at added
+10 x link-tabs | r3 undrawn: deselect, append, next frame callback | starts at added
+10 x link-tabs | r3 undrawn: deselect, append, one task | starts at added
+10 x link-tabs | r3 undrawn: deselect, prepend, one task | starts at added
+10 x tabs | r3 undrawn: append, deselect, one task | starts at added
+10 x tabs | r3 undrawn: deselect, append, next frame callback | starts at added
+10 x tabs | r3 undrawn: deselect, append, one task | starts at added
+10 x tabs | r3 undrawn: deselect, prepend, one task | starts at added
+
+# 2. The architect's probe, .plan/tabs-indicator-1/probes/next-motion-first-in-page.browser.test.ts.txt. The added tab
+# joins in the callback of a frame, where WebKit sometimes has no sheet for it. The first run is the control.
+
+== architect form, webkit, a38d66492, 72 pages
+1 x link-tabs | append-deselect, microtask | boxes read before | no motion (added has no box)
+2 x link-tabs | append-deselect, microtask | boxes read before | starts at added
+3 x link-tabs | append-deselect, microtask | no box read before | starts at added
+1 x link-tabs | append-deselect, same task | boxes read before | no motion (added has no box)
+2 x link-tabs | append-deselect, same task | boxes read before | starts at added
+2 x link-tabs | append-deselect, same task | no box read before | no motion
+1 x link-tabs | append-deselect, same task | no box read before | starts at added
+3 x link-tabs | deselect-append, microtask | boxes read before | starts at added
+3 x link-tabs | deselect-append, microtask | no box read before | starts at added
+3 x link-tabs | deselect-append, same task | boxes read before | starts at added
+3 x link-tabs | deselect-append, same task | no box read before | starts at added
+1 x link-tabs | deselect-prepend, microtask | boxes read before | no motion (added has no box)
+2 x link-tabs | deselect-prepend, microtask | boxes read before | starts at added
+2 x link-tabs | deselect-prepend, microtask | no box read before | no motion
+1 x link-tabs | deselect-prepend, microtask | no box read before | starts at added
+3 x link-tabs | deselect-prepend, same task | boxes read before | starts at added
+3 x link-tabs | deselect-prepend, same task | no box read before | starts at added
+3 x tabs | append-deselect, microtask | boxes read before | starts at added
+3 x tabs | append-deselect, microtask | no box read before | starts at added
+3 x tabs | append-deselect, same task | boxes read before | starts at added
+1 x tabs | append-deselect, same task | no box read before | no motion
+2 x tabs | append-deselect, same task | no box read before | starts at added
+3 x tabs | deselect-append, microtask | boxes read before | starts at added
+1 x tabs | deselect-append, microtask | no box read before | no motion
+2 x tabs | deselect-append, microtask | no box read before | starts at added
+3 x tabs | deselect-append, same task | boxes read before | starts at added
+3 x tabs | deselect-append, same task | no box read before | starts at added
+3 x tabs | deselect-prepend, microtask | boxes read before | starts at added
+1 x tabs | deselect-prepend, microtask | no box read before | no motion
+2 x tabs | deselect-prepend, microtask | no box read before | starts at added
+1 x tabs | deselect-prepend, same task | boxes read before | no motion (added has no box)
+2 x tabs | deselect-prepend, same task | boxes read before | starts at added
+3 x tabs | deselect-prepend, same task | no box read before | starts at added
+
+== architect form, webkit, 4bd0af7a1, 384 pages
+7 x link-tabs | append-deselect, frame | boxes read before | starts at added
+1 x link-tabs | append-deselect, frame | boxes read before | starts at first
+8 x link-tabs | append-deselect, frame | no box read before | starts at added
+8 x link-tabs | append-deselect, microtask | boxes read before | starts at first
+8 x link-tabs | append-deselect, microtask | no box read before | starts at first
+8 x link-tabs | append-deselect, same task | boxes read before | starts at first
+8 x link-tabs | append-deselect, same task | no box read before | starts at first
+8 x link-tabs | append-deselect, two frames | boxes read before | starts at added
+8 x link-tabs | append-deselect, two frames | no box read before | starts at added
+8 x link-tabs | deselect-append, frame | boxes read before | starts at added
+7 x link-tabs | deselect-append, frame | no box read before | starts at added
+1 x link-tabs | deselect-append, frame | no box read before | starts at first
+8 x link-tabs | deselect-append, microtask | boxes read before | starts at first
+8 x link-tabs | deselect-append, microtask | no box read before | starts at first
+8 x link-tabs | deselect-append, same task | boxes read before | starts at first
+8 x link-tabs | deselect-append, same task | no box read before | starts at first
+8 x link-tabs | deselect-append, two frames | boxes read before | starts at added
+8 x link-tabs | deselect-append, two frames | no box read before | starts at added
+8 x link-tabs | deselect-prepend, frame | boxes read before | starts at added
+7 x link-tabs | deselect-prepend, frame | no box read before | starts at added
+1 x link-tabs | deselect-prepend, frame | no box read before | starts at first
+8 x link-tabs | deselect-prepend, microtask | boxes read before | starts at first
+8 x link-tabs | deselect-prepend, microtask | no box read before | starts at first
+8 x link-tabs | deselect-prepend, same task | boxes read before | starts at first
+8 x link-tabs | deselect-prepend, same task | no box read before | starts at first
+8 x link-tabs | deselect-prepend, two frames | boxes read before | starts at added
+8 x link-tabs | deselect-prepend, two frames | no box read before | starts at added
+7 x tabs | append-deselect, frame | boxes read before | starts at added
+1 x tabs | append-deselect, frame | boxes read before | starts at first
+8 x tabs | append-deselect, frame | no box read before | starts at added
+2 x tabs | append-deselect, microtask | boxes read before | starts at first (added has no box)
+6 x tabs | append-deselect, microtask | boxes read before | starts at first
+8 x tabs | append-deselect, microtask | no box read before | starts at first
+1 x tabs | append-deselect, same task | boxes read before | starts at first (added has no box)
+7 x tabs | append-deselect, same task | boxes read before | starts at first
+8 x tabs | append-deselect, same task | no box read before | starts at first
+8 x tabs | append-deselect, two frames | boxes read before | starts at added
+8 x tabs | append-deselect, two frames | no box read before | starts at added
+7 x tabs | deselect-append, frame | boxes read before | starts at added
+1 x tabs | deselect-append, frame | boxes read before | starts at first
+8 x tabs | deselect-append, frame | no box read before | starts at added
+1 x tabs | deselect-append, microtask | boxes read before | starts at first (added has no box)
+7 x tabs | deselect-append, microtask | boxes read before | starts at first
+8 x tabs | deselect-append, microtask | no box read before | starts at first
+1 x tabs | deselect-append, same task | boxes read before | starts at first (added has no box)
+7 x tabs | deselect-append, same task | boxes read before | starts at first
+8 x tabs | deselect-append, same task | no box read before | starts at first
+8 x tabs | deselect-append, two frames | boxes read before | starts at added
+8 x tabs | deselect-append, two frames | no box read before | starts at added
+7 x tabs | deselect-prepend, frame | boxes read before | starts at added
+1 x tabs | deselect-prepend, frame | boxes read before | starts at first
+7 x tabs | deselect-prepend, frame | no box read before | starts at added
+1 x tabs | deselect-prepend, frame | no box read before | starts at first
+2 x tabs | deselect-prepend, microtask | boxes read before | starts at first (added has no box)
+6 x tabs | deselect-prepend, microtask | boxes read before | starts at first
+8 x tabs | deselect-prepend, microtask | no box read before | starts at first
+1 x tabs | deselect-prepend, same task | boxes read before | starts at first (added has no box)
+7 x tabs | deselect-prepend, same task | boxes read before | starts at first
+8 x tabs | deselect-prepend, same task | no box read before | starts at first
+8 x tabs | deselect-prepend, two frames | boxes read before | starts at added
+8 x tabs | deselect-prepend, two frames | no box read before | starts at added

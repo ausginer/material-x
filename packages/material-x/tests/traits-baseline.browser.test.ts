@@ -48,12 +48,14 @@ const { Valuable } = await import('@ydinjs/core/traits/valuable.js');
 const { ButtonLike } = await import('../src/button/ButtonCore.ts');
 const { IconButtonLike } = await import('../src/button/IconButtonCore.ts');
 const { FABLike } = await import('../src/fab/fab-like.ts');
+const { FABMenuLike } = await import('../src/fab-menu/fab-menu-like.ts');
 const { SelectLike } = await import('../src/select/select-like.ts');
 const { SliderLike } = await import('../src/slider/slider-like.ts');
 const { SplitButtonLike } = await import('../src/button/split-button-like.ts');
 const { ButtonGroupLike } =
   await import('../src/button-group/ButtonGroupCore.ts');
 const { CardLike } = await import('../src/card/card-like.ts');
+const { CarouselLike } = await import('../src/carousel/carousel-like.ts');
 const { Indeterminable } = await import('../src/checkbox/indeterminable.ts');
 const { BadgeLike } = await import('../src/badge/badge-like.ts');
 const { DividerLike } = await import('../src/divider/divider-like.ts');
@@ -68,6 +70,7 @@ const { NavigationRailLike } =
   await import('../src/navigation/navigation-rail-like.ts');
 const { SearchViewLike } = await import('../src/search/search-view.ts');
 const { BottomSheetLike } = await import('../src/bottom-sheet/bottom-sheet.ts');
+const { SideSheetLike } = await import('../src/side-sheet/side-sheet.ts');
 const { DialogLike } = await import('../src/dialog/dialog.ts');
 const { RichTooltipLike } = await import('../src/tooltip/rich-tooltip.ts');
 const { ChipLike } = await import('../src/chip/ChipCore.ts');
@@ -89,11 +92,13 @@ const TRAITS: Readonly<Record<string, unknown>> = {
   ButtonLike,
   IconButtonLike,
   FABLike,
+  FABMenuLike,
   SelectLike,
   SliderLike,
   SplitButtonLike,
   ButtonGroupLike,
   CardLike,
+  CarouselLike,
   BadgeLike,
   Indeterminable,
   DividerLike,
@@ -104,6 +109,7 @@ const TRAITS: Readonly<Record<string, unknown>> = {
   NavigationRailLike,
   SearchViewLike,
   BottomSheetLike,
+  SideSheetLike,
   DialogLike,
   RichTooltipLike,
   ChipLike,

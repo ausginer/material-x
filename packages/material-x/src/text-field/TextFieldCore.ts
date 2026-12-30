@@ -118,6 +118,10 @@ const TextFieldCoreConstructor: Composed<
 export let input: (element: TextFieldCore) => InputElement;
 
 export class TextFieldCore extends TextFieldCoreConstructor {
+  static override readonly observedAttributes: readonly string[] = [
+    'enterkeyhint',
+  ];
+
   static {
     input = (element: TextFieldCore): InputElement => element.#input;
   }
@@ -146,6 +150,10 @@ export class TextFieldCore extends TextFieldCoreConstructor {
     const innards = internals(this);
 
     this.#input = root.querySelector<InputElement>('.input')!;
+    // The styles read `:placeholder-shown`, which matches only a control that
+    // has a placeholder. The template can't carry an empty one, because the
+    // build's HTML minifier removes it.
+    this.#input.placeholder = '';
 
     // The user's edit in a prerendered field is a value that the user entered:
     // it is dirty, and kept without an event.
@@ -176,6 +184,7 @@ export class TextFieldCore extends TextFieldCoreConstructor {
     useValidatable(this, this.#input);
 
     useAttributes(this, {
+      enterkeyhint: transfer(this.#input, 'enterkeyhint'),
       inputmode: transfer(this.#input, 'inputmode'),
       readonly: transfer(this.#input, 'readonly'),
       value: (_, newValue) => {

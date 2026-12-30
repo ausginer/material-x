@@ -1,0 +1,14 @@
+
+import {pw,doc,engines} from './lib.mjs';
+const items=n=>Array.from({length:n},(_,i)=>'<mx-carousel-item><div style="background:#ace;height:100%"></div><span slot=label>L'+i+'</span></mx-carousel-item>').join('');
+const med=a=>a.sort((x,y)=>x-y)[a.length>>1];
+for(const n of engines){const b=await pw[n].launch();const T={};
+ for(let round=0;round<5;round++)for(const v of round%2?['base','head']:['head','base']){const p=await b.newPage({viewport:{width:900,height:600}});
+  await p.setContent(doc(v,'<mx-carousel aria-label=x style="inline-size:800px;block-size:200px">'+items(200)+'</mx-carousel>'));await p.waitForTimeout(400);
+  const c=await p.evaluate(async()=>{const e=document.querySelector('mx-carousel');const ls=[...e.children].map(i=>i.shadowRoot.querySelector('.label'));const read=()=>{let s=0;for(const l of ls){s+=+getComputedStyle(l).opacity;s+=l.offsetWidth}return s};read();const t=performance.now();for(let i=0;i<30;i++){e.style.inlineSize=(700+(i%2)*50)+'px';read()}const w=(performance.now()-t)/30;
+   e.style.scrollSnapType='none';const t2=performance.now();for(let i=0;i<60;i++){e.scrollLeft=i*40;await new Promise(r=>requestAnimationFrame(r));read()}return [w,(performance.now()-t2)/60]});
+  await p.setContent(doc(v,'<mx-linear-progress-indicator></mx-linear-progress-indicator>'.repeat(50)+'<mx-linear-progress-indicator wavy></mx-linear-progress-indicator>'.repeat(50)));await p.waitForTimeout(300);
+  const i=await p.evaluate(()=>{const es=[...document.querySelectorAll('mx-linear-progress-indicator')];const as=es.flatMap(e=>e.shadowRoot.getAnimations());as.forEach(a=>a.pause());const ps=es.flatMap(e=>[...e.shadowRoot.querySelectorAll('svg,.track,.line')]);const read=()=>{let s=0;for(const x of ps){s+=getComputedStyle(x).clipPath.length+getComputedStyle(x).opacity.length}return s};read();const t=performance.now();for(let k=0;k<30;k++){for(const a of as)a.currentTime=k*37;read()}return (performance.now()-t)/30});
+  const T0=(T[v]??={w:[],s:[],i:[]});T0.w.push(c[0]);T0.s.push(c[1]);T0.i.push(i);await p.close();}
+ for(const v of ['base','head'])console.log(n,v,'carousel 200 items, a change of its width, flush ms',med(T[v].w).toFixed(2),'| scroll frame ms',med(T[v].s).toFixed(2),'| 100 indeterminate indicators, a frame, style flush ms',med(T[v].i).toFixed(2));
+ await b.close();}

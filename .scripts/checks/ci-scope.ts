@@ -32,6 +32,7 @@ const CHROMIUM_JOBS: readonly string[] = [
   'static',
   'windows',
   'chromium',
+  'site-chromium',
   'docs',
 ];
 
@@ -43,7 +44,7 @@ const CHROMIUM_JOBS: readonly string[] = [
 export const JOBS: Readonly<Record<Mode, readonly string[]>> = {
   reduced: ['records'],
   chromium: CHROMIUM_JOBS,
-  full: [...CHROMIUM_JOBS, 'firefox', 'webkit'],
+  full: [...CHROMIUM_JOBS, 'firefox', 'webkit', 'site-firefox', 'site-webkit'],
 };
 
 export type VerifiedRun = Readonly<{ sha: string; url: string }>;

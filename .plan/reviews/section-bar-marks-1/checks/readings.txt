@@ -1,0 +1,130 @@
+Read on 2026-12-29 and 2026-12-30 at 9b0240ec2, on slot o's build of 2026-12-29
+21:58, which has the sources of 7e615fc1b. One engine at a time. Other sessions
+loaded the machine: 12 cores, load average 29 to 71. The runs are those of
+probes/vitest.config.ts.txt, on the copies that probes/dists.mjs.txt writes:
+
+head  the build as it is
+hold  the script finds the hold's style by its position
+rule  the script finds the section's style by its position
+base  both by their position, and no ids, on each of the 32 pages
+late  head, with "false && " before the condition of the script's observer in
+      Buttons, so that a section that arrives late isn't shown until the page is
+      parsed
+
+A first set of these runs is void and isn't here. Vitest kept the transformed
+module that names the copy, so each run read "head". The configuration now turns
+that cache off, and each run below printed the copy that it read.
+
+== The three rows of #1263 ==
+
+new2-head-chromium
+      Tests  3 passed | 251 skipped (254)
+new2-hold-chromium
+ × |rows| components:1950 > CC4: the section bar > ... the bare address 2463ms
+ × |rows| components:1950 > CC4: the section bar > ... #tokens 1651ms
+ × |rows| components:1950 > CC4: the section bar > ... #accessibility-title 923ms
+      Tests  3 failed | 251 skipped (254)
+new2-rule-chromium
+ × |rows| components:1950 > CC4: the section bar > ... the bare address 2302ms
+ × |rows| components:1950 > CC4: the section bar > ... #tokens 1951ms
+ × |rows| components:1950 > CC4: the section bar > ... #accessibility-title 2061ms
+      Tests  3 failed | 251 skipped (254)
+new2-head-firefox
+      Tests  3 passed | 251 skipped (254)
+new2-hold-firefox
+ × |rows/firefox| components:1950 > CC4: the section bar > ... the bare address 10395ms
+ × |rows/firefox| components:1950 > CC4: the section bar > ... #tokens 3882ms
+ × |rows/firefox| components:1950 > CC4: the section bar > ... #accessibility-title 4111ms
+      Tests  3 failed | 251 skipped (254)
+new2-rule-firefox
+ × |rows/firefox| components:1950 > CC4: the section bar > ... the bare address 8617ms
+ × |rows/firefox| components:1950 > CC4: the section bar > ... #tokens 4398ms
+ × |rows/firefox| components:1950 > CC4: the section bar > ... #accessibility-title 3142ms
+      Tests  3 failed | 251 skipped (254)
+new2-head-webkit
+      Tests  3 passed | 251 skipped (254)
+new2-hold-webkit
+ × |rows/webkit| components:1950 > CC4: the section bar > ... the bare address 2101ms
+ × |rows/webkit| components:1950 > CC4: the section bar > ... #tokens 2784ms
+ × |rows/webkit| components:1950 > CC4: the section bar > ... #accessibility-title 2055ms
+      Tests  3 failed | 251 skipped (254)
+new2-rule-webkit
+ × |rows/webkit| components:1950 > CC4: the section bar > ... the bare address 2452ms
+ × |rows/webkit| components:1950 > CC4: the section bar > ... #tokens 2786ms
+ × |rows/webkit| components:1950 > CC4: the section bar > ... #accessibility-title 3168ms
+      Tests  3 failed | 251 skipped (254)
+new-base-chromium
+ × |rows| components:1950 > CC4: the section bar > ... the bare address 2383ms
+ × |rows| components:1950 > CC4: the section bar > ... #tokens 2002ms
+ × |rows| components:1950 > CC4: the section bar > ... #accessibility-title 2600ms
+      Tests  3 failed | 251 skipped (254)
+
+== Other added elements, probes/neighbors.ts.txt ==
+
+chromium: 85 loads, 0 wrong
+firefox: 85 loads, 0 wrong
+webkit: 85 loads, 0 wrong
+In each engine: nothing added, a span beside each element of the body, a script
+beside each style and script, a style with a rule beside each style, script, tab
+and section, and Dark Reader 4.9.135. Buttons whole and in parts (a stop after the
+tabs, inside the script's text, after the script and before each later section) at
+six addresses, and App bars whole at five.
+
+== The rows of #1075, each pause ending once the page has drawn ==
+
+"anon" is the container's memory in MB. Of the 14 rows, 12 have the changed pause,
+and two have a server of their own with the fixed pause.
+
+gate1-firefox-head anon 9805 load 34.21 23:34:50
+  exit 0       Tests  14 passed | 240 skipped (254)
+gate1-firefox-base anon 10812 load 44.96 23:36:09
+  exit 0       Tests  14 passed | 240 skipped (254)
+gate1-webkit-head anon 10290 load 42.17 23:37:33
+  exit 0       Tests  14 passed | 240 skipped (254)
+gate1-webkit-base anon 8275 load 46.75 23:38:39
+  exit 0       Tests  14 passed | 240 skipped (254)
+gate2-firefox-head anon 9106 load 43.95 23:39:48
+  exit 0       Tests  14 passed | 240 skipped (254)
+gate2-firefox-base anon 9741 load 53.17 23:41:08
+  exit 0       Tests  14 passed | 240 skipped (254)
+gate2-webkit-head anon 9514 load 56.23 23:43:01
+  exit 0       Tests  14 passed | 240 skipped (254)
+gate2-webkit-base anon 8752 load 44.28 23:44:09
+  exit 0       Tests  14 passed | 240 skipped (254)
+
+The control, at a load of 55 to 70:
+
+control2-late-firefox
+ × |rows/firefox| components:1576 > CC4: the section bar > should draw as selected only the tab of the section shown in each frame of a load of #accessibility-title that arrives in parts, with the script held 15526ms
+ × |rows/firefox| components:1576 > CC4: the section bar > should draw as selected only the tab of the section shown in each frame of a load of #accessibility-title that arrives in parts, with the script refused 5960ms
+ × |rows/firefox| components:1576 > CC4: the section bar > should draw as selected only the tab of the section shown in each frame of a load of #accessibility-title that arrives in parts, with the script served 6600ms
+      Tests  3 failed | 251 skipped (254)
+control2-head-firefox
+      Tests  3 passed | 251 skipped (254)
+control2-late-webkit
+ × |rows/webkit| components:1576 > CC4: the section bar > should draw as selected only the tab of the section shown in each frame of a load of #accessibility-title that arrives in parts, with the script held 3693ms
+ × |rows/webkit| components:1576 > CC4: the section bar > should draw as selected only the tab of the section shown in each frame of a load of #accessibility-title that arrives in parts, with the script refused 2785ms
+ × |rows/webkit| components:1576 > CC4: the section bar > should draw as selected only the tab of the section shown in each frame of a load of #accessibility-title that arrives in parts, with the script served 3897ms
+      Tests  3 failed | 251 skipped (254)
+control2-head-webkit
+      Tests  3 passed | 251 skipped (254)
+
+== The whole files: components.node.test.ts and rows/snapshot.node.test.ts ==
+
+The rows at 2823 and 2954 read the output of builds that this configuration
+doesn't make, so they fail here in each engine: "the given combination of
+arguments (null and string) is invalid". Both files pass whole in CI's Chromium.
+
+full-chromium-head anon 8296 load 42.57 23:45:18
+  exit 1       Tests  2 failed | 330 passed (332)
+ × |rows| components:2823 > #1163: the build refuses other sections in Storybook > should fail the build for a story file that is named after no element 3ms
+ × |rows| components:2954 > CC11: the build refuses a mismatch > should fail the build without the entries, naming the component and the file 1ms
+full-firefox-head anon 9777 load 33.40 00:12:04
+  exit 1       Tests  3 failed | 327 passed | 2 skipped (332)
+ × |rows/firefox| components:1570 > CC4: the section bar > should draw as selected only the tab of the section shown in each frame of a load of #tokens that arrives in parts, with the script served 6003ms
+ × |rows/firefox| components:2823 > #1163: the build refuses other sections in Storybook > should fail the build for a story file that is named after no element 2ms
+ × |rows/firefox| components:2954 > CC11: the build refuses a mismatch > should fail the build without the entries, naming the component and the file 2ms
+full-webkit-head anon 6860 load 35.00 00:45:57
+  exit 1       Tests  2 failed | 328 passed | 2 skipped (332)
+ × |rows/webkit| components:2823 > #1163: the build refuses other sections in Storybook > should fail the build for a story file that is named after no element 2ms
+ × |rows/webkit| components:2954 > CC11: the build refuses a mismatch > should fail the build without the entries, naming the component and the file 1ms

@@ -1,0 +1,85 @@
+##### node late-snap.mjs <engine>, a plain container
+== chromium 158.0.8127.18, headless
+wheel, nothing: the greatest step of the scroll after it, and the stop at rest: 8@3 8@3 7@3 7@3 7@3 5@3 4@3 1@3 0@3 0@3
+smooth scroll, nothing: the greatest step of the scroll after it, and the stop at rest: 0@4 0@4 0@4 0@4 0@4 0@4 0@4 0@4 0@4 0@4
+wheel, added first: the greatest step of the scroll after it, and the stop at rest: 194@4 194@4 194@4 194@4 194@4 194@4 194@4 194@4 194@4 194@4
+smooth scroll, added first: the greatest step of the scroll after it, and the stop at rest: 0@5 0@5 0@5 0@5 0@5 0@5 0@5 0@5 0@5 0@5
+wheel, the first removed: the greatest step of the scroll after it, and the stop at rest: 194@2 194@2 194@2 194@2 194@2 194@2 194@2 194@2 194@2 194@2
+smooth scroll, the first removed: the greatest step of the scroll after it, and the stop at rest: 0@3 0@3 0@3 0@3 0@3 0@3 0@3 0@3 0@3 0@3
+wheel, wider cells: the greatest step of the scroll after it, and the stop at rest: 192@3 192@3 192@3 192@3 192@3 192@3 192@3 192@3 192@3 192@3
+smooth scroll, wider cells: the greatest step of the scroll after it, and the stop at rest: 0@4 0@4 0@4 0@4 0@4 0@4 0@4 0@4 0@4 0@4
+== firefox 159.0, headless
+wheel, nothing: the greatest step of the scroll after it, and the stop at rest: 0@11 0@11 0@11 0@11 0@11 0@11 0@11 0@11 0@11 0@11
+smooth scroll, nothing: the greatest step of the scroll after it, and the stop at rest: 82@4 40@4 54@4 74@4 34@4 61@4 44@4 41@4 33@4 24@4
+wheel, added first: the greatest step of the scroll after it, and the stop at rest: 0@11 0@11 0@11 0@11 0@11 0@11 0@11 0@11 0@11 0@11
+smooth scroll, added first: the greatest step of the scroll after it, and the stop at rest: 61@4 71@4 38@4 44@4 60@4 60@4 46@4 39@4 19@4 23@4
+wheel, the first removed: the greatest step of the scroll after it, and the stop at rest: 0@10 0@10 0@10 0@10 0@10 0@10 0@10 0@10 0@10 0@10
+smooth scroll, the first removed: the greatest step of the scroll after it, and the stop at rest: 53@4 71@4 73@4 64@4 51@4 46@4 52@4 34@4 39@4 29@4
+wheel, wider cells: the greatest step of the scroll after it, and the stop at rest: 0@8 0@8 0@8 0@8 0@8 0@8 0@8 0@8 0@8 0@8
+smooth scroll, wider cells: the greatest step of the scroll after it, and the stop at rest: 66@3.01 60@3.01 52@3.01 37@3.01 39@3.01 60@3.01 53@3.01 24@3.01 34@3.01 29@3.01
+== webkit 27.2, headless
+wheel, nothing: the greatest step of the scroll after it, and the stop at rest: 75@8.54 82@9.88 69@9.09 53@8.58 42@8.61 42@8.65 32@9.78 14@9.21 2@8.47 0@9.45
+smooth scroll, nothing: the greatest step of the scroll after it, and the stop at rest: 71@4 54@4 52@4 38@4 25@4 14@4 12@4 5@4 1@4 0@4
+wheel, added first: the greatest step of the scroll after it, and the stop at rest: 76@8.68 66@8.88 77@9.41 51@8.45 49@8.51 49@9.38 28@9.39 15@9.3 2@9.36 0@9.52
+smooth scroll, added first: the greatest step of the scroll after it, and the stop at rest: 77@4 67@4 47@4 30@4 22@4 15@4 9@4 6@4 1@4 0@4
+wheel, the first removed: the greatest step of the scroll after it, and the stop at rest: 70@8.6 99@9.53 71@9.34 73@8.99 63@9.61 41@8.63 35@8.81 30@8.62 10@8.13 0@8.16
+smooth scroll, the first removed: the greatest step of the scroll after it, and the stop at rest: 71@4 69@4 55@4 37@4 28@4 16@4 9@4 6@4 2@4 0@4
+wheel, wider cells: the greatest step of the scroll after it, and the stop at rest: 85@6.98 75@6.99 73@6.96 47@6.12 48@6.15 57@7.47 60@7.52 16@6.67 1@6.45 0@6.5
+smooth scroll, wider cells: the greatest step of the scroll after it, and the stop at rest: 70@3.01 65@3.01 50@3.01 37@3.01 27@3.01 15@3.01 10@3.01 4@3.01 1@3.01 0@3.01
+
+##### LATER=1 node late-snap.mjs firefox
+== firefox 159.0, headless
+wheel, nothing: the greatest step of the scroll after it, and the stop at rest: 0@11 0@11 0@11 0@11 0@11 0@11 0@11 0@11 0@11 0@11
+smooth scroll, nothing: the greatest step of the scroll after it, and the stop at rest: 75@4 69@4 51@4 39@4 40@4 60@4 46@4 34@4 19@4 20@4
+wheel, added first: the greatest step of the scroll after it, and the stop at rest: 0@11 0@11 0@11 0@11 0@11 0@11 0@11 0@11 0@11 0@11
+smooth scroll, added first: the greatest step of the scroll after it, and the stop at rest: 72@4 71@4 71@4 194@5 194@5 194@5 194@5 194@5 194@5 194@5
+wheel, the first removed: the greatest step of the scroll after it, and the stop at rest: 0@10 0@10 0@10 0@10 0@10 0@10 0@10 0@10 0@10 0@10
+smooth scroll, the first removed: the greatest step of the scroll after it, and the stop at rest: 74@4 74@4 71@4 55@4 194@3 194@3 194@3 194@3 194@3 194@3
+wheel, wider cells: the greatest step of the scroll after it, and the stop at rest: 70@8 0@8 0@8 0@8 0@8 0@8 0@8 0@8 0@8 0@8
+smooth scroll, wider cells: the greatest step of the scroll after it, and the stop at rest: 61@3.01 72@3.01 60@3.01 66@3.01 256@4 256@4 256@4 256@4 256@4 256@4
+
+##### LATER=1 node late-snap.mjs webkit
+== webkit 27.2, headless
+wheel, nothing: the greatest step of the scroll after it, and the stop at rest: 85@9 75@9 90@9 86@9 56@9 89@8 78@9 81@9 47@9 58@9
+smooth scroll, nothing: the greatest step of the scroll after it, and the stop at rest: 70@4 68@4 48@4 35@4 26@4 16@4 9@4 4@4 1@4 0@4
+wheel, added first: the greatest step of the scroll after it, and the stop at rest: 83@9 71@9 67@9 61@9 54@9 49@9 26@9 59@9 81@8 18@9
+smooth scroll, added first: the greatest step of the scroll after it, and the stop at rest: 70@4 68@4 51@4 37@4 27@4 16@4 11@4 6@4 2@4 0@4
+wheel, the first removed: the greatest step of the scroll after it, and the stop at rest: 74@9 59@9 67@9 61@9 81@8 59@9 46@9 55@9 50@9 0@10
+smooth scroll, the first removed: the greatest step of the scroll after it, and the stop at rest: 70@4 64@4 45@4 33@4 24@4 18@4 11@4 5@4 2@4 1@4
+wheel, wider cells: the greatest step of the scroll after it, and the stop at rest: 103@6 78@7 49@6 106@6 54@7 47@7 90@7 111@7 97@6 81@6
+smooth scroll, wider cells: the greatest step of the scroll after it, and the stop at rest: 71@3 66@3 47@3 35@3 21@3 16@3 10@3 4@3 2@3 2@3
+
+##### ONLY="add at the start" SNAP="stopped wheel" REPEAT=16 node p3.mjs chromium
+== chromium 158.0.8127.18, a window on Xvfb
+add at the start, stopped wheel: boxes: 93 frames, a gap is off 8 by up to 0.03 (frame 34), beside a new or a removed item 0.00, greatest step of an end 187.36 (frame 36)
+                                 presented: 23 frames, a gap is off 8 by up to 0, beside a new or a removed item 0, greatest step of an end 187 (frame 16)
+add at the start, stopped wheel: boxes: 99 frames, a gap is off 8 by up to 0.03 (frame 39), beside a new or a removed item 0.00, greatest step of an end 188.28 (frame 43)
+                                 presented: 32 frames, a gap is off 8 by up to 1 (frame 13), beside a new or a removed item 0, greatest step of an end 189 (frame 24)
+add at the start, stopped wheel: boxes: 100 frames, a gap is off 8 by up to 0.02 (frame 21), beside a new or a removed item 0.00, greatest step of an end 183.61 (frame 44)
+                                 presented: 34 frames, a gap is off 8 by up to 0, beside a new or a removed item 0, greatest step of an end 183 (frame 25)
+add at the start, stopped wheel: boxes: 101 frames, a gap is off 8 by up to 0.03 (frame 37), beside a new or a removed item 0.00, greatest step of an end 128.33 (frame 43)
+                                 presented: 34 frames, a gap is off 8 by up to 0, beside a new or a removed item 0, greatest step of an end 129 (frame 24)
+add at the start, stopped wheel: boxes: 103 frames, a gap is off 8 by up to 0.03 (frame 35), beside a new or a removed item 0.00, greatest step of an end 141.84 (frame 43)
+                                 presented: 40 frames, a gap is off 8 by up to 0, beside a new or a removed item 0, greatest step of an end 142 (frame 24)
+add at the start, stopped wheel: boxes: 105 frames, a gap is off 8 by up to 0.03 (frame 38), beside a new or a removed item 0.00, greatest step of an end 137.02 (frame 44)
+                                 presented: 39 frames, a gap is off 8 by up to 0, beside a new or a removed item 0, greatest step of an end 137 (frame 25)
+add at the start, stopped wheel: boxes: 105 frames, a gap is off 8 by up to 0.03 (frame 38), beside a new or a removed item 0.00, greatest step of an end 149.73 (frame 43)
+                                 presented: 40 frames, a gap is off 8 by up to 0, beside a new or a removed item 0, greatest step of an end 149 (frame 24)
+add at the start, stopped wheel: boxes: 105 frames, a gap is off 8 by up to 0.03 (frame 39), beside a new or a removed item 0.00, greatest step of an end 149.55 (frame 44)
+                                 presented: 41 frames, a gap is off 8 by up to 1 (frame 14), beside a new or a removed item 0, greatest step of an end 150 (frame 26)
+add at the start, stopped wheel: boxes: 107 frames, a gap is off 8 by up to 0.03 (frame 40), beside a new or a removed item 66.00, greatest step of an end 149.73 (frame 43)
+                                 presented: 41 frames, a gap is off 8 by up to 0, beside a new or a removed item 0, greatest step of an end 149 (frame 25)
+add at the start, stopped wheel: boxes: 109 frames, a gap is off 8 by up to 0.02 (frame 21), beside a new or a removed item 0.00, greatest step of an end 158.94 (frame 44)
+                                 presented: 42 frames, a gap is off 8 by up to 0, beside a new or a removed item 0, greatest step of an end 159 (frame 25)
+add at the start, stopped wheel: boxes: 111 frames, a gap is off 8 by up to 0.02 (frame 21), beside a new or a removed item 0.00, greatest step of an end 165.00 (frame 44)
+                                 presented: 43 frames, a gap is off 8 by up to 0, beside a new or a removed item 0, greatest step of an end 165 (frame 25)
+add at the start, stopped wheel: boxes: 112 frames, a gap is off 8 by up to 0.02 (frame 22), beside a new or a removed item 0.00, greatest step of an end 194.00 (frame 45)
+                                 presented: 44 frames, a gap is off 8 by up to 0, beside a new or a removed item 0, greatest step of an end 194 (frame 25)
+add at the start, stopped wheel: boxes: 113 frames, a gap is off 8 by up to 0.02 (frame 21), beside a new or a removed item 0.00, greatest step of an end 14.00 (frame 28)
+                                 presented: 26 frames, a gap is off 8 by up to 0, beside a new or a removed item 0, greatest step of an end 14 (frame 9)
+add at the start, stopped wheel: boxes: 114 frames, a gap is off 8 by up to 0.02 (frame 20), beside a new or a removed item 0.00, greatest step of an end 14.00 (frame 27)
+                                 presented: 26 frames, a gap is off 8 by up to 0, beside a new or a removed item 0, greatest step of an end 14 (frame 9)
+add at the start, stopped wheel: boxes: 115 frames, a gap is off 8 by up to 0.02 (frame 21), beside a new or a removed item 0.00, greatest step of an end 14.00 (frame 28)
+                                 presented: 26 frames, a gap is off 8 by up to 0, beside a new or a removed item 0, greatest step of an end 14 (frame 9)
+add at the start, stopped wheel: boxes: 116 frames, a gap is off 8 by up to 0.02 (frame 21), beside a new or a removed item 0.00, greatest step of an end 14.00 (frame 28)
+                                 presented: 27 frames, a gap is off 8 by up to 0, beside a new or a removed item 0, greatest step of an end 14 (frame 9)

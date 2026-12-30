@@ -12,6 +12,8 @@
 import { readdir } from 'node:fs/promises';
 import { relative, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import type { ReplacedComponent } from '../spec/copy.ts';
+import { checkAddresses } from './addresses.ts';
 import { readControls, type DeclaredAttribute } from './declarations.ts';
 import { cutAtSubject } from './markup.ts';
 
@@ -45,6 +47,12 @@ export type AccessibilityNote = Readonly<{
 export type ContentEntry = Readonly<{
   /** One sentence, written for a visitor. */
   summary: string;
+  /**
+   * For a component that the spec copy names instead of one that it leaves
+   * out: the title of the one left out, and what material-x ships in its place,
+   * written for a visitor. The site's search finds the page by that title.
+   */
+  replaces?: string;
   /** The tile's preview: material-x elements, which the page makes `inert`. */
   preview: string;
   playground: Readonly<{
@@ -123,6 +131,8 @@ export type ContentFacts = Readonly<{
   >;
   /** Every component's address. */
   addresses: readonly string[];
+  /** The components that the spec copy leaves out for another one. */
+  replaced: readonly ReplacedComponent[];
   /** The attributes of each element's declaration, by its tag name. */
   attributes: ReadonlyMap<string, readonly DeclaredAttribute[]>;
   hasTokenSet: (name: string) => boolean;
@@ -147,13 +157,18 @@ export function nameOf(address: string): string {
  * both a default and a label for the absence of one attribute, when two
  * choices of one control have one label, when the playground's markup lacks
  * an attribute whose absence isn't offered, when a token set isn't in tproc's
- * store, or when a component has no icon.
+ * store, when an entry's `replaces` is missing or doesn't contain the title of
+ * a component that the spec copy leaves out for the entry's (`repo:RD-272`
+ * property 3), when an entry has a `replaces` and the copy leaves out no
+ * component for its own, when a component has no icon, or when an address that
+ * is no component has one.
  */
 export function checkContent(
   entries: ReadonlyMap<string, ContentFile>,
   {
     pages,
     addresses,
+    replaced,
     attributes,
     hasTokenSet,
     icons,
@@ -255,6 +270,25 @@ export function checkContent(
         );
       }
     }
+
+    const { replaces } = entry;
+    const titles = replaced
+      .filter(({ instead }) => instead === page.address)
+      .map(({ title }) => title);
+
+    for (const title of titles) {
+      if (!replaces?.toLowerCase().includes(title.toLowerCase())) {
+        throw new Error(
+          `${page.address} replaces ${title}, which its content entry's replaces doesn't name: change packages/site/${file}`,
+        );
+      }
+    }
+
+    if (replaces !== undefined && titles.length === 0) {
+      throw new Error(
+        `${page.address}'s content entry has a replaces, and the spec copy leaves out no component for it: remove it from packages/site/${file}`,
+      );
+    }
   }
 
   for (const address of addresses) {
@@ -264,4 +298,6 @@ export function checkContent(
       );
     }
   }
+
+  checkAddresses(iconsFile, icons, addresses);
 }

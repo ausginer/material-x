@@ -6,7 +6,7 @@ import '../top-app-bar/top-app-bar.ts';
 import './tooltip.ts';
 
 const meta: Meta = {
-  title: 'Tooltip',
+  title: 'Communication/Tooltip/Plain',
 };
 
 export default meta;

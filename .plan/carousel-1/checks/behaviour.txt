@@ -1,0 +1,33 @@
+== chromium 158.0.8127.18
+focus() rests at ["item1@0.00 w=122","item2@0.00 w=56","item5@3.00 w=56","item7@5.00 w=56","item6@5.00 w=122","item3@3.00 w=186","item0@0.00 w=186"]
+preventScroll + smooth scrollTo ["item1@1.00 w=186","item2@2.00 w=186","item7@7.00 w=186","item3@3.00 w=186"]
+Tab item0@0.00 item1@0.00 item2@0.00 item3@1.00
+resize ["3.00","600: a=2 stop 3.00","1000: a=4 stop 3.00","412: a=1 stop 3.00"]
+container query ["rgb(1, 1, 1)","rgb(1, 1, 1)","rgb(9, 9, 9)","rgb(9, 9, 9)"]
+wheel 150 rests at 1.00
+frames layout 10 items: rAF median/p95 16.6/16.9 per frame ms: style 0.261 layout 0.126 task 1.197
+frames layout 100 items: rAF median/p95 16.6/17.2 per frame ms: style 1.836 layout 0.214 task 3.658
+frames mask 10 items: rAF median/p95 16.6/17.0 per frame ms: style 0.257 layout 0.000 task 1.366
+frames mask 100 items: rAF median/p95 16.6/17.1 per frame ms: style 1.332 layout 0.000 task 3.423
+== firefox 159.0
+focus() rests at ["item1@0.00 w=122","item2@0.00 w=56","item5@3.00 w=56","item7@5.00 w=56","item6@5.00 w=122","item3@3.00 w=186","item0@0.00 w=186"]
+preventScroll + smooth scrollTo ["item1@1.00 w=186","item2@2.00 w=186","item7@7.00 w=186","item3@3.00 w=186"]
+Tab HOST item0@0.00 item1@0.00 item2@0.00
+resize ["3.00","600: a=2 stop 3.00","1000: a=4 stop 3.00","412: a=1 stop 3.00"]
+container query ["rgb(1, 1, 1)","rgb(1, 1, 1)","rgb(9, 9, 9)","rgb(9, 9, 9)"]
+wheel 150 rests at 1.00
+frames layout 10 items: rAF median/p95 17.0/18.0 
+frames layout 100 items: rAF median/p95 17.0/18.0 
+frames mask 10 items: rAF median/p95 17.0/18.0 
+frames mask 100 items: rAF median/p95 17.0/18.0 
+== webkit 27.2
+focus() rests at ["item1@0.00 w=122","item2@0.00 w=56","item5@3.00 w=56","item7@5.00 w=56","item6@5.00 w=122","item3@3.00 w=186","item0@0.00 w=186"]
+preventScroll + smooth scrollTo ["item1@1.00 w=186","item2@2.00 w=185.98","item7@7.00 w=186","item3@3.00 w=186"]
+Tab item0@0.00 item1@0.00 item2@0.00 item3@1.00
+resize ["3.00","600: a=2 stop 3.00","1000: a=4 stop 3.00","412: a=1 stop 3.00"]
+container query ["rgb(1, 1, 1)","rgb(1, 1, 1)","rgb(9, 9, 9)","rgb(9, 9, 9)"]
+wheel 150 rests at 1.00
+frames layout 10 items: rAF median/p95 15.0/16.0 
+frames layout 100 items: rAF median/p95 14.0/15.0 
+frames mask 10 items: rAF median/p95 15.0/16.0 
+frames mask 100 items: rAF median/p95 8.0/17.0

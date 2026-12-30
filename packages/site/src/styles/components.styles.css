@@ -120,6 +120,15 @@
 }
 
 /*
+ * One width in every window, because the build arranges the items for the width
+ * that it sees. A narrower area scrolls.
+ */
+:is(.playground-instance, .variant-instance) > mx-carousel {
+  flex: none;
+  inline-size: 412px;
+}
+
+/*
  * A component page's columns: one under 840px, with the tree as a closed
  * disclosure above the article, and the tree beside the article from 840px.
  */
@@ -170,7 +179,8 @@
   }
 }
 
-.component-summary {
+.component-summary,
+.component-replaces {
   max-inline-size: 72ch;
   margin: 0;
 }
@@ -340,6 +350,34 @@
   line-height: var(--md-sys-typescale-body-medium-line-height);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
+}
+
+/*
+ * In a narrow window each attribute, text and end tag of the code is on a line
+ * of its own (`repo:RD-255`). The white space between the pieces collapses, and
+ * each level is indented by the padding of the element that holds it. A text and
+ * the `>` after a tag's attributes need no rule: what stands beside a block has
+ * its own line.
+ */
+@media (width < 600px) {
+  .code-block {
+    white-space: normal;
+  }
+
+  .playground-tag,
+  .playground-attribute,
+  .playground-content,
+  .playground-end-tag {
+    display: block;
+  }
+
+  /* `ch` leaves out the letter spacing, which the code inherits from the body. */
+  .playground-attribute,
+  .playground-content {
+    padding-inline-start: calc(
+      2 * (1ch + var(--md-sys-typescale-body-large-tracking))
+    );
+  }
 }
 
 .playground-controls {

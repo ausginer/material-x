@@ -1,0 +1,107 @@
+##### The forced styles of a change of the items, on f9e226a34, 2026-12-24, on a loaded machine. Each line under a case is one forced style, and the last call before it.
+##### The source as it is, by an earlier version of the probe with fewer cases. "the pressed one" in a case's name is about the runs with a press.
+== chromium 158.0.8127.18, headless
+without Storybook's observer, none pressed, the third item removed: 2
+  0 elements, getComputedStyle of mx-carousel-button-item, by window.getComputedStyle (<anonymous>:56:7) < canTakeFocus useRovingTabindex.js:9 < useRovingTabindex.js:36 < Array.filter (<anonymous>)
+  118 elements, getComputedStyle of mx-carousel-button-item, by window.getComputedStyle (<anonymous>:56:7) < canTakeFocus useRovingTabindex.js:9 < useRovingTabindex.js:36 < Array.filter (<anonymous>)
+without Storybook's observer, none pressed, the first item removed: 2
+  0 elements, getComputedStyle of mx-carousel-button-item, by window.getComputedStyle (<anonymous>:56:7) < canTakeFocus useRovingTabindex.js:9 < useRovingTabindex.js:36 < Array.filter (<anonymous>)
+  118 elements, getComputedStyle of mx-carousel-button-item, by window.getComputedStyle (<anonymous>:56:7) < canTakeFocus useRovingTabindex.js:9 < useRovingTabindex.js:36 < Array.filter (<anonymous>)
+without Storybook's observer, none pressed, the second item, which is the pressed one, removed: 2
+  0 elements, getComputedStyle of mx-carousel-button-item, by window.getComputedStyle (<anonymous>:56:7) < canTakeFocus useRovingTabindex.js:9 < useRovingTabindex.js:36 < Array.filter (<anonymous>)
+  118 elements, getComputedStyle of mx-carousel-button-item, by window.getComputedStyle (<anonymous>:56:7) < canTakeFocus useRovingTabindex.js:9 < useRovingTabindex.js:36 < Array.filter (<anonymous>)
+without Storybook's observer, none pressed, the first item hidden: 2
+  1 elements, getComputedStyle of mx-carousel-button-item, by window.getComputedStyle (<anonymous>:56:7) < canTakeFocus useRovingTabindex.js:9 < useRovingTabindex.js:36 < Array.filter (<anonymous>)
+  119 elements, getComputedStyle of mx-carousel-button-item, by window.getComputedStyle (<anonymous>:56:7) < canTakeFocus useRovingTabindex.js:9 < useRovingTabindex.js:36 < Array.filter (<anonymous>)
+without Storybook's observer, none pressed, the third item hidden: 2
+  1 elements, getComputedStyle of mx-carousel-button-item, by window.getComputedStyle (<anonymous>:56:7) < canTakeFocus useRovingTabindex.js:9 < useRovingTabindex.js:36 < Array.filter (<anonymous>)
+  119 elements, getComputedStyle of mx-carousel-button-item, by window.getComputedStyle (<anonymous>:56:7) < canTakeFocus useRovingTabindex.js:9 < useRovingTabindex.js:36 < Array.filter (<anonymous>)
+without Storybook's observer, none pressed, an item added after the second: 3
+  13 elements, scrollLeft, by Carousel.get [as scrollLeft] (<anonymous>:44:15) < run useArrangement.ts:188 < Object.update useArrangement.ts:207 < update carousel.ts:97
+  144 elements, getComputedStyle of mx-carousel-button-item, by window.getComputedStyle (<anonymous>:56:7) < canTakeFocus useRovingTabindex.js:9 < useRovingTabindex.js:36 < Array.filter (<anonymous>)
+  143 elements, getComputedStyle of mx-carousel-button-item, by window.getComputedStyle (<anonymous>:56:7) < canTakeFocus useRovingTabindex.js:9 < useRovingTabindex.js:36 < Array.filter (<anonymous>)
+without Storybook's observer, the second item pressed, the third item removed: 3
+  0 elements, getComputedStyle of mx-carousel-button-item, by window.getComputedStyle (<anonymous>:56:7) < canTakeFocus useRovingTabindex.js:9 < set value useRovingTabindex.js:30 < read useRovingTabindex.js:166
+  0 elements, scrollLeft, by Carousel.get [as scrollLeft] (<anonymous>:44:15) < run useArrangement.ts:188 < Object.update useArrangement.ts:207 < update carousel.ts:97
+  118 elements, getComputedStyle of mx-carousel-button-item, by window.getComputedStyle (<anonymous>:56:7) < canTakeFocus useRovingTabindex.js:9 < useRovingTabindex.js:36 < Array.filter (<anonymous>)
+without Storybook's observer, the second item pressed, the first item removed: 3
+  0 elements, getComputedStyle of mx-carousel-button-item, by window.getComputedStyle (<anonymous>:56:7) < canTakeFocus useRovingTabindex.js:9 < set value useRovingTabindex.js:30 < read useRovingTabindex.js:166
+  0 elements, scrollLeft, by Carousel.get [as scrollLeft] (<anonymous>:44:15) < run useArrangement.ts:188 < Object.update useArrangement.ts:207 < update carousel.ts:97
+  118 elements, getComputedStyle of mx-carousel-button-item, by window.getComputedStyle (<anonymous>:56:7) < canTakeFocus useRovingTabindex.js:9 < useRovingTabindex.js:36 < Array.filter (<anonymous>)
+without Storybook's observer, the second item pressed, the second item, which is the pressed one, removed: 4
+  5 elements, getComputedStyle of mx-carousel-button-item, by window.getComputedStyle (<anonymous>:56:7) < canTakeFocus useRovingTabindex.js:9 < useRovingTabindex.js:36 < Array.filter (<anonymous>)
+  0 elements, getPropertyValue --_press-stiffness, by proto.<computed> [as getPropertyValue] (<anonymous>:50:13) < Spring.to spring.js:238 < CarouselItemCore.ts:32 < Object.yieldTo CarouselItemCore.ts:89
+  2 elements, getComputedStyle of mx-carousel-button-item, by window.getComputedStyle (<anonymous>:56:7) < canTakeFocus useRovingTabindex.js:9 < useRovingTabindex.js:36 < Array.filter (<anonymous>)
+  118 elements, getComputedStyle of mx-carousel-button-item, by window.getComputedStyle (<anonymous>:56:7) < canTakeFocus useRovingTabindex.js:9 < useRovingTabindex.js:36 < Array.filter (<anonymous>)
+without Storybook's observer, the second item pressed, the first item hidden: 2
+  1 elements, getComputedStyle of mx-carousel-button-item, by window.getComputedStyle (<anonymous>:56:7) < canTakeFocus useRovingTabindex.js:9 < useRovingTabindex.js:36 < Array.filter (<anonymous>)
+  119 elements, getComputedStyle of mx-carousel-button-item, by window.getComputedStyle (<anonymous>:56:7) < canTakeFocus useRovingTabindex.js:9 < useRovingTabindex.js:36 < Array.filter (<anonymous>)
+without Storybook's observer, the second item pressed, the third item hidden: 2
+  1 elements, getComputedStyle of mx-carousel-button-item, by window.getComputedStyle (<anonymous>:56:7) < canTakeFocus useRovingTabindex.js:9 < useRovingTabindex.js:36 < Array.filter (<anonymous>)
+  119 elements, getComputedStyle of mx-carousel-button-item, by window.getComputedStyle (<anonymous>:56:7) < canTakeFocus useRovingTabindex.js:9 < useRovingTabindex.js:36 < Array.filter (<anonymous>)
+without Storybook's observer, the second item pressed, an item added after the second: 5
+  13 elements, scrollLeft, by Carousel.get [as scrollLeft] (<anonymous>:44:15) < run useArrangement.ts:188 < Object.update useArrangement.ts:207 < update carousel.ts:97
+  144 elements, getComputedStyle of mx-carousel-button-item, by window.getComputedStyle (<anonymous>:56:7) < canTakeFocus useRovingTabindex.js:9 < useRovingTabindex.js:36 < Array.filter (<anonymous>)
+  1 elements, getPropertyValue --_press-stiffness, by proto.<computed> [as getPropertyValue] (<anonymous>:50:13) < Spring.to spring.js:238 < CarouselItemCore.ts:32 < Object.yieldTo CarouselItemCore.ts:88
+  1 elements, getComputedStyle of mx-carousel-button-item, by window.getComputedStyle (<anonymous>:56:7) < canTakeFocus useRovingTabindex.js:9 < set value useRovingTabindex.js:30 < read useRovingTabindex.js:166
+  143 elements, getComputedStyle of mx-carousel-button-item, by window.getComputedStyle (<anonymous>:56:7) < canTakeFocus useRovingTabindex.js:9 < useRovingTabindex.js:36 < Array.filter (<anonymous>)
+##### node forced-style-callers.mjs <origin> planned
+== chromium 158.0.8127.18, headless, the source planned
+none pressed, the third item removed: 2
+  0 elements, scrollLeft, by run useArrangement.ts:188 < Object.update useArrangement.ts:207 < update carousel.ts:97
+  118 elements, getComputedStyle of mx-carousel-button-item, by canTakeFocus useRovingTabindex.js:9 < useRovingTabindex.js:36 < get eligible useRovingTabindex.js:36
+none pressed, the first item removed: 2
+  0 elements, scrollLeft, by run useArrangement.ts:188 < Object.update useArrangement.ts:207 < update carousel.ts:97
+  118 elements, getComputedStyle of mx-carousel-button-item, by canTakeFocus useRovingTabindex.js:9 < useRovingTabindex.js:36 < get eligible useRovingTabindex.js:36
+none pressed, the second item removed: 2
+  0 elements, scrollLeft, by run useArrangement.ts:188 < Object.update useArrangement.ts:207 < update carousel.ts:97
+  118 elements, getComputedStyle of mx-carousel-button-item, by canTakeFocus useRovingTabindex.js:9 < useRovingTabindex.js:36 < get eligible useRovingTabindex.js:36
+none pressed, the first item hidden: 2
+  1 elements, scrollLeft, by run useArrangement.ts:188 < Object.update useArrangement.ts:207 < Carousel.useMutationObserver.attributeFilter carousel.ts:105
+  119 elements, getComputedStyle of mx-carousel-button-item, by canTakeFocus useRovingTabindex.js:9 < useRovingTabindex.js:36 < get eligible useRovingTabindex.js:36
+none pressed, the third item hidden: 2
+  1 elements, scrollLeft, by run useArrangement.ts:188 < Object.update useArrangement.ts:207 < Carousel.useMutationObserver.attributeFilter carousel.ts:105
+  119 elements, getComputedStyle of mx-carousel-button-item, by canTakeFocus useRovingTabindex.js:9 < useRovingTabindex.js:36 < get eligible useRovingTabindex.js:36
+none pressed, the third and the fourth item hidden in one task: 2
+  2 elements, scrollLeft, by run useArrangement.ts:188 < Object.update useArrangement.ts:207 < Carousel.useMutationObserver.attributeFilter carousel.ts:105
+  107 elements, getComputedStyle of mx-carousel-button-item, by canTakeFocus useRovingTabindex.js:9 < useRovingTabindex.js:36 < get eligible useRovingTabindex.js:36
+none pressed, the third item, which was hidden, shown: 2
+  13 elements, scrollLeft, by run useArrangement.ts:188 < Object.update useArrangement.ts:207 < Carousel.useMutationObserver.attributeFilter carousel.ts:105
+  131 elements, getComputedStyle of mx-carousel-button-item, by canTakeFocus useRovingTabindex.js:9 < useRovingTabindex.js:36 < get eligible useRovingTabindex.js:36
+none pressed, an item added after the second: 3
+  13 elements, scrollLeft, by run useArrangement.ts:188 < Object.update useArrangement.ts:207 < update carousel.ts:97
+  144 elements, scrollLeft, by run useArrangement.ts:188 < Object.update useArrangement.ts:207 < update carousel.ts:97
+  143 elements, getComputedStyle of mx-carousel-button-item, by canTakeFocus useRovingTabindex.js:9 < useRovingTabindex.js:36 < get eligible useRovingTabindex.js:36
+none pressed, an item added at the end: 2
+  13 elements, scrollLeft, by run useArrangement.ts:188 < Object.update useArrangement.ts:207 < update carousel.ts:97
+  144 elements, getComputedStyle of mx-carousel-button-item, by canTakeFocus useRovingTabindex.js:9 < useRovingTabindex.js:36 < get eligible useRovingTabindex.js:36
+the second item pressed, the third item removed: 2
+  0 elements, scrollLeft, by run useArrangement.ts:188 < Object.update useArrangement.ts:207 < update carousel.ts:97
+  118 elements, getComputedStyle of mx-carousel-button-item, by canTakeFocus useRovingTabindex.js:9 < set value useRovingTabindex.js:30 < useRovingTabindex.js:232
+the second item pressed, the first item removed: 2
+  0 elements, scrollLeft, by run useArrangement.ts:188 < Object.update useArrangement.ts:207 < update carousel.ts:97
+  118 elements, getComputedStyle of mx-carousel-button-item, by canTakeFocus useRovingTabindex.js:9 < set value useRovingTabindex.js:30 < useRovingTabindex.js:232
+the second item pressed, the second item removed: 4
+  5 elements, getComputedStyle of mx-carousel-button-item, by canTakeFocus useRovingTabindex.js:9 < useRovingTabindex.js:36 < get eligible useRovingTabindex.js:36
+  0 elements, getPropertyValue --_press-stiffness, by Spring.to spring.js:238 < CarouselItemCore.ts:32 < Object.yieldTo CarouselItemCore.ts:89
+  2 elements, scrollLeft, by run useArrangement.ts:188 < Object.update useArrangement.ts:207 < update carousel.ts:97
+  118 elements, getComputedStyle of mx-carousel-button-item, by canTakeFocus useRovingTabindex.js:9 < useRovingTabindex.js:36 < get eligible useRovingTabindex.js:36
+the second item pressed, the first item hidden: 2
+  1 elements, scrollLeft, by run useArrangement.ts:188 < Object.update useArrangement.ts:207 < Carousel.useMutationObserver.attributeFilter carousel.ts:105
+  119 elements, getComputedStyle of mx-carousel-button-item, by canTakeFocus useRovingTabindex.js:9 < set value useRovingTabindex.js:30 < useRovingTabindex.js:232
+the second item pressed, the third item hidden: 2
+  1 elements, scrollLeft, by run useArrangement.ts:188 < Object.update useArrangement.ts:207 < Carousel.useMutationObserver.attributeFilter carousel.ts:105
+  119 elements, getComputedStyle of mx-carousel-button-item, by canTakeFocus useRovingTabindex.js:9 < set value useRovingTabindex.js:30 < useRovingTabindex.js:232
+the second item pressed, the third and the fourth item hidden in one task: 2
+  2 elements, scrollLeft, by run useArrangement.ts:188 < Object.update useArrangement.ts:207 < Carousel.useMutationObserver.attributeFilter carousel.ts:105
+  107 elements, getComputedStyle of mx-carousel-button-item, by canTakeFocus useRovingTabindex.js:9 < set value useRovingTabindex.js:30 < useRovingTabindex.js:232
+the second item pressed, the third item, which was hidden, shown: 2
+  13 elements, scrollLeft, by run useArrangement.ts:188 < Object.update useArrangement.ts:207 < Carousel.useMutationObserver.attributeFilter carousel.ts:105
+  131 elements, getComputedStyle of mx-carousel-button-item, by canTakeFocus useRovingTabindex.js:9 < set value useRovingTabindex.js:30 < useRovingTabindex.js:232
+the second item pressed, an item added after the second: 3
+  13 elements, scrollLeft, by run useArrangement.ts:188 < Object.update useArrangement.ts:207 < update carousel.ts:97
+  144 elements, scrollLeft, by run useArrangement.ts:188 < Object.update useArrangement.ts:207 < update carousel.ts:97
+  143 elements, getComputedStyle of mx-carousel-button-item, by canTakeFocus useRovingTabindex.js:9 < set value useRovingTabindex.js:30 < useRovingTabindex.js:232
+the second item pressed, an item added at the end: 2
+  13 elements, scrollLeft, by run useArrangement.ts:188 < Object.update useArrangement.ts:207 < update carousel.ts:97
+  144 elements, getComputedStyle of mx-carousel-button-item, by canTakeFocus useRovingTabindex.js:9 < set value useRovingTabindex.js:30 < useRovingTabindex.js:232

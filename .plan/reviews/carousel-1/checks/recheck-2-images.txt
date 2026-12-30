@@ -1,0 +1,73 @@
+The 13 images of #1182 at 8c3f86b4d, read 2026-12-28.
+
+1. On GitHub's runner. verify uploads what each visual row draws. Each file is the same, byte for byte, as #1182's in:
+   run 52244715243, on 2bbe8536d, Intel Xeon 6975P-C
+   run 52253763107, on bb0fe1bcf, Intel Xeon Platinum 8573C
+#1182 was recorded on an Intel Xeon Platinum 8370C, and its former version, e4277e818, has the same 12 files other than carousel-forced-colors.
+
+49989fdc59af8964  carousel-center-aligned-hero-between-chromium-linux.png
+90a79a35e0ffcb3a  carousel-center-aligned-hero-chromium-linux.png
+127b95323bbf5c4f  carousel-forced-colors-chromium-linux.png
+c9edc67df04ce709  carousel-full-screen-between-chromium-linux.png
+0d7e8e5c5d95a778  carousel-full-screen-chromium-linux.png
+727b660b603985d7  carousel-hero-between-chromium-linux.png
+4684842b4a331a5c  carousel-hero-chromium-linux.png
+fb219ab0c7d13e49  carousel-multi-browse-between-chromium-linux.png
+04b52494bc7b75e4  carousel-multi-browse-chromium-linux.png
+6b0e37aad046028c  carousel-rtl-chromium-linux.png
+7c8a5103a9e596a5  carousel-states-chromium-linux.png
+0772c608e4bcc237  carousel-uncontained-between-chromium-linux.png
+1d7f271b4947ef41  carousel-uncontained-chromium-linux.png
+
+2. On this machine (12th Gen Intel Core i7-1255U), at bb0fe1bcf, against #1182's. Two runs here give the same files.
+
+carousel-center-aligned-hero-between same file
+carousel-center-aligned-hero same file
+carousel-forced-colors same file
+carousel-full-screen-between 369 of 131840 pixels differ, by at most 90 of 255, in x 16-66, y 117-128
+carousel-full-screen 369 of 131840 pixels differ, by at most 90 of 255, in x 16-66, y 285-296
+carousel-hero-between same file
+carousel-hero same file
+carousel-multi-browse-between same file
+carousel-multi-browse same file
+carousel-rtl same file
+carousel-states same file
+carousel-uncontained-between 785 of 82400 pixels differ, by at most 90 of 255, in x 116-361, y 157-168
+carousel-uncontained 761 of 82400 pixels differ, by at most 90 of 255, in x 32-276, y 157-168
+
+The pixels that differ are the labels' text alone. Around "Place 1" of carousel-full-screen, 333 of the 358 pixels at the letters' edges have a color of their own in
+#1182's file, and none of 218 here: the runner draws opaque text with subpixel antialiasing, and this machine in shades of gray. In the arranged layouts the runner
+draws the labels in shades of gray too.
+
+3. A control: approved baselines of main, drawn here in the same way.
+
+chip-assist-elevated 623 of 9024 pixels differ, by at most 82 of 255, in x 25-107, y 24-39
+chip-assist-flat 623 of 9024 pixels differ, by at most 90 of 255, in x 25-107, y 24-39
+chip-disabled 1481 of 26176 pixels differ, by at most 34 of 255, in x 25-357, y 24-39
+chip-filter-set 1250 of 22016 pixels differ, by at most 76 of 255, in x 50-310, y 26-39
+chip-filter-set-elevated 1250 of 22016 pixels differ, by at most 70 of 255, in x 50-310, y 26-39
+chip-forced-colors 1863 of 29952 pixels differ, by at most 99 of 255, in x 50-434, y 24-39
+chip-input-set 1087 of 19008 pixels differ, by at most 79 of 255, in x 52-245, y 26-39
+chip-input-set-rtl 1087 of 19008 pixels differ, by at most 75 of 255, in x 50-243, y 26-39
+chip-remove-only-focused 805 of 15488 pixels differ, by at most 77 of 255, in x 28-191, y 26-36
+chip-set-wrapped-focused 2208 of 37184 pixels differ, by at most 90 of 255, in x 25-266, y 24-87
+chip-suggestion-flat 618 of 9472 pixels differ, by at most 75 of 255, in x 32-114, y 26-39
+link-tabs-section-bar 2715 of 59136 pixels differ, by at most 73 of 255, in x 16-475, y 18-31
+link-tabs-section-bar-forced-colors 2738 of 60368 pixels differ, by at most 100 of 255, in x 16-475, y 18-31
+link-tabs-section-bar-rtl 2734 of 59136 pixels differ, by at most 74 of 255, in x 524-983, y 18-31
+tabs-placement 2119 of 118272 pixels differ, by at most 86 of 255, in x 78-523, y 18-79
+tabs-placement-forced-colors 2114 of 120736 pixels differ, by at most 100 of 255, in x 78-523, y 18-80
+tabs-primary-icons 2587 of 102256 pixels differ, by at most 99 of 255, in x 0-386, y 4-78
+tabs-primary-icons-rtl 2591 of 102256 pixels differ, by at most 99 of 255, in x 25-412, y 4-78
+tabs-scrollable-panel-chromium-linux.png size
+tabs-secondary-icons 1555 of 59136 pixels differ, by at most 83 of 255, in x 37-388, y 14-32
+button-color-variants 1712 of 33768 pixels differ, by at most 86 of 255, in x 32-436, y 30-40
+button-enabled-and-disabled 685 of 14184 pixels differ, by at most 73 of 255, in x 32-163, y 30-40
+button-focused 346 of 7704 pixels differ, by at most 66 of 255, in x 32-73, y 30-40
+button-hovered 346 of 7704 pixels differ, by at most 67 of 255, in x 32-73, y 30-40
+button-icon-composition 1983 of 43848 pixels differ, by at most 86 of 255, in x 36-576, y 30-41
+button-sizes-and-shapes 5156 of 394240 pixels differ, by at most 88 of 255, in x 28-1106, y 73-246
+button-switch-variants 2855 of 53784 pixels differ, by at most 86 of 255, in x 32-713, y 30-40
+split-button-sizes 4716 of 378024 pixels differ, by at most 86 of 255, in x 32-610, y 26-382
+
+In chip-assist-flat, 475 pixels of the text's box are colored in the approved file and 77 here.

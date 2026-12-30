@@ -1,0 +1,44 @@
+
+const MH='src/menu/hooks/useFocusAfterDialog.ts',MM='src/menu/menu.ts',MC='src/menu/styles/default/main.styles.css',TH='src/tooltip/hooks/useFocusAfterDialog.ts',TB='src/tooltip/hooks/useTooltipBehavior.ts',RT='src/tooltip/rich-tooltip.ts',TC='src/tooltip/styles/main.styles.css',UC='src/core/utils/useUnreportedClose.ts',LB='src/select/hooks/useListbox.ts';
+const menu=['tests/menu/menu.browser.test.ts','#1170'];
+const tip=['tests/tooltip/rich-tooltip.browser.test.ts tests/tooltip/tooltip.browser.test.ts tests/tooltip/tooltip-forwarded.browser.test.ts','#1170|#1169|by its action'];
+const sel=['tests/select/select.browser.test.ts','#1169'];
+const NOM=[MM,"    useFocusAfterDialog(this);\n",""],NOT=[RT,"this.#forgetFocus = useFocusAfterDialog(this, popover, anchorSlot!);","this.#forgetFocus = () => {};"],SHOWS=[TB,"      : isOpen();","      : true;"];
+export default {
+ 'probe: main':[menu,[NOM,NOT,SHOWS]],
+ 'menu: no hook':[menu,[NOM]],
+ 'menu: the element of an earlier opening kept':[menu,[[MH,"      opener = undefined;\n",""]]],
+ 'menu: the element of the last focusin':[menu,[[MH,"opener === undefined && !host.contains(relatedTarget as Node | null)","true"]]],
+ 'mine, menu: the first focusin, also from an item':[menu,[[MH," && !host.contains(relatedTarget as Node | null)",""]]],
+ 'mine, menu: the last focusin from outside':[menu,[[MH,"opener === undefined && ",""]]],
+ 'menu: no look at the focus at toggle':[menu,[[MH,"newState === 'closed' &&","false &&"]]],
+ 'menu: nothing at a removal':[menu,[[MH,"if (!left && !isOpen()) {","if (false) {"]]],
+ 'mine, menu: a removal ends the wait for a dialog too':[menu,[[MH,"if (!left && !isOpen()) {","if (!isOpen()) {"]]],
+ 'mine, menu: the state also with no element to focus':[menu,[[MH,"    if (opener) {\n","    if (true) {\n"]]],
+ 'mine, menu: an opening leaves the state':[menu,[[MH,"      opener = undefined;\n      states.delete('returns-focus');\n","      opener = undefined;\n"]]],
+ 'mine, menu: the state stays when focus leaves':[menu,[[MH,"    if (!left) {\n","    if (false) {\n"]]],
+ 'mine, menu: the return scrolls':[menu,[[MH,"opener?.focus({ preventScroll: true })","opener?.focus()"]]],
+ 'menu: the kept box takes presses':[menu,[[MC,"  flex-direction: column;\n  pointer-events: none;\n","  flex-direction: column;\n"]]],
+ 'tooltip: no hook':[tip,[NOT]],
+ 'tooltip: closing not known':[tip,[[TH,"!left && !closing","!left"]]],
+ 'tooltip: close() forgets nothing':[tip,[[RT,"    if (this.open) {\n      this.#forgetFocus();\n    }\n",""]]],
+ 'mine, tooltip: close() of a closed one forgets too':[tip,[[RT,"    if (this.open) {\n","    if (true) {\n"]]],
+ 'tooltip: no look at the focus at toggle':[tip,[[TH,"        newState === 'closed' &&\n","        false &&\n"]]],
+ 'tooltip: only the host is read':[tip,[[TH,"[host, popover].some","[host].some"]]],
+ 'mine, tooltip: only the popover is read':[tip,[[TH,"[host, popover].some","[popover].some"]]],
+ 'tooltip: the look after the close event':[tip,[[TH,"    { capture: true },\n  );\n\n  // A tooltip that is removed","  );\n\n  // A tooltip that is removed"]]],
+ 'mine, tooltip: beforetoggle after the anchor has the focus':[tip,[[TH,"    { capture: true },\n  );\n  // Focus that is still","  );\n  // Focus that is still"]]],
+ 'tooltip: nothing at a removal':[tip,[[TH,"if (!left && !isOpen()) {","if (false) {"]]],
+ 'mine, tooltip: a removal ends the wait for a dialog too':[tip,[[TH,"if (!left && !isOpen()) {","if (!isOpen()) {"]]],
+ 'mine, tooltip: an opening leaves the state':[tip,[[TH,"      if (!closing) {\n        forget();\n      }\n",""]]],
+ 'mine, tooltip: the assigned anchor alone':[tip,[[TH,"anchorSlot.assignedElements({ flatten: true })","anchorSlot.assignedElements()"]]],
+ 'mine, tooltip: the return scrolls':[tip,[[TH,"anchor?.focus({ preventScroll: true })","anchor?.focus()"]]],
+ 'tooltip: the kept box takes presses':[tip,[[TC,"  display: block;\n  pointer-events: none;\n","  display: block;\n"]]],
+ 'tooltip: focus in a closed one shows it':[tip,[SHOWS]],
+ 'unreported close: no look at focusout':[tip,[[UC,"    if (observing) {","    if (false) {"]]],
+ 'mine, unreported close: a focusout observes without unobserve':[tip,[[UC,"      observer.unobserve(popover);\n",""]]],
+ 'mine, unreported close: each focusout observes':[tip,[[UC,"    if (observing) {","    if (true) {"]]],
+ 'unreported close: no hook in the tooltips':[tip,[[TB,"  useUnreportedClose(host, popover, fireClose);\n",""]]],
+ 'unreported close: no hook in the select':[sel,[[LB,"  useUnreportedClose(host, menu, () => {\n    reflectOpen(false);\n  });\n",""]]],
+ 'menu: no look at the opener at a close':[[menu[0],menu[1],'chromium,firefox'],[[MH,"relatedTarget !== opener","true"]]],
+};

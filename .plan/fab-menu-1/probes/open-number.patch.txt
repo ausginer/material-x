@@ -1,0 +1,106 @@
+diff --git a/packages/material-x/src/fab-menu/fab-menu.runtime.ts b/packages/material-x/src/fab-menu/fab-menu.runtime.ts
+index 97e95cc0f..f650c2da8 100644
+--- a/packages/material-x/src/fab-menu/fab-menu.runtime.ts
++++ b/packages/material-x/src/fab-menu/fab-menu.runtime.ts
+@@ -1,26 +1,8 @@
+-/*
+- * The size and the corner of the FAB's button, which move while the FAB menu
+- * opens and closes. The button computes its padding and its border radius from
+- * them, and has no transition of the two themselves: WebKit gives a `padding`
+- * or a `border-radius` that reads a variable its end value for as long as
+- * another registered property of the element, such as the elevation level, has
+- * a transition of its own.
+- *
+- * An `@property` rule in a shadow root registers nothing, so they are
+- * registered here, with their names as whole string literals, which the
+- * production build renames with the sheets.
+- */
+-for (const name of [
+-  '--_fab-menu-button-width',
+-  '--_fab-menu-button-height',
+-  '--_fab-menu-button-corner',
+-]) {
+-  CSS.registerProperty({
+-    inherits: false,
+-    initialValue: '0px',
+-    name,
+-    syntax: '<length>',
+-  });
+-}
++CSS.registerProperty({
++  inherits: false,
++  initialValue: '0',
++  name: '--_fab-menu-button-open',
++  syntax: '<number>',
++});
+ 
+ export {};
+diff --git a/packages/material-x/src/fab-menu/styles/default/main.styles.css b/packages/material-x/src/fab-menu/styles/default/main.styles.css
+index 4f2886615..1dba3bbc7 100644
+--- a/packages/material-x/src/fab-menu/styles/default/main.styles.css
++++ b/packages/material-x/src/fab-menu/styles/default/main.styles.css
+@@ -41,14 +41,24 @@
+  * computes its padding, so the size moves with the registered values.
+  */
+ .fab::part(impl) {
+-  --_fab-menu-button-width: var(--_place-width);
+-  --_fab-menu-button-height: var(--_place-height);
+-  --_fab-menu-button-corner: var(--_fab-container-shape);
+-  --md-fab-container-width: var(--_fab-menu-button-width);
+-  --md-fab-container-height: var(--_fab-menu-button-height);
++  --_fab-menu-button-open: 0;
++  --md-fab-container-width: calc(
++    var(--_place-width) +
++      (var(--_close-button-container-width) - var(--_place-width)) *
++      var(--_fab-menu-button-open)
++  );
++  --md-fab-container-height: calc(
++    var(--_place-height) +
++      (var(--_close-button-container-height) - var(--_place-height)) *
++      var(--_fab-menu-button-open)
++  );
+ 
+   grid-area: 1 / 1;
+-  border-radius: var(--_fab-menu-button-corner);
++  border-radius: calc(
++    var(--_fab-container-shape) +
++      (var(--_close-button-container-shape) - var(--_fab-container-shape)) *
++      var(--_fab-menu-button-open)
++  );
+ }
+ 
+ .items {
+@@ -73,9 +83,7 @@
+ /* What the FAB has as the close button. */
+ :host(:state(open)) {
+   .fab::part(impl) {
+-    --_fab-menu-button-width: var(--_close-button-container-width);
+-    --_fab-menu-button-height: var(--_close-button-container-height);
+-    --_fab-menu-button-corner: var(--_close-button-container-shape);
++    --_fab-menu-button-open: 1;
+   }
+ 
+   .icon {
+@@ -143,11 +151,7 @@
+     inset-inline-end: 0;
+     pointer-events: auto;
+     transition:
+-      --_fab-menu-button-width var(--_fab-menu-spatial-duration)
+-        var(--_fab-menu-spatial-easing),
+-      --_fab-menu-button-height var(--_fab-menu-spatial-duration)
+-        var(--_fab-menu-spatial-easing),
+-      --_fab-menu-button-corner var(--_fab-menu-spatial-duration)
++      --_fab-menu-button-open var(--_fab-menu-spatial-duration)
+         var(--_fab-menu-spatial-easing),
+       background-color var(--_fab-menu-effects-duration)
+         var(--_fab-menu-effects-easing),
+@@ -270,9 +274,7 @@
+  * the host. */
+ @layer {
+   :host {
+-    --_fab-menu-button-corner: initial;
+-    --_fab-menu-button-height: initial;
+-    --_fab-menu-button-width: initial;
++    --_fab-menu-button-open: initial;
+   }
+ }

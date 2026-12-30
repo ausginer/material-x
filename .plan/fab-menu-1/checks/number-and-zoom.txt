@@ -1,0 +1,192 @@
+One registered number in place of the three registered lengths, under a CSS zoom,
+and focus around a dialog that a script opens. Readings by the architect,
+2026-12-28, in Playwright's Chromium 158, Firefox 159 and WebKit 27.2.
+
+"head" is the unit at c7ecfb885, "number" the same with
+probes/open-number.patch.txt, a provisional form. The probe of parts 1 and 2 is
+probes/number-and-zoom.browser.test.ts.txt.
+
+A reading is width / height / corner. Width and height are divided by the zoom.
+"fab" is an mx-fab of the same size beside the FAB menu. "cornerStays": the
+button's top right corner is at the same place closed and open. A motion is held at
+0, 20, 60, 100, 160, 240 and 320 ms, "before" at 100 ms of the closing, and
+"reopened" right after an opening from there. In "level moves" the elevation moves
+at the same time.
+
+Firefox gives a new transition the time of a later frame, so "reopened" differs
+there from "before", on both sources and from run to run. It is reviewer-3's case.
+
+== 1. head ==
+PROBE head chromium rest zoom 0.75 regular {"fab":"56/56/16","closed":"56/56/16","open":"56/56/28","cornerStays":true}
+PROBE head chromium rest zoom 0.75 medium {"fab":"80/80/20","closed":"80/80/20","open":"56/56/28","cornerStays":true}
+PROBE head chromium rest zoom 0.75 large {"fab":"96/96/28","closed":"96/96/28","open":"56/56/28","cornerStays":true}
+PROBE head chromium rest zoom 1 regular {"fab":"56/56/16","closed":"56/56/16","open":"56/56/28","cornerStays":true}
+PROBE head chromium rest zoom 1 medium {"fab":"80/80/20","closed":"80/80/20","open":"56/56/28","cornerStays":true}
+PROBE head chromium rest zoom 1 large {"fab":"96/96/28","closed":"96/96/28","open":"56/56/28","cornerStays":true}
+PROBE head chromium rest zoom 1.5 regular {"fab":"56/56/16","closed":"56/56/16","open":"56/56/28","cornerStays":true}
+PROBE head chromium rest zoom 1.5 medium {"fab":"80/80/20","closed":"80/80/20","open":"56/56/28","cornerStays":true}
+PROBE head chromium rest zoom 1.5 large {"fab":"96/96/28","closed":"96/96/28","open":"56/56/28","cornerStays":true}
+PROBE head chromium rest zoom 2 regular {"fab":"56/56/16","closed":"56/56/16","open":"56/56/28","cornerStays":true}
+PROBE head chromium rest zoom 2 medium {"fab":"80/80/20","closed":"80/80/20","open":"56/56/28","cornerStays":true}
+PROBE head chromium rest zoom 2 large {"fab":"96/96/28","closed":"96/96/28","open":"56/56/28","cornerStays":true}
+PROBE head chromium motion zoom 1 medium {"opening":["80/80/20","78.5/78.5/20.5","71.28/71.28/22.9","64.16/64.16/25.28","57.91/57.91/27.35","55.72/55.72/28.09","55.72/55.72/28.09"],"open":"56/56/28","closing":["56/56/28","57.47/57.47/27.5","64.69/64.69/25.1","71.81/71.81/22.72","78.06/78.06/20.65","80.25/80.25/19.91","80.25/80.25/19.91"],"before":"71.81/71.81/22.72","reopened":"71.81/71.81/22.72"}
+PROBE head chromium motion zoom 1 medium level moves {"opening":["80/80/20","78.5/78.5/20.5","71.28/71.28/22.9","64.16/64.16/25.28","57.91/57.91/27.35","55.72/55.72/28.09","55.72/55.72/28.09"],"open":"56/56/28","closing":["56/56/28","57.47/57.47/27.5","64.69/64.69/25.1","71.81/71.81/22.72","78.06/78.06/20.65","80.25/80.25/19.91","80.25/80.25/19.91"],"before":"71.81/71.81/22.72","reopened":"71.81/71.81/22.72"}
+PROBE head chromium motion zoom 1 large {"opening":["96/96/28","93.5/93.5/28","81.5/81.5/28","69.59/69.59/28","59.22/59.22/28","55.53/55.53/28","55.56/55.56/28"],"open":"56/56/28","closing":["56/56/28","58.47/58.47/28","70.47/70.47/28","82.38/82.38/28","92.75/92.75/28","96.44/96.44/28","96.41/96.41/28"],"before":"82.38/82.38/28","reopened":"82.38/82.38/28"}
+PROBE head chromium motion zoom 1 large level moves {"opening":["96/96/28","93.5/93.5/28","81.5/81.5/28","69.59/69.59/28","59.22/59.22/28","55.53/55.53/28","55.56/55.56/28"],"open":"56/56/28","closing":["56/56/28","58.47/58.47/28","70.47/70.47/28","82.38/82.38/28","92.75/92.75/28","96.44/96.44/28","96.41/96.41/28"],"before":"82.38/82.38/28","reopened":"82.38/82.38/28"}
+PROBE head chromium motion zoom 1.5 medium {"opening":["80/80/20","78.5/78.5/20.5","71.29/71.29/22.9","64.17/64.17/25.28","57.92/57.92/27.35","55.73/55.73/28.09","55.73/55.73/28.09"],"open":"56/56/28","closing":["56/56/28","57.48/57.48/27.5","64.69/64.69/25.1","71.81/71.81/22.72","78.06/78.06/20.65","80.25/80.25/19.91","80.25/80.25/19.91"],"before":"71.81/71.81/22.72","reopened":"71.81/71.81/22.72"}
+PROBE head chromium motion zoom 1.5 medium level moves {"opening":["80/80/20","78.5/78.5/20.5","71.29/71.29/22.9","64.17/64.17/25.28","57.92/57.92/27.35","55.73/55.73/28.09","55.73/55.73/28.09"],"open":"56/56/28","closing":["56/56/28","57.48/57.48/27.5","64.69/64.69/25.1","71.81/71.81/22.72","78.06/78.06/20.65","80.25/80.25/19.91","80.25/80.25/19.91"],"before":"71.81/71.81/22.72","reopened":"71.81/71.81/22.72"}
+PROBE head chromium motion zoom 1.5 large {"opening":["96/96/28","93.52/93.52/28","81.5/81.5/28","69.6/69.6/28","59.21/59.21/28","55.54/55.54/28","55.56/55.56/28"],"open":"56/56/28","closing":["56/56/28","58.46/58.46/28","70.48/70.48/28","82.38/82.38/28","92.77/92.77/28","96.44/96.44/28","96.42/96.42/28"],"before":"82.38/82.38/28","reopened":"82.38/82.38/28"}
+PROBE head chromium motion zoom 1.5 large level moves {"opening":["96/96/28","93.52/93.52/28","81.5/81.5/28","69.6/69.6/28","59.21/59.21/28","55.54/55.54/28","55.56/55.56/28"],"open":"56/56/28","closing":["56/56/28","58.46/58.46/28","70.48/70.48/28","82.38/82.38/28","92.77/92.77/28","96.44/96.44/28","96.42/96.42/28"],"before":"82.38/82.38/28","reopened":"82.38/82.38/28"}
+PROBE head chromium dialog by a script, showModal {"open":false,"focusAfterClose":"body"}
+PROBE head chromium dialog by a script, showModal, after focus() on the FAB menu {"open":false,"focusAfterClose":"body"}
+PROBE head chromium dialog by a script, show {"open":false,"focusAfterClose":"button of the FAB menu"}
+PROBE head chromium dialog by a script, show, after focus() on the FAB menu {"open":false,"focusAfterClose":"button of the FAB menu"}
+PROBE head firefox rest zoom 0.75 regular {"fab":"56/56/16","closed":"42/42/12","open":"42/42/21","cornerStays":false}
+PROBE head firefox rest zoom 0.75 medium {"fab":"80/80/20","closed":"60/60/15","open":"42/42/21","cornerStays":false}
+PROBE head firefox rest zoom 0.75 large {"fab":"96/96/28","closed":"72/72/21","open":"42/42/21","cornerStays":false}
+PROBE head firefox rest zoom 1 regular {"fab":"56/56/16","closed":"56/56/16","open":"56/56/28","cornerStays":true}
+PROBE head firefox rest zoom 1 medium {"fab":"80/80/20","closed":"80/80/20","open":"56/56/28","cornerStays":true}
+PROBE head firefox rest zoom 1 large {"fab":"96/96/28","closed":"96/96/28","open":"56/56/28","cornerStays":true}
+PROBE head firefox rest zoom 1.5 regular {"fab":"56/56/16","closed":"84/84/24","open":"84/84/42","cornerStays":false}
+PROBE head firefox rest zoom 1.5 medium {"fab":"80/80/20","closed":"120/120/30","open":"84/84/42","cornerStays":false}
+PROBE head firefox rest zoom 1.5 large {"fab":"96/96/28","closed":"144/144/42","open":"84/84/42","cornerStays":false}
+PROBE head firefox rest zoom 2 regular {"fab":"56/56/16","closed":"112/112/32","open":"112/112/56","cornerStays":false}
+PROBE head firefox rest zoom 2 medium {"fab":"80/80/20","closed":"160/160/40","open":"112/112/56","cornerStays":false}
+PROBE head firefox rest zoom 2 large {"fab":"96/96/28","closed":"192/192/56","open":"112/112/56","cornerStays":false}
+PROBE head firefox motion zoom 1 medium {"opening":["80/80/20","78.5/78.5/20.5","71.3/71.3/22.9","64.17/64.17/25.28","57.93/57.93/27.35","55.73/55.73/28.09","55.73/55.73/28.09"],"open":"56/56/28","closing":["56/56/28","57.5/57.5/27.5","64.7/64.7/25.1","71.83/71.83/22.72","78.07/78.07/20.65","80.27/80.27/19.91","80.27/80.27/19.91"],"before":"71.83/71.83/22.72","reopened":"63.3/63.3/25.58"}
+PROBE head firefox motion zoom 1 medium level moves {"opening":["80/80/20","78.5/78.5/20.5","71.3/71.3/22.9","64.17/64.17/25.28","57.93/57.93/27.35","55.73/55.73/28.09","55.73/55.73/28.09"],"open":"56/56/28","closing":["56/56/28","57.5/57.5/27.5","64.7/64.7/25.1","71.83/71.83/22.72","78.07/78.07/20.65","80.27/80.27/19.91","80.27/80.27/19.91"],"before":"71.83/71.83/22.72","reopened":"62.47/62.47/25.84"}
+PROBE head firefox motion zoom 1 large {"opening":["96/96/28","93.53/93.53/28","81.5/81.5/28","69.63/69.63/28","59.23/59.23/28","55.57/55.57/28","55.57/55.57/28"],"open":"56/56/28","closing":["56/56/28","58.47/58.47/28","70.5/70.5/28","82.37/82.37/28","92.77/92.77/28","96.43/96.43/28","96.43/96.43/28"],"before":"82.37/82.37/28","reopened":"66.93/66.93/28"}
+PROBE head firefox motion zoom 1 large level moves {"opening":["96/96/28","93.53/93.53/28","81.5/81.5/28","69.63/69.63/28","59.23/59.23/28","55.57/55.57/28","55.57/55.57/28"],"open":"56/56/28","closing":["56/56/28","58.47/58.47/28","70.5/70.5/28","82.37/82.37/28","92.77/92.77/28","96.43/96.43/28","96.43/96.43/28"],"before":"82.37/82.37/28","reopened":"66.8/66.77/28"}
+PROBE head firefox motion zoom 1.5 medium {"opening":["84/84/42","84/84/42","84/84/42","84/84/42","84/84/42","84/84/42","84/84/42"],"open":"84/84/42","closing":["120/120/30","120/120/30","120/120/30","120/120/30","120/120/30","120/120/30","120/120/30"],"before":"120/120/30","reopened":"84/84/42"}
+PROBE head firefox motion zoom 1.5 medium level moves {"opening":["84/84/42","84/84/42","84/84/42","84/84/42","84/84/42","84/84/42","84/84/42"],"open":"84/84/42","closing":["120/120/30","120/120/30","120/120/30","120/120/30","120/120/30","120/120/30","120/120/30"],"before":"120/120/30","reopened":"84/84/42"}
+PROBE head firefox motion zoom 1.5 large {"opening":["84/84/42","84/84/42","84/84/42","84/84/42","84/84/42","84/84/42","84/84/42"],"open":"84/84/42","closing":["144/144/42","144/144/42","144/144/42","144/144/42","144/144/42","144/144/42","144/144/42"],"before":"144/144/42","reopened":"84/84/42"}
+PROBE head firefox motion zoom 1.5 large level moves {"opening":["84/84/42","84/84/42","84/84/42","84/84/42","84/84/42","84/84/42","84/84/42"],"open":"84/84/42","closing":["144/144/42","144/144/42","144/144/42","144/144/42","144/144/42","144/144/42","144/144/42"],"before":"144/144/42","reopened":"84/84/42"}
+PROBE head firefox dialog by a script, showModal {"open":false,"focusAfterClose":"body"}
+PROBE head firefox dialog by a script, showModal, after focus() on the FAB menu {"open":false,"focusAfterClose":"body"}
+PROBE head firefox dialog by a script, show {"open":false,"focusAfterClose":"body"}
+PROBE head firefox dialog by a script, show, after focus() on the FAB menu {"open":false,"focusAfterClose":"body"}
+PROBE head webkit rest zoom 0.75 regular {"fab":"56/56/16","closed":"56/56/16","open":"56/56/28","cornerStays":true}
+PROBE head webkit rest zoom 0.75 medium {"fab":"80/80/20","closed":"80/80/20","open":"56/56/28","cornerStays":true}
+PROBE head webkit rest zoom 0.75 large {"fab":"96/96/28","closed":"96/96/28","open":"56/56/28","cornerStays":true}
+PROBE head webkit rest zoom 1 regular {"fab":"56/56/16","closed":"56/56/16","open":"56/56/28","cornerStays":true}
+PROBE head webkit rest zoom 1 medium {"fab":"80/80/20","closed":"80/80/20","open":"56/56/28","cornerStays":true}
+PROBE head webkit rest zoom 1 large {"fab":"96/96/28","closed":"96/96/28","open":"56/56/28","cornerStays":true}
+PROBE head webkit rest zoom 1.5 regular {"fab":"56/56/16","closed":"56/56/16","open":"56/56/28","cornerStays":true}
+PROBE head webkit rest zoom 1.5 medium {"fab":"80/80/20","closed":"80/80/20","open":"56/56/28","cornerStays":true}
+PROBE head webkit rest zoom 1.5 large {"fab":"96/96/28","closed":"96/96/28","open":"56/56/28","cornerStays":true}
+PROBE head webkit rest zoom 2 regular {"fab":"56/56/16","closed":"56/56/16","open":"56/56/28","cornerStays":true}
+PROBE head webkit rest zoom 2 medium {"fab":"80/80/20","closed":"80/80/20","open":"56/56/28","cornerStays":true}
+PROBE head webkit rest zoom 2 large {"fab":"96/96/28","closed":"96/96/28","open":"56/56/28","cornerStays":true}
+PROBE head webkit motion zoom 1 medium {"opening":["80/80/20","78.5/78.5/20.5","71.28/71.28/22.9","64.16/64.16/25.28","57.91/57.91/27.35","55.72/55.72/28.09","55.72/55.72/28.09"],"open":"56/56/28","closing":["56/56/28","57.47/57.47/27.5","64.69/64.69/25.1","71.81/71.81/22.72","78.06/78.06/20.65","80.25/80.25/19.91","80.25/80.25/19.91"],"before":"71.81/71.81/22.72","reopened":"71.81/71.81/22.72"}
+PROBE head webkit motion zoom 1 medium level moves {"opening":["80/80/20","78.5/78.5/20.5","71.28/71.28/22.9","64.16/64.16/25.28","57.91/57.91/27.35","55.72/55.72/28.09","55.72/55.72/28.09"],"open":"56/56/28","closing":["56/56/28","57.47/57.47/27.5","64.69/64.69/25.1","71.81/71.81/22.72","78.06/78.06/20.65","80.25/80.25/19.91","80.25/80.25/19.91"],"before":"71.81/71.81/22.72","reopened":"71.81/71.81/22.72"}
+PROBE head webkit motion zoom 1 large {"opening":["96/96/28","93.5/93.5/28","81.5/81.5/28","69.59/69.59/28","59.22/59.22/28","55.53/55.53/28","55.56/55.56/28"],"open":"56/56/28","closing":["56/56/28","58.47/58.47/28","70.47/70.47/28","82.38/82.38/28","92.75/92.75/28","96.44/96.44/28","96.41/96.41/28"],"before":"82.38/82.38/28","reopened":"82.38/82.38/28"}
+PROBE head webkit motion zoom 1 large level moves {"opening":["96/96/28","93.5/93.5/28","81.5/81.5/28","69.59/69.59/28","59.22/59.22/28","55.53/55.53/28","55.56/55.56/28"],"open":"56/56/28","closing":["56/56/28","58.47/58.47/28","70.47/70.47/28","82.38/82.38/28","92.75/92.75/28","96.44/96.44/28","96.41/96.41/28"],"before":"82.38/82.38/28","reopened":"82.38/82.38/28"}
+PROBE head webkit motion zoom 1.5 medium {"opening":["80/80/20","78.5/78.5/20.5","71.29/71.29/22.9","64.17/64.17/25.28","57.92/57.92/27.35","55.73/55.73/28.09","55.73/55.73/28.09"],"open":"56/56/28","closing":["56/56/28","57.48/57.48/27.5","64.69/64.69/25.1","71.81/71.81/22.72","78.06/78.06/20.65","80.25/80.25/19.91","80.25/80.25/19.91"],"before":"71.81/71.81/22.72","reopened":"71.81/71.81/22.72"}
+PROBE head webkit motion zoom 1.5 medium level moves {"opening":["80/80/20","78.5/78.5/20.5","71.29/71.29/22.9","64.17/64.17/25.28","57.92/57.92/27.35","55.73/55.73/28.09","55.73/55.73/28.09"],"open":"56/56/28","closing":["56/56/28","57.48/57.48/27.5","64.69/64.69/25.1","71.81/71.81/22.72","78.06/78.06/20.65","80.25/80.25/19.91","80.25/80.25/19.91"],"before":"71.81/71.81/22.72","reopened":"71.81/71.81/22.72"}
+PROBE head webkit motion zoom 1.5 large {"opening":["96/96/28","93.52/93.52/28","81.5/81.5/28","69.6/69.6/28","59.21/59.21/28","55.54/55.54/28","55.56/55.56/28"],"open":"56/56/28","closing":["56/56/28","58.46/58.46/28","70.48/70.48/28","82.38/82.38/28","92.77/92.77/28","96.44/96.44/28","96.42/96.42/28"],"before":"82.38/82.38/28","reopened":"82.38/82.38/28"}
+PROBE head webkit motion zoom 1.5 large level moves {"opening":["96/96/28","93.52/93.52/28","81.5/81.5/28","69.6/69.6/28","59.21/59.21/28","55.54/55.54/28","55.56/55.56/28"],"open":"56/56/28","closing":["56/56/28","58.46/58.46/28","70.48/70.48/28","82.38/82.38/28","92.77/92.77/28","96.44/96.44/28","96.42/96.42/28"],"before":"82.38/82.38/28","reopened":"82.38/82.38/28"}
+PROBE head webkit dialog by a script, showModal {"open":false,"focusAfterClose":"body"}
+PROBE head webkit dialog by a script, showModal, after focus() on the FAB menu {"open":false,"focusAfterClose":"button of the FAB menu"}
+PROBE head webkit dialog by a script, show {"open":false,"focusAfterClose":"body"}
+PROBE head webkit dialog by a script, show, after focus() on the FAB menu {"open":false,"focusAfterClose":"button of the FAB menu"}
+
+== 2. number ==
+PROBE number chromium rest zoom 0.75 regular {"fab":"56/56/16","closed":"56/56/16","open":"56/56/28","cornerStays":true}
+PROBE number chromium rest zoom 0.75 medium {"fab":"80/80/20","closed":"80/80/20","open":"56/56/28","cornerStays":true}
+PROBE number chromium rest zoom 0.75 large {"fab":"96/96/28","closed":"96/96/28","open":"56/56/28","cornerStays":true}
+PROBE number chromium rest zoom 1 regular {"fab":"56/56/16","closed":"56/56/16","open":"56/56/28","cornerStays":true}
+PROBE number chromium rest zoom 1 medium {"fab":"80/80/20","closed":"80/80/20","open":"56/56/28","cornerStays":true}
+PROBE number chromium rest zoom 1 large {"fab":"96/96/28","closed":"96/96/28","open":"56/56/28","cornerStays":true}
+PROBE number chromium rest zoom 1.5 regular {"fab":"56/56/16","closed":"56/56/16","open":"56/56/28","cornerStays":true}
+PROBE number chromium rest zoom 1.5 medium {"fab":"80/80/20","closed":"80/80/20","open":"56/56/28","cornerStays":true}
+PROBE number chromium rest zoom 1.5 large {"fab":"96/96/28","closed":"96/96/28","open":"56/56/28","cornerStays":true}
+PROBE number chromium rest zoom 2 regular {"fab":"56/56/16","closed":"56/56/16","open":"56/56/28","cornerStays":true}
+PROBE number chromium rest zoom 2 medium {"fab":"80/80/20","closed":"80/80/20","open":"56/56/28","cornerStays":true}
+PROBE number chromium rest zoom 2 large {"fab":"96/96/28","closed":"96/96/28","open":"56/56/28","cornerStays":true}
+PROBE number chromium motion zoom 1 medium {"opening":["80/80/20","78.5/78.5/20.5","71.28/71.28/22.9","64.16/64.16/25.28","57.91/57.91/27.35","55.72/55.72/28.09","55.72/55.72/28.09"],"open":"56/56/28","closing":["56/56/28","57.47/57.47/27.5","64.69/64.69/25.1","71.81/71.81/22.72","78.06/78.06/20.65","80.25/80.25/19.91","80.25/80.25/19.91"],"before":"71.81/71.81/22.72","reopened":"71.81/71.81/22.72"}
+PROBE number chromium motion zoom 1 medium level moves {"opening":["80/80/20","78.5/78.5/20.5","71.28/71.28/22.9","64.16/64.16/25.28","57.91/57.91/27.35","55.72/55.72/28.09","55.72/55.72/28.09"],"open":"56/56/28","closing":["56/56/28","57.47/57.47/27.5","64.69/64.69/25.1","71.81/71.81/22.72","78.06/78.06/20.65","80.25/80.25/19.91","80.25/80.25/19.91"],"before":"71.81/71.81/22.72","reopened":"71.81/71.81/22.72"}
+PROBE number chromium motion zoom 1 large {"opening":["96/96/28","93.5/93.5/28","81.5/81.5/28","69.59/69.59/28","59.22/59.22/28","55.53/55.53/28","55.56/55.56/28"],"open":"56/56/28","closing":["56/56/28","58.47/58.47/28","70.47/70.47/28","82.38/82.38/28","92.75/92.75/28","96.44/96.44/28","96.41/96.41/28"],"before":"82.38/82.38/28","reopened":"82.38/82.38/28"}
+PROBE number chromium motion zoom 1 large level moves {"opening":["96/96/28","93.5/93.5/28","81.5/81.5/28","69.59/69.59/28","59.22/59.22/28","55.53/55.53/28","55.56/55.56/28"],"open":"56/56/28","closing":["56/56/28","58.47/58.47/28","70.47/70.47/28","82.38/82.38/28","92.75/92.75/28","96.44/96.44/28","96.41/96.41/28"],"before":"82.38/82.38/28","reopened":"82.38/82.38/28"}
+PROBE number chromium motion zoom 1.5 medium {"opening":["80/80/20","78.5/78.5/20.5","71.29/71.29/22.9","64.17/64.17/25.28","57.92/57.92/27.35","55.73/55.73/28.09","55.73/55.73/28.09"],"open":"56/56/28","closing":["56/56/28","57.48/57.48/27.5","64.69/64.69/25.1","71.81/71.81/22.72","78.06/78.06/20.65","80.25/80.25/19.91","80.25/80.25/19.91"],"before":"71.81/71.81/22.72","reopened":"71.81/71.81/22.72"}
+PROBE number chromium motion zoom 1.5 medium level moves {"opening":["80/80/20","78.5/78.5/20.5","71.29/71.29/22.9","64.17/64.17/25.28","57.92/57.92/27.35","55.73/55.73/28.09","55.73/55.73/28.09"],"open":"56/56/28","closing":["56/56/28","57.48/57.48/27.5","64.69/64.69/25.1","71.81/71.81/22.72","78.06/78.06/20.65","80.25/80.25/19.91","80.25/80.25/19.91"],"before":"71.81/71.81/22.72","reopened":"71.81/71.81/22.72"}
+PROBE number chromium motion zoom 1.5 large {"opening":["96/96/28","93.52/93.52/28","81.5/81.5/28","69.6/69.6/28","59.21/59.21/28","55.54/55.54/28","55.56/55.56/28"],"open":"56/56/28","closing":["56/56/28","58.46/58.46/28","70.48/70.48/28","82.38/82.38/28","92.77/92.77/28","96.44/96.44/28","96.42/96.42/28"],"before":"82.38/82.38/28","reopened":"82.38/82.38/28"}
+PROBE number chromium motion zoom 1.5 large level moves {"opening":["96/96/28","93.52/93.52/28","81.5/81.5/28","69.6/69.6/28","59.21/59.21/28","55.54/55.54/28","55.56/55.56/28"],"open":"56/56/28","closing":["56/56/28","58.46/58.46/28","70.48/70.48/28","82.38/82.38/28","92.77/92.77/28","96.44/96.44/28","96.42/96.42/28"],"before":"82.38/82.38/28","reopened":"82.38/82.38/28"}
+PROBE number chromium dialog by a script, showModal {"open":false,"focusAfterClose":"body"}
+PROBE number chromium dialog by a script, showModal, after focus() on the FAB menu {"open":false,"focusAfterClose":"body"}
+PROBE number chromium dialog by a script, show {"open":false,"focusAfterClose":"button of the FAB menu"}
+PROBE number chromium dialog by a script, show, after focus() on the FAB menu {"open":false,"focusAfterClose":"button of the FAB menu"}
+PROBE number firefox rest zoom 0.75 regular {"fab":"56/56/16","closed":"56/56/16","open":"56/56/28","cornerStays":true}
+PROBE number firefox rest zoom 0.75 medium {"fab":"80/80/20","closed":"80/80/20","open":"56/56/28","cornerStays":true}
+PROBE number firefox rest zoom 0.75 large {"fab":"96/96/28","closed":"96/96/28","open":"56/56/28","cornerStays":true}
+PROBE number firefox rest zoom 1 regular {"fab":"56/56/16","closed":"56/56/16","open":"56/56/28","cornerStays":true}
+PROBE number firefox rest zoom 1 medium {"fab":"80/80/20","closed":"80/80/20","open":"56/56/28","cornerStays":true}
+PROBE number firefox rest zoom 1 large {"fab":"96/96/28","closed":"96/96/28","open":"56/56/28","cornerStays":true}
+PROBE number firefox rest zoom 1.5 regular {"fab":"56/56/16","closed":"56/56/16","open":"56/56/28","cornerStays":true}
+PROBE number firefox rest zoom 1.5 medium {"fab":"80/80/20","closed":"80/80/20","open":"56/56/28","cornerStays":true}
+PROBE number firefox rest zoom 1.5 large {"fab":"96/96/28","closed":"96/96/28","open":"56/56/28","cornerStays":true}
+PROBE number firefox rest zoom 2 regular {"fab":"56/56/16","closed":"56/56/16","open":"56/56/28","cornerStays":true}
+PROBE number firefox rest zoom 2 medium {"fab":"80/80/20","closed":"80/80/20","open":"56/56/28","cornerStays":true}
+PROBE number firefox rest zoom 2 large {"fab":"96/96/28","closed":"96/96/28","open":"56/56/28","cornerStays":true}
+PROBE number firefox motion zoom 1 medium {"opening":["80/80/20","78.5/78.5/20.5","71.3/71.3/22.9","64.17/64.17/25.28","57.93/57.93/27.35","55.73/55.73/28.09","55.73/55.73/28.09"],"open":"56/56/28","closing":["56/56/28","57.5/57.5/27.5","64.7/64.7/25.1","71.83/71.83/22.72","78.07/78.07/20.65","80.27/80.27/19.91","80.27/80.27/19.91"],"before":"71.83/71.83/22.72","reopened":"62.77/62.77/25.75"}
+PROBE number firefox motion zoom 1 medium level moves {"opening":["80/80/20","78.5/78.5/20.5","71.3/71.3/22.9","64.17/64.17/25.28","57.93/57.93/27.35","55.73/55.73/28.09","55.73/55.73/28.09"],"open":"56/56/28","closing":["56/56/28","57.5/57.5/27.5","64.7/64.7/25.1","71.83/71.83/22.72","78.07/78.07/20.65","80.27/80.27/19.91","80.27/80.27/19.91"],"before":"71.83/71.83/22.72","reopened":"65.53/65.53/24.82"}
+PROBE number firefox motion zoom 1 large {"opening":["96/96/28","93.53/93.53/28","81.5/81.5/28","69.63/69.63/28","59.23/59.23/28","55.57/55.57/28","55.57/55.57/28"],"open":"56/56/28","closing":["56/56/28","58.47/58.47/28","70.5/70.5/28","82.37/82.37/28","92.77/92.77/28","96.43/96.43/28","96.43/96.43/28"],"before":"82.37/82.37/28","reopened":"72.87/72.87/28"}
+PROBE number firefox motion zoom 1 large level moves {"opening":["96/96/28","93.53/93.53/28","81.5/81.5/28","69.63/69.63/28","59.23/59.23/28","55.57/55.57/28","55.57/55.57/28"],"open":"56/56/28","closing":["56/56/28","58.47/58.47/28","70.5/70.5/28","82.37/82.37/28","92.77/92.77/28","96.43/96.43/28","96.43/96.43/28"],"before":"82.37/82.37/28","reopened":"67.77/67.77/28"}
+PROBE number firefox motion zoom 1.5 medium {"opening":["80/80/20","78.51/78.51/20.5","71.31/71.31/22.9","64.18/64.18/25.28","57.93/57.93/27.35","55.73/55.73/28.09","55.73/55.73/28.09"],"open":"56/56/28","closing":["56/56/28","57.49/57.49/27.5","64.69/64.69/25.1","71.82/71.82/22.72","78.07/78.07/20.65","80.27/80.27/19.91","80.27/80.27/19.91"],"before":"71.82/71.82/22.72","reopened":"60.58/60.58/26.47"}
+PROBE number firefox motion zoom 1.5 medium level moves {"opening":["80/80/20","78.51/78.51/20.5","71.31/71.31/22.9","64.18/64.18/25.28","57.93/57.93/27.35","55.73/55.73/28.09","55.73/55.73/28.09"],"open":"56/56/28","closing":["56/56/28","57.49/57.49/27.5","64.69/64.69/25.1","71.82/71.82/22.72","78.07/78.07/20.65","80.27/80.27/19.91","80.27/80.27/19.91"],"before":"71.82/71.82/22.72","reopened":"62.8/62.8/25.73"}
+PROBE number firefox motion zoom 1.5 large {"opening":["96/96/28","93.51/93.51/28","81.51/81.51/28","69.62/69.62/28","59.22/59.22/28","55.56/55.56/28","55.58/55.58/28"],"open":"56/56/28","closing":["56/56/28","58.49/58.49/28","70.49/70.49/28","82.38/82.38/28","92.78/92.78/28","96.44/96.44/28","96.42/96.42/28"],"before":"82.38/82.38/28","reopened":"66.13/66.13/28"}
+PROBE number firefox motion zoom 1.5 large level moves {"opening":["96/96/28","93.51/93.51/28","81.51/81.51/28","69.62/69.62/28","59.22/59.22/28","55.56/55.56/28","55.58/55.58/28"],"open":"56/56/28","closing":["56/56/28","58.49/58.49/28","70.49/70.49/28","82.38/82.38/28","92.78/92.78/28","96.44/96.44/28","96.42/96.42/28"],"before":"82.38/82.38/28","reopened":"73.13/73.13/28"}
+PROBE number firefox dialog by a script, showModal {"open":false,"focusAfterClose":"body"}
+PROBE number firefox dialog by a script, showModal, after focus() on the FAB menu {"open":false,"focusAfterClose":"body"}
+PROBE number firefox dialog by a script, show {"open":false,"focusAfterClose":"body"}
+PROBE number firefox dialog by a script, show, after focus() on the FAB menu {"open":false,"focusAfterClose":"body"}
+PROBE number webkit rest zoom 0.75 regular {"fab":"56/56/16","closed":"56/56/16","open":"56/56/28","cornerStays":true}
+PROBE number webkit rest zoom 0.75 medium {"fab":"80/80/20","closed":"80/80/20","open":"56/56/28","cornerStays":true}
+PROBE number webkit rest zoom 0.75 large {"fab":"96/96/28","closed":"96/96/28","open":"56/56/28","cornerStays":true}
+PROBE number webkit rest zoom 1 regular {"fab":"56/56/16","closed":"56/56/16","open":"56/56/28","cornerStays":true}
+PROBE number webkit rest zoom 1 medium {"fab":"80/80/20","closed":"80/80/20","open":"56/56/28","cornerStays":true}
+PROBE number webkit rest zoom 1 large {"fab":"96/96/28","closed":"96/96/28","open":"56/56/28","cornerStays":true}
+PROBE number webkit rest zoom 1.5 regular {"fab":"56/56/16","closed":"56/56/16","open":"56/56/28","cornerStays":true}
+PROBE number webkit rest zoom 1.5 medium {"fab":"80/80/20","closed":"80/80/20","open":"56/56/28","cornerStays":true}
+PROBE number webkit rest zoom 1.5 large {"fab":"96/96/28","closed":"96/96/28","open":"56/56/28","cornerStays":true}
+PROBE number webkit rest zoom 2 regular {"fab":"56/56/16","closed":"56/56/16","open":"56/56/28","cornerStays":true}
+PROBE number webkit rest zoom 2 medium {"fab":"80/80/20","closed":"80/80/20","open":"56/56/28","cornerStays":true}
+PROBE number webkit rest zoom 2 large {"fab":"96/96/28","closed":"96/96/28","open":"56/56/28","cornerStays":true}
+PROBE number webkit motion zoom 1 medium {"opening":["80/80/20","78.5/78.5/20.5","71.28/71.28/22.9","64.16/64.16/25.28","57.91/57.91/27.35","55.72/55.72/28.09","55.72/55.72/28.09"],"open":"56/56/28","closing":["56/56/28","57.47/57.47/27.5","64.69/64.69/25.1","71.81/71.81/22.72","78.06/78.06/20.65","80.25/80.25/19.91","80.25/80.25/19.91"],"before":"71.81/71.81/22.72","reopened":"71.81/71.81/22.72"}
+PROBE number webkit motion zoom 1 medium level moves {"opening":["80/80/20","78.5/78.5/20.5","71.28/71.28/22.9","64.16/64.16/25.28","57.91/57.91/27.35","55.72/55.72/28.09","55.72/55.72/28.09"],"open":"56/56/28","closing":["56/56/28","57.47/57.47/27.5","64.69/64.69/25.1","71.81/71.81/22.72","78.06/78.06/20.65","80.25/80.25/19.91","80.25/80.25/19.91"],"before":"71.81/71.81/22.72","reopened":"71.81/71.81/22.72"}
+PROBE number webkit motion zoom 1 large {"opening":["96/96/28","93.5/93.5/28","81.5/81.5/28","69.59/69.59/28","59.22/59.22/28","55.53/55.53/28","55.56/55.56/28"],"open":"56/56/28","closing":["56/56/28","58.47/58.47/28","70.47/70.47/28","82.38/82.38/28","92.75/92.75/28","96.44/96.44/28","96.41/96.41/28"],"before":"82.38/82.38/28","reopened":"82.38/82.38/28"}
+PROBE number webkit motion zoom 1 large level moves {"opening":["96/96/28","93.5/93.5/28","81.5/81.5/28","69.59/69.59/28","59.22/59.22/28","55.53/55.53/28","55.56/55.56/28"],"open":"56/56/28","closing":["56/56/28","58.47/58.47/28","70.47/70.47/28","82.38/82.38/28","92.75/92.75/28","96.44/96.44/28","96.41/96.41/28"],"before":"82.38/82.38/28","reopened":"82.38/82.38/28"}
+PROBE number webkit motion zoom 1.5 medium {"opening":["80/80/20","78.5/78.5/20.5","71.29/71.29/22.9","64.17/64.17/25.28","57.92/57.92/27.35","55.73/55.73/28.09","55.73/55.73/28.09"],"open":"56/56/28","closing":["56/56/28","57.48/57.48/27.5","64.69/64.69/25.1","71.81/71.81/22.72","78.06/78.06/20.65","80.25/80.25/19.91","80.25/80.25/19.91"],"before":"71.81/71.81/22.72","reopened":"71.81/71.81/22.72"}
+PROBE number webkit motion zoom 1.5 medium level moves {"opening":["80/80/20","78.5/78.5/20.5","71.29/71.29/22.9","64.17/64.17/25.28","57.92/57.92/27.35","55.73/55.73/28.09","55.73/55.73/28.09"],"open":"56/56/28","closing":["56/56/28","57.48/57.48/27.5","64.69/64.69/25.1","71.81/71.81/22.72","78.06/78.06/20.65","80.25/80.25/19.91","80.25/80.25/19.91"],"before":"71.81/71.81/22.72","reopened":"71.81/71.81/22.72"}
+PROBE number webkit motion zoom 1.5 large {"opening":["96/96/28","93.52/93.52/28","81.5/81.5/28","69.6/69.6/28","59.21/59.21/28","55.54/55.54/28","55.56/55.56/28"],"open":"56/56/28","closing":["56/56/28","58.46/58.46/28","70.48/70.48/28","82.38/82.38/28","92.77/92.77/28","96.44/96.44/28","96.42/96.42/28"],"before":"82.38/82.38/28","reopened":"82.38/82.38/28"}
+PROBE number webkit motion zoom 1.5 large level moves {"opening":["96/96/28","93.52/93.52/28","81.5/81.5/28","69.6/69.6/28","59.21/59.21/28","55.54/55.54/28","55.56/55.56/28"],"open":"56/56/28","closing":["56/56/28","58.46/58.46/28","70.48/70.48/28","82.38/82.38/28","92.77/92.77/28","96.44/96.44/28","96.42/96.42/28"],"before":"82.38/82.38/28","reopened":"82.38/82.38/28"}
+PROBE number webkit dialog by a script, showModal {"open":false,"focusAfterClose":"body"}
+PROBE number webkit dialog by a script, showModal, after focus() on the FAB menu {"open":false,"focusAfterClose":"button of the FAB menu"}
+PROBE number webkit dialog by a script, show {"open":false,"focusAfterClose":"body"}
+PROBE number webkit dialog by a script, show, after focus() on the FAB menu {"open":false,"focusAfterClose":"button of the FAB menu"}
+
+Compared by a script: at zoom 1, and at every zoom in Chromium and WebKit, each
+size, corner and motion of part 2 equals part 1's, apart from "reopened" in
+Firefox. At rest, Firefox equals Chromium in part 2 at every zoom.
+
+== 3. Focus, on number, probes/focus-of-the-host.browser.test.ts.txt ==
+PROBE chromium F1 focus() on the open FAB menu while an item has focus {"before":"host in mx-fab-menu-item","after":"host in mx-fab-menu-item"}
+PROBE chromium F2 showModal by a script, focus() on the FAB menu in the close event "host in mx-fab-menu"
+PROBE chromium F2 show by a script, focus() on the FAB menu in the close event "host in mx-fab-menu"
+PROBE firefox F1 focus() on the open FAB menu while an item has focus {"before":"host in mx-fab-menu-item","after":"host in mx-fab-menu-item"}
+PROBE firefox F2 showModal by a script, focus() on the FAB menu in the close event "host in mx-fab-menu"
+PROBE firefox F2 show by a script, focus() on the FAB menu in the close event "host in mx-fab-menu"
+PROBE webkit F1 focus() on the open FAB menu while an item has focus {"before":"host in mx-fab-menu-item","after":"host in mx-fab-menu"}
+PROBE webkit F2 showModal by a script, focus() on the FAB menu in the close event "host in mx-fab-menu"
+PROBE webkit F2 show by a script, focus() on the FAB menu in the close event "host in mx-fab-menu"
+
+== 4. The rows of tests/fab-menu on number, without the visual ones, in the three engines ==
+Each row that fails names the registered properties or counts them.
+ FAIL  |node| tests/fab-menu/fab-menu.node.test.ts:27 > repo:RD-196 property 11.3: the registered names > should register in src/fab-menu/fab-menu.runtime.ts the names that the built sheet uses
+ FAIL  |spec (chromium)| tests/fab-menu/fab-menu.spec.browser.test.ts:499 > mx-fab-menu motion contract > should open on the springs of its motion
+ FAIL  |spec (chromium)| tests/fab-menu/fab-menu.spec.browser.test.ts:503 > mx-fab-menu motion contract > should close on the same springs
+ FAIL  |spec/webkit (webkit)| tests/fab-menu/fab-menu.spec.browser.test.ts:499 > mx-fab-menu motion contract > should open on the springs of its motion
+ FAIL  |spec/webkit (webkit)| tests/fab-menu/fab-menu.spec.browser.test.ts:503 > mx-fab-menu motion contract > should close on the same springs
+ FAIL  |spec/firefox (firefox)| tests/fab-menu/fab-menu.spec.browser.test.ts:499 > mx-fab-menu motion contract > should open on the springs of its motion
+ FAIL  |spec/firefox (firefox)| tests/fab-menu/fab-menu.spec.browser.test.ts:503 > mx-fab-menu motion contract > should close on the same springs
+ Test Files  4 failed | 6 passed (10)
+      Tests  7 failed | 706 passed | 8 skipped (721)

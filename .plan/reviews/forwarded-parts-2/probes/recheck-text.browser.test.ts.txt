@@ -1,0 +1,81 @@
+
+import { expect, it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import '../src/tooltip/rich-tooltip.ts';
+import '../src/tooltip/tooltip.ts';
+import '../src/button/icon-button.ts';
+import '../src/text-field/text-field.ts';
+import { nextFrame } from './browser.ts';
+import { findRole } from './search/search.a11y.ts';
+let seed = 1;
+const rnd = (n: number) => { seed = (seed * 48271) % 2147483647; return seed % n; };
+const PIECES = ['Plain ', '\n  ', '<b>bold</b> ', '<span>elem</span> ', '<!--c-->', ' tail', '<i>it</i>'];
+const content = () => Array.from({ length: rnd(4) }, () => PIECES[rnd(PIECES.length)]).join('');
+// Independent oracle: each non-blank text node's own slot; elements otherwise.
+function shown(slot: HTMLSlotElement): Node[] { const as = slot.assignedNodes(); return as.length ? as : [...slot.childNodes].filter((n) => n.nodeType !== 8); }
+function oracle(slot: HTMLSlotElement): Element[] {
+  const ns = shown(slot);
+  const blank = ns.filter((n) => n.nodeType === 3 && !(n as Text).data.trim());
+  if (ns.some((n) => n.nodeType === 3 && (n as Text).data.trim())) return [slot];
+  const rest = ns.filter((n) => n.nodeType === 1).flatMap((e) => (e.nodeName === 'SLOT' ? oracle(e as HTMLSlotElement) : [e as Element]));
+  return rest.length === 0 && blank.length ? [slot] : rest;
+}
+function inTree(anchor: Node, e: Node) { let r = anchor.getRootNode(); for (;;) { if (r === e.getRootNode()) return true; if (!(r instanceof ShadowRoot)) return false; r = r.host.getRootNode(); } }
+const norm = (s: string) => s.replaceAll(/\s+/gu, ' ').trim();
+const flatText = (slot: HTMLSlotElement): string => shown(slot).map((n) => (n.nodeName === 'SLOT' ? flatText(n as HTMLSlotElement) : n.textContent)).join('');
+it('tooltip text', { timeout: 550000 }, async () => {
+  const out: string[] = []; let n = 0, bad = 0, ax = 0, axBad = 0;
+  const kinds = new Set<string>();
+  for (let run = 0; run < 260; run += 1) {
+    seed = run * 7919 + 5;
+    document.body.innerHTML = '';
+    const rich = rnd(2) === 0, two = rnd(2) === 0, mode = rnd(2) ? 'open' as const : 'closed' as const, where = rnd(two ? 3 : 2), early = rnd(4) === 0;
+    const tag = rich ? 'mx-rich-tooltip' : 'mx-tooltip';
+    const A = [ '<button id="anchor" aria-label="Help">?</button>', '<mx-icon-button id="anchor" aria-label="Help"></mx-icon-button>', '<mx-text-field id="anchor" aria-label="Name"></mx-text-field>'][rnd(3)]!;
+    // where: 0 the innermost wrapper has the anchor, 1 the page passes it on, 2 the outer wrapper has it
+    const fb = rnd(3) === 0 ? content() : '';
+    const inAnchor = where === 0 ? A : '<slot name="anchor"></slot>';
+    const sub = rich ? '<slot name="sub" slot="subhead">' + (rnd(2) ? 'Sub' : '') + '</slot>' : '';
+    const innerHTML = '<' + tag + '>' + inAnchor + sub + '<slot slot="supporting-text">' + fb + '</slot></' + tag + '>';
+    const page = document.createElement('div'); page.id = 'wrapper';
+    const light = content() + (rich && rnd(2) ? '<em slot="sub">Head</em>' : '');
+    const outerRoot = page.attachShadow({ mode });
+    let root = outerRoot;
+    if (two) {
+      const inner = document.createElement('div');
+      root = inner.attachShadow({ mode });
+      inner.innerHTML = (where === 2 ? A.replace('id=', 'slot="anchor" id=') : where === 1 ? '<slot name="anchor" slot="anchor"></slot>' : '') + (rich ? '<slot name="sub" slot="sub"></slot>' : '') + (rnd(3) === 0 ? 'Own ' : '') + '<slot>' + (rnd(3) === 0 ? 'fb' : '') + '</slot>';
+      outerRoot.append(inner);
+    }
+    page.innerHTML = light + (where === 1 ? A.replace('id=', 'slot="anchor" id=') : '');
+    if (early) { const t = document.createElement('div'); t.innerHTML = innerHTML; document.body.append(t); await nextFrame(); document.body.append(page); root.append(...t.childNodes); t.remove(); }
+    else { document.body.append(page); root.innerHTML = innerHTML; }
+    await nextFrame();
+    const tip = root.querySelector(tag)!;
+    const slots = [...tip.shadowRoot!.querySelectorAll<HTMLSlotElement>('[popover] slot:not(.action)')];
+    const anchor = (page.querySelector('#anchor') ?? outerRoot.querySelector('#anchor') ?? root.querySelector('#anchor')) as HTMLElement;
+    const field = anchor.localName === 'mx-text-field';
+    for (let step = 0; step < 3; step += 1) {
+      if (step) { const keep = page.querySelector('#anchor'); const c = content(); for (const x of [...page.childNodes]) if (x !== keep) x.remove(); page.insertAdjacentHTML('afterbegin', c); await nextFrame(); }
+      const want = slots.flatMap((s) => shown(s).flatMap((e) => (e.nodeName === 'SLOT' && e.getRootNode() instanceof ShadowRoot ? oracle(e as HTMLSlotElement) : [e as Element]))).filter((e) => inTree(anchor, e));
+      const ctl = field ? (anchor.shadowRoot!.querySelector('.input') as HTMLElement) : anchor;
+      const have = [...(ctl.ariaDescribedByElements ?? [])];
+      const show = (l: Element[]) => l.map((e) => e.outerHTML.slice(0, 40)).join(' + ');
+      n += 1;
+      const markOk = field || (anchor.hasAttribute('data-mx-described') === want.length > 0 && anchor.hasAttribute('aria-describedby') === want.length > 0);
+      if (want.length !== have.length || want.some((e, i) => e !== have[i]) || !markOk) { bad += 1; if (bad < 12) out.push('DIFF run ' + run + ' step ' + step + ' ' + [tag, two, mode, where, early, anchor.localName].join(',') + '\n light ' + JSON.stringify(page.innerHTML) + '\n want ' + show(want) + '\n have ' + show(have) + ' mark ' + markOk); }
+      kinds.add([want.length > 1 ? 'many' : want.length, want[0]?.nodeName === 'SLOT' ? 'slot' : 'el', where, two].join('/'));
+      if (server.browser === 'chromium' && where === 0) {
+        ax += 1;
+        const tree = await commands.readAccessibilityTree('#wrapper');
+        const d = norm((findRole(tree, 'button') ?? findRole(tree, 'textbox'))!.description ?? '');
+        const w = norm(slots.map(flatText).join(' '));
+        // An element of the inner wrapper's own list; compare the text without spaces at the joints.
+        if (d.replaceAll(' ', '') !== w.replaceAll(' ', '')) { axBad += 1; if (axBad < 12) out.push('AX run ' + run + ' step ' + step + ' tooltip ' + JSON.stringify(w) + ' description ' + JSON.stringify(d) + ' light ' + JSON.stringify(page.innerHTML) + ' ' + innerHTML); }
+      }
+    }
+  }
+  out.push(n + ' lists, ' + bad + ' differ; ' + ax + ' descriptions, ' + axBad + ' differ; kinds ' + [...kinds].sort().join(' '));
+  await commands.writeFile('zz-out/text-' + server.browser + '.txt', out.join('\n') + '\n');
+  expect(n).toBeGreaterThan(0);
+});

@@ -1,0 +1,106 @@
+The carousel under a CSS zoom on an ancestor, by probes/zoom.browser.test.ts.txt, 2026-12-28, one engine after another, at a load of about 45.
+Each number is the greatest distance, in the carousel's own pixels, of an item's drawn start or width from the same carousel without a zoom.
+The zoom of a border is rounded to the device's pixels, which moves the items by up to 1.6px in the three engines.
+
+The first run in WebKit before the repair stopped with a TypeError in the probe, where the two readings had another number of items. The same probe with a check of
+that number ran to its end, and so did the run after the repair. The cause wasn't found.
+
+BEFORE THE REPAIR, 53a888569
+PROBE chromium
+hidden zoom 0.75: start 0.33, stop 4 1.21, 0ms 0.33, 60ms 0.34, 160ms 0.34, end 0.33; scroll 776.0 and 776.0
+hidden zoom 1.5: start 0.33, stop 4 1.22, 0ms 1.33, 60ms 1.33, 160ms 1.33, end 1.33; scroll 776.0 and 776.0
+hidden zoom 2: start 0.00, stop 4 0.00, 0ms 0.00, 60ms 0.01, 160ms 0.01, end 0.00; scroll 776.0 and 776.0
+removed zoom 0.75: start 0.33, stop 4 1.21, 0ms 0.33, 60ms 0.34, 160ms 0.34, end 0.33; scroll 776.0 and 776.0
+removed zoom 1.5: start 0.33, stop 4 1.22, 0ms 1.33, 60ms 1.33, 160ms 1.33, end 1.33; scroll 776.0 and 776.0
+removed zoom 2: start 0.00, stop 4 0.00, 0ms 0.00, 60ms 0.01, 160ms 0.01, end 0.00; scroll 776.0 and 776.0
+added zoom 0.75: start 0.33, stop 4 1.21, 0ms 0.33, 60ms 0.33, 160ms 0.34, end 0.33; scroll 776.0 and 776.0
+added zoom 1.5: start 0.33, stop 4 1.22, 0ms 1.14, 60ms 1.14, 160ms 1.14, end 1.14; scroll 776.0 and 776.0
+added zoom 2: start 0.00, stop 4 0.00, 0ms 0.00, 60ms 0.01, 160ms 0.01, end 0.00; scroll 776.0 and 776.0
+hero zoom 0.75: start 0.33, stop 4 1.21, 0ms 0.33, 60ms 0.33, 160ms 0.34, end 0.33; scroll 1296.0 and 1296.0
+hero zoom 1.5: start 0.33, stop 4 1.22, 0ms 1.33, 60ms 1.33, 160ms 1.33, end 1.10; scroll 1296.0 and 1296.0
+hero zoom 2: start 0.00, stop 4 0.00, 0ms 0.00, 60ms 0.01, 160ms 0.01, end 0.00; scroll 1296.0 and 1296.0
+width zoom 0.75: start 0.33, stop 4 1.21, 0ms 0.33, 60ms 0.33, 160ms 0.34, end 0.33; scroll 768.0 and 768.0
+width zoom 1.5: start 0.33, stop 4 1.22, 0ms 1.55, 60ms 1.55, 160ms 1.55, end 1.55; scroll 768.0 and 768.0
+width zoom 2: start 0.00, stop 4 0.00, 0ms 0.00, 60ms 0.01, 160ms 0.01, end 0.00; scroll 768.0 and 768.0
+PROBE firefox
+hidden zoom 0.75: start 0.33, stop 4 1.22, 0ms 57.49, 60ms 36.87, 160ms 5.26, end 1.33; scroll 776.0 and 776.0
+hidden zoom 1.5: start 0.33, stop 4 1.22, 0ms 162.08, 60ms 103.09, 160ms 12.48, end 1.33; scroll 776.0 and 776.0
+hidden zoom 2: start 0.00, stop 4 0.00, 0ms 390.00, 60ms 248.63, 160ms 31.49, end 0.00; scroll 776.0 and 776.0
+removed zoom 0.75: start 0.33, stop 4 1.22, 0ms 57.49, 60ms 36.87, 160ms 5.26, end 1.33; scroll 776.0 and 776.0
+removed zoom 1.5: start 0.33, stop 4 1.22, 0ms 162.08, 60ms 103.09, 160ms 12.48, end 1.33; scroll 776.0 and 776.0
+removed zoom 2: start 0.00, stop 4 0.00, 0ms 390.00, 60ms 248.63, 160ms 31.49, end 0.00; scroll 776.0 and 776.0
+added zoom 0.75: start 0.33, stop 4 1.22, 0ms 56.31, 60ms 35.71, 160ms 4.08, end 1.13; scroll 776.0 and 776.0
+added zoom 1.5: start 0.33, stop 4 1.22, 0ms 163.21, 60ms 104.23, 160ms 13.64, end 1.13; scroll 776.0 and 776.0
+added zoom 2: start 0.00, stop 4 0.00, 0ms 390.00, 60ms 248.63, 160ms 31.49, end 0.00; scroll 776.0 and 776.0
+hero zoom 0.75: start 0.33, stop 4 1.22, 0ms 56.69, 60ms 36.06, 160ms 4.34, end 1.11; scroll 1296.0 and 1296.0
+hero zoom 1.5: start 0.33, stop 4 1.22, 0ms 162.87, 60ms 104.07, 160ms 13.73, end 1.10; scroll 1296.0 and 1296.0
+hero zoom 2: start 0.00, stop 4 0.00, 0ms 390.00, 60ms 248.63, 160ms 31.49, end 0.00; scroll 1296.0 and 1296.0
+width zoom 0.75: start 0.33, stop 4 1.22, 0ms 53.80, 60ms 34.14, 160ms 3.95, end 1.56; scroll 768.0 and 768.0
+width zoom 1.5: start 0.33, stop 4 1.22, 0ms 155.44, 60ms 99.25, 160ms 13.05, end 1.56; scroll 768.0 and 768.0
+width zoom 2: start 0.00, stop 4 0.00, 0ms 372.00, 60ms 237.15, 160ms 30.03, end 0.00; scroll 768.0 and 768.0
+PROBE webkit
+hidden zoom 0.75: start 0.33, stop 4 1.21, 0ms 0.33, 60ms 0.34, 160ms 0.34, end 0.33; scroll 776.0 and 776.0
+hidden zoom 1.5: start 0.33, stop 4 1.22, 0ms 1.33, 60ms 1.33, 160ms 1.33, end 1.33; scroll 776.0 and 776.0
+hidden zoom 2: start 0.00, stop 4 0.01, 0ms 0.00, 60ms 0.01, 160ms 0.01, end 0.00; scroll 776.0 and 776.0
+removed zoom 0.75: start 0.33, stop 4 1.21, 0ms 0.33, 60ms 0.34, 160ms 0.34, end 0.33; scroll 776.0 and 776.0
+removed zoom 1.5: start 0.33, stop 4 1.22, 0ms 1.33, 60ms 1.33, 160ms 1.33, end 1.33; scroll 776.0 and 776.0
+removed zoom 2: start 0.00, stop 4 0.01, 0ms 0.00, 60ms 0.01, 160ms 0.01, end 0.00; scroll 776.0 and 776.0
+added zoom 0.75: start 0.33, stop 4 1.21, 0ms 0.33, 60ms 0.33, 160ms 0.34, end 0.33; scroll 776.0 and 776.0
+added zoom 1.5: start 0.33, stop 4 1.22, 0ms 1.14, 60ms 1.14, 160ms 1.14, end 1.14; scroll 776.0 and 776.0
+added zoom 2: start 0.00, stop 4 0.01, 0ms 0.00, 60ms 0.01, 160ms 0.01, end 0.00; scroll 776.0 and 776.0
+hero zoom 0.75: start 0.33, stop 4 1.21, 0ms 0.34, 60ms 0.34, 160ms 0.34, end 0.34; scroll 1296.0 and 1296.0
+hero zoom 1.5: start 0.33, stop 4 1.22, 0ms 1.33, 60ms 1.33, 160ms 1.33, end 1.10; scroll 1296.0 and 1296.0
+hero zoom 2: start 0.00, stop 4 0.01, 0ms 0.01, 60ms 0.01, 160ms 0.01, end 0.01; scroll 1296.0 and 1296.0
+width zoom 0.75: start 0.33, stop 4 1.21, 0ms 0.33, 60ms 0.33, 160ms 0.34, end 0.33; scroll 768.0 and 768.0
+width zoom 1.5: start 0.33, stop 4 1.22, 0ms 1.55, 60ms 1.55, 160ms 1.55, end 1.55; scroll 768.0 and 768.0
+width zoom 2: start 0.00, stop 4 0.01, 0ms 0.00, 60ms 0.01, 160ms 0.01, end 0.00; scroll 768.0 and 768.0
+
+AFTER THE REPAIR, bd1a4bbf0
+PROBE chromium
+hidden zoom 0.75: start 0.33, stop 4 1.21, 0ms 0.33, 60ms 0.34, 160ms 0.34, end 0.33; scroll 776.0 and 776.0
+hidden zoom 1.5: start 0.33, stop 4 1.22, 0ms 1.33, 60ms 1.33, 160ms 1.33, end 1.33; scroll 776.0 and 776.0
+hidden zoom 2: start 0.00, stop 4 0.00, 0ms 0.00, 60ms 0.01, 160ms 0.01, end 0.00; scroll 776.0 and 776.0
+removed zoom 0.75: start 0.33, stop 4 1.21, 0ms 0.33, 60ms 0.34, 160ms 0.34, end 0.33; scroll 776.0 and 776.0
+removed zoom 1.5: start 0.33, stop 4 1.22, 0ms 1.33, 60ms 1.33, 160ms 1.33, end 1.33; scroll 776.0 and 776.0
+removed zoom 2: start 0.00, stop 4 0.00, 0ms 0.00, 60ms 0.01, 160ms 0.01, end 0.00; scroll 776.0 and 776.0
+added zoom 0.75: start 0.33, stop 4 1.21, 0ms 0.33, 60ms 0.33, 160ms 0.34, end 0.33; scroll 776.0 and 776.0
+added zoom 1.5: start 0.33, stop 4 1.22, 0ms 1.14, 60ms 1.14, 160ms 1.14, end 1.14; scroll 776.0 and 776.0
+added zoom 2: start 0.00, stop 4 0.00, 0ms 0.00, 60ms 0.01, 160ms 0.01, end 0.00; scroll 776.0 and 776.0
+hero zoom 0.75: start 0.33, stop 4 1.21, 0ms 0.33, 60ms 0.33, 160ms 0.34, end 0.33; scroll 1296.0 and 1296.0
+hero zoom 1.5: start 0.33, stop 4 1.22, 0ms 1.33, 60ms 1.33, 160ms 1.33, end 1.10; scroll 1296.0 and 1296.0
+hero zoom 2: start 0.00, stop 4 0.00, 0ms 0.00, 60ms 0.01, 160ms 0.01, end 0.00; scroll 1296.0 and 1296.0
+width zoom 0.75: start 0.33, stop 4 1.21, 0ms 0.33, 60ms 0.33, 160ms 0.34, end 0.33; scroll 768.0 and 768.0
+width zoom 1.5: start 0.33, stop 4 1.22, 0ms 1.55, 60ms 1.55, 160ms 1.55, end 1.55; scroll 768.0 and 768.0
+width zoom 2: start 0.00, stop 4 0.00, 0ms 0.00, 60ms 0.01, 160ms 0.01, end 0.00; scroll 768.0 and 768.0
+PROBE firefox
+hidden zoom 0.75: start 0.33, stop 4 1.22, 0ms 1.33, 60ms 1.33, 160ms 1.33, end 1.33; scroll 776.0 and 776.0
+hidden zoom 1.5: start 0.33, stop 4 1.22, 0ms 1.33, 60ms 1.33, 160ms 1.33, end 1.33; scroll 776.0 and 776.0
+hidden zoom 2: start 0.00, stop 4 0.00, 0ms 0.00, 60ms 0.01, 160ms 0.00, end 0.00; scroll 776.0 and 776.0
+removed zoom 0.75: start 0.33, stop 4 1.22, 0ms 1.33, 60ms 1.33, 160ms 1.33, end 1.33; scroll 776.0 and 776.0
+removed zoom 1.5: start 0.33, stop 4 1.22, 0ms 1.33, 60ms 1.33, 160ms 1.33, end 1.33; scroll 776.0 and 776.0
+removed zoom 2: start 0.00, stop 4 0.00, 0ms 0.00, 60ms 0.01, 160ms 0.00, end 0.00; scroll 776.0 and 776.0
+added zoom 0.75: start 0.33, stop 4 1.22, 0ms 1.13, 60ms 1.13, 160ms 1.13, end 1.13; scroll 776.0 and 776.0
+added zoom 1.5: start 0.33, stop 4 1.22, 0ms 1.13, 60ms 1.13, 160ms 1.13, end 1.13; scroll 776.0 and 776.0
+added zoom 2: start 0.00, stop 4 0.00, 0ms 0.00, 60ms 0.01, 160ms 0.01, end 0.00; scroll 776.0 and 776.0
+hero zoom 0.75: start 0.33, stop 4 1.22, 0ms 1.33, 60ms 1.33, 160ms 1.33, end 1.11; scroll 1296.0 and 1296.0
+hero zoom 1.5: start 0.33, stop 4 1.22, 0ms 1.34, 60ms 1.34, 160ms 1.34, end 1.10; scroll 1296.0 and 1296.0
+hero zoom 2: start 0.00, stop 4 0.00, 0ms 0.01, 60ms 0.01, 160ms 0.01, end 0.00; scroll 1296.0 and 1296.0
+width zoom 0.75: start 0.33, stop 4 1.22, 0ms 1.56, 60ms 1.56, 160ms 1.56, end 1.56; scroll 768.0 and 768.0
+width zoom 1.5: start 0.33, stop 4 1.22, 0ms 1.56, 60ms 1.56, 160ms 1.56, end 1.56; scroll 768.0 and 768.0
+width zoom 2: start 0.00, stop 4 0.00, 0ms 0.00, 60ms 0.01, 160ms 0.01, end 0.00; scroll 768.0 and 768.0
+PROBE webkit
+hidden zoom 0.75: start 0.33, stop 4 1.21, 0ms 0.33, 60ms 0.34, 160ms 0.34, end 0.33; scroll 776.0 and 776.0
+hidden zoom 1.5: start 0.33, stop 4 1.22, 0ms 1.33, 60ms 1.33, 160ms 1.33, end 1.33; scroll 776.0 and 776.0
+hidden zoom 2: start 0.00, stop 4 0.01, 0ms 0.00, 60ms 0.01, 160ms 0.01, end 0.00; scroll 776.0 and 776.0
+removed zoom 0.75: start 0.33, stop 4 1.21, 0ms 0.33, 60ms 0.34, 160ms 0.34, end 0.33; scroll 776.0 and 776.0
+removed zoom 1.5: start 0.33, stop 4 1.22, 0ms 1.33, 60ms 1.33, 160ms 1.33, end 1.33; scroll 776.0 and 776.0
+removed zoom 2: start 0.00, stop 4 0.01, 0ms 0.00, 60ms 0.01, 160ms 0.01, end 0.00; scroll 776.0 and 776.0
+added zoom 0.75: start 0.33, stop 4 1.21, 0ms 0.33, 60ms 0.33, 160ms 0.34, end 0.33; scroll 776.0 and 776.0
+added zoom 1.5: start 0.33, stop 4 1.22, 0ms 1.14, 60ms 1.14, 160ms 1.14, end 1.14; scroll 776.0 and 776.0
+added zoom 2: start 0.00, stop 4 0.01, 0ms 0.00, 60ms 0.01, 160ms 0.01, end 0.00; scroll 776.0 and 776.0
+hero zoom 0.75: start 0.33, stop 4 1.21, 0ms 0.34, 60ms 0.34, 160ms 0.34, end 0.34; scroll 1296.0 and 1296.0
+hero zoom 1.5: start 0.33, stop 4 1.22, 0ms 1.33, 60ms 1.33, 160ms 1.33, end 1.10; scroll 1296.0 and 1296.0
+hero zoom 2: start 0.00, stop 4 0.01, 0ms 0.01, 60ms 0.01, 160ms 0.01, end 0.01; scroll 1296.0 and 1296.0
+width zoom 0.75: start 0.33, stop 4 1.21, 0ms 0.33, 60ms 0.33, 160ms 0.34, end 0.33; scroll 768.0 and 768.0
+width zoom 1.5: start 0.33, stop 4 1.22, 0ms 1.55, 60ms 1.55, 160ms 1.55, end 1.55; scroll 768.0 and 768.0
+width zoom 2: start 0.00, stop 4 0.01, 0ms 0.00, 60ms 0.01, 160ms 0.01, end 0.00; scroll 768.0 and 768.0

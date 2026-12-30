@@ -1,0 +1,12 @@
+import {pw,doc,engines} from '../lib.mjs';
+// Minimum of single flushes over interleaved rounds, because load only adds time. "base2" is base again: its distance from base is the reading's error.
+const items=n=>Array.from({length:n},(_,i)=>'<mx-carousel-item><div style="background:#ace;height:100%"></div><span slot=label>L'+i+'</span></mx-carousel-item>').join('');
+for(const n of engines){const b=await pw[n].launch();const T={};const V=['base','head','base2'];
+ for(let r=0;r<9;r++)for(let q=0;q<3;q++){const v=V[(q+r)%3],s=v==='base2'?'base':v;const p=await b.newPage({viewport:{width:900,height:600}});
+  await p.setContent(doc(s,'<mx-carousel aria-label=x style="inline-size:800px;block-size:200px">'+items(200)+'</mx-carousel>'));await p.waitForTimeout(200);
+  const c=await p.evaluate(()=>{const e=document.querySelector('mx-carousel');const ls=[...e.children].map(i=>i.shadowRoot.querySelector('.label'));const read=()=>{let s=0;for(const l of ls)s+=+getComputedStyle(l).opacity+l.offsetWidth;return s};read();let m=1e9;for(let g=0;g<8;g++){const t=performance.now();for(let i=0;i<10;i++){e.style.inlineSize=(700+(i%2)*50)+'px';read()}m=Math.min(m,(performance.now()-t)/10)}return m});
+  await p.setContent(doc(s,'<mx-linear-progress-indicator></mx-linear-progress-indicator>'.repeat(50)+'<mx-linear-progress-indicator wavy></mx-linear-progress-indicator>'.repeat(50)));await p.waitForTimeout(200);
+  const i=await p.evaluate(()=>{const es=[...document.querySelectorAll('mx-linear-progress-indicator')];const as=es.flatMap(e=>e.shadowRoot.getAnimations());as.forEach(a=>a.pause());const ps=es.flatMap(e=>[...e.shadowRoot.querySelectorAll('svg,.track,.line')]);const read=()=>{let s=0;for(const x of ps)s+=getComputedStyle(x).clipPath.length+getComputedStyle(x).opacity.length;return s};read();let m=1e9;for(let k=0;k<25;k++){const t=performance.now();for(const a of as)a.currentTime=k*37;read();m=Math.min(m,performance.now()-t)}return m});
+  const o=T[v]??={c:[],i:[]};o.c.push(c);o.i.push(i);await p.close();}
+ const f=a=>{const s=[...a].sort((x,y)=>x-y);return 'min '+s[0].toFixed(2)+', second '+s[1].toFixed(2)+', median '+s[s.length>>1].toFixed(2)};
+ for(const v of V)console.log(n,v,'| 200 items, a change of the width, ms:',f(T[v].c),'| 100 indicators, a frame, ms:',f(T[v].i));await b.close();}

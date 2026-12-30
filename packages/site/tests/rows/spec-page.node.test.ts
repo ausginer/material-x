@@ -2,7 +2,8 @@
  * A spec page's layout, tree, toolbar and search (`repo:RD-162` properties 3
  * to 8): rows SP7 to SP13, SP16 and SP17 of `.plan/site-spec-1/site-spec-plan.md`,
  * and TB1 to TB3 and TB5 of `.plan/site-spec-toolbar-1/site-spec-toolbar-plan.md`,
- * read from the built pages and in the engine of the project.
+ * read from the built pages and in the engine of the project. SP12 also holds
+ * CG4 of `.plan/site-categories-1/site-categories-plan.md` (`repo:RD-258`).
  */
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
@@ -10,6 +11,7 @@ import type { Browser, BrowserContext, Page } from 'playwright';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import fonts from '../../fonts/fonts.json' with { type: 'json' };
 import { readCopy } from '../../src/spec/copy.ts';
+import { CATEGORIES } from '../support/categories.ts';
 import '../support/require-build.ts';
 import { serveSite, type SiteServer } from '../support/serve.ts';
 import {
@@ -882,7 +884,7 @@ describe('SP12: stamps and facts', () => {
     };
   }
 
-  it('should show navigation-rail’s group, its release and the store’s, and its facts', async () => {
+  it('should show navigation-rail’s category, its release and the store’s, and its facts', async () => {
     const rail = PAGES.find(({ address }) => address === RAIL)!;
     const tables = (
       await readFile(resolve(COPY, 'pages', `${RAIL}.md`), 'utf8')
@@ -903,6 +905,32 @@ describe('SP12: stamps and facts', () => {
         ['Token tables', String(tables)],
       ],
     });
+  });
+
+  it("should stamp each component's page with its category, and no other page", async () => {
+    const { components } = await readCopy(COPY);
+    const categoryOf = (address: string) => {
+      const component = components.find((each) => each.address === address);
+
+      return component
+        ? CATEGORIES.find(([, titles]) => titles.includes(component.title))?.[0]
+        : undefined;
+    };
+    const read = PAGES.map(({ address }) => {
+      const [stamp] = findAll(documents.get(address)!, (element) =>
+        hasClass(element, 'stamp-group'),
+      );
+
+      return [address, stamp && textOf(stamp).trim()];
+    });
+
+    expect(read).toEqual(
+      PAGES.map(({ address }) => [address, categoryOf(address)]),
+    );
+    // The copy has the first in _All other components_, and doesn't list the
+    // second.
+    expect(read).toContainEqual(['components/app-bars', 'Navigation']);
+    expect(read).toContainEqual(['components/scroll-fields', undefined]);
   });
 
   it('should show no store release in the stamps of a page without token tables', () => {

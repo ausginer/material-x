@@ -26,6 +26,12 @@ const INHERITED: Readonly<
   Record<string, ReadonlyArray<readonly [names: RegExp, reason: string]>>
 > = {
   'mx-menu-item': [[MENU_ITEM_TOKENS, MENU_ITEM_REASON]],
+  'mx-fab-menu-item': [
+    [
+      /^--_fab-menu-/u,
+      'mx-fab-menu declares its items’ tokens and motion on its host and gives each item its place in the opening, and its items inherit them (repo:RD-196)',
+    ],
+  ],
   // The select's menu is an `mx-menu`, which the options are slotted into.
   'mx-option': [[MENU_ITEM_TOKENS, MENU_ITEM_REASON]],
   'mx-navigation-item': [
@@ -88,6 +94,25 @@ const INHERITED: Readonly<
         [
           /^--_toolbar-/u,
           'a toolbar declares its colors, its FAB values and its items’ targets on its host, on the floating toolbar’s container or on its items, and a button or a FAB with no color of its own reads them (repo:RD-199)',
+        ],
+      ],
+    ]),
+  ),
+  ...Object.fromEntries(
+    [
+      'mx-carousel-item',
+      'mx-carousel-button-item',
+      'mx-carousel-link-item',
+    ].map((name) => [
+      name,
+      [
+        [
+          exactly('--_carousel-padding'),
+          'an item holds its box at the inline padding of the carousel around it',
+        ],
+        [
+          exactly('--_rearrange', '--_rearrange-speed'),
+          'the carousel moves all its items to their new places by one spring',
         ],
       ],
     ]),

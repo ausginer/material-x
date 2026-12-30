@@ -1,0 +1,75 @@
+== chromium 158.0.8127.18
+-- called in an animation frame callback
+keeps observing, resized before the call: other, helper resolved, | next frame
+keeps observing, resized after the call: other, helper resolved, | next frame
+disconnects and observes again before the call: other, helper resolved, | next frame
+disconnects and observes again after the call: other, helper resolved, | next frame
+unobserves and observes again after the call: other, helper resolved, | next frame
+observes the same element again after the call: helper resolved, | next frame
+observes one more element after the call: other, helper resolved, | next frame
+observes a first element after the call: other, helper resolved, | next frame
+has no size change to report: helper resolved, | next frame
+resized by an earlier observer callback in the frame: helper resolved, other, | next frame
+created after the call: helper resolved, other, | next frame
+-- called in a task
+keeps observing, resized before the call: | next frame, other, helper resolved
+keeps observing, resized after the call: | next frame, other, helper resolved
+disconnects and observes again before the call: | next frame, other, helper resolved
+disconnects and observes again after the call: | next frame, other, helper resolved
+unobserves and observes again after the call: | next frame, other, helper resolved
+observes the same element again after the call: | next frame, helper resolved
+observes one more element after the call: | next frame, other, helper resolved
+observes a first element after the call: | next frame, other, helper resolved
+has no size change to report: | next frame, helper resolved
+resized by an earlier observer callback in the frame: | next frame, helper resolved, other
+created after the call: | next frame, helper resolved, other
+== firefox 159.0
+-- called in an animation frame callback
+keeps observing, resized before the call: other, helper resolved, | next frame
+keeps observing, resized after the call: other, helper resolved, | next frame
+disconnects and observes again before the call: other, helper resolved, | next frame
+disconnects and observes again after the call: helper resolved, other, | next frame
+unobserves and observes again after the call: helper resolved, other, | next frame
+observes the same element again after the call: helper resolved, | next frame
+observes one more element after the call: other, helper resolved, | next frame
+observes a first element after the call: helper resolved, other, | next frame
+has no size change to report: helper resolved, | next frame
+resized by an earlier observer callback in the frame: helper resolved, other, | next frame
+created after the call: helper resolved, other, | next frame
+-- called in a task
+keeps observing, resized before the call: | next frame, other, helper resolved
+keeps observing, resized after the call: | next frame, other, helper resolved
+disconnects and observes again before the call: | next frame, other, helper resolved
+disconnects and observes again after the call: | next frame, helper resolved, other
+unobserves and observes again after the call: | next frame, helper resolved, other
+observes the same element again after the call: | next frame, helper resolved
+observes one more element after the call: | next frame, other, helper resolved
+observes a first element after the call: | next frame, helper resolved, other
+has no size change to report: | next frame, helper resolved
+resized by an earlier observer callback in the frame: | next frame, helper resolved, other
+created after the call: | next frame, helper resolved, other
+== webkit 27.2
+-- called in an animation frame callback
+keeps observing, resized before the call: other, helper resolved, | next frame
+keeps observing, resized after the call: other, helper resolved, | next frame
+disconnects and observes again before the call: other, helper resolved, | next frame
+disconnects and observes again after the call: other, helper resolved, | next frame
+unobserves and observes again after the call: other, helper resolved, | next frame
+observes the same element again after the call: helper resolved, | next frame
+observes one more element after the call: other, helper resolved, | next frame
+observes a first element after the call: helper resolved, other, | next frame
+has no size change to report: helper resolved, | next frame
+resized by an earlier observer callback in the frame: helper resolved, other, | next frame
+created after the call: helper resolved, other, | next frame
+-- called in a task
+keeps observing, resized before the call: | next frame, other, helper resolved
+keeps observing, resized after the call: | next frame, other, helper resolved
+disconnects and observes again before the call: | next frame, other, helper resolved
+disconnects and observes again after the call: | next frame, other, helper resolved
+unobserves and observes again after the call: | next frame, other, helper resolved
+observes the same element again after the call: | next frame, helper resolved
+observes one more element after the call: | next frame, other, helper resolved
+observes a first element after the call: | next frame, helper resolved, other
+has no size change to report: | next frame, helper resolved
+resized by an earlier observer callback in the frame: | next frame, helper resolved, other
+created after the call: | next frame, helper resolved, other

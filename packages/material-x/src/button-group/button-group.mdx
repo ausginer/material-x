@@ -73,7 +73,7 @@ Use the live example below to inspect grouped interaction behavior:
 - press and hold to inspect pressed treatment
 - use `Tab` to enter the group and continue across the child controls
 
-<LinkTo kind="Button Group/Standard" story="Playground">
+<LinkTo kind="Actions/Button group/Standard" story="Playground">
   Playground
 </LinkTo>
 
@@ -110,14 +110,14 @@ A button's own `color`, `size` and `shape` win over the group's, and the group's
 
 ## Material 3 reference and deltas
 
-- Material 3 overview: [https://m3.material.io/components/segmented-buttons/overview](https://m3.material.io/components/segmented-buttons/overview)
-- Material 3 guidelines: [https://m3.material.io/components/segmented-buttons/guidelines](https://m3.material.io/components/segmented-buttons/guidelines)
+- Material 3 overview: [https://m3.material.io/components/button-groups/overview](https://m3.material.io/components/button-groups/overview)
+- Material 3 guidelines: [https://m3.material.io/components/button-groups/guidelines](https://m3.material.io/components/button-groups/guidelines)
+- API metadata in this page is generated from the local CEM output.
 - Deltas:
-  - Standard group preserves button semantics without connected segmented presentation. Its `value` selects switch buttons by the same rule as `mx-connected-button-group`:
+  - Material's group is single-select, multi-select or selection-required. This group has no attribute for these forms. Its `value` selects one switch button, by the same rule as `mx-connected-button-group`:
     - While the group has a `value`, a switch is checked exactly when its own `value` is set and equals the group's. This holds when the switch joins and after every change to the group's `value`.
     - Removing the group's `value` unchecks the switch that the previous value selected. No other switch's `checked` changes.
     - A switch that joins a group with no `value` keeps its `checked`.
-  - API metadata in this page is generated from the local CEM output.
 
 ## Changelog / stability
 

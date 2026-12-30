@@ -1,12 +1,12 @@
 ---
 /**
  * `/components/` (`repo:RD-172` property 3): a tile for each component of
- * the spec copy's _Components_ page, in its groups and its order, and a
+ * the site (`repo:RD-272` property 1), by category (`repo:RD-258`), and a
  * filter by status. The tiles fill the content's width in as many columns as
  * it holds, which CSS chooses before any script runs.
  */
 import ComponentTile from '../../components/ComponentTile.astro';
-import { groupId, STATUS_TITLES } from '../../components/labels.ts';
+import { categoryId, STATUS_TITLES } from '../../components/labels.ts';
 import { readComponentPages } from '../../components/pages.ts';
 import type { ComponentStatus } from '../../components/status.ts';
 import Page from '../../layouts/Page.astro';
@@ -19,7 +19,7 @@ const readingDate = new Date(`${date}T00:00:00Z`).toLocaleDateString('en', {
   dateStyle: 'long',
   timeZone: 'UTC',
 });
-const groups = [...Map.groupBy(tiles, ({ group }) => group)];
+const categories = [...Map.groupBy(tiles, ({ category }) => category)];
 const statuses = Object.keys(STATUS_TITLES) as ComponentStatus[];
 const count = (status: ComponentStatus) =>
   tiles.filter((tile) => tile.status === status).length;
@@ -32,9 +32,9 @@ const count = (status: ComponentStatus) =>
   mainClass="components-index"
 >
   <p class="components-intro">
-    Each component of Material 3, as the spec copy lists them. An available
-    component shows a live instance, and its own page lists its elements, such
-    as <code>&lt;mx-button&gt;</code>. Filter by status to see what is available
+    Each component of Material 3, by category. An available component shows a
+    live instance, and its own page lists its elements, such as{' '}
+    <code>&lt;mx-button&gt;</code>. Filter by status to see what is available
     and what is planned.
   </p>
   <div class="components-bar">
@@ -61,10 +61,10 @@ const count = (status: ComponentStatus) =>
       <time datetime={date}>{readingDate}</time>.
     </p>
   </div>
-  {groups.map(([group, members]) => (
-    <section class="components-group" aria-labelledby={groupId(group)}>
-      <h2 id={groupId(group)}>
-        {group}{' '}
+  {categories.map(([category, members]) => (
+    <section class="components-group" aria-labelledby={categoryId(category)}>
+      <h2 id={categoryId(category)}>
+        {category}{' '}
         <span class="group-count">
           {members.filter(({ status }) => status === 'available').length} of{' '}
           {members.length} available

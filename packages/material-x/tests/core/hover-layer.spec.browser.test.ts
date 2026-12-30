@@ -1,5 +1,7 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { commands, userEvent } from 'vitest/browser';
+import '../../src/carousel/carousel-button-item.ts';
+import '../../src/carousel/carousel-link-item.ts';
 import '../../src/fab/fab.ts';
 import '../../src/fab/link-fab.ts';
 import '../../src/list/list-button-item.ts';
@@ -118,9 +120,24 @@ const LIST_CASES: readonly LayerCase[] = (
   ]),
 );
 
+const CAROUSEL_CASES: readonly LayerCase[] = (
+  ['mx-carousel-button-item', 'mx-carousel-link-item'] as const
+).map((tag) => [
+  tag,
+  () => {
+    const item = document.createElement(tag);
+    item.setAttribute('href', '#target');
+    item.style.blockSize = '80px';
+    document.body.append(item);
+
+    return item;
+  },
+  'md.comp.carousel-item',
+]);
+
 /** The token of a set's hovered state layer opacity. */
 function hoveredToken(set: string): string {
-  return set.startsWith('md.comp.list')
+  return /^md\.comp\.(?:list|carousel-item)/u.test(set)
     ? `${set}.hover.state-layer.opacity`
     : `${set}.hovered.state-layer.opacity`;
 }
@@ -150,8 +167,8 @@ afterEach(async () => {
  * The hover layer is the ripple's `::before`, and the press wave its
  * `::after`. A press under the pointer also hovers the host (#687).
  */
-describe('FAB and interactive list item state layer visual contract', () => {
-  it.each([...FAB_CASES, LINK_FAB_CASE, ...LIST_CASES])(
+describe('FAB, interactive list item and carousel item state layer visual contract', () => {
+  it.each([...FAB_CASES, LINK_FAB_CASE, ...LIST_CASES, ...CAROUSEL_CASES])(
     'should draw the hover layer at the hovered state layer opacity: %s',
     async (_, create, set) => {
       const host = create();
@@ -172,6 +189,7 @@ describe('FAB and interactive list item state layer visual contract', () => {
     ...FAB_CASES.filter(([name]) => !/size|extended/u.test(name)),
     LINK_FAB_CASE,
     ...LIST_CASES,
+    ...CAROUSEL_CASES,
   ])(
     'should draw the pointer press wave at the pressed state layer opacity: %s',
     async (_, create, set) => {

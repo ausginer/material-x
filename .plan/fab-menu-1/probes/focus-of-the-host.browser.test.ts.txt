@@ -1,0 +1,8 @@
+import { it } from 'vitest';
+import { server } from 'vitest/browser';
+import { nextFrame } from '../browser.ts';
+import { markup, open, render, settle } from './fab-menu.fixtures.ts';
+const out = (id: string, v: unknown) => console.log('PROBE ' + server.browser + ' ' + id + ' ' + JSON.stringify(v));
+const deep = () => { let a = document.activeElement; while (a?.shadowRoot?.activeElement) a = a.shadowRoot.activeElement; return a?.className + ' in ' + document.activeElement?.localName; };
+it('F1', async () => { const p = await render(); await open(p); p.items[0]!.focus(); const before = deep(); p.menu.focus(); out('F1 focus() on the open FAB menu while an item has focus', { before, after: deep() }); });
+for (const how of ['showModal', 'show'] as const) it('F2', async () => { const p = await render(markup() + '<dialog id="d"><button id="ok">OK</button></dialog>'); const d = document.querySelector('dialog')!; d.addEventListener('close', () => p.menu.focus()); await open(p); p.items[0]!.focus(); d[how](); await settle(p); d.close(); await new Promise((q) => setTimeout(q, 100)); await nextFrame(); out('F2 ' + how + ' by a script, focus() on the FAB menu in the close event', deep()); });

@@ -1,0 +1,30 @@
+import { it } from 'vitest';
+import { server, userEvent } from 'vitest/browser';
+import '../src/tooltip/rich-tooltip.ts';
+import { nextFrame } from './browser.ts';
+const wait = async (ms: number) => await new Promise((r) => { setTimeout(r, ms); });
+const $ = (s: string): any => document.querySelector(s);
+const out = (n: string, v: unknown) => console.log('PROBE ' + server.browser + ' ' + n + ' | ' + JSON.stringify(v));
+// The action's click moves focus to a field in the action slot and is slow. A person types meanwhile.
+it('E', async () => {
+  for (const busy of [0, 400]) for (let i = 0; i < 4; i++) {
+    document.body.innerHTML = '<mx-rich-tooltip id="t" persistent><button id="b">b</button><span slot="supporting-text">T</span><div slot="action"><button id="a">Reply</button><input id="i"></div></mx-rich-tooltip>';
+    await nextFrame(); await nextFrame();
+    const keys: unknown[] = [];
+    $('#a').addEventListener('click', () => { $('#i').focus(); const end = performance.now() + busy; while (performance.now() < end); });
+    $('#t').addEventListener('keydown', (e: KeyboardEvent) => keys.push([e.key, (e.target as HTMLElement).id, e.defaultPrevented]));
+    $('#t').show(); await wait(250); $('#a').focus();
+    await userEvent.keyboard('{Enter}xyz'); await wait(700);
+    out('E one call, click busy ' + busy + ' #' + i, { value: $('#i').value, keys });
+  }
+  for (let i = 0; i < 4; i++) {
+    document.body.innerHTML = '<mx-rich-tooltip id="t" persistent><button id="b">b</button><span slot="supporting-text">T</span><div slot="action"><button id="a">Reply</button><input id="i"></div></mx-rich-tooltip>';
+    await nextFrame(); await nextFrame();
+    const keys: unknown[] = [];
+    $('#a').addEventListener('click', () => { $('#i').focus(); const end = performance.now() + 400; while (performance.now() < end); });
+    $('#t').addEventListener('keydown', (e: KeyboardEvent) => keys.push([e.key, (e.target as HTMLElement).id, e.defaultPrevented]));
+    $('#t').show(); await wait(250); $('#a').focus();
+    const one = userEvent.keyboard('{Enter}'); const two = userEvent.keyboard('xyz'); await Promise.all([one, two]); await wait(700);
+    out('E two calls, click busy 400 #' + i, { value: $('#i').value, keys });
+  }
+}, 100000);

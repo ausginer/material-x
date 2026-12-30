@@ -1,0 +1,215 @@
+Read 2026-12-29 by the reviewer at 338f10d58 ("head") against f22b69630 ("base"), in Playwright's Chromium, Firefox and WebKit, on esbuild bundles of a `just build-lib` of each source. Other sessions worked on the machine.
+
+## Boxes and scroll sizes in ten layouts, two directions and three zooms, and the pages that Chromium prints (../../probes/recheck/places.mjs.txt)
+chromium 60 cases, 0 differ
+base pages 4
+head pages 4
+firefox narrowColumns ltr 1 mx-linear-progress-indicator 0,48,30,4 s30x4 -> mx-linear-progress-indicator 0,48,30,4 s64x4 | mx-linear-progress-indicator 68,17.3,30,4 s30x4 -> mx-linear-progress-indicator 68,17.3,30,4 s64x4
+firefox narrowColumns ltr 1.25 mx-linear-progress-indicator 0,60,37.5,5 s30x4 -> mx-linear-progress-indicator 0,60,37.5,5 s64x4 | mx-linear-progress-indicator 85,21.6,37.5,5 s30x4 -> mx-linear-progress-indicator 85,21.6,37.5,5 s64x4
+firefox narrowColumns ltr 0.8 mx-linear-progress-indicator 0,38.4,24,3.2 s30x4 -> mx-linear-progress-indicator 0,38.4,24,3.2 s64x4 | mx-linear-progress-indicator 54.4,14.13,24,3.2 s30x4 -> mx-linear-progress-indicator 54.4,14.13,24,3.2 s64x4
+firefox narrowColumns rtl 1 mx-linear-progress-indicator 670,48,30,4 s30x4 -> mx-linear-progress-indicator 670,48,30,4 s64x4 | mx-linear-progress-indicator 602,17.3,30,4 s30x4 -> mx-linear-progress-indicator 602,17.3,30,4 s64x4
+firefox narrowColumns rtl 1.25 mx-linear-progress-indicator 662.5,60,37.5,5 s30x4 -> mx-linear-progress-indicator 662.5,60,37.5,5 s64x4 | mx-linear-progress-indicator 577.5,21.6,37.5,5 s30x4 -> mx-linear-progress-indicator 577.5,21.6,37.5,5 s64x4
+firefox narrowColumns rtl 0.8 mx-linear-progress-indicator 676,38.4,24,3.2 s30x4 -> mx-linear-progress-indicator 676,38.4,24,3.2 s64x4 | mx-linear-progress-indicator 621.6,14.13,24,3.2 s30x4 -> mx-linear-progress-indicator 621.6,14.13,24,3.2 s64x4
+firefox inlineBlock ltr 1 mx-linear-progress-indicator 0,12,20,4 s20x4 -> mx-linear-progress-indicator 0,12,20,4 s64x4
+firefox inlineBlock ltr 1.25 mx-linear-progress-indicator 0,15,25,5 s20x4 -> mx-linear-progress-indicator 0,15,25,5 s64x4
+firefox inlineBlock ltr 0.8 mx-linear-progress-indicator 0,9.8,16,3.2 s20x4 -> mx-linear-progress-indicator 0,9.8,16,3.2 s64x4
+firefox inlineBlock rtl 1 mx-linear-progress-indicator 680,12,20,4 s20x4 -> mx-linear-progress-indicator 680,12,20,4 s64x4
+firefox inlineBlock rtl 1.25 mx-linear-progress-indicator 675,15,25,5 s20x4 -> mx-linear-progress-indicator 675,15,25,5 s64x4
+firefox inlineBlock rtl 0.8 mx-linear-progress-indicator 684,9.8,16,3.2 s20x4 -> mx-linear-progress-indicator 684,9.8,16,3.2 s64x4
+firefox float ltr 1 mx-linear-progress-indicator 0,0,10,4 s10x4 -> mx-linear-progress-indicator 0,0,10,4 s64x4
+firefox float ltr 1.25 mx-linear-progress-indicator 0,0,12.5,5 s10x4 -> mx-linear-progress-indicator 0,0,12.5,5 s64x4
+firefox float ltr 0.8 mx-linear-progress-indicator 0,0,8,3.2 s10x4 -> mx-linear-progress-indicator 0,0,8,3.2 s64x4
+firefox float rtl 1 mx-linear-progress-indicator 680,0,10,4 s10x4 -> mx-linear-progress-indicator 680,0,10,4 s64x4
+firefox float rtl 1.25 mx-linear-progress-indicator 675,0,12.5,5 s10x4 -> mx-linear-progress-indicator 675,0,12.5,5 s64x4
+firefox float rtl 0.8 mx-linear-progress-indicator 684,0,8,3.2 s10x4 -> mx-linear-progress-indicator 684,0,8,3.2 s64x4
+firefox table ltr 1 mx-linear-progress-indicator 3,11.5,0,4 s4x4 -> mx-linear-progress-indicator 3,11.5,0,4 s64x4
+firefox table ltr 1.25 mx-linear-progress-indicator 3.75,14.25,0,5 s4x4 -> mx-linear-progress-indicator 3.75,14.25,0,5 s64x4
+firefox table ltr 0.8 mx-linear-progress-indicator 2.4,9.3,0,3.2 s4x4 -> mx-linear-progress-indicator 2.4,9.3,0,3.2 s64x4
+firefox table rtl 1 mx-linear-progress-indicator 697,11.5,0,4 s4x4 -> mx-linear-progress-indicator 697,11.5,0,4 s64x4
+firefox table rtl 1.25 mx-linear-progress-indicator 696.25,14.25,0,5 s4x4 -> mx-linear-progress-indicator 696.25,14.25,0,5 s64x4
+firefox table rtl 0.8 mx-linear-progress-indicator 697.6,9.3,0,3.2 s4x4 -> mx-linear-progress-indicator 697.6,9.3,0,3.2 s64x4
+firefox page ltr 1 mx-linear-progress-indicator 0,0,33,10 s33x10 -> mx-linear-progress-indicator 0,0,33,10 s64x10
+firefox page ltr 1.25 mx-linear-progress-indicator 0,0,41.25,12.5 s33x10 -> mx-linear-progress-indicator 0,0,41.25,12.5 s64x10
+firefox page ltr 0.8 mx-linear-progress-indicator 0,0,26.4,8 s33x10 -> mx-linear-progress-indicator 0,0,26.4,8 s64x10
+firefox page rtl 1 mx-linear-progress-indicator 667,0,33,10 s33x10 -> mx-linear-progress-indicator 667,0,33,10 s64x10
+firefox page rtl 1.25 mx-linear-progress-indicator 658.75,0,41.25,12.5 s33x10 -> mx-linear-progress-indicator 658.75,0,41.25,12.5 s64x10
+firefox page rtl 0.8 mx-linear-progress-indicator 673.6,0,26.4,8 s33x10 -> mx-linear-progress-indicator 673.6,0,26.4,8 s64x10
+firefox 60 cases, 30 differ
+webkit grid ltr 1 mx-linear-progress-indicator 0,0,200,4 s200x4 -> mx-linear-progress-indicator 0,0,192.97,4 s193x4
+webkit grid ltr 1.25 mx-linear-progress-indicator 0,0,250,5 s200x4 -> mx-linear-progress-indicator 0,0,241.2,5 s193x4
+webkit grid ltr 0.8 mx-linear-progress-indicator 0,0,160,3.19 s200x4 -> mx-linear-progress-indicator 0,0,154.38,3.19 s193x4
+webkit 60 cases, 3 differ
+
+## The widths in a grid of 200px, then 300px, then 200px, and an indicator that scrolls itself (../../probes/recheck/grid-scroll.mjs.txt)
+chromium base GRID
+  ltr auto 1fr: 0,200,0,200 > 300: 0,300,0,300 > 200: 0,200,0,200
+  ltr 1fr auto: 168.9,31.1,168.9,31.1 > 300: 268.9,31.1,268.9,31.1 > 200: 168.9,31.1,168.9,31.1
+  ltr 1fr 1fr: 100,100,100,100 > 300: 150,150,150,150 > 200: 100,100,100,100
+  ltr 100px 1fr: 100,100,100,100 > 300: 100,200,100,200 > 200: 100,100,100,100
+  ltr minmax(0,1fr) auto: 168.9,31.1,168.9,31.1 > 300: 268.9,31.1,268.9,31.1 > 200: 168.9,31.1,168.9,31.1
+  ltr auto auto: 84.5,115.5,84.5,115.5 > 300: 134.5,165.5,134.5,165.5 > 200: 84.5,115.5,84.5,115.5
+  ltr 1fr: 200,200,200,200 > 300: 300,300,300,300 > 200: 200,200,200,200
+  rtl auto 1fr: 0,200,0,200 > 300: 0,300,0,300 > 200: 0,200,0,200
+  rtl 1fr auto: 168.9,31.1,168.9,31.1 > 300: 268.9,31.1,268.9,31.1 > 200: 168.9,31.1,168.9,31.1
+  rtl 1fr 1fr: 100,100,100,100 > 300: 150,150,150,150 > 200: 100,100,100,100
+  rtl 100px 1fr: 100,100,100,100 > 300: 100,200,100,200 > 200: 100,100,100,100
+  rtl minmax(0,1fr) auto: 168.9,31.1,168.9,31.1 > 300: 268.9,31.1,268.9,31.1 > 200: 168.9,31.1,168.9,31.1
+  rtl auto auto: 84.5,115.5,84.5,115.5 > 300: 134.5,165.5,134.5,165.5 > 200: 84.5,115.5,84.5,115.5
+  rtl 1fr: 200,200,200,200 > 300: 300,300,300,300 > 200: 200,200,200,200
+chromium base host 30px overflow:auto scrollWidth 30 scrolled 0 height 4 client 4 | outer 30 scrolled 0
+chromium base host 30px overflow:hidden scrollWidth 30 scrolled 0 height 4 client 4 | outer 30 scrolled 0
+chromium base host 30px overflow:clip scrollWidth 30 scrolled 0 height 4 client 4 | outer 30 scrolled 0
+chromium base host 100px overflow:auto scrollWidth 100 scrolled 0 height 4 client 4 | outer 100 scrolled 0
+chromium head GRID
+  ltr auto 1fr: 0,200,0,200 > 300: 0,300,0,300 > 200: 0,200,0,200
+  ltr 1fr auto: 168.9,31.1,168.9,31.1 > 300: 268.9,31.1,268.9,31.1 > 200: 168.9,31.1,168.9,31.1
+  ltr 1fr 1fr: 100,100,100,100 > 300: 150,150,150,150 > 200: 100,100,100,100
+  ltr 100px 1fr: 100,100,100,100 > 300: 100,200,100,200 > 200: 100,100,100,100
+  ltr minmax(0,1fr) auto: 168.9,31.1,168.9,31.1 > 300: 268.9,31.1,268.9,31.1 > 200: 168.9,31.1,168.9,31.1
+  ltr auto auto: 84.5,115.5,84.5,115.5 > 300: 134.5,165.5,134.5,165.5 > 200: 84.5,115.5,84.5,115.5
+  ltr 1fr: 200,200,200,200 > 300: 300,300,300,300 > 200: 200,200,200,200
+  rtl auto 1fr: 0,200,0,200 > 300: 0,300,0,300 > 200: 0,200,0,200
+  rtl 1fr auto: 168.9,31.1,168.9,31.1 > 300: 268.9,31.1,268.9,31.1 > 200: 168.9,31.1,168.9,31.1
+  rtl 1fr 1fr: 100,100,100,100 > 300: 150,150,150,150 > 200: 100,100,100,100
+  rtl 100px 1fr: 100,100,100,100 > 300: 100,200,100,200 > 200: 100,100,100,100
+  rtl minmax(0,1fr) auto: 168.9,31.1,168.9,31.1 > 300: 268.9,31.1,268.9,31.1 > 200: 168.9,31.1,168.9,31.1
+  rtl auto auto: 84.5,115.5,84.5,115.5 > 300: 134.5,165.5,134.5,165.5 > 200: 84.5,115.5,84.5,115.5
+  rtl 1fr: 200,200,200,200 > 300: 300,300,300,300 > 200: 200,200,200,200
+chromium head host 30px overflow:auto scrollWidth 64 scrolled 34 height 4 client 4 | outer 30 scrolled 0
+chromium head host 30px overflow:hidden scrollWidth 64 scrolled 34 height 4 client 4 | outer 30 scrolled 0
+chromium head host 30px overflow:clip scrollWidth 30 scrolled 0 height 4 client 4 | outer 30 scrolled 0
+chromium head host 100px overflow:auto scrollWidth 100 scrolled 0 height 4 client 4 | outer 100 scrolled 0
+firefox base GRID
+  ltr auto 1fr: 0,200,0,200 > 300: 0,300,0,300 > 200: 0,200,0,200
+  ltr 1fr auto: 166.4,33.6,166.4,33.6 > 300: 266.4,33.6,266.4,33.6 > 200: 166.4,33.6,166.4,33.6
+  ltr 1fr 1fr: 100,100,100,100 > 300: 150,150,150,150 > 200: 100,100,100,100
+  ltr 100px 1fr: 100,100,100,100 > 300: 100,200,100,200 > 200: 100,100,100,100
+  ltr minmax(0,1fr) auto: 166.4,33.6,166.4,33.6 > 300: 266.4,33.6,266.4,33.6 > 200: 166.4,33.6,166.4,33.6
+  ltr auto auto: 83.2,116.8,83.2,116.8 > 300: 133.2,166.8,133.2,166.8 > 200: 83.2,116.8,83.2,116.8
+  ltr 1fr: 200,200,200,200 > 300: 300,300,300,300 > 200: 200,200,200,200
+  rtl auto 1fr: 0,200,0,200 > 300: 0,300,0,300 > 200: 0,200,0,200
+  rtl 1fr auto: 166.4,33.6,166.4,33.6 > 300: 266.4,33.6,266.4,33.6 > 200: 166.4,33.6,166.4,33.6
+  rtl 1fr 1fr: 100,100,100,100 > 300: 150,150,150,150 > 200: 100,100,100,100
+  rtl 100px 1fr: 100,100,100,100 > 300: 100,200,100,200 > 200: 100,100,100,100
+  rtl minmax(0,1fr) auto: 166.4,33.6,166.4,33.6 > 300: 266.4,33.6,266.4,33.6 > 200: 166.4,33.6,166.4,33.6
+  rtl auto auto: 83.2,116.8,83.2,116.8 > 300: 133.2,166.8,133.2,166.8 > 200: 83.2,116.8,83.2,116.8
+  rtl 1fr: 200,200,200,200 > 300: 300,300,300,300 > 200: 200,200,200,200
+firefox base host 30px overflow:auto scrollWidth 30 scrolled 0 height 4 client 4 | outer 30 scrolled 0
+firefox base host 30px overflow:hidden scrollWidth 30 scrolled 0 height 4 client 4 | outer 30 scrolled 0
+firefox base host 30px overflow:clip scrollWidth 30 scrolled 0 height 4 client 4 | outer 30 scrolled 0
+firefox base host 100px overflow:auto scrollWidth 100 scrolled 0 height 4 client 4 | outer 100 scrolled 0
+firefox head GRID
+  ltr auto 1fr: 0,200,0,200 > 300: 0,300,0,300 > 200: 0,200,0,200
+  ltr 1fr auto: 166.4,33.6,166.4,33.6 > 300: 266.4,33.6,266.4,33.6 > 200: 166.4,33.6,166.4,33.6
+  ltr 1fr 1fr: 100,100,100,100 > 300: 150,150,150,150 > 200: 100,100,100,100
+  ltr 100px 1fr: 100,100,100,100 > 300: 100,200,100,200 > 200: 100,100,100,100
+  ltr minmax(0,1fr) auto: 166.4,33.6,166.4,33.6 > 300: 266.4,33.6,266.4,33.6 > 200: 166.4,33.6,166.4,33.6
+  ltr auto auto: 83.2,116.8,83.2,116.8 > 300: 133.2,166.8,133.2,166.8 > 200: 83.2,116.8,83.2,116.8
+  ltr 1fr: 200,200,200,200 > 300: 300,300,300,300 > 200: 200,200,200,200
+  rtl auto 1fr: 0,200,0,200 > 300: 0,300,0,300 > 200: 0,200,0,200
+  rtl 1fr auto: 166.4,33.6,166.4,33.6 > 300: 266.4,33.6,266.4,33.6 > 200: 166.4,33.6,166.4,33.6
+  rtl 1fr 1fr: 100,100,100,100 > 300: 150,150,150,150 > 200: 100,100,100,100
+  rtl 100px 1fr: 100,100,100,100 > 300: 100,200,100,200 > 200: 100,100,100,100
+  rtl minmax(0,1fr) auto: 166.4,33.6,166.4,33.6 > 300: 266.4,33.6,266.4,33.6 > 200: 166.4,33.6,166.4,33.6
+  rtl auto auto: 83.2,116.8,83.2,116.8 > 300: 133.2,166.8,133.2,166.8 > 200: 83.2,116.8,83.2,116.8
+  rtl 1fr: 200,200,200,200 > 300: 300,300,300,300 > 200: 200,200,200,200
+firefox head host 30px overflow:auto scrollWidth 64 scrolled 34 height 4 client 4 | outer 30 scrolled 0
+firefox head host 30px overflow:hidden scrollWidth 64 scrolled 34 height 4 client 4 | outer 30 scrolled 0
+firefox head host 30px overflow:clip scrollWidth 64 scrolled 0 height 4 client 4 | outer 30 scrolled 0
+firefox head host 100px overflow:auto scrollWidth 100 scrolled 0 height 4 client 4 | outer 100 scrolled 0
+webkit base GRID
+  ltr auto 1fr: 200,200,200,200 > 300: 0,300,0,300 > 200: 0,200,0,200
+  ltr 1fr auto: 200,33.5,200,33.5 > 300: 266.5,33.5,266.5,33.5 > 200: 166.5,33.5,166.5,33.5
+  ltr 1fr 1fr: 200,100,200,100 > 300: 150,150,150,150 > 200: 100,100,100,100
+  ltr 100px 1fr: 200,100,200,100 > 300: 100,200,100,200 > 200: 100,100,100,100
+  ltr minmax(0,1fr) auto: 200,33.5,200,33.5 > 300: 266.5,33.5,266.5,33.5 > 200: 166.5,33.5,166.5,33.5
+  ltr auto auto: 200,116.8,200,116.8 > 300: 133.2,166.8,133.2,166.8 > 200: 83.2,116.8,83.2,116.8
+  ltr 1fr: 200,200,200,200 > 300: 300,300,300,300 > 200: 200,200,200,200
+  rtl auto 1fr: 0,200,0,200 > 300: 0,300,0,300 > 200: 0,200,0,200
+  rtl 1fr auto: 166.5,33.5,166.5,33.5 > 300: 266.5,33.5,266.5,33.5 > 200: 166.5,33.5,166.5,33.5
+  rtl 1fr 1fr: 100,100,100,100 > 300: 150,150,150,150 > 200: 100,100,100,100
+  rtl 100px 1fr: 100,100,100,100 > 300: 100,200,100,200 > 200: 100,100,100,100
+  rtl minmax(0,1fr) auto: 166.5,33.5,166.5,33.5 > 300: 266.5,33.5,266.5,33.5 > 200: 166.5,33.5,166.5,33.5
+  rtl auto auto: 83.2,116.8,83.2,116.8 > 300: 133.2,166.8,133.2,166.8 > 200: 83.2,116.8,83.2,116.8
+  rtl 1fr: 200,200,200,200 > 300: 300,300,300,300 > 200: 200,200,200,200
+webkit base host 30px overflow:auto scrollWidth 30 scrolled 0 height 4 client 4 | outer 30 scrolled 0
+webkit base host 30px overflow:hidden scrollWidth 30 scrolled 0 height 4 client 4 | outer 30 scrolled 0
+webkit base host 30px overflow:clip scrollWidth 30 scrolled 0 height 4 client 4 | outer 30 scrolled 0
+webkit base host 100px overflow:auto scrollWidth 100 scrolled 0 height 4 client 4 | outer 100 scrolled 0
+webkit head GRID
+  ltr auto 1fr: 0,200,0,200 > 300: 0,300,0,300 > 200: 0,200,0,200
+  ltr 1fr auto: 166.5,33.5,166.5,33.5 > 300: 266.5,33.5,266.5,33.5 > 200: 166.5,33.5,166.5,33.5
+  ltr 1fr 1fr: 100,100,100,100 > 300: 150,150,150,150 > 200: 100,100,100,100
+  ltr 100px 1fr: 100,100,100,100 > 300: 100,200,100,200 > 200: 100,100,100,100
+  ltr minmax(0,1fr) auto: 166.5,33.5,166.5,33.5 > 300: 266.5,33.5,266.5,33.5 > 200: 166.5,33.5,166.5,33.5
+  ltr auto auto: 83.2,116.8,83.2,116.8 > 300: 133.2,166.8,133.2,166.8 > 200: 83.2,116.8,83.2,116.8
+  ltr 1fr: 200,200,200,200 > 300: 300,300,300,300 > 200: 200,200,200,200
+  rtl auto 1fr: 0,200,0,200 > 300: 0,300,0,300 > 200: 0,200,0,200
+  rtl 1fr auto: 166.5,33.5,166.5,33.5 > 300: 266.5,33.5,266.5,33.5 > 200: 166.5,33.5,166.5,33.5
+  rtl 1fr 1fr: 100,100,100,100 > 300: 150,150,150,150 > 200: 100,100,100,100
+  rtl 100px 1fr: 100,100,100,100 > 300: 100,200,100,200 > 200: 100,100,100,100
+  rtl minmax(0,1fr) auto: 166.5,33.5,166.5,33.5 > 300: 266.5,33.5,266.5,33.5 > 200: 166.5,33.5,166.5,33.5
+  rtl auto auto: 83.2,116.8,83.2,116.8 > 300: 133.2,166.8,133.2,166.8 > 200: 83.2,116.8,83.2,116.8
+  rtl 1fr: 200,200,200,200 > 300: 300,300,300,300 > 200: 200,200,200,200
+webkit head host 30px overflow:auto scrollWidth 64 scrolled 34 height 4 client 4 | outer 30 scrolled 0
+webkit head host 30px overflow:hidden scrollWidth 64 scrolled 34 height 4 client 4 | outer 30 scrolled 0
+webkit head host 30px overflow:clip scrollWidth 30 scrolled 0 height 4 client 4 | outer 30 scrolled 0
+webkit head host 100px overflow:auto scrollWidth 100 scrolled 0 height 4 client 4 | outer 100 scrolled 0
+
+## The first layout by the order of definition, and where Tab goes (../../probes/recheck/grid-order.mjs.txt)
+webkit base 1fr 1fr upgraded after the parse 200.0 | defined before 200.0 | inserted later 200.0
+webkit base auto 1fr upgraded after the parse 200.0 | defined before 200.0 | inserted later 200.0
+webkit base 100px 1fr upgraded after the parse 200.0 | defined before 200.0 | inserted later 200.0
+webkit head 1fr 1fr upgraded after the parse 100.0 | defined before 100.0 | inserted later 100.0
+webkit head auto 1fr upgraded after the parse 0.0 | defined before 0.0 | inserted later 0.0
+webkit head 100px 1fr upgraded after the parse 100.0 | defined before 100.0 | inserted later 100.0
+chromium base 1fr 1fr upgraded after the parse 100.0 | defined before 100.0 | inserted later 100.0
+chromium base auto 1fr upgraded after the parse 0.0 | defined before 0.0 | inserted later 0.0
+chromium base 100px 1fr upgraded after the parse 100.0 | defined before 100.0 | inserted later 100.0
+chromium head 1fr 1fr upgraded after the parse 100.0 | defined before 100.0 | inserted later 100.0
+chromium head auto 1fr upgraded after the parse 0.0 | defined before 0.0 | inserted later 0.0
+chromium head 100px 1fr upgraded after the parse 100.0 | defined before 100.0 | inserted later 100.0
+chromium base overflow:auto Tab from a goes to z
+chromium base overflow:hidden Tab from a goes to z
+chromium head overflow:auto Tab from a goes to m
+chromium head overflow:hidden Tab from a goes to z
+firefox base overflow:auto Tab from a goes to z
+firefox base overflow:hidden Tab from a goes to z
+firefox head overflow:auto Tab from a goes to m
+firefox head overflow:hidden Tab from a goes to z
+webkit base overflow:auto Tab from a goes to z
+webkit base overflow:hidden Tab from a goes to z
+webkit head overflow:auto Tab from a goes to z
+webkit head overflow:hidden Tab from a goes to z
+
+## The columns (../../probes/columns.mjs.txt)
+chromium base columns2 {"block":[600,98,600],"kids":["0,0,40","0,48,4","0,52,40","308,0,40","308,48,40"]}
+chromium base columns2_inavoid {"block":[600,104,600],"kids":["0,0,40","0,48,4","0,52,40","0,100,4","308,0,40","308,48,4","308,52,40","308,100,4"]}
+chromium base indet {"block":[600,98,600],"kids":["0,0,40","0,48,4","0,52,40","308,0,40","308,48,40"]}
+chromium base zoom125 {"block":[750,122.5,600],"kids":["0,0,50","0,60,5","0,65,50","385,0,50","385,60,50"]}
+chromium base car {"block":[600,168,600],"kids":["0,0,40","0,48,120","308,0,40","308,48,40","308,96,40"]}
+chromium head columns2 {"block":[600,98,600],"kids":["0,0,40","0,48,4","0,52,40","308,0,40","308,48,40"]}
+chromium head columns2_inavoid {"block":[600,104,600],"kids":["0,0,40","0,48,4","0,52,40","0,100,4","308,0,40","308,48,4","308,52,40","308,100,4"]}
+chromium head indet {"block":[600,98,600],"kids":["0,0,40","0,48,4","0,52,40","308,0,40","308,48,40"]}
+chromium head zoom125 {"block":[750,122.5,600],"kids":["0,0,50","0,60,5","0,65,50","385,0,50","385,60,50"]}
+chromium head car {"block":[600,168,600],"kids":["0,0,40","0,48,120","308,0,40","308,48,40","308,96,40"]}
+firefox base columns2 {"block":[600,96,600],"kids":["0,0,40","0,48,4","0,52,40","308,0,40","308,48,40"]}
+firefox base columns2_inavoid {"block":[600,104,600],"kids":["0,0,40","0,48,4","0,52,40","0,100,4","308,0,40","308,48,4","308,52,40","308,100,4"]}
+firefox base indet {"block":[600,96,600],"kids":["0,0,40","0,48,4","0,52,40","308,0,40","308,48,40"]}
+firefox base zoom125 {"block":[750,120,600],"kids":["0,0,50","0,60,5","0,65,50","385,0,50","385,60,50"]}
+firefox base car {"block":[600,168,600],"kids":["0,0,40","0,48,120","308,0,40","308,48,40","308,96,40"]}
+firefox head columns2 {"block":[600,96,600],"kids":["0,0,40","0,48,4","0,52,40","308,0,40","308,48,40"]}
+firefox head columns2_inavoid {"block":[600,104,600],"kids":["0,0,40","0,48,4","0,52,40","0,100,4","308,0,40","308,48,4","308,52,40","308,100,4"]}
+firefox head indet {"block":[600,96,600],"kids":["0,0,40","0,48,4","0,52,40","308,0,40","308,48,40"]}
+firefox head zoom125 {"block":[750,120,600],"kids":["0,0,50","0,60,5","0,65,50","385,0,50","385,60,50"]}
+firefox head car {"block":[600,168,600],"kids":["0,0,40","0,48,120","308,0,40","308,48,40","308,96,40"]}
+webkit base columns2 {"block":[600,98,600],"kids":["0,0,40","0,48,4","0,52,40","308,0,40","308,48,40"]}
+webkit base columns2_inavoid {"block":[600,104,600],"kids":["0,0,40","0,48,4","0,52,40","0,100,4","308,0,40","308,48,4","308,52,40","308,100,4"]}
+webkit base indet {"block":[600,98,600],"kids":["0,0,40","0,48,4","0,52,40","308,0,40","308,48,40"]}
+webkit base zoom125 {"block":[750,123,600],"kids":["0,0,50","0,60,5","0,65,50","385,0,50","385,60,50"]}
+webkit base car {"block":[600,156,600],"kids":["0,0,40","0,0,156","308,12,40","308,60,40","308,108,40"]}
+webkit head columns2 {"block":[600,98,600],"kids":["0,0,40","0,48,4","0,52,40","308,0,40","308,48,40"]}
+webkit head columns2_inavoid {"block":[600,104,600],"kids":["0,0,40","0,48,4","0,52,40","0,100,4","308,0,40","308,48,4","308,52,40","308,100,4"]}
+webkit head indet {"block":[600,98,600],"kids":["0,0,40","0,48,4","0,52,40","308,0,40","308,48,40"]}
+webkit head zoom125 {"block":[750,123,600],"kids":["0,0,50","0,60,5","0,65,50","385,0,50","385,60,50"]}
+webkit head car {"block":[600,156,600],"kids":["0,0,40","0,0,156","308,12,40","308,60,40","308,108,40"]}

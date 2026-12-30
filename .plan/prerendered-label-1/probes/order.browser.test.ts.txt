@@ -1,0 +1,29 @@
+/**
+ * The color at the centre of an empty filled field's control, which a page gives
+ * a background, with the outline painted first and with it in the tree's order.
+ */
+import { expect, it } from 'vitest';
+import { server } from 'vitest/browser';
+import '../../src/text-field/text-field.ts';
+import '../../src/text-field/multiline-text-field.ts';
+import { capture } from '../browser.ts';
+
+for (const tag of ['mx-text-field', 'mx-multiline-text-field'])
+  for (const order of ['-1', '0'])
+    it(tag + ' ' + order, async () => {
+      const sheet = document.createElement('style');
+      sheet.textContent = '.part::part(field){background:rgb(255 200 0)}';
+      const field = document.createElement(tag);
+      field.className = 'part';
+      field.style.inlineSize = '300px';
+      document.body.append(sheet, field);
+      const own = new CSSStyleSheet();
+      own.replaceSync('.notched-outline{order:' + order + ' !important}');
+      field.shadowRoot!.adoptedStyleSheets.push(own);
+      const image = await capture(field);
+      const at = (Math.floor(image.height / 2) * image.width + Math.floor(image.width / 2)) * 4;
+      console.log('@@' + JSON.stringify({ engine: server.browser, kind: 'order', name: tag + ', order ' + order, value: [...image.data.slice(at, at + 4)].join(' ') }));
+      sheet.remove();
+      field.remove();
+      expect(1).toBe(1);
+    });

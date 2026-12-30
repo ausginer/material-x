@@ -1,0 +1,49 @@
+// The name that Chromium's accessibility tree gives a control whose label slot
+// has nothing to read, beside a <label for> or an aria-label. Copy it to
+// packages/material-x/tests/zz-label.browser.test.ts and run it there with
+// MX_TEST_ENGINES=chromium. It fails on purpose, and its message has the readings.
+import { it } from 'vitest';
+import { commands } from 'vitest/browser';
+import '../src/select/select.ts';
+import '../src/slider/slider.ts';
+import '../src/text-field/text-field.ts';
+
+const CONTENTS = {
+  nothing: '',
+  'an empty element': '<span slot="label"></span>',
+  'an element with a space': '<span slot="label"> </span>',
+  'an element with text': '<span slot="label">Own</span>',
+  'forwarded, nothing': '<slot name="label" slot="label"></slot>',
+  'forwarded, white space': '<slot name="label" slot="label"> </slot>',
+  'forwarded, an empty element':
+    '<slot name="label" slot="label"><span></span></slot>',
+};
+
+const flat = (node: any): any[] => [node, ...node.children.flatMap(flat)];
+
+it('reads', async () => {
+  const out: string[] = [];
+
+  for (const tag of ['mx-slider', 'mx-select', 'mx-text-field']) {
+    for (const source of ['<label for>', 'aria-label']) {
+      for (const [content, html] of Object.entries(CONTENTS)) {
+        const wrapper = document.createElement('div');
+        wrapper.id = 'fixture';
+        wrapper.attachShadow({ mode: 'open' });
+        document.body.replaceChildren(wrapper);
+        wrapper.shadowRoot!.innerHTML =
+          source === 'aria-label'
+            ? `<${tag} aria-label="Aria">${html}</${tag}>`
+            : `<label for="s">Page</label><${tag} id="s">${html}</${tag}>`;
+        await new Promise((resolve) => setTimeout(resolve, 60));
+        const tree = await commands.readAccessibilityTree('#fixture', true);
+        const names = flat(tree)
+          .filter(({ role }) => /slider|combobox|textbox/i.test(role))
+          .map(({ role, name }) => `${role} ${JSON.stringify(name)}`);
+        out.push(`${tag} | ${source} | ${content} | ${names.join(', ')}`);
+      }
+    }
+  }
+
+  throw new Error(`READINGS\n${out.join('\n')}\nEND`);
+});

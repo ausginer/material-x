@@ -1,0 +1,34 @@
+The mutations of the third recheck at 5848d465d, 2026-12-28, in slot q, one engine after another. The numbers are the failing rows of the file.
+C, W and H-no-release are by .plan/carousel-1/probes/witnesses.mjs. V are mine, with the edits below. A dash is an engine that it wasn't run in.
+
+C39a the forced color of a disabled item is on its edge alone                          chromium  3  firefox  4  webkit  -  of 29
+C39b only a button item has the forced color on its text                               chromium  2  firefox  2  webkit  -  of 29
+C39c only a link item has the forced color on its text                                 chromium  1  firefox  2  webkit  -  of 29
+C40a the edge is a border of the item's box                                            chromium  2  firefox  2  webkit  -  of 29
+C40b the edge is an outline inside the item's box                                      chromium 10  firefox 10  webkit  -  of 29
+C9   the label leaves the tree when it fades                                           chromium  1  firefox  0  webkit  0  of 22, whose row runs in Chromium alone
+W5   a hidden slot hides only what is assigned to it itself                            chromium  2  firefox  2  webkit  2  of 116
+W6   the neighbors of a pressed item are counted with the items of a hidden slot       chromium  2  firefox  2  webkit  2  of 116
+H-no-release  a join doesn't run the release of the parent that holds the child        chromium  7  firefox  7  webkit  7  of 11
+
+The row on moved children, tests/parent-child-sequences, in Chromium, 11 links:
+V1 a release takes back no value                                                       8 fail, among them the carousel (3 sequences); the chip set and the two toolbars pass
+V4 no slotchange is read                                                               11 fail (the carousel, the chip set and each toolbar by 58 sequences)
+H-no-update  a release doesn't run the former parent's update                          0 fail
+V5 H-no-update, and giveTo gives also to a child that another parent holds             0 fail
+V2 giveTo gives also to a child that another parent holds                              0 fail
+
+The same three of the row's plan and V1, in Chromium, with tests/parent-child*, roving-children, forwarded-children, carousel/, chip/, toolbar/, button-group/ and tabs/
+without the visual rows, 1722 rows:
+H-no-update    0 fail
+H-stale-list  18 fail: 7 parent-child-sequences, 9 parent-child, 2 button-group-leave
+H-no-release  18 fail: 7 parent-child-sequences, 9 parent-child, 2 button-group-leave
+V1            50 fail: 8 parent-child-sequences, 18 parent-child, 1 forwarded-children, 17 button-group, 6 toolbar. They name the carousel, the chips and both toolbars.
+
+The edits of V1 to V5, in packages/material-x/src/core/utils/:
+V1  useChildContext.ts   handlers[name]?.(undefined, values[name]);  removed from withdraw()
+V2  useChildren.ts       if (held.has(child)) { context.get(child)!.give(values); }  ->  context.get(child)!.give(values);
+V4  useChildren.ts       slot.addEventListener('slotchange', read);  removed
+V5  useChildren.ts       V2's, and update?.(children);  removed from release()
+H-stale-list  useChildren.ts  the first two statements of release() removed
+useChildren.ts, useChildContext.ts and Holder.ts are the same files on origin/main.

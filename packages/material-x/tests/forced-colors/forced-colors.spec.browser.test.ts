@@ -9,9 +9,12 @@ import '../../src/button/split-button.ts';
 import '../../src/button/switch-button.ts';
 import '../../src/button/switch-icon-button.ts';
 import '../../src/card/card.ts';
+import '../../src/chip/assist-chip.ts';
+import '../../src/chip/input-chip.ts';
 import '../../src/checkbox/checkbox.ts';
 import '../../src/fab/fab.ts';
 import '../../src/fab/link-fab.ts';
+import '../../src/fab-menu/fab-menu.ts';
 import '../../src/icon/icon.ts';
 import '../../src/list/list-button-item.ts';
 import '../../src/list/list-item.ts';
@@ -35,6 +38,7 @@ import {
   slotChanged,
   nextFrame,
   resolveComputed,
+  settleAnimations,
 } from '../browser.ts';
 
 /**
@@ -309,6 +313,149 @@ describe.skipIf(server.browser === 'webkit')(
         await force(part);
 
         expect(getComputedStyle(part).outlineStyle).toBe('none');
+      });
+    });
+
+    describe("a page's <svg> in an icon slot (#1171)", () => {
+      /** The color that is painted at the center of the slotted icon. */
+      const readPainted = async (icon: Element): Promise<string> => {
+        const frame = icon.parentElement!.parentElement!;
+        const { data, width, height } = await capture(frame);
+        const box = frame.getBoundingClientRect();
+        const { left, top, right, bottom } = icon.getBoundingClientRect();
+        const x = Math.floor(
+          (((left + right) / 2 - box.left) * width) / box.width,
+        );
+        const y = Math.floor(
+          (((top + bottom) / 2 - box.top) * height) / box.height,
+        );
+        const [red, green, blue] = data.subarray((y * width + x) * 4);
+
+        return `rgb(${red}, ${green}, ${blue})`;
+      };
+
+      it.each([
+        ['mx-fab', '', 'icon'],
+        ['mx-fab', 'disabled', 'icon'],
+        ['mx-icon-button', '', ''],
+        ['mx-button', '', 'icon'],
+        ['mx-button', 'disabled', 'icon'],
+        ['mx-switch-button', 'checked', 'icon'],
+        ['mx-assist-chip', '', 'icon'],
+        ['mx-assist-chip', 'disabled', 'icon'],
+        ['mx-input-chip', '', 'icon'],
+      ])(
+        'should paint it in %s %s in the color of an mx-icon there',
+        async (tag, attributes, slot) => {
+          const element = await mount(
+            `<${tag} ${attributes} aria-label="Check"></${tag}>`,
+          );
+          const icon = document.createElement('mx-icon');
+          const svg = document.createElementNS(
+            'http://www.w3.org/2000/svg',
+            'svg',
+          );
+          svg.setAttribute('viewBox', '0 0 24 24');
+          svg.setAttribute('width', '24');
+          svg.setAttribute('height', '24');
+          svg.setAttribute('fill', 'currentColor');
+          svg.innerHTML = '<path d="M0 0h24v24H0z"/>';
+          icon.slot = slot;
+          svg.setAttribute('slot', slot);
+          element.append(icon);
+          await force(icon);
+          const { color } = getComputedStyle(icon);
+          icon.replaceWith(svg);
+          await force(svg.assignedSlot!);
+
+          // The `<svg>` is in the page's tree, where `force` finishes nothing.
+          for (const animation of svg.getAnimations()) {
+            animation.finish();
+          }
+
+          expect(await readPainted(svg)).toBe(color);
+        },
+      );
+
+      it.each([
+        ['mx-switch-button', 'icon'],
+        ['mx-switch-icon-button', ''],
+      ] as const)(
+        'should have the color of an mx-icon there while %s becomes checked',
+        async (tag, slot) => {
+          await commands.emulateForcedColors(true);
+          const readInTransition = async (icon: string): Promise<string> => {
+            const element = (await mount(
+              `<${tag} aria-label="Check">${icon}</${tag}>`,
+            )) as HTMLElementTagNameMap[typeof tag];
+            const slotted = element.firstElementChild!;
+            slotted.slot = slot;
+            await settleAnimations(element);
+            element.checked = true;
+            const [transition] = slotted.getAnimations();
+            transition!.pause();
+            transition!.currentTime = 50;
+
+            return getComputedStyle(slotted).color;
+          };
+
+          expect(
+            await readInTransition(
+              '<svg viewBox="0 0 24 24" fill="currentColor"></svg>',
+            ),
+          ).toBe(await readInTransition('<mx-icon>check</mx-icon>'));
+        },
+      );
+    });
+
+    describe('a FAB menu', () => {
+      /** Opens the FAB menu, and returns its button. */
+      const openMenu = (element: HTMLElement): HTMLElement => {
+        const fab = host(element.shadowRoot!.querySelector('mx-fab')!);
+        fab.click();
+        // The focus indicator would replace the edge.
+        fab.blur();
+
+        return fab;
+      };
+      const html = `<mx-fab-menu aria-label="Actions" style="position: fixed; right: 16px; bottom: 16px">${ICON}<mx-fab-menu-item>Edit</mx-fab-menu-item></mx-fab-menu>`;
+
+      it.each([
+        {
+          name: "mx-fab-menu's closed button",
+          html,
+          part: (element) => host(element.shadowRoot!.querySelector('mx-fab')!),
+        },
+        { name: "mx-fab-menu's open button", html, part: openMenu },
+        {
+          name: 'mx-fab-menu-item',
+          html,
+          part(element) {
+            openMenu(element);
+
+            return host(element.querySelector('mx-fab-menu-item')!);
+          },
+        },
+      ] satisfies Case[])(
+        'should give $name a 1px CanvasText edge inset by 1px',
+        async (testCase) => {
+          const { part } = await mountCase(testCase);
+          await force(part);
+
+          expect([
+            ...readEdge(part),
+            getComputedStyle(part).outlineOffset,
+          ]).toEqual([...edge('CanvasText'), '-1px']);
+        },
+      );
+
+      it("should draw mx-fab-menu's close icon in the text color of its button", async () => {
+        const element = await mount(html);
+        await force(openMenu(element));
+
+        expect(
+          getComputedStyle(element.shadowRoot!.querySelector('.glyph')!).fill,
+        ).toBe(resolveComputed('color', 'ButtonText'));
       });
     });
 

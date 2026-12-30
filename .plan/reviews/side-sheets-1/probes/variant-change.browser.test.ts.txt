@@ -1,0 +1,252 @@
+import '../../src/text-field/text-field.ts';
+import { afterEach, describe, expect, it } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import { nextFrame } from '../browser.ts';
+import { animations, boxOf, closingAt, createButton, createSheet, deepActiveElement, finish, hasBox, open, start, VARIANTS, WINDOW, type Sheet } from './side-sheet.fixtures.ts';
+
+const out = (name: string, value: unknown) => { console.log('PROBE|' + server.browser + '|' + name + '|' + JSON.stringify(value)); };
+const nameOf = (e: Element | null) => e ? e.localName + (e.id ? '#' + e.id : '') + (e.className ? '.' + e.className : '') : null;
+afterEach(async () => { await commands.pointerRelease().catch(() => {}); });
+
+class Plain extends HTMLElement { constructor() { super(); this.attachShadow({ mode: 'open' }).innerHTML = '<input id="a" value="abcdef"><input id="b" value="abcdef">'; } }
+class Delegating extends HTMLElement { constructor() { super(); this.attachShadow({ mode: 'open', delegatesFocus: true }).innerHTML = '<input id="a" value="abcdef"><input id="b" value="abcdef">'; } }
+customElements.define('probe-plain', Plain);
+customElements.define('probe-delegating', Delegating);
+
+function attempt(action: () => void): string | null { try { action(); return null; } catch (e) { return String(e); } }
+
+describe.each(VARIANTS)('to %s', (variant, modal) => {
+  it.each(['probe-plain', 'probe-delegating'])('focus in the shadow tree of %s', async (tag) => {
+    const el = document.createElement(tag);
+    const sheet = await createSheet({ content: [el] });
+    await open(sheet, !modal);
+    const b = el.shadowRoot!.querySelector<HTMLInputElement>('#b')!;
+    b.focus(); b.setSelectionRange(2, 2);
+    const before = nameOf(deepActiveElement());
+    const thrown = attempt(() => start(sheet, modal));
+    await nextFrame();
+    out('shadow ' + tag + ' to ' + variant, { before, after: nameOf(deepActiveElement()), thrown, caret: b.selectionStart });
+  });
+
+  it('focus in an iframe', async () => {
+    const frame = document.createElement('iframe');
+    frame.srcdoc = '<input id=x value=abcdef>';
+    const loaded = new Promise((r) => frame.addEventListener('load', r, { once: true }));
+    const sheet = await createSheet({ content: [frame], close: false });
+    await loaded;
+    await open(sheet, !modal);
+    const early = nameOf(document.activeElement);
+    (document.activeElement as HTMLElement).blur();
+    frame.contentDocument!.querySelector('input')!.focus();
+    await nextFrame();
+    const before = [nameOf(document.activeElement), nameOf(frame.contentDocument!.activeElement)];
+    const thrown = attempt(() => start(sheet, modal));
+    await nextFrame();
+    out('iframe to ' + variant, { early, before, after: [nameOf(document.activeElement), nameOf(frame.contentDocument!.activeElement)], thrown, open: sheet.host.open, modal: sheet.dialog.matches(':modal'), closedby: sheet.dialog.getAttribute('closedby'), animations: animations(sheet).length });
+  });
+
+  it('focus in an iframe that never fired focusin', async () => {
+    const frame = document.createElement('iframe');
+    frame.srcdoc = '<input id=x value=abcdef>';
+    const loaded = new Promise((r) => frame.addEventListener('load', r, { once: true }));
+    const sheet = await createSheet({ content: [frame], close: false });
+    await loaded;
+    if (modal) sheet.host.show({ initial: true }); else await open(sheet, true);
+    await nextFrame();
+    const { left, top } = frame.getBoundingClientRect();
+    await commands.pointerPress(left + 40, top + 18);
+    await commands.pointerRelease();
+    await nextFrame();
+    const before = [nameOf(document.activeElement), nameOf(frame.contentDocument!.activeElement)];
+    const thrown = attempt(() => start(sheet, modal));
+    await nextFrame();
+    out('iframe by a click, to ' + variant, { before, after: [nameOf(document.activeElement), nameOf(frame.contentDocument!.activeElement)], thrown, open: sheet.host.open, modal: sheet.dialog.matches(':modal'), closedby: sheet.dialog.getAttribute('closedby'), animations: animations(sheet).length });
+  });
+
+  it('a rich text, a textarea, a text field', async () => {
+    const rich = document.createElement('div');
+    rich.contentEditable = 'true'; rich.textContent = 'abcdef';
+    const area = document.createElement('textarea'); area.value = 'abcdef';
+    const field = document.createElement('mx-text-field'); (field as any).value = 'abcdef'; field.setAttribute('label', 'Name');
+    const sheet = await createSheet({ content: [rich, area, field] });
+    const result: Record<string, unknown> = {};
+    await open(sheet, !modal);
+    rich.focus(); getSelection()!.collapse(rich.firstChild, 2);
+    start(sheet, modal); await nextFrame();
+    result['rich'] = [document.activeElement === rich, getSelection()!.anchorOffset, rich.contains(getSelection()!.anchorNode)];
+    start(sheet, !modal); await nextFrame();
+    area.focus(); area.setSelectionRange(1, 3);
+    start(sheet, modal); await nextFrame();
+    result['area'] = [document.activeElement === area, area.selectionStart, area.selectionEnd];
+    start(sheet, !modal); await nextFrame();
+    field.focus();
+    const input = field.shadowRoot!.querySelector<HTMLInputElement>('input')!;
+    input.setSelectionRange(2, 2);
+    start(sheet, modal); await nextFrame();
+    result['field'] = [nameOf(document.activeElement), nameOf(deepActiveElement()), input.selectionStart];
+    out('fields to ' + variant, result);
+  });
+
+  it('events that the field and the opener get', async () => {
+    const input = document.createElement('input');
+    const sheet = await createSheet({ content: [input] });
+    await open(sheet, !modal);
+    input.focus();
+    await userEvent.keyboard('abc');
+    const log: string[] = [];
+    for (const [n, e] of [['field', input], ['opener', sheet.opener]] as const)
+      for (const t of ['focus', 'blur', 'change', 'input']) e.addEventListener(t, () => log.push(n + ':' + t));
+    start(sheet, modal); await nextFrame();
+    out('events to ' + variant, log);
+  });
+
+  it('focus on the scroller and the dialog', async () => {
+    const text = document.createElement('div'); text.style.blockSize = '2000px';
+    const sheet = await createSheet({ content: [text] });
+    await open(sheet, !modal);
+    sheet.host.querySelector<HTMLElement>('[slot=close]')!.focus();
+    await userEvent.keyboard('{Tab}');
+    const before = nameOf(deepActiveElement());
+    start(sheet, modal); await nextFrame();
+    const after = nameOf(deepActiveElement());
+    sheet.dialog.focus();
+    const d1 = nameOf(deepActiveElement());
+    start(sheet, !modal); await nextFrame();
+    out('scroller to ' + variant, { before, after, d1, d2: nameOf(deepActiveElement()) });
+  });
+
+  it('a page dialog over the sheet at the change', async () => {
+    for (const place of ['page', 'slotted'] as const) {
+      const sheet = await createSheet();
+      const confirm = document.createElement('dialog');
+      confirm.id = 'confirm';
+      confirm.style.cssText = 'position: fixed; inset: auto 20px 20px auto; margin: 0; inline-size: 200px; block-size: 200px; border: 0; padding: 0; background: rgb(0 200 0)';
+      const yes = createButton('Yes'); yes.id = 'yes'; confirm.append(yes);
+      (place === 'page' ? document.body : sheet.host).append(confirm);
+      await open(sheet, !modal);
+      confirm.showModal(); yes.focus();
+      const before = [nameOf(deepActiveElement()), nameOf(document.elementFromPoint(WINDOW.width - 100, WINDOW.height - 60))];
+      const thrown = attempt(() => start(sheet, modal));
+      await nextFrame();
+      const after = [nameOf(deepActiveElement()), nameOf(document.elementFromPoint(WINDOW.width - 100, WINDOW.height - 60))];
+      yes.focus();
+      out('confirm, ' + place + ', to ' + variant, { before, after, thrown, canFocus: document.activeElement === yes, confirmOpen: confirm.open, sheet: [sheet.host.open, sheet.dialog.matches(':modal')] });
+      confirm.close(); sheet.host.close(); sheet.row.remove();
+      await nextFrame();
+    }
+  });
+
+  it('an endless animation in the sheet', async () => {
+    const style = document.createElement('style');
+    style.textContent = '@keyframes probe-spin { to { rotate: 360deg } } .spin { animation: probe-spin 1s linear infinite; inline-size: 20px; block-size: 20px; background: red }';
+    document.head.append(style);
+    const spin = document.createElement('div'); spin.className = 'spin';
+    const sheet = await createSheet({ content: [spin] });
+    const all = () => sheet.layer.getAnimations({ subtree: true }).length - animations(sheet).length;
+    const t1 = attempt(() => modal ? sheet.host.showModal() : sheet.host.show({ initial: true }));
+    const included = all();
+    for (const a of animations(sheet)) a.finish();
+    const t2 = attempt(() => start(sheet, !modal));
+    const t3 = attempt(() => start(sheet, modal));
+    await nextFrame();
+    sheet.host.close();
+    await new Promise((r) => setTimeout(r, 1500));
+    out('endless animation ' + variant, { included, t1, t2, t3, boxAfterClosing: hasBox(sheet), spinning: spin.getAnimations()[0]?.playState ?? null });
+    style.remove();
+  });
+
+  it('rtl, detached at the change', async () => {
+    const r: unknown[] = [];
+    for (const detached of [false, true]) {
+      const sheet = await createSheet({ dir: 'rtl', detached });
+      await open(sheet, !modal);
+      const a = boxOf(sheet).toJSON();
+      start(sheet, modal);
+      const b = boxOf(sheet).toJSON();
+      r.push([a.left, a.right, a.top, a.bottom, b.left, b.right, b.top, b.bottom, animations(sheet).length]);
+      sheet.host.close(); sheet.row.remove();
+    }
+    out('rtl to ' + variant, r);
+  });
+
+  it('closing, then the other method, then back: events', async () => {
+    const sheet = await createSheet();
+    await open(sheet, !modal);
+    sheet.host.close(); start(sheet, modal); start(sheet, !modal); start(sheet, modal);
+    await nextFrame(); await nextFrame();
+    const mid = [...sheet.events];
+    sheet.host.close('x');
+    await nextFrame(); await nextFrame();
+    out('close and change to ' + variant, { mid, end: sheet.events, value: sheet.host.returnValue, focus: nameOf(document.activeElement) });
+  });
+
+  it('a change while hidden', async () => {
+    const sheet = await createSheet();
+    await open(sheet, !modal);
+    sheet.first.focus();
+    sheet.host.hidden = true;
+    const thrown = attempt(() => start(sheet, modal));
+    await nextFrame();
+    sheet.host.hidden = false;
+    await finish(sheet);
+    out('hidden to ' + variant, { thrown, open: sheet.host.open, modal: sheet.dialog.matches(':modal'), focus: nameOf(deepActiveElement()), box: boxOf(sheet).width, events: sheet.events });
+  });
+});
+
+it('Escape and Tab after a change to modal', async () => {
+  const sheet = await createSheet();
+  await open(sheet, false);
+  start(sheet, true); await nextFrame();
+  await userEvent.keyboard('{Escape}');
+  await nextFrame(); await nextFrame();
+  out('Escape after a change to modal', { open: sheet.host.open, events: sheet.events, focus: nameOf(document.activeElement) });
+});
+
+it('Escape after two changes, focus on nothing', async () => {
+  const sheet = await createSheet();
+  await open(sheet, true);
+  start(sheet, false); start(sheet, true); await nextFrame();
+  await userEvent.keyboard('{Escape}');
+  await nextFrame(); await nextFrame();
+  out('Escape after modal, standard, modal', { open: sheet.host.open, events: sheet.events });
+});
+
+it('show() of an open modal sheet in another popover beforetoggle', async () => {
+  const sheet = await createSheet();
+  await open(sheet, true);
+  const popover = document.createElement('div'); popover.popover = 'manual'; sheet.host.append(popover); popover.showPopover();
+  await new Promise((resolve) => { popover.addEventListener('toggle', resolve, { once: true }); });
+  let thrown: string | null = 'none';
+  popover.addEventListener('beforetoggle', () => { thrown = attempt(() => sheet.host.show()); }, { once: true });
+  const outer = attempt(() => popover.hidePopover());
+  await nextFrame();
+  out('show() in beforetoggle of a closing popover', { thrown, outer, open: sheet.host.open, modal: sheet.dialog.matches(':modal'), layer: sheet.layer.matches(':popover-open'), inert: sheet.dialog.inert, events: sheet.events, box: boxOf(sheet).toJSON() });
+});
+
+describe.skipIf(!('moveBefore' in Element.prototype)).each(VARIANTS)('moveBefore during closing', (variant, modal) => {
+  it('ends', async () => {
+    const sheet = await createSheet();
+    const place = document.createElement('div'); place.style.cssText = sheet.row.style.cssText; document.body.append(place); place.getBoundingClientRect();
+    await open(sheet, modal);
+    sheet.host.close();
+    await closingAt(sheet, 50);
+    (place as any).moveBefore(sheet.host, null);
+    const at = [hasBox(sheet), animations(sheet).length];
+    await finish(sheet); await nextFrame();
+    out('moveBefore while closing ' + variant, { at, box: hasBox(sheet), events: sheet.events, layer: sheet.layer.matches(':popover-open') });
+  });
+  it('keeps focus and changes', async () => {
+    const sheet = await createSheet();
+    const place = document.createElement('div'); place.style.cssText = sheet.row.style.cssText; document.body.append(place); place.getBoundingClientRect();
+    await open(sheet, modal);
+    sheet.first.focus();
+    (place as any).moveBefore(sheet.host, null);
+    const f = nameOf(document.activeElement);
+    const o = sheet.host.open;
+    if (o) start(sheet, !modal);
+    await nextFrame();
+    const g = nameOf(document.activeElement);
+    sheet.host.close(); await nextFrame();
+    out('moveBefore then change, from ' + variant, { f, o, g, back: document.activeElement === sheet.opener, events: sheet.events });
+  });
+});

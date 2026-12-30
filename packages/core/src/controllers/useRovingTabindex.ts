@@ -29,7 +29,8 @@ export type RovingEnd = 'first' | 'last';
 export interface RovingTabindexOptions<T extends HTMLElement> {
   /**
    * Returns the component's current item, such as its selected one, or nothing.
-   * It is called with the items each time the tab stop is chosen.
+   * It is called with the items each time the tab stop is chosen, except while
+   * the tab stop goes to an item that has focus and can take it.
    */
   readonly getCurrent?: (items: readonly T[]) => T | null | undefined;
   /**
@@ -67,34 +68,91 @@ export interface RovingTabindexOptions<T extends HTMLElement> {
 }
 
 /**
- * Says that the component's items, its current item, or an item's `hidden` or
- * `disabled` may have changed. The tab stop is chosen again in a microtask,
+ * Says that the component's items, its current item, an item's `hidden` or
+ * `disabled`, or the `hidden` of a `<slot>` that passes items on may have
+ * changed. The tab stop is chosen again in a microtask,
  * once for all the calls of one task.
  */
 export type RovingTabStopUpdate = () => void;
 
-function canTakeFocus(item: HTMLElement, host: ControlledElement): boolean {
-  if (item.hasAttribute('disabled')) {
-    return false;
-  }
+/**
+ * The slots that pass elements on to `host` from outside it, each under the
+ * elements that are assigned to it: the slots in the host's light tree, which a
+ * page's own element that wraps the host has there, and the slots of further
+ * wrappers in what those pass on. It reads from the host down, because an
+ * element's `assignedSlot` is `null` in a wrapper with a closed shadow root. A
+ * slot outside any shadow tree has no assigned elements.
+ */
+function getForwardedSlots(
+  host: Element,
+): ReadonlyMap<Element, HTMLSlotElement> {
+  const slots = new Map<Element, HTMLSlotElement>();
 
-  // The item and the elements between it and the host. A nested item's
-  // computed `display` isn't `none` when only an ancestor's is.
-  for (
-    let element: HTMLElement | null = item;
-    element && element !== host;
-    element = element.parentElement
-  ) {
-    // `hidden` is read first because it is never stale: an engine can keep the
-    // former computed `display` in a subtree that isn't rendered. The computed
-    // `display` is empty while the host is out of the document, and the item
-    // counts then.
-    if (element.hidden || getComputedStyle(element).display === 'none') {
+  const readSlot = (slot: HTMLSlotElement) => {
+    for (const element of slot.assignedElements()) {
+      slots.set(element, slot);
+
+      if (element instanceof HTMLSlotElement) {
+        readSlot(element);
+      }
+
+      readDescendants(element);
+    }
+  };
+
+  const readDescendants = (element: Element) => {
+    element.querySelectorAll('slot').forEach(readSlot);
+  };
+
+  readDescendants(host);
+
+  return slots;
+}
+
+/**
+ * Returns the function that says whether an item of `host` can take focus, or,
+ * with `ignoresDisplay`, whether its attributes and those of the elements
+ * around it let it. It reads the forwarded slots at most once, and only for an
+ * item that isn't the host's descendant, so use it within one operation.
+ */
+function createFocusCheck(
+  host: ControlledElement,
+  ignoresDisplay = false,
+): (item: HTMLElement) => boolean {
+  let slots: ReadonlyMap<Element, HTMLSlotElement> | undefined;
+
+  return (item) => {
+    if (item.hasAttribute('disabled')) {
       return false;
     }
-  }
 
-  return true;
+    if (!host.contains(item)) {
+      slots ??= getForwardedSlots(host);
+    }
+
+    // The item and the elements between it and the host. A nested item's
+    // computed `display` isn't `none` when only an ancestor's is. An item that
+    // a wrapper passes on isn't a descendant of the host, and the way goes
+    // through the slot that passes it on.
+    for (
+      let element: HTMLElement | null = item;
+      element && element !== host;
+      element = slots?.get(element) ?? element.parentElement
+    ) {
+      // `hidden` is read first because it is never stale: an engine can keep the
+      // former computed `display` in a subtree that isn't rendered. The computed
+      // `display` is empty while the host is out of the document, and the item
+      // counts then.
+      if (
+        element.hidden ||
+        (!ignoresDisplay && getComputedStyle(element).display === 'none')
+      ) {
+        return false;
+      }
+    }
+
+    return true;
+  };
 }
 
 // Don't hijack modified key combos; let the browser handle them.
@@ -135,7 +193,7 @@ class RovingItems<T extends HTMLElement> {
    * that adds it.
    */
   refresh(focused: T | undefined): void {
-    if (focused && canTakeFocus(focused, this.#host)) {
+    if (focused && createFocusCheck(this.#host)(focused)) {
       this.#chosen = focused;
     } else if (this.#chosen && !this.#getItems().includes(this.#chosen)) {
       this.#chosen = undefined;
@@ -146,7 +204,7 @@ class RovingItems<T extends HTMLElement> {
    * The items that can take focus.
    */
   get eligible(): readonly T[] {
-    return this.#getItems().filter((item) => canTakeFocus(item, this.#host));
+    return this.#getItems().filter(createFocusCheck(this.#host));
   }
 
   /**
@@ -199,22 +257,36 @@ class RovingItems<T extends HTMLElement> {
   }
 
   /**
-   * The tab stop: the focused item, else `current`, else the item that focus
-   * was in last, else the first, among the items that can take focus.
+   * The tab stop: the focused item, else the current one, else the item that
+   * focus was in last, else the first, among the items that can take focus. When
+   * there is none, the same choice, without the focused item, among those that a
+   * computed `display` alone hides.
    */
   getTabStop(
     focused: T | undefined,
     getCurrent?: (items: readonly T[]) => T | null | undefined,
   ): T | undefined {
     const items = this.#getItems();
+    const canTakeFocus = createFocusCheck(this.#host);
 
-    // The search stops at the first that can take focus, because each answer
-    // reads a computed style.
+    if (focused && canTakeFocus(focused)) {
+      return focused;
+    }
+
+    const preferred = [getCurrent?.(items), this.#chosen];
+    // The search stops at the first that passes, because each answer can read a
+    // computed style.
+    const findFirst = (check: (item: T) => boolean) =>
+      preferred.find(
+        (item): item is T => !!item && items.includes(item) && check(item),
+      ) ?? items.find(check);
+
+    // An engine can keep the former computed `display` of an item that is shown
+    // again in a subtree that isn't rendered. Such an item needs its tab stop
+    // once the subtree is rendered, and nothing tells it from an item that a
+    // style hides, on which a tab stop does nothing.
     return (
-      [focused, getCurrent?.(items), this.#chosen].find(
-        (item): item is T =>
-          !!item && items.includes(item) && canTakeFocus(item, this.#host),
-      ) ?? items.find((item) => canTakeFocus(item, this.#host))
+      findFirst(canTakeFocus) ?? findFirst(createFocusCheck(this.#host, true))
     );
   }
 
@@ -225,8 +297,9 @@ class RovingItems<T extends HTMLElement> {
    * goes to its neighbor.
    */
   step(from: T, step: -1 | 1, stops: boolean): T | undefined {
+    const canTakeFocus = createFocusCheck(this.#host);
     const places = this.#getItems().filter(
-      (item) => item === from || canTakeFocus(item, this.#host),
+      (item) => item === from || canTakeFocus(item),
     );
     const index = places.indexOf(from) + step;
 
@@ -236,9 +309,7 @@ class RovingItems<T extends HTMLElement> {
 
     const target = places.at(index % places.length);
 
-    return target === from && !canTakeFocus(from, this.#host)
-      ? undefined
-      : target;
+    return target === from && !canTakeFocus(from) ? undefined : target;
   }
 }
 
@@ -248,27 +319,33 @@ class RovingItems<T extends HTMLElement> {
  *
  * The items are the elements that `getItems` returns, in tree order, from the
  * host's slots or its shadow tree. The controller calls it at each choice of the
- * tab stop and at each key, reads no slot and observes nothing. A component
- * whose items are the elements of a slot gets the function from
+ * tab stop and at each key, finds no item in a slot itself and observes nothing.
+ * A component whose items are the elements of a slot gets the function from
  * `trackSlottedItems` in `@ydinjs/core/utils/slottedItems.js`.
  *
  * An item can take focus when it has no `disabled` attribute, and neither it
  * nor an element between it and the host has a `hidden` attribute or a computed
- * `display` of `none`. Exactly one item that can take focus is the tab stop,
- * or none when no item can. By default, the controller gives the tab stop
- * `tabIndex` 0 and every other item -1. An element that stops being an item
- * then gets back the `tabindex` attribute that it had before the controller
- * first wrote on it, or none, at the next choice that the component asks for.
+ * `display` of `none`. For an item that a page's own element around the host
+ * passes on, the `<slot>` that does so is such an element, with an open or a
+ * closed shadow root. At most one item is the tab stop. By default, the
+ * controller gives the tab stop `tabIndex` 0 and every other item -1. An element
+ * that stops being an item then gets back the `tabindex` attribute that it had
+ * before the controller first wrote on it, or none, at the next choice that the
+ * component asks for.
  * With `options.applyTabStop`, the component applies the tab stop instead, and
  * the controller writes no `tabindex`.
  *
  * While focus is in an item that can take focus, or in an element slotted into
  * it, that item is the tab stop. Otherwise, it is the first of these that can
  * take focus: the current item that `options.getCurrent` returns; the item that
- * focus was in last, while it is an item; the first item. The tab stop is chosen again when focus enters or
- * leaves an item, when the host connects, and when the component calls the
- * returned function. The component calls it after each change of its items, of
- * its current item, and of an item's `hidden` or `disabled` attribute. The
+ * focus was in last, while it is an item; the first item. When no item can take
+ * focus, it is the first of the same three that a computed `display` alone
+ * hides, because an engine can keep a former `display` in a part of the page that
+ * isn't rendered. When there is none, no item is the tab stop. The tab stop is
+ * chosen again when focus enters or leaves an item, when the host connects, and
+ * when the component calls the returned function. The component calls it after
+ * each change of its items, of its current item, of an item's `hidden` or
+ * `disabled` attribute, and of `hidden` on a `<slot>` that passes items on. The
  * calls of one task make one choice, in a microtask, and a call reads no style.
  *
  * `Home` and `End` move focus to the first and the last item that can take

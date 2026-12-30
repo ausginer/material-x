@@ -1,0 +1,30 @@
+Read 2026-12-30 in slot o with the unit's own probes, dry-run.ts and headings.ts. No reading reserved a number.
+The ledger's highest number was repo:RD-285, which slot l had reserved at 16:37:11.
+
+$ dry-run.ts 4b4bfb99f repo:RD
+repo:RD-286
+exit 0
+$ dry-run.ts 4b4bfb99f drag:DRD
+drag:DRD-84
+exit 0
+$ dry-run.ts 4b4bfb99f drag:DRO
+drag:DRO-24
+exit 0
+$ dry-run.ts 4b4bfb99f drag:DRI
+drag:DRI-23
+exit 0
+$ dry-run.ts 4b4bfb99f drag:DRD --kill-grep
+git grep failed, so nothing is reserved
+
+exit 1
+$ dry-run.ts 4b4bfb99f repo:RD --kill-grep
+git grep failed, so nothing is reserved
+
+exit 1
+$ dry-run.ts c55101975 repo:RD
+RangeError: Maximum call stack size exceeded
+exit 1
+$ headings.ts
+RD: 122978 headings on 827 branches, 18715614 bytes
+DRD: 63074 headings on 827 branches, 6126833 bytes
+Math.max with 124000 arguments: RangeError: Maximum call stack size exceeded

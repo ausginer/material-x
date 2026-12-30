@@ -1,0 +1,93 @@
+import { it } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import '../src/chip/chip-set.ts';
+import '../src/chip/filter-chip.ts';
+import '../src/chip/input-chip.ts';
+import '../src/dialog/dialog.ts';
+import { nextFrame } from './browser.ts';
+type Find = (id: string) => HTMLElement;
+type Case = { html?: string; shadow?: ShadowRootMode; prepare?: (f: Find) => void; answer?: (c: HTMLElement, f: Find) => void; steps?: (f: Find, at: () => string) => Promise<string>; wait?: number };
+const chip = (id: string, s = '', tag = 'mx-input-chip') => '<' + tag + ' id="' + id + '" removelabel="R" ' + s + '>' + id + '</' + tag + '>';
+const SET = (inner: string) => '<mx-chip-set id="set" aria-label="N">' + inner + '</mx-chip-set>';
+const FOUR = chip('a') + chip('b') + chip('c') + chip('d');
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+const roots = new Map<string, ShadowRoot>();
+const EXTRA = '<button id="out">o</button><zz-open id="open"></zz-open><zz-closed id="closed"></zz-closed><dialog id="dlg"><button id="yes">y</button></dialog><dialog id="empty">text</dialog><mx-dialog id="mxd"><button id="mxyes">y</button></mx-dialog><div id="pop" popover><button id="popb" autofocus>p</button></div><iframe id="frame" srcdoc="<button id=in>i</button>"></iframe>';
+for (const mode of ['open', 'closed'] as const) customElements.define('zz-' + mode, class extends HTMLElement { constructor() { super(); const r = this.attachShadow({ mode }); r.innerHTML = '<button id="btn">s</button>'; roots.set(mode, r); } });
+const inner = (mode: string) => roots.get(mode)!.querySelector('button')!;
+const frameButton = (f: Find) => (f('frame') as HTMLIFrameElement).contentDocument!.querySelector('button')!;
+const TARGETS: Record<string, (f: Find) => void> = {
+  button: (f) => f('out').focus(),
+  'a button in an open shadow tree': () => inner('open').focus(),
+  'a button in a closed shadow tree': () => inner('closed').focus(),
+  'a modal dialog with a button': (f) => (f('dlg') as HTMLDialogElement).showModal(),
+  'a modal dialog without a button': (f) => (f('empty') as HTMLDialogElement).showModal(),
+  'mx-dialog': (f) => { void (f('mxd') as HTMLElement & { showModal(): unknown }).showModal(); },
+  'a popover with autofocus': (f) => f('pop').showPopover(),
+  'the iframe element': (f) => f('frame').focus(),
+  'a button in the iframe': (f) => frameButton(f).focus(),
+  'the parent document': () => (window.parent.document.getElementById('zz-parent') as HTMLElement).focus(),
+  'the set itself, tabindex -1': (f) => { f('set').tabIndex = -1; f('set').focus(); },
+  'an ancestor of the set, tabindex -1': (f) => { f('place').tabIndex = -1; f('place').focus(); },
+  'blur, then the button': (f) => { (document.activeElement as HTMLElement).blur(); f('out').focus(); },
+};
+const CASES: Record<string, Case> = {};
+for (const [name, go] of Object.entries(TARGETS)) {
+  CASES['handler focuses ' + name + ', removes at once'] = { answer: (c, f) => { go(f); c.remove(); }, wait: 40 };
+  CASES['handler focuses ' + name + ', removes in a 0 ms timer set before'] = { answer: (c, f) => { setTimeout(() => c.remove()); go(f); }, wait: 40 };
+  CASES['handler focuses ' + name + ', removes 20 ms later'] = { answer: (c, f) => { go(f); setTimeout(() => c.remove(), 20); }, wait: 60 };
+  CASES['focus listener on b focuses ' + name] = { prepare: (f) => f('b').addEventListener('focus', () => go(f)), wait: 40 };
+}
+Object.assign(CASES, {
+  'focus listener on b removes b': { prepare: (f) => f('b').addEventListener('focus', () => f('b').remove()) },
+  'focus listener on b disables b': { prepare: (f) => f('b').addEventListener('focus', () => { (f('b') as HTMLElement & { disabled: boolean }).disabled = true; }) },
+  'focus listener on b hides b': { prepare: (f) => f('b').addEventListener('focus', () => { f('b').hidden = true; }) },
+  'focus listener on b focuses the button in a microtask': { prepare: (f) => f('b').addEventListener('focus', () => queueMicrotask(() => f('out').focus())) },
+  'focus listener on every chip focuses the button': { prepare: (f) => { for (const i of ['b', 'c', 'd']) f(i).addEventListener('focus', () => f('out').focus()); } },
+  'b is disabled, focus listener on c focuses the button': { html: SET(chip('a') + chip('b', 'disabled') + chip('c') + chip('d')), prepare: (f) => f('c').addEventListener('focus', () => f('out').focus()) },
+  'handler focuses the button and focuses the chip again, removes at once': { answer: (c, f) => { f('out').focus(); c.focus(); c.remove(); } },
+  'confirm in a native dialog: Enter closes it, focus returns to the chip, the page removes the chip': { answer: (c, f) => { const d = f('dlg') as HTMLDialogElement; f('yes').onclick = () => { d.close(); log.push('[' + (document.activeElement?.id ?? '') + ']'); c.remove(); }; d.showModal(); }, steps: async (_f, at) => { await wait(50); await userEvent.keyboard('{Enter}'); await wait(50); return at(); } },
+  'confirm in a native dialog, the page removes the chip 50 ms after': { answer: (c, f) => { const d = f('dlg') as HTMLDialogElement; f('yes').onclick = () => { d.close(); setTimeout(() => { log.push('[' + (document.activeElement?.id ?? '') + ']'); c.remove(); }, 50); }; d.showModal(); }, steps: async (_f, at) => { await wait(50); await userEvent.keyboard('{Enter}'); await wait(120); return at(); } },
+  'confirm in a native dialog, the page removes the chip and then closes': { answer: (c, f) => { const d = f('dlg') as HTMLDialogElement; f('yes').onclick = () => { c.remove(); d.close(); }; d.showModal(); }, steps: async (_f, at) => { await wait(50); await userEvent.keyboard('{Enter}'); await wait(50); return at(); } },
+  'confirm in mx-dialog, removes at its close': { answer: (c, f) => { const d = f('mxd') as HTMLElement & { showModal(): unknown; close(): unknown }; f('mxyes').onclick = () => { void d.close(); setTimeout(() => { log.push('[' + (document.activeElement?.id ?? '') + ']'); c.remove(); }, 400); }; void d.showModal(); }, steps: async (_f, at) => { await wait(600); await userEvent.keyboard('{Enter}'); await wait(900); return at(); } },
+  'removal 300 ms later, Tab out and Shift+Tab back before it': { answer: (c) => { setTimeout(() => { log.push('[' + (document.activeElement?.id ?? '') + ']'); c.remove(); }, 300); }, steps: async (_f, at) => { await userEvent.tab(); await userEvent.tab({ shift: true }); await wait(400); return at(); } },
+  'removal 100 ms later, the parent document takes focus and gives it back': { answer: (c, f) => { setTimeout(() => { log.push('[' + (document.activeElement?.id ?? '') + ']'); c.remove(); }, 100); TARGETS['the parent document']!(f); setTimeout(() => { window.focus(); f('a').focus(); }, 30); }, wait: 200 },
+  'Delete, ArrowRight twice to b, Delete, both removed 200 ms after their keys': { answer: (c) => { setTimeout(() => c.remove(), 200); }, steps: async (_f, at) => { await userEvent.keyboard('{ArrowRight}{ArrowRight}'); const x = at(); await userEvent.keyboard('{Delete}'); await wait(500); return x + ' then ' + at(); } },
+  'click on the remove button': { steps: async (_f, at) => at() },
+  'Delete five times in a, b disabled, c, d hidden, e, f display none, g, h': { html: SET(chip('a') + chip('b', 'disabled') + chip('c') + chip('d', 'hidden') + chip('e') + chip('f', 'style="display:none"') + chip('g') + chip('h')), steps: async (_f, at) => { const s = [at()]; for (let i = 0; i < 4; i++) { await userEvent.keyboard('{Delete}'); await nextFrame(); await nextFrame(); s.push(at()); } return s.join(' '); } },
+  'the same from the end, Backspace': { html: SET(chip('h') + chip('g') + chip('f', 'style="display:none"') + chip('e') + chip('d', 'hidden') + chip('c') + chip('b', 'disabled') + chip('a')), steps: async (_f, at) => { const s = [at()]; for (let i = 0; i < 4; i++) { await userEvent.keyboard('{Backspace}'); await nextFrame(); await nextFrame(); s.push(at()); } return s.join(' '); } },
+  'four Deletes in one go, removed at once': { steps: async (_f, at) => { const s = at(); await userEvent.keyboard('{Delete}{Delete}'); await wait(20); return s + ' then ' + at(); } },
+  'one after another, the page takes focus at the second': { steps: async (f, at) => { const s = [at()]; f('c').addEventListener('focus', () => f('out').focus(), { once: true }); await userEvent.keyboard('{Delete}'); await wait(20); s.push(at()); f('c').focus(); s.push(at()); await userEvent.keyboard('{Delete}'); await wait(20); s.push(at()); return s.join(' '); } },
+} satisfies Record<string, Case>);
+let log: string[] = [];
+it('focus', { timeout: 400000 }, async () => {
+  const lines: string[] = [];
+  const parent = window.parent.document.createElement('button'); parent.id = 'zz-parent'; parent.textContent = 'p'; window.parent.document.body.append(parent);
+  for (const [name, c] of Object.entries(CASES)) {
+    const body = document.createElement('body'); document.body.replaceWith(body);
+    body.innerHTML = EXTRA + '<div id="place">' + (c.html ?? SET(FOUR)) + '</div><button id="after">z</button>';
+    await new Promise((r) => { const fr = document.getElementById('frame') as HTMLIFrameElement; if (fr.contentDocument?.querySelector('button')) r(0); else fr.onload = () => r(0); setTimeout(r, 1000); });
+    await nextFrame(); await nextFrame();
+    const find: Find = (id) => document.getElementById(id)!;
+    const at = () => {
+      if (!document.hasFocus() || window.parent.document.activeElement?.id === 'zz-parent') return 'parent(' + (document.activeElement?.id || document.activeElement?.localName) + ')';
+      const a = document.activeElement; if (!a || a === body) return 'body';
+      if (a.id === 'frame') return 'frame' + ((a as HTMLIFrameElement).contentDocument!.activeElement?.id ? '/in' : '');
+      if (a.id === 'open' || a.id === 'closed') return a.id + '/' + (roots.get(a.id)!.activeElement?.id ?? '-');
+      return a.id || a.localName;
+    };
+    log = [];
+    body.addEventListener('focusin', (e) => log.push((e.target as Element).id || (e.target as Element).localName));
+    body.addEventListener('remove', (e) => (c.answer ?? ((y: HTMLElement) => y.remove()))(e.target as HTMLElement, find));
+    window.focus(); find('a').focus(); c.prepare?.(find);
+    const start = at(); log.length = 0;
+    if (name.startsWith('click')) await userEvent.click(find('a').shadowRoot!.querySelector('[part~="remove"]')!);
+    else await userEvent.keyboard('{Delete}');
+    let result: string;
+    if (c.steps) result = await c.steps(find, at); else { await wait(c.wait ?? 0); await nextFrame(); await nextFrame(); result = at(); }
+    lines.push(name + ': ' + result + (start === 'a' ? '' : ' (START ' + start + ')') + ' | removed ' + (find('a') ? 'no' : 'yes') + ' | focusin ' + log.join(','));
+    window.focus();
+  }
+  parent.remove();
+  await commands.writeFile('zz-out/r3-' + server.browser + '.txt', lines.join('\n') + '\n');
+});

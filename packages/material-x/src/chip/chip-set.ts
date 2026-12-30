@@ -8,6 +8,7 @@ import {
 } from '@ydinjs/core/element.js';
 import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
 import type { EmptyObject } from 'type-fest';
+import { followForwardedSlots } from '../core/utils/followForwardedSlots.ts';
 import { useChildren } from '../core/utils/useChildren.ts';
 import { useCore } from '../core/utils/useCore.ts';
 import chipSetTemplate from './chip-set.tpl.html' with { type: 'html' };
@@ -38,7 +39,8 @@ const ChipSetConstructor: Composed<ControlledElementConstructor, []> =
  *
  * The set changes no chip's `selected`. When the page removes an input chip
  * that has focus, the set moves focus to the chip that took its place, or to
- * the previous chip when the removed one was last.
+ * the previous chip when the removed one was last, past each chip that can't
+ * take focus.
  *
  * It lays its chips out in rows that wrap. A page that wants one row that
  * scrolls sets `flex-wrap: nowrap` and `overflow-x: auto` on the host.
@@ -52,6 +54,7 @@ export default class ChipSet extends ChipSetConstructor {
       setStyles,
     ]);
 
+    const slot = root.querySelector('slot')!;
     const isBackward = useBackwardKey(this);
 
     const updateTabStop: RovingTabStopUpdate = useRovingTabindex(
@@ -70,15 +73,19 @@ export default class ChipSet extends ChipSetConstructor {
       },
     );
 
-    const restoreFocus = useRemovedFocus(this, () => chips.get());
+    const restoreFocus = useRemovedFocus(this, (chip) =>
+      chips.actionsOf(chip).hasFocus(),
+    );
 
-    const chips = useChildren(this, root.querySelector('slot')!, chipContext, {
+    const chips = useChildren(this, slot, chipContext, {
       update(current) {
         updateTabStop();
         restoreFocus(current);
       },
       change: updateTabStop,
     });
+
+    followForwardedSlots(slot, updateTabStop);
   }
 }
 

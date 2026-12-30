@@ -1,0 +1,51 @@
+import { describe, expect, it } from 'vitest';
+import multilinePage from '../../src/text-field/multiline-text-field.mdx?raw';
+import textFieldPage from '../../src/text-field/text-field.mdx?raw';
+import '../../src/text-field/multiline-text-field.ts';
+import '../../src/text-field/text-field.ts';
+
+// Runs the listener as the page prints it: its one `js` block about Enter.
+const listener = (page: string, ...names: string[]) =>
+  new Function(
+    ...names,
+    [...page.matchAll(/```js\n(.*?)```/gsu)]
+      .map(([, code]) => code!)
+      .find((code) => code.includes("'Enter'"))!,
+  );
+
+const press = (field: Element, init: KeyboardEventInit) => {
+  const event = new KeyboardEvent('keydown', {
+    key: 'Enter', code: 'Enter', keyCode: 13,
+    bubbles: true, cancelable: true, composed: true, ...init,
+  });
+  field.shadowRoot!.querySelector('.input')!.dispatchEvent(event);
+  return event.defaultPrevented;
+};
+
+// [name, the key's fields, whether the page acts]
+const KEYS = [
+  ['a plain Enter', {}, true],
+  ['the Enter of an open composition', { isComposing: true, keyCode: 229 }, false],
+  ['the Enter that Safari sends after a composition', { keyCode: 229 }, false],
+] as const;
+
+describe.each(KEYS)('%s', (_, init, acts) => {
+  it('multiline page', () => {
+    document.body.innerHTML = '<mx-multiline-text-field></mx-multiline-text-field>';
+    const field = document.querySelector('mx-multiline-text-field')!;
+    const sent: unknown[] = [];
+    field.value = 'text';
+    listener(multilinePage, 'field', 'send')(field, (value: unknown) => sent.push(value));
+    const prevented = press(field, init);
+    expect({ sent, prevented }).toEqual({ sent: acts ? ['text'] : [], prevented: acts });
+  });
+
+  it('text field page', () => {
+    document.body.innerHTML = '<mx-text-field></mx-text-field><mx-text-field></mx-text-field>';
+    const [field, nextField] = document.querySelectorAll('mx-text-field');
+    field!.focus();
+    listener(textFieldPage, 'field', 'nextField')(field, nextField);
+    const prevented = press(field!, init);
+    expect({ moved: document.activeElement === nextField, prevented }).toEqual({ moved: acts, prevented: acts });
+  });
+});

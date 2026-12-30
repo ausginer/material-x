@@ -1,0 +1,47 @@
+import { it, expect } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import '../src/button/button.ts'; import '../src/button/icon-button.ts'; import '../src/button/link-button.ts'; import '../src/button/link-icon-button.ts';
+import '../src/button/split-button.ts'; import '../src/button/switch-button.ts'; import '../src/button/switch-icon-button.ts';
+import '../src/chip/assist-chip.ts'; import '../src/chip/filter-chip.ts'; import '../src/chip/input-chip.ts'; import '../src/chip/suggestion-chip.ts';
+import '../src/fab/fab.ts'; import '../src/fab/link-fab.ts'; import '../src/icon/icon.ts'; import '../src/toolbar/floating-toolbar.ts';
+import { capture, nextFrame, slotChanged } from './browser.ts';
+const SVG = (slot: string) => `<svg slot="${slot}" viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M0 0h24v24H0z"/></svg>`;
+const ICON = (slot: string) => `<mx-icon slot="${slot}">check</mx-icon>`;
+const cases: [string, string, string][] = [];
+const add = (tag: string, slot: string, attrs: string[], states: string[]) => { for (const a of attrs) for (const s of states) cases.push([tag, slot, (a + ' ' + s).trim()]); };
+const FAB = ['', 'color="primary"', 'color="secondary"', 'color="tertiary"', 'tonal', 'color="primary" tonal', 'color="secondary" tonal', 'color="tertiary" tonal'];
+add('mx-fab', 'icon', FAB, ['', 'disabled', 'extended="open"']); add('mx-link-fab', 'icon', FAB, ['']);
+const BTN = ['', 'color="elevated"', 'color="tonal"', 'color="outlined"', 'color="text"']; const IBTN = ['', 'color="tonal"', 'color="outlined"', 'color="standard"'];
+add('mx-button', 'icon', BTN, ['', 'disabled']); add('mx-link-button', 'icon', BTN, ['']); add('mx-switch-button', 'icon', BTN.slice(0, 4), ['', 'checked', 'disabled', 'checked disabled']);
+add('mx-icon-button', '', IBTN, ['', 'disabled']); add('mx-link-icon-button', '', IBTN, ['']); add('mx-switch-icon-button', '', IBTN, ['', 'checked', 'disabled', 'checked disabled']);
+add('mx-split-button', 'icon', BTN.slice(0, 4), ['', 'disabled']);
+add('mx-assist-chip', 'icon', ['', 'elevated'], ['', 'disabled']); add('mx-suggestion-chip', 'icon', ['', 'elevated'], ['', 'disabled']); add('mx-filter-chip', 'icon', ['', 'elevated'], ['', 'checked', 'disabled', 'checked disabled']); add('mx-input-chip', 'icon', [''], ['', 'checked', 'disabled', 'checked disabled']);
+const finish = async () => { await nextFrame(); for (let i = 0; i < 3; i++) { for (const a of document.getAnimations()) if (a.effect?.getComputedTiming().iterations !== Infinity) a.finish(); for (const el of document.querySelectorAll('*')) for (const a of [...el.getAnimations(), ...(el.shadowRoot?.getAnimations() ?? [])]) if (a.effect?.getComputedTiming().iterations !== Infinity) a.finish(); await nextFrame(); } };
+const read = async (tag: string, attrs: string, inner: string) => {
+  document.body.innerHTML = `<div style="padding:16px"><${tag} ${attrs} href="#x" aria-label="A">${inner}</${tag}></div>`;
+  await slotChanged(); await finish();
+  const el = document.querySelector(tag)!; const icon = el.firstElementChild!;
+  const color = getComputedStyle(icon).color; const fill = getComputedStyle(icon).fill;
+  if (icon.localName === 'mx-icon') return { color };
+  const frame = el.parentElement!; const { data, width, height } = await capture(frame); const box = frame.getBoundingClientRect(); const r = icon.getBoundingClientRect();
+  const at = (x0: number, y0: number) => { const x = Math.floor((x0 - box.left) * width / box.width), y = Math.floor((y0 - box.top) * height / box.height); return 'rgb(' + [...data.subarray((y * width + x) * 4).slice(0, 3)].join(', ') + ')'; };
+  return { color, fill, painted: at((r.left + r.right) / 2, (r.top + r.bottom) / 2), size: r.width };
+};
+it('matrix', { tags: ['playwright'], timeout: 280000 }, async () => {
+  const out: string[] = [];
+  for (const forced of [true, false]) { await commands.emulateForcedColors(forced); let bad = 0;
+    for (const [tag, slot, attrs] of cases) { const i = await read(tag, attrs, ICON(slot)); const s: any = await read(tag, attrs, SVG(slot)); const strip = (c: string) => c;
+      const ok = strip(s.painted) === strip(i.color); if (!ok) { bad++; } if (forced ? true : false) out.push((ok ? 'same ' : 'DIFF ') + tag + ' ' + attrs + ' | mx-icon ' + i.color + ' svg ' + s.painted + ' ' + s.color); }
+    out.push('forced=' + forced + ' cases ' + cases.length + ' different ' + bad); }
+  await commands.emulateForcedColors(false);
+  console.log('PROBE ' + server.browser + '\n' + out.join('\n')); expect(1).toBe(1);
+});
+it('transitions', { tags: ['playwright'], timeout: 60000 }, async () => {
+  await commands.emulateForcedColors(true); const out: string[] = [];
+  for (const [tag, slot] of [['mx-switch-button', 'icon'], ['mx-switch-icon-button', ''], ['mx-button', 'icon'], ['mx-icon-button', '']] as const) for (const [from, change] of [['', 'checked'], ['checked', 'checked'], ['', 'disabled'], ['disabled', 'disabled'], ['checked', 'disabled'], ['checked disabled', 'disabled']] as const) { if (from.includes('checked') || change === 'checked') if (!tag.includes('switch')) continue;
+    const res: string[] = [];
+    for (const inner of [ICON(slot), SVG(slot)]) { document.body.innerHTML = `<${tag} ${from} aria-label="A">${inner}</${tag}>`; await slotChanged(); await finish(); const el: any = document.querySelector(tag)!; const ic = el.firstElementChild!; el[change] = !el[change]; await Promise.resolve(); const t = ic.getAnimations()[0]; if (t) { t.pause(); t.currentTime = 50; } res.push((t ? '' : 'no transition ') + getComputedStyle(ic).color); }
+    out.push((res[0] === res[1] ? 'same ' : 'DIFF ') + tag + ' [' + from + '] toggles ' + change + ' | icon ' + res[0] + ' | svg ' + res[1]); }
+  await commands.emulateForcedColors(false);
+  console.log('PROBE ' + server.browser + '\n' + out.join('\n'));
+});

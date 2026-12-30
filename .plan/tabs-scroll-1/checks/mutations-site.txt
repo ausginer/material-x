@@ -1,0 +1,17 @@
+== no restore of the visitor's position: 4 fail; Tests  4 failed | 3 passed | 287 skipped (294)
+   > #1173: the scroll position of tabs and of a rail before the upgrade, on the fixture > should keep the position of mx-link-tabs and of the page with the containers defined first
+   > #1173: the scroll position of tabs and of a rail before the upgrade, on the fixture > should keep the position of mx-link-tabs and of the page with the items defined first
+   > #1173: the scroll position of tabs and of a rail before the upgrade, on the fixture > should keep the position of mx-tabs in right-to-left text and of the page with the containers defined first
+   > #1173: the scroll position of tabs and of a rail before the upgrade, on the fixture > should keep the position of mx-tabs in right-to-left text and of the page with the items defined first
+== the selected tab wins over the visitor's position: 4 fail; Tests  4 failed | 3 passed | 287 skipped (294)
+   > #1173: the scroll position of tabs and of a rail before the upgrade, on the fixture > should keep the position of mx-link-tabs and of the page with the containers defined first
+   > #1173: the scroll position of tabs and of a rail before the upgrade, on the fixture > should keep the position of mx-link-tabs and of the page with the items defined first
+   > #1173: the scroll position of tabs and of a rail before the upgrade, on the fixture > should keep the position of mx-tabs in right-to-left text and of the page with the containers defined first
+   > #1173: the scroll position of tabs and of a rail before the upgrade, on the fixture > should keep the position of mx-tabs in right-to-left text and of the page with the items defined first
+== an upgraded tab doesn't keep its width: 2 fail; Tests  2 failed | 5 passed | 287 skipped (294)
+   > #1173: the scroll position of tabs and of a rail before the upgrade, on the fixture > should keep the position of mx-link-tabs and of the page with the items defined first
+   > #1173: the scroll position of tabs and of a rail before the upgrade, on the fixture > should keep the position of mx-tabs in right-to-left text and of the page with the items defined first
+== the slots with content are marked at their slotchange alone, as before #1138: 2 fail; Tests  2 failed | 5 passed | 287 skipped (294)
+   > #1173: the scroll position of tabs and of a rail before the upgrade, on the fixture > should keep the position of mx-navigation-rail and of the page with the containers defined first
+   > #1173: the scroll position of tabs and of a rail before the upgrade, on the fixture > should keep the position of mx-navigation-rail and of the page with the items defined first
+

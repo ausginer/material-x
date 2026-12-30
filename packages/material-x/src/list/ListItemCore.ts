@@ -90,7 +90,7 @@ export function useListItemBehavior(
 
   const sort = () => {
     item?.release();
-    item = writer?.(host, box);
+    item = writer?.(host, box, lead, trail, actions);
   };
 
   useChildContext(
@@ -108,18 +108,25 @@ export function useListItemBehavior(
     { handle: () => item?.handle() ?? null },
   );
 
-  useConnected(host, () => {
-    queueMicrotask(sort);
-  });
-
-  lead.addEventListener('slotchange', () => {
+  const updateLead = () => {
     toggleState(
       internals(host),
       'lead-large',
       lead
-        .assignedNodes()
+        .assignedNodes({ flatten: true })
         .some((n) => n instanceof HTMLElement && 'large' in n.dataset),
     );
+  };
+
+  // The insertion of an item that was built earlier with a forwarded slot can
+  // change what reaches `lead` without a `slotchange`.
+  useConnected(host, () => {
+    updateLead();
+    queueMicrotask(sort);
+  });
+
+  lead.addEventListener('slotchange', () => {
+    updateLead();
     updateSortable();
   });
 

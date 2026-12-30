@@ -17,6 +17,7 @@ import type { EmptyObject } from 'type-fest';
 import '../core/styles/elevation/elevation.runtime.ts';
 import { useHasSlottedPolyfill } from '../core/polyfills/has-slotted.ts';
 import { useCore } from '../core/utils/useCore.ts';
+import { useFocusReturn } from './hooks/useFocusReturn.ts';
 import template from './snackbar.tpl.html' with { type: 'html' };
 import styles from './styles/main.css.ts' with { type: 'css' };
 
@@ -88,26 +89,20 @@ const SnackbarConstructor: Composed<
  */
 export default class Snackbar extends SnackbarConstructor {
   readonly #popover: HTMLElement;
+  /** Returns focus from the snackbar to the element that had it before. */
+  readonly #returnFocus: () => void;
   #timer: ReturnType<typeof setTimeout> | undefined;
-  /** The element that had focus before focus entered the snackbar. */
-  #returnTo: HTMLElement | null = null;
 
   constructor() {
     super();
     const root = useCore(this, [template], { role: 'status' }, [styles]);
 
     this.#popover = root.querySelector<HTMLElement>('.host')!;
+    const slots = root.querySelectorAll('slot');
 
-    useHasSlottedPolyfill(this, root.querySelectorAll('slot'));
+    useHasSlottedPolyfill(this, slots);
+    this.#returnFocus = useFocusReturn(this, slots);
 
-    // Focus that moves inside the snackbar keeps the element that it
-    // came from (`repo:RD-152` property 14).
-    this.#popover.addEventListener('focusin', ({ relatedTarget }) => {
-      if (!(relatedTarget instanceof Node && this.contains(relatedTarget))) {
-        // oxlint-disable-next-line typescript/no-unsafe-type-assertion
-        this.#returnTo = relatedTarget as HTMLElement | null;
-      }
-    });
     // A modal dialog that holds the snackbar stays open.
     this.#popover.addEventListener('keydown', (event) => {
       if (event.key === 'Escape') {
@@ -155,20 +150,7 @@ export default class Snackbar extends SnackbarConstructor {
 
     // The timer isn't stopped: its `close()` on a closed snackbar does
     // nothing, and `show()` starts it again.
-    // oxlint-disable-next-line ydin/no-alias -- the field is cleared before the element takes focus
-    const returnTo = this.#returnTo;
-    this.#returnTo = null;
-
-    // A manual popover that hides with focus in it leaves focus on `body`.
-    // Chromium doesn't match `:focus-within` on the host while a slotted
-    // element of the popover has focus, so the root's focused element is read.
-    if (
-      returnTo?.isConnected &&
-      this.contains((this.getRootNode() as Document | ShadowRoot).activeElement)
-    ) {
-      returnTo.focus();
-    }
-
+    this.#returnFocus();
     this.#popover.hidePopover();
     this.dispatchEvent(new Event('close'));
   }

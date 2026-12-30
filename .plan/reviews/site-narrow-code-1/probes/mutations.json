@@ -1,0 +1,107 @@
+{
+  "control": [],
+  "attr-indent-removed": [
+    [
+      "src/styles/components.styles.css",
+      "  .playground-attribute,\n  .playground-content {\n    padding",
+      "  .playground-content {\n    padding"
+    ]
+  ],
+  "gt-joined": [
+    [
+      "src/components/markup.ts",
+      "const { attrs = {}, startOffset } = sourceCodeLocation!;",
+      "const { attrs = {}, startOffset, startTag } = sourceCodeLocation!;\n  const count = Object.keys(attrs).length;"
+    ],
+    [
+      "src/components/markup.ts",
+      "Object.values(attrs).map((attribute) => {",
+      "Object.values(attrs).map((attribute, index) => {"
+    ],
+    [
+      "src/components/markup.ts",
+      "end = attribute.endOffset;",
+      "end = index === count - 1 ? startTag!.endOffset : attribute.endOffset;"
+    ]
+  ],
+  "spacing-left-out": [
+    [
+      "src/styles/components.styles.css",
+      "2 * (1ch + var(--md-sys-typescale-body-large-tracking))",
+      "2 * 1ch"
+    ]
+  ],
+  "wrap-removed": [
+    [
+      "src/styles/components.styles.css",
+      "  white-space: pre-wrap;\n  overflow-wrap: anywhere;",
+      "  white-space: pre-wrap;"
+    ]
+  ],
+  "every-width": [
+    [
+      "src/styles/components.styles.css",
+      " */\n@media (width < 600px) {\n  .code-block {\n    white-space: no",
+      " */\n@media (width >= 0px) {\n  .code-block {\n    white-space: no"
+    ]
+  ],
+  "script-no-pieces": [
+    [
+      "src/components/playground.ts",
+      "return piece ? createSpan(pieceClass(piece), ...nodes) : nodes;",
+      "return piece === 'nothing' as never ? createSpan(pieceClass(piece!), ...nodes) : nodes;"
+    ]
+  ],
+  "script-gt-own-line": [
+    [
+      "src/components/start-tag.ts",
+      "{ parts: [['>']] },",
+      "{ kind: 'end-tag', parts: [['>']] },"
+    ]
+  ],
+  "copy-selection": [
+    [
+      "src/components/playground.ts",
+      "navigator.clipboard.writeText(code.textContent)",
+      "(getSelection()!.selectAllChildren(code), navigator.clipboard.writeText(getSelection()!.toString()))"
+    ]
+  ],
+  "text-rule-removed": [
+    ["src/styles/components.styles.css", "  .playground-text,\n", ""]
+  ],
+  "white-space-kept": [
+    [
+      "src/styles/components.styles.css",
+      "  .code-block {\n    white-space: normal;\n  }\n\n",
+      ""
+    ]
+  ],
+  "hanging-rows": [
+    [
+      "src/styles/components.styles.css",
+      "    padding-inline-start: calc(\n      2 * (1ch + var(--md-sys-typescale-body-large-tracking))\n    );",
+      "    padding-inline-start: calc(4 * (1ch + var(--md-sys-typescale-body-large-tracking)));\n    text-indent: calc(-2 * (1ch + var(--md-sys-typescale-body-large-tracking)));"
+    ]
+  ],
+  "boundary-600-in": [
+    [
+      "src/styles/components.styles.css",
+      " */\n@media (width < 600px) {\n  .code-block {\n    white-space: no",
+      " */\n@media (width <= 600px) {\n  .code-block {\n    white-space: no"
+    ]
+  ],
+  "boundary-599-out": [
+    [
+      "src/styles/components.styles.css",
+      " */\n@media (width < 600px) {\n  .code-block {\n    white-space: no",
+      " */\n@media (width < 599px) {\n  .code-block {\n    white-space: no"
+    ]
+  ],
+  "scripting-only": [
+    [
+      "src/styles/components.styles.css",
+      " */\n@media (width < 600px) {\n  .code-block {\n    white-space: no",
+      " */\n@media (width < 600px) and (scripting: enabled) {\n  .code-block {\n    white-space: no"
+    ]
+  ]
+}

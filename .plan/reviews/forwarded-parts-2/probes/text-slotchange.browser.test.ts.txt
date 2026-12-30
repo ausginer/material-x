@@ -1,0 +1,22 @@
+import { expect, it } from 'vitest';
+import { commands } from 'vitest/browser';
+import { nextFrame } from './browser.ts';
+const out: string[] = [];
+it('slotchange of a text', async () => {
+  for (const where of ['direct', 'forwarded']) {
+    document.body.innerHTML = '';
+    const page = document.createElement('div'); page.append('9'); document.body.append(page);
+    const inner = document.createElement('div'); inner.attachShadow({ mode: 'open' }).innerHTML = '<slot></slot>';
+    const outer = page.attachShadow({ mode: 'open' });
+    let slot: HTMLSlotElement;
+    if (where === 'direct') { outer.innerHTML = '<slot></slot>'; slot = outer.querySelector('slot')!; }
+    else { inner.append(document.createElement('slot')); outer.append(inner); slot = inner.shadowRoot!.querySelector('slot')!; }
+    await nextFrame();
+    let n = 0; slot.addEventListener('slotchange', () => { n += 1; });
+    const text = page.firstChild as Text;
+    text.data = ''; await nextFrame(); const a = n; text.data = '10'; await nextFrame();
+    out.push(where + ': slotchange after an empty data ' + a + ', after a new one ' + (n - a));
+  }
+  await commands.writeFile('zz-out/text2-NAME.txt', out.join('\n') + '\n');
+  expect(out.length).toBe(2);
+});

@@ -1,0 +1,40 @@
+The architect's recheck of the rail, 2026-12-28, in Chromium, with probes/rail.mjs on the branch at
+9e0281029. Each line is the rail's position before the upgrade, in the first frame after it and 30
+frames later. The probe reads the last build that the site's rows wrote.
+
+== the branch's source, built by a run of the rows "#1173|#1174", which pass (7 of 7)
+the site, wheel, containers first: 20 > 20 > 20
+the site, wheel, containers first: 80 > 80 > 80
+the site, wheel, items first: 20 > 20 > 20
+the site, wheel, items first: 80 > 80 > 80
+the site, script, containers first: 20 > 20 > 20
+the site, script, containers first: 80 > 80 > 80
+the site, script, items first: 20 > 20 > 20
+the site, script, items first: 80 > 80 > 80
+the fixture, wheel, containers first: 20 > 20 > 20
+the fixture, wheel, containers first: 80 > 80 > 80
+the fixture, wheel, items first: 20 > 20 > 20
+the fixture, wheel, items first: 80 > 80 > 80
+the fixture, script, containers first: 20 > 20 > 20
+the fixture, script, containers first: 80 > 80 > 80
+the fixture, script, items first: 20 > 20 > 20
+the fixture, script, items first: 80 > 80 > 80
+
+== the build that the last mutation of probes/mutate.mjs left behind: the slots with content are
+== marked at their slotchange alone, as before #1138
+the site, wheel, containers first: 20 > 60 > 60
+the site, wheel, containers first: 80 > 120 > 120
+the site, wheel, items first: 20 > 60 > 60
+the site, wheel, items first: 80 > 120 > 120
+the site, script, containers first: 20 > 60 > 60
+the site, script, containers first: 80 > 120 > 120
+the site, script, items first: 20 > 60 > 60
+the site, script, items first: 80 > 120 > 120
+the fixture, wheel, containers first: 20 > 120 > 120
+the fixture, wheel, containers first: 80 > 180 > 180
+the fixture, wheel, items first: 20 > 120 > 120
+the fixture, wheel, items first: 80 > 180 > 180
+the fixture, script, containers first: 20 > 120 > 120
+the fixture, script, containers first: 80 > 180 > 180
+the fixture, script, items first: 20 > 120 > 120
+the fixture, script, items first: 80 > 180 > 180

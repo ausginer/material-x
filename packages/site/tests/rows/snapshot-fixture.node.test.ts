@@ -6,8 +6,9 @@
  */
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
+import { setTimeout } from 'node:timers/promises';
 import { parse, type DefaultTreeAdapterMap } from 'parse5';
-import type { Browser, Page } from 'playwright';
+import type { Browser, Locator, Page } from 'playwright';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { serveSite, type SiteServer } from '../support/serve.ts';
 import { ENGINE, launchBrowser, openPage } from '../support/site.ts';
@@ -64,6 +65,16 @@ function open(
     VIEWPORT,
   );
 }
+
+/** The pages that PL-2 and PL-3 read. */
+const PATHS = [
+  'links/',
+  'contexts/',
+  'edge/',
+  'fields/',
+  'values/',
+  'typed/',
+] as const;
 
 const LINKS = ['mx-link-icon-button', 'mx-link-card', 'mx-list-link-item'];
 
@@ -259,7 +270,7 @@ describe('PL-1: a link before the upgrade, on the fixture', () => {
 });
 
 describe('PL-2: one tree, on the fixture', () => {
-  for (const path of ['links/', 'contexts/', 'edge/', 'fields/', 'values/']) {
+  for (const path of PATHS) {
     it(`should upgrade each root of /${path} to the root of the page without the snapshot`, async () => {
       const read = (page: Page) =>
         page.evaluate(() =>
@@ -288,7 +299,7 @@ describe('PL-2: one tree, on the fixture', () => {
 });
 
 describe('PL-3: no jump and no flash, on the fixture', () => {
-  for (const path of ['links/', 'contexts/', 'edge/', 'fields/', 'values/']) {
+  for (const path of PATHS) {
     for (const state of ['off', 'held'] as const) {
       it(
         `should draw /${path}, ${state}, as upgraded`,
@@ -475,6 +486,167 @@ describe('#742: the value of a text field before the upgrade, on the fixture', (
   }
 });
 
+describe('#819: the label of a text field whose text changed before the upgrade, on the fixture', () => {
+  /** What a field draws around its text, in pixels from the host's corner. */
+  type Drawing = Readonly<{
+    /** `[x, y, width, height]` of the label. */
+    label: readonly number[];
+    /** `[x, y, width, height]` of the outline's section that has the gap. */
+    notch: readonly number[];
+    /** How much of the notch's top edge is open. */
+    gap: number;
+    /** The visibility of the prefix and of the suffix. */
+    affixes: readonly string[];
+  }>;
+
+  const readDrawing = (field: Locator): Promise<Drawing> =>
+    field.evaluate((host) => {
+      const root = host.shadowRoot!;
+      const origin = host.getBoundingClientRect();
+      const boxOf = (element: Element) => {
+        const { x, y, width, height } = element.getBoundingClientRect();
+
+        return [x - origin.x, y - origin.y, width, height];
+      };
+      const notch = root.querySelector('.notched-outline > :nth-child(2)')!;
+      const { width } = notch.getBoundingClientRect();
+
+      return {
+        label: boxOf(host.querySelector('[slot=label]')!),
+        notch: boxOf(notch),
+        // Two halves draw the notch's edge, and shrink as the gap opens.
+        gap: ['::before', '::after'].reduce((rest, half) => {
+          const style = getComputedStyle(notch, half);
+
+          return (
+            rest -
+            Number.parseFloat(style.width) * new DOMMatrix(style.transform).a
+          );
+        }, width),
+        affixes: ['.prefix', '.suffix'].map(
+          (affix) => getComputedStyle(root.querySelector(affix)!).visibility,
+        ),
+      };
+    });
+
+  /**
+   * What the field draws at rest: no transition runs, and two reads agree. With
+   * the page's scripts off, no function can wait in the page. In WebKit, a
+   * style keeps the last frame's value for a frame after its transition ended.
+   */
+  async function readSettled(page: Page, field: Locator): Promise<Drawing> {
+    for (let last = ''; ;) {
+      // oxlint-disable-next-line no-await-in-loop -- each read follows the last
+      const animations = await page.evaluate(() => window.__readAnimations!());
+      // oxlint-disable-next-line no-await-in-loop -- as above
+      const drawing = await readDrawing(field);
+      const read = animations.length === 0 ? JSON.stringify(drawing) : '';
+
+      if (read !== '' && read === last) {
+        return drawing;
+      }
+
+      last = read;
+      // oxlint-disable-next-line no-await-in-loop -- as above
+      await setTimeout(50);
+    }
+  }
+
+  /** Edits the field's text with `keys`, and moves the focus to the button. */
+  async function editAndLeave(
+    page: Page,
+    field: Locator,
+    keys: readonly string[],
+  ): Promise<Drawing> {
+    await field.locator('.input').click();
+
+    for (const key of keys) {
+      // oxlint-disable-next-line no-await-in-loop -- one key after another
+      await page.keyboard.press(key);
+    }
+
+    await page.locator('button').click();
+
+    return await readSettled(page, field);
+  }
+
+  function expectSameDrawing(actual: Drawing, expected: Drawing): void {
+    expect(actual.affixes).toEqual(expected.affixes);
+
+    const lengthsOf = ({ label, notch, gap }: Drawing) => [
+      ...label,
+      ...notch,
+      gap,
+    ];
+    const lengths = lengthsOf(expected);
+
+    for (const [index, length] of lengthsOf(actual).entries()) {
+      expect(
+        Math.abs(length - lengths[index]!),
+        `${JSON.stringify(actual)} beside ${JSON.stringify(expected)}`,
+      ).toBeLessThanOrEqual(0.5);
+    }
+  }
+
+  const FIELDS = ['mx-text-field', 'mx-multiline-text-field'].flatMap(
+    (name) => [
+      [`a filled ${name}`, `${name}:not([outlined])`] as const,
+      [`an outlined ${name}`, `${name}[outlined]`] as const,
+    ],
+  );
+
+  for (const state of ['off', 'held'] as const) {
+    for (const [kind, selector] of FIELDS) {
+      it(`should draw ${kind} with a typed text as upgraded, ${state}`, async () => {
+        const pages = await Promise.all([
+          open('typed/', state),
+          open('typed/', 'on'),
+        ]);
+
+        try {
+          const [before, after] = await Promise.all(
+            pages.map((page) =>
+              editAndLeave(page, page.locator(`${selector}:not([value])`), [
+                '7',
+                '5',
+              ]),
+            ),
+          );
+
+          expect(before!.affixes).toEqual(['visible', 'visible']);
+          // A filled field's outline has no gap to open.
+          expect(before!.gap > 1).toBe(selector.endsWith('[outlined]'));
+          expectSameDrawing(before!, after!);
+        } finally {
+          await Promise.all(pages.map((page) => page.context().close()));
+        }
+      });
+
+      it(`should draw ${kind} whose value was deleted as an upgraded one without a value, ${state}`, async () => {
+        const pages = await Promise.all([
+          open('typed/', state),
+          open('typed/', 'on'),
+        ]);
+
+        try {
+          const [before, after] = await Promise.all([
+            editAndLeave(pages[0], pages[0].locator(`${selector}[value]`), [
+              'ControlOrMeta+a',
+              'Backspace',
+            ]),
+            readSettled(pages[1], pages[1].locator(`${selector}:not([value])`)),
+          ]);
+
+          expect(before.affixes).toEqual(['hidden', 'hidden']);
+          expectSameDrawing(before, after);
+        } finally {
+          await Promise.all(pages.map((page) => page.context().close()));
+        }
+      });
+    }
+  }
+});
+
 describe.runIf(ENGINE === 'chromium')(
   '#778: a pointer on a prerendered slider, on the fixture',
   () => {
@@ -565,6 +737,123 @@ describe.runIf(ENGINE === 'chromium')(
     });
   },
 );
+
+describe('#1173: the scroll position of tabs and of a rail before the upgrade, on the fixture', () => {
+  type Reading = Readonly<{
+    /** The element's scroll position. */
+    position: number;
+    /** The page's. */
+    page: number;
+  }>;
+
+  /**
+   * Scrolls the page, then the element that `selector` finds by `wheel`, a turn
+   * of the mouse's wheel over it. Then it defines the held elements in `order`
+   * and reads the element before, in the first frame, once that frame's resize
+   * observers have run, and 30 frames later. `cut` is how much of a bar's
+   * selected tab is out of view before.
+   */
+  async function scrollAndDefine(
+    selector: string,
+    wheel: readonly [x: number, y: number],
+    order: 'containers' | 'items',
+  ): Promise<Readonly<{ cut: number; readings: readonly Reading[] }>> {
+    const page = await open('scroll/', 'held');
+
+    try {
+      await page.evaluate(() => {
+        scrollTo(0, 60);
+      });
+      const host = page.locator(selector);
+      await host.hover();
+      await page.mouse.wheel(...wheel);
+
+      return await host.evaluate(async (element, chosen) => {
+        // The rail's host scrolls, and the bar in the tabs' root, which the
+        // upgrade replaces.
+        const scroller = () =>
+          element.shadowRoot!.querySelector('.bar') ?? element;
+        const read = () => ({
+          position: scroller().scrollLeft || scroller().scrollTop,
+          page: scrollY,
+        });
+        const frame = () =>
+          new Promise((resolve) => {
+            requestAnimationFrame(resolve);
+          });
+
+        // The wheel's scroll has ended once 20 frames read one position.
+        for (let still = 0, last = 0; still < 20; still += 1) {
+          // oxlint-disable-next-line no-await-in-loop -- one frame a turn
+          await frame();
+          const { position } = read();
+
+          if (position === 0 || position !== last) {
+            still = 0;
+            last = position;
+          }
+        }
+
+        const before = read();
+        const tab = element
+          .querySelector('[selected]')
+          ?.shadowRoot!.querySelector('.host')!
+          .getBoundingClientRect();
+        const view = scroller().getBoundingClientRect();
+        const cut = tab
+          ? Math.max(view.left - tab.left, tab.right - view.right)
+          : 0;
+
+        window.__release!(chosen);
+        // The observer is newer than the elements', so its callback comes last
+        // in the frame.
+        const first = await new Promise<ReturnType<typeof read>>((resolve) => {
+          requestAnimationFrame(() => {
+            const observer = new ResizeObserver(() => {
+              observer.disconnect();
+              resolve(read());
+            });
+            observer.observe(document.documentElement);
+          });
+        });
+
+        for (let turn = 0; turn < 30; turn += 1) {
+          // oxlint-disable-next-line no-await-in-loop -- one frame a turn
+          await frame();
+        }
+
+        return { cut, readings: [before, first, read()] };
+      }, order);
+    } finally {
+      await page.context().close();
+    }
+  }
+
+  for (const [name, selector, wheel] of [
+    ['mx-link-tabs', 'mx-link-tabs', [150, 0]],
+    ['mx-tabs in right-to-left text', 'mx-tabs', [-150, 0]],
+    ['mx-navigation-rail', 'mx-navigation-rail', [0, 80]],
+  ] as const) {
+    for (const order of ['containers', 'items'] as const) {
+      it(`should keep the position of ${name} and of the page with the ${order} defined first`, async () => {
+        const {
+          cut,
+          readings: [before, ...after],
+        } = await scrollAndDefine(selector, wheel, order);
+
+        expect(Math.abs(before!.position)).toBeGreaterThan(40);
+        expect(before!.page).toBe(60);
+        // A selected tab out of view doesn't bring the bar back (#1174).
+        expect(cut > 20).toBe(selector !== 'mx-navigation-rail');
+
+        for (const { position, page } of after) {
+          expect(Math.abs(position - before!.position)).toBeLessThanOrEqual(1);
+          expect(page).toBe(before!.page);
+        }
+      });
+    }
+  }
+});
 
 describe('#741: the marks of a checked and an indeterminate checkbox, on the fixture', () => {
   /** The animations recorded so far, after `frames` more frames. */

@@ -1,0 +1,48 @@
+import { it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import { capture } from './browser.ts';
+import { createIndicator, pauseAt } from './progress-indicator/drawing.ts';
+import { createCarousel, finishMotion, scrollInline, arranged } from './carousel/carousel.fixtures.ts';
+
+const pixels: string[] = [];
+async function digest(image: ImageData): Promise<string> {
+  const hash = await crypto.subtle.digest('SHA-256', image.data as BufferSource);
+  let raw = '';
+  for (let i = 0; i < image.data.length; i++) { raw += String.fromCharCode(image.data[i]!); }
+  pixels.push(btoa(raw));
+  return `${image.width}x${image.height} ${[...new Uint8Array(hash)].slice(0, 8).map((v) => v.toString(16).padStart(2, '0')).join('')}`;
+}
+
+it('should read every state at zoom 1', { timeout: 600000 }, async () => {
+  const out: Record<string, string> = {};
+  for (const dir of ['ltr', 'rtl']) {
+    for (const wavy of [false, true]) {
+      for (const [value, time] of [['0', 0], ['0.05', 0], ['0.3', 0], ['0.5', 250], ['0.93', 0], ['0.99', 0], ['1', 0], [null, 300], [null, 650], [null, 900], [null, 1300], [null, 1600]] as const) {
+        for (const [width, offset] of [[240, 0], [333.3, 0.3], [180, 0.5]] as const) {
+          const indicator = createIndicator({ dir, ...(wavy ? { wavy: '' } : {}), ...(value === null ? {} : { value }) });
+          indicator.style.inlineSize = `${width}px`;
+          indicator.style.marginTop = `${offset}px`;
+          pauseAt(indicator, time);
+          const image = await capture(indicator.parentElement!);
+          const { scrollHeight, scrollWidth } = document.documentElement;
+          out[`linear ${dir} wavy=${wavy} value=${value} at ${time} ${width}+${offset}`] = `${await digest(image)} page ${scrollWidth}x${scrollHeight}`;
+          document.body.replaceChildren();
+        }
+      }
+    }
+  }
+  for (const dir of ['ltr', 'rtl'] as const) {
+    for (const width of [360, 412, 640]) {
+      const { carousel, items } = await createCarousel({ dir, width, tags: ['mx-carousel-item', 'mx-carousel-button-item', 'mx-carousel-link-item', 'mx-carousel-item', 'mx-carousel-button-item', 'mx-carousel-link-item'] });
+      for (const position of [0, 37, 90, 151, 300]) {
+        await scrollInline(carousel, position);
+        await finishMotion(carousel);
+        await arranged();
+        const opacities = items.map((item) => Number(getComputedStyle(item.shadowRoot!.querySelector('.label')!).opacity).toFixed(4));
+        out[`carousel ${dir} ${width} at ${position}`] = `${await digest(await capture(carousel))} ${opacities.join(' ')}`;
+      }
+      document.body.replaceChildren();
+    }
+  }
+  await commands.writeFile(`./zz-zoom-one-${server.browser}-${import.meta.env.VITE_PHASE}.json`, JSON.stringify({ out, pixels }));
+});

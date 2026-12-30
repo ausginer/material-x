@@ -5,7 +5,7 @@ import css from '../story.module.css';
 import './badge.ts';
 
 const meta: Meta = {
-  title: 'Badge',
+  title: 'Communication/Badge',
   decorators: [
     (Component: () => JSX.Element): JSX.Element => (
       <div className={css['layout']}>

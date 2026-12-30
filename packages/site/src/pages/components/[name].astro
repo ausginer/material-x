@@ -1,16 +1,17 @@
 ---
 /**
- * `/components/<name>/`: the page of each available component whose page
- * the spec copy holds (`repo:RD-172` properties 6 to 11). Pagefind indexes
- * the summary, the header card, the section headings, the variants' labels
- * and the accessibility notes, and not the controls, the code, the instances
- * or the token tables, which the spec pages already index.
+ * `/components/<name>/`: the page of each available component (`repo:RD-172`
+ * properties 6 to 11). Pagefind indexes the summary, the text on a component
+ * that Material 3 replaced (`repo:RD-272` property 3), the header card, the
+ * section headings, the variants' labels and the accessibility notes, and not
+ * the controls, the code, the instances or the token tables, which the spec
+ * pages already index.
  */
 import type { GetStaticPaths } from 'astro';
 import { highlightPlayground } from '../../code/highlight.ts';
 import BreakableCode from '../../components/BreakableCode.astro';
 import ComponentTree from '../../components/ComponentTree.astro';
-import { groupId, STATUS_TITLES } from '../../components/labels.ts';
+import { categoryId, STATUS_TITLES } from '../../components/labels.ts';
 import {
   readComponentPages,
   type ComponentPage,
@@ -46,6 +47,10 @@ const sections = [
 ];
 const specPage = url(pagePath(page.address));
 const specMarkdown = url(markdownPath(page.address));
+/** The id of the style element that holds the tabs until the script has run. */
+const TABS_HOLD_ID = 'tabs-hold';
+/** The id of the style element that shows one section. */
+const SHOWN_SECTION_ID = 'shown-section';
 /** The subject's current value of an attribute, or the absence. */
 const valueOf = (attribute: string) =>
   subject.attributes.find(([name]) => name === attribute)?.[1] ?? null;
@@ -65,7 +70,9 @@ const valueOf = (attribute: string) =>
         <a href={url('components/')}>Components</a>
       </li>
       <li>
-        <a href={url(`components/#${groupId(page.group)}`)}>{page.group}</a>
+        <a href={url(`components/#${categoryId(page.category)}`)}>
+          {page.category}
+        </a>
       </li>
       <li>
         <a href={url(`components/${page.name}/`)} aria-current="page">
@@ -75,11 +82,12 @@ const valueOf = (attribute: string) =>
     </ol>
   </nav>
   <ul slot="lead" class="stamps" aria-label="Page details">
-    <li class="stamp-group">{page.group}</li>
+    <li class="stamp-group">{page.category}</li>
     <li class="stamp-status">{STATUS_TITLES[page.status]}</li>
   </ul>
   <div class="component-body" data-pagefind-body>
     <p class="component-summary">{entry.summary}</p>
+    {entry.replaces && <p class="component-replaces">{entry.replaces}</p>}
     <mx-snackbar class="copy-status" data-pagefind-ignore></mx-snackbar>
     <mx-card class="component-header">
       <div class="table-scroll">
@@ -152,6 +160,7 @@ const valueOf = (attribute: string) =>
     </mx-card>
     <style
       is:inline
+      id={TABS_HOLD_ID}
       set:html="@media screen and (scripting:enabled){.section-bar{opacity:0}}"
     />
     <mx-link-tabs class="section-bar" layout="scrollable" aria-label="Sections">
@@ -165,10 +174,14 @@ const valueOf = (attribute: string) =>
         </mx-link-tab>
       ))}
     </mx-link-tabs>
-    <style is:inline set:html={`#${sections[0]!.id}{display:block}`} />
+    <style
+      is:inline
+      id={SHOWN_SECTION_ID}
+      set:html={`#${sections[0]!.id}{display:block}`}
+    />
     <script
       is:inline
-      set:html={`(${setUpSectionBar.toString()})(${JSON.stringify(MARKER)})`}
+      set:html={`(${setUpSectionBar.toString()})(${[MARKER, TABS_HOLD_ID, SHOWN_SECTION_ID].map((value) => JSON.stringify(value)).join()})`}
     />
     <section
       id="playground"

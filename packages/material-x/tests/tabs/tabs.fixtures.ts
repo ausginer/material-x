@@ -31,6 +31,8 @@ export type TabsOptions = Readonly<{
   /** The container's inline size, in pixels. */
   width?: number;
   dir?: 'ltr' | 'rtl';
+  /** The element that gets the container, the body by default. */
+  parent?: Element;
   /** Gives each tab an `mx-icon` with this glyph. */
   icon?: string;
 }>;
@@ -101,6 +103,7 @@ export async function createTabs({
   layout,
   width,
   dir,
+  parent = document.body,
   icon,
 }: TabsOptions = {}): Promise<TabsFixture> {
   const tabs = document.createElement(`mx-${kind}`);
@@ -136,7 +139,7 @@ export async function createTabs({
       : [];
 
   tabs.append(...items, ...panels);
-  document.body.append(tabs);
+  parent.append(tabs);
   await slotChanged();
   await nextFrame();
 
@@ -156,6 +159,24 @@ export function indicatorOf(item: HTMLElement): HTMLElement {
 /** A container's part `bar`. */
 export function barOf(tabs: HTMLElement): HTMLElement {
   return tabs.shadowRoot!.querySelector<HTMLElement>('[part="bar"]')!;
+}
+
+/**
+ * How much of `item` its container's bar cuts off, in whole pixels, at the left
+ * and at the right. Chromium and WebKit end a scroll at a whole pixel, so the
+ * last item can lose a fraction of one.
+ */
+export function cutOf(
+  tabs: HTMLElement,
+  item: HTMLElement,
+): readonly [left: number, right: number] {
+  const view = barOf(tabs).getBoundingClientRect();
+  const { left, right } = implOf(item).getBoundingClientRect();
+
+  return [
+    Math.floor(Math.max(0, view.left - left)),
+    Math.floor(Math.max(0, right - view.right)),
+  ];
 }
 
 /** Selects `item` and deselects every other tab of its container, as a page. */
