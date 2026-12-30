@@ -1,0 +1,38 @@
+Read 2026-12-30 with probes/mutations.ts, in a scratch clone at 4b4bfb99f, with the 25 rows of next-id.node.test.ts.
+
+none: 25 of 25 pass
+m1 the maximum is computed from arguments: 24 of 25 pass
+  fails: should hand out the next number of a family with 200,000 numbers (#1282)
+    AssertionError: expected { out: '', …(1) } to deeply equal { out: 'repo:RD-200001\n', err: '' }
+m2 the output is limited to 64 MiB: 24 of 25 pass
+  fails: should read the last branch when the headings of all branches exceed 64 MiB (#1282)
+    AssertionError: expected '' to be 'repo:RD-16\n' // Object.is equality
+m3 a stopped git has the status 1: 24 of 25 pass
+  fails: should reserve nothing when git is stopped while it reads the branches (#1282)
+    AssertionError: expected +0 to be 1 // Object.is equality
+m4 the reading of the branches accepts a negative status: 24 of 25 pass
+  fails: should reserve nothing when git is stopped while it reads the branches (#1282)
+    AssertionError: expected +0 to be 1 // Object.is equality
+m5 m2 and m3 together: 23 of 25 pass
+  fails: should read the last branch when the headings of all branches exceed 64 MiB (#1282)
+    AssertionError: expected 'repo:RD-2\n' to be 'repo:RD-16\n' // Object.is equality
+  fails: should reserve nothing when git is stopped while it reads the branches (#1282)
+    AssertionError: expected +0 to be 1 // Object.is equality
+m6 the script as it was before the unit: 22 of 25 pass
+  fails: should hand out the next number of a family with 200,000 numbers (#1282)
+    AssertionError: expected { out: '', …(1) } to deeply equal { out: 'repo:RD-200001\n', err: '' }
+  fails: should read the last branch when the headings of all branches exceed 64 MiB (#1282)
+    AssertionError: expected 'repo:RD-2\n' to be 'repo:RD-16\n' // Object.is equality
+  fails: should reserve nothing when git is stopped while it reads the branches (#1282)
+    AssertionError: expected +0 to be 1 // Object.is equality
+m7 the highest number of the branches is left out: 20 of 25 pass
+  fails: should read a number that is only on origin
+    AssertionError: expected 'repo:RD-2\n' to be 'repo:RD-6\n' // Object.is equality
+  fails: should read a number that is only on a local branch that is not pushed
+    AssertionError: expected 'repo:RD-2\n' to be 'repo:RD-8\n' // Object.is equality
+  fails: should read a number in an index on a branch from before the move
+    AssertionError: expected 'repo:RD-2\n' to be 'repo:RD-12\n' // Object.is equality
+  fails: should hand out the next number of a family with 200,000 numbers (#1282)
+    AssertionError: expected { out: 'repo:RD-2\n', err: '' } to deeply equal { out: 'repo:RD-200001\n', err: '' }
+  fails: should read the last branch when the headings of all branches exceed 64 MiB (#1282)
+    AssertionError: expected 'repo:RD-2\n' to be 'repo:RD-16\n' // Object.is equality
