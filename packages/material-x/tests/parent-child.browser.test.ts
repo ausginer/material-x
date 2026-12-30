@@ -263,6 +263,31 @@ describe('a child that leaves its parent and what only that parent gave', () => 
     ]);
   });
 
+  it('should still be the active option of an open select that it leaves for another and returns to in one task (#1218)', async () => {
+    const [select, other] = render<ControlledElement>(
+      '<mx-select value="a"><mx-option value="a">Apple</mx-option><mx-option value="b">Pear</mx-option></mx-select><mx-select></mx-select>',
+      'mx-select',
+    );
+    await nextFrame();
+    const option = select!.querySelector('mx-option')!;
+    select!.focus();
+    await userEvent.keyboard('{ArrowDown}');
+    const observe = () => [
+      [...document.querySelectorAll('mx-option:state(active)')],
+      internals(select!).ariaActiveDescendantElement,
+    ];
+    const before = observe();
+
+    other!.append(option);
+    select!.prepend(option);
+    await slotChanged();
+
+    expect([before, observe()]).toEqual([
+      [[option], option],
+      [[option], option],
+    ]);
+  });
+
   it("should lose the tabs' tab when a panel's slot attribute unassigns it", async () => {
     const [panel] = render<ControlledElement>(
       '<mx-tabs><mx-tab selected>A</mx-tab><mx-tab-panel slot="panel">1</mx-tab-panel></mx-tabs>',

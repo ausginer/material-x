@@ -1,6 +1,7 @@
 /**
- * The rows of the site at the Pages root: PB1, PB2 and PB7 of
- * `.plan/site-publish-1/site-publish-plan.md` (`repo:RD-235`). `docs-smoke`
+ * The rows of the site beside Storybook and the API reference: PB1, PB2 and PB7
+ * of `.plan/site-publish-1/site-publish-plan.md` (`repo:RD-235`). PB1 is also
+ * A-4 of `.plan/ydinjs-site-1/ydinjs-site-plan.md` (`repo:RD-276`). `docs-smoke`
  * reads the links between the site, Storybook and the API reference, because
  * the site's build holds the site alone.
  */
@@ -65,7 +66,7 @@ describe('PB1: an old Storybook address', () => {
     const { page } = await openWithStorybook();
 
     try {
-      await page.goto(`${server.url}components/`);
+      await page.goto(`${server.url}material-x/components/`);
       await follow(page, OLD);
       await page.waitForURL('**/storybook/**');
 
@@ -79,18 +80,18 @@ describe('PB1: an old Storybook address', () => {
     const { page } = await openWithStorybook();
 
     try {
-      await page.goto(`${server.url}components/`);
+      await page.goto(`${server.url}material-x/components/`);
       await follow(page, OLD);
       await page.waitForURL('**/storybook/**');
       await page.goBack();
 
-      expect(page.url()).toBe(`${server.url}components/`);
+      expect(page.url()).toBe(`${server.url}material-x/components/`);
     } finally {
       await page.context().close();
     }
   });
 
-  it('should draw nothing of Home while Storybook loads', async () => {
+  it('should draw nothing of the site while Storybook loads', async () => {
     // Long enough for a page that isn't redirected to draw its body.
     const { page } = await openWithStorybook(1000);
 
@@ -108,7 +109,7 @@ describe('PB1: an old Storybook address', () => {
 
         requestAnimationFrame(read);
       });
-      await page.goto(`${server.url}components/`);
+      await page.goto(`${server.url}material-x/components/`);
       await follow(page, OLD);
       await page.waitForURL('**/storybook/**');
       await page.waitForFunction(() =>
@@ -117,16 +118,33 @@ describe('PB1: an old Storybook address', () => {
 
       expect(
         (await page.evaluate(() => Object.keys(sessionStorage))).toSorted(),
-      ).toEqual([
-        'drawn /material-x/components/',
-        'drawn /material-x/storybook/',
-      ]);
+      ).toEqual(['drawn /material-x/components/', 'drawn /storybook/']);
     } finally {
       await page.context().close();
     }
   });
 
-  it.each(['', '?path=x', 'components/?path=/docs/x--docs'])(
+  it.each(['', '?path=x', '?path=x#coverage'])(
+    'should lead /%s, which is none, to Material X',
+    async (path) => {
+      const { page, requests } = await openWithStorybook();
+
+      try {
+        await page.goto(`${server.url}roadmap/`);
+        await follow(page, path);
+        await page.waitForURL('**/material-x/**');
+
+        expect([page.url(), requests]).toEqual([
+          `${server.url}material-x/${path}`,
+          [],
+        ]);
+      } finally {
+        await page.context().close();
+      }
+    },
+  );
+
+  it.each(['material-x/?path=/docs/x--docs', 'roadmap/?path=/docs/x--docs'])(
     'should keep /%s',
     async (path) => {
       const { page, requests } = await openWithStorybook();
@@ -159,7 +177,7 @@ describe('PB2: the sitemap', () => {
         .filter((page) => page !== '404.html')
         .map(
           (page) =>
-            `https://ausginer.github.io/material-x/${page.replace(/index\.html$/u, '')}`,
+            `https://ydinjs.ausginer.com/${page.replace(/index\.html$/u, '')}`,
         )
         .toSorted(),
     );
@@ -176,7 +194,7 @@ describe('PB7: two drawings', () => {
       });
 
       try {
-        await page.goto(server.url);
+        await page.goto(`${server.url}material-x/`);
         await waitForFonts(page);
 
         const { broken, overlapping } = await page

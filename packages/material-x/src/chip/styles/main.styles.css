@@ -3,8 +3,9 @@
  * that is the chip's box, under a `display: contents` host.
  *
  * The label's space and the gap between a leading icon or the checkmark and
- * the label are 8px, each measurements table's "Padding between elements"
- * (`RD-154` 13). No token gives it.
+ * the label are 8px, each measurements table's "Padding between elements" in
+ * the spec copy at release 2026-11-19_06-20-01 (`RD-154` 13). No token gives
+ * it.
  */
 :host {
   display: contents;

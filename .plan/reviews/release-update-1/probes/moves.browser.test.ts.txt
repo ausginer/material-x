@@ -1,0 +1,112 @@
+import { internals } from '@ydinjs/core/element.js';
+import { afterEach, it } from 'vitest';
+import { userEvent, server } from 'vitest/browser';
+import '../src/tabs/tab.ts';
+import '../src/tabs/tabs.ts';
+import '../src/tabs/tab-panel.ts';
+import '../src/select/select.ts';
+import '../src/select/option.ts';
+import '../src/tooltip/rich-tooltip.ts';
+import '../src/button/button.ts';
+import '../src/text-field/text-field.ts';
+import { nextFrame } from './browser.ts';
+
+afterEach(() => { document.body.replaceChildren(); });
+const say = (name: string, value: unknown) => { const e = new Error('PROBE ' + server.browser + ' ' + name + ' ' + JSON.stringify(value)); e.stack = e.message; throw e; };
+const frames = async (n: number) => { for (let i = 0; i < n; i++) await nextFrame(); };
+const $ = (s: string) => document.querySelector<HTMLElement & { selected: boolean; value: string }>(s)!;
+
+for (const how of ['A-B-A last', 'A-B-A first', 'A-out-A', 'A-B'] as const) {
+  it('select ' + how, async () => {
+    const x = '<mx-option id="x" value="x">Xx</mx-option>';
+    const y = '<mx-option id="y" value="y">Yy</mx-option><mx-option id="w" value="w">Ww</mx-option>';
+    document.body.innerHTML = '<form><mx-select id="a" name="a" value="x" aria-label="a">' + (how === 'A-B-A last' ? y + x : x + y) + '</mx-select><mx-select id="b" name="b" aria-label="b"><mx-option value="p">P</mx-option></mx-select></form>';
+    await frames(3);
+    const a = $('#a'), b = $('#b'), X = $('#x');
+    const log: string[] = [];
+    a.addEventListener('change', (e) => { log.push('change ' + (e.target as HTMLElement).id); });
+    a.focus();
+    await userEvent.keyboard('{Enter}');
+    await frames(3);
+    const read = () => ({
+      open: a.matches(':state(open)'),
+      active: [...document.querySelectorAll('mx-option')].filter((o) => o.matches(':state(active)')).map((o) => o.id),
+      descendant: (internals(a as never).ariaActiveDescendantElement as Element | null)?.id ?? null,
+      form: [...new FormData(document.querySelector('form')!)].join('|'),
+      field: a.shadowRoot!.querySelector('.input')!.textContent,
+    });
+    const before = read();
+    const first = a.firstElementChild!;
+    if (how === 'A-out-A') { X.remove(); a.prepend(X); }
+    else { b.append(X); if (how === 'A-B-A last') a.append(X); else if (how === 'A-B-A first') a.prepend(X); }
+    void first;
+    const sync = read();
+    await frames(3);
+    const after = read();
+    const back = getComputedStyle(X.shadowRoot!.querySelector('.host') ?? X).backgroundColor;
+    a.value = 'y';
+    await userEvent.keyboard('{Enter}');
+    await frames(2);
+    say('select ' + how, { before, sync, after, back, log });
+  });
+}
+
+const indicator = (tab: Element) => tab.shadowRoot!.querySelector<HTMLElement>('.indicator, [part~="indicator"]')!;
+const motion = (tab: Element) => indicator(tab).getAnimations().flatMap((a) => (a.effect as KeyframeEffect).getKeyframes().map((k) => String(k.transform)));
+const A = '<mx-tab id="x" selected>Xxxx</mx-tab><mx-tab id="z">Z</mx-tab><mx-tab>W</mx-tab>';
+const B = '<mx-tab>P</mx-tab><mx-tab>Q</mx-tab><mx-tab>R</mx-tab>';
+
+for (const how of ['other bar', 'other bar, first', 'div', 'slot attribute', 'other bar and back, last', 'other bar and back, first', 'reordered last', 'other bar, then hidden sibling'] as const) {
+  it('tabs ' + how, async () => {
+    if (how === 'slot attribute') {
+      const w = document.createElement('div');
+      w.attachShadow({ mode: 'open' }).innerHTML = '<mx-tabs style="width:400px"><slot></slot></mx-tabs><mx-tabs style="width:400px"><slot name="b"></slot></mx-tabs>';
+      w.innerHTML = A + B.replaceAll('<mx-tab', '<mx-tab slot="b"').replaceAll('</mx-tab slot="b"', '</mx-tab');
+      document.body.append(w);
+    } else {
+      document.body.innerHTML = '<mx-tabs id="a" style="width:400px">' + A + '</mx-tabs><mx-tabs id="b" style="width:400px">' + B + '</mx-tabs><div id="d"></div>';
+    }
+    await frames(6);
+    const x = $('#x'), z = $('#z');
+    if (how === 'slot attribute') x.slot = 'b';
+    else if (how === 'div') $('#d').append(x);
+    else if (how === 'reordered last') $('#a').append(x);
+    else if (how === 'other bar, first') $('#b').prepend(x);
+    else { $('#b').append(x); if (how.endsWith('last')) $('#a').append(x); if (how.endsWith('back, first')) $('#a').prepend(x); }
+    if (how === 'other bar, then hidden sibling') z.nextElementSibling!.toggleAttribute('hidden', true);
+    z.selected = true;
+    say('tabs ' + how, motion(z));
+  });
+}
+
+for (const how of ['moved', 'removed', 'moved native'] as const) {
+  it('tooltip ' + how, async () => {
+    const tag = how === 'moved native' ? 'button' : 'mx-text-field';
+    document.body.innerHTML = '<mx-rich-tooltip id="a" persistent><' + tag + ' id="x">X</' + tag + '><span slot="supporting-text">T</span><mx-button id="act" slot="action">Act</mx-button></mx-rich-tooltip><mx-rich-tooltip id="b"><span slot="supporting-text">U</span></mx-rich-tooltip>';
+    await frames(3);
+    const a = $('#a') as never as { show(): void; close(): void };
+    a.show();
+    await frames(3);
+    $('#act').focus();
+    const focusedBefore = document.activeElement?.id;
+    if (how === 'removed') $('#x').remove(); else $('#b').prepend($('#x'));
+    a.close();
+    const sync = document.activeElement?.id || document.activeElement?.tagName;
+    await frames(2);
+    say('tooltip ' + how, { focusedBefore, sync, later: document.activeElement?.id || document.activeElement?.tagName });
+  });
+}
+
+it('running motion', async () => {
+  document.body.innerHTML = '<mx-tabs id="a" style="width:400px">' + A.replace('<mx-tab>W', '<mx-tab id="w">W') + '</mx-tabs><mx-tabs id="b" style="width:400px">' + B + '</mx-tabs>';
+  await frames(6);
+  const x = $('#x'), z = $('#z'), w = $('#w');
+  x.selected = false; z.selected = true;
+  await frames(1);
+  const first = motion(z).length;
+  z.selected = false; w.selected = true;
+  await frames(1);
+  const kept = motion(z).length;
+  $('#b').append(w); z.selected = true;
+  say('running motion', { first, kept, now: motion(z) });
+});

@@ -8,9 +8,10 @@
  *
  * The space between the leading content and the label, and between the label
  * and the remove icon, is 8px (the measurements tables' "Padding between
- * elements", and figure `specs-12`). An input chip that has a primary action
- * is at least 88px wide, so that the primary button keeps a part of the chip
- * outside the remove icon's target (Material's guidelines, "Trailing icon").
+ * elements", and figure `specs-12`, in the spec copy at release
+ * 2026-11-19_06-20-01). An input chip that has a primary action is at least
+ * 88px wide, so that the primary button keeps a part of the chip outside the
+ * remove icon's target (Material's guidelines, "Trailing icon").
  */
 :host {
   display: inline-flex;

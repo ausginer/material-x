@@ -89,8 +89,8 @@ function readCards(page: Page): Promise<CardState[]> {
 
 describe('CC1: tabs', () => {
   for (const [path, labels] of [
-    ['', ['HTML']],
-    ['get-started/', ['From the repository', 'React']],
+    ['material-x/', ['HTML']],
+    ['material-x/get-started/', ['From the repository', 'React']],
   ] as const) {
     it(`should have the first tab selected and only its panel displayed on /${path} with scripts disabled`, async () => {
       const page = await open(path, { javaScriptEnabled: false });
@@ -106,7 +106,7 @@ describe('CC1: tabs', () => {
   }
 
   it('should select a clicked tab, deselect the other and show its panel only', async () => {
-    const page = await open('');
+    const page = await open('material-x/');
 
     try {
       await page.locator('.code-card mx-tab').nth(2).click();
@@ -120,7 +120,7 @@ describe('CC1: tabs', () => {
   });
 
   it('should select a tab activated by the keyboard', async () => {
-    const page = await open('');
+    const page = await open('material-x/');
 
     try {
       await page.locator('.code-card mx-tab').first().click();
@@ -138,7 +138,7 @@ describe('CC1: tabs', () => {
 
 describe('CC2: copy', () => {
   it('should copy the shown snippet as written, and after a tab change the one then shown, and say so', async () => {
-    const page = await open('');
+    const page = await open('material-x/');
     const card = page.locator('.code-card');
     const copy = page.getByRole('button', { name: 'Copy code', exact: true });
     const readClipboard = () =>
@@ -167,7 +167,7 @@ describe('CC2: copy', () => {
   });
 
   it('should copy the snippet of a card without tabs', async () => {
-    const page = await open('get-started/');
+    const page = await open('material-x/get-started/');
     const card = page.locator('.code-card:not(:has(mx-tabs))').first();
 
     try {
@@ -444,7 +444,7 @@ describe('#1131: the preview', () => {
           // Get started's three buttons need two lines in the narrow card.
           expectPreview(
             await readPreview(page),
-            path === 'get-started/' && width === 320 ? 2 : 1,
+            path === 'material-x/get-started/' && width === 320 ? 2 : 1,
           );
         } finally {
           await page.context().close();
@@ -454,7 +454,7 @@ describe('#1131: the preview', () => {
   }
 
   it("should keep the label above the example with the label's text at 200% at 320px", async () => {
-    const page = await open('get-started/', { width: 320 });
+    const page = await open('material-x/get-started/', { width: 320 });
 
     try {
       await page.locator('.code-preview > span').evaluate((label) => {
@@ -483,7 +483,10 @@ describe('#1131: the preview', () => {
         await page.context().close();
       }
     };
-    const grid = await readGrid('components/buttons/', '.playground-instance');
+    const grid = await readGrid(
+      'material-x/components/buttons/',
+      '.playground-instance',
+    );
 
     expect(grid.backgroundImage).toContain('radial-gradient');
 
@@ -492,7 +495,7 @@ describe('#1131: the preview', () => {
       await expect(readGrid(path, '.code-preview')).resolves.toEqual(grid);
     }
 
-    const page = await open('');
+    const page = await open('material-x/');
 
     try {
       await expect(
@@ -523,7 +526,7 @@ describe('#1131: the preview', () => {
 
 describe('the well', () => {
   it('should give a pressed switch button its other value', async () => {
-    const page = await open('get-started/');
+    const page = await open('material-x/get-started/');
     const control = page.locator('.code-well mx-switch-button');
     const isChecked = () =>
       control.evaluate((element) => element.hasAttribute('checked'));

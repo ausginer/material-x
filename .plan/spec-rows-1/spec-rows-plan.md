@@ -7,7 +7,7 @@
 - **Material's rows.** A text stands beside its image, and two or three images or videos stand side by side, each with its own caption, as on m3.material.io. In an article narrower than 760px, as in a window under about 1,180px, the cells stand one under another.
 - **Each image and video at the width that Material draws it:** its cell's width, 328, 502 or 676px in a row and 1,024px alone, and the article's width when the cells stand one under another.
 - **_Do_, _Don't_ and _Caution_** have a green, red or amber line under their image or video, and an icon beside the word, as in the mock-up.
-- **A player for each video,** with the browser's controls, in its place in the row. It is a light box with a play control until the reader plays it, and it loads nothing before that. It plays muted and loops, as Material's videos do.
+- **A player for each video,** with the browser's controls, in its place in the row. It is a black box with the browser's controls until the reader plays it, and it loads nothing before that. It plays muted and loops, as Material's videos do.
 - **Material's changes since 2026-11-19,** which the pull brings: every one of the 83 pages has a newer timestamp at release `2026-12-17_12-20-16`.
 
 The explainer's mock-up of sizes and rows read the article of _Cards_ at 34,019px and that of _Buttons_ at 51,070px at 1,440px, where #1266 leaves about 39,800 and 58,500. The players are taller than the lines they replace, so the built pages will be somewhat taller than the mock-up.
@@ -29,8 +29,8 @@ The converter's rows are in `.scripts/m3-spec/convert.node.test.ts`, over conten
 | 9 | `RD-283` property 5, node | For every page: each paragraph of one bold _Do_, _Don't_ or _Caution_ directly after an image's or a video's paragraph is drawn as a label of its kind, and no other paragraph is; the counts equal the Markdown's. The word stays text and the icon has `aria-hidden` | A bold _Do_ anywhere taken for a label; or the label read only after an image, so the labels of videos fail |
 | 10 | `RD-283` property 5, browser | At 1,440px, a label of each kind: the line is directly under its image or video and as wide as it, within 1px, in a row and alone; the word and the icon have 4.5:1 or more with the article's background and the line 3:1 or more, in the light and the dark scheme. The icon font holds the three icons (`repo:RD-183` property 3's check) | The line as wide as the article: an image alone at 2,560px fails |
 | 11 | `RD-283` property 6, node | For every page: each `Video:` line at an `http:` or `https:` address is a `<video>` at that address with `controls`, `muted`, `loop`, `playsinline`, `preload="none"`, no `autoplay`, the alt text as `aria-label`, property 4's size, and a link to the file inside it; the line's text isn't in the article; the `.md` keeps it. A video at another address stays its line of text. Each spec page's head has the referrer policy `no-referrer`. Today's row _"should keep each video a line of text with its link"_ changes | `preload="metadata"`, or `autoplay` added |
-| 12 | `RD-283` property 6, browser | A page with videos, with the video's address served by the row: scrolled to a video and left 2 seconds, the page has requested nothing from it; after the row plays it, the request has no `Referer`. In the dark scheme the video lies on the light surface | No referrer policy on the page: the request carries the page's origin. `preload` left out: Firefox and WebKit request the file at once |
-| 13 | `RD-162` property 6 and `RD-282` property 3, which stand | The rows at 599px, the light surface, the alt text at 4.5:1, and a window of 2,560px, rewritten for the cell's widths: no image or video wider than the article or 1,024px, each with its ratio | — |
+| 12 | `RD-283` property 6, browser | A page with videos, with the video's address served by the row: scrolled to a video and left 2 seconds, the page has requested nothing from it; after the row plays it, the request has no `Referer`. In the light and the dark scheme, the box of a video that hasn't played is black away from the controls, and the engine's controls are drawn in it: some pixel of the box is light | No referrer policy on the page: the request carries the page's origin. `preload` left out: Firefox and WebKit request the file at once. The video on the light surface: the box's pixel is white. `controls` left out: no pixel of the box is light |
+| 13 | `RD-162` property 6 and `RD-282` property 3, which stand | The rows at 599px, the light surface and the alt text at 4.5:1 for each image (a video's box is witness 12's), and a window of 2,560px, rewritten for the cell's widths: no image or video wider than the article or 1,024px, each with its ratio | — |
 
 ## How the review tells Material's changes from the marks
 
@@ -73,4 +73,57 @@ The form of the code is the implementer's.
 ## Questions for the owner
 
 - **Q1. The labels: the mock-up's line, or Material's bar?** `RD-283` draws what he chose in the mock-up: a colored line under the image, with the icon and the word in its color. Material draws a bar filled in green, red or yellow, as wide as the image, with the icon and the word in a dark color inside it ([reading](checks/material-rows.txt)). He sees the line on the built pages before the merge, and the bar is a change of the label's CSS alone. Nothing waits for the answer.
+  - **Answered 2026-12-30 by the owner,** relayed by the coordinator as (a): the mock-up's line. `RD-283` property 5 stands.
 - **Q2. The videos before they play: is a light box with a play control enough?** It loads nothing. The alternative is a frame of each video, which costs the whole file in Firefox and WebKit, 1.3 to 3.2 MB each, as soon as the page loads, or a script that loads each video as the reader nears it ([reading](checks/videos.txt)). Nothing waits for the answer; another choice is a new decision.
+  - **Answered 2026-12-30 by the owner,** relayed by the coordinator as (a): no frame and no script. On the built pages he asked for the box to be black instead of light, because the light box reads to him as an error. `RD-283` is amended so, and the [ruling](#ruling-of-2026-12-30-on-the-owners-reading-of-the-pages) says what the implementer changes.
+
+## Ruling of 2026-12-30 on the owner's reading of the pages
+
+The owner read #1286's pages on 2026-12-30 and accepted them, with one change, which `RD-283`'s amendment of that day states in property 6: a video that the reader hasn't played has a black box, in the light and the dark scheme. Images keep the light surface of `RD-162` property 6. Mx Architect Explainer read the black box on the live page in the light theme, with each engine's controls visible ([black-box](checks/black-box/README.md)).
+
+The implementer owes, in #1286:
+
+1. **The black box** of a video before it plays, in both schemes, with the browser's controls visible in it. An image's surface and its alt text stay as they are.
+2. **Witness 12's row on the box,** now _"should show the light surface in the box of a video that the reader hasn't played, in the dark scheme"_: in both schemes the box is black away from the controls, and some pixel of the box is light, the engine's controls. Its mutations are in the table.
+3. **Witness 13's rows on the surface,** now _"should draw each image and video on a light surface, with its alt text at 4.5:1 or more"_: they read each image, and the video's box is witness 12's.
+4. **The rule that makes Chromium's dark box transparent stays only if a property needs it.** It was there for the light surface. It goes if, without it, witness 12 holds in Chromium; if it doesn't, the rule's comment says why the black box needs it.
+5. **The comments of `spec.styles.css` and `src/spec/markdown.ts`** that put a video on the light surface, brought to the amendment.
+6. **The amendment's status sentence:** _"**Implemented** by #1286"_ after its _Unimplemented_ sentence, in the commit after the change.
+
+The browser rows run in Chromium, Firefox and WebKit, and the dark theme is read there, which the explainer didn't read. The feature proof's recheck reads items 1 to 5. Nothing else of the proof's verdict changes.
+
+## The closure, 2026-12-30
+
+**Accepted by an architect who wrote neither the plan nor `RD-283`, at `18f17c2d5`,** the last commit that changes more than records, on the coordinator's task. The contract is `RD-283` as amended on 2026-12-30, and this plan. #1267 has no `tier:` label, so no _Accepted for closure_ comment is due on it ([findings.md](../../.agents/docs/findings.md#closing)), and #1286's `Closes #1267` closes it.
+
+| Finding | Tier | How it is closed |
+| --- | --- | --- |
+| `reviewer-1` | C | The owner's answers are in this plan and in `RD-283`, by the [recheck](../reviews/spec-rows-1/recheck-claude.md) |
+| `reviewer-2` | C | The four citations name the release that has their text, by the recheck |
+
+**What it rests on:**
+
+- **The [feature proof](../reviews/spec-rows-1/feature-proof-claude.md),** which accepts `08b75af5a`, and **the recheck,** which accepts `18f17c2d5` with no finding. Both read the affected files in the three engines.
+- **`verify`,** which passed on `18f17c2d5` ([run 52836717498](https://github.com/ausginer/material-x/actions/runs/52836717498)), with Chromium's jobs only. The commits after it change only records.
+- **The owner's answers,** as the coordinator gives them: he accepted the built pages, with the black box of a video that hasn't played, which `54ede2f72` draws.
+- **The architect's own reading** of the converter's diff and of the two commits after the feature proof that change the site. The probe [`unmarked`](probes/unmarked.mjs.txt), run again on the branch's head, finds no file that differs from the first pull without its marks. No test was run.
+
+**An image at another address** isn't in `RD-283`. The merge of the base brought a row on it, and `18f17c2d5` repairs what the row found: the copy's note stayed after the alt text. It is what `RD-162` property 3 already asks for, so no decision changes.
+
+### The merge of `main` after #1275
+
+**This merge has conflicts, although nothing in it is in dispute.** #1275 reaches `main` as one squash commit, and this branch has the same changes as commits of its own. Simulated with `main` at `530e24e10` and #1275 at `081beb818`, seven files conflict: `RD-162.md`, `RD-282.md`, #1275's plan, `markdown.ts`, `spec.styles.css`, the fixture page and `spec-rendering.node.test.ts`.
+
+- **The right result can be computed.** With #1275's last commit as the merge base, Git merges the two without a conflict:
+
+  ```sh
+  git merge-tree --write-tree --merge-base=081beb818 origin/main HEAD
+  ```
+
+  It prints the tree that the merge commit must have. In the simulation, that is also the tree of a merge of `main` without #1275.
+
+- **What the merge owes:** the implementer makes it with that tree. A recheck compares the merge commit's tree with the command's output, run on the merge's two parents, and reads nothing else. `verify` passes on the new head. The acceptance then stands.
+- **If the command itself reports a conflict,** `main` has changed the same lines as this unit. The implementer then resolves it, and the recheck reads the resolution and its rows in the three engines.
+- **A later merge of `main` without a conflict** owes `verify` on the new head, and no recheck.
+
+**Nothing is owed on #1267 after the merge.** What the pull showed has issues of its own: #1287, #1288, #1290 and #1299 to #1301. The two items of `RD-283` _Not decided_ stay there, and nobody has asked for either.

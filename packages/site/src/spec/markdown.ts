@@ -38,7 +38,7 @@ import {
   type MdastPluginDefinition,
   type PluginFactoryContext,
 } from 'satteri';
-import { COPY_DIR, readSpecCopy, type Tab } from './copy.ts';
+import { COPY_DIR, pagePath, readSpecCopy, type Tab } from './copy.ts';
 import { readMark } from './marks.ts';
 
 /** The copy's address of the page at `fileURL`, or `null` for any other file. */
@@ -178,17 +178,23 @@ function sizeIn(
   };
 }
 
+/** The file's size in the copy's note after an image, if `block` is both. */
+function imageFileOf({
+  children: [image, note],
+}: Element): RegExpExecArray['groups'] {
+  return isElement(image, 'img') && note?.type === 'text'
+    ? IMAGE_NOTE.exec(note.value)?.groups
+    : undefined;
+}
+
 /** The image or the video of the copy's paragraph for one, or `null`. */
 function drawMedia(
   block: Element,
   content: string,
   width: number,
 ): Element | null {
-  const [image, note] = block.children;
-  const imageFile =
-    isElement(image, 'img') && note?.type === 'text'
-      ? IMAGE_NOTE.exec(note.value)?.groups
-      : undefined;
+  const [image] = block.children;
+  const imageFile = imageFileOf(block);
 
   if (isElement(image, 'img') && imageFile) {
     return element('p', { className: ['spec-media'] }, [
@@ -385,6 +391,24 @@ function drawCopy(address: string, page: URL): HastPluginDefinition {
         },
       },
       {
+        // An image at another address is its alt text alone, so the copy's note
+        // after it goes. This visitor runs before the image's.
+        filter: ['p'],
+        visit(node, ctx) {
+          const [image, ...note] = node.children;
+
+          if (
+            isElement(image, 'img') &&
+            imageFileOf(node) &&
+            !isWebAddress(image.properties.src, page)
+          ) {
+            for (const part of note) {
+              ctx.removeNode(part);
+            }
+          }
+        },
+      },
+      {
         filter: ['table'],
         visit(node, ctx) {
           ctx.wrapNode(
@@ -526,7 +550,7 @@ export const specMdastPlugins: ReadonlyArray<
 
 /**
  * The hast plugins of the site's Sätteri processor, for the site whose pages'
- * base is at `root`, such as `https://ausginer.github.io/material-x/`.
+ * base is at `root`, such as `https://ydinjs.ausginer.com/`.
  */
 export function specHastPlugins(
   root: URL,
@@ -539,7 +563,7 @@ export function specHastPlugins(
 
       return address === null
         ? null
-        : drawCopy(address, new URL(`spec/${address}/`, root));
+        : drawCopy(address, new URL(pagePath(address), root));
     },
   ];
 }

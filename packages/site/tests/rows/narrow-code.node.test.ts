@@ -63,7 +63,7 @@ async function open(
     javaScriptEnabled,
   });
 
-  await page.goto(`${server.url}components/${name}/`);
+  await page.goto(`${server.url}material-x/components/${name}/`);
   await (javaScriptEnabled ? waitForChrome(page) : waitForFonts(page));
   return page;
 }
@@ -229,7 +229,7 @@ function findFaults(
 
 describe('NC1: the lines in a narrow window', () => {
   for (const [name, { entry }] of content) {
-    it(`should draw the code of /components/${name}/ in its lines at ${NARROW.join(', ')}px`, async () => {
+    it(`should draw the code of /material-x/components/${name}/ in its lines at ${NARROW.join(', ')}px`, async () => {
       const page = await open(name, NARROW[0]);
 
       try {
@@ -274,7 +274,7 @@ describe('NC1: a word without a break', () => {
 
 describe('NC2: the code from 600px up', () => {
   for (const [name, { entry }] of content) {
-    it(`should draw the code of /components/${name}/ as one plain text and copy the markup at ${WIDE.join(' and ')}px`, async () => {
+    it(`should draw the code of /material-x/components/${name}/ as one plain text and copy the markup at ${WIDE.join(' and ')}px`, async () => {
       for (const width of WIDE) {
         // oxlint-disable-next-line no-await-in-loop -- one width at a time
         const page = await open(name, width);
@@ -312,7 +312,7 @@ describe('NC3: a start tag that the script writes', () => {
     ['cards', 'variant', 'Filled', '<mx-card variant="outlined">', '<mx-card>'],
     ['divider', 'inset', 'Start', '<mx-divider>', '<mx-divider inset="start">'],
   ] as const) {
-    it(`should draw the changed code of /components/${name}/ in its lines after ${label} gives it ${after}`, async () => {
+    it(`should draw the changed code of /material-x/components/${name}/ in its lines after ${label} gives it ${after}`, async () => {
       const { markup } = content.get(name)!.entry.playground;
       const changed = markup.replace(before, () => after);
       const page = await open(name, PHONE);

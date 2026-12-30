@@ -842,6 +842,98 @@ describe('an item’s own place (C24)', () => {
   });
 });
 
+// WebKit applies a `zoom` twice to a container unit, so there a label that fades
+// by one fails these rows. The oracle is the same carousel at `zoom: 1`.
+describe('the labels in an element with a CSS zoom (#1236)', () => {
+  describe.each([
+    'mx-carousel-item',
+    'mx-carousel-button-item',
+    'mx-carousel-link-item',
+  ] as const)('%s', (tag) => {
+    it.each([1.25, 0.8])(
+      'should have the opacity that they have at zoom 1, at zoom %d',
+      async (zoom) => {
+        const read = async (frameZoom?: number) => {
+          const { items } = await createCarousel({
+            tags: Array.from({ length: 8 }, () => tag),
+            width: 360,
+            zoom: frameZoom,
+          });
+
+          return items
+            .slice(0, 5)
+            .map((item) =>
+              Number(
+                getComputedStyle(item.shadowRoot!.querySelector('.label')!)
+                  .opacity,
+              ),
+            );
+        };
+        const plain = await read();
+
+        expect(plain).toEqual([1, 1, 0, 0, 1].map(near));
+        expect(await read(zoom)).toEqual(plain.map(near));
+      },
+    );
+  });
+});
+
+describe('the height in a label’s content (#1236)', () => {
+  /** A carousel in a page's own size container, 300px high, and its labels. */
+  const createLabels = async () => {
+    const { carousel, items } = await createCarousel({
+      tags: [
+        'mx-carousel-item',
+        'mx-carousel-button-item',
+        'mx-carousel-link-item',
+      ],
+    });
+    const container = document.createElement('div');
+    container.style.cssText =
+      'container-type: size; inline-size: 500px; block-size: 300px';
+    carousel.replaceWith(container);
+    container.append(carousel);
+
+    return {
+      container,
+      labels: items.map((item) =>
+        item.querySelector<HTMLElement>('[slot="label"]')!,
+      ),
+    };
+  };
+
+  it('should be the page’s container’s for a container unit', async () => {
+    const { labels } = await createLabels();
+
+    for (const label of labels) {
+      label.style.fontSize = '10cqh';
+    }
+
+    await arranged();
+
+    expect(labels.map((label) => getComputedStyle(label).fontSize)).toEqual([
+      '30px',
+      '30px',
+      '30px',
+    ]);
+  });
+
+  it('should be the page’s container’s for a `@container` rule', async () => {
+    const { container, labels } = await createLabels();
+    const style = document.createElement('style');
+    style.textContent =
+      '@container (height: 300px) { [slot="label"] { font-size: 30px } }';
+    container.append(style);
+    await arranged();
+
+    expect(labels.map((label) => getComputedStyle(label).fontSize)).toEqual([
+      '30px',
+      '30px',
+      '30px',
+    ]);
+  });
+});
+
 describe('the label and the cut (C23)', () => {
   it('should show the label at the large and the medium width, and not at the small one', async () => {
     const { carousel, items } = await createCarousel();

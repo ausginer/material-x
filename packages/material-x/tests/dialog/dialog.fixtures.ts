@@ -27,6 +27,8 @@ export type Dialog = Readonly<{
   host: DialogElement;
   /** The native dialog in its shadow tree. */
   dialog: HTMLDialogElement;
+  /** The layer around it, whose backdrop is the scrim. */
+  layer: HTMLElement;
   /** A button of the page, focused before the dialog opens. */
   opener: HTMLButtonElement;
   headline: HTMLElement | null;
@@ -145,6 +147,7 @@ export async function createDialog({
   return {
     host,
     dialog: part(host, '.host') as HTMLDialogElement,
+    layer: part(host, '.layer'),
     opener,
     headline: headlineElement,
     actions: actionElements,

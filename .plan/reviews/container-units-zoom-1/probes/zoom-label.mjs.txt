@@ -1,0 +1,15 @@
+
+import {pw,doc,engines} from './lib.mjs';
+const items=t=>Array.from({length:8},(_,i)=>'<'+t+'><div style="background:#ace;height:100%"></div><span slot=label>L'+i+'</span></'+t+'>').join('');
+const Z={'1':[1],'1.25':[1.25],'0.8':[.8],'1.25x1.6':[1.25,1.6],'2x0.5':[2,.5],'.3':[.3],'3':[3],self1:'self','change':'change'};
+for(const n of engines){const b=await pw[n].launch();for(const v of ['base','head']){const p=await b.newPage({viewport:{width:1300,height:700}});
+ for(const dir of ['ltr','rtl'])for(const t of ['mx-carousel-item','mx-carousel-link-item']){let ref;const out=[];for(const [k,z] of Object.entries(Z)){const o=Array.isArray(z)?z:[1];
+  const self=z==='self'?'zoom:1.5;':'';
+  await p.setContent(doc(v,o.map(q=>'<div class=z style="zoom:'+q+'">').join('')+'<mx-carousel aria-label=x dir='+dir+' style="'+self+'inline-size:360px;block-size:200px">'+items(t)+'</mx-carousel>'+o.map(()=>'</div>').join('')));
+  const fr=()=>p.evaluate(async()=>{for(let i=0;i<4;i++)await new Promise(r=>requestAnimationFrame(r))});await fr();
+  if(z==='change'){await p.evaluate(()=>{document.querySelector('.z').style.zoom=1.5});await fr();}
+  const all=[];for(const s of [0,60,130]){await p.evaluate(([s,d])=>{document.querySelector('mx-carousel').scrollTo({left:d==='rtl'?-s:s,behavior:'instant'})},[s,dir]);await fr();
+  all.push(await p.evaluate(()=>[...document.querySelectorAll('mx-carousel > *')].slice(0,6).map(e=>+(+getComputedStyle(e.shadowRoot.querySelector('.label')).opacity).toFixed(3))));}
+  if(k==='1')ref=all;else{const e=Math.max(...all.flat().map((q,i)=>Math.abs(q-ref.flat()[i])));out.push(k+':'+e.toFixed(3)+(e>.05?' '+JSON.stringify(all[0]):''));}}
+ console.log(n,v,dir,t,JSON.stringify(ref[0]),out.join('  '));}}
+ await b.close();}

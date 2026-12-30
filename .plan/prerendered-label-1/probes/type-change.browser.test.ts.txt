@@ -1,0 +1,56 @@
+import { expect, it } from 'vitest';
+import { server, userEvent } from 'vitest/browser';
+import '../../src/text-field/text-field.ts';
+
+type Field = HTMLInputElement;
+const type = async (field: Field, text: string) => {
+  await userEvent.click(field);
+  await userEvent.keyboard(text);
+};
+
+// Each case runs on an `mx-text-field` and on a native input, in a form of its own.
+const CASES: ReadonlyArray<
+  readonly [name: string, attributes: string, act: (field: Field) => unknown]
+> = [
+  ['markup: value, type=number', 'value=abc type=number', () => {}],
+  ['markup: type=number, value', 'type=number value=abc', () => {}],
+  ['value attribute, then type=number', 'value=abc', (f) => f.setAttribute('type', 'number')],
+  ['value attribute, then type=email', 'value=" a@b.c "', (f) => f.setAttribute('type', 'email')],
+  ['value attribute, then type=url', 'value=" https://a.b "', (f) => f.setAttribute('type', 'url')],
+  ['script value, then type=number', '', (f) => { f.value = 'abc'; f.type = 'number'; }],
+  ['type=number, then script value', '', (f) => { f.type = 'number'; f.value = 'abc'; }],
+  ['typed, then type=number', '', async (f) => { await type(f, 'abc'); f.type = 'number'; }],
+  ['typed, then type=email', '', async (f) => { await type(f, ' a@b.c '); f.type = 'email'; }],
+  ['typed 12e in a number, then type removed', 'type=number', async (f) => { await type(f, '12e'); f.removeAttribute('type'); }],
+  ['value=abc type=number, then type removed', 'value=abc type=number', (f) => f.removeAttribute('type')],
+  ['value=abc type=number, then value=5', 'value=abc type=number', (f) => f.setAttribute('value', '5')],
+  ['value=abc type=number, then reset', 'value=abc type=number', (f) => f.form!.reset()],
+  ['value=5, then type=number', 'value=5', (f) => f.setAttribute('type', 'number')],
+  ['value=5, then type=number, then value=6', 'value=5', (f) => { f.setAttribute('type', 'number'); f.setAttribute('value', '6'); }],
+];
+
+it('reads the value, the form value and the state after a change of type', async () => {
+  const lines: string[] = [];
+  for (const [name, attributes, act] of CASES) {
+    const read: string[] = [];
+    for (const tag of ['mx-text-field', 'input']) {
+      const form = document.createElement('form');
+      form.innerHTML = `<${tag} name=f ${attributes}></${tag}>`;
+      document.body.append(form);
+      const field = form.firstElementChild as Field;
+      // Typing fires events of its own, the same on both.
+      let events = 0;
+      field.addEventListener('input', () => (events += 1));
+      field.addEventListener('change', () => (events += 1));
+      await act(field);
+      read.push(
+        `${tag}: value=${JSON.stringify(field.value)} form=${JSON.stringify(new FormData(form).get('f'))}` +
+          (tag === 'input' ? '' : ` populated=${field.matches(':state(populated)')}`) + ` events=${events}`,
+      );
+      form.remove();
+    }
+    lines.push(`@@${server.browser} | ${name} | ${read.join(' | ')}`);
+  }
+  console.log(lines.join('\n'));
+  expect(lines).toHaveLength(CASES.length);
+});

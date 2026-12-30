@@ -1,0 +1,25 @@
+import {pw,doc,engines} from '../lib.mjs';
+const pi=(a='value=.5',s='')=>'<mx-linear-progress-indicator class=i '+a+' style="'+s+'"></mx-linear-progress-indicator>';
+const P='<p style="margin:0 0 8px;height:40px;background:#eee"></p>';
+const items=(n,h='100%')=>Array.from({length:n},(_,i)=>'<mx-carousel-item><div style="background:#ace;height:'+h+'"></div><span slot=label>L'+i+'</span></mx-carousel-item>').join('');
+const C={
+ narrowColumns:'<div class=b style="columns:3;column-gap:4px;width:98px">'+P+pi()+P+P+pi('')+P+'</div>',
+ fixedColumns:'<div class=b style="columns:2;width:300px;height:100px">'+P+pi()+P+P+pi('wavy value=.5')+P+P+'</div>',
+ inlineBlock:'<div class=b style="display:inline-block;min-width:20px;overflow:auto">'+pi()+'</div>',
+ float:'<div class=b style="overflow:auto;width:20px;height:20px">'+pi('value=.5','float:left;width:10px')+'</div>',
+ table:'<table class=b><tr><td>'+pi()+'</td><td>x</td></tr></table>',
+ flexRow:'<div class=b style="display:flex;width:200px">'+pi('value=.5','flex:1')+'<span>x</span></div>',
+ grid:'<div class=b style="display:grid;grid-template-columns:1fr auto;width:200px">'+pi()+'<span>x</span></div>',
+ page:'<div class=b style="overflow:auto;height:4px;width:33px">'+pi('wavy value=.5')+'</div>',
+ smallCarousel:'<div class=b style="overflow:auto;width:90px;height:60px"><mx-carousel aria-label=x style="inline-size:90px;block-size:40px">'+items(5)+'</mx-carousel></div>',
+ fullscreenEnd:'<div class=b style="overflow:auto;width:70px;height:60px"><mx-carousel aria-label=x class=e layout=uncontained style="inline-size:70px;block-size:40px">'+items(3)+'</mx-carousel></div>'};
+for(const n of engines){const b=await pw[n].launch();let bad=0,all=0;
+ for(const [k,h] of Object.entries(C))for(const dir of ['ltr','rtl'])for(const z of [1,1.25,.8]){const r={};
+  for(const v of ['base','head']){const p=await b.newPage({viewport:{width:700,height:500}});await p.setContent(doc(v,'<div dir='+dir+' style="zoom:'+z+'">'+h+'</div>'));await p.waitForTimeout(150);
+   r[v]=await p.evaluate(async()=>{const q=e=>{const x=e.getBoundingClientRect();return [x.x,x.y,x.width,x.height].map(y=>+y.toFixed(2)).join()};const o=[];for(const e of document.querySelectorAll('mx-carousel')){e.scrollLeft=getComputedStyle(e).direction==='rtl'?-9999:9999}
+    await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+    for(const e of [document.documentElement,...document.querySelectorAll('.b,.b *')]){o.push(e.localName+' '+q(e)+' s'+e.scrollWidth+'x'+e.scrollHeight)}return o});await p.close();}
+  all++;const d=r.base.map((x,i)=>x===r.head[i]?null:x+' -> '+r.head[i]).filter(Boolean);if(d.length||r.base.length!==r.head.length){bad++;console.log(n,k,dir,z,d.slice(0,4).join(' | '))}}
+ console.log(n,all,'cases,',bad,'differ');
+ if(n==='chromium'){for(const v of ['base','head']){const p=await b.newPage();await p.setContent(doc(v,(P+pi()+P+pi('wavy value=.3')).repeat(30)));const pdf=(await p.pdf()).toString('latin1');console.log(v,'pages',(pdf.match(/\/Type \/Page\b/g)||[]).length)}}
+ await b.close();}

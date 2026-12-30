@@ -1,0 +1,88 @@
+# Readings of the feature proof of #1270, 2026-12-29 and 30, at e72094053. Condensed from the runs' output.
+# Everything ran in a scratch clone. Slot e's .docs was only read. Other sessions used the machine: load 16 to 76 on 12 cores.
+
+## The build and the check, in a clean clone (just docs-build, then just docs-smoke)
+1039 files, 83 MB. The same bytes as slot e's .docs, except storybook/project.json, which has the time of its build.
+115 redirects. No file has ausginer.github.io in it. None links /material-x/ followed by storybook, api, _astro, pagefind, roadmap or llms.
+446 of 446 pages passed at http://mx-docs.test:38533 in 340.2 s
+
+## CI
+verify on the pull request, Chromium: 52629666590, success.
+The full run that this review started by hand on e72094053: 52640490926, success. Its deploy job was skipped, as on every branch but main.
+  site-chromium  29 files passed, 1193 tests passed
+  site-firefox   25 files passed, 1 skipped; 1135 tests passed, 18 skipped
+  site-webkit    25 files passed, 1 skipped; 1115 tests passed, 34 skipped
+  The skipped file is back-forward-cache.node.test.ts, in both, as in main's run 52586102664.
+
+## Old addresses (probes/old-addresses.ts, on .docs)
+The old address answers with a 301 as GitHub does, and the domain serves the files at its root with max-age=600.
+                                      chromium  firefox  webkit
+with ?a=b&c=%20d#x-y, then Back            117      117     117
+without the last slash, then Back          116      116     116
+with scripts disabled                      117      117     117
+pages of the new site opened               138      138     138
+links of the site followed to a file       764      721     764
+failures                                     0        0       0
+Firefox read fewer links because Storybook was slower to draw there; none of those it read is dead.
+The WebKit run and a first Firefox run, stopped before its end, overlapped. The Firefox figures are from a second run.
+In each engine:
+  /material-x/?path=/docs/actions-button-icon--docs&globals=theme:dark at the old address -> /storybook/ with the same query
+  /material-x/never-existed/ at the old address -> 404, "Page not found"
+  the search from Home: 10 results shown for "button", each at a new address; Enter opens /material-x/spec/components/buttons/
+  /material-x/llms.txt and /material-x/api/box-quad/ at the old address -> 200
+  /material-x/spec/components/buttons.md and /material-x/spec/manifest.json at the old address -> 404, which RD-276 rejects redirecting
+  at the new domain, /material-x/roadmap/, /material-x/api/, /material-x/api/box-quad/, /material-x/storybook/, /material-x/llms.txt -> 404
+No page is wider than its window at 320, 360, 700 and 1280px in Chromium: Home, roadmap, Buttons, spec, the spec of the navigation rail, API, Get started.
+
+## The live site (curl, 2026-12-30 01:26 UTC, at main's deployment of c55101975)
+200 https://ydinjs.ausginer.com/material-x/roadmap/
+200 https://ydinjs.ausginer.com/material-x/api/ , and api/box-quad/ , api/core/ under it
+200 https://ydinjs.ausginer.com/material-x/storybook/
+The live /roadmap/ links them so: 4 links to /material-x/roadmap/, 3 to /material-x/api/, 3 to /material-x/storybook/.
+Its sitemap has the 117 addresses of tests/fixture/old-sitemap.xml.
+https://ausginer.github.io/material-x/components/buttons/?a=b -> 301 to https://ydinjs.ausginer.com/components/buttons/?a=b ; http redirects to https.
+
+## Pages that open pull requests add
+#1205 (material-x/scroll-field-1): packages/site/src/components/content/scroll-fields.ts
+#1178 (material-x/date-pickers-1): packages/site/src/components/content/date-pickers.ts
+Neither name is under components/ in OLD_ADDRESSES or in the fixture.
+
+## FN3 in WebKit with scripts disabled: the first contentful paint, fonts held (probes/first-paint.ts)
+main's deployed artifact (run 52591946701) and the head's (run 52629666590), in turns, 10 rounds, load 42 to 46. ms.
+                                       main median  max  over 1000   head median  max  over 1000
+Home                                          1023 2735     5/10            1160 1736     6/10
+components/                                   1332 2043     9/10            1262 1855     9/10
+get-started/                                   565 1426     1/10             646  950     0/10
+roadmap/                                       514  940     0/10             565  689     0/10
+spec/                                          486  606     0/10             390 1086     1/10
+spec/components/navigation-rail/               962 1252     4/10            1095 1847     5/10
+all                                            778 2735    19/60             807 1855    21/60
+On GitHub's runner, each whole row in ms:   main (52586102664)  head (52640490926)
+Home 885 / 617, get-started 655 / 447, components 1060 / 630, roadmap 619 / 409, spec 572 / 389, navigation-rail 735 / 518. All pass in both.
+
+## Mutations of the built redirects (probes/mutate.mjs): rows A-1 to A-5, PB1 and PB2, 17 tests
+The failed count is the same in chromium, firefox and webkit, and so are the rows.
+  none                                                0
+  A-1 components/buttons/ left out                    5: A-1, A-2, A-3 twice, A-5
+  A-1 components/cards/ leads to another page         1: A-1
+  A-2 the fragment dropped                            3: A-2, PB1 twice
+  A-2 the query dropped                               4: A-2, PB1 three times
+  A-2 an entry added with pushState                   2
+  A-2 location.assign for location.replace            0, in each engine
+  A-2 location.assign after the load event            3
+  A-3 no noscript refresh                             2: A-3 twice
+  A-3 no link                                         1: A-3
+  A-4 the two swapped                                 7: A-1, PB1 six times
+  A-4 path ignored                                    3: PB1
+  A-5 no canonical address                            1: A-5
+  A-5 a redirect in the sitemap                       2: PB2, A-5
+  A-5 a redirect in the search                        1: A-5
+
+## Mutations of .docs for docs-smoke, Chromium
+A-7, a link to https://ausginer.github.io/material-x/roadmap/ on /roadmap/: exit with "1 files of .docs have ausginer.github.io in them: roadmap/index.html"
+A-6, links added to /roadmap/:
+  reported as an old address: /components/buttons/ , /get-started , /spec/components/buttons.md , /components/index.html , https://ydinjs.ausginer.com/spec/
+  reported as the root's redirect: /?path=/docs/x--docs
+  reported as dead: /material-x/roadmap/
+  not reported: / , which RD-276 property 1 gives a page, and /material-x/components/buttons/
+A link to / added to Storybook's manager: reported, "it leaves Storybook for the docs' root"
