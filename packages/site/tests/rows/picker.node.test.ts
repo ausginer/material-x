@@ -44,6 +44,7 @@ import {
 import { readAnimations } from '../support/snapshot.ts';
 import {
   isWholeSwatch,
+  readFlatColors,
   readLineColor,
   readSwatch,
   SWATCH_SCALE,
@@ -2075,6 +2076,54 @@ describe.skipIf(ENGINE === 'webkit')(
         ["Home's bar", BAR],
         ['the popover', '#picker'],
       ] as const) {
+        it(`should draw only the visitor's background around the seed's color on each swatch of ${name} in the ${colorScheme} scheme`, async () => {
+          const context = {
+            colorScheme,
+            forcedColors: 'active',
+            deviceScaleFactor: SWATCH_SCALE,
+          } as const;
+
+          await withPage(
+            await open({ path: 'material-x/', context }),
+            async (page) => {
+              if (root === '#picker') {
+                await openPicker(page);
+                await waitForMotion(page);
+              }
+
+              await page.mouse.move(2, 2);
+              const background = await page.evaluate(() => {
+                const probe = document.createElement('div');
+
+                probe.style.backgroundColor = 'Canvas';
+                document.body.append(probe);
+                const color = getComputedStyle(probe).backgroundColor;
+
+                probe.remove();
+                return color;
+              });
+              const drawn: Array<ReadonlySet<string>> = [];
+
+              for (const swatch of await page
+                .locator(`${root} .swatch`)
+                .all()) {
+                // oxlint-disable-next-line no-await-in-loop -- one swatch at a time
+                drawn.push(await readFlatColors(page, swatch));
+              }
+
+              // A screenshot can turn the emulation off.
+              await expect(
+                page.evaluate(
+                  () => matchMedia('(forced-colors: active)').matches,
+                ),
+              ).resolves.toBe(true);
+              expect(drawn).toEqual(
+                SEEDS.map(({ hex }) => new Set([background, toRGB(hex)])),
+              );
+            },
+          );
+        });
+
         it(`should show each swatch of ${name} in its seed's color in the ${colorScheme} scheme`, async () => {
           await withPage(await openForced(colorScheme), async (page) => {
             const swatches = await readSwatches(page, root);

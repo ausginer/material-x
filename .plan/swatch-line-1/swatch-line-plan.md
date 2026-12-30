@@ -47,6 +47,7 @@ Chromium, Firefox and WebKit agree to 0.05px. The line and the gap each have one
 | the box and the distance | #1071's two rows on the sizes, without the fill of 44px | a swatch of 50px |
 | `RD-277` property 5 | B-6's rows, which turn every copy and set every copy's clip | they pass; the rows name the copies, so they gain the new one |
 | #1042, #1057 | their rows, unchanged | they pass |
+| #1042 for the line and the gap | `picker.node.test.ts`: each swatch in Home's bar and in the popover, light and dark, with forced colors on, has two colors around its check, the visitor's background and the seed's. Chromium and Firefox only, because Playwright doesn't emulate forced colors in WebKit | the line, the gap or both with `forced-color-adjust: none` |
 
 The states are read on Material X alone, because no rule of a state depends on the project.
 
@@ -54,8 +55,8 @@ The states are read on Material X alone, because no rule of a state depends on t
 
 The unit's source is `packages/site/src/picker/controls.styles.css`, with one comment in `src/projects/projects.ts`. The rows share a reader, `tests/support/swatch.ts`.
 
-- **The two files of rows pass in Chromium,** 148 rows, #1042's and #1057's among them, unchanged.
-- **Each mutation fails in the rows that the table names** ([`mutations.txt`](checks/mutations.txt)). Two pass where they change nothing: `square` and `cookie-4-sided` are the same after their turn of 90deg, so a gap without the turn is right there, and the popover is a stacking context of its own, so only Home's bar needs the label's.
+- **The two files of rows pass in the three engines** after the merge of `main` with #1270: 152 rows in Chromium, 151 in Firefox and 133 in WebKit, which skip the rest by their conditions ([readings](checks/forced-colors.txt)). #1042's and #1057's earlier rows are among them, unchanged.
+- **Each mutation fails in the rows that the table names** ([`mutations.txt`](checks/mutations.txt)). Two pass where they change nothing: `square` and `cookie-4-sided` are the same after their turn of 90deg, so a gap without the turn is right there, and the popover is a stacking context of its own, so only Home's bar needs the label's. The three mutations in forced colors are in [`forced-colors.txt`](checks/forced-colors.txt), for Chromium and Firefox.
 - **A canvas gives the line's color exactly as each of the three engines draws it** ([probe](probes/canvas.ts)): 32 of 32 colors in each. The rows take their expected color from it.
 
 | Built swatches, in Chromium |  |
@@ -65,7 +66,7 @@ The unit's source is `packages/site/src/picker/controls.styles.css`, with one co
 | Home's bar at 360, 700 and 1280px | ![Home's bar at three widths](checks/swatches-bar.png) |
 | Forced colors, Material X and `drag` | ![The swatches in forced colors](checks/swatches-forced.png) |
 
-**Not read:** the rows in Firefox and WebKit, which the review runs; the contrast of the drawn line at one image pixel to a CSS pixel, where its edge is mixed with the colors beside it; real Safari.
+**Not read:** forced colors in WebKit; the contrast of the drawn line at one image pixel to a CSS pixel, where its edge is mixed with the colors beside it; real Safari.
 
 ## To look at the built pages
 
@@ -74,4 +75,4 @@ cd /workspaces/worktrees/f/packages/site
 aube exec just projects
 ```
 
-It builds the site with a page of each project, in about two minutes, and serves it. It needs material-x's build, which slot `f` has. Home, with the bar, is at `http://localhost:4321/material-x/`. The palette icon opens the popover on `http://localhost:4321/material-x/projects/drag/`, whose links lead to the other three projects. #1270 changes the start of these addresses.
+It builds the site with a page of each project, in about two minutes, and serves it. It needs material-x's build, which slot `f` has. Home, with the bar, is at `http://localhost:4321/material-x/`. The palette icon opens the popover on `http://localhost:4321/projects/drag/`, whose links lead to the other three projects.

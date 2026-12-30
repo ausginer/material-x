@@ -69,11 +69,19 @@ export function readLineColor(
   );
 }
 
-/** Reads a swatch on a page whose `deviceScaleFactor` is `SWATCH_SCALE`. */
-export async function readSwatch(
-  page: Page,
-  swatch: Locator,
-): Promise<DrawnSwatch> {
+type SwatchImage = Readonly<{
+  /** The image's size, in image pixels. */
+  width: number;
+  height: number;
+  /** The center of the swatch's box, in image pixels. */
+  centerX: number;
+  centerY: number;
+  /** The color of a pixel, by its index in the image. */
+  colorAt: (pixel: number) => string;
+}>;
+
+/** Takes the image of a swatch's box and `MARGIN` around it. */
+async function takeSwatch(page: Page, swatch: Locator): Promise<SwatchImage> {
   const { x, y } = (await swatch.boundingBox())!;
   // An engine rounds a clip that isn't at a whole pixel.
   const clip = {
@@ -85,10 +93,65 @@ export async function readSwatch(
   const { data, width, height } = PNG.sync.read(
     await page.screenshot({ clip }),
   );
-  const centerX = (x - clip.x + BOX / 2) * SWATCH_SCALE;
-  const centerY = (y - clip.y + BOX / 2) * SWATCH_SCALE;
-  const colorAt = (pixel: number): string =>
-    `rgb(${[...data.subarray(pixel * 4, pixel * 4 + 3)].join(', ')})`;
+
+  return {
+    width,
+    height,
+    centerX: (x - clip.x + BOX / 2) * SWATCH_SCALE,
+    centerY: (y - clip.y + BOX / 2) * SWATCH_SCALE,
+    colorAt: (pixel) =>
+      `rgb(${[...data.subarray(pixel * 4, pixel * 4 + 3)].join(', ')})`,
+  };
+}
+
+/**
+ * Reads each color that a swatch has inside the focus ring and outside the
+ * check's box, on a page whose `deviceScaleFactor` is `SWATCH_SCALE`. A pixel
+ * counts when the four beside it have its color, so the mixed colors of an edge
+ * don't.
+ */
+export async function readFlatColors(
+  page: Page,
+  swatch: Locator,
+): Promise<ReadonlySet<string>> {
+  const { width, height, centerX, centerY, colorAt } = await takeSwatch(
+    page,
+    swatch,
+  );
+  const colors = new Set<string>();
+
+  for (let pixel = 0; pixel < width * height; pixel++) {
+    const right = ((pixel % width) + 0.5 - centerX) / SWATCH_SCALE;
+    const down = (Math.floor(pixel / width) + 0.5 - centerY) / SWATCH_SCALE;
+
+    if (
+      Math.hypot(right, down) <= BESIDE &&
+      Math.max(Math.abs(right), Math.abs(down)) > 10
+    ) {
+      const color = colorAt(pixel);
+
+      if (
+        [pixel - 1, pixel + 1, pixel - width, pixel + width].every(
+          (next) => colorAt(next) === color,
+        )
+      ) {
+        colors.add(color);
+      }
+    }
+  }
+
+  return colors;
+}
+
+/** Reads a swatch on a page whose `deviceScaleFactor` is `SWATCH_SCALE`. */
+export async function readSwatch(
+  page: Page,
+  swatch: Locator,
+): Promise<DrawnSwatch> {
+  const { width, height, centerX, centerY, colorAt } = await takeSwatch(
+    page,
+    swatch,
+  );
   /** The pixel at a distance from the center, in CSS pixels. */
   const pixelAt = (right: number, down: number): number =>
     Math.floor(centerY + down * SWATCH_SCALE) * width +
