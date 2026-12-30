@@ -444,6 +444,23 @@ describe('mx-tabs indicator motion', () => {
         expect(isMoving(items[2]!)).toBe(false);
       });
 
+      it('should draw the indicator in place when the page removed the drawn tab and put it back unselected', async () => {
+        const { tabs, items } = await createDrawnTabs({
+          kind,
+          selected: 0,
+          width: 800,
+        });
+        items[0]!.remove();
+        await nextPaint();
+        items[0]!.toggleAttribute('selected', false);
+        tabs.prepend(items[0]!);
+        await nextPaint();
+
+        select(items, items[2]!);
+
+        expect(isMoving(items[2]!)).toBe(false);
+      });
+
       it('should start no motion when the page selects another tab and the drawn one again in one task', async () => {
         const { items } = await createDrawnTabs({
           kind,

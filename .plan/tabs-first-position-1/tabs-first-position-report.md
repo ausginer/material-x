@@ -111,6 +111,33 @@ In Chromium, unless the table names an engine, with 187 rows at `3184ed68e` ([re
 | A read of the items doesn't ask the bar for its first position | 2, the row of a hidden tab that is appended |
 | A selection starts no motion | 43, both rows of #1274 among them |
 
+## The merge with #1255
+
+`8a1c16776` merges `main` at `cef71505a`, which has #1255 for [#1218](https://github.com/ausginer/material-x/issues/1218) at revision 3. The joined code follows [this unit's ruling](recheck-ruling.md#1255) and [#1255's](../release-update-1/recheck-ruling.md#the-merge-with-1241):
+
+- **A motion starts only at `drawn`, and only while the slot still has it at the selection.** Otherwise the indicator gets no box, is drawn in its place, and a motion that it still has ends.
+- **The first read in `moveIndicatorFrom` stays,** because WebKit needs it.
+- **#1218's four rows stay,** and wait until a frame has drawn the selected tab.
+
+**The slot's check took the witness of one line.** Without the line that forgets a `drawn` that has left the bar, two rows failed before the merge, and none did after it. The line still matters when the page removes the drawn tab and puts it back unselected: without it, the next motion starts there, although no tab had the line in between. By `RD-160`'s ruling on a bar whose drawn item the page removed, I read this as a selection without a motion, and the merge adds a row for it, for each element. It fails without the line.
+
+The files pass in the three engines ([readings](checks/merge-1255.txt), [script](probes/merge-1255.mjs)):
+
+| Files | Engine | Passed | Skipped by an engine condition |
+| --- | --- | --: | --: |
+| The tabs' three behavior files, before the new row | Chromium | 197 | 0 |
+| The same | Firefox | 190 | 7 |
+| The same | WebKit | 185 | 12 |
+| `tests/tabs/`, before the new row | Chromium | 286 | 0 |
+| The files of #1218's mutations, before the new row | Chromium | 150 | 0 |
+| `tabs-reduced-motion`, with the new row | Chromium | 83 | 0 |
+| The same | Firefox | 83 | 0 |
+| The same | WebKit | 78 | 5 |
+
+- **#1218's five mutations,** in Chromium, fail 2, 1, 2, 4 and 1 rows, the ones that #1218 names. Without the first read, one row fails in WebKit.
+- **The mutations of the table above,** in Chromium, fail the same number of rows, with four exceptions. The two older sources also fail #1218's four rows, so 30 and 12, and the first fails 32 in WebKit. _No place is the visitor's_ fails 10, where it had 8 before the rows of `recheck-1`. _A read keeps a `drawn` that has left the bar_ fails none without the new row, and 2 with it.
+- **With each `nextFrame()` 500ms late,** `tabs-reduced-motion` passes in WebKit: 76 rows, and 5 skipped, before the new row.
+
 ## Each case first in its page
 
 The probes of #1228's reviews, unchanged, with one page for each reading ([readings](checks/pages.txt)). **They ran before the feature proof,** and weren't repeated on the bar's present code:
@@ -148,7 +175,8 @@ The runs before the rows of `recheck-1` were at `3184ed68e`. In `src/`, only a c
 
 ## Not run
 
-- The three rows of `recheck-1` in Firefox and WebKit, which the recheck runs, and the two of #1274 in Firefox with late frames.
+- The two rows of #1274 in Firefox with late frames.
+- The size after the merge, and the row that the merge adds on the sources before it.
 - The other files of the package and of the site, which `verify` runs in Chromium.
 - The visual contracts and the shared files in Firefox and WebKit, and the site's rows of a scrolled bar, on the bar's present code.
 - Safari itself, and the painted pixels.
