@@ -1,0 +1,50 @@
+The witnesses of what the recheck of #1268 left, run on 2026-12-30 in Playwright, one run at a time, on a76499afb with the change of the commit that adds the rows.
+A mutation is one edit of the source, undone after its run. The files are under packages/material-x/tests/.
+
+Edits, all of the condition event.defaultPrevented in useMenuKeyboard.ts:
+- no check of the cancellation: the condition is gone, as at efb0c9922.
+- the check at Enter and Space alone: a canceled key of another kind is handled.
+- the check at the other keys alone: a canceled Enter or Space is handled.
+
+== none, chromium: tests/menu/menu-closing
+     Test Files 1 passed (1) / Tests 39 passed (39)
+
+== none, firefox: tests/menu/menu-closing
+     Test Files 1 passed (1) / Tests 39 passed (39)
+
+== none, webkit: tests/menu/menu-closing
+     Test Files 1 passed (1) / Tests 39 passed (39)
+
+== no check of the cancellation, chromium: tests/menu/menu-closing
+     × should give an item with keepopen one click by Enter, and stay open, when a keydown listener on the item clicks it 769ms
+     × should give an item with keepopen one click by Space, and stay open, when a keydown listener on the item clicks it 269ms
+     × should give an item no click by Enter, and stay open with focus on it, when a keydown listener on the item only cancels the key 403ms
+     × should give an item no click by ArrowDown, and stay open with focus on it, when a keydown listener on the item only cancels the key 414ms
+     Test Files 1 failed (1) / Tests 4 failed | 35 passed (39)
+
+== no check of the cancellation, firefox: tests/menu/menu-closing
+     × should give an item with keepopen one click by Enter, and stay open, when a keydown listener on the item clicks it 433ms
+     × should give an item with keepopen one click by Space, and stay open, when a keydown listener on the item clicks it 544ms
+     × should give an item no click by Enter, and stay open with focus on it, when a keydown listener on the item only cancels the key 440ms
+     × should give an item no click by ArrowDown, and stay open with focus on it, when a keydown listener on the item only cancels the key 705ms
+     Test Files 1 failed (1) / Tests 4 failed | 35 passed (39)
+
+== no check of the cancellation, webkit: tests/menu/menu-closing
+     × should give an item with keepopen one click by Enter, and stay open, when a keydown listener on the item clicks it 928ms
+     × should give an item with keepopen one click by Space, and stay open, when a keydown listener on the item clicks it 856ms
+     × should give an item no click by Enter, and stay open with focus on it, when a keydown listener on the item only cancels the key 706ms
+     × should give an item no click by ArrowDown, and stay open with focus on it, when a keydown listener on the item only cancels the key 411ms
+     Test Files 1 failed (1) / Tests 4 failed | 35 passed (39)
+
+== the check at Enter and Space alone, chromium: tests/menu/menu-closing
+     × should give an item no click by ArrowDown, and stay open with focus on it, when a keydown listener on the item only cancels the key 474ms
+     Test Files 1 failed (1) / Tests 1 failed | 38 passed (39)
+
+== the check at the other keys alone, chromium: tests/menu/menu-closing
+     × should give an item with keepopen one click by Enter, and stay open, when a keydown listener on the item clicks it 1326ms
+     × should give an item with keepopen one click by Space, and stay open, when a keydown listener on the item clicks it 414ms
+     × should give an item no click by Enter, and stay open with focus on it, when a keydown listener on the item only cancels the key 271ms
+     Test Files 1 failed (1) / Tests 3 failed | 36 passed (39)
+
+== the unit, chromium: tests/menu tests/select
+     Test Files 11 passed (11) / Tests 767 passed | 5 skipped (772)

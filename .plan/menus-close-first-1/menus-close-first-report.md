@@ -99,3 +99,23 @@ Written on 2026-12-30, from `a6382b99c`, for [what the feature proof left](menus
 **Runs:** the menu and select tests, the FAB menu's behavior file and axe pass in Chromium: 1159 passed. `menu-closing.browser.test.ts` passes in WebKit too, because the held Enter shows its fault only there. Typecheck, lint and format pass. The legacy scan names the same three `click` listeners of tests as before.
 
 **Not run:** Firefox, for these rows, and the FAB menu's new row in WebKit.
+
+## After the recheck
+
+Written on 2026-12-30, from `a76499afb`, for [what the recheck left](menus-close-first-plan.md#what-the-recheck-left), with #1170 at revision 11.
+
+- **recheck-1, `RD-280` property 9:** `useMenuKeyboard.ts` leaves a key alone that is canceled when it reaches the menu, as it leaves one with a modifier.
+- **Text, the fifth limit of property 7:** `menu.mdx`, `fab-menu.mdx` and the JSDoc of both menus say that with `keepopen` the menu stays open, and that `Enter` or `Space` that isn't canceled activates the item a second time. Those of `mx-menu` also say that the listener is on the item, and why.
+- **Open:** item 5 of [the earlier list](menus-close-first-plan.md#what-the-feature-proof-left), which waits for the repair of #1280.
+
+**New rows,** in `menu-closing.browser.test.ts`, and the mutations that fail them ([output](checks/after-the-recheck.txt)):
+
+| Row | No check of the cancellation, in Chromium, Firefox and WebKit | The check at Enter and Space alone, in Chromium | The check at the other keys alone, in Chromium |
+| --- | --- | --- | --- |
+| One `click`, and the menu stays open, by Enter and by Space on an item with `keepopen` whose `keydown` listener cancels the key and clicks it (2) | Fail | Pass | Fail |
+| No `click`, the menu open and focus on the item, by Enter that a `keydown` listener on the item cancels | Fails | Passes | Fails |
+| The same, by ArrowDown | Fails | Fails | Passes |
+
+**Runs:** `menu-closing.browser.test.ts` passes in the three engines, 39 rows in each. The menu and select tests pass in Chromium: 767 passed, 5 skipped. Typecheck, lint and format pass, and the legacy scan finds nothing.
+
+**Not run:** the other menu and select tests in Firefox and WebKit, and the FAB menu's tests, because only its text changed. The new text on the FAB menu, and the reason why the listener is on the item, rest on the architect's [readings](checks/canceled-key.txt).
