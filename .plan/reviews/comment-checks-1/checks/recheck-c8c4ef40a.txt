@@ -1,0 +1,119 @@
+Read by the reviewer at c8c4ef40a on 2026-12-30.
+
+=== 23 mutations of .scripts/checks/jsdoc-growth.ts, each run once against the 27 rows of its test file
+none: exit 0, 27 passed
+M1 no --first-parent: fails should count a merge into main as one change, and not the commits that it brings
+M2 no path of the lower branch's rename: fails should follow a file that a lower branch renames
+M3 no names of export { }: fails should report a declaration that a list exports
+M3b the exported name, and not the local one: fails should report a declaration that a list exports
+M4 members in a body are read: fails should not report what a function declares inside its body
+M5 a deleting commit is not handled: fails should start the row again where main deleted the file
+M6 no export default name: fails should report a declaration that a default export of its name exports
+M7 no in-place default export: fails should report a value that a default export declares in place, and its member
+M8 undocumented declarations left out: fails should report a JSDoc that the branch adds to a declaration of main | should report a JSDoc that the branch removes from a declaration that stays
+M9 a JSDoc new on main counts as a growth: fails should start the row at the commit of main that added the JSDoc
+M9b only the older one is tested for undefined: fails should start the row at the commit of main that added the JSDoc
+M10 no name for a signature: fails should report a call signature, which has no name
+M11 any decrease ends the row: fails should neither count nor end the row at a change of 5 words
+M12 a change of 5 words counts: fails should neither count nor end the row at a change of 5 words
+M13 the limit is 6 words: fails should count a change of 6 words
+M14 a cut does not end the row: fails should start the row again at a cut
+M15 the code of an example is counted: fails should not count the code of an example
+M16 no --follow: fails should follow a file that main renamed and a file that the branch renames
+M17 the row is read from the merge base: fails should compare with a lower branch, and count none of its growths in the row
+M18 declarations that aren't exported are read: fails should not report a declaration that the source does not export
+M19 only the last overload is counted: fails should count the words of all the overloads of a function
+M20 the command exits with 1: fails should print a growth and exit with 0
+M21 no order by the row: fails should put the JSDoc with the longest row first
+
+=== probes/edges.mts.txt with more cases (probes/recheck-edges.mts.txt), the script at c8c4ef40a
+JSDoc removed, declaration stays [{"path":"packages/a/src/s.ts","name":"Spring","before":30,"after":0,"growths":1,"start":10}]
+JSDoc added to an old declaration [{"path":"packages/a/src/s.ts","name":"Spring","before":0,"after":30,"growths":0,"start":0}]
+merge commit on main [{"path":"packages/a/src/s.ts","name":"Spring","before":20,"after":30,"growths":1,"start":10}]
+side commits not counted on main [{"path":"packages/a/src/s.ts","name":"Spring","before":40,"after":50,"growths":1,"start":10}]
+branch merged main in [{"path":"packages/a/src/s.ts","name":"Spring","before":30,"after":40,"growths":2,"start":10}]
+file deleted and restored on main [{"path":"packages/a/src/s.ts","name":"Spring","before":40,"after":50,"growths":1,"start":30}]
+export { } [{"path":"packages/a/src/s.ts","name":"Spring","before":10,"after":20,"growths":0,"start":10}]
+export default expression [{"path":"packages/a/src/s.ts","name":"A","before":10,"after":20,"growths":0,"start":10}]
+call signature of an interface [{"path":"packages/a/src/s.ts","name":"A.CallSignature","before":10,"after":20,"growths":0,"start":10}]
+steps of 5 words on main [{"path":"packages/a/src/s.ts","name":"Spring","before":60,"after":70,"growths":0,"start":60}]
+growth 6 then steps down 5,5 [{"path":"packages/a/src/s.ts","name":"Spring","before":10,"after":20,"growths":1,"start":10}]
+  vs lower [{"path":"packages/a/src/t.ts","name":"Spring","before":20,"after":30,"growths":1,"start":10}]
+lower branch renames, upper edits [{"path":"packages/a/src/t.ts","name":"Spring","before":20,"after":30,"growths":1,"start":10}]
+default export in place, object [{"path":"packages/a/src/s.ts","name":"default","before":10,"after":20,"growths":0,"start":10}]
+default export in place, call [{"path":"packages/a/src/s.ts","name":"default","before":10,"after":20,"growths":0,"start":10}]
+default export in place, arrow [{"path":"packages/a/src/s.ts","name":"default","before":10,"after":20,"growths":0,"start":10}]
+export default class without a name [{"path":"packages/a/src/s.ts","name":"default","before":10,"after":20,"growths":0,"start":10}]
+export default name satisfies T []
+export default name as T []
+export default (name) []
+JSDoc on the statement export default name [{"path":"packages/a/src/s.ts","name":"default","before":10,"after":20,"growths":0,"start":10}]
+export { } and export default of one name [{"path":"packages/a/src/s.ts","name":"A","before":10,"after":20,"growths":0,"start":10}]
+construct and index signature [{"path":"packages/a/src/s.ts","name":"A.ConstructSignature","before":10,"after":20,"growths":0,"start":10},{"path":"packages/a/src/s.ts","name":"A.IndexSignature","before":10,"after":20,"growths":0,"start":10}]
+index signature of a class [{"path":"packages/a/src/s.ts","name":"A.IndexSignature","before":10,"after":20,"growths":0,"start":10}]
+JSDoc added to and removed from a member [{"path":"packages/a/src/s.ts","name":"A.b","before":0,"after":10,"growths":0,"start":0},{"path":"packages/a/src/s.ts","name":"A.a","before":10,"after":0,"growths":0,"start":10}]
+an overload without a JSDoc added []
+a declaration without a JSDoc added []
+a new declaration with a JSDoc []
+a declaration removed []
+a line comment before an undocumented one []
+JSDoc removed on main and added again [{"path":"packages/a/src/s.ts","name":"Spring","before":40,"after":50,"growths":1,"start":30}]
+JSDoc removed on main, added on the branch [{"path":"packages/a/src/s.ts","name":"Spring","before":0,"after":50,"growths":0,"start":0}]
+
+=== The same cases, the script at 0ec1b7d30
+JSDoc removed, declaration stays []
+JSDoc added to an old declaration []
+merge commit on main [{"path":"packages/a/src/s.ts","name":"Spring","before":20,"after":30,"growths":1,"start":10}]
+side commits not counted on main [{"path":"packages/a/src/s.ts","name":"Spring","before":40,"after":50,"growths":1,"start":10}]
+branch merged main in [{"path":"packages/a/src/s.ts","name":"Spring","before":30,"after":40,"growths":2,"start":10}]
+file deleted and restored on main [{"path":"packages/a/src/s.ts","name":"Spring","before":40,"after":50,"growths":1,"start":30}]
+export { } [{"path":"packages/a/src/s.ts","name":"Spring","before":10,"after":20,"growths":0,"start":10}]
+export default expression []
+call signature of an interface []
+steps of 5 words on main [{"path":"packages/a/src/s.ts","name":"Spring","before":60,"after":70,"growths":0,"start":60}]
+growth 6 then steps down 5,5 [{"path":"packages/a/src/s.ts","name":"Spring","before":10,"after":20,"growths":1,"start":10}]
+  vs lower [{"path":"packages/a/src/t.ts","name":"Spring","before":20,"after":30,"growths":1,"start":10}]
+lower branch renames, upper edits [{"path":"packages/a/src/t.ts","name":"Spring","before":20,"after":30,"growths":1,"start":10}]
+default export in place, object []
+default export in place, call []
+default export in place, arrow []
+export default class without a name [{"path":"packages/a/src/s.ts","name":"default","before":10,"after":20,"growths":0,"start":10}]
+export default name satisfies T []
+export default name as T []
+export default (name) []
+JSDoc on the statement export default name []
+export { } and export default of one name [{"path":"packages/a/src/s.ts","name":"A","before":10,"after":20,"growths":0,"start":10}]
+construct and index signature []
+index signature of a class []
+JSDoc added to and removed from a member []
+an overload without a JSDoc added []
+a declaration without a JSDoc added []
+a new declaration with a JSDoc []
+a declaration removed []
+a line comment before an undocumented one []
+JSDoc removed on main and added again [{"path":"packages/a/src/s.ts","name":"Spring","before":40,"after":50,"growths":1,"start":30}]
+JSDoc removed on main, added on the branch []
+
+=== probes/recheck-cover.mts.txt: each JSDoc in the 630 sources of packages/*/src grows by 7 words, is removed, or is added
+"expected" is an independent list from TypeScript's own exports of each module.
+{"files":630,"jsdocs":2232,"expected":1497,"grown":1489,"removed":1489,"added":1489,"grownNotRemoved":[],"removedNotGrown":[],"addedDiff":0}
+not in the report: 4
+packages/material-x/src/core/elements/CheckableCore.ts:126 activator Parameter
+packages/material-x/src/core/elements/CheckableCore.ts:128 anchor Parameter
+packages/material-x/src/core/elements/CheckableCore.ts:130 keys Parameter
+packages/material-x/src/core/elements/CheckableCore.ts:135 firesWhenChecked Parameter
+a growth other than 7 words: 4
+{"path":"packages/core/src/attribute.ts","name":"Bool","before":30,"after":44,"growths":0,"start":30}
+{"path":"packages/core/src/attribute.ts","name":"Num","before":25,"after":39,"growths":0,"start":25}
+{"path":"packages/core/src/attribute.ts","name":"Str","before":18,"after":32,"growths":0,"start":18}
+{"path":"packages/core/src/traits/validatable.ts","name":"useValidatable","before":149,"after":163,"growths":0,"start":149}
+
+=== The last 60 commits of main that change packages/*/src, each against its parent: the script at 0ec1b7d30 and at c8c4ef40a
+lines: 162 and 162; commits with a difference: 1
+c9cb511d6
+  before: packages/material-x/src/checkbox/checkbox.ts | Checkbox | 459 -> 459 words (+0) | growths in a row on main before it: 6, from 215 words
+          packages/material-x/src/radio/radio.ts | Radio | 367 -> 367 words (+0) | growths in a row on main before it: 4, from 154 words
+  after:  packages/material-x/src/checkbox/checkbox.ts | Checkbox | 459 -> 459 words (+0) | growths in a row on main before it: 8, from 195 words
+          packages/material-x/src/radio/radio.ts | Radio | 367 -> 367 words (+0) | growths in a row on main before it: 5, from 142 words
+At 26ddfb036 and 801d0aff0 checkbox.ts has "export default Checkbox;", and at 26ddfb036 radio.ts has "export default Radio;".
+169812a68, 57a768c18, 0788e76a6 and 8b448bba1: both scripts print the same.

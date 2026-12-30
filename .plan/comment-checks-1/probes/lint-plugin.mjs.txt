@@ -1,0 +1,10 @@
+
+const isExported=n=>{let p=n;while(p){if(/^Export/.test(p.type))return true;p=p.parent}return false};
+export default {meta:{name:'probe'},rules:{form:{meta:{type:'problem'},create:(c)=>({
+ Program(){for(const k of c.sourceCode.getAllComments()){if(k.type!=='Block'||!k.value.startsWith('*'))continue;
+  const t=k.value;const loc=(m)=>c.report({loc:k.loc,message:m});
+  if(/^\s*\*?\s*@example\b/m.test(t))loc('EXAMPLE');
+  let inF=false;for(const l of t.split('\n')){const s=l.replace(/^\s*\* ?/,'');if(/^\s*```/.test(s)){inF=!inF;continue}if(inF&&/(^|\s)@/.test(s)){loc('AT');break}}
+  if(/\b(?:[a-z-]+:)?(?:RD|RF|RQ|DRD|DRO|DRI|TE-[DF]|D|F|I|Q)-?\d+\b|#\d{2,}\b/.test(t))loc('ID');}},
+ "MethodDefinition[kind='constructor']"(n){const k=c.sourceCode.getCommentsBefore(n).filter(k=>k.type==='Block'&&k.value.startsWith('*')).at(-1);if(k){const f=k.value.split('\n').map(l=>l.replace(/^\s*\*+ ?/,'').trim()).filter(Boolean)[0];if(f?.startsWith('@param'))c.report({node:n,message:'CTOR'})}}
+})}}};

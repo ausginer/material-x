@@ -1,0 +1,18 @@
+The reply of the comments agent, launched by the reviewer with subagent_type "comments". Its whole prompt:
+Base: 0ec1b7d30
+Head: c8c4ef40a
+Model: claude-opus-5-6. 35 seconds, 46,469 tokens, 10 tool calls. Its two findings, as it wrote them:
+
+1. .scripts/checks/jsdoc-growth.ts, lines 189-190, JSDoc of readChangedPaths, questions 3 and 4:
+"A file that is the same in both, or that only one of them has, isn't in the map."
+The sentence is true (--diff-filter=MR, line 201). It lists two cases that the reworded first sentence already excludes.
+The one caller that acts on a missing path is line 363 (changedBelow.get(oldPath) ?? oldPath), where the path is the same on
+both sides. The text doesn't say that a missing path needs this, so the reader has to work it out.
+
+2. .scripts/checks/jsdoc-growth.ts, lines 335-336, JSDoc of readJSDocGrowth, question 3:
+"A JSDoc that the branch adds to one or removes from one is such a difference."
+The sentence is true (lines 126-131 and 314-316). It names two variants of "whose JSDoc differs between them", from the
+sentence before it, and gives the caller nothing to do about them. What a caller needs is at the members: "No JSDoc is 0."
+
+"Both are weak findings: each sentence is accurate, and the only fault is that it gives the reader nothing new to act on."
+Lost conditions: none.

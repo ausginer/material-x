@@ -210,7 +210,7 @@ A convention with no instrument is a convention that decays, and the classes abo
 | --- | --- |
 | No internal identifier reaches a published `.d.ts` | a pattern assertion over the built declaration set, in the package's node suite |
 | The published declaration weight is visible | a reported figure in the package's size bench |
-| A JSDoc is built as §5.4 says | none available; the feature proof reads each JSDoc that its unit adds or changes, and the `cleanup` pass reads a package's |
+| A JSDoc is built as §5.4 says | none that decides it. The feature proof reads each JSDoc that its unit adds or changes, with the `comments` agent, and the `cleanup` pass reads a package's. The growth report, `just jsdoc-growth`, is a hint: it says how many times in a row a JSDoc has grown |
 | Links in Markdown resolve | none available; checked manually or by a scratch script, and reported as that |
 | Section numbers are never reused | none available; held by the rule in §2 |
 | The routing graph closes | none available, so this is intended rather than enforced: every file carrying a retrieval header is named by a role definition or a resident file, and every path a role names resolves |
@@ -270,3 +270,4 @@ What this document used to say, and what changed it. Section numbers are permane
 | 2026-12-24 | §4 | **Added:** a list has an owner too, and a current-state document names its source. §4 named only numbers. Record: `repo:RD-241` |
 | 2026-12-24 | §8 | **Changed:** the coordination row no longer names Codex or a relay by the owner, and the row of the other files no longer names a retired measurement record, because the measurement brief moved to `.plan/`. Record: `repo:RD-241` |
 | 2026-12-26 | §5.4, §7 | **Added:** how a JSDoc is built: what the thing is and when one needs it, an example, then the caller's conditions, with each edge case at its member and what the reader does about it, and when an older JSDoc follows. §5 said only what a JSDoc may contain, so a JSDoc to which each unit added one more case broke no rule. Record: `repo:RD-260` |
+| 2026-12-30 | §7 | **Changed:** the row for how a JSDoc is built names the `comments` agent and the growth report. It named only the feature proof and the `cleanup` pass, which see one unit's text and not that a JSDoc has grown with each unit. Record: `repo:RD-286` |

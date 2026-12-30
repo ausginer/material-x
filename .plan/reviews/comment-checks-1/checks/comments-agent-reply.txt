@@ -1,0 +1,33 @@
+The reply of the comments agent, launched by the reviewer with subagent_type "comments". Its whole prompt:
+Base: 450461449ca6384cb38d17617bdeaef213ce6cf6
+Head: 7d77a03b7d3fb539b6749db15e29028f8811317a
+Model: claude-opus-5-6. 31 seconds, 44,414 tokens, 11 tool calls.
+
+===
+**Base:** `450461449ca6384cb38d17617bdeaef213ce6cf6` (also the merge base)
+**Head:** `7d77a03b7d3fb539b6749db15e29028f8811317a`
+
+**Files read whole at the head:** these are all the code files in the diff.
+- `/workspaces/worktrees/l/.scripts/checks/jsdoc-growth.ts` (new)
+- `/workspaces/worktrees/l/.scripts/checks/jsdoc-growth.node.test.ts` (new)
+- `/workspaces/worktrees/l/Justfile` (one recipe and its comment added)
+
+I also searched the head for `jsdoc-growth`, leaving out `packages/` and the root `.plan/`, to check the claims about who runs it.
+
+**Growth report, as printed:**
+
+```
+node .scripts/checks/jsdoc-growth.ts 450461449ca6384cb38d17617bdeaef213ce6cf6 7d77a03b7d3fb539b6749db15e29028f8811317a
+No JSDoc of an exported declaration or its member changed.
+```
+
+## Finding
+
+**1. `/workspaces/worktrees/l/.scripts/checks/jsdoc-growth.ts:170`, question 1**
+
+> Each path that `to` has and `from` has too, with its path in `from`.
+
+- **Evidence:** `readChangedPaths` runs `git diff -M --diff-filter=MR --name-status` (filter at line 180), limited to `packages`. The map therefore holds only the modified or renamed paths, and a path that both commits have unchanged isn't in it.
+- **Why it matters:** the caller depends on that absence. Line 340 has `changedBelow.get(oldPath) ?? oldPath`, a fallback that the sentence makes look needless for a path that both commits have. Only the function's name hints at the restriction.
+
+There are no other findings. The unit removes and rewords no existing comment, so no condition was lost.
