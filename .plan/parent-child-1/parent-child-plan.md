@@ -177,7 +177,7 @@ Sequence 3 also shows why a former parent can't simply skip every write to an el
 The architect recommends this. The implementer may take another that keeps `RD-126` properties 3 and 4, and says so in the report.
 
 - **One mechanism, in the accessor module, for the four links.** The part that a child registers for its link holds the release of the parent that holds the child. A join through it runs that release, if any, and then keeps the joining parent's release. A release clears it. No link writes its own. The release is kept in the child's part, which the link's map from an element to its own part already reaches, and not in a second map keyed by the element. The `parents` map goes.
-- **One release per parent.** `useChildren`'s release of an element removes it from the parent's children, runs `leave` and runs `update` with the children that remain. A read that finds an element gone runs it, and so does another parent's join. Each parent then derives its own states and its pushes from its list, as now, and the list is always the set of elements it holds.
+- **One release per parent.** `useChildren`'s release of an element removes it from the parent's children, runs `leave` and runs `update` with the children that remain. A read that finds an element gone runs it, and so does another parent's join. Each parent then derives its own states and its pushes from its list, as now, and the list is always the set of elements it holds. _(Amended 2026-12-29.)_ Since [#1218](https://github.com/ausginer/material-x/issues/1218), another parent's join doesn't run the former parent's `update`.
 - **The former parent's release runs before the new parent's `join`,** so each registration, such as the option's `watch` and the item's `sort`, is cleared before it is set again.
 
 The mechanism is a few lines, and the map goes, so no size change is expected beyond the report's usual measurement.
@@ -208,7 +208,7 @@ The fixtures are independent of each other, so a row may build every sequence's 
 
 - **H-no-release:** a join keeps the new parent's release without running the one that the part holds.
 - **H-stale-list:** the release that another parent's join runs takes back the values but leaves the element in its parent's children.
-- **H-no-update:** that release doesn't run `update`.
+- **H-no-update:** that release doesn't run `update`. _(Amended 2026-12-29.)_ It is no longer a mutation of PC-T11. By [#1218](https://github.com/ausginer/material-x/issues/1218) the release doesn't run `update`, and the parent runs it at its own read.
 
 ### Stopping boundary
 
