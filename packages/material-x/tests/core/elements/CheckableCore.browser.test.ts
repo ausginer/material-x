@@ -256,6 +256,33 @@ describe.each(CHECKABLE_TAGS)('%s Space', (tag) => {
   });
 });
 
+describe.each(CHECKABLE_TAGS)('%s at a canceled Space (#1311)', (tag) => {
+  it.each([
+    ['keydown', false],
+    ['keyup', true],
+  ] as const)(
+    'should fire nothing when its %s is canceled, and match :state(pressed) while it is held: %s',
+    async (type, pressed) => {
+      const element = createCheckable(tag);
+      const events = recordEvents(element);
+      element.addEventListener(type, (event) => event.preventDefault(), {
+        capture: true,
+      });
+
+      element.focus();
+      await userEvent.keyboard('{Space>}');
+      const held = element.matches(':state(pressed)');
+      await userEvent.keyboard('{/Space}');
+
+      expect([held, element.matches(':state(pressed)'), events]).toStrictEqual([
+        pressed,
+        false,
+        [],
+      ]);
+    },
+  );
+});
+
 describe.each(SPACE_ONLY_TAGS)('%s other keys', (tag) => {
   it.each([
     'Enter',
