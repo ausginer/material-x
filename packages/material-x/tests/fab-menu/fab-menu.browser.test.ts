@@ -452,6 +452,22 @@ describe('mx-fab-menu closing', () => {
     },
   );
 
+  // A script's `click()` runs no microtask between two listeners, as a key and a
+  // press can.
+  it("should be closed with focus on the FAB when the listener of an item activated by a script's click() runs (#1170)", async () => {
+    const parts = await render();
+    const item = parts.items[1]!;
+    const readings: unknown[] = [];
+    item.addEventListener('click', () => {
+      readings.push([isOpen(parts), hasFocus(parts.fab)]);
+    });
+    await open(parts);
+    item.focus();
+    item.click();
+
+    expect(readings).toEqual([[false, true]]);
+  });
+
   it.each(ACTIVATIONS)(
     'should close at the click of an item that a listener on it removes, by %s, with focus on the FAB (#1242)',
     async (_, activate) => {

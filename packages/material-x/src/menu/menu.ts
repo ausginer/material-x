@@ -136,11 +136,19 @@ const MenuConstructor: Composed<
  * ```
  *
  * So focus is back when an item's `click` listener opens a dialog, and returns
- * to the same element after it. A page that opens a dialog in another way while
- * focus is in the menu, or in the `click` listener of an item with `keepopen`,
- * calls `hidePopover()` on the menu first. Otherwise focus is lost after the
- * dialog. A capturing listener above the menu, such as on the document, runs
- * before the menu closes, so a page opens no dialog and removes no item there.
+ * to the same element after it. With the default `popover="auto"`, a page that
+ * opens a dialog in another way while focus is in the menu, or in the `click`
+ * listener of an item with `keepopen`, calls `hidePopover()` on the menu first.
+ * Otherwise the dialog closes the menu, and focus is lost after the dialog. A
+ * menu with `popover="manual"` stays open, and its item has focus again after
+ * the dialog, so the page needs no `hidePopover()`. A capturing listener above
+ * the menu, such as on the document, runs before the menu closes, so a page
+ * opens no dialog and removes no item there.
+ *
+ * A `keydown` listener of the page that calls an item's `click()` cancels the
+ * key with `preventDefault()`. The menu closes in that listener, and the key
+ * then acts at the element that has focus. For example, `Backspace` deletes
+ * text in the field that had focus when the menu opened.
  *
  * In the `click` listener the item may have no box any more, because the menu is
  * closed. A page that places something at the item measures it earlier, or

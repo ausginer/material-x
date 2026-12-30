@@ -66,7 +66,7 @@ renameItem.addEventListener('click', () => {
   renameDialog.showModal();
 });
 
-// An item with keepopen: close the menu first.
+// An item with keepopen: close the menu first, unless it has popover="manual".
 detailsItem.addEventListener('click', () => {
   menu.hidePopover();
   detailsDialog.showModal();
@@ -166,10 +166,11 @@ When an item's `click` listener opens a dialog, focus is already on the element 
 
 <Source code={dialogSnippet} language="js" />
 
-- **A dialog that opens in another way while focus is in the menu,** or in the `click` listener of an item with `keepopen`, closes the menu, and focus is lost after the dialog. Call `hidePopover()` on the menu first.
+- **A dialog that opens in another way while focus is in the menu,** or in the `click` listener of an item with `keepopen`, closes a menu with the default `popover="auto"`, and focus is lost after the dialog. Call `hidePopover()` on the menu first. A menu with `popover="manual"` stays open, and its item has focus again after the dialog, so it needs no `hidePopover()`.
 - **A capturing listener above the menu,** such as on the document, runs before the menu closes. When it opens a dialog or removes the item, focus is lost. Do that in a listener on the item or on the menu.
 - **An item may have no box in its `click` listener,** because the menu is closed, and `getBoundingClientRect()` then gives an empty rectangle. To place something at the item, measure it earlier, or use the menu's button.
 - **An item with `keepopen` that its listener removes** leaves focus on nothing. Focus the next item.
+- **A `keydown` listener that calls an item's `click()`** cancels the key with `preventDefault()`. The menu closes in that listener, and the key then acts at the element that has focus. For example, `Backspace` deletes text in the field that had focus when the menu opened.
 
 ## Supporting text
 

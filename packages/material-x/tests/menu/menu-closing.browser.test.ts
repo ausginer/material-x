@@ -3,7 +3,7 @@
  * listeners run, `keepopen` keeps it open, and the menu gives the focus back.
  */
 import { describe, expect, it, onTestFinished, vi } from 'vitest';
-import { userEvent } from 'vitest/browser';
+import { commands, userEvent } from 'vitest/browser';
 import '../../src/button/split-button.ts';
 import '../../src/menu/menu.ts';
 import type MenuItem from '../../src/menu/menu-item.ts';
@@ -450,6 +450,52 @@ describe('mx-menu return of focus (#1225)', () => {
 
     expect([isOpen(menu), items.some(hasFocus)]).toEqual([false, false]);
   });
+
+  it.each([
+    ['Enter', '{Enter}'],
+    ['Space', ' '],
+  ])(
+    'should give an item one click by %s, and stay closed, when a keydown listener of the page on the item clicks it',
+    async (_, key) => {
+      const fixture = createOwn();
+      const { menu, items } = fixture;
+      const item = items[1]!;
+      const onClick = vi.fn<() => void>();
+      item.addEventListener('click', onClick);
+      item.addEventListener('keydown', () => item.click());
+      await open(fixture);
+      item.focus();
+      await userEvent.keyboard(key);
+      await frameAndTask();
+
+      expect([onClick.mock.calls.length, isOpen(menu)]).toEqual([1, false]);
+    },
+  );
+
+  // Fails without the rule only in WebKit, where the item of the closed menu
+  // keeps the focus long enough for a repeat of the key.
+  it(
+    'should give an item one click by a held Enter when its button is disabled by then',
+    { tags: ['playwright'] },
+    async () => {
+      const fixture = createOwn();
+      const { opener, items } = fixture;
+      const item = items[1]!;
+      const onClick = vi.fn<() => void>();
+      item.addEventListener('click', onClick);
+      await open(fixture);
+      item.focus();
+      opener.toggleAttribute('disabled', true);
+      await commands.keyPress('Enter');
+      await commands.keyPress('Enter');
+      await commands.keyPress('Enter');
+      await commands.keyPress('Enter');
+      await commands.keyRelease('Enter');
+      await frameAndTask();
+
+      expect(onClick).toHaveBeenCalledOnce();
+    },
+  );
 
   it('should scroll nothing', async () => {
     const button = addButton();
