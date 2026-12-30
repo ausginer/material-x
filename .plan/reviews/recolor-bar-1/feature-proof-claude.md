@@ -74,3 +74,26 @@ With a scrollbar of 15px, the variants' buttons go a few pixels into the bar's e
 ## Evidence
 
 [Readings](checks/readings.txt), the [probe](probes/probe.ts.txt), the [mutations](probes/mutate.mjs.txt) and their [configuration](probes/rows.config.ts.txt).
+
+## Recheck at `1a53e6030`
+
+**Files were read at** `1a53e6030`. Since `ded84db8f` the branch has the merge of `main` at `223dbc631` (`572ed7dbc`), which moves Home to `/material-x/`, and one changed line: the rows of #1278 open `material-x/`.
+
+**Verdict: the unit holds on the merged head in Chromium, Firefox and WebKit, and there is no new finding.** `reviewer-1` is closed: the description now says that 12 of the 16 rows fail on the old sheet, and that each of four mutations fails 1 to 11 of them.
+
+**No row or text of the unit has an old address that breaks it.**
+
+- **Rows:** each row of `home.node.test.ts` that opens Home uses `material-x/`, or a path from `CONTENT_PAGES`, which has the new addresses.
+- **Description:** it says to open `/material-x/`, which is right.
+- **Styles, note and issue:** the unit's rules and the note name no address of the site. #1278 links only to files on GitHub.
+- **Probes:** the implementer's two probes and this review's open the server's root, which is a redirect to Home now. `rule-lines.ts` still gives its recorded lines in the three engines. This isn't a finding, because each record names the commit that it was read at.
+
+The changed line has no witness of its own: with the old address the 16 rows also pass in the three engines, through the redirect. The new address is still right, because the rows then don't depend on the redirect.
+
+**The affected file,** `home.node.test.ts`, whole and from a fresh build: 125 rows pass in Chromium and 125 in Firefox. In WebKit 123 pass and 2 are skipped, as before. `verify` passes on this head in [run 52845006815](https://github.com/ausginer/material-x/actions/runs/52845006815), in Chromium alone, with `picker.node.test.ts`.
+
+**Mutations repeated in the three engines:** `old`, `no-label-line`, `end-margin-always`, `no-swatch-line` and `label-always-alone`. Each fails as many rows as in the table above. The other four are read from this review's first run, because the built sheet has the same name.
+
+**Not covered:** `picker.node.test.ts` in Firefox and WebKit on the merged head, `bar-lines.ts` and this review's probe after the move, and the commits of `main` after `223dbc631`.
+
+The readings are in [§7](checks/readings.txt), with the [configuration for the old address](probes/old-address.config.ts.txt).

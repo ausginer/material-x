@@ -1,0 +1,6 @@
+import { createSiteTestConfig } from '<worktree>/.scripts/vitest/vitest-config.ts';
+const c = createSiteTestConfig(new URL('file://<worktree>/packages/site/'));
+for (const p of c.test.projects) p.test.globalSetup = ['<scratch>/setup.ts'];
+const A="const page = await open('material-x/', width);\n\n      try {\n        await page.waitForFunction(";
+for (const p of c.test.projects) p.plugins=[...(p.plugins??[]),{name:'old-address',enforce:'pre',transform(t,id){if(!id.includes('home.node.test.ts'))return;if(t.split(A).length!==2)throw new Error('not once');return t.replace(A,A.replace('material-x/',''))}}];
+export default c;

@@ -361,3 +361,41 @@ chromium E root text 150% unit 824px (client 824, content 640.0): label / seeds 
 chromium E root text 150% unit 1026px (client 1026, content 842.0): label / seeds variants dark text
 chromium E root text 150% unit 1200px (client 1200, content 1016.0): label seeds variants dark text
 chromium E root text 150% unit swept 320 to 1440 faults at 17 widths
+
+§7. The recheck at 1a53e6030, 2026-12-30, after the merge of main (572ed7dbc) and the rows' new address. The built sheet has the same name as in §1 to §6, index.BBo7LD3N.css.
+
+The whole file, unmutated, from a fresh build without the old data-store.json, in packages/site:
+MX_TEST_ENGINES=chromium,firefox,webkit aube exec just test tests/rows/home.node.test.ts --maxWorkers=1 --reporter=verbose
+ ↓ |rows/webkit| tests/rows/home.node.test.ts:1358 > HM13: the shape row's colors > should keep the colors of the page's scheme in forced colors with the light scheme emulated
+ ↓ |rows/webkit| tests/rows/home.node.test.ts:1358 > HM13: the shape row's colors > should keep the colors of the page's scheme in forced colors with the dark scheme emulated
+ Test Files  3 passed (3)
+      Tests  373 passed | 2 skipped (375)
+   Duration  730.73s (tests 99%, import 1%)
+Passed, by engine: chromium 125, firefox 125, webkit 123. The 16 rows of #1278 are among them in each.
+
+The 16 rows on each mutation of the built sheet (mutate.mjs, with these six alone):
+good chromium 16 pass; fail: none
+old chromium 4 pass; fail: LABEL 500px, LABEL 599px, LABEL 610px, LABEL 730px, LABEL 850px, LABEL 970px, LABEL 1160px, TEXT 600px, TEXT 730px, TEXT 970px, TEXT 1160px, COUNT
+no-label-line chromium 5 pass; fail: LABEL 500px, LABEL 599px, LABEL 610px, LABEL 730px, LABEL 850px, LABEL 970px, LABEL 1160px, TEXT 730px, TEXT 970px, TEXT 1160px, COUNT
+end-margin-always chromium 5 pass; fail: LABEL 320px, LABEL 480px, LABEL 500px, LABEL 599px, LABEL 610px, LABEL 850px, LABEL 970px, TEXT 600px, TEXT 730px, TEXT 970px, TEXT 1160px
+no-swatch-line chromium 15 pass; fail: COUNT
+label-always-alone chromium 14 pass; fail: ONE 1200px, ONE 1280px
+good firefox 16 pass; fail: none
+old firefox 4 pass; fail: LABEL 500px, LABEL 599px, LABEL 610px, LABEL 730px, LABEL 850px, LABEL 970px, LABEL 1160px, TEXT 600px, TEXT 730px, TEXT 970px, TEXT 1160px, COUNT
+no-label-line firefox 5 pass; fail: LABEL 500px, LABEL 599px, LABEL 610px, LABEL 730px, LABEL 850px, LABEL 970px, LABEL 1160px, TEXT 730px, TEXT 970px, TEXT 1160px, COUNT
+end-margin-always firefox 5 pass; fail: LABEL 320px, LABEL 480px, LABEL 500px, LABEL 599px, LABEL 610px, LABEL 850px, LABEL 970px, TEXT 600px, TEXT 730px, TEXT 970px, TEXT 1160px
+no-swatch-line firefox 15 pass; fail: COUNT
+label-always-alone firefox 14 pass; fail: ONE 1200px, ONE 1280px
+good webkit 16 pass; fail: none
+old webkit 4 pass; fail: LABEL 500px, LABEL 599px, LABEL 610px, LABEL 730px, LABEL 850px, LABEL 970px, LABEL 1160px, TEXT 600px, TEXT 730px, TEXT 970px, TEXT 1160px, COUNT
+no-label-line webkit 5 pass; fail: LABEL 500px, LABEL 599px, LABEL 610px, LABEL 730px, LABEL 850px, LABEL 970px, LABEL 1160px, TEXT 730px, TEXT 970px, TEXT 1160px, COUNT
+end-margin-always webkit 5 pass; fail: LABEL 320px, LABEL 480px, LABEL 500px, LABEL 599px, LABEL 610px, LABEL 850px, LABEL 970px, TEXT 600px, TEXT 730px, TEXT 970px, TEXT 1160px
+no-swatch-line webkit 15 pass; fail: COUNT
+label-always-alone webkit 14 pass; fail: ONE 1200px, ONE 1280px
+
+The 16 rows with their old address, open('', width), which is a redirect now (old-address.config.ts, with --no-fsModuleCache; with the cache, the configuration's change of the file isn't applied):
+chromium 16 pass; firefox 16 pass; webkit 16 pass
+The control, the same with open('no-such-page/', width), in Chromium: 0 pass, because the bar isn't found within 30 s.
+
+SITE_ENGINE=<engine> node .plan/recolor-bar-1/probes/rule-lines.ts, which opens the server's root:
+its 45 lines are the same as in .plan/recolor-bar-1/checks/rule-lines.txt, in the three engines.
