@@ -65,11 +65,14 @@ function documentOf(address: string): Element {
 
 /**
  * The size that `repo:RD-282` property 1 draws a file of `width` by
- * `height` at: divided by the smallest density of 2, 4 and 8 that makes it at
- * most 1,280px wide, and at most 1,024px wide with its ratio.
+ * `height` at: its own size when it is exactly as wide as one of Material's
+ * cells, and otherwise divided by the smallest density of 2, 4 and 8 that makes
+ * it at most 1,280px wide, and at most 1,024px wide with its ratio.
  */
 function drawnSize(width: number, height: number): [number, number] {
-  const density = [2, 4, 8].find((candidate) => width / candidate <= 1280)!;
+  const density = [328, 502, 676, 1024].includes(width)
+    ? 1
+    : [2, 4, 8].find((candidate) => width / candidate <= 1280)!;
   const drawn = Math.min(width / density, 1024);
 
   return [Math.round(drawn), Math.round((drawn * height) / width)];
@@ -177,6 +180,19 @@ describe('SP3: the copy’s text is data', () => {
           attribute(element, 'alt') === 'nine',
       ).length,
     }).toEqual({ text: true, others: [], link: 1, image: 1 });
+  });
+
+  it('should draw an image without a size at another address as its alt text, with no picture (repo:RD-282)', () => {
+    expect({
+      paragraphs: findAll(
+        fixture,
+        (element) => element.tagName === 'p' && textOf(element) === 'ten',
+      ).length,
+      pictures: findAll(
+        fixture,
+        ({ tagName }) => tagName === 'picture' || tagName === 'source',
+      ).length,
+    }).toEqual({ paragraphs: 1, pictures: 0 });
   });
 
   it('should leave out the copy’s comments', async () => {
@@ -575,6 +591,7 @@ describe('SP6: images', () => {
     it('should draw an image with a size at its file’s size divided by its density, in a window of 2560px (repo:RD-282)', async () => {
       // A file's width in the copy, and its drawn width.
       const widths = new Map([
+        [328, 328],
         [656, 328],
         [1004, 502],
         [1352, 676],
@@ -587,9 +604,10 @@ describe('SP6: images', () => {
         'components/buttons',
         'styles/color/roles',
         'foundations/desktop',
+        'foundations/content-design/global-writing',
       ];
       const { origin } = new URL(server.url);
-      // Each image's drawn width by its address, on the three pages.
+      // Each image's drawn width by its address, on the four pages.
       const boxes = new Map(
         (
           await Promise.all(
