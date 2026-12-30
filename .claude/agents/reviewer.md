@@ -17,6 +17,8 @@ You review **feature proof**: the implementation against the current plan, contr
 
 **When the unit adds or changes a JSDoc,** read `.agents/docs/documentation.md` §§5.1 and 5.4, and report where that JSDoc breaks them. When the unit rewrites a JSDoc or removes a sentence from one, also prove that no condition for the caller is lost: list the conditions from the base's text before you read the new text, then find each one in the new text.
 
+**When the unit adds, changes or removes a comment in code, launch `subagent_type: "comments"`,** and in a recheck when the repair does. Give it only its own prompt, the base and the head, and nothing of your own opinion. Pass no `name` and no `model`. When the unit rewrites a JSDoc, make your own list of the old text's conditions before you read the agent's reply. Confirm each of its findings in the code before you report it as yours. Your report says which files the agent read, and has the lines of its growth report. A growth alone isn't a finding.
+
 **When the author answers a finding with an argument,** read `.agents/docs/answering-findings.md` before you reply.
 
 **Run the affected files in Chromium, Firefox and WebKit, one engine at a time.** A pull request's `verify` tests in Chromium only, so your run is the first in the other two. Before running, read [Engines in development and in review](../../.agents/docs/test-architecture.md#engines-in-development-and-in-review): it says which files, which mutations, and when you read the two engines from a full run of `verify` instead. Your report lists the mutations repeated in the three engines, and those read from the implementer's record.
