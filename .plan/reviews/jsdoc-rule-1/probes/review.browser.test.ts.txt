@@ -1,0 +1,148 @@
+import { expect, it } from 'vitest';
+import { Spring, startTogether } from '../../src/utils/spring.ts';
+
+CSS.registerProperty({ name: '--rv', syntax: '<number>', inherits: false, initialValue: '0' });
+function el(css = ''): HTMLElement {
+  const e = document.createElement('div');
+  e.style.cssText = '--k: 200; --z: 1; width: 10px; height: 10px;' + css;
+  document.body.append(e);
+  return e;
+}
+const read = (e: Element, p = '--rv') => parseFloat(getComputedStyle(e).getPropertyValue(p));
+const mk = (e: Element = el()) => new Spring(e, '--rv', '--k', '--z');
+const state = (p: Promise<unknown>) =>
+  Promise.race([p.then(() => 'resolved', () => 'rejected'), new Promise((r) => { setTimeout(() => { r('pending'); }, 100); })]);
+
+it('T1 an interrupted CSS transition keeps the position and not the velocity', () => {
+  const e = el('transition: --rv 1000ms ease-in-out;');
+  read(e);
+  e.style.setProperty('--rv', '1');
+  read(e);
+  const first = e.getAnimations()[0]!;
+  first.pause();
+  first.currentTime = 490;
+  const a = read(e);
+  first.currentTime = 500;
+  const b = read(e);
+  const before = (b - a) / 0.01;
+  // A new target further on: the motion goes on in the same direction.
+  e.style.setProperty('--rv', '2');
+  read(e);
+  const second = e.getAnimations()[0]!;
+  expect(second).not.toBe(first);
+  second.pause();
+  second.currentTime = 0;
+  const c = read(e);
+  second.currentTime = 10;
+  const after = (read(e) - c) / 0.01;
+  console.log('T1', JSON.stringify({ b, c, before, after }));
+  expect(Math.abs(c - b)).toBeLessThan(0.001);
+  expect(before).toBeGreaterThan(1);
+  expect(after).toBeLessThan(0.2);
+});
+
+it('T2 Spring at the same place keeps both', () => {
+  const e = el();
+  const t = mk(e);
+  t.to(1);
+  t.animation!.pause();
+  t.animation!.currentTime = 60;
+  const a = read(e);
+  t.animation!.currentTime = 70;
+  const b = read(e);
+  const before = (b - a) / 0.01;
+  t.to(2);
+  t.animation!.pause();
+  t.animation!.currentTime = 0;
+  const c = read(e);
+  t.animation!.currentTime = 10;
+  const after = (read(e) - c) / 0.01;
+  console.log('T2', JSON.stringify({ b, c, before, after }));
+  expect(Math.abs(c - b)).toBeLessThan(0.005);
+  expect(after).toBeGreaterThan(before * 0.8);
+});
+
+it('T3 finished in each state', async () => {
+  const out: { [k: string]: any } = {};
+  const s = mk();
+  s.to(1);
+  let f = s.animation!.finished;
+  s.to(0);
+  out['running'] = await state(f);
+  s.animation!.finish();
+  f = s.animation!.finished;
+  const old = s.animation!;
+  await f;
+  s.to(1);
+  out['ended'] = await state(f);
+  out['readAfterEndedAndReplaced'] = await state(old.finished);
+  s.animation!.pause();
+  s.animation!.currentTime = s.animation!.effect!.getComputedTiming().endTime as number;
+  f = s.animation!.finished;
+  s.to(0);
+  out['pausedAtEnd'] = await state(f);
+  s.set(1);
+  f = s.animation!.finished;
+  s.to(0);
+  out['setThenToInOneTask'] = await state(f);
+  s.set(1);
+  f = s.animation!.finished;
+  await new Promise((r) => { setTimeout(r, 100); });
+  s.to(0);
+  out['setThenToLater'] = await state(f);
+  s.to(0.5);
+  s.animation!.finish();
+  f = s.animation!.finished;
+  s.to(0);
+  out['finishThenToInOneTask'] = await state(f);
+  console.log('T3', JSON.stringify(out));
+  expect(out).toEqual({ running: 'rejected', ended: 'resolved', readAfterEndedAndReplaced: 'pending', pausedAtEnd: 'rejected', setThenToInOneTask: 'rejected', setThenToLater: 'resolved', finishThenToInOneTask: 'resolved' });
+  expect(out['ended']).toBe('resolved');
+});
+
+it('T4 own style, !important, and what set needs of the element', () => {
+  const e = el();
+  const s = mk(e);
+  s.set(0.5);
+  e.style.setProperty('--rv', '0.2');
+  const held = read(e);
+  e.style.setProperty('--rv', '0.2', 'important');
+  const important = read(e);
+  e.style.removeProperty('--rv');
+  s.to(1);
+  s.animation!.pause();
+  s.animation!.currentTime = 50;
+  const moving = read(e);
+  e.style.setProperty('--rv', '9');
+  const movingOwn = read(e);
+  e.style.setProperty('--rv', '9', 'important');
+  const movingImportant = read(e);
+  console.log('T4', JSON.stringify({ held, important, moving, movingOwn, movingImportant }));
+  expect([held, important, movingOwn, movingImportant]).toEqual([0.5, 0.2, moving, 9]);
+});
+
+it('T5 a paused or sought animation moves the start, and in startTogether set before to gives it', () => {
+  const e = el();
+  const s = mk(e);
+  s.to(1);
+  s.animation!.pause();
+  s.animation!.currentTime = 80;
+  const at = read(e);
+  let inside: unknown;
+  const old = s.animation;
+  startTogether(() => {
+    s.to(0);
+    inside = s.animation;
+  });
+  expect(inside).toBe(old);
+  s.animation!.pause();
+  s.animation!.currentTime = 0;
+  expect(Math.abs(read(e) - at)).toBeLessThan(0.002);
+  const f = el();
+  const a = mk(f);
+  const b = mk(f);
+  startTogether(() => { a.set(1); b.set(1); b.to(0.5); });
+  b.animation!.pause();
+  b.animation!.currentTime = 0;
+  expect(read(f)).toBe(1);
+});

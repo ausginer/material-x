@@ -1,0 +1,73 @@
+The facts of the old text, listed from `git show b0bb76cc5:packages/core/src/utils/spring.ts` before the plan's table or the new text was opened.
+
+SpringParameters
+1 damped spring of mass 1, as Material tokens / Compose spring()
+2 both finite and > 0
+3 stiffness k; angular frequency sqrt(k)/s
+4 damping ratio; <1 overshoots, >=1 doesn't
+SpringTransition
+5 whole range from rest as CSS transition
+6 easing: linear() that draws the spring
+7 duration: whole ms at which it settles
+springTransition
+8 0 to 1 from rest; easing + duration
+9 no DOM, runs at build time
+10 threshold: share of the change within which it settles
+11 default 0.002 suits a value CSS maps to lengths
+12 a spec that names a threshold (Compose progress) passes its own
+Spring
+13 moves numeric CSS property with Web Animations
+14 new target starts from current position and velocity
+15 gesture mid-flight (press released early, drag into fling), no jump in position or speed
+16 one Animation at most, which holds at rest
+17 currentTime is the state: pause/seek moves where the next spring starts
+18 below 0 (first frame) value = where to started / what set was given
+19 each call replaces Animation; read .animation after the call to pause/seek
+20 later call cancels it; its finished rejects
+21 writes no attribute, no inline style
+22 to/set above every animation of the property made before; latest call wins
+23 animation made after the call covers it until next call
+24 in startTogether made only when callback returned, so above all callback's animations
+25 property named as in CSS
+26 property accepts every value passed through, overshoot included
+27 computed value is <number>: registered custom property or opacity
+28 unregistered custom property doesn't interpolate
+29 limited range -> registered custom property, flex-grow: max(0, var(--grow))
+30 class doesn't check this
+31 stiffness, damping read from two custom properties of the element at each to
+32 element is connected then
+33 reduced motion: moves at once
+34 the read makes the browser compute style again if changed, as another spring's start does
+35 startTogether: one computation for several
+36 Firefox: element with no box not updated each frame; descendants see it only on other updates and at finish
+37 so an inherited, drawn value is moved on an element with a box
+constructor
+38 element whose property moves
+39 property CSS name, --press or opacity
+40 stiffness: custom property NAME, finite > 0
+41 damping: custom property NAME, ratio, finite > 0
+animation
+42 Animation of latest to/set; undefined before first
+43 unlike getAnimations() no style computation
+44 await, pause, seek; change nothing else
+45 next call replaces it
+to
+46 starts towards target from current position
+47 target: value to settle at
+48 velocity: units per second, fling's; default the velocity it has
+set
+49 holds value at once, no velocity
+startTogether
+50 style computed at most once for all
+51 one after another each to reads what the previous start changed -> recompute
+52 calls callback once, at once
+53 covers every to/set of every Spring until return, also in called functions
+54 springs start before startTogether returns
+55 values, velocities, order as calls one after another
+56 until then property keeps prior value and .animation is the replaced one
+57 first call of a Spring doesn't see a value another Spring gets in same callback
+58 callback's own animation of the property is below the spring's, even when made after
+59 callback changing style between two to calls -> recompute
+60 nested startTogether joins the outer
+61 callback throws: moved springs still start, error thrown
+62 callback param: moves the springs

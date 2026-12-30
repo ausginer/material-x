@@ -1,0 +1,8 @@
+import { Spring, startTogether } from '@ydinjs/core/utils/spring.js';
+declare const spring: Spring;
+type Shown = /*?*/Spring;
+new Spring(document.body, '--press', '--stiffness', '--damping');
+spring./*?*/animation;
+spring./*?*/to(1);
+spring./*?*/set(1);
+/*?*/startTogether(() => {});
