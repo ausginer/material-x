@@ -44,12 +44,14 @@ const FAMILIES = new Set(
  * An address of any scope, a bare identifier of a family that the scopes list,
  * or an issue of this repository. An address's fragment, the issue of another
  * repository, such as `whatwg/html#1234`, and the character `&#39;` aren't one.
+ * An issue has at most five digits, so the color `#121212` isn't one either. A
+ * color of three or four digits alone, such as `#333`, is reported as an issue.
  */
 const POINTER = new RegExp(
   [
     `\\b(?:${[...SCOPES.keys()].join('|')}):[A-Za-z][A-Za-z0-9]*-\\d+\\b`,
     `\\b(?:${[...FAMILIES].join('|')})-\\d+\\b`,
-    '(?<![\\w&/])#[1-9]\\d*\\b',
+    '(?<![\\w&/])#[1-9]\\d{0,4}\\b',
   ].join('|'),
   'gu',
 );

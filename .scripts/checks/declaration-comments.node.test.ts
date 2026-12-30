@@ -69,6 +69,7 @@ describe('checkDeclarationComments', () => {
     'UTF-8',
     '#000000',
     '#4C662B',
+    '#121212',
     'whatwg/html#1234',
     '&#39;',
     'https://example.com/#1',

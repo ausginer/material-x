@@ -1,17 +1,17 @@
 /**
  * The mutations of the three checks of unit 2 (`repo:RD-286` properties 3 to 5),
- * each predicted to fail the rows that hold the property that it breaks. The
- * mutations of `.oxlintrc.json` aren't here: the rows of the configurations fail
- * in the runner's copy without a mutation. `checks/unit-2.md` has their readings.
+ * each predicted to fail the rows that hold the property that it breaks.
+ * `checks/unit-2.md` has their readings.
  */
 import type { MutationFile } from '@ydinjs/mutator';
 
 const EXAMPLES = '.scripts/checks/jsdoc-examples.node.test.ts';
 const DECLARATIONS = '.scripts/checks/declaration-comments.node.test.ts';
 const RULES = 'packages/oxlint-plugin/tests/rules.node.test.ts';
+const CONFIGURATION = 'packages/oxlint-plugin/tests/configuration.node.test.ts';
 
 export default {
-  runs: [{ dir: '.', tests: [EXAMPLES, DECLARATIONS, RULES] }],
+  runs: [{ dir: '.', tests: [EXAMPLES, DECLARATIONS, RULES, CONFIGURATION] }],
   engines: ['chromium'],
   mutations: [
     {
@@ -109,8 +109,8 @@ export default {
       edits: [
         {
           file: '.scripts/checks/jsdoc-examples.ts',
-          text: 'local && !ownNames.has(local)',
-          replacement: 'local',
+          text: 'ownNames.has(item.name) ? [] : [item.name]',
+          replacement: '[item.name]',
         },
       ],
       expect: {
@@ -128,8 +128,8 @@ export default {
       edits: [
         {
           file: '.scripts/checks/jsdoc-examples.ts',
-          text: "return `/** @${imports} */ ${names.join(' ')}`;",
-          replacement: "return `${imports}; ${names.join(' ')}`;",
+          text: "return `/** @${imports} */ const ${names.join(', ')};`;",
+          replacement: "return `${imports}; const ${names.join(', ')};`;",
         },
       ],
       expect: {
@@ -147,7 +147,7 @@ export default {
       edits: [
         {
           file: '.scripts/checks/jsdoc-examples.ts',
-          text: 'ts.getNameOfDeclaration(declarations[0])?.getText()',
+          text: 'readDefaultName(item, checker)',
           replacement: 'undefined',
         },
       ],
@@ -331,7 +331,7 @@ export default {
       edits: [
         {
           file: '.scripts/checks/declaration-comments.ts',
-          text: '#[1-9]\\\\d*\\\\b',
+          text: '#[1-9]\\\\d{0,4}\\\\b',
           replacement: '#NEVER',
         },
       ],
@@ -570,6 +570,119 @@ export default {
       expect: {
         fails: [
           { file: RULES, row: "should accept a comment that isn't a JSDoc" },
+        ],
+      },
+    },
+    {
+      name: 'separate statements: each name of a js block is a statement of its own',
+      group: 'mechanism',
+      edits: [
+        {
+          file: '.scripts/checks/jsdoc-examples.ts',
+          text: '*/ ${name.getText()} = /** @type {any} */ (null)`',
+          replacement:
+            '*/ const ${name.getText()} = /** @type {any} */ (null);`',
+        },
+        {
+          file: '.scripts/checks/jsdoc-examples.ts',
+          text: "*/ const ${names.join(', ')};`",
+          replacement: "*/ ${names.join(' ')}`",
+        },
+      ],
+      expect: {
+        fails: [
+          {
+            file: EXAMPLES,
+            row: "should give each name on a js block's fence its type",
+          },
+          { file: EXAMPLES, row: 'list "left: Spring, right: Sprng"' },
+          { file: EXAMPLES, row: 'list "spring: Spring, menu"' },
+        ],
+      },
+    },
+    {
+      name: 'specifier: a default export has the name of its specifier',
+      group: 'mechanism',
+      edits: [
+        {
+          file: '.scripts/checks/jsdoc-examples.ts',
+          text: "return name === 'default'",
+          replacement: "return name === 'never'",
+        },
+      ],
+      expect: {
+        fails: [
+          { file: EXAMPLES, row: 'whose default export is a name' },
+          {
+            file: EXAMPLES,
+            row: "whose default export is another module's default",
+          },
+        ],
+      },
+    },
+    {
+      name: 'both names: a default export that has a name of its own is given twice',
+      group: 'mechanism',
+      edits: [
+        {
+          file: '.scripts/checks/jsdoc-examples.ts',
+          text: ' &&\n      !exported.some(({ name }) => name === local)',
+          replacement: '',
+        },
+      ],
+      expect: {
+        fails: [
+          {
+            file: EXAMPLES,
+            row: 'whose default export is a name that it exports too',
+          },
+        ],
+      },
+    },
+    {
+      name: 'every digit: a color of six digits is an issue',
+      group: 'mechanism',
+      edits: [
+        {
+          file: '.scripts/checks/declaration-comments.ts',
+          text: '\\\\d{0,4}',
+          replacement: '\\\\d*',
+        },
+      ],
+      expect: {
+        fails: [
+          { file: DECLARATIONS, row: 'should accept #121212 in a comment' },
+        ],
+      },
+    },
+    {
+      name: 'rule off: the configuration turns the rule on the JSDoc form off',
+      group: 'mechanism',
+      edits: [
+        {
+          file: '.oxlintrc.json',
+          text: '"ydin/jsdoc-form": "error"',
+          replacement: '"ydin/jsdoc-form": "off"',
+        },
+      ],
+      expect: {
+        fails: [{ file: CONFIGURATION, row: 'jsdoc-form should be on in' }],
+      },
+    },
+    {
+      name: 'declarations read: the configuration has the two rules on in a declaration file',
+      group: 'mechanism',
+      edits: [
+        {
+          file: '.oxlintrc.json',
+          text: '      "excludeFiles": ["**/*.d.ts"],\n',
+          replacement: '',
+        },
+      ],
+      expect: {
+        fails: [
+          { file: CONFIGURATION, row: 'jsdoc-form should be on in' },
+          { file: CONFIGURATION, row: 'should be off in a declaration file' },
         ],
       },
     },

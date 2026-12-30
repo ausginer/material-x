@@ -2,7 +2,7 @@ import { execFile } from 'node:child_process';
 import { mkdir, mkdtemp, rm, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { checkJSDocExamples } from './jsdoc-examples.ts';
 
 const PATH = 'packages/a/src/spring.ts';
@@ -11,6 +11,10 @@ const SPRING = `export class Spring {
   to(target: number): void {}
 }
 `;
+
+// Each check runs TypeScript, which can take longer than Vitest's 5 s when the
+// machine is busy.
+vi.setConfig({ testTimeout: 60_000 });
 
 let root: string;
 
@@ -209,11 +213,70 @@ describe('checkJSDocExamples', () => {
     ]);
   });
 
-  it("should report a js block's name without a type", async () => {
-    await writeSource(document(fence('js given menu', 'menu.open();')));
+  it("should give each name on a js block's fence its type", async () => {
+    await writeSource(
+      document(
+        fence(
+          'js given left: Spring, right: Spring, dialog: HTMLDialogElement',
+          'left.too(1);\nright.too(1);\ndialog.showModl();',
+        ),
+      ),
+    );
 
-    expect(await checkJSDocExamples(root)).toMatchObject([{ line: 3 }]);
+    expect(await checkJSDocExamples(root)).toMatchObject([
+      { line: 4, message: expect.stringContaining("'too' does not exist") },
+      { line: 5, message: expect.stringContaining("'too' does not exist") },
+      {
+        line: 6,
+        message: expect.stringContaining("'showModl' does not exist"),
+      },
+    ]);
   });
+
+  it.each(['left: Sprng, right: Spring', 'left: Spring, right: Sprng'])(
+    'should report the wrong type in a js block\'s list "%s"',
+    async (given) => {
+      await writeSource(document(fence(`js given ${given}`, 'right.to(1);')));
+
+      expect(await checkJSDocExamples(root)).toMatchObject([
+        {
+          line: 3,
+          message: expect.stringContaining("Cannot find name 'Sprng'"),
+        },
+      ]);
+    },
+  );
+
+  it.each(['menu', 'menu, spring: Spring', 'spring: Spring, menu'])(
+    'should report the name without a type in a js block\'s list "%s"',
+    async (given) => {
+      await writeSource(document(fence(`js given ${given}`, 'menu.open();')));
+
+      expect(await checkJSDocExamples(root)).toMatchObject([{ line: 3 }]);
+    },
+  );
+
+  it.each([
+    [
+      'a name',
+      'class Spring { to(target: number): void {} }\nexport { Spring as default };',
+    ],
+    ['a name that it exports too', `${SPRING}export { Spring as default };`],
+    ["another module's default", "export { default } from './b.ts';"],
+  ])(
+    'should accept an example of a module whose default export is %s',
+    async (_, declaration) => {
+      await writeSource(
+        `export default ${SPRING.slice('export '.length)}`,
+        'packages/a/src/b.ts',
+      );
+      await writeSource(
+        document(fence('ts', 'new Spring().to(1);'), declaration),
+      );
+
+      expect(await checkJSDocExamples(root)).toEqual([]);
+    },
+  );
 
   it.each(['html', 'css', 'text', ''])(
     'should not read a block of the language "%s"',

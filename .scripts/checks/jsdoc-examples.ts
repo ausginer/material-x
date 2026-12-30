@@ -123,6 +123,24 @@ function readExamples(path: string, text: string): readonly Example[] {
   });
 }
 
+/** The name that a module's default export was declared with, if any. */
+function readDefaultName(
+  symbol: ts.Symbol,
+  checker: ts.TypeChecker,
+): string | undefined {
+  const name = ts.getNameOfDeclaration(symbol.declarations?.[0])?.getText();
+
+  // The declaration of `export { Spring as default }` is named `default`, and
+  // the one that it points to has the name.
+  return name === 'default'
+    ? ts
+        .getNameOfDeclaration(
+          checker.getAliasedSymbol(symbol).declarations?.[0],
+        )
+        ?.getText()
+    : name;
+}
+
 /**
  * What an example has in scope besides its own names. It is one line, which takes
  * the place of the fence's line, so each line of the module is a line of the
@@ -152,16 +170,21 @@ function writeScope(
       .map(({ name }) => name),
   );
   const symbol = checker.getSymbolAtLocation(program.getSourceFile(source)!);
-  const bindings = (symbol ? checker.getExportsOfModule(symbol) : []).flatMap(
-    ({ name, declarations = [] }) => {
-      const local =
-        name === 'default'
-          ? ts.getNameOfDeclaration(declarations[0])?.getText()
-          : name;
+  const exported = symbol ? checker.getExportsOfModule(symbol) : [];
+  const bindings = exported.flatMap((item) => {
+    if (item.name !== 'default') {
+      return ownNames.has(item.name) ? [] : [item.name];
+    }
 
-      return local && !ownNames.has(local) ? [`${name} as ${local}`] : [];
-    },
-  );
+    const local = readDefaultName(item, checker);
+
+    // A module can export its default under its own name too.
+    return local &&
+      !ownNames.has(local) &&
+      !exported.some(({ name }) => name === local)
+      ? [`default as ${local}`]
+      : [];
+  });
   const imports = `import { ${bindings.join(', ')} } from './${basename(source)}'`;
 
   if (!isScript) {
@@ -169,7 +192,8 @@ function writeScope(
   }
 
   // JavaScript has the types in JSDoc, and the names with their types are the
-  // same list as in a declaration.
+  // same list as in a declaration. They stay one statement, because TypeScript
+  // ignores the JSDoc of a statement that follows another one on its line.
   const [statement] = ts.createSourceFile(
     module,
     `declare const ${given};`,
@@ -179,10 +203,10 @@ function writeScope(
   ).statements as unknown as readonly [ts.VariableStatement];
   const names = statement.declarationList.declarations.map(
     ({ name, type }) =>
-      `/** @type {${type?.getText() ?? ''}} */ const ${name.getText()} = /** @type {any} */ (null);`,
+      `/** @type {${type?.getText() ?? ''}} */ ${name.getText()} = /** @type {any} */ (null)`,
   );
 
-  return `/** @${imports} */ ${names.join(' ')}`;
+  return `/** @${imports} */ const ${names.join(', ')};`;
 }
 
 /** The errors of every example in the sources of `packages/` under `root`. */
