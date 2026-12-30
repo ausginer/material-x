@@ -19,6 +19,30 @@ Text <script>window.fixtureScript = true</script> and <img src=x onerror="window
 
 Addresses: [one](javascript:alert(1)), [two](JAVASCRIPT:alert(1)), [three](java&#9;script:alert(1)), [four](vbscript:x), [five](data:text/html;base64,PGI+eDwvYj4=), ![six](javascript:alert(2)), ![seven](data:image/svg+xml;base64,PHN2Zy8+), [eight](https://example.com/) and ![nine](https://example.com/nine.png).
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
+A text beside a video.
+
+**Do**
+
+<!-- m3-spec:cell {"share":2} -->
+
+Video: A video — 1352×600, <https://example.com/ten.mp4>
+
+**Caution**
+
+Its caption.
+
+<!-- /m3-spec:row -->
+
+Video: A script — 1352×600, <javascript:alert(3)>
+
+![An image](<https://example.com/eleven.png>) — 1352×600, `just m3-spec-images components/fixture` → `overview-1.png`
+
+**A custom name**
+
 ## Specs
 
 <!-- m3-spec:tokens {"type":"TOKEN_TABLE"} -->
