@@ -77,3 +77,109 @@ PROBE E close, without inert | 136ms s=232 first=-183 last=84 op=1.00 | 192ms s=
 PROBE F plain click | open, hidden, frames, set again (-1), frames, shown and set (-2), frames: 300 300 300 300 300 -1 300 300 300 -2 300 300 300 300
 PROBE F plain timer | open, hidden, frames, set again (-1), frames, shown and set (-2), frames: 300 300 300 300 300 -1 300 300 300 -2 300 300 300 300
       Tests  17 passed (17)
+
+# The runs for #1318 r2, properties 3 and 4, 2026-12-30, from 8fb37c922, with the repair for the motion alone
+
+## 6. The new rows on overflow-anchor, -t 'scroll anchoring'
+
+With the repair: Chromium, WebKit and Firefox: Tests  5 passed | 229 skipped (234), in each
+
+Mutations of main.styles.css, with the same result in Chromium and in WebKit:
+Without the declaration: Tests  3 failed | 2 passed. The three rows on the motions fail: 'auto' in each frame.
+With the declaration at all times, and no transition: Tests  2 failed | 3 passed. The two rows on the rest fail: 'none'.
+With the declaration, and without the transition that holds it in an opening: Tests  2 failed | 3 passed. The rows on the two openings fail: 'auto' in each frame.
+
+Mutation of useOpenPart.ts, without the read of the FAB's style before the state 'open':
+WebKit: Tests  1 failed | 4 passed. The row on an opening from a closed FAB menu fails: 'auto' in each frame.
+Chromium and Firefox: Tests  5 passed, in each.
+
+## 7. The whole of fab-menu.browser.test.ts, with the repair
+
+Chromium: Tests  234 passed (234)
+WebKit: Tests  234 passed (234)
+
+## 8. ../probes/unit-anchoring.browser.test.ts.txt
+
+'never off' has 'overflow-anchor: auto !important', and 'the unit' has the unit's own styles.
+
+# webkit, value|changes|closings
+PROBE value | opening | none from 46 ms, auto from 575 ms | an item last moved at 559 ms | position 232
+PROBE value | closing | none from 47 ms, auto from 416 ms | an item last moved at 558 ms | position 0
+PROBE value | opening again | none from 64 ms, auto from 573 ms | an item last moved at 556 ms | position 232
+PROBE change | an item is added before the first | from 232 | never off | the last item 84 to 144
+PROBE change | an item is added before the first | from 232 | the unit | the last item 84 to 144
+PROBE change | an item is added before the first | from 150 | never off | the last item 166 to 226
+PROBE change | an item is added before the first | from 150 | the unit | the last item 166 to 226
+PROBE change | the first item is removed | from 232 | never off | the last item 84 to 84
+PROBE change | the first item is removed | from 232 | the unit | the last item 84 to 84
+PROBE change | the first item is removed | from 150 | never off | the last item 166 to 106
+PROBE change | the first item is removed | from 150 | the unit | the last item 166 to 106
+PROBE change | the label of the first item goes on to more lines | from 232 | never off | the last item 84 to 84
+PROBE change | the label of the first item goes on to more lines | from 232 | the unit | the last item 84 to 84
+PROBE change | the label of the first item goes on to more lines | from 150 | never off | the last item 166 to 166
+PROBE change | the label of the first item goes on to more lines | from 150 | the unit | the last item 166 to 166
+PROBE closings | never off | from 232 | moved in 0 of 10, 50 frames | 
+PROBE closings | never off | from 116 | moved in 3 of 10, 73 frames | 116/117/125 116/126/131 116/117/125
+PROBE closings | the unit | from 232 | moved in 0 of 10, 71 frames | 
+PROBE closings | the unit | from 116 | moved in 0 of 10, 41 frames | 
+PROBE reduced | opening | auto from 74 ms | the first item at -216 | position 232
+PROBE reduced | closing | none from 81 ms | the first item at -178 | position 232
+PROBE reduced | opening again | auto from 70 ms | the first item at -216 | position 232
+      Tests  4 passed | 1 skipped (5)
+
+# firefox, value|changes|closings
+PROBE value | opening | none from 51 ms, auto from 569 ms | an item last moved at 551 ms | position 232
+PROBE value | closing | none from 29 ms, auto from 419 ms | an item last moved at 407 ms | position 0
+PROBE value | opening again | none from 30 ms, auto from 563 ms | an item last moved at 546 ms | position 232
+PROBE change | an item is added before the first | from 232 | never off | the last item 84 to 122
+PROBE change | an item is added before the first | from 232 | the unit | the last item 84 to 84
+PROBE change | an item is added before the first | from 150 | never off | the last item 166 to 166
+PROBE change | an item is added before the first | from 150 | the unit | the last item 166 to 166
+PROBE change | the first item is removed | from 232 | never off | the last item 84 to 122
+PROBE change | the first item is removed | from 232 | the unit | the last item 84 to 84
+PROBE change | the first item is removed | from 150 | never off | the last item 166 to 166
+PROBE change | the first item is removed | from 150 | the unit | the last item 166 to 166
+PROBE change | the label of the first item goes on to more lines | from 232 | never off | the last item 84 to 122
+PROBE change | the label of the first item goes on to more lines | from 232 | the unit | the last item 84 to 84
+PROBE change | the label of the first item goes on to more lines | from 150 | never off | the last item 166 to 166
+PROBE change | the label of the first item goes on to more lines | from 150 | the unit | the last item 166 to 166
+PROBE closings | never off | from 232 | moved in 0 of 10, 160 frames | 
+PROBE closings | never off | from 116 | moved in 0 of 10, 153 frames | 
+PROBE closings | the unit | from 232 | moved in 0 of 10, 159 frames | 
+PROBE closings | the unit | from 116 | moved in 0 of 10, 167 frames | 
+PROBE reduced | opening | auto from 27 ms | the first item at -216 | position 232
+PROBE reduced | closing | none from 23 ms | the first item at -178 | position 232
+PROBE reduced | opening again | auto from 20 ms | the first item at -216 | position 232
+      Tests  4 passed | 1 skipped (5)
+
+# chromium, value|changes|closings
+PROBE value | opening | none from 61 ms, auto from 628 ms | an item last moved at 611 ms | position 232
+PROBE value | closing | none from 30 ms, auto from 432 ms | an item last moved at 416 ms | position 0
+PROBE value | opening again | none from 29 ms, auto from 591 ms | an item last moved at 566 ms | position 232
+PROBE change | an item is added before the first | from 232 | never off | the last item 84 to 144
+PROBE change | an item is added before the first | from 232 | the unit | the last item 84 to 144
+PROBE change | an item is added before the first | from 150 | never off | the last item 166 to 226
+PROBE change | an item is added before the first | from 150 | the unit | the last item 166 to 226
+PROBE change | the first item is removed | from 232 | never off | the last item 84 to 84
+PROBE change | the first item is removed | from 232 | the unit | the last item 84 to 84
+PROBE change | the first item is removed | from 150 | never off | the last item 166 to 106
+PROBE change | the first item is removed | from 150 | the unit | the last item 166 to 106
+PROBE change | the label of the first item goes on to more lines | from 232 | never off | the last item 84 to 156
+PROBE change | the label of the first item goes on to more lines | from 232 | the unit | the last item 84 to 156
+PROBE change | the label of the first item goes on to more lines | from 150 | never off | the last item 166 to 238
+PROBE change | the label of the first item goes on to more lines | from 150 | the unit | the last item 166 to 238
+PROBE closings | never off | from 232 | moved in 0 of 10, 179 frames | 
+PROBE closings | never off | from 116 | moved in 0 of 10, 177 frames | 
+PROBE closings | the unit | from 232 | moved in 0 of 10, 174 frames | 
+PROBE closings | the unit | from 116 | moved in 0 of 10, 172 frames | 
+PROBE reduced | opening | auto from 17 ms | the first item at -216 | position 232
+PROBE reduced | closing | none from 17 ms | the first item at -178 | position 232
+PROBE reduced | opening again | auto from 16 ms | the first item at -216 | position 232
+      Tests  4 passed | 1 skipped (5)
+
+# webkit, openings
+PROBE openings | never off | opening while closed | not at 232: 0 of 40 | 
+PROBE openings | the unit | opening while closed | not at 232: 0 of 40 | 
+PROBE openings | never off | opening while closing | not at 232: 2 of 40 | 230 230
+PROBE openings | the unit | opening while closing | not at 232: 0 of 40 | 
+      Tests  1 passed | 4 skipped (5)
