@@ -14,6 +14,8 @@ For #1310 r1, #1311 r1, #1312 r1 and #1313 r1, from `06d594feb`.
 
 A task of `usePress` can run after a second `Space` has gone down, when the page's main thread was busy. With the trial patch, a canceled first key would then end the second key's press. Each `keydown` therefore clears the task of the one before it.
 
+**The architect's ruling, 2026-12-30:** the case is property 3 of #1313 r2, and the code stands as it is at `4e9d68c24`. Real keys reach the case in Chromium and Firefox ([readings](checks/queued-keys.txt), [probe](probes/queued-keys.mjs.txt)).
+
 ## Witnesses, in Chromium
 
 | Source | The new rows |
