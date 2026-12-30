@@ -69,6 +69,8 @@
 
 **The merge conflicted, so the acceptance doesn't carry over by itself** ([`coordinator.md`](../../.agents/docs/coordinator.md#arm-a-pull-request)). A recheck reads `RD-125` and the line of the snapshot, and `verify` passes on the new head.
 
+**The [recheck](../reviews/scroll-field-1/recheck-5-claude.md) accepts the merge at `d35ee386f`,** once `verify` passes there. Its `reviewer-1` (tier C) is right: `RD-125`'s sixth exception and `RD-251` property 6 left out the read of `hidden` that `RD-264` property 2 decides. The architect corrected both, and `RD-264`'s sentence on what it changes. No code changes and no decision is minted, so the acceptance stands and no further recheck is owed.
+
 ## Owed after the merge
 
 - **The links** of #1271, #1272, #1277, #1291 and #1292 to files on `material-x/scroll-field-1`. The architect amends those of each finding that is still open to `main` ([`findings.md`](../../.agents/docs/findings.md#links)). A link breaks if the branch is deleted first.
