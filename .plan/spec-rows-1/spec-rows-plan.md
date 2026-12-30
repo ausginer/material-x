@@ -91,3 +91,39 @@ The implementer owes, in #1286:
 6. **The amendment's status sentence:** _"**Implemented** by #1286"_ after its _Unimplemented_ sentence, in the commit after the change.
 
 The browser rows run in Chromium, Firefox and WebKit, and the dark theme is read there, which the explainer didn't read. The feature proof's recheck reads items 1 to 5. Nothing else of the proof's verdict changes.
+
+## The closure, 2026-12-30
+
+**Accepted by an architect who wrote neither the plan nor `RD-283`, at `18f17c2d5`,** the last commit that changes more than records, on the coordinator's task. The contract is `RD-283` as amended on 2026-12-30, and this plan. #1267 has no `tier:` label, so no _Accepted for closure_ comment is due on it ([findings.md](../../.agents/docs/findings.md#closing)), and #1286's `Closes #1267` closes it.
+
+| Finding | Tier | How it is closed |
+| --- | --- | --- |
+| `reviewer-1` | C | The owner's answers are in this plan and in `RD-283`, by the [recheck](../reviews/spec-rows-1/recheck-claude.md) |
+| `reviewer-2` | C | The four citations name the release that has their text, by the recheck |
+
+**What it rests on:**
+
+- **The [feature proof](../reviews/spec-rows-1/feature-proof-claude.md),** which accepts `08b75af5a`, and **the recheck,** which accepts `18f17c2d5` with no finding. Both read the affected files in the three engines.
+- **`verify`,** which passed on `18f17c2d5` ([run 52836717498](https://github.com/ausginer/material-x/actions/runs/52836717498)), with Chromium's jobs only. The commits after it change only records.
+- **The owner's answers,** as the coordinator gives them: he accepted the built pages, with the black box of a video that hasn't played, which `54ede2f72` draws.
+- **The architect's own reading** of the converter's diff and of the two commits after the feature proof that change the site. The probe [`unmarked`](probes/unmarked.mjs.txt), run again on the branch's head, finds no file that differs from the first pull without its marks. No test was run.
+
+**An image at another address** isn't in `RD-283`. The merge of the base brought a row on it, and `18f17c2d5` repairs what the row found: the copy's note stayed after the alt text. It is what `RD-162` property 3 already asks for, so no decision changes.
+
+### The merge of `main` after #1275
+
+**This merge has conflicts, although nothing in it is in dispute.** #1275 reaches `main` as one squash commit, and this branch has the same changes as commits of its own. Simulated with `main` at `530e24e10` and #1275 at `081beb818`, seven files conflict: `RD-162.md`, `RD-282.md`, #1275's plan, `markdown.ts`, `spec.styles.css`, the fixture page and `spec-rendering.node.test.ts`.
+
+- **The right result can be computed.** With #1275's last commit as the merge base, Git merges the two without a conflict:
+
+  ```sh
+  git merge-tree --write-tree --merge-base=081beb818 origin/main HEAD
+  ```
+
+  It prints the tree that the merge commit must have. In the simulation, that is also the tree of a merge of `main` without #1275.
+
+- **What the merge owes:** the implementer makes it with that tree. A recheck compares the merge commit's tree with the command's output, run on the merge's two parents, and reads nothing else. `verify` passes on the new head. The acceptance then stands.
+- **If the command itself reports a conflict,** `main` has changed the same lines as this unit. The implementer then resolves it, and the recheck reads the resolution and its rows in the three engines.
+- **A later merge of `main` without a conflict** owes `verify` on the new head, and no recheck.
+
+**Nothing is owed on #1267 after the merge.** What the pull showed has issues of its own: #1287, #1288, #1290 and #1299 to #1301. The two items of `RD-283` _Not decided_ stay there, and nobody has asked for either.
