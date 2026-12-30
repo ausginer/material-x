@@ -100,6 +100,73 @@ async function hide(
   host.style.display = '';
 }
 
+/** How long the months stand still before the picker sends them on, in milliseconds. */
+const STILL_TIME = 200;
+
+type TurnBack = Readonly<{
+  picker: Picker;
+  /** The time from the last scroll event before the wheel's to the wheel's, in milliseconds. */
+  time: number;
+}>;
+
+/** Runs `turn`, a turn of the wheel, on a new picker during the scroll of _next_. */
+async function turnDuringNext(
+  dir: string,
+  turn: (picker: Picker) => Promise<void>,
+): Promise<TurnBack> {
+  const picker = await openPicker({ attributes: { ...VALUE, dir } });
+  const scroller = part(picker, '.months');
+  let last = NaN;
+  // The capture phase comes before the picker's own listeners, so the time here
+  // is never shorter than the picker's.
+  scroller.addEventListener(
+    'scroll',
+    () => {
+      last = performance.now();
+    },
+    { capture: true },
+  );
+  const heard = new Promise<number>((resolve) => {
+    scroller.addEventListener(
+      'wheel',
+      () => {
+        resolve(performance.now() - last);
+      },
+      { capture: true, once: true, passive: true },
+    );
+  });
+  await startNext(picker);
+  await turn(picker);
+
+  return { picker, time: await heard };
+}
+
+/**
+ * Expects the months to stay with a `turn` of the wheel that turns them back
+ * during the scroll of _next_.
+ */
+async function expectTurnedBack(
+  dir: string,
+  turn: (picker: Picker) => Promise<void>,
+): Promise<void> {
+  let { picker, time } = await turnDuringNext(dir, turn);
+
+  // On a busy machine, the page can hear of the wheel only after the picker has
+  // sent the months on to the button's month, which is a known limit.
+  for (let attempt = 0; attempt < 9 && time >= STILL_TIME; attempt += 1) {
+    picker.host.remove();
+    // oxlint-disable-next-line no-await-in-loop -- one dialog after another
+    ({ picker, time } = await turnDuringNext(dir, turn));
+  }
+
+  expect(time).toBeLessThan(STILL_TIME);
+  await expectEnd(
+    picker,
+    ['July 2025', AUGUST],
+    ['July 2025', AUGUST, SEPTEMBER],
+  );
+}
+
 /** A finger on the months, which goes toward the next month. */
 async function touchMonths(picker: Picker, dir: string) {
   const box = part(picker, '.months').getBoundingClientRect();
@@ -277,14 +344,9 @@ describe('mx-modal-date-picker window that changes during a scroll', () => {
 describe('mx-modal-date-picker scroll that something stops on its way (DP-64)', () => {
   describe.each(DIRECTIONS)('%s', (dir) => {
     it('should leave the button’s scroll for a wheel that turns the months back', async () => {
-      const picker = await openPicker({ attributes: { ...VALUE, dir } });
-      await startNext(picker);
-      await turnAcross(picker, dir, -0.9);
-      await expectEnd(
-        picker,
-        ['July 2025', AUGUST],
-        ['July 2025', AUGUST, SEPTEMBER],
-      );
+      await expectTurnedBack(dir, async (picker) => {
+        await turnAcross(picker, dir, -0.9);
+      });
     });
 
     it.each([0, 100])(
@@ -340,16 +402,11 @@ describe('mx-modal-date-picker scroll that something stops on its way (DP-64)', 
   it.skipIf(server.browser === 'webkit')(
     'should leave the button’s scroll for a wheel with Shift that turns the months back',
     async () => {
-      const picker = await openPicker({ attributes: VALUE });
-      await startNext(picker);
-      await userEvent.keyboard('{Shift>}');
-      await userEvent.wheel(part(picker, '.months'), { delta: { y: -330 } });
-      await userEvent.keyboard('{/Shift}');
-      await expectEnd(
-        picker,
-        ['July 2025', AUGUST],
-        ['July 2025', AUGUST, SEPTEMBER],
-      );
+      await expectTurnedBack('ltr', async (picker) => {
+        await userEvent.keyboard('{Shift>}');
+        await userEvent.wheel(part(picker, '.months'), { delta: { y: -330 } });
+        await userEvent.keyboard('{/Shift}');
+      });
     },
   );
 });

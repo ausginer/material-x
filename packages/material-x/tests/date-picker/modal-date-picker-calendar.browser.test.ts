@@ -3,7 +3,7 @@
  * `mx-modal-date-picker`'s calendar, and its years, DP-14 to DP-17 and DP-57's
  * presses of `.plan/date-pickers-1/date-pickers-plan.md`.
  */
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { commands, server, userEvent } from 'vitest/browser';
 import {
   centreOf,
@@ -43,6 +43,33 @@ const tabStops = ({ host }: Picker) =>
       ...month.querySelectorAll<HTMLElement>('.day[tabindex="0"]'),
     ])
     .map((day) => day.ariaLabel);
+
+type MonthTurn = Readonly<{
+  picker: Picker;
+  /** Whether the browser moved the months back to August. */
+  isUndone: boolean;
+}>;
+
+/** Turns the wheel by one month over a new picker at rest in August. */
+async function turnByMonth(): Promise<MonthTurn> {
+  const picker = await openPicker({ attributes: VALUE });
+  const scroller = part(picker, '.months');
+  // The picker moves its months by this call alone.
+  const scrollTo = vi.spyOn(scroller, 'scrollTo');
+  let hasTurned = false;
+  scroller.addEventListener('scroll', () => {
+    hasTurned ||= monthName(picker) === 'September 2025';
+  });
+  await userEvent.wheel(scroller, { delta: { x: scroller.clientWidth } });
+  await expect.poll(() => hasTurned).toBe(true);
+  await scrolled(picker);
+
+  return {
+    picker,
+    isUndone:
+      monthName(picker) === 'August 2025' && scrollTo.mock.calls.length === 0,
+  };
+}
 
 function findAll(tree: AccessibilityNode, role: string): AccessibilityNode[] {
   return [
@@ -158,11 +185,15 @@ describe('mx-modal-date-picker months', () => {
   );
 
   it('should give the shown month its name and the tab stop after a scroll by the wheel (DP-15)', async () => {
-    const picker = await openPicker({ attributes: VALUE });
-    const scroller = part(picker, '.months');
-    await userEvent.wheel(scroller, { delta: { x: scroller.clientWidth } });
-    await expect.poll(() => monthName(picker)).toBe('September 2025');
-    await scrolled(picker);
+    let { picker, isUndone } = await turnByMonth();
+
+    // On a busy machine, the browser can undo a turn of the wheel, which is a
+    // known limit.
+    for (let attempt = 0; attempt < 9 && isUndone; attempt += 1) {
+      picker.host.remove();
+      // oxlint-disable-next-line no-await-in-loop -- one dialog after another
+      ({ picker, isUndone } = await turnByMonth());
+    }
 
     expect([
       shownMonth(picker).ariaLabel,
