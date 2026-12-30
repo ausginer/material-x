@@ -32,6 +32,12 @@
 
 **Amended a fifteenth time 2026-12-29 by the architect,** on the coordinator's task, on the implementer's question on March 1900, with `RD-218`'s fifteenth amendment. [_A far month after a wheel_](#a-far-month-after-a-wheel) answers it: the known limit covers the case, its text was too narrow, and the code doesn't change. No row is new and no question is open.
 
+**Amended a sixteenth time 2026-12-30 by the architect,** on the coordinator's task, on the implementer's notes at `d106c8dde`, with `RD-218`'s sixteenth amendment. [_The implementer's notes on the repair_](#the-implementers-notes-on-the-repair) answers them and is the implementer's next task. DP-63, DP-67, DP-68, DP-71 and DP-72 change. No question is open.
+
+**Amended a seventeenth time 2026-12-30 by the architect,** on the coordinator's task, on the implementer's readings at `f08bcdcf4`, with `RD-218`'s seventeenth amendment. [_The rows on a busy machine_](#the-rows-on-a-busy-machine) answers them: a wheel that the page hears of late is a known limit, and M8 is DP-63's witness. **One question is open:** [Q7](#q7--does-a-turn-of-the-wheel-that-the-browser-undoes-stop-the-unit).
+
+**Amended an eighteenth time 2026-12-30 by the architect,** on the coordinator's task, on the owner's answer to Q7: (b), a known limit, with `RD-218`'s eighteenth amendment. [_A wheel that the browser undoes_](#a-wheel-that-the-browser-undoes) says what holds in place of the stopping rule, and has the implementer's final list, which begins with a merge of `main`. #1293 registers what is looked at later. The header had no line for the sixteenth and seventeenth amendments, and has them now. No row is new and no question is open.
+
 ## What a page and its users see
 
 - **A date field,** `mx-date-picker`. It works in a form as a text field does.
@@ -558,7 +564,7 @@ The implementer's next task, on the owner's answer to [Q6](#q6--does-the-calenda
 
 **What doesn't stop the unit:** a row of this plan that fails, because it names a case that is known, and its code is then repaired; a known limit of `RD-218`, such as the fast swipe; and a finding on another part of the picker.
 
-_(Dated 2026-12-29: the owner made one exception to this rule, for the case of [the next section](#a-month-that-jumps-at-rest). The rule itself didn't change.)_
+_(Dated 2026-12-29: the owner made one exception to this rule, for the case of [the next section](#a-month-that-jumps-at-rest). The rule itself didn't change.)_ _(Dated 2026-12-30: the owner's answer to Q7 replaces the rule by [what holds now](#what-holds-in-place-of-the-stopping-rule).)_
 
 ### A month that jumps at rest
 
@@ -686,7 +692,7 @@ The answer to the implementer's [readings](implementation-report.md#the-rows-on-
 
 **3. M8 is the witness of DP-63's finger tries. Accepted.** A finger that stands still before it leaves leaves the snap alone after it, so a month that is placed at once at each new size is August or September, which the row allows. M9 keeps its witness in DP-37's swipe, which fails it in 4 of 4 rows. DP-63's wheel failed it once in two runs, so it isn't named as M9's witness.
 
-**What waits for Q7:** everything of the implementer's.
+**What waits for Q7:** everything of the implementer's. _(Dated 2026-12-30: the owner answered (b). [The next section](#a-wheel-that-the-browser-undoes) has the final list, which replaces the one of (b) below.)_
 
 - **(a), the unit stops:** nothing more on this branch, until the owner names the way.
 - **(b), a known limit:** `RD-218` gets the limit, and then the implementer:
@@ -695,6 +701,36 @@ The answer to the implementer's [readings](implementation-report.md#the-rows-on-
   3. The runs: each amended row passes 20 of 20 runs alone in Chromium on a machine whose load is at least three times its number of cores, and the picker's eight behavior and spec files then run once in Chromium. Start a run only while `.scripts/coordinator.sh status memory` shows `anon` under about 11 GB.
   4. The report, and the push. Then the visual baselines and the new feature proof follow, as [the last list](#the-implementers-notes-on-the-repair) says.
 - **(c), the cause first:** a probe in the runs of the picker's eight files on the busy machine, which records when the class `free` changes and every scroll event around the wheel. Q7 is then asked again with the cause.
+
+### A wheel that the browser undoes
+
+The owner's answer to [Q7](#q7--does-a-turn-of-the-wheel-that-the-browser-undoes-stop-the-unit), of 2026-12-30: **(b), a known limit.** In his words, what stops is only the attempts to repair the scroll. The component goes on with the limit for now, and what can be done about it is looked at later.
+
+- **`RD-218`'s eighteenth amendment has the limit.** It also says that his answer replaces the limit that he set with his answer to Q6.
+- **#1293 registers what is looked at later:** this limit and the seventeenth amendment's, the two ways in which a busy machine undoes a turn of the wheel. Each ends at a month, in its place, with its name, so the finding is one subject. Its size isn't known, because the cause of this one isn't.
+
+#### What holds in place of the stopping rule
+
+The rule of [_The repair that keeps the swipe_](#the-repair-that-keeps-the-swipe) stopped the unit at one more way of losing the month, and sent it to the owner. From his answer, the attempts to repair the scroll stop, and the unit doesn't:
+
+- **No code of the picker changes for a way in which the calendar loses its month or a scroll of the user's,** whatever its cause and however small its repair. Nothing is added to the months' scroll, neither a rule, a condition, a time nor a listener, and nothing of the virtualizer starts.
+- **Such a case doesn't stop the unit.** The implementer or the feature proof that finds it reports it with its reading. The architect adds it to `RD-218`'s known limits and amends #1293, and the unit goes on.
+- **A case whose end is wrong goes to the owner as a question,** and the rest of the unit goes on meanwhile. Its end is wrong if the selected date or what _OK_ gives changes, or if the months stand still off a month's place for more than a second. Each limit that he accepted ends at a month, in its place, with its name, and this is my reading of an answer that spoke of such a case.
+- **A row of this plan that fails in the case that it names is answered as before.** The code is repaired when a change of the unit broke what the row asks, and the row when its own expectation is what failed. A failure that comes only on a busy machine, with the code as it is, is a case of the first point. A finding on another part of the picker is answered as before.
+
+#### What the implementer owes
+
+On `material-x/date-pickers-1`, from `426e495f4`. **The list is final,** and replaces the list of (b) in [_The rows on a busy machine_](#the-rows-on-a-busy-machine). No code of the picker changes in it.
+
+1. **Merge `main` first.** At `cef71505a` it has five commits that the branch hasn't, and `git merge-tree` finds no conflict with `426e495f4`. What they bring to the picker:
+   - **#1259 changes the shared `useDialogLayer`,** which `mx-modal-date-picker` uses. The layer now waits for the CSS transitions of the component's closing alone, and neither waits for another animation in it nor finishes one (`repo:RD-159` property 6, its bullet of 2026-12-29). The picker's ripples are animations of the Web Animations API, so a closing no longer waits for a ripple, as for the one of _OK_. **The dialog's rows of its closing and its layer run again in Chromium:** DP-20 and DP-48 to DP-50. `RD-159` names #944's rows on the hook as the bullet's witnesses for each component that uses it, so the picker owes no row for it.
+   - **#1218 changes `useChildren`,** which no source of the picker and none of the elements that it imports uses. #1236, #1263 and #1248 change no file that the picker's sources import. The site's rows run again after the merge, in point 4.
+2. **DP-64 as amended** in point 1 of [_The rows on a busy machine_](#the-rows-on-a-busy-machine): the row repeats a try in which the page heard of the wheel 200ms or more after the last scroll event before it, up to nine times.
+3. **DP-15 repeats a try** in which the months went back by one month with no call of the picker's own `scrollTo()`, up to nine times. Its witness doesn't change.
+4. **The runs, after the merge.** Each amended row passes 20 of 20 runs alone in Chromium on a machine whose load is at least three times its number of cores. Then, once in Chromium: the picker's eight behavior and spec files, and the shared suites that list it. Then the typecheck of material-x and the site, the site's rows of the components and the roadmap, `docs-build` with `docs-smoke`, and the legacy scan. Start a browser run only while `.scripts/coordinator.sh status memory` shows `anon` under about 11 GB.
+5. **The report, and the push.** The report names the merge, the readings of points 2 and 3 with how many tries each row repeated, and the runs. `RD-218`'s eighteenth amendment implements nothing, so it gets no status sentence. #1178's description says `Refs #1293` beside what it says of #936, because the readings of #1293 merge with this unit and its repair doesn't.
+
+**Then the visual baselines and the new feature proof follow,** as [the list of the implementer's notes](#the-implementers-notes-on-the-repair) says. The proof reads `RD-218`'s known limits as limits, and treats a new way of losing the month as [what holds now](#what-holds-in-place-of-the-stopping-rule) says.
 
 ### The virtualizer, if the scroll fails again
 
@@ -826,6 +862,8 @@ Read on 2026-12-26.
 
 **What the plan said before the fifth amendment:** production waited for #682 and #883, the prototype's code wasn't merged, and the implementer was to find the way for the selection in progress or return. DP-4 was a Node row for each entry and `complete`, which can't run, because Node doesn't evaluate a module that defines a custom element. DP-13, DP-20 and DP-41 were shorter. Each unit changed `architecture.md`, and the first added the date's exception to its paragraph on controlled components. Reading 21, the traps, the engines, the lists, the site's page and this section didn't exist.
 
+**What the plan said before the eighteenth amendment:** Q7 was open, and the stopping rule of [_The repair that keeps the swipe_](#the-repair-that-keeps-the-swipe) sent one more way of losing the month to the owner. The section [_A wheel that the browser undoes_](#a-wheel-that-the-browser-undoes) didn't exist, and the header had no line for the sixteenth and seventeenth amendments.
+
 **What the plan said before the sixteenth amendment:** DP-63's finger left while it moved. DP-67's witness said of a return that places no month: _"at rest it fails in WebKit, and with *next* in every engine"_. DP-68 ended _"and neither does a swipe that starts on a day"_. DP-71's witness was _"Size the month and the track by `100cqi`"_. DP-72 had no direction that changes during a wheel, and its witness was _"Leave the months where they stand when the direction changes, which fails in every engine"_. The section [_The implementer's notes on the repair_](#the-implementers-notes-on-the-repair) didn't exist.
 
 **What the plan said before the fifteenth amendment:** the section [_A far month after a wheel_](#a-far-month-after-a-wheel) didn't exist.
@@ -903,7 +941,7 @@ Today the months of the one-date dialog lie side by side, and the browser scroll
 
 ### Q7 — Does a turn of the wheel that the browser undoes stop the unit?
 
-**Asked on 2026-12-30.** _(Open.)_
+**Asked on 2026-12-30 and answered that day: (b).** The question and its options stand here as they were asked. [_A wheel that the browser undoes_](#a-wheel-that-the-browser-undoes) has what follows from the answer.
 
 On a busy machine, the calendar sometimes undoes a turn of the wheel. In Chromium, a wheel moved the months from August to September, and the header named September. About 45 milliseconds later the months were back at August, and the header named August again. It happened in 2 of 10 runs of the picker's tests, on a machine that was running two to four times as much work as it has processor cores.
 
@@ -941,6 +979,10 @@ On 2026-12-22, given with Mx Architect Explainer and relayed by the coordinator.
 
 - **Q6 (a):** the calendar keeps the swipe, and the cases of the fourth proof are repaired. He changed the option's limit: if something goes wrong again, he proposes the virtualizer (#1208) and not (c), because the system itself can then be debugged. The virtualizer has no hurry and starts on his word.
 - **On the implementer's stop at `f380c8f0c`,** given with Mx Architect Explainer: the unit goes on with the browser's scroll. One snap target at rest is tried in the picker, then a jump that is taken back, and only then is the case a known limit. The attempt is an exception to the stopping rule. [_A month that jumps at rest_](#a-month-that-jumps-at-rest) has the result.
+
+**On 2026-12-30,** relayed by the coordinator:
+
+- **Q7 (b):** a known limit. In his words, what stops is only the attempts to repair the scroll. The component goes on with the limit for now, and what can be done about it is looked at later.
 
 He accepted P2 on 2026-12-25, with no change. Since 2026-12-25 the docked field of Q1 is `mx-date-picker`, and its calendar can open in the one-date dialog. There are still three elements.
 
