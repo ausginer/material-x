@@ -866,6 +866,22 @@ describe('Rows, images, videos and labels in the browser (repo:RD-283)', () => {
       viewport: { width, height: 1000 },
       colorScheme,
     });
+    // Each image gets a file of its size, because WebKit draws an image whose
+    // request failed as high as its alt text, whatever its size is.
+    const files = new Map(
+      layouts
+        .get(address)!
+        .media.filter(({ kind }) => kind === 'img')
+        .map(({ src, size }) => [src, png(...(size ?? [1024, 600]))]),
+    );
+    await page.context().route(
+      (url) => files.has(url.href),
+      (route) =>
+        route.fulfill({
+          contentType: 'image/png',
+          body: files.get(route.request().url())!,
+        }),
+    );
     await page.goto(`${server.url}spec/${address}/`);
     await waitForFonts(page);
 
