@@ -1,0 +1,28 @@
+/**
+ * Probe of the second recheck of #1244: which slotted element gets the focus when a sheet or a dialog opens again, with and
+ * without an opener that had the focus, and with and without a long text after the element. Nothing is patched.
+ *
+ * Copy it to packages/material-x/tests/bottom-sheet/zz-second.browser.test.ts. Every case "fails" with its reading. Run
+ * it in packages/material-x, once for each engine:
+ *
+ * MX_TEST_ENGINES=webkit aube exec vitest run -c vitest.config.ts --reporter=json tests/bottom-sheet/zz-second.browser.test.ts
+ */
+import { afterEach, it } from 'vitest';
+import '../../src/bottom-sheet/bottom-sheet.ts';
+import '../../src/side-sheet/side-sheet.ts';
+import '../../src/dialog/dialog.ts';
+import '../../src/button/button.ts';
+import '../../src/text-field/text-field.ts';
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+afterEach(() => { document.body.replaceChildren(); });
+const say = (s: string) => { const e = new Error(s); e.stack = s; throw e; };
+for (const [name, css] of [['zz-contents', 'display:contents'], ['zz-block', 'display:block']]) customElements.define(name!, class extends HTMLElement { constructor() { super(); this.attachShadow({ mode: 'open', delegatesFocus: true }).innerHTML = '<style>:host{' + css + '}</style><button>Accept</button>'; } });
+const C = { 'mx-button': '<mx-button id="x">Accept</mx-button>', 'an element with display: contents': '<zz-contents id="x"></zz-contents>', 'an element with display: block': '<zz-block id="x"></zz-block>' };
+for (const [k, html] of Object.entries(C)) for (const opener of [true, false]) for (const text of [true, false]) for (const tag of ['mx-bottom-sheet', 'mx-side-sheet', 'mx-dialog', 'dialog']) it(tag + ' | ' + k + (opener ? ', an opener had the focus' : ', nothing had the focus') + (text ? ', a long text after it' : ''), async () => {
+  document.body.innerHTML = '<button id="o">Open</button><' + tag + '>' + html + (text ? '<div style="height:1800px">text</div>' : '') + '</' + tag + '>';
+  await wait(60);
+  const h = document.querySelector(tag) as any; const o: string[] = [];
+  if (opener) (document.querySelector('#o') as HTMLElement).focus();
+  for (let q = 1; q <= 3; q += 1) { h.showModal(); await wait(700); o.push(q + ': ' + (document.activeElement!.id || document.activeElement!.localName)); h.close(); await wait(700); }
+  say(o.join('; '));
+}, 60000);

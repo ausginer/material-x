@@ -12,9 +12,16 @@ import {
 import { FRAME_CASES } from '../dialog-frame.fixtures.ts';
 import { SHIFT_TAB, TAB } from '../focus-indicator.ts';
 import {
+  createHostWithoutBox,
+  createLongField,
   createLongText,
+  createSelectedInput,
+  enlargePage,
   isAtEnd,
+  isInView,
+  scrollSettled,
   stopsAtScroller,
+  surroundWithText,
 } from '../scroller.fixtures.ts';
 import { findRole } from '../search/search.a11y.ts';
 import {
@@ -738,6 +745,62 @@ describe('mx-bottom-sheet initial focus (B11)', () => {
       ),
     ).toBe(true);
   });
+});
+
+// The opening's motion runs meanwhile, because WebKit scrolls during it.
+describe('mx-bottom-sheet opening on a page that scrolls (repo:RD-273)', () => {
+  it.each(VARIANTS)(
+    'should keep the page where it is when a field with a selection gets the focus in a %s sheet (#1230)',
+    async (_variant, modal) => {
+      const input = createSelectedInput();
+      const sheet = await createSheet({ content: [input] });
+      enlargePage();
+
+      if (modal) {
+        sheet.host.showModal();
+      } else {
+        sheet.host.show();
+      }
+
+      await scrollSettled();
+
+      expect([window.scrollX, window.scrollY, document.activeElement]).toEqual([
+        0,
+        0,
+        input,
+      ]);
+    },
+  );
+
+  it('should bring the control of an element without a box into the content’s view, and keep the page where it is (#1230)', async () => {
+    const button = createHostWithoutBox();
+    const sheet = await createSheet({ content: surroundWithText(button) });
+    enlargePage();
+    sheet.host.showModal();
+    await scrollSettled();
+    await finish(sheet);
+
+    expect([
+      window.scrollX,
+      window.scrollY,
+      document.activeElement,
+      isInView(deepActiveElement()!, sheet.content),
+    ]).toEqual([0, 0, button, true]);
+  });
+
+  // In WebKit, the scroll position inside a field isn't promised.
+  it.skipIf(server.browser === 'webkit')(
+    'should scroll a long text to its caret, as the browser does (#1230)',
+    async () => {
+      const field = createLongField();
+      const sheet = await createSheet({ content: [field] });
+      sheet.host.showModal();
+      await scrollSettled();
+
+      expect(document.activeElement).toBe(field);
+      expect(field.scrollTop).toBeGreaterThan(0);
+    },
+  );
 });
 
 describe('mx-bottom-sheet hidden (B13)', () => {

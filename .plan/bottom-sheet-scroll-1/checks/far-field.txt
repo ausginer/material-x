@@ -1,0 +1,71 @@
+Readings of 2026-12-30 by probes/far-field.browser.test.ts.txt, in Playwright's WebKit, in a window of 1000px by 600px.
+Each case has 20 openings, and the field is 1500px down in the content. "OUT" is a field that isn't wholly in view, but for
+1px. "at A..B of H" is its box in a view H tall. "[0>N]" is the content's scroll position, frame by frame.
+Other sessions ran on the same machine. The container's anon memory was under 11000 at each start.
+
+# main's source: focusDialog.ts, bottom-sheet.ts and side-sheet.ts at cef71505a, on 1da3f9dc2
+# This run had an earlier form of the probe, which didn't print the box and had no native dialog with preventScroll.
+webkit
+mx-dialog | <input value autofocus>, a part selected
+  out of view 12 of 20 | page moved 0 | scrollTop: 12x OUT[0>1113], 8x in[0>1324]
+mx-dialog | <input value autofocus>, untouched
+  out of view 12 of 20 | page moved 0 | scrollTop: 12x OUT[0>1113], 8x in[0>1324]
+mx-dialog | <input value autofocus>, a caret
+  out of view 12 of 20 | page moved 0 | scrollTop: 12x OUT[0>1113], 8x in[0>1324]
+mx-dialog | <input> without a value, the first that takes focus
+  out of view 15 of 20 | page moved 0 | scrollTop: 15x OUT[0>1084], 5x in[0>1294]
+mx-dialog | <input value>, untouched, the first that takes focus
+  out of view 15 of 20 | page moved 0 | scrollTop: 15x OUT[0>1083], 5x in[0>1294]
+mx-dialog | mx-text-field autofocus, a part selected
+  out of view 17 of 20 | page moved 0 | scrollTop: 17x OUT[0>1127], 3x in[0>1338]
+mx-dialog | <button autofocus>
+  out of view 0 of 20 | page moved 0 | scrollTop: 20x in[0>1325]
+mx-bottom-sheet | <input value autofocus>, a part selected
+  out of view 11 of 20 | page moved 20 | scrollTop: 8x in[0>1394], 5x OUT[0>1253], 1x in[0>1256], 6x OUT[0>1254]
+mx-bottom-sheet | <input value autofocus>, a caret
+  out of view 11 of 20 | page moved 0 | scrollTop: 9x in[0>1394], 3x OUT[0>1254], 8x OUT[0>1253]
+mx-bottom-sheet | mx-text-field autofocus, a part selected
+  out of view 17 of 20 | page moved 20 | scrollTop: 10x OUT[0>1267], 3x in[0>1408], 7x OUT[0>1268]
+mx-side-sheet | <input value autofocus>, a part selected
+  out of view 13 of 20 | page moved 19 | scrollTop: 7x in[0>1268], 13x OUT[0>977]
+mx-side-sheet | <input value autofocus>, a caret
+  out of view 12 of 20 | page moved 0 | scrollTop: 12x OUT[0>977], 8x in[0>1268]
+mx-side-sheet | mx-text-field autofocus, a part selected
+  out of view 16 of 20 | page moved 18 | scrollTop: 16x OUT[0>991], 4x in[0>1282]
+a native <dialog> | <input value autofocus>, a part selected
+  out of view 20 of 20 | page moved 0 | scrollTop: 20x OUT[0>1153]
+a native <dialog> | <input value autofocus>, a caret
+  out of view 20 of 20 | page moved 0 | scrollTop: 20x OUT[0>1153]
+a native <dialog> | mx-text-field autofocus, a part selected
+  out of view 20 of 20 | page moved 0 | scrollTop: 20x OUT[0>1167]
+
+# The branch at 1da3f9dc2, whose source is fc747206d's. mx-dialog's call is the same as in main's source.
+## webkit at 1da3f9dc2
+mx-dialog | <input value autofocus>, a part selected
+  out of view 12 of 20 | page moved 0 | scrollTop: 12x OUT at 417..444 of 440 [0>1113], 8x in at 206..233 of 440 [0>1324]
+mx-dialog | <input value>, untouched, the first that takes focus
+  out of view 12 of 20 | page moved 0 | scrollTop: 8x in at 206..233 of 440 [0>1294], 12x OUT at 417..444 of 440 [0>1083]
+mx-bottom-sheet | <input value autofocus>, a part selected
+  out of view 0 of 20 | page moved 0 | scrollTop: 20x in at 136..163 of 300 [0>1394]
+mx-bottom-sheet | <input value autofocus>, a caret
+  out of view 9 of 20 | page moved 0 | scrollTop: 1x in at 274..301 of 300 [0>1256], 1x OUT at 276..303 of 300 [0>1254], 8x OUT at 277..304 of 300 [0>1253], 10x in at 136..163 of 300 [0>1394]
+mx-bottom-sheet | mx-text-field autofocus, a part selected
+  out of view 0 of 20 | page moved 0 | scrollTop: 16x in at 137..161 of 300 [0>1409], 3x in at 138..162 of 300 [0>1408], 1x in at 123..147 of 300 [0>1423]
+mx-side-sheet | <input value autofocus>, a part selected
+  out of view 0 of 20 | page moved 0 | scrollTop: 20x in at 286..313 of 600 [0>1268]
+mx-side-sheet | <input value autofocus>, a caret
+  out of view 10 of 20 | page moved 0 | scrollTop: 10x OUT at 577..604 of 600 [0>977], 10x in at 286..313 of 600 [0>1268]
+mx-side-sheet | mx-text-field autofocus, a part selected
+  out of view 0 of 20 | page moved 0 | scrollTop: 20x in at 288..312 of 600 [0>1282]
+a native <dialog> | <input value autofocus>, a part selected
+  out of view 20 of 20 | page moved 0 | scrollTop: 20x OUT at 377..404 of 400 [0>1153]
+a native <dialog> | <input value autofocus>, a caret
+  out of view 20 of 20 | page moved 0 | scrollTop: 20x OUT at 377..404 of 400 [0>1153]
+a native <dialog> | mx-text-field autofocus, a part selected
+  out of view 20 of 20 | page moved 0 | scrollTop: 20x OUT at 379..403 of 400 [0>1167]
+a native <dialog>, preventScroll | <input value autofocus>, a part selected
+  out of view 20 of 20 | page moved 0 | scrollTop: 20x OUT at 377..404 of 400 [0>1153]
+a native <dialog>, preventScroll | <input value autofocus>, a caret
+  out of view 20 of 20 | page moved 0 | scrollTop: 20x OUT at 377..404 of 400 [0>1153]
+a native <dialog>, preventScroll | mx-text-field autofocus, a part selected
+  out of view 20 of 20 | page moved 0 | scrollTop: 20x OUT at 379..403 of 400 [0>1167]

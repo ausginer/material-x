@@ -1,0 +1,75 @@
+import { it } from 'vitest';
+import { server, userEvent } from 'vitest/browser';
+import '../src/button/button.ts'; import '../src/dialog/dialog.ts'; import '../src/menu/menu.ts'; import '../src/menu/menu-item.ts'; import '../src/button/split-button.ts'; import '../src/tooltip/rich-tooltip.ts'; import '../src/fab-menu/fab-menu.ts'; import '../src/icon/icon.ts';
+import { nextFrame } from './browser.ts';
+const wait = async (ms: number) => await new Promise((r) => { setTimeout(r, ms); });
+const Z = () => (globalThis as any).zz ?? 0; const FORMS = [0, 1, 2]; const setZ = (n: number) => { (globalThis as any).zz = n; };
+const out = (n: string, v: unknown) => console.log('PROBE ' + server.browser + ' F' + Z() + ' ' + n + ' | ' + JSON.stringify(v));
+const $ = (s: string): any => document.querySelector(s);
+const name = (e: any) => e ? e.localName + (e.id ? '#' + e.id : '') + (e.className && typeof e.className === 'string' ? '.' + e.className : '') : null;
+const deep = () => { let e: any = document.activeElement; let s = name(e); while (e?.shadowRoot?.activeElement) { e = e.shadowRoot.activeElement; s += '>' + name(e); } return s; };
+const REST = '<button id="after">after</button><dialog id="d"><button id="in">in</button></dialog><mx-dialog id="md">Text</mx-dialog><div popover id="p"><button id="pb">p</button></div><mx-menu id="m2"><mx-menu-item id="n1">N</mx-menu-item></mx-menu>';
+const ITEMS = '<mx-menu-item id="a">One</mx-menu-item><mx-menu-item id="a2">Two</mx-menu-item>';
+const OPENS: Record<string, (e: Event) => void> = {
+  'showModal': () => $('#d').showModal(),
+  'showModal in timeout 0': () => { setTimeout(() => $('#d').showModal()); },
+  'showModal after 50 ms': () => { setTimeout(() => $('#d').showModal(), 50); },
+  'mx-dialog': () => { $('#md').showModal ? $('#md').showModal() : $('#md').show(); },
+  'popover, focus after 50 ms': () => { $('#p').showPopover(); setTimeout(() => $('#pb').focus(), 50); },
+  'second mx-menu': () => { $('#m2').showPopover(); },
+  'item disables itself': () => { $('#a').toggleAttribute('disabled', true); $('#d').showModal(); },
+  'item removed': () => { $('#a').remove(); $('#d').showModal(); },
+  'item hidden': () => { $('#a').style.display = 'none'; $('#d').showModal(); },
+  'menu removed under the dialog': () => { $('#d').showModal(); setTimeout(() => $('#m')?.remove(), 30); },
+};
+class Fwd extends HTMLElement { constructor() { super(); this.attachShadow({ mode: 'open' }).innerHTML = '<mx-menu id="im"><slot></slot></mx-menu>'; } }
+customElements.define('p-fwd', Fwd);
+class All extends HTMLElement { constructor() { super(); this.attachShadow({ mode: 'open', delegatesFocus: true }).innerHTML = '<button id="b">b</button><mx-menu id="im">' + ITEMS + '</mx-menu>'; } }
+customElements.define('p-all', All);
+const act = async (how: string, item: any) => { if (how === 'press') await userEvent.click(item); else { item.focus(); await userEvent.keyboard(how === 'Enter' ? '{Enter}' : ' '); } };
+it('menu', async () => {
+  for (const wrap of ['plain', 'mx-button', 'split', 'passed on', 'all in a shadow tree']) for (const [what, open] of Object.entries(OPENS)) for (const how of ['Enter', 'press']) for (const where of ['item', 'menu']) for (const z of FORMS) { setZ(z);
+    if (z === 2 && !wrap.includes('a')) continue;
+    if (wrap !== 'plain' && (what !== 'showModal' || where === 'menu')) continue;
+    if (where === 'menu' && what !== 'showModal') continue;
+    document.body.innerHTML = (wrap === 'split' ? '<mx-split-button id="s">Save</mx-split-button><mx-menu id="m">' + ITEMS + '</mx-menu>' : wrap === 'passed on' ? '<button id="b">b</button><p-fwd id="f">' + ITEMS + '</p-fwd>' : wrap === 'all in a shadow tree' ? '<p-all id="f"></p-all>' : (wrap === 'mx-button' ? '<mx-button id="b">b</mx-button>' : '<button id="b">b</button>') + '<mx-menu id="m">' + ITEMS + '</mx-menu>') + REST; await nextFrame(); await nextFrame();
+    const root = wrap === 'all in a shadow tree' ? $('#f').shadowRoot : document; const menu = $('#m') ?? $('#f').shadowRoot.querySelector('#im');
+    const seen: string[] = []; const item = root.querySelector('#a');
+    let opener: any = root.querySelector('#b'); if (wrap === 'split') { const bs = [...$('#s').shadowRoot.querySelectorAll('button, mx-button, mx-icon-button, [tabindex]')]; opener = bs.at(-1); }
+    (where === 'item' ? item : menu).addEventListener('click', (e: Event) => { seen.push('at ' + deep() + ' open ' + menu.matches(':popover-open')); open(e); });
+    opener.focus(); const from = deep(); opener.addEventListener('click', () => seen.push('CLICK')); menu.showPopover(); await wait(200); await act(how, item); await wait(350);
+    const under = deep(); $('#md').close(); $('#d').close(); if ($('#p').matches(':popover-open')) $('#p').hidePopover(); if ($('#m2').matches(':popover-open')) await userEvent.keyboard('{Escape}'); await wait(350);
+    out('M ' + wrap + ', ' + what + ', ' + how + ', on ' + where, { ok: deep() === from, at: deep(), from, under, seen });
+  }
+}, 900000);
+it('fullscreen and size', async () => {
+  for (const z of [0, 1]) for (const how of ['Enter', 'press']) { setZ(z);
+    document.body.innerHTML = '<button id="b">b</button><mx-menu id="m">' + ITEMS + '</mx-menu>'; await nextFrame(); let n = 0;
+    $('#a').addEventListener('click', () => { n++; document.documentElement.requestFullscreen().catch(() => {}); }); $('#b').focus(); $('#m').showPopover(); await wait(200); await act(how, $('#a')); await wait(600);
+    const at = deep(), fs = !!document.fullscreenElement; if (fs) await document.exitFullscreen().catch(() => {}); await wait(400); out('fullscreen ' + how, { ok: at === 'button#b', at, fs, later: deep(), n });
+  }
+}, 120000);
+it('held', async () => {
+  for (const key of ['Enter', ' ']) for (const opener of ['button', 'mx-button']) for (const z of [0, 1]) { setZ(z);
+    document.body.innerHTML = '<' + opener + ' id="b">b</' + opener + '><mx-menu id="m">' + ITEMS + '</mx-menu>'; await nextFrame(); let n = 0, i = 0;
+    $('#b').addEventListener('click', () => { n++; }); $('#a').addEventListener('click', () => { i++; }); $('#b').focus(); $('#m').showPopover(); await wait(200); $('#a').focus(); await userEvent.keyboard('{' + key + '}'); await wait(100); const once = n; $('#m').showPopover(); await wait(200); $('#a').focus(); await userEvent.keyboard('{' + key + '>6/}'); await wait(200);
+    out('held "' + key + '" ' + opener, { once, heldOpenerClicks: n - once, itemClicks: i, at: deep() });
+  }
+}, 120000);
+it('fab', async () => {
+  for (const what of ['showModal', 'showModal in timeout 0', 'item disables itself', 'item removed', 'none', 'held']) for (const how of ['Enter', 'press']) for (const z of [0, 1]) { setZ(z);
+    if (what === 'held' && how === 'press') continue;
+    document.body.innerHTML = '<div style="position:fixed;bottom:0;right:0"><mx-fab-menu id="m" aria-label="A"><mx-icon slot="icon">add</mx-icon><mx-fab-menu-item id="a">One</mx-fab-menu-item><mx-fab-menu-item>Two</mx-fab-menu-item></mx-fab-menu></div>' + REST; await nextFrame(); await nextFrame(); const seen: string[] = [];
+    const pop = $('#m').shadowRoot.querySelector('.popover'); $('#a').addEventListener('click', (e: Event) => { seen.push('at ' + deep()); OPENS[what]?.(e); });
+    await userEvent.click($('#m')); await wait(500); const from = deep(); let clicks = 0; $('#m').shadowRoot.querySelector('.fab').addEventListener('click', () => clicks++);
+    if (what === 'held') { $('#a').focus(); await userEvent.keyboard('{Enter>6/}'); } else await act(how, $('#a')); await wait(500); $('#d').close(); await wait(300);
+    out('FAB ' + what + ', ' + how, { ok: deep() === from, at: deep(), seen, open: pop.matches(':popover-open'), fabClicks: clicks });
+  }
+}, 120000);
+it('tooltip closed by the page first', async () => { setZ(0);
+  for (const first of [true, false]) for (const attrs of ['', 'persistent']) for (const what of ['showModal', 'mx-dialog', 'item removed']) for (const how of ['Enter', 'press']) for (const action of ['button', 'mx-button']) {
+    document.body.innerHTML = '<mx-rich-tooltip id="t" ' + attrs + '><button id="b">b</button><span slot="supporting-text">T</span><' + action + ' id="a" slot="action">Go</' + action + '></mx-rich-tooltip>' + REST; await nextFrame(); await nextFrame();
+    $('#a').addEventListener('click', (e: Event) => { if (first) $('#t').close(); OPENS[what]!(e); }); $('#b').focus(); $('#t').show(); await wait(250); await act(how, $('#a')); await wait(400); $('#d').close(); $('#md').close(); await wait(350);
+    out('T ' + (first ? 'close() first' : 'as today') + ' ' + attrs + ', ' + what + ', ' + how + ', ' + action, { ok: deep() === 'button#b', at: deep(), tip: $('#t').open });
+  }
+}, 600000);

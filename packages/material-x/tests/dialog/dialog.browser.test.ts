@@ -31,8 +31,10 @@ import {
   recordClosing,
 } from '../moved-dialog.fixtures.ts';
 import {
+  createLongField,
   createLongText,
   isAtEnd,
+  scrollSettled,
   stopsAtScroller,
 } from '../scroller.fixtures.ts';
 import { findRole } from '../search/search.a11y.ts';
@@ -250,6 +252,16 @@ describe('mx-dialog initial focus (D12)', () => {
     await open(dialog);
 
     expect([document.activeElement, events]).toEqual([field, ['focus']]);
+  });
+
+  it('should scroll a long text to its caret, as the browser does (repo:RD-273, #1230)', async () => {
+    const field = createLongField();
+    const dialog = await createDialog({ content: field, actions: [] });
+    await open(dialog);
+    await scrollSettled();
+
+    expect(document.activeElement).toBe(field);
+    expect(field.scrollTop).toBeGreaterThan(0);
   });
 
   // The document sees the closed tree's host alone. One element is enough,
