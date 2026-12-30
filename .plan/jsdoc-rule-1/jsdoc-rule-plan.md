@@ -1,8 +1,24 @@
 # How a JSDoc is built, and the trial on `spring.ts`
 
-**Status: the rule is written, and the trial is planned.** Written by the architect on 2026-12-26 for [#1168](https://github.com/ausginer/material-x/issues/1168), on `repo/jsdoc-rule-1`, from `main` at `b0bb76cc5`. [`repo:RD-260`](../decisions/RD-260.md) has the decision, and [`documentation.md` §5.4](../../.agents/docs/documentation.md#54-how-a-jsdoc-is-built) has the rule. No question is open.
+**Status: the rule is written. The trial is written and reviewed, the owner likes it, and [his list](#the-owners-list) is what is left of it.** Written by the architect on 2026-12-26 for [#1168](https://github.com/ausginer/material-x/issues/1168), on `repo/jsdoc-rule-1`, from `main` at `b0bb76cc5`. [`repo:RD-260`](../decisions/RD-260.md) has the decision, and [`documentation.md` §5.4](../../.agents/docs/documentation.md#54-how-a-jsdoc-is-built) has the rule. Amended on 2026-12-30 for the owner's answers. No question is open.
 
-This plan is for the second unit, the trial. The rule's own unit needs nothing more than the owner's word on the trial.
+This plan is for the second unit, the trial. The rule's own unit needed nothing more than the owner's word on the trial, which he gave on 2026-12-30.
+
+## The owner's list
+
+The owner read the trial at `470a1a884` on `core/spring-jsdoc-1` and likes the new JSDoc, with the changes below, which Mx Architect Explainer relayed on 2026-12-30. The implementer makes them on that branch. Where the list and the rest of this plan differ, the list wins.
+
+1. **`animation`, the item on `finished`: say what the caller does.** The item says in one sentence after another when `finished` rejects, and in none what the caller does about it. Two sentences are enough: the next call cancels the animation, and its `finished` rejects unless it has already resolved, so a caller who awaits it handles the rejection. The variants, after `set` and while paused, go: the condition is true of both, and the caller does the same in each.
+2. **`to` and `set` say two things twice, almost word for word:** the element's own style doesn't show, and which animation is on top. Both stay in `to`, and `set` links to it. An editor shows `set`'s JSDoc alone, so it still says by itself what `set` does, and which facts the link leads to. What `to` says of the two is then true of a value that `set` holds as well.
+3. **The example of `startTogether` shows several springs that are moved directly in the callback,** such as `pressed.to(1); left.to(-0.5); right.to(-0.5);`. It replaces the sketch with a press that calls a callback, which the owner had liked before.
+
+**Someone does await a spring's `finished`.** The review of the trial says that nothing in the packages does. That was right at its revision. Since #1181, `packages/material-x/src/carousel/createRearrangement.ts` on `main` awaits it for two springs and handles the rejection. So the first change describes what a real caller does.
+
+**What the changes owe:**
+
+- The rows C2, C6, C8 and C9 of the implementer's list, `spring-trial.md` on that branch, have the new sentences.
+- Witness 3 for the new second example, and witnesses 4 and 5 for the file, run again. The probe of `finished` doesn't: its rows already show the one condition that stays, in each variant.
+- The reviewer rechecks `animation`, `to`, `set` and `startTogether` alone. A variant that the first change drops isn't a lost condition, as long as the sentence that stays is true of it.
 
 ## The trial
 
@@ -20,13 +36,13 @@ The implementer rewrites the JSDoc of `Spring`, its constructor, `animation`, `t
 **What the owner saw and liked,** which the text starts from. It is a sketch and not the text.
 
 - **For `Spring`:** the class moves a numeric CSS property as a spring, and a new target keeps the position and the velocity, so a press released early doesn't jump. Then come the example, `new Spring(el, '--press', '--stiffness', '--damping')` and `spring.to(1)`, and a list of three conditions: the number (C13), the overshoot with its clamp (C12, C14), and the connected element with a box (C17, C20). The last line is reduced motion (C18). What concerns the `Animation` and which animation is on top moves to `animation`, `to` and `set`.
-- **For `startTogether`:** each `to` reads the computed style and then starts an animation, which makes the style out of date. So several springs in a row make the browser compute it again for each. The function puts all the reads first and all the starts after them, as `batch()` of a signals library does. The example is a press that moves its own spring and calls a callback that moves the neighbors' springs. Then come the few facts that a caller needs.
+- **For `startTogether`:** each `to` reads the computed style and then starts an animation, which makes the style out of date. So several springs in a row make the browser compute it again for each. The function puts all the reads first and all the starts after them, as `batch()` of a signals library does. The example moves several springs directly in the callback, as [the owner's list](#the-owners-list) says. Then come the few facts that a caller needs.
 
 **What to watch:**
 
 - An example that registers its property uses `CSS.registerProperty()`. The `@property` rule can't be in a JSDoc, because an editor cuts the text at the `@`.
 - C27 says _at most_ once, and C33 is its limit. An example that writes a style between two calls contradicts its own text.
-- `usePress` in material-x is where the press of the second example comes from. Its names and its private properties don't belong in the JSDoc of a published function.
+- The second example is a pressed button whose neighbors make room, as in material-x. The names and the private properties of material-x don't belong in the JSDoc of a published function.
 
 ## The facts of today's text
 
@@ -35,14 +51,14 @@ Read at `b0bb76cc5`. A fact stays when the reader can act on it: meet it, choose
 |  | Today at | The fact |  | Its place, or why it may go |
 | --- | --- | --- | --- | --- |
 | C1 | `Spring` | A new target starts from the current position and velocity, so an interrupted motion has no jump | Stays | `Spring`, first paragraph. It is why one needs the class |
-| C2 | `Spring` | The value's one `Animation` holds the value at rest | Stays | `to` and `set`: the element's own style of the property doesn't show after the motion |
+| C2 | `Spring` | The value's one `Animation` holds the value at rest | Stays | `to`, and `set` links to it: the element's own style of the property doesn't show after the motion |
 | C3 | `Spring` | `currentTime` is the state: pausing or seeking moves where the next spring starts | Stays | `animation` |
 | C4 | `Spring` | Below a `currentTime` of 0, the value is the one that `to` started from, or that `set` was given | May go | Nobody does anything differently for it. [`RD-232`](../decisions/RD-232.md) has the reason for it |
 | C5 | `Spring` | Each call replaces the `Animation`, so read it after the call | Stays | `animation` |
-| C6 | `Spring` | A later call cancels the `Animation`, and its `finished` rejects | Stays | `animation`: who awaits it handles the rejection |
+| C6 | `Spring` | A later call cancels the `Animation`, and its `finished` rejects. Today's text leaves out the condition: unless it has already resolved | Stays | `animation`: who awaits it handles the rejection |
 | C7 | `Spring` | The class writes no attribute and no inline style | May go | Nobody does anything differently for it. [`RD-106`](../decisions/RD-106.md) point 5 has it, and a row tests it |
-| C8 | `Spring` | The latest call is above every animation of the property made before it | Stays | `to` and `set` |
-| C9 | `Spring` | An animation of the property made after the call covers the value until the next call | Stays | `to` and `set` |
+| C8 | `Spring` | The latest call is above every animation of the property made before it | Stays | `to`, and `set` links to it |
+| C9 | `Spring` | An animation of the property made after the call covers the value until the next call | Stays | `to`, and `set` links to it |
 | C10 | `Spring` | In `startTogether`, the value's animation is above those that the callback makes | Stays once | `startTogether`, where C34 says the same |
 | C11 | `Spring`, constructor | The property is named as in CSS | Stays | `@param property` |
 | C12 | `Spring` | The property accepts every value that the spring passes through, overshoot included | Stays | `Spring`, conditions |
@@ -91,13 +107,14 @@ The usual `fmt`, `lint` and `typecheck` apply. `lint` includes the check for Ame
 1. **The trial has a branch of its own,** `core/spring-jsdoc-1`, from `repo/jsdoc-rule-1`. It is a stack: the trial needs the rule's text, and a change to project documentation has its own pull request.
 2. **The implementer writes the trial** and pushes it, and opens no pull request.
 3. **The reviewer checks it** on the branch.
-4. **The owner looks at `spring.ts`.** When his word changes the rule, the architect amends §5.4 and `RD-260` on `repo/jsdoc-rule-1`, the trial's branch takes the change by a merge, and the reviewer rechecks what it touches.
-5. **The rule's pull request opens, and then the trial's,** with the rule's branch as its base until the rule has merged.
+4. **The owner looks at `spring.ts`.** Done on 2026-12-30.
+5. **The rule's pull request opens first,** with §5.4 and `RD-260` amended, and the owner merges it.
+6. **The implementer makes [the owner's list](#the-owners-list),** after the trial's branch has taken the amended rule by a merge, and the reviewer rechecks it. Then the trial's pull request opens. [Stacks](../../.agents/docs/agent-workflow.md#stacks) says how the branch follows the rule's.
 
-The rest of the packages is a later task and needs the owner's word after the trial.
+The other packages follow as [`RD-260`](../decisions/RD-260.md) property 9 says.
 
 ## Left out
 
 - **`springTransition`, `SpringParameters` and `SpringTransition`,** in the same file. The task names `Spring`, its members and `startTogether`.
 - **The reference descriptions of the components,** and any change to `startTogether` itself.
-- **The decision references in the JSDoc of `usePress`** and of other declarations. The later task takes them.
+- **The decision references in the JSDoc of `usePress`** and of other declarations. They go when `RD-260` property 9 reaches each.

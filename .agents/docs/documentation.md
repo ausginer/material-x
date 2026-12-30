@@ -151,12 +151,15 @@ A JSDoc says, in this order:
 These rules say where a fact goes:
 
 - **An edge case is at the member where it arises, and only when the reader can act on it.** To act is to do something differently: to meet a condition, to choose another call, or to handle a result. The class's JSDoc has what holds for the class as a whole. Another place that needs the fact links to it.
+- **An edge case tells the reader what to do about it, and doesn't list every variant of when it happens.** When several variants need the same action, one sentence that is true of all of them is enough. A variant has a sentence of its own only when the reader does something different in it.
 - **A new fact goes to its place in this order, and not to the end.** Whoever adds one reads the whole JSDoc first. A sentence added at the end for each new case is what hides the use of the thing among rare details.
 - **A rewrite keeps every precondition** that the compiler can't state, as §5.1 says. It may move or reword one, and never drops it.
 - **Each member's JSDoc is read by itself,** because an editor shows it without the class's. An editor also shows a constructor's own JSDoc in place of the class's, even one that has only `@param` tags. So a constructor that has a JSDoc starts with a sentence of its own and links to the class for its conditions.
 - **The example is a fenced code block in the text, and not an `@example` tag,** which takes in everything up to the next tag. No line of the code has an `@` at its start or after a space, because an editor reads it as a tag and cuts the text there.
 
-Length is not the test here either. A long JSDoc in this order is right, and a short one that starts with a rare case isn't.
+Length is not the test here either. What counts is whether each sentence matters to the person who reads it. A long JSDoc in this order is right, and a short one that starts with a rare case isn't.
+
+A JSDoc that was written before this rule changes when a unit changes its declaration anyway, or in a task of its own. Until then, breaking the rule isn't a finding.
 
 > Measured: what an editor and TypeDoc show for each form, in [`hover.txt`](../../.plan/jsdoc-rule-1/checks/hover.txt).
 
@@ -266,4 +269,4 @@ What this document used to say, and what changed it. Section numbers are permane
 | 2026-12-23 | §8 | **Added:** `answering-findings.md`, a routed chunk. **Corrected:** the `agent-workflow.md` row, which said that no role reads it at runtime, while role definitions name its sections. Record: `repo:RD-238` |
 | 2026-12-24 | §4 | **Added:** a list has an owner too, and a current-state document names its source. §4 named only numbers. Record: `repo:RD-241` |
 | 2026-12-24 | §8 | **Changed:** the coordination row no longer names Codex or a relay by the owner, and the row of the other files no longer names a retired measurement record, because the measurement brief moved to `.plan/`. Record: `repo:RD-241` |
-| 2026-12-26 | §5.4, §7 | **Added:** how a JSDoc is built: what the thing is and when one needs it, an example, then the caller's conditions, with each edge case at its member. §5 said only what a JSDoc may contain, so a JSDoc to which each unit added one more case broke no rule. Record: `repo:RD-260` |
+| 2026-12-26 | §5.4, §7 | **Added:** how a JSDoc is built: what the thing is and when one needs it, an example, then the caller's conditions, with each edge case at its member and what the reader does about it, and when an older JSDoc follows. §5 said only what a JSDoc may contain, so a JSDoc to which each unit added one more case broke no rule. Record: `repo:RD-260` |
