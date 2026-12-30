@@ -54,3 +54,7 @@ drawn width (W / density, at most 1024), the twelve commonest: [["676",704],["10
 
 The widest file at density 2 is 2106 (drawn 1053). The narrowest at density 4 is 2624 (drawn 656).
 Any limit from 1053 to 1311 gives the same densities to today's copy.
+
+Corrected 2026-12-30 by the architect, on the feature proof's reviewer-2: the line above looked only at the boundary between densities
+2 and 4. The limits that give today's copy the same densities are 1053 to 1300. At 1301, the 5,204px file of foundations/desktop goes
+from density 8 to 4 (5204 / 4 = 1301).
