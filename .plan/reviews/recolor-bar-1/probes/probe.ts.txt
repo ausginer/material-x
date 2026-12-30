@@ -1,0 +1,167 @@
+import { readFile, readdir } from 'node:fs/promises';
+import { resolve } from 'node:path';
+import { chromium, type Page } from '<worktree>/node_modules/playwright/index.mjs';
+import { serveSite } from '<worktree>/packages/site/tests/support/serve.ts';
+import { DIST, ENGINE, launchBrowser, openPage, waitForChrome } from '<worktree>/packages/site/tests/support/site.ts';
+
+const only = (process.env['PARTS'] ?? 'ABCD').split('');
+const astro = resolve(DIST, '_astro');
+const cssName = (await readdir(astro)).find((n) => /^index\..*\.css$/.test(n))!;
+const good = await readFile(resolve(astro, cssName), 'utf8');
+const swap = (text: string, from: string, to: string) => {
+  if (text.split(from).length !== 2) throw new Error('not once: ' + from);
+  return text.replace(from, () => to);
+};
+let old = swap(good, 'font-weight:var(--md-sys-typescale-label-large-weight);flex-basis:100%}', 'font-weight:var(--md-sys-typescale-label-large-weight)}');
+old = swap(old, '.recolor .seeds{flex-basis:100%}', '.recolor .selection{margin-inline-start:0}');
+old = swap(old, '.recolor-label{flex-basis:auto}.recolor .selection{margin-inline-start:auto}', '');
+old = swap(old, 'gap:12px 24px;display:flex}}.recolor:not(', 'gap:12px 24px;display:flex}& .selection{margin-inline-start:auto}}.recolor:not(');
+
+const server = await serveSite(DIST);
+const browser = process.env['SCROLLBARS'] === '1'
+  ? await chromium.launch({ channel: 'chromium', ignoreDefaultArgs: ['--hide-scrollbars'] })
+  : await launchBrowser();
+const say = (...a: unknown[]) => console.log(ENGINE, ...a);
+
+async function home(css: string, colorScheme: 'light' | 'dark' = 'light', width = 1440): Promise<Page> {
+  const page = await openPage(browser, { viewport: { width, height: 900 }, colorScheme });
+  await page.route('**/' + cssName, (route) => route.fulfill({ contentType: 'text/css', body: css }));
+  await page.goto(server.url);
+  await waitForChrome(page);
+  await page.waitForFunction(() => !document.querySelector(':not(:defined)'));
+  return page;
+}
+async function pick(page: Page, seed: string, variant: string) {
+  if (seed !== 'green') await page.locator('.recolor input[value="' + seed + '"]').click();
+  if (variant !== 'tonal-spot') await page.locator('.recolor mx-switch-button[value="' + variant + '"]').click();
+  await page.mouse.move(0, 0);
+  await page.waitForTimeout(700);
+}
+type Part = { name: string; left: number; right: number; top: number; bottom: number };
+const read = (page: Page) => page.evaluate(() => {
+  const bar = document.querySelector('.recolor')!;
+  const b = bar.getBoundingClientRect();
+  const parts = ([['label', '.recolor-label'], ['seeds', '.recolor .seeds'], ['variants', '.recolor mx-connected-button-group'], ['dark', '.recolor .dark'], ['text', '.recolor .selection']] as const).map(([name, s]) => {
+    const { left, right, top, bottom } = document.querySelector(s)!.getBoundingClientRect();
+    return { name, left, right, top, bottom };
+  });
+  return { start: b.left + 20, end: b.right - 20, top: b.top, height: b.height, client: document.documentElement.clientWidth, over: document.documentElement.scrollWidth > document.documentElement.clientWidth, parts, text: document.querySelector('.recolor .selection')!.textContent!.trim() };
+});
+type Read = Awaited<ReturnType<typeof read>>;
+function linesOf({ parts }: Read): Part[][] {
+  const lines: Part[][] = [];
+  for (const p of [...parts].sort((a, b) => a.top + a.bottom - b.top - b.bottom)) {
+    const l = lines.at(-1);
+    if (l && (p.top + p.bottom - l[0]!.top - l[0]!.bottom) / 2 < 8) l.push(p); else lines.push([p]);
+  }
+  return lines.map((l) => l.sort((a, b) => a.left - b.left));
+}
+const ORDER = 'label seeds variants dark text';
+function faults(r: Read): string[] {
+  const lines = linesOf(r), out: string[] = [];
+  const names = lines.map((l) => l.map((p) => p.name).join(' '));
+  if (names.join(' ') !== ORDER) out.push('order ' + names.join(' / '));
+  if (lines.length > 1) {
+    if (names[0] !== 'label') out.push('label not alone');
+    for (const l of lines) if (Math.abs(l[0]!.left - r.start) > 0.5) out.push(l[0]!.name + ' starts off by ' + (l[0]!.left - r.start));
+    const l = lines.find((x) => x.some((p) => p.name === 'text'))!;
+    const i = l.findIndex((p) => p.name === 'text');
+    if (i > 0 && Math.abs(l[i]!.left - l[i - 1]!.right - 24) > 0.5) out.push('text not directly after');
+  } else if (Math.abs(lines[0]!.at(-1)!.right - r.end) > 0.5) out.push('text not at the end');
+  for (const l of lines) for (const p of l) if (p.right > r.end + 0.5) out.push(p.name + ' past the bar');
+  if (r.over) out.push('page overflow');
+  return out;
+}
+async function sweep(page: Page, name: string, from: number, to: number) {
+  let last = '', prev = Infinity, bad = 0;
+  for (let w = from; w <= to; w++) {
+    await page.setViewportSize({ width: w, height: 900 });
+    if (w === from) await page.waitForTimeout(900);
+    const r = await read(page);
+    const lines = linesOf(r);
+    const f = faults(r);
+    if (lines.length > prev) f.push('MORE LINES than at ' + (w - 1) + 'px: ' + prev + ' to ' + lines.length);
+    prev = lines.length;
+    const text = lines.map((l) => l.map((p) => p.name).join(' ')).join(' / ');
+    if (text !== last) { say(name, w + 'px (client ' + r.client + ', content ' + (r.end - r.start).toFixed(1) + '):', text); last = text; }
+    if (f.length) { bad++; if (bad <= 6) say(name, w + 'px FAULT', f.join('; ')); }
+  }
+  say(name, 'swept', from, 'to', to, 'faults at', bad, 'widths');
+}
+
+if (only.includes('A')) {
+  for (const [seed, variant] of [['green', 'tonal-spot'], ['coral', 'vibrant'], ['violet', 'expressive']] as const) {
+    const page = await home(good);
+    await pick(page, seed, variant);
+    say('A selection', (await read(page)).text);
+    await sweep(page, 'A ' + seed + '/' + variant, 320, 1440);
+    await page.context().close();
+  }
+  // The other nine, at the widths beside each change of the lines.
+  for (const seed of ['green', 'blue', 'coral', 'violet']) for (const variant of ['tonal-spot', 'vibrant', 'expressive']) {
+    const page = await home(good);
+    await pick(page, seed, variant);
+    const out: string[] = [];
+    let prev = Infinity;
+    for (const w of [320, 368, 369, 471, 472, 599, 600, 704, 705, 823, 824, 1025, 1026, 1199, 1200, 1920]) {
+      await page.setViewportSize({ width: w, height: 900 });
+      if (w === 320 || w === 368) await page.waitForTimeout(900);
+      const r = await read(page), n = linesOf(r).length, f = faults(r);
+      if (n > prev) f.push('more lines');
+      prev = n;
+      out.push(w + ':' + n + (f.length ? ' FAULT ' + f.join('; ') : ''));
+    }
+    say('A12', seed, variant, out.join(' '));
+    await page.context().close();
+  }
+}
+if (only.includes('B')) {
+  for (const px of [12, 15, 17]) {
+    const page = await home(good + 'html{box-sizing:border-box;padding-inline-end:' + px + 'px}');
+    await sweep(page, 'B room less ' + px, 590, 610);
+    await sweep(page, 'B room less ' + px, 1190, 1210);
+    await page.context().close();
+  }
+}
+if (only.includes('C')) {
+  for (const scheme of ['light', 'dark'] as const) {
+    const a = await home(old, scheme), b = await home(good, scheme);
+    let diff = 0, n = 0;
+    for (let w = 320; w <= 1920; w++) {
+      if (w >= 495 && w < 1200) continue;
+      await Promise.all([a, b].map((p) => p.setViewportSize({ width: w, height: 900 })));
+      if (w === 320 || w === 360) await a.waitForTimeout(900);
+      const [x, y] = await Promise.all([read(a), read(b)]);
+      n++;
+      // The label's and the seeds' boxes have no paint, and the rules widen them.
+      const strip = (r: Read) => JSON.stringify({ ...r, parts: r.parts.map((p) => p.name === 'seeds' || p.name === 'label' ? { ...p, right: 0 } : p) });
+      if (strip(x) !== strip(y)) { diff++; if (diff < 4) say('C', scheme, w, 'differs', strip(x), strip(y)); }
+    }
+    say('C', scheme, 'boxes compared at', n, 'widths, differ at', diff);
+    const res: string[] = [];
+    for (const w of [320, 359, 360, 420, 494, 495, 1200, 1201, 1600, 1920]) {
+      const shots = [];
+      for (const p of [a, b]) {
+        await p.setViewportSize({ width: w, height: 900 });
+        await p.waitForTimeout(500);
+        shots.push((await p.locator('.recolor').screenshot({ animations: 'disabled' })).toString('base64'));
+      }
+      res.push(w + ':' + (shots[0] === shots[1] ? 'same' : 'OTHER'));
+    }
+    say('C pixels', scheme, res.join(' '));
+    await a.context().close(); await b.context().close();
+  }
+}
+if (only.includes('D')) {
+  const page = await home(good);
+  await sweep(page, 'D real scrollbar', 320, 1440);
+}
+if (only.includes('E')) {
+  for (const size of ['125%', '150%']) for (const [name, css] of [['old', old], ['unit', good]] as const) {
+    const page = await home(css + 'html{font-size:' + size + '}');
+    await sweep(page, 'E root text ' + size + ' ' + name, 320, 1440);
+    await page.context().close();
+  }
+}
+await browser.close();
+await server.close();

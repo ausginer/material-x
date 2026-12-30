@@ -1,0 +1,363 @@
+The readings of the feature proof of #1314 (#1278 r3), at ded84db8f, 2026-12-30.
+
+§1. The affected files, unmutated, in packages/site, from a fresh build:
+MX_TEST_ENGINES=chromium,firefox,webkit aube exec just test tests/rows/home.node.test.ts tests/rows/picker.node.test.ts --maxWorkers=1 --reporter=verbose
+One worker runs one file at a time, so one engine at a time. The rows that didn't pass, and the totals:
+
+ × |rows| tests/rows/picker.node.test.ts:1908 > PK12: Home's bar > should show the page's selection and scheme when another tab stores its own while Home loads with a stored theme, keep the theme on a press on Dark, and pick that tab's seed with one press 30021ms
+   → Test timed out in 30000ms.
+ ↓ |rows/firefox| tests/rows/picker.node.test.ts:796 > SM5: the closing > should be drawn in the top layer until its motion ends
+ ↓ |rows/webkit| tests/rows/picker.node.test.ts:796 > SM5: the closing > should be drawn in the top layer until its motion ends
+ ↓ |rows/webkit| tests/rows/picker.node.test.ts:2031 > #1042: the swatches in forced colors > should draw each seed's color around its check in the light scheme
+ ↓ |rows/webkit| tests/rows/picker.node.test.ts:2065 > #1042: the swatches in forced colors > should show each swatch of Home's bar in its seed's color in the light scheme
+ ↓ |rows/webkit| tests/rows/picker.node.test.ts:2075 > #1042: the swatches in forced colors > should show the check of Home's bar on the chosen swatch alone, at 3:1 or more with each seed, in the light scheme
+ ↓ |rows/webkit| tests/rows/picker.node.test.ts:2065 > #1042: the swatches in forced colors > should show each swatch of the popover in its seed's color in the light scheme
+ ↓ |rows/webkit| tests/rows/picker.node.test.ts:2075 > #1042: the swatches in forced colors > should show the check of the popover on the chosen swatch alone, at 3:1 or more with each seed, in the light scheme
+ ↓ |rows/webkit| tests/rows/picker.node.test.ts:2031 > #1042: the swatches in forced colors > should draw each seed's color around its check in the dark scheme
+ ↓ |rows/webkit| tests/rows/picker.node.test.ts:2065 > #1042: the swatches in forced colors > should show each swatch of Home's bar in its seed's color in the dark scheme
+ ↓ |rows/webkit| tests/rows/picker.node.test.ts:2075 > #1042: the swatches in forced colors > should show the check of Home's bar on the chosen swatch alone, at 3:1 or more with each seed, in the dark scheme
+ ↓ |rows/webkit| tests/rows/picker.node.test.ts:2065 > #1042: the swatches in forced colors > should show each swatch of the popover in its seed's color in the dark scheme
+ ↓ |rows/webkit| tests/rows/picker.node.test.ts:2075 > #1042: the swatches in forced colors > should show the check of the popover on the chosen swatch alone, at 3:1 or more with each seed, in the dark scheme
+ ↓ |rows/webkit| tests/rows/home.node.test.ts:1356 > HM13: the shape row's colors > should keep the colors of the page's scheme in forced colors with the light scheme emulated
+ ↓ |rows/webkit| tests/rows/home.node.test.ts:1356 > HM13: the shape row's colors > should keep the colors of the page's scheme in forced colors with the dark scheme emulated
+Error: Test timed out in 30000ms.
+ Test Files  1 failed | 5 passed (6)
+      Tests  1 failed | 629 passed | 14 skipped (644)
+   Start at  19:45:04
+   Duration  2873.59s (tests 99%)
+
+Passed, by engine and file: chromium home 125, picker 90; firefox home 125, picker 90; webkit home 123, picker 76.
+WebKit doesn't declare four rows of picker.node.test.ts:2180, which read forced colors.
+
+§2. The row that timed out, picker.node.test.ts:1908, and its neighbor, in Chromium, 10 times on each sheet (mutate.mjs pk12).
+"good" is the unit's sheet, and "old" has the rules of cef71505a. The times are the two rows' own, in ms.
+
+pk12 good 1 2 pass; fail: none ms 2783 2559
+pk12 old 1 2 pass; fail: none ms 3727 3465
+pk12 good 2 2 pass; fail: none ms 2907 2699
+pk12 old 2 2 pass; fail: none ms 3026 2446
+pk12 good 3 2 pass; fail: none ms 2929 2524
+pk12 old 3 2 pass; fail: none ms 2409 2102
+pk12 good 4 2 pass; fail: none ms 2578 2661
+pk12 old 4 2 pass; fail: none ms 2841 2400
+pk12 good 5 2 pass; fail: none ms 2977 2548
+pk12 old 5 2 pass; fail: none ms 2931 2612
+pk12 good 6 2 pass; fail: none ms 2623 2359
+pk12 old 6 2 pass; fail: none ms 2850 2695
+pk12 good 7 2 pass; fail: none ms 2455 2294
+pk12 old 7 2 pass; fail: none ms 2423 2367
+pk12 good 8 2 pass; fail: none ms 2924 2277
+pk12 old 8 2 pass; fail: none ms 2586 2288
+pk12 good 9 2 pass; fail: none ms 2510 2721
+pk12 old 9 2 pass; fail: none ms 3051 2551
+pk12 good 10 2 pass; fail: none ms 2944 3045
+pk12 old 10 2 pass; fail: none ms 3222 2871
+
+§3. The 16 rows of #1278 on each mutation of the built sheet (mutate.mjs).
+LABEL: the label alone on the first line, and the controls in order from the start edge. TEXT: the color's text at the start of a line or directly after the switch.
+ONE: one line, with the text at the end edge. COUNT: never more lines in a wider window.
+
+good chromium 16 pass; fail: none
+old chromium 4 pass; fail: LABEL 500px, LABEL 599px, LABEL 610px, LABEL 730px, LABEL 850px, LABEL 970px, LABEL 1160px, TEXT 600px, TEXT 730px, TEXT 970px, TEXT 1160px, COUNT
+no-label-line chromium 5 pass; fail: LABEL 500px, LABEL 599px, LABEL 610px, LABEL 730px, LABEL 850px, LABEL 970px, LABEL 1160px, TEXT 730px, TEXT 970px, TEXT 1160px, COUNT
+end-margin-always chromium 5 pass; fail: LABEL 320px, LABEL 480px, LABEL 500px, LABEL 599px, LABEL 610px, LABEL 850px, LABEL 970px, TEXT 600px, TEXT 730px, TEXT 970px, TEXT 1160px
+no-swatch-line chromium 15 pass; fail: COUNT
+label-always-alone chromium 14 pass; fail: ONE 1200px, ONE 1280px
+no-end-margin chromium 14 pass; fail: ONE 1200px, ONE 1280px
+wide-from-1100 chromium 14 pass; fail: LABEL 1160px, TEXT 1160px
+swatch-line-always chromium 14 pass; fail: ONE 1200px, ONE 1280px
+centered-lines chromium 5 pass; fail: LABEL 320px, LABEL 480px, LABEL 500px, LABEL 599px, LABEL 610px, LABEL 730px, LABEL 850px, LABEL 970px, LABEL 1160px, TEXT 600px, TEXT 970px
+good firefox 16 pass; fail: none
+old firefox 4 pass; fail: LABEL 500px, LABEL 599px, LABEL 610px, LABEL 730px, LABEL 850px, LABEL 970px, LABEL 1160px, TEXT 600px, TEXT 730px, TEXT 970px, TEXT 1160px, COUNT
+no-label-line firefox 5 pass; fail: LABEL 500px, LABEL 599px, LABEL 610px, LABEL 730px, LABEL 850px, LABEL 970px, LABEL 1160px, TEXT 730px, TEXT 970px, TEXT 1160px, COUNT
+end-margin-always firefox 5 pass; fail: LABEL 320px, LABEL 480px, LABEL 500px, LABEL 599px, LABEL 610px, LABEL 850px, LABEL 970px, TEXT 600px, TEXT 730px, TEXT 970px, TEXT 1160px
+no-swatch-line firefox 15 pass; fail: COUNT
+label-always-alone firefox 14 pass; fail: ONE 1200px, ONE 1280px
+no-end-margin firefox 14 pass; fail: ONE 1200px, ONE 1280px
+wide-from-1100 firefox 14 pass; fail: LABEL 1160px, TEXT 1160px
+swatch-line-always firefox 14 pass; fail: ONE 1200px, ONE 1280px
+centered-lines firefox 5 pass; fail: LABEL 320px, LABEL 480px, LABEL 500px, LABEL 599px, LABEL 610px, LABEL 730px, LABEL 850px, LABEL 970px, LABEL 1160px, TEXT 600px, TEXT 970px
+good webkit 16 pass; fail: none
+old webkit 4 pass; fail: LABEL 500px, LABEL 599px, LABEL 610px, LABEL 730px, LABEL 850px, LABEL 970px, LABEL 1160px, TEXT 600px, TEXT 730px, TEXT 970px, TEXT 1160px, COUNT
+no-label-line webkit 5 pass; fail: LABEL 500px, LABEL 599px, LABEL 610px, LABEL 730px, LABEL 850px, LABEL 970px, LABEL 1160px, TEXT 730px, TEXT 970px, TEXT 1160px, COUNT
+end-margin-always webkit 5 pass; fail: LABEL 320px, LABEL 480px, LABEL 500px, LABEL 599px, LABEL 610px, LABEL 850px, LABEL 970px, TEXT 600px, TEXT 730px, TEXT 970px, TEXT 1160px
+no-swatch-line webkit 15 pass; fail: COUNT
+label-always-alone webkit 14 pass; fail: ONE 1200px, ONE 1280px
+no-end-margin webkit 14 pass; fail: ONE 1200px, ONE 1280px
+wide-from-1100 webkit 14 pass; fail: LABEL 1160px, TEXT 1160px
+swatch-line-always webkit 14 pass; fail: ONE 1200px, ONE 1280px
+centered-lines webkit 5 pass; fail: LABEL 320px, LABEL 480px, LABEL 500px, LABEL 599px, LABEL 610px, LABEL 730px, LABEL 850px, LABEL 970px, LABEL 1160px, TEXT 600px, TEXT 970px
+
+§4. The lines of the bar, by probe.ts. A slash ends a line. "content" is the room between the bar's paddings.
+A: each 1px from 320 to 1440px, with three selections. A12: the count of lines with each of the 12 selections.
+B: the page with 12, 15 and 17px less room, as a classic scrollbar takes it, around 600 and 1200px.
+C: the boxes and the pixels with the unit's sheet and with the rules of cef71505a, from 320 to 494px and from 1200 to 1920px. 495px is there as a control, and has to differ.
+A FAULT is a break of property 1, 2 or 3, a part past the bar's padding, or a page that scrolls sideways.
+
+chromium A selection #63A002 · Tonal spot
+chromium A green/tonal-spot 320px (client 320, content 248.0): label / seeds / variants / dark / text
+chromium A green/tonal-spot 369px (client 369, content 297.0): label / seeds / variants / dark text
+chromium A green/tonal-spot 472px (client 472, content 400.0): label / seeds / variants dark / text
+chromium A green/tonal-spot 705px (client 705, content 521.0): label / seeds variants / dark text
+chromium A green/tonal-spot 824px (client 824, content 640.0): label / seeds variants dark / text
+chromium A green/tonal-spot 1026px (client 1026, content 842.0): label / seeds variants dark text
+chromium A green/tonal-spot 1200px (client 1200, content 1016.0): label seeds variants dark text
+chromium A green/tonal-spot swept 320 to 1440 faults at 0 widths
+chromium A selection #F0553C · Vibrant
+chromium A coral/vibrant 320px (client 320, content 248.0): label / seeds / variants / dark / text
+chromium A coral/vibrant 343px (client 343, content 271.0): label / seeds / variants / dark text
+chromium A coral/vibrant 472px (client 472, content 400.0): label / seeds / variants dark / text
+chromium A coral/vibrant 705px (client 705, content 521.0): label / seeds variants / dark text
+chromium A coral/vibrant 824px (client 824, content 640.0): label / seeds variants dark / text
+chromium A coral/vibrant 1000px (client 1000, content 816.0): label / seeds variants dark text
+chromium A coral/vibrant 1200px (client 1200, content 1016.0): label seeds variants dark text
+chromium A coral/vibrant swept 320 to 1440 faults at 0 widths
+chromium A selection #8A4DFF · Expressive
+chromium A violet/expressive 320px (client 320, content 248.0): label / seeds / variants / dark / text
+chromium A violet/expressive 369px (client 369, content 297.0): label / seeds / variants / dark text
+chromium A violet/expressive 472px (client 472, content 400.0): label / seeds / variants dark / text
+chromium A violet/expressive 705px (client 705, content 521.0): label / seeds variants / dark text
+chromium A violet/expressive 824px (client 824, content 640.0): label / seeds variants dark / text
+chromium A violet/expressive 1026px (client 1026, content 842.0): label / seeds variants dark text
+chromium A violet/expressive 1200px (client 1200, content 1016.0): label seeds variants dark text
+chromium A violet/expressive swept 320 to 1440 faults at 0 widths
+chromium A12 green tonal-spot 320:5 368:5 369:4 471:4 472:4 599:4 600:4 704:4 705:3 823:3 824:3 1025:3 1026:2 1199:2 1200:1 1920:1
+chromium A12 green vibrant 320:5 368:4 369:4 471:4 472:4 599:4 600:4 704:4 705:3 823:3 824:3 1025:2 1026:2 1199:2 1200:1 1920:1
+chromium A12 green expressive 320:5 368:5 369:4 471:4 472:4 599:4 600:4 704:4 705:3 823:3 824:3 1025:3 1026:2 1199:2 1200:1 1920:1
+chromium A12 blue tonal-spot 320:5 368:5 369:4 471:4 472:4 599:4 600:4 704:4 705:3 823:3 824:3 1025:3 1026:2 1199:2 1200:1 1920:1
+chromium A12 blue vibrant 320:5 368:4 369:4 471:4 472:4 599:4 600:4 704:4 705:3 823:3 824:3 1025:2 1026:2 1199:2 1200:1 1920:1
+chromium A12 blue expressive 320:5 368:5 369:4 471:4 472:4 599:4 600:4 704:4 705:3 823:3 824:3 1025:3 1026:2 1199:2 1200:1 1920:1
+chromium A12 coral tonal-spot 320:5 368:5 369:4 471:4 472:4 599:4 600:4 704:4 705:3 823:3 824:3 1025:3 1026:2 1199:2 1200:1 1920:1
+chromium A12 coral vibrant 320:5 368:4 369:4 471:4 472:4 599:4 600:4 704:4 705:3 823:3 824:3 1025:2 1026:2 1199:2 1200:1 1920:1
+chromium A12 coral expressive 320:5 368:5 369:4 471:4 472:4 599:4 600:4 704:4 705:3 823:3 824:3 1025:3 1026:2 1199:2 1200:1 1920:1
+chromium A12 violet tonal-spot 320:5 368:5 369:4 471:4 472:4 599:4 600:4 704:4 705:3 823:3 824:3 1025:3 1026:2 1199:2 1200:1 1920:1
+chromium A12 violet vibrant 320:5 368:4 369:4 471:4 472:4 599:4 600:4 704:4 705:3 823:3 824:3 1025:2 1026:2 1199:2 1200:1 1920:1
+chromium A12 violet expressive 320:5 368:5 369:4 471:4 472:4 599:4 600:4 704:4 705:3 823:3 824:3 1025:3 1026:2 1199:2 1200:1 1920:1
+chromium B room less 12 590px (client 590, content 506.0): label / seeds / variants dark / text
+chromium B room less 12 swept 590 to 610 faults at 0 widths
+chromium B room less 12 1190px (client 1190, content 994.0): label / seeds variants dark text
+chromium B room less 12 1200px (client 1200, content 1004.0): label seeds variants dark text
+chromium B room less 12 swept 1190 to 1210 faults at 0 widths
+chromium B room less 15 590px (client 590, content 503.0): label / seeds / variants dark / text
+chromium B room less 15 swept 590 to 610 faults at 0 widths
+chromium B room less 15 1190px (client 1190, content 991.0): label / seeds variants dark text
+chromium B room less 15 1200px (client 1200, content 1001.0): label seeds variants dark text
+chromium B room less 15 swept 1190 to 1210 faults at 0 widths
+chromium B room less 17 590px (client 590, content 501.0): label / seeds / variants dark / text
+chromium B room less 17 600px (client 600, content 399.0): label / seeds / variants / dark text
+chromium B room less 17 601px (client 601, content 400.0): label / seeds / variants dark / text
+chromium B room less 17 swept 590 to 610 faults at 0 widths
+chromium B room less 17 1190px (client 1190, content 989.0): label / seeds variants dark text
+chromium B room less 17 1200px (client 1200, content 999.0): label seeds variants dark text
+chromium B room less 17 swept 1190 to 1210 faults at 0 widths
+
+chromium C light boxes compared at 896 widths, differ at 0
+chromium C pixels light 320:same 359:same 360:same 420:same 494:same 495:OTHER 1200:same 1201:same 1600:same 1920:same
+chromium C dark boxes compared at 896 widths, differ at 0
+chromium C pixels dark 320:same 359:same 360:same 420:same 494:same 495:OTHER 1200:same 1201:same 1600:same 1920:same
+
+firefox A selection #63A002 · Tonal spot
+firefox A green/tonal-spot 320px (client 320, content 248.0): label / seeds / variants / dark / text
+firefox A green/tonal-spot 369px (client 369, content 297.0): label / seeds / variants / dark text
+firefox A green/tonal-spot 472px (client 472, content 400.0): label / seeds / variants dark / text
+firefox A green/tonal-spot 705px (client 705, content 521.0): label / seeds variants / dark text
+firefox A green/tonal-spot 824px (client 824, content 640.0): label / seeds variants dark / text
+firefox A green/tonal-spot 1026px (client 1026, content 842.0): label / seeds variants dark text
+firefox A green/tonal-spot 1200px (client 1200, content 1016.0): label seeds variants dark text
+firefox A green/tonal-spot swept 320 to 1440 faults at 0 widths
+firefox A selection #F0553C · Vibrant
+firefox A coral/vibrant 320px (client 320, content 248.0): label / seeds / variants / dark / text
+firefox A coral/vibrant 343px (client 343, content 271.0): label / seeds / variants / dark text
+firefox A coral/vibrant 472px (client 472, content 400.0): label / seeds / variants dark / text
+firefox A coral/vibrant 705px (client 705, content 521.0): label / seeds variants / dark text
+firefox A coral/vibrant 824px (client 824, content 640.0): label / seeds variants dark / text
+firefox A coral/vibrant 1000px (client 1000, content 816.0): label / seeds variants dark text
+firefox A coral/vibrant 1200px (client 1200, content 1016.0): label seeds variants dark text
+firefox A coral/vibrant swept 320 to 1440 faults at 0 widths
+firefox A selection #8A4DFF · Expressive
+firefox A violet/expressive 320px (client 320, content 248.0): label / seeds / variants / dark / text
+firefox A violet/expressive 369px (client 369, content 297.0): label / seeds / variants / dark text
+firefox A violet/expressive 472px (client 472, content 400.0): label / seeds / variants dark / text
+firefox A violet/expressive 705px (client 705, content 521.0): label / seeds variants / dark text
+firefox A violet/expressive 824px (client 824, content 640.0): label / seeds variants dark / text
+firefox A violet/expressive 1026px (client 1026, content 842.0): label / seeds variants dark text
+firefox A violet/expressive 1200px (client 1200, content 1016.0): label seeds variants dark text
+firefox A violet/expressive swept 320 to 1440 faults at 0 widths
+firefox A12 green tonal-spot 320:5 368:5 369:4 471:4 472:4 599:4 600:4 704:4 705:3 823:3 824:3 1025:3 1026:2 1199:2 1200:1 1920:1
+firefox A12 green vibrant 320:5 368:4 369:4 471:4 472:4 599:4 600:4 704:4 705:3 823:3 824:3 1025:2 1026:2 1199:2 1200:1 1920:1
+firefox A12 green expressive 320:5 368:5 369:4 471:4 472:4 599:4 600:4 704:4 705:3 823:3 824:3 1025:3 1026:2 1199:2 1200:1 1920:1
+firefox A12 blue tonal-spot 320:5 368:5 369:4 471:4 472:4 599:4 600:4 704:4 705:3 823:3 824:3 1025:3 1026:2 1199:2 1200:1 1920:1
+firefox A12 blue vibrant 320:5 368:4 369:4 471:4 472:4 599:4 600:4 704:4 705:3 823:3 824:3 1025:2 1026:2 1199:2 1200:1 1920:1
+firefox A12 blue expressive 320:5 368:5 369:4 471:4 472:4 599:4 600:4 704:4 705:3 823:3 824:3 1025:3 1026:2 1199:2 1200:1 1920:1
+firefox A12 coral tonal-spot 320:5 368:5 369:4 471:4 472:4 599:4 600:4 704:4 705:3 823:3 824:3 1025:3 1026:2 1199:2 1200:1 1920:1
+firefox A12 coral vibrant 320:5 368:4 369:4 471:4 472:4 599:4 600:4 704:4 705:3 823:3 824:3 1025:2 1026:2 1199:2 1200:1 1920:1
+firefox A12 coral expressive 320:5 368:5 369:4 471:4 472:4 599:4 600:4 704:4 705:3 823:3 824:3 1025:3 1026:2 1199:2 1200:1 1920:1
+firefox A12 violet tonal-spot 320:5 368:5 369:4 471:4 472:4 599:4 600:4 704:4 705:3 823:3 824:3 1025:3 1026:2 1199:2 1200:1 1920:1
+firefox A12 violet vibrant 320:5 368:4 369:4 471:4 472:4 599:4 600:4 704:4 705:3 823:3 824:3 1025:2 1026:2 1199:2 1200:1 1920:1
+firefox A12 violet expressive 320:5 368:5 369:4 471:4 472:4 599:4 600:4 704:4 705:3 823:3 824:3 1025:3 1026:2 1199:2 1200:1 1920:1
+firefox B room less 12 590px (client 590, content 506.0): label / seeds / variants dark / text
+firefox B room less 12 swept 590 to 610 faults at 0 widths
+firefox B room less 12 1190px (client 1190, content 994.0): label / seeds variants dark text
+firefox B room less 12 1200px (client 1200, content 1004.0): label seeds variants dark text
+firefox B room less 12 swept 1190 to 1210 faults at 0 widths
+firefox B room less 15 590px (client 590, content 503.0): label / seeds / variants dark / text
+firefox B room less 15 swept 590 to 610 faults at 0 widths
+firefox B room less 15 1190px (client 1190, content 991.0): label / seeds variants dark text
+firefox B room less 15 1200px (client 1200, content 1001.0): label seeds variants dark text
+firefox B room less 15 swept 1190 to 1210 faults at 0 widths
+firefox B room less 17 590px (client 590, content 501.0): label / seeds / variants dark / text
+firefox B room less 17 600px (client 600, content 399.0): label / seeds / variants / dark text
+firefox B room less 17 601px (client 601, content 400.0): label / seeds / variants dark / text
+firefox B room less 17 swept 590 to 610 faults at 0 widths
+firefox B room less 17 1190px (client 1190, content 989.0): label / seeds variants dark text
+firefox B room less 17 1200px (client 1200, content 999.0): label seeds variants dark text
+firefox B room less 17 swept 1190 to 1210 faults at 0 widths
+firefox C light boxes compared at 896 widths, differ at 0
+firefox C pixels light 320:same 359:same 360:same 420:same 494:same 495:OTHER 1200:same 1201:same 1600:same 1920:same
+firefox C dark boxes compared at 896 widths, differ at 0
+firefox C pixels dark 320:same 359:same 360:same 420:same 494:same 495:OTHER 1200:same 1201:same 1600:same 1920:same
+
+webkit A selection #63A002 · Tonal spot
+webkit A green/tonal-spot 320px (client 320, content 248.0): label / seeds / variants / dark / text
+webkit A green/tonal-spot 369px (client 369, content 297.0): label / seeds / variants / dark text
+webkit A green/tonal-spot 472px (client 472, content 400.0): label / seeds / variants dark / text
+webkit A green/tonal-spot 705px (client 705, content 521.0): label / seeds variants / dark text
+webkit A green/tonal-spot 824px (client 824, content 640.0): label / seeds variants dark / text
+webkit A green/tonal-spot 1026px (client 1026, content 842.0): label / seeds variants dark text
+webkit A green/tonal-spot 1200px (client 1200, content 1016.0): label seeds variants dark text
+webkit A green/tonal-spot swept 320 to 1440 faults at 0 widths
+webkit A selection #F0553C · Vibrant
+webkit A coral/vibrant 320px (client 320, content 248.0): label / seeds / variants / dark / text
+webkit A coral/vibrant 343px (client 343, content 271.0): label / seeds / variants / dark text
+webkit A coral/vibrant 472px (client 472, content 400.0): label / seeds / variants dark / text
+webkit A coral/vibrant 705px (client 705, content 521.0): label / seeds variants / dark text
+webkit A coral/vibrant 824px (client 824, content 640.0): label / seeds variants dark / text
+webkit A coral/vibrant 1000px (client 1000, content 816.0): label / seeds variants dark text
+webkit A coral/vibrant 1200px (client 1200, content 1016.0): label seeds variants dark text
+webkit A coral/vibrant swept 320 to 1440 faults at 0 widths
+webkit A selection #8A4DFF · Expressive
+webkit A violet/expressive 320px (client 320, content 248.0): label / seeds / variants / dark / text
+webkit A violet/expressive 369px (client 369, content 297.0): label / seeds / variants / dark text
+webkit A violet/expressive 472px (client 472, content 400.0): label / seeds / variants dark / text
+webkit A violet/expressive 705px (client 705, content 521.0): label / seeds variants / dark text
+webkit A violet/expressive 824px (client 824, content 640.0): label / seeds variants dark / text
+webkit A violet/expressive 1026px (client 1026, content 842.0): label / seeds variants dark text
+webkit A violet/expressive 1200px (client 1200, content 1016.0): label seeds variants dark text
+webkit A violet/expressive swept 320 to 1440 faults at 0 widths
+webkit A12 green tonal-spot 320:5 368:5 369:4 471:4 472:4 599:4 600:4 704:4 705:3 823:3 824:3 1025:3 1026:2 1199:2 1200:1 1920:1
+webkit A12 green vibrant 320:5 368:4 369:4 471:4 472:4 599:4 600:4 704:4 705:3 823:3 824:3 1025:2 1026:2 1199:2 1200:1 1920:1
+webkit A12 green expressive 320:5 368:5 369:4 471:4 472:4 599:4 600:4 704:4 705:3 823:3 824:3 1025:3 1026:2 1199:2 1200:1 1920:1
+webkit A12 blue tonal-spot 320:5 368:5 369:4 471:4 472:4 599:4 600:4 704:4 705:3 823:3 824:3 1025:3 1026:2 1199:2 1200:1 1920:1
+webkit A12 blue vibrant 320:5 368:4 369:4 471:4 472:4 599:4 600:4 704:4 705:3 823:3 824:3 1025:2 1026:2 1199:2 1200:1 1920:1
+webkit A12 blue expressive 320:5 368:5 369:4 471:4 472:4 599:4 600:4 704:4 705:3 823:3 824:3 1025:3 1026:2 1199:2 1200:1 1920:1
+webkit A12 coral tonal-spot 320:5 368:5 369:4 471:4 472:4 599:4 600:4 704:4 705:3 823:3 824:3 1025:3 1026:2 1199:2 1200:1 1920:1
+webkit A12 coral vibrant 320:5 368:4 369:4 471:4 472:4 599:4 600:4 704:4 705:3 823:3 824:3 1025:2 1026:2 1199:2 1200:1 1920:1
+webkit A12 coral expressive 320:5 368:5 369:4 471:4 472:4 599:4 600:4 704:4 705:3 823:3 824:3 1025:3 1026:2 1199:2 1200:1 1920:1
+webkit A12 violet tonal-spot 320:5 368:5 369:4 471:4 472:4 599:4 600:4 704:4 705:3 823:3 824:3 1025:3 1026:2 1199:2 1200:1 1920:1
+webkit A12 violet vibrant 320:5 368:4 369:4 471:4 472:4 599:4 600:4 704:4 705:3 823:3 824:3 1025:2 1026:2 1199:2 1200:1 1920:1
+webkit A12 violet expressive 320:5 368:5 369:4 471:4 472:4 599:4 600:4 704:4 705:3 823:3 824:3 1025:3 1026:2 1199:2 1200:1 1920:1
+webkit B room less 12 590px (client 590, content 506.0): label / seeds / variants dark / text
+webkit B room less 12 swept 590 to 610 faults at 0 widths
+webkit B room less 12 1190px (client 1190, content 994.0): label / seeds variants dark text
+webkit B room less 12 1200px (client 1200, content 1004.0): label seeds variants dark text
+webkit B room less 12 swept 1190 to 1210 faults at 0 widths
+webkit B room less 15 590px (client 590, content 503.0): label / seeds / variants dark / text
+webkit B room less 15 swept 590 to 610 faults at 0 widths
+webkit B room less 15 1190px (client 1190, content 991.0): label / seeds variants dark text
+webkit B room less 15 1200px (client 1200, content 1001.0): label seeds variants dark text
+webkit B room less 15 swept 1190 to 1210 faults at 0 widths
+webkit B room less 17 590px (client 590, content 501.0): label / seeds / variants dark / text
+webkit B room less 17 600px (client 600, content 399.0): label / seeds / variants / dark text
+webkit B room less 17 601px (client 601, content 400.0): label / seeds / variants dark / text
+webkit B room less 17 swept 590 to 610 faults at 0 widths
+webkit B room less 17 1190px (client 1190, content 989.0): label / seeds variants dark text
+webkit B room less 17 1200px (client 1200, content 999.0): label seeds variants dark text
+webkit B room less 17 swept 1190 to 1210 faults at 0 widths
+webkit C light boxes compared at 896 widths, differ at 0
+webkit C pixels light 320:same 359:same 360:same 420:same 494:same 495:OTHER 1200:same 1201:same 1600:same 1920:same
+webkit C dark boxes compared at 896 widths, differ at 0
+webkit C pixels dark 320:same 359:same 360:same 420:same 494:same 495:OTHER 1200:same 1201:same 1600:same 1920:same
+
+§5. Chromium with its own scrollbar of 15px (SCROLLBARS=1). At 495px the bar still has room for the old lines, so C is the same there too.
+
+chromium C light boxes compared at 896 widths, differ at 0
+chromium C pixels light 320:same 359:same 360:same 420:same 494:same 495:same 1200:same 1201:same 1600:same 1920:same
+chromium C dark boxes compared at 896 widths, differ at 0
+chromium C pixels dark 320:same 359:same 360:same 420:same 494:same 495:same 1200:same 1201:same 1600:same 1920:same
+chromium D real scrollbar 320px (client 305, content 233.0): label / seeds / variants / dark / text
+chromium D real scrollbar 362px FAULT seeds past the bar; variants past the bar
+chromium D real scrollbar 363px FAULT seeds past the bar; variants past the bar
+chromium D real scrollbar 364px FAULT seeds past the bar; variants past the bar
+chromium D real scrollbar 365px FAULT seeds past the bar; variants past the bar
+chromium D real scrollbar 366px FAULT seeds past the bar; variants past the bar
+chromium D real scrollbar 367px FAULT seeds past the bar; variants past the bar
+chromium D real scrollbar 384px (client 369, content 297.0): label / seeds / variants / dark text
+chromium D real scrollbar 487px (client 472, content 400.0): label / seeds / variants dark / text
+chromium D real scrollbar 720px (client 705, content 521.0): label / seeds variants / dark text
+chromium D real scrollbar 839px (client 824, content 640.0): label / seeds variants dark / text
+chromium D real scrollbar 1041px (client 1026, content 842.0): label / seeds variants dark text
+chromium D real scrollbar 1200px (client 1185, content 1001.0): label seeds variants dark text
+chromium D real scrollbar swept 320 to 1440 faults at 6 widths
+
+§6. Chromium with a larger root font size, on each sheet (part E).
+
+chromium E root text 125% old 320px (client 320, content 248.0): label / seeds / variants / dark / text
+chromium E root text 125% old 369px (client 369, content 297.0): label / seeds / variants / dark text
+chromium E root text 125% old 472px (client 472, content 400.0): label / seeds / variants dark / text
+chromium E root text 125% old 495px (client 495, content 423.0): seeds / variants / label / dark / text
+chromium E root text 125% old 495px FAULT order seeds / variants / label / dark / text; label not alone; seeds starts off by 141.546875; variants starts off by 141.546875; dark starts off by 141.546875; text starts off by 141.546875; MORE LINES than at 494px: 4 to 5
+chromium E root text 125% old 496px FAULT order seeds / variants / label / dark / text; label not alone; seeds starts off by 141.546875; variants starts off by 141.546875; dark starts off by 141.546875; text starts off by 141.546875
+chromium E root text 125% old 497px FAULT order seeds / variants / label / dark / text; label not alone; seeds starts off by 141.546875; variants starts off by 141.546875; dark starts off by 141.546875; text starts off by 141.546875
+chromium E root text 125% old 498px FAULT order seeds / variants / label / dark / text; label not alone; seeds starts off by 141.546875; variants starts off by 141.546875; dark starts off by 141.546875; text starts off by 141.546875
+chromium E root text 125% old 499px FAULT order seeds / variants / label / dark / text; label not alone; seeds starts off by 141.546875; variants starts off by 141.546875; dark starts off by 141.546875; text starts off by 141.546875
+chromium E root text 125% old 500px FAULT order seeds / variants / label / dark / text; label not alone; seeds starts off by 141.546875; variants starts off by 141.546875; dark starts off by 141.546875; text starts off by 141.546875
+chromium E root text 125% old 511px (client 511, content 439.0): seeds / label / variants / dark text
+chromium E root text 125% old 600px (client 600, content 416.0): label / seeds / variants dark / text
+chromium E root text 125% old 607px (client 607, content 423.0): seeds / variants / label / dark / text
+chromium E root text 125% old 623px (client 623, content 439.0): seeds / label / variants / dark text
+chromium E root text 125% old 726px (client 726, content 542.0): seeds / label / variants dark / text
+chromium E root text 125% old 847px (client 847, content 663.0): seeds variants / label / dark text
+chromium E root text 125% old 966px (client 966, content 782.0): seeds variants dark / label / text
+chromium E root text 125% old 1168px (client 1168, content 984.0): label seeds variants dark text
+chromium E root text 125% old swept 320 to 1440 faults at 673 widths
+chromium E root text 125% unit 320px (client 320, content 248.0): label / seeds / variants / dark / text
+chromium E root text 125% unit 369px (client 369, content 297.0): label / seeds / variants / dark text
+chromium E root text 125% unit 472px (client 472, content 400.0): label / seeds / variants dark / text
+chromium E root text 125% unit 705px (client 705, content 521.0): label / seeds variants / dark text
+chromium E root text 125% unit 824px (client 824, content 640.0): label / seeds variants dark / text
+chromium E root text 125% unit 1026px (client 1026, content 842.0): label / seeds variants dark text
+chromium E root text 125% unit 1200px (client 1200, content 1016.0): label seeds variants dark text
+chromium E root text 125% unit swept 320 to 1440 faults at 0 widths
+chromium E root text 150% old 320px (client 320, content 248.0): label / seeds / variants / dark / text
+chromium E root text 150% old 320px FAULT page overflow
+chromium E root text 150% old 321px FAULT page overflow
+chromium E root text 150% old 322px FAULT page overflow
+chromium E root text 150% old 323px FAULT page overflow
+chromium E root text 150% old 324px FAULT page overflow
+chromium E root text 150% old 325px FAULT page overflow
+chromium E root text 150% old 369px (client 369, content 297.0): label / seeds / variants / dark text
+chromium E root text 150% old 472px (client 472, content 400.0): label / seeds / variants dark / text
+chromium E root text 150% old 495px (client 495, content 423.0): seeds / variants / label / dark / text
+chromium E root text 150% old 511px (client 511, content 439.0): seeds / label / variants / dark text
+chromium E root text 150% old 600px (client 600, content 416.0): label / seeds / variants dark / text
+chromium E root text 150% old 607px (client 607, content 423.0): seeds / variants / label / dark / text
+chromium E root text 150% old 623px (client 623, content 439.0): seeds / label / variants / dark text
+chromium E root text 150% old 726px (client 726, content 542.0): seeds / label / variants dark / text
+chromium E root text 150% old 847px (client 847, content 663.0): seeds variants / label / dark text
+chromium E root text 150% old 966px (client 966, content 782.0): seeds variants dark / label / text
+chromium E root text 150% old 1168px (client 1168, content 984.0): label seeds variants dark text
+chromium E root text 150% old swept 320 to 1440 faults at 690 widths
+chromium E root text 150% unit 320px (client 320, content 248.0): label / seeds / variants / dark / text
+chromium E root text 150% unit 320px FAULT page overflow
+chromium E root text 150% unit 321px FAULT page overflow
+chromium E root text 150% unit 322px FAULT page overflow
+chromium E root text 150% unit 323px FAULT page overflow
+chromium E root text 150% unit 324px FAULT page overflow
+chromium E root text 150% unit 325px FAULT page overflow
+chromium E root text 150% unit 369px (client 369, content 297.0): label / seeds / variants / dark text
+chromium E root text 150% unit 472px (client 472, content 400.0): label / seeds / variants dark / text
+chromium E root text 150% unit 705px (client 705, content 521.0): label / seeds variants / dark text
+chromium E root text 150% unit 824px (client 824, content 640.0): label / seeds variants dark / text
+chromium E root text 150% unit 1026px (client 1026, content 842.0): label / seeds variants dark text
+chromium E root text 150% unit 1200px (client 1200, content 1016.0): label seeds variants dark text
+chromium E root text 150% unit swept 320 to 1440 faults at 17 widths
