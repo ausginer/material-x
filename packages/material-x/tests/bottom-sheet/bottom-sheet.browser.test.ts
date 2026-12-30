@@ -18,6 +18,7 @@ import {
   enlargePage,
   isAtEnd,
   isAtLowerEdge,
+  isInMiddle,
   isInView,
   scrollSettled,
   stopsAtScroller,
@@ -791,7 +792,7 @@ describe('mx-bottom-sheet opening on a page that scrolls (repo:RD-273)', () => {
     },
   );
 
-  it('should bring the control of an element without a box to the lower edge of the content’s view, and keep the page where it is (#1230)', async () => {
+  it('should bring the control of an element without a box to the middle of the content’s view, and keep the page where it is (#1230)', async () => {
     const button = createHostWithoutBox();
     const sheet = await createSheet({ content: surroundWithText(button) });
     enlargePage();
@@ -803,7 +804,7 @@ describe('mx-bottom-sheet opening on a page that scrolls (repo:RD-273)', () => {
       window.scrollX,
       window.scrollY,
       document.activeElement,
-      isAtLowerEdge(deepActiveElement()!, sheet.content),
+      isInMiddle(deepActiveElement()!, sheet.content),
     ]).toEqual([0, 0, button, true]);
   });
 
@@ -833,7 +834,7 @@ describe('mx-bottom-sheet opening on a page that scrolls (repo:RD-273)', () => {
     },
   );
 
-  it('should bring the control of an element without a box in a tall element of the page to the lower edge of the content’s view (#1230)', async () => {
+  it('should bring the control of an element without a box in a tall element of the page to the middle of the content’s view (#1230)', async () => {
     const button = createHostWithoutBox();
     const element = new PageElement('open', [
       createBlock(300),
@@ -850,21 +851,72 @@ describe('mx-bottom-sheet opening on a page that scrolls (repo:RD-273)', () => {
 
     expect([
       button.matches(':focus'),
-      isAtLowerEdge(deepActiveElement()!, sheet.content),
+      isInMiddle(deepActiveElement()!, sheet.content),
     ]).toEqual([true, true]);
   });
 
-  it('should bring the whole box of a text field far below into the content’s view (#1230)', async () => {
-    const field = document.createElement('mx-text-field');
-    const sheet = await createSheet({ content: surroundWithText(field) });
-    enlargePage();
+  it('should show the heading above the first control when a sheet whose content was scrolled opens again (#1230)', async () => {
+    const button = createButton('Accept');
+    const sheet = await createSheet({
+      handle: false,
+      content: [createBlock(100), button, createLongText()],
+    });
+    await open(sheet, true);
+    sheet.content.scrollTop = 700;
+    sheet.host.close();
+    await finish(sheet);
     sheet.host.showModal();
     await scrollSettled();
     await finish(sheet);
 
-    expect([document.activeElement, isInView(field, sheet.content)]).toEqual([
-      field,
-      true,
+    expect([document.activeElement, sheet.content.scrollTop]).toEqual([
+      button,
+      0,
+    ]);
+  });
+
+  // The view cuts off the lowest 15px of the control.
+  it('should bring a control that the lower edge of the content’s view cuts off to that edge (#1230)', async () => {
+    const control = createButton('Accept');
+    control.style.cssText = 'display: block; block-size: 30px;';
+    const element = new PageElement('open', [
+      createBlock(285),
+      control,
+      createBlock(60),
+    ]);
+    const sheet = await createSheet({
+      handle: false,
+      content: [createBlock(100), element],
+    });
+    sheet.host.showModal();
+    await scrollSettled();
+    await finish(sheet);
+
+    expect([
+      control.matches(':focus'),
+      isAtLowerEdge(control, sheet.content),
+    ]).toEqual([true, true]);
+  });
+
+  // Firefox focuses the element, which is a scroller, and not the control.
+  it('should keep the content where it is when only the element’s own scroller hides the control (#1230)', async () => {
+    const element = new PageElement('open', [
+      createBlock(900),
+      createButton('Accept'),
+    ]);
+    element.style.overflow = 'auto';
+    element.style.blockSize = '150px';
+    const sheet = await createSheet({
+      handle: false,
+      content: [createBlock(100), element, createBlock(900)],
+    });
+    sheet.host.showModal();
+    await scrollSettled();
+    await finish(sheet);
+
+    expect([document.activeElement, sheet.content.scrollTop]).toEqual([
+      element,
+      0,
     ]);
   });
 });

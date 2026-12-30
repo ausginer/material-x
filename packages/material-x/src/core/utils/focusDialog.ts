@@ -59,58 +59,40 @@ export function openDialog(
 /**
  * Brings the control that has the focus, which is `slotted` or an element in
  * the open shadow trees inside it, into the view of `content`, the scroller
- * around `slotted`, by the least amount.
+ * around `slotted`, as the browser's own scroll for a focus does.
  *
- * The control decides whether the content moves. `slotted` can have no box, as
- * `mx-button` has none, be larger than the view, or reach below it while its
- * control is in view, and a scroll to it would then hide the control or what is
- * above it, such as a heading. Only when the content has to move do the elements
- * around the control that fit in the view come into it too, because a scroll to
- * the control alone cuts off the box around it, such as a text field's.
+ * - The control alone decides. `slotted` can have no box, as `mx-button` has
+ *   none, or be taller than the view.
+ * - A control that is out of view goes to the middle. What is right above it,
+ *   such as a heading, and the box around it, such as a text field's, then have
+ *   room. The least scroll would put the first control of a sheet that opens
+ *   again at the upper edge, and hide the heading above it.
  */
 function bringIntoView(slotted: Element, content: HTMLElement): void {
-  const elements: Element[] = [];
+  let control = slotted;
 
-  for (
-    let element: Element | null | undefined = slotted;
-    element;
-    element = element.shadowRoot?.activeElement
-  ) {
-    elements.push(element);
+  while (control.shadowRoot?.activeElement) {
+    control = control.shadowRoot.activeElement;
   }
 
-  const control = elements.at(-1)!;
   const view = content.getBoundingClientRect();
-  const box = control.getBoundingClientRect();
-  const fits = ({ width, height }: DOMRect) =>
-    width <= view.width && height <= view.height;
+  const { top, bottom, height } = control.getBoundingClientRect();
+  const isTaller = height > view.height;
+  const isOutOfView = bottom <= view.top || top >= view.bottom;
 
-  // A scroll to a control that is larger than the view moves it also when a part
-  // of it is in view.
-  if (
-    !fits(box) &&
-    box.top < view.bottom &&
-    box.bottom > view.top &&
-    box.left < view.right &&
-    box.right > view.left
-  ) {
+  // The least scroll would move such a control although a part of it is in view.
+  if (isTaller && !isOutOfView) {
     return;
   }
 
-  // Read before the scroll, which changes them.
-  const left = content.scrollLeft;
-  const top = content.scrollTop;
+  // Read before the scroll, which changes it.
+  const before = content.scrollTop;
   control.scrollIntoView(NEAREST);
 
-  if (content.scrollLeft === left && content.scrollTop === top) {
-    return;
-  }
-
-  // The control is the last, so it is in view when another element can't be.
-  for (const element of elements) {
-    if (element === control || fits(element.getBoundingClientRect())) {
-      element.scrollIntoView(NEAREST);
-    }
+  // The content stays when a scroller inside `slotted` was all that hid the
+  // control.
+  if (isOutOfView && !isTaller && content.scrollTop !== before) {
+    control.scrollIntoView({ block: 'center', inline: 'nearest' });
   }
 }
 
@@ -123,10 +105,11 @@ function bringIntoView(slotted: Element, content: HTMLElement): void {
  * With `content`, the scroller of a dialog that is fixed to the window and
  * starts its motion outside it, the browser doesn't scroll for the focus. WebKit
  * would scroll the page towards the text that is selected in a field, about two
- * frames later, while the field is still outside the window. Instead, the
- * control that has the focus decides whether `content` scrolls. Without the
- * browser's scroll, a long text in a field can have its caret out of view, so
- * another dialog keeps that scroll.
+ * frames later, while the field is still outside the window. Instead, `content`
+ * scrolls to the control that has the focus, and puts one that is out of view in
+ * the middle, where the browser puts it. Without the browser's scroll, a long
+ * text in a field can have its caret out of view, so another dialog keeps that
+ * scroll.
  */
 export function focusDialog(
   dialog: HTMLDialogElement,

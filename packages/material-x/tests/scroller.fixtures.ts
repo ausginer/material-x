@@ -95,6 +95,14 @@ export function isAtLowerEdge(element: Element, scroller: Element): boolean {
   );
 }
 
+/** Whether `element` is in the middle of the view of `scroller`, but for rounding. */
+export function isInMiddle(element: Element, scroller: Element): boolean {
+  const { top, bottom } = element.getBoundingClientRect();
+  const view = scroller.getBoundingClientRect();
+
+  return Math.abs((top + bottom - view.top - view.bottom) / 2) <= 1;
+}
+
 /** Whether the browser makes a plain scroller of the page a Tab stop. */
 export async function stopsAtScroller(): Promise<boolean> {
   const before = document.createElement('button');
