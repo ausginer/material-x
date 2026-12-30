@@ -79,3 +79,30 @@ each of these phrases finds components/cards by its video:
   "A set of 4 cards in a grid."
   "3 cards in vertical list."
   "3 event reservation cards in a horizontal row."
+
+The black box of a video before it plays (RD-283's amendment of 2026-12-30),
+the same file on one build, one engine at a time:
+  Chromium 50 of 50, Firefox 50 of 50, WebKit 50 of 50.
+The row on the light surface in a video's box is now the two rows "should draw
+a black box with the browser's controls ...", one for each scheme.
+
+The first video of components/cards at 1,440px, 676 x 438, in both schemes. The
+lines 16 to 60 of the box, and its pixels with each channel at 200 or more:
+  Chromium   rgb(0, 0, 0)      115
+  Firefox    rgb(0, 0, 0)      708
+  WebKit     rgb(0, 0, 0)      576
+Without the rule on Chromium's controls, Chromium's lines are rgb(51, 51, 51) in
+both schemes, so the rule stays. Firefox and WebKit don't need it.
+
+The mutations, each on its own build, run with the rows of witness 12 and the
+row on an image's surface, in Chromium, Firefox and WebKit. "Both schemes" is
+the row for the light scheme and the row for the dark one:
+- the video on the light surface: the black box, both schemes, in each engine
+- no background on the video: the black box, both schemes, in each engine
+- Chromium's dark box kept: the black box, both schemes, in Chromium only
+- controls left out: the black box, both schemes, in each engine
+- an image on the black box: the image's light surface, both schemes, in each
+  engine
+- preload left out: the request before the video plays, in each engine, and the
+  black box, both schemes, in Firefox
+- no referrer policy on the page: the request's referrer, in each engine
