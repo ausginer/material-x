@@ -1,6 +1,6 @@
 # Checks for comments and JSDoc
 
-**Status: decided, with no question open. Unit 1 is ready for an implementer.** Written by the architect on 2026-12-30 for [#1298](https://github.com/ausginer/material-x/issues/1298), on `repo/comment-checks-1`, from `repo/jsdoc-rule-1` at `70ac34279`. [`repo:RD-286`](../decisions/RD-286.md) has the decision and its reasons, and this plan has the work and the witnesses.
+**Status: decided, with no question open. #1308 implements unit 1.** `RD-286` has the status of each part. Written by the architect on 2026-12-30 for [#1298](https://github.com/ausginer/material-x/issues/1298), on `repo/comment-checks-1`, from `repo/jsdoc-rule-1` at `70ac34279`. [`repo:RD-286`](../decisions/RD-286.md) has the decision and its reasons, and this plan has the work and the witnesses.
 
 ## The units and their order
 
@@ -41,7 +41,7 @@ And once by hand on real history: for `169812a68` against its parent, `ListButto
 
 The wording is the implementer's, and `baselines.md` is the pattern for the form. The definition has:
 
-- **The front matter:** `name: comments`, a description of one line that says that a review launches it, `model: sonnet`, `effort: medium`, and the `disallowedTools` and `permissionMode` of `baselines`.
+- **The front matter:** `name: comments`, a description of one line that says that a review launches it, `model: opus`, `effort: medium`, and the `disallowedTools` and `permissionMode` of `baselines`.
 - **Its question:** would a careful maintainer keep each of these sentences, for the person who reads it? It names the fault: with each fix, somebody adds one more sentence about one more rare case, until a reader can't find what the thing is for.
 - **What it reads first:** `documentation.md` §5 and _Comments and JSDoc_ in `CONTRIBUTING.md`. It gets no copy of the rules, because a copy drifts.
 - **Its input:** the base and the head. It reads the diff of the code files between them, and the whole file of each changed comment. A changed sentence is judged in the JSDoc that it is in. It leaves out Markdown and `.plan/`.
@@ -68,7 +68,7 @@ A new process reads the changed definitions, as `agent-workflow.md` says.
 
 Each reply is saved beside this plan. If the first or the second fails, the wording changes first. A second failure comes back as a question on the model.
 
-**The answer on the model, 2026-12-30.** The first witness failed twice on Sonnet ([readings](checks/agent-witnesses.md)), and its rate isn't accepted as a pass. The architect's [runs](checks/agent-model.md) show that the cause is the model and not the wording: a stricter wording leaves Sonnet at 3 of 7, and Opus finds the fault in 7 of 7 with the committed one. So the committed wording stays. The model is the owner's to change, because he ordered Sonnet: `RD-286` Q1. Only the `model:` line waits for his answer. The review of the unit doesn't, and #1308 merges after it.
+**The answer on the model, 2026-12-30.** The first witness failed twice on Sonnet ([readings](checks/agent-witnesses.md)), and its rate isn't accepted as a pass. The architect's [runs](checks/agent-model.md) show that the cause is the model and not the wording: a stricter wording leaves Sonnet at 3 of 7, and Opus finds the fault in 7 of 7 with the committed one. So the committed wording stays, and the owner chose Opus at `medium` on the same day (`RD-286` Q1). The first two witnesses pass on the recorded runs of Opus, which read the committed wording. They aren't run again when only the `model:` line changes.
 
 **What the implementer couldn't check is a witness for the review of #1308.** The unit changes comments in code, so its feature proof owes the agent anyway. The reviewer's session starts anew in a worktree at the branch's head, because a session reads the definitions when it starts.
 
