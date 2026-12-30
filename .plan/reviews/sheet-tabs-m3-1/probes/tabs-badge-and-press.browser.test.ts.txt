@@ -1,0 +1,22 @@
+import { it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import { capture, nextFrame, whenFontsReady } from './browser.ts';
+import { addBadge, barOf, createTabs, implOf } from './tabs/tabs.fixtures.ts';
+const out = (k: string, v: unknown) => console.log('PROBE ' + server.browser + ' ' + k + ' ' + JSON.stringify(v));
+it.each([['primary', 'flight'], ['secondary', 'flight'], ['primary', undefined], ['secondary', undefined]] as const)('badge %s %s', async (variant, icon) => {
+  const { tabs, items } = await createTabs({ variant: variant === 'secondary' ? 'secondary' : undefined, selected: 1, width: 400, icon });
+  const badge = addBadge(items[0]!, '3'); await whenFontsReady(); await nextFrame(); await nextFrame();
+  const bar = barOf(tabs); const image = await capture(bar); const br = bar.getBoundingClientRect(); const bb = badge.getBoundingClientRect(); const cx = Math.floor(bb.left - br.left + bb.width / 2); const y0 = Math.max(0, Math.floor(bb.top - br.top) - 1); const dump: string[] = [];
+  for (let y = y0; y < y0 + 19; y++) { let s = ''; for (let x = cx - 9; x <= cx + 9; x++) { const g = image.data[(y * image.width + x) * 4 + 1]!; s += g > 180 ? '#' : g > 100 ? '+' : '.'; } dump.push(y + ':' + s); }
+  const b = badge.getBoundingClientRect(); const s = badge.shadowRoot!.querySelector('slot')!.getBoundingClientRect();
+  out('badge ' + variant + ' ' + (icon ?? 'label'), { font: getComputedStyle(badge).fontFamily, roboto: document.fonts.check('11px Roboto'), dump, slot: [s.top - b.top, b.bottom - s.bottom], badgeTop: b.top - barOf(tabs).getBoundingClientRect().top });
+});
+it.each(['tabs', 'link-tabs'] as const)('press %s', async (kind) => {
+  const { tabs, items } = await createTabs({ kind, selected: 1, width: 400 });
+  tabs.addEventListener('click', (e) => e.preventDefault());
+  let clicks = 0; items[0]!.addEventListener('click', () => { clicks++; });
+  const box = barOf(tabs).getBoundingClientRect(); const t = implOf(items[0]!).getBoundingClientRect(); const x = t.left + t.width / 2;
+  await commands.pointerPress(x, box.bottom - 0.5); await commands.pointerRelease(); await nextFrame(); const last = clicks;
+  await commands.pointerPress(x, box.bottom - 1.5); await commands.pointerRelease(); await nextFrame();
+  out('press ' + kind, { bar: box.height, tab: t.height, clicksOnLastPixel: last, clicksAbove: clicks - last });
+});

@@ -1,0 +1,62 @@
+import { it } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import { capture, srgb, nextFrame } from './browser.ts';
+import { barOf, createTabs, implOf, indicatorOf } from './tabs/tabs.fixtures.ts';
+import { boxOf, createSheet, finish, open, WINDOW } from './bottom-sheet/bottom-sheet.fixtures.ts';
+
+const out = (k: string, v: unknown) => console.log('PROBE ' + server.browser + ' dpr=' + devicePixelRatio + ' ' + k + ' ' + JSON.stringify(v));
+const deep = (x: number, y: number) => { let e = document.elementFromPoint(x, y); while (e?.shadowRoot) { const n = e.shadowRoot.elementFromPoint(x, y); if (!n || n === e) break; e = n; } return e ? e.tagName + '.' + e.className : null; };
+
+it.each([['primary', 0], ['secondary', 0], ['primary', 0.4], ['secondary', 0.4]] as const)('tabs column %s %s', async (variant, shift) => {
+  document.body.style.paddingTop = shift + 'px';
+  const { tabs, items } = await createTabs({ variant: variant === 'secondary' ? 'secondary' : undefined, selected: 1, width: 400 });
+  const bar = barOf(tabs); const box = bar.getBoundingClientRect();
+  const image = await capture(bar);
+  const s = image.width / box.width;
+  const line = indicatorOf(items[1]!); const lb = line.getBoundingClientRect();
+  const I = srgb(getComputedStyle(line).backgroundColor), B = srgb(getComputedStyle(bar).backgroundColor);
+  const div = document.createElement('i'); div.style.color = getComputedStyle(bar).getPropertyValue('--_divider-color'); document.body.append(div); const D = srgb(getComputedStyle(div).color);
+  const col = (x: number) => { const r: string[] = []; for (let y = image.height - 8; y < image.height; y++) { const i = (y * image.width + Math.round(x * s)) * 4; const p = [...image.data.slice(i, i + 3)]; const near = (c: readonly number[]) => c.slice(0, 3).every((v, k) => Math.abs(v - p[k]!) <= 3); r.push(near(I) ? 'I' : near(D) ? 'D' : near(B) ? '.' : p.join('/')); } return r.join(' '); };
+  out('column ' + variant + ' shift ' + shift, { h: image.height, at: col(lb.left - box.left + lb.width / 2), off: col(box.width - 3) });
+  document.body.style.paddingTop = '';
+});
+
+it('tabs press on the last pixel', async () => {
+  const { tabs, items } = await createTabs({ selected: 1, width: 400 });
+  const box = barOf(tabs).getBoundingClientRect(); const t = implOf(items[0]!).getBoundingClientRect();
+  const x = t.left + t.width / 2; const got: unknown[] = [];
+  for (const y of [box.bottom - 0.5, t.bottom - 0.5]) { await commands.pointerPress(x, y); await commands.pointerRelease(); await nextFrame(); got.push([y - box.top, items[0]!.hasAttribute('selected') || items[0]!.matches(':state(selected)'), deep(x, y)]); }
+  out('press', { bar: box.height, tab: t.height, got });
+});
+
+it('sheet scrolled content and sticky header', async () => {
+  const header = document.createElement('button'); header.textContent = 'Close'; header.style.cssText = 'position: sticky; top: 0; margin-top: 12px; display: block; block-size: 24px; inline-size: 100%;';
+  const block = document.createElement('div'); block.style.blockSize = '2000px';
+  const sheet = await createSheet({ content: [header, block] });
+  let clicks = 0; header.addEventListener('click', () => { clicks++; });
+  await open(sheet, true); await nextFrame();
+  const top = boxOf(sheet).top, x = WINDOW.width / 2;
+  const hit = () => [1, 35, 37, 47, 47.9, 48.1, 60].map((y) => [y, deep(x, top + y)]);
+  const before = hit(); const at0 = header.getBoundingClientRect().top - top;
+  sheet.content.scrollTop = 100; await nextFrame();
+  const after = hit(); const at1 = header.getBoundingClientRect().top - top;
+  await commands.pointerPress(x, top + at1 + 6); await commands.pointerRelease(); await finish(sheet);
+  out('sticky', { at0, at1, before, after, clicks, expanded: sheet.host.expanded });
+});
+
+it('sheet link scrolled into view by Shift+Tab', async () => {
+  const links = Array.from({ length: 60 }, (_, i) => { const a = document.createElement('a'); a.href = '#x' + i; a.textContent = 'Link ' + i; a.style.cssText = 'display: block; line-height: 20px; margin-top: ' + (i ? 0 : 12) + 'px'; return a; });
+  const sheet = await createSheet({ content: links });
+  await open(sheet, true);
+  links[59]!.focus(); await nextFrame();
+  links[20]!.focus(); await nextFrame();
+  const b = links[20]!.getBoundingClientRect(); const top = boxOf(sheet).top;
+  out('focused link', { from: b.top - top, to: b.bottom - top, atCentre: deep(b.left + 5, (b.top + b.bottom) / 2) });
+});
+
+it('wheel over the target', async () => {
+  const sheet = await createSheet({}); await open(sheet, true);
+  const top = boxOf(sheet).top; const got: unknown[] = [];
+  for (const y of [42, 60]) { sheet.content.scrollTop = 0; await userEvent.wheel(sheet.host, { delta: { y: 0 } }).catch(() => {}); got.push([y, getComputedStyle(sheet.handle).touchAction]); }
+  out('wheel', { got });
+});
