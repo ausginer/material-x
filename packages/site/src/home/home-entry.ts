@@ -26,9 +26,7 @@ const bar = document.querySelector<HTMLElement>('.recolor')!;
 // The bar's inline script marks the seed of the page's theme, and the browser
 // restores no mark, so another marked seed is the visitor's pick
 // (`repo:RD-184`).
-const { value: seed } = bar.querySelector<HTMLInputElement>(
-  '.seeds input:checked',
-)!;
+const { value: seed } = bar.querySelector('site-seeds')!;
 
 if (seed !== selection.value.seed) {
   selection.value = { seed, variant: selection.value.variant };

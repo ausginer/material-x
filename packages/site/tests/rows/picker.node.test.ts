@@ -327,6 +327,7 @@ const PICKER_ELEMENTS = [
   'mx-connected-button-group',
   'mx-switch',
   'mx-switch-button',
+  'site-seeds',
 ];
 
 describe('PK2: nothing before use', () => {
@@ -1163,7 +1164,7 @@ describe('PK10: swatches', () => {
   });
 
   // Chromium and Firefox match `:focus-visible` on the radio after the arrow
-  // key, and WebKit doesn't, so the picker's `.keyed` draws the ring there:
+  // key, and WebKit doesn't, so the group's `keyed` state draws the ring there:
   // without it the row fails in WebKit alone.
   it('should draw a focus ring on an element that is not clipped', async () => {
     await withPage(await open(), async (page) => {
@@ -1337,7 +1338,7 @@ describe('PK11: no shift', () => {
 /** The controls in `root`, which the popover or Home's bar is. */
 function readControlsOf(page: Page, root: string): Promise<Controls> {
   return page.locator(root).evaluate((controls) => ({
-    seed: controls.querySelector<HTMLInputElement>('.seeds input:checked')
+    seed: controls.querySelector<HTMLInputElement>('site-seeds input:checked')
       ?.value,
     variant: controls
       .querySelector('mx-connected-button-group')!
@@ -1498,7 +1499,7 @@ describe("PK12: Home's bar", () => {
             isDefined: !controls.querySelector(':not(:defined)'),
             seeds: [
               ...controls.querySelectorAll<HTMLInputElement>(
-                '.seeds input:checked',
+                'site-seeds input:checked',
               ),
             ].map(({ value }) => value),
             variants: [
