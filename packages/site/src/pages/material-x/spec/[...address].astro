@@ -1,20 +1,20 @@
 ---
 /**
- * `/spec/<address>/`: each page of the spec copy, rendered at build time
- * (`repo:RD-162` properties 3 to 8). The tree, the breadcrumbs, the toolbar,
- * the stamps and the side column lie outside what Pagefind indexes, which is
- * the article alone.
+ * `/material-x/spec/<address>/`: each page of the spec copy, rendered at build
+ * time (`repo:RD-162` properties 3 to 8). The tree, the breadcrumbs, the
+ * toolbar, the stamps and the side column lie outside what Pagefind indexes,
+ * which is the article alone.
  */
 import type { GetStaticPaths } from 'astro';
 // Astro's virtual module, which only Astro's build resolves.
 // eslint-disable-next-line import-x/no-unresolved
 import { getEntry, render } from 'astro:content';
-import { STATUS_TITLES } from '../../components/labels.ts';
-import { componentPath, hasPage } from '../../components/pages.ts';
-import { readComponentStates } from '../../components/status.ts';
-import Page from '../../layouts/Page.astro';
-import { url } from '../../site.ts';
-import AgentsCard from '../../spec/AgentsCard.astro';
+import { STATUS_TITLES } from '../../../components/labels.ts';
+import { componentPath, hasPage } from '../../../components/pages.ts';
+import { readComponentStates } from '../../../components/status.ts';
+import Page from '../../../layouts/Page.astro';
+import { url } from '../../../site.ts';
+import AgentsCard from '../../../spec/AgentsCard.astro';
 import {
   GROUP_TITLES,
   highlightedPath,
@@ -23,11 +23,11 @@ import {
   readSpecCopy,
   releaseDay,
   type SpecPage,
-} from '../../spec/copy.ts';
-import { describePage } from '../../spec/description.ts';
-import SpecTree from '../../spec/SpecTree.astro';
-import '../../styles/code.styles.css';
-import '../../styles/spec.styles.css';
+} from '../../../spec/copy.ts';
+import { describePage } from '../../../spec/description.ts';
+import SpecTree from '../../../spec/SpecTree.astro';
+import '../../../styles/code.styles.css';
+import '../../../styles/spec.styles.css';
 
 export const getStaticPaths: GetStaticPaths = async () =>
   (await readSpecCopy()).pages.map((page) => ({
@@ -69,7 +69,7 @@ const component = (await readComponentStates()).find(
   <nav slot="lead" class="breadcrumbs" aria-label="Breadcrumbs">
     <ol>
       <li>
-        <a href={url('spec/')}>Spec</a>
+        <a href={url('material-x/spec/')}>Spec</a>
       </li>
       {page.address !== page.group && (
         <li>
@@ -176,5 +176,5 @@ const component = (await readComponentStates()).find(
 </Page>
 
 <script>
-  import '../../spec/spec-entry.ts';
+  import '../../../spec/spec-entry.ts';
 </script>

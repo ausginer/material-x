@@ -1,32 +1,32 @@
 ---
 /**
- * `/components/<name>/`: the page of each available component (`repo:RD-172`
- * properties 6 to 11). Pagefind indexes the summary, the text on a component
- * that Material 3 replaced (`repo:RD-272` property 3), the header card, the
- * section headings, the variants' labels and the accessibility notes, and not
- * the controls, the code, the instances or the token tables, which the spec
- * pages already index.
+ * `/material-x/components/<name>/`: the page of each available component
+ * (`repo:RD-172` properties 6 to 11). Pagefind indexes the summary, the text on
+ * a component that Material 3 replaced (`repo:RD-272` property 3), the header
+ * card, the section headings, the variants' labels and the accessibility notes,
+ * and not the controls, the code, the instances or the token tables, which the
+ * spec pages already index.
  */
 import type { GetStaticPaths } from 'astro';
-import { highlightPlayground } from '../../code/highlight.ts';
-import BreakableCode from '../../components/BreakableCode.astro';
-import ComponentTree from '../../components/ComponentTree.astro';
-import { categoryId, STATUS_TITLES } from '../../components/labels.ts';
+import { highlightPlayground } from '../../../code/highlight.ts';
+import BreakableCode from '../../../components/BreakableCode.astro';
+import ComponentTree from '../../../components/ComponentTree.astro';
+import { categoryId, STATUS_TITLES } from '../../../components/labels.ts';
 import {
   readComponentPages,
   type ComponentPage,
-} from '../../components/pages.ts';
-import { ABSENT } from '../../components/playground-values.ts';
-import { setUpSectionBar } from '../../components/section-bar.ts';
-import { formatSize } from '../../components/sizes.ts';
-import Page from '../../layouts/Page.astro';
-import { url } from '../../site.ts';
-import { MARKER } from '../../snapshot/page.ts';
-import { markdownPath, pagePath, readSpecCopy } from '../../spec/copy.ts';
-import '../../styles/code.styles.css';
-import '../../styles/components.styles.css';
-import '../../styles/dot-grid.styles.css';
-import '../../styles/spec.styles.css';
+} from '../../../components/pages.ts';
+import { ABSENT } from '../../../components/playground-values.ts';
+import { setUpSectionBar } from '../../../components/section-bar.ts';
+import { formatSize } from '../../../components/sizes.ts';
+import Page from '../../../layouts/Page.astro';
+import { url } from '../../../site.ts';
+import { MARKER } from '../../../snapshot/page.ts';
+import { markdownPath, pagePath, readSpecCopy } from '../../../spec/copy.ts';
+import '../../../styles/code.styles.css';
+import '../../../styles/components.styles.css';
+import '../../../styles/dot-grid.styles.css';
+import '../../../styles/spec.styles.css';
 
 export const getStaticPaths: GetStaticPaths = async () =>
   (await readComponentPages()).pages.map((page) => ({
@@ -67,15 +67,18 @@ const valueOf = (attribute: string) =>
   <nav slot="lead" class="breadcrumbs" aria-label="Breadcrumbs">
     <ol>
       <li>
-        <a href={url('components/')}>Components</a>
+        <a href={url('material-x/components/')}>Components</a>
       </li>
       <li>
-        <a href={url(`components/#${categoryId(page.category)}`)}>
+        <a href={url(`material-x/components/#${categoryId(page.category)}`)}>
           {page.category}
         </a>
       </li>
       <li>
-        <a href={url(`components/${page.name}/`)} aria-current="page">
+        <a
+          href={url(`material-x/components/${page.name}/`)}
+          aria-current="page"
+        >
           {page.title}
         </a>
       </li>
@@ -127,7 +130,7 @@ const valueOf = (attribute: string) =>
           <dt>Spec page</dt>
           <dd>
             <a class="spec-link" href={specPage}>
-              /spec/{page.address}/
+              /{pagePath(page.address)}
             </a>
             <a class="spec-markdown-link" href={specMarkdown}>
               {page.name}.md
@@ -371,5 +374,5 @@ const valueOf = (attribute: string) =>
 </Page>
 
 <script>
-  import '../../components/components-entry.ts';
+  import '../../../components/components-entry.ts';
 </script>

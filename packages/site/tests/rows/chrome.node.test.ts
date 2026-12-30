@@ -41,7 +41,7 @@ function readLinks(page: Page, selector: string): Promise<Link[]> {
 
 const ITEMS = DESTINATIONS.map(({ label, path }) => ({
   label,
-  href: `/material-x/${path}`,
+  href: `/${path}`,
 }));
 
 async function openWithoutScripts(path: string, width = 1280): Promise<Page> {
@@ -111,8 +111,8 @@ describe('G1: text before script', () => {
           links.map(({ label }) => label.replace(/ [\d,]+$/u, '')),
         ).toEqual(['Storybook', 'API', 'GitHub']);
         expect(links.map(({ href }) => href)).toEqual([
-          '/material-x/storybook/',
-          '/material-x/api/',
+          '/storybook/',
+          '/api/',
           'https://github.com/ausginer/material-x',
         ]);
       });
@@ -138,8 +138,8 @@ describe('G1: text before script', () => {
           ['a', 'GitHub', 'https://github.com/ausginer/material-x'],
           ['a', 'Issues', 'https://github.com/ausginer/material-x/issues'],
           ['a', 'Changelog', 'https://github.com/ausginer/material-x/releases'],
-          ['a', 'Storybook', '/material-x/storybook/'],
-          ['a', 'API', '/material-x/api/'],
+          ['a', 'Storybook', '/storybook/'],
+          ['a', 'API', '/api/'],
         ]);
       });
     });
@@ -209,7 +209,7 @@ describe('G3: navigation by window class', () => {
     for (const width of [599, 600, 839, 840, 1280]) {
       const expected = width < 600 ? BAR : COLLAPSED_RAIL;
 
-      for (const path of ['', 'components/']) {
+      for (const path of ['material-x/', 'material-x/components/']) {
         const name = `/${path} at ${width}px, scripts ${scripts ? 'on' : 'off'}`;
 
         it(`should show ${expected.bar ? 'only the bar' : 'only the collapsed rail'} on ${name}`, async () => {
@@ -245,7 +245,7 @@ describe('G4: selected destination', () => {
     const selected = DESTINATIONS.find(
       (destination) => destination.section === section,
     );
-    const expected = selected ? `/material-x/${selected.path}` : null;
+    const expected = selected ? `/${selected.path}` : null;
 
     it(`should select ${expected ?? 'no item'} in the HTML of /${path}`, async () => {
       const page = await openWithoutScripts(path);
@@ -374,9 +374,9 @@ function readChromeBoxes(page: Page): Promise<Record<string, Edges>> {
 
 describe('G5: no shift on upgrade', () => {
   for (const [path, width] of [
-    ['components/', 599],
-    ['components/', 700],
-    ['components/', 1280],
+    ['material-x/components/', 599],
+    ['material-x/components/', 700],
+    ['material-x/components/', 1280],
   ] as const) {
     it(`should keep each chrome part's box on /${path} at ${width}px`, async () => {
       const [before, after] = await Promise.all([

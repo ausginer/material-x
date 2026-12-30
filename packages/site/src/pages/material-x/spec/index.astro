@@ -1,19 +1,19 @@
 ---
 /**
- * `/spec/`, the section's own page (`repo:RD-162` property 4): the copy's
- * purpose and notice, the _For agents_ card, and the three groups as lists of
- * links. It has no tree column, because its content is the tree.
+ * `/material-x/spec/`, the section's own page (`repo:RD-162` property 4): the
+ * copy's purpose and notice, the _For agents_ card, and the three groups as
+ * lists of links. It has no tree column, because its content is the tree.
  */
-import Page from '../../layouts/Page.astro';
-import { url } from '../../site.ts';
-import AgentsCard from '../../spec/AgentsCard.astro';
+import Page from '../../../layouts/Page.astro';
+import { url } from '../../../site.ts';
+import AgentsCard from '../../../spec/AgentsCard.astro';
 import {
   GROUP_TITLES,
   GROUPS,
   pagePath,
   readSpecCopy,
-} from '../../spec/copy.ts';
-import '../../styles/spec.styles.css';
+} from '../../../spec/copy.ts';
+import '../../../styles/spec.styles.css';
 
 const { notice, pages } = await readSpecCopy();
 const paragraphs = notice.trim().split(/\n\s*\n/u);
@@ -56,5 +56,5 @@ const groups = GROUPS.map((group) => ({
 </Page>
 
 <script>
-  import '../../spec/spec-entry.ts';
+  import '../../../spec/spec-entry.ts';
 </script>

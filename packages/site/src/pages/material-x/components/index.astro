@@ -1,17 +1,17 @@
 ---
 /**
- * `/components/` (`repo:RD-172` property 3): a tile for each component of
- * the site (`repo:RD-272` property 1), by category (`repo:RD-258`), and a
- * filter by status. The tiles fill the content's width in as many columns as
- * it holds, which CSS chooses before any script runs.
+ * `/material-x/components/` (`repo:RD-172` property 3): a tile for each
+ * component of the site (`repo:RD-272` property 1), by category
+ * (`repo:RD-258`), and a filter by status. The tiles fill the content's width
+ * in as many columns as it holds, which CSS chooses before any script runs.
  */
-import ComponentTile from '../../components/ComponentTile.astro';
-import { categoryId, STATUS_TITLES } from '../../components/labels.ts';
-import { readComponentPages } from '../../components/pages.ts';
-import type { ComponentStatus } from '../../components/status.ts';
-import Page from '../../layouts/Page.astro';
-import { readRoadmap } from '../../roadmap/roadmap.ts';
-import '../../styles/components.styles.css';
+import ComponentTile from '../../../components/ComponentTile.astro';
+import { categoryId, STATUS_TITLES } from '../../../components/labels.ts';
+import { readComponentPages } from '../../../components/pages.ts';
+import type { ComponentStatus } from '../../../components/status.ts';
+import Page from '../../../layouts/Page.astro';
+import { readRoadmap } from '../../../roadmap/roadmap.ts';
+import '../../../styles/components.styles.css';
 
 const { tiles } = await readComponentPages();
 const { date } = await readRoadmap();
@@ -82,5 +82,5 @@ const count = (status: ComponentStatus) =>
 </Page>
 
 <script>
-  import '../../components/components-entry.ts';
+  import '../../../components/components-entry.ts';
 </script>
