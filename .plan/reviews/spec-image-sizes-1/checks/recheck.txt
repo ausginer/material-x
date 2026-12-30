@@ -1,0 +1,55 @@
+Read 2026-12-30 by the reviewer, on 534df2fd8 in slot i, one browser run at a time, each started while the container's anonymous memory was
+under 11,000 MB. node_modules/.astro/data-store.json was removed before the build of each reading.
+
+Unmutated: spec-rendering, spec-page, spec-files, highlight and descriptions in packages/site/tests/rows.
+  Chromium, just test, with its global setup's builds:  5 files, 188 passed, 586 s
+  Firefox, on the builds of the Chromium run:           5 files, 187 passed, 1 skipped
+  WebKit, on the builds of the Chromium run:            5 files, 187 passed, 1 skipped
+Firefox, WebKit and the mutations ran through probes/vitest.config.ts.txt and probes/setup.mjs.txt.
+
+Mutations of src/spec/markdown.ts, spec-rendering.node.test.ts -t 'SP3|SP6', in Chromium, Firefox and WebKit. The same rows fail in each.
+  M7 cfb31a731's markdown.ts, so no density 1 (site rebuilt, MX_SNAPSHOT=off)   2 failed, 12 passed
+       "should draw each image of the copy in its place, with its attributes": 2 pages differ
+       "should draw an image with a size at its file's size divided by its density ...": 328 => 164
+  M8 the image's visitor never acts (fixture copy rebuilt)                     2 failed, 12 passed
+       "should draw a link or an image only at an http or https address"
+       "should draw an image without a size at another address as its alt text, with no picture": paragraphs 0, pictures 2
+  Source and builds restored                                                   14 passed
+
+M7's build against the head's build without the snapshot (tests/fixture/dist/site-astro), diff -rq: two files differ,
+spec/components/fab-menu/index.html and spec/foundations/content-design/global-writing/index.html. Outside their <img> tags they are the same.
+  fab-menu         338x150 to 676x300 (1)
+  global-writing   512x198 to 1024x395 (1), 164x150 to 328x300 (10), 338x210 to 676x419 (1), 338x150 to 676x300 (2)
+
+The copy: 2,327 images, 2,080 with a size. At a cell's own width: fab-menu 676 (1), global-writing 328 (10), 676 (3), 1024 (1). None at 502.
+Within 12px of a cell: 664 (1), 670 (3), 672 (5), 1023 (1), 1026 (1).
+
+Every image against RD-282's size, with probes/all-images.mjs.txt, its rule given density 1 at 328, 502, 676 and 1024, and its pages an argument:
+  chromium 2560 dpr 1 images 2327 differing 0 unsized requests 247 with referer 0 pages wider than window 0
+  chromium 1440 dpr 2 images 61 differing 0 unsized requests 2 with referer 0 pages wider than window 0
+  chromium 360 dpr 1 images 61 differing 0 unsized requests 2 with referer 0 pages wider than window 0
+  firefox 2560 dpr 1 images 61 differing 0 unsized requests 2 with referer 0 pages wider than window 0
+  firefox 1440 dpr 2 images 61 differing 0 unsized requests 2 with referer 0 pages wider than window 0
+  firefox 360 dpr 1 images 61 differing 0 unsized requests 2 with referer 0 pages wider than window 0
+  webkit 2560 dpr 1 images 61 differing 0 unsized requests 2 with referer 0 pages wider than window 0
+  webkit 1440 dpr 2 images 61 differing 0 unsized requests 2 with referer 0 pages wider than window 0
+  webkit 360 dpr 1 images 61 differing 0 unsized requests 2 with referer 0 pages wider than window 0
+
+Material at 1920x1000 in Chromium, file and drawn width:
+  foundations/content-design/global-writing Overview 1024x395→1024
+  foundations/content-design/global-writing Word choice 328x300→328 328x300→328 676x419→676 676x300→676 328x300→328 328x300→328 328x300→328 328x300→328 328x300→328 328x300→328 656x600→328 656x600→328 328x300→328 328x300→328 676x300→676
+  components/fab-menu Accessibility 1352x660→676 656x600→328 656x600→328 1352x656→676 1352x600→676 676x300→676
+
+The order of the visitors, probes/recheck-order.mjs.txt, on the site's Satteri. "array" is the order in the plugin's list.
+array img,p img visitor acts true 
+  p first=img | img javascript:alert(3) parent=p | p first=img | img https://e.com/a.png parent=p 
+  "<p>ten</p>\n<p><picture><source srcset=\"https://e.com/a.png 2x\"><img src=\"https://e.com/a.png\" alt=\"ok\" loading=\"lazy\"></picture></p>\n"
+array img,p img visitor acts false 
+  p first=img | img javascript:alert(3) parent=p | p first=img | img https://e.com/a.png parent=p 
+  "<p><picture><source srcset=\"javascript:alert(3) 2x\"><img src=\"javascript:alert(3)\" alt=\"ten\" loading=\"lazy\"></picture></p>\n<p><picture><source srcset=\"https://e.com/a.png 2x\"><img src=\"https://e.com/a.png\" alt=\"ok\" loading=\"lazy\"></picture></p>\n"
+array p,img img visitor acts true 
+  p first=img | img javascript:alert(3) parent=p | p first=img | img https://e.com/a.png parent=p 
+  "<p>ten</p>\n<p><picture><source srcset=\"https://e.com/a.png 2x\"><img src=\"https://e.com/a.png\" alt=\"ok\" loading=\"lazy\"></picture></p>\n"
+array p,img img visitor acts false 
+  p first=img | img javascript:alert(3) parent=p | p first=img | img https://e.com/a.png parent=p 
+  "<p><picture><source srcset=\"javascript:alert(3) 2x\"><img src=\"javascript:alert(3)\" alt=\"ten\" loading=\"lazy\"></picture></p>\n<p><picture><source srcset=\"https://e.com/a.png 2x\"><img src=\"https://e.com/a.png\" alt=\"ok\" loading=\"lazy\"></picture></p>\n"
