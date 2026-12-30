@@ -543,6 +543,24 @@ describe('convertPage page left out (P14)', () => {
     );
   });
 
+  it('should read a page that the rulings list names for its record alone, and refuse the same chunk on another page', () => {
+    const file = content(
+      section('Applying easing', { contentChunkType: '', flex: 1 }),
+      section('Specs', text('<p>a</p>', { authorEmail: 'x' })),
+    );
+    expect(convert('styles/motion/easing-and-duration', file)).toMatchObject({
+      kind: 'left-out',
+      title: 'Switch',
+      slug: 'switch',
+      tabs: [{ name: 'Applying easing' }, { name: 'Specs' }],
+      updated: '2026-01-02T00:00:00Z',
+      latestChunk: '2026-01-01T00:00:00Z',
+    });
+    expect(() => convert('styles/shape', file)).toThrow(
+      /styles\/shape: the chunk type ``/u,
+    );
+  });
+
   it('should leave out a page that the rulings list names', () => {
     expect(
       convert(

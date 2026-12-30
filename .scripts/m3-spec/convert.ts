@@ -650,6 +650,9 @@ export function convertPage(source: PageSource, site: SiteMap): Conversion {
       }),
   };
 
+  // A page that a ruling leaves out gives the copy its record only, so its
+  // blocks aren't read and refuse nothing.
+  const ruling = LEFT_OUT_PAGES.find((entry) => entry.address === address);
   const tabs: ParsedTab[] = [];
   const noteHtml: Array<string | undefined> = [];
   for (const rawSection of array(address, raw, 'sections')) {
@@ -662,7 +665,8 @@ export function convertPage(source: PageSource, site: SiteMap): Conversion {
     const name = plainText(address, string(section, 'name') ?? '');
     const items: Item[] = [];
     let firstHtml: string | undefined;
-    for (const rawBlock of array(address, section, 'contentBlocks')) {
+    const blocks = ruling ? [] : array(address, section, 'contentBlocks');
+    for (const rawBlock of blocks) {
       const block = record(address, rawBlock, 'a block');
       checkFields(address, block, FIELDS.block, 'block');
       if (block['isHidden'] === true) {
@@ -700,7 +704,6 @@ export function convertPage(source: PageSource, site: SiteMap): Conversion {
     latestChunk: latestChunk(raw),
   };
 
-  const ruling = LEFT_OUT_PAGES.find((entry) => entry.address === address);
   if (ruling) {
     return {
       ...common,
