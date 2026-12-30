@@ -460,6 +460,29 @@ describe('next-id.sh', () => {
     expect(await ledger(main)).toBe('');
   });
 
+  it("should reserve nothing when git can't read a file on a branch (#1282)", async () => {
+    const { main } = await createFixture();
+    await git(main, ['switch', '-q', '-c', 'broken']);
+    await commit(
+      main,
+      { '.plan/decisions/RD-15.md': '#### RD-15 — Unreadable\n' },
+      'RD-15',
+    );
+    const blob = (
+      await git(main, ['rev-parse', 'HEAD:.plan/decisions/RD-15.md'])
+    ).trim();
+    await git(main, ['switch', '-q', 'main']);
+    await rm(join(main, '.git/objects', blob.slice(0, 2), blob.slice(2)));
+
+    const { code, out, err } = await run(main, ['repo:RD']);
+
+    expect(code).toBe(1);
+    expect(out).toBe('');
+    expect(err).toContain('git grep failed, so nothing is reserved');
+    expect(err).toContain(blob);
+    expect(await ledger(main)).toBe('');
+  });
+
   describe('refusals', () => {
     const refusals: ReadonlyArray<readonly [string, string]> = [
       ['a frozen family of the repository', 'repo:RF'],

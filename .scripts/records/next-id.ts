@@ -149,6 +149,8 @@ async function onRefs(
   }
 
   // `git grep` exits 1 when nothing matches, which is an answer and not a failure.
+  // It skips a file that it can't read and still exits 0 or 1, so its message on
+  // standard error is the only sign of a skipped file.
   const { code, stdout, stderr } = await git([
     'grep',
     '-h',
@@ -159,7 +161,7 @@ async function onRefs(
     ...pathspecs,
   ]);
 
-  if (code !== 0 && code !== 1) {
+  if ((code !== 0 && code !== 1) || stderr !== '') {
     exit(1, `git grep failed, so nothing is reserved\n${stderr}`);
   }
 
