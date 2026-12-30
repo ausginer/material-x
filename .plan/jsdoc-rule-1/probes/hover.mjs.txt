@@ -7,5 +7,6 @@ const host = { getScriptFileNames: () => files, getScriptVersion: () => '1', get
 const ls = ts.createLanguageService(host);
 console.log('typescript', ts.version);
 const f = files.at(-1); const text = readFileSync(f,'utf8');
-for (const m of text.matchAll(/^new (\w+)\(/gm)) { const q = ls.getQuickInfoAtPosition(f, m.index + 5);
- console.log('--- hover on new ' + m[1]); console.log(ts.displayPartsToString(q.displayParts)); console.log('DOC:', JSON.stringify(ts.displayPartsToString(q.documentation))); console.log('TAGS:', JSON.stringify((q.tags??[]).map(t => [t.name, ts.displayPartsToString(t.text)]))); }
+// `new X(` at a line's start, and each name after a `/*?*/` mark.
+for (const m of text.matchAll(/^new (\w+)\(|\/\*\?\*\/(\w+)/gm)) { const q = ls.getQuickInfoAtPosition(f, m.index + 5);
+ console.log('--- hover on ' + (m[1] ? 'new ' + m[1] : m[2])); console.log(ts.displayPartsToString(q.displayParts)); console.log('DOC:', JSON.stringify(ts.displayPartsToString(q.documentation))); console.log('TAGS:', JSON.stringify((q.tags??[]).map(t => [t.name, ts.displayPartsToString(t.text)]))); }

@@ -1,0 +1,70 @@
+/**
+ * Probe of the fourth recheck of #1244: the calls that an opening makes to focus and to scroll, and the page's place.
+ *
+ * Copy it to packages/material-x/tests/bottom-sheet/zz-calls.browser.test.ts, at fc747206d. Every case "fails" with its
+ * reading. Run it in packages/material-x, once for each engine:
+ *
+ * MX_TEST_ENGINES=webkit aube exec vitest run -c vitest.config.ts --reporter=json tests/bottom-sheet/zz-calls.browser.test.ts
+ */
+import { afterEach, it } from 'vitest';
+import { page } from 'vitest/browser';
+import '../../src/bottom-sheet/bottom-sheet.ts';
+import '../../src/side-sheet/side-sheet.ts';
+import '../../src/dialog/dialog.ts';
+import '../../src/button/button.ts';
+import '../../src/text-field/text-field.ts';
+import '../../src/text-field/multiline-text-field.ts';
+import '../../src/search/search-bar.ts';
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+afterEach(() => { document.body.replaceChildren(); document.documentElement.removeAttribute('dir'); window.scrollTo(0, 0); });
+const say = (s: string) => { const e = new Error(s); e.stack = s; throw e; };
+let calls: string[] = [];
+let on = false;
+const name = (e: Element) => e.id || e.localName;
+const focus = HTMLElement.prototype.focus;
+HTMLElement.prototype.focus = function (...a: any[]) { if (on) calls.push('focus ' + name(this) + '(' + (JSON.stringify(a[0]) ?? '') + ')'); focus.apply(this, a as any); };
+for (const m of ['scrollIntoView', 'scrollTo', 'scrollBy', 'scroll'] as const) {
+  const f = Element.prototype[m] as any;
+  (Element.prototype as any)[m] = function (...a: any[]) { if (on) calls.push(m + ' ' + name(this)); return f.apply(this, a); };
+}
+const gap = (px: number) => '<div style="height:' + px + 'px">text</div>';
+const long = Array.from({ length: 60 }, (_, k) => 'line ' + k).join('\n');
+const E: Record<string, string> = {
+  'an untouched <input value>': '<input id="x" value="abcdef">',
+  'an <input value autofocus> after a button': '<button>A</button><input id="x" value="abcdef" autofocus>',
+  'an <input value autofocus> far below a button': '<button>A</button>' + gap(1500) + '<input id="x" value="abcdef" autofocus>' + gap(1500),
+  'an mx-text-field autofocus with a selection': '<button>A</button><mx-text-field id="x" value="abcdef" autofocus></mx-text-field>',
+  'an mx-multiline-text-field with a selection': '<mx-multiline-text-field id="x" value="abcdef"></mx-multiline-text-field>',
+  'an mx-search-bar': '<mx-search-bar id="x" value="abcdef"></mx-search-bar>',
+  'a text that takes no focus, then an <input value>': '<p>text</p><input id="x" value="abcdef">',
+  'a long <textarea>, selected at its end': '<textarea id="x" style="display:block;block-size:100px">' + long + '</textarea>',
+  'a far mx-button': gap(1500) + '<mx-button id="x">Accept</mx-button>' + gap(1500),
+};
+const O: Record<string, [string, (h: any) => void, ((h: any) => void)?]> = {
+  'mx-bottom-sheet showModal()': ['mx-bottom-sheet', (h) => h.showModal()],
+  'mx-bottom-sheet show()': ['mx-bottom-sheet', (h) => h.show()],
+  'mx-bottom-sheet show({initial})': ['mx-bottom-sheet', (h) => h.show({ initial: true })],
+  'mx-side-sheet showModal()': ['mx-side-sheet', (h) => h.showModal()],
+  'mx-side-sheet show()': ['mx-side-sheet', (h) => h.show()],
+  'mx-side-sheet showModal(), when open and standard': ['mx-side-sheet', (h) => h.showModal(), (h) => h.show()],
+  'mx-dialog showModal()': ['mx-dialog', (h) => h.showModal()],
+};
+for (const dir of ['ltr', 'rtl']) for (const [o, [tag, open, before]] of Object.entries(O)) for (const [e, html] of Object.entries(E)) {
+  if (dir === 'rtl' && !(o.endsWith('showModal()') && tag !== 'mx-dialog')) continue;
+  it(dir + ' | ' + o + ' | ' + e, async () => {
+    await page.viewport(1000, 600);
+    document.documentElement.dir = dir;
+    document.body.innerHTML = '<div style="inline-size:3000px;block-size:3000px"></div><' + tag + ' id="h">' + html + '</' + tag + '>';
+    await wait(60);
+    const h = document.querySelector('#h') as any; const x = h.querySelector('#x') as any;
+    const field = x.shadowRoot?.querySelector('input,textarea') ?? x;
+    if (field.setSelectionRange) { const n = field.value.length; field.setSelectionRange(n - 4, n - 1); }
+    if (before) { before(h); await wait(700); }
+    const p = dir === 'rtl' ? -500 : 500; window.scrollTo(p, 500); await wait(60);
+    const was = [scrollX, scrollY];
+    calls = []; on = true; open(h); on = false; const made = calls.join(', ');
+    await wait(1000);
+    const v = (h.shadowRoot.querySelector('.content') ?? h).getBoundingClientRect(); let i: Element = document.activeElement === x ? x : field; while (i.shadowRoot?.activeElement) i = i.shadowRoot.activeElement; const b = i.getBoundingClientRect();
+    say('page moved ' + Math.round(scrollX - was[0]!) + ',' + Math.round(scrollY - was[1]!) + ' | focus on x: ' + (document.activeElement === x) + ' | ' + i.localName + ' in view: ' + (b.top >= v.top - 1 && b.bottom <= v.bottom + 1) + (field.localName === 'textarea' ? ' | its own scroll ' + Math.round(field.scrollTop) : '') + ' | calls: ' + (made || 'none'));
+  }, 30000);
+}

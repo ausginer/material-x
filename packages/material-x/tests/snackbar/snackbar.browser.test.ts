@@ -177,6 +177,32 @@ describe('mx-snackbar closing (S10)', () => {
     ]);
   });
 
+  it.each([
+    ['on its action', ({ action }: Snackbar) => action!, false],
+    ['on it in the capture phase', ({ host }: Snackbar) => host, true],
+  ] as const)(
+    'should stay open, fire no close and keep focus on an Escape that a listener %s cancels (#1312)',
+    async (_, targetOf, capture) => {
+      const snackbar = await createSnackbar();
+      const closes = countCloses(snackbar);
+      targetOf(snackbar).addEventListener(
+        'keydown',
+        (event) => event.preventDefault(),
+        { capture },
+      );
+      await open(snackbar);
+      snackbar.action!.focus();
+      await userEvent.keyboard('{Escape}');
+      await nextFrame();
+
+      expect([snackbar.host.open, closes.count, focusedHost()]).toEqual([
+        true,
+        0,
+        snackbar.action,
+      ]);
+    },
+  );
+
   it('should stay open on Escape with focus on a page element', async () => {
     const snackbar = await createSnackbar();
     await open(snackbar);

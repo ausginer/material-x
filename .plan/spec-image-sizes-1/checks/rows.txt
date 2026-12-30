@@ -1,0 +1,65 @@
+Read 2026-12-29 by the architect, on repo/spec-image-sizes-1 at bb2e6ef65 (the implementation), in this container.
+The rows of SP6 in packages/site/tests/rows/spec-rendering.node.test.ts, through the root's `just test`, one engine at a time,
+each started while the container's anonymous memory was under 11 GB.
+
+Chromium, the whole file:           24 passed
+Firefox, -t SP6 (MX_TEST_ENGINES):  9 passed, 15 skipped
+WebKit, -t SP6 (MX_TEST_ENGINES):   9 passed, 15 skipped
+Chromium, -t SP6, store removed:    9 passed, 15 skipped
+
+Mutations, Chromium, -t SP6:
+
+- The CSS maximum taken out (max-inline-size: 100%): "should draw an image without a size at half its file's size, at
+  most 1024px wide …" fails. The 4,096px file is drawn wider than 1,024px.
+- The density always 2: "should draw each image of the copy in its place, with its attributes" and "should draw an image
+  with a size at its file's size divided by its density …" fail. This was read in the run after the one that made the
+  mutation (see the store, below).
+- The <source> left out (the branch never taken), Astro's data store removed first: "… with its attributes" and
+  "should draw an image without a size at half its file's size …" fail.
+- srcset on the <img> instead of a <source>: not run as a mutation. checks/density.txt reads it in the three engines.
+
+Astro's data store. packages/site/node_modules/.astro/data-store.json stays between Vitest runs. The first mutation run
+changed src/spec/markdown.ts and src/styles/spec.styles.css: only the CSS's row failed, and the next run, with the
+Markdown plugin restored and another one mutated, failed as the first mutation should have. With the store removed
+before each run, every run failed as its mutation should. So in this container a run's build can render the copy with
+the plugins of the run before it. CI checks out a clean tree and has no store.
+
+The built site (nx run @ydinjs/site:build, astro preview on port 6006), Chromium at 1440x1000, the images loaded from
+Google's storage, the article's height, then its width, its images, its <picture>s and its widest image:
+
+components/cards          {"H":39849,"art":1024,"images":52,"pictures":0,"widest":1024}   (50,465 before)
+components/buttons        {"H":58326,"art":1024,"images":68,"pictures":0,"widest":1024}   (70,009 before)
+styles/color/roles        {"H":21891,"art":1024,"images":39,"pictures":0,"widest":1024}   (31,141 before)
+components/navigation-rail {"H":37977,"art":1024,"images":50,"pictures":10,"widest":1024}
+
+The heights before are Mx Architect Explainer's, read on the published site the same day.
+
+Typecheck (packages/site, just typecheck): passes. Lint (just lint on the three files): passes; ESLint ignores the CSS
+file. Legacy scan (modern-web-guidance 1.0.5 from the main worktree, which this worktree's node_modules lacks): 0 findings.
+
+Read 2026-12-30 by the implementer, on repo/spec-image-sizes-1 at be996189d with the work of "The work that is left" in the plan,
+in this container, one engine at a time, each started while the container's anonymous memory was under 11,000 MB.
+Files: spec-rendering, spec-page, spec-files, highlight and descriptions in packages/site/tests/rows. The last two read the fixture copy.
+
+Chromium, just test in packages/site, the data store removed first:   5 files, 188 passed
+Firefox, on the builds of the Chromium run:                           5 files, 187 passed, 1 skipped
+WebKit, on the builds of the Chromium run:                            5 files, 187 passed, 1 skipped
+
+Mutations of src/spec/markdown.ts, each once, in Chromium, -t 'SP3|SP6'. The data store was removed before each build.
+
+- The image's visitor left out (the fixture copy rebuilt): "should draw an image without a size at another address as its alt text,
+  with no picture" fails, with a <picture> and a <source> on the page, and so does "should draw a link or an image only at an http
+  or https address".
+- No density 1 (the site rebuilt): "should draw each image of the copy in its place, with its attributes" fails on
+  components/fab-menu and foundations/content-design/global-writing, and "should draw an image with a size at its file's size
+  divided by its density" draws the 328px file at 164px.
+- Density 1 within 4px of a cell (the site rebuilt): "… with its attributes" fails on foundations/customization and
+  foundations/writing.
+- The last two runs read the fixture copy that the first mutation built, so its two rows failed in them too.
+- Clean rebuild of both after the mutations, the whole of spec-rendering: 25 passed.
+
+The order of the visitors, read with a Satteri 0.11.7 script: the paragraph's visitor runs before its image's, and still sees the
+<img>. For an image at another address, the image's visitor then replaces the image, and the <picture> around it goes too.
+
+Typecheck of packages/site passes, and so does lint on the two changed .ts files. Legacy scan (modern-web-guidance from the main
+worktree): 0 findings.

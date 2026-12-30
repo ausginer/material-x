@@ -5,6 +5,7 @@
  */
 import { access } from 'node:fs/promises';
 import { resolve } from 'node:path';
+import { crc32, deflateSync } from 'node:zlib';
 import type { Browser, Page } from 'playwright';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import '../support/require-build.ts';
@@ -60,6 +61,46 @@ const MARKDOWN_LINK = /\]\((?<path>[^)<>:#\s]+\.md)(?<fragment>#[^)\s]*)?\)/gu;
 
 function documentOf(address: string): Element {
   return articleOf(documents.get(address)!);
+}
+
+/**
+ * The size that `repo:RD-282` property 1 draws a file of `width` by
+ * `height` at: its own size when it is exactly as wide as one of Material's
+ * cells, and otherwise divided by the smallest density of 2, 4 and 8 that makes
+ * it at most 1,280px wide, and at most 1,024px wide with its ratio.
+ */
+function drawnSize(width: number, height: number): [number, number] {
+  const density = [328, 502, 676, 1024].includes(width)
+    ? 1
+    : [2, 4, 8].find((candidate) => width / candidate <= 1280)!;
+  const drawn = Math.min(width / density, 1024);
+
+  return [Math.round(drawn), Math.round((drawn * height) / width)];
+}
+
+/** A gray PNG of `width` by `height`. */
+function png(width: number, height: number): Buffer {
+  const chunk = (type: string, data: Buffer): Buffer => {
+    const length = Buffer.alloc(4);
+    const checksum = Buffer.alloc(4);
+    const body = Buffer.concat([Buffer.from(type), data]);
+    length.writeUInt32BE(data.length);
+    checksum.writeUInt32BE(crc32(body));
+
+    return Buffer.concat([length, body, checksum]);
+  };
+  // Width, height, a depth of 8 bits and grayscale.
+  const header = Buffer.alloc(13);
+  header.writeUInt32BE(width, 0);
+  header.writeUInt32BE(height, 4);
+  header[8] = 8;
+
+  return Buffer.concat([
+    Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]),
+    chunk('IHDR', header),
+    chunk('IDAT', deflateSync(Buffer.alloc((width + 1) * height))),
+    chunk('IEND', Buffer.alloc(0)),
+  ]);
 }
 
 describe('SP3: the copy’s text is data', () => {
@@ -139,6 +180,19 @@ describe('SP3: the copy’s text is data', () => {
           attribute(element, 'alt') === 'nine',
       ).length,
     }).toEqual({ text: true, others: [], link: 1, image: 1 });
+  });
+
+  it('should draw an image without a size at another address as its alt text, with no picture (repo:RD-282)', () => {
+    expect({
+      paragraphs: findAll(
+        fixture,
+        (element) => element.tagName === 'p' && textOf(element) === 'ten',
+      ).length,
+      pictures: findAll(
+        fixture,
+        ({ tagName }) => tagName === 'picture' || tagName === 'source',
+      ).length,
+    }).toEqual({ paragraphs: 1, pictures: 0 });
   });
 
   it('should leave out the copy’s comments', async () => {
@@ -367,18 +421,27 @@ describe('SP6: images', () => {
   it('should draw each image of the copy in its place, with its attributes', () => {
     const differing = PAGES.flatMap(({ address }) => {
       const expected = [...copies.get(address)!.matchAll(IMAGE)].map(
-        ({ groups }) => ({
-          src: groups!['src'],
-          // An image's description as plain text: with no escapes, and its
-          // code spans' text without their backticks.
-          alt: groups!
-            ['alt']!.replaceAll(/\\(.)/gu, '$1')
-            .replaceAll(/`([^`]*)`/gu, '$1'),
-          width: groups!['width'],
-          height: groups!['height'],
-          loading: 'lazy',
-          referrerpolicy: 'no-referrer',
-        }),
+        ({ groups }) => {
+          const size = groups!['width']
+            ? drawnSize(Number(groups!['width']), Number(groups!['height']))
+            : undefined;
+
+          return {
+            src: groups!['src'],
+            // An image's description as plain text: with no escapes, and its
+            // code spans' text without their backticks.
+            alt: groups!
+              ['alt']!.replaceAll(/\\(.)/gu, '$1')
+              .replaceAll(/`([^`]*)`/gu, '$1'),
+            width: size?.[0].toString(),
+            height: size?.[1].toString(),
+            loading: 'lazy',
+            referrerpolicy: 'no-referrer',
+            // An image without a size is at the density 2 (`repo:RD-282`
+            // property 2).
+            density: size ? undefined : `${groups!['src']} 2x`,
+          };
+        },
       );
       const drawn = findAll(
         documentOf(address),
@@ -390,6 +453,12 @@ describe('SP6: images', () => {
         height: attribute(image, 'height'),
         loading: attribute(image, 'loading'),
         referrerpolicy: attribute(image, 'referrerpolicy'),
+        density:
+          image.parentNode?.nodeName === 'picture'
+            ? findAll(image.parentNode, ({ tagName }) => tagName === 'source')
+                .map((source) => attribute(source, 'srcset'))
+                .join()
+            : undefined,
       }));
 
       return JSON.stringify(drawn) === JSON.stringify(expected)
@@ -515,6 +584,130 @@ describe('SP6: images', () => {
         ).toEqual([]);
       });
     }
+
+    /** The copy's images of `address`, each with its size, if it has one. */
+    function imagesOf(address: string) {
+      return [...copies.get(address)!.matchAll(IMAGE)].map(({ groups }) => ({
+        src: groups!['src']!,
+        width: groups!['width'] ? Number(groups!['width']) : undefined,
+      }));
+    }
+
+    it('should draw an image with a size at its file’s size divided by its density, in a window of 2560px (repo:RD-282)', async () => {
+      // A file's width in the copy, and its drawn width.
+      const widths = new Map([
+        [328, 328],
+        [656, 328],
+        [1004, 502],
+        [1352, 676],
+        [2048, 1024],
+        [2704, 676],
+        [4096, 1024],
+        [5408, 676],
+      ]);
+      const addresses = [
+        'components/buttons',
+        'styles/color/roles',
+        'foundations/desktop',
+        'foundations/content-design/global-writing',
+      ];
+      const { origin } = new URL(server.url);
+      // Each image's drawn width by its address, on the four pages.
+      const boxes = new Map(
+        (
+          await Promise.all(
+            addresses.map(async (address) => {
+              const page = await openPage(browser, {
+                viewport: { width: 2560, height: 800 },
+              });
+              await page
+                .context()
+                .route('**/*', (route) =>
+                  new URL(route.request().url()).origin === origin
+                    ? route.continue()
+                    : route.abort('blockedbyclient'),
+                );
+              await page.goto(`${server.url}material-x/spec/${address}/`);
+
+              return await page.evaluate(() =>
+                [...document.querySelectorAll('.spec-article img')].map(
+                  (image) =>
+                    [
+                      image.getAttribute('src')!,
+                      image.getBoundingClientRect().width,
+                    ] as const,
+                ),
+              );
+            }),
+          )
+        ).flat(),
+      );
+      const drawn = new Map<number, number>();
+
+      for (const { src, width } of addresses.flatMap(imagesOf)) {
+        if (width && widths.has(width) && !drawn.has(width)) {
+          drawn.set(width, boxes.get(src)!);
+        }
+      }
+
+      expect(new Map([...drawn].sort(([a], [b]) => a - b))).toEqual(widths);
+    });
+
+    it('should draw an image without a size at half its file’s size, at most 1024px wide and with no referrer, in a window of 2560px (repo:RD-282)', async () => {
+      const address = 'components/navigation-rail';
+      const [first, second] = imagesOf(address)
+        .filter(({ width }) => width === undefined)
+        .map(({ src }) => src);
+      // The files that the row serves at each image's address.
+      const files = new Map([
+        [first!, png(1352, 600)],
+        [second!, png(4096, 2400)],
+      ]);
+      const referrers: Array<string | undefined> = [];
+      const page = await openPage(browser, {
+        viewport: { width: 2560, height: 800 },
+      });
+      const { origin } = new URL(server.url);
+      await page.context().route('**/*', async (route) => {
+        const url = route.request().url();
+        const body = files.get(url);
+
+        if (body) {
+          referrers.push((await route.request().allHeaders())['referer']);
+          await route.fulfill({ contentType: 'image/png', body });
+        } else if (new URL(url).origin === origin) {
+          await route.continue();
+        } else {
+          await route.abort('blockedbyclient');
+        }
+      });
+      await page.goto(`${server.url}material-x/spec/${address}/`);
+
+      const boxes = await page.evaluate(
+        async (sources) =>
+          await Promise.all(
+            sources.map(async (src) => {
+              const image = document.querySelector<HTMLImageElement>(
+                `.spec-article img[src="${CSS.escape(src)}"]`,
+              )!;
+              image.loading = 'eager';
+              await image.decode();
+              const { width, height } = image.getBoundingClientRect();
+
+              return [width, height];
+            }),
+          ),
+        [first!, second!],
+      );
+
+      expect({ boxes, referrers }).toEqual({
+        boxes: [
+          [676, 300],
+          [1024, 600],
+        ],
+        referrers: [undefined, undefined],
+      });
+    });
   });
 });
 

@@ -1,0 +1,184 @@
+import { expect, it } from 'vitest';
+import { Spring, startTogether } from '../../src/utils/spring.ts';
+
+CSS.registerProperty({
+  name: '--fin',
+  syntax: '<number>',
+  inherits: false,
+  initialValue: '0',
+});
+
+function make(): Spring {
+  const element = document.createElement('div');
+  element.style.cssText = '--k: 200; --z: 1; width: 10px; height: 10px;';
+  document.body.append(element);
+
+  return new Spring(element, '--fin', '--k', '--z');
+}
+
+const wait = async (ms: number): Promise<void> => {
+  await new Promise((resolve) => {
+    setTimeout(resolve, ms);
+  });
+};
+
+const settled = async (promise: Promise<unknown>): Promise<string> =>
+  await Promise.race([
+    promise.then(
+      () => 'resolved',
+      (error: unknown) => `rejected ${(error as Error).name}`,
+    ),
+    wait(100).then(() => 'pending'),
+  ]);
+
+type Case = readonly [
+  name: string,
+  before: (spring: Spring) => Promise<void> | void,
+  expected: string,
+];
+
+const REJECTED = 'rejected AbortError';
+
+const cases: readonly Case[] = [
+  [
+    'a motion that runs',
+    (s) => {
+      s.to(1);
+    },
+    REJECTED,
+  ],
+  [
+    'a motion that has finished',
+    async (s) => {
+      s.to(1);
+      await s.animation!.finished;
+    },
+    'resolved',
+  ],
+  [
+    'a motion that finish() ended in the same task',
+    (s) => {
+      s.to(1);
+      s.animation!.finish();
+    },
+    'resolved',
+  ],
+  [
+    'a motion paused at its end',
+    async (s) => {
+      s.to(1);
+      s.animation!.pause();
+      s.animation!.currentTime = Number(
+        s.animation!.effect!.getComputedTiming().endTime,
+      );
+      await wait(100);
+    },
+    REJECTED,
+  ],
+  [
+    'a finished motion sought back',
+    async (s) => {
+      s.to(1);
+      s.animation!.finish();
+      await s.animation!.finished;
+      s.animation!.currentTime = 0;
+    },
+    REJECTED,
+  ],
+  [
+    'set, with nothing between',
+    (s) => {
+      s.set(1);
+    },
+    REJECTED,
+  ],
+  [
+    'set and one microtask',
+    async (s) => {
+      s.set(1);
+      await Promise.resolve();
+    },
+    'resolved',
+  ],
+  [
+    'set in an earlier task',
+    async (s) => {
+      s.set(1);
+      await wait(100);
+    },
+    'resolved',
+  ],
+  [
+    'set whose finished was awaited',
+    async (s) => {
+      s.set(1);
+      await s.animation!.finished;
+    },
+    'resolved',
+  ],
+  [
+    'set, paused in the same task',
+    async (s) => {
+      s.set(1);
+      s.animation!.pause();
+      await wait(100);
+    },
+    REJECTED,
+  ],
+  [
+    'to the value that it has, with nothing between',
+    (s) => {
+      s.to(0);
+    },
+    REJECTED,
+  ],
+  [
+    'to the value that it has, in an earlier task',
+    async (s) => {
+      s.to(0);
+      await wait(100);
+    },
+    'resolved',
+  ],
+  [
+    'set in startTogether, with nothing between',
+    (s) => {
+      startTogether(() => {
+        s.set(1);
+      });
+    },
+    REJECTED,
+  ],
+];
+
+for (const [name, before, expected] of cases) {
+  for (const next of ['to', 'set'] as const) {
+    it(`should be ${expected} by ${next} after ${name}`, async () => {
+      const spring = make();
+      const ready = before(spring);
+
+      // An await lets microtasks run, so a synchronous case has none.
+      if (ready) {
+        await ready;
+      }
+
+      const { finished } = spring.animation!;
+      // Read before the next call, so that its rejection is always handled.
+      const state = settled(finished);
+      spring[next](0.5);
+      expect(await state).toBe(expected);
+    });
+  }
+}
+
+it('should resolve the finished of set later than the call', async () => {
+  const spring = make();
+  spring.set(1);
+  let resolved = false;
+  const done = spring.animation!.finished.then(() => {
+    resolved = true;
+  });
+  expect(resolved).toBe(false);
+  await done;
+  expect(resolved).toBe(true);
+});

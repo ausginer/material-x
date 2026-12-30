@@ -1,0 +1,27 @@
+
+import {createRequire} from 'node:module';import {execFileSync} from 'node:child_process';
+const [,,cwd,base,head]=process.argv;
+const ts=createRequire(cwd+'/package.json')('typescript');
+const git=(...a)=>execFileSync('git',a,{cwd,encoding:'utf8',maxBuffer:1e9,stdio:['ignore','pipe','ignore']});
+const words=t=>t.replace(/\`\`\`[\s\S]*?\`\`\`/g,' ').split(/\s+/).filter(w=>/[\w]/.test(w)).length;
+const text=ds=>(ds??[]).map(d=>d.getText().replace(/^\/\*\*|\*\/$/g,'').split('\n').map(l=>l.replace(/^\s*\* ?/,'')).join('\n').trim()).join('\n');
+function docs(s,f){const m=new Map();const sf=ts.createSourceFile(f,s,ts.ScriptTarget.Latest,true);
+ const add=(n,d)=>{if(d)m.set(n,(m.has(n)?m.get(n)+'\n':'')+d)};
+ for(const st of sf.statements){if(!st.modifiers?.some(x=>x.kind===ts.SyntaxKind.ExportKeyword))continue;
+  const n=(st.name??st.declarationList?.declarations[0].name)?.getText();if(!n)continue;add(n,text(st.jsDoc?.slice(-1)));
+  const ms=st.members??st.type?.members??[];for(const e of ms){const k=e.kind===ts.SyntaxKind.Constructor?'constructor':e.name?.getText();if(k&&!k.startsWith('#'))add(n+'.'+k,text(e.jsDoc?.slice(-1)))}}
+ return m;}
+const show=(c,p)=>{try{return git('show',c+':'+p)}catch{return null}};
+const T=Date.now();
+const mb=git('merge-base',base,head).trim();
+const changed=git('diff','-M','--name-status',mb,head,'--','packages').trim().split('\n').map(l=>l.split('\t')).filter(l=>/^packages\/[^/]+\/src\/.*\.tsx?$/.test(l.at(-1))&&!/stories|\.d\.ts/.test(l.at(-1)));
+for(const l of changed){const now=l.at(-1),old=l[0][0]==='A'?null:l[1];
+ const a=old&&show(mb,old),b=show(head,now);if(!a||!b)continue;const A=docs(a,old),B=docs(b,now);
+ const ch=[...B].filter(([n,d])=>A.has(n)&&A.get(n)!==d);if(!ch.length)continue;
+ // history on main, renames followed
+ const log=git('log','--first-parent','--follow','-M','--format=%x00%h','--name-status',mb,'--',old).split('\0').slice(1).map(e=>{const [h,...r]=e.trim().split('\n');return [h,r.at(-1).split('\t').at(-1)]});
+ const vers=log.map(([h,p])=>{const s=show(h,p);return s===null?null:[h,docs(s,p)]}).filter(Boolean); // newest first
+ for(const [n,d] of ch){let streak=0,start=null;const w0=words(A.get(n));
+  for(let i=0;i+1<vers.length;i++){const x=vers[i][1].get(n),y=vers[i+1][1].get(n);if(y===undefined||x===undefined)break;const dw=words(x)-words(y);if(dw>5)streak++,start=words(y);else if(dw<-5)break;}
+  console.log([now.replace('packages/',''),n,w0+' -> '+words(d),(words(d)-w0>0?'+':'')+(words(d)-w0),'streak '+streak+(start===null?'':' from '+start),'versions '+vers.length].join(' | '));}}
+console.log('ms',Date.now()-T,'files',changed.length);

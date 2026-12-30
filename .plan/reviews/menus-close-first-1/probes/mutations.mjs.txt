@@ -1,0 +1,37 @@
+import { execFileSync, spawnSync } from 'node:child_process';
+import { readFileSync, writeFileSync, appendFileSync } from 'node:fs';
+const B = '/workspaces/worktrees/b', P = B + '/packages/material-x', S = '/tmp/claude-1000/s/758241981111/scratchpad';
+const log = (s) => appendFileSync(S + '/run.log', s + '\n');
+const wait = () => { for (;;) { const m = JSON.parse(execFileSync('.scripts/coordinator.sh', ['status', 'memory'], { cwd: B })).memory.anon; if (m < 11000) return m; spawnSync('sleep', ['5']); } };
+const run = (engine, args, out) => { const m = wait(); const t = Date.now(); const r = spawnSync('aube', ['exec', 'just', 'test', ...args], { cwd: P, env: { ...process.env, MX_TEST_ENGINES: engine }, timeout: 600000, encoding: 'utf8', maxBuffer: 1 << 30 }); const o = (r.stdout + r.stderr).replace(/\x1b\[[0-9;]*m/g, ''); writeFileSync(S + '/' + out, o); return { m, s: Math.round((Date.now() - t) / 1000), exit: r.status, sum: (o.match(/^\s*(Test Files|Tests) .*/gm) ?? []).map((x) => x.trim()).join(' / '), fails: [...new Set((o.match(/^\s+[×✗] .*/gm) ?? []).map((x) => x.trim().replace(/ \d+ms.*$/, '')))] }; };
+const SUITE = ['tests/menu', 'tests/fab-menu', 'tests/select', 'tests/tooltip', 'tests/button/split-button', 'tests/forwarded-children', 'tests/forwarded-slots', 'tests/axe', 'tests/traits-baseline', 'tests/default-keywords', 'tests/parent-child', 'tests/press-target', 'tests/closing-place', 'tests/chip/assist-chip'];
+const U = P + '/src/core/utils/useCloseOnItemClick.ts', F = P + '/src/menu/hooks/useFocusReturn.ts', MT = P + '/src/menu/menu.ts', O = P + '/src/fab-menu/hooks/useOpenPart.ts', C = P + '/src/menu/styles/default/main.styles.css';
+const both = ['tests/menu/menu-closing', 'tests/menu/menu.browser', 'tests/fab-menu/fab-menu.browser', '-t', "'mx-menu|mx-fab-menu closing|mx-fab-menu and a dialog'"], menu = ['tests/menu/menu-closing', 'tests/menu/menu.browser'], fab = ['tests/fab-menu/fab-menu.browser', '-t', "'mx-fab-menu closing|mx-fab-menu and a dialog'"];
+const MUT = [
+ ['none', U, '', '', both],
+ ['close in the bubbling phase', U, '{ capture: true },', '{},', both],
+ ['close in a microtask', U, 'popover.hidePopover();', 'queueMicrotask(() => popover.hidePopover());', both],
+ ['item looked up in the slot', U, 'clicked instanceof itemClass &&', 'clicked instanceof itemClass && slot.assignedElements({ flatten: true }).includes(clicked) &&', both],
+ ['any item on the path', U, 'index < slotIndex && !(node instanceof HTMLSlotElement)', 'node instanceof itemClass', both],
+ ['keepopen not read', U, '!clicked.keepopen &&', '', both],
+ ['disabled not read', U, '!clicked.disabled &&', '', menu],
+ ['no check that it is open', U, "popover.matches(':popover-open')", 'true', menu],
+ ['no return of focus', MT, 'useFocusReturn(this);', '', menu],
+ ['focus returned at each close', F, "host.matches(':focus-within')", 'true', menu],
+ ['no walk into shadow trees', F, 'while (opener?.shadowRoot?.activeElement) {', 'while (false) {', menu],
+ ['element of an earlier opening kept', F, [['opener = document.activeElement;', 'if (document.activeElement !== document.body) opener = document.activeElement;'], ['\n    opener = null;\n', '\n']], '', menu],
+ ['the return scrolls', F, 'focus({ preventScroll: true })', 'focus()', menu],
+ ['mine: the return in a microtask', F, '(opener as HTMLElement | null)?.focus({ preventScroll: true });', 'const o = opener as HTMLElement | null; queueMicrotask(() => o?.focus({ preventScroll: true }));', menu],
+ ['a closed menu keeps its box', C, '  opacity: 0;\n  scale: 1 0.8;\n  animation: menu-anchored', '  display: flex;\n  opacity: 0;\n  scale: 1 0.8;\n  animation: menu-anchored', menu],
+ ['no rule for a held key', O, 'if (event.repeat &&', 'if (false && event.repeat &&', fab],
+];
+const [what, engines] = [process.argv[2], process.argv[3].split(',')];
+for (const e of engines) {
+  if (what === 'suite') { const r = run(e, SUITE, 'suite-' + e + '.txt'); log('SUITE ' + e + ' ' + JSON.stringify(r)); continue; }
+  for (const [name, f, a, b, args] of MUT.filter((m) => m[4] !== menu || (e === 'webkit' && m[0].startsWith('a closed menu')))) {
+    const src = readFileSync(f, 'utf8'); let next = src;
+    for (const [x, y] of Array.isArray(a) ? a : a ? [[a, b]] : []) { if (!next.includes(x)) { log('NO MATCH ' + name); process.exit(1); } next = next.replace(x, () => y); }
+    try { writeFileSync(f, next); const r = run(e, args, 'mut2-' + e + '-' + name.replace(/\W+/g, '-') + '.txt'); log('MUT2 ' + e + ' | ' + name + ' | ' + JSON.stringify(r)); } finally { writeFileSync(f, src); }
+  }
+}
+log('DONE2 ' + what + ' ' + engines.join());

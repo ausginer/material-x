@@ -1,0 +1,29 @@
+// Reviewer's second probe for #1268: keys that go on after the close. It asserts nothing.
+import { it } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import '../src/menu/menu.ts';
+import '../src/text-field/text-field.ts';
+import { nextFrame, settleAnimations } from './browser.ts';
+const out = (n: string, v: unknown) => console.log('PROBE|' + server.browser + '|' + n + '|' + JSON.stringify(v));
+const task = async (ms = 0) => { await new Promise((r) => { setTimeout(r, ms); }); };
+const deep = () => { let a: Element | null = document.activeElement; while (a?.shadowRoot?.activeElement) a = a.shadowRoot.activeElement; return a as HTMLElement | null; };
+const MENU = '<mx-menu id="list" aria-label="M"><mx-menu-item id="one">One</mx-menu-item><mx-menu-item id="two">Two</mx-menu-item></mx-menu>';
+async function build(before: string) { document.body.innerHTML = '<div style="position:absolute;top:100px;left:200px">' + before + MENU + '</div>'; await nextFrame(); await task(30); const list = document.querySelector<HTMLElement>('#list')!; return { list, two: document.querySelector<HTMLElement>('#two')! }; }
+async function show(list: HTMLElement) { list.showPopover(); await nextFrame(); await task(30); await settleAnimations(list); await nextFrame(); }
+
+// N. Enter held on an item, or a second Enter, when the opener can't take the focus.
+for (const how of ['button', 'nothing focused', 'disabled']) for (const keys of ['held', 'two presses'])
+  it('N ' + how + keys, { tags: ['playwright'] }, async () => {
+    const { list, two } = await build('<button id="opener">M</button>'); const o = document.querySelector<HTMLButtonElement>('#opener')!; if (how !== 'nothing focused') o.focus(); await show(list);
+    if (how === 'disabled') o.disabled = true; const at: string[] = []; let t0 = 0; two.addEventListener('click', () => { t0 ||= performance.now(); at.push(Math.round(performance.now() - t0) + (list.matches(':popover-open') ? 'open' : 'closed')); });
+    let lost = -1; let on = true; const tick = () => { if (t0 && lost < 0 && deep() !== two) lost = Math.round(performance.now() - t0); if (on) requestAnimationFrame(tick); }; tick();
+    two.focus(); for (let i = 0; i < 6; i++) { await commands.keyPress('Enter'); if (keys !== 'held') await commands.keyRelease('Enter'); } if (keys === 'held') await commands.keyRelease('Enter'); await task(500); on = false;
+    out('N ' + [how, keys].join(), { itemClicksAt: at, itemLostFocusAtMs: lost });
+  });
+// P. A key of the page's listener on the menu, with a field that had the focus.
+for (const f of ['input in a form', 'mx-text-field', 'contenteditable']) for (const key of ['Backspace', 'Delete', 'Enter, stopped at the item', 'x, stopped at the item', 'Backspace, canceled']) it('P ' + f + key, async () => {
+  const { list, two } = await build(f === 'input in a form' ? '<form><input id="opener" value="abcd"><button>S</button></form>' : f === 'mx-text-field' ? '<mx-text-field id="opener" value="abcd">L</mx-text-field>' : '<div id="opener" contenteditable>abcd</div>'); let submits = 0; document.querySelector('form')?.addEventListener('submit', (e) => { e.preventDefault(); submits++; });
+  const o = document.querySelector<HTMLElement & { value?: string }>('#opener')!; o.focus(); await userEvent.keyboard('{End}'); await show(list); two.focus(); const k = key.split(',')[0]!; const stop = key.includes('stopped');
+  (stop ? two : list).addEventListener('keydown', (e) => { if ((e as KeyboardEvent).key === k) { if (stop) e.stopPropagation(); if (key.includes('canceled')) e.preventDefault(); two.click(); } });
+  await userEvent.keyboard(k.length > 1 ? '{' + k + '}' : k); await task(60); out('P ' + [f, key].join(), { value: o.value ?? o.textContent, submits, open: list.matches(':popover-open') });
+});

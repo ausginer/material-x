@@ -1,0 +1,20 @@
+diff --git a/packages/material-x/src/menu/menu.ts b/packages/material-x/src/menu/menu.ts
+index 968528b6a..8bc8d2f21 100644
+--- a/packages/material-x/src/menu/menu.ts
++++ b/packages/material-x/src/menu/menu.ts
+@@ -205,6 +205,15 @@ export default class Menu extends MenuConstructor {
+ 
+     useFocusReturn(this);
+     useCloseOnItemClick(this, this, slot, MenuItem);
++    const release = () => {
++      if (!this.matches(':popover-open')) {
++        getItems()
++          .find((item) => item.matches(':focus'))
++          ?.blur();
++      }
++    };
++    this.addEventListener('click', release, { capture: true });
++    this.addEventListener('toggle', release);
+     useCloseOnTab(this, this);
+     useMenuKeyboard(this, slot, getItems);
+   }

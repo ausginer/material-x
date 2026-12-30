@@ -1,0 +1,16 @@
+Read 2026-12-29 by the architect, with probes/density.mjs.txt: Playwright's Chromium, Firefox and WebKit of the
+lockfile, a window of 2000px, device pixel ratios 1 and 2. Each image's address is served a PNG of 1352x600.
+
+a: <img src=U srcset="U 2x">          b: <img srcset="U 2x"> (no src)
+c: <picture><source srcset="U 2x"><img src=U></picture>          d: <img src=U>
+
+chromium dpr 1 a:1352x600 nat 1352 | b:676x300 nat 676 | c:676x300 nat 676 | d:1352x600 nat 1352
+chromium dpr 2 a:676x300 nat 676   | b:676x300 nat 676 | c:676x300 nat 676 | d:1352x600 nat 1352
+firefox  dpr 1 a:1352x600 nat 1352 | b:676x300 nat 676 | c:676x300 nat 676 | d:1352x600 nat 1352
+firefox  dpr 2 a:676x300 nat 676   | b:676x300 nat 676 | c:676x300 nat 676 | d:1352x600 nat 1352
+webkit   dpr 1 a:1352x600 nat 1352 | b:676x300 nat 676 | c:676x300 nat 676 | d:1352x600 nat 1352
+webkit   dpr 2 a:676x300 nat 676   | b:676x300 nat 676 | c:676x300 nat 676 | d:1352x600 nat 1352
+
+In a, the HTML standard adds src to the image's source set as a 1x candidate, and a screen of ratio 1 takes it: the
+file is drawn at its own size. b and c are drawn at half in each engine and ratio. b has no src, which the standard
+requires of an img.

@@ -1,0 +1,31 @@
+**Base:** `245c2c57f7b2102eb980cff5e2baacc59b127681` (also the merge base). **Head:** `756d00f494fd06c8841ca1949b5e4036311fb426`.
+
+**Files read**
+- `/workspaces/worktrees/l/packages/core/src/utils/spring.ts`: the whole file at the head. I read the old text from the diff, which has this one file and changes comments only.
+- `.agents/docs/documentation.md` §5 and `CONTRIBUTING.md` _Comments and JSDoc_.
+- `packages/core/tests/utils/spring.browser.test.ts`: searched only, not read.
+
+**Growth report**
+```
+node .scripts/checks/jsdoc-growth.ts 245c2c57f7b2102eb980cff5e2baacc59b127681 756d00f494fd06c8841ca1949b5e4036311fb426
+packages/core/src/utils/spring.ts | Spring | 251 -> 232 words (-19) | growths in a row on main before it: 4, from 162 words
+packages/core/src/utils/spring.ts | Spring.animation | 108 -> 145 words (+37) | no growth on main before it
+packages/core/src/utils/spring.ts | Spring.set | 81 -> 90 words (+9) | no growth on main before it
+```
+
+**Findings (2)**
+
+**1. `spring.ts:409-410`, `Spring.set` (question 1: false)**
+> "The value keeps its velocity, so the next spring starts with it."
+
+- `set` calls `#play(value, undefined)` (line 422), which sets `#motion = undefined` (line 427).
+- The next `to` starts with `current = 0` (line 382) and only replaces it when `this.#motion` exists (lines 386-393). So it starts with velocity 0 unless the caller passes one, also inside `startTogether`.
+- The base text, "holds it there, with no velocity", was true.
+
+**2. `spring.ts:270-271` at the base, `Spring` class JSDoc (question 2: lost condition)**
+> "The element is connected when {@link Spring.to} is called, because `to` reads the stiffness and the damping from it."
+
+- The condition is removed and appears nowhere else at the head, neither in `to`, the constructor's `@param`s, nor the class list. The code still needs it: `to` reads both values through `getComputedStyle(this.#element)` (lines 373, 399-400).
+- On a disconnected element those reads are empty, so they parse to `NaN`. From reading `solve`, this gives `duration: 0`, so the value would jump to the target with no motion and no error. I did not run this in a browser.
+
+The other changed sentences, in `Spring.animation` (lines 335-339), gave no finding.

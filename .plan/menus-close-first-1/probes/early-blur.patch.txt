@@ -1,0 +1,19 @@
+diff --git a/packages/material-x/src/menu/hooks/useFocusReturn.ts b/packages/material-x/src/menu/hooks/useFocusReturn.ts
+index a7f725e79..0576b8a2a 100644
+--- a/packages/material-x/src/menu/hooks/useFocusReturn.ts
++++ b/packages/material-x/src/menu/hooks/useFocusReturn.ts
+@@ -30,6 +30,14 @@ export function useFocusReturn(host: HTMLElement): void {
+     if (host.matches(':focus-within')) {
+       // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+       (opener as HTMLElement | null)?.focus({ preventScroll: true });
++
++      if (host.matches(':focus-within')) {
++        let inside = document.activeElement;
++        while (inside?.shadowRoot?.activeElement) {
++          inside = inside.shadowRoot.activeElement;
++        }
++        (inside as HTMLElement | null)?.blur();
++      }
+     }
+ 
+     opener = null;

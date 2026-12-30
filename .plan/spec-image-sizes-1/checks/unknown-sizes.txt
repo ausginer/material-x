@@ -1,0 +1,23 @@
+Read 2026-12-29 by the architect, with probes/ihdr.sh.txt: for each of the 247 images whose note in the copy
+says "size not given", the first 32 bytes of the file at its address on Google's storage, and the width and height
+in its PNG header. All 247 are PNGs.
+
+count type width
+    104 png 2048
+     67 png 1352
+     35 png 1004
+     33 png 656
+      2 png 4096
+      1 png 2704
+      1 png 2050
+      1 png 2044
+      1 png 2036
+      1 png 1353
+      1 png 1005
+Not at Material's widths times two (656, 1004, 1352, 2048, give or take a few pixels):
+png 2050 1200 https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmm17n640-15-3P.png?alt=media
+png 4096 2280 https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmhjgyvci-Core%20Flow.png?alt=media
+png 4096 2400 https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmemfvpq3-17.png?alt=media
+png 2704 2400 https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmemfx943-18-don't.png?alt=media
+The 4096 files are on foundations/usability and foundations/xr/components, the 2704 file ("memfx943-18-don't.png") on
+foundations/xr/components.

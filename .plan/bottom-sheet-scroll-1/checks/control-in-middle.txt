@@ -1,0 +1,1441 @@
+Readings of 2026-12-29 at 51f101812, whose source is that of d186eee72, one engine at a time, in a window of 1000px by 600px.
+Each case of probes/control-in-middle "fails" with its reading. "content" is the scroll position of the sheet's content, and "title"
+how much of the heading shows. The runs without "sideways" came first, and their probe had no "upright" yet. A case of theirs whose
+button wasn't slotted, and so didn't get the focus, is left out.
+
+# The first form of the rule, chromium: a control out of view goes to the middle, also when the content didn't have to move.
+# Of the cases, this one showed less of the title than the base. The rule below asks whether the content had to move.
+mx-bottom-sheet | an element that fits and is in view, the control far down in its scroller
+  LESS THAN THE BASE
+    base: page 0,0, focus true on button at 220..250 of 300 in view, content 0,0, title 100 of 100
+    head: page 0,0, focus true on button at 220..250 of 300 in view, content 0,0, title 100 of 100
+    rule: page 0,0, focus true on button at 135..165 of 300 in view, content 0,85, title 15 of 100
+
+
+# probes/control-in-middle, chromium
+mx-bottom-sheet | again, scrolled by 60px, a title of 100px and the control below it, in view
+  as much as the base, or more
+    base: page 0,0, focus true on button at 40..70 of 300 in view, content 0,60, title 40 of 100
+    rule: page 0,0, focus true on button at 40..70 of 300 in view, content 0,60, title 40 of 100
+mx-side-sheet | again, scrolled by 60px, a title of 100px and the control below it, in view
+  as much as the base, or more
+    base: page 0,0, focus true on button at 64..94 of 600 in view, content 0,60, title 64 of 100
+    rule: page 0,0, focus true on button at 64..94 of 600 in view, content 0,60, title 64 of 100
+mx-bottom-sheet | again, scrolled by 60px, a tall element with the control at its top, in view
+  as much as the base, or more
+    base: page 0,0, focus true on button at 40..70 of 300 in view, content 0,60, title 40 of 100
+    rule: page 0,0, focus true on button at 40..70 of 300 in view, content 0,60, title 40 of 100
+mx-side-sheet | again, scrolled by 60px, a tall element with the control at its top, in view
+  as much as the base, or more
+    base: page 0,0, focus true on button at 64..94 of 600 in view, content 0,60, title 64 of 100
+    rule: page 0,0, focus true on button at 64..94 of 600 in view, content 0,60, title 64 of 100
+mx-bottom-sheet | again, scrolled by 700px, a title of 100px and a <button> below it, out of view
+  as much as the base, or more
+    base: page 0,0, focus true on button at 100..130 of 300 in view, content 0,0, title 100 of 100
+    rule: page 0,0, focus true on button at 100..130 of 300 in view, content 0,0, title 100 of 100
+mx-side-sheet | again, scrolled by 700px, a title of 100px and a <button> below it, out of view
+  as much as the base, or more
+    base: page 0,0, focus true on button at 124..154 of 600 in view, content 0,0, title 100 of 100
+    rule: page 0,0, focus true on button at 124..154 of 600 in view, content 0,0, title 100 of 100
+mx-bottom-sheet | again, scrolled by 700px, a title of 100px and an mx-button below it, out of view
+  as much as the base, or more
+    base: page 0,0, focus true on button at 100..140 of 300 in view, content 0,0, title 100 of 100
+    rule: page 0,0, focus true on button at 100..140 of 300 in view, content 0,0, title 100 of 100
+mx-side-sheet | again, scrolled by 700px, a title of 100px and an mx-button below it, out of view
+  as much as the base, or more
+    base: page 0,0, focus true on button at 124..164 of 600 in view, content 0,0, title 100 of 100
+    rule: page 0,0, focus true on button at 124..164 of 600 in view, content 0,0, title 100 of 100
+mx-bottom-sheet | again, scrolled by 700px, a real <h2> and an mx-text-field below it, out of view
+  as much as the base, or more
+    base: page 0,0, focus true on input at 83.8..107.8 of 300 in view, content 0,0, title 28 of 28
+    rule: page 0,0, focus true on input at 83.8..107.8 of 300 in view, content 0,0, title 28 of 28
+mx-side-sheet | again, scrolled by 700px, a real <h2> and an mx-text-field below it, out of view
+  as much as the base, or more
+    base: page 0,0, focus true on input at 107.8..131.8 of 600 in view, content 0,0, title 28 of 28
+    rule: page 0,0, focus true on input at 107.8..131.8 of 600 in view, content 0,0, title 28 of 28
+mx-bottom-sheet | again, scrolled by 700px, a tall element with the control at its top, out of view
+  as much as the base, or more
+    base: page 0,0, focus true on button at 100..130 of 300 in view, content 0,0, title 100 of 100
+    rule: page 0,0, focus true on button at 100..130 of 300 in view, content 0,0, title 100 of 100
+mx-side-sheet | again, scrolled by 700px, a tall element with the control at its top, out of view
+  as much as the base, or more
+    base: page 0,0, focus true on button at 124..154 of 600 in view, content 0,0, title 100 of 100
+    rule: page 0,0, focus true on button at 124..154 of 600 in view, content 0,0, title 100 of 100
+mx-bottom-sheet | again, scrolled by 700px, the control at 750px, in view
+  as much as the base, or more
+    base: page 0,0, focus true on button at 72..102 of 300 in view, content 0,700, title 0 of 100, part 22
+    rule: page 0,0, focus true on button at 72..102 of 300 in view, content 0,700, title 0 of 100, part 22
+mx-side-sheet | again, scrolled by 700px, the control at 750px, in view
+  as much as the base, or more
+    base: page 0,0, focus true on button at 96..126 of 600 in view, content 0,700, title 0 of 100, part 22
+    rule: page 0,0, focus true on button at 96..126 of 600 in view, content 0,700, title 0 of 100, part 22
+mx-bottom-sheet | the control in view by 0px, in an element that fits
+  as much as the base, or more
+    base: page 0,0, focus true on button at 270..300 of 300 in view, content 0,0, title 100 of 100
+    rule: page 0,0, focus true on button at 270..300 of 300 in view, content 0,0, title 100 of 100
+mx-side-sheet | the control in view by 0px, in an element that fits
+  as much as the base, or more
+    base: page 0,0, focus true on button at 570..600 of 600 in view, content 0,0, title 100 of 100
+    rule: page 0,0, focus true on button at 570..600 of 600 in view, content 0,0, title 100 of 100
+mx-bottom-sheet | the control cut off by 0.4px, in an element that fits
+  as much as the base, or more
+    base: page 0,0, focus true on button at 270.4..300.4 of 300 NOT WHOLLY IN VIEW, content 0,0, title 100 of 100
+    rule: page 0,0, focus true on button at 270.4..300.4 of 300 NOT WHOLLY IN VIEW, content 0,0, title 100 of 100
+mx-side-sheet | the control cut off by 0.4px, in an element that fits
+  as much as the base, or more
+    base: page 0,0, focus true on button at 570.4..600.4 of 600 NOT WHOLLY IN VIEW, content 0,0, title 100 of 100
+    rule: page 0,0, focus true on button at 570.4..600.4 of 600 NOT WHOLLY IN VIEW, content 0,0, title 100 of 100
+mx-bottom-sheet | the control cut off by 1px, in an element that fits
+  as much as the base, or more
+    base: page 0,0, focus true on button at 270..300 of 300 in view, content 0,1, title 99 of 100
+    rule: page 0,0, focus true on button at 270..300 of 300 in view, content 0,1, title 99 of 100
+mx-side-sheet | the control cut off by 1px, in an element that fits
+  as much as the base, or more
+    base: page 0,0, focus true on button at 570..600 of 600 in view, content 0,1, title 100 of 100
+    rule: page 0,0, focus true on button at 570..600 of 600 in view, content 0,1, title 100 of 100
+mx-bottom-sheet | the control cut off by 15px, in an element that fits
+  as much as the base, or more
+    base: page 0,0, focus true on button at 270..300 of 300 in view, content 0,15, title 85 of 100
+    rule: page 0,0, focus true on button at 270..300 of 300 in view, content 0,15, title 85 of 100
+mx-side-sheet | the control cut off by 15px, in an element that fits
+  as much as the base, or more
+    base: page 0,0, focus true on button at 570..600 of 600 in view, content 0,15, title 100 of 100
+    rule: page 0,0, focus true on button at 570..600 of 600 in view, content 0,15, title 100 of 100
+mx-bottom-sheet | an mx-text-field whose input is cut off by 4px
+  as much as the base, or more
+    base: page 0,0, focus true on input at 276..300 of 300 in view, content 0,4, title 260 of 264
+    rule: page 0,0, focus true on input at 276..300 of 300 in view, content 0,4, title 260 of 264
+mx-side-sheet | an mx-text-field whose input is cut off by 4px
+  as much as the base, or more
+    base: page 0,0, focus true on input at 576..600 of 600 in view, content 0,4, title 540 of 540
+    rule: page 0,0, focus true on input at 576..600 of 600 in view, content 0,4, title 540 of 540
+mx-bottom-sheet | the control in view, with a scroll-margin of 80px below it
+  as much as the base, or more
+    base: page 0,0, focus true on button at 190..220 of 300 in view, content 0,20, title 80 of 100
+    rule: page 0,0, focus true on button at 190..220 of 300 in view, content 0,20, title 80 of 100
+mx-side-sheet | the control in view, with a scroll-margin of 80px below it
+  as much as the base, or more
+    base: page 0,0, focus true on button at 490..520 of 600 in view, content 0,20, title 100 of 100
+    rule: page 0,0, focus true on button at 490..520 of 600 in view, content 0,20, title 100 of 100
+mx-bottom-sheet | right to left, a tall element with the control at its top
+  as much as the base, or more
+    base: page 0,0, focus true on button at 100..130 of 300 in view, content 0,0, title 100 of 100
+    rule: page 0,0, focus true on button at 100..130 of 300 in view, content 0,0, title 100 of 100
+mx-side-sheet | right to left, a tall element with the control at its top
+  as much as the base, or more
+    base: page 0,0, focus true on button at 124..154 of 600 in view, content 0,0, title 100 of 100
+    rule: page 0,0, focus true on button at 124..154 of 600 in view, content 0,0, title 100 of 100
+mx-bottom-sheet | right to left, an element wider than the view, the control at its start
+  as much as the base, or more
+    base: page 0,0, focus true on button at 100..130 of 180 in view, content 0,0, title 100 of 100
+    rule: page 0,0, focus true on button at 100..130 of 180 in view, content 0,0, title 100 of 100
+mx-side-sheet | right to left, an element wider than the view, the control at its start
+  as much as the base, or more
+    base: page 0,0, focus true on button at 124..154 of 600 in view, content 0,0, title 100 of 100
+    rule: page 0,0, focus true on button at 124..154 of 600 in view, content 0,0, title 100 of 100
+mx-bottom-sheet | right to left, a far mx-text-field
+  as much as the base, or more
+    base: page 0,0, focus true on input at 138..162 of 300 in view, content 0,1178, title 0 of 100
+    rule: page 0,0, focus true on input at 138..162 of 300 in view, content 0,1178, title 0 of 100
+mx-side-sheet | right to left, a far mx-text-field
+  as much as the base, or more
+    base: page 0,0, focus true on input at 288..312 of 600 in view, content 0,1052, title 0 of 100
+    rule: page 0,0, focus true on input at 288..312 of 600 in view, content 0,1052, title 0 of 100
+mx-bottom-sheet | an element that fits and is in view, the control far down in its scroller
+  as much as the base, or more
+    base: page 0,0, focus true on button at 220..250 of 300 in view, content 0,0, title 100 of 100
+    rule: page 0,0, focus true on button at 220..250 of 300 in view, content 0,0, title 100 of 100
+mx-side-sheet | an element that fits and is in view, the control far down in its scroller
+  as much as the base, or more
+    base: page 0,0, focus true on button at 244..274 of 600 in view, content 0,0, title 100 of 100
+    rule: page 0,0, focus true on button at 244..274 of 600 in view, content 0,0, title 100 of 100
+mx-bottom-sheet | an element that reaches below the view, the control far down in its scroller, still in view
+  as much as the base, or more
+    base: page 0,0, focus true on div at 100..220 of 300 in view, content 0,0, title 100 of 100
+    rule: page 0,0, focus true on div at 100..220 of 300 in view, content 0,0, title 100 of 100
+mx-side-sheet | an element that reaches below the view, the control far down in its scroller, still in view
+  as much as the base, or more
+    base: page 0,0, focus true on div at 124..244 of 600 in view, content 0,0, title 100 of 100
+    rule: page 0,0, focus true on div at 124..244 of 600 in view, content 0,0, title 100 of 100
+mx-bottom-sheet | a window of 400px, a real <h2>, a tall element with an mx-button at its top
+  as much as the base, or more
+    base: page 0,0, focus true on button at 67.8..107.8 of 300 in view, content 0,0, title 28 of 28
+    rule: page 0,0, focus true on button at 67.8..107.8 of 300 in view, content 0,0, title 28 of 28
+mx-side-sheet | a window of 400px, a real <h2>, a tall element with an mx-button at its top
+  as much as the base, or more
+    base: page 0,0, focus true on button at 91.8..131.8 of 600 in view, content 0,0, title 28 of 28
+    rule: page 0,0, focus true on button at 91.8..131.8 of 600 in view, content 0,0, title 28 of 28
+mx-bottom-sheet | title, element that fits, its lower part below the view, <button> at its end
+  as much as the base, or more
+    base: page 0,0, focus true on button at 135..165 of 300 in view, content 0,195, title 0 of 100
+    rule: page 0,0, focus true on button at 135..165 of 300 in view, content 0,195, title 0 of 100
+mx-side-sheet | title, element that fits, its lower part below the view, <button> at its end
+  as much as the base, or more
+    base: page 0,0, focus true on button at 570..600 of 600 in view, content 0,14, title 100 of 100
+    rule: page 0,0, focus true on button at 570..600 of 600 in view, content 0,14, title 100 of 100
+mx-bottom-sheet | title, tall, mx-button just below the view
+  as much as the base, or more
+    base: page 0,0, focus true on button at 130..170 of 300 in view, content 0,220, title 0 of 150
+    rule: page 0,0, focus true on button at 130..170 of 300 in view, content 0,220, title 0 of 150
+mx-side-sheet | title, tall, mx-button just below the view
+  as much as the base, or more
+    base: page 0,0, focus true on button at 280..320 of 600 in view, content 0,344, title 0 of 150
+    rule: page 0,0, focus true on button at 280..320 of 600 in view, content 0,344, title 0 of 150
+mx-bottom-sheet | title, a <button> 10px below the view
+  as much as the base, or more
+    base: page 0,0, focus true on button at 135..165 of 300 in view, content 0,175, title 0 of 100
+    rule: page 0,0, focus true on button at 135..165 of 300 in view, content 0,175, title 0 of 100
+mx-side-sheet | title, a <button> 10px below the view
+  as much as the base, or more
+    base: page 0,0, focus true on button at 544..574 of 600 in view, content 0,0, title 100 of 100
+    rule: page 0,0, focus true on button at 544..574 of 600 in view, content 0,0, title 100 of 100
+mx-bottom-sheet | title, text that takes focus, 1200px
+  as much as the base, or more
+    base: page 0,0, focus true on div at 0..1200 of 300 NOT WHOLLY IN VIEW, content 0,100, title 0 of 100
+    rule: page 0,0, focus true on div at 100..1300 of 300 NOT WHOLLY IN VIEW, content 0,0, title 100 of 100
+mx-side-sheet | title, text that takes focus, 1200px
+  as much as the base, or more
+    base: page 0,0, focus true on div at 0..1200 of 600 NOT WHOLLY IN VIEW, content 0,124, title 0 of 100
+    rule: page 0,0, focus true on div at 124..1324 of 600 NOT WHOLLY IN VIEW, content 0,0, title 100 of 100
+mx-bottom-sheet | far text that takes focus, 1200px
+  as much as the base, or more
+    base: page 0,0, focus true on div at -450..750 of 300 NOT WHOLLY IN VIEW, content 0,1750, title 0 of 100
+    rule: page 0,0, focus true on div at 0..1200 of 300 NOT WHOLLY IN VIEW, content 0,1300, title 0 of 100
+mx-side-sheet | far text that takes focus, 1200px
+  as much as the base, or more
+    base: page 0,0, focus true on div at -300..900 of 600 NOT WHOLLY IN VIEW, content 0,1624, title 0 of 100
+    rule: page 0,0, focus true on div at 0..1200 of 600 NOT WHOLLY IN VIEW, content 0,1324, title 0 of 100
+mx-bottom-sheet | again, scrolled by 2000px, text that takes focus, 1200px, out of view
+  as much as the base, or more
+    base: page 0,0, focus true on div at -450..750 of 300 NOT WHOLLY IN VIEW, content 0,550, title 0 of 100
+    rule: page 0,0, focus true on div at -900..300 of 300 NOT WHOLLY IN VIEW, content 0,1000, title 0 of 100
+mx-side-sheet | again, scrolled by 2000px, text that takes focus, 1200px, out of view
+  as much as the base, or more
+    base: page 0,0, focus true on div at -300..900 of 600 NOT WHOLLY IN VIEW, content 0,424, title 0 of 100
+    rule: page 0,0, focus true on div at -600..600 of 600 NOT WHOLLY IN VIEW, content 0,724, title 0 of 100
+mx-bottom-sheet | far <input value> with a selection
+  as much as the base, or more
+    base: page 0,0, focus true on input at 139..160 of 300 in view, content 0,1183, title 0 of 100, part 22
+    rule: page 0,0, focus true on input at 139..160 of 300 in view, content 0,1183, title 0 of 100, part 22
+mx-side-sheet | far <input value> with a selection
+  as much as the base, or more
+    base: page 0,0, focus true on input at 289..310 of 600 in view, content 0,1057, title 0 of 100, part 22
+    rule: page 0,0, focus true on input at 289..310 of 600 in view, content 0,1057, title 0 of 100, part 22
+mx-bottom-sheet | far mx-text-field with a selection
+  as much as the base, or more
+    base: page 0,0, focus true on input at 138..162 of 300 in view, content 0,1200, title 0 of 100, part 22
+    rule: page 0,0, focus true on input at 138..162 of 300 in view, content 0,1200, title 0 of 100, part 22
+mx-side-sheet | far mx-text-field with a selection
+  as much as the base, or more
+    base: page 0,0, focus true on input at 288..312 of 600 in view, content 0,1074, title 0 of 100, part 22
+    rule: page 0,0, focus true on input at 288..312 of 600 in view, content 0,1074, title 0 of 100, part 22
+mx-bottom-sheet | far mx-button under a part heading
+  as much as the base, or more
+    base: page 0,0, focus true on button at 130..170 of 300 in view, content 0,1192, title 0 of 100, part 22
+    rule: page 0,0, focus true on button at 130..170 of 300 in view, content 0,1192, title 0 of 100, part 22
+mx-side-sheet | far mx-button under a part heading
+  as much as the base, or more
+    base: page 0,0, focus true on button at 280..320 of 600 in view, content 0,1066, title 0 of 100, part 22
+    rule: page 0,0, focus true on button at 280..320 of 600 in view, content 0,1066, title 0 of 100, part 22
+mx-bottom-sheet | far mx-search-bar
+  as much as the base, or more
+    base: page 0,0, focus true on button at 122..178 of 300 in view, content 0,1178, title 0 of 100
+    rule: page 0,0, focus true on button at 122..178 of 300 in view, content 0,1178, title 0 of 100
+mx-side-sheet | far mx-search-bar
+  as much as the base, or more
+    base: page 0,0, focus true on button at 272..328 of 600 in view, content 0,1052, title 0 of 100
+    rule: page 0,0, focus true on button at 272..328 of 600 in view, content 0,1052, title 0 of 100
+mx-bottom-sheet | far mx-multiline-text-field with a supporting text
+  as much as the base, or more
+    base: page 0,0, focus true on textarea at 138..162 of 300 in view, content 0,1178, title 0 of 100
+    rule: page 0,0, focus true on textarea at 138..162 of 300 in view, content 0,1178, title 0 of 100
+mx-side-sheet | far mx-multiline-text-field with a supporting text
+  as much as the base, or more
+    base: page 0,0, focus true on textarea at 288..312 of 600 in view, content 0,1052, title 0 of 100
+    rule: page 0,0, focus true on textarea at 288..312 of 600 in view, content 0,1052, title 0 of 100
+mx-bottom-sheet | an mx-button as the last element, far below
+  as much as the base, or more
+    base: page 0,0, focus true on button at 256..296 of 300 in view, content 0,1044, title 0 of 100
+    rule: page 0,0, focus true on button at 256..296 of 300 in view, content 0,1044, title 0 of 100
+mx-side-sheet | an mx-button as the last element, far below
+  as much as the base, or more
+    base: page 0,0, focus true on button at 556..596 of 600 in view, content 0,768, title 0 of 100
+    rule: page 0,0, focus true on button at 556..596 of 600 in view, content 0,768, title 0 of 100
+mx-bottom-sheet | tall, mx-text-field at 900px
+  as much as the base, or more
+    base: page 0,0, focus true on input at 138..162 of 300 in view, content 0,878, title 0 of 100
+    rule: page 0,0, focus true on input at 138..162 of 300 in view, content 0,878, title 0 of 100
+mx-side-sheet | tall, mx-text-field at 900px
+  as much as the base, or more
+    base: page 0,0, focus true on input at 288..312 of 600 in view, content 0,752, title 0 of 100
+    rule: page 0,0, focus true on input at 288..312 of 600 in view, content 0,752, title 0 of 100
+mx-bottom-sheet | element that fits with a scroller of its own, <button> far down in it, partly below the view
+  as much as the base, or more
+    base: page 0,0, focus true on button at 270..300 of 300 in view, content 0,50, title 50 of 100
+    rule: page 0,0, focus true on button at 270..300 of 300 in view, content 0,50, title 50 of 100
+mx-side-sheet | element that fits with a scroller of its own, <button> far down in it, partly below the view
+  as much as the base, or more
+    base: page 0,0, focus true on button at 570..600 of 600 in view, content 0,24, title 100 of 100
+    rule: page 0,0, focus true on button at 570..600 of 600 in view, content 0,24, title 100 of 100
+mx-bottom-sheet | element wider than the view, <button> at its start
+  as much as the base, or more
+    base: page 0,0, focus true on button at 100..130 of 180 in view, content 0,0, title 100 of 100
+    rule: page 0,0, focus true on button at 100..130 of 180 in view, content 0,0, title 100 of 100
+mx-side-sheet | element wider than the view, <button> at its start
+  as much as the base, or more
+    base: page 0,0, focus true on button at 124..154 of 600 in view, content 0,0, title 100 of 100
+    rule: page 0,0, focus true on button at 124..154 of 600 in view, content 0,0, title 100 of 100
+mx-bottom-sheet | again, scrolled by 700px, a real <h2> and an <input value> with a selection, out of view
+  as much as the base, or more
+    base: page 0,0, focus true on input at 67.8..88.8 of 300 in view, content 0,0, title 28 of 28
+    rule: page 0,0, focus true on input at 67.8..88.8 of 300 in view, content 0,0, title 28 of 28
+mx-side-sheet | again, scrolled by 700px, a real <h2> and an <input value> with a selection, out of view
+  as much as the base, or more
+    base: page 0,0, focus true on input at 91.8..112.8 of 600 in view, content 0,0, title 28 of 28
+    rule: page 0,0, focus true on input at 91.8..112.8 of 600 in view, content 0,0, title 28 of 28
+mx-side-sheet | an action, with a long text
+  as much as the base, or more
+    base: page 0,0, focus true on button at 549.5..570.5 of 528 NOT WHOLLY IN VIEW, content 0,0, title 100 of 100
+    rule: page 0,0, focus true on button at 549.5..570.5 of 528 NOT WHOLLY IN VIEW, content 0,0, title 100 of 100
+mx-side-sheet | a close button, with a long text
+  as much as the base, or more
+    base: page 0,0, focus true on button at -46.5..-25.5 of 528 NOT WHOLLY IN VIEW, content 0,0, title 100 of 100
+    rule: page 0,0, focus true on button at -46.5..-25.5 of 528 NOT WHOLLY IN VIEW, content 0,0, title 100 of 100
+mx-bottom-sheet | a real <h2>, then mx-text-field
+  as much as the base, or more
+    base: page 0,0, focus true on input at 83.8..107.8 of 300 in view, content 0,0, title 28 of 28
+    rule: page 0,0, focus true on input at 83.8..107.8 of 300 in view, content 0,0, title 28 of 28
+mx-side-sheet | a real <h2>, then mx-text-field
+  as much as the base, or more
+    base: page 0,0, focus true on input at 107.8..131.8 of 600 in view, content 0,0, title 28 of 28
+    rule: page 0,0, focus true on input at 107.8..131.8 of 600 in view, content 0,0, title 28 of 28
+mx-bottom-sheet | a real <h2>, then mx-multiline-text-field
+  as much as the base, or more
+    base: page 0,0, focus true on textarea at 83.8..107.8 of 300 in view, content 0,0, title 28 of 28
+    rule: page 0,0, focus true on textarea at 83.8..107.8 of 300 in view, content 0,0, title 28 of 28
+mx-side-sheet | a real <h2>, then mx-multiline-text-field
+  as much as the base, or more
+    base: page 0,0, focus true on textarea at 107.8..131.8 of 600 in view, content 0,0, title 28 of 28
+    rule: page 0,0, focus true on textarea at 107.8..131.8 of 600 in view, content 0,0, title 28 of 28
+mx-bottom-sheet | a real <h2>, then mx-search-bar
+  as much as the base, or more
+    base: page 0,0, focus true on button at 67.8..123.8 of 300 in view, content 0,0, title 28 of 28
+    rule: page 0,0, focus true on button at 67.8..123.8 of 300 in view, content 0,0, title 28 of 28
+mx-side-sheet | a real <h2>, then mx-search-bar
+  as much as the base, or more
+    base: page 0,0, focus true on button at 91.8..147.8 of 600 in view, content 0,0, title 28 of 28
+    rule: page 0,0, focus true on button at 91.8..147.8 of 600 in view, content 0,0, title 28 of 28
+mx-bottom-sheet | a real <h2>, then mx-button
+  as much as the base, or more
+    base: page 0,0, focus true on button at 67.8..107.8 of 300 in view, content 0,0, title 28 of 28
+    rule: page 0,0, focus true on button at 67.8..107.8 of 300 in view, content 0,0, title 28 of 28
+mx-side-sheet | a real <h2>, then mx-button
+  as much as the base, or more
+    base: page 0,0, focus true on button at 91.8..131.8 of 600 in view, content 0,0, title 28 of 28
+    rule: page 0,0, focus true on button at 91.8..131.8 of 600 in view, content 0,0, title 28 of 28
+mx-bottom-sheet | a real <h2>, then mx-checkbox
+  as much as the base, or more
+    base: page 0,0, focus true on mx-checkbox at 67.8..107.8 of 300 in view, content 0,0, title 28 of 28
+    rule: page 0,0, focus true on mx-checkbox at 67.8..107.8 of 300 in view, content 0,0, title 28 of 28
+mx-side-sheet | a real <h2>, then mx-checkbox
+  as much as the base, or more
+    base: page 0,0, focus true on mx-checkbox at 91.8..131.8 of 600 in view, content 0,0, title 28 of 28
+    rule: page 0,0, focus true on mx-checkbox at 91.8..131.8 of 600 in view, content 0,0, title 28 of 28
+mx-bottom-sheet | a real <h2>, then mx-switch
+  as much as the base, or more
+    base: page 0,0, focus true on mx-switch at 67.8..99.8 of 300 in view, content 0,0, title 28 of 28
+    rule: page 0,0, focus true on mx-switch at 67.8..99.8 of 300 in view, content 0,0, title 28 of 28
+mx-side-sheet | a real <h2>, then mx-switch
+  as much as the base, or more
+    base: page 0,0, focus true on mx-switch at 91.8..123.8 of 600 in view, content 0,0, title 28 of 28
+    rule: page 0,0, focus true on mx-switch at 91.8..123.8 of 600 in view, content 0,0, title 28 of 28
+mx-bottom-sheet | a real <h2>, then mx-slider
+  as much as the base, or more
+    base: page 0,0, focus true on input at 65.8..113.8 of 300 in view, content 0,0, title 28 of 28
+    rule: page 0,0, focus true on input at 65.8..113.8 of 300 in view, content 0,0, title 28 of 28
+mx-side-sheet | a real <h2>, then mx-slider
+  as much as the base, or more
+    base: page 0,0, focus true on input at 89.8..137.8 of 600 in view, content 0,0, title 28 of 28
+    rule: page 0,0, focus true on input at 89.8..137.8 of 600 in view, content 0,0, title 28 of 28
+mx-bottom-sheet | a real <h2>, then mx-radio
+  as much as the base, or more
+    base: page 0,0, focus true on mx-radio at 67.8..107.8 of 300 in view, content 0,0, title 28 of 28
+    rule: page 0,0, focus true on mx-radio at 67.8..107.8 of 300 in view, content 0,0, title 28 of 28
+mx-side-sheet | a real <h2>, then mx-radio
+  as much as the base, or more
+    base: page 0,0, focus true on mx-radio at 91.8..131.8 of 600 in view, content 0,0, title 28 of 28
+    rule: page 0,0, focus true on mx-radio at 91.8..131.8 of 600 in view, content 0,0, title 28 of 28
+mx-bottom-sheet | a real <h2>, then mx-filter-chip
+  as much as the base, or more
+    base: page 0,0, focus true on button at 67.8..99.8 of 300 in view, content 0,0, title 28 of 28
+    rule: page 0,0, focus true on button at 67.8..99.8 of 300 in view, content 0,0, title 28 of 28
+mx-side-sheet | a real <h2>, then mx-filter-chip
+  as much as the base, or more
+    base: page 0,0, focus true on button at 91.8..123.8 of 600 in view, content 0,0, title 28 of 28
+    rule: page 0,0, focus true on button at 91.8..123.8 of 600 in view, content 0,0, title 28 of 28
+mx-bottom-sheet | a real <h2>, then mx-list
+  as much as the base, or more
+    base: page 0,0, focus false on dialog at 0..300 of 300 in view, content 0,0, title 28 of 28
+    rule: page 0,0, focus false on dialog at 0..300 of 300 in view, content 0,0, title 28 of 28
+mx-side-sheet | a real <h2>, then mx-list
+  as much as the base, or more
+    base: page 0,0, focus false on dialog at 0..600 of 600 in view, content 0,0, title 28 of 28
+    rule: page 0,0, focus false on dialog at 0..600 of 600 in view, content 0,0, title 28 of 28
+mx-bottom-sheet | a real <h2>, then mx-list-button-item
+  as much as the base, or more
+    base: page 0,0, focus true on button at 67.8..123.8 of 300 in view, content 0,0, title 28 of 28
+    rule: page 0,0, focus true on button at 67.8..123.8 of 300 in view, content 0,0, title 28 of 28
+mx-side-sheet | a real <h2>, then mx-list-button-item
+  as much as the base, or more
+    base: page 0,0, focus true on button at 91.8..147.8 of 600 in view, content 0,0, title 28 of 28
+    rule: page 0,0, focus true on button at 91.8..147.8 of 600 in view, content 0,0, title 28 of 28
+mx-bottom-sheet | a real <h2>, then mx-select
+  as much as the base, or more
+    base: page 0,0, focus true on mx-select at 67.8..123.8 of 300 in view, content 0,0, title 28 of 28
+    rule: page 0,0, focus true on mx-select at 67.8..123.8 of 300 in view, content 0,0, title 28 of 28
+mx-side-sheet | a real <h2>, then mx-select
+  as much as the base, or more
+    base: page 0,0, focus true on mx-select at 91.8..147.8 of 600 in view, content 0,0, title 28 of 28
+    rule: page 0,0, focus true on mx-select at 91.8..147.8 of 600 in view, content 0,0, title 28 of 28
+mx-bottom-sheet | a real <h2>, then textarea of 700px
+  as much as the base, or more
+    base: page 0,0, focus true on textarea at 67.8..773.8 of 300 NOT WHOLLY IN VIEW, content 0,0, title 28 of 28
+    rule: page 0,0, focus true on textarea at 67.8..773.8 of 300 NOT WHOLLY IN VIEW, content 0,0, title 28 of 28
+mx-side-sheet | a real <h2>, then textarea of 700px
+  as much as the base, or more
+    base: page 0,0, focus true on textarea at 91.8..797.8 of 600 NOT WHOLLY IN VIEW, content 0,0, title 28 of 28
+    rule: page 0,0, focus true on textarea at 91.8..797.8 of 600 NOT WHOLLY IN VIEW, content 0,0, title 28 of 28
+mx-bottom-sheet | a real <h2>, then contenteditable of 700px
+  as much as the base, or more
+    base: page 0,0, focus true on div at 67.8..767.8 of 300 NOT WHOLLY IN VIEW, content 0,0, title 28 of 28
+    rule: page 0,0, focus true on div at 67.8..767.8 of 300 NOT WHOLLY IN VIEW, content 0,0, title 28 of 28
+mx-side-sheet | a real <h2>, then contenteditable of 700px
+  as much as the base, or more
+    base: page 0,0, focus true on div at 91.8..791.8 of 600 NOT WHOLLY IN VIEW, content 0,0, title 28 of 28
+    rule: page 0,0, focus true on div at 91.8..791.8 of 600 NOT WHOLLY IN VIEW, content 0,0, title 28 of 28
+
+# probes/control-in-middle -t sideways, chromium
+mx-bottom-sheet | sideways, a <button> beyond the side of the view
+  as much as the base, or more
+    base: page 0,0, focus true on button at 100..130 of 300 in view, content 0,0, title 100 of 100
+    head: page 0,0, focus true on button at 100..130 of 300 in view, content 0,0, title 100 of 100
+    rule: page 0,0, focus true on button at 100..130 of 300 in view, content 0,0, title 100 of 100
+    upright: page 0,0, focus true on button at 100..130 of 300 in view, content 0,0, title 100 of 100
+mx-side-sheet | sideways, a <button> beyond the side of the view
+  as much as the base, or more
+    base: page 0,0, focus true on button at 124..154 of 600 in view, content 0,0, title 100 of 100
+    head: page 0,0, focus true on button at 124..154 of 600 in view, content 0,0, title 100 of 100
+    rule: page 0,0, focus true on button at 124..154 of 600 in view, content 0,0, title 100 of 100
+    upright: page 0,0, focus true on button at 124..154 of 600 in view, content 0,0, title 100 of 100
+mx-bottom-sheet | sideways, a <button> beyond the side of the view and far below it
+  as much as the base, or more
+    base: page 0,0, focus true on button at 135..165 of 300 in view, content 0,1165, title 0 of 100
+    head: page 0,0, focus true on button at 270..300 of 300 in view, content 0,1030, title 0 of 100
+    rule: page 0,0, focus true on button at 135..165 of 300 in view, content 0,1165, title 0 of 100
+    upright: page 0,0, focus true on button at 135..165 of 300 in view, content 0,1165, title 0 of 100
+mx-side-sheet | sideways, a <button> beyond the side of the view and far below it
+  as much as the base, or more
+    base: page 0,0, focus true on button at 285..315 of 600 in view, content 0,1039, title 0 of 100
+    head: page 0,0, focus true on button at 570..600 of 600 in view, content 0,754, title 0 of 100
+    rule: page 0,0, focus true on button at 285..315 of 600 in view, content 0,1039, title 0 of 100
+    upright: page 0,0, focus true on button at 285..315 of 600 in view, content 0,1039, title 0 of 100
+mx-bottom-sheet | sideways, a <button> wider than the view, 40px from its edge
+  as much as the base, or more
+    base: page 0,0, focus true on button at 100..130 of 300 in view, content 0,0, title 100 of 100
+    head: page 0,0, focus true on button at 100..130 of 300 in view, content 0,0, title 100 of 100
+    rule: page 0,0, focus true on button at 100..130 of 300 in view, content 0,0, title 100 of 100
+    upright: page 0,0, focus true on button at 100..130 of 300 in view, content 0,0, title 100 of 100
+mx-side-sheet | sideways, a <button> wider than the view, 40px from its edge
+  as much as the base, or more
+    base: page 0,0, focus true on button at 124..154 of 600 in view, content 0,0, title 100 of 100
+    head: page 0,0, focus true on button at 124..154 of 600 in view, content 0,0, title 100 of 100
+    rule: page 0,0, focus true on button at 124..154 of 600 in view, content 0,0, title 100 of 100
+    upright: page 0,0, focus true on button at 124..154 of 600 in view, content 24,0, title 100 of 100
+mx-bottom-sheet | sideways, a <button> wider than the view, far below it
+  as much as the base, or more
+    base: page 0,0, focus true on button at 135..165 of 300 in view, content 0,1165, title 0 of 100
+    head: page 0,0, focus true on button at 270..300 of 300 in view, content 0,1030, title 0 of 100
+    rule: page 0,0, focus true on button at 270..300 of 300 in view, content 0,1030, title 0 of 100
+    upright: page 0,0, focus true on button at 135..165 of 300 in view, content 0,1165, title 0 of 100
+mx-side-sheet | sideways, a <button> wider than the view, far below it
+  as much as the base, or more
+    base: page 0,0, focus true on button at 285..315 of 600 in view, content 0,1039, title 0 of 100
+    head: page 0,0, focus true on button at 570..600 of 600 in view, content 24,754, title 0 of 100
+    rule: page 0,0, focus true on button at 570..600 of 600 in view, content 24,754, title 0 of 100
+    upright: page 0,0, focus true on button at 285..315 of 600 in view, content 24,1039, title 0 of 100
+mx-bottom-sheet | sideways, a wide element with a <button> beyond the side of the view
+  as much as the base, or more
+    base: page 0,0, focus true on button at 100..130 of 300 in view, content 1708,0, title 100 of 100
+    head: page 0,0, focus true on button at 100..130 of 300 in view, content 1417,0, title 100 of 100
+    rule: page 0,0, focus true on button at 100..130 of 300 in view, content 1417,0, title 100 of 100
+    upright: page 0,0, focus true on button at 100..130 of 300 in view, content 1417,0, title 100 of 100
+mx-side-sheet | sideways, a wide element with a <button> beyond the side of the view
+  as much as the base, or more
+    base: page 0,0, focus true on button at 124..154 of 600 in view, content 1924,0, title 100 of 100
+    head: page 0,0, focus true on button at 124..154 of 600 in view, content 1825,0, title 100 of 100
+    rule: page 0,0, focus true on button at 124..154 of 600 in view, content 1825,0, title 100 of 100
+    upright: page 0,0, focus true on button at 124..154 of 600 in view, content 1825,0, title 100 of 100
+mx-bottom-sheet | sideways, right to left, a <button> beyond the side of the view and far below it
+  as much as the base, or more
+    base: page 0,0, focus true on button at 135..165 of 300 in view, content 0,1165, title 0 of 100
+    head: page 0,0, focus true on button at 270..300 of 300 in view, content 0,1030, title 0 of 100
+    rule: page 0,0, focus true on button at 135..165 of 300 in view, content 0,1165, title 0 of 100
+    upright: page 0,0, focus true on button at 135..165 of 300 in view, content 0,1165, title 0 of 100
+mx-side-sheet | sideways, right to left, a <button> beyond the side of the view and far below it
+  as much as the base, or more
+    base: page 0,0, focus true on button at 285..315 of 600 in view, content 0,1039, title 0 of 100
+    head: page 0,0, focus true on button at 570..600 of 600 in view, content 0,754, title 0 of 100
+    rule: page 0,0, focus true on button at 285..315 of 600 in view, content 0,1039, title 0 of 100
+    upright: page 0,0, focus true on button at 285..315 of 600 in view, content 0,1039, title 0 of 100
+
+# probes/control-in-middle, firefox
+mx-bottom-sheet | again, scrolled by 60px, a title of 100px and the control below it, in view
+  as much as the base, or more
+    base: page 0,0, focus true on button at 40..70 of 300 in view, content 0,60, title 40 of 100
+    rule: page 0,0, focus true on button at 40..70 of 300 in view, content 0,60, title 40 of 100
+mx-side-sheet | again, scrolled by 60px, a title of 100px and the control below it, in view
+  as much as the base, or more
+    base: page 0,0, focus true on button at 64..94 of 600 in view, content 0,60, title 64 of 100
+    rule: page 0,0, focus true on button at 64..94 of 600 in view, content 0,60, title 64 of 100
+mx-bottom-sheet | again, scrolled by 60px, a tall element with the control at its top, in view
+  as much as the base, or more
+    base: page 0,0, focus true on button at 40..70 of 300 in view, content 0,60, title 40 of 100
+    rule: page 0,0, focus true on button at 40..70 of 300 in view, content 0,60, title 40 of 100
+mx-side-sheet | again, scrolled by 60px, a tall element with the control at its top, in view
+  as much as the base, or more
+    base: page 0,0, focus true on button at 64..94 of 600 in view, content 0,60, title 64 of 100
+    rule: page 0,0, focus true on button at 64..94 of 600 in view, content 0,60, title 64 of 100
+mx-bottom-sheet | again, scrolled by 700px, a title of 100px and a <button> below it, out of view
+  as much as the base, or more
+    base: page 0,0, focus true on button at 100..130 of 300 in view, content 0,0, title 100 of 100
+    rule: page 0,0, focus true on button at 100..130 of 300 in view, content 0,0, title 100 of 100
+mx-side-sheet | again, scrolled by 700px, a title of 100px and a <button> below it, out of view
+  as much as the base, or more
+    base: page 0,0, focus true on button at 124..154 of 600 in view, content 0,0, title 100 of 100
+    rule: page 0,0, focus true on button at 124..154 of 600 in view, content 0,0, title 100 of 100
+mx-bottom-sheet | again, scrolled by 700px, a title of 100px and an mx-button below it, out of view
+  as much as the base, or more
+    base: page 0,0, focus true on button at 100..140 of 300 in view, content 0,0, title 100 of 100
+    rule: page 0,0, focus true on button at 100..140 of 300 in view, content 0,0, title 100 of 100
+mx-side-sheet | again, scrolled by 700px, a title of 100px and an mx-button below it, out of view
+  as much as the base, or more
+    base: page 0,0, focus true on button at 124..164 of 600 in view, content 0,0, title 100 of 100
+    rule: page 0,0, focus true on button at 124..164 of 600 in view, content 0,0, title 100 of 100
+mx-bottom-sheet | again, scrolled by 700px, a real <h2> and an mx-text-field below it, out of view
+  as much as the base, or more
+    base: page 0,0, focus true on input at 84.8..108.8 of 300 in view, content 0,0, title 29 of 29
+    rule: page 0,0, focus true on input at 84.8..108.8 of 300 in view, content 0,0, title 29 of 29
+mx-side-sheet | again, scrolled by 700px, a real <h2> and an mx-text-field below it, out of view
+  as much as the base, or more
+    base: page 0,0, focus true on input at 108.8..132.8 of 600 in view, content 0,0, title 29 of 29
+    rule: page 0,0, focus true on input at 108.8..132.8 of 600 in view, content 0,0, title 29 of 29
+mx-bottom-sheet | again, scrolled by 700px, a tall element with the control at its top, out of view
+  as much as the base, or more
+    base: page 0,0, focus true on button at 100..130 of 300 in view, content 0,0, title 100 of 100
+    rule: page 0,0, focus true on button at 100..130 of 300 in view, content 0,0, title 100 of 100
+mx-side-sheet | again, scrolled by 700px, a tall element with the control at its top, out of view
+  as much as the base, or more
+    base: page 0,0, focus true on button at 124..154 of 600 in view, content 0,0, title 100 of 100
+    rule: page 0,0, focus true on button at 124..154 of 600 in view, content 0,0, title 100 of 100
+mx-bottom-sheet | again, scrolled by 700px, the control at 750px, in view
+  as much as the base, or more
+    base: page 0,0, focus true on button at 73..103 of 300 in view, content 0,700, title 0 of 100, part 23
+    rule: page 0,0, focus true on button at 73..103 of 300 in view, content 0,700, title 0 of 100, part 23
+mx-side-sheet | again, scrolled by 700px, the control at 750px, in view
+  as much as the base, or more
+    base: page 0,0, focus true on button at 97..127 of 600 in view, content 0,700, title 0 of 100, part 23
+    rule: page 0,0, focus true on button at 97..127 of 600 in view, content 0,700, title 0 of 100, part 23
+mx-bottom-sheet | the control in view by 0px, in an element that fits
+  as much as the base, or more
+    base: page 0,0, focus true on button at 270..300 of 300 in view, content 0,0, title 100 of 100
+    rule: page 0,0, focus true on button at 270..300 of 300 in view, content 0,0, title 100 of 100
+mx-side-sheet | the control in view by 0px, in an element that fits
+  as much as the base, or more
+    base: page 0,0, focus true on button at 570..600 of 600 in view, content 0,0, title 100 of 100
+    rule: page 0,0, focus true on button at 570..600 of 600 in view, content 0,0, title 100 of 100
+mx-bottom-sheet | the control cut off by 0.4px, in an element that fits
+  as much as the base, or more
+    base: page 0,0, focus true on button at 270.4..300.4 of 300 NOT WHOLLY IN VIEW, content 0,0, title 100 of 100
+    rule: page 0,0, focus true on button at 270..300 of 300 in view, content 0,0.4, title 99.6 of 100
+mx-side-sheet | the control cut off by 0.4px, in an element that fits
+  as much as the base, or more
+    base: page 0,0, focus true on button at 570.4..600.4 of 600 NOT WHOLLY IN VIEW, content 0,0, title 100 of 100
+    rule: page 0,0, focus true on button at 570..600 of 600 in view, content 0,0.4, title 100 of 100
+mx-bottom-sheet | the control cut off by 1px, in an element that fits
+  LESS THAN THE BASE
+    base: page 0,0, focus true on button at 271..301 of 300 NOT WHOLLY IN VIEW, content 0,0, title 100 of 100
+    rule: page 0,0, focus true on button at 270..300 of 300 in view, content 0,1, title 99 of 100
+mx-side-sheet | the control cut off by 1px, in an element that fits
+  as much as the base, or more
+    base: page 0,0, focus true on button at 571..601 of 600 NOT WHOLLY IN VIEW, content 0,0, title 100 of 100
+    rule: page 0,0, focus true on button at 570..600 of 600 in view, content 0,1, title 100 of 100
+mx-bottom-sheet | the control cut off by 15px, in an element that fits
+  as much as the base, or more
+    base: page 0,0, focus true on button at 210..240 of 300 in view, content 0,75, title 25 of 100
+    rule: page 0,0, focus true on button at 270..300 of 300 in view, content 0,15, title 85 of 100
+mx-side-sheet | the control cut off by 15px, in an element that fits
+  as much as the base, or more
+    base: page 0,0, focus true on button at 510..540 of 600 in view, content 0,75, title 49 of 100
+    rule: page 0,0, focus true on button at 570..600 of 600 in view, content 0,15, title 100 of 100
+mx-bottom-sheet | an mx-text-field whose input is cut off by 4px
+  LESS THAN THE BASE
+    base: page 0,0, focus true on input at 280..304 of 300 NOT WHOLLY IN VIEW, content 0,0, title 264 of 264
+    rule: page 0,0, focus true on input at 276..300 of 300 in view, content 0,4, title 260 of 264
+mx-side-sheet | an mx-text-field whose input is cut off by 4px
+  as much as the base, or more
+    base: page 0,0, focus true on input at 580..604 of 600 NOT WHOLLY IN VIEW, content 0,0, title 540 of 540
+    rule: page 0,0, focus true on input at 576..600 of 600 in view, content 0,4, title 540 of 540
+mx-bottom-sheet | the control in view, with a scroll-margin of 80px below it
+  as much as the base, or more
+    base: page 0,0, focus true on button at 135..165 of 300 in view, content 0,75, title 25 of 100
+    rule: page 0,0, focus true on button at 190..220 of 300 in view, content 0,20, title 80 of 100
+mx-side-sheet | the control in view, with a scroll-margin of 80px below it
+  as much as the base, or more
+    base: page 0,0, focus true on button at 285..315 of 600 in view, content 0,225, title 0 of 100
+    rule: page 0,0, focus true on button at 490..520 of 600 in view, content 0,20, title 100 of 100
+mx-bottom-sheet | right to left, a tall element with the control at its top
+  as much as the base, or more
+    base: page 0,0, focus true on button at 100..130 of 300 in view, content 0,0, title 100 of 100
+    rule: page 0,0, focus true on button at 100..130 of 300 in view, content 0,0, title 100 of 100
+mx-side-sheet | right to left, a tall element with the control at its top
+  as much as the base, or more
+    base: page 0,0, focus true on button at 124..154 of 600 in view, content 0,0, title 100 of 100
+    rule: page 0,0, focus true on button at 124..154 of 600 in view, content 0,0, title 100 of 100
+mx-bottom-sheet | right to left, an element wider than the view, the control at its start
+  as much as the base, or more
+    base: page 0,0, focus true on button at 100..130 of 180 in view, content 0,0, title 100 of 100
+    rule: page 0,0, focus true on button at 100..130 of 180 in view, content 0,0, title 100 of 100
+mx-side-sheet | right to left, an element wider than the view, the control at its start
+  as much as the base, or more
+    base: page 0,0, focus true on button at 124..154 of 600 in view, content 0,0, title 100 of 100
+    rule: page 0,0, focus true on button at 124..154 of 600 in view, content 0,0, title 100 of 100
+mx-bottom-sheet | right to left, a far mx-text-field
+  as much as the base, or more
+    base: page 0,0, focus true on input at 138..162 of 300 in view, content 0,1178, title 0 of 100
+    rule: page 0,0, focus true on input at 138..162 of 300 in view, content 0,1178, title 0 of 100
+mx-side-sheet | right to left, a far mx-text-field
+  as much as the base, or more
+    base: page 0,0, focus true on input at 288..312 of 600 in view, content 0,1052, title 0 of 100
+    rule: page 0,0, focus true on input at 288..312 of 600 in view, content 0,1052, title 0 of 100
+mx-bottom-sheet | an element that fits and is in view, the control far down in its scroller
+  as much as the base, or more
+    base: page 0,0, focus true on zz-k33 at 100..250 of 300 in view, content 0,0, title 100 of 100
+    rule: page 0,0, focus true on zz-k34 at 100..250 of 300 in view, content 0,0, title 100 of 100
+mx-side-sheet | an element that fits and is in view, the control far down in its scroller
+  as much as the base, or more
+    base: page 0,0, focus true on zz-k35 at 124..274 of 600 in view, content 0,0, title 100 of 100
+    rule: page 0,0, focus true on zz-k36 at 124..274 of 600 in view, content 0,0, title 100 of 100
+mx-bottom-sheet | an element that reaches below the view, the control far down in its scroller, still in view
+  as much as the base, or more
+    base: page 0,0, focus true on div at 100..220 of 300 in view, content 0,0, title 100 of 100
+    rule: page 0,0, focus true on div at 100..220 of 300 in view, content 0,0, title 100 of 100
+mx-side-sheet | an element that reaches below the view, the control far down in its scroller, still in view
+  as much as the base, or more
+    base: page 0,0, focus true on div at 124..244 of 600 in view, content 0,0, title 100 of 100
+    rule: page 0,0, focus true on div at 124..244 of 600 in view, content 0,0, title 100 of 100
+mx-bottom-sheet | a window of 400px, a real <h2>, a tall element with an mx-button at its top
+  as much as the base, or more
+    base: page 0,0, focus true on button at 68.8..108.8 of 300 in view, content 0,0, title 29 of 29
+    rule: page 0,0, focus true on button at 68.8..108.8 of 300 in view, content 0,0, title 29 of 29
+mx-side-sheet | a window of 400px, a real <h2>, a tall element with an mx-button at its top
+  as much as the base, or more
+    base: page 0,0, focus true on button at 92.8..132.8 of 600 in view, content 0,0, title 29 of 29
+    rule: page 0,0, focus true on button at 92.8..132.8 of 600 in view, content 0,0, title 29 of 29
+mx-bottom-sheet | title, element that fits, its lower part below the view, <button> at its end
+  as much as the base, or more
+    base: page 0,0, focus true on button at 135..165 of 300 in view, content 0,195, title 0 of 100
+    rule: page 0,0, focus true on button at 135..165 of 300 in view, content 0,195, title 0 of 100
+mx-side-sheet | title, element that fits, its lower part below the view, <button> at its end
+  as much as the base, or more
+    base: page 0,0, focus true on button at 285..315 of 600 in view, content 0,299, title 0 of 100
+    rule: page 0,0, focus true on button at 570..600 of 600 in view, content 0,14, title 100 of 100
+mx-bottom-sheet | title, tall, mx-button just below the view
+  as much as the base, or more
+    base: page 0,0, focus true on button at 130..170 of 300 in view, content 0,220, title 0 of 150
+    rule: page 0,0, focus true on button at 130..170 of 300 in view, content 0,220, title 0 of 150
+mx-side-sheet | title, tall, mx-button just below the view
+  as much as the base, or more
+    base: page 0,0, focus true on button at 280..320 of 600 in view, content 0,344, title 0 of 150
+    rule: page 0,0, focus true on button at 280..320 of 600 in view, content 0,344, title 0 of 150
+mx-bottom-sheet | title, a <button> 10px below the view
+  as much as the base, or more
+    base: page 0,0, focus true on button at 135..165 of 300 in view, content 0,175, title 0 of 100
+    rule: page 0,0, focus true on button at 135..165 of 300 in view, content 0,175, title 0 of 100
+mx-side-sheet | title, a <button> 10px below the view
+  as much as the base, or more
+    base: page 0,0, focus true on button at 544..574 of 600 in view, content 0,0, title 100 of 100
+    rule: page 0,0, focus true on button at 544..574 of 600 in view, content 0,0, title 100 of 100
+mx-bottom-sheet | title, text that takes focus, 1200px
+  as much as the base, or more
+    base: page 0,0, focus true on div at 100..1300 of 300 NOT WHOLLY IN VIEW, content 0,0, title 100 of 100
+    rule: page 0,0, focus true on div at 100..1300 of 300 NOT WHOLLY IN VIEW, content 0,0, title 100 of 100
+mx-side-sheet | title, text that takes focus, 1200px
+  as much as the base, or more
+    base: page 0,0, focus true on div at 124..1324 of 600 NOT WHOLLY IN VIEW, content 0,0, title 100 of 100
+    rule: page 0,0, focus true on div at 124..1324 of 600 NOT WHOLLY IN VIEW, content 0,0, title 100 of 100
+mx-bottom-sheet | far text that takes focus, 1200px
+  as much as the base, or more
+    base: page 0,0, focus true on div at -450..750 of 300 NOT WHOLLY IN VIEW, content 0,1750, title 0 of 100
+    rule: page 0,0, focus true on div at 0..1200 of 300 NOT WHOLLY IN VIEW, content 0,1300, title 0 of 100
+mx-side-sheet | far text that takes focus, 1200px
+  as much as the base, or more
+    base: page 0,0, focus true on div at -300..900 of 600 NOT WHOLLY IN VIEW, content 0,1624, title 0 of 100
+    rule: page 0,0, focus true on div at 0..1200 of 600 NOT WHOLLY IN VIEW, content 0,1324, title 0 of 100
+mx-bottom-sheet | again, scrolled by 2000px, text that takes focus, 1200px, out of view
+  as much as the base, or more
+    base: page 0,0, focus true on div at -450..750 of 300 NOT WHOLLY IN VIEW, content 0,550, title 0 of 100
+    rule: page 0,0, focus true on div at -900..300 of 300 NOT WHOLLY IN VIEW, content 0,1000, title 0 of 100
+mx-side-sheet | again, scrolled by 2000px, text that takes focus, 1200px, out of view
+  as much as the base, or more
+    base: page 0,0, focus true on div at -300..900 of 600 NOT WHOLLY IN VIEW, content 0,424, title 0 of 100
+    rule: page 0,0, focus true on div at -600..600 of 600 NOT WHOLLY IN VIEW, content 0,724, title 0 of 100
+mx-bottom-sheet | far <input value> with a selection
+  as much as the base, or more
+    base: page 0,0, focus true on input at 138.5..161.5 of 300 in view, content 0,1184.5, title 0 of 100, part 23
+    rule: page 0,0, focus true on input at 138.5..161.5 of 300 in view, content 0,1184.5, title 0 of 100, part 23
+mx-side-sheet | far <input value> with a selection
+  as much as the base, or more
+    base: page 0,0, focus true on input at 288.5..311.5 of 600 in view, content 0,1058.5, title 0 of 100, part 23
+    rule: page 0,0, focus true on input at 288.5..311.5 of 600 in view, content 0,1058.5, title 0 of 100, part 23
+mx-bottom-sheet | far mx-text-field with a selection
+  as much as the base, or more
+    base: page 0,0, focus true on input at 138..162 of 300 in view, content 0,1201, title 0 of 100, part 23
+    rule: page 0,0, focus true on input at 138..162 of 300 in view, content 0,1201, title 0 of 100, part 23
+mx-side-sheet | far mx-text-field with a selection
+  as much as the base, or more
+    base: page 0,0, focus true on input at 288..312 of 600 in view, content 0,1075, title 0 of 100, part 23
+    rule: page 0,0, focus true on input at 288..312 of 600 in view, content 0,1075, title 0 of 100, part 23
+mx-bottom-sheet | far mx-button under a part heading
+  as much as the base, or more
+    base: page 0,0, focus true on button at 130..170 of 300 in view, content 0,1193, title 0 of 100, part 23
+    rule: page 0,0, focus true on button at 130..170 of 300 in view, content 0,1193, title 0 of 100, part 23
+mx-side-sheet | far mx-button under a part heading
+  as much as the base, or more
+    base: page 0,0, focus true on button at 280..320 of 600 in view, content 0,1067, title 0 of 100, part 23
+    rule: page 0,0, focus true on button at 280..320 of 600 in view, content 0,1067, title 0 of 100, part 23
+mx-bottom-sheet | far mx-search-bar
+  as much as the base, or more
+    base: page 0,0, focus true on button at 122..178 of 300 in view, content 0,1178, title 0 of 100
+    rule: page 0,0, focus true on button at 122..178 of 300 in view, content 0,1178, title 0 of 100
+mx-side-sheet | far mx-search-bar
+  as much as the base, or more
+    base: page 0,0, focus true on button at 272..328 of 600 in view, content 0,1052, title 0 of 100
+    rule: page 0,0, focus true on button at 272..328 of 600 in view, content 0,1052, title 0 of 100
+mx-bottom-sheet | far mx-multiline-text-field with a supporting text
+  as much as the base, or more
+    base: page 0,0, focus true on textarea at 138..162 of 300 in view, content 0,1178, title 0 of 100
+    rule: page 0,0, focus true on textarea at 138..162 of 300 in view, content 0,1178, title 0 of 100
+mx-side-sheet | far mx-multiline-text-field with a supporting text
+  as much as the base, or more
+    base: page 0,0, focus true on textarea at 288..312 of 600 in view, content 0,1052, title 0 of 100
+    rule: page 0,0, focus true on textarea at 288..312 of 600 in view, content 0,1052, title 0 of 100
+mx-bottom-sheet | an mx-button as the last element, far below
+  as much as the base, or more
+    base: page 0,0, focus true on button at 256..296 of 300 in view, content 0,1044, title 0 of 100
+    rule: page 0,0, focus true on button at 256..296 of 300 in view, content 0,1044, title 0 of 100
+mx-side-sheet | an mx-button as the last element, far below
+  as much as the base, or more
+    base: page 0,0, focus true on button at 556..596 of 600 in view, content 0,768, title 0 of 100
+    rule: page 0,0, focus true on button at 556..596 of 600 in view, content 0,768, title 0 of 100
+mx-bottom-sheet | tall, mx-text-field at 900px
+  as much as the base, or more
+    base: page 0,0, focus true on input at 138..162 of 300 in view, content 0,878, title 0 of 100
+    rule: page 0,0, focus true on input at 138..162 of 300 in view, content 0,878, title 0 of 100
+mx-side-sheet | tall, mx-text-field at 900px
+  as much as the base, or more
+    base: page 0,0, focus true on input at 288..312 of 600 in view, content 0,752, title 0 of 100
+    rule: page 0,0, focus true on input at 288..312 of 600 in view, content 0,752, title 0 of 100
+mx-bottom-sheet | element that fits with a scroller of its own, <button> far down in it, partly below the view
+  LESS THAN THE BASE
+    base: page 0,0, focus true on zz-k57 at 100..350 of 300 NOT WHOLLY IN VIEW, content 0,0, title 100 of 100
+    rule: page 0,0, focus true on zz-k58 at 50..300 of 300 in view, content 0,50, title 50 of 100
+mx-side-sheet | element that fits with a scroller of its own, <button> far down in it, partly below the view
+  as much as the base, or more
+    base: page 0,0, focus true on zz-k59 at 124..624 of 600 NOT WHOLLY IN VIEW, content 0,0, title 100 of 100
+    rule: page 0,0, focus true on zz-k60 at 100..600 of 600 in view, content 0,24, title 100 of 100
+mx-bottom-sheet | element wider than the view, <button> at its start
+  as much as the base, or more
+    base: page 0,0, focus true on button at 100..130 of 180 in view, content 0,0, title 100 of 100
+    rule: page 0,0, focus true on button at 100..130 of 180 in view, content 0,0, title 100 of 100
+mx-side-sheet | element wider than the view, <button> at its start
+  as much as the base, or more
+    base: page 0,0, focus true on button at 124..154 of 600 in view, content 0,0, title 100 of 100
+    rule: page 0,0, focus true on button at 124..154 of 600 in view, content 0,0, title 100 of 100
+mx-bottom-sheet | again, scrolled by 700px, a real <h2> and an <input value> with a selection, out of view
+  as much as the base, or more
+    base: page 0,0, focus true on input at 68.8..91.8 of 300 in view, content 0,0, title 29 of 29
+    rule: page 0,0, focus true on input at 68.8..91.8 of 300 in view, content 0,0, title 29 of 29
+mx-side-sheet | again, scrolled by 700px, a real <h2> and an <input value> with a selection, out of view
+  as much as the base, or more
+    base: page 0,0, focus true on input at 92.8..115.8 of 600 in view, content 0,0, title 29 of 29
+    rule: page 0,0, focus true on input at 92.8..115.8 of 600 in view, content 0,0, title 29 of 29
+mx-side-sheet | an action, with a long text
+  as much as the base, or more
+    base: page 0,0, focus true on button at 548.5..571.5 of 528 NOT WHOLLY IN VIEW, content 0,0, title 100 of 100
+    rule: page 0,0, focus true on button at 548.5..571.5 of 528 NOT WHOLLY IN VIEW, content 0,0, title 100 of 100
+mx-side-sheet | a close button, with a long text
+  as much as the base, or more
+    base: page 0,0, focus true on button at -47.5..-24.5 of 528 NOT WHOLLY IN VIEW, content 0,0, title 100 of 100
+    rule: page 0,0, focus true on button at -47.5..-24.5 of 528 NOT WHOLLY IN VIEW, content 0,0, title 100 of 100
+mx-bottom-sheet | a real <h2>, then mx-text-field
+  as much as the base, or more
+    base: page 0,0, focus true on input at 84.8..108.8 of 300 in view, content 0,0, title 29 of 29
+    rule: page 0,0, focus true on input at 84.8..108.8 of 300 in view, content 0,0, title 29 of 29
+mx-side-sheet | a real <h2>, then mx-text-field
+  as much as the base, or more
+    base: page 0,0, focus true on input at 108.8..132.8 of 600 in view, content 0,0, title 29 of 29
+    rule: page 0,0, focus true on input at 108.8..132.8 of 600 in view, content 0,0, title 29 of 29
+mx-bottom-sheet | a real <h2>, then mx-multiline-text-field
+  as much as the base, or more
+    base: page 0,0, focus true on textarea at 84.8..108.8 of 300 in view, content 0,0, title 29 of 29
+    rule: page 0,0, focus true on textarea at 84.8..108.8 of 300 in view, content 0,0, title 29 of 29
+mx-side-sheet | a real <h2>, then mx-multiline-text-field
+  as much as the base, or more
+    base: page 0,0, focus true on textarea at 108.8..132.8 of 600 in view, content 0,0, title 29 of 29
+    rule: page 0,0, focus true on textarea at 108.8..132.8 of 600 in view, content 0,0, title 29 of 29
+mx-bottom-sheet | a real <h2>, then mx-search-bar
+  as much as the base, or more
+    base: page 0,0, focus true on button at 68.8..124.8 of 300 in view, content 0,0, title 29 of 29
+    rule: page 0,0, focus true on button at 68.8..124.8 of 300 in view, content 0,0, title 29 of 29
+mx-side-sheet | a real <h2>, then mx-search-bar
+  as much as the base, or more
+    base: page 0,0, focus true on button at 92.8..148.8 of 600 in view, content 0,0, title 29 of 29
+    rule: page 0,0, focus true on button at 92.8..148.8 of 600 in view, content 0,0, title 29 of 29
+mx-bottom-sheet | a real <h2>, then mx-button
+  as much as the base, or more
+    base: page 0,0, focus true on button at 68.8..108.8 of 300 in view, content 0,0, title 29 of 29
+    rule: page 0,0, focus true on button at 68.8..108.8 of 300 in view, content 0,0, title 29 of 29
+mx-side-sheet | a real <h2>, then mx-button
+  as much as the base, or more
+    base: page 0,0, focus true on button at 92.8..132.8 of 600 in view, content 0,0, title 29 of 29
+    rule: page 0,0, focus true on button at 92.8..132.8 of 600 in view, content 0,0, title 29 of 29
+mx-bottom-sheet | a real <h2>, then mx-checkbox
+  as much as the base, or more
+    base: page 0,0, focus true on mx-checkbox at 68.8..108.8 of 300 in view, content 0,0, title 29 of 29
+    rule: page 0,0, focus true on mx-checkbox at 68.8..108.8 of 300 in view, content 0,0, title 29 of 29
+mx-side-sheet | a real <h2>, then mx-checkbox
+  as much as the base, or more
+    base: page 0,0, focus true on mx-checkbox at 92.8..132.8 of 600 in view, content 0,0, title 29 of 29
+    rule: page 0,0, focus true on mx-checkbox at 92.8..132.8 of 600 in view, content 0,0, title 29 of 29
+mx-bottom-sheet | a real <h2>, then mx-switch
+  as much as the base, or more
+    base: page 0,0, focus true on mx-switch at 68.8..100.8 of 300 in view, content 0,0, title 29 of 29
+    rule: page 0,0, focus true on mx-switch at 68.8..100.8 of 300 in view, content 0,0, title 29 of 29
+mx-side-sheet | a real <h2>, then mx-switch
+  as much as the base, or more
+    base: page 0,0, focus true on mx-switch at 92.8..124.8 of 600 in view, content 0,0, title 29 of 29
+    rule: page 0,0, focus true on mx-switch at 92.8..124.8 of 600 in view, content 0,0, title 29 of 29
+mx-bottom-sheet | a real <h2>, then mx-slider
+  as much as the base, or more
+    base: page 0,0, focus true on input at 66.8..114.8 of 300 in view, content 0,0, title 29 of 29
+    rule: page 0,0, focus true on input at 66.8..114.8 of 300 in view, content 0,0, title 29 of 29
+mx-side-sheet | a real <h2>, then mx-slider
+  as much as the base, or more
+    base: page 0,0, focus true on input at 90.8..138.8 of 600 in view, content 0,0, title 29 of 29
+    rule: page 0,0, focus true on input at 90.8..138.8 of 600 in view, content 0,0, title 29 of 29
+mx-bottom-sheet | a real <h2>, then mx-radio
+  as much as the base, or more
+    base: page 0,0, focus true on mx-radio at 68.8..108.8 of 300 in view, content 0,0, title 29 of 29
+    rule: page 0,0, focus true on mx-radio at 68.8..108.8 of 300 in view, content 0,0, title 29 of 29
+mx-side-sheet | a real <h2>, then mx-radio
+  as much as the base, or more
+    base: page 0,0, focus true on mx-radio at 92.8..132.8 of 600 in view, content 0,0, title 29 of 29
+    rule: page 0,0, focus true on mx-radio at 92.8..132.8 of 600 in view, content 0,0, title 29 of 29
+mx-bottom-sheet | a real <h2>, then mx-filter-chip
+  as much as the base, or more
+    base: page 0,0, focus true on button at 68.8..100.8 of 300 in view, content 0,0, title 29 of 29
+    rule: page 0,0, focus true on button at 68.8..100.8 of 300 in view, content 0,0, title 29 of 29
+mx-side-sheet | a real <h2>, then mx-filter-chip
+  as much as the base, or more
+    base: page 0,0, focus true on button at 92.8..124.8 of 600 in view, content 0,0, title 29 of 29
+    rule: page 0,0, focus true on button at 92.8..124.8 of 600 in view, content 0,0, title 29 of 29
+mx-bottom-sheet | a real <h2>, then mx-list
+  as much as the base, or more
+    base: page 0,0, focus false on dialog at 0..300 of 300 in view, content 0,0, title 29 of 29
+    rule: page 0,0, focus false on dialog at 0..300 of 300 in view, content 0,0, title 29 of 29
+mx-side-sheet | a real <h2>, then mx-list
+  as much as the base, or more
+    base: page 0,0, focus false on dialog at 0..600 of 600 in view, content 0,0, title 29 of 29
+    rule: page 0,0, focus false on dialog at 0..600 of 600 in view, content 0,0, title 29 of 29
+mx-bottom-sheet | a real <h2>, then mx-list-button-item
+  as much as the base, or more
+    base: page 0,0, focus true on button at 68.8..124.8 of 300 in view, content 0,0, title 29 of 29
+    rule: page 0,0, focus true on button at 68.8..124.8 of 300 in view, content 0,0, title 29 of 29
+mx-side-sheet | a real <h2>, then mx-list-button-item
+  as much as the base, or more
+    base: page 0,0, focus true on button at 92.8..148.8 of 600 in view, content 0,0, title 29 of 29
+    rule: page 0,0, focus true on button at 92.8..148.8 of 600 in view, content 0,0, title 29 of 29
+mx-bottom-sheet | a real <h2>, then mx-select
+  as much as the base, or more
+    base: page 0,0, focus true on mx-select at 68.8..124.8 of 300 in view, content 0,0, title 29 of 29
+    rule: page 0,0, focus true on mx-select at 68.8..124.8 of 300 in view, content 0,0, title 29 of 29
+mx-side-sheet | a real <h2>, then mx-select
+  as much as the base, or more
+    base: page 0,0, focus true on mx-select at 92.8..148.8 of 600 in view, content 0,0, title 29 of 29
+    rule: page 0,0, focus true on mx-select at 92.8..148.8 of 600 in view, content 0,0, title 29 of 29
+mx-bottom-sheet | a real <h2>, then textarea of 700px
+  as much as the base, or more
+    base: page 0,0, focus true on textarea at 68.8..776.8 of 300 NOT WHOLLY IN VIEW, content 0,0, title 29 of 29
+    rule: page 0,0, focus true on textarea at 68.8..776.8 of 300 NOT WHOLLY IN VIEW, content 0,0, title 29 of 29
+mx-side-sheet | a real <h2>, then textarea of 700px
+  as much as the base, or more
+    base: page 0,0, focus true on textarea at 92.8..800.8 of 600 NOT WHOLLY IN VIEW, content 0,0, title 29 of 29
+    rule: page 0,0, focus true on textarea at 92.8..800.8 of 600 NOT WHOLLY IN VIEW, content 0,0, title 29 of 29
+mx-bottom-sheet | a real <h2>, then contenteditable of 700px
+  as much as the base, or more
+    base: page 0,0, focus true on div at 68.8..768.8 of 300 NOT WHOLLY IN VIEW, content 0,0, title 29 of 29
+    rule: page 0,0, focus true on div at 68.8..768.8 of 300 NOT WHOLLY IN VIEW, content 0,0, title 29 of 29
+mx-side-sheet | a real <h2>, then contenteditable of 700px
+  as much as the base, or more
+    base: page 0,0, focus true on div at 92.8..792.8 of 600 NOT WHOLLY IN VIEW, content 0,0, title 29 of 29
+    rule: page 0,0, focus true on div at 92.8..792.8 of 600 NOT WHOLLY IN VIEW, content 0,0, title 29 of 29
+
+# probes/control-in-middle -t sideways, firefox
+mx-bottom-sheet | sideways, a <button> beyond the side of the view
+  as much as the base, or more
+    base: page 0,0, focus true on button at 100..130 of 300 in view, content 0,0, title 100 of 100
+    head: page 0,0, focus true on button at 100..130 of 300 in view, content 0,0, title 100 of 100
+    rule: page 0,0, focus true on button at 100..130 of 300 in view, content 0,0, title 100 of 100
+    upright: page 0,0, focus true on button at 100..130 of 300 in view, content 0,0, title 100 of 100
+mx-side-sheet | sideways, a <button> beyond the side of the view
+  as much as the base, or more
+    base: page 0,0, focus true on button at 124..154 of 600 in view, content 0,0, title 100 of 100
+    head: page 0,0, focus true on button at 124..154 of 600 in view, content 0,0, title 100 of 100
+    rule: page 0,0, focus true on button at 124..154 of 600 in view, content 0,0, title 100 of 100
+    upright: page 0,0, focus true on button at 124..154 of 600 in view, content 0,0, title 100 of 100
+mx-bottom-sheet | sideways, a <button> beyond the side of the view and far below it
+  as much as the base, or more
+    base: page 0,0, focus true on button at 135..165 of 300 in view, content 0,1165, title 0 of 100
+    head: page 0,0, focus true on button at 270..300 of 300 in view, content 0,1030, title 0 of 100
+    rule: page 0,0, focus true on button at 135..165 of 300 in view, content 0,1165, title 0 of 100
+    upright: page 0,0, focus true on button at 135..165 of 300 in view, content 0,1165, title 0 of 100
+mx-side-sheet | sideways, a <button> beyond the side of the view and far below it
+  as much as the base, or more
+    base: page 0,0, focus true on button at 285..315 of 600 in view, content 0,1039, title 0 of 100
+    head: page 0,0, focus true on button at 570..600 of 600 in view, content 0,754, title 0 of 100
+    rule: page 0,0, focus true on button at 285..315 of 600 in view, content 0,1039, title 0 of 100
+    upright: page 0,0, focus true on button at 285..315 of 600 in view, content 0,1039, title 0 of 100
+mx-bottom-sheet | sideways, a <button> wider than the view, 40px from its edge
+  as much as the base, or more
+    base: page 0,0, focus true on button at 100..130 of 300 in view, content 0,0, title 100 of 100
+    head: page 0,0, focus true on button at 100..130 of 300 in view, content 0,0, title 100 of 100
+    rule: page 0,0, focus true on button at 100..130 of 300 in view, content 0,0, title 100 of 100
+    upright: page 0,0, focus true on button at 100..130 of 300 in view, content 0,0, title 100 of 100
+mx-side-sheet | sideways, a <button> wider than the view, 40px from its edge
+  as much as the base, or more
+    base: page 0,0, focus true on button at 124..154 of 600 in view, content 0,0, title 100 of 100
+    head: page 0,0, focus true on button at 124..154 of 600 in view, content 0,0, title 100 of 100
+    rule: page 0,0, focus true on button at 124..154 of 600 in view, content 0,0, title 100 of 100
+    upright: page 0,0, focus true on button at 124..154 of 600 in view, content 24,0, title 100 of 100
+mx-bottom-sheet | sideways, a <button> wider than the view, far below it
+  as much as the base, or more
+    base: page 0,0, focus true on button at 135..165 of 300 in view, content 0,1165, title 0 of 100
+    head: page 0,0, focus true on button at 270..300 of 300 in view, content 0,1030, title 0 of 100
+    rule: page 0,0, focus true on button at 270..300 of 300 in view, content 0,1030, title 0 of 100
+    upright: page 0,0, focus true on button at 135..165 of 300 in view, content 0,1165, title 0 of 100
+mx-side-sheet | sideways, a <button> wider than the view, far below it
+  as much as the base, or more
+    base: page 0,0, focus true on button at 285..315 of 600 in view, content 0,1039, title 0 of 100
+    head: page 0,0, focus true on button at 570..600 of 600 in view, content 24,754, title 0 of 100
+    rule: page 0,0, focus true on button at 570..600 of 600 in view, content 24,754, title 0 of 100
+    upright: page 0,0, focus true on button at 285..315 of 600 in view, content 24,1039, title 0 of 100
+mx-bottom-sheet | sideways, a wide element with a <button> beyond the side of the view
+  as much as the base, or more
+    base: page 0,0, focus true on button at 100..130 of 300 in view, content 1705.4,0, title 100 of 100
+    head: page 0,0, focus true on button at 100..130 of 300 in view, content 1410.8,0, title 100 of 100
+    rule: page 0,0, focus true on button at 100..130 of 300 in view, content 1410.8,0, title 100 of 100
+    upright: page 0,0, focus true on button at 100..130 of 300 in view, content 1410.8,0, title 100 of 100
+mx-side-sheet | sideways, a wide element with a <button> beyond the side of the view
+  as much as the base, or more
+    base: page 0,0, focus true on button at 124..154 of 600 in view, content 1921.4,0, title 100 of 100
+    head: page 0,0, focus true on button at 124..154 of 600 in view, content 1818.8,0, title 100 of 100
+    rule: page 0,0, focus true on button at 124..154 of 600 in view, content 1818.8,0, title 100 of 100
+    upright: page 0,0, focus true on button at 124..154 of 600 in view, content 1818.8,0, title 100 of 100
+mx-bottom-sheet | sideways, right to left, a <button> beyond the side of the view and far below it
+  as much as the base, or more
+    base: page 0,0, focus true on button at 135..165 of 300 in view, content 0,1165, title 0 of 100
+    head: page 0,0, focus true on button at 270..300 of 300 in view, content 0,1030, title 0 of 100
+    rule: page 0,0, focus true on button at 135..165 of 300 in view, content 0,1165, title 0 of 100
+    upright: page 0,0, focus true on button at 135..165 of 300 in view, content 0,1165, title 0 of 100
+mx-side-sheet | sideways, right to left, a <button> beyond the side of the view and far below it
+  as much as the base, or more
+    base: page 0,0, focus true on button at 285..315 of 600 in view, content 0,1039, title 0 of 100
+    head: page 0,0, focus true on button at 570..600 of 600 in view, content 0,754, title 0 of 100
+    rule: page 0,0, focus true on button at 285..315 of 600 in view, content 0,1039, title 0 of 100
+    upright: page 0,0, focus true on button at 285..315 of 600 in view, content 0,1039, title 0 of 100
+
+# probes/control-in-middle, webkit
+mx-bottom-sheet | again, scrolled by 60px, a title of 100px and the control below it, in view
+  as much as the base, or more
+    base: page 0,0, focus true on button at 40..70 of 300 in view, content 0,60, title 40 of 100
+    rule: page 0,0, focus true on button at 40..70 of 300 in view, content 0,60, title 40 of 100
+mx-side-sheet | again, scrolled by 60px, a title of 100px and the control below it, in view
+  as much as the base, or more
+    base: page 0,0, focus true on button at 64..94 of 600 in view, content 0,60, title 64 of 100
+    rule: page 0,0, focus true on button at 64..94 of 600 in view, content 0,60, title 64 of 100
+mx-bottom-sheet | again, scrolled by 60px, a tall element with the control at its top, in view
+  as much as the base, or more
+    base: page 0,0, focus true on button at 40..70 of 300 in view, content 0,60, title 40 of 100
+    rule: page 0,0, focus true on button at 40..70 of 300 in view, content 0,60, title 40 of 100
+mx-side-sheet | again, scrolled by 60px, a tall element with the control at its top, in view
+  as much as the base, or more
+    base: page 0,0, focus true on button at 64..94 of 600 in view, content 0,60, title 64 of 100
+    rule: page 0,0, focus true on button at 64..94 of 600 in view, content 0,60, title 64 of 100
+mx-bottom-sheet | again, scrolled by 700px, a title of 100px and a <button> below it, out of view
+  as much as the base, or more
+    base: page 0,0, focus true on button at 100..130 of 300 in view, content 0,0, title 100 of 100
+    rule: page 0,0, focus true on button at 100..130 of 300 in view, content 0,0, title 100 of 100
+mx-side-sheet | again, scrolled by 700px, a title of 100px and a <button> below it, out of view
+  as much as the base, or more
+    base: page 0,0, focus true on button at 124..154 of 600 in view, content 0,0, title 100 of 100
+    rule: page 0,0, focus true on button at 124..154 of 600 in view, content 0,0, title 100 of 100
+mx-bottom-sheet | again, scrolled by 700px, a title of 100px and an mx-button below it, out of view
+  as much as the base, or more
+    base: page 0,0, focus false on dialog at 0..300 of 300 in view, content 0,700, title 0 of 100
+    rule: page 0,0, focus false on dialog at 0..300 of 300 in view, content 0,700, title 0 of 100
+mx-side-sheet | again, scrolled by 700px, a title of 100px and an mx-button below it, out of view
+  as much as the base, or more
+    base: page 0,0, focus false on dialog at 0..600 of 600 in view, content 0,700, title 0 of 100
+    rule: page 0,0, focus false on dialog at 0..600 of 600 in view, content 0,700, title 0 of 100
+mx-bottom-sheet | again, scrolled by 700px, a real <h2> and an mx-text-field below it, out of view
+  as much as the base, or more
+    base: page 0,0, focus true on input at -1.2..22.8 of 300 NOT WHOLLY IN VIEW, content 0,85, title 0 of 28
+    rule: page 0,0, focus true on input at 83.8..107.8 of 300 in view, content 0,0, title 28 of 28
+mx-side-sheet | again, scrolled by 700px, a real <h2> and an mx-text-field below it, out of view
+  as much as the base, or more
+    base: page 0,0, focus true on input at -2.2..21.8 of 600 NOT WHOLLY IN VIEW, content 0,110, title 0 of 28
+    rule: page 0,0, focus true on input at 107.8..131.8 of 600 in view, content 0,0, title 28 of 28
+mx-bottom-sheet | again, scrolled by 700px, a tall element with the control at its top, out of view
+  as much as the base, or more
+    base: page 0,0, focus true on button at 100..130 of 300 in view, content 0,0, title 100 of 100
+    rule: page 0,0, focus true on button at 100..130 of 300 in view, content 0,0, title 100 of 100
+mx-side-sheet | again, scrolled by 700px, a tall element with the control at its top, out of view
+  as much as the base, or more
+    base: page 0,0, focus true on button at 124..154 of 600 in view, content 0,0, title 100 of 100
+    rule: page 0,0, focus true on button at 124..154 of 600 in view, content 0,0, title 100 of 100
+mx-bottom-sheet | again, scrolled by 700px, the control at 750px, in view
+  as much as the base, or more
+    base: page 0,0, focus true on button at 72..102 of 300 in view, content 0,700, title 0 of 100, part 22
+    rule: page 0,0, focus true on button at 72..102 of 300 in view, content 0,700, title 0 of 100, part 22
+mx-side-sheet | again, scrolled by 700px, the control at 750px, in view
+  as much as the base, or more
+    base: page 0,0, focus true on button at 96..126 of 600 in view, content 0,700, title 0 of 100, part 22
+    rule: page 0,0, focus true on button at 96..126 of 600 in view, content 0,700, title 0 of 100, part 22
+mx-bottom-sheet | the control in view by 0px, in an element that fits
+  as much as the base, or more
+    base: page 0,0, focus true on button at 270..300 of 300 in view, content 0,0, title 100 of 100
+    rule: page 0,0, focus true on button at 270..300 of 300 in view, content 0,0, title 100 of 100
+mx-side-sheet | the control in view by 0px, in an element that fits
+  as much as the base, or more
+    base: page 0,0, focus true on button at 570..600 of 600 in view, content 0,0, title 100 of 100
+    rule: page 0,0, focus true on button at 570..600 of 600 in view, content 0,0, title 100 of 100
+mx-bottom-sheet | the control cut off by 0.4px, in an element that fits
+  as much as the base, or more
+    base: page 0,0, focus true on button at 270.4..300.4 of 300 NOT WHOLLY IN VIEW, content 0,0, title 100 of 100
+    rule: page 0,0, focus true on button at 270.4..300.4 of 300 NOT WHOLLY IN VIEW, content 0,0, title 100 of 100
+mx-side-sheet | the control cut off by 0.4px, in an element that fits
+  as much as the base, or more
+    base: page 0,0, focus true on button at 570.4..600.4 of 600 NOT WHOLLY IN VIEW, content 0,0, title 100 of 100
+    rule: page 0,0, focus true on button at 570.4..600.4 of 600 NOT WHOLLY IN VIEW, content 0,0, title 100 of 100
+mx-bottom-sheet | the control cut off by 1px, in an element that fits
+  as much as the base, or more
+    base: page 0,0, focus true on button at 270..300 of 300 in view, content 0,1, title 99 of 100
+    rule: page 0,0, focus true on button at 270..300 of 300 in view, content 0,1, title 99 of 100
+mx-side-sheet | the control cut off by 1px, in an element that fits
+  as much as the base, or more
+    base: page 0,0, focus true on button at 570..600 of 600 in view, content 0,1, title 100 of 100
+    rule: page 0,0, focus true on button at 570..600 of 600 in view, content 0,1, title 100 of 100
+mx-bottom-sheet | the control cut off by 15px, in an element that fits
+  as much as the base, or more
+    base: page 0,0, focus true on button at 270..300 of 300 in view, content 0,15, title 85 of 100
+    rule: page 0,0, focus true on button at 270..300 of 300 in view, content 0,15, title 85 of 100
+mx-side-sheet | the control cut off by 15px, in an element that fits
+  as much as the base, or more
+    base: page 0,0, focus true on button at 570..600 of 600 in view, content 0,15, title 100 of 100
+    rule: page 0,0, focus true on button at 570..600 of 600 in view, content 0,15, title 100 of 100
+mx-bottom-sheet | an mx-text-field whose input is cut off by 4px
+  LESS THAN THE BASE
+    base: page 0,0, focus true on input at 278..302 of 300 NOT WHOLLY IN VIEW, content 0,2, title 262 of 264
+    rule: page 0,0, focus true on input at 276..300 of 300 in view, content 0,4, title 260 of 264
+mx-side-sheet | an mx-text-field whose input is cut off by 4px
+  as much as the base, or more
+    base: page 0,0, focus true on input at 578..602 of 600 NOT WHOLLY IN VIEW, content 0,2, title 540 of 540
+    rule: page 0,0, focus true on input at 576..600 of 600 in view, content 0,4, title 540 of 540
+mx-bottom-sheet | the control in view, with a scroll-margin of 80px below it
+  as much as the base, or more
+    base: page 0,0, focus true on button at 190..220 of 300 in view, content 0,20, title 80 of 100
+    rule: page 0,0, focus true on button at 190..220 of 300 in view, content 0,20, title 80 of 100
+mx-side-sheet | the control in view, with a scroll-margin of 80px below it
+  as much as the base, or more
+    base: page 0,0, focus true on button at 490..520 of 600 in view, content 0,20, title 100 of 100
+    rule: page 0,0, focus true on button at 490..520 of 600 in view, content 0,20, title 100 of 100
+mx-bottom-sheet | right to left, a tall element with the control at its top
+  as much as the base, or more
+    base: page 0,0, focus true on button at 100..130 of 300 in view, content 0,0, title 100 of 100
+    rule: page 0,0, focus true on button at 100..130 of 300 in view, content 0,0, title 100 of 100
+mx-side-sheet | right to left, a tall element with the control at its top
+  as much as the base, or more
+    base: page 0,0, focus true on button at 124..154 of 600 in view, content 0,0, title 100 of 100
+    rule: page 0,0, focus true on button at 124..154 of 600 in view, content 0,0, title 100 of 100
+mx-bottom-sheet | right to left, an element wider than the view, the control at its start
+  as much as the base, or more
+    base: page 0,0, focus true on button at 100..130 of 180 in view, content 0,0, title 100 of 100
+    rule: page 0,0, focus true on button at 100..130 of 180 in view, content 0,0, title 100 of 100
+mx-side-sheet | right to left, an element wider than the view, the control at its start
+  as much as the base, or more
+    base: page 0,0, focus true on button at 124..154 of 600 in view, content 0,0, title 100 of 100
+    rule: page 0,0, focus true on button at 124..154 of 600 in view, content 0,0, title 100 of 100
+mx-bottom-sheet | right to left, a far mx-text-field
+  as much as the base, or more
+    base: page 0,0, focus true on input at 278..302 of 300 NOT WHOLLY IN VIEW, content 0,1038, title 0 of 100
+    rule: page 0,0, focus true on input at 138..162 of 300 in view, content 0,1178, title 0 of 100
+mx-side-sheet | right to left, a far mx-text-field
+  as much as the base, or more
+    base: page 0,0, focus true on input at 288..312 of 600 in view, content 0,1052, title 0 of 100
+    rule: page 0,0, focus true on input at 288..312 of 600 in view, content 0,1052, title 0 of 100
+mx-bottom-sheet | an element that fits and is in view, the control far down in its scroller
+  as much as the base, or more
+    base: page 0,0, focus true on button at 220..250 of 300 in view, content 0,0, title 100 of 100
+    rule: page 0,0, focus true on button at 220..250 of 300 in view, content 0,0, title 100 of 100
+mx-side-sheet | an element that fits and is in view, the control far down in its scroller
+  as much as the base, or more
+    base: page 0,0, focus true on button at 244..274 of 600 in view, content 0,0, title 100 of 100
+    rule: page 0,0, focus true on button at 244..274 of 600 in view, content 0,0, title 100 of 100
+mx-bottom-sheet | an element that reaches below the view, the control far down in its scroller, still in view
+  as much as the base, or more
+    base: page 0,0, focus true on button at 190..220 of 300 in view, content 0,0, title 100 of 100
+    rule: page 0,0, focus true on button at 190..220 of 300 in view, content 0,0, title 100 of 100
+mx-side-sheet | an element that reaches below the view, the control far down in its scroller, still in view
+  as much as the base, or more
+    base: page 0,0, focus true on button at 214..244 of 600 in view, content 0,0, title 100 of 100
+    rule: page 0,0, focus true on button at 214..244 of 600 in view, content 0,0, title 100 of 100
+mx-bottom-sheet | a window of 400px, a real <h2>, a tall element with an mx-button at its top
+  as much as the base, or more
+    base: page 0,0, focus true on button at 67.8..107.8 of 300 in view, content 0,0, title 28 of 28
+    rule: page 0,0, focus true on button at 67.8..107.8 of 300 in view, content 0,0, title 28 of 28
+mx-side-sheet | a window of 400px, a real <h2>, a tall element with an mx-button at its top
+  as much as the base, or more
+    base: page 0,0, focus true on button at 91.8..131.8 of 600 in view, content 0,0, title 28 of 28
+    rule: page 0,0, focus true on button at 91.8..131.8 of 600 in view, content 0,0, title 28 of 28
+mx-bottom-sheet | title, element that fits, its lower part below the view, <button> at its end
+  as much as the base, or more
+    base: page 0,0, focus true on button at 135..165 of 300 in view, content 0,195, title 0 of 100
+    rule: page 0,0, focus true on button at 135..165 of 300 in view, content 0,195, title 0 of 100
+mx-side-sheet | title, element that fits, its lower part below the view, <button> at its end
+  as much as the base, or more
+    base: page 0,0, focus true on button at 570..600 of 600 in view, content 0,14, title 100 of 100
+    rule: page 0,0, focus true on button at 570..600 of 600 in view, content 0,14, title 100 of 100
+mx-bottom-sheet | title, tall, mx-button just below the view
+  as much as the base, or more
+    base: page 0,0, focus true on button at 129..169 of 300 in view, content 0,221, title 0 of 150
+    rule: page 0,0, focus true on button at 130..170 of 300 in view, content 0,220, title 0 of 150
+mx-side-sheet | title, tall, mx-button just below the view
+  as much as the base, or more
+    base: page 0,0, focus true on button at 280..320 of 600 in view, content 0,344, title 0 of 150
+    rule: page 0,0, focus true on button at 280..320 of 600 in view, content 0,344, title 0 of 150
+mx-bottom-sheet | title, a <button> 10px below the view
+  as much as the base, or more
+    base: page 0,0, focus true on button at 135..165 of 300 in view, content 0,175, title 0 of 100
+    rule: page 0,0, focus true on button at 135..165 of 300 in view, content 0,175, title 0 of 100
+mx-side-sheet | title, a <button> 10px below the view
+  as much as the base, or more
+    base: page 0,0, focus true on button at 544..574 of 600 in view, content 0,0, title 100 of 100
+    rule: page 0,0, focus true on button at 544..574 of 600 in view, content 0,0, title 100 of 100
+mx-bottom-sheet | title, text that takes focus, 1200px
+  as much as the base, or more
+    base: page 0,0, focus true on div at -2..1198 of 300 NOT WHOLLY IN VIEW, content 0,102, title 0 of 100
+    rule: page 0,0, focus true on div at 0..1200 of 300 NOT WHOLLY IN VIEW, content 0,100, title 0 of 100
+mx-side-sheet | title, text that takes focus, 1200px
+  as much as the base, or more
+    base: page 0,0, focus true on div at 0..1200 of 600 NOT WHOLLY IN VIEW, content 0,124, title 0 of 100
+    rule: page 0,0, focus true on div at 0..1200 of 600 NOT WHOLLY IN VIEW, content 0,124, title 0 of 100
+mx-bottom-sheet | far text that takes focus, 1200px
+  as much as the base, or more
+    base: page 0,0, focus true on div at -450..750 of 300 NOT WHOLLY IN VIEW, content 0,1750, title 0 of 100
+    rule: page 0,0, focus true on div at 0..1200 of 300 NOT WHOLLY IN VIEW, content 0,1300, title 0 of 100
+mx-side-sheet | far text that takes focus, 1200px
+  as much as the base, or more
+    base: page 0,0, focus true on div at -300..900 of 600 NOT WHOLLY IN VIEW, content 0,1624, title 0 of 100
+    rule: page 0,0, focus true on div at 0..1200 of 600 NOT WHOLLY IN VIEW, content 0,1324, title 0 of 100
+mx-bottom-sheet | again, scrolled by 2000px, text that takes focus, 1200px, out of view
+  as much as the base, or more
+    base: page 0,0, focus true on div at -450..750 of 300 NOT WHOLLY IN VIEW, content 0,550, title 0 of 100
+    rule: page 0,0, focus true on div at -900..300 of 300 NOT WHOLLY IN VIEW, content 0,1000, title 0 of 100
+mx-side-sheet | again, scrolled by 2000px, text that takes focus, 1200px, out of view
+  as much as the base, or more
+    base: page 0,0, focus true on div at -300..900 of 600 NOT WHOLLY IN VIEW, content 0,424, title 0 of 100
+    rule: page 0,0, focus true on div at -600..600 of 600 NOT WHOLLY IN VIEW, content 0,724, title 0 of 100
+mx-bottom-sheet | far <input value> with a selection
+  as much as the base, or more
+    base: page 0,274, focus true on input at 274..301 of 300 NOT WHOLLY IN VIEW, content 0,1048, title 0 of 100, part 22
+    rule: page 0,0, focus true on input at 136..163 of 300 in view, content 0,1186, title 0 of 100, part 22
+mx-side-sheet | far <input value> with a selection
+  as much as the base, or more
+    base: page 28,0, focus true on input at 577..604 of 600 NOT WHOLLY IN VIEW, content 0,769, title 0 of 100, part 22
+    rule: page 0,0, focus true on input at 286..313 of 600 in view, content 0,1060, title 0 of 100, part 22
+mx-bottom-sheet | far mx-text-field with a selection
+  as much as the base, or more
+    base: page 0,273, focus true on input at 275..299 of 300 in view, content 0,1063, title 0 of 100, part 22
+    rule: page 0,0, focus true on input at 138..162 of 300 in view, content 0,1200, title 0 of 100, part 22
+mx-side-sheet | far mx-text-field with a selection
+  as much as the base, or more
+    base: page 22,0, focus true on input at 579..603 of 600 NOT WHOLLY IN VIEW, content 0,783, title 0 of 100, part 22
+    rule: page 0,0, focus true on input at 288..312 of 600 in view, content 0,1074, title 0 of 100, part 22
+mx-bottom-sheet | far mx-button under a part heading
+  as much as the base, or more
+    base: page 0,0, focus true on button at 129..169 of 300 in view, content 0,1193, title 0 of 100, part 22
+    rule: page 0,0, focus true on button at 130..170 of 300 in view, content 0,1192, title 0 of 100, part 22
+mx-side-sheet | far mx-button under a part heading
+  as much as the base, or more
+    base: page 0,0, focus true on button at 280..320 of 600 in view, content 0,1066, title 0 of 100, part 22
+    rule: page 0,0, focus true on button at 280..320 of 600 in view, content 0,1066, title 0 of 100, part 22
+mx-bottom-sheet | far mx-search-bar
+  as much as the base, or more
+    base: page 0,0, focus true on button at 121..177 of 300 in view, content 0,1179, title 0 of 100
+    rule: page 0,0, focus true on button at 122..178 of 300 in view, content 0,1178, title 0 of 100
+mx-side-sheet | far mx-search-bar
+  as much as the base, or more
+    base: page 0,0, focus true on button at 272..328 of 600 in view, content 0,1052, title 0 of 100
+    rule: page 0,0, focus true on button at 272..328 of 600 in view, content 0,1052, title 0 of 100
+mx-bottom-sheet | far mx-multiline-text-field with a supporting text
+  as much as the base, or more
+    base: page 0,0, focus true on textarea at 278..302 of 300 NOT WHOLLY IN VIEW, content 0,1038, title 0 of 100
+    rule: page 0,0, focus true on textarea at 138..162 of 300 in view, content 0,1178, title 0 of 100
+mx-side-sheet | far mx-multiline-text-field with a supporting text
+  as much as the base, or more
+    base: page 0,0, focus true on textarea at 288..312 of 600 in view, content 0,1052, title 0 of 100
+    rule: page 0,0, focus true on textarea at 288..312 of 600 in view, content 0,1052, title 0 of 100
+mx-bottom-sheet | an mx-button as the last element, far below
+  as much as the base, or more
+    base: page 0,0, focus true on button at 256..296 of 300 in view, content 0,1044, title 0 of 100
+    rule: page 0,0, focus true on button at 256..296 of 300 in view, content 0,1044, title 0 of 100
+mx-side-sheet | an mx-button as the last element, far below
+  as much as the base, or more
+    base: page 0,0, focus true on button at 556..596 of 600 in view, content 0,768, title 0 of 100
+    rule: page 0,0, focus true on button at 556..596 of 600 in view, content 0,768, title 0 of 100
+mx-bottom-sheet | tall, mx-text-field at 900px
+  as much as the base, or more
+    base: page 0,0, focus true on input at 279..303 of 300 NOT WHOLLY IN VIEW, content 0,737, title 0 of 100
+    rule: page 0,0, focus true on input at 138..162 of 300 in view, content 0,878, title 0 of 100
+mx-side-sheet | tall, mx-text-field at 900px
+  as much as the base, or more
+    base: page 0,0, focus true on input at 579..603 of 600 NOT WHOLLY IN VIEW, content 0,461, title 0 of 100
+    rule: page 0,0, focus true on input at 288..312 of 600 in view, content 0,752, title 0 of 100
+mx-bottom-sheet | element that fits with a scroller of its own, <button> far down in it, partly below the view
+  as much as the base, or more
+    base: page 0,0, focus true on button at 270..300 of 300 in view, content 0,50, title 50 of 100
+    rule: page 0,0, focus true on button at 270..300 of 300 in view, content 0,50, title 50 of 100
+mx-side-sheet | element that fits with a scroller of its own, <button> far down in it, partly below the view
+  as much as the base, or more
+    base: page 0,0, focus true on button at 570..600 of 600 in view, content 0,24, title 100 of 100
+    rule: page 0,0, focus true on button at 570..600 of 600 in view, content 0,24, title 100 of 100
+mx-bottom-sheet | element wider than the view, <button> at its start
+  as much as the base, or more
+    base: page 0,0, focus true on button at 100..130 of 180 in view, content 0,0, title 100 of 100
+    rule: page 0,0, focus true on button at 100..130 of 180 in view, content 0,0, title 100 of 100
+mx-side-sheet | element wider than the view, <button> at its start
+  as much as the base, or more
+    base: page 0,0, focus true on button at 124..154 of 600 in view, content 0,0, title 100 of 100
+    rule: page 0,0, focus true on button at 124..154 of 600 in view, content 0,0, title 100 of 100
+mx-bottom-sheet | again, scrolled by 700px, a real <h2> and an <input value> with a selection, out of view
+  as much as the base, or more
+    base: page 0,11, focus true on input at -3.2..23.8 of 300 NOT WHOLLY IN VIEW, content 0,71, title 0 of 28
+    rule: page 0,0, focus true on input at 67.8..94.8 of 300 in view, content 0,0, title 28 of 28
+mx-side-sheet | again, scrolled by 700px, a real <h2> and an <input value> with a selection, out of view
+  as much as the base, or more
+    base: page 16,0, focus true on input at -2.2..24.8 of 600 NOT WHOLLY IN VIEW, content 0,94, title 0 of 28
+    rule: page 0,0, focus true on input at 91.8..118.8 of 600 in view, content 0,0, title 28 of 28
+mx-side-sheet | an action, with a long text
+  as much as the base, or more
+    base: page 0,0, focus true on button at 545..575 of 528 NOT WHOLLY IN VIEW, content 0,0, title 100 of 100
+    rule: page 0,0, focus true on button at 545..575 of 528 NOT WHOLLY IN VIEW, content 0,0, title 100 of 100
+mx-side-sheet | a close button, with a long text
+  as much as the base, or more
+    base: page 0,0, focus true on button at -51..-21 of 528 NOT WHOLLY IN VIEW, content 0,0, title 100 of 100
+    rule: page 0,0, focus true on button at -51..-21 of 528 NOT WHOLLY IN VIEW, content 0,0, title 100 of 100
+mx-bottom-sheet | a real <h2>, then mx-text-field
+  as much as the base, or more
+    base: page 0,0, focus true on input at 83.8..107.8 of 300 in view, content 0,0, title 28 of 28
+    rule: page 0,0, focus true on input at 83.8..107.8 of 300 in view, content 0,0, title 28 of 28
+mx-side-sheet | a real <h2>, then mx-text-field
+  as much as the base, or more
+    base: page 0,0, focus true on input at 107.8..131.8 of 600 in view, content 0,0, title 28 of 28
+    rule: page 0,0, focus true on input at 107.8..131.8 of 600 in view, content 0,0, title 28 of 28
+mx-bottom-sheet | a real <h2>, then mx-multiline-text-field
+  as much as the base, or more
+    base: page 0,0, focus true on textarea at 83.8..107.8 of 300 in view, content 0,0, title 28 of 28
+    rule: page 0,0, focus true on textarea at 83.8..107.8 of 300 in view, content 0,0, title 28 of 28
+mx-side-sheet | a real <h2>, then mx-multiline-text-field
+  as much as the base, or more
+    base: page 0,0, focus true on textarea at 107.8..131.8 of 600 in view, content 0,0, title 28 of 28
+    rule: page 0,0, focus true on textarea at 107.8..131.8 of 600 in view, content 0,0, title 28 of 28
+mx-bottom-sheet | a real <h2>, then mx-search-bar
+  as much as the base, or more
+    base: page 0,0, focus true on button at 67.8..123.8 of 300 in view, content 0,0, title 28 of 28
+    rule: page 0,0, focus true on button at 67.8..123.8 of 300 in view, content 0,0, title 28 of 28
+mx-side-sheet | a real <h2>, then mx-search-bar
+  as much as the base, or more
+    base: page 0,0, focus true on button at 91.8..147.8 of 600 in view, content 0,0, title 28 of 28
+    rule: page 0,0, focus true on button at 91.8..147.8 of 600 in view, content 0,0, title 28 of 28
+mx-bottom-sheet | a real <h2>, then mx-button
+  as much as the base, or more
+    base: page 0,0, focus true on button at 67.8..107.8 of 300 in view, content 0,0, title 28 of 28
+    rule: page 0,0, focus true on button at 67.8..107.8 of 300 in view, content 0,0, title 28 of 28
+mx-side-sheet | a real <h2>, then mx-button
+  as much as the base, or more
+    base: page 0,0, focus true on button at 91.8..131.8 of 600 in view, content 0,0, title 28 of 28
+    rule: page 0,0, focus true on button at 91.8..131.8 of 600 in view, content 0,0, title 28 of 28
+mx-bottom-sheet | a real <h2>, then mx-checkbox
+  as much as the base, or more
+    base: page 0,0, focus true on mx-checkbox at 67.8..107.8 of 300 in view, content 0,0, title 28 of 28
+    rule: page 0,0, focus true on mx-checkbox at 67.8..107.8 of 300 in view, content 0,0, title 28 of 28
+mx-side-sheet | a real <h2>, then mx-checkbox
+  as much as the base, or more
+    base: page 0,0, focus true on mx-checkbox at 91.8..131.8 of 600 in view, content 0,0, title 28 of 28
+    rule: page 0,0, focus true on mx-checkbox at 91.8..131.8 of 600 in view, content 0,0, title 28 of 28
+mx-bottom-sheet | a real <h2>, then mx-switch
+  as much as the base, or more
+    base: page 0,0, focus true on mx-switch at 67.8..99.8 of 300 in view, content 0,0, title 28 of 28
+    rule: page 0,0, focus true on mx-switch at 67.8..99.8 of 300 in view, content 0,0, title 28 of 28
+mx-side-sheet | a real <h2>, then mx-switch
+  as much as the base, or more
+    base: page 0,0, focus true on mx-switch at 91.8..123.8 of 600 in view, content 0,0, title 28 of 28
+    rule: page 0,0, focus true on mx-switch at 91.8..123.8 of 600 in view, content 0,0, title 28 of 28
+mx-bottom-sheet | a real <h2>, then mx-slider
+  as much as the base, or more
+    base: page 0,0, focus true on input at 65.8..113.8 of 300 in view, content 0,0, title 28 of 28
+    rule: page 0,0, focus true on input at 65.8..113.8 of 300 in view, content 0,0, title 28 of 28
+mx-side-sheet | a real <h2>, then mx-slider
+  as much as the base, or more
+    base: page 0,0, focus true on input at 89.8..137.8 of 600 in view, content 0,0, title 28 of 28
+    rule: page 0,0, focus true on input at 89.8..137.8 of 600 in view, content 0,0, title 28 of 28
+mx-bottom-sheet | a real <h2>, then mx-radio
+  as much as the base, or more
+    base: page 0,0, focus true on mx-radio at 67.8..107.8 of 300 in view, content 0,0, title 28 of 28
+    rule: page 0,0, focus true on mx-radio at 67.8..107.8 of 300 in view, content 0,0, title 28 of 28
+mx-side-sheet | a real <h2>, then mx-radio
+  as much as the base, or more
+    base: page 0,0, focus true on mx-radio at 91.8..131.8 of 600 in view, content 0,0, title 28 of 28
+    rule: page 0,0, focus true on mx-radio at 91.8..131.8 of 600 in view, content 0,0, title 28 of 28
+mx-bottom-sheet | a real <h2>, then mx-filter-chip
+  as much as the base, or more
+    base: page 0,0, focus true on button at 67.8..99.8 of 300 in view, content 0,0, title 28 of 28
+    rule: page 0,0, focus true on button at 67.8..99.8 of 300 in view, content 0,0, title 28 of 28
+mx-side-sheet | a real <h2>, then mx-filter-chip
+  as much as the base, or more
+    base: page 0,0, focus true on button at 91.8..123.8 of 600 in view, content 0,0, title 28 of 28
+    rule: page 0,0, focus true on button at 91.8..123.8 of 600 in view, content 0,0, title 28 of 28
+mx-bottom-sheet | a real <h2>, then mx-list
+  as much as the base, or more
+    base: page 0,0, focus false on dialog at 0..300 of 300 in view, content 0,0, title 28 of 28
+    rule: page 0,0, focus false on dialog at 0..300 of 300 in view, content 0,0, title 28 of 28
+mx-side-sheet | a real <h2>, then mx-list
+  as much as the base, or more
+    base: page 0,0, focus false on dialog at 0..600 of 600 in view, content 0,0, title 28 of 28
+    rule: page 0,0, focus false on dialog at 0..600 of 600 in view, content 0,0, title 28 of 28
+mx-bottom-sheet | a real <h2>, then mx-list-button-item
+  as much as the base, or more
+    base: page 0,0, focus true on button at 67.8..123.8 of 300 in view, content 0,0, title 28 of 28
+    rule: page 0,0, focus true on button at 67.8..123.8 of 300 in view, content 0,0, title 28 of 28
+mx-side-sheet | a real <h2>, then mx-list-button-item
+  as much as the base, or more
+    base: page 0,0, focus true on button at 91.8..147.8 of 600 in view, content 0,0, title 28 of 28
+    rule: page 0,0, focus true on button at 91.8..147.8 of 600 in view, content 0,0, title 28 of 28
+mx-bottom-sheet | a real <h2>, then mx-select
+  as much as the base, or more
+    base: page 0,0, focus true on mx-select at 67.8..123.8 of 300 in view, content 0,0, title 28 of 28
+    rule: page 0,0, focus true on mx-select at 67.8..123.8 of 300 in view, content 0,0, title 28 of 28
+mx-side-sheet | a real <h2>, then mx-select
+  as much as the base, or more
+    base: page 0,0, focus true on mx-select at 91.8..147.8 of 600 in view, content 0,0, title 28 of 28
+    rule: page 0,0, focus true on mx-select at 91.8..147.8 of 600 in view, content 0,0, title 28 of 28
+mx-bottom-sheet | a real <h2>, then textarea of 700px
+  LESS THAN THE BASE
+    base: page 0,0, focus true on textarea at 67.8..773.8 of 300 NOT WHOLLY IN VIEW, content 0,0, title 28 of 28
+    rule: page 0,0, focus true on textarea at -7.2..698.8 of 300 NOT WHOLLY IN VIEW, content 0,75, title 0 of 28
+mx-side-sheet | a real <h2>, then textarea of 700px
+  LESS THAN THE BASE
+    base: page 0,0, focus true on textarea at 91.8..797.8 of 600 NOT WHOLLY IN VIEW, content 0,0, title 28 of 28
+    rule: page 0,0, focus true on textarea at -0.2..705.8 of 600 NOT WHOLLY IN VIEW, content 0,92, title 0 of 28
+mx-bottom-sheet | a real <h2>, then contenteditable of 700px
+  LESS THAN THE BASE
+    base: page 0,0, focus true on div at 67.8..767.8 of 300 NOT WHOLLY IN VIEW, content 0,0, title 28 of 28
+    rule: page 0,0, focus true on div at -0.2..699.8 of 300 NOT WHOLLY IN VIEW, content 0,68, title 0 of 28
+mx-side-sheet | a real <h2>, then contenteditable of 700px
+  LESS THAN THE BASE
+    base: page 0,0, focus true on div at 91.8..791.8 of 600 NOT WHOLLY IN VIEW, content 0,0, title 28 of 28
+    rule: page 0,0, focus true on div at -0.2..699.8 of 600 NOT WHOLLY IN VIEW, content 0,92, title 0 of 28
+
+# probes/control-in-middle -t sideways, webkit
+mx-bottom-sheet | sideways, a <button> beyond the side of the view
+  as much as the base, or more
+    base: page 0,0, focus true on button at 100..130 of 300 in view, content 0,0, title 100 of 100
+    head: page 0,0, focus true on button at 100..130 of 300 in view, content 0,0, title 100 of 100
+    rule: page 0,0, focus true on button at 100..130 of 300 in view, content 0,0, title 100 of 100
+    upright: page 0,0, focus true on button at 100..130 of 300 in view, content 0,0, title 100 of 100
+mx-side-sheet | sideways, a <button> beyond the side of the view
+  as much as the base, or more
+    base: page 0,0, focus true on button at 124..154 of 600 in view, content 0,0, title 100 of 100
+    head: page 0,0, focus true on button at 124..154 of 600 in view, content 0,0, title 100 of 100
+    rule: page 0,0, focus true on button at 124..154 of 600 in view, content 0,0, title 100 of 100
+    upright: page 0,0, focus true on button at 124..154 of 600 in view, content 0,0, title 100 of 100
+mx-bottom-sheet | sideways, a <button> beyond the side of the view and far below it
+  as much as the base, or more
+    base: page 0,0, focus true on button at 135..165 of 300 in view, content 0,1165, title 0 of 100
+    head: page 0,0, focus true on button at 270..300 of 300 in view, content 0,1030, title 0 of 100
+    rule: page 0,0, focus true on button at 135..165 of 300 in view, content 0,1165, title 0 of 100
+    upright: page 0,0, focus true on button at 135..165 of 300 in view, content 0,1165, title 0 of 100
+mx-side-sheet | sideways, a <button> beyond the side of the view and far below it
+  as much as the base, or more
+    base: page 0,0, focus true on button at 285..315 of 600 in view, content 0,1039, title 0 of 100
+    head: page 0,0, focus true on button at 570..600 of 600 in view, content 0,754, title 0 of 100
+    rule: page 0,0, focus true on button at 285..315 of 600 in view, content 0,1039, title 0 of 100
+    upright: page 0,0, focus true on button at 285..315 of 600 in view, content 0,1039, title 0 of 100
+mx-bottom-sheet | sideways, a <button> wider than the view, 40px from its edge
+  as much as the base, or more
+    base: page 0,0, focus true on button at 100..130 of 300 in view, content 0,0, title 100 of 100
+    head: page 0,0, focus true on button at 100..130 of 300 in view, content 0,0, title 100 of 100
+    rule: page 0,0, focus true on button at 100..130 of 300 in view, content 0,0, title 100 of 100
+    upright: page 0,0, focus true on button at 100..130 of 300 in view, content 0,0, title 100 of 100
+mx-side-sheet | sideways, a <button> wider than the view, 40px from its edge
+  as much as the base, or more
+    base: page 0,0, focus true on button at 124..154 of 600 in view, content 0,0, title 100 of 100
+    head: page 0,0, focus true on button at 124..154 of 600 in view, content 0,0, title 100 of 100
+    rule: page 0,0, focus true on button at 124..154 of 600 in view, content 0,0, title 100 of 100
+    upright: page 0,0, focus true on button at 124..154 of 600 in view, content 24,0, title 100 of 100
+mx-bottom-sheet | sideways, a <button> wider than the view, far below it
+  as much as the base, or more
+    base: page 0,0, focus true on button at 135..165 of 300 in view, content 0,1165, title 0 of 100
+    head: page 0,0, focus true on button at 270..300 of 300 in view, content 0,1030, title 0 of 100
+    rule: page 0,0, focus true on button at 270..300 of 300 in view, content 0,1030, title 0 of 100
+    upright: page 0,0, focus true on button at 135..165 of 300 in view, content 0,1165, title 0 of 100
+mx-side-sheet | sideways, a <button> wider than the view, far below it
+  as much as the base, or more
+    base: page 0,0, focus true on button at 285..315 of 600 in view, content 0,1039, title 0 of 100
+    head: page 0,0, focus true on button at 570..600 of 600 in view, content 24,754, title 0 of 100
+    rule: page 0,0, focus true on button at 570..600 of 600 in view, content 24,754, title 0 of 100
+    upright: page 0,0, focus true on button at 285..315 of 600 in view, content 24,1039, title 0 of 100
+mx-bottom-sheet | sideways, a wide element with a <button> beyond the side of the view
+  as much as the base, or more
+    base: page 0,0, focus true on button at 100..130 of 300 in view, content 1711,0, title 100 of 100
+    head: page 0,0, focus true on button at 100..130 of 300 in view, content 1423,0, title 100 of 100
+    rule: page 0,0, focus true on button at 100..130 of 300 in view, content 1423,0, title 100 of 100
+    upright: page 0,0, focus true on button at 100..130 of 300 in view, content 1423,0, title 100 of 100
+mx-side-sheet | sideways, a wide element with a <button> beyond the side of the view
+  as much as the base, or more
+    base: page 0,0, focus true on button at 124..154 of 600 in view, content 1927,0, title 100 of 100
+    head: page 0,0, focus true on button at 124..154 of 600 in view, content 1831,0, title 100 of 100
+    rule: page 0,0, focus true on button at 124..154 of 600 in view, content 1831,0, title 100 of 100
+    upright: page 0,0, focus true on button at 124..154 of 600 in view, content 1831,0, title 100 of 100
+mx-bottom-sheet | sideways, right to left, a <button> beyond the side of the view and far below it
+  as much as the base, or more
+    base: page 0,0, focus true on button at 134..164 of 300 in view, content 0,1166, title 0 of 100
+    head: page 0,0, focus true on button at 270..300 of 300 in view, content 0,1030, title 0 of 100
+    rule: page 0,0, focus true on button at 135..165 of 300 in view, content 0,1165, title 0 of 100
+    upright: page 0,0, focus true on button at 135..165 of 300 in view, content 0,1165, title 0 of 100
+mx-side-sheet | sideways, right to left, a <button> beyond the side of the view and far below it
+  as much as the base, or more
+    base: page 0,0, focus true on button at 285..315 of 600 in view, content 0,1039, title 0 of 100
+    head: page 0,0, focus true on button at 570..600 of 600 in view, content 0,754, title 0 of 100
+    rule: page 0,0, focus true on button at 285..315 of 600 in view, content 0,1039, title 0 of 100
+    upright: page 0,0, focus true on button at 285..315 of 600 in view, content 0,1039, title 0 of 100

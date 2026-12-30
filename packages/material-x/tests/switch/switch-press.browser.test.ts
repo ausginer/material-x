@@ -98,6 +98,20 @@ describe('repo:RD-165 property 3: keys', () => {
     expect(targetOf(element)).toBe(0);
   });
 
+  it('should not press while Space is held after its keydown was canceled (#1311)', async () => {
+    const element = await mountSwitch();
+    element.addEventListener('keydown', (event) => event.preventDefault(), {
+      capture: true,
+    });
+    element.focus();
+    await userEvent.keyboard('{Space>}');
+    onTestFinished(async () => {
+      await userEvent.keyboard('{/Space}');
+    });
+
+    expect(pressesOf(element)).toEqual([]);
+  });
+
   it('should not press by Enter', async () => {
     const element = await mountSwitch();
     element.focus();

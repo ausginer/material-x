@@ -8,7 +8,7 @@
  */
 import { afterEach, describe, expect, it, onTestFinished, vi } from 'vitest';
 import { commands, server, userEvent } from 'vitest/browser';
-import { nextFrame, pixels } from '../browser.ts';
+import { nextFrame, pixels, settleAnimations } from '../browser.ts';
 import {
   actionOf,
   centerOf,
@@ -111,6 +111,27 @@ describe('repo:RD-164 property 3: keys', () => {
 
     expect(targetOf(item)).toBe(0);
   });
+
+  it.each([
+    ['bubbling', false],
+    ['capture', true],
+  ])(
+    'should keep mx-list-button-item at rest while Space is held after a listener in the %s phase canceled its keydown (#1313)',
+    async (_, capture) => {
+      const item = await mountItem('mx-list-button-item');
+      item.addEventListener('keydown', (event) => event.preventDefault(), {
+        capture,
+      });
+      implementationOf(item).focus();
+      await userEvent.keyboard('[Space>]');
+      onTestFinished(async () => {
+        await userEvent.keyboard('[/Space]');
+      });
+      await settleAnimations(item);
+
+      expect(pressValueOf(item)).toBe(0);
+    },
+  );
 
   it('should not press mx-list-button-item by Enter', async () => {
     const item = await mountItem('mx-list-button-item');
