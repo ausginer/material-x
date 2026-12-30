@@ -1,0 +1,9 @@
+Read 2026-12-29 at 25ffc3106, unmutated, in slot q, one engine after the other, while other sessions used the machine.
+
+MX_TEST_ENGINES=<engine> aube exec vitest run -c vitest.config.ts --project 'browser*' --project 'spec*' tests/parent-child.browser tests/parent-child-sequences tests/roving-children tests/forwarded-children tests/forwarded-slots tests/button-group/ tests/button/ tests/chip/ tests/toolbar/ tests/tabs/ tests/carousel/ tests/list/ tests/navigation/ tests/tooltip/ tests/select/
+
+chromium  89 files, 5527 passed, 0 failed, 5 skipped, 18:27 to 18:34 UTC
+firefox   89 files, 5366 passed, 0 failed, 166 skipped, 18:34 to 18:56 UTC
+webkit    89 files, 5321 passed, 0 failed, 211 skipped, 18:56 to 19:05 UTC
+
+The JSON reporter counts a row that is expected to fail as passed, and a file whose rows are all skipped as a file.

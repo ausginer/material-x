@@ -110,10 +110,15 @@ export function useDialogLayer(
 
   const isShown = () => layer.matches(':popover-open');
   const isDrawnInPage = () => layer.classList.contains('in-page');
-  const animations = () => layer.getAnimations({ subtree: true });
+  // An animation of the page's own can be infinite: the closing would never end,
+  // and `finish()` throws on that.
+  const transitions = () =>
+    layer
+      .getAnimations({ subtree: true })
+      .filter((animation) => animation instanceof CSSTransition);
   const finish = () => {
-    for (const animation of animations()) {
-      animation.finish();
+    for (const transition of transitions()) {
+      transition.finish();
     }
   };
 
@@ -153,7 +158,7 @@ export function useDialogLayer(
 
     // A transition that is canceled, as by `hidden` on the host, rejects.
     const closing = Promise.allSettled(
-      animations().map(async ({ finished }) => await finished),
+      transitions().map(async ({ finished }) => await finished),
     );
 
     motion = closing;
@@ -222,10 +227,10 @@ export function useDialogLayer(
       }
 
       // WebKit continues a transition of the backdrop that leaves the top layer
-      // from an outdated value, unless its animation has been written to.
-      for (const animation of animations()) {
+      // from an outdated value, unless the transition has been written to.
+      for (const transition of transitions()) {
         // oxlint-disable-next-line no-self-assign -- the write is the point
-        animation.currentTime = animation.currentTime;
+        transition.currentTime = transition.currentTime;
       }
 
       if (isShown()) {
