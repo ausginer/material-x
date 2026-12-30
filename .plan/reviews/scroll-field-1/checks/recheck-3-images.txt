@@ -1,0 +1,11 @@
+# The eight images of the visual rows, 2026-12-30: those of #1206 at 55eede46c, and those that the job chromium of
+# https://github.com/ausginer/material-x/actions/runs/52635862084 drew at a0fdd9d38 on GitHub's runner (its artifact "screenshots").
+
+same bytes: scroll-field-disabled-chromium-linux.png 3f20b38ab136b48d
+same bytes: scroll-field-ends-chromium-linux.png 37b2b7bd7def1571
+same bytes: scroll-field-focused-input-chromium-linux.png 05750a22f166ff7f
+same bytes: scroll-field-focused-scroll-chromium-linux.png e5145146c3a993a6
+same bytes: scroll-field-forced-colors-chromium-linux.png 35eadf7b619a4c56
+same bytes: scroll-field-high-chromium-linux.png b17edf8b517fbbc9
+same bytes: scroll-field-typed-chromium-linux.png 6b2d4ff7fba65108
+same bytes: scroll-field-widths-chromium-linux.png 90f0bb868faa8cfc
