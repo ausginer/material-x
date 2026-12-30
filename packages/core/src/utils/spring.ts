@@ -337,7 +337,7 @@ export class Spring {
    * - The next call cancels it, and its `finished` then rejects unless it has
    *   already resolved. Handle the rejection when you await `finished`. While
    *   the `Animation` is paused, `finished` doesn't resolve, even at the end of
-   *   the motion.
+   *   the motion. Play it again before you await `finished`.
    * - The next spring starts from the value and the velocity at its
    *   `currentTime`, so pausing or seeking it moves that start.
    */

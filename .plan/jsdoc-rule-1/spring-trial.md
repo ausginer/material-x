@@ -13,7 +13,7 @@ Each quotation is from the new JSDoc. A script compared each one with the file, 
 | C3 | `animation` | "The next spring starts from the value and the velocity at its `currentTime`, so pausing or seeking it moves that start." |
 | C4 | — | It went, as the plan says: nobody does anything differently for it, and `repo:RD-232` has it. |
 | C5 | `animation` | "Each call replaces it, so read it after the call." |
-| C6 | `animation` | "The next call cancels it, and its `finished` then rejects unless it has already resolved. Handle the rejection when you await `finished`. While the `Animation` is paused, `finished` doesn't resolve, even at the end of the motion." |
+| C6 | `animation` | "The next call cancels it, and its `finished` then rejects unless it has already resolved. Handle the rejection when you await `finished`. While the `Animation` is paused, `finished` doesn't resolve, even at the end of the motion. Play it again before you await `finished`." The owner asked for the last sentence on 2026-12-30, after his list, which kept the text on a paused `Animation` word for word. That text is unchanged, and the new sentence adds what the caller does. |
 | C7 | — | It went, as the plan says: nobody does anything differently for it, and `repo:RD-106` point 5 has it. |
 | C8 | `to`, `set` | "The value is above every animation of the property made before the latest call of `to` or `set`." `set` links to it: "and which animation of the property is on top" |
 | C9 | `to`, `set` | "An animation of the property made after that call covers the value until the next call of either." `set` links to it, as in C8. |
@@ -79,3 +79,4 @@ On 2026-12-30 the JSDoc of `animation`, `to`, `set` and `startTogether` changed 
 - **Witness 3:** the probe's row of the second example has the new one, copied by a script. No spring has an `Animation` inside the callback, each has one after it, and the three settle at 1, -0.5 and -0.5. The 7 rows pass in Chromium.
 - **Witnesses 4 and 5** ran again, with the results that _The witnesses_ gives. The hover shows the text of `@param callback` whole. The program is also the same as at `0687e3a42`, before these changes.
 - **The probe of `finished`** didn't run again, as the plan says.
+- **The sentence on playing a paused `Animation` again** came after these, and only it changed in `spring.ts`. Witnesses 4 and 5 ran again with the same results. A scratch row in Chromium paused a spring in the middle of its motion and at its end. In both, `finished` was pending after 100 ms and resolved after `play()`. From the end, `play()` starts the motion again at a `currentTime` of 0.
