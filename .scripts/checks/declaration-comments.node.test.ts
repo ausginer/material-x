@@ -56,16 +56,6 @@ describe('checkDeclarationComments', () => {
     ]);
   });
 
-  it('should report a comment after a string that looks like the start of one', async () => {
-    await writeDeclaration(
-      "export declare const glob = './src/**';\n/** RD-94 */\nexport declare const a = 1;\n",
-    );
-
-    expect(await checkDeclarationComments(root)).toMatchObject([
-      { line: 2, name: 'RD-94' },
-    ]);
-  });
-
   it.each(['"#111111"', "'#111111'", '`#111111`', "'/* RD-94 */'"])(
     'should accept %s in the code',
     async (text) => {

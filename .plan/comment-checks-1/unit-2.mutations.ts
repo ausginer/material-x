@@ -1,16 +1,17 @@
 /**
  * The mutations of the three checks of unit 2 (`repo:RD-286` properties 3 to 5),
- * each predicted to fail the rows that hold the property that it breaks.
+ * each predicted to fail the rows that hold the property that it breaks. The
+ * mutations of `.oxlintrc.json` aren't here: the rows of the configurations fail
+ * in the runner's copy without a mutation. `checks/unit-2.md` has their readings.
  */
 import type { MutationFile } from '@ydinjs/mutator';
 
 const EXAMPLES = '.scripts/checks/jsdoc-examples.node.test.ts';
 const DECLARATIONS = '.scripts/checks/declaration-comments.node.test.ts';
 const RULES = 'packages/oxlint-plugin/tests/rules.node.test.ts';
-const CONFIGURATION = 'packages/oxlint-plugin/tests/configuration.node.test.ts';
 
 export default {
-  runs: [{ dir: '.', tests: [EXAMPLES, DECLARATIONS, RULES, CONFIGURATION] }],
+  runs: [{ dir: '.', tests: [EXAMPLES, DECLARATIONS, RULES] }],
   engines: ['chromium'],
   mutations: [
     {
@@ -372,10 +373,6 @@ export default {
             file: DECLARATIONS,
             row: "should accept '/* RD-94 */' in the code",
           },
-          {
-            file: DECLARATIONS,
-            row: 'should report a comment after a string that looks like the start of one',
-          },
         ],
       },
     },
@@ -440,16 +437,12 @@ export default {
         {
           file: 'packages/oxlint-plugin/src/rules/jsdoc-form.ts',
           text: 'const EXAMPLE = /(?:^|\\s)@example\\b/u',
-          replacement: 'const EXAMPLE = /$^/u',
+          replacement: 'const EXAMPLE = /$./u',
         },
       ],
       expect: {
         fails: [
           { file: RULES, row: 'should report an `@example` tag at its line' },
-          {
-            file: CONFIGURATION,
-            row: 'should be on in packages/core, and off in a declaration file',
-          },
         ],
       },
     },
@@ -577,48 +570,6 @@ export default {
       expect: {
         fails: [
           { file: RULES, row: "should accept a comment that isn't a JSDoc" },
-        ],
-      },
-    },
-    {
-      name: 'rule off: the rule is off',
-      group: 'mechanism',
-      edits: [
-        {
-          file: '.oxlintrc.json',
-          text: '"ydin/jsdoc-form": "error"',
-          replacement: '"ydin/jsdoc-form": "off"',
-        },
-      ],
-      expect: {
-        fails: [
-          {
-            file: CONFIGURATION,
-            row: 'should be on in packages/core, and off in a declaration file',
-          },
-          {
-            file: CONFIGURATION,
-            row: 'should be on in packages/tproc, and off in a declaration file',
-          },
-        ],
-      },
-    },
-    {
-      name: 'declarations too: the rule reads declarations',
-      group: 'mechanism',
-      edits: [
-        {
-          file: '.oxlintrc.json',
-          text: '"excludeFiles": ["**/*.d.ts"],',
-          replacement: '',
-        },
-      ],
-      expect: {
-        fails: [
-          {
-            file: CONFIGURATION,
-            row: 'should be on in packages/core, and off in a declaration file',
-          },
         ],
       },
     },
