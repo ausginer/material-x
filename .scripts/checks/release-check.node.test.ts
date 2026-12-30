@@ -84,15 +84,18 @@ const BOX_QUAD_RELEASE: Release = {
 function pack({
   files = BOX_QUAD_FILES,
   manifest = {},
+  modules = {},
   changelog = CHANGELOG,
 }: Readonly<{
   files?: readonly string[];
   manifest?: Readonly<Record<string, unknown>>;
+  modules?: Readonly<Record<string, string>>;
   changelog?: string | null;
 }> = {}): Pack {
   return {
     files,
     manifest: { ...BOX_QUAD_MANIFEST, ...manifest },
+    modules,
     changelog,
   };
 }
@@ -436,6 +439,96 @@ describe('checkPack', () => {
     ).toEqual(['pack-excluded']);
   });
 
+  describe('imports', () => {
+    /** The problems of a pack with `modules` and no `sideEffects` field. */
+    const importProblems = async (
+      modules: Readonly<Record<string, string>>,
+    ): Promise<Problem[]> => {
+      const { sideEffects: _, ...manifest } = BOX_QUAD_MANIFEST;
+
+      return await checkPack(
+        {
+          files: [...new Set([...BOX_QUAD_FILES, ...Object.keys(modules)])],
+          manifest: { ...manifest, files: [...manifest.files, 'shared'] },
+          modules,
+          changelog: CHANGELOG,
+        },
+        {
+          directory: 'packages/box-quad',
+          version: '1.0.0',
+          registry: registry(),
+        },
+      );
+    };
+
+    it('should accept a pack that holds every module that its files import', async () => {
+      expect(
+        await importProblems({
+          'index.js':
+            'import { a } from "./shared/a.js";\nexport const b = () => import("./shared/b.js");\nexport { a };\n',
+          'index.d.ts':
+            'export * from "./shared/a.js";\nexport declare const b: () => Promise<typeof import("./shared/b.js")>;\n',
+          'shared/a.js': 'export { b as a } from "./b.js";\n',
+          'shared/a.d.ts': 'export { b as a } from "./b.js";\n',
+          'shared/b.js': 'import "node:fs";\nexport const b = 1;\n',
+          'shared/b.d.ts': 'export declare const b: number;\n',
+        }),
+      ).toEqual([]);
+    });
+
+    it('should refuse a missing module that only a .js file imports', async () => {
+      expect(
+        await importProblems({
+          'index.js': 'export { a } from "./shared/a.js";\n',
+          'index.d.ts': 'export declare const a: number;\n',
+        }),
+      ).toEqual([
+        {
+          check: 'pack-imports',
+          message:
+            'index.js imports ./shared/a.js, and the pack holds no shared/a.js',
+        },
+      ]);
+    });
+
+    it('should refuse a missing module that only a .d.ts file imports', async () => {
+      expect(
+        await importProblems({
+          'index.js': 'export { a } from "./shared/a.js";\n',
+          'index.d.ts': 'export { a } from "./shared/a.js";\n',
+          'shared/a.js': 'export const a = 1;\n',
+        }),
+      ).toEqual([
+        {
+          check: 'pack-imports',
+          message:
+            'index.d.ts imports ./shared/a.js, and the pack holds no shared/a.d.ts',
+        },
+      ]);
+    });
+
+    it.each([
+      ['a bare import', 'index.js', 'import "./a.js";\n'],
+      ['a star re-export', 'index.js', 'export * from "./a.js";\n'],
+      ['a dynamic import', 'index.js', 'await import("./a.js");\n'],
+      [
+        'an import type',
+        'index.d.ts',
+        'export declare const a: import("./a.js").A;\n',
+      ],
+    ])('should refuse a missing module of %s', async (_, path, code) => {
+      expect(checks(await importProblems({ [path]: code }))).toEqual([
+        'pack-imports',
+      ]);
+    });
+
+    it("should throw for a file that doesn't parse", async () => {
+      await expect(importProblems({ 'index.js': 'import {' })).rejects.toThrow(
+        "index.js doesn't parse",
+      );
+    });
+  });
+
   it('should refuse a pack without LICENSE', async () => {
     expect(
       await check(
@@ -543,6 +636,7 @@ describe('checkPack', () => {
 /** box-quad's intended pack, written as a tarball. */
 async function packBoxQuad(
   manifest: Readonly<Record<string, unknown>> = BOX_QUAD_MANIFEST,
+  modules: Readonly<Record<string, string>> = {},
 ): Promise<string> {
   await writeFiles(join(root, 'pack'), {
     'package/CHANGELOG.md': CHANGELOG,
@@ -553,6 +647,7 @@ async function packBoxQuad(
     'package/index.js': 'export function area(box) {\n  return box.width;\n}\n',
     'package/index.js.map': '{}\n',
     'package/package.json': `${JSON.stringify(manifest, null, 2)}\n`,
+    ...modules,
   });
 
   const tarball = join(root, 'ydinjs-box-quad-1.0.0.tgz');
@@ -572,6 +667,25 @@ describe('readPack', () => {
         registry: registry(),
       }),
     ).toEqual([]);
+  });
+
+  it("should read the modules' sources, whose missing import the pack checks refuse", async () => {
+    const packed = await readPack(
+      await packBoxQuad(BOX_QUAD_MANIFEST, {
+        'package/index.d.ts': 'export * from "./area.js";\n',
+        'package/index.js': 'export * from "./area.js";\n',
+      }),
+    );
+
+    expect(
+      checks(
+        await checkPack(packed, {
+          directory: 'packages/box-quad',
+          version: '1.0.0',
+          registry: registry(),
+        }),
+      ),
+    ).toEqual(['pack-imports', 'pack-imports']);
   });
 });
 

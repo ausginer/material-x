@@ -45,6 +45,7 @@ import { basename, dirname, join, posix } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import type { RolldownLog } from 'rolldown';
+import type { ESTree } from 'rolldown/utils';
 import { type Api, ghApi } from './ci-scope.ts';
 
 export type { Api };
@@ -91,6 +92,7 @@ export type CheckName =
   | 'pack-required'
   | 'pack-files'
   | 'pack-excluded'
+  | 'pack-imports'
   | 'changelog'
   | 'repository-url'
   | 'repository-directory'
@@ -142,10 +144,12 @@ export type ReleaseResult = Readonly<{
   problems: readonly Problem[];
 }>;
 
-/** The tarball's paths, relative to its `package/` directory, and two of its files. */
+/** The tarball's paths, relative to its `package/` directory, and the files that the checks read. */
 export type Pack = Readonly<{
   files: readonly string[];
   manifest: Manifest;
+  /** The source of each `.js` and `.d.ts` file, by its path. */
+  modules: Readonly<Record<string, string>>;
   /** `null` when the pack holds no `CHANGELOG.md`. */
   changelog: string | null;
 }>;
@@ -580,6 +584,75 @@ function escapeRegExp(text: string): string {
   return text.replaceAll(/[$()*+.?[\\\]^{|}]/gu, String.raw`\$&`);
 }
 
+/**
+ * The relative specifiers that a module imports or re-exports, a declaration's
+ * `import('./module.js')` types and dynamic imports of a literal included.
+ */
+async function relativeImports(path: string, code: string): Promise<string[]> {
+  // As in `checkSideEffects`, only a step after the install imports rolldown.
+  const { parseSync, Visitor } = await import('rolldown/utils');
+  const { program, errors } = parseSync(path, code);
+
+  // The program of a file that doesn't parse is empty, and would pass.
+  if (errors.length > 0) {
+    throw new Error(
+      `${path} doesn't parse: ${errors.map(({ message }) => message).join(', ')}`,
+    );
+  }
+
+  const specifiers = new Set<string>();
+  const add = ({
+    source,
+  }: Readonly<{ source: ESTree.Expression | null }>): void => {
+    if (
+      source?.type === 'Literal' &&
+      typeof source.value === 'string' &&
+      /^\.\.?(?:\/|$)/u.test(source.value)
+    ) {
+      specifiers.add(source.value);
+    }
+  };
+
+  new Visitor({
+    ImportDeclaration: add,
+    ExportAllDeclaration: add,
+    ExportNamedDeclaration: add,
+    ImportExpression: add,
+    TSImportType: add,
+  }).visit(program);
+
+  return [...specifiers];
+}
+
+/**
+ * The relative imports of the pack's modules whose file the pack doesn't hold.
+ * A declaration's import of `./module.js` reads `./module.d.ts`, as TypeScript
+ * resolves it.
+ */
+async function checkImports({ files, modules }: Pack): Promise<Problem[]> {
+  const problems = await Promise.all(
+    Object.entries(modules).map(async ([path, code]) =>
+      (await relativeImports(path, code)).flatMap((specifier): Problem[] => {
+        const target = posix.join(posix.dirname(path), specifier);
+        const file = path.endsWith('.d.ts')
+          ? target.replace(/\.js$/u, '.d.ts')
+          : target;
+
+        return files.includes(file)
+          ? []
+          : [
+              {
+                check: 'pack-imports',
+                message: `${path} imports ${specifier}, and the pack holds no ${file}`,
+              },
+            ];
+      }),
+    ),
+  );
+
+  return problems.flat();
+}
+
 export type PackOptions = Readonly<{
   /** The package's directory, relative to the repository root. */
   directory: string;
@@ -587,12 +660,13 @@ export type PackOptions = Readonly<{
   registry: Registry;
 }>;
 
-/** Step 6: the listing, the packed manifest and the changelog. */
+/** Step 6: the listing, the modules' imports, the packed manifest and the changelog. */
 export async function checkPack(
-  { files, manifest, changelog }: Pack,
+  pack: Pack,
   { directory, version, registry }: PackOptions,
 ): Promise<Problem[]> {
-  const problems: Problem[] = [];
+  const { files, manifest, changelog } = pack;
+  const problems = await checkImports(pack);
 
   for (const required of REQUIRED_FILES) {
     if (!files.includes(required)) {
@@ -697,26 +771,41 @@ export async function checkPack(
   ];
 }
 
-/** Reads the listing, `package.json` and `CHANGELOG.md` of a tarball. */
+/** Reads the listing, `package.json`, `CHANGELOG.md` and the modules of a tarball. */
 export async function readPack(tarball: string): Promise<Pack> {
   const files = (await runChecked('tar', ['-tzf', tarball], dirname(tarball)))
     .split('\n')
     .filter((line) => line !== '' && !line.endsWith('/'))
     .map((line) => line.replace(/^package\//u, ''));
-  const extract = async (path: string): Promise<string> =>
+  const directory = await mkdtemp(join(tmpdir(), 'release-unpacked-'));
+
+  try {
     await runChecked(
       'tar',
-      ['-xzOf', tarball, `package/${path}`],
+      ['-xzf', tarball, '-C', directory],
       dirname(tarball),
     );
 
-  return {
-    files,
-    manifest: JSON.parse(await extract('package.json')) as Manifest,
-    changelog: files.includes('CHANGELOG.md')
-      ? await extract('CHANGELOG.md')
-      : null,
-  };
+    const read = async (path: string): Promise<string> =>
+      await readFile(join(directory, 'package', path), 'utf8');
+
+    return {
+      files,
+      manifest: JSON.parse(await read('package.json')) as Manifest,
+      modules: Object.fromEntries(
+        await Promise.all(
+          files
+            .filter((path) => /\.(?:js|d\.ts)$/u.test(path))
+            .map(async (path) => [path, await read(path)] as const),
+        ),
+      ),
+      changelog: files.includes('CHANGELOG.md')
+        ? await read('CHANGELOG.md')
+        : null,
+    };
+  } finally {
+    await rm(directory, { recursive: true, force: true });
+  }
 }
 
 /**
