@@ -1478,6 +1478,60 @@ function containerPoint(button: Element): readonly [number, number] {
 /** The items' container color, `tertiary-container`. */
 const ITEM_COLOR = [188, 236, 231];
 
+describe("mx-fab-menu and the browser's scroll anchoring", () => {
+  const anchoringOf = ({ list }: FABMenuParts) =>
+    getComputedStyle(list).overflowAnchor;
+
+  /** Starts a closing of an open FAB menu. */
+  const startClosing = async () => {
+    const parts = await render(LARGE);
+    await open(parts);
+    parts.fab.click();
+    return parts;
+  };
+
+  /** Starts an opening while the closing is still drawn. */
+  const startOpeningDuringClosing = async () => {
+    const parts = await startClosing();
+    stopAt(parts, 150);
+    await nextFrame();
+    expect(parts.layer.matches(':popover-open')).toBe(true);
+    parts.fab.click();
+    return parts;
+  };
+
+  const startOpening = async () => {
+    const parts = await render(LARGE);
+    parts.fab.click();
+    return parts;
+  };
+
+  // A lost scroll position comes in some motions only, so the rows read the
+  // value that prevents it.
+  it.each([
+    ['an opening', startOpening],
+    ['a closing', startClosing],
+    ['an opening during closing', startOpeningDuringClosing],
+  ])('should be off in each frame of %s (#1318)', async (_, start) => {
+    const parts = await start();
+
+    expect(new Set(readFrames(parts, () => anchoringOf(parts)))).toEqual(
+      new Set(['none']),
+    );
+  });
+
+  it.each([
+    ['an opening', startOpening],
+    ['an opening during closing', startOpeningDuringClosing],
+  ])('should be on when %s has ended (#1318)', async (_, start) => {
+    const parts = await start();
+    resume(parts);
+    await settle(parts);
+
+    expect([isOpen(parts), anchoringOf(parts)]).toEqual([true, 'auto']);
+  });
+});
+
 describe('mx-fab-menu scrolling with labels on several lines', () => {
   // The place's far edge leaves the labels more lines than the window would.
   it.each([

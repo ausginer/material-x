@@ -156,7 +156,8 @@ export function useOpenPart(
 
     popover.showPopover();
     // This read gives the FAB in the top layer the closed one's style, which the
-    // opening starts from.
+    // opening starts from. In WebKit, the list has its closing style only by it,
+    // and the opening holds that style's `overflow-anchor`.
     getComputedStyle(fab).getPropertyValue('opacity');
     reflectOpen(true);
     // A scroll position can outlive the close.
