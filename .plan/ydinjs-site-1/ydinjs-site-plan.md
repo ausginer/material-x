@@ -138,7 +138,36 @@ Two pull requests with the owner's steps between them.
 
 No file of the output has `ausginer.github.io` in it, so A-7 needs no exception. The README that npm has for `@ydinjs/box-quad` 1.0.0 keeps its old link, which GitHub redirects. The addresses that the site shows as text are longer by `/material-x`: on the roadmap's cards and in Home's excerpt they take two lines at 1280px, and three at 320px, and break after `/material-`. Nothing overflows at 320, 360, 700 and 1280px.
 
-**After A2's deployment** the implementer reads the live site with `curl`, following redirects: each address of the fixture at `ausginer.github.io/material-x/`, box-quad's README link, `llms.txt`, a Storybook address with `?path=`, and one address that never existed, which gives 404. The reading goes in the record.
+#### The answers to the feature proof of A2
+
+**Dated 2026-12-30 by the architect,** on the [feature proof](../reviews/ydinjs-move-2/feature-proof-claude.md) of #1270 at `e72094053`. Both findings are accepted.
+
+**`reviewer-1`: five addresses of the copy get a redirect, and the rest are given up.** [`repo:RD-276`](../decisions/RD-276.md) property 8 names both and says why. #1270 owes the code and these rows before its merge.
+
+| Row | What it shows | Witness that makes it fail |
+| --- | --- | --- |
+| A-8 | each of the five addresses ends at the same path without `material-x/`, with its query and fragment, and Back leads to the page before it | one of the five left out |
+| A-9 | each of the five leads on with scripts disabled, has a link to its new address and names it as canonical, and isn't in the sitemap or the search | one without its canonical address; one in the sitemap |
+| A-10 | `docs-smoke` fails on a loaded page with a link to one of the five, and names the redirect as the reason | `docs-smoke`'s rule without the five, on a page with a link to `/material-x/roadmap/`: the redirect is then a file, so the link passes as a good one |
+
+The site's build doesn't hold Storybook or the packages' sections, so A-8 may use a stand-in for them, as PB1 does. On the output of `docs-build` the implementer reads once that each of the five leads to a file that exists. `/material-x/storybook/?path=/docs/…` is among the addresses of A-8, because its query says which page it is.
+
+**`reviewer-2`: #1270 merges before a pull request that adds a page of the site, and the live sitemap is compared just before.**
+
+1. #1205 and #1178 aren't armed until #1270 has merged. No other pull request that adds a page of the site is in the merge queue before it.
+2. Just before arming #1270, when `main`'s last commit is deployed, the coordinator compares the two sitemaps, in the branch's checkout. The command prints nothing when they are equal:
+
+   ```sh
+   diff <(curl -sS --fail https://ydinjs.ausginer.com/sitemap.xml) packages/site/tests/fixture/old-sitemap.xml
+   ```
+
+3. An address that only the live sitemap has goes into the list of redirects and into the fixture, and #1270 merges after that. A-1 then reads it.
+
+No check in the repository holds this, because the comparison is right only until the merge: from then on each new page is one that the old site never had. **Read 2026-12-30 at 01:30 UTC:** the two are equal, at `main`'s last commit `c55101975`. #1258, #1273 and #1275 add no page to the deployed site. #1258's pages of projects are in the tests' builds alone.
+
+**A pull request that merges after #1270** takes the new paths when it merges `main`. Git reports no conflict on a row that it adds with an old path. Such a row fails, or passes through a redirect when the old site had the page. As read that day: #1205 and #1178 have rows with `components/…`, and #1275 opens `spec/…` in two rows, which would pass through the redirects. In #1258 the comment of the recipe `projects` names `/material-x/projects/drag/`, which becomes `/projects/drag/`.
+
+**After A2's deployment** the implementer reads the live site with `curl`, following redirects: each address of the fixture at `ausginer.github.io/material-x/`, box-quad's README link, `llms.txt`, a Storybook address with `?path=`, and one address that never existed, which gives 404. At `ydinjs.ausginer.com` it also reads the five addresses of `RD-276` property 8. `curl` doesn't run a redirect's script, so for a page that moved the reading is that the address answers 200 with the redirect that names the right address, and that this address answers 200. The reading goes in the record.
 
 **Stop and report** when the live domain doesn't serve the files that A1 deployed.
 
