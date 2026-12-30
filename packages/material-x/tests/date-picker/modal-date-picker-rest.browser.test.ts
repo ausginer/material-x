@@ -244,6 +244,14 @@ describe('mx-modal-date-picker whose direction changes (DP-72)', () => {
       parent.dir = other;
       await expectRest(picker, [AUGUST, SEPTEMBER]);
     });
+
+    it('should end a wheel’s scroll of most of a month at a month beside it when the direction changes 40ms later', async () => {
+      const { picker, parent } = await openAtRest(dir);
+      await turnAcross(picker, dir, 0.8);
+      await wait(40);
+      parent.dir = other;
+      await expectRest(picker, [AUGUST, SEPTEMBER]);
+    });
   });
 });
 

@@ -94,6 +94,55 @@ async function sawWave(
   return hasSeen;
 }
 
+/** How long a touch waits before it starts a wave, in milliseconds. */
+const TOUCH_WAIT = 150;
+
+type Swipe = Readonly<{
+  /** The time from the `pointerdown` to the `pointercancel`, in milliseconds. */
+  time: number;
+  hasWave: boolean;
+}>;
+
+/** Swipes the months of a new picker by 200px with a finger, from a day. */
+async function swipeFromDay(): Promise<Swipe> {
+  const picker = await openPicker({ attributes: ATTRIBUTES });
+  const [x, y] = pointOf(dayOf(picker, 15));
+  const times: number[] = [];
+
+  // The window hears of both events before the ripple does. The clock is read
+  // here, because an event's own time is that of the input, and a busy page
+  // hears of it later.
+  for (const type of ['pointerdown', 'pointercancel']) {
+    window.addEventListener(
+      type,
+      () => {
+        times.push(performance.now());
+      },
+      { capture: true, once: true },
+    );
+  }
+
+  const hasWave = await sawWave(picker, async () => {
+    // The first move doesn't wait until the page has handled the touch's start,
+    // which takes most of the ripple's wait.
+    await Promise.all([
+      commands.touch('touchStart', [x, y]),
+      commands.touch('touchMove', [x - 25, y]),
+    ]);
+
+    for (let step = 2; step <= 8; step += 1) {
+      // oxlint-disable-next-line no-await-in-loop -- one move after another
+      await commands.touch('touchMove', [x - step * 25, y]);
+    }
+
+    await commands.touch('touchEnd');
+    await wait(300);
+  });
+  picker.host.remove();
+
+  return { time: times[1]! - times[0]!, hasWave };
+}
+
 afterEach(async () => {
   await commands.pointerRelease().catch(() => {});
   await commands.touch('touchCancel').catch(() => {});
@@ -197,22 +246,22 @@ describe('mx-modal-date-picker ripple (DP-68)', () => {
   // Playwright sends a finger's events through the protocol of Chromium alone.
   describe.runIf(server.browser === 'chromium')('with a finger', () => {
     it('should draw no wave for a swipe that starts on a day', async () => {
-      const picker = await openPicker({ attributes: ATTRIBUTES });
-      const [x, y] = pointOf(dayOf(picker, 15));
+      let swipe = await swipeFromDay();
 
-      await expect(
-        sawWave(picker, async () => {
-          await commands.touch('touchStart', [x, y]);
+      // On a busy machine, the browser can take the swipe for a scroll only
+      // after the touch's wait. The finger has then rested on the day for so
+      // long that a wave is right.
+      for (
+        let attempt = 0;
+        attempt < 9 && swipe.time >= TOUCH_WAIT;
+        attempt += 1
+      ) {
+        // oxlint-disable-next-line no-await-in-loop -- one dialog after another
+        swipe = await swipeFromDay();
+      }
 
-          for (let step = 1; step <= 8; step += 1) {
-            // oxlint-disable-next-line no-await-in-loop -- one move after another
-            await commands.touch('touchMove', [x - step * 25, y]);
-          }
-
-          await commands.touch('touchEnd');
-          await wait(300);
-        }),
-      ).resolves.toBe(false);
+      expect(swipe.time).toBeLessThan(TOUCH_WAIT);
+      expect(swipe.hasWave).toBe(false);
     });
 
     it('should keep the wave of a day in its place when a finger comes down on another', async () => {

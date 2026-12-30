@@ -238,6 +238,9 @@ describe('mx-modal-date-picker window that changes during a scroll', () => {
           const picker = await openInWindow(dir, before);
           const finger = await touchMonths(picker, dir);
           await finger.move(216);
+          // A finger that still moves when it leaves throws the months, and the
+          // throw's length depends on how fast the machine sends the moves.
+          await wait(100);
           await finger.leave();
           await frames(count);
           resizeWindow(after);
