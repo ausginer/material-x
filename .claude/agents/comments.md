@@ -1,7 +1,7 @@
 ---
 name: comments
 description: Reads the comments and the JSDoc that a unit adds, changes or removes, for the review that accepts the unit. Read-only; launched by that review.
-model: sonnet
+model: opus
 effort: medium
 disallowedTools: Edit, Write, NotebookEdit, Agent
 permissionMode: bypassPermissions
