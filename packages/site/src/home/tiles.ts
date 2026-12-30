@@ -14,8 +14,8 @@ const LIST_FILE =
   process.env['SITE_HOME_COMPONENTS'] ?? 'src/components/home-components.ts';
 
 /**
- * The tile of each component that Home shows, as `/components/` draws it.
- * Throws, naming the component, when one isn't available.
+ * The tile of each component that Home shows, as `/material-x/components/`
+ * draws it. Throws, naming the component, when one isn't available.
  */
 export async function readHomeTiles(): Promise<readonly Tile[]> {
   const [{ HOME_COMPONENTS }, { tiles }] = await Promise.all([

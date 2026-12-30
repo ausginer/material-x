@@ -74,8 +74,22 @@
   }
 }
 
+/*
+ * WebKit applies a CSS `zoom` twice to a container unit (#1236). `.place`
+ * measures that error by the ruler's known width, and the label divides by it.
+ * The ruler is outside `.host`, which stays the nearest container of the label
+ * and of the page's slotted content, and it has no height, so it isn't their
+ * container for the height either. A smaller width would make the error less
+ * exact, because layout rounds the width to 1/64px.
+ */
+.ruler {
+  inline-size: 40px;
+  container-type: inline-size;
+}
+
 /* Its inline style has its present place, which its animation covers. */
 .place {
+  --_carousel-unit-error: calc(100cqi / 40px);
   position: absolute;
   inset-block: 0;
   inset-inline-start: 0;
@@ -136,7 +150,7 @@
   display: block;
   padding: 16px;
   opacity: progress(
-    100cqi,
+    100cqi / var(--_carousel-unit-error),
     var(--_label-hidden-width, 0px),
     var(--_label-shown-width, 1px)
   );
@@ -186,6 +200,7 @@
  * declaration of the element stands above the layer (#217). */
 @layer {
   :host {
+    --_carousel-unit-error: initial;
     --_container-opacity: initial;
     --_content-width: initial;
     --_label-hidden-width: initial;

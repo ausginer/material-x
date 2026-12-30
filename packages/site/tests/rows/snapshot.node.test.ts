@@ -5,13 +5,17 @@
  * `.plan/site-spec-toolbar-1/site-spec-toolbar-plan.md`, reads the links of a
  * container with one tab stop (`repo:RD-213`).
  */
-import { readdir } from 'node:fs/promises';
 import { parse, type DefaultTreeAdapterMap } from 'parse5';
 import type { Browser, Page, ViewportSize } from 'playwright';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { MARKER } from '../../src/snapshot/page.ts';
 import { serveSite, type SiteServer } from '../support/serve.ts';
-import { DIST, launchBrowser, readBuiltFile } from '../support/site.ts';
+import {
+  DIST,
+  launchBrowser,
+  listPages,
+  readBuiltFile,
+} from '../support/site.ts';
 import {
   compareBoxes,
   COMPARISON_TIMEOUT,
@@ -148,7 +152,7 @@ async function readTabOrder(page: Page): Promise<string[]> {
 }
 
 describe('PL-1: a link before the upgrade', () => {
-  for (const path of ['', 'components/']) {
+  for (const path of ['material-x/', 'material-x/components/']) {
     for (const state of ['off', 'held'] as const) {
       describe(`/${path}, ${state}`, () => {
         // A constant binding, which the rows of the loop below read.
@@ -198,7 +202,7 @@ describe('PL-1: a link before the upgrade', () => {
   }
 
   it("should give a selected navigation item's anchor aria-current, scripts off", async () => {
-    const page = await open('components/', 'off', WIDE);
+    const page = await open('material-x/components/', 'off', WIDE);
 
     try {
       await expect(
@@ -230,19 +234,17 @@ describe('PL-1: a link before the upgrade', () => {
     ] as const) {
       for (const how of ['click', 'Enter'] as const) {
         it(`should follow the href of ${selector} on ${how}, ${state}`, async () => {
-          const page = await open('components/', state, viewport);
+          const page = await open('material-x/components/', state, viewport);
 
           try {
             // The last one of the site: the first item leads to the page
             // itself.
-            const host = page
-              .locator(`${selector}[href^="/material-x/"]`)
-              .last();
+            const host = page.locator(`${selector}[href^="/"]`).last();
             const href = await host.evaluate(
               (element) => element.shadowRoot!.querySelector('a')!.href,
             );
 
-            expect(href).toMatch(/^http:\/\/127\.0\.0\.1:\d+\/material-x\//u);
+            expect(href).toMatch(/^http:\/\/127\.0\.0\.1:\d+\/\w/u);
 
             if (how === 'click') {
               await host.click();
@@ -265,9 +267,7 @@ describe('PL-1: a link before the upgrade', () => {
 
 describe('TB4: a link in a container with one tab stop', () => {
   it('should be a tab stop in each serialized root of the build', async () => {
-    const files = (await readdir(DIST, { recursive: true })).filter((file) =>
-      file.endsWith('.html'),
-    );
+    const files = await listPages();
     const readings = await Promise.all(
       files.map(async (file) => {
         const links = findAll(
@@ -300,7 +300,7 @@ describe('TB4: a link in a container with one tab stop', () => {
     expect(readings.filter(({ out }) => out.length > 0)).toEqual([]);
   }, 60_000);
 
-  const RAIL = 'spec/components/navigation-rail/';
+  const RAIL = 'material-x/spec/components/navigation-rail/';
 
   it('should take Tab from Copy as Markdown to the download and to Original, scripts off', async () => {
     const page = await open(RAIL, 'off', WIDE);
@@ -325,7 +325,7 @@ describe('TB4: a link in a container with one tab stop', () => {
   });
 
   it('should reach each link of the section bar with Tab, scripts off', async () => {
-    const page = await open('components/buttons/', 'off', WIDE);
+    const page = await open('material-x/components/buttons/', 'off', WIDE);
 
     try {
       const count = await page.locator('.section-bar mx-link-tab').count();
@@ -412,7 +412,7 @@ function readRoots(page: Page): Promise<Array<readonly [string, string]>> {
 }
 
 describe('PL-2: one tree', () => {
-  for (const path of ['', 'components/']) {
+  for (const path of ['material-x/', 'material-x/components/']) {
     it(`should upgrade each root of /${path} to the root of the page without the snapshot`, async () => {
       const [serialized, astro] = await Promise.all([
         open(path, 'on', WIDE),
@@ -435,7 +435,7 @@ describe('PL-2: one tree', () => {
 });
 
 describe('PL-3: no jump and no flash', () => {
-  for (const path of ['', 'components/']) {
+  for (const path of ['material-x/', 'material-x/components/']) {
     for (const width of [412, 800, 1280]) {
       for (const state of ['off', 'held'] as const) {
         it(
@@ -454,15 +454,17 @@ describe('PL-3: no jump and no flash', () => {
     }
   }
 
-  it('should run no transition on a host or in a root of / while it arrives in parts, scripts off', async () => {
-    await expect(readArrivalAnimations(browser, DIST, '')).resolves.toEqual([]);
+  it('should run no transition on a host or in a root of /material-x/ while it arrives in parts, scripts off', async () => {
+    await expect(
+      readArrivalAnimations(browser, DIST, 'material-x/'),
+    ).resolves.toEqual([]);
   });
 });
 
 describe('PL-4: the upgrade', () => {
   for (const { name, selector } of LINKS) {
     it(`should keep the focus on a serialized ${name}'s anchor across its upgrade`, async () => {
-      const page = await open('', 'held', WIDE);
+      const page = await open('material-x/', 'held', WIDE);
 
       try {
         const host = page.locator(selector).last();
@@ -506,7 +508,7 @@ describe('PL-4: the upgrade', () => {
     });
   }
 
-  for (const path of ['', 'components/']) {
+  for (const path of ['material-x/', 'material-x/components/']) {
     for (const width of [800, 1280]) {
       for (const order of ['containers', 'items'] as const) {
         it(`should keep the layout of /${path} at ${width}px with the ${order} defined first`, async () => {
@@ -633,7 +635,7 @@ describe('C30: a scroll of the carousel before its upgrade', () => {
   const openCarousel = (state: LoadState) =>
     openState(
       browser,
-      `${server.url}components/carousel/`,
+      `${server.url}material-x/components/carousel/`,
       state,
       { width: 1280, height: 900 },
       { style: EVERY_SECTION },
@@ -704,7 +706,7 @@ describe('PL-6: the site', () => {
     );
   }
 
-  for (const path of ['', 'components/']) {
+  for (const path of ['material-x/', 'material-x/components/']) {
     for (const width of [412, 1280] as const) {
       it(`should write no element's state on /${path} at ${width}px before the elements upgrade`, async () => {
         const page = await open(path, 'held', {

@@ -1,0 +1,8 @@
+
+import {createRequire} from 'node:module';
+const r=createRequire('<worktree>/package.json'); const pw=r('playwright');
+for(const n of ['chromium','firefox','webkit']){const b=await pw[n].launch();const p=await b.newPage();console.log('##',n);
+for(const z of [1,1.25,0.8,0.67,1.3333]){
+await p.setContent('<!doctype html><style>body{margin:0}</style><main style="zoom:'+z+'"><div id=s style="overflow:auto;width:360px;height:40px"><div id=h style="position:relative;height:40px"><div style="overflow:clip;height:0"><div style="container-type:size;height:1000px"><i id=a style="position:absolute;inset:0;"></i><b id=c style="position:absolute;top:0;left:0;height:9px;background:red;width:calc(100cqw*tan(atan2(1000px,100cqh)))"></b></div></div></div></div><button id=bt style="all:unset;position:absolute;overflow:clip;width:360px;height:100px"><div style="container-type:size;height:1000px"><span id=l style="position:absolute;inset:auto 0 0;opacity:calc(tan(atan2(100cqw*tan(atan2(1000px,100cqh)),1px))/1000)">hi</span></div></button></main>');
+console.log(z,await p.evaluate(()=>{const R=e=>{const q=e.getBoundingClientRect();return [q.left,q.top,q.width,q.height].map(v=>+v.toFixed(3)).join()};return JSON.stringify({host:R(h),abs:R(a),w:R(c),hit:document.elementFromPoint(5,5).id,scroll:[s.scrollWidth,s.clientWidth,s.scrollHeight,s.clientHeight],btn:R(bt),label:R(l),op:getComputedStyle(l).opacity,hitL:document.elementFromPoint(5,l.getBoundingClientRect().top+3).id})}));}
+await b.close();}

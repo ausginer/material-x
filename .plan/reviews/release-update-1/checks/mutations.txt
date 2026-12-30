@@ -1,0 +1,133 @@
+Read 2026-12-29 at 25ffc3106 in slot q, one engine after the other.
+Files: tests/parent-child-sequences, tests/parent-child.browser, tests/tabs/tabs-reduced-motion.browser. 115 rows, of which 5 are skipped in WebKit.
+A first run of the mutations in WebKit was thrown away, because two mutations were in the source at once. These are the readings of the run that replaced it.
+
+chromium
+  unmutated: 0 fail, 115 pass
+  M1, "&& items.get().includes(shown)" out of change() of TabsCore.ts: 2 fail
+    should start no motion when the page moves the selected tab to another mx-tabs and selects another tab in one 
+    should start no motion when the page moves the selected tab to another mx-link-tabs and selects another tab in
+  M2 (H-stale-list), the release leaves the child in the parent's array: 18 fail
+    should have the values of the parent it is assigned to in the button groups and their members
+    should have the values of the parent it is assigned to in the navigation bar and its items
+    should have the values of the parent it is assigned to in the tabs and their tabs
+    should have the values of the parent it is assigned to in the link tabs and their tabs
+    should have the values of the parent it is assigned to in the tabs and their panels
+    should have the values of the parent it is assigned to in the sortable list and its items
+    should have the values of the parent it is assigned to in the select and its options
+    should take the values of the button group it moves to
+    should take the button group's values
+    should take the navigation bar's layout
+    should take the tabs' variant, layout and tab stop
+    should pair a panel by the second tabs' order
+    should take the sortable list's semantics
+    should have the select follow its label
+    should go from a toolbar to a standard group with the values of the second alone
+    should go from a connected group to a standard group with the values of the second alone
+    should start no motion when the page moves the selected tab to another mx-tabs and selects another tab in one 
+    should start no motion when the page moves the selected tab to another mx-link-tabs and selects another tab in
+  M3, the release leaves the child in the set of held children: 7 fail
+    should have the values of the parent it is assigned to in the button groups and their members
+    should have the values of the parent it is assigned to in the navigation bar and its items
+    should have the values of the parent it is assigned to in the tabs and their tabs
+    should have the values of the parent it is assigned to in the link tabs and their tabs
+    should have the values of the parent it is assigned to in the tabs and their panels
+    should have the values of the parent it is assigned to in the sortable list and its items
+    should have the values of the parent it is assigned to in the select and its options
+  M4, the release takes back no values: 8 fail
+    should have the values of the parent it is assigned to in the button groups and their members
+    should have the values of the parent it is assigned to in the navigation bar and its items
+    should have the values of the parent it is assigned to in the tabs and their tabs
+    should have the values of the parent it is assigned to in the link tabs and their tabs
+    should go from a connected group to a toolbar with the values of the second alone
+    should go from a toolbar to a standard group with the values of the second alone
+    should go from a connected group to a standard group with the values of the second alone
+    should go from a navigation bar to a navigation rail with the values of the second alone
+  M5, "update?.(children);" back in the release, as on main: 0 fail
+
+firefox
+  unmutated: 0 fail, 115 pass
+  M1, "&& items.get().includes(shown)" out of change() of TabsCore.ts: 2 fail
+    should start no motion when the page moves the selected tab to another mx-tabs and selects another tab in one 
+    should start no motion when the page moves the selected tab to another mx-link-tabs and selects another tab in
+  M2 (H-stale-list), the release leaves the child in the parent's array: 18 fail
+    should have the values of the parent it is assigned to in the button groups and their members
+    should have the values of the parent it is assigned to in the navigation bar and its items
+    should have the values of the parent it is assigned to in the tabs and their tabs
+    should have the values of the parent it is assigned to in the link tabs and their tabs
+    should have the values of the parent it is assigned to in the tabs and their panels
+    should have the values of the parent it is assigned to in the sortable list and its items
+    should have the values of the parent it is assigned to in the select and its options
+    should take the values of the button group it moves to
+    should take the button group's values
+    should take the navigation bar's layout
+    should take the tabs' variant, layout and tab stop
+    should pair a panel by the second tabs' order
+    should take the sortable list's semantics
+    should have the select follow its label
+    should go from a toolbar to a standard group with the values of the second alone
+    should go from a connected group to a standard group with the values of the second alone
+    should start no motion when the page moves the selected tab to another mx-tabs and selects another tab in one 
+    should start no motion when the page moves the selected tab to another mx-link-tabs and selects another tab in
+  M3, the release leaves the child in the set of held children: 7 fail
+    should have the values of the parent it is assigned to in the button groups and their members
+    should have the values of the parent it is assigned to in the navigation bar and its items
+    should have the values of the parent it is assigned to in the tabs and their tabs
+    should have the values of the parent it is assigned to in the link tabs and their tabs
+    should have the values of the parent it is assigned to in the tabs and their panels
+    should have the values of the parent it is assigned to in the sortable list and its items
+    should have the values of the parent it is assigned to in the select and its options
+  M4, the release takes back no values: 8 fail
+    should have the values of the parent it is assigned to in the button groups and their members
+    should have the values of the parent it is assigned to in the navigation bar and its items
+    should have the values of the parent it is assigned to in the tabs and their tabs
+    should have the values of the parent it is assigned to in the link tabs and their tabs
+    should go from a connected group to a toolbar with the values of the second alone
+    should go from a toolbar to a standard group with the values of the second alone
+    should go from a connected group to a standard group with the values of the second alone
+    should go from a navigation bar to a navigation rail with the values of the second alone
+  M5, "update?.(children);" back in the release, as on main: 0 fail
+
+webkit
+  unmutated: 0 fail, 110 pass
+  M1, "&& items.get().includes(shown)" out of change() of TabsCore.ts: 2 fail
+    should start no motion when the page moves the selected tab to another mx-tabs and selects another tab in one 
+    should start no motion when the page moves the selected tab to another mx-link-tabs and selects another tab in
+  M2 (H-stale-list), the release leaves the child in the parent's array: 18 fail
+    should have the values of the parent it is assigned to in the button groups and their members
+    should have the values of the parent it is assigned to in the navigation bar and its items
+    should have the values of the parent it is assigned to in the tabs and their tabs
+    should have the values of the parent it is assigned to in the link tabs and their tabs
+    should have the values of the parent it is assigned to in the tabs and their panels
+    should have the values of the parent it is assigned to in the sortable list and its items
+    should have the values of the parent it is assigned to in the select and its options
+    should take the values of the button group it moves to
+    should take the button group's values
+    should take the navigation bar's layout
+    should take the tabs' variant, layout and tab stop
+    should pair a panel by the second tabs' order
+    should take the sortable list's semantics
+    should have the select follow its label
+    should go from a toolbar to a standard group with the values of the second alone
+    should go from a connected group to a standard group with the values of the second alone
+    should start no motion when the page moves the selected tab to another mx-tabs and selects another tab in one 
+    should start no motion when the page moves the selected tab to another mx-link-tabs and selects another tab in
+  M3, the release leaves the child in the set of held children: 7 fail
+    should have the values of the parent it is assigned to in the button groups and their members
+    should have the values of the parent it is assigned to in the navigation bar and its items
+    should have the values of the parent it is assigned to in the tabs and their tabs
+    should have the values of the parent it is assigned to in the link tabs and their tabs
+    should have the values of the parent it is assigned to in the tabs and their panels
+    should have the values of the parent it is assigned to in the sortable list and its items
+    should have the values of the parent it is assigned to in the select and its options
+  M4, the release takes back no values: 8 fail
+    should have the values of the parent it is assigned to in the button groups and their members
+    should have the values of the parent it is assigned to in the navigation bar and its items
+    should have the values of the parent it is assigned to in the tabs and their tabs
+    should have the values of the parent it is assigned to in the link tabs and their tabs
+    should go from a connected group to a toolbar with the values of the second alone
+    should go from a toolbar to a standard group with the values of the second alone
+    should go from a connected group to a standard group with the values of the second alone
+    should go from a navigation bar to a navigation rail with the values of the second alone
+  M5, "update?.(children);" back in the release, as on main: 0 fail
+

@@ -6,6 +6,7 @@
 import type { Browser, BrowserContextOptions, Page } from 'playwright';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import theme from '../../material-theme.json' with { type: 'json' };
+import { MATERIAL_X } from '../../src/projects/projects.ts';
 import type { Schemes } from '../../src/theme/schemes.ts';
 import { schemeKey, THEME_KEY } from '../../src/theme/seeds.ts';
 import { serveSite, type SiteServer } from '../support/serve.ts';
@@ -16,6 +17,7 @@ import {
   readBuiltFile,
   waitForChrome,
 } from '../support/site.ts';
+import { stringifyEntry } from '../support/theme.ts';
 
 let browser: Browser;
 let server: SiteServer;
@@ -65,7 +67,7 @@ function pickedColors(
   variant: string,
   mode: Mode,
 ): Record<LogoRole, string> {
-  const pairs = data.schemes[schemeKey(seed, variant)]!;
+  const pairs = data.schemes[schemeKey(MATERIAL_X.id, seed, variant)]!;
 
   return Object.fromEntries(
     LOGO_ROLES.map((role) => [
@@ -77,16 +79,7 @@ function pickedColors(
 
 /** A stored entry, as the picker writes it. */
 function entryOf(seed: string, variant: string): string {
-  const pairs = data.schemes[schemeKey(seed, variant)]!;
-
-  return JSON.stringify({
-    version: data.version,
-    seed,
-    variant,
-    colors: Object.fromEntries(
-      data.roles.map((role, index) => [role, pairs[index]]),
-    ),
-  });
+  return stringifyEntry(data, seed, variant);
 }
 
 type OpenOptions = Readonly<{
@@ -121,7 +114,7 @@ async function open({
     );
   }
 
-  await page.goto(server.url);
+  await page.goto(`${server.url}material-x/`);
   await waitForChrome(page);
   return page;
 }
@@ -428,7 +421,7 @@ describe('LG4: the icon', () => {
               link.getAttribute('type'),
             ]),
           ),
-      ).resolves.toEqual([['/material-x/icon.svg', 'image/svg+xml']]);
+      ).resolves.toEqual([['/icon.svg', 'image/svg+xml']]);
     } finally {
       await page.context().close();
     }

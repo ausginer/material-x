@@ -1,0 +1,11 @@
+import {pw,doc,engines} from '../lib.mjs';
+const pi=(a='value=.5',s='')=>'<mx-linear-progress-indicator '+a+' style="'+s+'"></mx-linear-progress-indicator>';
+const G=['auto 1fr','1fr auto','1fr 1fr','100px 1fr','minmax(0,1fr) auto','auto auto','1fr'];
+for(const n of engines){const b=await pw[n].launch();for(const v of ['base','head']){const p=await b.newPage({viewport:{width:700,height:500}});const out=[];
+ for(const dir of ['ltr','rtl'])for(const g of G){await p.setContent(doc(v,'<div dir='+dir+' id=g style="display:grid;grid-template-columns:'+g+';width:200px">'+pi()+'<span>label</span>'+pi('')+'<span>x</span></div>'));await p.waitForTimeout(80);
+  const read=()=>p.evaluate(()=>[...document.querySelectorAll('#g>*')].map(e=>+e.getBoundingClientRect().width.toFixed(1)).join(','));const a=await read();await p.evaluate(()=>{document.querySelector('#g').style.width='300px'});const c=await read();await p.evaluate(()=>{document.querySelector('#g').style.width='200px'});const d=await read();out.push(dir+' '+g+': '+a+' > 300: '+c+' > 200: '+d);}
+ console.log(n,v,'GRID\n  '+out.join('\n  '));
+ // the host as a scroll container of its own
+ for(const [w,o] of [[30,'auto'],[30,'hidden'],[30,'clip'],[100,'auto']]){await p.setContent(doc(v,'<div id=o style="overflow:auto;width:'+w+'px;height:40px">'+pi('value=.5','overflow:'+o)+'</div>'));await p.waitForTimeout(80);
+  console.log(n,v,'host '+w+'px overflow:'+o,await p.evaluate(()=>{const e=document.querySelector('mx-linear-progress-indicator'),x=document.querySelector('#o');e.scrollLeft=99;x.scrollLeft=99;return 'scrollWidth '+e.scrollWidth+' scrolled '+e.scrollLeft+' height '+e.getBoundingClientRect().height+' client '+e.clientHeight+' | outer '+x.scrollWidth+' scrolled '+x.scrollLeft}));}
+ await p.close();}await b.close();}

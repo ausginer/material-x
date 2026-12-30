@@ -1,0 +1,58 @@
+diff --git a/packages/material-x/tests/fab-menu/fab-menu.browser.test.ts b/packages/material-x/tests/fab-menu/fab-menu.browser.test.ts
+index 757dc5296..a1d92f144 100644
+--- a/packages/material-x/tests/fab-menu/fab-menu.browser.test.ts
++++ b/packages/material-x/tests/fab-menu/fab-menu.browser.test.ts
+@@ -114,6 +114,7 @@ async function waitForState(
+   parts: FABMenuParts,
+   state: typeof CLOSED,
+ ): Promise<void> {
++  withhold();
+   await vi.waitFor(() => {
+     expect(readState(parts)).toEqual(state);
+   }, MOTION_WAIT);
+@@ -146,6 +147,11 @@ const WAYS: ReadonlyArray<
+   ],
+ ];
+ 
++let requests = 0;
++function withhold(): void {
++  void commands.writeFile(`zz-withhold-1500-${++requests}`, '');
++}
++
+ afterEach(() => {
+   document.documentElement.removeAttribute('dir');
+ });
+@@ -1823,6 +1829,7 @@ describe('mx-fab-menu motion', () => {
+           // the release starts another one with the motion of the size.
+           await expect.poll(() => levelOf(parts)).toBeLessThan(7);
+           holdStarts(parts);
++          withhold();
+           await commands.pointerRelease();
+         },
+       ],
+@@ -1835,6 +1842,7 @@ describe('mx-fab-menu motion', () => {
+           holdStarts(parts);
+           await commands.pointerPress(...pointOn(parts));
+           await commands.pointerRelease();
++          withhold();
+           await hoverAway();
+         },
+       ],
+@@ -1861,6 +1869,7 @@ describe('mx-fab-menu motion', () => {
+         await settle(parts);
+         const before = readFrame(parts);
+         await act(parts);
++        const waitStart = performance.now();
+         await vi.waitFor(() => {
+           expect([
+             isOpen(parts),
+@@ -1873,6 +1882,9 @@ describe('mx-fab-menu motion', () => {
+               ),
+           ]).toEqual([isOpening, true]);
+         }, MOTION_WAIT);
++        console.log(
++          `FIFTH ${Math.round(performance.now() - waitStart)} ms ${size} ${isOpening} ${_order}`,
++        );
+         const frames = readFrames(parts, () => ({
+           ...readFrame(parts),
+           level: levelOf(parts),

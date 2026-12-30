@@ -1,0 +1,61 @@
+/* Architect's probe on proof-1 of #1259: a page's own animation on ::part(impl) and the shared hook. Logs readings. */
+import { describe, expect, it } from 'vitest';
+import { server } from 'vitest/browser';
+import '../../src/dialog/dialog.ts';
+import '../../src/bottom-sheet/bottom-sheet.ts';
+import '../../src/side-sheet/side-sheet.ts';
+
+const wait = async (ms: number) => await new Promise((r) => { setTimeout(r, ms); });
+const frame = async () => await new Promise((r) => { requestAnimationFrame(r); });
+const report = (name: string, value: unknown) => { console.log('PROBE ' + server.browser + ' | ' + name + ' | ' + JSON.stringify(value)); };
+const KEYFRAMES: Record<string, string> = {
+  'none': '',
+  'endless opacity': '@keyframes zz { from { opacity: 1 } to { opacity: .9 } } .zz::part(impl) { animation: zz 300ms infinite alternate }',
+  'endless scale': '@keyframes zz { from { scale: 1 } to { scale: 1.02 } } .zz::part(impl) { animation: zz 300ms infinite alternate }',
+  'finite 1500ms': '@keyframes zz { from { outline-color: blue } to { outline-color: red } } .zz::part(impl) { animation: zz 1500ms }',
+};
+type Any = HTMLElement & { showModal(): void; show(o?: object): void; close(): void; open: boolean };
+const make = (tag: string, attributes: Record<string, string> = {}) => {
+  const e = document.createElement(tag) as Any; e.className = 'zz'; e.textContent = 'text';
+  for (const [k, v] of Object.entries(attributes)) e.setAttribute(k, v);
+  document.body.append(e); return e;
+};
+const native = (e: Any) => e.shadowRoot!.querySelector('dialog')!;
+const hasBox = (e: Any) => native(e).getClientRects().length > 0;
+const attempt = (f: () => void) => { try { f(); return 'no error'; } catch (error) { return (error as DOMException).name; } };
+
+const CASES: readonly [string, () => Any, (e: Any) => void][] = [
+  ['mx-dialog basic', () => make('mx-dialog'), (e) => { e.showModal(); }],
+  ['mx-dialog full-screen', () => make('mx-dialog', { layout: 'full-screen' }), (e) => { e.showModal(); }],
+  ['mx-bottom-sheet modal', () => make('mx-bottom-sheet'), (e) => { e.showModal(); }],
+  ['mx-bottom-sheet standard', () => make('mx-bottom-sheet'), (e) => { e.show(); }],
+  ['mx-side-sheet modal', () => make('mx-side-sheet'), (e) => { e.showModal(); }],
+  ['mx-side-sheet standard', () => make('mx-side-sheet'), (e) => { e.show(); }],
+];
+
+describe.each(Object.keys(KEYFRAMES))('%s', (kind) => {
+  it.each(CASES)('%s', async (name, create, open) => {
+    const s = document.createElement('style'); s.textContent = KEYFRAMES[kind]!; document.head.append(s);
+    const e = create(); await frame(); open(e); await wait(200); e.close();
+    const t = performance.now(); const seen: number[] = []; let frames = 0;
+    while (hasBox(e) && performance.now() - t < 2500) { frames++; if (seen.length < 6) seen.push(Math.round(Number(getComputedStyle(native(e)).opacity) * 100) / 100); await frame(); }
+    const ms = hasBox(e) ? 'never in 2500' : Math.round(performance.now() - t);
+    const reopen = attempt(() => { open(e); });
+    report(kind + ' | ' + name, { goneAfterMs: ms, frames, opacities: seen, reopen, open: e.open });
+    e.remove(); s.remove(); expect(true).toBe(true);
+  });
+
+  it('calls that end the motion', async () => {
+    const s = document.createElement('style'); s.textContent = KEYFRAMES[kind]!; document.head.append(s);
+    const out: Record<string, unknown> = {};
+    for (const tag of ['mx-bottom-sheet', 'mx-side-sheet']) {
+      const e = make(tag); await frame(); out[tag + ' show({initial})'] = attempt(() => { e.show({ initial: true }); }); e.remove();
+    }
+    const e = make('mx-side-sheet'); await frame(); e.show(); await wait(100);
+    out['mx-side-sheet to modal'] = attempt(() => { e.showModal(); }); out['is modal'] = native(e).matches(':modal'); await wait(100);
+    out['mx-side-sheet to standard'] = attempt(() => { e.show(); }); await wait(100);
+    const errors: string[] = []; const onError = (event: ErrorEvent) => { errors.push(event.message); event.preventDefault(); };
+    addEventListener('error', onError); const place = document.createElement('div'); document.body.append(place); place.append(e); await wait(50); removeEventListener('error', onError);
+    out['standard moved'] = errors; e.remove(); place.remove(); s.remove(); report(kind + ' | calls', out); expect(true).toBe(true);
+  });
+});

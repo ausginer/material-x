@@ -6,8 +6,9 @@
  */
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
+import { setTimeout } from 'node:timers/promises';
 import { parse, type DefaultTreeAdapterMap } from 'parse5';
-import type { Browser, Page } from 'playwright';
+import type { Browser, Locator, Page } from 'playwright';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { serveSite, type SiteServer } from '../support/serve.ts';
 import { ENGINE, launchBrowser, openPage } from '../support/site.ts';
@@ -64,6 +65,16 @@ function open(
     VIEWPORT,
   );
 }
+
+/** The pages that PL-2 and PL-3 read. */
+const PATHS = [
+  'links/',
+  'contexts/',
+  'edge/',
+  'fields/',
+  'values/',
+  'typed/',
+] as const;
 
 const LINKS = ['mx-link-icon-button', 'mx-link-card', 'mx-list-link-item'];
 
@@ -259,7 +270,7 @@ describe('PL-1: a link before the upgrade, on the fixture', () => {
 });
 
 describe('PL-2: one tree, on the fixture', () => {
-  for (const path of ['links/', 'contexts/', 'edge/', 'fields/', 'values/']) {
+  for (const path of PATHS) {
     it(`should upgrade each root of /${path} to the root of the page without the snapshot`, async () => {
       const read = (page: Page) =>
         page.evaluate(() =>
@@ -288,7 +299,7 @@ describe('PL-2: one tree, on the fixture', () => {
 });
 
 describe('PL-3: no jump and no flash, on the fixture', () => {
-  for (const path of ['links/', 'contexts/', 'edge/', 'fields/', 'values/']) {
+  for (const path of PATHS) {
     for (const state of ['off', 'held'] as const) {
       it(
         `should draw /${path}, ${state}, as upgraded`,
@@ -472,6 +483,167 @@ describe('#742: the value of a text field before the upgrade, on the fixture', (
         await page.context().close();
       }
     });
+  }
+});
+
+describe('#819: the label of a text field whose text changed before the upgrade, on the fixture', () => {
+  /** What a field draws around its text, in pixels from the host's corner. */
+  type Drawing = Readonly<{
+    /** `[x, y, width, height]` of the label. */
+    label: readonly number[];
+    /** `[x, y, width, height]` of the outline's section that has the gap. */
+    notch: readonly number[];
+    /** How much of the notch's top edge is open. */
+    gap: number;
+    /** The visibility of the prefix and of the suffix. */
+    affixes: readonly string[];
+  }>;
+
+  const readDrawing = (field: Locator): Promise<Drawing> =>
+    field.evaluate((host) => {
+      const root = host.shadowRoot!;
+      const origin = host.getBoundingClientRect();
+      const boxOf = (element: Element) => {
+        const { x, y, width, height } = element.getBoundingClientRect();
+
+        return [x - origin.x, y - origin.y, width, height];
+      };
+      const notch = root.querySelector('.notched-outline > :nth-child(2)')!;
+      const { width } = notch.getBoundingClientRect();
+
+      return {
+        label: boxOf(host.querySelector('[slot=label]')!),
+        notch: boxOf(notch),
+        // Two halves draw the notch's edge, and shrink as the gap opens.
+        gap: ['::before', '::after'].reduce((rest, half) => {
+          const style = getComputedStyle(notch, half);
+
+          return (
+            rest -
+            Number.parseFloat(style.width) * new DOMMatrix(style.transform).a
+          );
+        }, width),
+        affixes: ['.prefix', '.suffix'].map(
+          (affix) => getComputedStyle(root.querySelector(affix)!).visibility,
+        ),
+      };
+    });
+
+  /**
+   * What the field draws at rest: no transition runs, and two reads agree. With
+   * the page's scripts off, no function can wait in the page. In WebKit, a
+   * style keeps the last frame's value for a frame after its transition ended.
+   */
+  async function readSettled(page: Page, field: Locator): Promise<Drawing> {
+    for (let last = ''; ;) {
+      // oxlint-disable-next-line no-await-in-loop -- each read follows the last
+      const animations = await page.evaluate(() => window.__readAnimations!());
+      // oxlint-disable-next-line no-await-in-loop -- as above
+      const drawing = await readDrawing(field);
+      const read = animations.length === 0 ? JSON.stringify(drawing) : '';
+
+      if (read !== '' && read === last) {
+        return drawing;
+      }
+
+      last = read;
+      // oxlint-disable-next-line no-await-in-loop -- as above
+      await setTimeout(50);
+    }
+  }
+
+  /** Edits the field's text with `keys`, and moves the focus to the button. */
+  async function editAndLeave(
+    page: Page,
+    field: Locator,
+    keys: readonly string[],
+  ): Promise<Drawing> {
+    await field.locator('.input').click();
+
+    for (const key of keys) {
+      // oxlint-disable-next-line no-await-in-loop -- one key after another
+      await page.keyboard.press(key);
+    }
+
+    await page.locator('button').click();
+
+    return await readSettled(page, field);
+  }
+
+  function expectSameDrawing(actual: Drawing, expected: Drawing): void {
+    expect(actual.affixes).toEqual(expected.affixes);
+
+    const lengthsOf = ({ label, notch, gap }: Drawing) => [
+      ...label,
+      ...notch,
+      gap,
+    ];
+    const lengths = lengthsOf(expected);
+
+    for (const [index, length] of lengthsOf(actual).entries()) {
+      expect(
+        Math.abs(length - lengths[index]!),
+        `${JSON.stringify(actual)} beside ${JSON.stringify(expected)}`,
+      ).toBeLessThanOrEqual(0.5);
+    }
+  }
+
+  const FIELDS = ['mx-text-field', 'mx-multiline-text-field'].flatMap(
+    (name) => [
+      [`a filled ${name}`, `${name}:not([outlined])`] as const,
+      [`an outlined ${name}`, `${name}[outlined]`] as const,
+    ],
+  );
+
+  for (const state of ['off', 'held'] as const) {
+    for (const [kind, selector] of FIELDS) {
+      it(`should draw ${kind} with a typed text as upgraded, ${state}`, async () => {
+        const pages = await Promise.all([
+          open('typed/', state),
+          open('typed/', 'on'),
+        ]);
+
+        try {
+          const [before, after] = await Promise.all(
+            pages.map((page) =>
+              editAndLeave(page, page.locator(`${selector}:not([value])`), [
+                '7',
+                '5',
+              ]),
+            ),
+          );
+
+          expect(before!.affixes).toEqual(['visible', 'visible']);
+          // A filled field's outline has no gap to open.
+          expect(before!.gap > 1).toBe(selector.endsWith('[outlined]'));
+          expectSameDrawing(before!, after!);
+        } finally {
+          await Promise.all(pages.map((page) => page.context().close()));
+        }
+      });
+
+      it(`should draw ${kind} whose value was deleted as an upgraded one without a value, ${state}`, async () => {
+        const pages = await Promise.all([
+          open('typed/', state),
+          open('typed/', 'on'),
+        ]);
+
+        try {
+          const [before, after] = await Promise.all([
+            editAndLeave(pages[0], pages[0].locator(`${selector}[value]`), [
+              'ControlOrMeta+a',
+              'Backspace',
+            ]),
+            readSettled(pages[1], pages[1].locator(`${selector}:not([value])`)),
+          ]);
+
+          expect(before.affixes).toEqual(['hidden', 'hidden']);
+          expectSameDrawing(before, after);
+        } finally {
+          await Promise.all(pages.map((page) => page.context().close()));
+        }
+      });
+    }
   }
 });
 

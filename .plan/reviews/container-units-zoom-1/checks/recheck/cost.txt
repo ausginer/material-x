@@ -1,0 +1,12 @@
+Read 2026-12-29 by the reviewer at 338f10d58 ("head") against f22b69630 ("base"), in Playwright's Chromium, Firefox and WebKit, on esbuild bundles of a `just build-lib` of each source. Other sessions worked on the machine.
+The load average was 48 to 50. Nine interleaved rounds, each value the shortest of several flushes. "base2" is the base again, so its distance from "base" is the error of the reading (../../probes/recheck/cost.mjs.txt).
+
+chromium base | 200 items, a change of the width, ms: min 0.84, second 1.26, median 1.57 | 100 indicators, a frame, ms: min 85.90, second 88.90, median 91.00
+chromium head | 200 items, a change of the width, ms: min 1.18, second 1.27, median 1.67 | 100 indicators, a frame, ms: min 89.50, second 90.20, median 101.30
+chromium base2 | 200 items, a change of the width, ms: min 1.06, second 1.20, median 1.40 | 100 indicators, a frame, ms: min 82.30, second 86.90, median 91.60
+firefox base | 200 items, a change of the width, ms: min 3.90, second 4.00, median 4.30 | 100 indicators, a frame, ms: min 38.00, second 59.00, median 64.00
+firefox head | 200 items, a change of the width, ms: min 3.70, second 4.20, median 4.40 | 100 indicators, a frame, ms: min 45.00, second 56.00, median 68.00
+firefox base2 | 200 items, a change of the width, ms: min 3.00, second 3.80, median 4.30 | 100 indicators, a frame, ms: min 49.00, second 51.00, median 54.00
+webkit base | 200 items, a change of the width, ms: min 7.90, second 8.90, median 9.70 | 100 indicators, a frame, ms: min 91.00, second 100.00, median 131.00
+webkit head | 200 items, a change of the width, ms: min 7.50, second 8.00, median 8.80 | 100 indicators, a frame, ms: min 106.00, second 109.00, median 134.00
+webkit base2 | 200 items, a change of the width, ms: min 7.80, second 8.60, median 10.60 | 100 indicators, a frame, ms: min 94.00, second 108.00, median 132.00

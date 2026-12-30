@@ -52,7 +52,10 @@ export async function readSpecPage(
   dist: string = DIST,
 ): Promise<DefaultTreeAdapterMap['document']> {
   return parse(
-    await readFile(resolve(dist, 'spec', address, 'index.html'), 'utf8'),
+    await readFile(
+      resolve(dist, 'material-x/spec', address, 'index.html'),
+      'utf8',
+    ),
   );
 }
 

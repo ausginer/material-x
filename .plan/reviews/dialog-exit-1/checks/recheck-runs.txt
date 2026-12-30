@@ -1,0 +1,80 @@
+The affected files at 8cac70fc2, unmutated, one engine at a time, --maxWorkers=2. passed / failed / skipped
+Other sessions ran tests on the machine meanwhile. "anon" is the memory in MB at the start.
+
+chromium: 1706 / 1 / 0, exit=1 anon=10553 seconds=333
+  axe.browser.test.ts: 178 / 0 / 0
+  bottom-sheet/bottom-sheet-drag.browser.test.ts: 52 / 0 / 0
+  bottom-sheet/bottom-sheet-motion.browser.test.ts: 27 / 0 / 0
+  bottom-sheet/bottom-sheet.browser.test.ts: 87 / 0 / 0
+  bottom-sheet/bottom-sheet.spec.browser.test.ts: 31 / 0 / 0
+  chip/chip-set.browser.test.ts: 87 / 0 / 0
+  closing-place.browser.test.ts: 5 / 0 / 0
+  core/hidden.browser.test.ts: 403 / 0 / 0
+  core/utils/useDialogLayer.browser.test.ts: 76 / 0 / 0
+  default-keywords.browser.test.ts: 33 / 0 / 0
+  dialog/dialog-motion.browser.test.ts: 19 / 1 / 0
+  dialog/dialog.browser.test.ts: 99 / 0 / 0
+  dialog/dialog.spec.browser.test.ts: 52 / 0 / 0
+  forwarded-slots.browser.test.ts: 146 / 0 / 0
+  reduced-motion-document.browser.test.ts: 42 / 0 / 0
+  reduced-motion.browser.test.ts: 116 / 0 / 0
+  side-sheet/side-sheet-change.browser.test.ts: 46 / 0 / 0
+  side-sheet/side-sheet-motion.browser.test.ts: 32 / 0 / 0
+  side-sheet/side-sheet.browser.test.ts: 95 / 0 / 0
+  side-sheet/side-sheet.spec.browser.test.ts: 79 / 0 / 0
+  traits-baseline.browser.test.ts: 1 / 0 / 0
+
+firefox: 1502 / 0 / 205, exit=0 anon=8922 seconds=808
+  axe.browser.test.ts: 0 / 0 / 178
+  bottom-sheet/bottom-sheet-drag.browser.test.ts: 50 / 0 / 2
+  bottom-sheet/bottom-sheet-motion.browser.test.ts: 27 / 0 / 0
+  bottom-sheet/bottom-sheet.browser.test.ts: 84 / 0 / 3
+  bottom-sheet/bottom-sheet.spec.browser.test.ts: 31 / 0 / 0
+  chip/chip-set.browser.test.ts: 86 / 0 / 1
+  closing-place.browser.test.ts: 0 / 0 / 5
+  core/hidden.browser.test.ts: 403 / 0 / 0
+  core/utils/useDialogLayer.browser.test.ts: 76 / 0 / 0
+  default-keywords.browser.test.ts: 33 / 0 / 0
+  dialog/dialog-motion.browser.test.ts: 20 / 0 / 0
+  dialog/dialog.browser.test.ts: 95 / 0 / 4
+  dialog/dialog.spec.browser.test.ts: 52 / 0 / 0
+  forwarded-slots.browser.test.ts: 140 / 0 / 6
+  reduced-motion-document.browser.test.ts: 42 / 0 / 0
+  reduced-motion.browser.test.ts: 116 / 0 / 0
+  side-sheet/side-sheet-change.browser.test.ts: 46 / 0 / 0
+  side-sheet/side-sheet-motion.browser.test.ts: 32 / 0 / 0
+  side-sheet/side-sheet.browser.test.ts: 89 / 0 / 6
+  side-sheet/side-sheet.spec.browser.test.ts: 79 / 0 / 0
+  traits-baseline.browser.test.ts: 1 / 0 / 0
+
+webkit: 1475 / 0 / 232, exit=0 anon=9229 seconds=330
+  axe.browser.test.ts: 0 / 0 / 178
+  bottom-sheet/bottom-sheet-drag.browser.test.ts: 50 / 0 / 2
+  bottom-sheet/bottom-sheet-motion.browser.test.ts: 25 / 0 / 2
+  bottom-sheet/bottom-sheet.browser.test.ts: 84 / 0 / 3
+  bottom-sheet/bottom-sheet.spec.browser.test.ts: 29 / 0 / 2
+  chip/chip-set.browser.test.ts: 86 / 0 / 1
+  closing-place.browser.test.ts: 0 / 0 / 5
+  core/hidden.browser.test.ts: 403 / 0 / 0
+  core/utils/useDialogLayer.browser.test.ts: 72 / 0 / 4
+  default-keywords.browser.test.ts: 33 / 0 / 0
+  dialog/dialog-motion.browser.test.ts: 20 / 0 / 0
+  dialog/dialog.browser.test.ts: 92 / 0 / 7
+  dialog/dialog.spec.browser.test.ts: 48 / 0 / 4
+  forwarded-slots.browser.test.ts: 140 / 0 / 6
+  reduced-motion-document.browser.test.ts: 42 / 0 / 0
+  reduced-motion.browser.test.ts: 116 / 0 / 0
+  side-sheet/side-sheet-change.browser.test.ts: 44 / 0 / 2
+  side-sheet/side-sheet-motion.browser.test.ts: 30 / 0 / 2
+  side-sheet/side-sheet.browser.test.ts: 87 / 0 / 8
+  side-sheet/side-sheet.spec.browser.test.ts: 73 / 0 / 6
+  traits-baseline.browser.test.ts: 1 / 0 / 0
+
+The one failure, in Chromium:
+  dialog/dialog-motion.browser.test.ts › mx-dialog exit, full-screen layout (#944) should draw the fading dialog at its place, above the page, and then nothing, on Escape :: AssertionError: expected [ false, false ] to deeply equal [ true, true ]
+  at line 285, the opacity of the dialog and of its scrim between 0 and 1
+  Trace: keyboard +317ms, duration 391ms, tests/dialog/dialog-motion.browser.test.ts:224:42
+
+dialog-motion.browser.test.ts alone, unmutated, in Chromium, three times: 20 / 0 / 0 each.
+
+The rows "on <way>" of a copy of that file, which waits 200 ms between the close and the reading, in Chromium: 0 passed, 7 failed, each with "expected [ false, false ] to deeply equal [ true, true ]".

@@ -1,0 +1,93 @@
+The elevation of the FAB menu's button after a held press (#1285, reviewer-1 and reviewer-2), by the architect, 2026-12-30.
+At 6cbfd5bb1, in WebKit alone, in the development container, with other sessions' browsers running. The load was 40 to 57 on 12 cores.
+"The read" is ../probes/level-read-before-the-opening.patch.txt: the FAB's style is read at the click, before the popovers are shown.
+It is evidence for the cause, and not the repair's code.
+
+Run: MX_TEST_ENGINES=webkit aube exec vitest run -c vitest.config.ts --silent=false --project 'browser*' <test file> [-t <title>],
+from packages/material-x.
+
+## 1. The probe of the feature proof, with a closed FAB menu held for 100, 300, 600 and 900 ms
+(../../reviews/fab-menu-late-frames-1/probes/held-press.browser.test.ts.txt, with its two lists cut to these)
+### The committed source
+held 100 | #1 | level at the release 5.94 | frames between 6 and 8 after it 1 | transitionrun 1 | 5.94 6.67 7.99 8 8 8 8 8 8 8 8
+held 100 | #2 | level at the release 6.27 | frames between 6 and 8 after it 3 | transitionrun 1 | 6.27 6.27 7.88 8 8 8 8 8 8 8 8
+held 100 | #3 | level at the release 6.03 | frames between 6 and 8 after it 1 | transitionrun 1 | 6.03 6.03 7.73 7.99 8 8 8 8 8 8 8
+held 300 | #1 | level at the release 6.02 | frames between 6 and 8 after it 1 | transitionrun 1 | 6.02 7.52 7.98 8 8 8 8 8 8
+held 300 | #2 | level at the release 6.02 | frames between 6 and 8 after it 1 | transitionrun 1 | 6.02 7.58 8 8 8 8 8
+held 300 | #3 | level at the release 6.01 | frames between 6 and 8 after it 1 | transitionrun 1 | 6.01 6.01 7.8 8 8 8 8 8 8 8
+held 600 | #1 | level at the release 6 | frames between 6 and 8 after it 0 | transitionrun 0 | 6 8 8 8 8 8 8 8 8 8 8 8
+held 600 | #2 | level at the release 6 | frames between 6 and 8 after it 0 | transitionrun 0 | 6 8 8 8 8 8 8
+held 600 | #3 | level at the release 6 | frames between 6 and 8 after it 0 | transitionrun 0 | 6 8 8 8 8 8 8 8 8 8
+held 900 | #1 | level at the release 6 | frames between 6 and 8 after it 0 | transitionrun 0 | 6 8 8 8 8 8 8 8 8 8 8 8
+held 900 | #2 | level at the release 6 | frames between 6 and 8 after it 0 | transitionrun 0 | 6 8 8 8 8 8 8 8 8 8
+held 900 | #3 | level at the release 6 | frames between 6 and 8 after it 0 | transitionrun 0 | 6 8 8 8 8 8 8 8 8 8
+### With the read
+held 100 | #1 | level at the release 6.1 | frames between 6 and 8 after it 2 | transitionrun 1 | 6.1 6.51 8.14 8 8 8 8 8
+held 100 | #2 | level at the release 6.35 | frames between 6 and 8 after it 2 | transitionrun 1 | 6.35 6.65 8.01 8.19 8.03 7.98 8 8 8 8
+held 100 | #3 | level at the release 6.59 | frames between 6 and 8 after it 2 | transitionrun 1 | 6.59 6.97 8.17 7.99 7.99 8 8 8 8 8 8 8
+held 300 | #1 | level at the release 6.01 | frames between 6 and 8 after it 1 | transitionrun 1 | 6.01 7.04 8.11 8 8 8
+held 300 | #2 | level at the release 6.02 | frames between 6 and 8 after it 1 | transitionrun 1 | 6.02 7.23 8.08 8 8 8
+held 300 | #3 | level at the release 6.02 | frames between 6 and 8 after it 0 | transitionrun 1 | 6.02 6.01 8.01 7.98 8 8 8 8 8
+held 600 | #1 | level at the release 6 | frames between 6 and 8 after it 0 | transitionrun 1 | 6 6 8.14 8 8 8
+held 600 | #2 | level at the release 6 | frames between 6 and 8 after it 0 | transitionrun 1 | 6 6 7.99 8
+held 600 | #3 | level at the release 6 | frames between 6 and 8 after it 0 | transitionrun 1 | 6 6 8.18 7.98 8 8 8
+held 900 | #1 | level at the release 6 | frames between 6 and 8 after it 1 | transitionrun 1 | 6 7.61 8.01 8 8 8 8
+held 900 | #2 | level at the release 6 | frames between 6 and 8 after it 1 | transitionrun 1 | 6 6 7.44 8.02 7.99 8 8 8 8 8
+held 900 | #3 | level at the release 6 | frames between 6 and 8 after it 0 | transitionrun 1 | 6 6 7.95 8.06 7.98 8 8 8 8
+
+## 2. The whole file with the read, once: 213 passed, 1 failed after 11.5 s
+× while the elevation moves, on opening > should have no step in the size and shape of a large button when the pointer leaves after the press
+expected [ true, false ] to deeply equal [ true, true ]. The events of the button weren't read.
+
+## 3. The eight rows "while the elevation moves", five runs with each source, in turn
+committed     | load 51.58 | Tests  8 passed | 206 skipped (214)
+with the read | load 47.66 | Tests  8 passed | 206 skipped (214)
+committed     | load 44.14 | Tests  8 passed | 206 skipped (214)
+with the read | load 44.19 | Tests  8 passed | 206 skipped (214)
+committed     | load 44.15 | Tests  8 passed | 206 skipped (214)
+with the read | load 45.35 | Tests  8 passed | 206 skipped (214)
+committed     | load 41.80 | Tests  8 passed | 206 skipped (214)
+with the read | load 40.35 | Tests  8 passed | 206 skipped (214)
+committed     | load 41.18 | Tests  8 passed | 206 skipped (214)
+with the read | load 41.35 | Tests  8 passed | 206 skipped (214)
+
+## 4. The rows "when the pointer arrives and the press follows", with d ms before the release and no pause
+(../../reviews/fab-menu-late-frames-1/probes/pause-or-delay-before-the-last-input.patch.txt, without its call of commands.writeFile,
+with the delays 0, 300, 400, 600 and 800; w is the length of the wait in ms, with the limit of 10 s)
+### The committed source: 4 failed, 16 passed. The output was cut, so five of the rows have no line here
+ok pass w=3 polls=1 d=0 large opening=true
+ok pass w=0 polls=1 d=0 regular opening=true
+ok pass w=0 polls=1 d=300 large opening=true
+ok pass w=0 polls=1 d=300 regular opening=true
+LONG FAIL w=10002 polls=192 d=400 large opening=true
+LONG FAIL w=10012 polls=190 d=400 regular opening=true
+ok pass w=0 polls=1 d=600 large opening=true
+LONG FAIL w=10001 polls=191 d=600 regular opening=true
+ok pass w=0 polls=1 d=300 regular opening=false
+ok pass w=0 polls=1 d=400 large opening=false
+ok pass w=1 polls=1 d=400 regular opening=false
+ok pass w=0 polls=1 d=600 large opening=false
+ok pass w=0 polls=1 d=600 regular opening=false
+ok pass w=1 polls=1 d=800 large opening=false
+ok pass w=1 polls=1 d=800 regular opening=false
+### With the read: 20 passed
+ok pass w=8 polls=1 d=0 large opening=true
+ok pass w=0 polls=1 d=0 regular opening=true
+ok pass w=4 polls=1 d=300 large opening=true
+ok pass w=0 polls=1 d=300 regular opening=true
+ok pass w=3 polls=1 d=400 large opening=true
+ok pass w=3 polls=1 d=400 regular opening=true
+ok pass w=1 polls=1 d=600 large opening=true
+ok pass w=1 polls=1 d=600 regular opening=true
+ok pass w=1 polls=1 d=800 large opening=true
+ok pass w=1 polls=1 d=800 regular opening=true
+ok pass w=1 polls=1 d=0 large opening=false
+ok pass w=0 polls=1 d=0 regular opening=false
+ok pass w=0 polls=1 d=300 large opening=false
+ok pass w=1 polls=1 d=300 regular opening=false
+ok pass w=0 polls=1 d=400 large opening=false
+ok pass w=1 polls=1 d=400 regular opening=false
+ok pass w=0 polls=1 d=600 large opening=false
+ok pass w=1 polls=1 d=600 regular opening=false
+ok pass w=13 polls=1 d=800 large opening=false
+ok pass w=0 polls=1 d=800 regular opening=false

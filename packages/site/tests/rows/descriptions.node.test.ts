@@ -14,7 +14,7 @@ import { byTag, plainText, readPage } from '../support/home.ts';
 import { DIST, listPages } from '../support/site.ts';
 import { attribute, FIXTURE_DIST } from '../support/spec.ts';
 
-const ROOT = 'https://ausginer.github.io/material-x/';
+const ROOT = 'https://ydinjs.ausginer.com/';
 /** The content entries, wherever the run starts. */
 const CONTENT = resolve(import.meta.dirname, '../../src/components/content');
 const NOTICE =
@@ -132,7 +132,9 @@ describe('SD3: where a description comes from', () => {
     expect(entries.size).toBeGreaterThan(0);
 
     for (const [name, { entry }] of entries) {
-      expect(descriptionOf(`components/${name}/`)).toBe(entry.summary);
+      expect(descriptionOf(`material-x/components/${name}/`)).toBe(
+        entry.summary,
+      );
     }
   });
 
@@ -148,12 +150,19 @@ describe('SD3: where a description comes from', () => {
       'Elevation is the distance between two surfaces on the z-axis.',
     ],
     ['the title', 'components/scroll-fields', 'Scroll fields.'],
-  ])('should be %s, and the notice, on /spec/%s/', (_, address, sentence) => {
-    expect(descriptionOf(`spec/${address}/`)).toBe(`${sentence} ${NOTICE}`);
-  });
+  ])(
+    'should be %s, and the notice, on /material-x/spec/%s/',
+    (_, address, sentence) => {
+      expect(descriptionOf(`material-x/spec/${address}/`)).toBe(
+        `${sentence} ${NOTICE}`,
+      );
+    },
+  );
 
   it('should end each page of the copy’s with the notice', () => {
-    const pages = previews.filter(({ path }) => /^spec\/./u.test(path));
+    const pages = previews.filter(({ path }) =>
+      /^material-x\/spec\/./u.test(path),
+    );
 
     expect(pages.length).toBeGreaterThan(0);
 
@@ -169,7 +178,7 @@ describe('SD3: where a description comes from', () => {
   // the fixture copy does.
   it('should be the text of a sentence with Markdown, with a full stop', async () => {
     const { data } = await readPreview(
-      'spec/components/fixture/',
+      'material-x/spec/components/fixture/',
       FIXTURE_DIST,
     );
 

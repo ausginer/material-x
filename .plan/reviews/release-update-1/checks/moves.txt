@@ -1,0 +1,105 @@
+Read 2026-12-29 in slot q with ../probes/moves.browser.test.ts.txt as packages/material-x/tests/zz-proof.browser.test.ts, one engine after the other.
+Each row throws its reading. Everything between "before" and "sync" is one task. "after" is three frames later, before Enter is pressed.
+"active" lists the options with :state(active), "descendant" is the select's ariaActiveDescendantElement, and "log" has the change events after Enter.
+A-B-A moves the active option X to another select and back, as the last or the first child. A-out-A removes it and puts it back.
+The tab rows give the keyframes of the indicator of the tab that the page selected.
+
+BRANCH, 25ffc3106
+chromium select A-B-A last {"before":{"open":true,"active":["x"],"descendant":"x","form":"a,x","field":"Xx"},"sync":{"open":true,"active":[],"descendant":"x","form":"a,x","field":"Xx"},"after":{"open":true,"active":[],"descendant":"x","form":"a,x","field":"Xx"},"back":"rgb(188, 236, 231)","log":["change x"]}
+chromium select A-B-A first {"before":{"open":true,"active":["x"],"descendant":"x","form":"a,x","field":"Xx"},"sync":{"open":true,"active":[],"descendant":"x","form":"a,x","field":"Xx"},"after":{"open":true,"active":[],"descendant":"x","form":"a,x","field":"Xx"},"back":"rgb(188, 236, 231)","log":["change x"]}
+chromium select A-out-A {"before":{"open":true,"active":["x"],"descendant":"x","form":"a,x","field":"Xx"},"sync":{"open":true,"active":["x"],"descendant":"x","form":"a,x","field":"Xx"},"after":{"open":true,"active":["x"],"descendant":"x","form":"a,x","field":"Xx"},"back":"rgb(188, 236, 231)","log":["change x"]}
+chromium select A-B {"before":{"open":true,"active":["x"],"descendant":"x","form":"a,x","field":"Xx"},"sync":{"open":true,"active":[],"descendant":"x","form":"a,x","field":"Xx"},"after":{"open":true,"active":[],"descendant":null,"form":"","field":""},"back":"rgba(0, 0, 0, 0)","log":[]}
+chromium tabs other bar []
+chromium tabs other bar, first []
+chromium tabs div ["translateX(-70px) scaleX(1.24349)","none"]
+chromium tabs slot attribute ["translateX(-51.1875px) scaleX(1.09896)","none"]
+chromium tabs other bar and back, last ["translateX(265.469px) scaleX(1.09896)","none"]
+chromium tabs other bar and back, first ["translateX(-134.531px) scaleX(1.09896)","none"]
+chromium tabs reordered last ["translateX(265.469px) scaleX(1.09896)","none"]
+chromium tabs other bar, then hidden sibling []
+chromium tooltip moved {"focusedBefore":"act","sync":"x","later":"x"}
+chromium tooltip removed {"focusedBefore":"act","sync":"act","later":"BODY"}
+chromium tooltip moved native {"focusedBefore":"act","sync":"x","later":"x"}
+chromium running motion {"first":2,"kept":2,"now":["translateX(-134.531px) scaleX(1.09896)","none"]}
+firefox select A-B-A last {"before":{"open":true,"active":["x"],"descendant":"x","form":"a,x","field":"Xx"},"sync":{"open":true,"active":[],"descendant":"x","form":"a,x","field":"Xx"},"after":{"open":true,"active":[],"descendant":"x","form":"a,x","field":"Xx"},"back":"rgb(188, 236, 231)","log":["change x"]}
+firefox select A-B-A first {"before":{"open":true,"active":["x"],"descendant":"x","form":"a,x","field":"Xx"},"sync":{"open":true,"active":[],"descendant":"x","form":"a,x","field":"Xx"},"after":{"open":true,"active":[],"descendant":"x","form":"a,x","field":"Xx"},"back":"rgb(188, 236, 231)","log":["change x"]}
+firefox select A-out-A {"before":{"open":true,"active":["x"],"descendant":"x","form":"a,x","field":"Xx"},"sync":{"open":true,"active":["x"],"descendant":"x","form":"a,x","field":"Xx"},"after":{"open":true,"active":["x"],"descendant":"x","form":"a,x","field":"Xx"},"back":"rgb(188, 236, 231)","log":["change x"]}
+firefox select A-B {"before":{"open":true,"active":["x"],"descendant":"x","form":"a,x","field":"Xx"},"sync":{"open":true,"active":[],"descendant":"x","form":"a,x","field":"Xx"},"after":{"open":true,"active":[],"descendant":null,"form":"","field":""},"back":"rgba(0, 0, 0, 0)","log":[]}
+firefox tabs other bar []
+firefox tabs other bar, first []
+firefox tabs div ["translateX(-70px) scaleX(1.24236)","none"]
+firefox tabs slot attribute ["translateX(-51.1667px) scaleX(1.09722)","none"]
+firefox tabs other bar and back, last ["translateX(265.5px) scaleX(1.09722)","none"]
+firefox tabs other bar and back, first ["translateX(-134.5px) scaleX(1.09722)","none"]
+firefox tabs reordered last ["translateX(265.5px) scaleX(1.09722)","none"]
+firefox tabs other bar, then hidden sibling []
+firefox tooltip moved {"focusedBefore":"act","sync":"x","later":"x"}
+firefox tooltip removed {"focusedBefore":"act","sync":"act","later":"BODY"}
+firefox tooltip moved native {"focusedBefore":"act","sync":"x","later":"x"}
+firefox running motion {"first":2,"kept":2,"now":["translateX(-134.5px) scaleX(1.09722)","none"]}
+webkit select A-B-A last {"before":{"open":true,"active":["x"],"descendant":"x","form":"a,x","field":"Xx"},"sync":{"open":true,"active":[],"descendant":"x","form":"a,x","field":"Xx"},"after":{"open":true,"active":[],"descendant":"x","form":"a,x","field":"Xx"},"back":"rgb(188, 236, 231)","log":["change x"]}
+webkit select A-B-A first {"before":{"open":true,"active":["x"],"descendant":"x","form":"a,x","field":"Xx"},"sync":{"open":true,"active":[],"descendant":"x","form":"a,x","field":"Xx"},"after":{"open":true,"active":[],"descendant":"x","form":"a,x","field":"Xx"},"back":"rgb(188, 236, 231)","log":["change x"]}
+webkit select A-out-A {"before":{"open":true,"active":["x"],"descendant":"x","form":"a,x","field":"Xx"},"sync":{"open":true,"active":["x"],"descendant":"x","form":"a,x","field":"Xx"},"after":{"open":true,"active":["x"],"descendant":"x","form":"a,x","field":"Xx"},"back":"rgb(188, 236, 231)","log":["change x"]}
+webkit select A-B {"before":{"open":true,"active":["x"],"descendant":"x","form":"a,x","field":"Xx"},"sync":{"open":true,"active":[],"descendant":"x","form":"a,x","field":"Xx"},"after":{"open":true,"active":[],"descendant":null,"form":"","field":""},"back":"rgba(0, 0, 0, 0)","log":[]}
+webkit tabs other bar []
+webkit tabs other bar, first []
+webkit tabs div ["translateX(-70px) scaleX(1.24349)","none"]
+webkit tabs slot attribute ["translateX(-51.1875px) scaleX(1.098958)","none"]
+webkit tabs other bar and back, last ["translateX(265.46875px) scaleX(1.098958)","none"]
+webkit tabs other bar and back, first ["translateX(-134.53125px) scaleX(1.098958)","none"]
+webkit tabs reordered last ["translateX(265.46875px) scaleX(1.098958)","none"]
+webkit tabs other bar, then hidden sibling []
+webkit tooltip moved {"focusedBefore":"act","sync":"x","later":"x"}
+webkit tooltip removed {"focusedBefore":"act","sync":"act","later":"BODY"}
+webkit tooltip moved native {"focusedBefore":"act","sync":"x","later":"x"}
+webkit running motion {"first":2,"kept":2,"now":["translateX(-134.53125px) scaleX(1.098958)","none"]}
+
+MAIN, the same tree with useChildren.ts and TabsCore.ts of 2b1ffdacf
+chromium select A-B-A last {"before":{"open":true,"active":["x"],"descendant":"x","form":"a,x","field":"Xx"},"sync":{"open":true,"active":[],"descendant":null,"form":"","field":""},"after":{"open":true,"active":[],"descendant":null,"form":"a,x","field":"Xx"},"back":"rgb(188, 236, 231)","log":[]}
+chromium select A-B-A first {"before":{"open":true,"active":["x"],"descendant":"x","form":"a,x","field":"Xx"},"sync":{"open":true,"active":[],"descendant":null,"form":"a,x","field":"Xx"},"after":{"open":true,"active":[],"descendant":null,"form":"a,x","field":"Xx"},"back":"rgb(188, 236, 231)","log":[]}
+chromium select A-out-A {"before":{"open":true,"active":["x"],"descendant":"x","form":"a,x","field":"Xx"},"sync":{"open":true,"active":["x"],"descendant":"x","form":"a,x","field":"Xx"},"after":{"open":true,"active":["x"],"descendant":"x","form":"a,x","field":"Xx"},"back":"rgb(188, 236, 231)","log":["change x"]}
+chromium select A-B {"before":{"open":true,"active":["x"],"descendant":"x","form":"a,x","field":"Xx"},"sync":{"open":true,"active":[],"descendant":null,"form":"","field":""},"after":{"open":true,"active":[],"descendant":null,"form":"","field":""},"back":"rgba(0, 0, 0, 0)","log":[]}
+chromium tabs other bar []
+chromium tabs other bar, first []
+chromium tabs div ["translateX(-70px) scaleX(1.24349)","none"]
+chromium tabs slot attribute ["translateX(-51.1875px) scaleX(1.09896)","none"]
+chromium tabs other bar and back, last []
+chromium tabs other bar and back, first ["translateX(-134.531px) scaleX(1.09896)","none"]
+chromium tabs reordered last ["translateX(265.469px) scaleX(1.09896)","none"]
+chromium tabs other bar, then hidden sibling []
+chromium tooltip moved {"focusedBefore":"act","sync":"act","later":"BODY"}
+chromium tooltip removed {"focusedBefore":"act","sync":"act","later":"BODY"}
+chromium tooltip moved native {"focusedBefore":"act","sync":"x","later":"x"}
+chromium running motion {"first":2,"kept":2,"now":["translateX(-134.531px) scaleX(1.09896)","none"]}
+firefox select A-B-A last {"before":{"open":true,"active":["x"],"descendant":"x","form":"a,x","field":"Xx"},"sync":{"open":true,"active":[],"descendant":null,"form":"","field":""},"after":{"open":true,"active":[],"descendant":null,"form":"a,x","field":"Xx"},"back":"rgb(188, 236, 231)","log":[]}
+firefox select A-B-A first {"before":{"open":true,"active":["x"],"descendant":"x","form":"a,x","field":"Xx"},"sync":{"open":true,"active":[],"descendant":null,"form":"a,x","field":"Xx"},"after":{"open":true,"active":[],"descendant":null,"form":"a,x","field":"Xx"},"back":"rgb(188, 236, 231)","log":[]}
+firefox select A-out-A {"before":{"open":true,"active":["x"],"descendant":"x","form":"a,x","field":"Xx"},"sync":{"open":true,"active":["x"],"descendant":"x","form":"a,x","field":"Xx"},"after":{"open":true,"active":["x"],"descendant":"x","form":"a,x","field":"Xx"},"back":"rgb(188, 236, 231)","log":["change x"]}
+firefox select A-B {"before":{"open":true,"active":["x"],"descendant":"x","form":"a,x","field":"Xx"},"sync":{"open":true,"active":[],"descendant":null,"form":"","field":""},"after":{"open":true,"active":[],"descendant":null,"form":"","field":""},"back":"rgba(0, 0, 0, 0)","log":[]}
+firefox tabs other bar []
+firefox tabs other bar, first []
+firefox tabs div ["translateX(-70px) scaleX(1.24236)","none"]
+firefox tabs slot attribute ["translateX(-51.1667px) scaleX(1.09722)","none"]
+firefox tabs other bar and back, last []
+firefox tabs other bar and back, first ["translateX(-134.5px) scaleX(1.09722)","none"]
+firefox tabs reordered last ["translateX(265.5px) scaleX(1.09722)","none"]
+firefox tabs other bar, then hidden sibling []
+firefox tooltip moved {"focusedBefore":"act","sync":"act","later":"BODY"}
+firefox tooltip removed {"focusedBefore":"act","sync":"act","later":"BODY"}
+firefox tooltip moved native {"focusedBefore":"act","sync":"x","later":"x"}
+firefox running motion {"first":2,"kept":2,"now":["translateX(-134.5px) scaleX(1.09722)","none"]}
+webkit select A-B-A last {"before":{"open":true,"active":["x"],"descendant":"x","form":"a,x","field":"Xx"},"sync":{"open":true,"active":[],"descendant":null,"form":"","field":""},"after":{"open":true,"active":[],"descendant":null,"form":"a,x","field":"Xx"},"back":"rgb(188, 236, 231)","log":[]}
+webkit select A-B-A first {"before":{"open":true,"active":["x"],"descendant":"x","form":"a,x","field":"Xx"},"sync":{"open":true,"active":[],"descendant":null,"form":"a,x","field":"Xx"},"after":{"open":true,"active":[],"descendant":null,"form":"a,x","field":"Xx"},"back":"rgb(188, 236, 231)","log":[]}
+webkit select A-out-A {"before":{"open":true,"active":["x"],"descendant":"x","form":"a,x","field":"Xx"},"sync":{"open":true,"active":["x"],"descendant":"x","form":"a,x","field":"Xx"},"after":{"open":true,"active":["x"],"descendant":"x","form":"a,x","field":"Xx"},"back":"rgb(188, 236, 231)","log":["change x"]}
+webkit select A-B {"before":{"open":true,"active":["x"],"descendant":"x","form":"a,x","field":"Xx"},"sync":{"open":true,"active":[],"descendant":null,"form":"","field":""},"after":{"open":true,"active":[],"descendant":null,"form":"","field":""},"back":"rgba(0, 0, 0, 0)","log":[]}
+webkit tabs other bar []
+webkit tabs other bar, first []
+webkit tabs div ["translateX(-70px) scaleX(1.24349)","none"]
+webkit tabs slot attribute ["translateX(-51.1875px) scaleX(1.098958)","none"]
+webkit tabs other bar and back, last []
+webkit tabs other bar and back, first ["translateX(-134.53125px) scaleX(1.098958)","none"]
+webkit tabs reordered last ["translateX(265.46875px) scaleX(1.098958)","none"]
+webkit tabs other bar, then hidden sibling []
+webkit tooltip moved {"focusedBefore":"act","sync":"act","later":"BODY"}
+webkit tooltip removed {"focusedBefore":"act","sync":"act","later":"BODY"}
+webkit tooltip moved native {"focusedBefore":"act","sync":"x","later":"x"}
+webkit running motion {"first":2,"kept":2,"now":["translateX(-134.53125px) scaleX(1.098958)","none"]}

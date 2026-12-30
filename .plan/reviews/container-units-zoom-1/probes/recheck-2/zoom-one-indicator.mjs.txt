@@ -1,0 +1,19 @@
+// The indicator’s part of ../zoom-one.mjs.txt, with three more indicators of 30px and 50px.
+
+import {pw,doc,engines} from './lib.mjs';import crypto from 'node:crypto';
+const h=b=>crypto.createHash('sha1').update(b).digest('hex').slice(0,10);
+const items=(t,n=8)=>Array.from({length:n},(_,i)=>'<'+t+' '+(t.includes('link')?'href=#a':'')+(i===2&&!t.endsWith('carousel-item')?' disabled':'')+'><div style="background:linear-gradient(90deg,#ace,#48a);height:100%"></div><span slot=label>Label '+i+'</span></'+t+'>').join('');
+const pi=(a,s='')=>'<mx-linear-progress-indicator '+a+' style="'+s+'"></mx-linear-progress-indicator>';
+const media=[{},{reducedMotion:'reduce'},{forcedColors:'active'},{colorScheme:'dark'}];
+for(const n of engines){const b=await pw[n].launch();const R={};let states=0;
+ for(const v of ['base','head'])for(const m of media)for(const dsf of [1,1.5]){const cx=await b.newContext({viewport:{width:900,height:600},deviceScaleFactor:dsf,...(n==='webkit'&&m.forcedColors?{}:m)});const p=await cx.newPage();
+  const key=JSON.stringify(m)+dsf;const rec=async(k)=>{(R[key+' '+k]??={})[v]=h(await p.screenshot({animations:'allow'}))+await p.evaluate(()=>JSON.stringify([...document.querySelectorAll('mx-carousel,.s')].map(e=>[e.scrollWidth,e.scrollHeight,e.clientWidth,e.offsetWidth,e.offsetHeight])))};
+  for(const dir of ['ltr','rtl']){
+  const page=[pi('value=0.02'),pi('value=0.5'),pi('value=0.96 wavy'),pi('value=0.4 wavy','width:71.3%;margin-top:.4px'),pi(''),pi('wavy'),'<div class=s style="overflow:auto;height:30px;width:200px">'+pi('value=0.3 wavy')+'</div>','<div style="display:flex;gap:7px;align-items:baseline"><span>a</span>'+pi('value=.5','flex:1')+pi('value=.5')+'<span>b</span></div>','<div style="display:grid;grid-template-columns:auto 1fr">'+pi('value=.5')+pi('value=.5')+'</div>',pi('value=.5','display:inline-block;width:90px'),pi('value=.5','float:left'),pi('value=.7','width:3px'),pi('value=.5','width:30px'),pi('','width:30px'),pi('value=.5 wavy','width:50px;zoom:1'),pi('value=.7','width:3840px'),pi('value=.5','position:absolute;bottom:0;left:0;right:0')].map(x=>'<div style="padding:4px">'+x+'</div>').join('');
+  await p.setContent(doc(v,'<main dir='+dir+'>'+page+'</main>'));
+  for(const t of [0,130,333,700,1200]){await p.evaluate(async t=>{for(const e of document.querySelectorAll('mx-linear-progress-indicator'))for(const a of e.shadowRoot.getAnimations()){a.pause();a.currentTime=t}await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))},t);await rec('pi '+dir+' '+t);}
+  // a value's transition
+  await p.evaluate(async()=>{for(const e of document.querySelectorAll('mx-linear-progress-indicator[value]'))e.setAttribute('value','0.8');await new Promise(r=>requestAnimationFrame(r));for(const e of document.querySelectorAll('mx-linear-progress-indicator'))for(const a of e.shadowRoot.getAnimations()){a.pause();a.currentTime=120}await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))});await rec('pi trans '+dir);
+  }
+  await cx.close();}
+ const ks=Object.keys(R);const d=ks.filter(k=>R[k].base!==R[k].head);console.log(n,ks.length,'states,',d.length,'differ',d.slice(0,20).map(k=>k+' '+R[k].base+' '+R[k].head).join('\n'));await b.close();}

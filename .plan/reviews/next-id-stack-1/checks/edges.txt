@@ -1,0 +1,77 @@
+Read 2026-12-30 with probes/edges.ts, in fixture repositories with ledgers of their own.
+Each fixture has repo:RD-1 on main, so a wrong answer is repo:RD-2 where a higher number exists.
+
+== The script at 4b4bfb99f
+
+grep prints a part and is stopped by SIGTERM
+    exit 1, prints "", ledger empty, 0.4 s
+    stderr: ["git grep failed, so nothing is reserved"]
+grep exits 2
+    exit 1, prints "", ledger empty, 0.3 s
+    stderr: ["git grep failed, so nothing is reserved"]
+for-each-ref is stopped
+    exit 1, prints "", ledger empty, 0.3 s
+    stderr: ["git for-each-ref --format=%(refname) refs/heads refs/remotes/origin failed, so nothing is reserved"]
+worktree list is stopped
+    exit 1, prints "", ledger empty, 0.3 s
+    stderr: ["git worktree list --porcelain -z failed, so nothing is reserved"]
+fetch is stopped twice
+    exit 1, prints "", ledger empty, 0.7 s
+    stderr: ["git fetch origin failed twice, so nothing is reserved"]
+the headings are 600 MiB together
+    exit 1, prints "", ledger empty, 4.1 s
+    stderr: ["RangeError: Invalid string length"]
+20,000 branches
+    exit 0, prints "repo:RD-2\n", ledger "repo:RD-2", 4.2 s
+    stderr: []
+35,000 branches
+    exit 0, prints "repo:RD-2\n", ledger "repo:RD-2", 8.6 s
+    stderr: []
+45,000 branches
+    exit 1, prints "", ledger empty, 0.5 s
+    stderr: ["Error: spawn E2BIG"]
+the highest number is in a file whose object is missing
+    exit 0, prints "repo:RD-2\n", ledger "repo:RD-2", 0.4 s
+    stderr: []
+
+== The script at c55101975, before the unit
+
+grep prints a part and is stopped by SIGTERM
+    exit 0, prints "repo:RD-2\n", ledger "repo:RD-2", 0.2 s
+    stderr: []
+grep exits 2
+    exit 1, prints "", ledger empty, 0.2 s
+    stderr: ["git grep failed, so nothing is reserved"]
+for-each-ref is stopped
+    exit 1, prints "", ledger empty, 0.2 s
+    stderr: ["git for-each-ref --format=%(refname) refs/heads refs/remotes/origin failed, so nothing is reserved"]
+worktree list is stopped
+    exit 1, prints "", ledger empty, 0.2 s
+    stderr: ["git worktree list --porcelain -z failed, so nothing is reserved"]
+fetch is stopped twice
+    exit 1, prints "", ledger empty, 0.7 s
+    stderr: ["git fetch origin failed twice, so nothing is reserved"]
+the headings are 600 MiB together
+    exit 0, prints "repo:RD-10\n", ledger "repo:RD-10", 0.9 s
+    stderr: []
+20,000 branches
+    exit 0, prints "repo:RD-2\n", ledger "repo:RD-2", 5.9 s
+    stderr: []
+60,000 branches
+    exit 1, prints "", ledger empty, 1.0 s
+    stderr: ["Error: spawn E2BIG"]
+the highest number is in a file whose object is missing
+    exit 0, prints "repo:RD-2\n", ledger "repo:RD-2", 0.6 s
+    stderr: []
+
+== What git 2.47.3 itself does when the object of RD-15's file is missing
+
+$ git grep -h -E '^#### RD-[0-9]+' refs/heads/main refs/heads/broken -- .plan/decisions
+#### RD-1 — a
+#### RD-1 — a
+error: 'refs/heads/broken:.plan/decisions/RD-15.md': unable to read 2ee10d858ea588e89a37d1c1e2d44ca276a90664
+error: 'refs/heads/broken:.plan/decisions/RD-15.md': unable to read 2ee10d858ea588e89a37d1c1e2d44ca276a90664
+exit 0
+
+The same with a file that git has no permission to open: exit 0, with the error. With a damaged file, or a
+missing directory object, git exits 128, and the script reserves nothing.
