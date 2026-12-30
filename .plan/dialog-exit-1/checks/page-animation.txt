@@ -1,0 +1,175 @@
+Readings of probes/page-animation.browser.test.ts.txt, by the architect on 2026-12-29, in Playwright's Chromium, Firefox and WebKit, one engine at a time.
+Each row opens an element, waits 200 ms, closes it, and reads the frames until its dialog has no box, for at most 2500 ms. "calls" reads the calls that end the sheets' motion.
+The page's animation on ::part(impl) is the first field. "never in 2500" is a box that is still there. The machine was busy, so some rows draw few frames.
+
+== the hook as it is at 1b26a3781: it waits for each animation in the layer
+PROBE chromium | none | mx-dialog basic | {"goneAfterMs":190,"frames":12,"opacities":[1,1,1,1,0.72,0.39],"reopen":"no error","open":true}
+PROBE chromium | none | mx-dialog full-screen | {"goneAfterMs":181,"frames":11,"opacities":[1,1,1,0.72,0.39,0.19],"reopen":"no error","open":true}
+PROBE chromium | none | mx-bottom-sheet modal | {"goneAfterMs":448,"frames":27,"opacities":[1,1,1,1,1,1],"reopen":"no error","open":true}
+PROBE chromium | none | mx-bottom-sheet standard | {"goneAfterMs":421,"frames":26,"opacities":[1,1,1,1,1,1],"reopen":"no error","open":true}
+PROBE chromium | none | mx-side-sheet modal | {"goneAfterMs":448,"frames":27,"opacities":[1,1,1,1,1,1],"reopen":"no error","open":true}
+PROBE chromium | none | mx-side-sheet standard | {"goneAfterMs":423,"frames":26,"opacities":[1,1,1,1,1,1],"reopen":"no error","open":true}
+PROBE chromium | none | calls | {"mx-bottom-sheet show({initial})":"no error","mx-side-sheet show({initial})":"no error","mx-side-sheet to modal":"no error","is modal":true,"mx-side-sheet to standard":"no error","standard moved":[]}
+PROBE chromium | endless opacity | mx-dialog basic | {"goneAfterMs":"never in 2500","frames":150,"opacities":[0.91,0.9,0.9,0.9,0.9,0.9],"reopen":"no error","open":true}
+PROBE chromium | endless opacity | mx-dialog full-screen | {"goneAfterMs":"never in 2500","frames":141,"opacities":[0.91,0.91,0.9,0.9,0.9,0.9],"reopen":"no error","open":true}
+PROBE chromium | endless opacity | mx-bottom-sheet modal | {"goneAfterMs":"never in 2500","frames":150,"opacities":[0.91,0.9,0.9,0.9,0.9,0.9],"reopen":"no error","open":true}
+PROBE chromium | endless opacity | mx-bottom-sheet standard | {"goneAfterMs":"never in 2500","frames":151,"opacities":[0.91,0.9,0.9,0.9,0.9,0.9],"reopen":"no error","open":true}
+PROBE chromium | endless opacity | mx-side-sheet modal | {"goneAfterMs":"never in 2500","frames":149,"opacities":[0.91,0.91,0.9,0.9,0.9,0.9],"reopen":"no error","open":true}
+PROBE chromium | endless opacity | mx-side-sheet standard | {"goneAfterMs":"never in 2500","frames":151,"opacities":[0.91,0.9,0.9,0.9,0.9,0.9],"reopen":"no error","open":true}
+PROBE chromium | endless opacity | calls | {"mx-bottom-sheet show({initial})":"InvalidStateError","mx-side-sheet show({initial})":"InvalidStateError","mx-side-sheet to modal":"InvalidStateError","is modal":true,"mx-side-sheet to standard":"InvalidStateError","standard moved":["Uncaught InvalidStateError: Failed to execute 'finish' on 'Animation': Cannot finish Animation with an infinite target effect end."]}
+PROBE chromium | endless scale | mx-dialog basic | {"goneAfterMs":"never in 2500","frames":151,"opacities":[0.99,0.99,0.99,0.72,0.39,0.18],"reopen":"no error","open":true}
+PROBE chromium | endless scale | mx-dialog full-screen | {"goneAfterMs":"never in 2500","frames":149,"opacities":[0.99,0.99,0.72,0.39,0.18,0.08],"reopen":"no error","open":true}
+PROBE chromium | endless scale | mx-bottom-sheet modal | {"goneAfterMs":"never in 2500","frames":151,"opacities":[1,1,1,1,1,1],"reopen":"no error","open":true}
+PROBE chromium | endless scale | mx-bottom-sheet standard | {"goneAfterMs":"never in 2500","frames":151,"opacities":[1,1,1,1,1,1],"reopen":"no error","open":true}
+PROBE chromium | endless scale | mx-side-sheet modal | {"goneAfterMs":"never in 2500","frames":149,"opacities":[1,1,1,1,1,1],"reopen":"no error","open":true}
+PROBE chromium | endless scale | mx-side-sheet standard | {"goneAfterMs":"never in 2500","frames":151,"opacities":[1,1,1,1,1,1],"reopen":"no error","open":true}
+PROBE chromium | endless scale | calls | {"mx-bottom-sheet show({initial})":"InvalidStateError","mx-side-sheet show({initial})":"InvalidStateError","mx-side-sheet to modal":"InvalidStateError","is modal":true,"mx-side-sheet to standard":"InvalidStateError","standard moved":["Uncaught InvalidStateError: Failed to execute 'finish' on 'Animation': Cannot finish Animation with an infinite target effect end."]}
+PROBE chromium | finite 1500ms | mx-dialog basic | {"goneAfterMs":1313,"frames":79,"opacities":[1,1,1,0.72,0.39,0.19],"reopen":"no error","open":true}
+PROBE chromium | finite 1500ms | mx-dialog full-screen | {"goneAfterMs":1304,"frames":79,"opacities":[1,1,0.72,0.39,0.19,0.08],"reopen":"no error","open":true}
+PROBE chromium | finite 1500ms | mx-bottom-sheet modal | {"goneAfterMs":1320,"frames":80,"opacities":[1,1,1,1,1,1],"reopen":"no error","open":true}
+PROBE chromium | finite 1500ms | mx-bottom-sheet standard | {"goneAfterMs":1319,"frames":80,"opacities":[1,1,1,1,1,1],"reopen":"no error","open":true}
+PROBE chromium | finite 1500ms | mx-side-sheet modal | {"goneAfterMs":1301,"frames":79,"opacities":[1,1,1,1,1,1],"reopen":"no error","open":true}
+PROBE chromium | finite 1500ms | mx-side-sheet standard | {"goneAfterMs":1305,"frames":79,"opacities":[1,1,1,1,1,1],"reopen":"no error","open":true}
+PROBE chromium | finite 1500ms | calls | {"mx-bottom-sheet show({initial})":"no error","mx-side-sheet show({initial})":"no error","mx-side-sheet to modal":"no error","is modal":true,"mx-side-sheet to standard":"no error","standard moved":[]}
+PROBE firefox | none | mx-dialog basic | {"goneAfterMs":172,"frames":6,"opacities":[1,1,0.36,0.03,0.01,0],"reopen":"no error","open":true}
+PROBE firefox | none | mx-dialog full-screen | {"goneAfterMs":193,"frames":6,"opacities":[1,1,0.71,0.08,0.01,0],"reopen":"no error","open":true}
+PROBE firefox | none | mx-bottom-sheet modal | {"goneAfterMs":430,"frames":17,"opacities":[1,1,1,1,1,1],"reopen":"no error","open":true}
+PROBE firefox | none | mx-bottom-sheet standard | {"goneAfterMs":439,"frames":22,"opacities":[1,1,1,1,1,1],"reopen":"no error","open":true}
+PROBE firefox | none | mx-side-sheet modal | {"goneAfterMs":439,"frames":15,"opacities":[1,1,1,1,1,1],"reopen":"no error","open":true}
+PROBE firefox | none | mx-side-sheet standard | {"goneAfterMs":455,"frames":24,"opacities":[1,1,1,1,1,1],"reopen":"no error","open":true}
+PROBE firefox | none | calls | {"mx-bottom-sheet show({initial})":"no error","mx-side-sheet show({initial})":"no error","mx-side-sheet to modal":"no error","is modal":true,"mx-side-sheet to standard":"no error","standard moved":[]}
+PROBE firefox | endless opacity | mx-dialog basic | {"goneAfterMs":"never in 2500","frames":123,"opacities":[0.91,0.9,0.9,0.9,0.9,0.92],"reopen":"no error","open":true}
+PROBE firefox | endless opacity | mx-dialog full-screen | {"goneAfterMs":"never in 2500","frames":111,"opacities":[0.91,0.9,0.9,0.9,0.9,0.9],"reopen":"no error","open":true}
+PROBE firefox | endless opacity | mx-bottom-sheet modal | {"goneAfterMs":"never in 2500","frames":140,"opacities":[0.9,0.9,0.9,0.9,0.9,0.9],"reopen":"no error","open":true}
+PROBE firefox | endless opacity | mx-bottom-sheet standard | {"goneAfterMs":"never in 2500","frames":140,"opacities":[0.91,0.9,0.9,0.9,0.9,0.9],"reopen":"no error","open":true}
+PROBE firefox | endless opacity | mx-side-sheet modal | {"goneAfterMs":"never in 2500","frames":100,"opacities":[0.9,0.9,0.9,0.9,0.91,0.94],"reopen":"no error","open":true}
+PROBE firefox | endless opacity | mx-side-sheet standard | {"goneAfterMs":"never in 2500","frames":150,"opacities":[0.91,0.91,0.9,0.9,0.9,0.9],"reopen":"no error","open":true}
+PROBE firefox | endless opacity | calls | {"mx-bottom-sheet show({initial})":"InvalidStateError","mx-side-sheet show({initial})":"InvalidStateError","mx-side-sheet to modal":"InvalidStateError","is modal":true,"mx-side-sheet to standard":"InvalidStateError","standard moved":["InvalidStateError: Animation.finish: Can't finish infinite animation"]}
+PROBE firefox | endless scale | mx-dialog basic | {"goneAfterMs":"never in 2500","frames":141,"opacities":[1,1,0.71,0.39,0.08,0.04],"reopen":"no error","open":true}
+PROBE firefox | endless scale | mx-dialog full-screen | {"goneAfterMs":"never in 2500","frames":145,"opacities":[1,1,0.72,0.4,0.19,0.09],"reopen":"no error","open":true}
+PROBE firefox | endless scale | mx-bottom-sheet modal | {"goneAfterMs":"never in 2500","frames":142,"opacities":[1,1,1,1,1,1],"reopen":"no error","open":true}
+PROBE firefox | endless scale | mx-bottom-sheet standard | {"goneAfterMs":"never in 2500","frames":146,"opacities":[1,1,1,1,1,1],"reopen":"no error","open":true}
+PROBE firefox | endless scale | mx-side-sheet modal | {"goneAfterMs":"never in 2500","frames":120,"opacities":[1,1,1,1,1,1],"reopen":"no error","open":true}
+PROBE firefox | endless scale | mx-side-sheet standard | {"goneAfterMs":"never in 2500","frames":151,"opacities":[1,1,1,1,1,1],"reopen":"no error","open":true}
+PROBE firefox | endless scale | calls | {"mx-bottom-sheet show({initial})":"InvalidStateError","mx-side-sheet show({initial})":"InvalidStateError","mx-side-sheet to modal":"InvalidStateError","is modal":true,"mx-side-sheet to standard":"InvalidStateError","standard moved":["InvalidStateError: Animation.finish: Can't finish infinite animation"]}
+PROBE firefox | finite 1500ms | mx-dialog basic | {"goneAfterMs":1291,"frames":74,"opacities":[1,1,0.71,0.39,0.18,0.03],"reopen":"no error","open":true}
+PROBE firefox | finite 1500ms | mx-dialog full-screen | {"goneAfterMs":1274,"frames":72,"opacities":[1,1,0.71,0.18,0.08,0.04],"reopen":"no error","open":true}
+PROBE firefox | finite 1500ms | mx-bottom-sheet modal | {"goneAfterMs":1297,"frames":75,"opacities":[1,1,1,1,1,1],"reopen":"no error","open":true}
+PROBE firefox | finite 1500ms | mx-bottom-sheet standard | {"goneAfterMs":1295,"frames":78,"opacities":[1,1,1,1,1,1],"reopen":"no error","open":true}
+PROBE firefox | finite 1500ms | mx-side-sheet modal | {"goneAfterMs":1307,"frames":71,"opacities":[1,1,1,1,1,1],"reopen":"no error","open":true}
+PROBE firefox | finite 1500ms | mx-side-sheet standard | {"goneAfterMs":1313,"frames":79,"opacities":[1,1,1,1,1,1],"reopen":"no error","open":true}
+PROBE firefox | finite 1500ms | calls | {"mx-bottom-sheet show({initial})":"no error","mx-side-sheet show({initial})":"no error","mx-side-sheet to modal":"no error","is modal":true,"mx-side-sheet to standard":"no error","standard moved":[]}
+PROBE webkit | none | mx-dialog basic | {"goneAfterMs":288,"frames":1,"opacities":[1],"reopen":"no error","open":true}
+PROBE webkit | none | mx-dialog full-screen | {"goneAfterMs":156,"frames":6,"opacities":[1,0.97,0.02,0.01,0,0],"reopen":"no error","open":true}
+PROBE webkit | none | mx-bottom-sheet modal | {"goneAfterMs":8,"frames":1,"opacities":[1],"reopen":"no error","open":true}
+PROBE webkit | none | mx-bottom-sheet standard | {"goneAfterMs":411,"frames":22,"opacities":[1,1,1,1,1,1],"reopen":"no error","open":true}
+PROBE webkit | none | mx-side-sheet modal | {"goneAfterMs":14,"frames":1,"opacities":[1],"reopen":"no error","open":true}
+PROBE webkit | none | mx-side-sheet standard | {"goneAfterMs":427,"frames":21,"opacities":[1,1,1,1,1,1],"reopen":"no error","open":true}
+PROBE webkit | none | calls | {"mx-bottom-sheet show({initial})":"no error","mx-side-sheet show({initial})":"no error","mx-side-sheet to modal":"no error","is modal":true,"mx-side-sheet to standard":"no error","standard moved":[]}
+PROBE webkit | endless opacity | mx-dialog basic | {"goneAfterMs":"never in 2500","frames":99,"opacities":[0.9,0.9,0.9,0.9,0.91,0.92],"reopen":"no error","open":true}
+PROBE webkit | endless opacity | mx-dialog full-screen | {"goneAfterMs":"never in 2500","frames":123,"opacities":[0.9,0.91,0.97,0.97,0.95,0.94],"reopen":"no error","open":true}
+PROBE webkit | endless opacity | mx-bottom-sheet modal | {"goneAfterMs":"never in 2500","frames":141,"opacities":[0.91,0.9,0.9,0.91,0.91,0.91],"reopen":"no error","open":true}
+PROBE webkit | endless opacity | mx-bottom-sheet standard | {"goneAfterMs":"never in 2500","frames":147,"opacities":[0.91,0.9,0.9,0.9,0.9,0.9],"reopen":"no error","open":true}
+PROBE webkit | endless opacity | mx-side-sheet modal | {"goneAfterMs":"never in 2500","frames":137,"opacities":[1,0.9,0.92,0.94,0.95,0.96],"reopen":"no error","open":true}
+PROBE webkit | endless opacity | mx-side-sheet standard | {"goneAfterMs":"never in 2500","frames":82,"opacities":[0.91,0.91,0.9,0.9,0.9,0.9],"reopen":"no error","open":true}
+PROBE webkit | endless opacity | calls | {"mx-bottom-sheet show({initial})":"InvalidStateError","mx-side-sheet show({initial})":"InvalidStateError","mx-side-sheet to modal":"InvalidStateError","is modal":true,"mx-side-sheet to standard":"InvalidStateError","standard moved":["InvalidStateError: The object is in an invalid state."]}
+PROBE webkit | endless scale | mx-dialog basic | {"goneAfterMs":"never in 2500","frames":142,"opacities":[1,1,0.14,0.02,0.01,0.01],"reopen":"no error","open":true}
+PROBE webkit | endless scale | mx-dialog full-screen | {"goneAfterMs":"never in 2500","frames":140,"opacities":[1,0.87,0.01,0,0,0],"reopen":"no error","open":true}
+PROBE webkit | endless scale | mx-bottom-sheet modal | {"goneAfterMs":"never in 2500","frames":142,"opacities":[1,1,1,1,1,1],"reopen":"no error","open":true}
+PROBE webkit | endless scale | mx-bottom-sheet standard | {"goneAfterMs":"never in 2500","frames":148,"opacities":[1,1,1,1,1,1],"reopen":"no error","open":true}
+PROBE webkit | endless scale | mx-side-sheet modal | {"goneAfterMs":"never in 2500","frames":136,"opacities":[1,1,1,1,1,1],"reopen":"no error","open":true}
+PROBE webkit | endless scale | mx-side-sheet standard | {"goneAfterMs":"never in 2500","frames":141,"opacities":[1,1,1,1,1,1],"reopen":"no error","open":true}
+PROBE webkit | endless scale | calls | {"mx-bottom-sheet show({initial})":"InvalidStateError","mx-side-sheet show({initial})":"InvalidStateError","mx-side-sheet to modal":"InvalidStateError","is modal":true,"mx-side-sheet to standard":"InvalidStateError","standard moved":["InvalidStateError: The object is in an invalid state."]}
+PROBE webkit | finite 1500ms | mx-dialog basic | {"goneAfterMs":1301,"frames":68,"opacities":[1,0,0,0,0,0],"reopen":"no error","open":true}
+PROBE webkit | finite 1500ms | mx-dialog full-screen | {"goneAfterMs":1300,"frames":69,"opacities":[1,0.81,0.04,0,0,0],"reopen":"no error","open":true}
+PROBE webkit | finite 1500ms | mx-bottom-sheet modal | {"goneAfterMs":1306,"frames":69,"opacities":[1,1,1,1,1,1],"reopen":"no error","open":true}
+PROBE webkit | finite 1500ms | mx-bottom-sheet standard | {"goneAfterMs":1309,"frames":79,"opacities":[1,1,1,1,1,1],"reopen":"no error","open":true}
+PROBE webkit | finite 1500ms | mx-side-sheet modal | {"goneAfterMs":1305,"frames":68,"opacities":[1,1,1,1,1,1],"reopen":"no error","open":true}
+PROBE webkit | finite 1500ms | mx-side-sheet standard | {"goneAfterMs":1300,"frames":77,"opacities":[1,1,1,1,1,1],"reopen":"no error","open":true}
+PROBE webkit | finite 1500ms | calls | {"mx-bottom-sheet show({initial})":"no error","mx-side-sheet show({initial})":"no error","mx-side-sheet to modal":"no error","is modal":true,"mx-side-sheet to standard":"no error","standard moved":[]}
+
+== the hook with its list of animations limited to CSSTransition, nothing else changed (restored after the runs)
+PROBE chromium | none | mx-dialog basic | {"goneAfterMs":170,"frames":10,"opacities":[1,1,0.72,0.39,0.19,0.08],"reopen":"no error","open":true}
+PROBE chromium | none | mx-dialog full-screen | {"goneAfterMs":165,"frames":11,"opacities":[0.99,0.99,0.99,0.72,0.39,0.18],"reopen":"no error","open":true}
+PROBE chromium | none | mx-bottom-sheet modal | {"goneAfterMs":423,"frames":26,"opacities":[1,1,1,1,1,1],"reopen":"no error","open":true}
+PROBE chromium | none | mx-bottom-sheet standard | {"goneAfterMs":409,"frames":25,"opacities":[1,1,1,1,1,1],"reopen":"no error","open":true}
+PROBE chromium | none | mx-side-sheet modal | {"goneAfterMs":429,"frames":27,"opacities":[1,1,1,1,1,1],"reopen":"no error","open":true}
+PROBE chromium | none | mx-side-sheet standard | {"goneAfterMs":423,"frames":26,"opacities":[1,1,1,1,1,1],"reopen":"no error","open":true}
+PROBE chromium | none | calls | {"mx-bottom-sheet show({initial})":"no error","mx-side-sheet show({initial})":"no error","mx-side-sheet to modal":"no error","is modal":true,"mx-side-sheet to standard":"no error","standard moved":[]}
+PROBE chromium | endless opacity | mx-dialog basic | {"goneAfterMs":139,"frames":9,"opacities":[0.91,0.91,0.9,0.9,0.9,0.9],"reopen":"no error","open":true}
+PROBE chromium | endless opacity | mx-dialog full-screen | {"goneAfterMs":143,"frames":9,"opacities":[0.91,0.9,0.9,0.9,0.9,0.9],"reopen":"no error","open":true}
+PROBE chromium | endless opacity | mx-bottom-sheet modal | {"goneAfterMs":425,"frames":26,"opacities":[0.91,0.9,0.9,0.9,0.9,0.9],"reopen":"no error","open":true}
+PROBE chromium | endless opacity | mx-bottom-sheet standard | {"goneAfterMs":417,"frames":26,"opacities":[0.91,0.91,0.9,0.9,0.9,0.9],"reopen":"no error","open":true}
+PROBE chromium | endless opacity | mx-side-sheet modal | {"goneAfterMs":432,"frames":27,"opacities":[0.91,0.91,0.9,0.9,0.9,0.9],"reopen":"no error","open":true}
+PROBE chromium | endless opacity | mx-side-sheet standard | {"goneAfterMs":427,"frames":26,"opacities":[0.91,0.9,0.9,0.9,0.9,0.9],"reopen":"no error","open":true}
+PROBE chromium | endless opacity | calls | {"mx-bottom-sheet show({initial})":"no error","mx-side-sheet show({initial})":"no error","mx-side-sheet to modal":"no error","is modal":true,"mx-side-sheet to standard":"no error","standard moved":[]}
+PROBE chromium | endless scale | mx-dialog basic | {"goneAfterMs":165,"frames":11,"opacities":[1,1,1,0.72,0.39,0.19],"reopen":"no error","open":true}
+PROBE chromium | endless scale | mx-dialog full-screen | {"goneAfterMs":239,"frames":8,"opacities":[1,1,1,0.72,0.19,0.04],"reopen":"no error","open":true}
+PROBE chromium | endless scale | mx-bottom-sheet modal | {"goneAfterMs":427,"frames":27,"opacities":[1,1,1,1,1,1],"reopen":"no error","open":true}
+PROBE chromium | endless scale | mx-bottom-sheet standard | {"goneAfterMs":410,"frames":25,"opacities":[1,1,1,1,1,1],"reopen":"no error","open":true}
+PROBE chromium | endless scale | mx-side-sheet modal | {"goneAfterMs":417,"frames":26,"opacities":[1,1,1,1,1,1],"reopen":"no error","open":true}
+PROBE chromium | endless scale | mx-side-sheet standard | {"goneAfterMs":418,"frames":26,"opacities":[1,1,1,1,1,1],"reopen":"no error","open":true}
+PROBE chromium | endless scale | calls | {"mx-bottom-sheet show({initial})":"no error","mx-side-sheet show({initial})":"no error","mx-side-sheet to modal":"no error","is modal":true,"mx-side-sheet to standard":"no error","standard moved":[]}
+PROBE chromium | finite 1500ms | mx-dialog basic | {"goneAfterMs":175,"frames":11,"opacities":[1,1,1,0.72,0.39,0.19],"reopen":"no error","open":true}
+PROBE chromium | finite 1500ms | mx-dialog full-screen | {"goneAfterMs":188,"frames":11,"opacities":[1,1,1,0.72,0.39,0.19],"reopen":"no error","open":true}
+PROBE chromium | finite 1500ms | mx-bottom-sheet modal | {"goneAfterMs":427,"frames":27,"opacities":[1,1,1,1,1,1],"reopen":"no error","open":true}
+PROBE chromium | finite 1500ms | mx-bottom-sheet standard | {"goneAfterMs":410,"frames":25,"opacities":[1,1,1,1,1,1],"reopen":"no error","open":true}
+PROBE chromium | finite 1500ms | mx-side-sheet modal | {"goneAfterMs":423,"frames":27,"opacities":[1,1,1,1,1,1],"reopen":"no error","open":true}
+PROBE chromium | finite 1500ms | mx-side-sheet standard | {"goneAfterMs":429,"frames":26,"opacities":[1,1,1,1,1,1],"reopen":"no error","open":true}
+PROBE chromium | finite 1500ms | calls | {"mx-bottom-sheet show({initial})":"no error","mx-side-sheet show({initial})":"no error","mx-side-sheet to modal":"no error","is modal":true,"mx-side-sheet to standard":"no error","standard moved":[]}
+PROBE firefox | none | mx-dialog basic | {"goneAfterMs":114,"frames":4,"opacities":[0.64,0.64,0.33,0.01],"reopen":"no error","open":true}
+PROBE firefox | none | mx-dialog full-screen | {"goneAfterMs":180,"frames":8,"opacities":[1,1,0.72,0.39,0.19,0.04],"reopen":"no error","open":true}
+PROBE firefox | none | mx-bottom-sheet modal | {"goneAfterMs":427,"frames":10,"opacities":[1,1,1,1,1,1],"reopen":"no error","open":true}
+PROBE firefox | none | mx-bottom-sheet standard | {"goneAfterMs":455,"frames":20,"opacities":[1,1,1,1,1,1],"reopen":"no error","open":true}
+PROBE firefox | none | mx-side-sheet modal | {"goneAfterMs":455,"frames":14,"opacities":[1,1,1,1,1,1],"reopen":"no error","open":true}
+PROBE firefox | none | mx-side-sheet standard | {"goneAfterMs":411,"frames":24,"opacities":[1,1,1,1,1,1],"reopen":"no error","open":true}
+PROBE firefox | none | calls | {"mx-bottom-sheet show({initial})":"no error","mx-side-sheet show({initial})":"no error","mx-side-sheet to modal":"no error","is modal":true,"mx-side-sheet to standard":"no error","standard moved":[]}
+PROBE firefox | endless opacity | mx-dialog basic | {"goneAfterMs":184,"frames":5,"opacities":[0.9,0.9,0.9,0.9,0.91],"reopen":"no error","open":true}
+PROBE firefox | endless opacity | mx-dialog full-screen | {"goneAfterMs":175,"frames":5,"opacities":[0.9,0.9,0.9,0.9,0.9],"reopen":"no error","open":true}
+PROBE firefox | endless opacity | mx-bottom-sheet modal | {"goneAfterMs":438,"frames":19,"opacities":[0.9,0.9,0.9,0.9,0.9,0.91],"reopen":"no error","open":true}
+PROBE firefox | endless opacity | mx-bottom-sheet standard | {"goneAfterMs":429,"frames":20,"opacities":[0.91,0.9,0.9,0.9,0.9,0.9],"reopen":"no error","open":true}
+PROBE firefox | endless opacity | mx-side-sheet modal | {"goneAfterMs":445,"frames":14,"opacities":[0.91,0.9,0.9,0.9,0.9,0.9],"reopen":"no error","open":true}
+PROBE firefox | endless opacity | mx-side-sheet standard | {"goneAfterMs":422,"frames":26,"opacities":[0.91,0.9,0.9,0.9,0.9,0.9],"reopen":"no error","open":true}
+PROBE firefox | endless opacity | calls | {"mx-bottom-sheet show({initial})":"no error","mx-side-sheet show({initial})":"no error","mx-side-sheet to modal":"no error","is modal":true,"mx-side-sheet to standard":"no error","standard moved":[]}
+PROBE firefox | endless scale | mx-dialog basic | {"goneAfterMs":154,"frames":6,"opacities":[1,1,0.74,0.08,0.04,0],"reopen":"no error","open":true}
+PROBE firefox | endless scale | mx-dialog full-screen | {"goneAfterMs":161,"frames":8,"opacities":[1,1,0.72,0.19,0.08,0.02],"reopen":"no error","open":true}
+PROBE firefox | endless scale | mx-bottom-sheet modal | {"goneAfterMs":445,"frames":21,"opacities":[1,1,1,1,1,1],"reopen":"no error","open":true}
+PROBE firefox | endless scale | mx-bottom-sheet standard | {"goneAfterMs":435,"frames":23,"opacities":[1,1,1,1,1,1],"reopen":"no error","open":true}
+PROBE firefox | endless scale | mx-side-sheet modal | {"goneAfterMs":431,"frames":19,"opacities":[1,1,1,1,1,1],"reopen":"no error","open":true}
+PROBE firefox | endless scale | mx-side-sheet standard | {"goneAfterMs":422,"frames":26,"opacities":[1,1,1,1,1,1],"reopen":"no error","open":true}
+PROBE firefox | endless scale | calls | {"mx-bottom-sheet show({initial})":"no error","mx-side-sheet show({initial})":"no error","mx-side-sheet to modal":"no error","is modal":true,"mx-side-sheet to standard":"no error","standard moved":[]}
+PROBE firefox | finite 1500ms | mx-dialog basic | {"goneAfterMs":167,"frames":3,"opacities":[1,1,0.39],"reopen":"no error","open":true}
+PROBE firefox | finite 1500ms | mx-dialog full-screen | {"goneAfterMs":170,"frames":9,"opacities":[1,1,0.74,0.39,0.2,0.04],"reopen":"no error","open":true}
+PROBE firefox | finite 1500ms | mx-bottom-sheet modal | {"goneAfterMs":67,"frames":2,"opacities":[1,1],"reopen":"no error","open":true}
+PROBE firefox | finite 1500ms | mx-bottom-sheet standard | {"goneAfterMs":426,"frames":23,"opacities":[1,1,1,1,1,1],"reopen":"no error","open":true}
+PROBE firefox | finite 1500ms | mx-side-sheet modal | {"goneAfterMs":169,"frames":3,"opacities":[1,1,1],"reopen":"no error","open":true}
+PROBE firefox | finite 1500ms | mx-side-sheet standard | {"goneAfterMs":421,"frames":26,"opacities":[1,1,1,1,1,1],"reopen":"no error","open":true}
+PROBE firefox | finite 1500ms | calls | {"mx-bottom-sheet show({initial})":"no error","mx-side-sheet show({initial})":"no error","mx-side-sheet to modal":"no error","is modal":true,"mx-side-sheet to standard":"no error","standard moved":[]}
+PROBE webkit | none | mx-dialog basic | {"goneAfterMs":495,"frames":1,"opacities":[1],"reopen":"no error","open":true}
+PROBE webkit | none | mx-dialog full-screen | {"goneAfterMs":145,"frames":4,"opacities":[1,0.59,0,0],"reopen":"no error","open":true}
+PROBE webkit | none | mx-bottom-sheet modal | {"goneAfterMs":442,"frames":22,"opacities":[1,1,1,1,1,1],"reopen":"no error","open":true}
+PROBE webkit | none | mx-bottom-sheet standard | {"goneAfterMs":21,"frames":1,"opacities":[1],"reopen":"no error","open":true}
+PROBE webkit | none | mx-side-sheet modal | {"goneAfterMs":97,"frames":1,"opacities":[1],"reopen":"no error","open":true}
+PROBE webkit | none | mx-side-sheet standard | {"goneAfterMs":425,"frames":24,"opacities":[1,1,1,1,1,1],"reopen":"no error","open":true}
+PROBE webkit | none | calls | {"mx-bottom-sheet show({initial})":"no error","mx-side-sheet show({initial})":"no error","mx-side-sheet to modal":"no error","is modal":true,"mx-side-sheet to standard":"no error","standard moved":[]}
+PROBE webkit | endless opacity | mx-dialog basic | {"goneAfterMs":191,"frames":5,"opacities":[0.9,0.9,0.9,0.9,0.9],"reopen":"no error","open":true}
+PROBE webkit | endless opacity | mx-dialog full-screen | {"goneAfterMs":227,"frames":3,"opacities":[0.91,0.9,0.9],"reopen":"no error","open":true}
+PROBE webkit | endless opacity | mx-bottom-sheet modal | {"goneAfterMs":502,"frames":3,"opacities":[0.91,0.91,0.98],"reopen":"no error","open":true}
+PROBE webkit | endless opacity | mx-bottom-sheet standard | {"goneAfterMs":432,"frames":23,"opacities":[0.91,0.9,0.9,0.9,0.9,0.9],"reopen":"no error","open":true}
+PROBE webkit | endless opacity | mx-side-sheet modal | {"goneAfterMs":153,"frames":1,"opacities":[1],"reopen":"no error","open":true}
+PROBE webkit | endless opacity | mx-side-sheet standard | {"goneAfterMs":422,"frames":7,"opacities":[0.91,0.9,0.91,0.92,0.95,0.97],"reopen":"no error","open":true}
+PROBE webkit | endless opacity | calls | {"mx-bottom-sheet show({initial})":"no error","mx-side-sheet show({initial})":"no error","mx-side-sheet to modal":"no error","is modal":true,"mx-side-sheet to standard":"no error","standard moved":[]}
+PROBE webkit | endless scale | mx-dialog basic | {"goneAfterMs":188,"frames":2,"opacities":[1,1],"reopen":"no error","open":true}
+PROBE webkit | endless scale | mx-dialog full-screen | {"goneAfterMs":151,"frames":5,"opacities":[1,0.72,0.01,0.01,0],"reopen":"no error","open":true}
+PROBE webkit | endless scale | mx-bottom-sheet modal | {"goneAfterMs":431,"frames":11,"opacities":[1,1,1,1,1,1],"reopen":"no error","open":true}
+PROBE webkit | endless scale | mx-bottom-sheet standard | {"goneAfterMs":472,"frames":21,"opacities":[1,1,1,1,1,1],"reopen":"no error","open":true}
+PROBE webkit | endless scale | mx-side-sheet modal | {"goneAfterMs":14,"frames":1,"opacities":[1],"reopen":"no error","open":true}
+PROBE webkit | endless scale | mx-side-sheet standard | {"goneAfterMs":450,"frames":23,"opacities":[1,1,1,1,1,1],"reopen":"no error","open":true}
+PROBE webkit | endless scale | calls | {"mx-bottom-sheet show({initial})":"no error","mx-side-sheet show({initial})":"no error","mx-side-sheet to modal":"no error","is modal":true,"mx-side-sheet to standard":"no error","standard moved":[]}
+PROBE webkit | finite 1500ms | mx-dialog basic | {"goneAfterMs":336,"frames":3,"opacities":[1,1,0],"reopen":"no error","open":true}
+PROBE webkit | finite 1500ms | mx-dialog full-screen | {"goneAfterMs":160,"frames":2,"opacities":[1,0.18],"reopen":"no error","open":true}
+PROBE webkit | finite 1500ms | mx-bottom-sheet modal | {"goneAfterMs":433,"frames":5,"opacities":[1,1,1,1,1],"reopen":"no error","open":true}
+PROBE webkit | finite 1500ms | mx-bottom-sheet standard | {"goneAfterMs":456,"frames":14,"opacities":[1,1,1,1,1,1],"reopen":"no error","open":true}
+PROBE webkit | finite 1500ms | mx-side-sheet modal | {"goneAfterMs":574,"frames":2,"opacities":[1,1],"reopen":"no error","open":true}
+PROBE webkit | finite 1500ms | mx-side-sheet standard | {"goneAfterMs":418,"frames":18,"opacities":[1,1,1,1,1,1],"reopen":"no error","open":true}
+PROBE webkit | finite 1500ms | calls | {"mx-bottom-sheet show({initial})":"no error","mx-side-sheet show({initial})":"no error","mx-side-sheet to modal":"no error","is modal":true,"mx-side-sheet to standard":"no error","standard moved":[]}

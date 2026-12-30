@@ -1,19 +1,24 @@
+import type { renderColors } from './render-colors.ts';
+import type { ColorPair } from './schemes.ts';
+
 /**
- * Applies the picked theme to the root before the first paint (`repo:RD-170`
- * property 5), and again when the browser restores the page from its
- * back/forward cache, where no script of the page starts again. The layout
- * inlines this function's source in the head, called with `THEME_KEY`, the
- * schemes' version and their roles joined by commas, so it refers to nothing
- * outside itself.
+ * Applies the picked theme to the page before the first paint (`repo:RD-170`
+ * property 5, `repo:RD-277` property 4), and again when the browser restores
+ * the page from its back/forward cache, where no script of the page starts
+ * again. The layout inlines this function's source in the head, called with
+ * `THEME_KEY`, the id of the style element before it, the schemes' version, the
+ * projects, the roles and `renderColors`, so it refers to nothing outside
+ * itself.
  *
  * The site's origin is shared with every GitHub Pages site of the account, so
  * the entry is checked before anything is written: its version is the build's,
- * its names are the build's roles, one role per name and in order, and each role
- * is a pair of `#rrggbb` colors.
+ * its projects are the build's, the names of each project's colors are the
+ * build's roles, one role per name and in order, and each role is a pair of
+ * `#rrggbb` colors. The names in the style sheet are the build's own.
  * Otherwise the entry is removed whole and the page has the default theme.
- * Each role is an inline style of the root, which outranks `theme.css`, and
- * is a `light-dark()`, so the scheme choice works on it unchanged. Without
- * storage the root keeps the theme that the page has.
+ * The style element isn't in a layer, so it outranks `theme.css`, and each
+ * role is a `light-dark()`, so the scheme choice works on it unchanged. Without
+ * storage the page keeps the theme that it has.
  *
  * The root's `data-seed` and `data-variant` name the theme that the page loads
  * or is restored with, and `picker.ts` writes the visitor's pick there. The
@@ -23,78 +28,75 @@
  */
 export function applyStoredTheme(
   key: string,
+  styleId: string,
   version: string,
-  roles: string,
+  projects: readonly string[],
+  roles: readonly string[],
+  render: typeof renderColors,
 ): void {
-  const { dataset, style } = document.documentElement;
-  const expected = roles.split(',');
+  const { dataset } = document.documentElement;
+  const style = document.getElementById(styleId)!;
+  /** The values of `record`, whose names are `names` in order, or a throw. */
+  const readValues = (record: unknown, names: readonly string[]): unknown[] => {
+    const entries = Object.entries(record as object);
+
+    // Name by name, so that a name with a comma isn't taken for two names.
+    if (
+      entries.length !== names.length ||
+      entries.some(([name], index) => name !== names[index])
+    ) {
+      throw new Error('another build');
+    }
+
+    return entries.map(([, value]) => value);
+  };
   const apply = () => {
     try {
       const text = localStorage.getItem(key);
-      let entry:
-        | Partial<{
-            version: unknown;
-            seed: unknown;
-            variant: unknown;
-            colors: Record<string, unknown>;
-          }>
-        | undefined;
-      let values: string[] | undefined;
+      let css = '';
+
+      delete dataset['seed'];
+      delete dataset['variant'];
 
       if (text !== null) {
         try {
-          entry = JSON.parse(text);
-          // Throws for an entry without colors, which is removed.
-          const colors = entry!.colors!;
-          const names = Object.keys(colors);
+          // Any other entry throws here or below, and is removed.
+          const entry = JSON.parse(text) as Record<string, unknown>;
 
-          // Name by name, so that a name with a comma isn't taken for two roles.
-          if (
-            entry!.version !== version ||
-            names.length !== expected.length ||
-            names.some((name, index) => name !== expected[index])
-          ) {
+          if (entry['version'] !== version) {
             throw new Error('another build');
           }
 
-          values = names.map((name) => {
-            const pair = colors[name];
+          css = render(
+            projects,
+            roles,
+            readValues(entry['colors'], projects).map((colors) =>
+              readValues(colors, roles).map((pair) => {
+                if (
+                  !Array.isArray(pair) ||
+                  pair.length !== 2 ||
+                  !pair.every(
+                    (color) =>
+                      typeof color === 'string' && /^#[\da-f]{6}$/u.test(color),
+                  )
+                ) {
+                  throw new Error('not a color');
+                }
 
-            if (
-              !Array.isArray(pair) ||
-              pair.length !== 2 ||
-              !pair.every(
-                (color) =>
-                  typeof color === 'string' && /^#[\da-f]{6}$/u.test(color),
-              )
-            ) {
-              throw new Error('not a color');
-            }
-
-            return `light-dark(${pair[0]}, ${pair[1]})`;
+                return pair as unknown as ColorPair;
+              }),
+            ),
+          );
+          Object.assign(dataset, {
+            seed: entry['seed'],
+            variant: entry['variant'],
           });
         } catch {
           localStorage.removeItem(key);
         }
       }
 
-      if (values) {
-        Object.assign(dataset, { seed: entry!.seed, variant: entry!.variant });
-        for (const [index, name] of expected.entries()) {
-          style.setProperty(`--md-sys-color-${name}`, values[index]!);
-        }
-      } else {
-        delete dataset['seed'];
-        delete dataset['variant'];
-
-        // A restored page can have the roles of a theme that is no longer
-        // stored. A loading page has no inline style.
-        if (style.length) {
-          for (const name of expected) {
-            style.removeProperty(`--md-sys-color-${name}`);
-          }
-        }
-      }
+      style.textContent = css;
     } catch {
       // Without storage the page has the default theme, or the visit's pick.
     }

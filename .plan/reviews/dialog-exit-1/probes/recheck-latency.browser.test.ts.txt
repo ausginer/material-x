@@ -1,0 +1,24 @@
+/* Recheck probe of #1259: how long after the close a real key press or click returns to the row, against the fade's 150 ms. Logs readings. */
+import { expect, it } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import { settleAnimations } from '../browser.ts';
+import { createDialog, open } from '../dialog/dialog.fixtures.ts';
+
+const WAYS: [string, 'full-screen' | undefined, () => Promise<unknown>][] = [
+  ['Escape, basic', undefined, async () => await userEvent.keyboard('{Escape}')],
+  ['Escape, full-screen', 'full-screen', async () => await userEvent.keyboard('{Escape}')],
+  ['click outside, basic', undefined, async () => { await commands.pointerPress(4, 4); await commands.pointerRelease(); }],
+];
+it.each(WAYS)('%s', { timeout: 120_000 }, async (name, layout, by) => {
+  const late: number[] = []; let drawn = 0;
+  for (let i = 0; i < 25; i++) {
+    const d = await createDialog({ layout }); d.host.setAttribute('closedby', 'any'); await open(d); await settleAnimations(d.host);
+    let closed = 0; const o = new MutationObserver(() => { if (!d.dialog.open && !closed) closed = performance.now(); }); o.observe(d.dialog, { attributeFilter: ['open'] });
+    await by(); await expect.poll(() => d.host.open).toBe(false);
+    late.push(Math.round(performance.now() - closed)); if (d.dialog.getClientRects().length > 0) drawn++;
+    o.disconnect(); d.host.remove();
+  }
+  const sorted = [...late].sort((a, b) => a - b);
+  console.log('PROBE ' + server.browser + ' | ' + name + ' | ' + JSON.stringify({ msFromCloseToReturn: { min: sorted[0], median: sorted[12], max: sorted[24] }, stillDrawnWhenItReturns: drawn, of: 25 }));
+  expect(true).toBe(true);
+});

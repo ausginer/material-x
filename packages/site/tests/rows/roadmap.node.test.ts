@@ -187,15 +187,7 @@ describe('RM2: cards', () => {
       await Promise.all(
         read.flatMap(({ specHref }) =>
           specHref
-            ? [
-                access(
-                  resolve(
-                    DIST,
-                    specHref.slice('/material-x/'.length),
-                    'index.html',
-                  ),
-                ),
-              ]
+            ? [access(resolve(DIST, specHref.slice(1), 'index.html'))]
             : [],
         ),
       );
@@ -626,7 +618,7 @@ describe('RM8: links before the script', () => {
       expect(links.filter(([name, href]) => name !== 'a' || !href)).toEqual([]);
       await expect(
         map.evaluate((link) => (link as HTMLAnchorElement).href),
-      ).resolves.toBe(`${server.url}components/`);
+      ).resolves.toBe(`${server.url}material-x/components/`);
     } finally {
       await page.context().close();
     }
@@ -746,7 +738,7 @@ describe('RM11: search', () => {
             item.querySelector('[slot="overline"]')?.textContent.trim(),
           ]),
         ),
-      ).resolves.toContainEqual(['/material-x/roadmap/', 'Roadmap']);
+      ).resolves.toContainEqual(['/roadmap/', 'Roadmap']);
     } finally {
       await page.context().close();
     }

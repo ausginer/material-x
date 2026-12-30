@@ -1,0 +1,180 @@
+The readings for the answers to #1255's feature proof, 2026-12-29, in slot q, one engine after the other, at a load of 17 to 60.
+
+# 1. The feature proof's probe, .plan/reviews/release-update-1/probes/moves.browser.test.ts.txt, unchanged
+Chromium and Firefox at dff07ff96, WebKit at e24d97dbf. The two differ by one read of the indicator's box in TabCore.ts.
+chromium running motion {"first":2,"kept":2,"now":[]}
+chromium select A-B {"before":{"open":true,"active":["x"],"descendant":"x","form":"a,x","field":"Xx"},"sync":{"open":true,"active":[],"descendant":"x","form":"a,x","field":"Xx"},"after":{"open":true,"active":[],"descendant":null,"form":"","field":""},"back":"rgba(0, 0, 0, 0)","log":[]}
+chromium select A-B-A first {"before":{"open":true,"active":["x"],"descendant":"x","form":"a,x","field":"Xx"},"sync":{"open":true,"active":["x"],"descendant":"x","form":"a,x","field":"Xx"},"after":{"open":true,"active":["x"],"descendant":"x","form":"a,x","field":"Xx"},"back":"rgb(188, 236, 231)","log":["change x"]}
+chromium select A-B-A last {"before":{"open":true,"active":["x"],"descendant":"x","form":"a,x","field":"Xx"},"sync":{"open":true,"active":[],"descendant":"x","form":"a,x","field":"Xx"},"after":{"open":true,"active":["x"],"descendant":"x","form":"a,x","field":"Xx"},"back":"rgb(188, 236, 231)","log":["change x"]}
+chromium select A-out-A {"before":{"open":true,"active":["x"],"descendant":"x","form":"a,x","field":"Xx"},"sync":{"open":true,"active":["x"],"descendant":"x","form":"a,x","field":"Xx"},"after":{"open":true,"active":["x"],"descendant":"x","form":"a,x","field":"Xx"},"back":"rgb(188, 236, 231)","log":["change x"]}
+chromium tabs div []
+chromium tabs other bar []
+chromium tabs other bar and back, first ["translateX(-134.531px) scaleX(1.09896)","none"]
+chromium tabs other bar and back, last ["translateX(265.469px) scaleX(1.09896)","none"]
+chromium tabs other bar, first []
+chromium tabs other bar, then hidden sibling []
+chromium tabs reordered last ["translateX(265.469px) scaleX(1.09896)","none"]
+chromium tabs slot attribute []
+chromium tooltip moved native {"focusedBefore":"act","sync":"x","later":"x"}
+chromium tooltip moved {"focusedBefore":"act","sync":"x","later":"x"}
+chromium tooltip removed {"focusedBefore":"act","sync":"act","later":"BODY"}
+firefox running motion {"first":2,"kept":2,"now":[]}
+firefox select A-B {"before":{"open":true,"active":["x"],"descendant":"x","form":"a,x","field":"Xx"},"sync":{"open":true,"active":[],"descendant":"x","form":"a,x","field":"Xx"},"after":{"open":true,"active":[],"descendant":null,"form":"","field":""},"back":"rgba(0, 0, 0, 0)","log":[]}
+firefox select A-B-A first {"before":{"open":true,"active":["x"],"descendant":"x","form":"a,x","field":"Xx"},"sync":{"open":true,"active":["x"],"descendant":"x","form":"a,x","field":"Xx"},"after":{"open":true,"active":["x"],"descendant":"x","form":"a,x","field":"Xx"},"back":"rgb(188, 236, 231)","log":["change x"]}
+firefox select A-B-A last {"before":{"open":true,"active":["x"],"descendant":"x","form":"a,x","field":"Xx"},"sync":{"open":true,"active":[],"descendant":"x","form":"a,x","field":"Xx"},"after":{"open":true,"active":["x"],"descendant":"x","form":"a,x","field":"Xx"},"back":"rgb(188, 236, 231)","log":["change x"]}
+firefox select A-out-A {"before":{"open":true,"active":["x"],"descendant":"x","form":"a,x","field":"Xx"},"sync":{"open":true,"active":["x"],"descendant":"x","form":"a,x","field":"Xx"},"after":{"open":true,"active":["x"],"descendant":"x","form":"a,x","field":"Xx"},"back":"rgb(188, 236, 231)","log":["change x"]}
+firefox tabs div []
+firefox tabs other bar []
+firefox tabs other bar and back, first ["translateX(-134.5px) scaleX(1.09722)","none"]
+firefox tabs other bar and back, last ["translateX(265.5px) scaleX(1.09722)","none"]
+firefox tabs other bar, first []
+firefox tabs other bar, then hidden sibling []
+firefox tabs reordered last ["translateX(265.5px) scaleX(1.09722)","none"]
+firefox tabs slot attribute []
+firefox tooltip moved native {"focusedBefore":"act","sync":"x","later":"x"}
+firefox tooltip moved {"focusedBefore":"act","sync":"x","later":"x"}
+firefox tooltip removed {"focusedBefore":"act","sync":"act","later":"BODY"}
+webkit running motion {"first":2,"kept":2,"now":[]}
+webkit select A-B {"before":{"open":true,"active":["x"],"descendant":"x","form":"a,x","field":"Xx"},"sync":{"open":true,"active":[],"descendant":"x","form":"a,x","field":"Xx"},"after":{"open":true,"active":[],"descendant":null,"form":"","field":""},"back":"rgba(0, 0, 0, 0)","log":[]}
+webkit select A-B-A first {"before":{"open":true,"active":["x"],"descendant":"x","form":"a,x","field":"Xx"},"sync":{"open":true,"active":["x"],"descendant":"x","form":"a,x","field":"Xx"},"after":{"open":true,"active":["x"],"descendant":"x","form":"a,x","field":"Xx"},"back":"rgb(188, 236, 231)","log":["change x"]}
+webkit select A-B-A last {"before":{"open":true,"active":["x"],"descendant":"x","form":"a,x","field":"Xx"},"sync":{"open":true,"active":[],"descendant":"x","form":"a,x","field":"Xx"},"after":{"open":true,"active":["x"],"descendant":"x","form":"a,x","field":"Xx"},"back":"rgb(188, 236, 231)","log":["change x"]}
+webkit select A-out-A {"before":{"open":true,"active":["x"],"descendant":"x","form":"a,x","field":"Xx"},"sync":{"open":true,"active":["x"],"descendant":"x","form":"a,x","field":"Xx"},"after":{"open":true,"active":["x"],"descendant":"x","form":"a,x","field":"Xx"},"back":"rgb(188, 236, 231)","log":["change x"]}
+webkit tabs div []
+webkit tabs other bar []
+webkit tabs other bar and back, first ["translateX(-134.53125px) scaleX(1.098958)","none"]
+webkit tabs other bar and back, last ["translateX(265.46875px) scaleX(1.098958)","none"]
+webkit tabs other bar, first []
+webkit tabs other bar, then hidden sibling []
+webkit tabs reordered last ["translateX(265.46875px) scaleX(1.098958)","none"]
+webkit tabs slot attribute []
+webkit tooltip moved native {"focusedBefore":"act","sync":"x","later":"x"}
+webkit tooltip moved {"focusedBefore":"act","sync":"x","later":"x"}
+webkit tooltip removed {"focusedBefore":"act","sync":"act","later":"BODY"}
+# 2. The affected files at dff07ff96, with the command of rows.txt and tests/core/utils/useChildContext
+== chromium 19:57:15
+ FAIL  |spec (chromium)| tests/navigation/navigation-rail.spec.browser.test.ts:1127 > mx-navigation-rail link FAB > should let a page’s --md-fab-level on mx-link-fab win
+ Test Files  1 failed | 89 passed (90)
+      Tests  1 failed | 5541 passed | 5 skipped (5547)
+== firefox 20:11:41
+ Test Files  89 passed | 1 skipped (90)
+      Tests  5369 passed | 12 expected fail | 166 skipped (5547)
+== webkit 20:46:09
+ FAIL  |browser/webkit (webkit)| tests/carousel/carousel-rearrangement.browser.test.ts:388 > a motion under a zoom of 0.75 > should move the items on from a speed as it does without the zoom (C37)
+ FAIL  |browser/webkit (webkit)| tests/carousel/carousel-rearrangement.browser.test.ts:388 > a motion under a zoom of 1.5 > should move the items on from a speed as it does without the zoom (C37)
+ FAIL  |browser/webkit (webkit)| tests/carousel/carousel-rearrangement.browser.test.ts:381 > a motion under a zoom of 2 > should start each item where it does without the zoom (C36)
+ FAIL  |browser/webkit (webkit)| tests/tabs/tabs-reduced-motion.browser.test.ts:593 > mx-tabs indicator motion > a former tab without a box > should draw the indicator in place when the page removes the former tab and selects a tab again during its own motion
+ Test Files  2 failed | 87 passed | 1 skipped (90)
+      Tests  4 failed | 5330 passed | 2 expected fail | 211 skipped (5547)
+
+The failure in Chromium and the three of tests/carousel/ in WebKit are in files that this unit doesn't change, and passed alone (part 3).
+The failure of tests/tabs/ in WebKit was a defect of dff07ff96, which e24d97dbf repairs.
+
+# 3. At e24d97dbf
+== webkit tests/tabs/ tests/core/utils/useChildContext tests/parent-child.browser tests/select/ 21:55:11
+ Test Files  13 passed (13)
+      Tests  818 passed | 44 skipped (862)
+== webkit tests/carousel/ 21:59:51
+ Test Files  6 passed (6)
+      Tests  209 passed | 34 skipped (243)
+== chromium tests/tabs/ 22:00:55
+ Test Files  5 passed (5)
+      Tests  236 passed (236)
+== chromium tests/navigation/navigation-rail.spec 22:02:15
+ Test Files  1 passed (1)
+      Tests  138 passed (138)
+== firefox tests/tabs/ 22:04:25
+ Test Files  5 passed (5)
+      Tests  229 passed | 7 skipped (236)
+
+# 4. The mutations, probes/mutate.mjs. Chromium and Firefox at dff07ff96, WebKit at e24d97dbf
+== chromium: unmutated
+Tests  130 passed (130)
+
+== chromium: the release runs the former parent's update
+Tests  2 failed | 128 passed (130)
+FAIL  tests/parent-child.browser.test.ts:266 > a child that leaves its parent and what only that parent gave > should still be the active option of an open select that it leaves for another and returns to in one task (#1218)
+FAIL  tests/core/utils/useChildContext.browser.test.ts:204 > useChildContext > should update the former parent of a moved child once (#1218)
+
+== chromium: the select doesn't give active again
+Tests  1 failed | 129 passed (130)
+FAIL  tests/parent-child.browser.test.ts:266 > a child that leaves its parent and what only that parent gave > should still be the active option of an open select that it leaves for another and returns to in one task (#1218)
+
+== chromium: the tabs ask their children, and not their slot
+Tests  2 failed | 128 passed (130)
+FAIL  tests/tabs/tabs-reduced-motion.browser.test.ts:405 > mx-tabs indicator motion > should start no motion when the selected tab's slot attribute moves it to another mx-tabs and the page selects another tab in one task (#1218)
+FAIL  tests/tabs/tabs-reduced-motion.browser.test.ts:405 > mx-tabs indicator motion > should start no motion when the selected tab's slot attribute moves it to another mx-link-tabs and the page selects another tab in one task (#1218)
+
+== chromium: the tabs start a motion from any former tab
+Tests  4 failed | 126 passed (130)
+FAIL  tests/tabs/tabs-reduced-motion.browser.test.ts:385 > mx-tabs indicator motion > should start no motion when the page moves the selected tab to another mx-tabs and selects another tab in one task (#1218)
+FAIL  tests/tabs/tabs-reduced-motion.browser.test.ts:385 > mx-tabs indicator motion > should start no motion when the page moves the selected tab to another mx-link-tabs and selects another tab in one task (#1218)
+FAIL  tests/tabs/tabs-reduced-motion.browser.test.ts:405 > mx-tabs indicator motion > should start no motion when the selected tab's slot attribute moves it to another mx-tabs and the page selects another tab in one task (#1218)
+FAIL  tests/tabs/tabs-reduced-motion.browser.test.ts:405 > mx-tabs indicator motion > should start no motion when the selected tab's slot attribute moves it to another mx-link-tabs and the page selects another tab in one task (#1218)
+
+== chromium: the tabs leave a running motion when the former tab left
+Tests  1 failed | 129 passed (130)
+FAIL  tests/tabs/tabs-reduced-motion.browser.test.ts:593 > mx-tabs indicator motion > a former tab without a box > should draw the indicator in place when the page removes the former tab and selects a tab again during its own motion
+
+== firefox: unmutated
+Tests  130 passed (130)
+
+== firefox: the release runs the former parent's update
+Tests  2 failed | 128 passed (130)
+FAIL  tests/parent-child.browser.test.ts:266 > a child that leaves its parent and what only that parent gave > should still be the active option of an open select that it leaves for another and returns to in one task (#1218)
+FAIL  tests/core/utils/useChildContext.browser.test.ts:204 > useChildContext > should update the former parent of a moved child once (#1218)
+
+== firefox: the select doesn't give active again
+Tests  1 failed | 129 passed (130)
+FAIL  tests/parent-child.browser.test.ts:266 > a child that leaves its parent and what only that parent gave > should still be the active option of an open select that it leaves for another and returns to in one task (#1218)
+
+== firefox: the tabs ask their children, and not their slot
+Tests  2 failed | 128 passed (130)
+FAIL  tests/tabs/tabs-reduced-motion.browser.test.ts:405 > mx-tabs indicator motion > should start no motion when the selected tab's slot attribute moves it to another mx-tabs and the page selects another tab in one task (#1218)
+FAIL  tests/tabs/tabs-reduced-motion.browser.test.ts:405 > mx-tabs indicator motion > should start no motion when the selected tab's slot attribute moves it to another mx-link-tabs and the page selects another tab in one task (#1218)
+
+== firefox: the tabs start a motion from any former tab
+Tests  4 failed | 126 passed (130)
+FAIL  tests/tabs/tabs-reduced-motion.browser.test.ts:385 > mx-tabs indicator motion > should start no motion when the page moves the selected tab to another mx-tabs and selects another tab in one task (#1218)
+FAIL  tests/tabs/tabs-reduced-motion.browser.test.ts:385 > mx-tabs indicator motion > should start no motion when the page moves the selected tab to another mx-link-tabs and selects another tab in one task (#1218)
+FAIL  tests/tabs/tabs-reduced-motion.browser.test.ts:405 > mx-tabs indicator motion > should start no motion when the selected tab's slot attribute moves it to another mx-tabs and the page selects another tab in one task (#1218)
+FAIL  tests/tabs/tabs-reduced-motion.browser.test.ts:405 > mx-tabs indicator motion > should start no motion when the selected tab's slot attribute moves it to another mx-link-tabs and the page selects another tab in one task (#1218)
+
+== firefox: the tabs leave a running motion when the former tab left
+Tests  1 failed | 129 passed (130)
+FAIL  tests/tabs/tabs-reduced-motion.browser.test.ts:593 > mx-tabs indicator motion > a former tab without a box > should draw the indicator in place when the page removes the former tab and selects a tab again during its own motion
+
+== webkit: unmutated
+Tests  125 passed | 5 skipped (130)
+
+== webkit: the release runs the former parent's update
+Tests  2 failed | 123 passed | 5 skipped (130)
+FAIL  tests/parent-child.browser.test.ts:266 > a child that leaves its parent and what only that parent gave > should still be the active option of an open select that it leaves for another and returns to in one task (#1218)
+FAIL  tests/core/utils/useChildContext.browser.test.ts:204 > useChildContext > should update the former parent of a moved child once (#1218)
+
+== webkit: the select doesn't give active again
+Tests  1 failed | 124 passed | 5 skipped (130)
+FAIL  tests/parent-child.browser.test.ts:266 > a child that leaves its parent and what only that parent gave > should still be the active option of an open select that it leaves for another and returns to in one task (#1218)
+
+== webkit: the tabs ask their children, and not their slot
+Tests  2 failed | 123 passed | 5 skipped (130)
+FAIL  tests/tabs/tabs-reduced-motion.browser.test.ts:405 > mx-tabs indicator motion > should start no motion when the selected tab's slot attribute moves it to another mx-tabs and the page selects another tab in one task (#1218)
+FAIL  tests/tabs/tabs-reduced-motion.browser.test.ts:405 > mx-tabs indicator motion > should start no motion when the selected tab's slot attribute moves it to another mx-link-tabs and the page selects another tab in one task (#1218)
+
+== webkit: the tabs start a motion from any former tab
+Tests  4 failed | 121 passed | 5 skipped (130)
+FAIL  tests/tabs/tabs-reduced-motion.browser.test.ts:385 > mx-tabs indicator motion > should start no motion when the page moves the selected tab to another mx-tabs and selects another tab in one task (#1218)
+FAIL  tests/tabs/tabs-reduced-motion.browser.test.ts:385 > mx-tabs indicator motion > should start no motion when the page moves the selected tab to another mx-link-tabs and selects another tab in one task (#1218)
+FAIL  tests/tabs/tabs-reduced-motion.browser.test.ts:405 > mx-tabs indicator motion > should start no motion when the selected tab's slot attribute moves it to another mx-tabs and the page selects another tab in one task (#1218)
+FAIL  tests/tabs/tabs-reduced-motion.browser.test.ts:405 > mx-tabs indicator motion > should start no motion when the selected tab's slot attribute moves it to another mx-link-tabs and the page selects another tab in one task (#1218)
+
+== webkit: the tabs leave a running motion when the former tab left
+Tests  1 failed | 124 passed | 5 skipped (130)
+FAIL  tests/tabs/tabs-reduced-motion.browser.test.ts:593 > mx-tabs indicator motion > a former tab without a box > should draw the indicator in place when the page removes the former tab and selects a tab again during its own motion
+
+
+# 5. A trial merge of e24d97dbf with #1241 at f431a1c98, aborted
+The joined condition is "drawn && slot.assignedElements({ flatten: true }).includes(drawn)", with #1218's rows on createDrawnTabs() and indicatorDrawn().
+chromium  tests/tabs/, 5 files: 280 passed
+webkit    tests/tabs/tabs-reduced-motion: 76 passed, 5 skipped
+chromium  tests/tabs/tabs-reduced-motion with "drawn && items.get().includes(drawn)": 2 failed, #1218's rows of the slot attribute, and 79 passed
+chromium  tests/tabs/tabs-reduced-motion with "drawn": 4 failed, #1218's four rows, and 77 passed

@@ -1,8 +1,8 @@
 /**
- * The entry of `/components/` and of the component pages (`repo:RD-172`
- * property 15): the material-x elements that the pages draw, the previews and
- * the instances included, and the filter, the playground, the copy buttons
- * and the opening of the extended FABs in an entry's own rows. The page
+ * The entry of `/material-x/components/` and of the component pages
+ * (`repo:RD-172` property 15): the material-x elements that the pages draw, the
+ * previews and the instances included, and the filter, the playground, the copy
+ * buttons and the opening of the extended FABs in an entry's own rows. The page
  * inlines the section bar's script. The chrome's entry defines the chrome's
  * elements, `mx-card` and `mx-icon` among them.
  */

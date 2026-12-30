@@ -1,6 +1,10 @@
 import { toCSSValue } from '@ydinjs/tproc/processToken.js';
 import store from '@ydinjs/tproc/store/index.js';
 import theme from '../../material-theme.json' with { type: 'json' };
+import { MATERIAL_X, PROJECTS } from '../projects/projects.ts';
+import { renderColors } from './render-colors.ts';
+import { SCHEMES_DATA, type ColorPair } from './schemes.ts';
+import { schemeKey, STARTING_SEED, STARTING_VARIANT } from './seeds.ts';
 
 /** The type scale styles that the site's own styles use (`repo:RD-48` property 5). */
 const TYPESCALE_STYLES = [
@@ -25,25 +29,29 @@ const TYPESCALE_PROPERTIES = [
   'tracking',
 ] as const;
 
-function kebabCase(name: string): string {
-  return name.replaceAll(/[A-Z]/gu, (letter) => `-${letter.toLowerCase()}`);
-}
-
 /**
- * Each color role of the export's light and dark schemes, as one
- * `light-dark()` value, so the root's `color-scheme` selects the scheme
- * (`repo:RD-48` property 2). The contrast schemes aren't used.
+ * Each project's color roles in the starting selection, as one `light-dark()`
+ * value each, so the root's `color-scheme` selects the scheme (`repo:RD-48`
+ * property 2). Material X's are the export's light and dark schemes. The
+ * contrast schemes aren't used.
  */
-function renderColors(): string {
+function renderDefaultColors(): string {
   const { light, dark } = theme.schemes;
+  const { roles, schemes } = SCHEMES_DATA;
+  const exported = Object.entries(light).map(([name, value]): ColorPair => [
+    value.toLowerCase(),
+    dark[name as keyof typeof dark].toLowerCase(),
+  ]);
 
-  return Object.entries(light)
-    .map(([name, value]) => {
-      const darkValue = dark[name as keyof typeof dark];
-
-      return `  --md-sys-color-${kebabCase(name)}: light-dark(${value.toLowerCase()}, ${darkValue.toLowerCase()});`;
-    })
-    .join('\n');
+  return renderColors(
+    PROJECTS.map(({ id }) => id),
+    roles,
+    PROJECTS.map((project) =>
+      project === MATERIAL_X
+        ? exported
+        : schemes[schemeKey(project.id, STARTING_SEED, STARTING_VARIANT)]!,
+    ),
+  );
 }
 
 function readTypescaleValue(tokenName: string): string {
@@ -70,10 +78,16 @@ function renderTypescale(): string {
   ).join('\n');
 }
 
-/** The theme's stylesheet: the color roles and the type scale. */
+/**
+ * The theme's stylesheet: the color roles and the type scale. The roles are in
+ * a layer, so the picked theme's rules, which are the same and come earlier in
+ * the page, outrank them.
+ */
 export function renderTheme(): string {
-  return `:root {
-${renderColors()}
+  return `@layer default-colors {
+${renderDefaultColors()}
+}
+:root {
 ${renderTypescale()}
 }
 `;

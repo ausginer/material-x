@@ -1,0 +1,378 @@
+The output of probes/extension.ts.txt on slot o's build of the site, whose
+component page and section-bar script are those of 413bec902, with
+darkreader 4.9.135 from npm, whose tarball matches the registry's integrity.
+"built" is the page as the build wrote it. "marked" is the same page with an id
+on each of the two style elements, by which the script finds them.
+
+chromium, built, none, no fragment
+  load:             opacity 1; shown playground; tab #playground
+  press on Variants: opacity 1; shown variants; tab #variants
+  Back:             opacity 1; shown playground; tab #playground
+  errors:           none
+chromium, built, none, #tokens
+  load:             opacity 1; shown tokens; tab #tokens
+  press on Variants: opacity 1; shown variants; tab #variants
+  Back:             opacity 1; shown tokens; tab #tokens
+  errors:           none
+chromium, built, none, #accessibility-title
+  load:             opacity 1; shown accessibility; tab #accessibility
+  press on Variants: opacity 1; shown variants; tab #variants
+  Back:             opacity 1; shown accessibility; tab #accessibility
+  errors:           none
+chromium, built, none, #no-such-id
+  load:             opacity 1; shown playground; tab #playground
+  press on Variants: opacity 1; shown variants; tab #variants
+  Back:             opacity 1; shown playground; tab #playground
+  errors:           none
+chromium, built, style after each style, no fragment
+  load:             opacity 0; shown playground; tab #playground
+  press on Variants: opacity 0; shown playground,variants; tab #variants
+  Back:             opacity 0; shown playground,variants; tab #variants
+  errors:           Cannot set properties of undefined (setting 'disabled')
+chromium, built, style after each style, #tokens
+  load:             opacity 0; shown playground,tokens; tab #tokens
+  press on Variants: opacity 0; shown playground,variants; tab #variants
+  Back:             opacity 0; shown playground,variants; tab #variants
+  errors:           Cannot set properties of undefined (setting 'disabled')
+chromium, built, style after each style, #accessibility-title
+  load:             opacity 0; shown playground; tab 
+  press on Variants: opacity 0; shown playground,variants; tab #variants
+  Back:             opacity 0; shown playground,variants; tab #variants
+  errors:           Cannot set properties of undefined (setting 'disabled')
+chromium, built, style after each style, #no-such-id
+  load:             opacity 0; shown playground; tab 
+  press on Variants: opacity 0; shown playground,variants; tab #variants
+  Back:             opacity 0; shown playground,variants; tab #variants
+  errors:           Cannot set properties of undefined (setting 'disabled')
+chromium, built, Dark Reader, no fragment
+  load:             opacity 0; shown playground; tab #playground
+  press on Variants: opacity 0; shown playground,variants; tab #variants
+  Back:             opacity 0; shown playground,variants; tab #variants
+  errors:           Cannot set properties of undefined (setting 'disabled')
+chromium, built, Dark Reader, #tokens
+  load:             opacity 0; shown playground,tokens; tab #tokens
+  press on Variants: opacity 0; shown playground,variants; tab #variants
+  Back:             opacity 0; shown playground,variants; tab #variants
+  errors:           Cannot set properties of undefined (setting 'disabled')
+chromium, built, Dark Reader, #accessibility-title
+  load:             opacity 0; shown playground; tab 
+  press on Variants: opacity 0; shown playground,variants; tab #variants
+  Back:             opacity 0; shown playground,variants; tab #variants
+  errors:           Cannot set properties of undefined (setting 'disabled')
+chromium, built, Dark Reader, #no-such-id
+  load:             opacity 0; shown playground; tab 
+  press on Variants: opacity 0; shown playground,variants; tab #variants
+  Back:             opacity 0; shown playground,variants; tab #variants
+  errors:           Cannot set properties of undefined (setting 'disabled')
+chromium, marked, none, no fragment
+  load:             opacity 1; shown playground; tab #playground
+  press on Variants: opacity 1; shown variants; tab #variants
+  Back:             opacity 1; shown playground; tab #playground
+  errors:           none
+chromium, marked, none, #tokens
+  load:             opacity 1; shown tokens; tab #tokens
+  press on Variants: opacity 1; shown variants; tab #variants
+  Back:             opacity 1; shown tokens; tab #tokens
+  errors:           none
+chromium, marked, none, #accessibility-title
+  load:             opacity 1; shown accessibility; tab #accessibility
+  press on Variants: opacity 1; shown variants; tab #variants
+  Back:             opacity 1; shown accessibility; tab #accessibility
+  errors:           none
+chromium, marked, none, #no-such-id
+  load:             opacity 1; shown playground; tab #playground
+  press on Variants: opacity 1; shown variants; tab #variants
+  Back:             opacity 1; shown playground; tab #playground
+  errors:           none
+chromium, marked, style after each style, no fragment
+  load:             opacity 1; shown playground; tab #playground
+  press on Variants: opacity 1; shown variants; tab #variants
+  Back:             opacity 1; shown playground; tab #playground
+  errors:           none
+chromium, marked, style after each style, #tokens
+  load:             opacity 1; shown tokens; tab #tokens
+  press on Variants: opacity 1; shown variants; tab #variants
+  Back:             opacity 1; shown tokens; tab #tokens
+  errors:           none
+chromium, marked, style after each style, #accessibility-title
+  load:             opacity 1; shown accessibility; tab #accessibility
+  press on Variants: opacity 1; shown variants; tab #variants
+  Back:             opacity 1; shown accessibility; tab #accessibility
+  errors:           none
+chromium, marked, style after each style, #no-such-id
+  load:             opacity 1; shown playground; tab #playground
+  press on Variants: opacity 1; shown variants; tab #variants
+  Back:             opacity 1; shown playground; tab #playground
+  errors:           none
+chromium, marked, Dark Reader, no fragment
+  load:             opacity 1; shown playground; tab #playground
+  press on Variants: opacity 1; shown variants; tab #variants
+  Back:             opacity 1; shown playground; tab #playground
+  errors:           none
+chromium, marked, Dark Reader, #tokens
+  load:             opacity 1; shown tokens; tab #tokens
+  press on Variants: opacity 1; shown variants; tab #variants
+  Back:             opacity 1; shown tokens; tab #tokens
+  errors:           none
+chromium, marked, Dark Reader, #accessibility-title
+  load:             opacity 1; shown accessibility; tab #accessibility
+  press on Variants: opacity 1; shown variants; tab #variants
+  Back:             opacity 1; shown accessibility; tab #accessibility
+  errors:           none
+chromium, marked, Dark Reader, #no-such-id
+  load:             opacity 1; shown playground; tab #playground
+  press on Variants: opacity 1; shown variants; tab #variants
+  Back:             opacity 1; shown playground; tab #playground
+  errors:           none
+chromium, Home, none: controls flex, errors 0
+chromium, Home, style after each style: controls flex, errors 0
+chromium, Home, Dark Reader: controls flex, errors 0
+chromium, Home, an element after the recolor bar: controls none, errors 0
+firefox, built, none, no fragment
+  load:             opacity 1; shown playground; tab #playground
+  press on Variants: opacity 1; shown variants; tab #variants
+  Back:             opacity 1; shown playground; tab #playground
+  errors:           none
+firefox, built, none, #tokens
+  load:             opacity 1; shown tokens; tab #tokens
+  press on Variants: opacity 1; shown variants; tab #variants
+  Back:             opacity 1; shown tokens; tab #tokens
+  errors:           none
+firefox, built, none, #accessibility-title
+  load:             opacity 1; shown accessibility; tab #accessibility
+  press on Variants: opacity 1; shown variants; tab #variants
+  Back:             opacity 1; shown accessibility; tab #accessibility
+  errors:           none
+firefox, built, none, #no-such-id
+  load:             opacity 1; shown playground; tab #playground
+  press on Variants: opacity 1; shown variants; tab #variants
+  Back:             opacity 1; shown playground; tab #playground
+  errors:           none
+firefox, built, style after each style, no fragment
+  load:             opacity 0; shown playground; tab #playground
+  press on Variants: opacity 0; shown playground,variants; tab #variants
+  Back:             opacity 0; shown playground,variants; tab #variants
+  errors:           can't access property "disabled", rule.previousElementSibling.previousElementSibling.sheet is undefined
+firefox, built, style after each style, #tokens
+  load:             opacity 0; shown playground,tokens; tab #tokens
+  press on Variants: opacity 0; shown playground,variants; tab #variants
+  Back:             opacity 0; shown playground,variants; tab #variants
+  errors:           can't access property "disabled", rule.previousElementSibling.previousElementSibling.sheet is undefined
+firefox, built, style after each style, #accessibility-title
+  load:             opacity 0; shown playground; tab 
+  press on Variants: opacity 0; shown playground,variants; tab #variants
+  Back:             opacity 0; shown playground,variants; tab #variants
+  errors:           can't access property "disabled", rule.previousElementSibling.previousElementSibling.sheet is undefined
+firefox, built, style after each style, #no-such-id
+  load:             opacity 0; shown playground; tab 
+  press on Variants: opacity 0; shown playground,variants; tab #variants
+  Back:             opacity 0; shown playground,variants; tab #variants
+  errors:           can't access property "disabled", rule.previousElementSibling.previousElementSibling.sheet is undefined
+firefox, built, Dark Reader, no fragment
+  load:             opacity 0; shown playground; tab #playground
+  press on Variants: opacity 0; shown playground,variants; tab #variants
+  Back:             opacity 0; shown playground,variants; tab #variants
+  errors:           can't access property "disabled", rule.previousElementSibling.previousElementSibling.sheet is undefined
+firefox, built, Dark Reader, #tokens
+  load:             opacity 0; shown playground,tokens; tab #tokens
+  press on Variants: opacity 0; shown playground,variants; tab #variants
+  Back:             opacity 0; shown playground,variants; tab #variants
+  errors:           can't access property "disabled", rule.previousElementSibling.previousElementSibling.sheet is undefined
+firefox, built, Dark Reader, #accessibility-title
+  load:             opacity 0; shown playground; tab 
+  press on Variants: opacity 0; shown playground,variants; tab #variants
+  Back:             opacity 0; shown playground,variants; tab #variants
+  errors:           can't access property "disabled", rule.previousElementSibling.previousElementSibling.sheet is undefined
+firefox, built, Dark Reader, #no-such-id
+  load:             opacity 0; shown playground; tab 
+  press on Variants: opacity 0; shown playground,variants; tab #variants
+  Back:             opacity 0; shown playground,variants; tab #variants
+  errors:           can't access property "disabled", rule.previousElementSibling.previousElementSibling.sheet is undefined
+firefox, marked, none, no fragment
+  load:             opacity 1; shown playground; tab #playground
+  press on Variants: opacity 1; shown variants; tab #variants
+  Back:             opacity 1; shown playground; tab #playground
+  errors:           none
+firefox, marked, none, #tokens
+  load:             opacity 1; shown tokens; tab #tokens
+  press on Variants: opacity 1; shown variants; tab #variants
+  Back:             opacity 1; shown tokens; tab #tokens
+  errors:           none
+firefox, marked, none, #accessibility-title
+  load:             opacity 1; shown accessibility; tab #accessibility
+  press on Variants: opacity 1; shown variants; tab #variants
+  Back:             opacity 1; shown accessibility; tab #accessibility
+  errors:           none
+firefox, marked, none, #no-such-id
+  load:             opacity 1; shown playground; tab #playground
+  press on Variants: opacity 1; shown variants; tab #variants
+  Back:             opacity 1; shown playground; tab #playground
+  errors:           none
+firefox, marked, style after each style, no fragment
+  load:             opacity 1; shown playground; tab #playground
+  press on Variants: opacity 1; shown variants; tab #variants
+  Back:             opacity 1; shown playground; tab #playground
+  errors:           none
+firefox, marked, style after each style, #tokens
+  load:             opacity 1; shown tokens; tab #tokens
+  press on Variants: opacity 1; shown variants; tab #variants
+  Back:             opacity 1; shown tokens; tab #tokens
+  errors:           none
+firefox, marked, style after each style, #accessibility-title
+  load:             opacity 1; shown accessibility; tab #accessibility
+  press on Variants: opacity 1; shown variants; tab #variants
+  Back:             opacity 1; shown accessibility; tab #accessibility
+  errors:           none
+firefox, marked, style after each style, #no-such-id
+  load:             opacity 1; shown playground; tab #playground
+  press on Variants: opacity 1; shown variants; tab #variants
+  Back:             opacity 1; shown playground; tab #playground
+  errors:           none
+firefox, marked, Dark Reader, no fragment
+  load:             opacity 1; shown playground; tab #playground
+  press on Variants: opacity 1; shown variants; tab #variants
+  Back:             opacity 1; shown playground; tab #playground
+  errors:           none
+firefox, marked, Dark Reader, #tokens
+  load:             opacity 1; shown tokens; tab #tokens
+  press on Variants: opacity 1; shown variants; tab #variants
+  Back:             opacity 1; shown tokens; tab #tokens
+  errors:           none
+firefox, marked, Dark Reader, #accessibility-title
+  load:             opacity 1; shown accessibility; tab #accessibility
+  press on Variants: opacity 1; shown variants; tab #variants
+  Back:             opacity 1; shown accessibility; tab #accessibility
+  errors:           none
+firefox, marked, Dark Reader, #no-such-id
+  load:             opacity 1; shown playground; tab #playground
+  press on Variants: opacity 1; shown variants; tab #variants
+  Back:             opacity 1; shown playground; tab #playground
+  errors:           none
+firefox, Home, none: controls flex, errors 0
+firefox, Home, style after each style: controls flex, errors 0
+firefox, Home, Dark Reader: controls flex, errors 0
+firefox, Home, an element after the recolor bar: controls none, errors 0
+webkit, built, none, no fragment
+  load:             opacity 1; shown playground; tab #playground
+  press on Variants: opacity 1; shown variants; tab #variants
+  Back:             opacity 1; shown playground; tab #playground
+  errors:           none
+webkit, built, none, #tokens
+  load:             opacity 1; shown tokens; tab #tokens
+  press on Variants: opacity 1; shown variants; tab #variants
+  Back:             opacity 1; shown tokens; tab #tokens
+  errors:           none
+webkit, built, none, #accessibility-title
+  load:             opacity 1; shown accessibility; tab #accessibility
+  press on Variants: opacity 1; shown variants; tab #variants
+  Back:             opacity 1; shown accessibility; tab #accessibility
+  errors:           none
+webkit, built, none, #no-such-id
+  load:             opacity 1; shown playground; tab #playground
+  press on Variants: opacity 1; shown variants; tab #variants
+  Back:             opacity 1; shown playground; tab #playground
+  errors:           none
+webkit, built, style after each style, no fragment
+  load:             opacity 0; shown playground; tab #playground
+  press on Variants: opacity 0; shown playground,variants; tab #variants
+  Back:             opacity 0; shown playground,variants; tab #variants
+  errors:           undefined is not an object (evaluating 'rule.previousElementSibling.previousElementSibling.sheet.disabled = true')
+webkit, built, style after each style, #tokens
+  load:             opacity 0; shown playground,tokens; tab #tokens
+  press on Variants: opacity 0; shown playground,variants; tab #variants
+  Back:             opacity 0; shown playground,variants; tab #variants
+  errors:           undefined is not an object (evaluating 'rule.previousElementSibling.previousElementSibling.sheet.disabled = true')
+webkit, built, style after each style, #accessibility-title
+  load:             opacity 0; shown playground; tab 
+  press on Variants: opacity 0; shown playground,variants; tab #variants
+  Back:             opacity 0; shown playground,variants; tab #variants
+  errors:           undefined is not an object (evaluating 'rule.previousElementSibling.previousElementSibling.sheet.disabled = true')
+webkit, built, style after each style, #no-such-id
+  load:             opacity 0; shown playground; tab 
+  press on Variants: opacity 0; shown playground,variants; tab #variants
+  Back:             opacity 0; shown playground,variants; tab #variants
+  errors:           undefined is not an object (evaluating 'rule.previousElementSibling.previousElementSibling.sheet.disabled = true')
+webkit, built, Dark Reader, no fragment
+  load:             opacity 0; shown playground; tab #playground
+  press on Variants: opacity 0; shown playground,variants; tab #variants
+  Back:             opacity 0; shown playground,variants; tab #variants
+  errors:           undefined is not an object (evaluating 'rule.previousElementSibling.previousElementSibling.sheet.disabled = true')
+webkit, built, Dark Reader, #tokens
+  load:             opacity 0; shown playground,tokens; tab #tokens
+  press on Variants: opacity 0; shown playground,variants; tab #variants
+  Back:             opacity 0; shown playground,variants; tab #variants
+  errors:           undefined is not an object (evaluating 'rule.previousElementSibling.previousElementSibling.sheet.disabled = true')
+webkit, built, Dark Reader, #accessibility-title
+  load:             opacity 0; shown playground; tab 
+  press on Variants: opacity 0; shown playground,variants; tab #variants
+  Back:             opacity 0; shown playground,variants; tab #variants
+  errors:           undefined is not an object (evaluating 'rule.previousElementSibling.previousElementSibling.sheet.disabled = true')
+webkit, built, Dark Reader, #no-such-id
+  load:             opacity 0; shown playground; tab 
+  press on Variants: opacity 0; shown playground,variants; tab #variants
+  Back:             opacity 0; shown playground,variants; tab #variants
+  errors:           undefined is not an object (evaluating 'rule.previousElementSibling.previousElementSibling.sheet.disabled = true')
+webkit, marked, none, no fragment
+  load:             opacity 1; shown playground; tab #playground
+  press on Variants: opacity 1; shown variants; tab #variants
+  Back:             opacity 1; shown playground; tab #playground
+  errors:           none
+webkit, marked, none, #tokens
+  load:             opacity 1; shown tokens; tab #tokens
+  press on Variants: opacity 1; shown variants; tab #variants
+  Back:             opacity 1; shown tokens; tab #tokens
+  errors:           none
+webkit, marked, none, #accessibility-title
+  load:             opacity 1; shown accessibility; tab #accessibility
+  press on Variants: opacity 1; shown variants; tab #variants
+  Back:             opacity 1; shown accessibility; tab #accessibility
+  errors:           none
+webkit, marked, none, #no-such-id
+  load:             opacity 1; shown playground; tab #playground
+  press on Variants: opacity 1; shown variants; tab #variants
+  Back:             opacity 1; shown playground; tab #playground
+  errors:           none
+webkit, marked, style after each style, no fragment
+  load:             opacity 1; shown playground; tab #playground
+  press on Variants: opacity 1; shown variants; tab #variants
+  Back:             opacity 1; shown playground; tab #playground
+  errors:           none
+webkit, marked, style after each style, #tokens
+  load:             opacity 1; shown tokens; tab #tokens
+  press on Variants: opacity 1; shown variants; tab #variants
+  Back:             opacity 1; shown tokens; tab #tokens
+  errors:           none
+webkit, marked, style after each style, #accessibility-title
+  load:             opacity 1; shown accessibility; tab #accessibility
+  press on Variants: opacity 1; shown variants; tab #variants
+  Back:             opacity 1; shown accessibility; tab #accessibility
+  errors:           none
+webkit, marked, style after each style, #no-such-id
+  load:             opacity 1; shown playground; tab #playground
+  press on Variants: opacity 1; shown variants; tab #variants
+  Back:             opacity 1; shown playground; tab #playground
+  errors:           none
+webkit, marked, Dark Reader, no fragment
+  load:             opacity 1; shown playground; tab #playground
+  press on Variants: opacity 1; shown variants; tab #variants
+  Back:             opacity 1; shown playground; tab #playground
+  errors:           none
+webkit, marked, Dark Reader, #tokens
+  load:             opacity 1; shown tokens; tab #tokens
+  press on Variants: opacity 1; shown variants; tab #variants
+  Back:             opacity 1; shown tokens; tab #tokens
+  errors:           none
+webkit, marked, Dark Reader, #accessibility-title
+  load:             opacity 1; shown accessibility; tab #accessibility
+  press on Variants: opacity 1; shown variants; tab #variants
+  Back:             opacity 1; shown accessibility; tab #accessibility
+  errors:           none
+webkit, marked, Dark Reader, #no-such-id
+  load:             opacity 1; shown playground; tab #playground
+  press on Variants: opacity 1; shown variants; tab #variants
+  Back:             opacity 1; shown playground; tab #playground
+  errors:           none
+webkit, Home, none: controls flex, errors 0
+webkit, Home, style after each style: controls flex, errors 0
+webkit, Home, Dark Reader: controls flex, errors 0
+webkit, Home, an element after the recolor bar: controls none, errors 0

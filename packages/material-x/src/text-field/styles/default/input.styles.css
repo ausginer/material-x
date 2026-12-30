@@ -17,6 +17,15 @@ textarea.input {
   overflow-wrap: break-word;
 }
 
+/*
+ * The outline comes after the control in the tree, where a sibling selector
+ * reaches it, and is painted first, so that the filled container doesn't cover
+ * the control.
+ */
+.notched-outline {
+  order: -1;
+}
+
 /* The private properties that this sheet reads and that the host doesn't
  * always declare, unset so that no ancestor's value reaches them. Every other
  * declaration of the element stands above the layer (#217). */

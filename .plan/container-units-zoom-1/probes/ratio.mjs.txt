@@ -1,0 +1,11 @@
+
+import {createRequire} from 'node:module';
+const r=createRequire('<worktree>/package.json'); const pw=r('playwright');
+for(const n of ['chromium','firefox','webkit']){const b=await pw[n].launch();const p=await b.newPage();console.log('##',n,b.version());
+console.log(await p.evaluate(()=>['overflow-clip-margin:1px','opacity:progress(100cqi,1px,2px)','width:calc(1px * (100cqw / 100cqh))','clip-path:inset(0 calc(100% * tan(atan2(5px,100%))) 0 0)'].map(s=>s+' '+CSS.supports(s.slice(0,s.indexOf(':')),s.slice(s.indexOf(':')+1))).join('\n')));
+for(const z of [1,1.25,0.8,1.1,0.67,1.5]){await p.setContent('<!doctype html><style>body{margin:0}</style><main style="zoom:'+z+'">'+[4,10,64,256].map(h=>'<div style="position:relative;width:360px;height:4px;"><div style="position:absolute;inset:0 0 auto;height:'+h+'px;container-type:size"><i class=a data-h='+h+' style="display:block;height:1px;width:100cqw"></i><i class=b style="display:block;height:1px;width:calc(100cqw * tan(atan2('+h+'px,100cqh)))"></i></div></div>').join('')+'</main>');
+console.log(z,360*z,await p.evaluate(()=>[...document.querySelectorAll('i')].map(e=>e.getBoundingClientRect().width.toFixed(3)).join(' ')));}
+// scrollable overflow through clip + margin
+await p.setContent('<!doctype html><div id=s style="overflow:auto;height:50px;width:100px"><div style="height:50px;position:relative;overflow:clip;overflow-clip-margin:1px"><div style="position:absolute;top:0;left:0;right:0;height:256px"></div></div></div>');
+console.log('scrollHeight',await p.evaluate(()=>s.scrollHeight+' '+s.scrollWidth));
+await b.close();}

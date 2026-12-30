@@ -1,0 +1,17 @@
+Read 2026-12-28 at f9bd44c25 ("head") against f22b69630 ("base"), on bundles of each build. Four forms in three readings: the height of the two-column block, the indicator at zoom 1 against the base and at zoom 1.25 and 0.8 against the head, and the labels' opacity. A_hidden: `.clip` hides instead of clips, and the item's ruler takes no pointer. D_64: a ruler of 64px. E_vertical: a container of the height alone, of no width; its indicator is drawn wrongly, because the variant was not finished. Probe ../probes/forms.mjs.txt.
+
+chromium base {"columns":98,"indicatorVsBase":"0 px max 0","labels@1":"1,1,0,0,1","labels@1.25":"1,1,0,0,1","labels@0.8":"1,1,0,0,1"}
+chromium head {"columns":1048,"indicatorVsBase":"0 px max 0","zoomVsHead":"0 px max 0","labels@1":"1,1,0,0,1","labels@1.25":"1,1,0,0,1","labels@0.8":"1,1,0,0,1"}
+chromium f-A_hidden {"columns":98,"indicatorVsBase":"6 px max 15","zoomVsHead":"0 px max 0","labels@1":"1,1,0,0,1","labels@1.25":"1,1,0,0,1","labels@0.8":"1,1,0,0,1"}
+chromium f-D_64 {"columns":112,"indicatorVsBase":"0 px max 0","zoomVsHead":"11 px max 16","labels@1":"1,1,0,0,1","labels@1.25":"1,1,0,0,1","labels@0.8":"1,1,0,0,1"}
+chromium f-E_vertical {"columns":1048,"indicatorVsBase":"4699 px max 255","zoomVsHead":"1496 px max 255","labels@1":"1,1,0,0,1","labels@1.25":"1,1,0,0,1","labels@0.8":"1,1,0,0,1"}
+firefox base {"columns":96,"indicatorVsBase":"0 px max 0","labels@1":"1,1,0,0,1","labels@1.25":"1,1,0,0,1","labels@0.8":"1,1,0,0,1"}
+firefox head {"columns":96,"indicatorVsBase":"0 px max 0","zoomVsHead":"0 px max 0","labels@1":"1,1,0,0,1","labels@1.25":"1,1,0,0,1","labels@0.8":"1,1,0,0,1"}
+firefox f-A_hidden {"columns":96,"indicatorVsBase":"0 px max 0","zoomVsHead":"0 px max 0","labels@1":"1,1,0,0,1","labels@1.25":"1,1,0,0,1","labels@0.8":"1,1,0,0,1"}
+firefox f-D_64 {"columns":96,"indicatorVsBase":"0 px max 0","zoomVsHead":"0 px max 0","labels@1":"1,1,0,0,1","labels@1.25":"1,1,0,0,1","labels@0.8":"1,1,0,0,1"}
+firefox f-E_vertical {"columns":96,"indicatorVsBase":"4696 px max 255","zoomVsHead":"1495 px max 255","labels@1":"1,1,0,0,1","labels@1.25":"1,1,0,0,1","labels@0.8":"1,1,0,0,1"}
+webkit base {"columns":98,"indicatorVsBase":"0 px max 0","labels@1":"1,1,0,0,1","labels@1.25":"1,1,0.22,0.22,1","labels@0.8":"1,0.62,0,0,1"}
+webkit head {"columns":1048,"indicatorVsBase":"0 px max 0","zoomVsHead":"0 px max 0","labels@1":"1,1,0,0,1","labels@1.25":"1,1,0,0,1","labels@0.8":"1,1,0,0,1"}
+webkit f-A_hidden {"columns":1048,"indicatorVsBase":"0 px max 0","zoomVsHead":"0 px max 0","labels@1":"1,1,0,0,1","labels@1.25":"1,1,0,0,1","labels@0.8":"1,1,0,0,1"}
+webkit f-D_64 {"columns":112,"indicatorVsBase":"0 px max 0","zoomVsHead":"8 px max 16","labels@1":"1,1,0,0,1","labels@1.25":"1,1,0,0,1","labels@0.8":"1,1,0,0,1"}
+webkit f-E_vertical {"columns":98,"indicatorVsBase":"4696 px max 255","zoomVsHead":"1496 px max 255","labels@1":"1,1,0,0,1","labels@1.25":"1,1,0,0,1","labels@0.8":"1,1,0,0,1"}

@@ -1,0 +1,118 @@
+/*
+ * What the wait of the FAB menu's rows reads in a closing by an item's click that
+ * opens a modal dialog, while the page gets no frame or its thread is busy.
+ * Goes in packages/material-x/tests/fab-menu/ and runs by withhold-frames.mjs.
+ */
+import { it, vi } from 'vitest';
+import { commands } from 'vitest/browser';
+import { clickCentre, nextFrame } from '../browser.ts';
+import { CORNER, isOpen, markup, open, render } from './fab-menu.fixtures.ts';
+
+const MARKUP = `${markup(`size="large" style="${CORNER}"`)}<dialog><button>In the dialog</button></dialog>`;
+const widthOf = (element: Element) => element.getBoundingClientRect().width;
+const opacityOf = (element: Element) =>
+  Number(getComputedStyle(element).opacity);
+
+let requests = 0;
+const withhold = (ms: number) => () => {
+  void commands.writeFile(`zz-withhold-${ms}-${++requests}`, '');
+};
+
+const busyFor = (ms: number) => {
+  const end = performance.now() + ms;
+  while (performance.now() < end);
+};
+const busyOnce = (after: number, ms: number) => () => {
+  setTimeout(() => busyFor(ms), after);
+};
+/** Tasks of `ms`, one after another, for 3 s. */
+const busyChain = (ms: number) => () => {
+  const end = performance.now() + 3000;
+  const next = () => {
+    busyFor(ms);
+    if (performance.now() < end) setTimeout(next);
+  };
+  setTimeout(next);
+};
+
+async function readClosing(disturb: () => void, limit: number) {
+  const parts = await render(MARKUP);
+  const dialog = document.querySelector('dialog')!;
+  parts.items[1]!.addEventListener('click', () => dialog.showModal());
+  await open(parts);
+  await clickCentre(parts.buttons[1]!);
+
+  const start = performance.now();
+  const passed = () => Math.round(performance.now() - start);
+  let frames = 0;
+  let isCounting = true;
+  void (async () => {
+    while (isCounting) {
+      await nextFrame();
+      frames++;
+    }
+  })();
+  const isClosed = () =>
+    !isOpen(parts) &&
+    !parts.menu.matches(':state(open)') &&
+    !parts.layer.matches(':popover-open') &&
+    Math.abs(widthOf(parts.fab) - widthOf(parts.menu)) < 0.7 &&
+    opacityOf(parts.icon) === 1 &&
+    opacityOf(parts.glyph) === 0;
+  let polls = 0;
+  let last = 'none';
+  const poll = () => {
+    polls++;
+    if (!isClosed()) {
+      last = `at ${passed()} frames ${frames} layer ${parts.layer.matches(':popover-open')} icons ${opacityOf(parts.icon)} ${opacityOf(parts.glyph)}`;
+      throw new Error('not closed');
+    }
+  };
+
+  disturb();
+  let result = 'pass';
+  try {
+    await vi.waitFor(poll, { timeout: limit });
+  } catch {
+    result = 'FAIL';
+  }
+  const line = `${result} after ${passed()} polls ${polls} | last reading that isn't closed: ${last}`;
+  let end = 'closes';
+  try {
+    await vi.waitFor(poll, { timeout: 9000 });
+  } catch {
+    end = 'NEVER CLOSES';
+  }
+  isCounting = false;
+  dialog.close();
+  await nextFrame();
+
+  return `${line} | ${end}`;
+}
+
+const CASES: ReadonlyArray<
+  readonly [name: string, disturb: () => void, limit: number, repeats: number]
+> = [
+  ['undisturbed, limit 1000', () => {}, 1000, 60],
+  ...[500, 900, 1500].map(
+    (ms) => [`no frame for ${ms}, limit 1000`, withhold(ms), 1000, 6] as const,
+  ),
+  ['no frame for 1500, limit 10000', withhold(1500), 10_000, 6],
+  ...[600, 900, 1200].flatMap((ms) =>
+    [0, 60].map(
+      (after) =>
+        [`busy for ${ms} from ${after}, limit 1000`, busyOnce(after, ms), 1000, 5] as const,
+    ),
+  ),
+  ...[250, 500].map(
+    (ms) => [`busy tasks of ${ms}, limit 1000`, busyChain(ms), 1000, 5] as const,
+  ),
+];
+
+it.each(CASES)('%s', { timeout: 300_000 }, async (name, disturb, limit, repeats) => {
+  const lines = [`## ${name}`];
+  for (let i = 0; i < repeats; i++) {
+    lines.push(await readClosing(disturb, limit));
+  }
+  await commands.writeFile(`zz-out-${String(CASES.findIndex(([other]) => other === name)).padStart(2, '0')}.txt`, `${lines.join('\n')}\n`);
+});

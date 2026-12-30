@@ -1,7 +1,7 @@
 /**
- * The spec copy that `/spec/` serves (`repo:RD-162` property 1), read as
- * committed: its `manifest.json`, its `NOTICE` and each page's file under
- * `pages/`. The build reads nothing from the network (`repo:RD-139`
+ * The spec copy that `/material-x/spec/` serves (`repo:RD-162` property 1),
+ * read as committed: its `manifest.json`, its `NOTICE` and each page's file
+ * under `pages/`. The build reads nothing from the network (`repo:RD-139`
  * property 8).
  *
  * `SITE_SPEC_COPY` names the copy's directory, relative to the site's root,
@@ -230,15 +230,15 @@ export function releaseDay(release: string): string {
 
 /** The path of a page's rendered page under the site's base. */
 export function pagePath(address: string): string {
-  return `spec/${address}/`;
+  return `material-x/spec/${address}/`;
 }
 
 /** The path of a page's Markdown under the site's base. */
 export function markdownPath(address: string): string {
-  return `spec/${address}.md`;
+  return `material-x/spec/${address}.md`;
 }
 
 /** The path of a page's Markdown as highlighted HTML under the site's base. */
 export function highlightedPath(address: string): string {
-  return `spec/${address}.highlighted.txt`;
+  return `material-x/spec/${address}.highlighted.txt`;
 }

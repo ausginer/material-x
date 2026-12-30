@@ -1,0 +1,398 @@
+Read 2026-12-29 by the reviewer at 8720a907b ("head") against 338f10d58 ("base"), in Playwright's Chromium, Firefox and WebKit, one engine at a time. Other sessions worked on the machine.
+
+## The element as a scroll container (../../probes/recheck-2/own-scroll.mjs.txt)
+"self" is the scrollWidth and scrollHeight less the client sizes, and how far a script can scroll. "outer" compares the box around it with the same box around a block of 4px. Each count is over 6 widths from 0 to 100px, 4 values of `overflow`, 3 zooms, 3 kinds and 2 directions of the outer box. "drawing off" is a place or width of .indicator that isn't the host's to 0.02px. It comes in WebKit alone, in 120 cases from right to left with base and in 120 with head. Read for 30px at `zoom: 1.25`, it is 0.5px with both.
+
+chromium base host ltr visible {"self":"0,0 range 0..0","outer":"as control","place":"dir ltr ruler 0..64 of 30","ind":"fills"}
+chromium base host ltr auto {"self":"34,0 range 0..34","outer":"as control","place":"dir ltr ruler 0..64 of 30","ind":"fills"}
+chromium base host rtl visible {"self":"0,0 range 0..0","outer":"as control","place":"dir rtl ruler -34..30 of 30","ind":"fills"}
+chromium base host rtl auto {"self":"34,0 range -34..0","outer":"as control","place":"dir rtl ruler -34..30 of 30","ind":"fills"}
+chromium base    host ltr:  outer differs visible scrollWidth 12 cases
+chromium base    host ltr:  visible scrollWidth 6 cases
+chromium base    host ltr: nothing to scroll 198 cases
+chromium base    host ltr: self scrolls 216 cases
+chromium base    host rtl:  outer differs visible scrollWidth 12 cases
+chromium base    host rtl:  visible scrollWidth 6 cases
+chromium base    host rtl: nothing to scroll 198 cases
+chromium base    host rtl: self scrolls 216 cases
+chromium base host ltr first Tab stop: i
+chromium base host rtl first Tab stop: i
+chromium head host ltr visible {"self":"0,0 range 0..0","outer":"as control","place":"dir ltr ruler -64..0 of 30","ind":"fills"}
+chromium head host ltr auto {"self":"0,0 range 0..0","outer":"as control","place":"dir ltr ruler -64..0 of 30","ind":"fills"}
+chromium head host rtl visible {"self":"0,0 range 0..0","outer":"as control","place":"dir rtl ruler 30..94 of 30","ind":"fills"}
+chromium head host rtl auto {"self":"0,0 range 0..0","outer":"as control","place":"dir rtl ruler 30..94 of 30","ind":"fills"}
+chromium head    host ltr:  outer differs visible scrollWidth 12 cases
+chromium head    host ltr:  visible scrollWidth 6 cases
+chromium head    host ltr: nothing to scroll 360 cases
+chromium head    host ltr: self scrolls 54 cases
+chromium head    host rtl:  outer differs visible scrollWidth 12 cases
+chromium head    host rtl:  visible scrollWidth 6 cases
+chromium head    host rtl: nothing to scroll 360 cases
+chromium head    host rtl: self scrolls 54 cases
+chromium head host ltr first Tab stop: b
+chromium head host rtl first Tab stop: b
+chromium left host ltr visible {"self":"0,0 range 0..0","outer":"as control","place":"dir ltr ruler -64..0 of 30","ind":"fills"}
+chromium left host ltr auto {"self":"0,0 range 0..0","outer":"as control","place":"dir ltr ruler -64..0 of 30","ind":"fills"}
+chromium left host rtl visible {"self":"0,0 range 0..0","outer":"as control","place":"dir rtl ruler -34..30 of 30","ind":"fills"}
+chromium left host rtl auto {"self":"0,0 range 0..0","outer":"as control","place":"dir rtl ruler -34..30 of 30","ind":"fills"}
+chromium left    host ltr:  outer differs visible scrollWidth 12 cases
+chromium left    host ltr:  visible scrollWidth 6 cases
+chromium left    host ltr: nothing to scroll 360 cases
+chromium left    host ltr: self scrolls 54 cases
+chromium left    host rtl:  outer differs visible scrollWidth 12 cases
+chromium left    host rtl:  visible scrollWidth 6 cases
+chromium left    host rtl: nothing to scroll 360 cases
+chromium left    host rtl: self scrolls 54 cases
+chromium left host ltr first Tab stop: b
+chromium left host rtl first Tab stop: b
+chromium right host ltr visible {"self":"0,0 range 0..0","outer":"as control","place":"dir ltr ruler 0..64 of 30","ind":"fills"}
+chromium right host ltr auto {"self":"0,0 range 0..0","outer":"as control","place":"dir ltr ruler 0..64 of 30","ind":"fills"}
+chromium right host rtl visible {"self":"0,0 range 0..0","outer":"as control","place":"dir rtl ruler 30..94 of 30","ind":"fills"}
+chromium right host rtl auto {"self":"0,0 range 0..0","outer":"as control","place":"dir rtl ruler 30..94 of 30","ind":"fills"}
+chromium right    host ltr:  outer differs visible scrollWidth 12 cases
+chromium right    host ltr:  visible scrollWidth 6 cases
+chromium right    host ltr: nothing to scroll 360 cases
+chromium right    host ltr: self scrolls 54 cases
+chromium right    host rtl:  outer differs visible scrollWidth 12 cases
+chromium right    host rtl:  visible scrollWidth 6 cases
+chromium right    host rtl: nothing to scroll 360 cases
+chromium right    host rtl: self scrolls 54 cases
+chromium right host ltr first Tab stop: b
+chromium right host rtl first Tab stop: b
+chromium end host ltr visible {"self":"0,0 range 0..0","outer":"as control","place":"dir ltr ruler 0..64 of 30","ind":"fills"}
+chromium end host ltr auto {"self":"0,0 range 0..0","outer":"as control","place":"dir ltr ruler 0..64 of 30","ind":"fills"}
+chromium end host rtl visible {"self":"0,0 range 0..0","outer":"as control","place":"dir rtl ruler -34..30 of 30","ind":"fills"}
+chromium end host rtl auto {"self":"0,0 range 0..0","outer":"as control","place":"dir rtl ruler -34..30 of 30","ind":"fills"}
+chromium end    host ltr:  outer differs visible scrollWidth 12 cases
+chromium end    host ltr:  visible scrollWidth 6 cases
+chromium end    host ltr: nothing to scroll 360 cases
+chromium end    host ltr: self scrolls 54 cases
+chromium end    host rtl:  outer differs visible scrollWidth 12 cases
+chromium end    host rtl:  visible scrollWidth 6 cases
+chromium end    host rtl: nothing to scroll 360 cases
+chromium end    host rtl: self scrolls 54 cases
+chromium end host ltr first Tab stop: b
+chromium end host rtl first Tab stop: b
+firefox base host ltr visible {"self":"34,0 range 0..0","outer":"as control","place":"dir ltr ruler 0..64 of 30","ind":"fills"}
+firefox base host ltr auto {"self":"34,0 range 0..34","outer":"as control","place":"dir ltr ruler 0..64 of 30","ind":"fills"}
+firefox base host rtl visible {"self":"34,0 range 0..0","outer":"as control","place":"dir rtl ruler -34..30 of 30","ind":"fills"}
+firefox base host rtl auto {"self":"34,0 range -34..0","outer":"as control","place":"dir rtl ruler -34..30 of 30","ind":"fills"}
+firefox base    host ltr:  outer differs visible scrollWidth 12 cases
+firefox base    host ltr:  visible scrollWidth 60 cases
+firefox base    host ltr: nothing to scroll 144 cases
+firefox base    host ltr: self scrolls 216 cases
+firefox base    host rtl:  outer differs visible scrollWidth 12 cases
+firefox base    host rtl:  visible scrollWidth 60 cases
+firefox base    host rtl: nothing to scroll 144 cases
+firefox base    host rtl: self scrolls 216 cases
+firefox base host ltr first Tab stop: i
+firefox base host rtl first Tab stop: i
+firefox head host ltr visible {"self":"0,0 range 0..0","outer":"as control","place":"dir ltr ruler -64..0 of 30","ind":"fills"}
+firefox head host ltr auto {"self":"0,0 range 0..0","outer":"as control","place":"dir ltr ruler -64..0 of 30","ind":"fills"}
+firefox head host rtl visible {"self":"0,0 range 0..0","outer":"as control","place":"dir rtl ruler 30..94 of 30","ind":"fills"}
+firefox head host rtl auto {"self":"0,0 range 0..0","outer":"as control","place":"dir rtl ruler 30..94 of 30","ind":"fills"}
+firefox head    host ltr:  outer differs visible scrollWidth 12 cases
+firefox head    host ltr:  visible scrollWidth 6 cases
+firefox head    host ltr: nothing to scroll 360 cases
+firefox head    host ltr: self scrolls 54 cases
+firefox head    host rtl:  outer differs visible scrollWidth 12 cases
+firefox head    host rtl:  visible scrollWidth 6 cases
+firefox head    host rtl: nothing to scroll 360 cases
+firefox head    host rtl: self scrolls 54 cases
+firefox head host ltr first Tab stop: b
+firefox head host rtl first Tab stop: b
+firefox left host ltr visible {"self":"0,0 range 0..0","outer":"as control","place":"dir ltr ruler -64..0 of 30","ind":"fills"}
+firefox left host ltr auto {"self":"0,0 range 0..0","outer":"as control","place":"dir ltr ruler -64..0 of 30","ind":"fills"}
+firefox left host rtl visible {"self":"0,0 range 0..0","outer":"as control","place":"dir rtl ruler -34..30 of 30","ind":"fills"}
+firefox left host rtl auto {"self":"0,0 range 0..0","outer":"as control","place":"dir rtl ruler -34..30 of 30","ind":"fills"}
+firefox left    host ltr:  outer differs visible scrollWidth 12 cases
+firefox left    host ltr:  visible scrollWidth 6 cases
+firefox left    host ltr: nothing to scroll 360 cases
+firefox left    host ltr: self scrolls 54 cases
+firefox left    host rtl:  outer differs visible scrollWidth 12 cases
+firefox left    host rtl:  visible scrollWidth 6 cases
+firefox left    host rtl: nothing to scroll 360 cases
+firefox left    host rtl: self scrolls 54 cases
+firefox left host ltr first Tab stop: b
+firefox left host rtl first Tab stop: b
+firefox right host ltr visible {"self":"0,0 range 0..0","outer":"as control","place":"dir ltr ruler 0..64 of 30","ind":"fills"}
+firefox right host ltr auto {"self":"0,0 range 0..0","outer":"as control","place":"dir ltr ruler 0..64 of 30","ind":"fills"}
+firefox right host rtl visible {"self":"0,0 range 0..0","outer":"as control","place":"dir rtl ruler 30..94 of 30","ind":"fills"}
+firefox right host rtl auto {"self":"0,0 range 0..0","outer":"as control","place":"dir rtl ruler 30..94 of 30","ind":"fills"}
+firefox right    host ltr:  outer differs visible scrollWidth 12 cases
+firefox right    host ltr:  visible scrollWidth 6 cases
+firefox right    host ltr: nothing to scroll 360 cases
+firefox right    host ltr: self scrolls 54 cases
+firefox right    host rtl:  outer differs visible scrollWidth 12 cases
+firefox right    host rtl:  visible scrollWidth 6 cases
+firefox right    host rtl: nothing to scroll 360 cases
+firefox right    host rtl: self scrolls 54 cases
+firefox right host ltr first Tab stop: b
+firefox right host rtl first Tab stop: b
+firefox end host ltr visible {"self":"0,0 range 0..0","outer":"as control","place":"dir ltr ruler 0..64 of 30","ind":"fills"}
+firefox end host ltr auto {"self":"0,0 range 0..0","outer":"as control","place":"dir ltr ruler 0..64 of 30","ind":"fills"}
+firefox end host rtl visible {"self":"0,0 range 0..0","outer":"as control","place":"dir rtl ruler -34..30 of 30","ind":"fills"}
+firefox end host rtl auto {"self":"0,0 range 0..0","outer":"as control","place":"dir rtl ruler -34..30 of 30","ind":"fills"}
+firefox end    host ltr:  outer differs visible scrollWidth 12 cases
+firefox end    host ltr:  visible scrollWidth 6 cases
+firefox end    host ltr: nothing to scroll 360 cases
+firefox end    host ltr: self scrolls 54 cases
+firefox end    host rtl:  outer differs visible scrollWidth 12 cases
+firefox end    host rtl:  visible scrollWidth 6 cases
+firefox end    host rtl: nothing to scroll 360 cases
+firefox end    host rtl: self scrolls 54 cases
+firefox end host ltr first Tab stop: b
+firefox end host rtl first Tab stop: b
+webkit base host ltr visible {"self":"0,0 range 0..0","outer":"as control","place":"dir ltr ruler 0..64 of 30","ind":"fills"}
+webkit base host ltr auto {"self":"34,0 range 0..34","outer":"as control","place":"dir ltr ruler 0..64 of 30","ind":"fills"}
+webkit base host rtl visible {"self":"0,0 range 0..0","outer":"as control","place":"dir rtl ruler -34..30 of 30","ind":"fills"}
+webkit base host rtl auto {"self":"34,0 range -34..0","outer":"as control","place":"dir rtl ruler -34..30 of 30","ind":"fills"}
+webkit base    host ltr:  outer differs visible scrollWidth 12 cases
+webkit base    host ltr:  visible scrollWidth 6 cases
+webkit base    host ltr: nothing to scroll 198 cases
+webkit base    host ltr: self scrolls 216 cases
+webkit base    host rtl:  drawing off visible scrollWidth 3 cases
+webkit base    host rtl:  drawing off 42 cases
+webkit base    host rtl:  outer differs drawing off visible scrollWidth 3 cases
+webkit base    host rtl:  outer differs visible scrollWidth 12 cases
+webkit base    host rtl:  visible scrollWidth 6 cases
+webkit base    host rtl: nothing to scroll 150 cases
+webkit base    host rtl: self scrolls drawing off 72 cases
+webkit base    host rtl: self scrolls 144 cases
+webkit head host ltr visible {"self":"0,0 range 0..0","outer":"as control","place":"dir ltr ruler -64..0 of 30","ind":"fills"}
+webkit head host ltr auto {"self":"0,0 range 0..0","outer":"as control","place":"dir ltr ruler -64..0 of 30","ind":"fills"}
+webkit head host rtl visible {"self":"0,0 range 0..0","outer":"as control","place":"dir rtl ruler 30..94 of 30","ind":"fills"}
+webkit head host rtl auto {"self":"0,0 range 0..0","outer":"as control","place":"dir rtl ruler 30..94 of 30","ind":"fills"}
+webkit head    host ltr:  outer differs visible scrollWidth 12 cases
+webkit head    host ltr:  visible scrollWidth 6 cases
+webkit head    host ltr: nothing to scroll 360 cases
+webkit head    host ltr: self scrolls 54 cases
+webkit head    host rtl:  drawing off visible scrollWidth 3 cases
+webkit head    host rtl:  drawing off 96 cases
+webkit head    host rtl:  outer differs drawing off visible scrollWidth 3 cases
+webkit head    host rtl:  outer differs visible scrollWidth 12 cases
+webkit head    host rtl:  visible scrollWidth 6 cases
+webkit head    host rtl: nothing to scroll 240 cases
+webkit head    host rtl: self scrolls drawing off 18 cases
+webkit head    host rtl: self scrolls 54 cases
+webkit left host ltr visible {"self":"0,0 range 0..0","outer":"as control","place":"dir ltr ruler -64..0 of 30","ind":"fills"}
+webkit left host ltr auto {"self":"0,0 range 0..0","outer":"as control","place":"dir ltr ruler -64..0 of 30","ind":"fills"}
+webkit left host rtl visible {"self":"0,0 range 0..0","outer":"as control","place":"dir rtl ruler -34..30 of 30","ind":"fills"}
+webkit left host rtl auto {"self":"0,0 range 0..0","outer":"as control","place":"dir rtl ruler -34..30 of 30","ind":"fills"}
+webkit left    host ltr:  outer differs visible scrollWidth 12 cases
+webkit left    host ltr:  visible scrollWidth 6 cases
+webkit left    host ltr: nothing to scroll 360 cases
+webkit left    host ltr: self scrolls 54 cases
+webkit left    host rtl:  drawing off visible scrollWidth 3 cases
+webkit left    host rtl:  drawing off 96 cases
+webkit left    host rtl:  outer differs drawing off visible scrollWidth 3 cases
+webkit left    host rtl:  outer differs visible scrollWidth 12 cases
+webkit left    host rtl:  visible scrollWidth 6 cases
+webkit left    host rtl: nothing to scroll 240 cases
+webkit left    host rtl: self scrolls drawing off 18 cases
+webkit left    host rtl: self scrolls 54 cases
+webkit right host ltr visible {"self":"0,0 range 0..0","outer":"as control","place":"dir ltr ruler 0..64 of 30","ind":"fills"}
+webkit right host ltr auto {"self":"0,0 range 0..0","outer":"as control","place":"dir ltr ruler 0..64 of 30","ind":"fills"}
+webkit right host rtl visible {"self":"0,0 range 0..0","outer":"as control","place":"dir rtl ruler 30..94 of 30","ind":"fills"}
+webkit right host rtl auto {"self":"0,0 range 0..0","outer":"as control","place":"dir rtl ruler 30..94 of 30","ind":"fills"}
+webkit right    host ltr:  outer differs visible scrollWidth 12 cases
+webkit right    host ltr:  visible scrollWidth 6 cases
+webkit right    host ltr: nothing to scroll 360 cases
+webkit right    host ltr: self scrolls 54 cases
+webkit right    host rtl:  drawing off visible scrollWidth 3 cases
+webkit right    host rtl:  drawing off 96 cases
+webkit right    host rtl:  outer differs drawing off visible scrollWidth 3 cases
+webkit right    host rtl:  outer differs visible scrollWidth 12 cases
+webkit right    host rtl:  visible scrollWidth 6 cases
+webkit right    host rtl: nothing to scroll 240 cases
+webkit right    host rtl: self scrolls drawing off 18 cases
+webkit right    host rtl: self scrolls 54 cases
+webkit end host ltr visible {"self":"0,0 range 0..0","outer":"as control","place":"dir ltr ruler 0..64 of 30","ind":"fills"}
+webkit end host ltr auto {"self":"0,0 range 0..0","outer":"as control","place":"dir ltr ruler 0..64 of 30","ind":"fills"}
+webkit end host rtl visible {"self":"0,0 range 0..0","outer":"as control","place":"dir rtl ruler -34..30 of 30","ind":"fills"}
+webkit end host rtl auto {"self":"0,0 range 0..0","outer":"as control","place":"dir rtl ruler -34..30 of 30","ind":"fills"}
+webkit end    host ltr:  outer differs visible scrollWidth 12 cases
+webkit end    host ltr:  visible scrollWidth 6 cases
+webkit end    host ltr: nothing to scroll 360 cases
+webkit end    host ltr: self scrolls 54 cases
+webkit end    host rtl:  drawing off visible scrollWidth 3 cases
+webkit end    host rtl:  drawing off 96 cases
+webkit end    host rtl:  outer differs drawing off visible scrollWidth 3 cases
+webkit end    host rtl:  outer differs visible scrollWidth 12 cases
+webkit end    host rtl:  visible scrollWidth 6 cases
+webkit end    host rtl: nothing to scroll 240 cases
+webkit end    host rtl: self scrolls drawing off 18 cases
+webkit end    host rtl: self scrolls 54 cases
+
+## The cases in which "head" isn't "nothing to scroll", at zoom 1: each is 0px wide
+   case chromium outer ltr host ltr visible 0px value=.5 outer differs visible scrollWidth {"self":"4,0 range 0..0","outer":"4,0 range 0..4 control 0,0 range 0..0","place":"dir ltr ruler -64..0 of 0","ind":"fills"}
+   case chromium outer ltr host ltr visible 0px indeterminate outer differs visible scrollWidth {"self":"4,0 range 0..0","outer":"4,0 range 0..4 control 0,0 range 0..0","place":"dir ltr ruler -64..0 of 0","ind":"fills"}
+   case chromium outer ltr host ltr visible 0px wavy value=.5 outer differs visible scrollWidth {"self":"4,0 range 0..0","outer":"4,0 range 0..4 control 0,0 range 0..0","place":"dir ltr ruler -64..0 of 0","ind":"fills"}
+   case chromium outer ltr host ltr auto 0px value=.5 self scrolls {"self":"4,0 range 0..4","outer":"as control","place":"dir ltr ruler -64..0 of 0","ind":"fills"}
+   case chromium outer ltr host ltr auto 0px indeterminate self scrolls {"self":"4,0 range 0..4","outer":"as control","place":"dir ltr ruler -64..0 of 0","ind":"fills"}
+   case chromium outer ltr host ltr auto 0px wavy value=.5 self scrolls {"self":"4,0 range 0..4","outer":"as control","place":"dir ltr ruler -64..0 of 0","ind":"fills"}
+   case chromium outer ltr host ltr hidden 0px value=.5 self scrolls {"self":"4,0 range 0..4","outer":"as control","place":"dir ltr ruler -64..0 of 0","ind":"fills"}
+   case chromium outer ltr host ltr hidden 0px indeterminate self scrolls {"self":"4,0 range 0..4","outer":"as control","place":"dir ltr ruler -64..0 of 0","ind":"fills"}
+   case chromium outer ltr host ltr hidden 0px wavy value=.5 self scrolls {"self":"4,0 range 0..4","outer":"as control","place":"dir ltr ruler -64..0 of 0","ind":"fills"}
+   case chromium outer ltr host ltr scroll 0px value=.5 self scrolls {"self":"4,0 range 0..4","outer":"as control","place":"dir ltr ruler -64..0 of 0","ind":"fills"}
+   case chromium outer ltr host ltr scroll 0px indeterminate self scrolls {"self":"4,0 range 0..4","outer":"as control","place":"dir ltr ruler -64..0 of 0","ind":"fills"}
+   case chromium outer ltr host ltr scroll 0px wavy value=.5 self scrolls {"self":"4,0 range 0..4","outer":"as control","place":"dir ltr ruler -64..0 of 0","ind":"fills"}
+   case chromium outer ltr host rtl visible 0px value=.5 outer differs visible scrollWidth {"self":"4,0 range 0..0","outer":"4,0 range 0..4 control 0,0 range 0..0","place":"dir rtl ruler 0..64 of 0","ind":"fills"}
+   case chromium outer ltr host rtl visible 0px indeterminate visible scrollWidth {"self":"4,0 range 0..0","outer":"as control","place":"dir rtl ruler 0..64 of 0","ind":"fills"}
+   case chromium outer ltr host rtl visible 0px wavy value=.5 visible scrollWidth {"self":"4,0 range 0..0","outer":"as control","place":"dir rtl ruler 0..64 of 0","ind":"fills"}
+   case chromium outer ltr host rtl auto 0px value=.5 self scrolls {"self":"4,0 range -4..0","outer":"as control","place":"dir rtl ruler 0..64 of 0","ind":"fills"}
+   case chromium outer ltr host rtl auto 0px indeterminate self scrolls {"self":"4,0 range -4..0","outer":"as control","place":"dir rtl ruler 0..64 of 0","ind":"fills"}
+   case chromium outer ltr host rtl auto 0px wavy value=.5 self scrolls {"self":"4,0 range -4..0","outer":"as control","place":"dir rtl ruler 0..64 of 0","ind":"fills"}
+   case chromium outer ltr host rtl hidden 0px value=.5 self scrolls {"self":"4,0 range -4..0","outer":"as control","place":"dir rtl ruler 0..64 of 0","ind":"fills"}
+   case chromium outer ltr host rtl hidden 0px indeterminate self scrolls {"self":"4,0 range -4..0","outer":"as control","place":"dir rtl ruler 0..64 of 0","ind":"fills"}
+   case chromium outer ltr host rtl hidden 0px wavy value=.5 self scrolls {"self":"4,0 range -4..0","outer":"as control","place":"dir rtl ruler 0..64 of 0","ind":"fills"}
+   case chromium outer ltr host rtl scroll 0px value=.5 self scrolls {"self":"4,0 range -4..0","outer":"as control","place":"dir rtl ruler 0..64 of 0","ind":"fills"}
+   case chromium outer ltr host rtl scroll 0px indeterminate self scrolls {"self":"4,0 range -4..0","outer":"as control","place":"dir rtl ruler 0..64 of 0","ind":"fills"}
+   case chromium outer ltr host rtl scroll 0px wavy value=.5 self scrolls {"self":"4,0 range -4..0","outer":"as control","place":"dir rtl ruler 0..64 of 0","ind":"fills"}
+   case chromium outer rtl host ltr visible 0px value=.5 outer differs visible scrollWidth {"self":"4,0 range 0..0","outer":"4,0 range -4..0 control 0,0 range 0..0","place":"dir ltr ruler -64..0 of 0","ind":"fills"}
+   case chromium outer rtl host ltr visible 0px indeterminate visible scrollWidth {"self":"4,0 range 0..0","outer":"as control","place":"dir ltr ruler -64..0 of 0","ind":"fills"}
+   case chromium outer rtl host ltr visible 0px wavy value=.5 visible scrollWidth {"self":"4,0 range 0..0","outer":"as control","place":"dir ltr ruler -64..0 of 0","ind":"fills"}
+   case chromium outer rtl host ltr auto 0px value=.5 self scrolls {"self":"4,0 range 0..4","outer":"as control","place":"dir ltr ruler -64..0 of 0","ind":"fills"}
+   case chromium outer rtl host ltr auto 0px indeterminate self scrolls {"self":"4,0 range 0..4","outer":"as control","place":"dir ltr ruler -64..0 of 0","ind":"fills"}
+   case chromium outer rtl host ltr auto 0px wavy value=.5 self scrolls {"self":"4,0 range 0..4","outer":"as control","place":"dir ltr ruler -64..0 of 0","ind":"fills"}
+   case chromium outer rtl host ltr hidden 0px value=.5 self scrolls {"self":"4,0 range 0..4","outer":"as control","place":"dir ltr ruler -64..0 of 0","ind":"fills"}
+   case chromium outer rtl host ltr hidden 0px indeterminate self scrolls {"self":"4,0 range 0..4","outer":"as control","place":"dir ltr ruler -64..0 of 0","ind":"fills"}
+   case chromium outer rtl host ltr hidden 0px wavy value=.5 self scrolls {"self":"4,0 range 0..4","outer":"as control","place":"dir ltr ruler -64..0 of 0","ind":"fills"}
+   case chromium outer rtl host ltr scroll 0px value=.5 self scrolls {"self":"4,0 range 0..4","outer":"as control","place":"dir ltr ruler -64..0 of 0","ind":"fills"}
+   case chromium outer rtl host ltr scroll 0px indeterminate self scrolls {"self":"4,0 range 0..4","outer":"as control","place":"dir ltr ruler -64..0 of 0","ind":"fills"}
+   case chromium outer rtl host ltr scroll 0px wavy value=.5 self scrolls {"self":"4,0 range 0..4","outer":"as control","place":"dir ltr ruler -64..0 of 0","ind":"fills"}
+   case chromium outer rtl host rtl visible 0px value=.5 outer differs visible scrollWidth {"self":"4,0 range 0..0","outer":"4,0 range -4..0 control 0,0 range 0..0","place":"dir rtl ruler 0..64 of 0","ind":"fills"}
+   case chromium outer rtl host rtl visible 0px indeterminate outer differs visible scrollWidth {"self":"4,0 range 0..0","outer":"4,0 range -4..0 control 0,0 range 0..0","place":"dir rtl ruler 0..64 of 0","ind":"fills"}
+   case chromium outer rtl host rtl visible 0px wavy value=.5 outer differs visible scrollWidth {"self":"4,0 range 0..0","outer":"4,0 range -4..0 control 0,0 range 0..0","place":"dir rtl ruler 0..64 of 0","ind":"fills"}
+   case chromium outer rtl host rtl auto 0px value=.5 self scrolls {"self":"4,0 range -4..0","outer":"as control","place":"dir rtl ruler 0..64 of 0","ind":"fills"}
+   case chromium outer rtl host rtl auto 0px indeterminate self scrolls {"self":"4,0 range -4..0","outer":"as control","place":"dir rtl ruler 0..64 of 0","ind":"fills"}
+   case chromium outer rtl host rtl auto 0px wavy value=.5 self scrolls {"self":"4,0 range -4..0","outer":"as control","place":"dir rtl ruler 0..64 of 0","ind":"fills"}
+   case chromium outer rtl host rtl hidden 0px value=.5 self scrolls {"self":"4,0 range -4..0","outer":"as control","place":"dir rtl ruler 0..64 of 0","ind":"fills"}
+   case chromium outer rtl host rtl hidden 0px indeterminate self scrolls {"self":"4,0 range -4..0","outer":"as control","place":"dir rtl ruler 0..64 of 0","ind":"fills"}
+   case chromium outer rtl host rtl hidden 0px wavy value=.5 self scrolls {"self":"4,0 range -4..0","outer":"as control","place":"dir rtl ruler 0..64 of 0","ind":"fills"}
+   case chromium outer rtl host rtl scroll 0px value=.5 self scrolls {"self":"4,0 range -4..0","outer":"as control","place":"dir rtl ruler 0..64 of 0","ind":"fills"}
+   case chromium outer rtl host rtl scroll 0px indeterminate self scrolls {"self":"4,0 range -4..0","outer":"as control","place":"dir rtl ruler 0..64 of 0","ind":"fills"}
+   case chromium outer rtl host rtl scroll 0px wavy value=.5 self scrolls {"self":"4,0 range -4..0","outer":"as control","place":"dir rtl ruler 0..64 of 0","ind":"fills"}
+   case firefox outer ltr host ltr visible 0px value=.5 outer differs visible scrollWidth {"self":"4,0 range 0..0","outer":"4,0 range 0..4 control 0,0 range 0..0","place":"dir ltr ruler -64..0 of 0","ind":"fills"}
+   case firefox outer ltr host ltr visible 0px indeterminate outer differs visible scrollWidth {"self":"4,0 range 0..0","outer":"4,0 range 0..4 control 0,0 range 0..0","place":"dir ltr ruler -64..0 of 0","ind":"fills"}
+   case firefox outer ltr host ltr visible 0px wavy value=.5 outer differs visible scrollWidth {"self":"4,0 range 0..0","outer":"4,0 range 0..4 control 0,0 range 0..0","place":"dir ltr ruler -64..0 of 0","ind":"fills"}
+   case firefox outer ltr host ltr auto 0px value=.5 self scrolls {"self":"4,0 range 0..4","outer":"as control","place":"dir ltr ruler -64..0 of 0","ind":"fills"}
+   case firefox outer ltr host ltr auto 0px indeterminate self scrolls {"self":"4,0 range 0..4","outer":"as control","place":"dir ltr ruler -64..0 of 0","ind":"fills"}
+   case firefox outer ltr host ltr auto 0px wavy value=.5 self scrolls {"self":"4,0 range 0..4","outer":"as control","place":"dir ltr ruler -64..0 of 0","ind":"fills"}
+   case firefox outer ltr host ltr hidden 0px value=.5 self scrolls {"self":"4,0 range 0..4","outer":"as control","place":"dir ltr ruler -64..0 of 0","ind":"fills"}
+   case firefox outer ltr host ltr hidden 0px indeterminate self scrolls {"self":"4,0 range 0..4","outer":"as control","place":"dir ltr ruler -64..0 of 0","ind":"fills"}
+   case firefox outer ltr host ltr hidden 0px wavy value=.5 self scrolls {"self":"4,0 range 0..4","outer":"as control","place":"dir ltr ruler -64..0 of 0","ind":"fills"}
+   case firefox outer ltr host ltr scroll 0px value=.5 self scrolls {"self":"4,0 range 0..4","outer":"as control","place":"dir ltr ruler -64..0 of 0","ind":"fills"}
+   case firefox outer ltr host ltr scroll 0px indeterminate self scrolls {"self":"4,0 range 0..4","outer":"as control","place":"dir ltr ruler -64..0 of 0","ind":"fills"}
+   case firefox outer ltr host ltr scroll 0px wavy value=.5 self scrolls {"self":"4,0 range 0..4","outer":"as control","place":"dir ltr ruler -64..0 of 0","ind":"fills"}
+   case firefox outer ltr host rtl visible 0px value=.5 outer differs visible scrollWidth {"self":"4,0 range 0..0","outer":"4,0 range 0..4 control 0,0 range 0..0","place":"dir rtl ruler 0..64 of 0","ind":"fills"}
+   case firefox outer ltr host rtl visible 0px indeterminate visible scrollWidth {"self":"4,0 range 0..0","outer":"as control","place":"dir rtl ruler 0..64 of 0","ind":"fills"}
+   case firefox outer ltr host rtl visible 0px wavy value=.5 visible scrollWidth {"self":"4,0 range 0..0","outer":"as control","place":"dir rtl ruler 0..64 of 0","ind":"fills"}
+   case firefox outer ltr host rtl auto 0px value=.5 self scrolls {"self":"4,0 range -4..0","outer":"as control","place":"dir rtl ruler 0..64 of 0","ind":"fills"}
+   case firefox outer ltr host rtl auto 0px indeterminate self scrolls {"self":"4,0 range -4..0","outer":"as control","place":"dir rtl ruler 0..64 of 0","ind":"fills"}
+   case firefox outer ltr host rtl auto 0px wavy value=.5 self scrolls {"self":"4,0 range -4..0","outer":"as control","place":"dir rtl ruler 0..64 of 0","ind":"fills"}
+   case firefox outer ltr host rtl hidden 0px value=.5 self scrolls {"self":"4,0 range -4..0","outer":"as control","place":"dir rtl ruler 0..64 of 0","ind":"fills"}
+   case firefox outer ltr host rtl hidden 0px indeterminate self scrolls {"self":"4,0 range -4..0","outer":"as control","place":"dir rtl ruler 0..64 of 0","ind":"fills"}
+   case firefox outer ltr host rtl hidden 0px wavy value=.5 self scrolls {"self":"4,0 range -4..0","outer":"as control","place":"dir rtl ruler 0..64 of 0","ind":"fills"}
+   case firefox outer ltr host rtl scroll 0px value=.5 self scrolls {"self":"4,0 range -4..0","outer":"as control","place":"dir rtl ruler 0..64 of 0","ind":"fills"}
+   case firefox outer ltr host rtl scroll 0px indeterminate self scrolls {"self":"4,0 range -4..0","outer":"as control","place":"dir rtl ruler 0..64 of 0","ind":"fills"}
+   case firefox outer ltr host rtl scroll 0px wavy value=.5 self scrolls {"self":"4,0 range -4..0","outer":"as control","place":"dir rtl ruler 0..64 of 0","ind":"fills"}
+   case firefox outer rtl host ltr visible 0px value=.5 outer differs visible scrollWidth {"self":"4,0 range 0..0","outer":"4,0 range -4..0 control 0,0 range 0..0","place":"dir ltr ruler -64..0 of 0","ind":"fills"}
+   case firefox outer rtl host ltr visible 0px indeterminate visible scrollWidth {"self":"4,0 range 0..0","outer":"as control","place":"dir ltr ruler -64..0 of 0","ind":"fills"}
+   case firefox outer rtl host ltr visible 0px wavy value=.5 visible scrollWidth {"self":"4,0 range 0..0","outer":"as control","place":"dir ltr ruler -64..0 of 0","ind":"fills"}
+   case firefox outer rtl host ltr auto 0px value=.5 self scrolls {"self":"4,0 range 0..4","outer":"as control","place":"dir ltr ruler -64..0 of 0","ind":"fills"}
+   case firefox outer rtl host ltr auto 0px indeterminate self scrolls {"self":"4,0 range 0..4","outer":"as control","place":"dir ltr ruler -64..0 of 0","ind":"fills"}
+   case firefox outer rtl host ltr auto 0px wavy value=.5 self scrolls {"self":"4,0 range 0..4","outer":"as control","place":"dir ltr ruler -64..0 of 0","ind":"fills"}
+   case firefox outer rtl host ltr hidden 0px value=.5 self scrolls {"self":"4,0 range 0..4","outer":"as control","place":"dir ltr ruler -64..0 of 0","ind":"fills"}
+   case firefox outer rtl host ltr hidden 0px indeterminate self scrolls {"self":"4,0 range 0..4","outer":"as control","place":"dir ltr ruler -64..0 of 0","ind":"fills"}
+   case firefox outer rtl host ltr hidden 0px wavy value=.5 self scrolls {"self":"4,0 range 0..4","outer":"as control","place":"dir ltr ruler -64..0 of 0","ind":"fills"}
+   case firefox outer rtl host ltr scroll 0px value=.5 self scrolls {"self":"4,0 range 0..4","outer":"as control","place":"dir ltr ruler -64..0 of 0","ind":"fills"}
+   case firefox outer rtl host ltr scroll 0px indeterminate self scrolls {"self":"4,0 range 0..4","outer":"as control","place":"dir ltr ruler -64..0 of 0","ind":"fills"}
+   case firefox outer rtl host ltr scroll 0px wavy value=.5 self scrolls {"self":"4,0 range 0..4","outer":"as control","place":"dir ltr ruler -64..0 of 0","ind":"fills"}
+   case firefox outer rtl host rtl visible 0px value=.5 outer differs visible scrollWidth {"self":"4,0 range 0..0","outer":"4,0 range -4..0 control 0,0 range 0..0","place":"dir rtl ruler 0..64 of 0","ind":"fills"}
+   case firefox outer rtl host rtl visible 0px indeterminate outer differs visible scrollWidth {"self":"4,0 range 0..0","outer":"4,0 range -4..0 control 0,0 range 0..0","place":"dir rtl ruler 0..64 of 0","ind":"fills"}
+   case firefox outer rtl host rtl visible 0px wavy value=.5 outer differs visible scrollWidth {"self":"4,0 range 0..0","outer":"4,0 range -4..0 control 0,0 range 0..0","place":"dir rtl ruler 0..64 of 0","ind":"fills"}
+   case firefox outer rtl host rtl auto 0px value=.5 self scrolls {"self":"4,0 range -4..0","outer":"as control","place":"dir rtl ruler 0..64 of 0","ind":"fills"}
+   case firefox outer rtl host rtl auto 0px indeterminate self scrolls {"self":"4,0 range -4..0","outer":"as control","place":"dir rtl ruler 0..64 of 0","ind":"fills"}
+   case firefox outer rtl host rtl auto 0px wavy value=.5 self scrolls {"self":"4,0 range -4..0","outer":"as control","place":"dir rtl ruler 0..64 of 0","ind":"fills"}
+   case firefox outer rtl host rtl hidden 0px value=.5 self scrolls {"self":"4,0 range -4..0","outer":"as control","place":"dir rtl ruler 0..64 of 0","ind":"fills"}
+   case firefox outer rtl host rtl hidden 0px indeterminate self scrolls {"self":"4,0 range -4..0","outer":"as control","place":"dir rtl ruler 0..64 of 0","ind":"fills"}
+   case firefox outer rtl host rtl hidden 0px wavy value=.5 self scrolls {"self":"4,0 range -4..0","outer":"as control","place":"dir rtl ruler 0..64 of 0","ind":"fills"}
+   case firefox outer rtl host rtl scroll 0px value=.5 self scrolls {"self":"4,0 range -4..0","outer":"as control","place":"dir rtl ruler 0..64 of 0","ind":"fills"}
+   case firefox outer rtl host rtl scroll 0px indeterminate self scrolls {"self":"4,0 range -4..0","outer":"as control","place":"dir rtl ruler 0..64 of 0","ind":"fills"}
+   case firefox outer rtl host rtl scroll 0px wavy value=.5 self scrolls {"self":"4,0 range -4..0","outer":"as control","place":"dir rtl ruler 0..64 of 0","ind":"fills"}
+   case webkit outer ltr host ltr visible 0px value=.5 outer differs visible scrollWidth {"self":"4,0 range 0..0","outer":"4,0 range 0..4 control 0,0 range 0..0","place":"dir ltr ruler -64..0 of 0","ind":"fills"}
+   case webkit outer ltr host ltr visible 0px indeterminate outer differs visible scrollWidth {"self":"4,0 range 0..0","outer":"4,0 range 0..4 control 0,0 range 0..0","place":"dir ltr ruler -64..0 of 0","ind":"fills"}
+   case webkit outer ltr host ltr visible 0px wavy value=.5 outer differs visible scrollWidth {"self":"4,0 range 0..0","outer":"4,0 range 0..4 control 0,0 range 0..0","place":"dir ltr ruler -64..0 of 0","ind":"fills"}
+   case webkit outer ltr host ltr auto 0px value=.5 self scrolls {"self":"4,0 range 0..4","outer":"as control","place":"dir ltr ruler -64..0 of 0","ind":"fills"}
+   case webkit outer ltr host ltr auto 0px indeterminate self scrolls {"self":"4,0 range 0..4","outer":"as control","place":"dir ltr ruler -64..0 of 0","ind":"fills"}
+   case webkit outer ltr host ltr auto 0px wavy value=.5 self scrolls {"self":"4,0 range 0..4","outer":"as control","place":"dir ltr ruler -64..0 of 0","ind":"fills"}
+   case webkit outer ltr host ltr hidden 0px value=.5 self scrolls {"self":"4,0 range 0..4","outer":"as control","place":"dir ltr ruler -64..0 of 0","ind":"fills"}
+   case webkit outer ltr host ltr hidden 0px indeterminate self scrolls {"self":"4,0 range 0..4","outer":"as control","place":"dir ltr ruler -64..0 of 0","ind":"fills"}
+   case webkit outer ltr host ltr hidden 0px wavy value=.5 self scrolls {"self":"4,0 range 0..4","outer":"as control","place":"dir ltr ruler -64..0 of 0","ind":"fills"}
+   case webkit outer ltr host ltr scroll 0px value=.5 self scrolls {"self":"4,0 range 0..4","outer":"as control","place":"dir ltr ruler -64..0 of 0","ind":"fills"}
+   case webkit outer ltr host ltr scroll 0px indeterminate self scrolls {"self":"4,0 range 0..4","outer":"as control","place":"dir ltr ruler -64..0 of 0","ind":"fills"}
+   case webkit outer ltr host ltr scroll 0px wavy value=.5 self scrolls {"self":"4,0 range 0..4","outer":"as control","place":"dir ltr ruler -64..0 of 0","ind":"fills"}
+   case webkit outer ltr host rtl visible 0px value=.5 outer differs visible scrollWidth {"self":"4,0 range 0..0","outer":"4,0 range 0..4 control 0,0 range 0..0","place":"dir rtl ruler 0..64 of 0","ind":"fills"}
+   case webkit outer ltr host rtl visible 0px indeterminate visible scrollWidth {"self":"4,0 range 0..0","outer":"as control","place":"dir rtl ruler 0..64 of 0","ind":"fills"}
+   case webkit outer ltr host rtl visible 0px wavy value=.5 visible scrollWidth {"self":"4,0 range 0..0","outer":"as control","place":"dir rtl ruler 0..64 of 0","ind":"fills"}
+   case webkit outer ltr host rtl auto 0px value=.5 self scrolls {"self":"4,0 range -4..0","outer":"as control","place":"dir rtl ruler 0..64 of 0","ind":"fills"}
+   case webkit outer ltr host rtl auto 0px indeterminate self scrolls {"self":"4,0 range -4..0","outer":"as control","place":"dir rtl ruler 0..64 of 0","ind":"fills"}
+   case webkit outer ltr host rtl auto 0px wavy value=.5 self scrolls {"self":"4,0 range -4..0","outer":"as control","place":"dir rtl ruler 0..64 of 0","ind":"fills"}
+   case webkit outer ltr host rtl hidden 0px value=.5 self scrolls {"self":"4,0 range -4..0","outer":"as control","place":"dir rtl ruler 0..64 of 0","ind":"fills"}
+   case webkit outer ltr host rtl hidden 0px indeterminate self scrolls {"self":"4,0 range -4..0","outer":"as control","place":"dir rtl ruler 0..64 of 0","ind":"fills"}
+   case webkit outer ltr host rtl hidden 0px wavy value=.5 self scrolls {"self":"4,0 range -4..0","outer":"as control","place":"dir rtl ruler 0..64 of 0","ind":"fills"}
+   case webkit outer ltr host rtl scroll 0px value=.5 self scrolls {"self":"4,0 range -4..0","outer":"as control","place":"dir rtl ruler 0..64 of 0","ind":"fills"}
+   case webkit outer ltr host rtl scroll 0px indeterminate self scrolls {"self":"4,0 range -4..0","outer":"as control","place":"dir rtl ruler 0..64 of 0","ind":"fills"}
+   case webkit outer ltr host rtl scroll 0px wavy value=.5 self scrolls {"self":"4,0 range -4..0","outer":"as control","place":"dir rtl ruler 0..64 of 0","ind":"fills"}
+   case webkit outer rtl host ltr visible 0px value=.5 outer differs visible scrollWidth {"self":"4,0 range 0..0","outer":"4,0 range -4..0 control 0,0 range 0..0","place":"dir ltr ruler -64..0 of 0","ind":"fills"}
+   case webkit outer rtl host ltr visible 0px indeterminate visible scrollWidth {"self":"4,0 range 0..0","outer":"as control","place":"dir ltr ruler -64..0 of 0","ind":"fills"}
+   case webkit outer rtl host ltr visible 0px wavy value=.5 visible scrollWidth {"self":"4,0 range 0..0","outer":"as control","place":"dir ltr ruler -64..0 of 0","ind":"fills"}
+   case webkit outer rtl host ltr auto 0px value=.5 self scrolls {"self":"4,0 range 0..4","outer":"as control","place":"dir ltr ruler -64..0 of 0","ind":"fills"}
+   case webkit outer rtl host ltr auto 0px indeterminate self scrolls {"self":"4,0 range 0..4","outer":"as control","place":"dir ltr ruler -64..0 of 0","ind":"fills"}
+   case webkit outer rtl host ltr auto 0px wavy value=.5 self scrolls {"self":"4,0 range 0..4","outer":"as control","place":"dir ltr ruler -64..0 of 0","ind":"fills"}
+   case webkit outer rtl host ltr hidden 0px value=.5 self scrolls {"self":"4,0 range 0..4","outer":"as control","place":"dir ltr ruler -64..0 of 0","ind":"fills"}
+   case webkit outer rtl host ltr hidden 0px indeterminate self scrolls {"self":"4,0 range 0..4","outer":"as control","place":"dir ltr ruler -64..0 of 0","ind":"fills"}
+   case webkit outer rtl host ltr hidden 0px wavy value=.5 self scrolls {"self":"4,0 range 0..4","outer":"as control","place":"dir ltr ruler -64..0 of 0","ind":"fills"}
+   case webkit outer rtl host ltr scroll 0px value=.5 self scrolls {"self":"4,0 range 0..4","outer":"as control","place":"dir ltr ruler -64..0 of 0","ind":"fills"}
+   case webkit outer rtl host ltr scroll 0px indeterminate self scrolls {"self":"4,0 range 0..4","outer":"as control","place":"dir ltr ruler -64..0 of 0","ind":"fills"}
+   case webkit outer rtl host ltr scroll 0px wavy value=.5 self scrolls {"self":"4,0 range 0..4","outer":"as control","place":"dir ltr ruler -64..0 of 0","ind":"fills"}
+   case webkit outer rtl host rtl visible 0px value=.5 outer differs visible scrollWidth {"self":"4,0 range 0..0","outer":"4,0 range -4..0 control 0,0 range 0..0","place":"dir rtl ruler 0..64 of 0","ind":"fills"}
+   case webkit outer rtl host rtl visible 0px indeterminate outer differs visible scrollWidth {"self":"4,0 range 0..0","outer":"4,0 range -4..0 control 0,0 range 0..0","place":"dir rtl ruler 0..64 of 0","ind":"fills"}
+   case webkit outer rtl host rtl visible 0px wavy value=.5 outer differs visible scrollWidth {"self":"4,0 range 0..0","outer":"4,0 range -4..0 control 0,0 range 0..0","place":"dir rtl ruler 0..64 of 0","ind":"fills"}
+   case webkit outer rtl host rtl auto 0px value=.5 self scrolls {"self":"4,0 range -4..0","outer":"as control","place":"dir rtl ruler 0..64 of 0","ind":"fills"}
+   case webkit outer rtl host rtl auto 0px indeterminate self scrolls {"self":"4,0 range -4..0","outer":"as control","place":"dir rtl ruler 0..64 of 0","ind":"fills"}
+   case webkit outer rtl host rtl auto 0px wavy value=.5 self scrolls {"self":"4,0 range -4..0","outer":"as control","place":"dir rtl ruler 0..64 of 0","ind":"fills"}
+   case webkit outer rtl host rtl hidden 0px value=.5 self scrolls {"self":"4,0 range -4..0","outer":"as control","place":"dir rtl ruler 0..64 of 0","ind":"fills"}
+   case webkit outer rtl host rtl hidden 0px indeterminate self scrolls {"self":"4,0 range -4..0","outer":"as control","place":"dir rtl ruler 0..64 of 0","ind":"fills"}
+   case webkit outer rtl host rtl hidden 0px wavy value=.5 self scrolls {"self":"4,0 range -4..0","outer":"as control","place":"dir rtl ruler 0..64 of 0","ind":"fills"}
+   case webkit outer rtl host rtl scroll 0px value=.5 self scrolls {"self":"4,0 range -4..0","outer":"as control","place":"dir rtl ruler 0..64 of 0","ind":"fills"}
+   case webkit outer rtl host rtl scroll 0px indeterminate self scrolls {"self":"4,0 range -4..0","outer":"as control","place":"dir rtl ruler 0..64 of 0","ind":"fills"}
+   case webkit outer rtl host rtl scroll 0px wavy value=.5 self scrolls {"self":"4,0 range -4..0","outer":"as control","place":"dir rtl ruler 0..64 of 0","ind":"fills"}
+
+## Without the ruler, and with a ruler 1px high (../../probes/recheck-2/no-ruler-and-height.mjs.txt)
+chromium noruler ltr 0px: 4x4 of 0x4 | ltr 30px: 30x4 of 30x4 | rtl 0px: 4x4 of 0x4 | rtl 30px: 30x4 of 30x4
+chromium base ltr 0px: 64x4 of 0x4 | ltr 30px: 64x4 of 30x4 | rtl 0px: 64x4 of 0x4 | rtl 30px: 64x4 of 30x4
+chromium base rtl .indicator less host, left,width: 30@1 0.000,0.000 | 30@1.25 0.000,0.000 | 30@0.8 0.000,0.000 | 100@1 0.000,0.000 | 100@1.25 0.000,0.000 | 100@0.8 0.000,0.000
+chromium head ltr 0px: 4x4 of 0x4 | ltr 30px: 30x4 of 30x4 | rtl 0px: 4x4 of 0x4 | rtl 30px: 30x4 of 30x4
+chromium head rtl .indicator less host, left,width: 30@1 0.000,0.000 | 30@1.25 0.000,0.000 | 30@0.8 0.000,0.000 | 100@1 0.000,0.000 | 100@1.25 0.000,0.000 | 100@0.8 0.000,0.000
+chromium left ltr 0px: 4x4 of 0x4 | ltr 30px: 30x4 of 30x4 | rtl 0px: 4x4 of 0x4 | rtl 30px: 30x4 of 30x4
+chromium left1 ltr 0px: 4x4 of 0x4 | ltr 30px: 30x4 of 30x4 | rtl 0px: 64x4 of 0x4 | rtl 30px: 64x4 of 30x4
+chromium start1 ltr 0px: 4x4 of 0x4 | ltr 30px: 30x4 of 30x4 | rtl 0px: 4x4 of 0x4 | rtl 30px: 30x4 of 30x4
+firefox noruler ltr 0px: 4x4 of 0x4 | ltr 30px: 30x4 of 30x4 | rtl 0px: 4x4 of 0x4 | rtl 30px: 30x4 of 30x4
+firefox base ltr 0px: 64x4 of 0x4 | ltr 30px: 64x4 of 30x4 | rtl 0px: 64x4 of 0x4 | rtl 30px: 64x4 of 30x4
+firefox base rtl .indicator less host, left,width: 30@1 0.000,0.000 | 30@1.25 0.000,0.000 | 30@0.8 0.000,0.000 | 100@1 0.000,0.000 | 100@1.25 0.000,0.000 | 100@0.8 0.000,0.000
+firefox head ltr 0px: 4x4 of 0x4 | ltr 30px: 30x4 of 30x4 | rtl 0px: 4x4 of 0x4 | rtl 30px: 30x4 of 30x4
+firefox head rtl .indicator less host, left,width: 30@1 0.000,0.000 | 30@1.25 0.000,0.000 | 30@0.8 0.000,0.000 | 100@1 0.000,0.000 | 100@1.25 0.000,0.000 | 100@0.8 0.000,0.000
+firefox left ltr 0px: 4x4 of 0x4 | ltr 30px: 30x4 of 30x4 | rtl 0px: 4x4 of 0x4 | rtl 30px: 30x4 of 30x4
+firefox left1 ltr 0px: 4x4 of 0x4 | ltr 30px: 30x4 of 30x4 | rtl 0px: 64x4 of 0x4 | rtl 30px: 64x4 of 30x4
+firefox start1 ltr 0px: 4x4 of 0x4 | ltr 30px: 30x4 of 30x4 | rtl 0px: 4x4 of 0x4 | rtl 30px: 30x4 of 30x4
+webkit noruler ltr 0px: 4x4 of 0x4 | ltr 30px: 30x4 of 30x4 | rtl 0px: 4x4 of 0x4 | rtl 30px: 30x4 of 30x4
+webkit base ltr 0px: 64x4 of 0x4 | ltr 30px: 64x4 of 30x4 | rtl 0px: 64x4 of 0x4 | rtl 30px: 64x4 of 30x4
+webkit base rtl .indicator less host, left,width: 30@1 0.000,0.000 | 30@1.25 0.500,0.000 | 30@0.8 0.000,0.000 | 100@1 0.000,0.000 | 100@1.25 0.000,0.000 | 100@0.8 0.000,0.000
+webkit head ltr 0px: 4x4 of 0x4 | ltr 30px: 30x4 of 30x4 | rtl 0px: 4x4 of 0x4 | rtl 30px: 30x4 of 30x4
+webkit head rtl .indicator less host, left,width: 30@1 0.000,0.000 | 30@1.25 0.500,0.000 | 30@0.8 0.000,0.000 | 100@1 0.000,0.000 | 100@1.25 0.000,0.000 | 100@0.8 0.000,0.000
+webkit left ltr 0px: 4x4 of 0x4 | ltr 30px: 30x4 of 30x4 | rtl 0px: 4x4 of 0x4 | rtl 30px: 30x4 of 30x4
+webkit left1 ltr 0px: 4x4 of 0x4 | ltr 30px: 30x4 of 30x4 | rtl 0px: 64x4 of 0x4 | rtl 30px: 64x4 of 30x4
+webkit start1 ltr 0px: 4x4 of 0x4 | ltr 30px: 30x4 of 30x4 | rtl 0px: 4x4 of 0x4 | rtl 30px: 30x4 of 30x4
+
