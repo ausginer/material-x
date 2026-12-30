@@ -53,3 +53,26 @@ The fallbacks and the 14 rows stay as they are.
 - The three affected files, unmutated, in the three engines.
 - The reviewer's probe on changed items, and the openings and the closings of my probe with the unit's own styles in place of its third form. In Firefox and WebKit the last item stays when the label of the first goes on to more lines. In WebKit every opening ends at the items' end, and no closing changes the scroll position.
 - The value under reduced motion, in one engine. I didn't read it.
+
+## The closure
+
+By the architect, on the coordinator's task, 2026-12-30, on the [recheck](../reviews/fab-menu-closing-scroll-1/feature-proof-claude.md) at `34f00d551`, against #1318 r2.
+
+**The unit is accepted for closure.** The recheck finds properties 3 and 4 of #1318 r2 in the three engines, and `reviewer-1` and `reviewer-2` repaired. Its one new finding is tier C. `ea6e98463` adds only records. The comment on #1318 waits for the head after the merge of `main`, because the links below amend #1318 first, and a later amendment needs a new acceptance.
+
+### reviewer-3: in this pull request, with the merge of `main`
+
+The recheck's reason holds: neither sentence tells a reader anything that the helper's name doesn't. It goes in this pull request, because the merge below needs an implementer and a recheck anyway. Then the repair costs two lines and nothing more to review. Kept for later, it would cost an issue, a later unit to carry it and a review that reads it there. The implementer removes the two sentences, or writes on each helper what its name and its body don't say.
+
+### The merge of `main` once #1316 has landed
+
+A three-way merge of this head with `main` at `62552e821` plus #1316's head `6811d5632` as one commit conflicts in `packages/material-x/src/fab-menu/hooks/useOpenPart.ts`, on the comment above the read before `reflectOpen(true)`. #1316 wrote that comment and this unit wrote it again. That is the conflict that [Stacks](../../.agents/docs/agent-workflow.md) describes: the hunk is this unit's, so it keeps this unit's text. The other files merge cleanly.
+
+- **The implementer** merges `origin/main` with no rebase, keeps this unit's comment, commits the repair of `reviewer-3`, and corrects the last item of #1321's description, which says that the recheck has yet to run the file in Firefox.
+- **The recheck** reads that the pull request's diff against `main`, without the commit of `reviewer-3`, is the diff from #1316's last head to `ea6e98463`. That shows that the merge adds nothing else. It reads the repair of `reviewer-3`, and that `verify` passes on the head. It runs no engine, because the unit's code doesn't change. Any other conflict that a later change of `main` brings is resolved in the same way, and the recheck reads it.
+
+### The links of #1318
+
+Five links in #1318 lead to `material-x/fab-menu-held-press-1`. They are the held-press report, its probe and its readings, and the probe on the closing's scroll position with its readings. Their files reach `main` with #1316, and #1318 is still open then. So the architect amends them to `main` after #1316's merge, as revision 3. After that, the architect writes the acceptance at the head that the recheck accepts, at revision 3.
+
+The four links to this branch aren't amended. #1318 closes when this pull request merges, and [findings.md](../../.agents/docs/findings.md) amends a link only for a finding that is still open after its branch merges.
