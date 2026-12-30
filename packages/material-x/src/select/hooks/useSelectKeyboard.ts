@@ -21,7 +21,7 @@ const MOVES: Readonly<Record<string, number>> = {
 
 /**
  * Handles the select's keys as the ARIA Authoring Practices' select-only
- * combobox does.
+ * combobox does. A key that is canceled when it reaches the host does nothing.
  */
 export function useSelectKeyboard(
   host: ControlledElement,
@@ -91,6 +91,7 @@ export function useSelectKeyboard(
 
   host.addEventListener('keydown', (event) => {
     if (
+      !event.defaultPrevented &&
       !event.ctrlKey &&
       !event.metaKey &&
       (isOpen() ? pressOpen(event) : pressClosed(event))

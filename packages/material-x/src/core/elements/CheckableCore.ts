@@ -95,7 +95,9 @@ export function useCheckableCore(
  *   `tabindex`.
  * - `Space` activates it at its `keyup` if it went down on the host, and
  *   matches `:state(pressed)` while it is down. Each key of `keys` activates
- *   it at its `keydown`.
+ *   it at its `keydown`. A key that is canceled when it reaches the host
+ *   activates nothing: a canceled `keydown` is ignored, and a canceled `keyup`
+ *   of `Space` only ends the hold.
  * - Activation is one `click` at the host. Once the `click`'s dispatch has
  *   ended, after every listener, in the same task, and so before `click()`
  *   returns, the host fires `input` and then `change`, unless a listener
@@ -189,6 +191,10 @@ export function useCheckableBehavior(
   useDefaultAttributes(host, { tabindex: '0' });
 
   host.addEventListener('keydown', (event) => {
+    if (event.defaultPrevented) {
+      return;
+    }
+
     if (event.key === ' ') {
       // The page doesn't scroll.
       event.preventDefault();
@@ -207,12 +213,15 @@ export function useCheckableBehavior(
   });
   host.addEventListener('keyup', (event) => {
     if (event.key === ' ') {
-      event.preventDefault();
-
       if (isSpaceDown) {
         releaseSpace();
-        activator.click();
+
+        if (!event.defaultPrevented) {
+          activator.click();
+        }
       }
+
+      event.preventDefault();
     }
   });
   host.addEventListener('blur', releaseSpace);
