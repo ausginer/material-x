@@ -121,6 +121,43 @@ async function waitForState(
 
 const LARGE = markup(`size="large" style="${CORNER}"`);
 
+/**
+ * The items' scroll position in each frame of a closing by `close`, until they
+ * have faded. Each frame is drawn, because the browser can lose the position
+ * between two frames and not in a style read.
+ */
+async function readClosingScroll(
+  parts: FABMenuParts,
+  close: (parts: FABMenuParts) => Promise<void>,
+): Promise<readonly number[]> {
+  const { list, popover } = parts;
+  const positions: number[] = [];
+
+  // The motion stops at its start, because `close` takes frames of its own.
+  popover.addEventListener(
+    'beforetoggle',
+    () => {
+      queueMicrotask(() => stopAt(parts, 0));
+    },
+    { once: true },
+  );
+  await close(parts);
+  positions.push(list.scrollTop);
+
+  for (
+    let time = 0;
+    getComputedStyle(list).visibility === 'visible';
+    time += 1000 / 60
+  ) {
+    stopAt(parts, time);
+    // oxlint-disable-next-line no-await-in-loop -- the frames are in sequence
+    await nextFrame();
+    positions.push(list.scrollTop);
+  }
+
+  return positions;
+}
+
 /** Each way in which a user closes the FAB menu. */
 const WAYS: ReadonlyArray<
   readonly [way: string, close: (parts: FABMenuParts) => Promise<void>]
@@ -1297,6 +1334,45 @@ describe.each(['regular', 'large'] as const)(
       expect(lastGap(parts)).toBeCloseTo(8, 1);
     });
 
+    it.each(['end', 'start'])(
+      'should open at the end of the items by a press during a closing that began at their %s (#1318)',
+      async (from) => {
+        const parts = await openShort();
+
+        if (from === 'start') {
+          parts.list.scrollTop = 0;
+        }
+
+        parts.fab.click();
+        stopAt(parts, 150);
+        await nextFrame();
+        const isClosing = parts.layer.matches(':popover-open');
+        await clickCentre(parts.fab);
+        resume(parts);
+        await settle(parts);
+
+        expect([isClosing, isOpen(parts)]).toEqual([true, true]);
+        expect(lastGap(parts)).toBeCloseTo(8, 1);
+      },
+    );
+
+    it.each(
+      WAYS.slice(0, 2).flatMap(([way, close]) => [
+        [way, 'at their end', openShort, close] as const,
+        [way, 'between their ends', openBetween, close] as const,
+      ]),
+    )(
+      'should keep the scroll position in each frame of the closing by %s with the items %s (#1318)',
+      async (_, __, openAt, close) => {
+        const parts = await openAt();
+        const { scrollTop } = parts.list;
+        const positions = await readClosingScroll(parts, close);
+
+        expect(scrollTop).toBeGreaterThan(0);
+        expect(new Set(positions)).toEqual(new Set([scrollTop]));
+      },
+    );
+
     it('should show the first item by a scroll', async () => {
       const parts = await openShort();
       const first = parts.buttons[0]!;
@@ -1401,6 +1477,31 @@ function containerPoint(button: Element): readonly [number, number] {
 
 /** The items' container color, `tertiary-container`. */
 const ITEM_COLOR = [188, 236, 231];
+
+describe('mx-fab-menu scrolling with labels on several lines', () => {
+  // The place's far edge leaves the labels more lines than the window would.
+  it.each([
+    ['ltr', 'right'],
+    ['rtl', 'left'],
+  ])(
+    'should keep the scroll position in each frame of the closing in %s (#1318)',
+    async (direction, side) => {
+      await setWindow(800, 200);
+      const parts = await render(
+        markup(
+          `dir="${direction}" style="position: fixed; ${side}: 600px; bottom: 16px"`,
+          SIX_LABELS.map((label) => `${label} and all of the other pages too`),
+        ),
+      );
+      await open(parts);
+      const { scrollTop } = parts.list;
+      const positions = await readClosingScroll(parts, WAYS[0]![1]);
+
+      expect(scrollTop).toBeGreaterThan(0);
+      expect(new Set(positions)).toEqual(new Set([scrollTop]));
+    },
+  );
+});
 
 describe('mx-fab-menu layering', () => {
   it('should be whole and above the page in a box that clips it', async () => {

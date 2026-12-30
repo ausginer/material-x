@@ -111,6 +111,12 @@
    * page from drawing anything until every image and font has loaded (#858).
    * `position-area` would misplace it in Firefox where its direction isn't the
    * page's.
+   *
+   * When the popover enters or leaves the top layer, WebKit lays it out once
+   * without its anchor, and then again with it. The fallbacks are for that
+   * layout alone: they leave the popover no height and no width. Without them,
+   * the items have more room there, and the list loses its scroll position
+   * (#1318).
    */
   .popover {
     --_fab-menu-item-shown: 1;
@@ -123,13 +129,13 @@
     /* An ancestor that clips the FAB's place doesn't hide the open part. */
     position-visibility: always;
     top: 0;
-    right: anchor(right);
-    bottom: anchor(bottom);
+    right: anchor(right, 100%);
+    bottom: anchor(bottom, 100%);
     left: 16px;
 
     &:dir(rtl) {
       right: 16px;
-      left: anchor(left);
+      left: anchor(left, 100%);
     }
 
     /* Its start tells the script of a close that WebKit fires no event for. */
@@ -193,6 +199,8 @@
     scroll-padding-block: 16px
       calc(var(--_place-height) + var(--_close-button-between-space));
     overflow-y: auto;
+    /* WebKit's scroll anchoring follows the items as they grow and move. */
+    overflow-anchor: none;
     overscroll-behavior: contain;
     scrollbar-width: none;
   }

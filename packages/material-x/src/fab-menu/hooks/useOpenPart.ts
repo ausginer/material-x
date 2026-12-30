@@ -156,9 +156,7 @@ export function useOpenPart(
 
     popover.showPopover();
     // This read gives the FAB in the top layer the closed one's style, which the
-    // opening starts from. It comes after both popovers, because WebKit drops
-    // the scroll position of a list that enters the top layer after a read of
-    // its box. Before the layer is shown, the list has none.
+    // opening starts from.
     getComputedStyle(fab).getPropertyValue('opacity');
     reflectOpen(true);
     // A scroll position can outlive the close.
