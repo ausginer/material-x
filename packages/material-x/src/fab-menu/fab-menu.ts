@@ -93,7 +93,8 @@ const FABMenuConstructor: Composed<
  * A `keydown` listener of the page that calls an item's `click()` cancels the
  * key with `preventDefault()`. The FAB menu closes in that listener, and the key
  * then acts at the FAB, which has focus. For example, `Enter` opens the FAB menu
- * again.
+ * again. With `keepopen` on the item the FAB menu stays open, and `Enter` or
+ * `Space` that isn't canceled activates the item a second time.
  *
  * In the `click` listener the item may have no box any more, because the FAB menu
  * is closed. A page that places something at the item measures it earlier, or

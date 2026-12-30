@@ -161,7 +161,7 @@ A page can open a modal dialog in an item's `click` listener. Focus is on the FA
 - **A capturing listener above the FAB menu,** such as on the document, runs before the FAB menu closes. When it opens a dialog or removes the item, focus is lost. Do that in a listener on the item or on the FAB menu.
 - **An item may have no box in its `click` listener,** because the FAB menu is closed, and `getBoundingClientRect()` then gives an empty rectangle. To place something at the item, measure it earlier, or use the FAB menu.
 - **An item with `keepopen` that its listener removes** leaves focus on nothing. Focus the next item.
-- **A `keydown` listener that calls an item's `click()`** cancels the key with `preventDefault()`. The FAB menu closes in that listener, and the key then acts at the FAB, which has focus. For example, `Enter` opens the FAB menu again.
+- **A `keydown` listener that calls an item's `click()`** cancels the key with `preventDefault()`. The FAB menu closes in that listener, and the key then acts at the FAB, which has focus. For example, `Enter` opens the FAB menu again. With `keepopen` on the item, the FAB menu stays open, and `Enter` or `Space` that isn't canceled activates the item a second time.
 
 ## A FAB with a menu
 

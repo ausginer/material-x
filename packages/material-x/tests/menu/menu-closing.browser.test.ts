@@ -355,6 +355,51 @@ describe('mx-menu and an item with keepopen', () => {
   });
 });
 
+describe('mx-menu at a key that the page cancels (#1170)', () => {
+  it.each([
+    ['Enter', '{Enter}'],
+    ['Space', ' '],
+  ])(
+    'should give an item with keepopen one click by %s, and stay open, when a keydown listener on the item clicks it',
+    async (_, key) => {
+      const fixture = createOwn();
+      const { menu, items } = fixture;
+      const item = items[0]!;
+      const onClick = vi.fn<() => void>();
+      item.toggleAttribute('keepopen', true);
+      item.addEventListener('click', onClick);
+      item.addEventListener('keydown', (event) => {
+        event.preventDefault();
+        item.click();
+      });
+      await open(fixture);
+      await userEvent.keyboard(key);
+      await frameAndTask();
+
+      expect([onClick.mock.calls.length, isOpen(menu)]).toEqual([1, true]);
+    },
+  );
+
+  it.each(['Enter', 'ArrowDown'])(
+    'should give an item no click by %s, and stay open with focus on it, when a keydown listener on the item only cancels the key',
+    async (key) => {
+      const fixture = createOwn();
+      const { menu, items } = fixture;
+      const item = items[0]!;
+      const onClick = vi.fn<() => void>();
+      item.addEventListener('click', onClick);
+      item.addEventListener('keydown', (event) => event.preventDefault());
+      await open(fixture);
+      await userEvent.keyboard(`{${key}}`);
+      await frameAndTask();
+
+      expect([onClick.mock.calls.length, isOpen(menu), hasFocus(item)]).toEqual(
+        [0, true, true],
+      );
+    },
+  );
+});
+
 describe('mx-menu return of focus (#1225)', () => {
   const CLOSES: ReadonlyArray<
     readonly [how: string, close: (fixture: Fixture) => Promise<void> | void]

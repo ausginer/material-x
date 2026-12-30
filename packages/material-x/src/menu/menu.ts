@@ -148,7 +148,11 @@ const MenuConstructor: Composed<
  * A `keydown` listener of the page that calls an item's `click()` cancels the
  * key with `preventDefault()`. The menu closes in that listener, and the key
  * then acts at the element that has focus. For example, `Backspace` deletes
- * text in the field that had focus when the menu opened.
+ * text in the field that had focus when the menu opened. With `keepopen` on the
+ * item the menu stays open, and `Enter` or `Space` that isn't canceled
+ * activates the item a second time. The page adds the listener to the item: one
+ * on the menu runs after `Enter` or `Space` has activated the item, so its
+ * `click()` is a second one.
  *
  * In the `click` listener the item may have no box any more, because the menu is
  * closed. A page that places something at the item measures it earlier, or

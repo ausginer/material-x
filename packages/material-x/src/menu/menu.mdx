@@ -170,7 +170,7 @@ When an item's `click` listener opens a dialog, focus is already on the element 
 - **A capturing listener above the menu,** such as on the document, runs before the menu closes. When it opens a dialog or removes the item, focus is lost. Do that in a listener on the item or on the menu.
 - **An item may have no box in its `click` listener,** because the menu is closed, and `getBoundingClientRect()` then gives an empty rectangle. To place something at the item, measure it earlier, or use the menu's button.
 - **An item with `keepopen` that its listener removes** leaves focus on nothing. Focus the next item.
-- **A `keydown` listener that calls an item's `click()`** cancels the key with `preventDefault()`. The menu closes in that listener, and the key then acts at the element that has focus. For example, `Backspace` deletes text in the field that had focus when the menu opened.
+- **A `keydown` listener that calls an item's `click()`** cancels the key with `preventDefault()`. The menu closes in that listener, and the key then acts at the element that has focus. For example, `Backspace` deletes text in the field that had focus when the menu opened. With `keepopen` on the item, the menu stays open, and `Enter` or `Space` that isn't canceled activates the item a second time. Add the listener to the item: one on the menu runs after `Enter` or `Space` has activated the item, so its `click()` is a second one.
 
 ## Supporting text
 
