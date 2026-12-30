@@ -1,0 +1,13 @@
+// The reviewer's second probe for the recheck of #1268 at bb4a390be: a page's keydown listener calls the click() of a FAB menu's item. It asserts nothing.
+import { it } from 'vitest';
+import { server, userEvent } from 'vitest/browser';
+import { isOpen, open, render } from '../fab-menu/fab-menu.fixtures.ts';
+const out = (n: string, v: unknown) => console.log('PROBE|' + server.browser + '|' + n + '|' + JSON.stringify(v));
+const task = async (ms = 0) => { await new Promise((r) => { setTimeout(r, ms); }); };
+for (const key of ['{Enter}', ' ', '{Backspace}']) for (const cancel of [true, false]) it('D ' + key + cancel, async () => {
+  const parts = await render(); const item = parts.items[1]!; let clicks = 0; item.addEventListener('click', () => { clicks++; });
+  await open(parts); item.focus();
+  item.addEventListener('keydown', (e) => { if (cancel) e.preventDefault(); item.click(); });
+  await userEvent.keyboard(key); await task(100);
+  out('D FAB menu, ' + (key === ' ' ? 'Space' : key.replace(/[{}]/g, '')) + ', ' + (cancel ? 'canceled' : 'not canceled'), { clicks, open: isOpen(parts) });
+});
