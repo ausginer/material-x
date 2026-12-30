@@ -31,6 +31,10 @@ Using design tokens instead of hardcoded values can streamline the work of build
 
 ### What’s a design token?
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 Design tokens are small, reusable design decisions that make up a design system's visual style. Tokens replace static values with self-explanatory names.
 
 A design token consists of 2 things:
@@ -40,29 +44,53 @@ A design token consists of 2 things:
 
 The token's value can be one of several things: A color, typeface, measurement, or even another token.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![Token `md.ref.palette.secondary90` ⟨store 2026-12-01_23-50-07: #e8def8⟩ with arrow pointing to lilac color swatch #E8DEF8.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fm2bj1kfh-tokens-what-are-tokens.png?alt=media>) — 1352×600, `just m3-spec-images foundations/design-tokens` → `.m3-spec-cache/images/foundations/design-tokens/overview-2.png`
 
 Example of a reference token and its color value
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 Design tokens meaningfully connect style choices that would otherwise lack a clear relationship.
 
 For example, if a designer's mock-ups and an engineer's implementation both reference the same token for the “secondary container color,” then they can be confident that the same color is being used in both places. This applies even if the hex value assigned to that token gets updated.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![Diagram of FAB indicating system tokens: Secondary for surface color and on secondary for icon color](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fm2bj3fdz-tokens-what-are-tokens-2.png?alt=media>) — 1352×600, `just m3-spec-images foundations/design-tokens` → `.m3-spec-cache/images/foundations/design-tokens/overview-3.png`
 
 Example of tokens assigned to the secondary and on secondary color roles of a FAB’s container and icon, respectively
 
+<!-- /m3-spec:row -->
+
 ### Why are tokens important?
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 Tokens make it possible for a design system to have a single source of truth – a repository where style choices are recorded and changes can be tracked.  
 Because tokens are reusable and purpose-driven, they can define system-wide updates to themes and contexts. For example, you can use tokens to systematically apply a high-contrast color palette for improved visibility, or change the typographic scale to ensure that text is legible on a TV screen.  
 By using tokens for design and implementation, style updates propagate consistently through an entire product or suite of products. They also help designers and engineers "speak the same language,” reducing confusion during handoff from design to implementation.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![Diagram of how changing the value of a token cascades from design system into a product area and 3 products](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fkudi7oge-kpzr9qtu-tokens-why-importan%20(1).gif?alt=media>) — 1352×800, `just m3-spec-images foundations/design-tokens` → `.m3-spec-cache/images/foundations/design-tokens/overview-4.gif`
 
 As design systems evolve, certain values will change. With design tokens, we can track changes and ensure consistency across our products.
 
+<!-- /m3-spec:row -->
+
 ### Deciding if tokens are right for you
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 ##### **Tokens will be most helpful if:**
 
@@ -71,27 +99,51 @@ As design systems evolve, certain values will change. With design tokens, we can
 - You want to make it easy to maintain or update styles in the future
 - You want to get the most out of the Material Design system, including features like dynamic color
 
+<!-- m3-spec:cell {"share":1} -->
+
 ##### **Tokens will be less helpful if:**
 
 - You have an existing app using hard-coded values that is unlikely to change in the next year or two
 - Your product does not have a design system
 
+<!-- /m3-spec:row -->
+
 ### Tokens & Material Design
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 In the past, Material styles were communicated through guidelines, design files, tools, and platform-specific component libraries.  
 With design tokens, you can now download, customize, and apply Material styles and integrate them across your design and development process.  
 Tokens allow decisions to be documented in a platform-agnostic and shareable format.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![Diagram of design token connected to design tool and platform code](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fm2bj3wia-tokens-ref.png?alt=media>) — 1352×600, `just m3-spec-images foundations/design-tokens` → `.m3-spec-cache/images/foundations/design-tokens/overview-5.png`
 
 Design tokens provide a central repository for design choices, with a variety of integration points for engineers and designers
 
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 On this site, you’ll see tokens listed in interactive modules.  
 These modules let you quickly look up the default baseline value stored by tokens for color, font, font size, font weight, etc. They also show the relationship between a role, its system token, reference token, and stored pre-set value.
+
+<!-- m3-spec:cell {"share":2} -->
 
 ![A token module for the color system with 4 color swatches for the primary color set.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fm2a7ufbh-token-tables_1.png?alt=media>) — 1352×902, `just m3-spec-images foundations/design-tokens` → `.m3-spec-cache/images/foundations/design-tokens/overview-6.png`
 
 Example of a token module
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 You’ll also see tokens in the specs tabs of component articles.  
 Tokens are first grouped by **state** (enabled, disabled, hover, etc) and then by **element**, which is the part of the component that a token or value applies to, such as the container or label text.  
@@ -102,9 +154,17 @@ Columns include:
 - **Description** – Optional descriptive info
 - **Context/value** – The value stored in the token for a given context
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![A token module for an elevated button organized by state (enabled, disabled, etc), then element (container, label text).](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fm2a7upc5-token-tables_2.png?alt=media>) — 1352×1286, `just m3-spec-images foundations/design-tokens` → `.m3-spec-cache/images/foundations/design-tokens/overview-7.png`
 
 The diagram and token module for elevated button
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 #### How to use token modules
 
@@ -114,11 +174,19 @@ Navigate to Common buttons \> Specs, find the token module for filled buttons, a
 
 Copy the color token and paste it in code, or compare it to the color role in Figma.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![How to find the label text color token.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fm2jdnd1z-Using-token-tables.png?alt=media>) — 1352×2354, `just m3-spec-images foundations/design-tokens` → `.m3-spec-cache/images/foundations/design-tokens/overview-8.png`
 
 Diagram and token table for filled button label color
 
+<!-- /m3-spec:row -->
+
 ### Parts of a token name
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 The parts of a token name are separated by periods and proceed from the most general information ("md") to the most specific ("on-secondary").
 
@@ -126,13 +194,21 @@ The parts of a token name are separated by periods and proceed from the most gen
 2. An abbreviation for the token class: “ref” for reference tokens, “sys” for system tokens, and “comp” for component tokens
 3. The token ends with descriptive words communicating the token’s role
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![Diagram of the 3 parts of a design token name: system prefix, token type, and role description](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fm4mwzkye-tokens-naming-convention.png?alt=media>) — 1352×600, `just m3-spec-images foundations/design-tokens` → `.m3-spec-cache/images/foundations/design-tokens/overview-9.png`
 
 1. Communicates design system
 2. Communicates token class
 3. Communicates token’s purpose
 
+<!-- /m3-spec:row -->
+
 ### Classes of tokens
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 There are three classes of tokens in Material:
 
@@ -145,9 +221,17 @@ There are three classes of tokens in Material:
 
 With three classes of tokens, teams can update design decisions globally or apply a change to a single component.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![Color value stored in reference token stored in system token, stored in component token, appearing as the container color of a FAB](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fm2a7vmvv-tokens-types.png?alt=media>) — 1352×800, `just m3-spec-images foundations/design-tokens` → `.m3-spec-cache/images/foundations/design-tokens/overview-10.png`
 
 A button that receives its container color through a system of three tokens that define scalable color values. The color tokens point to a specific hex value that can easily change without impacting the token syntax.
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 #### Reference tokens
 
@@ -159,9 +243,17 @@ By providing a list of options, reference tokens give your team a starting point
 
 All reference tokens start with the prefix **ref**.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![Token `md.ref.palette.secondary90` ⟨store 2026-12-01_23-50-07: #e8def8⟩ pointing to #E8DEF8. Toke `md.ref.typeface.plain-medium` ⟨store 2026-12-01_23-50-07: not a token of the store⟩ pointing to Roboto Medium](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fm2a7whio-tokens-ref.png?alt=media>) — 1352×600, `just m3-spec-images foundations/design-tokens` → `.m3-spec-cache/images/foundations/design-tokens/overview-11.png`
 
 Color and typography reference tokens and their values
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 #### System tokens
 
@@ -175,9 +267,13 @@ Whenever possible, system tokens should point to reference tokens rather than st
 
 All system tokens start with the prefix **sys**.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![System token `md.sys.color.secondary-container` ⟨store 2026-12-01_23-50-07: md.ref.palette.secondary90⟩ pointing to token `md.ref.palette.secondary90` ⟨store 2026-12-01_23-50-07: #e8def8⟩ pointing to #E8DEF8. System token `md.sys.typescale.label-medium.font` ⟨store 2026-12-01_23-50-07: md.ref.typeface.plain⟩ pointing to token `md.ref.typeface.plain-medium` ⟨store 2026-12-01_23-50-07: not a token of the store⟩ pointing to Roboto Medium](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fm2a7wqsm-tokens-sys.png?alt=media>) — 1352×800, `just m3-spec-images foundations/design-tokens` → `.m3-spec-cache/images/foundations/design-tokens/overview-12.png`
 
 System tokens, reference tokens, and their values
+
+<!-- /m3-spec:row -->
 
 #### Component tokens (in development)
 

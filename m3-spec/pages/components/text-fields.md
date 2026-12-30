@@ -34,6 +34,10 @@ The status of this component on each platform is on the official page: <https://
 
 The expressive update changed the color, layout, and shape of filled and outlined text fields, and removed the active indicator. [More on M3 Expressive](https://m3.material.io/blog/building-with-m3-expressive)
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 **June 2026**
 
 Variants and naming:
@@ -47,10 +51,14 @@ Expressive styles:
 - Moved label on **outlined text field** to match filled text field placement
 - Label text changed from **primary** to **on surface variant**. Filled surface container changed from **container** to **surface container**.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![Expressive filled and outlined text fields.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmvtgkypo-02.png?alt=media>) — 1352×600, `just m3-spec-images components/text-fields` → `.m3-spec-cache/images/components/text-fields/overview-2.png`
 
 1. Filled text field
 2. Outlined text field
+
+<!-- /m3-spec:row -->
 
 ## Specs
 
@@ -75,6 +83,10 @@ Gap: "Text fields", which matches 0 sets of the store.
 
 ### Anatomy
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 ![Diagram labeling the 10 parts of a filled expressive text field’s anatomy.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmwxl73xf-03-3P.png?alt=media>) — 1004×1000, `just m3-spec-images components/text-fields` → `.m3-spec-cache/images/components/text-fields/specs-2.png`
 
 1. Container
@@ -88,6 +100,8 @@ Gap: "Text fields", which matches 0 sets of the store.
 9. Label text in populated field
 10. Prefix (optional)
 
+<!-- m3-spec:cell {"share":1} -->
+
 ![Diagram labeling the 10 parts of an outlined expressive text field’s anatomy.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmwxl7efm-04-3P.png?alt=media>) — 1004×1000, `just m3-spec-images components/text-fields` → `.m3-spec-cache/images/components/text-fields/specs-3.png`
 
 1. Outline
@@ -100,6 +114,8 @@ Gap: "Text fields", which matches 0 sets of the store.
 8. Caret
 9. Label text in populated field
 10. Prefix (optional)
+
+<!-- /m3-spec:row -->
 
 #### Optional anatomy & layout
 
@@ -191,24 +207,46 @@ Text fields can be standalone or grouped depending on the complexity of the page
 
 ### Usage
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 Use a text field for entering text into a UI, such as contact or payment information.  
 Ideal text field width will vary depending on window size. They should only span full-width on compact windows. Use multiple panes on large and extra-large windows to shorten the fields.
+
+<!-- m3-spec:cell {"share":2} -->
 
 ![Mobile UI of contact form with several text fields.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmvujzpn0-02.png?alt=media>) — 1352×778, `just m3-spec-images components/text-fields` → `.m3-spec-cache/images/components/text-fields/guidelines-2.png`
 
 A text field can be used to enter personal information in a contact form
 
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 Filled has a container fill. Outlined has no container fill.  
 Filled text fields should be used by default. Only use outlined text fields when filled text fields have low contrast.  
 Use only one kind of text field variant per form.
+
+<!-- m3-spec:cell {"share":1} -->
 
 ![Side by side view of a populated and unpopulated filled text field.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmvuk27qf-03.png?alt=media>) — 656×600, `just m3-spec-images components/text-fields` → `.m3-spec-cache/images/components/text-fields/guidelines-3.png`
 
 Filled text fields have a set container color
 
+<!-- m3-spec:cell {"share":1} -->
+
 ![Side by side view of a populated and unpopulated outlined text field.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmvuk30xg-04.png?alt=media>) — 656×600, `just m3-spec-images components/text-fields` → `.m3-spec-cache/images/components/text-fields/guidelines-4.png`
 
 Outlined text fields have no fill color
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 ![Filled text field with insufficient contrast with container.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmwlcwnih-05_dont.png?alt=media>) — 656×852, `just m3-spec-images components/text-fields` → `.m3-spec-cache/images/components/text-fields/guidelines-5.png`
 
@@ -216,17 +254,23 @@ Outlined text fields have no fill color
 
 Don’t use a filled text field when the background surface is too similar to the container
 
+<!-- m3-spec:cell {"share":1} -->
+
 ![Outlined text field that gives correct contrast with container.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmwlcxkds-06_dont.png?alt=media>) — 656×852, `just m3-spec-images components/text-fields` → `.m3-spec-cache/images/components/text-fields/guidelines-6.png`
 
 **Do**
 
 Use an outlined text field when sharper contrast is needed
 
+<!-- m3-spec:cell {"share":1} -->
+
 ![Filled text fields with one outlined text field on the same form.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmvukj4ub-07_dont.png?alt=media>) — 656×852, `just m3-spec-images components/text-fields` → `.m3-spec-cache/images/components/text-fields/guidelines-7.png`
 
 **Don't**
 
 Don’t use a mix of filled and outlined text fields in the same page
+
+<!-- /m3-spec:row -->
 
 ### Layout
 
@@ -236,25 +280,47 @@ A text field can display input text in different layouts:
 - **Multi-line text** grows vertically as text is entered. Use to keep initial layouts compact while adapting to changing size.
 - **Fixed-height text** maintains an expanded vertical length. On web, use instead of multi-line fields to encourage longer responses.
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 Video: Text field with very long input text that scrolls sideways. — 656×600, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmwbcilzf-GM3%20-%20Text%20fields%20-%20Guidelines%2019%20-%20v1%20(1).mp4?alt=media>
 
 **Single-line** allows the text string to continue horizontally without adding vertical length
+
+<!-- m3-spec:cell {"share":1} -->
 
 Video: Text field with very long input text that wraps into a second line, expanding the text field container. — 656×600, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmwbciz64-GM3%20-%20Text%20fields%20-%20Guidelines%2020%20-%20v1.mp4?alt=media>
 
 **Multi-line** adds vertical length as needed
 
+<!-- m3-spec:cell {"share":1} -->
+
 Video: Text area with enough space to allow a very long input text to wrap into a second line without the need to expand the container. — 656×600, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmwbcj9mg-GM3%20-%20Text%20fields%20-%20Guidelines%2021%20-%20v1.mp4?alt=media>
 
 **Fixed height** maintains longer vertical length, and scrolls as needed
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 #### Space for text between standard fields
 
 Spacing between standard text fields should be consistent and balanced. The minimum space of 20dp allows for error messages and supporting text without shifting surrounding content.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![Standard text fields with 20dp spacing between each field.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmvukrq5x-11.png?alt=media>) — 1352×924, `just m3-spec-images components/text-fields` → `.m3-spec-cache/images/components/text-fields/guidelines-8.png`
 
 The 20dp space between fields leaves room for necessary text
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 #### Label text
 
@@ -267,9 +333,17 @@ Label text should:
 - Sit vertically centered
 - Move to the top of the container when focused or filled
 
+<!-- m3-spec:cell {"share":2} -->
+
 Video: Animation of 2 text fields’ label text changing position when empty and populated. — 1352×600, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmwbckf3s-GM3%20-%20Text%20fields%20-%20Guidelines%2013%20-%20v1.mp4?alt=media>
 
 Label text should always be visible. When the field is selected, the label text moves from the middle of the text field to the top on both filled and outlined.
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 ![Text field label text that’s too long to fully display inside the text field container.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmvuli8q2-13_dont.png?alt=media>) — 1004×600, `just m3-spec-images components/text-fields` → `.m3-spec-cache/images/components/text-fields/guidelines-9.png`
 
@@ -277,11 +351,15 @@ Label text should always be visible. When the field is selected, the label text 
 
 Don’t truncate label text. Keep it short, clear, and fully visible.
 
+<!-- m3-spec:cell {"share":1} -->
+
 ![Text field with very long label text split into 2 lines.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmvuljl3g-14_dont.png?alt=media>) — 1004×600, `just m3-spec-images components/text-fields` → `.m3-spec-cache/images/components/text-fields/guidelines-10.png`
 
 **Don't**
 
 Don’t allow label text to extend multiple lines
+
+<!-- /m3-spec:row -->
 
 #### Indicating required text fields
 
@@ -291,47 +369,85 @@ All required fields must be clearly identified. This can be accomplished by:
 - "Required" or “Optional” as supporting text
 - Adding an asterisk to required fields, and an explanation of the asterisk, ideally in the same color
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 ![Mobile UI of a contact form showing supporting text below the text field, indicating an input is required.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmvuloarg-15.png?alt=media>) — 1004×1012, `just m3-spec-images components/text-fields` → `.m3-spec-cache/images/components/text-fields/guidelines-11.png`
 
 When most text fields in a form are required, indicate optional fields using supporting text
+
+<!-- m3-spec:cell {"share":1} -->
 
 ![A text field listing apartment or suite as required through use of supporting text.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmvulpe60-16.png?alt=media>) — 1004×1012, `just m3-spec-images components/text-fields` → `.m3-spec-cache/images/components/text-fields/guidelines-12.png`
 
 Supporting text can mark required fields
 
+<!-- /m3-spec:row -->
+
 #### Prefix & suffix text
 
 Use prefix and suffix text to show entry limits and what kind of information is required. Input text can be right aligned when using a suffix.
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 ![Text field with a currency prefix before the input text.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmvultvey-17.png?alt=media>) — 656×600, `just m3-spec-images components/text-fields` → `.m3-spec-cache/images/components/text-fields/guidelines-13.png`
 
 Prefix text can include icons, like a currency symbol
 
+<!-- m3-spec:cell {"share":1} -->
+
 ![Text field with a suffix after the input text indicating a maximum input of 100.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmvulup06-18.png?alt=media>) — 656×600, `just m3-spec-images components/text-fields` → `.m3-spec-cache/images/components/text-fields/guidelines-14.png`
 
 Suffix text can show units of measure, like a maximum allowable amount
 
+<!-- m3-spec:cell {"share":1} -->
+
 ![Text field with a suffix after the input text indicating an email address.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmvulvoot-19.png?alt=media>) — 656×600, `just m3-spec-images components/text-fields` → `.m3-spec-cache/images/components/text-fields/guidelines-15.png`
 
 Suffix text can display fixed details after input text, like an email domain
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 #### Supporting text & counters
 
 Supporting text should ideally be one line, but can wrap to multiple lines. It should always be visible.  
 Use character or word counters when text fields have length limits.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![A text field with supporting text on the leading edge and a character counter aligned on the trailing edge.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmvulz603-20.png?alt=media>) — 1352×818, `just m3-spec-images components/text-fields` → `.m3-spec-cache/images/components/text-fields/guidelines-16.png`
 
 Length limits should appear as character or word counters
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 #### Read-only fields
 
 Read-only text fields display pre-filled text that can’t be edited.  
 Use supporting text to mark as read-only.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![Read-only filled text field.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmvum6ghu-21.png?alt=media>) — 1352×600, `just m3-spec-images components/text-fields` → `.m3-spec-cache/images/components/text-fields/guidelines-17.png`
 
 A read-only text field can’t be altered
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 #### Error text
 
@@ -341,9 +457,17 @@ When adding error text:
 - If only one error is possible, error text should describe how to fix it
 - If multiple errors are possible in the same field, error text should describe how to fix the most likely error
 
+<!-- m3-spec:cell {"share":2} -->
+
 Video: Mobile UI of a sign up form indicating an invalid entry, and a hint on how to resolve appearing as supporting text below the container. — 1352×600, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmwbclree-GM3%20-%20Text%20fields%20-%20Guidelines%2026%20-%20v1.mp4?alt=media>
 
 Error text replaces supporting text, explaining how to fix the entry
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 ![Mobile UI of a sign up form with an invalid text field entry. The regular supporting text remains above the error message.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmvunfk3x-23_dont.png?alt=media>) — 1004×820, `just m3-spec-images components/text-fields` → `.m3-spec-cache/images/components/text-fields/guidelines-18.png`
 
@@ -351,21 +475,37 @@ Error text replaces supporting text, explaining how to fix the entry
 
 Don't add error text in addition to supporting text, as it shifts content
 
+<!-- m3-spec:cell {"share":1} -->
+
 ![Mobile UI of a sign up form with an invalid text field entry. The error message wraps to 2 lines.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmvungpa4-24_caution.png?alt=media>) — 1004×820, `just m3-spec-images components/text-fields` → `.m3-spec-cache/images/components/text-fields/guidelines-19.png`
 
 **Caution**
 
 Longer errors can wrap to multiple lines as long as spacing between fields adjusts automatically. Avoid very long errors.
 
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 #### Error icon
 
 Use an error icon when showing an error state. This provides an additional indicator.
+
+<!-- m3-spec:cell {"share":2} -->
 
 ![Filled text field with error message and trailing error icon.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmvunl78v-25.png?alt=media>) — 1352×600, `just m3-spec-images components/text-fields` → `.m3-spec-cache/images/components/text-fields/guidelines-20.png`
 
 The error icon can serve as a second visual indicator for errors
 
+<!-- /m3-spec:row -->
+
 #### Icons & images
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 Icons, buttons, and images can be added to text fields. Common use cases:
 
@@ -381,6 +521,8 @@ Icons, buttons, and images can be added to text fields. Common use cases:
 6. **Image**
   An image can help contextualize the required input, such as a credit card type. Images must be 24dp in height, allowing for optimal top and bottom padding within the field.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![Side by side view of text fields with different icons and images as leading and trailing elements within the container.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmvunrb1d-26.png?alt=media>) — 1352×920, `just m3-spec-images components/text-fields` → `.m3-spec-cache/images/components/text-fields/guidelines-21.png`
 
 1. Icon signifier
@@ -390,12 +532,20 @@ Icons, buttons, and images can be added to text fields. Common use cases:
 5. Dropdown arrow icon
 6. Image
 
+<!-- /m3-spec:row -->
+
 ### Adaptive design
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 #### Large screen layouts
 
 Text fields shouldn’t span the full width of expanded, large, or extra-large breakpoints, as it impacts readability.  
 Instead, consider using columns, multi-pane layouts, or containers to limit the maximum width of the text field.
+
+<!-- m3-spec:cell {"share":2} -->
 
 ![Large breakpoint with text fields spanning the complete width of the screen.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmvuo0uqk-27-dont.png?alt=media>) — 1352×902, `just m3-spec-images components/text-fields` → `.m3-spec-cache/images/components/text-fields/guidelines-22.png`
 
@@ -403,11 +553,19 @@ Instead, consider using columns, multi-pane layouts, or containers to limit the 
 
 At expanded or larger breakpoints, avoid long, full-width text fields
 
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 ![Compact UI for creating a new album with text fields spanning the entire width.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmvuo52mk-28_do.png?alt=media>) — 1004×982, `just m3-spec-images components/text-fields` → `.m3-spec-cache/images/components/text-fields/guidelines-23.png`
 
 **Do**
 
 At compact breakpoints, text fields can span the full width of a window
+
+<!-- m3-spec:cell {"share":1} -->
 
 ![Larger breakpoint showing text fields bordered by image to contain width.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmvuo6fuy-29_do.png?alt=media>) — 1004×982, `just m3-spec-images components/text-fields` → `.m3-spec-cache/images/components/text-fields/guidelines-24.png`
 
@@ -415,14 +573,24 @@ At compact breakpoints, text fields can span the full width of a window
 
 For medium and expanded breakpoints, text fields should be bound by flexible margins, containers, or placed alongside other elements
 
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 #### RTL languages
 
 All elements of the text field, including text entry and icon placement, should be reversed in right-to-left (RTL) languages.  
 Only reverse icon symbols according to the [bidirectionality & RTL guidelines](../foundations/layout/bidirectionality-rtl.md).
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![A RTL text field with icon and supporting text flipped in position.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmvuo9g06-30.png?alt=media>) — 1352×600, `just m3-spec-images components/text-fields` → `.m3-spec-cache/images/components/text-fields/guidelines-25.png`
 
 In RTL languages, text should input from the right, and icon placement should be flipped. Shown in English as an example.
+
+<!-- /m3-spec:row -->
 
 ### Connected text fields
 
@@ -436,11 +604,17 @@ Connected fields create relationships between similar kinds of content
 
 Only group three text fields or fewer. If more fields are needed, use drop down fields for additional options.
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 ![3 connected text fields with related information.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmvuonqk1-32_do.png?alt=media>) — 1004×600, `just m3-spec-images components/text-fields` → `.m3-spec-cache/images/components/text-fields/guidelines-27.png`
 
 **Do**
 
 Group three or fewer text fields together
+
+<!-- m3-spec:cell {"share":1} -->
 
 ![A contact form with 5 connected text fields.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmvuooqun-33_dont.png?alt=media>) — 1004×600, `just m3-spec-images components/text-fields` → `.m3-spec-cache/images/components/text-fields/guidelines-28.png`
 
@@ -448,15 +622,29 @@ Group three or fewer text fields together
 
 Avoid grouping more than three text fields
 
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 #### Don’t group error text for multiple connected fields
 
 Error text on connected fields should appear below the impacted text field, pushing down the next connected field.
 
 Once the error is resolved, the text fields should reconnect.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![Connected text fields with error text pushing apart two rows of fields.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmvuotlxe-34.png?alt=media>) — 1352×652, `just m3-spec-images components/text-fields` → `.m3-spec-cache/images/components/text-fields/guidelines-29.png`
 
 Errors in connected fields still appear beneath each field
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 #### Connected text fields only have one line of error text
 
@@ -464,11 +652,15 @@ Error text on connected text fields must be one line only.
 
 If the error text looks like it may wrap to a second line, use standard text fields instead.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![Error text on a connected field incorrectly wraps to a second line.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmvuowe98-35-dont.png?alt=media>) — 1352×652, `just m3-spec-images components/text-fields` → `.m3-spec-cache/images/components/text-fields/guidelines-30.png`
 
 **Don't**
 
 If a second line of error text is needed, don’t connect the text fields
+
+<!-- /m3-spec:row -->
 
 ## Accessibility
 
@@ -483,16 +675,30 @@ People should be able to use assistive technology to:
 
 ### Interaction & style
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 An active state is shown by:
 
 - Cursor and cancel icon appearing
 - Label moving upward
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![2 filled text fields both empty and populated, with label position, cancel icon, and cursor indicating active states.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmvyto9gy-01.png?alt=media>) — 1352×600, `just m3-spec-images components/text-fields` → `.m3-spec-cache/images/components/text-fields/accessibility-1.png`
 
 For both filled (1) and outlined (2), the label moves to the edge of the container when active
 
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 Label and input text must provide at least 4:5:1 contrast with the background and container color. Icons must provide at least 3:1 contrast.
+
+<!-- m3-spec:cell {"share":1} -->
 
 ![A filled text field with label text that passes the minimum contrast of 4:5:1 for text, and 3:1 for icons.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmvytzmr7-02_do.png?alt=media>) — 656×600, `just m3-spec-images components/text-fields` → `.m3-spec-cache/images/components/text-fields/accessibility-2.png`
 
@@ -500,11 +706,15 @@ Label and input text must provide at least 4:5:1 contrast with the background an
 
 Make sure the label text has a minimum contrast of 4:5:1 with the background, and icons have a minimum contrast of 3:1
 
+<!-- m3-spec:cell {"share":1} -->
+
 ![A filled text field with label text that fails the minimum contrast of 4:5:1 for text, and 3:1 for icons.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmvyu0sah-03_dont.png?alt=media>) — 656×600, `just m3-spec-images components/text-fields` → `.m3-spec-cache/images/components/text-fields/accessibility-3.png`
 
 **Don't**
 
 Don't choose colors that won't pass Material's minimum contrast of 4:5:1 for label text, or 3:1 for icons
+
+<!-- /m3-spec:row -->
 
 ### Keyboard navigation
 
@@ -514,11 +724,23 @@ Don't choose colors that won't pass Material's minimum contrast of 4:5:1 for lab
 
 ### Labeling elements
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 The [accessibility](../foundations/overview.md#principles) label for a text field is the same as the text field label text. The role is **Input field**.
+
+<!-- m3-spec:cell {"share":2} -->
 
 ![The text field and accessibility label are both “email,” with “input field” as role.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmvyu47id-04.png?alt=media>) — 1352×712, `just m3-spec-images components/text-fields` → `.m3-spec-cache/images/components/text-fields/accessibility-4.png`
 
 A text field’s label should include its UI text
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 #### Icons & buttons
 
@@ -526,9 +748,17 @@ Icon button labels should explain the action, like **Show password**, or **Hide 
 
 When an icon isn’t a button, label the status or intent, like **Error**.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![The trailing icon’s accessibility label is “show password.” The role is “button.”](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmvyuancy-05.png?alt=media>) — 1352×712, `just m3-spec-images components/text-fields` → `.m3-spec-cache/images/components/text-fields/accessibility-5.png`
 
 When a text field’s trailing icon acts as a button, the accessibility label should clarify its function, while the role explains the component type
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 #### Supporting text
 
@@ -536,25 +766,49 @@ Supporting text should be included as helper text description, like the **aria-d
 
 As a fallback, the main label can contain both label text and supporting text.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![A text field’s accessibility label reads has “contact email,” for label, “input field” for role, and “enter a company email address” for description.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmvyu9xfi-06.png?alt=media>) — 1352×712, `just m3-spec-images components/text-fields` → `.m3-spec-cache/images/components/text-fields/accessibility-6.png`
 
 Include a text field’s supporting text in a separate accessibility label
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 #### Errors
 
 When there’s an error, the role is **Alert**, and supporting text is replaced by an error message.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![The text field accessibility label is: UI text “Enter a 5-digit zip code.” The role is “Alert.”](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmvyum5l4-07.png?alt=media>) — 1352×712, `just m3-spec-images components/text-fields` → `.m3-spec-cache/images/components/text-fields/accessibility-7.png`
 
 Text field error messages should use an **Alert** role
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 #### Counters
 
 The character counter's accessibility label tells people how many characters they can enter into the text field.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![A character counter's accessibility label reads: “Character count, 148 of 200 characters entered.”](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmvyuodoh-08.png?alt=media>) — 1352×712, `just m3-spec-images components/text-fields` → `.m3-spec-cache/images/components/text-fields/accessibility-8.png`
 
 The character counter’s label should include current characters and total allowable characters
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 #### Asterisks in required fields
 
@@ -562,6 +816,10 @@ Asterisks can be used to mark required fields.
 
 When using an asterisk in the label text, include it in the accessibility label.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![Accessibility label reads: “Username.” The role is “input field.”](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmvyur89y-09.png?alt=media>) — 1352×712, `just m3-spec-images components/text-fields` → `.m3-spec-cache/images/components/text-fields/accessibility-9.png`
 
 Include an asterisk in accessibility label if it’s included in the label text
+
+<!-- /m3-spec:row -->

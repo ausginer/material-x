@@ -23,11 +23,21 @@ Considering people’s attributes and environments can help:
 - Discover insights into who to collaborate with to gather different perspectives
 - Expand product benefits to more people
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 ![](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlauzok1-2.png?alt=media>) — 670×377, `just m3-spec-images foundations/building-for-all` → `.m3-spec-cache/images/foundations/building-for-all/user-needs-2.png`
+
+<!-- m3-spec:cell {"share":1} -->
 
 ![](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlav017r-3.png?alt=media>) — 664×373, `just m3-spec-images foundations/building-for-all` → `.m3-spec-cache/images/foundations/building-for-all/user-needs-3.png`
 
+<!-- m3-spec:cell {"share":1} -->
+
 ![](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlav0fx6-4.png?alt=media>) — 670×377, `just m3-spec-images foundations/building-for-all` → `.m3-spec-cache/images/foundations/building-for-all/user-needs-4.png`
+
+<!-- /m3-spec:row -->
 
 Keep this evolving list in mind when you conduct research and design, comprehensive testing, and marketing:
 

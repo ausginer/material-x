@@ -38,6 +38,10 @@ This shows where the type scale is available and implemented into Material compo
 
 ### Updates
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 **Aug 2026**
 
 #### Language script height support
@@ -48,11 +52,19 @@ Components can then adapt their size based on these language heights.
 
 [More on language height](typography.md#type-scale--tokens)
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![Different line heights produced by different languages using Roboto Flex.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmsnchyy9-07-3p.png?alt=media>) — 1352×600, `just m3-spec-images styles/typography` → `.m3-spec-cache/images/styles/typography/overview-2.png`
 
 Line heights for styles like display large can automatically adapt to language height
 
+<!-- /m3-spec:row -->
+
 ### M3 Expressive update
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 **May 2025**
 
@@ -68,9 +80,17 @@ Roboto Flex can be used on its own to show a range of emotional states, but is n
 
 [More on M3 Expressive](https://m3.material.io/blog/building-with-m3-expressive)
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![Type scale showing roles for “display”, “headline,” “title,” “label,” and “body.”](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmac5g88o-2.png?alt=media>) — 1353×968, `just m3-spec-images styles/typography` → `.m3-spec-cache/images/styles/typography/overview-3.png`
 
 The expressive type scale includes fifteen baseline type styles and fifteen emphasized type styles
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 #### Emphasized type style tokens
 
@@ -80,20 +100,36 @@ Emphasized tokens allow for clearer hierarchies and prioritized components withi
 
 Type roles describe size—such as small, medium, and large—enabling them to adapt and respond to the device or context.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![Close crop of markdown text showing type scales referenced as “display-large” and “display-large-emphasized.”](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmac5las9-3.png?alt=media>) — 1353×704, `just m3-spec-images styles/typography` → `.m3-spec-cache/images/styles/typography/overview-4.png`
 
 Typography tokens describe scalable size that adapts to devices or settings, including updating the style on boldness
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 #### Google Design: Making Google Sans Flex
 
 Learn how seven design problems shaped Google’s iconic typeface — from inception to going open-source.  
 [Read the article on design.google](https://design.google/library/google-sans-flex-font)
 
+<!-- m3-spec:cell {"share":2} -->
+
 Video: Animation with different Google Sans Flex font styles. — 1920×1080, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmphesmyk-01_GSF-Hero-Light-mode--16x9%205%20(1).mp4?alt=media>
 
 Google Sans Flex can morph into an impressive range of styles, powered by its six variable axes
 
+<!-- /m3-spec:row -->
+
 ### Previous updates
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 #### Variable fonts
 
@@ -101,9 +137,17 @@ Google Sans Flex can morph into an impressive range of styles, powered by its si
 
 Updated considerations for using variable fonts and different combinations of their customizable [axes](https://fonts.google.com/knowledge/introducing_type/introducing_variable_fonts), including grade, width, weight, slant, and optical size.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![Roboto Flex, Roboto Mono, and Roboto Serif type rendered in different weights.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmac5s4nr-4.png?alt=media>) — 1353×732, `just m3-spec-images styles/typography` → `.m3-spec-cache/images/styles/typography/overview-5.png`
 
 Roboto Flex, Roboto Serif, and Roboto Mono have a fluid range of axes, like weight, across all optical sizes
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 #### Style roles
 
@@ -111,9 +155,13 @@ Type styles are defined by five roles: display, headline, title, body, and label
 
 These names are more descriptive, allowing for easier matching of type style to use case.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![Different examples of Roboto scaled to their respective roles: display, headline, title, body, and label.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmac5vn8t-5.png?alt=media>) — 1353×808, `just m3-spec-images styles/typography` → `.m3-spec-cache/images/styles/typography/overview-6.png`
 
 M3 has five distinct type styles: display, headline, title, body, and label
+
+<!-- /m3-spec:row -->
 
 ## Fonts
 
@@ -121,15 +169,27 @@ Static fonts like [Roboto](https://fonts.google.com/specimen/Roboto) are current
 
 ### Default typefaces
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 #### Roboto
 
 [Roboto](https://fonts.google.com/specimen/Roboto) is the default typeface for Android, and is used in the [M3 typescale](typography.md#type-scale--tokens).
 
 Roboto includes over 3,300 glyphs for representing hundreds of languages around the world.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![A type specimen of Roboto.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmac6ta60-1.png?alt=media>) — 1352×872, `just m3-spec-images styles/typography` → `.m3-spec-cache/images/styles/typography/fonts-1.png`
 
 Roboto is the default typeface in Android and Material 3
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 #### Roboto Flex
 
@@ -137,17 +197,33 @@ Roboto is the default typeface in Android and Material 3
 
 [Roboto Flex is available](https://fonts.google.com/specimen/Roboto+Flex) as a standalone font.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![A type specimen of Roboto Flex.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmac6xqph-2.png?alt=media>) — 1352×872, `just m3-spec-images styles/typography` → `.m3-spec-cache/images/styles/typography/fonts-2.png`
 
 Roboto Flex includes the styles of Roboto plus many more weights and widths optimized for larger and smaller sizes
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 #### Roboto Serif
 
 [Roboto Serif](https://fonts.google.com/specimen/Roboto+Serif) is another variable font family, designed to create a comfortable reading experience. Minimal and highly functional, it can be used anywhere (even in app interfaces) due to its extensive set of weights and widths across a broad range of sizes.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![A type specimen of Roboto Serif.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmac73g8d-3.png?alt=media>) — 1352×872, `just m3-spec-images styles/typography` → `.m3-spec-cache/images/styles/typography/fonts-3.png`
 
 Roboto Serif offers a functional set of weights and widths
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 #### Roboto Mono
 
@@ -155,9 +231,17 @@ Roboto Serif offers a functional set of weights and widths
 
 Monospaced fonts are easier to scan vertically, so are particularly useful for code and keeping numbers aligned. [Learn more about monospaced numbers](typography.md#applying-type)
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![A type specimen of Roboto Mono.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmaca32t3-4.png?alt=media>) — 1352×872, `just m3-spec-images styles/typography` → `.m3-spec-cache/images/styles/typography/fonts-4.png`
 
 Equal sizing for each character keeps uniformity of spacing
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 #### Noto Sans
 
@@ -167,9 +251,13 @@ Each Noto Sans family is compatible with Roboto and Noto Sans supports more than
 
 [Learn more about typography language considerations](https://m2.material.io/design/typography/language-support.html#language-considerations)
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![A type specimen of several Noto Sans fonts.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmaca7fj8-5.png?alt=media>) — 1352×872, `just m3-spec-images styles/typography` → `.m3-spec-cache/images/styles/typography/fonts-5.png`
 
 Several Noto Sans fonts for different writing systems
+
+<!-- /m3-spec:row -->
 
 | Variable font | Available axes |
 | --- | --- |
@@ -181,6 +269,10 @@ Several Noto Sans fonts for different writing systems
 
 Font fallback is when a similar font is used as a replacement when the current font doesn't support the text's characters.
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 For example, products using the variable font Roboto Flex should apply font fallback in the following order:
 
 1. Roboto Flex
@@ -189,9 +281,13 @@ For example, products using the variable font Roboto Flex should apply font fall
 
 This ensures that text will have a consistent visual style regardless of font support. Designers should connect with their product and engineering partners to confirm that font fallback is available.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![Text examples from Roboto Flex, Roboto, and Noto Sans all show similar styling.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmacamced-6.png?alt=media>) — 1352×600, `just m3-spec-images styles/typography` → `.m3-spec-cache/images/styles/typography/fonts-6.png`
 
 Font branding is preserved when moving from Roboto Flex to Roboto to Noto Sans Japanese
+
+<!-- /m3-spec:row -->
 
 ## Type scale & tokens
 
@@ -708,6 +804,10 @@ Material components don’t use emphasized type styles by default. To use an emp
 - Baseline: `md.sys.typescale.display-large` ⟨store 2026-12-01_23-50-07: font-name: md.sys.typescale.display-large.font; font-weight: md.sys.typescale.display-large.weight; font-size: md.sys.typescale.display-large.size; font-tracking: md.sys.typescale.display-large.tracking; line-height: md.sys.typescale.display-large.line-height⟩
 - Emphasized: `md.sys.typescale` ⟨store 2026-12-01_23-50-07: not a token of the store⟩.**emphasized**.display-large
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 #### Weight
 
 Use the emphasized styles on text that already uses weight (such as medium, bold) to communicate hierarchy.
@@ -718,12 +818,20 @@ Use emphasized styles to draw attention to specifics aspects of components, such
 
 Emphasized context and weight can be used at the same time.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![Diagram showing emphasized styles being applied in and UI of an active call with live translation turned on.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmacdkln0-2.png?alt=media>) — 1352×1440, `just m3-spec-images styles/typography` → `.m3-spec-cache/images/styles/typography/type-scale-tokens-2.png`
 
 1. Weight: Apply emphasized styles to text already bolded for an expressive style
 2. Context: Apply emphasized styles to text in selective places to better communicate hierarchy or state
 
+<!-- /m3-spec:row -->
+
 ### Customize the typeface
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 The M3 type scale has the option to set different typefaces at different sizes.
 
@@ -733,9 +841,13 @@ The M3 type scale has the option to set different typefaces at different sizes.
 
 Consider replacing Roboto with different typefaces to boost brand expression in your product. On emphasized styles, this can help important text stand out even more.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![Diagram showing emphasized styles being applied in a UI of an active call with live translation turned on.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmace0z70-3.png?alt=media>) — 1352×1440, `just m3-spec-images styles/typography` → `.m3-spec-cache/images/styles/typography/type-scale-tokens-3.png`
 
 Roboto can be replaced with another font, like Roboto Flex
+
+<!-- /m3-spec:row -->
 
 #### Brand and plain typeface tokens
 
@@ -778,6 +890,10 @@ Token values from tproc's store at release 2026-12-01_23-50-07, in the rendered 
 
 ### Language height support
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 The type scale can adapt line height automatically based on language height category: small, medium, large, and extra large.
 
 Development considerations:
@@ -786,9 +902,13 @@ Development considerations:
 - Material components that use **vertical padding** should adapt to language height automatically. Components with fixed heights are built for **small** values and may not adapt by default.
 - Ignoring language height can lead to overlapping text and broken UI elements, leading to major internationalization issues and failing readability standards.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![Different font stylings produced by Google Sans Flex.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmsnco8tv-07-3p.png?alt=media>) — 1352×600, `just m3-spec-images styles/typography` → `.m3-spec-cache/images/styles/typography/type-scale-tokens-4.png`
 
 Line heights for styles like **display large** can automatically adapt to language height category
+
+<!-- /m3-spec:row -->
 
 #### Language script categories
 
@@ -843,6 +963,10 @@ Token values from tproc's store at release 2026-12-01_23-50-07, in the rendered 
 
 ### Customizing type styles
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 To customize existing type styles, follow these steps:
 
 1. If using a different typeface, change the **brand** and **plain** typeface tokens.
@@ -853,39 +977,75 @@ Heavier fonts may require wider letter spacing, while fonts with long ascenders 
 
 **Note:** Customizing the M3 type scale or individual styles may prevent you from receiving typography token updates from Material.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![Example type scales with custom typefaces and weights.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmace6o98-4.png?alt=media>) — 1352×760, `just m3-spec-images styles/typography` → `.m3-spec-cache/images/styles/typography/type-scale-tokens-5.png`
 
 Adjust variable axes, like weight and width, to customize fonts like Roboto Flex
 
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 Different typefaces can be used for baseline and emphasized type styles.
+
+<!-- m3-spec:cell {"share":2} -->
 
 ![Example type scales with custom typefaces and weights.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmaceaanz-5.png?alt=media>) — 1352×761, `just m3-spec-images styles/typography` → `.m3-spec-cache/images/styles/typography/type-scale-tokens-6.png`
 
 Custom typefaces can be used together, like Baskervville and Jacquard
 
+<!-- /m3-spec:row -->
+
 ### Customizing your type scale
 
 When different sizes from the defaults are needed, such as for different devices, you can customize the **type scale** by adding or removing styles, and even swapping out Roboto for a font of your choice.
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 Material Design uses the [Major Second](https://cieden.com/book/sub-atomic/typography/different-type-scale-types#:~:text=with%2520dense%2520content.-,Major%2520Second%2520(1.125),-The%2520Major%2520Second) type scale with 14 as its key base size. This anchors to the most essential style used most often for typesetting body text.
+
+<!-- m3-spec:cell {"share":2} -->
 
 ![Material Design’s default type scale; showing display, headline, and title sizes shown next to the Major Second type scale.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmaceu8zs-6.png?alt=media>) — 1352×1351, `just m3-spec-images styles/typography` → `.m3-spec-cache/images/styles/typography/type-scale-tokens-7.png`
 
 The Material Design type scale uses the Major Second scale (1.125)
 
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 Sizes on the rendered type scale should aim to provide impactful contrast between sizes by avoiding small differences.
+
+<!-- m3-spec:cell {"share":2} -->
 
 ![Material Design’s default type scale; showing display, headline, and title sizes shown next to the Major Second type scale](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmafu03rn-7.png?alt=media>) — size not given, `just m3-spec-images styles/typography` → `.m3-spec-cache/images/styles/typography/type-scale-tokens-8.png`
 
 Material’s default typescale of 15 styles allows distinction between each
 
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 ![Display, headline, and title sizes shown next to the Major Second type scale.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmafu0asd-8.png?alt=media>) — size not given, `just m3-spec-images styles/typography` → `.m3-spec-cache/images/styles/typography/type-scale-tokens-9.png`
 
 Your product likely will not need all 15 default styles from the Material Design type scale. In this example, five sizes are chosen for a reduced set while the rest are removed.
 
+<!-- m3-spec:cell {"share":1} -->
+
 ![A size modification of Material Design’s default type scale where display medium is a larger size than the original scale.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmafu0fju-9.png?alt=media>) — size not given, `just m3-spec-images styles/typography` → `.m3-spec-cache/images/styles/typography/type-scale-tokens-10.png`
 
 If the default sizes from the Material Design type scale do not meet your needs, values can be changed instead. Here the default size of display medium is adjusted to another size from the Major Second type scale.
+
+<!-- /m3-spec:row -->
 
 #### Font size units
 
@@ -930,6 +1090,10 @@ The Material 3 type scale organizes styles into five roles that are named to des
 
 ### Roles
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 #### Display
 
 There are three display styles in the default type scale: Large, medium, and small. As the largest text on the screen, display styles are reserved for short, important text or numerals. They work best on large screens.
@@ -938,17 +1102,33 @@ For display type, consider choosing a more expressive font, such as a handwritte
 
 If available, set the appropriate optical size to your usage.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![Example display typeface.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmacjmd1h-01.png?alt=media>) — 1353×600, `just m3-spec-images styles/typography` → `.m3-spec-cache/images/styles/typography/applying-type-1.png`
 
 An expressive typeface can be used for display styles, as shown here with Bagel Fat One
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 ![Card featuring display size font.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmacjqddd-02.png?alt=media>) — 1005×600, `just m3-spec-images styles/typography` → `.m3-spec-cache/images/styles/typography/applying-type-2.png`
 
 A card using a display size
 
+<!-- m3-spec:cell {"share":1} -->
+
 ![Large expressive typeface set above text.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmacjwt1d-03.png?alt=media>) — 1005×601, `just m3-spec-images styles/typography` → `.m3-spec-cache/images/styles/typography/applying-type-3.png`
 
 An expressive typeface can entice readers to engage with an eye-catching design, as shown here with Anton
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 #### Headline
 
@@ -956,17 +1136,33 @@ Headlines are best-suited for short, high-emphasis text on smaller screens. Thes
 
 Headlines can also make use of expressive typefaces, provided that appropriate line height and letter spacing is also integrated to maintain readability.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![Example expressive headline typeface on phone screen.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmacjyz7x-04.png?alt=media>) — 1353×601, `just m3-spec-images styles/typography` → `.m3-spec-cache/images/styles/typography/applying-type-4.png`
 
 Expressive typefaces can be used for headlines styles as well, as shown here with Anton
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 ![The name Ana Russo in headline style in a contact card.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmack0w9r-05.png?alt=media>) — 1005×601, `just m3-spec-images styles/typography` → `.m3-spec-cache/images/styles/typography/applying-type-5.png`
 
 Headline style used for short text on a small screen
 
+<!-- m3-spec:cell {"share":1} -->
+
 ![Headline style set above body text.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmack28hn-06.png?alt=media>) — 1005×601, `just m3-spec-images styles/typography` → `.m3-spec-cache/images/styles/typography/applying-type-6.png`
 
 Dialog using a headline style
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 #### Title
 
@@ -974,17 +1170,33 @@ Titles are smaller than headline styles, and should be used for medium-emphasis 
 
 For titles, use caution when using expressive fonts, including display, handwritten, and script styles.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![An article card using title style for the article title.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmack408c-07.png?alt=media>) — 1353×600, `just m3-spec-images styles/typography` → `.m3-spec-cache/images/styles/typography/applying-type-7.png`
 
 A news article title using the title style to capture attention, as shown here with Bebas Neue
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 ![Top app bar using title style for the contact name, Aki Aro.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmack6viy-08.png?alt=media>) — 1005×601, `just m3-spec-images styles/typography` → `.m3-spec-cache/images/styles/typography/applying-type-8.png`
 
 App bar using title style
 
+<!-- m3-spec:cell {"share":1} -->
+
 ![Title style stating ‘Top News’ above headlines.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmack8igb-09.png?alt=media>) — 1005×601, `just m3-spec-images styles/typography` → `.m3-spec-cache/images/styles/typography/applying-type-9.png`
 
 Example of title style applied to a category header: Top News
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 #### Body
 
@@ -994,17 +1206,33 @@ Use typefaces intended for body styles, which are readable at smaller sizes and 
 
 Avoid expressive or decorative fonts for body text because these can be harder to read at small sizes.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![Body-style typeface.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmackbvpu-10.png?alt=media>) — 1353×600, `just m3-spec-images styles/typography` → `.m3-spec-cache/images/styles/typography/applying-type-10.png`
 
 Body styles must be readable for long passages
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 ![Body style text in article.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmackfzlx-11.png?alt=media>) — 1005×600, `just m3-spec-images styles/typography` → `.m3-spec-cache/images/styles/typography/applying-type-11.png`
 
 Body style used throughout an article about pesto
 
+<!-- m3-spec:cell {"share":1} -->
+
 ![Three stacked examples of body style in app setup flow.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmackjtaf-12.png?alt=media>) — 1005×600, `just m3-spec-images styles/typography` → `.m3-spec-cache/images/styles/typography/applying-type-12.png`
 
 Example of body style used throughout a setup flow
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 #### Label
 
@@ -1012,17 +1240,29 @@ Label styles are smaller, utilitarian styles, used for things like the text insi
 
 Buttons, for example, use the label large style.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![Several label-style buttons on compact window.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fm845h3dq-13-3P.png?alt=media>) — 1352×600, `just m3-spec-images styles/typography` → `.m3-spec-cache/images/styles/typography/applying-type-13.png`
 
 Label styles should enable quick reading at small sizes, such as in buttons
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 ![Music player timecode featuring label style.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmackqp3j-14.png?alt=media>) — 1005×601, `just m3-spec-images styles/typography` → `.m3-spec-cache/images/styles/typography/applying-type-14.png`
 
 A music player using label style for the timecode
 
+<!-- m3-spec:cell {"share":1} -->
+
 ![Five labels set horizontally across the navigation bar.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmafuf50h-15.png?alt=media>) — size not given, `just m3-spec-images styles/typography` → `.m3-spec-cache/images/styles/typography/applying-type-15.png`
 
 A navigation bar using label style for the destination text
+
+<!-- /m3-spec:row -->
 
 ### Typesetting
 
@@ -1034,27 +1274,55 @@ Take engineering considerations and the conventions of your platform into accoun
 
 Use this method for web products, and iOS products, where applicable. Note that some design tools also use bounding boxes for typesetting, but their methods vary and will need to be reconciled with the engineering implementation.
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 In web UIs, the line height and bounding box height are the same. Text is vertically centered within the bounding box, following the “[half-leading](https://www.w3.org/TR/css-inline-3/#leading-trim)” behavior established by CSS.
 
 The vertical position of the text isn’t controlled directly, but through the combination of the bounding box and font metrics.
+
+<!-- m3-spec:cell {"share":2} -->
 
 ![Diagram of bounding box equaling line height.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmackyuk9-16.png?alt=media>) — 1353×600, `just m3-spec-images styles/typography` → `.m3-spec-cache/images/styles/typography/applying-type-16.png`
 
 The bounding box height is defined by the line height specified, with equal space placed above and below the text
 
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 Padding is the space between UI elements, such as between an image and a bounding box, or between the inner edge of the bounding box and the text.
+
+<!-- m3-spec:cell {"share":2} -->
 
 ![Diagram of 20 dp padding above text.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmacl0ia5-17.png?alt=media>) — 1353×600, `just m3-spec-images styles/typography` → `.m3-spec-cache/images/styles/typography/applying-type-17.png`
 
 The padding surrounding the text bounding box
 
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 Specify the distance of UI elements from fixed reference points, such as the container edge. For the web, automate this calculation using Sass or CSS.
+
+<!-- m3-spec:cell {"share":2} -->
 
 ![Measurements of label text padding.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmacl33y5-18.png?alt=media>) — 1353×600, `just m3-spec-images styles/typography` → `.m3-spec-cache/images/styles/typography/applying-type-18.png`
 
 **Do**
 
 Use line-height, padding, and container measurements for setting typography on the web and iOS
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 Vertical alignment using padding and bounding boxes:
 
@@ -1065,29 +1333,53 @@ Vertical alignment using padding and bounding boxes:
 3. **Spacing**
   Use the height of the bounding box, and top and bottom padding to determine spacing
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![Diagram of using padding and bounding boxes to measure line height, alignment, and spacing,](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmacl7cnr-19.png?alt=media>) — 1353×640, `just m3-spec-images styles/typography` → `.m3-spec-cache/images/styles/typography/applying-type-19.png`
 
 
+
+<!-- /m3-spec:row -->
 
 #### Using the baseline
 
 Use this method for Android products or platform-agnostic specs.
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 The baseline is the invisible line upon which a line of text rests. In Material Design, the baseline is an important specification in measuring the vertical distance between text and an element.
+
+<!-- m3-spec:cell {"share":2} -->
 
 ![Diagram indicating the baseline of text.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmacldncz-20.png?alt=media>) — 1353×600, `just m3-spec-images styles/typography` → `.m3-spec-cache/images/styles/typography/applying-type-20.png`
 
 A line of text rests on the invisible baseline
 
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 For Android, specifying distances relative to baseline enables accurate implementation.
 
 The baseline can also be used to communicate text position between designers in a way that's agnostic to the platform or design tool.
+
+<!-- m3-spec:cell {"share":2} -->
 
 ![Diagram of the distances between overline and container edge, plus subhead, overline, and caption text.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmafug7pc-21.png?alt=media>) — size not given, `just m3-spec-images styles/typography` → `.m3-spec-cache/images/styles/typography/applying-type-21.png`
 
 **Do**
 
 Android screens rely on distance to baselines for spacing
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 Vertical alignment using the baseline:
 
@@ -1098,11 +1390,19 @@ Vertical alignment using the baseline:
 3. **Spacing**
   Use the distance from a reference point to the text baseline
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![Diagram of using distance to baseline to measure line height, alignment, and spacing.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmacln6jx-22.png?alt=media>) — 1353×640, `just m3-spec-images styles/typography` → `.m3-spec-cache/images/styles/typography/applying-type-22.png`
 
 
 
+<!-- /m3-spec:row -->
+
 ### Ensuring readability
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 **Line height**
 
@@ -1110,13 +1410,29 @@ Line height is the space between each line of text and is directly connected to 
 
 Material’s type tokens are optimized for intended size and use.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![An example of larger type with a line height ratio of 1.2](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmacludjq-23.png?alt=media>) — 1353×720, `just m3-spec-images styles/typography` → `.m3-spec-cache/images/styles/typography/applying-type-23.png`
 
 For larger type legibility using styles like title, headline, and display, we recommend a line height ratio of 1.2 times the type size
 
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
+<!-- m3-spec:cell {"share":2} -->
+
 ![An example of body type with a line height ratio of 1.5.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmaclv7q4-24.png?alt=media>) — 1353×720, `just m3-spec-images styles/typography` → `.m3-spec-cache/images/styles/typography/applying-type-24.png`
 
 For smaller body copy using styles like body and label, we recommend a line height ratio around 1.5 times the type size. If your line height is too tight, you’ll undermine the flow of the text. Too loose, and the lines won’t feel cohesive.
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 **Tabular numbers**
 
@@ -1124,14 +1440,20 @@ Use tabular figures (also known as monospaced numbers) rather than proportional 
 
 Use monospaced tabular numbers to keep values optically aligned for better scanning.
 
+<!-- m3-spec:cell {"share":1} -->
+
 ![Vertical view showing the spacing variation in proportional numbers versus monospacing of tabular numbers.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmacly990-25.png?alt=media>) — 657×600, `just m3-spec-images styles/typography` → `.m3-spec-cache/images/styles/typography/applying-type-25.png`
 
 1. Proportional numbers
 2. Monospaced tabular numbers
 
+<!-- m3-spec:cell {"share":1} -->
+
 ![Times displayed in tabular numbers.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmaclzivd-26.png?alt=media>) — 985×900, `just m3-spec-images styles/typography` → `.m3-spec-cache/images/styles/typography/applying-type-26.png`
 
 Use tabular numbers to prevent layout shifting when values change, such as in a clock UI
+
+<!-- /m3-spec:row -->
 
 ### Using Material Symbols with typography
 
@@ -1139,13 +1461,25 @@ Properly aligning typography with Material Symbols can improve cohesion and unit
 
 ### Accessibility
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 #### Color & contrast
 
 Support visual accessibility by choosing the appropriate **color contrast** between your product’s text and background. Contrast is the perceived difference between the lightness or darkness of two colors, and is quantified by a **contrast ratio**.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![Contrast between two colors, quantified by a contrast ratio, supports visual accessibility.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmadkak1u-27.png?alt=media>) — 1353×596, `just m3-spec-images styles/typography` → `.m3-spec-cache/images/styles/typography/applying-type-27.png`
 
 Label styles should enable quick reading at small sizes, such as in buttons
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 Text should achieve sufficient contrast between its color and that of its background.
 
@@ -1156,27 +1490,49 @@ Material aims for two main text contrast levels:
 
 [Learn more about contrast ratios](../foundations/designing.md#color-contrast)
 
+<!-- m3-spec:cell {"share":1} -->
+
 ![Large text should achieve a contrast ratio of 3:1.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmadpdpks-28.png?alt=media>) — 657×728, `just m3-spec-images styles/typography` → `.m3-spec-cache/images/styles/typography/applying-type-28.png`
 
 Large text should achieve a contrast ratio of 3:1
+
+<!-- m3-spec:cell {"share":1} -->
 
 ![Small text should achieve a contrast ratio of 4.5:1.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmadpf3uf-29.png?alt=media>) — 657×728, `just m3-spec-images styles/typography` → `.m3-spec-cache/images/styles/typography/applying-type-29.png`
 
 Small text should achieve a contrast ratio of 4.5:1
 
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 The default color for typography is **on surface**, although **on surface variant** is a strong alternative.
+
+<!-- m3-spec:cell {"share":2} -->
 
 ![Diagram showing the default color for text is "on surface."](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmadpks74-30.png?alt=media>) — 1353×600, `just m3-spec-images styles/typography` → `.m3-spec-cache/images/styles/typography/applying-type-30.png`
 
 Default typography colors
 
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 For hyperlinked text appearing on top of a surface color, use primary. However, tertiary can be used to make links less prominent.
 
 Hyperlinked text must also be underlined.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![In a paragraph, `md.sys.color.primary` ⟨store 2026-12-01_23-50-07: md.ref.palette.primary40⟩ color is applied to an underlined hyperlink.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmadprtta-31.png?alt=media>) — 1353×600, `just m3-spec-images styles/typography` → `.m3-spec-cache/images/styles/typography/applying-type-31.png`
 
 Hyperlinks should be underlined and use primary or tertiary color
+
+<!-- /m3-spec:row -->
 
 ## Editorial treatments
 
@@ -1194,15 +1550,27 @@ In editorial treatments, type can freely dominate the screen
 
 Use editorial treatments in three key ways: to celebrate content, to highlight the voice of the user, or to draw attention to bespoke functionality within the product.
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 #### Celebrating content
 
 Editorial treatments can dramatically take over the screen to mark a particular user action, memory, or preference.
 
 Try matching the text to the tone of the product or a strong emotion, like a narrow, thin style for serenity, or a bolder, italicized style for liveliness.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![Large type reading “Mesa Verde National Park” with a hiker in the foreground.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmadq59l2-02.png?alt=media>) — 1352×1546, `just m3-spec-images styles/typography` → `.m3-spec-cache/images/styles/typography/editorial-treatments-2.png`
 
 Use an exuberant cover image for a photo album, here shown with Roboto Flex
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 #### Voice of the user
 
@@ -1210,17 +1578,29 @@ Express the voice of the user by letting them personalize the appearance of typo
 
 Use customization selectively to frame a user’s mood and make it stand out.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![A text exchange in which one party is responding enthusiastically in extremely large letters.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmadq8d7w-03.png?alt=media>) — 1352×1182, `just m3-spec-images styles/typography` → `.m3-spec-cache/images/styles/typography/editorial-treatments-3.png`
 
 A response with the right type treatment can convey ecstatic emotion. Here, the text is shown in Roboto Flex and PT Serif Caption.
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 #### Bespoke functionality
 
 Editorial treatments can also be used to help express moments of unique functionality within the product experience.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![A slider to adjust bedroom lights. The characters increase in width and weight as the brightness is increased.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmadqb4ho-04.png?alt=media>) — 1352×600, `just m3-spec-images styles/typography` → `.m3-spec-cache/images/styles/typography/editorial-treatments-4.png`
 
 The increase in the bedroom light brightness prompts an algorithmic response in the width and weight axes
+
+<!-- /m3-spec:row -->
 
 ### Editorial treatment best practices
 
@@ -1233,11 +1613,17 @@ These best practices include:
 - Not mixing multiple or clashing styles in the same layout
 - Not mimicking personalization theming
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 ![A UI showing two instances of editorial treatments with consistent styling.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmadqewpk-05.png?alt=media>) — 1004×601, `just m3-spec-images styles/typography` → `.m3-spec-cache/images/styles/typography/editorial-treatments-5.png`
 
 **Do**
 
 Create tokens for editorial treatments to apply them consistently in your product
+
+<!-- m3-spec:cell {"share":1} -->
 
 ![A UI featuring a name in which the first is using a different custom type treatment than the last.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmaeb01ji-06.png?alt=media>) — 1004×601, `just m3-spec-images styles/typography` → `.m3-spec-cache/images/styles/typography/editorial-treatments-6.png`
 
@@ -1245,9 +1631,15 @@ Create tokens for editorial treatments to apply them consistently in your produc
 
 Use caution when mixing different editorial treatments in the same layout. Try to keep them consistent.
 
+<!-- /m3-spec:row -->
+
 ### Use variable axes to make editorial treatments
 
 Adjust variable font axes like weight, grade, width, and optical size to match the font to the feeling. Baseline and emphasized type styles can still be used. Though, editorial treatments shouldn’t be used in labels or just to give information.
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 #### Weight
 
@@ -1257,9 +1649,17 @@ If the typeface is variable, it provides a full, continuous range of stroke thic
 
 [Learn more about weight on Google Fonts](https://fonts.google.com/knowledge/choosing_type/exploring_typefaces_with_multiple_weights_or_grades)
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![Many examples of Roboto Flex weights.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmaeb490s-07.png?alt=media>) — 1352×600, `just m3-spec-images styles/typography` → `.m3-spec-cache/images/styles/typography/editorial-treatments-7.png`
 
 A variable font, Roboto Flex offers a fluid range of weights
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 ![Light text in use as body text.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmadqr5nh-08.png?alt=media>) — 1004×600, `just m3-spec-images styles/typography` → `.m3-spec-cache/images/styles/typography/editorial-treatments-8.png`
 
@@ -1267,11 +1667,19 @@ A variable font, Roboto Flex offers a fluid range of weights
 
 Be careful when using very light weight for body text. Lower-resolution displays can struggle to show thin typography, especially at small sizes. Instead, consider lighter weights at larger font sizes, such as display type.
 
+<!-- m3-spec:cell {"share":1} -->
+
 ![Navigation bar using bold typography for label text, making it challenging to read.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmaebxgxh-09.png?alt=media>) — 1004×600, `just m3-spec-images styles/typography` → `.m3-spec-cache/images/styles/typography/editorial-treatments-9.png`
 
 **Caution**
 
 Excessive weight at smaller sizes can make text harder to read
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 #### Grade
 
@@ -1279,17 +1687,33 @@ Grade is a secondary modifier of a typeface’s optical weight, independent of t
 
 [Learn more about grade on Google Fonts](https://fonts.google.com/knowledge/choosing_type/exploring_typefaces_with_multiple_weights_or_grades)
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![Three ampersands set in Roboto Flex without grade over Roboto Flex with 150 grade.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmadqz6gm-11.png?alt=media>) — 1352×600, `just m3-spec-images styles/typography` → `.m3-spec-cache/images/styles/typography/editorial-treatments-10.png`
 
 Roboto Flex offers a positive grade of 150 and a negative grade of 200
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 ![A light and dark screen each showing the letter B.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmadr3fuu-12.png?alt=media>) — 1004×600, `just m3-spec-images styles/typography` → `.m3-spec-cache/images/styles/typography/editorial-treatments-11.png`
 
 When switching between dark and light mode, the same text may appear heavier despite having the same settings. Consider using a negative grade to counteract this.
 
+<!-- m3-spec:cell {"share":1} -->
+
 ![A list of amenities where the filter chip for “Elevator” and “Cats OK” are selected and have a heavier grade applied.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmaec8aam-13.png?alt=media>) — 1004×600, `just m3-spec-images styles/typography` → `.m3-spec-cache/images/styles/typography/editorial-treatments-12.png`
 
 Grade can change the emphasis without reflowing text
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 #### Width
 
@@ -1299,9 +1723,17 @@ A narrow width allows more characters to fit per line while a wider width may of
 
 [Learn more about width on Google Fonts](https://fonts.google.com/knowledge/glossary/width)
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![The letter ‘N’, set in Roboto Flex, rendered in varying widths.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmaecbedx-14.png?alt=media>) — 1352×600, `just m3-spec-images styles/typography` → `.m3-spec-cache/images/styles/typography/editorial-treatments-13.png`
 
 Roboto Flex offers a fluid range of widths, from 25 to 150
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 ![A bottom navigation bar with four icons using narrow label text under the icons.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmadrfrnd-15.png?alt=media>) — 1004×600, `just m3-spec-images styles/typography` → `.m3-spec-cache/images/styles/typography/editorial-treatments-14.png`
 
@@ -1309,11 +1741,19 @@ Roboto Flex offers a fluid range of widths, from 25 to 150
 
 A thinner width can allow for more characters to fit at small sizes, such as in a label
 
+<!-- m3-spec:cell {"share":1} -->
+
 ![Top app bar with the title best thrift stores in wide type next to three icons.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmaecc80f-16.png?alt=media>) — 1004×600, `just m3-spec-images styles/typography` → `.m3-spec-cache/images/styles/typography/editorial-treatments-15.png`
 
 **Don't**
 
 Since wider styles take up more space, avoid using them for areas with limited space, such as in a top app bar
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 #### Optical size
 
@@ -1323,9 +1763,17 @@ Small size designs focus on enhancing readability, while large size designs can 
 
 [Learn about choosing typefaces that have optical sizes.](https://fonts.google.com/knowledge/choosing_type/choosing_typefaces_that_have_optical_sizes)
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![The word hello at a small optical size overlaid over the word hello at a large optical size.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmaecgvtl-17.png?alt=media>) — 1352×600, `just m3-spec-images styles/typography` → `.m3-spec-cache/images/styles/typography/editorial-treatments-16.png`
 
 The typeface Literata has a continuous range of optical size, from 7pt to 72pt
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 ![The words “massive” and “tiny” with optical sizes that match their type size.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmadru5uv-18.png?alt=media>) — 1004×600, `just m3-spec-images styles/typography` → `.m3-spec-cache/images/styles/typography/editorial-treatments-17.png`
 
@@ -1333,8 +1781,12 @@ The typeface Literata has a continuous range of optical size, from 7pt to 72pt
 
 Use an optical size that matches your type size
 
+<!-- m3-spec:cell {"share":1} -->
+
 ![Two paragraphs of text set with an optical size larger than the type size.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmaechab8-19.png?alt=media>) — 1004×600, `just m3-spec-images styles/typography` → `.m3-spec-cache/images/styles/typography/editorial-treatments-18.png`
 
 **Don't**
 
 Don’t use large optical type sizes at small sizes. Instead use a smaller optical size, if available.
+
+<!-- /m3-spec:row -->

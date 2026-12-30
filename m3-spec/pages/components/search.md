@@ -34,6 +34,10 @@ The status of this component on each platform is on the official page: <https://
 
 Search has a new visual style, motion, and more flexibility for trailing icons. [More on M3 Expressive](https://m3.material.io/blog/building-with-m3-expressive)
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 **February 2025**
 
 Naming
@@ -53,9 +57,13 @@ Supported platforms:
 
 - [Jetpack Compose](https://developer.android.com/reference/kotlin/androidx/compose/material3/package-summary#SearchBar(androidx.compose.material3.SearchBarState,kotlin.Function0,androidx.compose.ui.Modifier,androidx.compose.ui.graphics.Shape,androidx.compose.material3.SearchBarColors,androidx.compose.ui.unit.Dp,androidx.compose.ui.unit.Dp))
 
+<!-- m3-spec:cell {"share":2} -->
+
 Video: A recipe search with “Search recipes” hinted text, “Mexican dishes” is entered, then results appear in a list. — 1352×600, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlb19j2i-GM3%20-%20Search%20Bar%20-%20Overview%2002%20-v2.mp4?alt=media>
 
 The **contained** search style features a persistent, filled search container
+
+<!-- /m3-spec:row -->
 
 ## Specs
 
@@ -78,33 +86,57 @@ Search comes in two styles:
 - Contained: Has an [expressive](https://m3.material.io/blog/building-with-m3-expressive) look and feel. It uses a filled container to separate a search bar from a [list](lists.md#overview) of suggestions or results
 - Divided (baseline): Doesn’t have the latest visual style, motion, or flexibility
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 ![An email inbox search bar in a contained style.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmm17d95o-02-3P.png?alt=media>) — 1004×644, `just m3-spec-images components/search` → `.m3-spec-cache/images/components/search/specs-1.png`
 
 The contained style has a persistent, filled container, expressive motion, and rounded shape
+
+<!-- m3-spec:cell {"share":1} -->
 
 ![An email inbox search bar in a divided style.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmm17dfzg-03-3P.png?alt=media>) — 1004×644, `just m3-spec-images components/search` → `.m3-spec-cache/images/components/search/specs-2.png`
 
 The divided (baseline) style uses a divider to separate the search bar from suggestions and results
 
+<!-- /m3-spec:row -->
+
 #### Layout
 
 Search suggestions and results appear in customizable lists, with two layout options: full-screen and docked. [More on search layouts](search.md#guidelines)
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 ![Full-screen search results with a search bar in the contained style.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmm17dsh8-04-3P.png?alt=media>) — 1004×912, `just m3-spec-images components/search` → `.m3-spec-cache/images/components/search/specs-3.png`
 
 Full-screen layout in the contained style
 
+<!-- m3-spec:cell {"share":1} -->
+
 ![Docked search results with a search bar in the contained style.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmm17e01j-05-3P.png?alt=media>) — 1004×912, `just m3-spec-images components/search` → `.m3-spec-cache/images/components/search/specs-4.png`
 
 Docked layout in the contained style
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 ![Full-screen search results with a search bar in the divided style.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmm17e8r8-06-3P.png?alt=media>) — 1004×912, `just m3-spec-images components/search` → `.m3-spec-cache/images/components/search/specs-5.png`
 
 Full-screen layout in the divided style
 
+<!-- m3-spec:cell {"share":1} -->
+
 ![Docked search results with a search bar in the divided style.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmm17efaq-07-3P.png?alt=media>) — 1004×912, `just m3-spec-images components/search` → `.m3-spec-cache/images/components/search/specs-6.png`
 
 Docked layout in the divided style
+
+<!-- /m3-spec:row -->
 
 | Category | Configuration | M3 Expressive |
 | --- | --- | --- |
@@ -229,6 +261,10 @@ Search includes a search bar and a container for suggestions and results. The co
 5. Input text
 6. Container for search suggestions or results
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 #### Examples
 
 1. With avatar
@@ -236,7 +272,11 @@ Search includes a search bar and a container for suggestions and results. The co
 3. With two trailing icon buttons
 4. With trailing icon button and avatar
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![4 search bars with different trailing elements.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmm17exdj-10-3P.png?alt=media>) — 1352×960, `just m3-spec-images components/search` → `.m3-spec-cache/images/components/search/specs-8.png`
+
+<!-- /m3-spec:row -->
 
 ### Color
 
@@ -296,23 +336,39 @@ Search includes a container for suggestions and results. The container is empty 
 
 #### Search bar
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 ![Search bar with leading and trailing icon size and padding measurements.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmm17ne69-16.png?alt=media>) — 1004×600, `just m3-spec-images components/search` → `.m3-spec-cache/images/components/search/specs-13.png`
 
 Unfocused search bar with leading and trailing icon measurements
+
+<!-- m3-spec:cell {"share":1} -->
 
 ![Search bar with trailing avatar size and padding measurements.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmm17njuh-17.png?alt=media>) — 1004×600, `just m3-spec-images components/search` → `.m3-spec-cache/images/components/search/specs-14.png`
 
 Unfocused search bar with avatar measurements
 
+<!-- /m3-spec:row -->
+
 In M3 Expressive, the search bar expands when focused. The margins change from 24dp to 12dp.
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 ![Unfocused search bar margins of 24dp.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmm17o030-18.png?alt=media>) — 1004×600, `just m3-spec-images components/search` → `.m3-spec-cache/images/components/search/specs-15.png`
 
 Unfocused search bar margin measurements
 
+<!-- m3-spec:cell {"share":1} -->
+
 ![Focused search bar margins of 12dp.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmm17o810-19.png?alt=media>) — 1004×600, `just m3-spec-images components/search` → `.m3-spec-cache/images/components/search/specs-16.png`
 
 Focused search bar margin measurements
+
+<!-- /m3-spec:row -->
 
 | Element | Attribute | Value |
 | --- | --- | --- |
@@ -329,13 +385,21 @@ Focused search bar margin measurements
 
 ##### Contained style
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 ![Full-screen layout size and padding measurements in contained style.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmm17on8b-20.png?alt=media>) — 1004×848, `just m3-spec-images components/search` → `.m3-spec-cache/images/components/search/specs-17.png`
 
 Full-screen search padding and size measurements for contained style
 
+<!-- m3-spec:cell {"share":1} -->
+
 ![Docked layout size and padding measurements in contained style.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmm17oub1-21.png?alt=media>) — 1004×848, `just m3-spec-images components/search` → `.m3-spec-cache/images/components/search/specs-18.png`
 
 Docked search padding and size measurements for contained style
+
+<!-- /m3-spec:row -->
 
 | Element | Attribute | Value |
 | --- | --- | --- |
@@ -352,13 +416,21 @@ Docked search padding and size measurements for contained style
 
 ##### Divided style
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 ![Full-screen layout size and padding measurements in divided style.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmm17p24v-22-3P.png?alt=media>) — 1004×848, `just m3-spec-images components/search` → `.m3-spec-cache/images/components/search/specs-19.png`
 
 Full-screen search padding and size measurements for divided style
 
+<!-- m3-spec:cell {"share":1} -->
+
 ![Docked layout size and padding measurements in divided style.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmm17p7ru-23-3P.png?alt=media>) — 1004×848, `just m3-spec-images components/search` → `.m3-spec-cache/images/components/search/specs-20.png`
 
 Docked search padding and size measurements for divided style
+
+<!-- /m3-spec:row -->
 
 ## Guidelines
 
@@ -368,12 +440,20 @@ When focused, a search bar can show a list of search suggestions. As text is ent
 
 ### Usage
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 Search helps people find information quickly.  
 Use search for products with many items to manage, such as files or messages.
+
+<!-- m3-spec:cell {"share":2} -->
 
 ![Mobile UI shows a search bar at the top of a message inbox.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlfkhcoi-02.png?alt=media>) — 1352×600, `just m3-spec-images components/search` → `.m3-spec-cache/images/components/search/guidelines-1.png`
 
 Search helps people find information in large inboxes like messages or emails
+
+<!-- /m3-spec:row -->
 
 #### Different ways to search
 
@@ -383,17 +463,31 @@ The search entry point is dependent on a product’s needs, and should be easy t
 - [Search app bar](app-bars.md#guidelines): Use this [app bar](app-bars.md#overview) variant when search is the primary, global function
 - Search [icon button](icon-buttons.md#overview): Use when search is a secondary action or not the main focus
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 ![A mobile app with a search bar below the page title.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlfkodgz-03.png?alt=media>) — 656×600, `just m3-spec-images components/search` → `.m3-spec-cache/images/components/search/guidelines-2.png`
 
 Add a **search bar** below a title to search specific content
+
+<!-- m3-spec:cell {"share":1} -->
 
 ![A mobile app with a search app bar.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlfkpcee-04.png?alt=media>) — 656×600, `just m3-spec-images components/search` → `.m3-spec-cache/images/components/search/guidelines-3.png`
 
 For global search, use a persistent **search app bar**, integrated into an app bar
 
+<!-- m3-spec:cell {"share":1} -->
+
 ![A mobile app with a magnifying glass icon on the leading side of the app bar.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlfkq5y2-05.png?alt=media>) — 656×600, `just m3-spec-images components/search` → `.m3-spec-cache/images/components/search/guidelines-4.png`
 
 Use a **search** **icon button** when search is a secondary action
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 #### Focused search
 
@@ -405,15 +499,31 @@ When a search entry point is selected, it opens [focused](../foundations/interac
 
 [More on search states](search.md#specs)
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![Focused search with a list of suggestions on a mobile screen.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlfkz1fo-06.png?alt=media>) — 1352×600, `just m3-spec-images components/search` → `.m3-spec-cache/images/components/search/guidelines-5.png`
 
 When focused, a search bar expands to show search suggestions or results in a list
 
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 If search is the primary action, focused search can be a standalone destination reached from a [navigation bar](navigation-bar.md#overview).
+
+<!-- m3-spec:cell {"share":2} -->
 
 ![Focused search on a mobile screen with a list of suggested contacts.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlfkth1m-07.png?alt=media>) — 1352×640, `just m3-spec-images components/search` → `.m3-spec-cache/images/components/search/guidelines-6.png`
 
 Focused search can be a standalone destination, reached by selecting an item in a navigation bar
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 #### Search suggestions & results
 
@@ -425,34 +535,60 @@ To help people find information quickly, consider adding variety and context, su
 - Avatars or other high-priority items
 - Filter chips to narrow down results
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![Search with suggestions organized in a column, ending with a row of 5 contact avatars with names.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlflqra9-09.png?alt=media>) — 1352×880, `just m3-spec-images components/search` → `.m3-spec-cache/images/components/search/guidelines-7.png`
 
 Include high-priority items like avatars in search suggestions or results
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 #### Gaps
 
 Use gaps to separate a list of suggestions or results into groups.  
 [More on using gaps in lists](lists.md#guidelines)
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![A gap separates the location and calendar list items from people and pets avatars.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlfm1yld-10.png?alt=media>) — 1352×640, `just m3-spec-images components/search` → `.m3-spec-cache/images/components/search/guidelines-8.png`
 
 To separate list items into distinct groups, use a gap
+
+<!-- /m3-spec:row -->
 
 ### Placement
 
 A search bar is typically placed at the top of a screen to remain prominent and accessible. Its location depends on whether search is the primary focus of a product or a secondary action.
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 ![Mobile UI with a search bar directly below a Settings headline.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlfmbc2s-21.png?alt=media>) — 656×600, `just m3-spec-images components/search` → `.m3-spec-cache/images/components/search/guidelines-9.png`
 
 A search bar can be the primary focus of a page
+
+<!-- m3-spec:cell {"share":1} -->
 
 ![Mobile UI with a search bar centered at the top of the screen, above a row of Favorites avatars.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlfmc255-22.png?alt=media>) — 656×600, `just m3-spec-images components/search` → `.m3-spec-cache/images/components/search/guidelines-10.png`
 
 Search bars should usually be placed at the top of the content
 
+<!-- m3-spec:cell {"share":1} -->
+
 ![A photos app with a search icon.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlfmcmiv-23.png?alt=media>) — 656×600, `just m3-spec-images components/search` → `.m3-spec-cache/images/components/search/guidelines-11.png`
 
 Search can be a secondary action
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 #### Focused search layouts
 
@@ -464,13 +600,19 @@ There are two layout options:
 
 [More on adaptive design](search.md#guidelines)
 
+<!-- m3-spec:cell {"share":1} -->
+
 ![Tablet UI shows a list of search results docked below the search bar.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlfmf49n-08.png?alt=media>) — 1312×1200, `just m3-spec-images components/search` → `.m3-spec-cache/images/components/search/guidelines-12.png`
 
 Docked layout on a tablet
 
+<!-- m3-spec:cell {"share":1} -->
+
 ![Mobile UI shows a list of search results filling the screen.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlfmg7bg-07.png?alt=media>) — 1312×1200, `just m3-spec-images components/search` → `.m3-spec-cache/images/components/search/guidelines-13.png`
 
 Full-screen layout on mobile
+
+<!-- /m3-spec:row -->
 
 ### Anatomy
 
@@ -483,6 +625,10 @@ Full-screen layout on mobile
 5. Input text
 6. Container for search suggestions or results
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 #### Search bar container
 
 In the contained style, the search bar container remains the same shape in both the unfocused and focused states. Avoid changing the container behavior.  
@@ -493,26 +639,50 @@ The container’s margins should be:
 
 In the divided (baseline) style, a divider separates the search bar and results.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![Side-by-side comparison of a search container in unfocused and focused states.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlfmu14l-13.png?alt=media>) — 1352×600, `just m3-spec-images components/search` → `.m3-spec-cache/images/components/search/guidelines-15.png`
 
 Search bar containers have persistent, rounded corners
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 ##### Container color
 
 Search bars use the **surface container high** [color role](../styles/color/roles.md). This role applies when the screen background is white or a tonal **surface** color, ensuring the container has clear contrast.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![2 mobile UIs show search bars on white and tonal backgrounds.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlfmvyj4-14.png?alt=media>) — 1352×600, `just m3-spec-images components/search` → `.m3-spec-cache/images/components/search/guidelines-16.png`
 
 Search bars use **surface container high** to provide clear contrast
 
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 Avoid using a **surface container high** color on a **surface container** background. This can cause the search bar to blend in, making it difficult for people to find.  
 To ensure proper contrast, use surface container roles that are more than one step apart.
+
+<!-- m3-spec:cell {"share":2} -->
 
 ![A “surface container high” search bar on a “surface container” background.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlfn371r-15.png?alt=media>) — 1352×600, `just m3-spec-images components/search` → `.m3-spec-cache/images/components/search/guidelines-17.png`
 
 **Caution**
 
 Using a **surface container high** color on a **surface container** background reduces contrast and may affect accessibility
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 #### Icons & icon buttons
 
@@ -523,9 +693,17 @@ The leading side of a search bar should include either:
 - A navigational icon button, such as a menu or arrow
 - A non-functional search icon
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![A search bar on a tablet screen contains a non-functional search icon and a trailing avatar.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlfn8hr6-16.png?alt=media>) — 1352×600, `just m3-spec-images components/search` → `.m3-spec-cache/images/components/search/guidelines-18.png`
 
 A search bar can contain a non-functional search icon
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 ##### Trailing icons
 
@@ -537,17 +715,33 @@ Trailing actions can include:
 - An overflow menu
 - A decorative search icon
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![A search bar with 2 trailing icon buttons: a microphone and an overflow menu.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlfnb1td-17.png?alt=media>) — 1352×600, `just m3-spec-images components/search` → `.m3-spec-cache/images/components/search/guidelines-19.png`
 
 Use a maximum of two trailing icons
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 ![A search bar with a trailing microphone icon and avatar.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlfncrm8-18.png?alt=media>) — 1004×600, `just m3-spec-images components/search` → `.m3-spec-cache/images/components/search/guidelines-20.png`
 
 Combine an avatar with up to one other trailing icon button
 
+<!-- m3-spec:cell {"share":1} -->
+
 ![Focused search with a trailing x icon to clear input text.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlfndiyw-19-VQA.png?alt=media>) — 1004×600, `just m3-spec-images components/search` → `.m3-spec-cache/images/components/search/guidelines-21.png`
 
 Focused search can show an optional **clear** icon to remove input text
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 #### Text
 
@@ -559,11 +753,19 @@ Provide a short description of the information people can search, like **Search 
 
 When a person starts typing, the hinted text is replaced with the input text.
 
+<!-- m3-spec:cell {"share":2} -->
+
 Video: A search bar labeled “Search replies”. “Peanut is entered and “Quick results” appear. — 1352×600, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlfngra0-GM3%20-%20Search%20Bar%20-%20Guidelines%2020%20-%20v02.mp4?alt=media>
 
 Hinted search text is replaced when a search query is entered
 
+<!-- /m3-spec:row -->
+
 ### Adaptive design
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 The search bar position and alignment should scale with the layout, and stay close to the searchable content.  
 In most cases, a search bar should:
@@ -573,9 +775,17 @@ In most cases, a search bar should:
 
 [More on applying layout](../foundations/layout/layout-overview.md)
 
+<!-- m3-spec:cell {"share":2} -->
+
 Video: A search bar keeps its layout region and scales with different window sizes and layouts. — 2704×1280, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlfnplfk-GM3%20-%20Search%20Bar%20-%20Guidelines%2024%20-%20v01.mp4?alt=media>
 
 Keep the search bar close to the content a person can search
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 #### Focused search
 
@@ -586,16 +796,28 @@ When focused, search can switch between showing suggestions or results in a:
 
 [More on search layouts](search.md#specs)
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![Search suggestions in docked and full screen layouts.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlfnv4wh-25.png?alt=media>) — 2048×600, `just m3-spec-images components/search` → `.m3-spec-cache/images/components/search/guidelines-22.png`
 
 1. A docked layout on a large screen
 2. A full-screen layout, the default for compact screens
 
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 Search suggestions or results should swap from full-screen in compact windows to docked in larger [breakpoints](../foundations/layout/breakpoints.md).
+
+<!-- m3-spec:cell {"share":2} -->
 
 Video: Animation shows search suggestions adapting from full-screen on mobile to a docked layout as the window size increases. — 2704×1416, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlfo0cyf-GM3%20-%20Search%20Bar%20-%20Guidelines%2026%20-%20v02.mp4?alt=media>
 
 Search suggestions and results should adapt to fit different breakpoints
+
+<!-- /m3-spec:row -->
 
 ### Behavior
 
@@ -609,13 +831,25 @@ When a search bar is selected, search becomes focused and can:
 
 The **back** icon releases focus, dismisses any suggestions or results, and returns the search bar to its original state.
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 Video: When a search bar is tapped, it becomes focused, and suggestions appear in a list. — 1352×640, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlgr7r58-GM3%20-%20Search%20Bar%20-%20Guidelines%2027%20-%20v02.mp4?alt=media>
 
 When focused, a list of search suggestions can appear
 
+<!-- m3-spec:cell {"share":1} -->
+
 Video: A person searches a photo app. The back icon returns the search bar to its original state. — 1352×640, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlgr95m2-GM3%20-%20Search%20Bar%20-%20Guidelines%2030%20-%20v01.mp4?alt=media>
 
 Focus is released when the back icon is selected
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 #### Scroll
 
@@ -624,9 +858,17 @@ Depending on needs, a search bar can:
 - Scroll away with content, then reappear when a person begins scrolling up
 - Remain fixed at the top of the screen
 
+<!-- m3-spec:cell {"share":2} -->
+
 Video: Scrolling up hides the search bar. It reappears when scrolling down. — 1352×800, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlgrahif-GM3%20-%20Search%20Bar%20-%20Guidelines%2029%20-%20v01.mp4?alt=media>
 
 A search bar can scroll up with content, then reappear when a person scrolls down
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 #### Search results
 
@@ -638,15 +880,31 @@ To execute a search, a person can:
 Search results appear in a [list](lists.md#overview) below the bar, and scroll beneath the bar.  
 For accessibility, focused search needs a clear status indicator that it’s searching content, like a search icon or **Results** label. [More on search accessibility](search.md#accessibility)
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![“Peanut” is the entered search query and the first suggestion in the list.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlgrceqs-32.png?alt=media>) — 1352×640, `just m3-spec-images components/search` → `.m3-spec-cache/images/components/search/guidelines-23.png`
 
 Show search results in a compact, organized list, with an indicator like **Quick results**
 
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 When search results are queried, the input text should remain visible, but not in focus.
+
+<!-- m3-spec:cell {"share":2} -->
 
 Video: “Pla” is entered into the search bar, “Plants” is suggested and selected. — 1352×640, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlgrdhl9-GM3%20-%20Search%20Bar%20-%20Guidelines%2033%20-%20v02.mp4?alt=media>
 
 Search suggestions and results display in a list, and the input text remains visible
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 #### Predictive back
 
@@ -657,9 +915,13 @@ On Android, [predictive back](https://github.com/material-components/material-co
 
 [More predictive back design guidance](https://developer.android.com/guide/navigation/custom-back/predictive-back-gesture)
 
+<!-- m3-spec:cell {"share":2} -->
+
 Video: Swiping left on search causes the Android screen to scale left. — 1352×1984, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlgrejsr-GM3%20-%20Search%20Bar%20-%20Guidelines%2034%20-%20v02.mp4?alt=media>
 
 The search surface and content scale back in the direction of the gesture
+
+<!-- /m3-spec:row -->
 
 ## Accessibility
 
@@ -675,25 +937,43 @@ People should be able to use assistive technology to:
 
 ### Interaction & style
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 #### Autosuggest
 
 When search suggestions and results appear, the screen reader must announce the change. This lets people know list items are available for selection.
+
+<!-- m3-spec:cell {"share":2} -->
 
 ![Hinted search text and autocomplete results on a mobile screen.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlgrjdxa-01.png?alt=media>) — 1352×600, `just m3-spec-images components/search` → `.m3-spec-cache/images/components/search/accessibility-1.png`
 
 Autocomplete results should be announced by the screen reader
 
+<!-- /m3-spec:row -->
+
 ### Initial focus
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 Initial [focus](../foundations/interaction/states.md#applying-states) lands on the first interactive element. This is often a leading [icon button](icon-buttons.md#overview) or [text field](text-fields.md#overview). A leading icon button usually activates search directly or opens a navigation component.
+
+<!-- m3-spec:cell {"share":1} -->
 
 ![Search bar with a focused leading icon.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlgrkpb6-02.png?alt=media>) — 656×600, `just m3-spec-images components/search` → `.m3-spec-cache/images/components/search/accessibility-2.png`
 
 Initial focus can land on a leading icon
 
+<!-- m3-spec:cell {"share":1} -->
+
 ![Search bar with no leading icon. The text field is focused.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlgrl9ca-03.png?alt=media>) — 656×600, `just m3-spec-images components/search` → `.m3-spec-cache/images/components/search/accessibility-3.png`
 
 If there’s no leading icon, focus lands on the text field
+
+<!-- /m3-spec:row -->
 
 ### Keyboard navigation
 
@@ -705,25 +985,49 @@ If there’s no leading icon, focus lands on the text field
 
 ### Labeling elements
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 The hinted search text should be used as the accessibility label describing the search bar.  
 The role for the input field should be:
 
 - Android: **Text field**
 - iOS: **Search field**
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![Search bar with “Label: Search messages” and “Role: Text field”.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlgrql4p-04.png?alt=media>) — 1352×600, `just m3-spec-images components/search` → `.m3-spec-cache/images/components/search/accessibility-4.png`
 
 The accessibility label should match the hinted search text
 
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 Leading and trailing icon buttons should be labeled according to their [accessibility guidance](icon-buttons.md#accessibility).
+
+<!-- m3-spec:cell {"share":2} -->
 
 ![A search bar with accessibility labels for its leading icon button and trailing avatar.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlgrt6xt-05.png?alt=media>) — 1352×600, `just m3-spec-images components/search` → `.m3-spec-cache/images/components/search/accessibility-5.png`
 
 Use icon labels for icon buttons
 
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 Search suggestions and results use the list component. Screen readers automatically announce the results as a list.  
 For accessibility labels, follow the [list accessibility guidelines](lists.md#accessibility).
+
+<!-- m3-spec:cell {"share":2} -->
 
 ![A search bar on mobile, showing search results in a list.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlgrwf25-06.png?alt=media>) — 1352×888, `just m3-spec-images components/search` → `.m3-spec-cache/images/components/search/accessibility-6.png`
 
 Search suggestions and results are created using lists
+
+<!-- /m3-spec:row -->

@@ -27,13 +27,21 @@ The status of this component on each platform is on the official page: <https://
 
 ### Differences from M2
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 - Right-to-left (RTL) language support with left side sheet
 - Color: New color mappings and compatibility with [dynamic color](../styles/color/dynamic.md#choosing-a-source)
 - Shape: Modal side sheets have a 16dp corner radius
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![A modal side sheet showing the 16dp corner radius.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmgalwhrt-02.png?alt=media>) — 1352×636, `just m3-spec-images components/side-sheets` → `.m3-spec-cache/images/components/side-sheets/overview-2.png`
 
 Side sheets have new color mappings to support dynamic color
+
+<!-- /m3-spec:row -->
 
 ## Specs
 
@@ -172,6 +180,10 @@ Modal side sheet padding and size measurements
 
 ### Usage
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 Standard side sheets are supplementary surfaces used mostly in [medium](../foundations/layout/breakpoints.md#medium) to [expanded breakpoints,](../foundations/layout/breakpoints.md#expanded) like tablet and desktop. They provide a consistent and predictable surface for contextual actions and information.  
 Standard side sheets display content that complements the screen’s primary content. They remain visible while people interact with primary content.
 
@@ -180,21 +192,39 @@ Common uses include:
 - Displaying a list of actions that affect the screen’s primary content, such as filters
 - Displaying supplemental content and features
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![Standard side sheet showing supplementary information about a photo.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmeqr6mnd-02.png?alt=media>) — 1352×1004, `just m3-spec-images components/side-sheets` → `.m3-spec-cache/images/components/side-sheets/guidelines-2.png`
 
 Information about a photo in a standard side sheet
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 Modal side sheets are preferred in [compact breakpoints](../foundations/layout/breakpoints.md#compact), like mobile, due to limited screen size.
 
 They can display the same kinds of content as standard side sheets, but must be dismissed in order to interact with the underlying content.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![Modal side sheet showing filter controls.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmeqrab5f-03.png?alt=media>) — 1352×1144, `just m3-spec-images components/side-sheets` → `.m3-spec-cache/images/components/side-sheets/guidelines-3.png`
 
 Modal side sheet with filter controls
 
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 Side sheets have a fixed width and typically span the height of the screen.
 
 Their dimensions depend on how the app’s [layout](https://m3.material.io/m3/pages/understanding-layout/overview) is subdivided into UI regions.
+
+<!-- m3-spec:cell {"share":1} -->
 
 ![A modal sheet at the right of a screen, with the correct inset.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmeqrlvws-04-do.png?alt=media>) — 656×926, `just m3-spec-images components/side-sheets` → `.m3-spec-cache/images/components/side-sheets/guidelines-4.png`
 
@@ -202,11 +232,15 @@ Their dimensions depend on how the app’s [layout](https://m3.material.io/m3/pa
 
 Place side sheets along the edge of the screen, usually on the right side to avoid interference with any navigational components on the left edge. They can be slightly inset by 16dp.
 
+<!-- m3-spec:cell {"share":1} -->
+
 ![A modal side sheet at the right of the screen with the wrong inset.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmeqrngv8-05-don't.png?alt=media>) — 656×926, `just m3-spec-images components/side-sheets` → `.m3-spec-cache/images/components/side-sheets/guidelines-5.png`
 
 **Don't**
 
 Don’t inset a side sheet from the screen edges far beyond the recommended margin. This makes the sheet’s position and scroll behavior unclear, while obscuring primary content.
+
+<!-- /m3-spec:row -->
 
 ### Anatomy
 
@@ -227,23 +261,43 @@ Don’t inset a side sheet from the screen edges far beyond the recommended marg
 6. Action buttons (optional)
 7. Scrim
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 #### Container
 
 Side sheet containers hold all side sheet elements. Their size is determined by the space those elements occupy.  
 The container is the only required element of a side sheet.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![A modal side sheet’s container.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmeqsampe-08.png?alt=media>) — 1352×600, `just m3-spec-images components/side-sheets` → `.m3-spec-cache/images/components/side-sheets/guidelines-8.png`
 
 1. Container
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 #### Back icon button (optional)
 
 [Icon buttons](icon-buttons.md#overview) can provide ways to exit a side sheet or move to a different experience.  
 Because the primary content behind or beside a side sheet is always visible, it’s important to provide affordances for leaving a side sheet and returning to the primary content.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![Back icon button on the upper left of a modal side sheet.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmeqsgqgs-09.png?alt=media>) — 1352×600, `just m3-spec-images components/side-sheets` → `.m3-spec-cache/images/components/side-sheets/guidelines-9.png`
 
 1. Back icon button
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 #### Close icon button (optional)
 
@@ -251,9 +305,17 @@ A close affordance provides a consistent method for dismissing a side sheet.
 
 A close icon button is highly recommended, increases [accessibility](../foundations/overview.md#principles), and makes [focused](../foundations/interaction/states.md#applying-states) side sheets easier to close.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![Close icon button on the upper right of a modal side sheet.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmeqsns8t-10.png?alt=media>) — 1352×600, `just m3-spec-images components/side-sheets` → `.m3-spec-cache/images/components/side-sheets/guidelines-10.png`
 
 1. Close icon button
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 #### Action buttons (optional)
 
@@ -261,9 +323,17 @@ A close icon button is highly recommended, increases [accessibility](../foundati
 
 Use [elevation](../styles/elevation.md#overview), fill, and [tone](../styles/color/system.md#how-the-system-works) to call attention to specific actions.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![Save and cancel buttons at the bottom of a modal side sheet.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmeqsw3fe-11.png?alt=media>) — 1352×600, `just m3-spec-images components/side-sheets` → `.m3-spec-cache/images/components/side-sheets/guidelines-11.png`
 
 1. Action buttons
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 #### Divider (optional)
 
@@ -274,17 +344,29 @@ Use a divider to separate:
 - Action buttons from content
 - User-generated content from system-generated content
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![Horizontal divider on a modal side sheet.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmeqsz2ma-12.png?alt=media>) — 1352×600, `just m3-spec-images components/side-sheets` → `.m3-spec-cache/images/components/side-sheets/guidelines-12.png`
 
 1. Divider
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 #### Content (optional)
 
 Side sheets can display a wide variety of content and [layouts](https://m3.material.io/m3/pages/understanding-layout/overview), ranging from a [list](lists.md#overview) of actions to supplemental content in a tabular layout.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![2 side sheets with different content displayed side by side.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmeqt0pai-13.png?alt=media>) — 1352×600, `just m3-spec-images components/side-sheets` → `.m3-spec-cache/images/components/side-sheets/guidelines-13.png`
 
 Form controls shown in a side sheet for app settings
+
+<!-- /m3-spec:row -->
 
 Video: As a small screen changes to a larger size the modal side sheet transitions to a standard side sheet. — 2056×824, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flw8ytzch-GM3-Components-SideSheets-Guidelines-1-v01.mp4?alt=media>
 
@@ -292,27 +374,49 @@ Modal side sheets on smaller screens can transition to standard side sheets at l
 
 ### Adaptive design
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 Side sheets have a default width, but can be resized depending on the needs of the [layout](https://m3.material.io/m3/pages/understanding-layout/overview).  
 When a standard side sheet opens, the body area shrinks to accommodate the sheet’s width while maintaining a [margin](https://m3.material.io/m3/pages/understanding-layout/spacing#38a538d7-991f-4c39-8449-195d32caf397) on the body’s trailing edge.
+
+<!-- m3-spec:cell {"share":2} -->
 
 Video: Body area of a screen adjusts to accommodate entrance and exit of side sheet. — 1352×640, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flw8yw08l-GM3-Components-SideSheets-Guidelines-2-v01.mp4?alt=media>
 
 Entrance of standard side sheets will cause the body area to adjust and accommodate the new content
 
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 #### RTL language support
 
 In right-to-left (RTL) languages, side sheets should appear on the left edge of the window with all elements reversed.
+
+<!-- m3-spec:cell {"share":2} -->
 
 ![Side sheet along the left edge of a screen. All buttons and icons are reversed.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmeqwb27c-16.png?alt=media>) — 1352×740, `just m3-spec-images components/side-sheets` → `.m3-spec-cache/images/components/side-sheets/guidelines-14.png`
 
 Side sheet elements are reversed in RTL languages
 
+<!-- /m3-spec:row -->
+
 ### Behavior
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 Side sheets can vertically scroll independent of the rest of the UI.
 
 This allows their scroll position and content to persist while the page is scrolled, and vice versa.  
 Side sheets cannot scroll horizontally.
+
+<!-- m3-spec:cell {"share":1} -->
 
 Video: Animation showing a side sheet being scrolled vertically to view all the options. — 654×926, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flw8yz6fq-GM3-Components-SideSheets-Guidelines-3-v01.mp4?alt=media>
 
@@ -320,13 +424,21 @@ Video: Animation showing a side sheet being scrolled vertically to view all the 
 
 Side sheets can vertically scroll internally when their content exceeds the screen height
 
+<!-- m3-spec:cell {"share":1} -->
+
 ![A side sheet appears to scroll horizontally.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flw8z3x56-19_don't.png?alt=media>) — 656×926, `just m3-spec-images components/side-sheets` → `.m3-spec-cache/images/components/side-sheets/guidelines-15.png`
 
 **Don't**
 
 Don’t allow horizontal scrolling or lay out the side sheet in a way that suggests horizontal scrolling. A side sheet’s narrow width leaves limited space to fully view items.
 
+<!-- /m3-spec:row -->
+
 #### Predictive back
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 On Android, a [gesture](../foundations/interaction/gestures.md) called [predictive back](https://github.com/material-components/material-components-android/blob/master/docs/foundations/PredictiveBack.md) allows a person to swipe left or right on the side sheet.
 
@@ -338,9 +450,13 @@ When predictive back is used:
 
 [Find a list of compatible components](../foundations/interaction/gestures.md)
 
+<!-- m3-spec:cell {"share":2} -->
+
 Video: Swiping to go back shows a preview of the previous screen. — 1352×2216, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flw8z7v0k-GM3-Components-SideSheets-Guidelines-4-v02.mp4?alt=media>
 
 Preview of the result of the gestures: release to commit, fling to commit, and cancel
+
+<!-- /m3-spec:row -->
 
 ## Accessibility
 
@@ -350,7 +466,13 @@ People should be able to dismiss the side sheet using assistive technology.
 
 ### Interaction & style
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 Material requires that a close affordance, such as a close [icon button](icon-buttons.md#overview), is always present within a side sheet.
+
+<!-- m3-spec:cell {"share":1} -->
 
 ![Side sheet correctly designed with close icon in upper right corner.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmgamgh0c-01-do.png?alt=media>) — 656×600, `just m3-spec-images components/side-sheets` → `.m3-spec-cache/images/components/side-sheets/accessibility-1.png`
 
@@ -358,15 +480,25 @@ Material requires that a close affordance, such as a close [icon button](icon-bu
 
 A close icon button makes the side sheet easy to dismiss
 
+<!-- m3-spec:cell {"share":1} -->
+
 ![Side sheet incorrectly designed with no close icon button.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmgamhoet-02-don't.png?alt=media>) — 656×600, `just m3-spec-images components/side-sheets` → `.m3-spec-cache/images/components/side-sheets/accessibility-2.png`
 
 **Don't**
 
 Without a close icon button, people can’t predict the opening and closing flow of side sheets, or know if the sheet is transient or permanent
 
+<!-- /m3-spec:row -->
+
 ### Initial focus
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 Actions within a side sheet can be [focused](../foundations/interaction/states.md#applying-states) by tab order using a keyboard or switch control.
+
+<!-- m3-spec:cell {"share":2} -->
 
 ![Side sheet diagram showing the focus order of headline, close, save, cancel.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmgamkh0k-03.png?alt=media>) — 1352×1470, `just m3-spec-images components/side-sheets` → `.m3-spec-cache/images/components/side-sheets/accessibility-3.png`
 
@@ -377,6 +509,8 @@ Visible focus shown on the available actions within a side sheet:
 3. Cancel
 4. Save
 
+<!-- /m3-spec:row -->
+
 ### Keyboard navigation
 
 | Keys | Actions |
@@ -386,8 +520,16 @@ Visible focus shown on the available actions within a side sheet:
 
 ### Labeling
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 The accessibility role for a side sheet is **Dialog**.
+
+<!-- m3-spec:cell {"share":2} -->
 
 ![Side sheet showing the accessibility role as dialog.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmgamoe2t-04.png?alt=media>) — 1352×940, `just m3-spec-images components/side-sheets` → `.m3-spec-cache/images/components/side-sheets/accessibility-4.png`
 
 The role for side sheets is **Dialog**
+
+<!-- /m3-spec:row -->

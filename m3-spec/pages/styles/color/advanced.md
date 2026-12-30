@@ -58,7 +58,13 @@ You can apply colors in places or ways that aren’t provided by default.
 
 ### Combine multiple color schemes
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 Use multiple color schemes in the same app experience, such as a baseline scheme combined with a dynamic content-based scheme.
+
+<!-- m3-spec:cell {"share":2} -->
 
 ![Smart home control screen showing media controls, light controls, and wifi and thermostat controls. Annotation 1 points to the media controls, which are colored in a teal scheme. Annotation 2 points to the remaining controls, colored in a red scheme.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmx6agknp-01.png?alt=media>) — 1352×1152, `just m3-spec-images styles/color/advanced` → `.m3-spec-cache/images/styles/color/advanced/apply-colors-1.png`
 
@@ -66,6 +72,8 @@ This smart home control screen combines two color schemes:
 
 1. A teal content-based color scheme from the local album art, applied to media controls
 2. A red user-generated color scheme from the user's wallpaper, applied to the rest of the UI
+
+<!-- /m3-spec:row -->
 
 #### Why
 
@@ -86,25 +94,43 @@ If your app features content-rich moments, such as a media player, it can enhanc
 - **Limit the number of color source types per screen:** Limit a screen to two color schemes from different source types. Too many color schemes on the same screen may lead to confusion and visual disarray. For example, a baseline or user-generated color scheme can be combined with one type of on-screen content, such as album art.
 - **Don’t replace semantic colors:** Use caution when applying content-based color in places where a semantic color or conventional color meaning is important for usability. For example, a common red error message or a common green positive action shouldn’t be replaced with dynamic content-based color because it may interfere with someone’s understanding.
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 ![Photo options screen in a red theme. Photo editing controls are displayed underneath the photo, and are colored in a teal scheme sourced from the photo.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmx6auo86-02.png?alt=media>) — 656×1056, `just m3-spec-images styles/color/advanced` → `.m3-spec-cache/images/styles/color/advanced/apply-colors-2.png`
 
 When many types of information and actions share a screen, use content-based color to add hierarchy and draw attention to the content. This screen uses a content-based scheme sourced from the photo to draw attention to the photo editing controls.
+
+<!-- m3-spec:cell {"share":1} -->
 
 ![A feed of cards listing different activities. The first card shows an image of a yellow tape cassette, and its UI is colored in a yellow scheme. The second card shows an image of a green plant, and its UI is colored in a green scheme.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmx6aux5h-03.png?alt=media>) — 656×1056, `just m3-spec-images styles/color/advanced` → `.m3-spec-cache/images/styles/color/advanced/apply-colors-3.png`
 
 In lists and collections of repeated items that benefit from differentiation, content-based color can help associate related elements. This helps people quickly distinguish and pair related information, such as a list item and its associated action. In this list of activities, each card is colored with a scheme sourced from its main image.
 
+<!-- m3-spec:cell {"share":1} -->
+
 ![Media control screen where a podcast called Early Aughts is playing. The screen displays a teal colored album art for the podcast. The entire screen is colored in a teal scheme.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmx6avh6w-04.png?alt=media>) — 656×1056, `just m3-spec-images styles/color/advanced` → `.m3-spec-cache/images/styles/color/advanced/apply-colors-4.png`
 
 Full-screen content-based color moments can orient users within a content-driven experience, such as a media control or a purchase flow. This media control screen is colored entirely in a scheme sourced from the in-context album art.
 
+<!-- /m3-spec:row -->
+
 ### Map or remap colors on UI elements
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 You can change a component’s default color mapping, or apply colors to your own custom components.
+
+<!-- m3-spec:cell {"share":2} -->
 
 ![A custom volume slider component next to a design software UI palette displaying a list of color roles. The primary color role is linked to the mute button on the volume slider.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmx6azcoy-06.png?alt=media>) — 1352×1152, `just m3-spec-images styles/color/advanced` → `.m3-spec-cache/images/styles/color/advanced/apply-colors-5.png`
 
 Colors can be remapped on existing Material components, or can be mapped as desired to custom-built components, such as this unique volume slider
+
+<!-- /m3-spec:row -->
 
 #### Why
 
@@ -135,9 +161,15 @@ You can add colors to your scheme to extend the color roles provided by Material
 
 ### Define static colors
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 _Formerly known as custom colors_
 
 You can define additional colors in your scheme that stay static even when other colors dynamically change. When you input a desired reference color, Material will return four derived color roles that align with the design of existing roles in the color scheme.
+
+<!-- m3-spec:cell {"share":2} -->
 
 ![Diagram showing (1) a green circle, with an arrow leading from it to (2) a set of 4 color chips named Success, On Success, Success Container, and On Success Container. Below (3 and 4), the green Success colors are applied to a home control UI.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmx6cgwzu-1.png?alt=media>) — 1352×1150, `just m3-spec-images styles/color/advanced` → `.m3-spec-cache/images/styles/color/advanced/define-new-colors-1.png`
 
@@ -147,6 +179,8 @@ In this example, a static green color called **Success** is defined in addition 
 2. A set of new **Success** color roles derived from the source color
 3. **On success container** color applied to the label text
 4. **Success container** color applied to a card container
+
+<!-- /m3-spec:row -->
 
 #### Why
 
@@ -162,17 +196,31 @@ Use the [Material Theme Builder](https://www.figma.com/community/plugin/10349693
 - Material provides the red **Error** color out of the box as an example of a static color, so you don't need to define your own static color for a semantic red color.
 - If you're using static colors in a dynamic scheme, you can choose to [harmonize your static colors](advanced.md#adjust-existing-colors) to the scheme’s primary color. This will shift your static colors’ hues slightly warmer or cooler for a more harmonious overall appearance, while retaining the semantic meaning associated with the colors’ hue range.
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 ![Green card in a home control UI shown under 3 different color schemes: purple, red, and yellow. In each scheme, the green card color appears slightly shifted to look more harmonious with the overall color.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmx6cq5uf-2.png?alt=media>) — 1004×600, `just m3-spec-images styles/color/advanced` → `.m3-spec-cache/images/styles/color/advanced/define-new-colors-2.png`
 
 Static colors can be harmonized with dynamic color to appear harmonious with the overall color scheme
+
+<!-- m3-spec:cell {"share":1} -->
 
 ![Transit app UI with orange, green, and red color-coded subway lines and icons. The same screen is shown under a purple, red, and yellow scheme. In each screen, the subway line colors appear the same.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmx6cqdrs-3.png?alt=media>) — 1004×600, `just m3-spec-images styles/color/advanced` → `.m3-spec-cache/images/styles/color/advanced/define-new-colors-3.png`
 
 Colors can stay completely static and forgo harmonization if their values are tied to literal sources, such as brand colors or real-world signage
 
+<!-- /m3-spec:row -->
+
 ### Define custom color roles
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 You can define custom color roles in addition to those already existing in the color scheme. By defining these roles the same way Material does (specifying a reference palette, starting tones, and contrast requirements), these roles can achieve colors more specific to your needs while working seamlessly with features such as user-controlled contrast.
+
+<!-- m3-spec:cell {"share":2} -->
 
 ![(1) a palette of Primary color chips in tones labeled 0 to 100, with tone 50 circled. (2) The chosen color against the primary container color, with 3:1 labeled on the border. (3) The chosen color applied to a large weather icon in a weather widget.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmx6ctbq3-4.png?alt=media>) — 1352×1146, `just m3-spec-images styles/color/advanced` → `.m3-spec-cache/images/styles/color/advanced/define-new-colors-4.png`
 
@@ -181,6 +229,8 @@ Example of creating a custom color role:
 1. The primary tonal palette, with tone 50 specified as the **primary graphic** default value
 2. Color swatch showing an accessible 3:1 contrast between **primary graphic** and **primary container**
 3. The **primary graphic** color role is applied in a weather widget against the **primary container**
+
+<!-- /m3-spec:row -->
 
 #### Why
 
@@ -208,13 +258,21 @@ You can control the color algorithm’s output to adjust the appearance of color
 
 You can input colors to define your own baseline scheme.
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 #### Why
 
 You may want to define your own baseline scheme so your app’s colors stay static, such as to reflect your brand colors. By providing your own custom input colors for the primary, secondary, tertiary, and neutral colors in the scheme, Material will provide back the scheme’s regular color roles with values derived from your reference colors.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![Above, a logo of 2 trees featuring dark green, orange, and pale blue colors. Below, each of those colors is show as a circle, with an arrow pointing to a set of chips showing color roles produced from the original color.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmx6d5sk6-01.png?alt=media>) — 1352×1300, `just m3-spec-images styles/color/advanced` → `.m3-spec-cache/images/styles/color/advanced/adjust-existing-colors-1.png`
 
 You can input your own colors to produce a static baseline scheme. In this example, colors from the logo are inputted to produce primary, secondary, and tertiary colors.
+
+<!-- /m3-spec:row -->
 
 #### How
 
@@ -230,9 +288,15 @@ Using the [Material Theme Builder](https://www.figma.com/community/plugin/103496
 
 You can define color algorithm rules to produce your own dynamic scheme.
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 #### Why
 
 Control the appearance of your app’s colors while respecting dynamic color. For example, you may want your app to match a person's wallpaper theme, but appear more vibrant than the default dynamic theme colors.
+
+<!-- m3-spec:cell {"share":2} -->
 
 ![Thumbnail of a red floral wallpaper with 2 arrows leading out of it. 1 leads to a set of red colors chips produced from the wallpaper. 2 points to another set of red color chips, which appear more vibrant than the first.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmx6dd275-02.png?alt=media>) — 1352×816, `just m3-spec-images styles/color/advanced` → `.m3-spec-cache/images/styles/color/advanced/adjust-existing-colors-2.png`
 
@@ -240,6 +304,8 @@ You can define your own dynamic scheme to reflect a person's wallpaper but contr
 
 1. Colors produced dynamically from a red wallpaper following default specs
 2. Colors produced dynamically from the same wallpaper following custom-defined specs
+
+<!-- /m3-spec:row -->
 
 #### How
 
@@ -256,9 +322,15 @@ You can define your own dynamic scheme to reflect a person's wallpaper but contr
 
 You can apply color fidelity to make scheme colors better match your input colors.
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 #### Why
 
 Material scheme colors are mapped to tones (lightness or darkness) to achieve visually accessible color pairings with sufficient contrast between foreground and background elements. In some cases, these tones can prevent colors from appearing as intended, such as when a color is too light to appear vibrant. Color fidelity is a feature that adjusts tones in these cases to produce the intended visual results without harming visual contrast.
+
+<!-- m3-spec:cell {"share":2} -->
 
 ![Above, a dark purple circle with an arrow labeled 1 pointing to a set of color chips, whose colors appear similarly dark. Below, a dark purple circle with an arrow labeled 2 pointing to a set of color chips, whose colors appear lighter.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmx6dk1b9-03.png?alt=media>) — 1352×702, `just m3-spec-images styles/color/advanced` → `.m3-spec-cache/images/styles/color/advanced/adjust-existing-colors-3.png`
 
@@ -266,6 +338,8 @@ Color fidelity adjusts tones in color roles to produce the closest match to your
 
 1. Color roles produced with color fidelity
 2. Color roles produced without color fidelity
+
+<!-- /m3-spec:row -->
 
 #### How
 
@@ -281,11 +355,17 @@ Color fidelity adjusts tones in color roles to produce the closest match to your
 
 In dynamic schemes, you can automatically adjust the hue of static colors so they look better alongside the scheme’s primary color.
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 #### Why
 
 [Static colors](static.md#baseline) may visually clash with a scheme’s dynamically changing colors. To improve visual harmony, Material provides an optional harmonize function that slightly adjusts static colors to look better in dynamic schemes.
 
 Colors that are closer in [hue](system.md#how-the-system-works) appear more pleasing together than colors with hues farther apart. Based on this principle, harmonization adjusts the hue of static colors, making them closer to the hue of the scheme’s primary color.
+
+<!-- m3-spec:cell {"share":2} -->
 
 ![Diagram comparing static colors in an app to harmonized static colors.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmx6duicp-04.png?alt=media>) — 1352×1240, `just m3-spec-images styles/color/advanced` → `.m3-spec-cache/images/styles/color/advanced/adjust-existing-colors-4.png`
 
@@ -295,11 +375,21 @@ Colors that are closer in [hue](system.md#how-the-system-works) appear more plea
   3. Static orange
 2. When harmonized, those static colors change hue, moving closer to the primary color on the color wheel. The resulting colors appear more visually pleasing together because they are closer in hue.
 
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 To preserve the semantic meaning of static colors, such as a red to communicate errors, harmonization limits the amount that a color’s hue can change. Harmonized colors will become warmer or cooler in hue without appearing like another type of color.
+
+<!-- m3-spec:cell {"share":2} -->
 
 ![Diagram showing the limited range of harmonized hues.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmx6dwvln-05.png?alt=media>) — 1352×416, `just m3-spec-images styles/color/advanced` → `.m3-spec-cache/images/styles/color/advanced/adjust-existing-colors-5.png`
 
 To preserve the semantic meaning of colors, harmonization limits the amount that a color’s hue can change. For example, a red color (1) can become cooler (2) or warmer (3) in hue, but will not appear purple or orange.
+
+<!-- /m3-spec:row -->
 
 #### How
 

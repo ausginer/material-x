@@ -17,13 +17,21 @@ With the baseline color scheme, end-users see:
 
 - An accessible UI with static colors
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 ![Mobile screenshot of music app.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmx82qg1v-5.png?alt=media>) — 656×900, `just m3-spec-images styles/color/static` → `.m3-spec-cache/images/styles/color/static/baseline-1.png`
 
 Music app with the static baseline color scheme
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![Tablet screenshot of a news app.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmx82qlgm-6.png?alt=media>) — 1352×900, `just m3-spec-images styles/color/static` → `.m3-spec-cache/images/styles/color/static/baseline-2.png`
 
 News app with the static baseline color scheme
+
+<!-- /m3-spec:row -->
 
 ### Baseline colors
 

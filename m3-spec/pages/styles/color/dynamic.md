@@ -23,6 +23,10 @@ Both types of dynamic color are accessible and personalized, so deciding which t
 
 ### User-generated color
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 Choose a user-generated color source if:
 
 - Your users would benefit from a personalized experience that's tested well
@@ -30,11 +34,19 @@ Choose a user-generated color source if:
 
 [More on user-generated color](dynamic.md#user-generated-source)
 
+<!-- m3-spec:cell {"share":1} -->
+
 ![Thumbnail of a floral red wallpaper with a line pointing to an app screen with a red color scheme.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flnc8u840-01.png?alt=media>) — 1004×1208, `just m3-spec-images styles/color/dynamic` → `.m3-spec-cache/images/styles/color/dynamic/choosing-a-source-1.png`
 
 An app colored with a dynamic user-generated scheme sourced from the user's red wallpaper.
 
+<!-- /m3-spec:row -->
+
 ### Content-based color
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 Choose a content-based color source if:
 
@@ -45,16 +57,26 @@ Choose a content-based color source if:
 
 [More on content-based color](dynamic.md#content-based-source)
 
+<!-- m3-spec:cell {"share":1} -->
+
 ![A thumbnail of a teal album art with a line pointing to an app screen with a teal color scheme.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgm3sandbox%2Fimages%2Fln4j2i04-02.png?alt=media>) — 1004×1208, `just m3-spec-images styles/color/dynamic` → `.m3-spec-cache/images/styles/color/dynamic/choosing-a-source-2.png`
 
 An app colored with a dynamic content-based scheme sourced from the in-app album art.
 
+<!-- /m3-spec:row -->
+
 ### Multiple color sources
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 Choose to use multiple color sources if:
 
 - Your product requirements meet multiple criteria above
 - You don't mind doing a bit of advanced customization
+
+<!-- m3-spec:cell {"share":1} -->
 
 ![Thumbnail of green plants with a line (1) indicating green edit buttons in a photo app. Thumbnail of red wallpaper with a line (2) indicating red share buttons in the same photo app.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgm3sandbox%2Fimages%2Fln4j3qu9-03.png?alt=media>) — 1004×1208, `just m3-spec-images styles/color/dynamic` → `.m3-spec-cache/images/styles/color/dynamic/choosing-a-source-3.png`
 
@@ -62,6 +84,8 @@ An app colored with schemes from multiple sources.
 
 1. Content-based color sourced from the in-app photo
 2. User-generated color sourced from the user's wallpaper
+
+<!-- /m3-spec:row -->
 
 ## User-generated source
 
@@ -72,17 +96,27 @@ An app colored with schemes from multiple sources.
 - Their apps and system UI change to a color pulled from their device wallpaper
 - A product that looks personalized
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 ![Mobile screenshot of Google Photos](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fm4k2c1o5-4.png?alt=media>) — 656×1230, `just m3-spec-images styles/color/dynamic` → `.m3-spec-cache/images/styles/color/dynamic/user-generated-source-1.png`
 
 Dynamic color in a work app
+
+<!-- m3-spec:cell {"share":1} -->
 
 ![Mobile screenshot of Gmail in light theme.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fm4k2c5u0-5.png?alt=media>) — 656×1230, `just m3-spec-images styles/color/dynamic` → `.m3-spec-cache/images/styles/color/dynamic/user-generated-source-2.png`
 
 Dynamic color in a work app
 
+<!-- m3-spec:cell {"share":1} -->
+
 ![Mobile screenshot of Gmail.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fm4k2caip-6.png?alt=media>) — 656×1230, `just m3-spec-images styles/color/dynamic` → `.m3-spec-cache/images/styles/color/dynamic/user-generated-source-3.png`
 
 Dynamic color in a work app
+
+<!-- /m3-spec:row -->
 
 ### Design with user-generated color
 
