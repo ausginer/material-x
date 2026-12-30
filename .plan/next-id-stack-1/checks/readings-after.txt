@@ -1,0 +1,22 @@
+Read 2026-12-30 in slot o, after the repair. No reading reserved a number. The ledger's highest number was repo:RD-283.
+
+$ node .plan/next-id-stack-1/probes/dry-run.ts 59f6dbdb5 repo:RD
+repo:RD-284
+exit 0
+
+$ node .plan/next-id-stack-1/probes/dry-run.ts 59f6dbdb5 drag:DRD
+drag:DRD-84
+exit 0
+
+$ node .plan/next-id-stack-1/probes/dry-run.ts 59f6dbdb5 drag:DRO
+drag:DRO-24
+exit 0
+
+$ node .plan/next-id-stack-1/probes/dry-run.ts 59f6dbdb5 drag:DRI
+drag:DRI-23
+exit 0
+
+$ node .plan/next-id-stack-1/probes/dry-run.ts 59f6dbdb5 drag:DRD --kill-grep
+git grep failed, so nothing is reserved
+
+exit 1

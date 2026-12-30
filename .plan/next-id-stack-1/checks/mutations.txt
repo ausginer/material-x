@@ -1,0 +1,16 @@
+Read 2026-12-30 in slot o, at 59f6dbdb5, with the 25 rows of .scripts/records/next-id.node.test.ts.
+Each change of next-id.ts was taken back alone. Without a mutation, 25 passed, twice.
+
+the maximum is computed from arguments again
+     × should hand out the next number of a family with 200,000 numbers (#1282) 3046ms
+AssertionError: expected { out: '', …(1) } to deeply equal { out: 'repo:RD-200001\n', err: '' }
++ RangeError: Maximum call stack size exceeded
+      Tests  1 failed | 24 passed (25)
+the output is limited to 64 MiB again
+     × should read the last branch when the headings of all branches exceed 64 MiB (#1282) 3831ms
+AssertionError: expected '' to be 'repo:RD-16\n' // Object.is equality
+      Tests  1 failed | 24 passed (25)
+a git that didn't end by itself has the status 1 again
+     × should reserve nothing when git is stopped while it reads the branches (#1282) 902ms
+AssertionError: expected +0 to be 1 // Object.is equality
+      Tests  1 failed | 24 passed (25)

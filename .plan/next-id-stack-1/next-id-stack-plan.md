@@ -34,7 +34,7 @@ One architect session does the whole unit, as [`agent-workflow.md`](../../.agent
 
 ## Witnesses
 
-#1282 has them. The rows are in `next-id.node.test.ts`. Each of the three changes, taken back alone, fails its own row.
+#1282 has them. The rows are in `next-id.node.test.ts`. Each of the three changes, taken back alone, fails its own row ([the reading](checks/mutations.txt)). After the repair, the script gives the next number of each family on this repository, and refuses when `git grep` is stopped ([the reading](checks/readings-after.txt)).
 
 ## The work
 
