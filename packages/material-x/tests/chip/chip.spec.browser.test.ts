@@ -558,6 +558,121 @@ describe.each(CHIPS)('$tag $name press spring (E4)', (testCase) => {
   });
 });
 
+/**
+ * The `md.comp.chips` token of each value that a chip draws in each state
+ * (`RD-287` properties 3, 6 and 7). The other rows compare a chip with its own
+ * package, so these rows compare the package with Material's tokens.
+ */
+const SOURCES: Readonly<
+  Record<string, Readonly<Record<string, Readonly<Record<string, string>>>>>
+> = {
+  common: {
+    default: {
+      'container.elevation': 'container.elevation',
+      'container.height': 'container.height',
+      'container.shape': 'unselected.container.shape',
+      'container.shape.pressed': 'pressed.container.shape',
+      'focused.indicator.color': 'focused.indicator.color',
+      'focused.state-layer.opacity': 'focused.state-layer.opacity',
+      'label-text.color': 'unselected.label-text.color',
+      'leading-icon.color': 'unselected.leading-icon.color',
+      'leading-icon.size': 'leading-icon.size',
+      'outline.color': 'unselected.outline.color',
+      'outline.width': 'unselected.outline.width',
+      'state-layer.color': 'unselected.state-layer.color',
+      'state-layer.opacity': 'state-layer.opacity',
+    },
+    hovered: {
+      'container.elevation': 'hovered.container.elevation',
+      'state-layer.opacity': 'hovered.state-layer.opacity',
+    },
+    pressed: {
+      'container.elevation': 'container.elevation',
+      'state-layer.opacity': 'pressed.state-layer.opacity',
+    },
+    disabled: {
+      'container.elevation': 'container.elevation',
+      'label-text.color': 'disabled.label-text.color',
+      'label-text.opacity': 'disabled.label-text.opacity',
+      'leading-icon.color': 'disabled.leading-icon.color',
+      'leading-icon.opacity': 'disabled.leading-icon.opacity',
+      'outline.color': 'unselected.disabled.outline.color',
+      'outline.opacity': 'unselected.disabled.outline.opacity',
+    },
+  },
+  'filter-chip': {
+    'selected.default': {
+      'container.color': 'selected.container.color',
+      'label-text.color': 'selected.label-text.color',
+      'leading-icon.color': 'selected.leading-icon.color',
+      'outline.width': 'selected.outline.width',
+      'state-layer.color': 'selected.state-layer.color',
+    },
+    'selected.hovered': {
+      'container.elevation': 'hovered.container.elevation',
+    },
+    'selected.disabled': {
+      'container.color': 'selected.disabled.container.color',
+      'container.opacity': 'selected.disabled.container.opacity',
+    },
+  },
+  'filter-chip.elevated': {
+    default: {
+      'container.color': 'filter.elevated.unselected.container.color',
+      'container.elevation': 'filter.elevated.container.elevation',
+      'outline.width': 'filter.elevated.unselected.outline.width',
+    },
+    hovered: {
+      'container.elevation': 'filter.elevated.hovered.container.elevation',
+    },
+    disabled: {
+      'container.color': 'selected.disabled.container.color',
+      'container.opacity': 'selected.disabled.container.opacity',
+      'container.elevation': 'container.elevation',
+    },
+    'selected.default': {
+      'container.color': 'selected.container.color',
+      'container.elevation': 'filter.elevated.container.elevation',
+    },
+  },
+  'input-chip': {
+    default: {
+      'avatar.size': 'avatar.size',
+      'trailing-icon.color': 'unselected.trailing-icon.color',
+      'trailing-icon.size': 'trailing-icon.size',
+    },
+    disabled: {
+      'avatar.opacity': 'disabled.avatar.opacity',
+      'trailing-icon.color': 'disabled.trailing-icon.color',
+      'trailing-icon.opacity': 'disabled.trailing-icon.opacity',
+    },
+  },
+};
+
+describe.each([
+  ['filter-chip', 'common'],
+  ['filter-chip', 'filter-chip'],
+  ['filter-chip.elevated', 'filter-chip.elevated'],
+  ['input-chip', 'common'],
+  ['input-chip', 'input-chip'],
+] as const)('%s values of the %s table (E9, E10, E11)', (contract, table) => {
+  it.each(Object.entries(SOURCES[table]!))(
+    'should take each %s value from md.comp.chips',
+    async (state, sources) => {
+      const names = Object.keys(sources);
+      const sourceNames = Object.values(sources).map(
+        (name) => `md.comp.chips.${name}`,
+      );
+      const drawn = await tokens(contract, state, ...names);
+      const given = await material(...sourceNames);
+
+      expect(names.map((name) => [name, String(drawn[name])])).toEqual(
+        names.map((name, index) => [name, String(given[sourceNames[index]!])]),
+      );
+    },
+  );
+});
+
 describe.each(CHIPS)('$tag $name label (C2)', (testCase) => {
   it('should draw the label text type', async () => {
     const values = await tokens(

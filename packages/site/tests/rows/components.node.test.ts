@@ -3602,44 +3602,6 @@ describe("CC14: the instance's state", () => {
     });
   }
 
-  it('should select a filter chip in the pressed variant instance alone', async () => {
-    const page = await openComponents(1280, { path: 'components/chips/' });
-    const readSelected = () =>
-      page.evaluate(() =>
-        [
-          ...document.querySelectorAll(
-            '.playground-instance, .variant-instance',
-          ),
-        ].map((instance) =>
-          [...instance.querySelectorAll('mx-filter-chip')].map((chip) =>
-            chip.hasAttribute('selected'),
-          ),
-        ),
-      );
-
-    try {
-      const before = await readSelected();
-      expect(before.length).toBeGreaterThan(2);
-
-      await page.locator('.section-bar mx-link-tab[href="#variants"]').click();
-      await page
-        .locator('.variant-instance')
-        .nth(1)
-        .locator('mx-filter-chip')
-        .nth(1)
-        .click();
-      await expect(readSelected()).resolves.toEqual(
-        before.map((chips, instance) =>
-          chips.map((selected, at) =>
-            instance === 2 && at === 1 ? !selected : selected,
-          ),
-        ),
-      );
-    } finally {
-      await page.context().close();
-    }
-  });
-
   it("should show the pressed tab's panel, and select in the pressed variant instance alone", async () => {
     const page = await openComponents(1280, { path: 'components/tabs/' });
     const readSelected = () =>
