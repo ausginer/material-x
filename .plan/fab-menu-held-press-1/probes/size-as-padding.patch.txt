@@ -1,0 +1,14 @@
+diff --git a/packages/material-x/src/fab-menu/styles/default/main.styles.css b/packages/material-x/src/fab-menu/styles/default/main.styles.css
+index 632db5176..ae562bcad 100644
+--- a/packages/material-x/src/fab-menu/styles/default/main.styles.css
++++ b/packages/material-x/src/fab-menu/styles/default/main.styles.css
+@@ -152,7 +152,8 @@
+     inset-inline-end: 0;
+     pointer-events: auto;
+     transition:
+-      --_fab-menu-button-open var(--_fab-menu-spatial-duration)
++      padding var(--_fab-menu-spatial-duration) var(--_fab-menu-spatial-easing),
++      border-radius var(--_fab-menu-spatial-duration)
+         var(--_fab-menu-spatial-easing),
+       background-color var(--_fab-menu-effects-duration)
+         var(--_fab-menu-effects-easing),

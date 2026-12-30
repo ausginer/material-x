@@ -1,0 +1,49 @@
+import { it } from 'vitest';
+import { nextFrame } from '../browser.ts';
+import {
+  CORNER,
+  SIX_LABELS,
+  markup,
+  open,
+  partsOf,
+  render,
+  resume,
+  settle,
+  setWindow,
+  stopAt,
+} from './fab-menu.fixtures.ts';
+
+// Where the items are scrolled to after an opening during closing.
+it.each(
+  ['top', 'end'].flatMap((from) =>
+    [true, false].map((held) => [from, held] as const),
+  ),
+)('scrolled to the %s, closing held %s', async (from, held) => {
+  await setWindow(400, 260);
+  const parts = await render(
+    markup(`size="large" style="${CORNER}"`, SIX_LABELS),
+  );
+  await open(parts);
+  const end = parts.list.scrollHeight - parts.list.clientHeight;
+  if (from === 'top') {
+    parts.list.scrollTop = 0;
+  }
+  await nextFrame();
+  parts.fab.click();
+  if (held) {
+    stopAt(parts, 100);
+  }
+  await nextFrame();
+  const shown = parts.layer.matches(':popover-open');
+  const left = parts.list.scrollTop;
+  parts.fab.click();
+  const sync = parts.list.scrollTop;
+  if (held) {
+    resume(parts);
+  }
+  await nextFrame();
+  await settle(parts);
+  console.log(
+    `PROBE from ${from} closing held ${held} | layer shown ${shown} | scroll before ${left}, after the click ${sync}, at the end ${parts.list.scrollTop} of ${end}`,
+  );
+});

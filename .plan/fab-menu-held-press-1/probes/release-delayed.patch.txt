@@ -1,0 +1,51 @@
+diff --git a/packages/material-x/tests/fab-menu/fab-menu.browser.test.ts b/packages/material-x/tests/fab-menu/fab-menu.browser.test.ts
+index 235f0435d..461761c30 100644
+--- a/packages/material-x/tests/fab-menu/fab-menu.browser.test.ts
++++ b/packages/material-x/tests/fab-menu/fab-menu.browser.test.ts
+@@ -146,6 +146,12 @@ const WAYS: ReadonlyArray<
+   ],
+ ];
+
++let requests = 0;
++let DELAY = 0;
++async function lastInput(): Promise<void> {
++  await new Promise((r) => { setTimeout(r, DELAY + requests * 0); });
++}
++
+ afterEach(() => {
+   document.documentElement.removeAttribute('dir');
+ });
+@@ -1874,6 +1880,7 @@ describe('mx-fab-menu motion', () => {
+           // the release starts another one with the motion of the size.
+           await expect.poll(() => levelOf(parts)).toBeLessThan(7);
+           holdStarts(parts);
++          await lastInput();
+           await commands.pointerRelease();
+         },
+       ],
+@@ -1886,6 +1893,7 @@ describe('mx-fab-menu motion', () => {
+           holdStarts(parts);
+           await commands.pointerPress(...pointOn(parts));
+           await commands.pointerRelease();
++          await lastInput();
+           await hoverAway();
+         },
+       ],
+@@ -1893,13 +1901,14 @@ describe('mx-fab-menu motion', () => {
+
+     it.each(
+       ORDERS.flatMap(([order, rest, act]) =>
+-        (['large', 'regular'] as const).map(
+-          (size) => [size, order, rest, act] as const,
+-        ),
++        [0,300,400,600,800].flatMap((d) => (['large', 'regular'] as const).map(
++          (size) => [size, order, rest, act, d] as const,
++        )),
+       ),
+     )(
+       'should have no step in the size and shape of a %s button when %s',
+-      async (size, _order, rest, act) => {
++      async (size, _order, rest, act, d) => {
++        DELAY = d;
+         onTestFinished(hoverAway);
+         const parts = await render(markup(`size="${size}" style="${CORNER}"`));
