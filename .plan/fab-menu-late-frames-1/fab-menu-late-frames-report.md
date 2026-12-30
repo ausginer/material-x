@@ -19,7 +19,7 @@ The runs are in [checks/witnesses.txt](checks/witnesses.txt).
 | The whole file, without a pause or a mutation | 214 pass | 214 pass | 214 pass |
 
 - **Before the repair, nine of the eleven failed in one run** and two passed: _showModal() in an item's click under reduced motion_ and _should end when it closes before a frame has drawn it_. Both failed in each of two more runs. The pause starts a little after the wait does, so a closing can probably end before it.
-- **Property 1's pause** is made by the architect's [script](probes/withhold-frames.mjs.txt) with [this change of the rows](probes/withhold-in-repaired-rows.patch.txt). The script stops WebKit's UI process only.
+- **Property 1's pause** is made by the architect's [script](probes/withhold-frames.mjs.txt) with [this change of the rows](probes/withhold-in-repaired-rows.patch.txt). The change applies at `d58ed8344`, as does the one with the pause [before the last input](probes/withhold-before-the-last-input.patch.txt), and not after the fifth wait got its old limit back. The script stops WebKit's UI process only.
 
 ## Limits
 

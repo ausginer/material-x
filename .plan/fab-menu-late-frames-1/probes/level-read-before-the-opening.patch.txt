@@ -9,3 +9,4 @@ index 58cdde1ba..89ba4a7ba 100644
 +    getComputedStyle(fab).getPropertyValue('--_level');
      // A press gives a button no focus in Safari.
      fab.focus({ preventScroll: true });
+ 
