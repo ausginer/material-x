@@ -1,0 +1,413 @@
+The mutations of the recheck of #1241's merge with #1255, at 2f3dd097c, 2026-12-30. probes/recheck-3.mjs, one edit for each mutation, reverted after its run.
+
+== chromium, the tabs ask their children, and not their slot
+Test Files  1 failed | 6 passed (7)
+Tests  2 failed | 427 passed (429)
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:566 > mx-tabs indicator motion > should start no motion when the selected tab's slot attribute moves it to another mx-tabs and the page selects another tab in one task (#1218)
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:566 > mx-tabs indicator motion > should start no motion when the selected tab's slot attribute moves it to another mx-link-tabs and the page selects another tab in one task (#1218)
+AssertionError: expected [ true, [ CSSTransition{} ], 24 ] to deeply equal [ true, [], 32.640625 ]
+
+== chromium, the tabs start a motion from any drawn tab
+Test Files  1 failed | 6 passed (7)
+Tests  4 failed | 425 passed (429)
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:542 > mx-tabs indicator motion > should start no motion when the page moves the selected tab to another mx-tabs and selects another tab in one task (#1218)
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:542 > mx-tabs indicator motion > should start no motion when the page moves the selected tab to another mx-link-tabs and selects another tab in one task (#1218)
+AssertionError: expected [ Array(3) ] to deeply equal [ true, [], 43.359375 ]
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:566 > mx-tabs indicator motion > should start no motion when the selected tab's slot attribute moves it to another mx-tabs and the page selects another tab in one task (#1218)
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:566 > mx-tabs indicator motion > should start no motion when the selected tab's slot attribute moves it to another mx-link-tabs and the page selects another tab in one task (#1218)
+AssertionError: expected [ true, [ CSSTransition{} ], 24 ] to deeply equal [ true, [], 32.640625 ]
+
+== chromium, the tabs leave a running motion when the drawn tab left
+Test Files  1 failed | 6 passed (7)
+Tests  1 failed | 428 passed (429)
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:758 > mx-tabs indicator motion > a former tab without a box > should draw the indicator in place when the page removes the former tab and selects a tab again during its own motion
+AssertionError: expected [ { …(2) }, { …(2) }, { …(2) }, …(17) ] to deeply equal []
+
+== chromium, the indicator's first read is gone
+Test Files  7 passed (7)
+Tests  429 passed (429)
+
+== chromium, a read keeps a drawn that has left the bar
+Test Files  1 failed | 6 passed (7)
+Tests  2 failed | 427 passed (429)
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:447 > mx-tabs indicator motion > mx-tabs and the tab that a frame drew last (#1233) > should draw the indicator in place when the page removed the drawn tab and put it back unselected
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:447 > mx-tabs indicator motion > mx-link-tabs and the tab that a frame drew last (#1233) > should draw the indicator in place when the page removed the drawn tab and put it back unselected
+AssertionError: expected true to be false // Object.is equality
+
+== chromium, a read keeps a latest that has left the bar
+Test Files  1 failed | 6 passed (7)
+Tests  2 failed | 427 passed (429)
+FAIL tests/tabs/tabs.browser.test.ts:532 > the first frame of a scrollable mx-tabs > should show a selected tab that the page appends in the task in which it selected another and removed it
+FAIL tests/tabs/tabs.browser.test.ts:532 > the first frame of a scrollable mx-link-tabs > should show a selected tab that the page appends in the task in which it selected another and removed it
+AssertionError: expected [ +0, 1018 ] to deeply equal [ +0, +0 ]
+
+== chromium, a selection starts no motion
+Test Files  1 failed | 6 passed (7)
+Tests  43 failed | 386 passed (429)
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:138 > mx-tabs indicator motion > should move the indicator from the former tab's place and width in expressive.fast-spatial's duration
+TypeError: Cannot read properties of undefined (reading 'pause')
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:162 > mx-tabs indicator motion > should move it again when the page selects another tab during the motion
+TypeError: Cannot read properties of undefined (reading 'pause')
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:175 > mx-tabs indicator motion > should move it from the former tab when the page selects a tab again during its own motion
+TypeError: Cannot read properties of undefined (reading 'pause')
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:195 > mx-tabs indicator motion > should move it from the tab that the page selected last, also after the page hid the former tab before it deselected it
+TypeError: Cannot read properties of undefined (reading 'pause')
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:284 > mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page selects a third tab
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:284 > mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page deselects the first tab a frame later and selects a third
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:284 > mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page deselects the first tab two frames before the append and selects a third
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:284 > mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page selects the first tab again
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:284 > mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page selects a third tab
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:284 > mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page deselects the first tab a frame later and selects a third
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:284 > mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page deselects the first tab two frames before the append and selects a third
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:284 > mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page selects the first tab again
+TypeError: Cannot read properties of undefined (reading 'pause')
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:329 > mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the first tab when the page deselects the first tab, appends a selected one and selects a third in one task
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:329 > mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the first tab when the page appends a selected tab, deselects the first and selects a third in one task
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:329 > mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the first tab when the page deselects the first tab, inserts a selected one before the others and selects a third in one task
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:329 > mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the first tab when the page deselects the first tab and appends a selected one, and selects a third before a frame is drawn
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:329 > mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the first tab when the page deselects the first tab, appends a selected one and selects a third in one task
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:329 > mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the first tab when the page appends a selected tab, deselects the first and selects a third in one task
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:329 > mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the first tab when the page deselects the first tab, inserts a selected one before the others and selects a third in one task
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:329 > mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the first tab when the page deselects the first tab and appends a selected one, and selects a third before a frame is drawn
+TypeError: Cannot read properties of undefined (reading 'pause')
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:345 > mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from a selected tab that the page inserts before the others
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:345 > mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from a selected tab that the page inserts before the others
+TypeError: Cannot read properties of undefined (reading 'pause')
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:356 > mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page removed the first tab in place of deselecting it
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:356 > mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page removed the first tab in place of deselecting it
+TypeError: Cannot read properties of undefined (reading 'pause')
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:367 > mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the first tab when the appended, selected tab is hidden
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:367 > mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the first tab when the appended, selected tab is hidden
+TypeError: Cannot read properties of undefined (reading 'pause')
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:378 > mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the first tab when the appended tab is unselected
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:378 > mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the first tab when the appended tab is unselected
+TypeError: Cannot read properties of undefined (reading 'pause')
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:477 > mx-tabs indicator motion > mx-tabs and the tab that a frame drew last (#1233) > should move the indicator from the first tab of a new container once a frame has drawn it
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:477 > mx-tabs indicator motion > mx-link-tabs and the tab that a frame drew last (#1233) > should move the indicator from the first tab of a new container once a frame has drawn it
+TypeError: Cannot read properties of undefined (reading 'pause')
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:494 > mx-tabs indicator motion > mx-tabs and the tab that a frame drew last (#1233) > should move the indicator from a tab that the page selected, left and selected again
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:494 > mx-tabs indicator motion > mx-link-tabs and the tab that a frame drew last (#1233) > should move the indicator from a tab that the page selected, left and selected again
+TypeError: Cannot read properties of undefined (reading 'pause')
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:519 > mx-tabs indicator motion > mx-tabs and the tab that a frame drew last (#1233) > should move the indicator from the tab at 0, which the markup of a declarative root has selected, when the page selects a third in the task of the upgrade
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:519 > mx-tabs indicator motion > mx-tabs and the tab that a frame drew last (#1233) > should move the indicator from the tab at 3, which the markup of a declarative root has selected, when the page selects a third in the task of the upgrade
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:519 > mx-tabs indicator motion > mx-link-tabs and the tab that a frame drew last (#1233) > should move the indicator from the tab at 0, which the markup of a declarative root has selected, when the page selects a third in the task of the upgrade
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:519 > mx-tabs indicator motion > mx-link-tabs and the tab that a frame drew last (#1233) > should move the indicator from the tab at 3, which the markup of a declarative root has selected, when the page selects a third in the task of the upgrade
+TypeError: Cannot read properties of undefined (reading 'pause')
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:627 > mx-tabs indicator motion > secondary tabs in a primary tab’s panel, after the motion > should draw the indicator in place when the primary tab is selected again
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:627 > mx-tabs indicator motion > secondary tabs in a primary tab’s panel, during the motion > should draw the indicator in place when the primary tab is selected again
+Error: Test timed out in 15000ms.
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:690 > mx-tabs indicator motion > should draw the indicator of mx-tabs in place when its panel is hidden once the motion has started, and it returns 3 frames later
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:690 > mx-tabs indicator motion > should draw the indicator of mx-tabs in place when its container is removed once the motion has started, and it returns 0 frames later
+Error: Test timed out in 15000ms.
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:758 > mx-tabs indicator motion > a former tab without a box > should draw the indicator in place when the page removes the former tab and selects a tab again during its own motion
+TypeError: Cannot read properties of undefined (reading 'pause')
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:773 > mx-tabs indicator motion > a former tab without a box > should draw the indicator in place when the page selects a tab again during its own motion, after the container has read that the former tab is gone
+TypeError: Cannot read properties of undefined (reading 'pause')
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:863 > mx-tabs indicator motion > tabs in a <details> > should draw the indicator in place when the page selects a tab again while it is closed, during the tab’s own motion
+TypeError: Cannot read properties of undefined (reading 'pause')
+
+== chromium, a selection always counts as drawn
+Test Files  1 failed | 6 passed (7)
+Tests  5 failed | 424 passed (429)
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:423 > mx-tabs indicator motion > mx-tabs and the tab that a frame drew last (#1233) > should draw the indicator in place when the page selects the first tab and then a third in one task, where none was selected
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:423 > mx-tabs indicator motion > mx-link-tabs and the tab that a frame drew last (#1233) > should draw the indicator in place when the page selects the first tab and then a third in one task, where none was selected
+AssertionError: expected true to be false // Object.is equality
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:464 > mx-tabs indicator motion > mx-tabs and the tab that a frame drew last (#1233) > should start no motion when the page selects another tab and the drawn one again in one task
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:464 > mx-tabs indicator motion > mx-link-tabs and the tab that a frame drew last (#1233) > should start no motion when the page selects another tab and the drawn one again in one task
+AssertionError: expected true to be false // Object.is equality
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:789 > mx-tabs indicator motion > a former tab without a box > should draw the indicator in place when the former tab is hidden and the page selects two tabs in one task
+AssertionError: expected [ { shift: -75.140625, …(1) }, …(20) ] to deeply equal []
+
+== chromium, no drawn item: the indicator is left as it is
+Test Files  1 failed | 6 passed (7)
+Tests  1 failed | 428 passed (429)
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:773 > mx-tabs indicator motion > a former tab without a box > should draw the indicator in place when the page selects a tab again during its own motion, after the container has read that the former tab is gone
+AssertionError: expected [ { …(2) }, { …(2) }, { …(2) }, …(19) ] to deeply equal []
+
+== chromium, mine: the slot is asked without its forwarded slots
+Test Files  7 passed (7)
+Tests  429 passed (429)
+
+== chromium, the release runs the former parent's update
+Test Files  2 failed | 5 passed (7)
+Tests  2 failed | 427 passed (429)
+FAIL tests/parent-child.browser.test.ts:266 > a child that leaves its parent and what only that parent gave > should still be the active option of an open select that it leaves for another and returns to in one task (#1218)
+AssertionError: expected [ [ [ …(1) ], …(1) ], [ [], null ] ] to deeply equal [ [ [ …(1) ], …(1) ], …(1) ]
+FAIL tests/core/utils/useChildContext.browser.test.ts:204 > useChildContext > should update the former parent of a moved child once (#1218)
+AssertionError: expected [ [ …(1) ], [ …(1) ] ] to deeply equal [ [ …(1) ] ]
+
+== firefox, the tabs ask their children, and not their slot
+Test Files  1 failed | 6 passed (7)
+Tests  2 failed | 420 passed | 7 skipped (429)
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:566 > mx-tabs indicator motion > should start no motion when the selected tab's slot attribute moves it to another mx-tabs and the page selects another tab in one task (#1218)
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:566 > mx-tabs indicator motion > should start no motion when the selected tab's slot attribute moves it to another mx-link-tabs and the page selects another tab in one task (#1218)
+AssertionError: expected [ true, [ CSSTransition{} ], 24 ] to deeply equal [ true, [], 32.633331298828125 ]
+
+== firefox, the tabs start a motion from any drawn tab
+Test Files  1 failed | 6 passed (7)
+Tests  4 failed | 418 passed | 7 skipped (429)
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:542 > mx-tabs indicator motion > should start no motion when the page moves the selected tab to another mx-tabs and selects another tab in one task (#1218)
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:542 > mx-tabs indicator motion > should start no motion when the page moves the selected tab to another mx-link-tabs and selects another tab in one task (#1218)
+AssertionError: expected [ true, [ CSSTransition{} ], …(1) ] to deeply equal [ true, [], 43.350006103515625 ]
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:566 > mx-tabs indicator motion > should start no motion when the selected tab's slot attribute moves it to another mx-tabs and the page selects another tab in one task (#1218)
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:566 > mx-tabs indicator motion > should start no motion when the selected tab's slot attribute moves it to another mx-link-tabs and the page selects another tab in one task (#1218)
+AssertionError: expected [ true, [ CSSTransition{} ], 24 ] to deeply equal [ true, [], 32.633331298828125 ]
+
+== firefox, the tabs leave a running motion when the drawn tab left
+Test Files  1 failed | 6 passed (7)
+Tests  1 failed | 421 passed | 7 skipped (429)
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:758 > mx-tabs indicator motion > a former tab without a box > should draw the indicator in place when the page removes the former tab and selects a tab again during its own motion
+AssertionError: expected [ …(16) ] to deeply equal []
+
+== firefox, the indicator's first read is gone
+Test Files  7 passed (7)
+Tests  422 passed | 7 skipped (429)
+
+== firefox, a read keeps a drawn that has left the bar
+Test Files  1 failed | 6 passed (7)
+Tests  2 failed | 420 passed | 7 skipped (429)
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:447 > mx-tabs indicator motion > mx-tabs and the tab that a frame drew last (#1233) > should draw the indicator in place when the page removed the drawn tab and put it back unselected
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:447 > mx-tabs indicator motion > mx-link-tabs and the tab that a frame drew last (#1233) > should draw the indicator in place when the page removed the drawn tab and put it back unselected
+AssertionError: expected true to be false // Object.is equality
+
+== firefox, a read keeps a latest that has left the bar
+Test Files  1 failed | 6 passed (7)
+Tests  2 failed | 420 passed | 7 skipped (429)
+FAIL tests/tabs/tabs.browser.test.ts:532 > the first frame of a scrollable mx-tabs > should show a selected tab that the page appends in the task in which it selected another and removed it
+FAIL tests/tabs/tabs.browser.test.ts:532 > the first frame of a scrollable mx-link-tabs > should show a selected tab that the page appends in the task in which it selected another and removed it
+AssertionError: expected [ +0, 1017 ] to deeply equal [ +0, +0 ]
+
+== firefox, a selection starts no motion
+Test Files  1 failed | 6 passed (7)
+Tests  43 failed | 379 passed | 7 skipped (429)
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:138 > mx-tabs indicator motion > should move the indicator from the former tab's place and width in expressive.fast-spatial's duration
+TypeError: can't access property "pause", animation is undefined
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:162 > mx-tabs indicator motion > should move it again when the page selects another tab during the motion
+TypeError: can't access property "pause", animation is undefined
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:175 > mx-tabs indicator motion > should move it from the former tab when the page selects a tab again during its own motion
+TypeError: can't access property "pause", animation is undefined
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:195 > mx-tabs indicator motion > should move it from the tab that the page selected last, also after the page hid the former tab before it deselected it
+TypeError: can't access property "pause", animation is undefined
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:284 > mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page selects a third tab
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:284 > mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page deselects the first tab a frame later and selects a third
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:284 > mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page deselects the first tab two frames before the append and selects a third
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:284 > mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page selects the first tab again
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:284 > mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page selects a third tab
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:284 > mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page deselects the first tab a frame later and selects a third
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:284 > mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page deselects the first tab two frames before the append and selects a third
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:284 > mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page selects the first tab again
+TypeError: can't access property "pause", animation is undefined
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:329 > mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the first tab when the page deselects the first tab, appends a selected one and selects a third in one task
+TypeError: can't access property "pause", animation is undefined
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:329 > mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the first tab when the page appends a selected tab, deselects the first and selects a third in one task
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:329 > mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the first tab when the page deselects the first tab, inserts a selected one before the others and selects a third in one task
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:329 > mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the first tab when the page deselects the first tab and appends a selected one, and selects a third before a frame is drawn
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:329 > mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the first tab when the page deselects the first tab, appends a selected one and selects a third in one task
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:329 > mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the first tab when the page appends a selected tab, deselects the first and selects a third in one task
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:329 > mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the first tab when the page deselects the first tab, inserts a selected one before the others and selects a third in one task
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:329 > mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the first tab when the page deselects the first tab and appends a selected one, and selects a third before a frame is drawn
+TypeError: can't access property "pause", animation is undefined
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:345 > mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from a selected tab that the page inserts before the others
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:345 > mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from a selected tab that the page inserts before the others
+TypeError: can't access property "pause", animation is undefined
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:356 > mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page removed the first tab in place of deselecting it
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:356 > mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page removed the first tab in place of deselecting it
+TypeError: can't access property "pause", animation is undefined
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:367 > mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the first tab when the appended, selected tab is hidden
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:367 > mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the first tab when the appended, selected tab is hidden
+TypeError: can't access property "pause", animation is undefined
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:378 > mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the first tab when the appended tab is unselected
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:378 > mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the first tab when the appended tab is unselected
+TypeError: can't access property "pause", animation is undefined
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:477 > mx-tabs indicator motion > mx-tabs and the tab that a frame drew last (#1233) > should move the indicator from the first tab of a new container once a frame has drawn it
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:477 > mx-tabs indicator motion > mx-link-tabs and the tab that a frame drew last (#1233) > should move the indicator from the first tab of a new container once a frame has drawn it
+TypeError: can't access property "pause", animation is undefined
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:494 > mx-tabs indicator motion > mx-tabs and the tab that a frame drew last (#1233) > should move the indicator from a tab that the page selected, left and selected again
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:494 > mx-tabs indicator motion > mx-link-tabs and the tab that a frame drew last (#1233) > should move the indicator from a tab that the page selected, left and selected again
+TypeError: can't access property "pause", animation is undefined
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:519 > mx-tabs indicator motion > mx-tabs and the tab that a frame drew last (#1233) > should move the indicator from the tab at 0, which the markup of a declarative root has selected, when the page selects a third in the task of the upgrade
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:519 > mx-tabs indicator motion > mx-tabs and the tab that a frame drew last (#1233) > should move the indicator from the tab at 3, which the markup of a declarative root has selected, when the page selects a third in the task of the upgrade
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:519 > mx-tabs indicator motion > mx-link-tabs and the tab that a frame drew last (#1233) > should move the indicator from the tab at 0, which the markup of a declarative root has selected, when the page selects a third in the task of the upgrade
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:519 > mx-tabs indicator motion > mx-link-tabs and the tab that a frame drew last (#1233) > should move the indicator from the tab at 3, which the markup of a declarative root has selected, when the page selects a third in the task of the upgrade
+TypeError: can't access property "pause", animation is undefined
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:627 > mx-tabs indicator motion > secondary tabs in a primary tab’s panel, after the motion > should draw the indicator in place when the primary tab is selected again
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:627 > mx-tabs indicator motion > secondary tabs in a primary tab’s panel, during the motion > should draw the indicator in place when the primary tab is selected again
+Error: Test timed out in 15000ms.
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:690 > mx-tabs indicator motion > should draw the indicator of mx-tabs in place when its panel is hidden once the motion has started, and it returns 3 frames later
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:690 > mx-tabs indicator motion > should draw the indicator of mx-tabs in place when its container is removed once the motion has started, and it returns 0 frames later
+Error: Test timed out in 15000ms.
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:758 > mx-tabs indicator motion > a former tab without a box > should draw the indicator in place when the page removes the former tab and selects a tab again during its own motion
+TypeError: can't access property "pause", animation is undefined
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:773 > mx-tabs indicator motion > a former tab without a box > should draw the indicator in place when the page selects a tab again during its own motion, after the container has read that the former tab is gone
+TypeError: can't access property "pause", animation is undefined
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:863 > mx-tabs indicator motion > tabs in a <details> > should draw the indicator in place when the page selects a tab again while it is closed, during the tab’s own motion
+TypeError: can't access property "pause", animation is undefined
+
+== firefox, a selection always counts as drawn
+Test Files  1 failed | 6 passed (7)
+Tests  5 failed | 417 passed | 7 skipped (429)
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:423 > mx-tabs indicator motion > mx-tabs and the tab that a frame drew last (#1233) > should draw the indicator in place when the page selects the first tab and then a third in one task, where none was selected
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:423 > mx-tabs indicator motion > mx-link-tabs and the tab that a frame drew last (#1233) > should draw the indicator in place when the page selects the first tab and then a third in one task, where none was selected
+AssertionError: expected true to be false // Object.is equality
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:464 > mx-tabs indicator motion > mx-tabs and the tab that a frame drew last (#1233) > should start no motion when the page selects another tab and the drawn one again in one task
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:464 > mx-tabs indicator motion > mx-link-tabs and the tab that a frame drew last (#1233) > should start no motion when the page selects another tab and the drawn one again in one task
+AssertionError: expected true to be false // Object.is equality
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:789 > mx-tabs indicator motion > a former tab without a box > should draw the indicator in place when the former tab is hidden and the page selects two tabs in one task
+AssertionError: expected [ { …(2) }, { …(2) }, { …(2) }, …(14) ] to deeply equal []
+
+== firefox, no drawn item: the indicator is left as it is
+Test Files  1 failed | 6 passed (7)
+Tests  1 failed | 421 passed | 7 skipped (429)
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:773 > mx-tabs indicator motion > a former tab without a box > should draw the indicator in place when the page selects a tab again during its own motion, after the container has read that the former tab is gone
+AssertionError: expected [ …(22) ] to deeply equal []
+
+== firefox, mine: the slot is asked without its forwarded slots
+Test Files  7 passed (7)
+Tests  422 passed | 7 skipped (429)
+
+== firefox, the release runs the former parent's update
+Test Files  2 failed | 5 passed (7)
+Tests  2 failed | 420 passed | 7 skipped (429)
+FAIL tests/parent-child.browser.test.ts:266 > a child that leaves its parent and what only that parent gave > should still be the active option of an open select that it leaves for another and returns to in one task (#1218)
+AssertionError: expected [ [ [ …(1) ], …(1) ], [ [], null ] ] to deeply equal [ [ [ …(1) ], …(1) ], …(1) ]
+FAIL tests/core/utils/useChildContext.browser.test.ts:204 > useChildContext > should update the former parent of a moved child once (#1218)
+AssertionError: expected [ [ …(1) ], [ …(1) ] ] to deeply equal [ [ …(1) ] ]
+
+== webkit, the tabs ask their children, and not their slot
+Test Files  1 failed | 6 passed (7)
+Tests  2 failed | 415 passed | 12 skipped (429)
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:566 > mx-tabs indicator motion > should start no motion when the selected tab's slot attribute moves it to another mx-tabs and the page selects another tab in one task (#1218)
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:566 > mx-tabs indicator motion > should start no motion when the selected tab's slot attribute moves it to another mx-link-tabs and the page selects another tab in one task (#1218)
+AssertionError: expected [ true, [ CSSTransition{} ], 24 ] to deeply equal [ true, [], 32.640625 ]
+
+== webkit, the tabs start a motion from any drawn tab
+Test Files  1 failed | 6 passed (7)
+Tests  4 failed | 413 passed | 12 skipped (429)
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:542 > mx-tabs indicator motion > should start no motion when the page moves the selected tab to another mx-tabs and selects another tab in one task (#1218)
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:542 > mx-tabs indicator motion > should start no motion when the page moves the selected tab to another mx-link-tabs and selects another tab in one task (#1218)
+AssertionError: expected [ Array(3) ] to deeply equal [ true, [], 43.359375 ]
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:566 > mx-tabs indicator motion > should start no motion when the selected tab's slot attribute moves it to another mx-tabs and the page selects another tab in one task (#1218)
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:566 > mx-tabs indicator motion > should start no motion when the selected tab's slot attribute moves it to another mx-link-tabs and the page selects another tab in one task (#1218)
+AssertionError: expected [ true, [ CSSTransition{} ], 24 ] to deeply equal [ true, [], 32.640625 ]
+
+== webkit, the tabs leave a running motion when the drawn tab left
+Test Files  1 failed | 6 passed (7)
+Tests  1 failed | 416 passed | 12 skipped (429)
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:758 > mx-tabs indicator motion > a former tab without a box > should draw the indicator in place when the page removes the former tab and selects a tab again during its own motion
+AssertionError: expected [ { …(2) }, { …(2) }, { …(2) }, …(19) ] to deeply equal []
+
+== webkit, the indicator's first read is gone
+Test Files  1 failed | 6 passed (7)
+Tests  1 failed | 416 passed | 12 skipped (429)
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:758 > mx-tabs indicator motion > a former tab without a box > should draw the indicator in place when the page removes the former tab and selects a tab again during its own motion
+AssertionError: expected [ { …(2) }, { …(2) }, { …(2) }, …(18) ] to deeply equal []
+
+== webkit, a read keeps a drawn that has left the bar
+Test Files  1 failed | 6 passed (7)
+Tests  2 failed | 415 passed | 12 skipped (429)
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:447 > mx-tabs indicator motion > mx-tabs and the tab that a frame drew last (#1233) > should draw the indicator in place when the page removed the drawn tab and put it back unselected
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:447 > mx-tabs indicator motion > mx-link-tabs and the tab that a frame drew last (#1233) > should draw the indicator in place when the page removed the drawn tab and put it back unselected
+AssertionError: expected true to be false // Object.is equality
+
+== webkit, a read keeps a latest that has left the bar
+Test Files  1 failed | 6 passed (7)
+Tests  2 failed | 415 passed | 12 skipped (429)
+FAIL tests/tabs/tabs.browser.test.ts:532 > the first frame of a scrollable mx-tabs > should show a selected tab that the page appends in the task in which it selected another and removed it
+FAIL tests/tabs/tabs.browser.test.ts:532 > the first frame of a scrollable mx-link-tabs > should show a selected tab that the page appends in the task in which it selected another and removed it
+AssertionError: expected [ +0, 1018 ] to deeply equal [ +0, +0 ]
+
+== webkit, a selection starts no motion
+Test Files  1 failed | 6 passed (7)
+Tests  43 failed | 374 passed | 12 skipped (429)
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:138 > mx-tabs indicator motion > should move the indicator from the former tab's place and width in expressive.fast-spatial's duration
+TypeError: undefined is not an object (evaluating 'animation.pause')
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:162 > mx-tabs indicator motion > should move it again when the page selects another tab during the motion
+TypeError: undefined is not an object (evaluating 'animation.pause')
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:175 > mx-tabs indicator motion > should move it from the former tab when the page selects a tab again during its own motion
+TypeError: undefined is not an object (evaluating 'animation.pause')
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:195 > mx-tabs indicator motion > should move it from the tab that the page selected last, also after the page hid the former tab before it deselected it
+TypeError: undefined is not an object (evaluating 'animation.pause')
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:284 > mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page selects a third tab
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:284 > mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page deselects the first tab a frame later and selects a third
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:284 > mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page deselects the first tab two frames before the append and selects a third
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:284 > mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page selects the first tab again
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:284 > mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page selects a third tab
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:284 > mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page deselects the first tab a frame later and selects a third
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:284 > mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page deselects the first tab two frames before the append and selects a third
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:284 > mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page selects the first tab again
+TypeError: undefined is not an object (evaluating 'animation.pause')
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:329 > mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the first tab when the page deselects the first tab, appends a selected one and selects a third in one task
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:329 > mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the first tab when the page appends a selected tab, deselects the first and selects a third in one task
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:329 > mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the first tab when the page deselects the first tab, inserts a selected one before the others and selects a third in one task
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:329 > mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the first tab when the page deselects the first tab and appends a selected one, and selects a third before a frame is drawn
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:329 > mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the first tab when the page deselects the first tab, appends a selected one and selects a third in one task
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:329 > mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the first tab when the page appends a selected tab, deselects the first and selects a third in one task
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:329 > mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the first tab when the page deselects the first tab, inserts a selected one before the others and selects a third in one task
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:329 > mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the first tab when the page deselects the first tab and appends a selected one, and selects a third before a frame is drawn
+TypeError: undefined is not an object (evaluating 'animation.pause')
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:345 > mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from a selected tab that the page inserts before the others
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:345 > mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from a selected tab that the page inserts before the others
+TypeError: undefined is not an object (evaluating 'animation.pause')
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:356 > mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page removed the first tab in place of deselecting it
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:356 > mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page removed the first tab in place of deselecting it
+TypeError: undefined is not an object (evaluating 'animation.pause')
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:367 > mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the first tab when the appended, selected tab is hidden
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:367 > mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the first tab when the appended, selected tab is hidden
+TypeError: undefined is not an object (evaluating 'animation.pause')
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:378 > mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the first tab when the appended tab is unselected
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:378 > mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the first tab when the appended tab is unselected
+TypeError: undefined is not an object (evaluating 'animation.pause')
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:477 > mx-tabs indicator motion > mx-tabs and the tab that a frame drew last (#1233) > should move the indicator from the first tab of a new container once a frame has drawn it
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:477 > mx-tabs indicator motion > mx-link-tabs and the tab that a frame drew last (#1233) > should move the indicator from the first tab of a new container once a frame has drawn it
+TypeError: undefined is not an object (evaluating 'animation.pause')
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:494 > mx-tabs indicator motion > mx-tabs and the tab that a frame drew last (#1233) > should move the indicator from a tab that the page selected, left and selected again
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:494 > mx-tabs indicator motion > mx-link-tabs and the tab that a frame drew last (#1233) > should move the indicator from a tab that the page selected, left and selected again
+TypeError: undefined is not an object (evaluating 'animation.pause')
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:519 > mx-tabs indicator motion > mx-tabs and the tab that a frame drew last (#1233) > should move the indicator from the tab at 0, which the markup of a declarative root has selected, when the page selects a third in the task of the upgrade
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:519 > mx-tabs indicator motion > mx-tabs and the tab that a frame drew last (#1233) > should move the indicator from the tab at 3, which the markup of a declarative root has selected, when the page selects a third in the task of the upgrade
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:519 > mx-tabs indicator motion > mx-link-tabs and the tab that a frame drew last (#1233) > should move the indicator from the tab at 0, which the markup of a declarative root has selected, when the page selects a third in the task of the upgrade
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:519 > mx-tabs indicator motion > mx-link-tabs and the tab that a frame drew last (#1233) > should move the indicator from the tab at 3, which the markup of a declarative root has selected, when the page selects a third in the task of the upgrade
+TypeError: undefined is not an object (evaluating 'animation.pause')
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:627 > mx-tabs indicator motion > secondary tabs in a primary tab’s panel, after the motion > should draw the indicator in place when the primary tab is selected again
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:627 > mx-tabs indicator motion > secondary tabs in a primary tab’s panel, during the motion > should draw the indicator in place when the primary tab is selected again
+Error: Test timed out in 15000ms.
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:690 > mx-tabs indicator motion > should draw the indicator of mx-tabs in place when its panel is hidden once the motion has started, and it returns 3 frames later
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:690 > mx-tabs indicator motion > should draw the indicator of mx-tabs in place when its container is removed once the motion has started, and it returns 0 frames later
+Error: Test timed out in 15000ms.
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:758 > mx-tabs indicator motion > a former tab without a box > should draw the indicator in place when the page removes the former tab and selects a tab again during its own motion
+TypeError: undefined is not an object (evaluating 'animation.pause')
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:773 > mx-tabs indicator motion > a former tab without a box > should draw the indicator in place when the page selects a tab again during its own motion, after the container has read that the former tab is gone
+TypeError: undefined is not an object (evaluating 'animation.pause')
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:863 > mx-tabs indicator motion > tabs in a <details> > should draw the indicator in place when the page selects a tab again while it is closed, during the tab’s own motion
+TypeError: undefined is not an object (evaluating 'animation.pause')
+
+== webkit, a selection always counts as drawn
+Test Files  1 failed | 6 passed (7)
+Tests  5 failed | 412 passed | 12 skipped (429)
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:423 > mx-tabs indicator motion > mx-tabs and the tab that a frame drew last (#1233) > should draw the indicator in place when the page selects the first tab and then a third in one task, where none was selected
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:423 > mx-tabs indicator motion > mx-link-tabs and the tab that a frame drew last (#1233) > should draw the indicator in place when the page selects the first tab and then a third in one task, where none was selected
+AssertionError: expected true to be false // Object.is equality
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:464 > mx-tabs indicator motion > mx-tabs and the tab that a frame drew last (#1233) > should start no motion when the page selects another tab and the drawn one again in one task
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:464 > mx-tabs indicator motion > mx-link-tabs and the tab that a frame drew last (#1233) > should start no motion when the page selects another tab and the drawn one again in one task
+AssertionError: expected true to be false // Object.is equality
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:789 > mx-tabs indicator motion > a former tab without a box > should draw the indicator in place when the former tab is hidden and the page selects two tabs in one task
+AssertionError: expected [ { shift: -75.140625, …(1) }, …(20) ] to deeply equal []
+
+== webkit, no drawn item: the indicator is left as it is
+Test Files  1 failed | 6 passed (7)
+Tests  1 failed | 416 passed | 12 skipped (429)
+FAIL tests/tabs/tabs-reduced-motion.browser.test.ts:773 > mx-tabs indicator motion > a former tab without a box > should draw the indicator in place when the page selects a tab again during its own motion, after the container has read that the former tab is gone
+AssertionError: expected [ { …(2) }, { …(2) }, { …(2) }, …(19) ] to deeply equal []
+
+== webkit, mine: the slot is asked without its forwarded slots
+Test Files  7 passed (7)
+Tests  417 passed | 12 skipped (429)
+
+== webkit, the release runs the former parent's update
+Test Files  2 failed | 5 passed (7)
+Tests  2 failed | 415 passed | 12 skipped (429)
+FAIL tests/parent-child.browser.test.ts:266 > a child that leaves its parent and what only that parent gave > should still be the active option of an open select that it leaves for another and returns to in one task (#1218)
+AssertionError: expected [ [ [ …(1) ], …(1) ], [ [], null ] ] to deeply equal [ [ [ …(1) ], …(1) ], …(1) ]
+FAIL tests/core/utils/useChildContext.browser.test.ts:204 > useChildContext > should update the former parent of a moved child once (#1218)
+AssertionError: expected [ [ …(1) ], [ …(1) ] ] to deeply equal [ [ …(1) ] ]
+

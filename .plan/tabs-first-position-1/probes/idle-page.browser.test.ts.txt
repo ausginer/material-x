@@ -1,0 +1,47 @@
+// It also logs what the observers of the container report, as "class width (width of the box now)".
+// A page that asks for no frame, in WebKit: in a task of its own, the page selects a tab of a drawn,
+// scrollable bar, leaves it and appends a selected one, and nothing asks for a frame in the next 300ms. "idle" is read
+// then, and "asked" after the probe has asked for two frames. It ran as a file of
+// packages/material-x/tests/tabs/, with Vitest's JSON reporter, which prints each test's `meta`.
+import { it } from 'vitest';
+import { nextPaint } from '../browser.ts';
+import { barOf, createTab, createTabs, cutOf, nextTask } from './tabs.fixtures.ts';
+
+for (const kind of ['link-tabs'] as const) {
+  it(kind, { timeout: 280_000 }, async ({ task }) => {
+    const tally: Record<string, number> = {};
+    let log: string[] = [];
+    const Native = globalThis.ResizeObserver;
+    globalThis.ResizeObserver = class extends Native {
+      constructor(callback: ResizeObserverCallback) {
+        super((entries, self) => {
+          const [entry] = entries;
+          const now = Math.round(entry!.target.getBoundingClientRect().width);
+          log.push((entry!.target.className || entry!.target.localName) + ' ' + Math.round(entry!.contentRect.width) + ' (box ' + now + ')');
+          callback(entries, self);
+        });
+      }
+    };
+    for (let i = 0; i < 120; i++) {
+      const { tabs, items } = await createTabs({ kind, labels: Array.from({ length: 20 }, (_, n) => 'Tab ' + n), layout: 'scrollable', width: 400 });
+      await nextPaint();
+      await nextTask();
+      const added = createTab(kind, 'Added');
+      added.toggleAttribute('selected', true);
+      items[10]!.toggleAttribute('selected', true);
+      items[10]!.toggleAttribute('selected', false);
+      log = [];
+      tabs.append(added);
+      await new Promise((resolve) => { setTimeout(resolve, 300); });
+      const read = () => 'bar at ' + Math.round(barOf(tabs).scrollLeft) + ', cut off by ' + cutOf(tabs, added).join('/');
+      const seen = log.join(', ') || 'no report';
+      const inIdle = read();
+      log = [];
+      await nextPaint();
+      const reading = 'idle: ' + inIdle + ' [' + seen + '] | asked: ' + read() + ' [' + log.join(', ') + ']';
+      tally[reading] = (tally[reading] ?? 0) + 1;
+      tabs.remove();
+    }
+    (task.meta as Record<string, unknown>)['reading'] = tally;
+  });
+}
