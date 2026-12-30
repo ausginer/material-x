@@ -1,0 +1,43 @@
+import { it } from 'vitest';
+import { commands } from 'vitest/browser';
+import '../../src/fab/fab.ts';
+import { nextFrame } from '../browser.ts';
+import { hoverAway } from '../tooltip/tooltip.fixtures.ts';
+import { CORNER, markup, open, partsOf, settle } from './fab-menu.fixtures.ts';
+
+// How the level of the button moves in the frames after the release of a press
+// that was held for `ms`. 6 is at rest and pressed, 8 is hovered.
+const sleep = async (ms: number) => await new Promise((resolve) => { setTimeout(resolve, ms); });
+
+it.each(
+  (['a closed FAB menu', 'an open FAB menu', 'mx-fab alone'] as const).flatMap((what) =>
+    [0, 100, 300, 600].flatMap((ms) => [1, 2, 3].map((n) => [what, ms, n] as const)),
+  ),
+)('%s, held %s ms, %s', async (what, ms, n) => {
+  await hoverAway();
+  document.body.innerHTML = what === 'mx-fab alone' ? `<mx-fab style="${CORNER}"></mx-fab>` : markup();
+  await nextFrame();
+  const menu = document.querySelector('mx-fab-menu');
+  const parts = menu ? partsOf(menu) : null;
+  const fab = parts?.fab ?? document.querySelector('mx-fab')!.shadowRoot!.querySelector('button')!;
+  if (what === 'an open FAB menu') { await open(parts!); await hoverAway(); await settle(parts!); }
+  const { right, top } = fab.getBoundingClientRect();
+  const levels: number[] = [];
+  let released = -1;
+  let runs = 0;
+  fab.addEventListener('pointerup', () => { released = levels.length; });
+  fab.addEventListener('transitionrun', (event) => { if (event.propertyName === '--_level' && released >= 0) runs += 1; });
+  let going = true;
+  const drawn = (async () => { while (going) { await nextFrame(); levels.push(Number(Number(getComputedStyle(fab).getPropertyValue('--_level')).toFixed(2))); } })();
+  await commands.pointerMove(right - 20, top + 20, 1);
+  await sleep(400);
+  await commands.pointerPress(right - 20, top + 20);
+  await sleep(ms);
+  await commands.pointerRelease();
+  await sleep(500);
+  going = false;
+  await drawn;
+  const after = levels.slice(Math.max(0, released - 1));
+  const between = after.filter((level) => level > 6.05 && level < 7.95).length;
+  console.log(`PROBE ${what} | held ${ms} | #${n} | level at the release ${after[0]} | frames between 6 and 8 after it ${between} | transitionrun ${runs} | ${after.slice(0, 14).join(' ')}`);
+});

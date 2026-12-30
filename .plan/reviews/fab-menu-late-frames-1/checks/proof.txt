@@ -1,0 +1,325 @@
+The reviewer's runs for the feature proof of #1280 r2, 2026-12-30, at 46dea44b2, in the development container, in slot k.
+Other sessions ran browsers at the same time, so the load is given for each run. One run of these at a time.
+Three more runs, with the mutation of part 2, ran the whole suite of material-x by a mistake in the title filter. They give no reading.
+✓ passes, × fails.
+
+## 1. The committed file, unmutated
+# whole-chromium, load 12.77 4.27 1.95, anon 5843 MB
+      Tests  214 passed (214)
+exit 0
+# whole-firefox, load 17.49 7.22 3.13, anon 10306 MB
+      Tests  214 passed (214)
+exit 0
+# whole-webkit, load 23.60 11.14 4.81, anon 10300 MB
+      Tests  214 passed (214)
+exit 0
+
+## 2. Property 2: ../../../fab-menu-late-frames-1/probes/layer-never-hidden.patch.txt, the eleven rows
+# mut2-chromium, load 43.59 48.79 46.03, anon 10273 MB
+ × 890 > mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by showModal() in an item's click, and open by the next press 11136ms
+ × 890 > mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by show() in an item's click, and open by the next press 10507ms
+ × 890 > mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by showModal() in a script, and open by the next press 10307ms
+ × 897 > mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by showModal() in an item's click under reduced motion 10423ms
+ × 897 > mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by show() in an item's click under reduced motion 10471ms
+ × 897 > mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by showModal() in a script under reduced motion 10437ms
+ × 906 > mx-fab-menu and a dialog > should be closed in a modal dialog that closes over the open FAB menu and opens again 10308ms
+ × 1921 > mx-fab-menu motion > should end by itself 10407ms
+ × 1931 > mx-fab-menu motion > should end when it closes before a frame has drawn it 10221ms
+ × 1980 > mx-fab-menu motion > should keep the state layer of a pointer that rests on the button in every frame by a press 10524ms
+ × 1993 > mx-fab-menu motion > should keep the state layer of a pointer that rests on the button in every frame by the keyboard 10548ms
+AssertionError: expected { open: false, state: false, …(5) } to deeply equal { open: false, state: false, …(5) }
+      Tests  11 failed | 203 skipped (214)
+exit 1
+# mut2-firefox, load 33.45 44.28 44.81, anon 8141 MB
+ × 890 > mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by showModal() in an item's click, and open by the next press 11856ms
+ × 890 > mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by show() in an item's click, and open by the next press 11134ms
+ × 890 > mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by showModal() in a script, and open by the next press 11186ms
+ × 897 > mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by showModal() in an item's click under reduced motion 11339ms
+ × 897 > mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by show() in an item's click under reduced motion 11283ms
+ × 897 > mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by showModal() in a script under reduced motion 11200ms
+ × 906 > mx-fab-menu and a dialog > should be closed in a modal dialog that closes over the open FAB menu and opens again 10790ms
+ × 1921 > mx-fab-menu motion > should end by itself 10711ms
+ × 1931 > mx-fab-menu motion > should end when it closes before a frame has drawn it 10710ms
+ × 1980 > mx-fab-menu motion > should keep the state layer of a pointer that rests on the button in every frame by a press 11260ms
+ × 1993 > mx-fab-menu motion > should keep the state layer of a pointer that rests on the button in every frame by the keyboard 11986ms
+AssertionError: expected { open: false, state: false, …(5) } to deeply equal { open: false, state: false, …(5) }
+      Tests  11 failed | 203 skipped (214)
+exit 1
+# mut2-webkit, load 33.81 40.71 43.42, anon 9408 MB
+ × 890 > mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by showModal() in an item's click, and open by the next press 11571ms
+ × 890 > mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by show() in an item's click, and open by the next press 10761ms
+ × 890 > mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by showModal() in a script, and open by the next press 10478ms
+ × 897 > mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by showModal() in an item's click under reduced motion 10520ms
+ × 897 > mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by show() in an item's click under reduced motion 10490ms
+ × 897 > mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by showModal() in a script under reduced motion 10424ms
+ × 906 > mx-fab-menu and a dialog > should be closed in a modal dialog that closes over the open FAB menu and opens again 10595ms
+ × 1921 > mx-fab-menu motion > should end by itself 10826ms
+ × 1931 > mx-fab-menu motion > should end when it closes before a frame has drawn it 10228ms
+ × 1980 > mx-fab-menu motion > should keep the state layer of a pointer that rests on the button in every frame by a press 10921ms
+ × 1993 > mx-fab-menu motion > should keep the state layer of a pointer that rests on the button in every frame by the keyboard 11019ms
+AssertionError: expected { open: false, state: false, …(5) } to deeply equal { open: false, state: false, …(5) }
+      Tests  11 failed | 203 skipped (214)
+exit 1
+
+## 3. Property 1, WebKit: ../../../fab-menu-late-frames-1/probes/withhold-in-repaired-rows.patch.txt with withhold-frames.mjs.txt
+### 3.1 The committed limit of 10 s: the eleven rows and the eight of the fifth wait
+# p1-new, load 35.58 38.94 42.40, anon 10629 MB
+ ✓ 896 > mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by showModal() in an item's click, and open by the next press 4478ms
+ ✓ 896 > mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by show() in an item's click, and open by the next press 4120ms
+ ✓ 896 > mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by showModal() in a script, and open by the next press 4041ms
+ ✓ 903 > mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by showModal() in an item's click under reduced motion 4269ms
+ ✓ 903 > mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by show() in an item's click under reduced motion 4432ms
+ ✓ 903 > mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by showModal() in a script under reduced motion 4004ms
+ ✓ 912 > mx-fab-menu and a dialog > should be closed in a modal dialog that closes over the open FAB menu and opens again 2566ms
+ ✓ 1856 > mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a large button when the pointer arrives and the press follows 1980ms
+ ✓ 1856 > mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a regular button when the pointer arrives and the press follows 2284ms
+ ✓ 1856 > mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a large button when the pointer leaves after the press 2332ms
+ ✓ 1856 > mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a regular button when the pointer leaves after the press 2255ms
+ ✓ 1856 > mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a large button when the pointer arrives and the press follows 2505ms
+ ✓ 1856 > mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a regular button when the pointer arrives and the press follows 2428ms
+ ✓ 1856 > mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a large button when the pointer leaves after the press 2249ms
+ ✓ 1856 > mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a regular button when the pointer leaves after the press 2291ms
+ ✓ 1932 > mx-fab-menu motion > should end by itself 2139ms
+ ✓ 1942 > mx-fab-menu motion > should end when it closes before a frame has drawn it 1809ms
+ ✓ 1991 > mx-fab-menu motion > should keep the state layer of a pointer that rests on the button in every frame by a press 3995ms
+ ✓ 2004 > mx-fab-menu motion > should keep the state layer of a pointer that rests on the button in every frame by the keyboard 3872ms
+      Tests  19 passed | 195 skipped (214)
+exit 0
+### 3.2 The same, with MOTION_WAIT at 1000: the eleven rows, twice
+# p1-old-0, load 30.75 36.80 41.40, anon 7399 MB
+ × 896 > mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by showModal() in an item's click, and open by the next press 2280ms
+ × 896 > mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by show() in an item's click, and open by the next press 1823ms
+ × 896 > mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by showModal() in a script, and open by the next press 1860ms
+ × 903 > mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by showModal() in an item's click under reduced motion 2750ms
+ × 903 > mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by show() in an item's click under reduced motion 2109ms
+ × 903 > mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by showModal() in a script under reduced motion 2013ms
+ × 912 > mx-fab-menu and a dialog > should be closed in a modal dialog that closes over the open FAB menu and opens again 1436ms
+ × 1932 > mx-fab-menu motion > should end by itself 2205ms
+ × 1942 > mx-fab-menu motion > should end when it closes before a frame has drawn it 1721ms
+ × 1991 > mx-fab-menu motion > should keep the state layer of a pointer that rests on the button in every frame by a press 4118ms
+ × 2004 > mx-fab-menu motion > should keep the state layer of a pointer that rests on the button in every frame by the keyboard 3630ms
+AssertionError: expected { open: false, state: false, …(5) } to deeply equal { open: false, state: false, …(5) }
+AssertionError: expected { open: false, state: true, …(5) } to deeply equal { open: false, state: false, …(5) }
+      Tests  11 failed | 203 skipped (214)
+exit 1
+# p1-old-1, load 29.82 35.71 40.84, anon 9188 MB
+ × 896 > mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by showModal() in an item's click, and open by the next press 2306ms
+ × 896 > mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by show() in an item's click, and open by the next press 1705ms
+ × 896 > mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by showModal() in a script, and open by the next press 1899ms
+ × 903 > mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by showModal() in an item's click under reduced motion 2507ms
+ × 903 > mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by show() in an item's click under reduced motion 1907ms
+ × 903 > mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by showModal() in a script under reduced motion 2000ms
+ × 912 > mx-fab-menu and a dialog > should be closed in a modal dialog that closes over the open FAB menu and opens again 1365ms
+ × 1932 > mx-fab-menu motion > should end by itself 2037ms
+ × 1942 > mx-fab-menu motion > should end when it closes before a frame has drawn it 1766ms
+ × 1991 > mx-fab-menu motion > should keep the state layer of a pointer that rests on the button in every frame by a press 2479ms
+ × 2004 > mx-fab-menu motion > should keep the state layer of a pointer that rests on the button in every frame by the keyboard 3570ms
+AssertionError: expected { open: false, state: false, …(5) } to deeply equal { open: false, state: false, …(5) }
+AssertionError: expected { open: true, state: true, …(5) } to deeply equal { open: true, state: true, …(5) }
+      Tests  11 failed | 203 skipped (214)
+exit 1
+
+## 4. The rows of the fifth wait: ../probes/pause-or-delay-before-the-last-input.patch.txt, the limit 10 s
+Each entry is a delay in ms before the last input (the release, or the pointer's move away), and then one letter for each row:
+The patch has the delays of 4.1. For 4.3 the call of commands.writeFile in lastInput() is removed, and for 4.4 lastInput() is
+called before commands.pointerPress(). The delays of each part are in its lines.
+p passes, F fails after 10 s. With the pause, it is asked for at the start of the delay. -1 asks for it after the last input.
+### 4.1 The pause, WebKit
+# fifth-sweep-1, load 25.05 33.50 39.79, anon 7835 MB
+      Tests  5 failed | 67 passed | 206 skipped (278)
+exit 1
+not reached at once: 5, reached: 67
+fifth-sweep-1
+  opening, "the pointer arrives and the press follows": -1:pp 0:pp 15:pp 30:pp 45:pp 60:Fp 80:FF 100:pF 130:Fp
+  closing, the same order: -1:pp 0:pp 15:pp 30:pp 45:pp 60:pp 80:pp 100:pp 130:pp
+  opening, "the pointer leaves after the press": -1:pp 0:pp 15:pp 30:pp 45:pp 60:pp 80:pp 100:pp 130:pp
+  closing, the same order: -1:pp 0:pp 15:pp 30:pp 45:pp 60:pp 80:pp 100:pp 130:pp
+### 4.2 The pause, WebKit, more delays before the pointer's move away
+# away-sweep, load 52.37 51.54 45.94, anon 8987 MB
+      Tests  1 failed | 23 passed | 278 skipped (302)
+exit 1
+not reached at once: 1, reached: 23
+away-sweep
+  opening, "the pointer arrives and the press follows": -
+  closing, the same order: -
+  opening, "the pointer leaves after the press": 0:pp 5:pp 10:pp 15:pF 20:pp 25:pp 30:pp 35:pp 40:pp 50:pp 60:pp 70:pp
+  closing, the same order: -
+### 4.3 No pause, only the delay before the release, in the three engines
+# slow-chromium, load 50.30 39.80 40.54, anon 10450 MB
+      Tests  20 passed | 226 skipped (246)
+exit 0
+not reached at once: 0, reached: 20
+slow-chromium
+  opening, "the pointer arrives and the press follows": 0:pp 50:pp 100:pp 200:pp 400:pp
+  closing, the same order: 0:pp 50:pp 100:pp 200:pp 400:pp
+  opening, "the pointer leaves after the press": -
+  closing, the same order: -
+# slow-firefox, load 53.88 42.37 41.38, anon 8981 MB
+      Tests  20 passed | 226 skipped (246)
+exit 0
+not reached at once: 0, reached: 20
+slow-firefox
+  opening, "the pointer arrives and the press follows": 0:pp 50:pp 100:pp 200:pp 400:pp
+  closing, the same order: 0:pp 50:pp 100:pp 200:pp 400:pp
+  opening, "the pointer leaves after the press": -
+  closing, the same order: -
+# slow-webkit, load 60.14 46.17 42.75, anon 10788 MB
+      Tests  4 failed | 16 passed | 226 skipped (246)
+exit 1
+not reached at once: 4, reached: 16
+slow-webkit
+  opening, "the pointer arrives and the press follows": 0:pp 50:Fp 100:pp 200:Fp 400:FF
+  closing, the same order: 0:pp 50:pp 100:pp 200:pp 400:pp
+  opening, "the pointer leaves after the press": -
+  closing, the same order: -
+# held-webkit, load 60.57 51.50 45.18, anon 8475 MB
+      Tests  8 failed | 230 skipped (238)
+exit 1
+not reached at once: 8, reached: 0
+held-webkit
+  opening, "the pointer arrives and the press follows": 300:FF 400:FF 600:FF 800:FF
+  closing, the same order: -
+  opening, "the pointer leaves after the press": -
+  closing, the same order: -
+### 4.4 The pause, asked for before the press in place of the last input, WebKit
+# press-sweep, load 50.95 51.40 46.54, anon 10864 MB
+      Tests  28 passed | 234 skipped (262)
+exit 0
+not reached at once: 0, reached: 28
+### 4.5 Each failure of 4.1 to 4.3: the events of the button, in ms from the start of the delay ("mark"; those before it are from the row's start),
+and the first and the last poll of the wait. h is :hover, a is :active, an is what getAnimations() lists on the button.
+93:run --_level | 93:run opacity child | 146:start --_level | 146:start opacity child | 146:end opacity child | 158:pointerdown | 195:cancel --_level | 195:run --_level | 240:start --_level | 0:mark | 63:input | 1549:end --_level | 1557:pointerup | 1557:click | 1608:wait nf6 | 1608:poll nf6 open=true lvl=8 h=true a=false an=--_fab-menu-button-open/running/0 | 1622:run --_fab-menu-button-open | 1669:start --_fab-menu-button-open | 1669:run opacity child | 1690:start opacity child | 1690:run rotate child | 1724:start rotate child | 1724:run opacity child | 1748:start opacity child | 1748:run rotate child | 1760:start rotate child | 11220:poll nf563 open=true lvl=8 h=true a=false an=--_fab-menu-button-open/paused/0
+135:run --_level | 135:run opacity child | 226:start --_level | 226:start opacity child | 226:end opacity child | 239:pointerdown | 299:cancel --_level | 299:run --_level | 362:start --_level | 0:mark | 80:input | 1577:pointerup | 1577:click | 1624:wait nf7 | 1624:poll nf7 open=true lvl=8 h=true a=false an=--_fab-menu-button-open/running/0 | 1633:end --_level | 1633:run --_fab-menu-button-open | 1660:start --_fab-menu-button-open | 1660:run opacity child | 1692:start opacity child | 1692:run rotate child | 1713:start rotate child | 1713:run opacity child | 1725:start opacity child | 1725:run rotate child | 1736:start rotate child | 11136:poll nf562 open=true lvl=8 h=true a=false an=--_fab-menu-button-open/paused/0
+119:run --_level | 119:run opacity child | 200:start --_level | 200:start opacity child | 200:end opacity child | 211:pointerdown | 243:cancel --_level | 243:run --_level | 270:start --_level | 0:mark | 81:input | 1561:pointerup | 1561:click | 1600:wait nf8 | 1600:poll nf8 open=true lvl=8 h=true a=false an=--_fab-menu-button-open/running/0 | 1604:end --_level | 1604:run --_fab-menu-button-open | 1636:start --_fab-menu-button-open | 1636:run opacity child | 1643:start opacity child | 1643:run rotate child | 1650:start rotate child | 1650:run opacity child | 1664:start opacity child | 1664:run rotate child | 1678:start rotate child | 11162:poll nf570 open=true lvl=8 h=true a=false an=--_fab-menu-button-open/paused/0
+149:run --_level | 149:run opacity child | 210:start --_level | 210:start opacity child | 210:end opacity child | 217:pointerdown | 251:cancel --_level | 251:run --_level | 271:start --_level | 0:mark | 101:input | 1543:pointerup | 1544:click | 1581:end --_level | 1581:run --_fab-menu-button-open | 1600:start --_fab-menu-button-open | 1600:run opacity child | 1608:start opacity child | 1608:run rotate child | 1615:start rotate child | 1615:run opacity child | 1637:start opacity child | 1637:run rotate child | 1644:start rotate child | 1652:wait nf9 | 1653:poll nf9 open=true lvl=8 h=true a=false an=--_fab-menu-button-open/paused/0 | 11591:poll nf597 open=true lvl=8 h=true a=false an=--_fab-menu-button-open/paused/0
+176:run --_level | 176:run opacity child | 248:start --_level | 248:start opacity child | 248:end opacity child | 254:pointerdown | 297:cancel --_level | 297:run --_level | 330:start --_level | 0:mark | 137:input | 1593:pointerup | 1594:click | 1650:end --_level | 1650:run --_fab-menu-button-open | 1709:start --_fab-menu-button-open | 1709:run opacity child | 1742:start opacity child | 1742:run rotate child | 1757:start rotate child | 1757:run opacity child | 1767:start opacity child | 1767:run rotate child | 1775:start rotate child | 1785:wait nf8 | 1786:poll nf8 open=true lvl=8 h=true a=false an=--_fab-menu-button-open/paused/0 | 11779:poll nf596 open=true lvl=8 h=true a=false an=--_fab-menu-button-open/paused/0
+290:run --_level | 311:pointerup | 311:click | 380:cancel --_level | 380:run --_fab-menu-button-open | 415:start --_fab-menu-button-open | 415:run opacity child | 457:start opacity child | 457:run rotate child | 486:start rotate child | 486:run opacity child | 509:start opacity child | 509:run rotate child | 522:start rotate child | 0:mark | 15:input | 37:pointerout | 194:run --_level | 239:start --_level | 239:run opacity child | 272:start opacity child | 272:end opacity child | 272:end --_level | 1668:wait nf5 | 1668:poll nf5 open=true lvl=6 h=false a=false an=--_fab-menu-button-open/paused/0 | 11314:poll nf570 open=true lvl=6 h=false a=false an=--_fab-menu-button-open/paused/0
+301:run --_level | 301:run opacity child | 453:start --_level | 453:start opacity child | 453:end opacity child | 488:pointerdown | 555:cancel --_level | 555:run --_level | 555:start --_level | 0:mark | 60:input | 104:pointerup | 104:click | 260:cancel --_level | 260:run --_level | 276:start --_level | 276:run --_fab-menu-button-open | 283:start --_fab-menu-button-open | 283:run opacity child | 288:start opacity child | 288:run rotate child | 295:start rotate child | 295:run opacity child | 301:start opacity child | 301:run rotate child | 307:start rotate child | 307:end --_level | 314:wait nf6 | 314:poll nf6 open=true lvl=8 h=true a=false an=--_fab-menu-button-open/paused/0 | 9951:poll nf563 open=true lvl=8 h=true a=false an=--_fab-menu-button-open/paused/0
+407:run --_level | 407:run opacity child | 522:start --_level | 522:start opacity child | 522:end opacity child | 554:pointerdown | 722:cancel --_level | 722:run --_level | 722:start --_level | 0:mark | 201:input | 211:pointerup | 211:click | 286:end --_level | 286:run --_fab-menu-button-open | 322:start --_fab-menu-button-open | 322:run opacity child | 342:start opacity child | 342:run rotate child | 375:start rotate child | 375:run opacity child | 402:start opacity child | 402:run rotate child | 421:start rotate child | 443:wait nf6 | 443:poll nf6 open=true lvl=8 h=true a=false an=--_fab-menu-button-open/paused/0 | 10156:poll nf551 open=true lvl=8 h=true a=false an=--_fab-menu-button-open/paused/0
+325:run --_level | 325:run opacity child | 445:start --_level | 445:start opacity child | 445:end opacity child | 473:pointerdown | 541:cancel --_level | 541:run --_level | 541:start --_level | 0:mark | 257:end --_level | 404:input | 408:pointerup | 410:click | 559:run --_fab-menu-button-open | 640:start --_fab-menu-button-open | 640:run opacity child | 656:start opacity child | 656:run rotate child | 678:start rotate child | 678:run opacity child | 696:start opacity child | 696:run rotate child | 711:start rotate child | 728:wait nf9 | 729:poll nf9 open=true lvl=8 h=true a=false an=--_fab-menu-button-open/paused/0 | 10320:poll nf555 open=true lvl=8 h=true a=false an=--_fab-menu-button-open/paused/0
+213:run --_level | 213:run opacity child | 256:start --_level | 256:start opacity child | 256:end opacity child | 279:pointerdown | 325:cancel --_level | 325:run --_level | 325:start --_level | 0:mark | 191:end --_level | 402:input | 407:pointerup | 408:click | 461:run --_fab-menu-button-open | 497:run opacity child | 522:run rotate child | 543:run opacity child | 560:run rotate child | 577:wait nf21 | 579:poll nf21 open=true lvl=8 h=true a=false an=--_fab-menu-button-open/paused/0 | 660:start --_fab-menu-button-open | 660:start opacity child | 660:start rotate child | 661:start opacity child | 661:start rotate child | 10117:poll nf579 open=true lvl=8 h=true a=false an=--_fab-menu-button-open/paused/0
+441:run --_level | 441:start --_level | 441:run opacity child | 441:start opacity child | 655:end opacity child | 677:pointerdown | 824:cancel --_level | 824:run --_level | 927:start --_level | 0:mark | 258:end --_level | 300:input | 307:pointerup | 308:click | 386:run --_fab-menu-button-open | 461:start --_fab-menu-button-open | 461:run opacity child | 499:start opacity child | 499:run rotate child | 567:start rotate child | 567:run opacity child | 606:start opacity child | 606:run rotate child | 633:start rotate child | 647:wait nf12 | 649:poll nf12 open=true lvl=8 h=true a=false an=--_fab-menu-button-open/paused/0 | 10205:poll nf569 open=true lvl=8 h=true a=false an=--_fab-menu-button-open/paused/0
+205:run --_level | 205:run opacity child | 309:start --_level | 309:start opacity child | 309:end opacity child | 320:pointerdown | 351:cancel --_level | 351:run --_level | 450:start --_level | 0:mark | 203:end --_level | 300:input | 306:pointerup | 307:click | 404:run --_fab-menu-button-open | 443:start --_fab-menu-button-open | 443:run opacity child | 452:start opacity child | 452:run rotate child | 467:start rotate child | 467:run opacity child | 478:start opacity child | 478:run rotate child | 491:start rotate child | 505:wait nf9 | 505:poll nf9 open=true lvl=8 h=true a=false an=--_fab-menu-button-open/paused/0 | 10007:poll nf569 open=true lvl=8 h=true a=false an=--_fab-menu-button-open/paused/0
+198:run --_level | 198:run opacity child | 310:start --_level | 311:start opacity child | 311:end opacity child | 332:pointerdown | 432:cancel --_level | 432:run --_level | 522:start --_level | 0:mark | 275:end --_level | 403:input | 408:pointerup | 408:click | 489:run --_fab-menu-button-open | 536:start --_fab-menu-button-open | 536:run opacity child | 584:start opacity child | 584:run rotate child | 611:start rotate child | 611:run opacity child | 640:start opacity child | 640:run rotate child | 667:start rotate child | 689:wait nf11 | 689:poll nf11 open=true lvl=8 h=true a=false an=--_fab-menu-button-open/paused/0 | 10184:poll nf567 open=true lvl=8 h=true a=false an=--_fab-menu-button-open/paused/0
+125:run --_level | 127:run opacity child | 178:start --_level | 178:start opacity child | 178:end opacity child | 188:pointerdown | 231:cancel --_level | 231:run --_level | 308:start --_level | 0:mark | 138:end --_level | 400:input | 406:pointerup | 406:click | 457:run --_fab-menu-button-open | 470:run opacity child | 479:run rotate child | 502:run opacity child | 509:run rotate child | 524:wait nf22 | 524:poll nf22 open=true lvl=8 h=true a=false an=--_fab-menu-button-open/paused/0 | 579:start --_fab-menu-button-open | 579:start opacity child | 579:start rotate child | 581:start opacity child | 581:start rotate child | 9979:poll nf578 open=true lvl=8 h=true a=false an=--_fab-menu-button-open/paused/0
+189:run --_level | 189:run opacity child | 317:start --_level | 317:start opacity child | 317:end opacity child | 326:pointerdown | 385:cancel --_level | 385:run --_level | 458:start --_level | 0:mark | 285:end --_level | 600:input | 604:pointerup | 605:click | 662:run --_fab-menu-button-open | 691:run opacity child | 699:run rotate child | 707:run opacity child | 716:run rotate child | 735:wait nf26 | 735:poll nf26 open=true lvl=8 h=true a=false an=--_fab-menu-button-open/paused/0 | 930:start --_fab-menu-button-open | 930:start opacity child | 930:start rotate child | 930:start opacity child | 930:start rotate child | 10361:poll nf578 open=true lvl=8 h=true a=false an=--_fab-menu-button-open/paused/0
+123:run --_level | 123:run opacity child | 215:start --_level | 215:start opacity child | 215:end opacity child | 226:pointerdown | 300:cancel --_level | 301:run --_level | 352:start --_level | 0:mark | 273:end --_level | 602:input | 621:pointerup | 622:click | 667:run --_fab-menu-button-open | 680:run opacity child | 693:run rotate child | 707:run opacity child | 720:run rotate child | 746:wait nf21 | 746:poll nf21 open=true lvl=8 h=true a=false an=--_fab-menu-button-open/paused/0 | 966:start --_fab-menu-button-open | 966:start opacity child | 966:start rotate child | 966:start opacity child | 966:start rotate child | 10282:poll nf571 open=true lvl=8 h=true a=false an=--_fab-menu-button-open/paused/0
+167:run --_level | 167:run opacity child | 308:start --_level | 308:start opacity child | 308:end opacity child | 318:pointerdown | 357:cancel --_level | 357:run --_level | 398:start --_level | 0:mark | 246:end --_level | 800:input | 815:pointerup | 815:click | 893:run --_fab-menu-button-open | 951:run opacity child | 1002:run rotate child | 1041:run opacity child | 1083:run rotate child | 1098:wait nf37 | 1099:poll nf37 open=true lvl=8 h=true a=false an=--_fab-menu-button-open/paused/0 | 1321:start --_fab-menu-button-open | 1321:start opacity child | 1321:start rotate child | 1321:start opacity child | 1321:start rotate child | 10555:poll nf590 open=true lvl=8 h=true a=false an=--_fab-menu-button-open/paused/0
+105:run --_level | 105:run opacity child | 165:start --_level | 165:start opacity child | 165:end opacity child | 174:pointerdown | 227:cancel --_level | 227:run --_level | 285:start --_level | 0:mark | 164:end --_level | 803:input | 815:pointerup | 815:click | 865:run --_fab-menu-button-open | 887:run opacity child | 896:run rotate child | 918:run opacity child | 927:run rotate child | 938:wait nf42 | 938:poll nf42 open=true lvl=8 h=true a=false an=--_fab-menu-button-open/paused/0 | 1025:start --_fab-menu-button-open | 1025:start opacity child | 1025:start rotate child | 1025:start opacity child | 1025:start rotate child | 10441:poll nf596 open=true lvl=8 h=true a=false an=--_fab-menu-button-open/paused/0
+
+## 5. The row "should move the elevation when the pointer leaves the open button": the pause asked for 0 to 80 ms before the pointer's move, WebKit
+      Tests  14 passed | 213 skipped (227)
+exit 0
+
+## 6. The level of the button in the frames after the release of a held press: ../probes/held-press.browser.test.ts.txt, no pause
+# chromium, load 31.09 43.32 44.32
+a closed FAB menu | held 0 | #1 | level at the release 7.41 | frames between 6 and 8 after it 5 | transitionrun 1 | 7.41 7.41 7.41 7.41 7.92 8 8 8 8 8 8 8 8 8
+a closed FAB menu | held 0 | #2 | level at the release 8 | frames between 6 and 8 after it 0 | transitionrun 0 | 8 8 8 8 8 8 8 8 8 8 8 8 8 8
+a closed FAB menu | held 0 | #3 | level at the release 8 | frames between 6 and 8 after it 0 | transitionrun 0 | 8 8 8 8 8 8 8 8 8 8 8 8 8 8
+a closed FAB menu | held 100 | #1 | level at the release 5.98 | frames between 6 and 8 after it 5 | transitionrun 1 | 5.98 5.98 6.53 7.21 7.62 7.83 7.93 7.97 7.99 8 8 8 8 8
+a closed FAB menu | held 100 | #2 | level at the release 5.98 | frames between 6 and 8 after it 5 | transitionrun 1 | 5.98 5.98 5.98 6.53 7.21 7.62 7.83 7.93 7.97 7.99 8 8 8 8
+a closed FAB menu | held 100 | #3 | level at the release 5.98 | frames between 6 and 8 after it 5 | transitionrun 1 | 5.98 5.98 5.98 6.54 7.21 7.62 7.83 7.93 7.97 7.99 8 8 8 8
+a closed FAB menu | held 300 | #1 | level at the release 6.01 | frames between 6 and 8 after it 5 | transitionrun 1 | 6.01 6.01 6.01 6.2 6.61 7.07 7.49 7.81 8.03 8.14 8.19 8.18 8.14 8.1
+a closed FAB menu | held 300 | #2 | level at the release 6.01 | frames between 6 and 8 after it 5 | transitionrun 1 | 6.01 6.01 6.01 6.2 6.61 7.07 7.49 7.81 8.03 8.14 8.19 8.18 8.14 8.1
+a closed FAB menu | held 300 | #3 | level at the release 6.01 | frames between 6 and 8 after it 5 | transitionrun 1 | 6.01 6.01 6.01 6.19 6.6 7.07 7.49 7.81 8.03 8.14 8.19 8.18 8.14 8.1
+a closed FAB menu | held 600 | #1 | level at the release 6 | frames between 6 and 8 after it 5 | transitionrun 1 | 6 6 6.18 6.59 7.05 7.48 7.8 8.02 8.14 8.19 8.18 8.15 8.1 8.06
+a closed FAB menu | held 600 | #2 | level at the release 6 | frames between 6 and 8 after it 5 | transitionrun 1 | 6 6 6 6.18 6.59 7.06 7.48 7.8 8.02 8.14 8.19 8.18 8.15 8.1
+a closed FAB menu | held 600 | #3 | level at the release 6 | frames between 6 and 8 after it 5 | transitionrun 1 | 6 6 6 6.18 6.59 7.05 7.48 7.8 8.02 8.14 8.19 8.18 8.15 8.06
+an open FAB menu | held 0 | #1 | level at the release 8 | frames between 6 and 8 after it 0 | transitionrun 0 | 8 8 8 8 8 8 8 8 8 8 8 8 8 8
+an open FAB menu | held 0 | #2 | level at the release 8 | frames between 6 and 8 after it 0 | transitionrun 0 | 8 8 8 8 8 8 8 8 8 8 8 8 8 8
+an open FAB menu | held 0 | #3 | level at the release 8 | frames between 6 and 8 after it 0 | transitionrun 0 | 8 8 8 8 8 8 8 8 8 8 8 8 8 8
+an open FAB menu | held 100 | #1 | level at the release 6.01 | frames between 6 and 8 after it 5 | transitionrun 1 | 6.01 6.01 6.56 7.23 7.63 7.84 7.93 7.97 7.99 8 8 8 8 8
+an open FAB menu | held 100 | #2 | level at the release 6.03 | frames between 6 and 8 after it 5 | transitionrun 1 | 6.03 6.03 6.03 6.58 7.24 7.64 7.84 7.93 7.97 7.99 8 8 8 8
+an open FAB menu | held 100 | #3 | level at the release 6.01 | frames between 6 and 8 after it 5 | transitionrun 1 | 6.01 6.01 6.56 7.23 7.63 7.84 7.93 7.97 7.99 8 8 8 8 8
+an open FAB menu | held 300 | #1 | level at the release 6 | frames between 6 and 8 after it 5 | transitionrun 1 | 6 6 6.55 7.22 7.62 7.83 7.93 7.97 7.99 8 8 8 8 8
+an open FAB menu | held 300 | #2 | level at the release 6 | frames between 6 and 8 after it 5 | transitionrun 1 | 6 6 6 6.55 7.22 7.62 7.83 7.93 7.97 7.99 8 8 8 8
+an open FAB menu | held 300 | #3 | level at the release 6 | frames between 6 and 8 after it 5 | transitionrun 1 | 6 6 6 6.55 7.22 7.62 7.83 7.93 7.97 7.99 8 8 8 8
+an open FAB menu | held 600 | #1 | level at the release 6 | frames between 6 and 8 after it 5 | transitionrun 1 | 6 6 6 6.55 7.22 7.63 7.83 7.93 7.97 7.99 8 8 8 8
+an open FAB menu | held 600 | #2 | level at the release 6 | frames between 6 and 8 after it 5 | transitionrun 1 | 6 6 6.55 7.22 7.62 7.83 7.93 7.97 7.99 8 8 8 8 8
+an open FAB menu | held 600 | #3 | level at the release 6 | frames between 6 and 8 after it 5 | transitionrun 1 | 6 6 6 6.55 7.22 7.62 7.83 7.93 7.97 7.99 8 8 8 8
+mx-fab alone | held 0 | #1 | level at the release 8 | frames between 6 and 8 after it 0 | transitionrun 0 | 8 8 8 8 8 8 8 8 8 8 8 8 8 8
+mx-fab alone | held 0 | #2 | level at the release 8 | frames between 6 and 8 after it 0 | transitionrun 0 | 8 8 8 8 8 8 8 8 8 8 8 8 8 8
+mx-fab alone | held 0 | #3 | level at the release 7.82 | frames between 6 and 8 after it 2 | transitionrun 1 | 7.82 7.82 8.01 8 8 8 8 8 8 8 8 8 8 8
+mx-fab alone | held 100 | #1 | level at the release 5.86 | frames between 6 and 8 after it 3 | transitionrun 1 | 5.86 5.86 6.05 6.98 7.44 7.79 8.02 8.15 8.2 8.19 8.11 8.03 8 7.99
+mx-fab alone | held 100 | #2 | level at the release 5.98 | frames between 6 and 8 after it 5 | transitionrun 1 | 5.98 5.98 6.16 6.57 7.04 7.47 7.8 8.02 8.14 8.19 8.18 8.15 8.11 8.06
+mx-fab alone | held 100 | #3 | level at the release 5.98 | frames between 6 and 8 after it 5 | transitionrun 1 | 5.98 5.98 6.16 6.57 7.04 7.47 7.8 8.02 8.14 8.19 8.18 8.15 8.11 8.06
+mx-fab alone | held 300 | #1 | level at the release 6.01 | frames between 6 and 8 after it 5 | transitionrun 1 | 6.01 6.01 6.01 6.2 6.61 7.07 7.49 7.81 8.03 8.14 8.19 8.18 8.14 8.1
+mx-fab alone | held 300 | #2 | level at the release 6.01 | frames between 6 and 8 after it 5 | transitionrun 1 | 6.01 6.01 6.01 6.19 6.6 7.07 7.48 7.81 8.03 8.14 8.19 8.18 8.14 8.1
+mx-fab alone | held 300 | #3 | level at the release 6.01 | frames between 6 and 8 after it 5 | transitionrun 1 | 6.01 6.01 6.2 6.61 7.07 7.49 7.81 8.03 8.14 8.19 8.18 8.14 8.1 8.06
+mx-fab alone | held 600 | #1 | level at the release 6 | frames between 6 and 8 after it 5 | transitionrun 1 | 6 6 6.18 6.59 7.05 7.48 7.8 8.02 8.14 8.19 8.18 8.15 8.1 8.06
+mx-fab alone | held 600 | #2 | level at the release 6 | frames between 6 and 8 after it 5 | transitionrun 1 | 6 6 6.18 6.59 7.05 7.47 7.8 8.02 8.14 8.19 8.18 8.15 8.1 8.06
+mx-fab alone | held 600 | #3 | level at the release 6 | frames between 6 and 8 after it 5 | transitionrun 1 | 6 6 6.18 6.59 7.05 7.48 7.8 8.02 8.14 8.19 8.18 8.15 8.1 8.06
+# firefox, load 34.35 41.60 43.63
+a closed FAB menu | held 0 | #1 | level at the release 7.81 | frames between 6 and 8 after it 2 | transitionrun 1 | 7.81 7.65 8.02 8 8 8 8 8 8 8 8 8 8 8
+a closed FAB menu | held 0 | #2 | level at the release 8 | frames between 6 and 8 after it 0 | transitionrun 1 | 8 8 8 8 8 8 8 8 8 8 8 8 8 8
+a closed FAB menu | held 0 | #3 | level at the release 8 | frames between 6 and 8 after it 0 | transitionrun 1 | 8 8 8 8 8 8 8 8 8 8 8 8 8 8
+a closed FAB menu | held 100 | #1 | level at the release 5.98 | frames between 6 and 8 after it 5 | transitionrun 1 | 5.98 5.94 6.12 6.54 7.01 7.46 7.79 8.02 8.15 8.19 8.19 8.15 8.11 8.07
+a closed FAB menu | held 100 | #2 | level at the release 5.98 | frames between 6 and 8 after it 5 | transitionrun 1 | 5.98 5.89 6.07 6.51 6.99 7.45 7.79 8.02 8.15 8.2 8.19 8.16 8.11 8.07
+a closed FAB menu | held 100 | #3 | level at the release 5.86 | frames between 6 and 8 after it 3 | transitionrun 1 | 5.86 5.81 6.01 6.44 7.42 7.78 8.02 8.15 8.2 8.2 8.16 8.12 8.07 8.03
+a closed FAB menu | held 300 | #1 | level at the release 6 | frames between 6 and 8 after it 4 | transitionrun 1 | 6 6 6.17 7.05 7.47 7.8 8.14 8.18 8.15 8.1 8.03 7.99 7.98 7.98
+a closed FAB menu | held 300 | #2 | level at the release 6.01 | frames between 6 and 8 after it 5 | transitionrun 1 | 6.01 6.01 6.18 6.6 7.05 7.48 7.81 8.02 8.14 8.19 8.18 8.15 8.1 8.06
+a closed FAB menu | held 300 | #3 | level at the release 6.01 | frames between 6 and 8 after it 5 | transitionrun 1 | 6.01 6.01 6.19 6.61 7.06 7.49 7.8 8.03 8.14 8.19 8.18 8.14 8.1 8.06
+a closed FAB menu | held 600 | #1 | level at the release 6 | frames between 6 and 8 after it 5 | transitionrun 1 | 6 6 6.19 6.61 7.06 7.49 7.81 8.03 8.14 8.19 8.18 8.15 8.1 8.06
+a closed FAB menu | held 600 | #2 | level at the release 6 | frames between 6 and 8 after it 5 | transitionrun 1 | 6 6 6.17 6.59 7.04 7.47 7.79 8.02 8.14 8.19 8.18 8.15 8.1 8.06
+a closed FAB menu | held 600 | #3 | level at the release 6 | frames between 6 and 8 after it 5 | transitionrun 1 | 6 6 6.19 6.59 7.06 7.49 7.81 8.02 8.14 8.19 8.18 8.15 8.1 8.06
+an open FAB menu | held 0 | #1 | level at the release 8 | frames between 6 and 8 after it 0 | transitionrun 0 | 8 8 8 8 8 8 8 8 8 8 8 8 8 8
+an open FAB menu | held 0 | #2 | level at the release 8 | frames between 6 and 8 after it 0 | transitionrun 0 | 8 8 8 8 8 8 8 8 8 8 8 8 8 8
+an open FAB menu | held 0 | #3 | level at the release 8 | frames between 6 and 8 after it 0 | transitionrun 0 | 8 8 8 8 8 8 8 8 8 8 8 8 8 8
+an open FAB menu | held 100 | #1 | level at the release 6.07 | frames between 6 and 8 after it 6 | transitionrun 1 | 6.07 6.03 6.62 7.26 7.67 7.86 7.94 7.98 7.99 8 8 8 8 8
+an open FAB menu | held 100 | #2 | level at the release 6.07 | frames between 6 and 8 after it 6 | transitionrun 1 | 6.07 6.04 6.58 7.27 7.65 7.86 7.94 7.98 7.99 8 8 8 8 8
+an open FAB menu | held 100 | #3 | level at the release 6.07 | frames between 6 and 8 after it 6 | transitionrun 1 | 6.07 6.04 6.63 7.27 7.68 7.86 7.94 7.98 7.99 8 8 8 8 8
+an open FAB menu | held 300 | #1 | level at the release 6 | frames between 6 and 8 after it 5 | transitionrun 1 | 6 6 6.57 7.21 7.63 7.83 7.93 7.97 7.99 8 8 8 8 8
+an open FAB menu | held 300 | #2 | level at the release 6 | frames between 6 and 8 after it 5 | transitionrun 1 | 6 6 6.57 7.21 7.63 7.84 7.93 7.97 7.99 8 8 8 8 8
+an open FAB menu | held 300 | #3 | level at the release 6 | frames between 6 and 8 after it 5 | transitionrun 1 | 6 6 6.57 7.22 7.63 7.83 7.93 7.97 7.99 8 8 8 8 8
+an open FAB menu | held 600 | #1 | level at the release 6 | frames between 6 and 8 after it 5 | transitionrun 1 | 6 6 6.57 7.22 7.64 7.83 7.93 7.97 7.99 8 8 8 8 8
+an open FAB menu | held 600 | #2 | level at the release 6 | frames between 6 and 8 after it 5 | transitionrun 1 | 6 6 6.57 7.21 7.63 7.83 7.93 7.97 7.99 8 8 8 8 8
+an open FAB menu | held 600 | #3 | level at the release 6 | frames between 6 and 8 after it 5 | transitionrun 1 | 6 6 6.57 7.22 7.63 7.83 7.93 7.97 7.99 8 8 8 8 8
+mx-fab alone | held 0 | #1 | level at the release 7.8 | frames between 6 and 8 after it 2 | transitionrun 1 | 7.8 7.59 8.03 8 8 8 8 8 8 8 8 8 8 8
+mx-fab alone | held 0 | #2 | level at the release 7.83 | frames between 6 and 8 after it 2 | transitionrun 1 | 7.83 7.53 8.02 8 8 8 8 8 8 8 8 8 8 8
+mx-fab alone | held 0 | #3 | level at the release 7.82 | frames between 6 and 8 after it 2 | transitionrun 1 | 7.82 7.67 8.02 8 8 8 8 8 8 8 8 8 8 8
+mx-fab alone | held 100 | #1 | level at the release 5.98 | frames between 6 and 8 after it 5 | transitionrun 1 | 5.98 5.89 6.08 6.49 7 7.44 7.78 8.02 8.15 8.2 8.19 8.16 8.11 8.07
+mx-fab alone | held 100 | #2 | level at the release 5.98 | frames between 6 and 8 after it 4 | transitionrun 1 | 5.98 5.85 6.05 6.47 6.98 7.44 7.79 8.02 8.15 8.2 8.19 8.16 8.11 8.07
+mx-fab alone | held 100 | #3 | level at the release 5.98 | frames between 6 and 8 after it 5 | transitionrun 1 | 5.98 5.94 6.12 6.55 7.01 7.45 7.79 8.02 8.14 8.19 8.19 8.15 8.11 8.07
+mx-fab alone | held 300 | #1 | level at the release 6.01 | frames between 6 and 8 after it 5 | transitionrun 1 | 6.01 6.01 6.18 6.6 7.05 7.48 7.81 8.02 8.14 8.19 8.18 8.14 8.1 8.06
+mx-fab alone | held 300 | #2 | level at the release 6.02 | frames between 6 and 8 after it 5 | transitionrun 1 | 6.02 6.02 6.2 6.62 7.07 7.5 7.81 8.03 8.15 8.19 8.18 8.14 8.1 8.06
+mx-fab alone | held 300 | #3 | level at the release 6.01 | frames between 6 and 8 after it 5 | transitionrun 1 | 6.01 6.01 6.21 6.6 7.08 7.49 7.83 8.03 8.15 8.19 8.18 8.14 8.1 8.06
+mx-fab alone | held 600 | #1 | level at the release 6 | frames between 6 and 8 after it 5 | transitionrun 1 | 6 6 6.19 6.6 7.07 7.48 7.81 8.02 8.14 8.19 8.18 8.15 8.1 8.06
+mx-fab alone | held 600 | #2 | level at the release 6 | frames between 6 and 8 after it 5 | transitionrun 1 | 6 6 6.18 6.59 7.04 7.47 7.8 8.02 8.14 8.19 8.18 8.15 8.11 8.06
+mx-fab alone | held 600 | #3 | level at the release 6 | frames between 6 and 8 after it 5 | transitionrun 1 | 6 6 6.19 6.59 7.07 7.48 7.81 8.03 8.14 8.19 8.18 8.15 8.1 8.06
+# webkit, load 28.33 38.20 42.31
+a closed FAB menu | held 0 | #1 | level at the release 8 | frames between 6 and 8 after it 0 | transitionrun 0 | 8 8 8 8 8 8 8 8 8 8 8 8 8
+a closed FAB menu | held 0 | #2 | level at the release 8 | frames between 6 and 8 after it 0 | transitionrun 0 | 8 8 8 8 8 8 8 8 8 8 8 8
+a closed FAB menu | held 0 | #3 | level at the release 8 | frames between 6 and 8 after it 0 | transitionrun 0 | 8 8 8 8 8 8 8 8 8 8 8
+a closed FAB menu | held 100 | #1 | level at the release 6.01 | frames between 6 and 8 after it 1 | transitionrun 1 | 6.01 6.01 7.8 8 8 8 8 8 8 8 8 8 8 8
+a closed FAB menu | held 100 | #2 | level at the release 6.19 | frames between 6 and 8 after it 3 | transitionrun 1 | 6.19 6.19 7.69 7.99 8 8 8 8 8 8 8 8 8 8
+a closed FAB menu | held 100 | #3 | level at the release 6.22 | frames between 6 and 8 after it 3 | transitionrun 1 | 6.22 6.63 7.93 8 8 8 8 8 8 8 8 8 8 8
+a closed FAB menu | held 300 | #1 | level at the release 6.02 | frames between 6 and 8 after it 1 | transitionrun 1 | 6.02 6.02 7.56 7.98 8 8 8 8 8 8 8 8 8 8
+a closed FAB menu | held 300 | #2 | level at the release 6.02 | frames between 6 and 8 after it 2 | transitionrun 1 | 6.02 6.02 7.4 7.88 7.98 7.99 8 8 8 8 8 8 8 8
+a closed FAB menu | held 300 | #3 | level at the release 6.01 | frames between 6 and 8 after it 1 | transitionrun 1 | 6.01 7.08 7.96 8 8 8 8 8 8 8 8 8 8 8
+a closed FAB menu | held 600 | #1 | level at the release 6 | frames between 6 and 8 after it 0 | transitionrun 0 | 6 8 8 8 8 8 8 8 8 8 8 8 8 8
+a closed FAB menu | held 600 | #2 | level at the release 6 | frames between 6 and 8 after it 0 | transitionrun 0 | 6 8 8 8 8 8 8 8 8 8 8 8 8 8
+a closed FAB menu | held 600 | #3 | level at the release 6 | frames between 6 and 8 after it 0 | transitionrun 0 | 6 8 8 8 8 8 8 8 8 8
+an open FAB menu | held 0 | #1 | level at the release 8 | frames between 6 and 8 after it 0 | transitionrun 0 | 8 8 8 8 8 8 8 8 8 8 8 8
+an open FAB menu | held 0 | #2 | level at the release 8 | frames between 6 and 8 after it 0 | transitionrun 0 | 8 8 8 8 8 8 8 8 8 8
+an open FAB menu | held 0 | #3 | level at the release 8 | frames between 6 and 8 after it 0 | transitionrun 0 | 8 8 8 8 8 8 8 8
+an open FAB menu | held 100 | #1 | level at the release 6.16 | frames between 6 and 8 after it 3 | transitionrun 1 | 6.16 6.94 7.93 7.99 8 8 8 8 8 8 8 8 8 8
+an open FAB menu | held 100 | #2 | level at the release 6.36 | frames between 6 and 8 after it 1 | transitionrun 1 | 6.36 7.99 8 8 8 8 8 8
+an open FAB menu | held 100 | #3 | level at the release 6.03 | frames between 6 and 8 after it 1 | transitionrun 1 | 6.03 6.03 7.27 7.95 7.99 8 8 8 8 8 8 8 8 8
+an open FAB menu | held 300 | #1 | level at the release 6 | frames between 6 and 8 after it 1 | transitionrun 1 | 6 6 7.67 7.97 8 8 8 8 8 8 8 8 8 8
+an open FAB menu | held 300 | #2 | level at the release 6 | frames between 6 and 8 after it 1 | transitionrun 1 | 6 6 7.78 8 8 8 8 8 8 8
+an open FAB menu | held 300 | #3 | level at the release 6 | frames between 6 and 8 after it 1 | transitionrun 1 | 6 6 7.38 7.99 8 8 8 8 8 8 8 8 8
+an open FAB menu | held 600 | #1 | level at the release 6 | frames between 6 and 8 after it 1 | transitionrun 1 | 6 6 7.77 8 8 8 8 8 8 8 8 8 8 8
+an open FAB menu | held 600 | #2 | level at the release 6 | frames between 6 and 8 after it 1 | transitionrun 1 | 6 7.27 7.99 8 8 8 8 8 8 8 8
+an open FAB menu | held 600 | #3 | level at the release 6 | frames between 6 and 8 after it 1 | transitionrun 1 | 6 6 7.94 8 8 8 8 8 8 8 8 8 8 8
+mx-fab alone | held 0 | #1 | level at the release 8 | frames between 6 and 8 after it 0 | transitionrun 0 | 8 8 8 8 8 8 8 8 8 8 8 8 8 8
+mx-fab alone | held 0 | #2 | level at the release 8 | frames between 6 and 8 after it 0 | transitionrun 0 | 8 8 8 8 8 8 8 8 8 8 8 8 8 8
+mx-fab alone | held 0 | #3 | level at the release 8 | frames between 6 and 8 after it 0 | transitionrun 0 | 8 8 8 8 8 8 8 8 8 8 8 8 8 8
+mx-fab alone | held 100 | #1 | level at the release 6.27 | frames between 6 and 8 after it 3 | transitionrun 1 | 6.27 6.71 7.84 8.19 8.17 8.1 8.03 8 7.98 7.99 8 8 8 8
+mx-fab alone | held 100 | #2 | level at the release 6.14 | frames between 6 and 8 after it 4 | transitionrun 1 | 6.14 6.14 6.17 7.19 7.96 8.14 8.17 8.11 8.03 7.98 7.99 8 8 8
+mx-fab alone | held 100 | #3 | level at the release 6.08 | frames between 6 and 8 after it 3 | transitionrun 1 | 6.08 5.87 6.69 7.74 8.08 8.21 8.17 8.12 8.05 8.01 7.98 8 8 8
+mx-fab alone | held 300 | #1 | level at the release 6.02 | frames between 6 and 8 after it 2 | transitionrun 1 | 6.02 6.01 6.71 7.52 8.1 8.19 8.16 8.09 8.05 8 7.98 7.98 8 8
+mx-fab alone | held 300 | #2 | level at the release 6.01 | frames between 6 and 8 after it 2 | transitionrun 1 | 6.01 6.02 6.52 7.54 8.03 8.17 8.06 7.99 7.98 7.99 8 8 8 8
+mx-fab alone | held 300 | #3 | level at the release 6.02 | frames between 6 and 8 after it 2 | transitionrun 1 | 6.02 6.02 6.46 7.61 8.01 8.15 8.18 8.09 8.03 8.01 7.98 7.99 8 8
+mx-fab alone | held 600 | #1 | level at the release 6 | frames between 6 and 8 after it 2 | transitionrun 1 | 6 6.01 6.3 7.34 7.99 8.15 8.19 8.16 8.11 8.07 8.02 7.99 7.98 7.99
+mx-fab alone | held 600 | #2 | level at the release 6 | frames between 6 and 8 after it 1 | transitionrun 1 | 6 6 6.19 8.13 8.17 8.1 7.99 7.99 8 8 8 8 8 8
+mx-fab alone | held 600 | #3 | level at the release 6 | frames between 6 and 8 after it 3 | transitionrun 1 | 6 6 6.12 6.92 7.67 8.1 8.17 7.99 7.99 8 8
