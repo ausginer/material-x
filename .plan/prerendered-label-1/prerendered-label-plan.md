@@ -11,7 +11,7 @@ For [#819](https://github.com/ausginer/material-x/issues/819), on `material-x/pr
 3. **The label, the prefix, the suffix and the outline are later siblings of the control,** so that sibling selectors reach them. Only the outline moves: each template includes it after the control. No selector can read backward here, because Firefox has no `:host:has()` and doesn't update a `:has()` on the outline when the control's text changes.
 4. **The outline is still painted first,** by `order: -1` in the text fields' own sheet. Without it, the filled container is painted over the control, and hides a background that a page gives `::part(field)`. No row of `main` fails then, so the issue asks for one.
 5. **The label is up while the field has the focus or its control shows a text.** No rule of the text fields' built sheets reads `:state(populated)`. A rule that reads it beside the control would keep the label up over an emptied field, because the snapshot's marker stays.
-6. **`populated` doesn't change.** `TextFieldCore` still writes it from the control's value, and a page can read it.
+6. **`populated` doesn't change.** `TextFieldCore` still writes it from the control's value, and a page can read it. It isn't written when `type` changes, so it can stay set over a value that the control then drops. That is [#1294](https://github.com/ausginer/material-x/issues/1294), and this unit doesn't repair it.
 
 **The select keeps its rule.** It shares `field.styles.css` and `outlined.styles.css`, its value is a `<span>`, and `:state(populated)` raises its label. What the raised label looks like stays written once, in the shared sheets. What raises it differs: the state for the select, the control for the text fields. `.input:not(:placeholder-shown)` alone also matches the select's `<span>`, so it can't be in the select's sheets as it is. The implementer chooses the form. One that fits is a function in `core/styles/field/` that writes the shared rules for a given condition, called by each component's `main.css.ts`, as `utils.ts` there already does for the tokens.
 
@@ -31,7 +31,7 @@ The issue's own [probe](../entered-value-1/probes/prerendered-label.browser.test
 The candidate was scratch code, and nobody owes its form. What it showed:
 
 - **Each case before the upgrade draws as the upgraded field does,** in the three engines. On `main`, 20 of the 32 cases with real keys that change the text differ.
-- **An upgraded field changes in the `12e` cases alone.**
+- **An upgraded field changes in the `12e` cases, and when a change of `type` empties its value,** as in `<mx-text-field value="abc" type="number">`. On `main`, the label stays up over that empty field, because `:state(populated)` stays set. Here it is at rest, as the empty control asks. The probes of this plan have no such case. The [feature proof](../reviews/prerendered-label-1/feature-proof-claude.md) read it in the three engines (proof-2).
 - **The images of the fields and of the select are those of `main`,** in the three engines.
 - **The name and the description don't change** with an empty placeholder, in the three engines.
 
@@ -51,6 +51,7 @@ A commit or more for each step.
 ## Other open work on the same files
 
 - **#823,** the outline's gap that opens at once in WebKit, changes `notched-outline.ctr.css`. This unit doesn't, and the gap still opens through `--_notched-outline-notch-open`. Either can merge first.
+- **#1294,** the form value and `:state(populated)` that a change of `type` leaves stale, is older than this unit and changes where `text-field.ts` handles `type`. This unit doesn't. The [probe](probes/type-change.browser.test.ts.txt) and its [readings](checks/type-change-2026-12-30.txt) are here because the feature proof of this unit found it. Either can merge first.
 - **#1270** changes the site's addresses and its snapshot, and not `snapshot-fixture.node.test.ts` or the fixture's pages.
 
 ## Rejected
