@@ -65,3 +65,59 @@ The [list](checks/old-facts.txt) was made from the old text before the plan's ta
 ## Observation on the plan
 
 - **C6 repeats the old text's error.** The table says that a later call cancels the `Animation` and its `finished` rejects, with no condition. The implementer found that a finished motion's doesn't reject. The verdict _stays_ is right, and the row's wording isn't. Nothing depends on it after the trial.
+
+## Recheck of the owner's list, at `86c31c30b`
+
+- **Reviewed:** `86c31c30b` on `core/spring-jsdoc-1`, 2026-12-30, against `origin/main` at `d579b9368` (merge base `450461449`). `spring.ts` on `main` is the one of `b0bb76cc5`.
+- **Scope:** the JSDoc of `animation`, `to`, `set` and `startTogether`, against [the owner's list](../../jsdoc-rule-1/jsdoc-rule-plan.md#the-owners-list), `repo:RD-260` and `documentation.md` §§5.1 and 5.4. The JSDoc of `Spring` and its constructor is the same as at the last review.
+- **Verdict: accepted, with no finding.** `reviewer-1` is closed. `verify` was still running on this head, in its jobs `chromium` and `site-chromium`, and nothing merges before it passes.
+
+### The list
+
+| Change | Reading |
+| --- | --- |
+| 1, `finished` | Met. The two sentences on the rejection say what the caller does, the case of `set` is gone, and the sentence on a paused `Animation` is there word for word. |
+| 2, `to` and `set` | Met. Both facts are in `to`, and are true of a value that `set` holds. `set` says by itself what it does, and names the two facts that its link leads to. |
+| 3, the example | Met. It moves three springs directly in the callback, and the text before it names the set-up. |
+| 4, `@param callback` | Met. Both conditions are there in their words, and the list that had them is gone. |
+
+- **`reviewer-1` is closed.** The text now has the one condition that decides, whether `finished` has resolved. It is true of each row of that finding's table, `set` and a paused `Animation` included. The finding also said that nothing in the packages awaits a spring's `finished`. That is no longer so: `createRearrangement.ts` of the carousel does, and handles the rejection.
+- **No condition is lost.** Facts 42 to 62 of the [list from the old text](checks/old-facts.txt), and those of `Spring` that moved to these members, are each in the new text. That list was made before the first review read any new text, and wasn't made again.
+
+### What ran
+
+The [output](checks/recheck-owners-list.txt) has the readings.
+
+- **The three engines, one at a time:** the implementer's probe of the examples and `spring.browser.test.ts` pass in Chromium, Firefox and WebKit. One row skips in Firefox and one in WebKit, as before. Other sessions' tests ran on the machine at the same time. Both examples are in the probe word for word, by a script.
+- **The program is the same** as at `b0bb76cc5` and as at the last review. The comparison finds a difference when one number changes.
+- **The hover** on the built `spring.d.ts` is the saved output exactly, with the text of `@param callback` whole. TypeDoc ends with 0 errors and 10 warnings, and none names a declaration of `spring.ts`.
+- **The 40 quotations** in the table of `spring-trial.md` are all in the file, by a script.
+- **`typecheck` of core,** with the probe in it, and `fmt-check` and `lint` on `spring.ts` pass.
+- **Mutations:** none is owed or repeated, and none is read from the implementer's record, because no code changes.
+- **Baselines:** nothing that is drawn changes, so there is no proposal.
+
+### The `comments` agent
+
+It read `packages/core/src/utils/spring.ts`, whole at the head and its changed parts at the merge base, and the rules. It found no lost condition and no false claim. The lines of its growth report, which a second run gave again:
+
+```
+packages/core/src/utils/spring.ts | Spring | 399 -> 251 words (-148) | growths in a row on main before it: 4, from 162 words
+packages/core/src/utils/spring.ts | Spring.to | 41 -> 179 words (+138) | no growth on main before it
+packages/core/src/utils/spring.ts | startTogether | 206 -> 330 words (+124) | no growth on main before it
+packages/core/src/utils/spring.ts | Spring.animation | 45 -> 131 words (+86) | no growth on main before it
+packages/core/src/utils/spring.ts | Spring.set | 13 -> 50 words (+37) | no growth on main before it
+packages/core/src/utils/spring.ts | Spring.constructor | 57 -> 93 words (+36) | no growth on main before it
+```
+
+It reported three sentences that name no action for the reader. None is a finding of this review:
+
+| Sentence | Why it isn't a finding |
+| --- | --- |
+| `to`: the element's own style doesn't show, "during the motion or after it, or while `set` holds a value, unless it is `!important`" | The owner's list keeps it in `to` and has it cover `set`. It is one sentence for all the cases, as §5.4 asks. It tells a caller that writing the style doesn't move the value, and what does override it. |
+| `animation`: "While the `Animation` is paused, `finished` doesn't resolve, even at the end of the motion." | The owner's list keeps it word for word. The agent is right that the action, to play the `Animation` again before the await, is in the plan and not in the text. That is the owner's to change. |
+| `startTogether`: "When the inner one returns, none has started." | It is needed. The text above it says that the springs start before `startTogether` returns, which an inner call doesn't do. A caller that reads `animation` right after its own `startTogether`, as `createRearrangement.ts` does, gets the replaced one, or `undefined`, when an outer call is running. The row _should start the springs of an inner startTogether with the outer one_ shows it. |
+
+### Not covered
+
+- The JSDoc of `Spring` and its constructor wasn't judged again, beyond the agent's reading.
+- The probe of `finished` and this review's own probe didn't run again. The code is the same, and their readings stand.
