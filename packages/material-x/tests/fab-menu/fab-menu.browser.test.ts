@@ -102,6 +102,23 @@ const OPEN = {
   items: true,
 };
 
+/**
+ * For a wait on the motion, which starts and advances only when the browser
+ * draws a frame. Timers run without one, so the limit is far above the motion's
+ * half second, for a browser that draws no frame for a while.
+ */
+const MOTION_WAIT = { timeout: 10_000 };
+
+/** Waits until the FAB menu rests in `state`. */
+async function waitForState(
+  parts: FABMenuParts,
+  state: typeof CLOSED,
+): Promise<void> {
+  await vi.waitFor(() => {
+    expect(readState(parts)).toEqual(state);
+  }, MOTION_WAIT);
+}
+
 const LARGE = markup(`size="large" style="${CORNER}"`);
 
 /** Each way in which a user closes the FAB menu. */
@@ -824,11 +841,8 @@ describe('mx-fab-menu and a dialog', () => {
     return { parts, dialog: document.querySelector('dialog')! };
   };
 
-  const expectClosed = async (parts: FABMenuParts) => {
-    await vi.waitFor(() => {
-      expect(readState(parts)).toEqual(CLOSED);
-    });
-  };
+  const expectClosed = async (parts: FABMenuParts) =>
+    await waitForState(parts, CLOSED);
 
   const OPENINGS: ReadonlyArray<
     readonly [
@@ -1909,9 +1923,7 @@ describe('mx-fab-menu motion', () => {
     await open(parts);
     await clickCentre(parts.fab);
     const { layer, open: started, state } = readState(parts);
-    await vi.waitFor(() => {
-      expect(readState(parts)).toEqual(CLOSED);
-    });
+    await waitForState(parts, CLOSED);
 
     expect([layer, started, state]).toEqual([true, false, false]);
   });
@@ -1920,9 +1932,7 @@ describe('mx-fab-menu motion', () => {
     const parts = await render(LARGE);
     parts.fab.click();
     parts.fab.click();
-    await vi.waitFor(() => {
-      expect(readState(parts)).toEqual(CLOSED);
-    });
+    await waitForState(parts, CLOSED);
   });
 
   /**
@@ -1958,9 +1968,7 @@ describe('mx-fab-menu motion', () => {
       // oxlint-disable-next-line no-await-in-loop -- one follows the other
       await act(parts);
       // oxlint-disable-next-line no-await-in-loop -- one follows the other
-      await vi.waitFor(() => {
-        expect(readState(parts)).toEqual(isOpened ? OPEN : CLOSED);
-      });
+      await waitForState(parts, isOpened ? OPEN : CLOSED);
     }
 
     drawing.abort();

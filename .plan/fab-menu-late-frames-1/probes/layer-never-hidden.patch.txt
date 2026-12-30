@@ -1,0 +1,13 @@
+diff --git a/packages/material-x/src/fab-menu/hooks/useOpenPart.ts b/packages/material-x/src/fab-menu/hooks/useOpenPart.ts
+index 58cdde1ba..732d15126 100644
+--- a/packages/material-x/src/fab-menu/hooks/useOpenPart.ts
++++ b/packages/material-x/src/fab-menu/hooks/useOpenPart.ts
+@@ -72,7 +72,7 @@ export function useOpenPart(
+     );
+ 
+     // A layer that has left the document is hidden and can't be hidden again.
+-    if (!innards.states.has('open') && isLayerShown()) {
++    if (innards.states.has('open') && isLayerShown()) {
+       layer.hidePopover();
+     }
+   };
