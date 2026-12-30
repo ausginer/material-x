@@ -82,3 +82,32 @@ The readings are in [`checks/feature-proof.txt`](checks/feature-proof.txt), and 
 - **What happens now:** at a `Space` whose `keydown` is canceled, it isn't called. Only the JSDoc of `useCheckableBehavior` says so.
 - **Why it is a problem:** an editor shows a member's JSDoc without the function's, so the author of a component that uses the report reads a condition that no longer holds. The interface is internal.
 - **Required property:** the member's JSDoc is true for a canceled `Space`.
+
+## Recheck, 2026-12-30
+
+**Files were read at:** `55ca30863`, the head of #1317, with #1313 at r3. This recheck is by another reviewer session than the proof.
+
+**Verdict: the three findings are closed, and nothing holds the unit.** `reviewer-4`, on one sentence of the record, is new. `verify` hadn't finished on this head when I read it.
+
+**Scope:** the diff `d6d3c7089..55ca30863`, the architect's answer, #1313 r3, and the architect's readings and probe. After `d6d3c7089`, only two comments change in `packages/`, so I repeated no affected file and no mutation: the proof's runs stand. I ran one probe of my own, in the three engines.
+
+### The outcome of the findings
+
+- **`reviewer-1`: agreed after one round. I agree with property 4 of #1313 r3,** and the finding is closed with no change of the code.
+  - **The property can be tested and is true.** The press value stays at rest in each engine, in the proof's readings, in the architect's and in mine. One `click` fires in the proof's and in the architect's, and my probe doesn't count it.
+  - **It still does what #1313 asks.** The issue is about a control that is drawn pressed when nothing is pressed. The case given up is the opposite one, and its `click` is right.
+  - **The reason that decides it** is the trial's result: with a press that starts at a repeat, WebKit drew the press in 5 of 6 holds whose every `keydown` was canceled. That is the defect that the unit repairs. I read this in the record and didn't repeat it.
+  - **What stays worse than on `main`:** the button shows no press in this case, and on `main` it does. The tier stays A, and it decides nothing.
+- **`reviewer-2`: repaired.** The comment in `press.browser.test.ts` and property 3 of #1313 give the true reason. Both agree with `checks/queued-keys.txt`, where no reading in WebKit reaches the case.
+- **`reviewer-3`: repaired.** I compared the JSDoc of `CheckableReports.space` with each call in `useCheckableBehavior`. A canceled `keydown` starts no hold, a repeat reports nothing again, and a hold ends at a `keyup`, canceled or not, at `blur` and when the control is disabled. No condition of the old text is lost.
+
+**The limit that the architect adds is right.** In WebKit, the press of a canceled `keydown` can show for a few frames. The proof's sentence _"No sampled frame shows a press"_ is true of its own readings only. Property 1 asks that the press end right after the dispatch, so it holds.
+
+### The record says that the pressed colors follow the browser's press of a key (C), `reviewer-4`, for the architect
+
+- **Current text:** in [`implementation.md`](../implementation.md), under `reviewer-1`: _"In Chromium and WebKit the native button also matches `:active`, which the pressed colors follow."_
+- **What is true:** the pressed colors are on `:host(:active)`, and the host doesn't match `:active` while `Space` is held, in any engine. [`repo:RD-156`](../../decisions/RD-156.md) says so too. No color that I read changes during the hold, on five colors of `mx-button`, on the icon button, the list item and the carousel's item.
+- **Why it is a problem:** the sentence makes the loss look smaller than it is. The change of shape is the only sign of a key's press that I found, so in the case given up the button shows none.
+- **Evidence:** [`checks/recheck-pressed-colors.txt`](checks/recheck-pressed-colors.txt) and its [probe](probes/recheck-pressed-colors.browser.test.ts.txt).
+- **What it doesn't change:** property 4 says only that the pressed shape isn't drawn, which is true. My agreement doesn't rest on the sentence.
+- **Required property:** the record says what the person sees in the case given up.
