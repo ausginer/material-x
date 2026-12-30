@@ -1,0 +1,29 @@
+// The architect's probe for the ruling on a page that asks for no frame. Each file is a page of its own, with %KIND%,
+// %CREATED% and %FIRST% replaced: 'tabs' or 'link-tabs', 'before' or 'after' the container, and 'appends' or 'leaves', where the
+// page also selects another tab and leaves it. They ran as files of packages/material-x/tests/tabs/zz/, with Vitest's JSON
+// reporter, which prints each test's `meta`.
+import { it } from 'vitest';
+import { nextPaint } from '../../browser.ts';
+import { barOf, createTab, createTabs, cutOf, indicatorOf } from '../tabs.fixtures.ts';
+
+const KIND = '%KIND%' as 'tabs' | 'link-tabs';
+const CREATED = '%CREATED%' as 'before' | 'after';
+const FIRST = '%FIRST%' as 'appends' | 'leaves';
+
+it(KIND + ', created ' + CREATED + ', ' + FIRST, async ({ task }) => {
+  const create = () => { const t = createTab(KIND, 'Added'); t.toggleAttribute('selected', true); return t; };
+  let added = CREATED === 'before' ? create() : undefined;
+  const { tabs, items } = await createTabs({ kind: KIND, labels: Array.from({ length: 20 }, (_, n) => 'Tab ' + n), layout: 'scrollable', width: 400 });
+  added ??= create();
+  const item = added;
+  if (FIRST === 'leaves') { items[10]!.toggleAttribute('selected', true); items[10]!.toggleAttribute('selected', false); }
+  items[19]!.after(item);
+  const widths: number[] = [];
+  new ResizeObserver(([e]) => { widths.push(Math.round(e!.contentRect.width)); }).observe(indicatorOf(item));
+  await new Promise((r) => { setTimeout(r, 400); });
+  const read = () => { const [a, b] = cutOf(tabs, item); return a + b === 0 ? 'shown' : 'at ' + Math.round(barOf(tabs).scrollLeft) + ' cut ' + a + '/' + b; };
+  const w = widths.join(',');
+  const idle = read();
+  await nextPaint();
+  (task.meta as Record<string, unknown>)['reading'] = 'indicator widths while idle [' + w + '] | idle ' + idle + ' | asked ' + read();
+});

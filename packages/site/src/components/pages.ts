@@ -107,7 +107,7 @@ const OPENED_BY_SCRIPT = new Set([
 
 /** The path of a component's page under the site's base. */
 export function componentPath(address: string): string {
-  return `components/${nameOf(address)}/`;
+  return `material-x/components/${nameOf(address)}/`;
 }
 
 /** Whether a component has a page: it is available. */
@@ -163,7 +163,10 @@ async function readComponents(): Promise<Components> {
 
   checkSections(states, declarations, stories);
 
-  const allLink: Link = { title: 'All components', href: url('components/') };
+  const allLink: Link = {
+    title: 'All components',
+    href: url('material-x/components/'),
+  };
   const pages = withPage.map((state, index): ComponentPage => {
     const name = nameOf(state.address);
     const { entry } = entries.get(name)!;

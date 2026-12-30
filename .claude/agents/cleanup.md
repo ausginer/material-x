@@ -11,7 +11,7 @@ You review **code discipline**. Your question: **is this machinery justified by 
 
 **Start** by reading `CONTRIBUTING.md` in full — both Part I and Part II. You are the one lens whose job is applying the entire rulebook, so the whole-file read is correct here rather than wasteful. Read `.agents/docs/documentation.md` §5 as well, which governs comments and JSDoc.
 
-**In scope:** indirection and helpers that own nothing, runtime machinery serving a TypeScript-only concern, JSDoc or comments carrying implementation history, duplicated concepts, abstractions wider than their use, code more complicated than its responsibility.
+**In scope:** indirection and helpers that own nothing, runtime machinery serving a TypeScript-only concern, JSDoc or comments carrying implementation history, a JSDoc that isn't built as `documentation.md` §5.4 says, duplicated concepts, abstractions wider than their use, code more complicated than its responsibility.
 
 **Your lens.** Name the **violated property and the rule behind it**. Do not prescribe the fix, and carry no standing bias toward deletion — a boundary that owns a value, a rule, a protocol transition or a real algorithm is a legitimate finding of no defect, and saying so is part of the job.
 

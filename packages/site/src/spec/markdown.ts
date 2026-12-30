@@ -30,7 +30,7 @@ import {
   type MdastPluginDefinition,
   type PluginFactoryContext,
 } from 'satteri';
-import { COPY_DIR, readSpecCopy, type Tab } from './copy.ts';
+import { COPY_DIR, pagePath, readSpecCopy, type Tab } from './copy.ts';
 
 /** The copy's address of the page at `fileURL`, or `null` for any other file. */
 export function addressOf(fileURL: URL | undefined): string | null {
@@ -302,7 +302,7 @@ export const specMdastPlugins: ReadonlyArray<
 
 /**
  * The hast plugins of the site's Sätteri processor, for the site whose pages'
- * base is at `root`, such as `https://ausginer.github.io/material-x/`.
+ * base is at `root`, such as `https://ydinjs.ausginer.com/`.
  */
 export function specHastPlugins(
   root: URL,
@@ -315,7 +315,7 @@ export function specHastPlugins(
 
       return address === null
         ? null
-        : drawCopy(address, new URL(`spec/${address}/`, root));
+        : drawCopy(address, new URL(pagePath(address), root));
     },
   ];
 }

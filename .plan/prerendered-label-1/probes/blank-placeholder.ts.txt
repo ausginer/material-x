@@ -1,0 +1,152 @@
+// What each engine exposes for a text control whose placeholder is empty or one space,
+// beside the same control without one: its name, its description and what else
+// changes. The controls are in declarative shadow roots built as the text
+// fields' are, with the label and the supporting text in slots, and no script.
+//
+// node blank-placeholder.ts <chromium | firefox | webkit>
+import { spawn } from 'node:child_process';
+import { mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { createConnection } from 'node:net';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { chromium, webkit } from 'playwright';
+import { firefox } from 'playwright';
+
+const ENGINE = process.argv[2];
+const CASES: ReadonlyArray<readonly [name: string, attributes: string, light: string]> = [
+  ['no label', '', ''],
+  ['label', 'aria-labelledby="label"', '<span slot="label">Weight</span>'],
+  ['aria-label', 'aria-label="Weight"', ''],
+  ['label and support', 'aria-labelledby="label" aria-describedby="support"', '<span slot="label">Weight</span><span slot="support">In kilograms</span>'],
+  ['support, no label', 'aria-describedby="support"', '<span slot="support">In kilograms</span>'],
+];
+const hosts: Array<readonly [id: string, title: string]> = [];
+let body = '';
+
+for (const tag of ['input', 'textarea'])
+  for (const [name, attributes, light] of CASES)
+    for (const placeholder of ['', ' placeholder=""', ' placeholder=" "']) {
+      const id = 'h' + hosts.length;
+      hosts.push([id, tag + ', ' + name + (placeholder ? (placeholder.includes(' "') ? ', a space' : ', empty') : ', none')]);
+      const control = tag === 'input' ? '<input id="field" ' + attributes + placeholder + '>' : '<textarea id="field" ' + attributes + placeholder + '></textarea>';
+      body += '<x-field id="' + id + '"><template shadowrootmode="open">' + control + '<label id="label" for="field"><slot name="label"></slot></label><div id="support"><slot name="support"></slot></div></template>' + light + '</x-field>\n';
+    }
+
+const dir = await mkdtemp(join(tmpdir(), 'blank-placeholder-'));
+const file = join(dir, 'index.html');
+await writeFile(file, '<!doctype html><html lang="en"><head><meta charset="utf-8"><title>t</title></head><body>' + body + '</body></html>');
+const url = pathToFileURL(file).href;
+const report = (title: string, value: unknown) => console.log(ENGINE + ' | ' + title + ' | ' + JSON.stringify(value));
+
+async function readChromium() {
+  const browser = await chromium.launch();
+  const page = await browser.newPage();
+  await page.goto(url);
+  const cdp = await page.context().newCDPSession(page);
+  await cdp.send('Accessibility.enable');
+  for (const [id, title] of hosts) {
+    const { result } = (await cdp.send('Runtime.evaluate', { expression: 'document.getElementById("' + id + '").shadowRoot.getElementById("field")' })) as any;
+    const { nodes } = (await cdp.send('Accessibility.getPartialAXTree', { objectId: result.objectId, fetchRelatives: false })) as any;
+    const n = nodes[0];
+    report(title, { role: n.role?.value, name: n.name?.value, from: n.name?.sources?.find((s: any) => s.value && !s.superseded)?.type, description: n.description?.value, properties: Object.fromEntries((n.properties ?? []).map((p: any) => [p.name, p.value.value ?? null])) });
+  }
+  console.log(ENGINE, browser.version());
+  await browser.close();
+}
+
+async function readWebKit() {
+  const browser = await webkit.launch();
+  const page = await browser.newPage();
+  await page.goto(url);
+  const s = (page as any)._connection.toImpl(page).delegate._session;
+  await s.send('DOM.getDocument');
+  for (const [id, title] of hosts) {
+    const { result } = await s.send('Runtime.evaluate', { expression: 'document.getElementById("' + id + '").shadowRoot.getElementById("field")' });
+    const { nodeId } = await s.send('DOM.requestNode', { objectId: result.objectId });
+    const { properties } = await s.send('DOM.getAccessibilityPropertiesForNode', { nodeId });
+    delete properties.nodeId; delete properties.parentNodeId; delete properties.childNodeIds;
+    report(title, properties);
+  }
+  console.log(ENGINE, browser.version());
+  await browser.close();
+}
+
+// Marionette: 'len:json' frames; [0, id, name, params] -> [1, id, error, result].
+async function readFirefox() {
+  const profile = await mkdtemp(join(tmpdir(), 'blank-placeholder-ff-'));
+  await writeFile(join(profile, 'user.js'), 'user_pref("marionette.port", 2871);\nuser_pref("browser.shell.checkDefaultBrowser", false);\nuser_pref("accessibility.force_disabled", -1);\n');
+  const proc = spawn(firefox.executablePath(), ['--marionette', '-headless', '-no-remote', '-profile', profile], { stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, MOZ_REMOTE_ALLOW_SYSTEM_ACCESS: '1' } });
+  await new Promise<void>((resolve) => {
+    const on = (d: Buffer) => { if (d.toString().includes('Listening on port')) resolve(); };
+    proc.stdout.on('data', on); proc.stderr.on('data', on);
+  });
+  try {
+    const sock = createConnection(2871, '127.0.0.1');
+    let buf = Buffer.alloc(0);
+    const pending = new Map<number, (v: [unknown, any]) => void>();
+    sock.on('data', (d: Buffer) => {
+      buf = Buffer.concat([buf, d]);
+      for (;;) {
+        const colon = buf.indexOf(':');
+        if (colon < 0) return;
+        const len = Number(buf.subarray(0, colon).toString());
+        if (buf.length < colon + 1 + len) return;
+        const msg = JSON.parse(buf.subarray(colon + 1, colon + 1 + len).toString());
+        buf = buf.subarray(colon + 1 + len);
+        if (Array.isArray(msg)) pending.get(msg[1])?.([msg[2], msg[3]]);
+      }
+    });
+    let seq = 0;
+    const send = (name: string, params: object = {}) => new Promise<any>((resolve, reject) => {
+      const id = ++seq;
+      pending.set(id, ([err, res]) => err ? reject(new Error(JSON.stringify(err))) : resolve(res && typeof res === 'object' && 'value' in res ? res.value : res));
+      const msg = JSON.stringify([0, id, name, params]);
+      sock.write(Buffer.byteLength(msg) + ':' + msg);
+    });
+    await new Promise((r) => setTimeout(r, 300));
+    const session = await send('WebDriver:NewSession', { capabilities: {} });
+    await send('WebDriver:Navigate', { url });
+    const labels: string[] = [];
+    for (const [id] of hosts) {
+      const host = await send('WebDriver:FindElement', { using: 'css selector', value: '#' + id });
+      const shadow = await send('WebDriver:GetShadowRoot', { id: Object.values(host)[0] });
+      const el = await send('WebDriver:FindElementFromShadowRoot', { shadowRoot: Object.values(shadow)[0], using: 'css selector', value: '#field' });
+      labels.push((await send('Marionette:GetAccessibilityPropertiesForElement', { id: Object.values(el as object)[0] }))?.label);
+    }
+    // The tree that assistive technology reads is the parent process's.
+    await send('Marionette:SetContext', { value: 'chrome' });
+    const all = await send('WebDriver:ExecuteAsyncScript', { args: [], script: `
+      const done = arguments[0];
+      const service = Cc['@mozilla.org/accessibilityService;1'].getService(Ci.nsIAccessibilityService);
+      setTimeout(() => {
+        const found = [];
+        const walk = (a) => {
+          const role = service.getStringRole(a.role);
+          if (role === 'entry') {
+            const attributes = {};
+            for (const p of a.attributes.enumerate()) if (/placeholder|name|descr|explicit/.test(p.key)) attributes[p.key] = p.value;
+            found.push({ role, name: a.name, description: a.description, attributes });
+          }
+          for (let i = 0; i < a.childCount; i += 1) walk(a.getChildAt(i));
+        };
+        const browser = gBrowser.selectedBrowser;
+        walk(service.getAccessibleFor(browser));
+        done(found);
+      }, 1500);
+    ` });
+    if (all.length !== hosts.length) console.log('firefox entries', all.length, 'hosts', hosts.length);
+    all.forEach((a: object, i: number) => report(hosts[i]?.[1] ?? '?', { contentName: labels[i], ...a }));
+    console.log(ENGINE, session?.capabilities?.browserVersion);
+    sock.end();
+  } finally {
+    proc.kill();
+    await new Promise((r) => setTimeout(r, 500));
+    await rm(profile, { recursive: true, force: true });
+  }
+}
+
+if (ENGINE === 'chromium') await readChromium();
+else if (ENGINE === 'webkit') await readWebKit();
+else await readFirefox();
+await rm(dir, { recursive: true, force: true });
