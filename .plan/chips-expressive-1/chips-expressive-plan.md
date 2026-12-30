@@ -1,6 +1,6 @@
 # The chips' Expressive look, and the removal of the assist and suggestion chips — plan
 
-**Status: decided as [`repo:RD-287`](../decisions/RD-287.md), with no question open. Ready for an implementer on this branch.** Written 2026-12-30 by the architect, on the coordinator's task for [#1299](https://github.com/ausginer/material-x/issues/1299), on `material-x/chips-expressive-1` from `repo/m3-changes-1` at `1a29f2a5f`. Where the decision and this plan differ, the decision governs. Size: large.
+**Status: decided as [`repo:RD-287`](../decisions/RD-287.md), with no question open. Ready for an implementer on this branch.** Written 2026-12-30 by the architect, on the coordinator's task for [#1299](https://github.com/ausginer/material-x/issues/1299), on `material-x/chips-expressive-1` from `repo/m3-changes-1` at `1a29f2a5f`. Where the decision and this plan differ, the decision governs. Size: large. **Accepted for closure on 2026-12-30** at `3b610c81f`: see [The closure](#the-closure-2026-12-30).
 
 The text fields with the select ([#1300](https://github.com/ausginer/material-x/issues/1300)) and the sheet's handle with the tabs ([#1301](https://github.com/ausginer/material-x/issues/1301)) are units of their own.
 
@@ -112,3 +112,56 @@ The implementer stops and returns to the architect if:
 - Material's own implementations, for the shadow on hover and for the motion of a selection.
 - Nothing was run in a browser, and no chip was drawn with the new values. The press, the typed corners and the shadow are existing mechanisms with readings of their own.
 - How the shadow of a chip without a fill looks over an image.
+
+## The closure, 2026-12-30
+
+**Accepted by an architect who wrote neither this plan nor `RD-287`, at `3b610c81f`,** the last commit that changes more than records, on the coordinator's task. The head is `e27d5ddb0`, which adds the recheck. The contract is `RD-287` as amended on 2026-12-30, and this plan. #1299 has no `tier:` label, so no _Accepted for closure_ comment is due on it ([findings.md](../../.agents/docs/findings.md#closing)), and #1319's `Closes #1299` closes it.
+
+| Finding | Tier | How it is closed |
+| --- | --- | --- |
+| `reviewer-1` | B | `RD-287` property 5, the input chip's JSDoc and its page say that no press moves a remove-only chip's corners, by the [recheck](../reviews/chips-expressive-1/recheck-claude.md) |
+| `reviewer-2` | C | The three comments are true of what they name, by the recheck |
+| `reviewer-3` | C | Both citations name the release `2026-11-19_06-20-01`, by the recheck |
+| `reviewer-4` | C | E15 asks for no press in _Variants_, and gives the reason, by the recheck |
+
+The proof's question on the remove button's focus ring is answered by `RD-287` property 8 as amended, and the recheck finds the texts true of the image `chip-set-wrapped-focused`.
+
+**What it rests on:**
+
+- **The [feature proof](../reviews/chips-expressive-1/feature-proof-claude.md),** which accepts `be13d813c` once its images are merged, and **the recheck,** which accepts `3b610c81f` with no finding. Both read the affected chip files in the three engines. The recheck's limits are its _What wasn't read_, and none of them is owed before the closure: the site's rows run in Chromium, and the base's later commits change records only.
+- **`verify`,** which passed on `3b610c81f` ([run 52848615552](https://github.com/ausginer/material-x/actions/runs/52848615552)), with the eight visual rows, and on `e27d5ddb0` ([run 52853266217](https://github.com/ausginer/material-x/actions/runs/52853266217)), which changes records only.
+- **The owner's merge of the eight images,** #1320.
+- **The architect's own reading** at `e27d5ddb0`: `RD-287`'s status sentence names #1319; the pull request's description says `Closes #1299`; and `git grep -iE "(assist|suggestion)-?chip"` finds nothing outside the four directories of _Work_ step 6. No test was run.
+
+**What lands with it.** The branch holds `repo/m3-changes-1` at `1a29f2a5f`, the list of Material's changes for #1290, which has no pull request of its own. It reaches `main` with #1319.
+
+### The merge of `main` after #1286
+
+**The branch takes `main` once #1286 has merged, and not before.** While #1286 is open, `main` reaches this branch through it ([Stacks](../../.agents/docs/agent-workflow.md#stacks)). One merge after #1286's squash commit is enough. A merge of `repo/spec-rows-1` before that is allowed and isn't owed.
+
+**This merge has conflicts, and only one of them is in dispute.** #1286 reaches `main` as one squash commit, and this branch has #1275's and #1286's changes as commits. Simulated with `main` at `dad2b8c37` and #1286 at `67e7f983c` squashed onto it, eight files conflict: four records of #1275 and #1286, the input chip's sheet, the deleted `styles/main.styles.css`, `chip.spec.browser.test.ts` and `traits-baseline.json` ([transcript](checks/main-merge.txt)).
+
+- **The right result can be computed.** With the newest commit of `repo/spec-rows-1` that this branch holds as the merge base, Git merges the two with one conflict:
+
+  ```sh
+  git merge-tree --write-tree --merge-base=18f17c2d5 origin/main HEAD
+  ```
+
+  That commit is `18f17c2d5` today. If the branch takes a later commit of `repo/spec-rows-1` first, the base is that commit: `git merge-base HEAD origin/repo/spec-rows-1`, read before the lower branch is deleted.
+
+- **The conflict in `traits-baseline.json` is a real one, and comes from `main`.** #1268 adds the section of `KeepOpen` to the snapshot, with rows that name `mx-assist-chip` and `mx-suggestion-chip` inside each sheet, and this branch removes the two elements. Neither side's text is right, and the conflict is there with today's `main` too. The merged file is what `traits-baseline.browser.test.ts` writes at the merged head, and its difference from `main`'s file is this unit's own: the entries and the rows of the two removed elements go, and nothing else changes.
+- **`main` also changes the press that the chips use.** #1317 ends the press of a `Space` `keydown` that a listener cancels, in a task after the dispatch. Both chips call `usePress` on a button, and no chip listener cancels `Space`, so the chips should press as before. Their press rows were read in three engines before this change.
+
+**What the merge owes:**
+
+- **The implementer makes the merge** with `git merge origin/main`, no rebase and no force-push. Its tree is the command's output, with `traits-baseline.json` as said above.
+- **A recheck** compares the merge commit's tree with the command's output, run on the merge's two parents. They may differ in `traits-baseline.json` alone, and the recheck reads that file's difference from `main`'s. It runs `traits-baseline.browser.test.ts` and the four chip files in Firefox and WebKit, unmutated, and reads nothing else.
+- **`verify` passes on the new head.** The acceptance then stands at the recheck's head.
+- **If the command reports a conflict in another file,** `main` has changed lines that this unit changes. The implementer then resolves it, and the recheck reads the resolution and its rows in the three engines.
+- **A later merge of `main` without a conflict** owes `verify` on the new head, and no recheck.
+
+### After the merge
+
+- **#685 closes as not planned.** `RD-287` property 1 says that no link form of a chip is planned, on the owner's answer to question 3 of the [list](../m3-changes-1/m3-changes-list.md#questions-for-the-owner), and it supersedes `RD-154` property 14, which left the link forms to a later unit, from this merge. Until the merge, property 14 is in force on `main`, so #685 closes after it.
+- **The roadmap needs no refresh by hand.** `packages/site/roadmap.json` lists #685 as _Link chips_. `RD-169` property 4 doesn't show an entry closed as not planned, and `RD-236` property 1 has every run of `verify`'s `docs` job run the site's `roadmap` recipe before the build. So the deployed page drops the card at the first build of `main` after #685 closes. The recipe is the site's, in `packages/site/Justfile`. A committed refresh of `roadmap-reading.json` is a pull request of the site's, which `RD-169` property 8 asks for when an entry changes, and no entry changes. The entry stays in `roadmap.json`, hidden, as property 4 has it for a dropped item.
+- **The documentation unit** of [_What other work this changes_](#what-other-work-this-changes) takes the two elements out of `accessibility.md` and `architecture.md`.
