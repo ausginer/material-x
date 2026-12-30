@@ -53,3 +53,13 @@ array p,img img visitor acts true
 array p,img img visitor acts false 
   p first=img | img javascript:alert(3) parent=p | p first=img | img https://e.com/a.png parent=p 
   "<p><picture><source srcset=\"javascript:alert(3) 2x\"><img src=\"javascript:alert(3)\" alt=\"ten\" loading=\"lazy\"></picture></p>\n<p><picture><source srcset=\"https://e.com/a.png 2x\"><img src=\"https://e.com/a.png\" alt=\"ok\" loading=\"lazy\"></picture></p>\n"
+
+After the merge of main, read 2026-12-30 by the reviewer on 0f936a645 in slot e, one browser run at a time, each started at an anon under 11,000 MB.
+packages/site/node_modules/.astro/data-store.json was deleted before the build.
+tests/rows/spec-rendering.node.test.ts, unmutated:
+  Chromium, just test, with its global setup's builds:  25 passed (25), 464 s
+  Firefox, on the builds of the Chromium run:           25 passed (25)
+  WebKit, on the builds of the Chromium run:            25 passed (25)
+The two page.goto lines of 0f936a645 put back to ${server.url}spec/${address}/, -t SP6, on the same builds:
+  Chromium, Firefox and WebKit:                         9 passed, 16 skipped (25) in each
+The file was restored after it.

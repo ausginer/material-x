@@ -42,3 +42,25 @@
 - The other pages' images outside Chromium at 2560px. Their HTML is the same as before the change.
 - The site's other row files, which `verify` ran in Chromium.
 - **Baselines:** no proposal exists and none is owed, as in the feature proof, so the `baselines` pass wasn't launched.
+
+## Recheck after the merge of `main`
+
+**Files were read at:** `0f936a645`, on 2026-12-30, in slot `e`. **Subject:** the merge of `main` (`0f274efd5`) and the two addresses that the plan's [_Closure_](../../spec-image-sizes-1/spec-image-sizes-plan.md#the-closure-2026-12-30) asks for. The unit was accepted at `782fceaea`.
+
+**Verdict: the acceptance stands, and closing waits for `verify` on this head.** It ran when this was written ([run 52833297430](https://github.com/ausginer/material-x/actions/runs/52833297430)), with Chromium's jobs only. One tier C finding, on the plan's reason, doesn't hold the unit.
+
+- **The commits after `534df2fd8`** change only records, merge `main` without a conflict, and change the two lines. The unit's diff against `main` has the same lines as before the merge, apart from those two.
+- **Both lines** open `material-x/spec/${address}/`, as the file's other rows do. No other line of the site's source or tests opens a spec page at its old address. `old-addresses.ts` and `old-sitemap.xml` list the old ones for the redirects.
+- **`spec-rendering.node.test.ts`, unmutated:** 25 passed in each of Chromium, Firefox and WebKit. `data-store.json` was deleted before the build, and Firefox and WebKit ran on the Chromium run's builds.
+
+### The two rows also pass with the old addresses (recheck-2)
+
+- **Tier:** C. The change is right, and only the plan's reason says more than happens.
+- **Current text:** _Why it matters_ says that both rows "would open a redirect in place of the page that they read".
+- **What happens:** the redirect goes on to the new page, and the rows read that page. With the two old addresses put back, the rows of SP6 pass in the three engines, 9 of 9 in each.
+- **Why it is a problem:** a reader would take the two rows as a check of their address, and they aren't one. An address that is missed in the same way fails no row here.
+- **Required property:** the plan says that the new address spares the rows the redirect, and not that they fail without it.
+
+The output is at the end of [`recheck.txt`](checks/recheck.txt).
+
+**Not run here:** the unit's other mutations, whose mechanisms neither the merge nor the two lines touch, and the site's other files, which `verify` runs in Chromium. No baselines proposal is owed, as before.
