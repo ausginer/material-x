@@ -1123,17 +1123,19 @@ describe('Rows, images, videos and labels in the browser (repo:RD-283)', () => {
   });
 
   for (const scheme of ['light', 'dark'] as const) {
-    it(`should draw each image and video on a light surface, with its alt text at 4.5:1 or more, in the ${scheme} scheme (#1079)`, async () => {
+    it(`should draw each image on a light surface, with its alt text at 4.5:1 or more, in the ${scheme} scheme (#1079)`, async () => {
       const page = await openSpec(videoPage!.address, 599, scheme);
 
       try {
-        const media = await readMedia(page);
+        const images = (await readMedia(page)).filter(
+          ({ kind }) => kind === 'img',
+        );
 
-        expect(new Set(media.map(({ surface }) => surface))).toEqual(
+        expect(new Set(images.map(({ surface }) => surface))).toEqual(
           new Set(['rgb(255, 255, 255)']),
         );
         expect(
-          media.filter(({ text, surface }) => contrast(text, surface) < 4.5),
+          images.filter(({ text, surface }) => contrast(text, surface) < 4.5),
         ).toEqual([]);
       } finally {
         await page.context().close();
@@ -1141,21 +1143,41 @@ describe('Rows, images, videos and labels in the browser (repo:RD-283)', () => {
     });
   }
 
-  it('should show the light surface in the box of a video that the reader hasn’t played, in the dark scheme', async () => {
-    const page = await openSpec(videoPage!.address, 1440, 'dark');
+  for (const scheme of ['light', 'dark'] as const) {
+    it(`should draw a black box with the browser’s controls for a video that the reader hasn’t played, in the ${scheme} scheme`, async () => {
+      const page = await openSpec(videoPage!.address, 1440, scheme);
 
-    try {
-      const { data, width } = PNG.sync.read(
-        await page.locator('.spec-article video').first().screenshot(),
-      );
-      // A pixel near the box's start, away from the engine's controls.
-      const pixel = (30 * width + 30) * 4;
+      try {
+        const { data, width, height } = PNG.sync.read(
+          await page.locator('.spec-article video').first().screenshot(),
+        );
+        // The colors of the box's lines from `top` to `bottom`, inside its round
+        // corners, where the page's background shows.
+        const readColors = (top: number, bottom: number) => {
+          const colors = new Set<string>();
 
-      expect([...data.subarray(pixel, pixel + 3)]).toEqual([255, 255, 255]);
-    } finally {
-      await page.context().close();
-    }
-  });
+          for (let y = top; y < bottom; y++) {
+            for (let x = 16; x < width - 16; x++) {
+              const pixel = (y * width + x) * 4;
+              colors.add(data.subarray(pixel, pixel + 3).join());
+            }
+          }
+
+          return colors;
+        };
+
+        expect({
+          // Each engine's controls are in the middle or at the bottom.
+          top: readColors(16, 60),
+          hasControls: [...readColors(16, height - 16)].some((color) =>
+            color.split(',').every((channel) => Number(channel) >= 200),
+          ),
+        }).toEqual({ top: new Set(['0,0,0']), hasControls: true });
+      } finally {
+        await page.context().close();
+      }
+    });
+  }
 
   it('should draw an image without a size at its cell’s width and its file’s ratio once it loads, with no referrer', async () => {
     const address = 'components/navigation-rail';

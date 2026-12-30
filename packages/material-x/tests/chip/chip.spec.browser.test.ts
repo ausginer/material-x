@@ -110,7 +110,8 @@ type Direction = (typeof DIRECTIONS)[number];
  *
  * source: Material 3, Chips, Specs: each measurements table's "Padding
  *   between elements" row, 8dp, and the input chip's figure `specs-12`
- *   (`m3-spec/pages/components/chips.md`); `RD-154` property 13.
+ *   (`m3-spec/pages/components/chips.md` at release 2026-11-19_06-20-01);
+ *   `RD-154` property 13.
  * reviewed: 2026-12-10
  * reason: no token of the variant sets gives it, and `RD-154` reads no
  *   `md.comp.chips` token but its paddings.
@@ -123,7 +124,8 @@ const ELEMENT_SPACE = 8;
  * source: Material 3, Chips, Guidelines, "Suggestion chips", "Placement":
  *   "Keep an 8dp minimum space between chips", and its figure
  *   `guidelines-49` for the 16dp between rows
- *   (`m3-spec/pages/components/chips.md`); `RD-154` property 7.
+ *   (`m3-spec/pages/components/chips.md` at release 2026-11-19_06-20-01);
+ *   `RD-154` property 7.
  * reviewed: 2026-12-10
  * reason: no Material token gives either: `RD-154` reads no
  *   `md.comp.chips.gap.horizontal`.
