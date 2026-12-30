@@ -413,7 +413,6 @@ describe('mx-fab-menu closing', () => {
   const NEXT_KEYS: ReadonlyArray<
     readonly [next: string, keys: readonly string[], isOpenAfter: boolean]
   > = [
-    ['a repeat of the key', ['{Enter>}', '{/Enter}'], true],
     ['a second Enter', ['{/Enter}', '{Enter}'], true],
     ['Escape', ['{/Enter}', '{Escape}'], false],
   ];
@@ -449,6 +448,24 @@ describe('mx-fab-menu closing', () => {
       }
 
       expect([isFocusOnFAB, isOpen(parts)]).toEqual([true, isOpenAfter]);
+    },
+  );
+
+  it.each(CANCELS)(
+    "should stay open by a repeat of the key before the tasks of an item's click that is %s",
+    { tags: ['playwright'] },
+    async (_, cancel) => {
+      const parts = await render();
+      await open(parts);
+      cancel(parts);
+      parts.items[1]!.focus();
+      holdTasks();
+      await commands.keyPress('Enter');
+      const isFocusOnFAB = hasFocus(parts.fab);
+      await commands.keyPress('Enter');
+      await commands.keyRelease('Enter');
+
+      expect([isFocusOnFAB, isOpen(parts)]).toEqual([true, true]);
     },
   );
 
@@ -545,29 +562,232 @@ describe('mx-fab-menu closing', () => {
     expect([isFocusOnFAB, hasFocus(parts.fab)]).toEqual([true, true]);
   });
 
-  it("should stay open by the release of a held Space whose keydown a listener of the page stops and turns into an item's canceled click", async () => {
-    const parts = await openWithCanceledClick();
-    const controller = new AbortController();
-    onTestFinished(() => controller.abort());
-    document.addEventListener(
-      'keydown',
-      (event) => {
-        if (event.key === ' ') {
-          event.stopPropagation();
-          parts.items[1]!.click();
-        }
-      },
-      { capture: true, signal: controller.signal },
-    );
-    holdTasks();
-    await userEvent.keyboard('[Space>]');
-    const isFocusOnFAB = hasFocus(parts.fab);
-    // Only a repeat reaches the FAB, and gives it a press to release.
-    await userEvent.keyboard('[Space>]');
-    await userEvent.keyboard('[/Space]');
+  it(
+    "should stay open by the release of a held Space whose keydown a listener of the page stops and turns into an item's canceled click",
+    { tags: ['playwright'] },
+    async () => {
+      const parts = await openWithCanceledClick();
+      const controller = new AbortController();
+      onTestFinished(() => controller.abort());
+      document.addEventListener(
+        'keydown',
+        (event) => {
+          if (event.key === ' ') {
+            event.stopPropagation();
+            parts.items[1]!.click();
+          }
+        },
+        { capture: true, signal: controller.signal },
+      );
+      holdTasks();
+      await commands.keyPress('Space');
+      const isFocusOnFAB = hasFocus(parts.fab);
+      // The repeat's keydown is stopped too, and still gives the FAB a press to
+      // release.
+      await commands.keyPress('Space');
+      await commands.keyRelease('Space');
 
-    expect([isFocusOnFAB, isOpen(parts)]).toEqual([true, true]);
-  });
+      expect([isFocusOnFAB, isOpen(parts)]).toEqual([true, true]);
+    },
+  );
+
+  const LEAVINGS: ReadonlyArray<
+    readonly [how: string, leave: (item: HTMLElement) => void]
+  > = [
+    ['removes it', (item) => item.remove()],
+    [
+      'hides it',
+      (item) => {
+        item.style.display = 'none';
+      },
+    ],
+    [
+      'makes it inert',
+      (item) => {
+        item.inert = true;
+      },
+    ],
+    [
+      'removes it in a task',
+      (item) => {
+        setTimeout(() => item.remove());
+      },
+    ],
+  ];
+
+  /**
+   * Opens a FAB menu and focuses its second item. A listener cancels the item's
+   * `click`, and then `leave` makes the item unable to take the focus back.
+   */
+  const openWithLeavingItem = async (
+    leave: (item: HTMLElement) => void = (item) => item.remove(),
+    html?: string,
+  ) => {
+    const parts = await render(html);
+    const item = parts.items[1]!;
+    const onFABClick = vi.fn<() => void>();
+    item.addEventListener('click', (event) => {
+      event.preventDefault();
+      leave(item);
+    });
+    await open(parts);
+    parts.fab.addEventListener('click', onFABClick);
+    item.focus();
+
+    return { parts, onFABClick };
+  };
+
+  /** Holds `key` down, and waits for the tasks of the `click` that it makes. */
+  const holdKey = async (key: string) => {
+    await commands.keyPress(key);
+    await frameAndTask();
+    await frameAndTask();
+  };
+
+  /**
+   * Repeats a held `key` three times, because an even number of presses would
+   * leave the FAB menu as it was.
+   */
+  const repeatKey = async (key: string) => {
+    await commands.keyPress(key);
+    await commands.keyPress(key);
+    await commands.keyPress(key);
+  };
+
+  it.each(LEAVINGS)(
+    "should stay open by a held Enter after an item's click whose listener cancels it and %s (#1224)",
+    { tags: ['playwright'] },
+    async (_, leave) => {
+      const { parts, onFABClick } = await openWithLeavingItem(leave);
+      await holdKey('Enter');
+      const isFocusOnFAB = hasFocus(parts.fab);
+      await repeatKey('Enter');
+
+      expect([
+        isFocusOnFAB,
+        onFABClick.mock.calls.length,
+        isOpen(parts),
+      ]).toEqual([true, 0, true]);
+    },
+  );
+
+  it(
+    'should stay open by a held Enter when focus leaves the FAB and comes back after the click of a removed item (#1224)',
+    { tags: ['playwright'] },
+    async () => {
+      const { parts, onFABClick } = await openWithLeavingItem(
+        undefined,
+        `${PAGE_BUTTONS}${markup()}`,
+      );
+      await holdKey('Enter');
+      document.querySelector<HTMLElement>('#before')!.focus();
+      parts.fab.focus();
+      await repeatKey('Enter');
+
+      expect([onFABClick.mock.calls.length, isOpen(parts)]).toEqual([0, true]);
+    },
+  );
+
+  it.each(PRESS_KEYS)(
+    'should stay open by a held Enter after the click of a removed item, and close by a new press of %s, when the page stops each keydown (#1224)',
+    { tags: ['playwright'] },
+    async (_, key) => {
+      const { parts, onFABClick } = await openWithLeavingItem();
+      const controller = new AbortController();
+      onTestFinished(() => controller.abort());
+      window.addEventListener('keydown', (event) => event.stopPropagation(), {
+        capture: true,
+        signal: controller.signal,
+      });
+      await holdKey('Enter');
+      const isFocusOnFAB = hasFocus(parts.fab);
+      await repeatKey('Enter');
+      const held = [onFABClick.mock.calls.length, isOpen(parts)];
+      await commands.keyRelease('Enter');
+      await userEvent.keyboard(key);
+
+      expect({
+        isFocusOnFAB,
+        held,
+        pressed: [onFABClick.mock.calls.length, isOpen(parts)],
+      }).toEqual({ isFocusOnFAB: true, held: [0, true], pressed: [1, false] });
+    },
+  );
+
+  it(
+    "should stay open by a held Space whose keydown a listener of the page turns into a removed item's click (#1224)",
+    { tags: ['playwright'] },
+    async () => {
+      const { parts, onFABClick } = await openWithLeavingItem();
+      const item = parts.items[1]!;
+      item.addEventListener('keydown', () => item.click(), { once: true });
+      await holdKey('Space');
+      const isFocusOnFAB = hasFocus(parts.fab);
+      await commands.keyPress('Space');
+      await commands.keyRelease('Space');
+
+      expect([
+        isFocusOnFAB,
+        onFABClick.mock.calls.length,
+        isOpen(parts),
+      ]).toEqual([true, 0, true]);
+    },
+  );
+
+  it(
+    "should stay closed by a held Enter after an item's click that closed it (#1224)",
+    { tags: ['playwright'] },
+    async () => {
+      const parts = await render();
+      const onFABClick = vi.fn<() => void>();
+      await open(parts);
+      parts.fab.addEventListener('click', onFABClick);
+      parts.items[1]!.focus();
+      await holdKey('Enter');
+      const isFocusOnFAB = hasFocus(parts.fab);
+      await repeatKey('Enter');
+
+      expect([
+        isFocusOnFAB,
+        onFABClick.mock.calls.length,
+        isOpen(parts),
+      ]).toEqual([true, 0, false]);
+    },
+  );
+
+  it(
+    'should open once by a held Enter on the FAB (#1224)',
+    { tags: ['playwright'] },
+    async () => {
+      const parts = await render();
+      const onFABClick = vi.fn<() => void>();
+      parts.fab.addEventListener('click', onFABClick);
+      parts.fab.focus();
+      await commands.keyPress('Enter');
+      await repeatKey('Enter');
+
+      expect([onFABClick.mock.calls.length, isOpen(parts)]).toEqual([1, true]);
+    },
+  );
+
+  it(
+    'should let a held Tab move focus past the FAB (#1224)',
+    { tags: ['playwright'] },
+    async () => {
+      const parts = await render(
+        `${PAGE_BUTTONS}${markup()}<button id="after">After</button>`,
+      );
+      document.querySelector<HTMLElement>('#before')!.focus();
+      await commands.keyPress('Tab');
+      const isFocusOnFAB = hasFocus(parts.fab);
+      await commands.keyPress('Tab');
+
+      expect([
+        isFocusOnFAB,
+        hasFocus(document.querySelector('#after')!),
+      ]).toEqual([true, true]);
+    },
+  );
 
   it('should leave focus where a listener on the item puts it, while it stays open', async () => {
     const parts = await render(`${PAGE_BUTTONS}${markup()}`);

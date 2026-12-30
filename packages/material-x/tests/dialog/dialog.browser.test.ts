@@ -12,7 +12,7 @@ import {
   type Mock,
 } from 'vitest';
 import { commands, server, userEvent } from 'vitest/browser';
-import { nextFrame, nextPaint } from '../browser.ts';
+import { nextFrame, nextPaint, settleAnimations } from '../browser.ts';
 import {
   CONTROL_HOLDER_CASES,
   createTextFieldCase,
@@ -115,6 +115,55 @@ describe('mx-dialog opening (D11)', () => {
     expect([focusedHost(), dialog.host.returnValue]).toEqual([
       dialog.actions[1],
       'kept',
+    ]);
+  });
+
+  it('should throw in another popover’s beforetoggle and change nothing, and open in its toggle', async () => {
+    const dialog = await createDialog();
+    await open(dialog);
+    dialog.host.close('ok');
+    await settleAnimations(dialog.host);
+    const popover = document.createElement('div');
+    popover.popover = 'manual';
+    document.body.append(popover);
+    popover.showPopover();
+    // The popover's own opening fires its `toggle` first.
+    await new Promise((resolve) => {
+      popover.addEventListener('toggle', resolve, { once: true });
+    });
+    let refused: readonly unknown[] = [];
+    popover.addEventListener('beforetoggle', () => {
+      let thrown: unknown;
+
+      try {
+        dialog.host.showModal();
+      } catch (error) {
+        thrown = (error as DOMException).name;
+      }
+
+      refused = [
+        thrown,
+        dialog.host.open,
+        dialog.host.returnValue,
+        dialog.dialog.getClientRects().length,
+      ];
+    });
+    const toggled = new Promise<void>((resolve) => {
+      popover.addEventListener(
+        'toggle',
+        () => {
+          dialog.host.showModal();
+          resolve();
+        },
+        { once: true },
+      );
+    });
+    popover.hidePopover();
+    await toggled;
+
+    expect([refused, readDialog(dialog.dialog)]).toEqual([
+      ['InvalidStateError', false, 'ok', 0],
+      OPEN,
     ]);
   });
 
@@ -667,10 +716,10 @@ describe('mx-dialog over a dialog (D14)', () => {
         .map(async (animation) => await animation.finished),
     );
 
-    // The backdrop hit-tests as its dialog, retargeted to the host.
+    // The dialog's own backdrop hit-tests as the dialog, retargeted to the host.
     expect([
       document.elementFromPoint(4, 4),
-      Number(getComputedStyle(basic.dialog, '::backdrop').opacity),
+      Number(getComputedStyle(basic.layer, '::backdrop').opacity),
     ]).toEqual([basic.host, 1]);
   });
 

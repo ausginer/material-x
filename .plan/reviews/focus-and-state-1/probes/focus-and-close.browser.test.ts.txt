@@ -1,0 +1,52 @@
+import { it } from 'vitest';
+import { server, userEvent, commands } from 'vitest/browser';
+import '../src/button/button.ts'; import '../src/button/link-button.ts'; import '../src/button/split-button.ts'; import '../src/dialog/dialog.ts';
+import '../src/menu/menu.ts'; import '../src/menu/menu-item.ts'; import '../src/select/select.ts'; import '../src/select/option.ts'; import '../src/tooltip/tooltip.ts'; import '../src/tooltip/rich-tooltip.ts';
+import { clickCentre, nextFrame } from './browser.ts';
+const wait = async (ms: number) => await new Promise((r) => { setTimeout(r, ms); });
+const $ = (s: string): any => document.querySelector(s);
+const act = () => { const e = document.activeElement; return e ? e.localName + (e.id ? '#' + e.id : '') : null; };
+const out = (n: string, v: unknown) => console.log('PROBE ' + server.browser + ' ' + n + ' | ' + JSON.stringify(v));
+const render = async (h: string) => { document.body.innerHTML = h; await nextFrame(); await nextFrame(); };
+const D = '<dialog id="d"><button>OK</button></dialog>';
+const count = (el: any, type: string) => { const c = { n: 0 }; el.addEventListener(type, () => { c.n++; }); return c; };
+
+it('1 a tooltip or select that a dialog closes and that leaves the document in the same task', async () => {
+  for (const tag of ['mx-tooltip', 'mx-rich-tooltip']) for (const how of ['stays', 'removed in the task', 'removed a microtask later', 'moved in the task']) {
+    await render(`<div id="p"><${tag} id="t"><button id="b">b</button><span slot="supporting-text">T</span></${tag}></div><div id="q"></div>${D}`);
+    const t = $('#t'); const closes = count(t, 'close'); t.show(); await wait(200);
+    $('#d').showModal(); if (how === 'removed in the task') t.remove(); if (how === 'removed a microtask later') { await Promise.resolve(); t.remove(); } if (how === 'moved in the task') $('#q').append(t);
+    await wait(300); const n = closes.n; $('#d').close(); await wait(200); out('1 ' + tag + ', ' + how, { closes: n, after: closes.n, open: t.open });
+    if (how === 'stays') { t.show(); await wait(200); const o = t.open; t.close(); await wait(200); out('1 ' + tag + ', shown and closed again', { o, closes: closes.n }); } }
+}, 60000);
+it('2 Enter and Space on a link or a button as the action, whose anchor is a button', async () => {
+  const actions: Record<string, string> = { a: '<a id="a" slot="action" href="#x">Go</a>', 'mx-link-button': '<mx-link-button id="a" slot="action" color="text" href="#x">Go</mx-link-button>', button: '<button id="a" slot="action">Go</button>', 'mx-button': '<mx-button id="a" slot="action" color="text">Go</mx-button>',
+   'summary': '<details id="det" slot="action"><summary id="a">Go</summary>more</details>', 'div with keydown': '<div id="a" slot="action" role="button" tabindex="0">Go</div>' };
+  for (const persistent of ['', 'persistent']) for (const [k, html] of Object.entries(actions)) for (const key of ['{Enter}', ' ']) { if (key === ' ' && (k === 'a' || k.includes('link'))) continue;
+    await render(`<mx-rich-tooltip id="t" ${persistent}><button id="b">b</button><span slot="supporting-text">T</span>${html}</mx-rich-tooltip>`);
+    const b = count($('#b'), 'click'), a = count($('#a'), 'click'); const keys: string[] = []; for (const ty of ['keydown', 'keypress', 'keyup']) $('#b').addEventListener(ty, (e: KeyboardEvent) => keys.push(ty));
+    if (k.startsWith('div')) $('#a').addEventListener('keydown', (e: KeyboardEvent) => { if (e.key === 'Enter' || e.key === ' ') $('#a').click(); });
+    $('#a').addEventListener('click', (e: Event) => { if (k !== 'summary') e.preventDefault(); });
+    $('#t').show(); await wait(200); $('#a').focus(); await userEvent.keyboard(key); await wait(300);
+    out('2 ' + persistent + ' ' + k + ' ' + (key === ' ' ? 'Space' : 'Enter'), { action: a.n, anchor: b.n, open: $('#t').open, act: act(), keysAtAnchor: keys }); }
+}, 90000);
+it('3 a label with a checkbox as the action', async () => {
+  for (const how of ['press the text', 'press the box', 'Space']) { await render('<mx-rich-tooltip id="t"><button id="b">b</button><span slot="supporting-text">T</span><label id="l" slot="action"><input type="checkbox" id="c"><span id="s">Never again</span></label></mx-rich-tooltip>');
+    $('#t').show(); await wait(300); if (how === 'Space') { $('#c').focus(); await userEvent.keyboard(' '); } else await clickCentre(how === 'press the text' ? $('#s') : $('#c')); await wait(300); out('3 ' + how, { checked: $('#c').checked, act: act(), open: $('#t').open }); }
+}, 60000);
+it('4 menu: openers, keys, dialogs', async () => {
+  const openers: Record<string, string> = { button: '<button id="b" popovertarget="m">b</button>', 'mx-button in a tooltip': '<mx-tooltip><mx-button id="b">b</mx-button><span slot="supporting-text">T</span></mx-tooltip>', 'mx-split-button': '<mx-split-button id="b">b</mx-split-button>', input: '<input id="b" value="hello">', textarea: '<textarea id="b">hello</textarea>', editable: '<div id="b" contenteditable>hello</div>' };
+  for (const [k, html] of Object.entries(openers)) for (const key of ['{Enter}', ' ', 'press']) for (const dlg of ['dialog', 'mx-dialog']) {
+    await render(html + '<mx-menu id="m"><mx-menu-item id="i1">One</mx-menu-item><mx-menu-item id="i2">Two</mx-menu-item></mx-menu>' + (dlg === 'dialog' ? D : '<mx-dialog id="d"><span slot="headline">H</span><button>OK</button></mx-dialog>'));
+    $('#b').focus(); if (k === 'input' || k === 'textarea') $('#b').setSelectionRange(1, 3); if (k === 'editable') { const r = document.createRange(); r.setStart($('#b').firstChild, 1); r.setEnd($('#b').firstChild, 3); getSelection()!.removeAllRanges(); getSelection()!.addRange(r); }
+    const sel = () => k === 'editable' ? getSelection()!.toString() : k === 'input' || k === 'textarea' ? [$('#b').selectionStart, $('#b').selectionEnd] : null;
+    const bc = count($('#b'), 'click'); $('#m').showPopover(); await wait(350); let at; $('#i1').addEventListener('click', () => { at = act(); $('#d').showModal(); });
+    if (key === 'press') await clickCentre($('#i1')); else await userEvent.keyboard(key); await wait(500); const during = act(); const opened = dlg === 'dialog' ? $('#d').open : $('#d').open; await userEvent.keyboard('{Escape}'); await wait(600);
+    out('4 ' + k + ' ' + (key === ' ' ? 'Space' : key) + ' ' + dlg, { at, opened, during, act: act(), menu: $('#m').matches(':popover-open'), openerClicks: bc.n, sel: sel() }); }
+}, 240000);
+it('5 select closed by a dialog, moved, removed, by mx-dialog, disabled', async () => {
+  for (const how of ['native', 'mx-dialog', 'removed in the task', 'moved in the task', 'opened again in the task']) { await render('<div id="p"><mx-select id="s"><span slot="label">L</span><mx-option value="1">One</mx-option><mx-option value="2">Two</mx-option></mx-select></div><div id="q"></div>' + D + '<mx-dialog id="md"><span slot="headline">H</span><button>OK</button></mx-dialog>');
+    const s = $('#s'); await clickCentre(s); await wait(300); const before = s.matches(':state(open)'); if (how === 'mx-dialog') $('#md').showModal(); else $('#d').showModal();
+    if (how.startsWith('removed')) s.remove(); if (how.startsWith('moved')) $('#q').append(s); if (how.startsWith('opened')) { $('#d').close(); await clickCentre(s); }
+    await wait(400); out('5 ' + how, { before, after: s.matches(':state(open)') }); }
+}, 60000);

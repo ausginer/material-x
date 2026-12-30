@@ -1,0 +1,87 @@
+
+import { createRequire } from 'node:module';
+import { readFileSync } from 'node:fs';
+import { stripTypeScriptTypes } from 'node:module';
+const require = createRequire('<root>/packages/site/package.json');
+const { chromium, firefox, webkit } = require('playwright');
+// The helper as the repository has it, and not a copy.
+const source = readFileSync('<root>/packages/material-x/tests/browser.ts','utf8');
+const fn = (name) => stripTypeScriptTypes(source.slice(source.indexOf('export async function '+name)).split('\n}\n')[0].replace('export ','')+'\n}');
+const helpers = fn('nextFrame')+'\n'+fn('resizeObserved');
+// setup returns the observer; before and after run around the call.
+const CASES = {
+  // sentence 2: observing before the call
+  'S2 observing, size changed before the call': { before: 'a.style.width="50px"' },
+  'S2 observing, size changed after the call': { after: 'a.style.width="50px"' },
+  'S2 first observes just before the call': { idle: 1, before: 'o.observe(a)' },
+  'S2 created just before the call': { none: 1, before: 'o=make();o.observe(a)' },
+  'S2 disconnected and observing again before the call': { before: 'o.disconnect();o.observe(a)' },
+  'S2 observes a second element after the call': { after: 'o.observe(b)' },
+  'S2 of two elements, unobserves one and observes it again after': { two: 1, after: 'o.unobserve(a);o.observe(a)' },
+  'S2 observes the same element with another box after': { after: 'o.observe(a,{box:"border-box"})' },
+  'S2 its element is hidden and shown again, before and after': { before: 'a.style.display="none"', after: 'a.style.display="";a.style.width="40px"' },
+  'S2 its element is hidden after': { after: 'a.style.display="none"' },
+  'S2 its element is removed after': { after: 'a.remove()' },
+  'S2 observes the root element, which changes': { root: 1, after: 'document.documentElement.style.width="300px"' },
+  'S2 observes a deep element in a shadow tree': { shadow: 1, after: 'a.style.width="50px"' },
+  // bullet 1
+  'B1 created after the call': { none: 1, after: 'o=make();o.observe(a)' },
+  'B1 created after the call, in a microtask': { none: 1, after: 'queueMicrotask(()=>{o=make();o.observe(a)})' },
+  'B1 disconnects and observes again after': { after: 'o.disconnect();o.observe(a)' },
+  'B1 the same, in a microtask': { after: 'queueMicrotask(()=>{o.disconnect();o.observe(a)})' },
+  'B1 unobserves its one element and observes it again after': { after: 'o.unobserve(a);o.observe(a)' },
+  'B1 disconnects and observes another element after': { after: 'o.disconnect();o.observe(b)' },
+  'B1 disconnected frames before the call, observes again after': { gone: 1, after: 'o.observe(a)' },
+  'B1 disconnected before the call in its task, observes again after': { before: 'o.disconnect()', after: 'o.observe(a)' },
+  'B1 first observes after': { idle: 1, after: 'o.observe(a)' },
+  // bullet 2
+  'B2 an older observer changes its element': { chain: 'older' },
+  'B2 a newer observer changes its element': { chain: 'newer' },
+  'B2 an older observer changes its element, which had changed already': { chain: 'older', before: 'a.style.width="50px"' },
+  // the advice
+  'A1 observes again in a microtask, then nextFrame, then the call': { advice: 'queueMicrotask(()=>{o.disconnect();o.observe(a)})' },
+  'A1 first observes in a microtask, then nextFrame, then the call': { idle: 1, advice: 'queueMicrotask(()=>o.observe(a))' },
+};
+const run = async ({ c, helpers }) => {
+  const { nextFrame, resizeObserved } = new Function(helpers + ';return {nextFrame,resizeObserved}')();
+  document.documentElement.removeAttribute('style');
+  document.body.innerHTML = '<div><div id="a" style="width:100px;height:10px"></div><div id="b" style="width:100px;height:10px"></div><div id="h"></div></div>';
+  let a = document.getElementById('a'); const b = document.getElementById('b');
+  if (c.shadow) { const r = document.getElementById('h').attachShadow({mode:'open'}); r.innerHTML='<p><span><i id="a" style="display:block;width:100px;height:10px"></i></span></p>'; a = r.getElementById('a'); }
+  const log = [];
+  const frames = async (n) => { for (let i=0;i<n;i+=1) await nextFrame(); };
+  const make = () => new ResizeObserver((es) => log.push('other(' + es.map(e=>(e.target.id||'html')+':'+Math.round(e.contentRect.width)).join() + ')'));
+  let trigger;
+  const mkTrigger = () => { trigger = new ResizeObserver(() => { if (trigger.armed) { trigger.armed = false; a.style.width='70px'; } }); trigger.observe(b); };
+  if (c.chain === 'older') mkTrigger();
+  let o = c.none ? null : make();
+  if (o && !c.idle) { o.observe(c.root ? document.documentElement : a); if (c.two) o.observe(b); }
+  if (c.chain === 'newer') mkTrigger();
+  await frames(2);
+  if (c.gone) { o.disconnect(); await frames(2); }
+  await new Promise(r=>setTimeout(r)); await nextFrame();
+  log.length = 0;
+  const step = (code) => eval(code ?? '');
+  if (c.advice) { step(c.advice); await nextFrame(); log.push('|frame'); }
+  if (c.chain) { trigger.armed = true; b.style.width='50px'; }
+  step(c.before);
+  const t0 = document.timeline.currentTime; let raf = false;
+  const helper = resizeObserved().then(() => { log.push('HELPER' + (document.timeline.currentTime === t0 && !raf ? '' : ' LATE FRAME')); });
+  requestAnimationFrame(() => { raf = true; log.push('|next frame'); });
+  step(c.after);
+  await helper; await frames(2);
+  o?.disconnect(); trigger?.disconnect(); document.documentElement.removeAttribute('style');
+  return log.join(' ');
+};
+const names = process.argv[2] ? process.argv[2].split(',') : ['chromium','firefox','webkit'];
+for (const type of [chromium, firefox, webkit].filter(t=>names.includes(t.name()))) {
+  const browser = await type.launch(); const page = await browser.newPage();
+  page.on('pageerror', e => console.log('pageerror', e.message));
+  console.log('== ' + type.name() + ' ' + browser.version());
+  for (const [name, c] of Object.entries(CASES)) {
+    const seen = new Map();
+    for (let i=0;i<10;i+=1) { const r = await page.evaluate(run, { c, helpers }); seen.set(r,(seen.get(r)??0)+1); }
+    console.log('  ' + name + ': ' + [...seen].map(([r,n])=>n+'x '+r).join(' / '));
+  }
+  await browser.close();
+}

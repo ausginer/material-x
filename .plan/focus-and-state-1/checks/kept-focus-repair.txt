@@ -1,0 +1,284 @@
+The focus after a dialog with the implementation of #1170 r7 (repo:RD-155 property 8, repo:RD-263): readings by the
+implementer, 2026-12-28
+
+In Playwright's Chromium, Firefox and WebKit on Linux, one engine at a time. The rows are those of #1170 and #1169 in
+menu.browser.test.ts, rich-tooltip.browser.test.ts, tooltip.browser.test.ts and tooltip-forwarded.browser.test.ts. Each
+change was made alone and restored.
+
+# 1. The rows with the code of 3a736662e, whose menu and tooltip are those of 7773e6b64
+
+The row on Backspace put the caret before the text at first and failed only in WebKit. With the caret after the text it
+fails in the three. The lists of Chromium and Firefox are from before that, and don't have it.
+
+chromium: 10 failed | 37 passed | 335 skipped (382)
+  x should have focus on the anchor once a dialog that a link in the text opened has closed
+  x should leave focus on the action, and give the anchor none, at a click that leaves the tooltip open
+  x should neither click a submit button that is the anchor nor send its form at a second Enter after the action disabled itself
+  x should leave focus on an <input> that is the anchor and that the click focused, which takes the next character
+  x should return focus to the button after a dialog that a task of a canceled click opened
+  x should return focus to the button after a dialog that opened with focus in a field of the menu
+  x should leave focus on the item, with the menu open, at a click on which a listener called preventDefault()
+  x should leave focus on the item, with the menu open, at a click on which a listener called stopPropagation()
+  x should leave focus on the button that the listener of a canceled click focused
+  x should not click the button at a second Enter after a canceled click that removed its item
+firefox: 15 failed | 32 passed | 335 skipped (382)
+  x should return focus to the button after a dialog that a task of a canceled click opened
+  x should return focus to the button after a dialog that opened with focus in a field of the menu
+  x should not be drawn or take a press, closed under a modal dialog that has the focus
+  x should not be drawn or take a press, closed under a page's popover that has the focus
+  x should leave focus on the item, with the menu open, at a click on which a listener called preventDefault()
+  x should leave focus on the item, with the menu open, at a click on which a listener called stopPropagation()
+  x should leave focus on the button that the listener of a canceled click focused
+  x should not click the button at a second Enter after a canceled click that removed its item
+  x should have focus on the anchor once a dialog that a link in the text opened has closed
+  x should have focus on the anchor once a dialog of show() has closed
+  x should not be drawn or take a press, closed under a modal dialog that has the focus
+  x should not be drawn or take a press, closed under a page's popover that has the focus
+  x should leave focus on the action, and give the anchor none, at a click that leaves the tooltip open
+  x should neither click a submit button that is the anchor nor send its form at a second Enter after the action disabled itself
+  x should leave focus on an <input> that is the anchor and that the click focused, which takes the next character
+webkit: 16 failed | 29 passed | 2 expected fail | 335 skipped (382)
+  x should return focus to the button after a dialog that a task of a canceled click opened
+  x should return focus to the button after a dialog that opened with focus in a field of the menu
+  x should not be drawn or take a press, closed under a modal dialog that has the focus
+  x should not be drawn or take a press, closed under a page's popover that has the focus
+  x should leave focus on the item, with the menu open, at a click on which a listener called preventDefault()
+  x should leave focus on the item, with the menu open, at a click on which a listener called stopPropagation()
+  x should leave focus on the button that the listener of a canceled click focused
+  x should not click the button at a second Enter after a canceled click that removed its item
+  x should have focus on the anchor once a dialog that a link in the text opened has closed
+  x should have focus on the anchor once a dialog of show() has closed
+  x should not be drawn or take a press, closed under a modal dialog that has the focus
+  x should not be drawn or take a press, closed under a page's popover that has the focus
+  x should leave focus on the action, and give the anchor none, at a click that leaves the tooltip open
+  x should delete nothing from an <input> that is the anchor at Backspace on a page's own action
+  x should neither click a submit button that is the anchor nor send its form at a second Enter after the action disabled itself
+  x should leave focus on an <input> that is the anchor and that the click focused, which takes the next character
+
+# 2. Each part of the new code changed alone
+
+"menu: no look at the opener at a close" has no result in WebKit. The menu then stays focusable after Escape, and the
+helper finishEntry() of the rows never returns when such a menu opens again: WebKit starts the host's opacity and scale
+transitions anew each time that a script finishes them. No row reaches that with the real code. When a dialog is removed
+without closing and the menu opens again, WebKit runs the same transitions to their end when nobody finishes them.
+
+## menu: no hook, as on main
+chromium: 7 failed | 39 passed | 329 skipped (375)
+  x should return focus to the button after a dialog that Enter opened in the listener
+  x should return focus to the button after a dialog that a press opened in the listener
+  x should return focus to the button after a dialog that Enter opened in a task
+  x should return focus to the button after a dialog that a task of a canceled click opened
+  x should return focus to the button after a dialog that opened with focus in a field of the menu
+  x should return focus to the button when the page focused an item right after showPopover()
+  x should return focus to the button after a dialog that an item opened
+firefox: 9 failed | 37 passed | 329 skipped (375)
+  x should return focus to the button after a dialog that Enter opened in the listener
+  x should return focus to the button after a dialog that a press opened in the listener
+  x should return focus to the button after a dialog that Enter opened in a task
+  x should return focus to the button after a dialog that a task of a canceled click opened
+  x should return focus to the button after a dialog that opened with focus in a field of the menu
+  x should return focus to the button when the page focused an item right after showPopover()
+  x should not be drawn or take a press, closed under a modal dialog that has the focus
+  x should not be drawn or take a press, closed under a page's popover that has the focus
+  x should return focus to the button after a dialog that an item opened
+webkit: 9 failed | 35 passed | 2 expected fail | 329 skipped (375)
+  x should return focus to the button after a dialog that Enter opened in the listener
+  x should return focus to the button after a dialog that a press opened in the listener
+  x should return focus to the button after a dialog that Enter opened in a task
+  x should return focus to the button after a dialog that a task of a canceled click opened
+  x should return focus to the button after a dialog that opened with focus in a field of the menu
+  x should return focus to the button when the page focused an item right after showPopover()
+  x should not be drawn or take a press, closed under a modal dialog that has the focus
+  x should not be drawn or take a press, closed under a page's popover that has the focus
+  x should return focus to the button after a dialog that an item opened
+
+## menu: opener of an earlier opening kept
+chromium: 1 failed | 45 passed | 329 skipped (375)
+  x should not focus the button of an earlier opening after a dialog, when nothing had focus at this one
+firefox: 1 failed | 45 passed | 329 skipped (375)
+  x should not focus the button of an earlier opening after a dialog, when nothing had focus at this one
+webkit: 1 failed | 43 passed | 2 expected fail | 329 skipped (375)
+  x should not focus the button of an earlier opening after a dialog, when nothing had focus at this one
+
+## menu: an item taken for the opener
+chromium: 2 failed | 44 passed | 329 skipped (375)
+  x should return focus to the button after a dialog that opened with focus in a field of the menu
+  x should return focus to the button when the page focused an item right after showPopover()
+firefox: 2 failed | 44 passed | 329 skipped (375)
+  x should return focus to the button after a dialog that opened with focus in a field of the menu
+  x should return focus to the button when the page focused an item right after showPopover()
+webkit: 2 failed | 42 passed | 2 expected fail | 329 skipped (375)
+  x should return focus to the button after a dialog that opened with focus in a field of the menu
+  x should return focus to the button when the page focused an item right after showPopover()
+
+## menu: no look at the opener at a close
+chromium: 1 failed | 46 passed | 329 skipped (376)
+  x should have no focusable item after hidePopover() and a focus() of a field
+firefox: 1 failed | 46 passed | 329 skipped (376)
+  x should have no focusable item after hidePopover() and a focus() of a field
+webkit: no result, see below
+
+
+## menu: no look at the focus at toggle
+chromium: 2 failed | 44 passed | 329 skipped (375)
+  x should have no focusable item after Escape when its button is disabled by then
+  x should have no focusable item after Escape
+firefox: 2 failed | 44 passed | 329 skipped (375)
+  x should have no focusable item after Escape when its button is disabled by then
+  x should have no focusable item after Escape
+webkit: 2 failed | 42 passed | 2 expected fail | 329 skipped (375)
+  x should have no focusable item after Escape when its button is disabled by then
+  x should have no focusable item after Escape
+
+## menu: nothing at a removal
+chromium: 47 passed | 329 skipped (376)
+firefox: 1 failed | 46 passed | 329 skipped (376)
+  x should have no focusable item once removed while open and inserted again
+webkit: 1 failed | 44 passed | 2 expected fail | 329 skipped (376)
+  x should have no focusable item once removed while open and inserted again
+
+## menu: kept box takes presses
+chromium: 1 failed | 45 passed | 329 skipped (375)
+  x should not be drawn or take a press, closed under a page's popover that has the focus
+firefox: 1 failed | 45 passed | 329 skipped (375)
+  x should not be drawn or take a press, closed under a page's popover that has the focus
+webkit: 1 failed | 43 passed | 2 expected fail | 329 skipped (375)
+  x should not be drawn or take a press, closed under a page's popover that has the focus
+
+## tooltip: no hook, as on main
+chromium: 7 failed | 39 passed | 329 skipped (375)
+  x should have focus on the anchor once a dialog that Enter opened in the listener has closed
+  x should have focus on the anchor once a dialog that Enter opened in a task has closed
+  x should have focus on the anchor once a dialog that a press opened in the listener has closed
+  x should have focus on the anchor once a dialog that a link in the text opened has closed
+  x should have focus on the anchor once a dialog that a button inside an element in the action slot opened has closed
+  x should have focus on the anchor once a dialog that its action opened has closed
+  x should have focus on the anchor once a dialog that its action opened has closed
+firefox: 9 failed | 37 passed | 329 skipped (375)
+  x should have focus on the anchor once a dialog that Enter opened in the listener has closed
+  x should have focus on the anchor once a dialog that Enter opened in a task has closed
+  x should have focus on the anchor once a dialog that a press opened in the listener has closed
+  x should have focus on the anchor once a dialog that a link in the text opened has closed
+  x should have focus on the anchor once a dialog that a button inside an element in the action slot opened has closed
+  x should not be drawn or take a press, closed under a modal dialog that has the focus
+  x should not be drawn or take a press, closed under a page's popover that has the focus
+  x should have focus on the anchor once a dialog that its action opened has closed
+  x should have focus on the anchor once a dialog that its action opened has closed
+webkit: 9 failed | 35 passed | 2 expected fail | 329 skipped (375)
+  x should have focus on the anchor once a dialog that Enter opened in the listener has closed
+  x should have focus on the anchor once a dialog that Enter opened in a task has closed
+  x should have focus on the anchor once a dialog that a press opened in the listener has closed
+  x should have focus on the anchor once a dialog that a link in the text opened has closed
+  x should have focus on the anchor once a dialog that a button inside an element in the action slot opened has closed
+  x should not be drawn or take a press, closed under a modal dialog that has the focus
+  x should not be drawn or take a press, closed under a page's popover that has the focus
+  x should have focus on the anchor once a dialog that its action opened has closed
+  x should have focus on the anchor once a dialog that its action opened has closed
+
+## tooltip: closing not known
+chromium: 47 passed | 329 skipped (376)
+firefox: 2 failed | 45 passed | 329 skipped (376)
+  x should have focus on the anchor once a dialog of show() has closed
+  x should not be drawn or take a press, closed under a page's popover that has the focus
+webkit: 1 failed | 44 passed | 2 expected fail | 329 skipped (376)
+  x should not be drawn or take a press, closed under a page's popover that has the focus
+
+## tooltip: close() forgets nothing
+chromium: 1 failed | 46 passed | 329 skipped (376)
+  x should have no focusable action after close() and a focus() of a field
+firefox: 1 failed | 46 passed | 329 skipped (376)
+  x should have no focusable action after close() and a focus() of a field
+webkit: 1 failed | 44 passed | 2 expected fail | 329 skipped (376)
+  x should have no focusable action after close() and a focus() of a field
+
+## tooltip: no look at the focus at toggle
+chromium: 2 failed | 44 passed | 329 skipped (375)
+  x should have no focusable action after Escape with an anchor that takes no focus
+  x should have no focusable action after a close whose listener focuses a field
+firefox: 2 failed | 44 passed | 329 skipped (375)
+  x should have no focusable action after Escape with an anchor that takes no focus
+  x should have no focusable action after a close whose listener focuses a field
+webkit: 2 failed | 42 passed | 2 expected fail | 329 skipped (375)
+  x should have no focusable action after Escape with an anchor that takes no focus
+  x should have no focusable action after a close whose listener focuses a field
+
+## tooltip: only the host is read at toggle
+chromium: 1 failed | 45 passed | 329 skipped (375)
+  x should have no focusable action after Escape with an anchor that takes no focus
+firefox: 46 passed | 329 skipped (375)
+webkit: 44 passed | 2 expected fail | 329 skipped (375)
+
+
+## tooltip: toggle after the close event
+chromium: 1 failed | 45 passed | 329 skipped (375)
+  x should have no focusable action after a close whose listener focuses a field
+firefox: 1 failed | 45 passed | 329 skipped (375)
+  x should have no focusable action after a close whose listener focuses a field
+webkit: 1 failed | 43 passed | 2 expected fail | 329 skipped (375)
+  x should have no focusable action after a close whose listener focuses a field
+
+## tooltip: nothing at a removal
+chromium: 47 passed | 329 skipped (376)
+firefox: 1 failed | 46 passed | 329 skipped (376)
+  x should have no focusable action after a removal while open and an insertion
+webkit: 1 failed | 44 passed | 2 expected fail | 329 skipped (376)
+  x should have no focusable action after a removal while open and an insertion
+
+## tooltip: kept box takes presses
+chromium: 1 failed | 45 passed | 329 skipped (375)
+  x should not be drawn or take a press, closed under a page's popover that has the focus
+firefox: 1 failed | 45 passed | 329 skipped (375)
+  x should not be drawn or take a press, closed under a page's popover that has the focus
+webkit: 1 failed | 43 passed | 2 expected fail | 329 skipped (375)
+  x should not be drawn or take a press, closed under a page's popover that has the focus
+
+## tooltip: focus in a closed one shows it
+chromium: 7 failed | 39 passed | 329 skipped (375)
+  x should have focus on the anchor once a dialog that Enter opened in the listener has closed
+  x should have focus on the anchor once a dialog that Enter opened in a task has closed
+  x should have focus on the anchor once a dialog that a press opened in the listener has closed
+  x should have focus on the anchor once a dialog that a link in the text opened has closed
+  x should have focus on the anchor once a dialog that a button inside an element in the action slot opened has closed
+  x should have focus on the anchor once a dialog that its action opened has closed
+  x should have focus on the anchor once a dialog that its action opened has closed
+firefox: 7 failed | 39 passed | 329 skipped (375)
+  x should have focus on the anchor once a dialog that Enter opened in the listener has closed
+  x should have focus on the anchor once a dialog that Enter opened in a task has closed
+  x should have focus on the anchor once a dialog that a press opened in the listener has closed
+  x should have focus on the anchor once a dialog that a link in the text opened has closed
+  x should have focus on the anchor once a dialog that a button inside an element in the action slot opened has closed
+  x should have focus on the anchor once a dialog that its action opened has closed
+  x should have focus on the anchor once a dialog that its action opened has closed
+webkit: 7 failed | 37 passed | 2 expected fail | 329 skipped (375)
+  x should have focus on the anchor once a dialog that Enter opened in the listener has closed
+  x should have focus on the anchor once a dialog that Enter opened in a task has closed
+  x should have focus on the anchor once a dialog that a press opened in the listener has closed
+  x should have focus on the anchor once a dialog that a link in the text opened has closed
+  x should have focus on the anchor once a dialog that a button inside an element in the action slot opened has closed
+  x should have focus on the anchor once a dialog that its action opened has closed
+  x should have focus on the anchor once a dialog that its action opened has closed
+
+## unreported close: no look at focusout
+chromium: 46 passed | 329 skipped (375)
+firefox: 46 passed | 329 skipped (375)
+webkit: 1 failed | 43 passed | 2 expected fail | 329 skipped (375)
+  x should fire one close while the dialog is open
+
+# 3. The architect's probes (probes/kept-focus-*.browser.test.ts.txt)
+
+T and M, the focus after a dialog or a popover: the anchor or the opener has it in 216/216 cases, C, F and W.
+X, E, S and D: the same readings as with the form, in checks/kept-focus.txt, in each engine. E ran with
+.plan/reviews/focus-and-state-1/probes/recheck-config.ts.txt.
+
+# 4. States that the form doesn't cover, read with the code
+
+  close event   a dialog opens while an action of the rich tooltip has the focus, in WebKit. A ResizeObserver reports no
+                close while the closed popover keeps its box. Before the repair in useUnreportedClose.ts there was no
+                close event for a transient tooltip, and for a persistent one it came only after the dialog had closed.
+                With it, C, F and W fire one while the dialog is open.
+  removed open  a menu or a rich tooltip with focus in it is removed while open and inserted again. Firefox and WebKit
+                fire no focusout, so its content stayed focusable, unseen. With the listener on the removal, it doesn't.
+  close()       the page calls close() or hidePopover() and then focuses a field, or a listener of close does. The
+                content isn't focusable afterwards.
+  Escape        with a <span> as the anchor. In Chromium, the tooltip's host doesn't match :focus-within while the focus
+                is in its open popover, so the popover is read too.

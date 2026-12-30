@@ -96,7 +96,7 @@ The anchor is the first element in the default slot, one element. The subhead, t
 
 <Source code={newFeatureSnippet} language="js" />
 
-- `open` reads whether the tooltip is open, and the host fires `close` each time it closes, with two exceptions: a tooltip that is removed from the document while open, and one that shows again before the `close` has fired, in the same task or in a later one.
+- `open` reads whether the tooltip is open, and the host fires `close` each time it closes, with three exceptions: a tooltip that is removed from the document while open, one that shows again before the `close` has fired, in the same task or in a later one, and, in WebKit, one that a dialog closes and that is removed or moved before the browser's next frame.
 - `show()` of a closed tooltip throws an `InvalidStateError` while another popover, such as a menu, is opening or closing, for example in that popover's `beforetoggle` listener. Call `show()` from that popover's `toggle` listener instead.
 - A tooltip that shows while a press outside it is held, other than the long press on its anchor that shows it, closes when the press is released. For example, a press on a page button closes an open menu while the button is still held, so a tooltip that the menu's `toggle` listener shows closes at the release.
 - **Released Safari before 27.3** reads a transient tooltip's popover as `manual`: there, two tooltips can be open together, and Escape and a press outside don't close a transient one.
@@ -105,6 +105,7 @@ The anchor is the first element in the default slot, one element. The subhead, t
 
 - Opening doesn't move focus. The actions take focus after the anchor, and focus in them keeps a transient tooltip open.
 - Escape and `close()` with focus on an action put focus on the anchor. A press outside leaves focus where it put it.
+- When a `keydown` listener on an action closes the tooltip, the tooltip cancels that `keydown`, so the key doesn't also press the anchor or type in it. The next key acts at the anchor. So do the repeats of a key that is still held.
 
 ## Anchors and layout
 

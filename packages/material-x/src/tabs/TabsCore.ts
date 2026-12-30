@@ -121,9 +121,15 @@ export function useTabsBehavior(
   const change = (item: TabItem) => {
     if (item.selected && !selected.has(item)) {
       if (shown && shown !== item) {
+        // `shown` can have left the slot since the last read, and its box is
+        // then out of this bar.
         items
           .actionsOf(item)
-          .moveIndicatorFrom(items.actionsOf(shown).getIndicatorBox());
+          .moveIndicatorFrom(
+            slot.assignedElements({ flatten: true }).includes(shown)
+              ? items.actionsOf(shown).getIndicatorBox()
+              : undefined,
+          );
       }
 
       shown = item;

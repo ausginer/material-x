@@ -179,7 +179,7 @@ With the fixture as it is on `main`, the last column is 0 once #1178 is in. The 
 
 **Witnesses,** in place of RM5's first one: _in progress_ before _available_, _planned_ left out, and _Next_ read as _Now_ each fail 1; a map that draws one status for every component fails 2; and a count of _Now_'s entries in place of the components in progress fails 3. The witness with the 34 components stays. _(Dated 2026-12-28: [`RD-272`](../decisions/RD-272.md) makes 34 the right number, and its plan's RC1 witness takes the place of that one.)_
 
-**Found after the ruling** _(2026-12-28)_: since the row on the page takes its texts from the site's own map, no row reads the texts of the statuses, which RM5 read before. A status with another status's text passes, and [#1231](https://github.com/ausginer/material-x/issues/1231) owes the row.
+**Found after the ruling** _(2026-12-28)_: since the row on the page takes its texts from the site's own map, no row reads the texts of the statuses, which RM5 read before. A status with another status's text passes, and [#1231](https://github.com/ausginer/material-x/issues/1231) owes the row. _(Dated 2026-12-29: built on `repo/test-texts-1`, as a row on the legend, which has the four statuses. Its [report](../test-texts-1/test-texts-report.md) has the witnesses.)_
 
 ### What each merge does
 

@@ -1,0 +1,34 @@
+The mutations of packages/material-x/src/fab-menu/hooks/useItemClickFocus.ts at 0c0753922, each alone and restored, 2026-12-28.
+The run was tests/fab-menu/fab-menu.browser.test.ts -t "1224|removed item|held Space|canceled click|repeat of the key", 16 rows, one engine at a time.
+The failing rows are the same in Chromium, Firefox and WebKit.
+
+the hook of f22b69630: 6, 6, 6 of 16 fail
+  - should stay open by a held Enter after an item's click whose listener cancels it and removes it (#1224)
+  - should stay open by a held Enter after an item's click whose listener cancels it and hides it (#1224)
+  - should stay open by a held Enter after an item's click whose listener cancels it and makes it inert (#1224)
+  - should stay open by a held Enter after an item's click whose listener cancels it and removes it in a task (#1224)
+  - should stay open by a held Enter after another key is pressed at the FAB in place of a removed item (#1224)
+  - should stay open by a held Space whose keydown a listener of the page turns into a removed item's click (#1224)
+no listener for focusin: 1, 1, 1 of 16 fail
+  - should let a held Tab move focus past the FAB, which had the focus in place of a removed item
+any new key ends the rule (newKeys.size === 0): 1, 1, 1 of 16 fail
+  - should stay open by a held Enter after another key is pressed at the FAB in place of a removed item (#1224)
+a new press isn't recorded: 2, 2, 2 of 16 fail
+  - should close by a new press of Enter at the FAB, which has the focus in place of a removed item
+  - should close by a new press of Space at the FAB, which has the focus in place of a removed item
+no listener for keyup: 1, 1, 1 of 16 fail
+  - should stay open by the release of a held Space whose keydown a listener of the page stops and turns into an item's canceled click
+no listener for keypress: 0, 0, 0 of 16 fail
+no listener for keydown: 3, 3, 3 of 16 fail
+  - should keep focus on the FAB by Tab before the tasks of an item's canceled click
+  - should close by a new press of Enter at the FAB, which has the focus in place of a removed item
+  - should close by a new press of Space at the FAB, which has the focus in place of a removed item
+a repeat is recorded as a new press: 6, 6, 6 of 16 fail
+  - should stay open by a held Enter after an item's click whose listener cancels it and removes it (#1224)
+  - should stay open by a held Enter after an item's click whose listener cancels it and hides it (#1224)
+  - should stay open by a held Enter after an item's click whose listener cancels it and makes it inert (#1224)
+  - should stay open by a held Enter after an item's click whose listener cancels it and removes it in a task (#1224)
+  - should stay open by a held Enter after another key is pressed at the FAB in place of a removed item (#1224)
+  - should stay open by a held Space whose keydown a listener of the page turns into a removed item's click (#1224)
+the rule starts also when the item took the focus back: 0, 0, 0 of 16 fail
+

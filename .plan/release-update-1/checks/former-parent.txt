@@ -1,0 +1,32 @@
+Read 2026-12-29 at 2b1ffdacf, in slot q, in Chromium, with ../probes/former-parent.browser.test.ts.txt as packages/material-x/tests/zz-probe.browser.test.ts.
+Each row throws its reading. "With the call" is the source at 2b1ffdacf. "Without the call" is the same source without "update?.(children);" in release() of packages/material-x/src/core/utils/useChildren.ts.
+A and B are two parents of one kind in the document. Everything in a row is one task: the page moves X from A to B, or removes X, and then does what the row says.
+"task" is read at the end of that task, and "inFrame" in the next frame's callback, before the frame is drawn.
+
+WITH THE CALL
+tabs, X taken, then a kept tab selected: indicator keyframes []
+tabs, X taken, then an added tab selected: indicator keyframes []
+tabs, X removed, then a kept tab selected: indicator keyframes []
+tabs, X removed, then an added tab selected: indicator keyframes []
+group [x] X to B, Y to A {"task":[["y:first+last"],["p:first","x:last"]],"inFrame":[["y:first+last"],["p:first","x:last"]]}
+group [x,w] X to B, Y to A {"task":[["w:first","y:last"],["p:first","x:last"]],"inFrame":[["w:first","y:last"],["p:first","x:last"]]}
+group [w,x] X to B, Y to A {"task":[["w:first","y:last"],["p:first","x:last"]],"inFrame":[["w:first","y:last"],["p:first","x:last"]]}
+group [h,x] X to B, Y to A {"task":[["h:","y:first+last"],["p:first","x:last"]],"inFrame":[["h:","y:first+last"],["p:first","x:last"]]}
+group [v,w,x] X to B, Y to A {"task":[["v:first","w:","y:last"],["p:first","x:last"]],"inFrame":[["v:first","w:","y:last"],["p:first","x:last"]]}
+chips, remove moves X to B, page focuses X: false {"calls":1,"active":"w"}
+chips, remove moves X to B, page focuses X: true {"calls":1,"active":"x"}
+select, X to B, Y with the same value to A "Uno"
+
+WITHOUT THE CALL
+tabs, X taken, then a kept tab selected: indicator keyframes ["translateX(248.812px) scaleX(1.09896)","none"]
+tabs, X taken, then an added tab selected: indicator keyframes ["translateX(15.5469px) scaleX(1.09326)","none"]
+tabs, X removed, then a kept tab selected: indicator keyframes []
+tabs, X removed, then an added tab selected: indicator keyframes []
+group [x] X to B, Y to A {"task":[["y:first+last"],["p:first","x:last"]],"inFrame":[["y:first+last"],["p:first","x:last"]]}
+group [x,w] X to B, Y to A {"task":[["w:","y:last"],["p:first","x:last"]],"inFrame":[["w:first","y:last"],["p:first","x:last"]]}
+group [w,x] X to B, Y to A {"task":[["w:first","y:last"],["p:first","x:last"]],"inFrame":[["w:first","y:last"],["p:first","x:last"]]}
+group [h,x] X to B, Y to A {"task":[["h:","y:last"],["p:first","x:last"]],"inFrame":[["h:","y:first+last"],["p:first","x:last"]]}
+group [v,w,x] X to B, Y to A {"task":[["v:first","w:","y:last"],["p:first","x:last"]],"inFrame":[["v:first","w:","y:last"],["p:first","x:last"]]}
+chips, remove moves X to B, page focuses X: false {"calls":1,"active":"w"}
+chips, remove moves X to B, page focuses X: true {"calls":1,"active":"x"}
+select, X to B, Y with the same value to A "Uno"

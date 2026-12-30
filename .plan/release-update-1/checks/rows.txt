@@ -1,0 +1,12 @@
+Read 2026-12-29 at fa8372ab9, in slot q, one engine after the other, at a load of 7 to 53.
+
+MX_TEST_ENGINES=<engine> aube exec vitest run -c vitest.config.ts --project 'browser*' --project 'spec*' tests/parent-child.browser tests/parent-child-sequences tests/roving-children tests/forwarded-children tests/forwarded-slots tests/button-group/ tests/button/ tests/chip/ tests/toolbar/ tests/tabs/ tests/carousel/ tests/list/ tests/navigation/ tests/tooltip/ tests/select/
+
+chromium  89 files, 5527 passed, 0 failed, 5 skipped
+firefox   88 files and 1 skipped, 5354 passed, 0 failed, 12 expected to fail, 166 skipped
+webkit    88 files and 1 skipped, 5319 passed, 0 failed, 2 expected to fail, 211 skipped
+
+The mutation of #1218's property 4, in Chromium, before the commit, with the same source: "&& items.get().includes(shown)" removed from change() of packages/material-x/src/tabs/TabsCore.ts.
+tests/tabs/tabs-reduced-motion.browser.test.ts: 2 of 59 fail, the new row for mx-tabs and for mx-link-tabs. Without the mutation, 59 pass.
+
+The rows, the mutations and the runs after the feature proof are in feature-proof-answers.txt.

@@ -1,0 +1,21 @@
+import { it } from 'vitest';
+import { server, userEvent } from 'vitest/browser';
+import '../src/tooltip/rich-tooltip.ts';
+import { frameAndTask } from './tooltip/tooltip.fixtures.ts';
+const ANCHORS = { button: '<button id="b" type="submit">b</button>', input: '<input id="b">' };
+const HOWS = ['keydown close()', 'keydown click() close()', 'native click close()'] as const;
+for (const [anchor, html] of Object.entries(ANCHORS)) for (const how of HOWS) for (const keys of ['{Enter}', '{Enter}{Enter}', '{Enter>3/}', ' ', '{ >3/}'])
+it(anchor + ' ' + how + ' ' + keys, async () => {
+  const native = how.startsWith('native');
+  document.body.innerHTML = '<form><mx-rich-tooltip>' + html + '<span slot="supporting-text">T</span>' + (native ? '<button type="button" slot="action" id="a">Go</button>' : '<div slot="action" id="a" role="button" tabindex="0">Go</div>') + '</mx-rich-tooltip></form>';
+  const t = document.querySelector('mx-rich-tooltip')! as any, a = t.querySelector('#a')!, b = t.querySelector('#b')!;
+  let clicks = 0, submits = 0; const downs: unknown[] = [];
+  b.addEventListener('click', () => clicks++);
+  b.addEventListener('keydown', (e: KeyboardEvent) => downs.push(e.repeat));
+  document.querySelector('form')!.addEventListener('submit', (e) => { e.preventDefault(); submits++; });
+  if (how === 'keydown close()') a.addEventListener('keydown', () => t.close());
+  else { a.addEventListener('click', () => t.close()); if (!native) a.addEventListener('keydown', () => a.click()); }
+  t.show(); await frameAndTask(); a.focus();
+  await userEvent.keyboard(keys); await frameAndTask(); await frameAndTask();
+  console.log('PROBE ' + server.browser + ' | ' + anchor + ' | ' + how + ' | ' + JSON.stringify(keys) + ' | ' + JSON.stringify({ clicks, submits, value: (b as HTMLInputElement).value, open: t.open, act: document.activeElement?.id, downsAtAnchorRepeat: downs }));
+});

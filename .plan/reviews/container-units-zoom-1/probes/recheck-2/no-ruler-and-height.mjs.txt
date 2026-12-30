@@ -1,0 +1,9 @@
+// noruler.js is head.js without the rule of `.ruler` and with an error of 1. left1.js and start1.js have `margin-left` or the start margin, and a ruler 1px high.
+import {pw,doc,engines} from './lib.mjs';
+for(const n of engines){const b=await pw[n].launch();
+ for(const v of ['noruler','base','head','left','left1','start1']){const p=await b.newPage({viewport:{width:700,height:500}});const o=[];
+  for(const own of ['ltr','rtl'])for(const w of [0,30]){await p.setContent(doc(v,'<mx-linear-progress-indicator dir='+own+' value=.5 style="width:'+w+'px;overflow:auto"></mx-linear-progress-indicator>'));o.push(own+' '+w+'px: '+await p.evaluate(()=>{const e=document.querySelector('mx-linear-progress-indicator');return e.scrollWidth+'x'+e.scrollHeight+' of '+e.clientWidth+'x'+e.clientHeight}));}
+  console.log(n,v,o.join(' | '));
+  if(v==='base'||v==='head'){const q=[];for(const w of [30,100])for(const z of [1,1.25,.8]){await p.setContent(doc(v,'<div style="zoom:'+z+'"><mx-linear-progress-indicator dir=rtl value=.5 style="width:'+w+'px"></mx-linear-progress-indicator></div>'));q.push(w+'@'+z+' '+await p.evaluate(()=>{const e=document.querySelector('mx-linear-progress-indicator'),a=e.getBoundingClientRect(),c=e.shadowRoot.querySelector('.indicator').getBoundingClientRect();return (c.left-a.left).toFixed(3)+','+(c.width-a.width).toFixed(3)}))}console.log(n,v,'rtl .indicator less host, left,width:',q.join(' | '))}
+  await p.close();}
+ await b.close();}

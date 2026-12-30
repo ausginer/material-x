@@ -1,0 +1,123 @@
+Read 2026-12-29 by the architect, in Playwright's Chromium, Firefox and WebKit, for the ruling on the recheck of 338f10d58. Other sessions worked on the machine.
+
+## The form in a plain element (../probes/ruling-2-own-scroll.mjs.txt)
+"head" is the form of 338f10d58, "margin" the same with `margin-inline-start: -64px` on the ruler. The host is 30px wide in a box of 30px with `overflow: auto`, in each pair of directions. "range" is how far a script can scroll.
+
+chromium head outer ltr host ltr visible host 30x4 range 0..0 | outer 30x20 range 0..0
+chromium head outer ltr host ltr auto host 64x4 range 0..34 | outer 30x20 range 0..0
+chromium head outer ltr host ltr hidden host 64x4 range 0..34 | outer 30x20 range 0..0
+chromium head outer ltr host rtl visible host 30x4 range 0..0 | outer 30x20 range 0..0
+chromium head outer ltr host rtl auto host 64x4 range -34..0 | outer 30x20 range 0..0
+chromium head outer ltr host rtl hidden host 64x4 range -34..0 | outer 30x20 range 0..0
+chromium head outer rtl host ltr visible host 30x4 range 0..0 | outer 30x20 range 0..0
+chromium head outer rtl host ltr auto host 64x4 range 0..34 | outer 30x20 range 0..0
+chromium head outer rtl host ltr hidden host 64x4 range 0..34 | outer 30x20 range 0..0
+chromium head outer rtl host rtl visible host 30x4 range 0..0 | outer 30x20 range 0..0
+chromium head outer rtl host rtl auto host 64x4 range -34..0 | outer 30x20 range 0..0
+chromium head outer rtl host rtl hidden host 64x4 range -34..0 | outer 30x20 range 0..0
+chromium head document ltr start 700 of 700
+chromium head document ltr end 700 of 700
+chromium head document rtl start 700 of 700
+chromium head document rtl end 700 of 700
+chromium head columns 98 empty 98 own width 0
+chromium head divided width less the box, in drawn px: 360@1 0.000, 360@0.3 0.078, 360@0.67 0.047, 360@0.8 0.063, 360@0.9 0.078, 360@1.1 0.094, 360@1.25 0.000, 360@1.33 0.094, 360@3 0.000, 1000@1 0.000, 1000@0.3 0.203, 1000@0.67 0.156, 1000@0.8 0.188, 1000@0.9 0.219, 1000@1.1 0.266, 1000@1.25 0.000, 1000@1.33 0.297, 1000@3 0.000, 1600@1 0.000, 1600@0.3 0.344, 1600@0.67 0.250, 1600@0.8 0.297, 1600@0.9 0.344, 1600@1.1 0.422, 1600@1.25 0.000, 1600@1.33 0.516, 1600@3 0.000
+chromium margin outer ltr host ltr visible host 30x4 range 0..0 | outer 30x20 range 0..0
+chromium margin outer ltr host ltr auto host 30x4 range 0..0 | outer 30x20 range 0..0
+chromium margin outer ltr host ltr hidden host 30x4 range 0..0 | outer 30x20 range 0..0
+chromium margin outer ltr host rtl visible host 30x4 range 0..0 | outer 30x20 range 0..0
+chromium margin outer ltr host rtl auto host 30x4 range 0..0 | outer 30x20 range 0..0
+chromium margin outer ltr host rtl hidden host 30x4 range 0..0 | outer 30x20 range 0..0
+chromium margin outer rtl host ltr visible host 30x4 range 0..0 | outer 30x20 range 0..0
+chromium margin outer rtl host ltr auto host 30x4 range 0..0 | outer 30x20 range 0..0
+chromium margin outer rtl host ltr hidden host 30x4 range 0..0 | outer 30x20 range 0..0
+chromium margin outer rtl host rtl visible host 30x4 range 0..0 | outer 30x20 range 0..0
+chromium margin outer rtl host rtl auto host 30x4 range 0..0 | outer 30x20 range 0..0
+chromium margin outer rtl host rtl hidden host 30x4 range 0..0 | outer 30x20 range 0..0
+chromium margin document ltr start 700 of 700
+chromium margin document ltr end 700 of 700
+chromium margin document rtl start 700 of 700
+chromium margin document rtl end 700 of 700
+chromium margin columns 98 empty 98 own width 0
+chromium margin divided width less the box, in drawn px: 360@1 0.000, 360@0.3 0.078, 360@0.67 0.047, 360@0.8 0.063, 360@0.9 0.078, 360@1.1 0.094, 360@1.25 0.000, 360@1.33 0.094, 360@3 0.000, 1000@1 0.000, 1000@0.3 0.203, 1000@0.67 0.156, 1000@0.8 0.188, 1000@0.9 0.219, 1000@1.1 0.266, 1000@1.25 0.000, 1000@1.33 0.297, 1000@3 0.000, 1600@1 0.000, 1600@0.3 0.344, 1600@0.67 0.250, 1600@0.8 0.297, 1600@0.9 0.344, 1600@1.1 0.422, 1600@1.25 0.000, 1600@1.33 0.516, 1600@3 0.000
+firefox head outer ltr host ltr visible host 64x4 range 0..0 | outer 30x20 range 0..0
+firefox head outer ltr host ltr auto host 64x4 range 0..34 | outer 30x20 range 0..0
+firefox head outer ltr host ltr hidden host 64x4 range 0..34 | outer 30x20 range 0..0
+firefox head outer ltr host rtl visible host 64x4 range 0..0 | outer 30x20 range 0..0
+firefox head outer ltr host rtl auto host 64x4 range -34..0 | outer 30x20 range 0..0
+firefox head outer ltr host rtl hidden host 64x4 range -34..0 | outer 30x20 range 0..0
+firefox head outer rtl host ltr visible host 64x4 range 0..0 | outer 30x20 range 0..0
+firefox head outer rtl host ltr auto host 64x4 range 0..34 | outer 30x20 range 0..0
+firefox head outer rtl host ltr hidden host 64x4 range 0..34 | outer 30x20 range 0..0
+firefox head outer rtl host rtl visible host 64x4 range 0..0 | outer 30x20 range 0..0
+firefox head outer rtl host rtl auto host 64x4 range -34..0 | outer 30x20 range 0..0
+firefox head outer rtl host rtl hidden host 64x4 range -34..0 | outer 30x20 range 0..0
+firefox head document ltr start 700 of 700
+firefox head document ltr end 700 of 700
+firefox head document rtl start 700 of 700
+firefox head document rtl end 700 of 700
+firefox head columns 96 empty 96 own width 0
+firefox head divided width less the box, in drawn px: 360@1 0.000, 360@0.3 0.000, 360@0.67 -0.017, 360@0.8 0.000, 360@0.9 0.000, 360@1.1 0.000, 360@1.25 0.000, 360@1.33 0.017, 360@3 0.000, 1000@1 0.000, 1000@0.3 0.000, 1000@0.67 -0.050, 1000@0.8 0.000, 1000@0.9 0.000, 1000@1.1 0.000, 1000@1.25 0.000, 1000@1.33 0.050, 1000@3 0.000, 1600@1 0.000, 1600@0.3 0.000, 1600@0.67 -0.083, 1600@0.8 0.000, 1600@0.9 0.000, 1600@1.1 0.000, 1600@1.25 0.000, 1600@1.33 0.083, 1600@3 0.000
+firefox margin outer ltr host ltr visible host 30x4 range 0..0 | outer 30x20 range 0..0
+firefox margin outer ltr host ltr auto host 30x4 range 0..0 | outer 30x20 range 0..0
+firefox margin outer ltr host ltr hidden host 30x4 range 0..0 | outer 30x20 range 0..0
+firefox margin outer ltr host rtl visible host 30x4 range 0..0 | outer 30x20 range 0..0
+firefox margin outer ltr host rtl auto host 30x4 range 0..0 | outer 30x20 range 0..0
+firefox margin outer ltr host rtl hidden host 30x4 range 0..0 | outer 30x20 range 0..0
+firefox margin outer rtl host ltr visible host 30x4 range 0..0 | outer 30x20 range 0..0
+firefox margin outer rtl host ltr auto host 30x4 range 0..0 | outer 30x20 range 0..0
+firefox margin outer rtl host ltr hidden host 30x4 range 0..0 | outer 30x20 range 0..0
+firefox margin outer rtl host rtl visible host 30x4 range 0..0 | outer 30x20 range 0..0
+firefox margin outer rtl host rtl auto host 30x4 range 0..0 | outer 30x20 range 0..0
+firefox margin outer rtl host rtl hidden host 30x4 range 0..0 | outer 30x20 range 0..0
+firefox margin document ltr start 700 of 700
+firefox margin document ltr end 700 of 700
+firefox margin document rtl start 700 of 700
+firefox margin document rtl end 700 of 700
+firefox margin columns 96 empty 96 own width 0
+firefox margin divided width less the box, in drawn px: 360@1 0.000, 360@0.3 0.000, 360@0.67 -0.017, 360@0.8 0.000, 360@0.9 0.000, 360@1.1 0.000, 360@1.25 0.000, 360@1.33 0.017, 360@3 0.000, 1000@1 0.000, 1000@0.3 0.000, 1000@0.67 -0.050, 1000@0.8 0.000, 1000@0.9 0.000, 1000@1.1 0.000, 1000@1.25 0.000, 1000@1.33 0.050, 1000@3 0.000, 1600@1 0.000, 1600@0.3 0.000, 1600@0.67 -0.083, 1600@0.8 0.000, 1600@0.9 0.000, 1600@1.1 0.000, 1600@1.25 0.000, 1600@1.33 0.083, 1600@3 0.000
+webkit head outer ltr host ltr visible host 30x4 range 0..0 | outer 30x20 range 0..0
+webkit head outer ltr host ltr auto host 64x4 range 0..34 | outer 30x20 range 0..0
+webkit head outer ltr host ltr hidden host 64x4 range 0..34 | outer 30x20 range 0..0
+webkit head outer ltr host rtl visible host 30x4 range 0..0 | outer 30x20 range 0..0
+webkit head outer ltr host rtl auto host 64x4 range -34..0 | outer 30x20 range 0..0
+webkit head outer ltr host rtl hidden host 64x4 range -34..0 | outer 30x20 range 0..0
+webkit head outer rtl host ltr visible host 30x4 range 0..0 | outer 30x20 range 0..0
+webkit head outer rtl host ltr auto host 64x4 range 0..34 | outer 30x20 range 0..0
+webkit head outer rtl host ltr hidden host 64x4 range 0..34 | outer 30x20 range 0..0
+webkit head outer rtl host rtl visible host 30x4 range 0..0 | outer 30x20 range 0..0
+webkit head outer rtl host rtl auto host 64x4 range -34..0 | outer 30x20 range 0..0
+webkit head outer rtl host rtl hidden host 64x4 range -34..0 | outer 30x20 range 0..0
+webkit head document ltr start 700 of 700
+webkit head document ltr end 700 of 700
+webkit head document rtl start 700 of 700
+webkit head document rtl end 700 of 700
+webkit head columns 98 empty 98 own width 0
+webkit head divided width less the box, in drawn px: 360@1 0.000, 360@0.3 0.063, 360@0.67 0.016, 360@0.8 0.063, 360@0.9 0.031, 360@1.1 0.047, 360@1.25 0.000, 360@1.33 0.047, 360@3 0.000, 1000@1 0.000, 1000@0.3 0.188, 1000@0.67 0.063, 1000@0.8 0.188, 1000@0.9 0.094, 1000@1.1 0.141, 1000@1.25 0.000, 1000@1.33 0.156, 1000@3 0.000, 1600@1 0.000, 1600@0.3 0.297, 1600@0.67 0.109, 1600@0.8 0.297, 1600@0.9 0.156, 1600@1.1 0.219, 1600@1.25 0.000, 1600@1.33 0.266, 1600@3 0.000
+webkit margin outer ltr host ltr visible host 30x4 range 0..0 | outer 30x20 range 0..0
+webkit margin outer ltr host ltr auto host 30x4 range 0..0 | outer 30x20 range 0..0
+webkit margin outer ltr host ltr hidden host 30x4 range 0..0 | outer 30x20 range 0..0
+webkit margin outer ltr host rtl visible host 30x4 range 0..0 | outer 30x20 range 0..0
+webkit margin outer ltr host rtl auto host 30x4 range 0..0 | outer 30x20 range 0..0
+webkit margin outer ltr host rtl hidden host 30x4 range 0..0 | outer 30x20 range 0..0
+webkit margin outer rtl host ltr visible host 30x4 range 0..0 | outer 30x20 range 0..0
+webkit margin outer rtl host ltr auto host 30x4 range 0..0 | outer 30x20 range 0..0
+webkit margin outer rtl host ltr hidden host 30x4 range 0..0 | outer 30x20 range 0..0
+webkit margin outer rtl host rtl visible host 30x4 range 0..0 | outer 30x20 range 0..0
+webkit margin outer rtl host rtl auto host 30x4 range 0..0 | outer 30x20 range 0..0
+webkit margin outer rtl host rtl hidden host 30x4 range 0..0 | outer 30x20 range 0..0
+webkit margin document ltr start 700 of 700
+webkit margin document ltr end 700 of 700
+webkit margin document rtl start 700 of 700
+webkit margin document rtl end 700 of 700
+webkit margin columns 98 empty 98 own width 0
+webkit margin divided width less the box, in drawn px: 360@1 0.000, 360@0.3 0.063, 360@0.67 0.016, 360@0.8 0.063, 360@0.9 0.031, 360@1.1 0.047, 360@1.25 0.000, 360@1.33 0.047, 360@3 0.000, 1000@1 0.000, 1000@0.3 0.188, 1000@0.67 0.063, 1000@0.8 0.188, 1000@0.9 0.094, 1000@1.1 0.141, 1000@1.25 0.000, 1000@1.33 0.156, 1000@3 0.000, 1600@1 0.000, 1600@0.3 0.297, 1600@0.67 0.109, 1600@0.8 0.297, 1600@0.9 0.156, 1600@1.1 0.219, 1600@1.25 0.000, 1600@1.33 0.266, 1600@3 0.000
+
+## The real element, by a temporary edit of the sheet at d680b9492 (source as at 338f10d58), reverted
+A temporary file of five rows: an indicator 30px wide with `overflow: auto`, in ltr and in rtl; an `mx-carousel-item` alone, 30px wide with `overflow: auto`, in ltr and in rtl; five items with `overflow: auto` in a carousel of 70px. Each row expects the element's scrollWidth and scrollHeight to be its clientWidth and clientHeight.
+
+without the margin, chromium: 2 failed, 3 passed. Both rows of the indicator fail: expected [ 64, 4 ] to strictly equal [ 30, 4 ]
+without the margin, firefox:  2 failed, 3 passed. The same two
+without the margin, webkit:   2 failed, 3 passed. The same two
+with the margin, and linear-progress-indicator.browser.test.ts beside it, chromium: 66 passed (66)
+with the margin, and linear-progress-indicator.browser.test.ts beside it, firefox:  66 passed (66)
+with the margin, and linear-progress-indicator.browser.test.ts beside it, webkit:   66 passed (66)

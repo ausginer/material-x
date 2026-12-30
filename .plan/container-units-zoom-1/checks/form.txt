@@ -1,0 +1,235 @@
+Read 2026-12-29 by the implementer, in Playwright's Chromium 158, Firefox 159 and WebKit 27.2, on esbuild bundles of each build: "base" is main's source at f22b69630, and "ruler" the production code of the form of repo:RD-274. The probes are the reviewer's, in ../../reviews/container-units-zoom-1/probes, and the architect's, in ../probes, unless a heading says otherwise. Other sessions worked on the machine.
+
+## The columns (columns.mjs.txt)
+chromium base columns2 {"block":[600,98,600],"kids":["0,0,40","0,48,4","0,52,40","308,0,40","308,48,40"]}
+chromium base columns2_inavoid {"block":[600,104,600],"kids":["0,0,40","0,48,4","0,52,40","0,100,4","308,0,40","308,48,4","308,52,40","308,100,4"]}
+chromium base indet {"block":[600,98,600],"kids":["0,0,40","0,48,4","0,52,40","308,0,40","308,48,40"]}
+chromium base zoom125 {"block":[750,122.5,600],"kids":["0,0,50","0,60,5","0,65,50","385,0,50","385,60,50"]}
+chromium base car {"block":[600,168,600],"kids":["0,0,40","0,48,120","308,0,40","308,48,40","308,96,40"]}
+chromium ruler columns2 {"block":[600,98,600],"kids":["0,0,40","0,48,4","0,52,40","308,0,40","308,48,40"]}
+chromium ruler columns2_inavoid {"block":[600,104,600],"kids":["0,0,40","0,48,4","0,52,40","0,100,4","308,0,40","308,48,4","308,52,40","308,100,4"]}
+chromium ruler indet {"block":[600,98,600],"kids":["0,0,40","0,48,4","0,52,40","308,0,40","308,48,40"]}
+chromium ruler zoom125 {"block":[750,122.5,600],"kids":["0,0,50","0,60,5","0,65,50","385,0,50","385,60,50"]}
+chromium ruler car {"block":[600,168,600],"kids":["0,0,40","0,48,120","308,0,40","308,48,40","308,96,40"]}
+firefox base columns2 {"block":[600,96,600],"kids":["0,0,40","0,48,4","0,52,40","308,0,40","308,48,40"]}
+firefox base columns2_inavoid {"block":[600,104,600],"kids":["0,0,40","0,48,4","0,52,40","0,100,4","308,0,40","308,48,4","308,52,40","308,100,4"]}
+firefox base indet {"block":[600,96,600],"kids":["0,0,40","0,48,4","0,52,40","308,0,40","308,48,40"]}
+firefox base zoom125 {"block":[750,120,600],"kids":["0,0,50","0,60,5","0,65,50","385,0,50","385,60,50"]}
+firefox base car {"block":[600,168,600],"kids":["0,0,40","0,48,120","308,0,40","308,48,40","308,96,40"]}
+firefox ruler columns2 {"block":[600,96,600],"kids":["0,0,40","0,48,4","0,52,40","308,0,40","308,48,40"]}
+firefox ruler columns2_inavoid {"block":[600,104,600],"kids":["0,0,40","0,48,4","0,52,40","0,100,4","308,0,40","308,48,4","308,52,40","308,100,4"]}
+firefox ruler indet {"block":[600,96,600],"kids":["0,0,40","0,48,4","0,52,40","308,0,40","308,48,40"]}
+firefox ruler zoom125 {"block":[750,120,600],"kids":["0,0,50","0,60,5","0,65,50","385,0,50","385,60,50"]}
+firefox ruler car {"block":[600,168,600],"kids":["0,0,40","0,48,120","308,0,40","308,48,40","308,96,40"]}
+webkit base columns2 {"block":[600,98,600],"kids":["0,0,40","0,48,4","0,52,40","308,0,40","308,48,40"]}
+webkit base columns2_inavoid {"block":[600,104,600],"kids":["0,0,40","0,48,4","0,52,40","0,100,4","308,0,40","308,48,4","308,52,40","308,100,4"]}
+webkit base indet {"block":[600,98,600],"kids":["0,0,40","0,48,4","0,52,40","308,0,40","308,48,40"]}
+webkit base zoom125 {"block":[750,123,600],"kids":["0,0,50","0,60,5","0,65,50","385,0,50","385,60,50"]}
+webkit base car {"block":[600,156,600],"kids":["0,0,40","0,0,156","308,12,40","308,60,40","308,108,40"]}
+webkit ruler columns2 {"block":[600,98,600],"kids":["0,0,40","0,48,4","0,52,40","308,0,40","308,48,40"]}
+webkit ruler columns2_inavoid {"block":[600,104,600],"kids":["0,0,40","0,48,4","0,52,40","0,100,4","308,0,40","308,48,4","308,52,40","308,100,4"]}
+webkit ruler indet {"block":[600,98,600],"kids":["0,0,40","0,48,4","0,52,40","308,0,40","308,48,40"]}
+webkit ruler zoom125 {"block":[750,123,600],"kids":["0,0,50","0,60,5","0,65,50","385,0,50","385,60,50"]}
+webkit ruler car {"block":[600,156,600],"kids":["0,0,40","0,0,156","308,12,40","308,60,40","308,108,40"]}
+
+## The scroll and the width around an indicator (ruling-extent.mjs.txt)
+chromium base ltr in ltr {"scroll":["4/3 4/4","30/30 4/4","63/63 4/4","64/64 4/4","200/200 4/4","4/0 4/4"],"w":[3,30,63,64,200,0,0,0,900,0]}
+chromium base ltr in rtl {"scroll":["4/3 4/4","30/30 4/4","63/63 4/4","64/64 4/4","200/200 4/4","4/0 4/4"],"w":[3,30,63,64,200,0,0,0,900,0]}
+chromium base rtl in ltr {"scroll":["4/3 4/4","30/30 4/4","63/63 4/4","64/64 4/4","200/200 4/4","4/0 4/4"],"w":[3,30,63,64,200,0,0,0,900,0]}
+chromium base rtl in rtl {"scroll":["4/3 4/4","30/30 4/4","63/63 4/4","64/64 4/4","200/200 4/4","4/0 4/4"],"w":[3,30,63,64,200,0,0,0,900,0]}
+chromium ruler ltr in ltr {"scroll":["4/3 4/4","30/30 4/4","63/63 4/4","64/64 4/4","200/200 4/4","4/0 4/4"],"w":[3,30,63,64,200,0,0,0,900,0]}
+chromium ruler ltr in rtl {"scroll":["4/3 4/4","30/30 4/4","63/63 4/4","64/64 4/4","200/200 4/4","4/0 4/4"],"w":[3,30,63,64,200,0,0,0,900,0]}
+chromium ruler rtl in ltr {"scroll":["4/3 4/4","30/30 4/4","63/63 4/4","64/64 4/4","200/200 4/4","4/0 4/4"],"w":[3,30,63,64,200,0,0,0,900,0]}
+chromium ruler rtl in rtl {"scroll":["4/3 4/4","30/30 4/4","63/63 4/4","64/64 4/4","200/200 4/4","4/0 4/4"],"w":[3,30,63,64,200,0,0,0,900,0]}
+firefox base ltr in ltr {"scroll":["4/3 4/4","30/30 4/4","63/63 4/4","64/64 4/4","200/200 4/4","4/0 4/4"],"w":[3,30,63,64,200,0,0,0,900,0]}
+firefox base ltr in rtl {"scroll":["4/3 4/4","30/30 4/4","63/63 4/4","64/64 4/4","200/200 4/4","4/0 4/4"],"w":[3,30,63,64,200,0,0,0,900,0]}
+firefox base rtl in ltr {"scroll":["4/3 4/4","30/30 4/4","63/63 4/4","64/64 4/4","200/200 4/4","4/0 4/4"],"w":[3,30,63,64,200,0,0,0,900,0]}
+firefox base rtl in rtl {"scroll":["4/3 4/4","30/30 4/4","63/63 4/4","64/64 4/4","200/200 4/4","4/0 4/4"],"w":[3,30,63,64,200,0,0,0,900,0]}
+firefox ruler ltr in ltr {"scroll":["4/3 4/4","30/30 4/4","63/63 4/4","64/64 4/4","200/200 4/4","4/0 4/4"],"w":[3,30,63,64,200,0,0,0,900,0]}
+firefox ruler ltr in rtl {"scroll":["4/3 4/4","30/30 4/4","63/63 4/4","64/64 4/4","200/200 4/4","4/0 4/4"],"w":[3,30,63,64,200,0,0,0,900,0]}
+firefox ruler rtl in ltr {"scroll":["4/3 4/4","30/30 4/4","63/63 4/4","64/64 4/4","200/200 4/4","4/0 4/4"],"w":[3,30,63,64,200,0,0,0,900,0]}
+firefox ruler rtl in rtl {"scroll":["4/3 4/4","30/30 4/4","63/63 4/4","64/64 4/4","200/200 4/4","4/0 4/4"],"w":[3,30,63,64,200,0,0,0,900,0]}
+webkit base ltr in ltr {"scroll":["4/3 4/4","30/30 4/4","63/63 4/4","64/64 4/4","200/200 4/4","4/0 4/4"],"w":[3,30,63,64,200,0,0,900,900,0]}
+webkit base ltr in rtl {"scroll":["4/3 4/4","30/30 4/4","63/63 4/4","64/64 4/4","200/200 4/4","4/0 4/4"],"w":[3,30,63,64,200,0,0,0,900,0]}
+webkit base rtl in ltr {"scroll":["4/3 4/4","30/30 4/4","63/63 4/4","64/64 4/4","200/200 4/4","4/0 4/4"],"w":[3,30,63,64,200,0,0,900,900,0]}
+webkit base rtl in rtl {"scroll":["4/3 4/4","30/30 4/4","63/63 4/4","64/64 4/4","200/200 4/4","4/0 4/4"],"w":[3,30,63,64,200,0,0,0,900,0]}
+webkit ruler ltr in ltr {"scroll":["4/3 4/4","30/30 4/4","63/63 4/4","64/64 4/4","200/200 4/4","4/0 4/4"],"w":[3,30,63,64,200,0,0,0,900,0]}
+webkit ruler ltr in rtl {"scroll":["4/3 4/4","30/30 4/4","63/63 4/4","64/64 4/4","200/200 4/4","4/0 4/4"],"w":[3,30,63,64,200,0,0,0,900,0]}
+webkit ruler rtl in ltr {"scroll":["4/3 4/4","30/30 4/4","63/63 4/4","64/64 4/4","200/200 4/4","4/0 4/4"],"w":[3,30,63,64,200,0,0,0,900,0]}
+webkit ruler rtl in rtl {"scroll":["4/3 4/4","30/30 4/4","63/63 4/4","64/64 4/4","200/200 4/4","4/0 4/4"],"w":[3,30,63,64,200,0,0,0,900,0]}
+
+## A label's content in a page's size container of 500 x 300 (page-container.mjs.txt)
+chromium base {"font10cqh":"30px","heightQuery":"block","inlineQuery":"none","orientation":"block","cqmin10":"13.5938px","cqmax10":"30px","item":136}
+chromium ruler {"font10cqh":"30px","heightQuery":"block","inlineQuery":"none","orientation":"block","cqmin10":"13.5938px","cqmax10":"30px","item":136}
+aria - text: T low land T low land T low land T low land T low land T low land
+firefox base {"font10cqh":"30px","heightQuery":"block","inlineQuery":"none","orientation":"block","cqmin10":"13.6px","cqmax10":"30px","item":136}
+firefox ruler {"font10cqh":"30px","heightQuery":"block","inlineQuery":"none","orientation":"block","cqmin10":"13.6px","cqmax10":"30px","item":136}
+webkit base {"font10cqh":"30px","heightQuery":"block","inlineQuery":"block","orientation":"block","cqmin10":"13.59375px","cqmax10":"30px","item":136}
+webkit ruler {"font10cqh":"30px","heightQuery":"block","inlineQuery":"block","orientation":"block","cqmin10":"13.59375px","cqmax10":"30px","item":136}
+
+## The labels' opacity by zoom, against zoom 1 (zoom-label.mjs.txt)
+chromium base ltr mx-carousel-item [1,1,0,0,1,1] 3:0.000  1.25:0.003  0.8:0.003  1.25x1.6:0.000  2x0.5:0.000  .3:0.005  self1:0.000  change:0.000
+chromium base ltr mx-carousel-link-item [1,1,0,0,1,1] 3:0.000  1.25:0.003  0.8:0.003  1.25x1.6:0.000  2x0.5:0.000  .3:0.005  self1:0.000  change:0.000
+chromium base rtl mx-carousel-item [1,1,0,0,1,1] 3:0.000  1.25:0.002  0.8:0.003  1.25x1.6:0.000  2x0.5:0.000  .3:0.005  self1:0.000  change:0.000
+chromium base rtl mx-carousel-link-item [1,1,0,0,1,1] 3:0.000  1.25:0.002  0.8:0.003  1.25x1.6:0.000  2x0.5:0.000  .3:0.005  self1:0.000  change:0.000
+chromium ruler ltr mx-carousel-item [1,1,0,0,1,1] 3:0.000  1.25:0.003  0.8:0.003  1.25x1.6:0.000  2x0.5:0.000  .3:0.005  self1:0.000  change:0.000
+chromium ruler ltr mx-carousel-link-item [1,1,0,0,1,1] 3:0.000  1.25:0.003  0.8:0.003  1.25x1.6:0.000  2x0.5:0.000  .3:0.005  self1:0.000  change:0.000
+chromium ruler rtl mx-carousel-item [1,1,0,0,1,1] 3:0.000  1.25:0.002  0.8:0.003  1.25x1.6:0.000  2x0.5:0.000  .3:0.005  self1:0.000  change:0.000
+chromium ruler rtl mx-carousel-link-item [1,1,0,0,1,1] 3:0.000  1.25:0.002  0.8:0.003  1.25x1.6:0.000  2x0.5:0.000  .3:0.005  self1:0.000  change:0.000
+firefox base ltr mx-carousel-item [1,1,0,0,1,1] 3:0.000  1.25:0.001  0.8:0.002  1.25x1.6:0.000  2x0.5:0.000  .3:0.001  self1:0.001  change:0.001
+firefox base ltr mx-carousel-link-item [1,1,0,0,1,1] 3:0.000  1.25:0.001  0.8:0.002  1.25x1.6:0.000  2x0.5:0.000  .3:0.001  self1:0.001  change:0.001
+firefox base rtl mx-carousel-item [1,1,0,0,1,1] 3:0.000  1.25:0.001  0.8:0.002  1.25x1.6:0.000  2x0.5:0.000  .3:0.001  self1:0.001  change:0.001
+firefox base rtl mx-carousel-link-item [1,1,0,0,1,1] 3:0.000  1.25:0.001  0.8:0.002  1.25x1.6:0.000  2x0.5:0.000  .3:0.001  self1:0.001  change:0.001
+firefox ruler ltr mx-carousel-item [1,1,0,0,1,1] 3:0.000  1.25:0.001  0.8:0.002  1.25x1.6:0.000  2x0.5:0.000  .3:0.001  self1:0.001  change:0.001
+firefox ruler ltr mx-carousel-link-item [1,1,0,0,1,1] 3:0.000  1.25:0.001  0.8:0.002  1.25x1.6:0.000  2x0.5:0.000  .3:0.001  self1:0.001  change:0.001
+firefox ruler rtl mx-carousel-item [1,1,0,0,1,1] 3:0.000  1.25:0.001  0.8:0.002  1.25x1.6:0.000  2x0.5:0.000  .3:0.001  self1:0.001  change:0.001
+firefox ruler rtl mx-carousel-link-item [1,1,0,0,1,1] 3:0.000  1.25:0.001  0.8:0.002  1.25x1.6:0.000  2x0.5:0.000  .3:0.001  self1:0.001  change:0.001
+webkit base ltr mx-carousel-item [1,1,0,0,1,1] 3:1.000 [1,1,1,1,1,1]  1.25:0.225 [1,1,0.221,0.221,1,1]  0.8:0.377 [1,0.623,0,0,1,1]  1.25x1.6:0.885 [1,1,0.885,0.885,1,1]  2x0.5:0.000  .3:1.000 [0,0,0,0,0,0]  self1:0.443 [1,1,0.442,0.442,1,1]  change:0.443 [1,1,0.442,0.442,1,1]
+webkit base ltr mx-carousel-link-item [1,1,0,0,1,1] 3:1.000 [1,1,1,1,1,1]  1.25:0.225 [1,1,0.221,0.221,1,1]  0.8:0.377 [1,0.623,0,0,1,1]  1.25x1.6:0.885 [1,1,0.885,0.885,1,1]  2x0.5:0.000  .3:1.000 [0,0,0,0,0,0]  self1:0.443 [1,1,0.442,0.442,1,1]  change:0.443 [1,1,0.442,0.442,1,1]
+webkit base rtl mx-carousel-item [1,1,0,0,1,1] 3:1.000 [1,1,1,1,1,1]  1.25:0.224 [1,1,0.221,0.221,1,1]  0.8:0.377 [1,0.623,0,0,1,1]  1.25x1.6:0.885 [1,1,0.885,0.885,1,1]  2x0.5:0.000  .3:1.000 [0,0,0,0,0,0]  self1:0.443 [1,1,0.442,0.442,1,1]  change:0.443 [1,1,0.442,0.442,1,1]
+webkit base rtl mx-carousel-link-item [1,1,0,0,1,1] 3:1.000 [1,1,1,1,1,1]  1.25:0.224 [1,1,0.221,0.221,1,1]  0.8:0.377 [1,0.623,0,0,1,1]  1.25x1.6:0.885 [1,1,0.885,0.885,1,1]  2x0.5:0.000  .3:1.000 [0,0,0,0,0,0]  self1:0.443 [1,1,0.442,0.442,1,1]  change:0.443 [1,1,0.442,0.442,1,1]
+webkit ruler ltr mx-carousel-item [1,1,0,0,1,1] 3:0.000  1.25:0.003  0.8:0.003  1.25x1.6:0.000  2x0.5:0.000  .3:0.005  self1:0.001  change:0.001
+webkit ruler ltr mx-carousel-link-item [1,1,0,0,1,1] 3:0.000  1.25:0.003  0.8:0.003  1.25x1.6:0.000  2x0.5:0.000  .3:0.005  self1:0.001  change:0.001
+webkit ruler rtl mx-carousel-item [1,1,0,0,1,1] 3:0.000  1.25:0.002  0.8:0.003  1.25x1.6:0.000  2x0.5:0.000  .3:0.005  self1:0.001  change:0.001
+webkit ruler rtl mx-carousel-link-item [1,1,0,0,1,1] 3:0.000  1.25:0.002  0.8:0.003  1.25x1.6:0.000  2x0.5:0.000  .3:0.005  self1:0.001  change:0.001
+
+## The indicator's runs by zoom, against zoom 1 (zoom-indicator.mjs.txt). The lines of "BAD" that the base has in Chromium too are the probe's own limits
+chromium base ltr value=0.5 BAD 3:1.00 | self1.5:120.00 | outer1.25self0.8:90.00
+chromium base ltr value=0.5 wavy BAD 3:1.00 | self1.5:120.00 | outer1.25self0.8:90.00
+chromium base ltr (none) BAD self1.5:120.00 | outer1.25self0.8:90.00
+chromium base ltr value=0.97 wavy BAD 3:1.00 | self1.5:{"a":[[0,234.66666666666666],[236,240]],"t":[]} | outer1.25self0.8:90.00 | 0.5:{"a":[[0,350],[356,360]],"t":[]} | 0.3:{"a":[[0,350],[356.6666666666667,360]],"t":[]}
+chromium base rtl value=0.5 BAD 3:1.00 | self1.5:120.00 | outer1.25self0.8:90.00
+chromium base rtl value=0.5 wavy BAD 3:1.00 | self1.5:120.00 | outer1.25self0.8:90.00
+chromium base rtl (none) BAD self1.5:119.00 | outer1.25self0.8:89.00
+chromium base rtl value=0.97 wavy BAD 3:1.00 | self1.5:{"a":[[0,4],[5.333333333333333,240]],"t":[]} | outer1.25self0.8:90.00 | 0.5:{"a":[[0,4],[10,360]],"t":[]} | 0.3:{"a":[[0,3.3333333333333335],[10,360]],"t":[]}
+chromium ruler ltr value=0.5 BAD 3:1.00 | self1.5:120.00 | outer1.25self0.8:90.00
+chromium ruler ltr value=0.5 wavy BAD 3:1.00 | self1.5:120.00 | outer1.25self0.8:90.00
+chromium ruler ltr (none) BAD self1.5:120.00 | outer1.25self0.8:90.00
+chromium ruler ltr value=0.97 wavy BAD 3:1.00 | self1.5:{"a":[[0,234.66666666666666],[236,240]],"t":[]} | outer1.25self0.8:90.00 | 0.5:{"a":[[0,350],[356,360]],"t":[]} | 0.3:{"a":[[0,350],[356.6666666666667,360]],"t":[]}
+chromium ruler rtl value=0.5 BAD 3:1.00 | self1.5:120.00 | outer1.25self0.8:90.00
+chromium ruler rtl value=0.5 wavy BAD 3:1.00 | self1.5:120.00 | outer1.25self0.8:90.00
+chromium ruler rtl (none) BAD self1.5:119.00 | outer1.25self0.8:89.00
+chromium ruler rtl value=0.97 wavy BAD 3:1.00 | self1.5:{"a":[[0,4],[5.333333333333333,240]],"t":[]} | outer1.25self0.8:90.00 | 0.5:{"a":[[0,4],[10,360]],"t":[]} | 0.3:{"a":[[0,3.3333333333333335],[10,360]],"t":[]}
+firefox base ltr value=0.5 BAD 3:1.00 | nested1.25x1.6:1.00 | self1.5:120.00 | outer1.25self0.8:90.00
+firefox base ltr value=0.5 wavy BAD 3:1.00 | nested1.25x1.6:1.00 | self1.5:120.00 | outer1.25self0.8:90.00
+firefox base ltr (none) BAD self1.5:120.00 | outer1.25self0.8:90.00
+firefox base ltr value=0.97 wavy BAD 3:1.00 | nested1.25x1.6:1.00 | self1.5:{"a":[[0,234.66666666666666],[236,240]],"t":[]} | outer1.25self0.8:90.00 | 0.5:{"a":[[0,352],[356,360]],"t":[]} | 0.3:{"a":[[0,350],[356.6666666666667,360]],"t":[]}
+firefox base rtl value=0.5 BAD 3:1.00 | nested1.25x1.6:1.00 | self1.5:120.00 | outer1.25self0.8:90.00
+firefox base rtl value=0.5 wavy BAD 3:1.00 | nested1.25x1.6:1.00 | self1.5:120.00 | outer1.25self0.8:90.00
+firefox base rtl (none) BAD self1.5:119.00 | outer1.25self0.8:90.00
+firefox base rtl value=0.97 wavy BAD 3:1.00 | nested1.25x1.6:1.00 | self1.5:{"a":[[0,4],[5.333333333333333,240]],"t":[]} | outer1.25self0.8:90.00 | 0.5:{"a":[[0,4],[8,360]],"t":[]} | 0.3:{"a":[[0,3.3333333333333335],[10,360]],"t":[]}
+firefox ruler ltr value=0.5 BAD 3:1.00 | nested1.25x1.6:1.00 | self1.5:120.00 | outer1.25self0.8:90.00
+firefox ruler ltr value=0.5 wavy BAD 3:1.00 | nested1.25x1.6:1.00 | self1.5:120.00 | outer1.25self0.8:90.00
+firefox ruler ltr (none) BAD self1.5:120.00 | outer1.25self0.8:90.00
+firefox ruler ltr value=0.97 wavy BAD 3:1.00 | nested1.25x1.6:1.00 | self1.5:{"a":[[0,234.66666666666666],[236,240]],"t":[]} | outer1.25self0.8:90.00 | 0.5:{"a":[[0,352],[356,360]],"t":[]} | 0.3:{"a":[[0,350],[356.6666666666667,360]],"t":[]}
+firefox ruler rtl value=0.5 BAD 3:1.00 | nested1.25x1.6:1.00 | self1.5:120.00 | outer1.25self0.8:90.00
+firefox ruler rtl value=0.5 wavy BAD 3:1.00 | nested1.25x1.6:1.00 | self1.5:120.00 | outer1.25self0.8:90.00
+firefox ruler rtl (none) BAD self1.5:119.00 | outer1.25self0.8:90.00
+firefox ruler rtl value=0.97 wavy BAD 3:1.00 | nested1.25x1.6:1.00 | self1.5:{"a":[[0,4],[5.333333333333333,240]],"t":[]} | outer1.25self0.8:90.00 | 0.5:{"a":[[0,4],[8,360]],"t":[]} | 0.3:{"a":[[0,3.3333333333333335],[10,360]],"t":[]}
+webkit base ltr value=0.5 BAD 3:{"a":[[0,4],[356,360]],"t":[]} | 1.25:{"a":[[0,135.2],[223.2,227.2],[356,360]],"t":[[231.2,356.8]]} | 0.8:34.25 | nested1.25x1.6:{"a":[[0,4],[356,360]],"t":[]} | nested1.5x0.5:43.33 | self1.5:{"a":[[0,60],[178,182],[236,240]],"t":[[186,236.66666666666666]]} | outer1.25self0.8:90.00 | changing:{"a":[[0,90],[268,272],[356,360]],"t":[[276,356.6666666666667]]} | 0.5:88.00 | 0.3:124.67
+webkit base ltr value=0.5 wavy BAD 3:{"a":[[0,4],[356,360]],"t":[]} | 1.25:{"a":[[0,135.2],[223.2,227.2],[356,360]],"t":[[231.2,356.8]]} | 0.8:{"a":[[0,216.25],[356.25,360]],"t":[[151.25,168.75],[173.75,186.25],[191.25,208.75],[213.75,356.25]]} | nested1.25x1.6:{"a":[[0,4],[356,360]],"t":[]} | nested1.5x0.5:{"a":[[0,225.33333333333334],[356,360]],"t":[[141.33333333333334,146.66666666666666],[152,168],[173.33333333333334,186.66666666666666],[192,208],[213.33333333333334,356]]} | self1.5:{"a":[[0,60],[178,182],[236,240]],"t":[[186,236.66666666666666]]} | outer1.25self0.8:90.00 | changing:{"a":[[0,90],[268,272],[356,360]],"t":[[276,356.6666666666667]]} | 0.5:{"a":[[0,270],[356,360]],"t":[[96,108],[116,124],[130,148],[156,164],[170,188],[196,204],[210,228],[236,244],[250,268],[270,356]]} | 0.3:124.67
+webkit base ltr (none) BAD 3:{"a":[[6.333333333333333,10.333333333333334],[106.66666666666667,110.66666666666667]],"t":[]} | 1.25:{"a":[[1.6,5.6],[43.2,47.2],[180.8,358.4]],"t":[[51.2,86.4]]} | 0.8:63.25 | nested1.25x1.6:285.50 | nested1.5x0.5:{"a":[[0,358.6666666666667]],"t":[]} | self1.5:322.00 | outer1.25self0.8:90.00 | changing:304.00 | 0.5:{"a":[[0,358]],"t":[]} | 0.3:{"a":[[0,356.6666666666667]],"t":[]}
+webkit base ltr value=0.97 wavy BAD 3:{"a":[[0,327.6666666666667],[356,360]],"t":[]} | 1.25:{"a":[[0,346.4],[356,360]],"t":[]} | 0.8:3.75 | nested1.25x1.6:{"a":[[0,338.5],[356,360]],"t":[]} | nested1.5x0.5:3.00 | self1.5:{"a":[[0,229.33333333333334],[236,240]],"t":[]} | outer1.25self0.8:90.00 | changing:{"a":[[0,344],[356,360]],"t":[]} | 0.5:{"a":[[0,354],[356,360]],"t":[]} | 0.3:{"a":[[0,356.6666666666667]],"t":[]}
+webkit base rtl value=0.5 BAD 3:{"a":[[0,4],[356,360]],"t":[]} | 1.25:{"a":[[0,4],[132.8,136.8],[224.8,360]],"t":[[3.2,128.8]]} | 0.8:34.25 | nested1.25x1.6:{"a":[[0,4],[356,360]],"t":[]} | nested1.5x0.5:43.33 | self1.5:{"a":[[0,4],[58,62],[180,240]],"t":[[3.3333333333333335,54]]} | outer1.25self0.8:90.00 | changing:{"a":[[0,4],[88,92],[270,360]],"t":[[3.3333333333333335,84]]} | 0.5:88.00 | 0.3:124.67
+webkit base rtl value=0.5 wavy BAD 3:{"a":[[0,4],[356,360]],"t":[]} | 1.25:{"a":[[0,4],[132.8,136.8],[224.8,360]],"t":[[3.2,128.8]]} | 0.8:{"a":[[0,3.75],[143.75,360]],"t":[[3.75,146.25],[151.25,168.75],[173.75,186.25],[191.25,208.75]]} | nested1.25x1.6:{"a":[[0,4],[356,360]],"t":[]} | nested1.5x0.5:{"a":[[0,4],[134.66666666666666,360]],"t":[[4,146.66666666666666],[152,168],[173.33333333333334,186.66666666666666],[192,208],[213.33333333333334,218.66666666666666]]} | self1.5:{"a":[[0,4],[58,62],[180,240]],"t":[[3.3333333333333335,54]]} | outer1.25self0.8:90.00 | changing:{"a":[[0,4],[88,92],[270,360]],"t":[[3.3333333333333335,84]]} | 0.5:{"a":[[0,4],[90,360]],"t":[[4,90],[92,108],[116,124],[130,148],[156,164],[170,188],[196,204],[210,228],[236,244],[250,264]]} | 0.3:124.67
+webkit base rtl (none) BAD 3:{"a":[[249.33333333333334,253.33333333333334],[349.6666666666667,353.6666666666667]],"t":[]} | 1.25:{"a":[[1.6,179.2],[312.8,316.8],[354.4,358.4]],"t":[[273.6,308.8]]} | 0.8:63.25 | nested1.25x1.6:146.00 | nested1.5x0.5:{"a":[[1.3333333333333333,360]],"t":[]} | self1.5:153.00 | outer1.25self0.8:89.00 | changing:134.00 | 0.5:{"a":[[2,360]],"t":[]} | 0.3:{"a":[[3.3333333333333335,360]],"t":[]}
+webkit base rtl value=0.97 wavy BAD 3:{"a":[[0,4],[32.333333333333336,360]],"t":[]} | 1.25:{"a":[[0,4],[13.6,360]],"t":[]} | 0.8:3.75 | nested1.25x1.6:{"a":[[0,4],[21.5,360]],"t":[]} | nested1.5x0.5:3.00 | self1.5:{"a":[[0,4],[10.666666666666666,240]],"t":[]} | outer1.25self0.8:90.00 | changing:{"a":[[0,4],[16,360]],"t":[]} | 0.5:{"a":[[0,4],[6,360]],"t":[]} | 0.3:{"a":[[3.3333333333333335,360]],"t":[]}
+webkit ruler ltr value=0.5 BAD 3:1.00 | self1.5:120.00 | outer1.25self0.8:90.00
+webkit ruler ltr value=0.5 wavy BAD 3:1.00 | self1.5:120.00 | outer1.25self0.8:90.00
+webkit ruler ltr (none) BAD self1.5:120.00 | outer1.25self0.8:90.00
+webkit ruler ltr value=0.97 wavy BAD 3:1.00 | self1.5:{"a":[[0,234.66666666666666],[236,240]],"t":[]} | outer1.25self0.8:90.00 | 0.5:{"a":[[0,350],[356,360]],"t":[]} | 0.3:{"a":[[0,350],[356.6666666666667,360]],"t":[]}
+webkit ruler rtl value=0.5 BAD 3:1.00 | self1.5:120.00 | outer1.25self0.8:90.00
+webkit ruler rtl value=0.5 wavy BAD 3:1.00 | self1.5:120.00 | outer1.25self0.8:90.00
+webkit ruler rtl (none) BAD self1.5:119.00 | outer1.25self0.8:89.00
+webkit ruler rtl value=0.97 wavy BAD 3:1.00 | self1.5:{"a":[[0,4],[5.333333333333333,240]],"t":[]} | outer1.25self0.8:90.00 | 0.5:{"a":[[0,4],[10,360]],"t":[]} | 0.3:{"a":[[0,3.3333333333333335],[10,360]],"t":[]}
+
+## The visual rows' carousels in Chromium with subpixel text, against the base (label-text.mjs.txt, fonts.conf.txt)
+default multi-browse 0 px, max 0
+default multi-between 0 px, max 0
+default hero 0 px, max 0
+default hero-between 0 px, max 0
+default center 0 px, max 0
+default center-between 0 px, max 0
+default uncontained 0 px, max 0
+default rtl 0 px, max 0
+The same with the first form, f9bd44c25, in the ruler's place, as a control:
+default multi-browse 373 px, max 97
+default multi-between 388 px, max 97
+default hero 368 px, max 76
+default hero-between 0 px, max 0
+default center 370 px, max 97
+default center-between 0 px, max 0
+default uncontained 0 px, max 0
+default rtl 384 px, max 93
+
+## The boxes, the opacities and the pictures of carousels of 90 to 800px at zoom 1 (ruling-places.mjs.txt)
+chromium 180 states, 0 differ
+firefox 180 states, 0 differ
+webkit 180 states, 0 differ
+
+## zoom: 1, screenshots and scroll sizes against the base (zoom-one.mjs.txt). It prints the first 20 states that differ
+chromium 576 states, 4 differ {}1 pi ltr 0 e2365b9e02[[200,30,200,200,30]] 4e92b94959[[200,30,200,200,30]]
+{"reducedMotion":"reduce"}1 pi ltr 0 4e92b94959[[200,30,200,200,30]] e2365b9e02[[200,30,200,200,30]]
+{"reducedMotion":"reduce"}1 pi ltr 130 1a494ac4df[[200,30,200,200,30]] ce5c70d469[[200,30,200,200,30]]
+{"reducedMotion":"reduce"}1 pi rtl 130 0993758224[[200,30,200,200,30]] bd7e677926[[200,30,200,200,30]]
+firefox 576 states, 0 differ
+webkit 576 states, 48 differ {}1 pi ltr 0 c52702a6b5[[200,30,200,200,30]] f567bca617[[200,30,200,200,30]]
+{}1 pi ltr 130 d2f56eb4a8[[200,30,200,200,30]] fd91b1b009[[200,30,200,200,30]]
+{}1 pi ltr 333 2de386caec[[200,30,200,200,30]] ad3230dd87[[200,30,200,200,30]]
+{}1 pi ltr 700 b994382974[[200,30,200,200,30]] c9eace9042[[200,30,200,200,30]]
+{}1 pi ltr 1200 241663ea36[[200,30,200,200,30]] bc43c8999c[[200,30,200,200,30]]
+{}1 pi trans ltr bf63644c3c[[200,30,200,200,30]] 5ce4cd7b4c[[200,30,200,200,30]]
+{}1.5 pi ltr 0 19cd130003[[200,30,200,200,30]] 5eaf519fd0[[200,30,200,200,30]]
+{}1.5 pi ltr 130 4c05f5f395[[200,30,200,200,30]] 54f0f4a65c[[200,30,200,200,30]]
+{}1.5 pi ltr 333 092041fc9f[[200,30,200,200,30]] 20cbbd0695[[200,30,200,200,30]]
+{}1.5 pi ltr 700 ea6da1a975[[200,30,200,200,30]] b583e21ea8[[200,30,200,200,30]]
+{}1.5 pi ltr 1200 002dc09cb5[[200,30,200,200,30]] 231e7899aa[[200,30,200,200,30]]
+{}1.5 pi trans ltr 18e5b3e8cb[[200,30,200,200,30]] f77c851e05[[200,30,200,200,30]]
+{"reducedMotion":"reduce"}1 pi ltr 0 c52702a6b5[[200,30,200,200,30]] f567bca617[[200,30,200,200,30]]
+{"reducedMotion":"reduce"}1 pi ltr 130 2de555e4e4[[200,30,200,200,30]] 3de82e6e3b[[200,30,200,200,30]]
+{"reducedMotion":"reduce"}1 pi ltr 333 06b459589c[[200,30,200,200,30]] bc59827111[[200,30,200,200,30]]
+{"reducedMotion":"reduce"}1 pi ltr 700 9dae283290[[200,30,200,200,30]] 32901d46d2[[200,30,200,200,30]]
+{"reducedMotion":"reduce"}1 pi ltr 1200 3f0980c038[[200,30,200,200,30]] 3814f42e30[[200,30,200,200,30]]
+{"reducedMotion":"reduce"}1 pi trans ltr 28be69256f[[200,30,200,200,30]] 388d57baa4[[200,30,200,200,30]]
+{"reducedMotion":"reduce"}1.5 pi ltr 0 19cd130003[[200,30,200,200,30]] 5eaf519fd0[[200,30,200,200,30]]
+{"reducedMotion":"reduce"}1.5 pi ltr 130 2fd532dc87[[200,30,200,200,30]] d082dc02d4[[200,30,200,200,30]]
+WebKit without the page's grid of "auto 1fr":
+webkit 576 states, 0 differ
+
+## The states that differ in Chromium, 12 runs of each source, "base2" being a copy of the base: each picture and how often it came (../probes/noise.mjs.txt)
+{},ltr,0 {"base":{"e2365b9e":3,"6c4cf45e":2,"4e92b949":7},"base2":{"e2365b9e":4,"4e92b949":7,"6c4cf45e":1},"ruler":{"4e92b949":5,"e2365b9e":6,"6c4cf45e":1}}
+{},ltr,130 {"base":{"a3ebf0c9":5,"20e6b4b4":7},"base2":{"a3ebf0c9":6,"20e6b4b4":6},"ruler":{"20e6b4b4":3,"a3ebf0c9":9}}
+{},rtl,0 {"base":{"426e7bfd":12},"base2":{"426e7bfd":11,"8a3129f9":1},"ruler":{"426e7bfd":12}}
+{},rtl,130 {"base":{"218ec727":6,"9df37f28":6},"base2":{"9df37f28":9,"218ec727":3},"ruler":{"9df37f28":9,"218ec727":3}}
+{"reducedMotion":"reduce"},ltr,0 {"base":{"4e92b949":10,"e2365b9e":2},"base2":{"4e92b949":8,"e2365b9e":4},"ruler":{"e2365b9e":5,"4e92b949":7}}
+{"reducedMotion":"reduce"},ltr,130 {"base":{"1a494ac4":7,"ce5c70d4":5},"base2":{"1a494ac4":6,"ce5c70d4":6},"ruler":{"ce5c70d4":7,"1a494ac4":5}}
+{"reducedMotion":"reduce"},rtl,0 {"base":{"426e7bfd":12},"base2":{"426e7bfd":12},"ruler":{"426e7bfd":12}}
+{"reducedMotion":"reduce"},rtl,130 {"base":{"09937582":12},"base2":{"bd7e6779":2,"09937582":10},"ruler":{"09937582":9,"bd7e6779":3}}
+
+## The time of a frame, the median of 5 runs, under the load of other sessions (cost.mjs.txt)
+chromium base carousel 200 items, a change of its width, flush ms 1.03 | scroll frame ms 20.21 | 100 indeterminate indicators, a frame, style flush ms 91.92
+chromium ruler carousel 200 items, a change of its width, flush ms 0.90 | scroll frame ms 19.51 | 100 indeterminate indicators, a frame, style flush ms 81.53
+firefox base carousel 200 items, a change of its width, flush ms 4.27 | scroll frame ms 21.75 | 100 indeterminate indicators, a frame, style flush ms 66.07
+firefox ruler carousel 200 items, a change of its width, flush ms 5.90 | scroll frame ms 24.53 | 100 indeterminate indicators, a frame, style flush ms 66.50
+webkit base carousel 200 items, a change of its width, flush ms 12.30 | scroll frame ms 53.25 | 100 indeterminate indicators, a frame, style flush ms 153.93
+webkit ruler carousel 200 items, a change of its width, flush ms 8.37 | scroll frame ms 55.72 | 100 indeterminate indicators, a frame, style flush ms 158.33
+
+## The site's built pages with scripts off, so before the upgrade, by zoom (../probes/serialized.mjs.txt): the first labels' opacity, and the width of an indicator at zoom 1 with the clip of its first line, in px
+chromium carousel 1 {"upgraded":false,"labels":"1.00,1.00,0.00,0.00,1.00,1.00,1.00,1.00","indicators":[]}
+chromium carousel 1.25 {"upgraded":false,"labels":"1.00,1.00,0.00,0.00,1.00,1.00,1.00,1.00","indicators":[]}
+chromium carousel 0.8 {"upgraded":false,"labels":"1.00,1.00,0.00,0.00,1.00,1.00,1.00,1.00","indicators":[]}
+chromium progress-indicators 1 {"upgraded":false,"labels":"","indicators":["240 inset(0 238 0 2)"]}
+chromium progress-indicators 1.25 {"upgraded":false,"labels":"","indicators":["240 inset(0 238 0 2)"]}
+chromium progress-indicators 0.8 {"upgraded":false,"labels":"","indicators":["240 inset(0 238 0 2)"]}
+firefox carousel 1 {"upgraded":false,"labels":"1.00,1.00,0.00,0.00,1.00,1.00,1.00,1.00","indicators":[]}
+firefox carousel 1.25 {"upgraded":false,"labels":"1.00,1.00,0.00,0.00,1.00,1.00,1.00,1.00","indicators":[]}
+firefox carousel 0.8 {"upgraded":false,"labels":"1.00,1.00,0.00,0.00,1.00,1.00,1.00,1.00","indicators":[]}
+firefox progress-indicators 1 {"upgraded":false,"labels":"","indicators":["240 inset(0 203 0 9)"]}
+firefox progress-indicators 1.25 {"upgraded":false,"labels":"","indicators":["240 inset(0 200 0 10)"]}
+firefox progress-indicators 0.8 {"upgraded":false,"labels":"","indicators":["240 inset(0 197 0 11)"]}
+webkit carousel 1 {"upgraded":false,"labels":"1.00,1.00,0.00,0.00,1.00,1.00,1.00,1.00","indicators":[]}
+webkit carousel 1.25 {"upgraded":false,"labels":"1.00,1.00,0.00,0.00,1.00,1.00,1.00,1.00","indicators":[]}
+webkit carousel 0.8 {"upgraded":false,"labels":"1.00,1.00,0.00,0.00,1.00,1.00,1.00,1.00","indicators":[]}
+webkit progress-indicators 1 {"upgraded":false,"labels":"","indicators":["240 inset(0 238 0 2)"]}
+webkit progress-indicators 1.25 {"upgraded":false,"labels":"","indicators":["240 inset(0 238 0 2)"]}
+webkit progress-indicators 0.8 {"upgraded":false,"labels":"","indicators":["240 inset(0 238 0 2)"]}

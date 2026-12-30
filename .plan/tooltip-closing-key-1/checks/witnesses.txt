@@ -1,0 +1,61 @@
+#1203's four rows of tests/tooltip/rich-tooltip.browser.test.ts, 2026-12-28, by the implementer, with useTooltipBehavior.ts as at 57a768c18 and everything else as in the unit.
+MX_TEST_ENGINES=<engine> aube exec just test tests/tooltip/rich-tooltip.browser.test.ts -t 1203 (Chromium: just test-behavior). The failures and their differences alone are kept.
+
+== chromium
+ FAIL  |browser (chromium)| tests/tooltip/rich-tooltip.browser.test.ts:491 > mx-rich-tooltip that a key closes from an action (#1203) > should not click a submit button that is the anchor at the Enter whose keydown listener calls close()
+ FAIL  |browser (chromium)| tests/tooltip/rich-tooltip.browser.test.ts:491 > mx-rich-tooltip that a key closes from an action (#1203) > should not click a submit button that is the anchor at the Enter whose keydown listener calls click()
+-   "clicks": 0,
++   "clicks": 1,
+-   "submits": 0,
++   "submits": 1,
+ FAIL  |browser (chromium)| tests/tooltip/rich-tooltip.browser.test.ts:506 > mx-rich-tooltip that a key closes from an action (#1203) > should type nothing in an <input> that is the anchor at the Space that closes the tooltip
+-   "value": "",
++   "value": " ",
+ FAIL  |browser (chromium)| tests/tooltip/rich-tooltip.browser.test.ts:523 > mx-rich-tooltip that a key closes from an action (#1203) > should click the submit button once at a second Enter
+-   "clicks": 1,
++   "clicks": 2,
+-   "submits": 1,
++   "submits": 2,
+      Tests  4 failed | 96 skipped (100)
+
+== firefox
+ FAIL  |browser/firefox (firefox)| tests/tooltip/rich-tooltip.browser.test.ts:491 > mx-rich-tooltip that a key closes from an action (#1203) > should not click a submit button that is the anchor at the Enter whose keydown listener calls close()
+-   "clicks": 0,
++   "clicks": 1,
+-   "submits": 0,
++   "submits": 1,
+ FAIL  |browser/firefox (firefox)| tests/tooltip/rich-tooltip.browser.test.ts:491 > mx-rich-tooltip that a key closes from an action (#1203) > should not click a submit button that is the anchor at the Enter whose keydown listener calls click()
+-   "clicks": 0,
++   "clicks": 1,
+-   "submits": 0,
++   "submits": 1,
+ FAIL  |browser/firefox (firefox)| tests/tooltip/rich-tooltip.browser.test.ts:506 > mx-rich-tooltip that a key closes from an action (#1203) > should type nothing in an <input> that is the anchor at the Space that closes the tooltip
+-   "value": "",
++   "value": " ",
+ FAIL  |browser/firefox (firefox)| tests/tooltip/rich-tooltip.browser.test.ts:523 > mx-rich-tooltip that a key closes from an action (#1203) > should click the submit button once at a second Enter
+-   "clicks": 1,
++   "clicks": 2,
+-   "submits": 1,
++   "submits": 2,
+      Tests  4 failed | 96 skipped (100)
+
+== webkit
+ FAIL  |browser/webkit (webkit)| tests/tooltip/rich-tooltip.browser.test.ts:491 > mx-rich-tooltip that a key closes from an action (#1203) > should not click a submit button that is the anchor at the Enter whose keydown listener calls close()
+-   "clicks": 0,
++   "clicks": 1,
+-   "submits": 0,
++   "submits": 1,
+ FAIL  |browser/webkit (webkit)| tests/tooltip/rich-tooltip.browser.test.ts:491 > mx-rich-tooltip that a key closes from an action (#1203) > should not click a submit button that is the anchor at the Enter whose keydown listener calls click()
+-   "clicks": 0,
++   "clicks": 1,
+-   "submits": 0,
++   "submits": 1,
+ FAIL  |browser/webkit (webkit)| tests/tooltip/rich-tooltip.browser.test.ts:506 > mx-rich-tooltip that a key closes from an action (#1203) > should type nothing in an <input> that is the anchor at the Space that closes the tooltip
+-   "value": "",
++   "value": " ",
+ FAIL  |browser/webkit (webkit)| tests/tooltip/rich-tooltip.browser.test.ts:523 > mx-rich-tooltip that a key closes from an action (#1203) > should click the submit button once at a second Enter
+-   "clicks": 1,
++   "clicks": 2,
+-   "submits": 1,
++   "submits": 2,
+      Tests  4 failed | 96 skipped (100)

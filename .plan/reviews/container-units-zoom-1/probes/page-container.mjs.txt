@@ -1,0 +1,10 @@
+
+import {pw,doc,engines} from './lib.mjs';
+const css='.hero{container-type:size;width:500px;height:300px}.t{display:block;font-size:10cqh;line-height:1}.q{display:none}@container (height < 400px){.q{display:block}}.w{display:none}@container (inline-size > 150px){.w{display:block}}.o{display:none}@container (orientation: landscape){.o{display:block}}.m{width:10cqmin;height:1px;display:block}.x{width:10cqmax;height:1px;display:block}';
+const it='<mx-carousel-item><div class=v style="height:100%"></div><span slot=label><b class=t>T</b><b class=q>low</b><b class=w>wide</b><b class=o>land</b><i class=m></i><i class=x></i></span></mx-carousel-item>';
+for(const n of engines){const b=await pw[n].launch();for(const v of ['base','head']){const p=await b.newPage({viewport:{width:1000,height:700}});
+ await p.setContent(doc(v,'<div class=hero><mx-carousel aria-label=x style="inline-size:480px;block-size:250px">'+it.repeat(6)+'</mx-carousel></div>',css));await p.waitForTimeout(300);
+ await p.screenshot({path:'<scratch>/pagec-'+n+'-'+v+'.png'});
+ console.log(n,v,await p.evaluate(()=>{const g=(s,q)=>getComputedStyle(document.querySelector('mx-carousel-item '+s))[q];return JSON.stringify({font10cqh:g('.t','fontSize'),heightQuery:g('.q','display'),inlineQuery:g('.w','display'),orientation:g('.o','display'),cqmin10:g('.m','width'),cqmax10:g('.x','width'),item:document.querySelector('mx-carousel-item').shadowRoot.querySelector('.host').getBoundingClientRect().width})}));
+ if(v==='head'&&n==='chromium')console.log('aria',await p.locator('mx-carousel').ariaSnapshot());
+ }await b.close();}
