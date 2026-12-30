@@ -21,7 +21,7 @@ Read 2026-12-30 by the implementer, with TypeScript 6.0.2's package, oxlint 1.93
 
 [`unit-2.mutations.ts`](../unit-2.mutations.ts) has 30, and each fails the rows that it predicts: 28 at `7db3f2a52`, and `strings` and `no example tag` at `7b9959067`. At `7db3f2a52` these two didn't match, because of a row that couldn't fail, now deleted, and of a wrong replacement.
 
-**Two of `.oxlintrc.json` were run by hand,** in the branch's worktree. With the rule off, the four rows of `jsdoc-form` in `configuration.node.test.ts` fail, and with the declarations not excluded, those four and `bind-overload`'s row on a declaration file. In the mutator's copy all 19 rows of that file fail without a mutation, those from before this unit too. The cause wasn't looked for.
+**Two of `.oxlintrc.json` were first run by hand,** in the branch's worktree. With the rule off, the four rows of `jsdoc-form` in `configuration.node.test.ts` fail, and with the declarations not excluded, those four and `bind-overload`'s row on a declaration file. In the mutator's copy all 19 rows of that file failed without a mutation, those from before this unit too. [The repair](#the-repair-after-the-review) has the cause, and the two are in the file now.
 
 ## The time
 
@@ -38,3 +38,23 @@ The times are from this shared machine, and not from CI.
 - **`mx-select`'s example has a better type than `any`.** The fence gives `select` a `change` listener whose event has a `target` with a `value`, so a misspelled member of the select or of the target fails.
 - **An example can import or declare a name that its module exports,** as `MutationFile`'s does. The check then leaves that export out of its scope.
 - **`just jsdoc-examples` builds the packages first,** because without the builds a wrong example can pass. It doesn't build material-x, which only an example of the site would read. The root `typecheck` has that build.
+
+## The repair after the review
+
+It answers the [feature proof](../../reviews/comment-checks-1/feature-proof-unit-2-claude.md)'s four findings and [#1334](https://github.com/ausginer/material-x/issues/1334). The code is that of `cda1379da`, and `6b4cacbd9` changes only rows and mutations.
+
+| Finding | The repair | The row that fails without it |
+| --- | --- | --- |
+| `reviewer-1` | The names of a `js` example are one `const` statement, with each type on its own declaration. | _should give each name on a js block's fence its type_, and the rows on a wrong and on a missing type at the second place |
+| `reviewer-2` | The rows of `jsdoc-examples.node.test.ts` have 60 s and not 5 s, because each one runs TypeScript. | None: the limit can't be shown by a row. |
+| `reviewer-3` | An issue has at most five digits, so `#121212` passes. A color of three or four digits alone, such as `#333`, still fails, and the script's comment says so. | _should accept #121212 in a comment_ |
+| `reviewer-4` | A default export gets the name of the declaration that `export { … as default }` points to. A module that exports its default under its own name too gives it once. | three rows, _should accept an example of a module whose default export is …_ |
+| #1334 | `support/lint.ts` gives oxlint the path of the checkout's own `tsgolint`. | None is owed. The witness is below. |
+
+**The examples in the sources needed no change.** All of them pass with every name typed. In `mx-rich-tooltip`'s, one mistake on each of `action`, `tooltip` and `dialog` gives three errors, each at its line.
+
+**A default export that a module imports under one name and exports as another, `import { A as B }` with `export { B as default }`, is in scope as `A`.** No source has it, and an example that uses `B` fails with a missing name.
+
+**The witness of #1334:** `node node_modules/vitest/vitest.mjs run packages/oxlint-plugin/tests`, with no `tsgolint` or `tsrs` on `PATH`, and with a `tsgolint` first on it that exits with 7. Before the repair 19 of the 42 rows fail in each run, and after it all 42 pass in both.
+
+**The mutations:** the file has 36, with four new ones for the repairs and the two of `.oxlintrc.json`. At `8d6851371` 34 come out as predicted, in a run without `tsgolint` on `PATH`. The other two didn't: `reads code` found that the rows on `#111111` in the code couldn't fail any more, so they have `#111` now, and `specifier` had a selector that covered one row too many. At `6b4cacbd9` both are as predicted, and so are `strings` and `both names`, whose rows are beside theirs.
