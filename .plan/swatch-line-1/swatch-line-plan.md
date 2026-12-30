@@ -15,7 +15,7 @@ The coordinator's folder isn't tracked, so what the unit needs from the owner's 
 
 - [`option-8.png`](option-8.png) is the part of the pictures that the owner chose: the four projects, light and dark, at rest and with the keyboard's focus. It is a mock-up in Chromium at 2 image pixels to a CSS pixel, evidence of the look and not a draft of the code. "Moat" in it is the gap.
 - By calculation, the line stays inside the focus ring by 2.0px (`drag`), 2.7px (`box-quad`), 3.3px (Material X) and 4.0px (`core`). The contrasts are in the decision's reasons.
-- The owner looks at the built pages before the merge, at 360, 700 and 1280px, light and dark.
+- The owner looks at the built pages before the merge, at 360, 700 and 1280px, light and dark. **He accepted the look on 2026-12-30,** relayed by the coordinator.
 
 ## The approach
 
