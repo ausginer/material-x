@@ -83,6 +83,16 @@ The existing rows that state 22px, a 48px button box, a tab at the whole contain
 - **The page's advice** (`RD-290` property 5) is checked with the review's [probe](../reviews/sheet-tabs-m3-1/probes/columns-and-sheet.browser.test.ts.txt), recorded in `checks/`: with the advice's margin and `top: 12px`, a press 1px below the sticky button's top edge clicks the button at `scrollTop` 0 and 100.
 - **The images.** The proposal is recorded again after these repairs. The tabs' nine images can change, by property 7, #1336 and #1337, and the baselines pass reads them again. The sheet's five don't change.
 
+### Result of the repairs
+
+**Implemented on this branch,** on `ec126313b`. The approach held. The [output](checks/after-feature-proof.txt) has the rows, the witnesses and the readings.
+
+- **Property 6.** The tab's native element has an area below its box, over the bar's last pixel. In forced colors the bar draws the line as a background in `CanvasText`, on `Canvas`, and no longer as a border: a scrollable bar clips at its padding box, so a tab can't take presses on a border. What a page sets on the part `bar` still changes neither color there, as before.
+- **Property 7.** The tab has the divider's thickness as room above its content. A tab whose content is taller than its least height, such as one with an icon and a label of two lines, is 1px taller for it.
+- **#1336 and #1337.** V4 defines its color and reads the bar's before the image. A large badge on a stacked icon starts at the icon's top. A small badge doesn't move, because its height is the overlap, so its rows can't fail with the old place.
+- **Rows:** the nine behavior and spec files pass in the three engines: 518 rows in Chromium, 506 in Firefox and 486 in WebKit, and the rest are skipped by their own conditions.
+- **The site:** the three CC13 rows of the bottom sheet's height expect 498px and pass in Chromium against a fresh build, with the code card's rows, 36 in all. The code card's bar in forced colors wasn't read.
+
 ## Questions for the owner
 
 None.

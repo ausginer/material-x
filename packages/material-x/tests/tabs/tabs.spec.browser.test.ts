@@ -287,6 +287,58 @@ describe.each(['primary', 'secondary'] as const)(
   },
 );
 
+describe('mx-tabs content (repo:RD-291)', () => {
+  it.each([
+    ['primary', undefined],
+    ['secondary', undefined],
+    ['secondary', 'flight'],
+  ] as const)(
+    "should center each part of a %s tab in the bar's whole height, icon %s",
+    async (variant, icon) => {
+      const height = pixels(
+        (await resolveTab(variant, ['container.height']))['container.height']!,
+      );
+      const { tabs, items } = await createTabs({
+        variant: variantOption(variant),
+        icon,
+      });
+      const parts = [
+        ...(icon ? [items[0]!.querySelector('mx-icon')!] : []),
+        slotOf(items[0]!, 'label'),
+        addBadge(items[0]!, '3'),
+      ];
+      await nextFrame();
+      const { top } = barOf(tabs).getBoundingClientRect();
+      const boxes = parts.map((part) => part.getBoundingClientRect());
+
+      expect(boxes.map((box) => box.top - top)).toEqual(
+        boxes.map((box) => (height - box.height) / 2),
+      );
+    },
+  );
+
+  it("should center a primary tab's stacked icon and label in the bar's whole height", async () => {
+    const values = await resolveTab('primary', [
+      'icon-and-label.container.height',
+      'icon.size',
+      'label-text.line-height',
+    ]);
+    const iconSize = pixels(values['icon.size']!);
+    const start =
+      (pixels(values['icon-and-label.container.height']!) -
+        iconSize -
+        pixels(values['label-text.line-height']!)) /
+      2;
+    const { tabs, items } = await createTabs({ icon: 'flight' });
+    const { top } = barOf(tabs).getBoundingClientRect();
+
+    expect([
+      items[0]!.querySelector('mx-icon')!.getBoundingClientRect().top - top,
+      slotOf(items[0]!, 'label').getBoundingClientRect().top - top,
+    ]).toEqual([start, start + iconSize]);
+  });
+});
+
 describe('mx-tabs primary drawing', () => {
   it('should be the icon-and-label height with an icon, the icon above the label', async () => {
     const values = await resolveTab('primary', [
@@ -383,20 +435,27 @@ describe('mx-tabs primary drawing', () => {
       ]).toEqual([true, true, true]);
     });
 
-    it("should overlap the icon's top trailing corner with the badge by the overlap", async () => {
-      const { tabs, items } = await createTabs({ dir, icon: 'flight' });
-      const badge = addBadge(items[0]!, '3');
-      await nextFrame();
-      const icon = items[0]!.querySelector('mx-icon')!.getBoundingClientRect();
-      const [, iconEnd] = span(icon, tabs);
-      const [badgeStart] = span(badge.getBoundingClientRect(), tabs);
-      const overlap = LITERALS.badgeOverlap.value;
+    it.each([
+      ['small', ''],
+      ['large', '3'],
+    ])(
+      "should place a %s badge level with the icon's top, over its trailing edge by the overlap (#1337)",
+      async (_, text) => {
+        const { tabs, items } = await createTabs({ dir, icon: 'flight' });
+        const badge = addBadge(items[0]!, text);
+        await nextFrame();
+        const icon = items[0]!
+          .querySelector('mx-icon')!
+          .getBoundingClientRect();
+        const [, iconEnd] = span(icon, tabs);
+        const [badgeStart] = span(badge.getBoundingClientRect(), tabs);
 
-      expect([
-        near(badgeStart, iconEnd - overlap),
-        near(badge.getBoundingClientRect().bottom, icon.top + overlap),
-      ]).toEqual([true, true]);
-    });
+        expect([
+          near(badgeStart, iconEnd - LITERALS.badgeOverlap.value),
+          near(badge.getBoundingClientRect().top, icon.top),
+        ]).toEqual([true, true]);
+      },
+    );
 
     it('should place a badge after the label by the space, without an icon', async () => {
       const { tabs, items } = await createTabs({ dir });

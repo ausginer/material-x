@@ -33,12 +33,22 @@
   --_flex: none;
 }
 
-/* Forced colors remove the divider's image, so it is a border, in the place of
- * the padding. */
+/*
+ * Forced colors remove the divider's image, so the bar draws it and its own
+ * background in system colors itself. A border would survive them, but a
+ * scrollable bar clips at its padding box, so no tab could take the presses on
+ * a border. As under forced colors, what the page sets on the part doesn't
+ * change the two. The tabs in the slot are forced as usual.
+ */
 @media (forced-colors: active) {
   .bar {
-    padding-block-end: 0;
-    border-block-end: var(--_divider-thickness) solid CanvasText;
+    forced-color-adjust: none;
+    background-color: Canvas !important;
+    background-image: linear-gradient(CanvasText 0 0) !important;
+  }
+
+  .bar > slot {
+    forced-color-adjust: auto;
   }
 }
 

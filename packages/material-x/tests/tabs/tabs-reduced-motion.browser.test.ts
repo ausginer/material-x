@@ -6,15 +6,17 @@
  * colours.
  */
 import motionEffects from '@ydinjs/tproc/default/motion-effects.js';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, onTestFinished } from 'vitest';
 import { commands, server, userEvent } from 'vitest/browser';
 import {
+  capture,
   nextFrame,
   nextPaint,
   resolveComputed,
   setReducedMotion,
   settleAnimations,
   slotChanged,
+  srgb,
 } from '../browser.ts';
 import { focusFirst } from '../focus-indicator.ts';
 import { createWrapper } from '../wrapper.fixtures.ts';
@@ -22,11 +24,13 @@ import {
   barOf,
   createTab,
   createTabs,
+  DIVIDER_OPTIONS,
   implOf,
   indicatorDrawn,
   indicatorOf,
   nextTask,
   openPrerenderedTabs,
+  pressDivider,
   readFocusedIndicator,
   select,
   type TabsFixture,
@@ -983,20 +987,48 @@ describe.skipIf(server.browser === 'webkit')(
       },
     );
 
-    it('should draw the selected indicator and the divider in CanvasText', async () => {
-      await commands.emulateForcedColors(true);
-      const { tabs, items } = await createTabs({ selected: 1 });
-      const bar = getComputedStyle(barOf(tabs));
+    describe.each(['tabs', 'link-tabs'] as const)('mx-%s', (kind) => {
+      it.each(DIVIDER_OPTIONS)(
+        'should click the tab above the divider, and none below the bar, variant $variant, layout $layout (repo:RD-291)',
+        async (options) => {
+          await commands.emulateForcedColors(true);
 
-      expect([
-        getComputedStyle(indicatorOf(items[1]!)).backgroundColor,
-        bar.borderBottomStyle,
-        bar.borderBottomColor,
-      ]).toEqual([
-        resolveComputed('color', 'CanvasText'),
-        'solid',
-        resolveComputed('color', 'CanvasText'),
-      ]);
+          expect(await pressDivider({ ...options, kind })).toEqual({
+            onDivider: 1,
+            belowBar: 0,
+            blockScroll: 0,
+          });
+        },
+      );
+    });
+
+    it('should draw the selected indicator and the divider in CanvasText, whatever the page sets on the bar', async () => {
+      const sheet = document.createElement('style');
+      sheet.textContent =
+        'mx-tabs::part(bar) { background-color: red; background-image: none; }';
+      document.head.append(sheet);
+      onTestFinished(() => sheet.remove());
+      await commands.emulateForcedColors(true);
+      const { tabs, items } = await createTabs({ selected: 1, width: 400 });
+      const bar = barOf(tabs);
+      const image = await capture(bar);
+      const at = (x: number, y: number) => {
+        const index = (y * image.width + x) * 4;
+        return [...image.data.slice(index, index + 3)];
+      };
+      const color = (name: string) =>
+        srgb(resolveComputed('color', name)).slice(0, 3);
+      const last = bar.getBoundingClientRect().height - 1;
+
+      expect({
+        indicator: getComputedStyle(indicatorOf(items[1]!)).backgroundColor,
+        divider: [at(1, last), at(398, last)],
+        above: at(1, last - 1),
+      }).toEqual({
+        indicator: resolveComputed('color', 'CanvasText'),
+        divider: [color('CanvasText'), color('CanvasText')],
+        above: color('Canvas'),
+      });
     });
 
     it.each([

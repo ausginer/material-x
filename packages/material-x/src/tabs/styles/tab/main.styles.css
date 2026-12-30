@@ -10,7 +10,9 @@
  * the state layers over the whole tab.
  *
  * The variant's container height includes the bar's divider, which is below
- * the tab, so the tab is shorter by the divider's thickness.
+ * the tab, so the tab is shorter by the divider's thickness. The tab takes
+ * presses over the divider too, and its content is centered in the bar's whole
+ * height.
  */
 :host {
   --_label-color: var(--_inactive-label-text-color);
@@ -72,11 +74,25 @@
     '. . . .';
   justify-content: center;
   min-block-size: calc(var(--_container-height) - var(--_divider-thickness));
+  /* As much room above the content as the divider takes below the tab.
+   * Centered in the tab's own odd height, the content would start at half a
+   * pixel, and the engines would draw a badge's digit off its center. */
+  padding-block-start: var(--_divider-thickness);
   border-radius: var(--_container-shape-top-left)
     var(--_container-shape-top-right) var(--_container-shape-bottom-right)
     var(--_container-shape-bottom-left);
   cursor: default;
   -webkit-tap-highlight-color: transparent;
+
+  /* The target over the divider. The shared `press-target` would center it on
+   * the tab, so a part would be above the bar. It ends at the bar's padding
+   * edge, because a scrollable bar would scroll to anything below that. */
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 100% 0 auto;
+    block-size: var(--_divider-thickness);
+  }
 
   &:hover {
     --_label-color: var(--_hover-label-color);
@@ -163,13 +179,13 @@
 
 /*
  * On a primary tab with an icon, the badge overlaps the icon's top trailing
- * corner: its slot is the icon's row, and its bottom leading corner is inside
- * the icon by the overlap on both axes.
+ * corner: its slot is the icon's row, its top edge is level with the icon's,
+ * and its leading edge is inside the icon by the overlap.
  */
 :host(:not(:state(tabs-secondary))):has(.icon:has-slotted) .badge {
   position: absolute;
   grid-area: icon;
-  inset-block-end: calc(100% - var(--_badge-overlap));
+  inset-block-start: 0;
   inset-inline-start: calc(50% + var(--_icon-size) / 2 - var(--_badge-overlap));
   margin-inline-start: 0;
 }

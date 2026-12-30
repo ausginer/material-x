@@ -14,6 +14,7 @@ import {
   createTab,
   createTabs,
   cutOf,
+  DIVIDER_OPTIONS,
   findRole,
   implOf,
   indicatorDrawn,
@@ -23,6 +24,7 @@ import {
   meaningfulChildren,
   nextTask,
   openPrerenderedTabs,
+  pressDivider,
   select,
   type TabsFixture,
   type TabsOptions,
@@ -774,6 +776,22 @@ describe.each(['tabs', 'link-tabs'] as const)(
 
       expect([revealed > 0, barOf(tabs).scrollLeft]).toEqual([true, 0]);
     });
+  },
+);
+
+describe.each(['tabs', 'link-tabs'] as const)(
+  'mx-%s presses on the divider (repo:RD-291)',
+  (kind) => {
+    it.each(DIVIDER_OPTIONS)(
+      'should click the tab above the divider, and none below the bar, variant $variant, layout $layout',
+      async (options) => {
+        expect(await pressDivider({ ...options, kind })).toEqual({
+          onDivider: 1,
+          belowBar: 0,
+          blockScroll: 0,
+        });
+      },
+    );
   },
 );
 

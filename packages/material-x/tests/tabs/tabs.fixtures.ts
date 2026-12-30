@@ -6,6 +6,7 @@ import '../../src/tabs/tab-panel.ts';
 import '../../src/tabs/tab.ts';
 import '../../src/tabs/tabs.ts';
 import { type ControlledElement, internals } from '@ydinjs/core/element.js';
+import { commands } from 'vitest/browser';
 import {
   capture,
   nextFrame,
@@ -159,6 +160,59 @@ export async function createTabs({
 
   return { tabs, items, panels };
 }
+
+/** What {@link pressDivider} reads of a bar. */
+export type DividerPresses = Readonly<{
+  /** The clicks that the tab took from a press on the bar's last pixel. */
+  onDivider: number;
+  /** The clicks that the tab took from a press on the pixel below the bar. */
+  belowBar: number;
+  /** How far the bar can scroll in its block axis. */
+  blockScroll: number;
+}>;
+
+/**
+ * Presses at the inline center of the second tab of a new container, on the
+ * last pixel of its bar and on the pixel below it.
+ */
+export async function pressDivider(
+  options: TabsOptions,
+): Promise<DividerPresses> {
+  const { tabs, items } = await createTabs({
+    ...options,
+    selected: 0,
+    width: 300,
+  });
+  let clicks = 0;
+  items[1]!.addEventListener('click', (event) => {
+    // A link tab would change the page's address.
+    event.preventDefault();
+    clicks += 1;
+  });
+  const bar = barOf(tabs);
+  const { bottom } = bar.getBoundingClientRect();
+  const { left, width } = implOf(items[1]!).getBoundingClientRect();
+  const press = async (y: number) => {
+    clicks = 0;
+    await commands.pointerPress(left + width / 2, y);
+    await commands.pointerRelease();
+    await nextFrame();
+    return clicks;
+  };
+
+  return {
+    onDivider: await press(bottom - 0.5),
+    belowBar: await press(bottom + 0.5),
+    blockScroll: bar.scrollHeight - bar.clientHeight,
+  };
+}
+
+/** Each variant and layout, whose tabs {@link pressDivider} presses. */
+export const DIVIDER_OPTIONS: readonly TabsOptions[] = (
+  [undefined, 'secondary'] as const
+).flatMap((variant) =>
+  ([undefined, 'scrollable'] as const).map((layout) => ({ variant, layout })),
+);
 
 /** What {@link openPrerenderedTabs} returns. */
 export type PrerenderedTabs = Omit<TabsFixture, 'panels'> &
