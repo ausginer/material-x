@@ -1,6 +1,6 @@
 # Checks for comments and JSDoc
 
-**Status: decided, with no question open. #1308 implements unit 1.** `RD-286` has the status of each part. Written by the architect on 2026-12-30 for [#1298](https://github.com/ausginer/material-x/issues/1298), on `repo/comment-checks-1`, from `repo/jsdoc-rule-1` at `70ac34279`. [`repo:RD-286`](../decisions/RD-286.md) has the decision and its reasons, and this plan has the work and the witnesses.
+**Status: decided, with no question open. #1308 implements unit 1, and #1333 unit 2.** `RD-286` has the status of each part. Written by the architect on 2026-12-30 for [#1298](https://github.com/ausginer/material-x/issues/1298), on `repo/comment-checks-1`, from `repo/jsdoc-rule-1` at `70ac34279`. [`repo:RD-286`](../decisions/RD-286.md) has the decision and its reasons, and this plan has the work and the witnesses.
 
 ## The units and their order
 
