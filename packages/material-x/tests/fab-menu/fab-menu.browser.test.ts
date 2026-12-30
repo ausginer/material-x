@@ -1513,7 +1513,6 @@ describe("mx-fab-menu and the browser's scroll anchoring", () => {
   const anchoringOf = ({ list }: FABMenuParts) =>
     getComputedStyle(list).overflowAnchor;
 
-  /** Starts a closing of an open FAB menu. */
   const startClosing = async () => {
     const parts = await render(LARGE);
     await open(parts);
@@ -1521,7 +1520,6 @@ describe("mx-fab-menu and the browser's scroll anchoring", () => {
     return parts;
   };
 
-  /** Starts an opening while the closing is still drawn. */
   const startOpeningDuringClosing = async () => {
     const parts = await startClosing();
     stopAt(parts, 150);
