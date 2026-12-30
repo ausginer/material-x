@@ -1,0 +1,14 @@
+
+import { createRequire } from 'node:module';
+const require = createRequire('/workspaces/worktrees/i/packages/site/package.json');
+const { chromium } = require('playwright');
+const b = await chromium.launch();
+for (const n of ['components/cards','components/buttons','styles/color/roles','components/navigation-rail']) {
+  const c = await b.newContext({viewport:{width:1440,height:1000}}); const p = await c.newPage();
+  const res = await p.goto('http://localhost:6006/material-x/spec/'+n+'/');
+  await p.evaluate(()=>{for(const i of document.images)i.loading='eager'}); await p.waitForTimeout(8000);
+  const m = await p.evaluate(()=>{const a=document.querySelector('.spec-article'); const im=[...a.querySelectorAll('img')]; return {H:Math.round(a.getBoundingClientRect().height), art:Math.round(a.getBoundingClientRect().width), images:im.length, pictures:a.querySelectorAll('picture').length, widest:Math.max(...im.map(i=>Math.round(i.getBoundingClientRect().width)))}});
+  console.log(n, res.status(), JSON.stringify(m));
+  await c.close();
+}
+await b.close();
