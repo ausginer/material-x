@@ -1,11 +1,11 @@
 == chromium, the tabs' three behavior files
-Tests  211 passed (211)
+Tests  217 passed (217)
 
 == firefox, the tabs' three behavior files
-Tests  204 passed | 7 skipped (211)
+Tests  210 passed | 7 skipped (217)
 
 == webkit, the tabs' three behavior files
-Tests  199 passed | 12 skipped (211)
+Tests  201 passed | 16 skipped (217)
 
 == chromium, the related files
 Tests  2042 passed (2042)

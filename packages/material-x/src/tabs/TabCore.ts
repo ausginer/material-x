@@ -130,9 +130,16 @@ export function useTabBehavior(
       notify();
     }),
     hidden: notify,
-    slot() {
-      // The motion is the former container's. Only a selected tab shows one, and
-      // the read computes the style, so no other tab pays for it.
+    slot(old, value) {
+      // A tab without the attribute and one whose attribute is empty are in the
+      // same slot.
+      if (!old && !value) {
+        return;
+      }
+
+      // A motion starts at an offset from the tab's place, which another slot
+      // changes, also one of the same container. Only a selected tab shows one,
+      // and the read computes the style, so no other tab pays for it.
       if (host.selected) {
         for (const animation of indicator.getAnimations()) {
           animation.cancel();

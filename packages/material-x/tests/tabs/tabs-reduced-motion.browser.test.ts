@@ -5,6 +5,7 @@
  * scroll to a selected tab that is out of view; and the drawing under forced
  * colours.
  */
+import { setAttribute } from '@ydinjs/core/attribute.js';
 import motionEffects from '@ydinjs/tproc/default/motion-effects.js';
 import { describe, expect, it } from 'vitest';
 import { commands, server, userEvent } from 'vitest/browser';
@@ -636,6 +637,27 @@ describe('mx-tabs indicator motion', () => {
         ]).toEqual([[], 'none']);
       });
 
+      it('should draw the indicator in place when the page selects a tab and its slot attribute then moves it to another slot of the same container in one task', async () => {
+        const { wrapper } = createWrapper(
+          `<mx-${kind} style="inline-size: 800px"><slot></slot><slot name="other"></slot></mx-${kind}>`,
+        );
+        const items = ['One', 'Two', 'Three', 'Four'].map((label) =>
+          createTab(kind, label),
+        );
+        items[0]!.toggleAttribute('selected', true);
+        wrapper.append(...items);
+        await indicatorDrawn(items[0]!);
+
+        select(items, items[2]!);
+        items[2]!.slot = 'other';
+        await slotChanged();
+
+        expect([
+          animationsOf(items[2]!),
+          getComputedStyle(indicatorOf(items[2]!)).transform,
+        ]).toEqual([[], 'none']);
+      });
+
       it('should move the indicator from the first tab when the page selects the third', async () => {
         const { items } = await createSlottedBars({ kind });
         const from = indicatorOf(items[0]!).getBoundingClientRect().left;
@@ -648,6 +670,40 @@ describe('mx-tabs indicator motion', () => {
           0,
         );
       });
+    },
+  );
+
+  // WebKit ends the motion by itself at any change of the attribute.
+  describe
+    .skipIf(server.browser === 'webkit')
+    .each(['tabs', 'link-tabs'] as const)(
+    'mx-%s whose tab stays in its slot (#1281)',
+    (kind) => {
+      it.each([
+        ['from none to an empty one', null, ''],
+        ['from an empty one to none', '', null],
+      ] as const)(
+        'should move the indicator from the first tab when the page selects the third and changes its slot attribute %s in one task',
+        async (_, before, after) => {
+          const { items } = await createDrawnTabs({
+            kind,
+            selected: 0,
+            width: 800,
+          });
+          setAttribute(items[2]!, 'slot', before);
+          await nextPaint();
+          const from = indicatorOf(items[0]!).getBoundingClientRect().left;
+
+          select(items, items[2]!);
+          setAttribute(items[2]!, 'slot', after);
+          await slotChanged();
+          holdMotion(items[2]!, 0);
+
+          expect(
+            indicatorOf(items[2]!).getBoundingClientRect().left,
+          ).toBeCloseTo(from, 0);
+        },
+      );
     },
   );
 

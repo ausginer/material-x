@@ -12,7 +12,8 @@ const TAB = T + 'TabCore.ts';
 const BAR = T + 'TabsCore.ts';
 const SOURCES = [TAB, BAR, T + 'tab.ts', T + 'link-tab.ts'];
 const MUTATIONS = [
-  ['the source of ' + BASE],
+  ['the source of ' + BASE, BASE],
+  ['the source of 47747f650', '47747f650'],
   [
     "the tab doesn't announce that its slot moved it",
     TAB,
@@ -24,6 +25,12 @@ const MUTATIONS = [
     TAB,
     'animation.cancel();',
     'void animation;',
+  ],
+  [
+    'a slot attribute that leaves the tab in its slot ends the motion',
+    TAB,
+    'if (!old && !value) {',
+    'if (old === value) {',
   ],
   [
     'the bar reacts to a tab that its slot no longer has',
@@ -109,7 +116,7 @@ if (what === 'rows') {
     const saved = SOURCES.map((source) => readFileSync(source, 'utf8'));
 
     try {
-      if (path) {
+      if (from) {
         const source = readFileSync(path, 'utf8');
 
         if (source.split(from).length !== 2) {
@@ -125,7 +132,7 @@ if (what === 'rows') {
         for (const source of SOURCES) {
           writeFileSync(
             source,
-            execFileSync('git', ['show', `${BASE}:${source}`]),
+            execFileSync('git', ['show', `${path}:${source}`]),
           );
         }
       }
