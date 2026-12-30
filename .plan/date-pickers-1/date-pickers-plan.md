@@ -651,7 +651,7 @@ The answer to the three notes in the implementer's [report](implementation-repor
 **What the implementer owes,** on `material-x/date-pickers-1`, before the visual baselines and the new feature proof:
 
 1. **DP-68 as amended, after a reading of its cause.** In failing tries of the row as it is now, read in the page the time from the touch's `pointerdown` to its `pointercancel`. If a failing try took less than 150ms, the cause is another one: change no row, and report it to me with the reading. Otherwise, write the row as amended. Its witness is the same.
-2. **DP-63 as amended.** The witnesses M8 and M9 run again over the finger's tries, and still fail them.
+2. **DP-63 as amended.** The witnesses M8 and M9 run again over the finger's tries, and still fail them. _(Dated 2026-12-30: M9 can't fail a finger that stands still. M8 is their witness, as [the next section](#the-rows-on-a-busy-machine) says.)_
 3. **A reading of DP-64's cause.** Run the scroll file with the picker's other files on the busy machine until the row _"should leave the button's scroll for a wheel that turns the months back"_ fails three times, or for ten runs. For each failing try, record the month at the end, the months that passed, and how far the button's scroll had come when the first event of the wheel reached the page.
    - **If the picker ended as property 10 says, and the row's expectation is what failed,** for example because the wheel came after the button's scroll had come to rest: the row repeats such a try, as DP-37 repeats one, and the report says so. This needs no answer from me.
    - **If the picker took the user's wheel back, ended off its place or passed another month:** report it to me with the reading, and change no code.
@@ -661,6 +661,40 @@ The answer to the three notes in the implementer's [report](implementation-repor
 6. **The report,** with the readings of points 1 and 3, and the push.
 
 **The stopping rule holds, with its text as it was.** None of these cases is one: each comes with the user's finger or wheel, or concerns a wave.
+
+### The rows on a busy machine
+
+The answer to the implementer's [readings](implementation-report.md#the-rows-on-a-busy-machine) at `f08bcdcf4`. I read his [readings](checks/repair-13-rows.txt), the probes of DP-15 and DP-64 in [repair-13](probes/repair-13/), and `useScrollPool.ts`. I ran two probes of my own in Chromium ([busy](probes/repair-14/snap-busy.browser.test.ts.txt), [snapping](probes/repair-14/snap-on.browser.test.ts.txt), [output](checks/repair-14-snap.txt)).
+
+**1. DP-64: not a case of the stopping rule. It is a known limit, and the row repeats such a try.**
+
+- **The case is DP-64's own,** a row of this plan, with the user's wheel in it. At the end, the months stand at the month that the button named, in its place, and the header names it. None of the rule's three points applies.
+- **The cause is the one rule of property 10, which the readings show.** The browser's smooth scroll to September stalls 3 and 57px short, with no `scrollend`, and the page hears no scroll event for 200ms. The picker then sends the months on by a smooth scroll of its own. In run 6 it does so at 563.5ms, the wheel's own time is 569.5ms, and the page hears of the wheel at 595.7ms, with the wheel already applied. The wheel's event drops the named month, but the browser goes on with the scroll that the picker started.
+- **Why nothing is repaired:** the page can't take account of a wheel that it hasn't heard of. Two ways would cover more:
+  - The wheel's event could end the picker's own scroll by an instant scroll to where the months are. A browser that animates a wheel's step, as Chromium and Firefox do on a desktop, would then cut the user's step short too, in DP-64's usual case, which passes now.
+  - A longer time of standing still moves the race, which a busier machine reaches again, and it delays the end of every scroll that something stopped.
+
+  Each is one more rule on the browser's scroll, which the [repair's list](#the-repair-that-keeps-the-swipe) excludes. Neither was tried. The end is a right state, so the property is narrower: `RD-218`'s seventeenth amendment makes it a known limit.
+
+- **The row** repeats a try in which the page heard of the wheel 200ms or more after the last scroll event before it, up to nine times, and the report says how many tries were repeated. Its witness doesn't change.
+
+**2. DP-15: I can't tell without its cause, so it goes to the owner as [Q7](#q7--does-a-turn-of-the-wheel-that-the-browser-undoes-stop-the-unit).** Nothing is written for it before his answer.
+
+- **The browser moved the months back.** The probe wraps the scroller's `scrollTo()`, which is the picker's only way to move the months: it focuses a day with `preventScroll` and never sets `scrollLeft`. In run 8, the scroll event at 236.9ms found September, and the `scrollend` at 281.2ms found August, with no call in between.
+- **My probes don't find it.** In 144 tries, with the picker and on a plain page that snaps, the page was busy for up to 300ms in the wheel's event, in the first scroll event or while the wheel arrived. On the plain page, the elements were moved as the pool moves them, or snapping was turned on at the end of the busy time, as `settle()` does. No try went back. The implementer's failures came in runs of the eight files at a load of 26 to 51 on 12 cores. Mine ran at a load of about 25 to 37.
+- **Why it isn't decided here.** By its effect it is the case that the rule names: the months went back without the user. But it came right after the user's own wheel, and the rule's first two points speak of a loss _"without a scroll of the user's"_. [The ruling on a far month](#a-far-month-after-a-wheel) used those words for a loss during the user's wheel, which needed a page act that no page does. This one needs only a busy machine and one turn of the wheel.
+
+**3. M8 is the witness of DP-63's finger tries. Accepted.** A finger that stands still before it leaves leaves the snap alone after it, so a month that is placed at once at each new size is August or September, which the row allows. M9 keeps its witness in DP-37's swipe, which fails it in 4 of 4 rows. DP-63's wheel failed it once in two runs, so it isn't named as M9's witness.
+
+**What waits for Q7:** everything of the implementer's.
+
+- **(a), the unit stops:** nothing more on this branch, until the owner names the way.
+- **(b), a known limit:** `RD-218` gets the limit, and then the implementer:
+  1. DP-64 as amended in point 1 above.
+  2. DP-15 repeats a try in which the months went back by one month with no call of the picker's own `scrollTo()`, up to nine times, and the report says how many tries were repeated.
+  3. The runs: each amended row passes 20 of 20 runs alone in Chromium on a machine whose load is at least three times its number of cores, and the picker's eight behavior and spec files then run once in Chromium. Start a run only while `.scripts/coordinator.sh status memory` shows `anon` under about 11 GB.
+  4. The report, and the push. Then the visual baselines and the new feature proof follow, as [the last list](#the-implementers-notes-on-the-repair) says.
+- **(c), the cause first:** a probe in the runs of the picker's eight files on the busy machine, which records when the class `free` changes and every scroll event around the wheel. Q7 is then asked again with the cause.
 
 ### The virtualizer, if the scroll fails again
 
@@ -866,6 +900,26 @@ Today the months of the one-date dialog lie side by side, and the browser scroll
 **Why (a):** the reason for the question was that the browser loses the month and we can't prevent it. That was wrong. (b) takes away what Material asks for and what you accepted, and (c) costs more and is worse on a trackpad. The limit in (a) keeps this from going on for another four rounds.
 
 **What your answer doesn't change:** in the range dialog (unit 3) the months scroll downward, as Material has it. That list doesn't snap to a month, and it kept its place in every case that was read. proof-24, the lost column of days on an enlarged part of a page in Safari, is repaired in this unit with each option.
+
+### Q7 — Does a turn of the wheel that the browser undoes stop the unit?
+
+**Asked on 2026-12-30.** _(Open.)_
+
+On a busy machine, the calendar sometimes undoes a turn of the wheel. In Chromium, a wheel moved the months from August to September, and the header named September. About 45 milliseconds later the months were back at August, and the header named August again. It happened in 2 of 10 runs of the picker's tests, on a machine that was running two to four times as much work as it has processor cores.
+
+**Neither the user nor our code moved the months back.** The recording shows no scroll by the picker, so the browser did it. Why, isn't known. Two probes of mine kept the page busy for up to 300 milliseconds around a turn of the wheel, in 144 tries, with the picker and on a plain page. None went back.
+
+**Why I ask you:** your rule for this unit says that if the calendar loses its month in one more way, the browser's scroll isn't repaired again and the unit comes to you. This case can be read either way. The months went back without the user, which is what the rule names. But it came right after the user's own wheel, and the rule's words are about a loss without a scroll of the user's.
+
+**What the user sees:** the turn of the wheel has no effect. The calendar shows the month that it showed before, in its place and with its name, and the chosen date and _OK_ are as they were. He turns the wheel again.
+
+- **(a) The unit stops, as the rule says.** Nothing is repaired, and you choose the way, such as the virtualizer (#1208). The virtualizer would still let the browser scroll the months, so it wouldn't end this case by itself.
+- **(b) A known limit. Recommended.** The record says that on a busy machine a turn of the wheel can now and then be undone, and that the user turns it again. No code changes. The test repeats such a try, and the unit goes on to its review.
+- **(c) Find the cause first.** A probe in the full runs of the picker's tests, about an hour on the busy machine. Then this question comes back with the cause, and nothing is repaired before your answer.
+
+**Why (b):** the calendar ends in a right state. The case came only on a machine loaded far beyond normal, and no direct probe finds it. (a) wouldn't remove it. (c) would change the answer only if the cause were in our own code, and none of the probes points there.
+
+**What else was decided meanwhile, with no question:** a second case on the busy machine has a known cause. The picker sends the months on to the month that a button named, just before the page hears of the user's wheel, and the wheel is then lost in the same way. That one is a known limit of the record. It comes from our own rule, which the user's wheel can't reach in time, and it is no case of your rule.
 
 ## The owner's answers
 
