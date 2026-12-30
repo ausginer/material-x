@@ -1,0 +1,93 @@
+
+import { expect, it } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import '../src/snackbar/snackbar.ts';
+import '../src/button/button.ts';
+import '../src/button/icon-button.ts';
+import '../src/list/list-item.ts';
+import '../src/list/list-button-item.ts';
+import '../src/list/sortable-list.ts';
+import { nextFrame } from './browser.ts';
+let seed = 1;
+const rnd = (n: number) => { seed = (seed * 48271) % 2147483647; return seed % n; };
+const active = () => { let a = document.activeElement; return (a as HTMLElement | null)?.id || a?.localName || 'none'; };
+const SHAPES: Record<string, [string, string]> = {
+  direct: ['', 'S<button id="u" slot="action">U</button><button id="c" slot="close">C</button>'],
+  'direct div': ['', 'S<div slot="action"><button id="u">U</button><button id="c">C</button></div>'],
+  forwarded: ['S<slot slot="action"></slot><slot name="close" slot="close"></slot>', '<button id="u">U</button><button id="c" slot="close">C</button>'],
+  'slot in a div': ['S<div slot="action"><slot></slot></div>', '<button id="u">U</button><button id="c">C</button>'],
+  'slot in a div and one beside': ['S<div slot="action"><slot></slot></div><slot name="close" slot="close"></slot>', '<mx-button id="u">U</mx-button><mx-icon-button id="c" slot="close" aria-label="C"></mx-icon-button>'],
+  'slot in two divs': ['S<div slot="action"><p><slot></slot></p></div>', '<div><button id="u">U</button></div><button id="c">C</button>'],
+};
+it('snackbar focus', { timeout: 300000 }, async () => {
+  const out: string[] = [];
+  for (const [name, [shadow, light]] of Object.entries(SHAPES)) for (const mode of ['open', 'closed'] as const) {
+    let n = 0, bad = 0, lost = 0;
+    for (let run = 0; run < 25; run += 1) {
+      seed = run * 7907 + 11;
+      document.body.innerHTML = '<button id="p">P</button><button id="q">Q</button>';
+      const w = document.createElement('div');
+      let snack: any;
+      if (shadow) { w.innerHTML = light; const r = w.attachShadow({ mode }); r.innerHTML = '<mx-snackbar>' + shadow + '</mx-snackbar>'; snack = r.firstElementChild; }
+      else { w.innerHTML = '<mx-snackbar>' + light + '</mx-snackbar>'; snack = w.firstElementChild; }
+      document.body.append(w);
+      await nextFrame();
+      const el = (id: string) => document.getElementById(id) as HTMLElement;
+      let ret: string | null = null; let cur = 'body'; const tr: string[] = [];
+      const inside = (x: string) => x === 'u' || x === 'c';
+      snack.show();
+      for (let s = 0; s < 12; s += 1) {
+        const op = rnd(8);
+        if (op < 6) {
+          const id = ['p', 'q', 'u', 'c', 'u', 'c'][op]!;
+          el(id).focus();
+          if (id !== cur) { if (inside(id) && !inside(cur)) ret = cur === 'body' ? null : cur; cur = id; }
+          tr.push(id);
+        } else if (op === 6) { (document.activeElement as HTMLElement).blur(); cur = 'body'; tr.push('blur'); }
+        else {
+          tr.push('close');
+          const want = inside(cur) ? ret : cur;
+          snack.close();
+          n += 1;
+          const have = active();
+          if (want === null) lost += 1;
+          else if (have !== want) { bad += 1; if (bad < 3) out.push('  ' + name + ' ' + mode + ' ' + tr.join(' ') + ': want ' + want + ' have ' + have); }
+          (document.activeElement as HTMLElement).blur(); cur = 'body'; ret = null;
+          await nextFrame();
+          snack.show();
+        }
+        if (rnd(3) === 0) await nextFrame();
+      }
+    }
+    out.push(name + ' ' + mode + ': ' + n + ' closes, ' + bad + ' wrong, ' + lost + ' with nothing to return to');
+  }
+  // by keys
+  for (const mode of ['open', 'closed'] as const) {
+    document.body.innerHTML = '<button id="p">P</button>';
+    const w = document.createElement('div'); w.innerHTML = '<button id="u">U</button><button id="c">C</button>';
+    const r = w.attachShadow({ mode }); r.innerHTML = '<mx-snackbar>S<div slot="action"><slot></slot></div></mx-snackbar>';
+    document.body.append(w); await nextFrame();
+    (r.firstElementChild as any).show(); document.getElementById('p')!.focus();
+    const k = server.browser === 'webkit' ? '{Alt>}{Tab}{/Alt}' : '{Tab}';
+    await userEvent.keyboard(k); const a = active(); await userEvent.keyboard(k); const b = active();
+    (r.firstElementChild as any).close();
+    out.push('keys ' + mode + ': ' + a + ' ' + b + ' close ' + active());
+  }
+  // handles
+  for (const item of ['mx-list-item', 'mx-list-button-item']) for (const slot of ['lead', 'trail', 'actions']) for (const h of ['svg', 'math', 'span']) for (const fwd of [false, true]) {
+    document.body.innerHTML = '';
+    const hs = '<' + h + ' slot="' + slot + '" data-handle></' + h + '>';
+    const w = document.createElement('div'); document.body.append(w);
+    let root: ParentNode = w;
+    const shell = (inner: string) => '<mx-sortable-list><' + item + '>A' + inner + '</' + item + '><' + item + '>B</' + item + '></mx-sortable-list>';
+    if (fwd) { w.innerHTML = hs; const r = w.attachShadow({ mode: 'closed' }); r.innerHTML = shell('<slot name="' + slot + '" slot="' + slot + '"></slot>'); root = r; } else w.innerHTML = shell(hs);
+    await nextFrame();
+    const e = w.querySelector('[data-handle]') as any;
+    const moves: string[] = [];
+    root.querySelector('mx-sortable-list')!.addEventListener('reorder', (ev: any) => { moves.push('reorder ' + ev.item.textContent + ev.from + ev.to); ev.preventDefault(); });
+    e.focus?.(); await userEvent.keyboard('{ArrowDown}'); await nextFrame();
+    out.push('handle ' + [item, slot, h, fwd ? 'forwarded' : 'direct'].join(' ') + ': role ' + e.getAttribute('role') + ' tabindex ' + e.getAttribute('tabindex') + ' focused ' + (document.activeElement === e) + ' first ' + root.querySelector('mx-sortable-list')!.firstElementChild!.textContent + ' ' + moves.join());
+  }
+  await commands.writeFile('zz-out/snack-' + server.browser + '.txt', out.join('\n') + '\n');
+  expect(out.length).toBeGreaterThan(0);
+});

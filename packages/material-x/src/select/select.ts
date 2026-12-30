@@ -30,7 +30,6 @@ import { useSelection } from './hooks/useSelection.ts';
 import { useSelectKeyboard } from './hooks/useSelectKeyboard.ts';
 import { useSlottedReferences } from './hooks/useSlottedReferences.ts';
 import type Option from './option.ts';
-import './option.ts';
 import type { SelectLike, SelectLikeProps } from './select-like.ts';
 import selectTemplate from './select.tpl.html' with { type: 'html' };
 import defaultStyles from './styles/default/main.css.ts' with { type: 'css' };

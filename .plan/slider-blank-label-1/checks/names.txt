@@ -1,0 +1,267 @@
+Read on 2026-12-28 with probes/blank-names.ts.txt on built packages, one engine at a time, in slot h.
+"Page" is the <label>, "Aria" the aria-label and "Own" what is in the label slot. In labelledBy, "label" is the slider's
+label container or the page's <label>, and "label label" is the container and then the <label>.
+
+## With the repair
+# chromium 158.0.8127.18
+<label for> | nothing                                {"name":"Page","labelledBy":"label"}
+<label for> | an empty element                       {"name":"Page","labelledBy":"label label"}
+<label for> | an element with a space                {"name":"Page","labelledBy":"label label"}
+<label for> | forwarded, white space                 {"name":"Page","labelledBy":"label label"}
+<label for> | forwarded, an empty element            {"name":"Page","labelledBy":"label label"}
+<label for> | text                                   {"name":"Own","labelledBy":"label"}
+<label for> | forwarded, text                        {"name":"Own","labelledBy":"label"}
+<label for> | an image with an alt                   {"name":"Own Page","labelledBy":"label label"}
+<label for> | forwarded, an image with an alt        {"name":"Own Page","labelledBy":"label label"}
+<label for> | text in its own shadow tree            {"name":"Own Page","labelledBy":"label label"}
+<label for> | an element with an aria-label          {"name":"Own Page","labelledBy":"label label"}
+<label for> | text in a hidden element               {"name":"","labelledBy":"label"}
+<label for> | a filled slot inside an element        {"name":"Own Page","labelledBy":"label label"}
+aria-label, <label for> | nothing                    {"name":"Aria"}
+aria-label, <label for> | an empty element           {"name":"Aria","labelledBy":"label"}
+aria-label, <label for> | an element with a space    {"name":"Aria","labelledBy":"label"}
+aria-label, <label for> | forwarded, white space     {"name":"Aria","labelledBy":"label"}
+aria-label, <label for> | forwarded, an empty element {"name":"Aria","labelledBy":"label"}
+aria-label, <label for> | text                       {"name":"Own","labelledBy":"label"}
+aria-label, <label for> | forwarded, text            {"name":"Own","labelledBy":"label"}
+aria-label, <label for> | an image with an alt       {"name":"Own","labelledBy":"label"}
+aria-label, <label for> | forwarded, an image with an alt {"name":"Own","labelledBy":"label"}
+aria-label, <label for> | text in its own shadow tree {"name":"Own","labelledBy":"label"}
+aria-label, <label for> | an element with an aria-label {"name":"Own","labelledBy":"label"}
+aria-label, <label for> | text in a hidden element   {"name":"Aria","labelledBy":"label"}
+aria-label, <label for> | a filled slot inside an element {"name":"Own","labelledBy":"label"}
+no other source | nothing                            {"name":""}
+no other source | an empty element                   {"name":"","labelledBy":"label"}
+no other source | an element with a space            {"name":"","labelledBy":"label"}
+no other source | forwarded, white space             {"name":"","labelledBy":"label"}
+no other source | forwarded, an empty element        {"name":"","labelledBy":"label"}
+no other source | text                               {"name":"Own","labelledBy":"label"}
+no other source | forwarded, text                    {"name":"Own","labelledBy":"label"}
+no other source | an image with an alt               {"name":"Own","labelledBy":"label"}
+no other source | forwarded, an image with an alt    {"name":"Own","labelledBy":"label"}
+no other source | text in its own shadow tree        {"name":"Own","labelledBy":"label"}
+no other source | an element with an aria-label      {"name":"Own","labelledBy":"label"}
+no other source | text in a hidden element           {"name":"","labelledBy":"label"}
+no other source | a filled slot inside an element    {"name":"Own","labelledBy":"label"}
+no other source | text later in place                {"name":"Own","labelledBy":"label"}
+<label for> | text later in place, focus             {"name":"Own","labelledBy":"label"}
+<label for> | text cleared in place, focus           {"name":"Page","labelledBy":"label label"}
+# firefox 159.0
+<label for> | nothing                                {"name":"Page","description":"","labelledBy":"label"}
+<label for> | an empty element                       {"name":"Page","description":"","labelledBy":"label label"}
+<label for> | an element with a space                {"name":"Page","description":"","labelledBy":"label label"}
+<label for> | forwarded, white space                 {"name":"Page","description":"","labelledBy":"label label"}
+<label for> | forwarded, an empty element            {"name":"Page","description":"","labelledBy":"label label"}
+<label for> | text                                   {"name":"Own","description":"","labelledBy":"label"}
+<label for> | forwarded, text                        {"name":"Own","description":"","labelledBy":"label"}
+<label for> | an image with an alt                   {"name":"Own Page","description":"","labelledBy":"label label"}
+<label for> | forwarded, an image with an alt        {"name":"Own Page","description":"","labelledBy":"label label"}
+<label for> | text in its own shadow tree            {"name":"Own Page","description":"","labelledBy":"label label"}
+<label for> | an element with an aria-label          {"name":"Own Page","description":"","labelledBy":"label label"}
+<label for> | text in a hidden element               {"name":null,"description":"","labelledBy":"label"}
+<label for> | a filled slot inside an element        {"name":"Own Page","description":"","labelledBy":"label label"}
+aria-label, <label for> | nothing                    {"name":"Aria","description":""}
+aria-label, <label for> | an empty element           {"name":"Aria","description":"","labelledBy":"label"}
+aria-label, <label for> | an element with a space    {"name":"Aria","description":"","labelledBy":"label"}
+aria-label, <label for> | forwarded, white space     {"name":"Aria","description":"","labelledBy":"label"}
+aria-label, <label for> | forwarded, an empty element {"name":"Aria","description":"","labelledBy":"label"}
+aria-label, <label for> | text                       {"name":"Own","description":"","labelledBy":"label"}
+aria-label, <label for> | forwarded, text            {"name":"Own","description":"","labelledBy":"label"}
+aria-label, <label for> | an image with an alt       {"name":"Own","description":"","labelledBy":"label"}
+aria-label, <label for> | forwarded, an image with an alt {"name":"Own","description":"","labelledBy":"label"}
+aria-label, <label for> | text in its own shadow tree {"name":"Own","description":"","labelledBy":"label"}
+aria-label, <label for> | an element with an aria-label {"name":"Own","description":"","labelledBy":"label"}
+aria-label, <label for> | text in a hidden element   {"name":"Aria","description":"","labelledBy":"label"}
+aria-label, <label for> | a filled slot inside an element {"name":"Own","description":"","labelledBy":"label"}
+no other source | nothing                            {"name":null,"description":""}
+no other source | an empty element                   {"name":null,"description":"","labelledBy":"label"}
+no other source | an element with a space            {"name":null,"description":"","labelledBy":"label"}
+no other source | forwarded, white space             {"name":null,"description":"","labelledBy":"label"}
+no other source | forwarded, an empty element        {"name":null,"description":"","labelledBy":"label"}
+no other source | text                               {"name":"Own","description":"","labelledBy":"label"}
+no other source | forwarded, text                    {"name":"Own","description":"","labelledBy":"label"}
+no other source | an image with an alt               {"name":"Own","description":"","labelledBy":"label"}
+no other source | forwarded, an image with an alt    {"name":"Own","description":"","labelledBy":"label"}
+no other source | text in its own shadow tree        {"name":"Own","description":"","labelledBy":"label"}
+no other source | an element with an aria-label      {"name":"Own","description":"","labelledBy":"label"}
+no other source | text in a hidden element           {"name":null,"description":"","labelledBy":"label"}
+no other source | a filled slot inside an element    {"name":"Own","description":"","labelledBy":"label"}
+no other source | text later in place                {"name":"Own","description":"","labelledBy":"label"}
+<label for> | text later in place, focus             {"name":"Own","description":"","labelledBy":"label"}
+<label for> | text cleared in place, focus           {"name":"Page","description":"","labelledBy":"label label"}
+# webkit 27.2
+<label for> | nothing                                {"name":"Page","labelledBy":"label"}
+  every property that WebKit gives: exists label role nodeId focused parentNodeId required
+<label for> | an empty element                       {"name":"Page","labelledBy":"label label"}
+<label for> | an element with a space                {"name":"Page","labelledBy":"label label"}
+<label for> | forwarded, white space                 {"name":"Page","labelledBy":"label label"}
+<label for> | forwarded, an empty element            {"name":"Page","labelledBy":"label label"}
+<label for> | text                                   {"name":"Own","labelledBy":"label"}
+<label for> | forwarded, text                        {"name":"Own","labelledBy":"label"}
+<label for> | an image with an alt                   {"name":"Own Page","labelledBy":"label label"}
+<label for> | forwarded, an image with an alt        {"name":"Own Page","labelledBy":"label label"}
+<label for> | text in its own shadow tree            {"name":"Own Page","labelledBy":"label label"}
+<label for> | an element with an aria-label          {"name":"Own Page","labelledBy":"label label"}
+<label for> | text in a hidden element               {"name":"","labelledBy":"label"}
+<label for> | a filled slot inside an element        {"name":"Own Page","labelledBy":"label label"}
+aria-label, <label for> | nothing                    {"name":"Aria"}
+aria-label, <label for> | an empty element           {"name":"Aria","labelledBy":"label"}
+aria-label, <label for> | an element with a space    {"name":"Aria","labelledBy":"label"}
+aria-label, <label for> | forwarded, white space     {"name":"Aria","labelledBy":"label"}
+aria-label, <label for> | forwarded, an empty element {"name":"Aria","labelledBy":"label"}
+aria-label, <label for> | text                       {"name":"Own","labelledBy":"label"}
+aria-label, <label for> | forwarded, text            {"name":"Own","labelledBy":"label"}
+aria-label, <label for> | an image with an alt       {"name":"Own","labelledBy":"label"}
+aria-label, <label for> | forwarded, an image with an alt {"name":"Own","labelledBy":"label"}
+aria-label, <label for> | text in its own shadow tree {"name":"Own","labelledBy":"label"}
+aria-label, <label for> | an element with an aria-label {"name":"Own","labelledBy":"label"}
+aria-label, <label for> | text in a hidden element   {"name":"Aria","labelledBy":"label"}
+aria-label, <label for> | a filled slot inside an element {"name":"Own","labelledBy":"label"}
+no other source | nothing                            {"name":""}
+no other source | an empty element                   {"name":"","labelledBy":"label"}
+no other source | an element with a space            {"name":"","labelledBy":"label"}
+no other source | forwarded, white space             {"name":"","labelledBy":"label"}
+no other source | forwarded, an empty element        {"name":"","labelledBy":"label"}
+no other source | text                               {"name":"Own","labelledBy":"label"}
+no other source | forwarded, text                    {"name":"Own","labelledBy":"label"}
+no other source | an image with an alt               {"name":"Own","labelledBy":"label"}
+no other source | forwarded, an image with an alt    {"name":"Own","labelledBy":"label"}
+no other source | text in its own shadow tree        {"name":"Own","labelledBy":"label"}
+no other source | an element with an aria-label      {"name":"Own","labelledBy":"label"}
+no other source | text in a hidden element           {"name":"","labelledBy":"label"}
+no other source | a filled slot inside an element    {"name":"Own","labelledBy":"label"}
+no other source | text later in place                {"name":"Own","labelledBy":"label"}
+<label for> | text later in place, focus             {"name":"Own","labelledBy":"label"}
+<label for> | text cleared in place, focus           {"name":"Page","labelledBy":"label label"}
+
+## Before the repair, at 24ce67d9d
+# chromium 158.0.8127.18
+<label for> | nothing                                {"name":"Page","labelledBy":"label"}
+<label for> | an empty element                       {"name":"","labelledBy":"label"}
+<label for> | an element with a space                {"name":"","labelledBy":"label"}
+<label for> | forwarded, white space                 {"name":"","labelledBy":"label"}
+<label for> | forwarded, an empty element            {"name":"","labelledBy":"label"}
+<label for> | text                                   {"name":"Own","labelledBy":"label"}
+<label for> | forwarded, text                        {"name":"Own","labelledBy":"label"}
+<label for> | an image with an alt                   {"name":"Own","labelledBy":"label"}
+<label for> | forwarded, an image with an alt        {"name":"Own","labelledBy":"label"}
+<label for> | text in its own shadow tree            {"name":"Own","labelledBy":"label"}
+<label for> | an element with an aria-label          {"name":"Own","labelledBy":"label"}
+<label for> | text in a hidden element               {"name":"","labelledBy":"label"}
+<label for> | a filled slot inside an element        {"name":"Own","labelledBy":"label"}
+aria-label, <label for> | nothing                    {"name":"Aria"}
+aria-label, <label for> | an empty element           {"name":"Aria","labelledBy":"label"}
+aria-label, <label for> | an element with a space    {"name":"Aria","labelledBy":"label"}
+aria-label, <label for> | forwarded, white space     {"name":"Aria","labelledBy":"label"}
+aria-label, <label for> | forwarded, an empty element {"name":"Aria","labelledBy":"label"}
+aria-label, <label for> | text                       {"name":"Own","labelledBy":"label"}
+aria-label, <label for> | forwarded, text            {"name":"Own","labelledBy":"label"}
+aria-label, <label for> | an image with an alt       {"name":"Own","labelledBy":"label"}
+aria-label, <label for> | forwarded, an image with an alt {"name":"Own","labelledBy":"label"}
+aria-label, <label for> | text in its own shadow tree {"name":"Own","labelledBy":"label"}
+aria-label, <label for> | an element with an aria-label {"name":"Own","labelledBy":"label"}
+aria-label, <label for> | text in a hidden element   {"name":"Aria","labelledBy":"label"}
+aria-label, <label for> | a filled slot inside an element {"name":"Own","labelledBy":"label"}
+no other source | nothing                            {"name":""}
+no other source | an empty element                   {"name":"","labelledBy":"label"}
+no other source | an element with a space            {"name":"","labelledBy":"label"}
+no other source | forwarded, white space             {"name":"","labelledBy":"label"}
+no other source | forwarded, an empty element        {"name":"","labelledBy":"label"}
+no other source | text                               {"name":"Own","labelledBy":"label"}
+no other source | forwarded, text                    {"name":"Own","labelledBy":"label"}
+no other source | an image with an alt               {"name":"Own","labelledBy":"label"}
+no other source | forwarded, an image with an alt    {"name":"Own","labelledBy":"label"}
+no other source | text in its own shadow tree        {"name":"Own","labelledBy":"label"}
+no other source | an element with an aria-label      {"name":"Own","labelledBy":"label"}
+no other source | text in a hidden element           {"name":"","labelledBy":"label"}
+no other source | a filled slot inside an element    {"name":"Own","labelledBy":"label"}
+no other source | text later in place                {"name":"Own","labelledBy":"label"}
+<label for> | text later in place, focus             {"name":"Own","labelledBy":"label"}
+<label for> | text cleared in place, focus           {"name":"","labelledBy":"label"}
+# firefox 159.0
+<label for> | nothing                                {"name":"Page","description":"","labelledBy":"label"}
+<label for> | an empty element                       {"name":null,"description":"","labelledBy":"label"}
+<label for> | an element with a space                {"name":null,"description":"","labelledBy":"label"}
+<label for> | forwarded, white space                 {"name":null,"description":"","labelledBy":"label"}
+<label for> | forwarded, an empty element            {"name":null,"description":"","labelledBy":"label"}
+<label for> | text                                   {"name":"Own","description":"","labelledBy":"label"}
+<label for> | forwarded, text                        {"name":"Own","description":"","labelledBy":"label"}
+<label for> | an image with an alt                   {"name":"Own","description":"","labelledBy":"label"}
+<label for> | forwarded, an image with an alt        {"name":"Own","description":"","labelledBy":"label"}
+<label for> | text in its own shadow tree            {"name":"Own","description":"","labelledBy":"label"}
+<label for> | an element with an aria-label          {"name":"Own","description":"","labelledBy":"label"}
+<label for> | text in a hidden element               {"name":null,"description":"","labelledBy":"label"}
+<label for> | a filled slot inside an element        {"name":"Own","description":"","labelledBy":"label"}
+aria-label, <label for> | nothing                    {"name":"Aria","description":""}
+aria-label, <label for> | an empty element           {"name":"Aria","description":"","labelledBy":"label"}
+aria-label, <label for> | an element with a space    {"name":"Aria","description":"","labelledBy":"label"}
+aria-label, <label for> | forwarded, white space     {"name":"Aria","description":"","labelledBy":"label"}
+aria-label, <label for> | forwarded, an empty element {"name":"Aria","description":"","labelledBy":"label"}
+aria-label, <label for> | text                       {"name":"Own","description":"","labelledBy":"label"}
+aria-label, <label for> | forwarded, text            {"name":"Own","description":"","labelledBy":"label"}
+aria-label, <label for> | an image with an alt       {"name":"Own","description":"","labelledBy":"label"}
+aria-label, <label for> | forwarded, an image with an alt {"name":"Own","description":"","labelledBy":"label"}
+aria-label, <label for> | text in its own shadow tree {"name":"Own","description":"","labelledBy":"label"}
+aria-label, <label for> | an element with an aria-label {"name":"Own","description":"","labelledBy":"label"}
+aria-label, <label for> | text in a hidden element   {"name":"Aria","description":"","labelledBy":"label"}
+aria-label, <label for> | a filled slot inside an element {"name":"Own","description":"","labelledBy":"label"}
+no other source | nothing                            {"name":null,"description":""}
+no other source | an empty element                   {"name":null,"description":"","labelledBy":"label"}
+no other source | an element with a space            {"name":null,"description":"","labelledBy":"label"}
+no other source | forwarded, white space             {"name":null,"description":"","labelledBy":"label"}
+no other source | forwarded, an empty element        {"name":null,"description":"","labelledBy":"label"}
+no other source | text                               {"name":"Own","description":"","labelledBy":"label"}
+no other source | forwarded, text                    {"name":"Own","description":"","labelledBy":"label"}
+no other source | an image with an alt               {"name":"Own","description":"","labelledBy":"label"}
+no other source | forwarded, an image with an alt    {"name":"Own","description":"","labelledBy":"label"}
+no other source | text in its own shadow tree        {"name":"Own","description":"","labelledBy":"label"}
+no other source | an element with an aria-label      {"name":"Own","description":"","labelledBy":"label"}
+no other source | text in a hidden element           {"name":null,"description":"","labelledBy":"label"}
+no other source | a filled slot inside an element    {"name":"Own","description":"","labelledBy":"label"}
+no other source | text later in place                {"name":"Own","description":"","labelledBy":"label"}
+<label for> | text later in place, focus             {"name":"Own","description":"","labelledBy":"label"}
+<label for> | text cleared in place, focus           {"name":null,"description":"","labelledBy":"label"}
+# webkit 27.2
+<label for> | nothing                                {"name":"Page","labelledBy":"label"}
+  every property that WebKit gives: exists label role nodeId focused parentNodeId required
+<label for> | an empty element                       {"name":"","labelledBy":"label"}
+<label for> | an element with a space                {"name":"","labelledBy":"label"}
+<label for> | forwarded, white space                 {"name":"","labelledBy":"label"}
+<label for> | forwarded, an empty element            {"name":"","labelledBy":"label"}
+<label for> | text                                   {"name":"Own","labelledBy":"label"}
+<label for> | forwarded, text                        {"name":"Own","labelledBy":"label"}
+<label for> | an image with an alt                   {"name":"Own","labelledBy":"label"}
+<label for> | forwarded, an image with an alt        {"name":"Own","labelledBy":"label"}
+<label for> | text in its own shadow tree            {"name":"Own","labelledBy":"label"}
+<label for> | an element with an aria-label          {"name":"Own","labelledBy":"label"}
+<label for> | text in a hidden element               {"name":"","labelledBy":"label"}
+<label for> | a filled slot inside an element        {"name":"Own","labelledBy":"label"}
+aria-label, <label for> | nothing                    {"name":"Aria"}
+aria-label, <label for> | an empty element           {"name":"Aria","labelledBy":"label"}
+aria-label, <label for> | an element with a space    {"name":"Aria","labelledBy":"label"}
+aria-label, <label for> | forwarded, white space     {"name":"Aria","labelledBy":"label"}
+aria-label, <label for> | forwarded, an empty element {"name":"Aria","labelledBy":"label"}
+aria-label, <label for> | text                       {"name":"Own","labelledBy":"label"}
+aria-label, <label for> | forwarded, text            {"name":"Own","labelledBy":"label"}
+aria-label, <label for> | an image with an alt       {"name":"Own","labelledBy":"label"}
+aria-label, <label for> | forwarded, an image with an alt {"name":"Own","labelledBy":"label"}
+aria-label, <label for> | text in its own shadow tree {"name":"Own","labelledBy":"label"}
+aria-label, <label for> | an element with an aria-label {"name":"Own","labelledBy":"label"}
+aria-label, <label for> | text in a hidden element   {"name":"Aria","labelledBy":"label"}
+aria-label, <label for> | a filled slot inside an element {"name":"Own","labelledBy":"label"}
+no other source | nothing                            {"name":""}
+no other source | an empty element                   {"name":"","labelledBy":"label"}
+no other source | an element with a space            {"name":"","labelledBy":"label"}
+no other source | forwarded, white space             {"name":"","labelledBy":"label"}
+no other source | forwarded, an empty element        {"name":"","labelledBy":"label"}
+no other source | text                               {"name":"Own","labelledBy":"label"}
+no other source | forwarded, text                    {"name":"Own","labelledBy":"label"}
+no other source | an image with an alt               {"name":"Own","labelledBy":"label"}
+no other source | forwarded, an image with an alt    {"name":"Own","labelledBy":"label"}
+no other source | text in its own shadow tree        {"name":"Own","labelledBy":"label"}
+no other source | an element with an aria-label      {"name":"Own","labelledBy":"label"}
+no other source | text in a hidden element           {"name":"","labelledBy":"label"}
+no other source | a filled slot inside an element    {"name":"Own","labelledBy":"label"}
+no other source | text later in place                {"name":"Own","labelledBy":"label"}
+<label for> | text later in place, focus             {"name":"Own","labelledBy":"label"}
+<label for> | text cleared in place, focus           {"name":"","labelledBy":"label"}

@@ -1,0 +1,119 @@
+Focus in a snackbar while the window loses focus and gets it back: readings by the architect for #1191, 2026-12-28
+
+The browsers ran without automation on Xvfb, with no window manager. ../probes/focus.py.txt gave the X input focus to another window and
+back, and pressed the keys by XTEST. Chromium 158.0.8127.18 and WebKit 27.2 (GTK) are Playwright's builds. Firefox is Mozilla's own,
+162.0.2. In Playwright's Firefox 159 the page kept focus while X sent its keys elsewhere, also with focusmanager.testmode off, so it
+gives no reading. Each line names the element that has focus after the last key.
+
+=== mx-snackbar, main at 24ce67d9d ===
+chromium
+Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36
+  snackbar | Tab to the action, Escape | open false: focus on opener
+    window away (hasFocus false) and back (hasFocus true): focusout action related null (activeElement action), window blur, window focus, focusin action related null (activeElement action)
+  snackbar | Tab to the action, window, Escape | open false: focus on body
+    window away (hasFocus false) and back (hasFocus true): focusout action related null (activeElement action), window blur, window focus, focusin action related null (activeElement action)
+  snackbar | Tab to the action, window, Tab to the close button, Escape | open false: focus on body
+    the action loses focus to no element, and gets it back: focusout action related null (activeElement body), focusin action related null (activeElement action)
+  snackbar | Tab to the action, blur() and focus(), Escape | open false: focus on body
+    window away (hasFocus false) and back (hasFocus true): focusout opener related null (activeElement opener), window blur, window focus, focusin opener related null (activeElement opener)
+  snackbar | window with focus on the opener, Tab to the action, Escape | open false: focus on opener
+firefox (Mozilla's own)
+Mozilla/5.0 (X11; Linux x86_64; rv:162.0) Gecko/20100101 Firefox/162.0
+  snackbar | Tab to the action, Escape | open false: focus on opener
+    window away (hasFocus false) and back (hasFocus true): focusout action related null (activeElement action), window blur, window focus, focusin action related null (activeElement action)
+  snackbar | Tab to the action, window, Escape | open false: focus on body
+    window away (hasFocus false) and back (hasFocus true): focusout action related null (activeElement action), window blur, window focus, focusin action related null (activeElement action)
+  snackbar | Tab to the action, window, Tab to the close button, Escape | open false: focus on body
+    the action loses focus to no element, and gets it back: focusout action related null (activeElement body), focusin action related null (activeElement action)
+  snackbar | Tab to the action, blur() and focus(), Escape | open false: focus on body
+    window away (hasFocus false) and back (hasFocus true): focusout opener related null (activeElement opener), window blur, window focus, focusin opener related null (activeElement opener)
+  snackbar | window with focus on the opener, Tab to the action, Escape | open false: focus on opener
+webkit
+Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/60.5 Safari/605.1.15
+  snackbar | Tab to the action, Escape | open false: focus on opener
+    window away (hasFocus false) and back (hasFocus true): window blur, window focus
+  snackbar | Tab to the action, window, Escape | open false: focus on opener
+    window away (hasFocus false) and back (hasFocus true): window blur, window focus
+  snackbar | Tab to the action, window, Tab to the close button, Escape | open false: focus on opener
+    the action loses focus to no element, and gets it back: focusout action related null (activeElement body), focusin action related null (activeElement action)
+  snackbar | Tab to the action, blur() and focus(), Escape | open false: focus on body
+    window away (hasFocus false) and back (hasFocus true): window blur, window focus
+  snackbar | window with focus on the opener, Tab to the action, Escape | open false: focus on opener
+
+=== mx-snackbar, material-x/forwarded-parts-2 (#1175) at 3a0e1bc2a ===
+chromium
+Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36
+  snackbar | Tab to the action, Escape | open false: focus on opener
+    window away (hasFocus false) and back (hasFocus true): focusout action related null (activeElement action), window blur, window focus, focusin action related null (activeElement action)
+  snackbar | Tab to the action, window, Escape | open false: focus on body
+    window away (hasFocus false) and back (hasFocus true): focusout action related null (activeElement action), window blur, window focus, focusin action related null (activeElement action)
+  snackbar | Tab to the action, window, Tab to the close button, Escape | open false: focus on body
+    the action loses focus to no element, and gets it back: focusout action related null (activeElement body), focusin action related null (activeElement action)
+  snackbar | Tab to the action, blur() and focus(), Escape | open false: focus on body
+    window away (hasFocus false) and back (hasFocus true): focusout opener related null (activeElement opener), window blur, window focus, focusin opener related null (activeElement opener)
+  snackbar | window with focus on the opener, Tab to the action, Escape | open false: focus on opener
+firefox (Mozilla's own)
+Mozilla/5.0 (X11; Linux x86_64; rv:162.0) Gecko/20100101 Firefox/162.0
+  snackbar | Tab to the action, Escape | open false: focus on opener
+    window away (hasFocus false) and back (hasFocus true): focusout action related null (activeElement action), window blur, window focus, focusin action related null (activeElement action)
+  snackbar | Tab to the action, window, Escape | open false: focus on body
+    window away (hasFocus false) and back (hasFocus true): focusout action related null (activeElement action), window blur, window focus, focusin action related null (activeElement action)
+  snackbar | Tab to the action, window, Tab to the close button, Escape | open false: focus on body
+    the action loses focus to no element, and gets it back: focusout action related null (activeElement body), focusin action related null (activeElement action)
+  snackbar | Tab to the action, blur() and focus(), Escape | open false: focus on body
+    window away (hasFocus false) and back (hasFocus true): focusout opener related null (activeElement opener), window blur, window focus, focusin opener related null (activeElement opener)
+  snackbar | window with focus on the opener, Tab to the action, Escape | open false: focus on opener
+webkit
+Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/60.5 Safari/605.1.15
+  snackbar | Tab to the action, Escape | open false: focus on opener
+    window away (hasFocus false) and back (hasFocus true): window blur, window focus
+  snackbar | Tab to the action, window, Escape | open false: focus on opener
+    window away (hasFocus false) and back (hasFocus true): window blur, window focus
+  snackbar | Tab to the action, window, Tab to the close button, Escape | open false: focus on opener
+    the action loses focus to no element, and gets it back: focusout action related null (activeElement body), focusin action related null (activeElement action)
+  snackbar | Tab to the action, blur() and focus(), Escape | open false: focus on body
+    window away (hasFocus false) and back (hasFocus true): window blur, window focus
+  snackbar | window with focus on the opener, Tab to the action, Escape | open false: focus on opener
+
+=== mx-menu, material-x/focus-and-state-1 (#1170) at 36f28d90d ===
+chromium
+Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36
+  menu | Enter on the button, Escape | menu open false, dialog open false: focus on opener
+    window away (hasFocus false) and back (hasFocus true): focusout edit related null (activeElement edit), window blur, window focus, focusin edit related null (activeElement edit)
+  menu | Enter on the button, window, Escape | menu open false, dialog open false: focus on opener
+  menu | an item opens a dialog, Escape in the dialog | menu open false, dialog open false: focus on opener
+    window away (hasFocus false) and back (hasFocus true): focusout edit related null (activeElement edit), window blur, window focus, focusin edit related null (activeElement edit)
+  menu | window, an item opens a dialog, Escape in the dialog | menu open false, dialog open false: focus on opener
+firefox (Mozilla's own)
+Mozilla/5.0 (X11; Linux x86_64; rv:162.0) Gecko/20100101 Firefox/162.0
+  menu | Enter on the button, Escape | menu open false, dialog open false: focus on opener
+    window away (hasFocus false) and back (hasFocus true): focusout edit related null (activeElement edit), window blur, window focus, focusin edit related null (activeElement edit)
+  menu | Enter on the button, window, Escape | menu open false, dialog open false: focus on opener
+  menu | an item opens a dialog, Escape in the dialog | menu open false, dialog open false: focus on opener
+    window away (hasFocus false) and back (hasFocus true): focusout edit related null (activeElement edit), window blur, window focus, focusin edit related null (activeElement edit)
+  menu | window, an item opens a dialog, Escape in the dialog | menu open false, dialog open false: focus on opener
+webkit
+Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/60.5 Safari/605.1.15
+  menu | Enter on the button, Escape | menu open false, dialog open false: focus on opener
+    window away (hasFocus false) and back (hasFocus true): window blur, window focus
+  menu | Enter on the button, window, Escape | menu open false, dialog open false: focus on opener
+  menu | an item opens a dialog, Escape in the dialog | menu open false, dialog open false: focus on opener
+    window away (hasFocus false) and back (hasFocus true): window blur, window focus
+  menu | window, an item opens a dialog, Escape in the dialog | menu open false, dialog open false: focus on opener
+
+=== The form of the witnesses, main at 24ce67d9d, in Playwright's three engines (../probes/events.mjs.txt) ===
+Read at once after close(). Focus "on action" is focus that didn't return: the browser moves it to body later.
+chromium 158.0.8127.18 | no event | before close(), focus on action; after it, on opener
+chromium 158.0.8127.18 | focusout and focusin, no relatedTarget | before close(), focus on action; after it, on action
+chromium 158.0.8127.18 | blur() and focus() | before close(), focus on action; after it, on action
+firefox 159.0 | no event | before close(), focus on action; after it, on opener
+firefox 159.0 | focusout and focusin, no relatedTarget | before close(), focus on action; after it, on action
+firefox 159.0 | blur() and focus() | before close(), focus on action; after it, on action
+webkit 27.2 | no event | before close(), focus on action; after it, on opener
+webkit 27.2 | focusout and focusin, no relatedTarget | before close(), focus on action; after it, on action
+webkit 27.2 | blur() and focus() | before close(), focus on action; after it, on action
+
+=== Two ways that don't show it ===
+Emulation.setFocusEmulationEnabled off and on, in Playwright's headless Chromium: hasFocus stays true, and no event is fired.
+A frame that loses focus to its parent page and gets it back by window.focus(), in Playwright's three engines: the action has lost focus
+for good, and no focusin follows.

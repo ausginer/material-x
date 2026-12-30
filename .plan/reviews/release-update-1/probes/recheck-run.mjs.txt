@@ -1,0 +1,33 @@
+
+import { spawnSync, execSync } from 'node:child_process';
+import { appendFileSync, readFileSync, writeFileSync, copyFileSync, rmSync } from 'node:fs';
+const Q='/workspaces/worktrees/q', S='/tmp/claude-1000/s/059140744358/scratchpad', src=Q+'/packages/material-x/src/', T=Q+'/packages/material-x/tests/zz-recheck.browser.test.ts';
+const out=S+'/'+process.argv[2]; const phase=process.argv[3]; const engines=process.argv[4].split(',');
+const log=(s)=>appendFileSync(out,s+'\n');
+const anon=()=>JSON.parse(execSync(Q+'/.scripts/coordinator.sh status memory',{encoding:'utf8',cwd:Q})).memory.anon;
+const wait=()=>{let ok=0,first=Date.now(); while(ok<2){const a=anon(); ok=a<11000?ok+1:0; if(ok<2) execSync('sleep 5');} log('  start '+new Date().toISOString()+', anon '+anon()+', waited '+Math.round((Date.now()-first)/1000)+' s');};
+const strip=(t)=>t.replace(/\x1b\[[0-9;]*m/g,'');
+const run=(engine,files,extra=[])=>{wait(); const r=spawnSync('aube',['exec','--','vitest','run','-c','vitest.config.ts','--maxWorkers=2',...extra,...files],{cwd:Q+'/packages/material-x',encoding:'utf8',maxBuffer:1e9,env:{...process.env,MX_TEST_ENGINES:engine}}); return strip(r.stdout+r.stderr);};
+const summary=(t)=>[...new Set(t.split('\n').filter(l=>/^\s*(FAIL|Test Files|Tests|Error:|PROBE|.*Unhandled)/.test(l)).map(l=>l.trim()))].join('\n')||('NO RESULT '+t.slice(-1500));
+const HAS='slot.assignedElements({ flatten: true }).includes(shown)';
+const M=[
+ ["release runs the former parent's update",'core/utils/useChildren.ts','context.get(child)!.withdraw();\n  };','context.get(child)!.withdraw();\n    update?.(children);\n  };'],
+ ["select doesn't give active again",'select/hooks/useSelection.ts','        active: option === active.active,\n',''],
+ ['tabs ask their children, not their slot','tabs/TabsCore.ts',HAS,'items.get().includes(shown)'],
+ ['tabs start a motion from any former tab','tabs/TabsCore.ts',HAS,'slot'],
+ ['tabs leave a running motion when the former tab left','tabs/TabsCore.ts','if (shown && shown !== item) {','if (shown && shown !== item && '+HAS+') {'],
+ ['no style read at the start of moveIndicatorFrom','tabs/TabCore.ts','        indicator.getBoundingClientRect();\n        indicator.style.transition = \'none\';','        indicator.style.transition = \'none\';'],
+];
+const F4=['core/utils/useChildContext','parent-child','parent-child-sequences','tabs/tabs-reduced-motion'].map(n=>'tests/'+n+'.browser.test.ts');
+const ALL='tests/core/utils/useChildContext tests/parent-child.browser tests/parent-child-sequences tests/roving-children tests/forwarded-children tests/forwarded-slots tests/button-group/ tests/button/ tests/chip/ tests/toolbar/ tests/tabs/ tests/carousel/ tests/list/ tests/navigation/ tests/tooltip/ tests/select/'.split(' ');
+for(const e of engines){
+ if(phase==='probe'){ copyFileSync(S+'/zz-recheck.browser.test.ts',T); try{ log('== '+e+' probe at the head'); log(summary(run(e,['tests/zz-recheck.browser.test.ts'])));
+   const files=['tabs/TabsCore.ts','tabs/TabCore.ts','tabs/utils.ts','core/utils/useChildren.ts','select/hooks/useSelection.ts']; const keep=files.map(f=>readFileSync(src+f,'utf8'));
+   try{ files.forEach(f=>writeFileSync(src+f,execSync('git show 2b1ffdacf:packages/material-x/src/'+f,{cwd:Q,encoding:'utf8'}))); log('== '+e+' probe with the five sources of 2b1ffdacf'); log(summary(run(e,['tests/zz-recheck.browser.test.ts']))); } finally { files.forEach((f,i)=>writeFileSync(src+f,keep[i])); }
+ } finally { rmSync(T); } }
+ if(phase==='mutate'){ log('== '+e+' unmutated'); log(summary(run(e,F4))); for(const [n,p,a,b] of M){ const k=readFileSync(src+p,'utf8'); log('== '+e+' '+n); if(k.split(a).length!==2){log('NOT ONE PLACE');continue;} try{ writeFileSync(src+p,k.replace(a,()=>b)); log(summary(run(e,F4))); } finally { writeFileSync(src+p,k); } } }
+ if(phase==='all'){ log('== '+e+' affected files'); const t=run(e,ALL,['--project','browser*','--project','spec*']); writeFileSync(S+'/all-'+e+'.log',t); log(summary(t)); }
+}
+if(phase==='repeat'){ for(let i=0;i<3;i++){ log('== chromium sortable-list.spec alone, '+(i+1)); log(summary(run('chromium',['tests/list/sortable-list.spec.browser.test.ts']))); }
+ const p='tabs/TabsCore.ts',k=readFileSync(src+p,'utf8'); try{ writeFileSync(src+p,k.replace(HAS,()=>'items.get().includes(shown)')); log('== firefox tabs ask their children, not their slot: parent-child-sequences alone'); log(summary(run('firefox',['tests/parent-child-sequences.browser.test.ts']))); } finally { writeFileSync(src+p,k); } }
+log('DONE '+phase);

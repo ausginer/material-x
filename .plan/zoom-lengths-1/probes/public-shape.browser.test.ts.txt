@@ -1,0 +1,48 @@
+// The architect's probe for repo:RD-266: how an interactive list item's corner
+// moves when a page sets, changes or removes --md-list-item-container-shape.
+import { commands } from 'vitest/browser';
+import { afterEach, expect, it } from 'vitest';
+import { nextFrame } from '../browser.ts';
+import { containerOf, finishTransitions, mountItem, implementationOf, centerOf, pressesOf } from './list-item-press.fixtures.ts';
+
+afterEach(async () => { await commands.pointerRelease().catch(() => {}); document.body.replaceChildren(); });
+const P = '--md-list-item-container-shape';
+const TAG = 'mx-list-button-item' as const;
+function at(item: HTMLElement, ms: number) {
+  for (const a of containerOf(item).getAnimations()) if (a instanceof CSSTransition) { a.pause(); a.currentTime = ms; }
+}
+const set = (item: HTMLElement, v: string | null) => v === null ? item.style.removeProperty(P) : item.style.setProperty(P, v);
+const corner = (item: HTMLElement) => getComputedStyle(containerOf(item)).borderTopLeftRadius;
+const CHANGES: [string | null, string | null][] = [['12px','30px'],['12px','50%'],['50%','12px'],['30px',null],['50%',null],['calc(10% + 4px)',null],[null,'30px'],[null,'50%'],['12px','0'],['12px','4px 8px']];
+it('probe', async () => {
+  const out: string[] = [];
+  for (const actions of [false, true]) for (const pressed of [false, true]) for (const [from, to] of CHANGES) {
+    const item = await mountItem(TAG, { actions });
+    set(item, from);
+    await nextFrame(); finishTransitions(item); await nextFrame();
+    if (pressed) {
+      await commands.pointerPress(...centerOf(implementationOf(item)));
+      await nextFrame(); finishTransitions(item);
+      for (const a of pressesOf(item)) { a.pause(); a.currentTime = 60; }
+    }
+    const before = corner(item);
+    set(item, to);
+    await nextFrame();
+    const reads: string[] = [];
+    for (const ms of [0, 50, 139, 349]) { at(item, ms); reads.push(corner(item)); }
+    finishTransitions(item); await nextFrame();
+    out.push(`${actions ? 'actions' : 'plain  '} ${pressed ? 'press' : 'rest '} ${from} -> ${to}: before ${before}; ${reads.join(' | ')}; end ${corner(item)}`);
+    await commands.pointerRelease(); document.body.replaceChildren();
+  }
+  // a press with a public shape, live: the corner stays
+  for (const actions of [false, true]) {
+    const item = await mountItem(TAG, { actions });
+    set(item, '30%'); await nextFrame(); finishTransitions(item);
+    await commands.pointerPress(...centerOf(implementationOf(item)));
+    const seen = new Set<string>();
+    for (let i = 0; i < 12; i++) { await nextFrame(); seen.add(corner(item)); }
+    out.push('press with 30%: ' + [...seen].join(','));
+    await commands.pointerRelease(); document.body.replaceChildren();
+  }
+  expect(out.join('\n'), 'PROBE').toBe('x');
+});

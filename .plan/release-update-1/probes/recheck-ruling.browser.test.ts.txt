@@ -1,0 +1,100 @@
+import { it } from 'vitest';
+import { server } from 'vitest/browser';
+import { nextFrame, nextPaint } from './browser.ts';
+import { createWrapper } from './wrapper.fixtures.ts';
+import { createTab, indicatorOf, type TabsKind } from './tabs/tabs.fixtures.ts';
+
+const say = (name: string, value: unknown) => { const e = new Error('PROBE ' + server.browser + ' ' + name + ' ' + JSON.stringify(value)); e.stack = e.message; throw e; };
+const motions = (item: HTMLElement) => indicatorOf(item).getAnimations().flatMap((a) => (a.effect as KeyframeEffect).getKeyframes().map((k) => String(k.transform)));
+const sel = (item: HTMLElement, on = true) => { item.toggleAttribute('selected', on); };
+
+// Two bars in one shadow tree. The first has six tabs, the first one selected.
+const bars = async (kind: TabsKind, second: boolean, layout = '', width = 800) => {
+  const c = (slot: string) => '<mx-' + kind + ' ' + layout + ' style="inline-size: ' + width + 'px">' + slot + '</mx-' + kind + '>';
+  const { wrapper, root } = createWrapper(c('<slot></slot>') + c('<slot name="other"></slot>'));
+  const make = (labels: string[], slot: string) => labels.map((l) => { const t = createTab(kind, l); t.slot = slot; return t; });
+  const items = make(['One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'], '');
+  sel(items[0]!);
+  const others = second ? make(['Papa', 'Quebec', 'Romeo', 'Sierra', 'Tango', 'Uniform'], 'other') : [];
+  if (second) sel(others[0]!);
+  wrapper.append(...others, ...items);
+  await nextPaint(); await nextPaint(); await nextPaint();
+  const [first, other] = [...root.querySelectorAll<HTMLElement>('mx-' + kind)];
+  return { items, others, first: first!, other: other! };
+};
+const barOf = (el: HTMLElement) => el.shadowRoot!.querySelector<HTMLElement>('[part~=bar]')!;
+const settle = async () => { for (let i = 0; i < 60; i++) await nextFrame(); };
+
+for (const kind of ['tabs', 'link-tabs'] as const) {
+  it('motion ' + kind, async () => {
+    const out: Record<string, unknown> = {};
+    for (const second of [false, true]) {
+      const where = second ? ', second has a selected tab' : ', second is empty';
+      {
+        const { items, others } = await bars(kind, second);
+        if (second) sel(others[0]!, false);
+        sel(items[0]!, false); items[2]!.slot = 'other'; sel(items[2]!);
+        out['slot, then select' + where] = motions(items[2]!);
+      }
+      {
+        const { items, others } = await bars(kind, second);
+        if (second) sel(others[0]!, false);
+        sel(items[0]!, false); sel(items[2]!); items[2]!.slot = 'other';
+        out['select, then slot' + where] = motions(items[2]!);
+      }
+      {
+        const { items, others } = await bars(kind, second);
+        if (second) sel(others[0]!, false);
+        items[2]!.slot = 'other';
+        await Promise.resolve(); await nextFrame();
+        sel(items[2]!);
+        out['slot, a frame, select' + where] = motions(items[2]!);
+      }
+      {
+        // Two containers of the document, and append.
+        const [a, b] = [0, 1].map(() => { const t = document.createElement('mx-' + kind); t.style.inlineSize = '800px'; document.body.append(t); return t; });
+        const items = ['One', 'Two', 'Three'].map((l) => createTab(kind, l)); sel(items[0]!); a!.append(...items);
+        const others = second ? ['P', 'Q', 'R'].map((l) => createTab(kind, l)) : []; if (second) sel(others[0]!); b!.append(...others);
+        await nextPaint(); await nextPaint(); await nextPaint();
+        if (second) sel(others[0]!, false);
+        sel(items[0]!, false); b!.append(items[2]!); sel(items[2]!);
+        out['append, then select' + where] = motions(items[2]!);
+      }
+    }
+    say('motion ' + kind, out);
+  });
+
+  it('scroll ' + kind, async () => {
+    const out: Record<string, unknown> = {};
+    for (const how of ['slot, then select', 'select only, stays', 'slot only']) {
+      const { items, others, first, other } = await bars(kind, true, 'layout="scrollable"', 240);
+      barOf(first).scrollTo({ left: 60, behavior: 'instant' });
+      await nextFrame(); await nextFrame();
+      const before = [barOf(first).scrollLeft, barOf(other).scrollLeft];
+      const moved = items[1]!;
+      sel(others[0]!, false); sel(items[0]!, false);
+      if (how !== 'select only, stays') moved.slot = 'other';
+      if (how !== 'slot only') sel(moved);
+      await settle();
+      const box = moved.shadowRoot!.querySelector('.host')!.getBoundingClientRect();
+      const view = barOf(how === 'select only, stays' ? first : other).getBoundingClientRect();
+      out[how] = { before, after: [barOf(first).scrollLeft, barOf(other).scrollLeft], max: barOf(first).scrollWidth - barOf(first).clientWidth, movedInView: box.left >= view.left - 1 && box.right <= view.right + 1 };
+    }
+    {
+      // The page appends the tab to a second container of the document.
+      const [a, b] = [0, 1].map(() => { const t = document.createElement('mx-' + kind); t.setAttribute('layout', 'scrollable'); t.style.inlineSize = '240px'; document.body.append(t); return t; });
+      const items = ['One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'].map((l) => createTab(kind, l)); sel(items[0]!); a!.append(...items);
+      const others = ['Papa', 'Quebec', 'Romeo', 'Sierra', 'Tango', 'Uniform'].map((l) => createTab(kind, l)); sel(others[0]!); b!.append(...others);
+      await nextPaint(); await nextPaint(); await nextPaint();
+      barOf(a!).scrollTo({ left: 60, behavior: 'instant' });
+      await nextFrame(); await nextFrame();
+      const before = [barOf(a!).scrollLeft, barOf(b!).scrollLeft];
+      sel(others[0]!, false); sel(items[0]!, false); b!.append(items[1]!); sel(items[1]!);
+      await settle();
+      const box = items[1]!.shadowRoot!.querySelector('.host')!.getBoundingClientRect();
+      const view = barOf(b!).getBoundingClientRect();
+      out['append, then select'] = { before, after: [barOf(a!).scrollLeft, barOf(b!).scrollLeft], movedInView: box.left >= view.left - 1 && box.right <= view.right + 1 };
+    }
+    say('scroll ' + kind, out);
+  });
+}

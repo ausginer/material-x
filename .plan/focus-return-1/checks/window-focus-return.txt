@@ -1,0 +1,272 @@
+Where focus returns from a snackbar after the window lost focus: readings by the architect for #1191, 2026-12-28
+
+Read at a3782fd28, with four forms of packages/material-x/src/snackbar/hooks/useFocusReturn.ts. The code was undone after the builds.
+The browsers ran without automation on Xvfb, with no window manager: Chromium 158 and WebKit 27.2 (GTK) of Playwright, and Mozilla's own
+Firefox 162.0.2. ../probes/window-focus-return.ts.txt is the page. build.mjs, run.mjs and focus.py are those of
+.plan/observations-13/probes/, which say how to run them.
+
+  before   the file at a3782fd28
+  a        focus that comes from no element to the element that it left last doesn't enter the snackbar (repo:RD-152 property 6, amended)
+  focus    focus from no element doesn't enter when the element that focus left last still matched :focus at its focusout
+  ignore   focus from no element never enters
+
+Each line has the steps, whether the snackbar is open after them, and the element that has focus. "window" gives the X input focus to
+another window and back. "events" sends the action a focusout and a focusin without relatedTarget while it keeps focus. An indented line
+above has the focusout events that the document heard in that step, and what :focus and document.activeElement gave in them.
+
+=== before ===
+chromium
+Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36
+  Tab, Escape | open false | focus on opener
+    window: hasFocus false, then true; focusout action to null, :focus false, activeElement action
+  Tab, window, Escape | open false | focus on body
+    window: hasFocus false, then true; focusout action to null, :focus false, activeElement action
+    window: hasFocus false, then true; focusout action to null, :focus false, activeElement action
+  Tab, window, window, Escape | open false | focus on body
+    window: hasFocus false, then true; focusout action to null, :focus false, activeElement action
+  Tab, window, Tab, Escape | open false | focus on body
+    window: hasFocus false, then true; focusout close to null, :focus false, activeElement close
+  Tab, Tab, window, Escape | open false | focus on body
+    window: hasFocus false, then true; focusout opener to null, :focus false, activeElement opener
+  window, Tab, Escape | open false | focus on opener
+  Tab, events, Escape | open false | focus on body
+    action.blur(): focusout action to null, :focus false, activeElement body
+  Tab, action.blur(), action.focus(), Escape | open false | focus on body
+    action.blur(): focusout action to null, :focus false, activeElement body
+  Tab, action.blur(), close.focus(), Escape | open false | focus on body
+  Tab, after.focus(), after.blur(), action.focus(), Escape | open false | focus on body
+END
+firefox
+Mozilla/5.0 (X11; Linux x86_64; rv:162.0) Gecko/20100101 Firefox/162.0
+  Tab, Escape | open false | focus on opener
+    window: hasFocus false, then true; focusout action to null, :focus false, activeElement action
+  Tab, window, Escape | open false | focus on body
+    window: hasFocus false, then true; focusout action to null, :focus false, activeElement action
+    window: hasFocus false, then true; focusout action to null, :focus false, activeElement action
+  Tab, window, window, Escape | open false | focus on body
+    window: hasFocus false, then true; focusout action to null, :focus false, activeElement action
+  Tab, window, Tab, Escape | open false | focus on body
+    window: hasFocus false, then true; focusout close to null, :focus false, activeElement close
+  Tab, Tab, window, Escape | open false | focus on body
+    window: hasFocus false, then true; focusout opener to null, :focus false, activeElement opener
+  window, Tab, Escape | open false | focus on opener
+  Tab, events, Escape | open false | focus on body
+    action.blur(): focusout action to null, :focus false, activeElement body
+  Tab, action.blur(), action.focus(), Escape | open false | focus on body
+    action.blur(): focusout action to null, :focus false, activeElement body
+  Tab, action.blur(), close.focus(), Escape | open false | focus on body
+  Tab, after.focus(), after.blur(), action.focus(), Escape | open false | focus on body
+END
+webkit
+Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/60.5 Safari/605.1.15
+  Tab, Escape | open false | focus on opener
+    window: hasFocus false, then true; focusout none
+  Tab, window, Escape | open false | focus on opener
+    window: hasFocus false, then true; focusout none
+    window: hasFocus false, then true; focusout none
+  Tab, window, window, Escape | open false | focus on opener
+    window: hasFocus false, then true; focusout none
+  Tab, window, Tab, Escape | open false | focus on opener
+    window: hasFocus false, then true; focusout none
+  Tab, Tab, window, Escape | open false | focus on opener
+    window: hasFocus false, then true; focusout none
+  window, Tab, Escape | open false | focus on opener
+  Tab, events, Escape | open false | focus on body
+    action.blur(): focusout action to null, :focus false, activeElement body
+  Tab, action.blur(), action.focus(), Escape | open false | focus on body
+    action.blur(): focusout action to null, :focus false, activeElement body
+  Tab, action.blur(), close.focus(), Escape | open false | focus on body
+  Tab, after.focus(), after.blur(), action.focus(), Escape | open false | focus on body
+END
+=== a ===
+chromium
+Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36
+  Tab, Escape | open false | focus on opener
+    window: hasFocus false, then true; focusout action to null, :focus false, activeElement action
+  Tab, window, Escape | open false | focus on opener
+    window: hasFocus false, then true; focusout action to null, :focus false, activeElement action
+    window: hasFocus false, then true; focusout action to null, :focus false, activeElement action
+  Tab, window, window, Escape | open false | focus on opener
+    window: hasFocus false, then true; focusout action to null, :focus false, activeElement action
+  Tab, window, Tab, Escape | open false | focus on opener
+    window: hasFocus false, then true; focusout close to null, :focus false, activeElement close
+  Tab, Tab, window, Escape | open false | focus on opener
+    window: hasFocus false, then true; focusout opener to null, :focus false, activeElement opener
+  window, Tab, Escape | open false | focus on opener
+  Tab, events, Escape | open false | focus on opener
+    action.blur(): focusout action to null, :focus false, activeElement body
+  Tab, action.blur(), action.focus(), Escape | open false | focus on opener
+    action.blur(): focusout action to null, :focus false, activeElement body
+  Tab, action.blur(), close.focus(), Escape | open false | focus on body
+  Tab, after.focus(), after.blur(), action.focus(), Escape | open false | focus on opener
+END
+firefox
+Mozilla/5.0 (X11; Linux x86_64; rv:162.0) Gecko/20100101 Firefox/162.0
+  Tab, Escape | open false | focus on opener
+    window: hasFocus false, then true; focusout action to null, :focus false, activeElement action
+  Tab, window, Escape | open false | focus on opener
+    window: hasFocus false, then true; focusout action to null, :focus false, activeElement action
+    window: hasFocus false, then true; focusout action to null, :focus false, activeElement action
+  Tab, window, window, Escape | open false | focus on opener
+    window: hasFocus false, then true; focusout action to null, :focus false, activeElement action
+  Tab, window, Tab, Escape | open false | focus on opener
+    window: hasFocus false, then true; focusout close to null, :focus false, activeElement close
+  Tab, Tab, window, Escape | open false | focus on opener
+    window: hasFocus false, then true; focusout opener to null, :focus false, activeElement opener
+  window, Tab, Escape | open false | focus on opener
+  Tab, events, Escape | open false | focus on opener
+    action.blur(): focusout action to null, :focus false, activeElement body
+  Tab, action.blur(), action.focus(), Escape | open false | focus on opener
+    action.blur(): focusout action to null, :focus false, activeElement body
+  Tab, action.blur(), close.focus(), Escape | open false | focus on body
+  Tab, after.focus(), after.blur(), action.focus(), Escape | open false | focus on opener
+END
+webkit
+Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/60.5 Safari/605.1.15
+  Tab, Escape | open false | focus on opener
+    window: hasFocus false, then true; focusout none
+  Tab, window, Escape | open false | focus on opener
+    window: hasFocus false, then true; focusout none
+    window: hasFocus false, then true; focusout none
+  Tab, window, window, Escape | open false | focus on opener
+    window: hasFocus false, then true; focusout none
+  Tab, window, Tab, Escape | open false | focus on opener
+    window: hasFocus false, then true; focusout none
+  Tab, Tab, window, Escape | open false | focus on opener
+    window: hasFocus false, then true; focusout none
+  window, Tab, Escape | open false | focus on opener
+  Tab, events, Escape | open false | focus on opener
+    action.blur(): focusout action to null, :focus false, activeElement body
+  Tab, action.blur(), action.focus(), Escape | open false | focus on opener
+    action.blur(): focusout action to null, :focus false, activeElement body
+  Tab, action.blur(), close.focus(), Escape | open false | focus on body
+  Tab, after.focus(), after.blur(), action.focus(), Escape | open false | focus on opener
+END
+=== focus ===
+chromium
+Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36
+  Tab, Escape | open false | focus on opener
+    window: hasFocus false, then true; focusout action to null, :focus false, activeElement action
+  Tab, window, Escape | open false | focus on body
+    window: hasFocus false, then true; focusout action to null, :focus false, activeElement action
+    window: hasFocus false, then true; focusout action to null, :focus false, activeElement action
+  Tab, window, window, Escape | open false | focus on body
+    window: hasFocus false, then true; focusout action to null, :focus false, activeElement action
+  Tab, window, Tab, Escape | open false | focus on body
+    window: hasFocus false, then true; focusout close to null, :focus false, activeElement close
+  Tab, Tab, window, Escape | open false | focus on body
+    window: hasFocus false, then true; focusout opener to null, :focus false, activeElement opener
+  window, Tab, Escape | open false | focus on opener
+  Tab, events, Escape | open false | focus on opener
+    action.blur(): focusout action to null, :focus false, activeElement body
+  Tab, action.blur(), action.focus(), Escape | open false | focus on body
+    action.blur(): focusout action to null, :focus false, activeElement body
+  Tab, action.blur(), close.focus(), Escape | open false | focus on body
+  Tab, after.focus(), after.blur(), action.focus(), Escape | open false | focus on body
+END
+firefox
+Mozilla/5.0 (X11; Linux x86_64; rv:162.0) Gecko/20100101 Firefox/162.0
+  Tab, Escape | open false | focus on opener
+    window: hasFocus false, then true; focusout action to null, :focus false, activeElement action
+  Tab, window, Escape | open false | focus on body
+    window: hasFocus false, then true; focusout action to null, :focus false, activeElement action
+    window: hasFocus false, then true; focusout action to null, :focus false, activeElement action
+  Tab, window, window, Escape | open false | focus on body
+    window: hasFocus false, then true; focusout action to null, :focus false, activeElement action
+  Tab, window, Tab, Escape | open false | focus on body
+    window: hasFocus false, then true; focusout close to null, :focus false, activeElement close
+  Tab, Tab, window, Escape | open false | focus on body
+    window: hasFocus false, then true; focusout opener to null, :focus false, activeElement opener
+  window, Tab, Escape | open false | focus on opener
+  Tab, events, Escape | open false | focus on opener
+    action.blur(): focusout action to null, :focus false, activeElement body
+  Tab, action.blur(), action.focus(), Escape | open false | focus on body
+    action.blur(): focusout action to null, :focus false, activeElement body
+  Tab, action.blur(), close.focus(), Escape | open false | focus on body
+  Tab, after.focus(), after.blur(), action.focus(), Escape | open false | focus on body
+END
+webkit
+Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/60.5 Safari/605.1.15
+  Tab, Escape | open false | focus on opener
+    window: hasFocus false, then true; focusout none
+  Tab, window, Escape | open false | focus on opener
+    window: hasFocus false, then true; focusout none
+    window: hasFocus false, then true; focusout none
+  Tab, window, window, Escape | open false | focus on opener
+    window: hasFocus false, then true; focusout none
+  Tab, window, Tab, Escape | open false | focus on opener
+    window: hasFocus false, then true; focusout none
+  Tab, Tab, window, Escape | open false | focus on opener
+    window: hasFocus false, then true; focusout none
+  window, Tab, Escape | open false | focus on opener
+  Tab, events, Escape | open false | focus on opener
+    action.blur(): focusout action to null, :focus false, activeElement body
+  Tab, action.blur(), action.focus(), Escape | open false | focus on body
+    action.blur(): focusout action to null, :focus false, activeElement body
+  Tab, action.blur(), close.focus(), Escape | open false | focus on body
+  Tab, after.focus(), after.blur(), action.focus(), Escape | open false | focus on body
+END
+=== ignore ===
+chromium
+Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36
+  Tab, Escape | open false | focus on opener
+    window: hasFocus false, then true; focusout action to null, :focus false, activeElement action
+  Tab, window, Escape | open false | focus on opener
+    window: hasFocus false, then true; focusout action to null, :focus false, activeElement action
+    window: hasFocus false, then true; focusout action to null, :focus false, activeElement action
+  Tab, window, window, Escape | open false | focus on opener
+    window: hasFocus false, then true; focusout action to null, :focus false, activeElement action
+  Tab, window, Tab, Escape | open false | focus on opener
+    window: hasFocus false, then true; focusout close to null, :focus false, activeElement close
+  Tab, Tab, window, Escape | open false | focus on opener
+    window: hasFocus false, then true; focusout opener to null, :focus false, activeElement opener
+  window, Tab, Escape | open false | focus on opener
+  Tab, events, Escape | open false | focus on opener
+    action.blur(): focusout action to null, :focus false, activeElement body
+  Tab, action.blur(), action.focus(), Escape | open false | focus on opener
+    action.blur(): focusout action to null, :focus false, activeElement body
+  Tab, action.blur(), close.focus(), Escape | open false | focus on opener
+  Tab, after.focus(), after.blur(), action.focus(), Escape | open false | focus on opener
+END
+firefox
+Mozilla/5.0 (X11; Linux x86_64; rv:162.0) Gecko/20100101 Firefox/162.0
+  Tab, Escape | open false | focus on opener
+    window: hasFocus false, then true; focusout action to null, :focus false, activeElement action
+  Tab, window, Escape | open false | focus on opener
+    window: hasFocus false, then true; focusout action to null, :focus false, activeElement action
+    window: hasFocus false, then true; focusout action to null, :focus false, activeElement action
+  Tab, window, window, Escape | open false | focus on opener
+    window: hasFocus false, then true; focusout action to null, :focus false, activeElement action
+  Tab, window, Tab, Escape | open false | focus on opener
+    window: hasFocus false, then true; focusout close to null, :focus false, activeElement close
+  Tab, Tab, window, Escape | open false | focus on opener
+    window: hasFocus false, then true; focusout opener to null, :focus false, activeElement opener
+  window, Tab, Escape | open false | focus on opener
+  Tab, events, Escape | open false | focus on opener
+    action.blur(): focusout action to null, :focus false, activeElement body
+  Tab, action.blur(), action.focus(), Escape | open false | focus on opener
+    action.blur(): focusout action to null, :focus false, activeElement body
+  Tab, action.blur(), close.focus(), Escape | open false | focus on opener
+  Tab, after.focus(), after.blur(), action.focus(), Escape | open false | focus on opener
+END
+webkit
+Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/60.5 Safari/605.1.15
+  Tab, Escape | open false | focus on opener
+    window: hasFocus false, then true; focusout none
+  Tab, window, Escape | open false | focus on opener
+    window: hasFocus false, then true; focusout none
+    window: hasFocus false, then true; focusout none
+  Tab, window, window, Escape | open false | focus on opener
+    window: hasFocus false, then true; focusout none
+  Tab, window, Tab, Escape | open false | focus on opener
+    window: hasFocus false, then true; focusout none
+  Tab, Tab, window, Escape | open false | focus on opener
+    window: hasFocus false, then true; focusout none
+  window, Tab, Escape | open false | focus on opener
+  Tab, events, Escape | open false | focus on opener
+    action.blur(): focusout action to null, :focus false, activeElement body
+  Tab, action.blur(), action.focus(), Escape | open false | focus on opener
+    action.blur(): focusout action to null, :focus false, activeElement body
+  Tab, action.blur(), close.focus(), Escape | open false | focus on opener
+  Tab, after.focus(), after.blur(), action.focus(), Escape | open false | focus on opener
+END

@@ -1,0 +1,180 @@
+import { it } from 'vitest';
+import { server, userEvent } from 'vitest/browser';
+import '../src/button/button.ts';
+import '../src/button/icon-button.ts';
+import '../src/checkbox/checkbox.ts';
+import '../src/switch/switch.ts';
+import '../src/select/select.ts';
+import '../src/text-field/text-field.ts';
+import '../src/tooltip/rich-tooltip.ts';
+import { deepActiveElement, focusedHost, frameAndTask } from './tooltip/tooltip.fixtures.ts';
+import { SHIFT_TAB, TAB } from './focus-indicator.ts';
+
+const HOOK = (import.meta as any).env.VITE_HOOK ?? 'head';
+const say = (part: string, name: string, value: unknown) =>
+  console.log('PROBE ' + part + ' | ' + server.browser + ' | ' + name + ' | ' + JSON.stringify(value));
+const DIV = '<div slot="action" id="a" role="button" tabindex="0">Got it</div>';
+const id = () => { const h = focusedHost() as HTMLElement | null; return h?.id || h?.localName || null; };
+
+async function setUp(anchor: string, action = DIV, attrs = '') {
+  document.body.innerHTML = '<button id="before">Before</button><form><mx-rich-tooltip ' + attrs + '>' + anchor +
+    '<span slot="supporting-text">T</span>' + action + '</mx-rich-tooltip></form><button id="next">Next</button><button id="last">Last</button>';
+  await frameAndTask();
+  const t = document.querySelector('mx-rich-tooltip')! as any;
+  const b = t.querySelector('#b') as any, a = t.querySelector('#a') as HTMLElement;
+  const got = { clicks: 0, submits: 0, actionClicks: 0, prevented: [] as unknown[] };
+  b.addEventListener('click', () => { got.clicks++; });
+  a.addEventListener('click', () => { got.actionClicks++; });
+  document.querySelector('form')!.addEventListener('submit', (e) => { e.preventDefault(); got.submits++; });
+  document.body.onkeydown = (e) => { got.prevented.push(e.key + ':' + e.defaultPrevented); };
+  t.show(); await frameAndTask(); a.focus();
+  return { t, a, b, got };
+}
+const settle = async () => { await frameAndTask(); await frameAndTask(); };
+
+// A: what each anchor gets from the key that closes the tooltip.
+const ANCHORS: Record<string, string> = {
+  'button submit': '<button id="b" type="submit">b</button>',
+  'input': '<input id="b" value="x">',
+  'textarea': '<textarea id="b">x</textarea>',
+  'checkbox': '<input id="b" type="checkbox">',
+  'link': '<a id="b" href="#went">b</a>',
+  'details': '<details id="b"><summary>b</summary>c</details>',
+  'select': '<select id="b"><option>1<option>2</select>',
+  'mx-button submit': '<mx-button id="b" type="submit">b</mx-button>',
+  'mx-icon-button': '<mx-icon-button id="b" aria-label="b">b</mx-icon-button>',
+  'mx-checkbox': '<mx-checkbox id="b" aria-label="b"></mx-checkbox>',
+  'mx-switch': '<mx-switch id="b" aria-label="b"></mx-switch>',
+  'mx-select': '<mx-select id="b" label="b"></mx-select>',
+  'mx-text-field': '<mx-text-field id="b" label="b"></mx-text-field>',
+};
+const EXTRA: Record<string, string[]> = { input: ['a', '{Backspace}'], textarea: ['a'], select: ['{ArrowDown}'], 'mx-text-field': ['a'], 'mx-select': ['{ArrowDown}'] };
+for (const [name, html] of Object.entries(ANCHORS)) for (const key of ['{Enter}', ' ', ...(EXTRA[name] ?? [])])
+  it('A ' + name + ' ' + key, async () => {
+    location.hash = '';
+    const { t, a, b, got } = await setUp(html);
+    a.addEventListener('keydown', () => t.close(), { once: true });
+    await userEvent.keyboard(key); await settle();
+    say('A', name + ' ' + JSON.stringify(key), { clicks: got.clicks, submits: got.submits, value: b.value, checked: b.checked, detailsOpen: b.localName === 'details' ? b.open : undefined, hash: location.hash, state: b.matches(':state(open)'), open: t.open, focus: id() });
+  });
+
+// B: Tab and Shift+Tab, with a listener that closes the tooltip and without one.
+for (const anchor of ['button submit', 'mx-button submit', 'input']) for (const closes of ['no listener', 'closes on Tab', 'closes on any key']) for (const persistent of ['', 'persistent']) for (const [name, key] of [['Tab', TAB], ['Shift+Tab', SHIFT_TAB]] as const)
+  it('B ' + anchor + closes + persistent + name, async () => {
+    const { t, a, got } = await setUp(ANCHORS[anchor]!, DIV, persistent);
+    if (closes !== 'no listener') a.addEventListener('keydown', (e) => { if (closes === 'closes on any key' || e.key === 'Tab') t.close(); });
+    const path: unknown[] = [];
+    for (let i = 0; i < 3; i++) { await userEvent.keyboard(key); await settle(); path.push(id() + (t.open ? ' (open)' : '')); }
+    say('B', [anchor, persistent || 'transient', closes, name].join(', '), { path, clicks: got.clicks, submits: got.submits });
+  });
+for (const n of [2, 3]) it('B held Tab ' + n, async () => {
+  const { t, a } = await setUp(ANCHORS['button submit']!);
+  a.addEventListener('keydown', () => t.close());
+  await userEvent.keyboard('{Tab>' + n + '/}'); await settle();
+  say('B', 'Tab held, keydowns: ' + n, { focus: id(), open: t.open });
+});
+it('B round trip', async () => {
+  const { t, a } = await setUp(ANCHORS['button submit']!);
+  a.addEventListener('keydown', (e) => { if (e.key === 'Tab' && !e.shiftKey) t.close(); });
+  document.getElementById('before')!.focus();
+  t.close(); await settle();
+  const path: string[] = [];
+  for (let i = 0; i < 5; i++) { await userEvent.keyboard(TAB); await settle(); path.push(id() + (t.open ? ' (open)' : '')); }
+  say('B', 'from Before, Tab five times, the action closes on Tab', { path });
+});
+
+// C: an action that is a native control or an mx-button keeps or loses its own click.
+for (const [name, html] of [['button', '<button type="button" slot="action" id="a">Go</button>'], ['link', '<a slot="action" id="a" href="#act">Go</a>'], ['mx-button', '<mx-button slot="action" id="a">Go</mx-button>']] as const) for (const key of ['{Enter}', ' ']) for (const how of ['keydown closes', 'click closes'])
+  it('C ' + name + key + how, async () => {
+    location.hash = '';
+    const { t, a, got } = await setUp(ANCHORS['button submit']!, html);
+    a.addEventListener(how === 'click closes' ? 'click' : 'keydown', () => t.close());
+    await userEvent.keyboard(key); await settle();
+    say('C', name + ' ' + JSON.stringify(key) + ' ' + how, { ...got, hash: location.hash, open: t.open, focus: id() });
+  });
+
+// D: other places and times of the close.
+const WAYS: Record<string, (t: any, a: HTMLElement) => void> = {
+  'stopPropagation, then close': (t, a) => a.addEventListener('keydown', (e) => { e.stopImmediatePropagation(); t.close(); }),
+  'close in a microtask': (t, a) => a.addEventListener('keydown', async () => { await Promise.resolve(); t.close(); }),
+  'close in a task': (t, a) => a.addEventListener('keydown', () => { setTimeout(() => t.close()); }),
+  'close in a listener on the tooltip': (t) => t.addEventListener('keydown', () => t.close()),
+  'close in a listener on document': (t) => document.addEventListener('keydown', () => t.close(), { once: true }),
+  'close in a capture listener on document': (t) => document.addEventListener('keydown', () => t.close(), { once: true, capture: true }),
+  'close on keypress': (t, a) => a.addEventListener('keypress', () => t.close()),
+  'close on keyup': (t, a) => a.addEventListener('keyup', () => t.close()),
+  'a removal of the tooltip': (t, a) => a.addEventListener('keydown', () => t.remove()),
+  'a plain show() of a second tooltip': (t, a) => a.addEventListener('keydown', () => (document.querySelector('#second') as any).show()),
+};
+for (const [name, bind] of Object.entries(WAYS)) for (const anchor of ['button submit', 'input']) for (const key of ['{Enter}', ' '])
+  it('D ' + name + anchor + key, async () => {
+    const { t, a, b, got } = await setUp(ANCHORS[anchor]!);
+    const second = document.createElement('mx-rich-tooltip'); second.id = 'second';
+    second.innerHTML = '<button>s</button><span slot="supporting-text">S</span>'; document.body.append(second); await frameAndTask();
+    bind(t, a);
+    await userEvent.keyboard(key); await settle();
+    say('D', name + ', ' + anchor + ' ' + JSON.stringify(key), { ...got, value: b.value, open: t.open, focus: id() });
+  });
+
+// E: a persistent tooltip whose anchor's click would show it again.
+for (const key of ['{Enter}', ' ', '{Enter}{Enter}', '{Enter>3/}']) it('E ' + key, async () => {
+  const { t, a, got } = await setUp('<button id="b" type="button">b</button>', DIV, 'persistent');
+  a.addEventListener('keydown', () => t.close());
+  await userEvent.keyboard(key); await settle();
+  say('E', 'persistent ' + JSON.stringify(key), { clicks: got.clicks, open: t.open, focus: id() });
+});
+
+// F: a key that closes nothing keeps its default, and a stale keydown cancels nothing.
+it('F typing in a slotted input', async () => {
+  const { a, t } = await setUp(ANCHORS['button submit']!, '<input slot="action" id="a">');
+  await userEvent.keyboard('ab c'); await settle();
+  say('F', 'typing in an <input> action', { value: (a as HTMLInputElement).value, open: t.open });
+});
+it('F a script closes after a key', async () => {
+  const { t, got } = await setUp(ANCHORS['button submit']!);
+  await userEvent.keyboard('a'); await settle(); t.close(); await settle();
+  await userEvent.keyboard('{Enter}'); await settle();
+  say('F', 'key a, close() by a script, then Enter', { clicks: got.clicks, submits: got.submits, focus: id() });
+});
+it('F a script closes while a key is held', async () => {
+  const { t, got } = await setUp(ANCHORS['button submit']!);
+  await userEvent.keyboard('{Enter>}'); await settle(); t.close(); await settle();
+  await userEvent.keyboard('{/Enter}'); await settle();
+  await userEvent.keyboard('{Enter}'); await settle();
+  say('F', 'close() by a script while Enter is held, then a new Enter', { clicks: got.clicks, submits: got.submits, focus: id() });
+});
+
+// G: Escape, in a dialog.
+for (const closes of [false, true]) it('G ' + closes, async () => {
+  document.body.innerHTML = '<dialog><mx-rich-tooltip persistent><button id="b">b</button><span slot="supporting-text">T</span>' + DIV + '</mx-rich-tooltip></dialog>';
+  const d = document.querySelector('dialog')!, t = document.querySelector('mx-rich-tooltip')! as any, a = document.querySelector<HTMLElement>('#a')!;
+  d.showModal(); await frameAndTask(); t.show(); await frameAndTask(); a.focus();
+  if (closes) a.addEventListener('keydown', (e) => { if (e.key === 'Escape') t.close(); });
+  const path: unknown[] = [];
+  for (let i = 0; i < 2; i++) { await userEvent.keyboard('{Escape}'); await settle(); path.push({ tooltip: t.open, dialog: d.open, focus: id() }); }
+  d.close();
+  say('G', 'Escape twice in a <dialog>, ' + (closes ? 'the action closes the tooltip on Escape' : 'no listener'), path);
+});
+
+// H: an action that a page's own element passes on, and one whose control is in its shadow tree.
+it('H forwarded', async () => {
+  document.body.innerHTML = '';
+  const outer = document.createElement('div');
+  outer.attachShadow({ mode: 'open' }).innerHTML = '<mx-rich-tooltip><button id="b">b</button><span slot="supporting-text">T</span><slot name="action" slot="action"></slot></mx-rich-tooltip>';
+  outer.innerHTML = DIV; document.body.append(outer); await frameAndTask();
+  const t = outer.shadowRoot!.querySelector('mx-rich-tooltip')! as any, a = outer.querySelector<HTMLElement>('#a')!, b = outer.shadowRoot!.querySelector('#b')!;
+  let clicks = 0; b.addEventListener('click', () => clicks++);
+  a.addEventListener('keydown', () => t.close());
+  t.show(); await frameAndTask(); a.focus();
+  await userEvent.keyboard('{Enter}'); await settle();
+  say('H', 'an action forwarded through a slot, Enter', { clicks, open: t.open, focus: deepActiveElement()?.id });
+});
+// I: the keydown opens a dialog, which closes the tooltip and takes the focus.
+for (const key of ['{Enter}', ' ']) it('I ' + key, async () => {
+  const { t, a, got } = await setUp(ANCHORS['button submit']!);
+  const d = document.createElement('dialog'); d.innerHTML = '<button id="d">d</button>'; document.body.append(d);
+  let inDialog = 0; d.querySelector('button')!.addEventListener('click', () => inDialog++);
+  a.addEventListener('keydown', () => d.showModal());
+  await userEvent.keyboard(key); await settle();
+  say('I', 'keydown opens a <dialog> ' + JSON.stringify(key), { clicks: got.clicks, inDialog, open: t.open, focus: id() }); d.close();
+});

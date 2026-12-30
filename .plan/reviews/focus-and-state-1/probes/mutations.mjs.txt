@@ -1,0 +1,51 @@
+import { readFileSync, writeFileSync, existsSync, rmSync } from 'node:fs';
+import { spawnSync, execFileSync } from 'node:child_process';
+const S='/tmp/claude-1000/s/391714792266/scratchpad', P='/workspaces/worktrees/l/packages/material-x/';
+const MH='src/menu/hooks/useItemClickFocus.ts', TH='src/tooltip/hooks/useActionClickFocus.ts', UC='src/core/utils/useUnreportedClose.ts', SV='src/search/search-view.ts';
+const BT='src/button/styles/default/main.styles.css', FB='src/fab/styles/default/main.styles.css', CH='src/chip/styles/main.styles.css', IC='src/chip/styles/input/main.styles.css';
+const ALL=['chromium','firefox','webkit'], CF=['chromium','firefox'];
+const search=['tests/search/search-view.browser.test.ts','should fire close once at the host'], sel=['tests/select/select.browser.test.ts','#1169'], tip=['tests/tooltip/tooltip.browser.test.ts','#1169'], menu=['tests/menu/menu.browser.test.ts','#1170'], rich=['tests/tooltip/rich-tooltip.browser.test.ts','#1170'], forced=['tests/forced-colors/forced-colors.spec.browser.test.ts','#1171'];
+const FORCE='forced-color-adjust: auto;\n  }\n';
+const M=[
+ ['none (search)',search,ALL,[]],['none (select)',sel,ALL,[]],['none (tooltip)',tip,ALL,[]],['none (menu)',menu,ALL,[]],['none (rich)',rich,ALL,[]],['none (forced)',forced,CF,[]],
+ ['1167 close 100 ms late',search,ALL,[[SV,"this.dispatchEvent(new Event('close'));","setTimeout(() => this.dispatchEvent(new Event('close')), 100);"]]],
+ ['1167 no close',search,ALL,[[SV,"this.dispatchEvent(new Event('close'));",""]]],
+ ['1167 two closes',search,ALL,[[SV,"this.dispatchEvent(new Event('close'));","this.dispatchEvent(new Event('close')); this.dispatchEvent(new Event('close'));"]]],
+ ['1169 no hook, select',sel,ALL,[['src/select/hooks/useListbox.ts',"useUnreportedClose(host, menu, () => {\n    reflectOpen(false);\n  });",""]]],
+ ['1169 no hook, tooltips',tip,ALL,[['src/tooltip/hooks/useTooltipBehavior.ts',"useUnreportedClose(host, popover, fireClose);",""]]],
+ ['1169 one observation for all openings, select',sel,ALL,[[UC,"  popover.addEventListener('beforetoggle'","  observer.observe(popover);\n  popover.addEventListener('beforetoggle'"],[UC,"    if (!isOpen()) {\n      observer.disconnect();\n      onClose();","    if (!isOpen()) {\n      onClose();"],[UC,"      observer.observe(popover);\n    } else {\n      observer.disconnect();","      // nothing"]]],
+ ['1169 observation not stopped at a reported close, tooltips',tip,ALL,[[UC,"    } else {\n      observer.disconnect();\n    }","    }"]]],
+ ['1170 menu: no hook',menu,ALL,[['src/menu/menu.ts',"useItemClickFocus(this, getItems);",""]]],
+ ['1170 menu: element of the last focusin, an item included',menu,ALL,[[MH,"opener === undefined && !host.contains(relatedTarget as Node | null)","true"]]],
+ ['1170 menu: no focus back to the item',menu,ALL,[[MH,"focused.focus({ preventScroll: true });",""]]],
+ ['1170 menu: focus back without a look',menu,ALL,[[MH,"host.matches(':popover-open') &&\n            target.matches(':focus-within')","host.matches(':popover-open')"]]],
+ ['1170 menu: acts whatever has focus',menu,ALL,[[MH,"|| !focused",""],[MH,"focused.focus({","(focused ?? clicked).focus({"]]],
+ ['1170 menu: acts when anything in the menu has focus',menu,ALL,[[MH,"|| !focused","|| !host.matches(':focus-within')"],[MH,"focused.focus({","(focused ?? clicked).focus({"]]],
+ ['1170 menu: element of an earlier opening',menu,ALL,[[MH,"  host.addEventListener('beforetoggle', () => {\n    opener = undefined;\n  });",""]]],
+ ['1170 menu: one task and not two before the look',menu,ALL,[[MH,"      setTimeout(() => {\n        setTimeout(() => {","      setTimeout(() => {\n        (() => {"],[MH,"          }\n        });\n      });","          }\n        })();\n      });"]]],
+ ['1170 menu: no look at whether the menu is open',menu,ALL,[[MH,"host.matches(':popover-open') &&\n            target","target"]]],
+ ['1170 rich: no hook',rich,ALL,[['src/tooltip/rich-tooltip.ts',"useActionClickFocus(this, popover, anchorSlot!, slots.at(-1)!);",""]]],
+ ['1170 rich: acts at each press, a canceled one too',rich,ALL,[[TH,"event.detail > 0 && mousedown?.defaultPrevented === false","event.detail > 0"]]],
+ ['1170 rich: no rule for a press',rich,ALL,[[TH,"!hasFocus && !isUncanceledPress","!hasFocus"]]],
+ ['1170 rich: no look at event.detail',rich,ALL,[[TH,"event.detail > 0 && mousedown","mousedown"]]],
+ ['1170 rich: an earlier mousedown kept',rich,ALL,[[TH,"      mousedown = undefined;\n",""]]],
+ ['1170 rich: focus back to the slotted element alone',rich,ALL,[[TH,"hasFocus ? focused : (path[index - 1] as HTMLElement)","(path[index - 1] as HTMLElement)"]]],
+ ['1170 rich: focus back without a look',rich,ALL,[[TH,"popover.matches(':popover-open') &&\n            anchor?.matches(':focus-within')","popover.matches(':popover-open')"]]],
+ ['1170 rich: no focus back',rich,ALL,[[TH,"returnTo?.focus({ preventScroll: true });",""]]],
+ ['1170 rich: one task and not two before the look',rich,ALL,[[TH,"      setTimeout(() => {\n        setTimeout(() => {","      setTimeout(() => {\n        (() => {"],[TH,"          }\n        });\n      });","          }\n        })();\n      });"]]],
+ ['1171 no rule in the four sheets',forced,CF,[BT,FB,CH,IC].map(f=>[f,FORCE,"}\n".replace('}','  }')])],
+ ["1171 the buttons' rule for a checked one too",forced,CF,[[BT,":host(:not(:state(checked))) .icon::slotted(svg)",".icon::slotted(svg)"]]],
+];
+const only=process.argv[2]?new RegExp(process.argv[2]):/./; const out=S+'/mutations.txt';
+for(const [name,[f,t],engines,edits] of M){ if(!only.test(name)) continue;
+  const orig=new Map(); let bad='';
+  for(const [file,a,b] of edits){ const src=readFileSync(P+file,'utf8'); if(!orig.has(file)) orig.set(file,src); if(src.split(a).length!==2){bad+=' ['+file+' matches '+(src.split(a).length-1)+']';continue;} writeFileSync(P+file,src.replace(a,()=>b)); }
+  try { if(bad){ writeFileSync(out,'\n## '+name+' NOT APPLIED'+bad+'\n',{flag:'a'}); continue; }
+   writeFileSync(out,'\n## '+name+'\n',{flag:'a'});
+   for(const e of engines){ const j=S+'/m.json'; if(existsSync(j)) rmSync(j);
+    const r=spawnSync('aube',['exec','--','vitest','run','-c','vitest.config.ts','--project','browser*','--project','spec*','--reporter=json','--outputFile='+j,f,'-t',t],{cwd:P,env:{...process.env,MX_TEST_ENGINES:e},encoding:'utf8',maxBuffer:1<<28});
+    let line; try { const d=JSON.parse(readFileSync(j,'utf8')); const all=d.testResults.flatMap(x=>x.assertionResults); const fails=all.filter(x=>x.status==='failed'); line=e+' exit '+r.status+': '+fails.length+' failed, '+all.filter(x=>x.status==='passed').length+' passed'+(d.testResults.some(x=>x.message)?' MSG '+d.testResults.map(x=>x.message).join(' ').slice(0,300):'')+fails.map(x=>'\n    x '+x.title+'\n        '+(x.failureMessages[0]??'').split('\n')[0].slice(0,200)).join(''); } catch(err){ line=e+' exit '+r.status+' NO RESULT '+String(r.stdout).slice(-600)+String(r.stderr).slice(-600); }
+    writeFileSync(out,line+'\n',{flag:'a'}); } }
+  finally { for(const [file,src] of orig) writeFileSync(P+file,src); }
+}
+writeFileSync(out,'\nMUTDONE '+execFileSync('git',['status','--short'],{cwd:P,encoding:'utf8'})+'\n',{flag:'a'});

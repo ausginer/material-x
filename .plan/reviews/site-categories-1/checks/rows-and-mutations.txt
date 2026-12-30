@@ -1,0 +1,53 @@
+Read at 9b4998aa2 on 2026-12-28. "rows" is Chromium's project. One Vitest process with one worker, so one engine ran at a time.
+
+UNMUTATED: components, roadmap, home, spec-page, spec-files, spec-rendering, descriptions, publish and code-card.node.test.ts
+rows: 543 passed, 0 failed
+rows/firefox: 536 passed, 4 failed
+rows/webkit: 531 passed, 1 failed
+The five failures are rows of CC4 whose page "arrives in parts", at components.node.test.ts:1518, with other sessions' runs beside (load average 20 to 46): 4 in Firefox, 1 in WebKit.
+Those of CC4 alone, again at 9b4998aa2: Firefox 62 of 62; then Firefox and WebKit 124 of 124.
+
+MUTATIONS: components, roadmap, home and spec-page.node.test.ts, with the filter "CP1:|CP4:|CC9:|CC10:|#1163|CC11:|RM5:|SP12:|HM3:", in the three engines.
+The mutations are in ../probes/mutate.mjs.txt.
+
+Set A: the copy's order; the breadcrumb's address from another name; the map's rows and the /spec/ stamp from the copy's headings; the check on the first element alone
+rows: 26 passed, 12 failed
+rows/firefox: 26 passed, 12 failed
+rows/webkit: 26 passed, 12 failed
+  × #1163: a component page's category > should be its stamp, and its breadcrumb, which leads to the category's heading on /components/  [3 engines]
+  × #1163: the build refuses other sections in Storybook > should refuse the stories of an element that isn't its component's first, naming the component, the file and both sections  [3 engines]
+  × CC10: the tree > should list the components with a page under their categories, the current one current in an open category  [3 engines]
+  × CC9: previous and next > should lead each page's previous and next to its neighbors through all the categories, and the ends to /components/  [3 engines]
+  × CP1: tiles > should draw a tile for each of the 36 components, with its glyph, name, status and first element  [3 engines]
+  × CP1: tiles > should draw the six categories in order, each with its count of available components and its components by title  [3 engines]
+  × CP4: the filter > should show All again after a reload  [3 engines]
+  × CP4: the filter > should show every tile with scripts disabled  [3 engines]
+  × CP4: the filter > should show only the tiles of the chosen status and their categories, then every tile again  [3 engines]
+  × RM5: the components' status > should draw each of the copy's 36 components in its category's row, by title, with the categories in order  [3 engines]
+  × RM5: the components' status > should give the fixture components the statuses of their entries  [3 engines]
+  × SP12: stamps and facts > should stamp each component's page with its category, and no other page  [3 engines]
+
+Set B: Carousel in Selection; the check on the components with a page alone; the files found by the elements' names; a component without a category taken as Actions; a title that the build can't read taken as Actions
+rows: 32 passed, 6 failed
+rows/firefox: 32 passed, 6 failed
+rows/webkit: 32 passed, 6 failed
+  × #1163: the build refuses other sections in Storybook > should fail the build for a component without a page  [3 engines]
+  × #1163: the build refuses other sections in Storybook > should fail the build for a story file that is named after no element  [3 engines]
+  × #1163: the build refuses other sections in Storybook > should refuse a component without a category  [3 engines]
+  × CP1: tiles > should draw the six categories in order, each with its count of available components and its components by title  [3 engines]
+  × RM5: the components' status > should draw each of the copy's 36 components in its category's row, by title, with the categories in order  [3 engines]
+  × SP12: stamps and facts > should stamp each component's page with its category, and no other page  [3 engines]
+No row failed for the last one.
+
+Set C, the reviewer's: the build doesn't call the check; the copy's order inside each category; a stamp on every page of /spec/
+rows: 30 passed, 8 failed
+rows/firefox: 30 passed, 8 failed
+rows/webkit: 30 passed, 8 failed
+  × #1163: the build refuses other sections in Storybook > should fail the build for a component without a page  [3 engines]
+  × #1163: the build refuses other sections in Storybook > should fail the build for a story file that is named after no element  [3 engines]
+  × CC10: the tree > should list the components with a page under their categories, the current one current in an open category  [3 engines]
+  × CC9: previous and next > should lead each page's previous and next to its neighbors through all the categories, and the ends to /components/  [3 engines]
+  × CP1: tiles > should draw the six categories in order, each with its count of available components and its components by title  [3 engines]
+  × RM5: the components' status > should draw each of the copy's 36 components in its category's row, by title, with the categories in order  [3 engines]
+  × SP12: stamps and facts > should show no store release in the stamps of a page without token tables  [3 engines]
+  × SP12: stamps and facts > should stamp each component's page with its category, and no other page  [3 engines]

@@ -1,0 +1,703 @@
+Each mutation of the source of 53dec11f1, the engine, and the rows that fail. The files of each run: list-item-press.spec for the list items,
+button.override.spec and button-group.spec for the buttons and the groups, tests/toolbar for the margin, and zoom.browser with
+registered-lengths for main's source.
+
+== the source of main at 6f5c959b2 (chromium): 1 rows fail ==
+tests/registered-lengths.node.test.ts:34 > repo:RD-265 property 1: the registered syntaxes > should register no custom property as a length, nor by a syntax that this row cannot read
+
+== the source of main at 6f5c959b2 (firefox): 61 rows fail ==
+tests/zoom.browser.test.ts:160 > repo:RD-265 property 1: mx-button, xsmall under a CSS zoom > should be drawn at rest as at zoom 1
+tests/zoom.browser.test.ts:165 > repo:RD-265 property 1: mx-button, xsmall under a CSS zoom > should be drawn as at zoom 1, at 50 ms of a press
+tests/zoom.browser.test.ts:165 > repo:RD-265 property 1: mx-button, xsmall under a CSS zoom > should be drawn as at zoom 1, at 139 ms of a press
+tests/zoom.browser.test.ts:160 > repo:RD-265 property 1: mx-button, small under a CSS zoom > should be drawn at rest as at zoom 1
+tests/zoom.browser.test.ts:165 > repo:RD-265 property 1: mx-button, small under a CSS zoom > should be drawn as at zoom 1, at 50 ms of a press
+tests/zoom.browser.test.ts:165 > repo:RD-265 property 1: mx-button, small under a CSS zoom > should be drawn as at zoom 1, at 139 ms of a press
+tests/zoom.browser.test.ts:160 > repo:RD-265 property 1: mx-button, medium under a CSS zoom > should be drawn at rest as at zoom 1
+tests/zoom.browser.test.ts:165 > repo:RD-265 property 1: mx-button, medium under a CSS zoom > should be drawn as at zoom 1, at 50 ms of a press
+tests/zoom.browser.test.ts:165 > repo:RD-265 property 1: mx-button, medium under a CSS zoom > should be drawn as at zoom 1, at 139 ms of a press
+tests/zoom.browser.test.ts:160 > repo:RD-265 property 1: mx-button, large under a CSS zoom > should be drawn at rest as at zoom 1
+tests/zoom.browser.test.ts:165 > repo:RD-265 property 1: mx-button, large under a CSS zoom > should be drawn as at zoom 1, at 50 ms of a press
+tests/zoom.browser.test.ts:165 > repo:RD-265 property 1: mx-button, large under a CSS zoom > should be drawn as at zoom 1, at 139 ms of a press
+tests/zoom.browser.test.ts:160 > repo:RD-265 property 1: mx-button, xlarge under a CSS zoom > should be drawn at rest as at zoom 1
+tests/zoom.browser.test.ts:165 > repo:RD-265 property 1: mx-button, xlarge under a CSS zoom > should be drawn as at zoom 1, at 50 ms of a press
+tests/zoom.browser.test.ts:165 > repo:RD-265 property 1: mx-button, xlarge under a CSS zoom > should be drawn as at zoom 1, at 139 ms of a press
+tests/zoom.browser.test.ts:160 > repo:RD-265 property 1: mx-switch-button under a CSS zoom > should be drawn at rest as at zoom 1
+tests/zoom.browser.test.ts:165 > repo:RD-265 property 1: mx-switch-button under a CSS zoom > should be drawn as at zoom 1, at 50 ms of a press
+tests/zoom.browser.test.ts:165 > repo:RD-265 property 1: mx-switch-button under a CSS zoom > should be drawn as at zoom 1, at 139 ms of a press
+tests/zoom.browser.test.ts:160 > repo:RD-265 property 1: mx-icon-button under a CSS zoom > should be drawn at rest as at zoom 1
+tests/zoom.browser.test.ts:165 > repo:RD-265 property 1: mx-icon-button under a CSS zoom > should be drawn as at zoom 1, at 50 ms of a press
+tests/zoom.browser.test.ts:165 > repo:RD-265 property 1: mx-icon-button under a CSS zoom > should be drawn as at zoom 1, at 139 ms of a press
+tests/zoom.browser.test.ts:160 > repo:RD-265 property 1: mx-icon-button in mx-docked-toolbar under a CSS zoom > should be drawn at rest as at zoom 1
+tests/zoom.browser.test.ts:165 > repo:RD-265 property 1: mx-icon-button in mx-docked-toolbar under a CSS zoom > should be drawn as at zoom 1, at 50 ms of a press
+tests/zoom.browser.test.ts:165 > repo:RD-265 property 1: mx-icon-button in mx-docked-toolbar under a CSS zoom > should be drawn as at zoom 1, at 139 ms of a press
+tests/zoom.browser.test.ts:160 > repo:RD-265 property 1: mx-split-button under a CSS zoom > should be drawn at rest as at zoom 1
+tests/zoom.browser.test.ts:165 > repo:RD-265 property 1: mx-split-button under a CSS zoom > should be drawn as at zoom 1, at 50 ms of a press
+tests/zoom.browser.test.ts:165 > repo:RD-265 property 1: mx-split-button under a CSS zoom > should be drawn as at zoom 1, at 139 ms of a press
+tests/zoom.browser.test.ts:160 > repo:RD-265 property 1: mx-button-group under a CSS zoom > should be drawn at rest as at zoom 1
+tests/zoom.browser.test.ts:165 > repo:RD-265 property 1: mx-button-group under a CSS zoom > should be drawn as at zoom 1, at 50 ms of a press
+tests/zoom.browser.test.ts:165 > repo:RD-265 property 1: mx-button-group under a CSS zoom > should be drawn as at zoom 1, at 139 ms of a press
+tests/zoom.browser.test.ts:160 > repo:RD-265 property 1: mx-connected-button-group under a CSS zoom > should be drawn at rest as at zoom 1
+tests/zoom.browser.test.ts:165 > repo:RD-265 property 1: mx-connected-button-group under a CSS zoom > should be drawn as at zoom 1, at 50 ms of a press
+tests/zoom.browser.test.ts:165 > repo:RD-265 property 1: mx-connected-button-group under a CSS zoom > should be drawn as at zoom 1, at 139 ms of a press
+tests/zoom.browser.test.ts:160 > repo:RD-265 property 1: mx-list-button-item under a CSS zoom > should be drawn at rest as at zoom 1
+tests/zoom.browser.test.ts:165 > repo:RD-265 property 1: mx-list-button-item under a CSS zoom > should be drawn as at zoom 1, at 50 ms of a press
+tests/zoom.browser.test.ts:165 > repo:RD-265 property 1: mx-list-button-item under a CSS zoom > should be drawn as at zoom 1, at 139 ms of a press
+tests/zoom.browser.test.ts:160 > repo:RD-265 property 1: mx-list-button-item with a public shape under a CSS zoom > should be drawn at rest as at zoom 1
+tests/zoom.browser.test.ts:165 > repo:RD-265 property 1: mx-list-button-item with a public shape under a CSS zoom > should be drawn as at zoom 1, at 50 ms of a press
+tests/zoom.browser.test.ts:165 > repo:RD-265 property 1: mx-list-button-item with a public shape under a CSS zoom > should be drawn as at zoom 1, at 139 ms of a press
+tests/zoom.browser.test.ts:160 > repo:RD-265 property 1: mx-list-link-item with actions under a CSS zoom > should be drawn at rest as at zoom 1
+tests/zoom.browser.test.ts:165 > repo:RD-265 property 1: mx-list-link-item with actions under a CSS zoom > should be drawn as at zoom 1, at 50 ms of a press
+tests/zoom.browser.test.ts:165 > repo:RD-265 property 1: mx-list-link-item with actions under a CSS zoom > should be drawn as at zoom 1, at 139 ms of a press
+tests/zoom.browser.test.ts:160 > repo:RD-265 property 1: mx-switch, not selected under a CSS zoom > should be drawn at rest as at zoom 1
+tests/zoom.browser.test.ts:165 > repo:RD-265 property 1: mx-switch, not selected under a CSS zoom > should be drawn as at zoom 1, at 50 ms of a press
+tests/zoom.browser.test.ts:165 > repo:RD-265 property 1: mx-switch, not selected under a CSS zoom > should be drawn as at zoom 1, at 139 ms of a press
+tests/zoom.browser.test.ts:160 > repo:RD-265 property 1: mx-switch, selected under a CSS zoom > should be drawn at rest as at zoom 1
+tests/zoom.browser.test.ts:165 > repo:RD-265 property 1: mx-switch, selected under a CSS zoom > should be drawn as at zoom 1, at 50 ms of a press
+tests/zoom.browser.test.ts:165 > repo:RD-265 property 1: mx-switch, selected under a CSS zoom > should be drawn as at zoom 1, at 139 ms of a press
+tests/zoom.browser.test.ts:181 > repo:RD-265 property 1: mx-switch-button under a CSS zoom, as it changes > should be drawn as at zoom 1, at 50 ms of a change of its selection or opening
+tests/zoom.browser.test.ts:181 > repo:RD-265 property 1: mx-switch-button under a CSS zoom, as it changes > should be drawn as at zoom 1, at 139 ms of a change of its selection or opening
+tests/zoom.browser.test.ts:181 > repo:RD-265 property 1: mx-split-button under a CSS zoom, as it changes > should be drawn as at zoom 1, at 50 ms of a change of its selection or opening
+tests/zoom.browser.test.ts:181 > repo:RD-265 property 1: mx-split-button under a CSS zoom, as it changes > should be drawn as at zoom 1, at 139 ms of a change of its selection or opening
+tests/zoom.browser.test.ts:181 > repo:RD-265 property 1: mx-connected-button-group under a CSS zoom, as it changes > should be drawn as at zoom 1, at 50 ms of a change of its selection or opening
+tests/zoom.browser.test.ts:181 > repo:RD-265 property 1: mx-connected-button-group under a CSS zoom, as it changes > should be drawn as at zoom 1, at 139 ms of a change of its selection or opening
+tests/zoom.browser.test.ts:181 > repo:RD-265 property 1: mx-list-button-item under a CSS zoom, as it changes > should be drawn as at zoom 1, at 50 ms of a change of its selection or opening
+tests/zoom.browser.test.ts:181 > repo:RD-265 property 1: mx-list-button-item under a CSS zoom, as it changes > should be drawn as at zoom 1, at 139 ms of a change of its selection or opening
+tests/zoom.browser.test.ts:181 > repo:RD-265 property 1: mx-list-link-item with actions under a CSS zoom, as it changes > should be drawn as at zoom 1, at 50 ms of a change of its selection or opening
+tests/zoom.browser.test.ts:181 > repo:RD-265 property 1: mx-list-link-item with actions under a CSS zoom, as it changes > should be drawn as at zoom 1, at 139 ms of a change of its selection or opening
+tests/zoom.browser.test.ts:181 > repo:RD-265 property 1: mx-switch, not selected under a CSS zoom, as it changes > should be drawn as at zoom 1, at 50 ms of a change of its selection or opening
+tests/zoom.browser.test.ts:181 > repo:RD-265 property 1: mx-switch, not selected under a CSS zoom, as it changes > should be drawn as at zoom 1, at 139 ms of a change of its selection or opening
+tests/registered-lengths.node.test.ts:34 > repo:RD-265 property 1: the registered syntaxes > should register no custom property as a length, nor by a syntax that this row cannot read
+
+== the source of main at 6f5c959b2 (webkit): 1 rows fail ==
+tests/registered-lengths.node.test.ts:34 > repo:RD-265 property 1: the registered syntaxes > should register no custom property as a length, nor by a syntax that this row cannot read
+
+== the form of RD-266, the source at 301aac81b (chromium): 39 rows fail ==
+tests/button/button.override.spec.browser.test.ts:105 > repo:RD-268: a percentage in a public length of mx-button > should draw 0px for --md-button-leading-space: 10% in padding-inline-start
+tests/button/button.override.spec.browser.test.ts:105 > repo:RD-268: a percentage in a public length of mx-button > should draw 0px for --md-button-trailing-space: 10% in padding-inline-end
+tests/button/button.override.spec.browser.test.ts:105 > repo:RD-268: a percentage in a public length of mx-button > should draw 0px for --md-button-leading-space: calc(10% + 4px) in padding-inline-start
+tests/button/button.override.spec.browser.test.ts:105 > repo:RD-268: a percentage in a public length of mx-button > should draw 0px for --md-button-trailing-space: calc(10% + 4px) in padding-inline-end
+tests/button/button.override.spec.browser.test.ts:105 > repo:RD-268: a percentage in a public length of mx-button > should draw 0px for --md-button-container-height: 50% in border-top-left-radius
+tests/button-group/button-group.spec.browser.test.ts:324 > repo:RD-268: a percentage in --md-button-group-inner-corner-size > should draw inner corners of 0px for 50%
+tests/button-group/button-group.spec.browser.test.ts:324 > repo:RD-268: a percentage in --md-button-group-inner-corner-size > should draw inner corners of 0px for calc(10% + 4px)
+tests/list/list-item-press.spec.browser.test.ts:303 > mx-list-button-item > repo:RD-269 property 4: a change of the public shape > should move from 50% to null
+tests/list/list-item-press.spec.browser.test.ts:303 > mx-list-button-item with actions > repo:RD-269 property 4: a change of the public shape > should move from 50% to null
+tests/list/list-item-press.spec.browser.test.ts:303 > mx-list-link-item > repo:RD-269 property 4: a change of the public shape > should move from 50% to null
+tests/list/list-item-press.spec.browser.test.ts:303 > mx-list-link-item with actions > repo:RD-269 property 4: a change of the public shape > should move from 50% to null
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-button-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a set shape is removed in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-button-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a set shape is removed in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-link-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a set shape is removed in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-link-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a set shape is removed in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-button-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a set percentage is removed in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-button-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a set percentage is removed in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-link-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a set percentage is removed in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-link-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a set percentage is removed in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-button-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a removed shape is set again in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-button-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a removed shape is set again in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-link-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a removed shape is set again in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-link-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a removed shape is set again in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-button-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a removed percentage is set again in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-button-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a removed percentage is set again in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-link-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a removed percentage is set again in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-link-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a removed percentage is set again in motion
+tests/list/list-item-press.spec.browser.test.ts:366 > mx-list-button-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when the shape is set in a selection’s motion
+tests/list/list-item-press.spec.browser.test.ts:366 > mx-list-button-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when the shape is set in a selection’s motion
+tests/list/list-item-press.spec.browser.test.ts:366 > mx-list-link-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when the shape is set in a selection’s motion
+tests/list/list-item-press.spec.browser.test.ts:366 > mx-list-link-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when the shape is set in a selection’s motion
+tests/list/list-item-press.spec.browser.test.ts:440 > mx-list-button-item > repo:RD-164 property 5, repo:RD-269 property 3: the transitions > should transition the corner at rest and pressed and the public percentage on the fast spatial row, and not the corner itself
+tests/list/list-item-press.spec.browser.test.ts:440 > mx-list-button-item with actions > repo:RD-164 property 5, repo:RD-269 property 3: the transitions > should transition the corner at rest and pressed and the public percentage on the fast spatial row, and not the corner itself
+tests/list/list-item-press.spec.browser.test.ts:440 > mx-list-link-item > repo:RD-164 property 5, repo:RD-269 property 3: the transitions > should transition the corner at rest and pressed and the public percentage on the fast spatial row, and not the corner itself
+tests/list/list-item-press.spec.browser.test.ts:440 > mx-list-link-item with actions > repo:RD-164 property 5, repo:RD-269 property 3: the transitions > should transition the corner at rest and pressed and the public percentage on the fast spatial row, and not the corner itself
+tests/list/list-item-press.spec.browser.test.ts:416 > mx-list-button-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when the shape changes to 30px in a press
+tests/list/list-item-press.spec.browser.test.ts:416 > mx-list-button-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when the shape changes to 50% in a press
+tests/list/list-item-press.spec.browser.test.ts:416 > mx-list-link-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when the shape changes to 30px in a press
+tests/list/list-item-press.spec.browser.test.ts:416 > mx-list-link-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when the shape changes to 50% in a press
+
+== the form of RD-266, the source at 301aac81b (firefox): 20 rows fail ==
+tests/list/list-item-press.spec.browser.test.ts:303 > mx-list-button-item > repo:RD-269 property 4: a change of the public shape > should move from 50% to null
+tests/list/list-item-press.spec.browser.test.ts:303 > mx-list-button-item with actions > repo:RD-269 property 4: a change of the public shape > should move from 50% to null
+tests/list/list-item-press.spec.browser.test.ts:303 > mx-list-link-item > repo:RD-269 property 4: a change of the public shape > should move from 50% to null
+tests/list/list-item-press.spec.browser.test.ts:303 > mx-list-link-item with actions > repo:RD-269 property 4: a change of the public shape > should move from 50% to null
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-button-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a set shape is removed in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-button-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a set percentage is removed in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-button-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a set shape is removed in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-button-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a set percentage is removed in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-link-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a set shape is removed in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-link-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a set percentage is removed in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-link-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a set shape is removed in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-link-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a set percentage is removed in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-button-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a removed percentage is set again in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-button-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a removed percentage is set again in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-link-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a removed percentage is set again in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-link-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a removed percentage is set again in motion
+tests/list/list-item-press.spec.browser.test.ts:440 > mx-list-button-item > repo:RD-164 property 5, repo:RD-269 property 3: the transitions > should transition the corner at rest and pressed and the public percentage on the fast spatial row, and not the corner itself
+tests/list/list-item-press.spec.browser.test.ts:440 > mx-list-button-item with actions > repo:RD-164 property 5, repo:RD-269 property 3: the transitions > should transition the corner at rest and pressed and the public percentage on the fast spatial row, and not the corner itself
+tests/list/list-item-press.spec.browser.test.ts:440 > mx-list-link-item > repo:RD-164 property 5, repo:RD-269 property 3: the transitions > should transition the corner at rest and pressed and the public percentage on the fast spatial row, and not the corner itself
+tests/list/list-item-press.spec.browser.test.ts:440 > mx-list-link-item with actions > repo:RD-164 property 5, repo:RD-269 property 3: the transitions > should transition the corner at rest and pressed and the public percentage on the fast spatial row, and not the corner itself
+
+== the form of RD-266, the source at 301aac81b (webkit): 36 rows fail ==
+tests/list/list-item-press.spec.browser.test.ts:303 > mx-list-button-item > repo:RD-269 property 4: a change of the public shape > should move from 50% to null
+tests/list/list-item-press.spec.browser.test.ts:303 > mx-list-button-item with actions > repo:RD-269 property 4: a change of the public shape > should move from 50% to null
+tests/list/list-item-press.spec.browser.test.ts:303 > mx-list-link-item > repo:RD-269 property 4: a change of the public shape > should move from 50% to null
+tests/list/list-item-press.spec.browser.test.ts:303 > mx-list-link-item with actions > repo:RD-269 property 4: a change of the public shape > should move from 50% to null
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-button-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a set shape is removed in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-button-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a set percentage is removed in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-button-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a removed shape is set again in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-button-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a removed percentage is set again in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-button-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a set shape is removed in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-button-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a set percentage is removed in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-button-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a removed shape is set again in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-button-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a removed percentage is set again in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-link-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a set shape is removed in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-link-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a set percentage is removed in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-link-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a removed shape is set again in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-link-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a removed percentage is set again in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-link-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a set shape is removed in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-link-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a set percentage is removed in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-link-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a removed shape is set again in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-link-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a removed percentage is set again in motion
+tests/list/list-item-press.spec.browser.test.ts:366 > mx-list-button-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when the shape is set in a selection’s motion
+tests/list/list-item-press.spec.browser.test.ts:366 > mx-list-button-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when the shape is set in a selection’s motion
+tests/list/list-item-press.spec.browser.test.ts:366 > mx-list-link-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when the shape is set in a selection’s motion
+tests/list/list-item-press.spec.browser.test.ts:366 > mx-list-link-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when the shape is set in a selection’s motion
+tests/list/list-item-press.spec.browser.test.ts:440 > mx-list-button-item > repo:RD-164 property 5, repo:RD-269 property 3: the transitions > should transition the corner at rest and pressed and the public percentage on the fast spatial row, and not the corner itself
+tests/list/list-item-press.spec.browser.test.ts:440 > mx-list-button-item with actions > repo:RD-164 property 5, repo:RD-269 property 3: the transitions > should transition the corner at rest and pressed and the public percentage on the fast spatial row, and not the corner itself
+tests/list/list-item-press.spec.browser.test.ts:440 > mx-list-link-item > repo:RD-164 property 5, repo:RD-269 property 3: the transitions > should transition the corner at rest and pressed and the public percentage on the fast spatial row, and not the corner itself
+tests/list/list-item-press.spec.browser.test.ts:440 > mx-list-link-item with actions > repo:RD-164 property 5, repo:RD-269 property 3: the transitions > should transition the corner at rest and pressed and the public percentage on the fast spatial row, and not the corner itself
+tests/list/list-item-press.spec.browser.test.ts:390 > mx-list-button-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a press starts in the motion to 30px
+tests/list/list-item-press.spec.browser.test.ts:390 > mx-list-button-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a press starts in the motion to 50%
+tests/list/list-item-press.spec.browser.test.ts:390 > mx-list-link-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a press starts in the motion to 30px
+tests/list/list-item-press.spec.browser.test.ts:390 > mx-list-link-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a press starts in the motion to 50%
+tests/list/list-item-press.spec.browser.test.ts:416 > mx-list-button-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when the shape changes to 30px in a press
+tests/list/list-item-press.spec.browser.test.ts:416 > mx-list-button-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when the shape changes to 50% in a press
+tests/list/list-item-press.spec.browser.test.ts:416 > mx-list-link-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when the shape changes to 30px in a press
+tests/list/list-item-press.spec.browser.test.ts:416 > mx-list-link-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when the shape changes to 50% in a press
+
+== a transition of border-radius beside the others (chromium): 20 rows fail ==
+tests/list/list-item-press.spec.browser.test.ts:165 > mx-list-button-item > repo:RD-164 property 4: the end values > should draw the corner at rest at press 0 and the pressed one at press 1, unselected
+tests/list/list-item-press.spec.browser.test.ts:165 > mx-list-link-item > repo:RD-164 property 4: the end values > should draw the corner at rest at press 0 and the pressed one at press 1, unselected
+tests/list/list-item-press.spec.browser.test.ts:197 > mx-list-button-item > repo:RD-164 properties 2 and 4: the course > should be on the spring, and mix the corners by it, at 50 ms
+tests/list/list-item-press.spec.browser.test.ts:197 > mx-list-button-item > repo:RD-164 properties 2 and 4: the course > should be on the spring, and mix the corners by it, at 139 ms
+tests/list/list-item-press.spec.browser.test.ts:197 > mx-list-button-item > repo:RD-164 properties 2 and 4: the course > should be on the spring, and mix the corners by it, at 250 ms
+tests/list/list-item-press.spec.browser.test.ts:197 > mx-list-link-item > repo:RD-164 properties 2 and 4: the course > should be on the spring, and mix the corners by it, at 50 ms
+tests/list/list-item-press.spec.browser.test.ts:197 > mx-list-link-item > repo:RD-164 properties 2 and 4: the course > should be on the spring, and mix the corners by it, at 139 ms
+tests/list/list-item-press.spec.browser.test.ts:197 > mx-list-link-item > repo:RD-164 properties 2 and 4: the course > should be on the spring, and mix the corners by it, at 250 ms
+tests/list/list-item-press.spec.browser.test.ts:217 > mx-list-button-item > repo:RD-164 property 5: a press and a change of state > should mix the selection’s transition at rest with the press, with no transition of the corner
+tests/list/list-item-press.spec.browser.test.ts:217 > mx-list-button-item with actions > repo:RD-164 property 5: a press and a change of state > should mix the selection’s transition at rest with the press, with no transition of the corner
+tests/list/list-item-press.spec.browser.test.ts:217 > mx-list-link-item > repo:RD-164 property 5: a press and a change of state > should mix the selection’s transition at rest with the press, with no transition of the corner
+tests/list/list-item-press.spec.browser.test.ts:217 > mx-list-link-item with actions > repo:RD-164 property 5: a press and a change of state > should mix the selection’s transition at rest with the press, with no transition of the corner
+tests/list/list-item-press.spec.browser.test.ts:440 > mx-list-button-item > repo:RD-164 property 5, repo:RD-269 property 3: the transitions > should transition the corner at rest and pressed and the public percentage on the fast spatial row, and not the corner itself
+tests/list/list-item-press.spec.browser.test.ts:440 > mx-list-button-item with actions > repo:RD-164 property 5, repo:RD-269 property 3: the transitions > should transition the corner at rest and pressed and the public percentage on the fast spatial row, and not the corner itself
+tests/list/list-item-press.spec.browser.test.ts:440 > mx-list-link-item > repo:RD-164 property 5, repo:RD-269 property 3: the transitions > should transition the corner at rest and pressed and the public percentage on the fast spatial row, and not the corner itself
+tests/list/list-item-press.spec.browser.test.ts:440 > mx-list-link-item with actions > repo:RD-164 property 5, repo:RD-269 property 3: the transitions > should transition the corner at rest and pressed and the public percentage on the fast spatial row, and not the corner itself
+tests/list/list-item-press.spec.browser.test.ts:416 > mx-list-button-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when the shape changes to 30px in a press
+tests/list/list-item-press.spec.browser.test.ts:416 > mx-list-button-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when the shape changes to 50% in a press
+tests/list/list-item-press.spec.browser.test.ts:416 > mx-list-link-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when the shape changes to 30px in a press
+tests/list/list-item-press.spec.browser.test.ts:416 > mx-list-link-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when the shape changes to 50% in a press
+
+== a transition of border-radius beside the others (firefox): 8 rows fail ==
+tests/list/list-item-press.spec.browser.test.ts:217 > mx-list-button-item > repo:RD-164 property 5: a press and a change of state > should mix the selection’s transition at rest with the press, with no transition of the corner
+tests/list/list-item-press.spec.browser.test.ts:217 > mx-list-button-item with actions > repo:RD-164 property 5: a press and a change of state > should mix the selection’s transition at rest with the press, with no transition of the corner
+tests/list/list-item-press.spec.browser.test.ts:217 > mx-list-link-item > repo:RD-164 property 5: a press and a change of state > should mix the selection’s transition at rest with the press, with no transition of the corner
+tests/list/list-item-press.spec.browser.test.ts:217 > mx-list-link-item with actions > repo:RD-164 property 5: a press and a change of state > should mix the selection’s transition at rest with the press, with no transition of the corner
+tests/list/list-item-press.spec.browser.test.ts:440 > mx-list-button-item > repo:RD-164 property 5, repo:RD-269 property 3: the transitions > should transition the corner at rest and pressed and the public percentage on the fast spatial row, and not the corner itself
+tests/list/list-item-press.spec.browser.test.ts:440 > mx-list-button-item with actions > repo:RD-164 property 5, repo:RD-269 property 3: the transitions > should transition the corner at rest and pressed and the public percentage on the fast spatial row, and not the corner itself
+tests/list/list-item-press.spec.browser.test.ts:440 > mx-list-link-item > repo:RD-164 property 5, repo:RD-269 property 3: the transitions > should transition the corner at rest and pressed and the public percentage on the fast spatial row, and not the corner itself
+tests/list/list-item-press.spec.browser.test.ts:440 > mx-list-link-item with actions > repo:RD-164 property 5, repo:RD-269 property 3: the transitions > should transition the corner at rest and pressed and the public percentage on the fast spatial row, and not the corner itself
+
+== a transition of border-radius beside the others (webkit): 20 rows fail ==
+tests/list/list-item-press.spec.browser.test.ts:165 > mx-list-button-item > repo:RD-164 property 4: the end values > should draw the corner at rest at press 0 and the pressed one at press 1, unselected
+tests/list/list-item-press.spec.browser.test.ts:197 > mx-list-button-item > repo:RD-164 properties 2 and 4: the course > should be on the spring, and mix the corners by it, at 50 ms
+tests/list/list-item-press.spec.browser.test.ts:197 > mx-list-button-item > repo:RD-164 properties 2 and 4: the course > should be on the spring, and mix the corners by it, at 139 ms
+tests/list/list-item-press.spec.browser.test.ts:197 > mx-list-button-item > repo:RD-164 properties 2 and 4: the course > should be on the spring, and mix the corners by it, at 250 ms
+tests/list/list-item-press.spec.browser.test.ts:197 > mx-list-link-item > repo:RD-164 properties 2 and 4: the course > should be on the spring, and mix the corners by it, at 50 ms
+tests/list/list-item-press.spec.browser.test.ts:197 > mx-list-link-item > repo:RD-164 properties 2 and 4: the course > should be on the spring, and mix the corners by it, at 139 ms
+tests/list/list-item-press.spec.browser.test.ts:197 > mx-list-link-item > repo:RD-164 properties 2 and 4: the course > should be on the spring, and mix the corners by it, at 250 ms
+tests/list/list-item-press.spec.browser.test.ts:217 > mx-list-button-item > repo:RD-164 property 5: a press and a change of state > should mix the selection’s transition at rest with the press, with no transition of the corner
+tests/list/list-item-press.spec.browser.test.ts:217 > mx-list-button-item with actions > repo:RD-164 property 5: a press and a change of state > should mix the selection’s transition at rest with the press, with no transition of the corner
+tests/list/list-item-press.spec.browser.test.ts:217 > mx-list-link-item > repo:RD-164 property 5: a press and a change of state > should mix the selection’s transition at rest with the press, with no transition of the corner
+tests/list/list-item-press.spec.browser.test.ts:217 > mx-list-link-item with actions > repo:RD-164 property 5: a press and a change of state > should mix the selection’s transition at rest with the press, with no transition of the corner
+tests/list/list-item-press.spec.browser.test.ts:416 > mx-list-button-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when the shape changes to 30px in a press
+tests/list/list-item-press.spec.browser.test.ts:416 > mx-list-button-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when the shape changes to 50% in a press
+tests/list/list-item-press.spec.browser.test.ts:416 > mx-list-link-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when the shape changes to 30px in a press
+tests/list/list-item-press.spec.browser.test.ts:416 > mx-list-link-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when the shape changes to 50% in a press
+tests/list/list-item-press.spec.browser.test.ts:440 > mx-list-button-item > repo:RD-164 property 5, repo:RD-269 property 3: the transitions > should transition the corner at rest and pressed and the public percentage on the fast spatial row, and not the corner itself
+tests/list/list-item-press.spec.browser.test.ts:440 > mx-list-button-item with actions > repo:RD-164 property 5, repo:RD-269 property 3: the transitions > should transition the corner at rest and pressed and the public percentage on the fast spatial row, and not the corner itself
+tests/list/list-item-press.spec.browser.test.ts:440 > mx-list-link-item > repo:RD-164 property 5, repo:RD-269 property 3: the transitions > should transition the corner at rest and pressed and the public percentage on the fast spatial row, and not the corner itself
+tests/list/list-item-press.spec.browser.test.ts:440 > mx-list-link-item with actions > repo:RD-164 property 5, repo:RD-269 property 3: the transitions > should transition the corner at rest and pressed and the public percentage on the fast spatial row, and not the corner itself
+tests/list/list-item-press.spec.browser.test.ts:165 > mx-list-link-item > repo:RD-164 property 4: the end values > should draw the corner at rest at press 0 and the pressed one at press 1, unselected
+
+== no transition of the percentage (chromium): 32 rows fail ==
+tests/list/list-item-press.spec.browser.test.ts:303 > mx-list-button-item > repo:RD-269 property 4: a change of the public shape > should move from 12px to 50%
+tests/list/list-item-press.spec.browser.test.ts:303 > mx-list-button-item with actions > repo:RD-269 property 4: a change of the public shape > should move from 12px to 50%
+tests/list/list-item-press.spec.browser.test.ts:303 > mx-list-link-item > repo:RD-269 property 4: a change of the public shape > should move from 12px to 50%
+tests/list/list-item-press.spec.browser.test.ts:303 > mx-list-link-item with actions > repo:RD-269 property 4: a change of the public shape > should move from 12px to 50%
+tests/list/list-item-press.spec.browser.test.ts:303 > mx-list-button-item > repo:RD-269 property 4: a change of the public shape > should move from 50% to 12px
+tests/list/list-item-press.spec.browser.test.ts:303 > mx-list-button-item > repo:RD-269 property 4: a change of the public shape > should move from 50% to null
+tests/list/list-item-press.spec.browser.test.ts:303 > mx-list-button-item with actions > repo:RD-269 property 4: a change of the public shape > should move from 50% to 12px
+tests/list/list-item-press.spec.browser.test.ts:303 > mx-list-button-item with actions > repo:RD-269 property 4: a change of the public shape > should move from 50% to null
+tests/list/list-item-press.spec.browser.test.ts:303 > mx-list-link-item > repo:RD-269 property 4: a change of the public shape > should move from 50% to 12px
+tests/list/list-item-press.spec.browser.test.ts:303 > mx-list-link-item > repo:RD-269 property 4: a change of the public shape > should move from 50% to null
+tests/list/list-item-press.spec.browser.test.ts:303 > mx-list-link-item with actions > repo:RD-269 property 4: a change of the public shape > should move from 50% to 12px
+tests/list/list-item-press.spec.browser.test.ts:303 > mx-list-link-item with actions > repo:RD-269 property 4: a change of the public shape > should move from 50% to null
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-button-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a set percentage is removed in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-button-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a removed percentage is set again in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-button-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a set percentage is removed in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-button-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a removed percentage is set again in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-link-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a set percentage is removed in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-link-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a removed percentage is set again in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-link-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a set percentage is removed in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-link-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a removed percentage is set again in motion
+tests/list/list-item-press.spec.browser.test.ts:390 > mx-list-button-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a press starts in the motion to 50%
+tests/list/list-item-press.spec.browser.test.ts:390 > mx-list-button-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a press starts in the motion to 50%
+tests/list/list-item-press.spec.browser.test.ts:390 > mx-list-link-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a press starts in the motion to 50%
+tests/list/list-item-press.spec.browser.test.ts:390 > mx-list-link-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a press starts in the motion to 50%
+tests/list/list-item-press.spec.browser.test.ts:416 > mx-list-button-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when the shape changes to 50% in a press
+tests/list/list-item-press.spec.browser.test.ts:416 > mx-list-button-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when the shape changes to 50% in a press
+tests/list/list-item-press.spec.browser.test.ts:416 > mx-list-link-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when the shape changes to 50% in a press
+tests/list/list-item-press.spec.browser.test.ts:416 > mx-list-link-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when the shape changes to 50% in a press
+tests/list/list-item-press.spec.browser.test.ts:440 > mx-list-button-item > repo:RD-164 property 5, repo:RD-269 property 3: the transitions > should transition the corner at rest and pressed and the public percentage on the fast spatial row, and not the corner itself
+tests/list/list-item-press.spec.browser.test.ts:440 > mx-list-button-item with actions > repo:RD-164 property 5, repo:RD-269 property 3: the transitions > should transition the corner at rest and pressed and the public percentage on the fast spatial row, and not the corner itself
+tests/list/list-item-press.spec.browser.test.ts:440 > mx-list-link-item > repo:RD-164 property 5, repo:RD-269 property 3: the transitions > should transition the corner at rest and pressed and the public percentage on the fast spatial row, and not the corner itself
+tests/list/list-item-press.spec.browser.test.ts:440 > mx-list-link-item with actions > repo:RD-164 property 5, repo:RD-269 property 3: the transitions > should transition the corner at rest and pressed and the public percentage on the fast spatial row, and not the corner itself
+
+== no transition of the percentage (firefox): 32 rows fail ==
+tests/list/list-item-press.spec.browser.test.ts:303 > mx-list-button-item > repo:RD-269 property 4: a change of the public shape > should move from 12px to 50%
+tests/list/list-item-press.spec.browser.test.ts:303 > mx-list-button-item > repo:RD-269 property 4: a change of the public shape > should move from 50% to 12px
+tests/list/list-item-press.spec.browser.test.ts:303 > mx-list-button-item > repo:RD-269 property 4: a change of the public shape > should move from 50% to null
+tests/list/list-item-press.spec.browser.test.ts:303 > mx-list-button-item with actions > repo:RD-269 property 4: a change of the public shape > should move from 12px to 50%
+tests/list/list-item-press.spec.browser.test.ts:303 > mx-list-button-item with actions > repo:RD-269 property 4: a change of the public shape > should move from 50% to 12px
+tests/list/list-item-press.spec.browser.test.ts:303 > mx-list-button-item with actions > repo:RD-269 property 4: a change of the public shape > should move from 50% to null
+tests/list/list-item-press.spec.browser.test.ts:303 > mx-list-link-item > repo:RD-269 property 4: a change of the public shape > should move from 12px to 50%
+tests/list/list-item-press.spec.browser.test.ts:303 > mx-list-link-item > repo:RD-269 property 4: a change of the public shape > should move from 50% to 12px
+tests/list/list-item-press.spec.browser.test.ts:303 > mx-list-link-item > repo:RD-269 property 4: a change of the public shape > should move from 50% to null
+tests/list/list-item-press.spec.browser.test.ts:303 > mx-list-link-item with actions > repo:RD-269 property 4: a change of the public shape > should move from 12px to 50%
+tests/list/list-item-press.spec.browser.test.ts:303 > mx-list-link-item with actions > repo:RD-269 property 4: a change of the public shape > should move from 50% to 12px
+tests/list/list-item-press.spec.browser.test.ts:303 > mx-list-link-item with actions > repo:RD-269 property 4: a change of the public shape > should move from 50% to null
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-button-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a set percentage is removed in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-button-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a removed percentage is set again in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-button-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a set percentage is removed in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-button-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a removed percentage is set again in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-link-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a set percentage is removed in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-link-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a removed percentage is set again in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-link-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a set percentage is removed in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-link-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a removed percentage is set again in motion
+tests/list/list-item-press.spec.browser.test.ts:390 > mx-list-button-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a press starts in the motion to 50%
+tests/list/list-item-press.spec.browser.test.ts:390 > mx-list-button-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a press starts in the motion to 50%
+tests/list/list-item-press.spec.browser.test.ts:390 > mx-list-link-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a press starts in the motion to 50%
+tests/list/list-item-press.spec.browser.test.ts:390 > mx-list-link-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a press starts in the motion to 50%
+tests/list/list-item-press.spec.browser.test.ts:416 > mx-list-button-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when the shape changes to 50% in a press
+tests/list/list-item-press.spec.browser.test.ts:416 > mx-list-button-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when the shape changes to 50% in a press
+tests/list/list-item-press.spec.browser.test.ts:416 > mx-list-link-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when the shape changes to 50% in a press
+tests/list/list-item-press.spec.browser.test.ts:416 > mx-list-link-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when the shape changes to 50% in a press
+tests/list/list-item-press.spec.browser.test.ts:440 > mx-list-button-item > repo:RD-164 property 5, repo:RD-269 property 3: the transitions > should transition the corner at rest and pressed and the public percentage on the fast spatial row, and not the corner itself
+tests/list/list-item-press.spec.browser.test.ts:440 > mx-list-button-item with actions > repo:RD-164 property 5, repo:RD-269 property 3: the transitions > should transition the corner at rest and pressed and the public percentage on the fast spatial row, and not the corner itself
+tests/list/list-item-press.spec.browser.test.ts:440 > mx-list-link-item > repo:RD-164 property 5, repo:RD-269 property 3: the transitions > should transition the corner at rest and pressed and the public percentage on the fast spatial row, and not the corner itself
+tests/list/list-item-press.spec.browser.test.ts:440 > mx-list-link-item with actions > repo:RD-164 property 5, repo:RD-269 property 3: the transitions > should transition the corner at rest and pressed and the public percentage on the fast spatial row, and not the corner itself
+
+== no transition of the percentage (webkit): 32 rows fail ==
+tests/list/list-item-press.spec.browser.test.ts:303 > mx-list-button-item > repo:RD-269 property 4: a change of the public shape > should move from 12px to 50%
+tests/list/list-item-press.spec.browser.test.ts:303 > mx-list-button-item > repo:RD-269 property 4: a change of the public shape > should move from 50% to 12px
+tests/list/list-item-press.spec.browser.test.ts:303 > mx-list-button-item > repo:RD-269 property 4: a change of the public shape > should move from 50% to null
+tests/list/list-item-press.spec.browser.test.ts:303 > mx-list-button-item with actions > repo:RD-269 property 4: a change of the public shape > should move from 12px to 50%
+tests/list/list-item-press.spec.browser.test.ts:303 > mx-list-button-item with actions > repo:RD-269 property 4: a change of the public shape > should move from 50% to 12px
+tests/list/list-item-press.spec.browser.test.ts:303 > mx-list-button-item with actions > repo:RD-269 property 4: a change of the public shape > should move from 50% to null
+tests/list/list-item-press.spec.browser.test.ts:303 > mx-list-link-item > repo:RD-269 property 4: a change of the public shape > should move from 12px to 50%
+tests/list/list-item-press.spec.browser.test.ts:303 > mx-list-link-item > repo:RD-269 property 4: a change of the public shape > should move from 50% to 12px
+tests/list/list-item-press.spec.browser.test.ts:303 > mx-list-link-item > repo:RD-269 property 4: a change of the public shape > should move from 50% to null
+tests/list/list-item-press.spec.browser.test.ts:303 > mx-list-link-item with actions > repo:RD-269 property 4: a change of the public shape > should move from 12px to 50%
+tests/list/list-item-press.spec.browser.test.ts:303 > mx-list-link-item with actions > repo:RD-269 property 4: a change of the public shape > should move from 50% to 12px
+tests/list/list-item-press.spec.browser.test.ts:303 > mx-list-link-item with actions > repo:RD-269 property 4: a change of the public shape > should move from 50% to null
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-button-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a set percentage is removed in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-button-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a removed percentage is set again in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-button-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a set percentage is removed in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-button-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a removed percentage is set again in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-link-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a set percentage is removed in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-link-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a removed percentage is set again in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-link-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a set percentage is removed in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-link-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a removed percentage is set again in motion
+tests/list/list-item-press.spec.browser.test.ts:390 > mx-list-button-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a press starts in the motion to 50%
+tests/list/list-item-press.spec.browser.test.ts:390 > mx-list-button-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a press starts in the motion to 50%
+tests/list/list-item-press.spec.browser.test.ts:390 > mx-list-link-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a press starts in the motion to 50%
+tests/list/list-item-press.spec.browser.test.ts:390 > mx-list-link-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a press starts in the motion to 50%
+tests/list/list-item-press.spec.browser.test.ts:416 > mx-list-button-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when the shape changes to 50% in a press
+tests/list/list-item-press.spec.browser.test.ts:416 > mx-list-button-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when the shape changes to 50% in a press
+tests/list/list-item-press.spec.browser.test.ts:416 > mx-list-link-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when the shape changes to 50% in a press
+tests/list/list-item-press.spec.browser.test.ts:416 > mx-list-link-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when the shape changes to 50% in a press
+tests/list/list-item-press.spec.browser.test.ts:440 > mx-list-button-item > repo:RD-164 property 5, repo:RD-269 property 3: the transitions > should transition the corner at rest and pressed and the public percentage on the fast spatial row, and not the corner itself
+tests/list/list-item-press.spec.browser.test.ts:440 > mx-list-button-item with actions > repo:RD-164 property 5, repo:RD-269 property 3: the transitions > should transition the corner at rest and pressed and the public percentage on the fast spatial row, and not the corner itself
+tests/list/list-item-press.spec.browser.test.ts:440 > mx-list-link-item > repo:RD-164 property 5, repo:RD-269 property 3: the transitions > should transition the corner at rest and pressed and the public percentage on the fast spatial row, and not the corner itself
+tests/list/list-item-press.spec.browser.test.ts:440 > mx-list-link-item with actions > repo:RD-164 property 5, repo:RD-269 property 3: the transitions > should transition the corner at rest and pressed and the public percentage on the fast spatial row, and not the corner itself
+
+== no transition of the two numbers (chromium): 60 rows fail ==
+tests/list/list-item-press.spec.browser.test.ts:217 > mx-list-button-item > repo:RD-164 property 5: a press and a change of state > should mix the selection’s transition at rest with the press, with no transition of the corner
+tests/list/list-item-press.spec.browser.test.ts:217 > mx-list-button-item with actions > repo:RD-164 property 5: a press and a change of state > should mix the selection’s transition at rest with the press, with no transition of the corner
+tests/list/list-item-press.spec.browser.test.ts:217 > mx-list-link-item > repo:RD-164 property 5: a press and a change of state > should mix the selection’s transition at rest with the press, with no transition of the corner
+tests/list/list-item-press.spec.browser.test.ts:217 > mx-list-link-item with actions > repo:RD-164 property 5: a press and a change of state > should mix the selection’s transition at rest with the press, with no transition of the corner
+tests/list/list-item-press.spec.browser.test.ts:303 > mx-list-button-item > repo:RD-269 property 4: a change of the public shape > should move from 12px to 50%
+tests/list/list-item-press.spec.browser.test.ts:303 > mx-list-button-item with actions > repo:RD-269 property 4: a change of the public shape > should move from 12px to 50%
+tests/list/list-item-press.spec.browser.test.ts:303 > mx-list-link-item > repo:RD-269 property 4: a change of the public shape > should move from 12px to 50%
+tests/list/list-item-press.spec.browser.test.ts:303 > mx-list-link-item with actions > repo:RD-269 property 4: a change of the public shape > should move from 12px to 50%
+tests/list/list-item-press.spec.browser.test.ts:303 > mx-list-button-item > repo:RD-269 property 4: a change of the public shape > should move from 50% to 12px
+tests/list/list-item-press.spec.browser.test.ts:303 > mx-list-button-item with actions > repo:RD-269 property 4: a change of the public shape > should move from 50% to 12px
+tests/list/list-item-press.spec.browser.test.ts:303 > mx-list-link-item > repo:RD-269 property 4: a change of the public shape > should move from 50% to 12px
+tests/list/list-item-press.spec.browser.test.ts:303 > mx-list-link-item with actions > repo:RD-269 property 4: a change of the public shape > should move from 50% to 12px
+tests/list/list-item-press.spec.browser.test.ts:303 > mx-list-button-item > repo:RD-269 property 4: a change of the public shape > should move from null to 30px
+tests/list/list-item-press.spec.browser.test.ts:303 > mx-list-button-item with actions > repo:RD-269 property 4: a change of the public shape > should move from null to 30px
+tests/list/list-item-press.spec.browser.test.ts:303 > mx-list-link-item > repo:RD-269 property 4: a change of the public shape > should move from null to 30px
+tests/list/list-item-press.spec.browser.test.ts:303 > mx-list-link-item with actions > repo:RD-269 property 4: a change of the public shape > should move from null to 30px
+tests/list/list-item-press.spec.browser.test.ts:303 > mx-list-button-item > repo:RD-269 property 4: a change of the public shape > should move from 30px to null
+tests/list/list-item-press.spec.browser.test.ts:303 > mx-list-button-item with actions > repo:RD-269 property 4: a change of the public shape > should move from 30px to null
+tests/list/list-item-press.spec.browser.test.ts:303 > mx-list-link-item > repo:RD-269 property 4: a change of the public shape > should move from 30px to null
+tests/list/list-item-press.spec.browser.test.ts:303 > mx-list-link-item with actions > repo:RD-269 property 4: a change of the public shape > should move from 30px to null
+tests/list/list-item-press.spec.browser.test.ts:303 > mx-list-button-item > repo:RD-269 property 4: a change of the public shape > should move from 50% to null
+tests/list/list-item-press.spec.browser.test.ts:303 > mx-list-button-item with actions > repo:RD-269 property 4: a change of the public shape > should move from 50% to null
+tests/list/list-item-press.spec.browser.test.ts:303 > mx-list-link-item > repo:RD-269 property 4: a change of the public shape > should move from 50% to null
+tests/list/list-item-press.spec.browser.test.ts:303 > mx-list-link-item with actions > repo:RD-269 property 4: a change of the public shape > should move from 50% to null
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-button-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a set shape is removed in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-button-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a removed shape is set again in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-button-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a set shape is removed in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-button-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a removed shape is set again in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-link-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a set shape is removed in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-link-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a removed shape is set again in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-link-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a set shape is removed in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-link-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a removed shape is set again in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-button-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a set percentage is removed in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-button-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a removed percentage is set again in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-button-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a set percentage is removed in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-button-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a removed percentage is set again in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-link-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a set percentage is removed in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-link-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a removed percentage is set again in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-link-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a set percentage is removed in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-link-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a removed percentage is set again in motion
+tests/list/list-item-press.spec.browser.test.ts:366 > mx-list-button-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when the shape is set in a selection’s motion
+tests/list/list-item-press.spec.browser.test.ts:366 > mx-list-button-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when the shape is set in a selection’s motion
+tests/list/list-item-press.spec.browser.test.ts:366 > mx-list-link-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when the shape is set in a selection’s motion
+tests/list/list-item-press.spec.browser.test.ts:366 > mx-list-link-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when the shape is set in a selection’s motion
+tests/list/list-item-press.spec.browser.test.ts:390 > mx-list-button-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a press starts in the motion to 30px
+tests/list/list-item-press.spec.browser.test.ts:390 > mx-list-button-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a press starts in the motion to 30px
+tests/list/list-item-press.spec.browser.test.ts:390 > mx-list-link-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a press starts in the motion to 30px
+tests/list/list-item-press.spec.browser.test.ts:390 > mx-list-link-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a press starts in the motion to 30px
+tests/list/list-item-press.spec.browser.test.ts:416 > mx-list-button-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when the shape changes to 30px in a press
+tests/list/list-item-press.spec.browser.test.ts:416 > mx-list-button-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when the shape changes to 30px in a press
+tests/list/list-item-press.spec.browser.test.ts:416 > mx-list-link-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when the shape changes to 30px in a press
+tests/list/list-item-press.spec.browser.test.ts:416 > mx-list-link-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when the shape changes to 30px in a press
+tests/list/list-item-press.spec.browser.test.ts:416 > mx-list-button-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when the shape changes to 50% in a press
+tests/list/list-item-press.spec.browser.test.ts:416 > mx-list-button-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when the shape changes to 50% in a press
+tests/list/list-item-press.spec.browser.test.ts:416 > mx-list-link-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when the shape changes to 50% in a press
+tests/list/list-item-press.spec.browser.test.ts:416 > mx-list-link-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when the shape changes to 50% in a press
+tests/list/list-item-press.spec.browser.test.ts:440 > mx-list-button-item > repo:RD-164 property 5, repo:RD-269 property 3: the transitions > should transition the corner at rest and pressed and the public percentage on the fast spatial row, and not the corner itself
+tests/list/list-item-press.spec.browser.test.ts:440 > mx-list-button-item with actions > repo:RD-164 property 5, repo:RD-269 property 3: the transitions > should transition the corner at rest and pressed and the public percentage on the fast spatial row, and not the corner itself
+tests/list/list-item-press.spec.browser.test.ts:440 > mx-list-link-item > repo:RD-164 property 5, repo:RD-269 property 3: the transitions > should transition the corner at rest and pressed and the public percentage on the fast spatial row, and not the corner itself
+tests/list/list-item-press.spec.browser.test.ts:440 > mx-list-link-item with actions > repo:RD-164 property 5, repo:RD-269 property 3: the transitions > should transition the corner at rest and pressed and the public percentage on the fast spatial row, and not the corner itself
+
+== no transition of the two numbers (firefox): 60 rows fail ==
+tests/list/list-item-press.spec.browser.test.ts:217 > mx-list-button-item > repo:RD-164 property 5: a press and a change of state > should mix the selection’s transition at rest with the press, with no transition of the corner
+tests/list/list-item-press.spec.browser.test.ts:217 > mx-list-button-item with actions > repo:RD-164 property 5: a press and a change of state > should mix the selection’s transition at rest with the press, with no transition of the corner
+tests/list/list-item-press.spec.browser.test.ts:217 > mx-list-link-item > repo:RD-164 property 5: a press and a change of state > should mix the selection’s transition at rest with the press, with no transition of the corner
+tests/list/list-item-press.spec.browser.test.ts:217 > mx-list-link-item with actions > repo:RD-164 property 5: a press and a change of state > should mix the selection’s transition at rest with the press, with no transition of the corner
+tests/list/list-item-press.spec.browser.test.ts:303 > mx-list-button-item > repo:RD-269 property 4: a change of the public shape > should move from 12px to 50%
+tests/list/list-item-press.spec.browser.test.ts:303 > mx-list-button-item > repo:RD-269 property 4: a change of the public shape > should move from 50% to 12px
+tests/list/list-item-press.spec.browser.test.ts:303 > mx-list-button-item > repo:RD-269 property 4: a change of the public shape > should move from null to 30px
+tests/list/list-item-press.spec.browser.test.ts:303 > mx-list-button-item > repo:RD-269 property 4: a change of the public shape > should move from 30px to null
+tests/list/list-item-press.spec.browser.test.ts:303 > mx-list-button-item > repo:RD-269 property 4: a change of the public shape > should move from 50% to null
+tests/list/list-item-press.spec.browser.test.ts:303 > mx-list-button-item with actions > repo:RD-269 property 4: a change of the public shape > should move from 12px to 50%
+tests/list/list-item-press.spec.browser.test.ts:303 > mx-list-button-item with actions > repo:RD-269 property 4: a change of the public shape > should move from 50% to 12px
+tests/list/list-item-press.spec.browser.test.ts:303 > mx-list-button-item with actions > repo:RD-269 property 4: a change of the public shape > should move from null to 30px
+tests/list/list-item-press.spec.browser.test.ts:303 > mx-list-button-item with actions > repo:RD-269 property 4: a change of the public shape > should move from 30px to null
+tests/list/list-item-press.spec.browser.test.ts:303 > mx-list-button-item with actions > repo:RD-269 property 4: a change of the public shape > should move from 50% to null
+tests/list/list-item-press.spec.browser.test.ts:303 > mx-list-link-item > repo:RD-269 property 4: a change of the public shape > should move from 12px to 50%
+tests/list/list-item-press.spec.browser.test.ts:303 > mx-list-link-item > repo:RD-269 property 4: a change of the public shape > should move from 50% to 12px
+tests/list/list-item-press.spec.browser.test.ts:303 > mx-list-link-item > repo:RD-269 property 4: a change of the public shape > should move from null to 30px
+tests/list/list-item-press.spec.browser.test.ts:303 > mx-list-link-item > repo:RD-269 property 4: a change of the public shape > should move from 30px to null
+tests/list/list-item-press.spec.browser.test.ts:303 > mx-list-link-item > repo:RD-269 property 4: a change of the public shape > should move from 50% to null
+tests/list/list-item-press.spec.browser.test.ts:303 > mx-list-link-item with actions > repo:RD-269 property 4: a change of the public shape > should move from 12px to 50%
+tests/list/list-item-press.spec.browser.test.ts:303 > mx-list-link-item with actions > repo:RD-269 property 4: a change of the public shape > should move from 50% to 12px
+tests/list/list-item-press.spec.browser.test.ts:303 > mx-list-link-item with actions > repo:RD-269 property 4: a change of the public shape > should move from null to 30px
+tests/list/list-item-press.spec.browser.test.ts:303 > mx-list-link-item with actions > repo:RD-269 property 4: a change of the public shape > should move from 30px to null
+tests/list/list-item-press.spec.browser.test.ts:303 > mx-list-link-item with actions > repo:RD-269 property 4: a change of the public shape > should move from 50% to null
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-button-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a set shape is removed in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-button-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a set percentage is removed in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-button-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a removed shape is set again in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-button-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a removed percentage is set again in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-button-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a set shape is removed in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-button-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a set percentage is removed in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-button-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a removed shape is set again in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-button-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a removed percentage is set again in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-link-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a set shape is removed in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-link-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a set percentage is removed in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-link-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a removed shape is set again in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-link-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a removed percentage is set again in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-link-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a set shape is removed in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-link-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a set percentage is removed in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-link-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a removed shape is set again in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-link-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a removed percentage is set again in motion
+tests/list/list-item-press.spec.browser.test.ts:366 > mx-list-button-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when the shape is set in a selection’s motion
+tests/list/list-item-press.spec.browser.test.ts:366 > mx-list-button-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when the shape is set in a selection’s motion
+tests/list/list-item-press.spec.browser.test.ts:366 > mx-list-link-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when the shape is set in a selection’s motion
+tests/list/list-item-press.spec.browser.test.ts:366 > mx-list-link-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when the shape is set in a selection’s motion
+tests/list/list-item-press.spec.browser.test.ts:390 > mx-list-button-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a press starts in the motion to 30px
+tests/list/list-item-press.spec.browser.test.ts:390 > mx-list-button-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a press starts in the motion to 30px
+tests/list/list-item-press.spec.browser.test.ts:390 > mx-list-link-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a press starts in the motion to 30px
+tests/list/list-item-press.spec.browser.test.ts:390 > mx-list-link-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a press starts in the motion to 30px
+tests/list/list-item-press.spec.browser.test.ts:416 > mx-list-button-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when the shape changes to 30px in a press
+tests/list/list-item-press.spec.browser.test.ts:416 > mx-list-button-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when the shape changes to 50% in a press
+tests/list/list-item-press.spec.browser.test.ts:416 > mx-list-button-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when the shape changes to 30px in a press
+tests/list/list-item-press.spec.browser.test.ts:416 > mx-list-button-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when the shape changes to 50% in a press
+tests/list/list-item-press.spec.browser.test.ts:416 > mx-list-link-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when the shape changes to 30px in a press
+tests/list/list-item-press.spec.browser.test.ts:416 > mx-list-link-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when the shape changes to 50% in a press
+tests/list/list-item-press.spec.browser.test.ts:416 > mx-list-link-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when the shape changes to 30px in a press
+tests/list/list-item-press.spec.browser.test.ts:416 > mx-list-link-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when the shape changes to 50% in a press
+tests/list/list-item-press.spec.browser.test.ts:440 > mx-list-button-item > repo:RD-164 property 5, repo:RD-269 property 3: the transitions > should transition the corner at rest and pressed and the public percentage on the fast spatial row, and not the corner itself
+tests/list/list-item-press.spec.browser.test.ts:440 > mx-list-button-item with actions > repo:RD-164 property 5, repo:RD-269 property 3: the transitions > should transition the corner at rest and pressed and the public percentage on the fast spatial row, and not the corner itself
+tests/list/list-item-press.spec.browser.test.ts:440 > mx-list-link-item > repo:RD-164 property 5, repo:RD-269 property 3: the transitions > should transition the corner at rest and pressed and the public percentage on the fast spatial row, and not the corner itself
+tests/list/list-item-press.spec.browser.test.ts:440 > mx-list-link-item with actions > repo:RD-164 property 5, repo:RD-269 property 3: the transitions > should transition the corner at rest and pressed and the public percentage on the fast spatial row, and not the corner itself
+
+== no transition of the two numbers (webkit): 60 rows fail ==
+tests/list/list-item-press.spec.browser.test.ts:217 > mx-list-button-item > repo:RD-164 property 5: a press and a change of state > should mix the selection’s transition at rest with the press, with no transition of the corner
+tests/list/list-item-press.spec.browser.test.ts:303 > mx-list-button-item > repo:RD-269 property 4: a change of the public shape > should move from 12px to 50%
+tests/list/list-item-press.spec.browser.test.ts:303 > mx-list-button-item > repo:RD-269 property 4: a change of the public shape > should move from 50% to 12px
+tests/list/list-item-press.spec.browser.test.ts:303 > mx-list-button-item > repo:RD-269 property 4: a change of the public shape > should move from null to 30px
+tests/list/list-item-press.spec.browser.test.ts:303 > mx-list-button-item > repo:RD-269 property 4: a change of the public shape > should move from 30px to null
+tests/list/list-item-press.spec.browser.test.ts:303 > mx-list-button-item > repo:RD-269 property 4: a change of the public shape > should move from 50% to null
+tests/list/list-item-press.spec.browser.test.ts:303 > mx-list-button-item with actions > repo:RD-269 property 4: a change of the public shape > should move from 12px to 50%
+tests/list/list-item-press.spec.browser.test.ts:303 > mx-list-button-item with actions > repo:RD-269 property 4: a change of the public shape > should move from 50% to 12px
+tests/list/list-item-press.spec.browser.test.ts:303 > mx-list-button-item with actions > repo:RD-269 property 4: a change of the public shape > should move from null to 30px
+tests/list/list-item-press.spec.browser.test.ts:303 > mx-list-button-item with actions > repo:RD-269 property 4: a change of the public shape > should move from 30px to null
+tests/list/list-item-press.spec.browser.test.ts:303 > mx-list-button-item with actions > repo:RD-269 property 4: a change of the public shape > should move from 50% to null
+tests/list/list-item-press.spec.browser.test.ts:303 > mx-list-link-item > repo:RD-269 property 4: a change of the public shape > should move from 12px to 50%
+tests/list/list-item-press.spec.browser.test.ts:303 > mx-list-link-item > repo:RD-269 property 4: a change of the public shape > should move from 50% to 12px
+tests/list/list-item-press.spec.browser.test.ts:303 > mx-list-link-item > repo:RD-269 property 4: a change of the public shape > should move from null to 30px
+tests/list/list-item-press.spec.browser.test.ts:303 > mx-list-link-item > repo:RD-269 property 4: a change of the public shape > should move from 30px to null
+tests/list/list-item-press.spec.browser.test.ts:303 > mx-list-link-item > repo:RD-269 property 4: a change of the public shape > should move from 50% to null
+tests/list/list-item-press.spec.browser.test.ts:303 > mx-list-link-item with actions > repo:RD-269 property 4: a change of the public shape > should move from 12px to 50%
+tests/list/list-item-press.spec.browser.test.ts:303 > mx-list-link-item with actions > repo:RD-269 property 4: a change of the public shape > should move from 50% to 12px
+tests/list/list-item-press.spec.browser.test.ts:303 > mx-list-link-item with actions > repo:RD-269 property 4: a change of the public shape > should move from null to 30px
+tests/list/list-item-press.spec.browser.test.ts:303 > mx-list-link-item with actions > repo:RD-269 property 4: a change of the public shape > should move from 30px to null
+tests/list/list-item-press.spec.browser.test.ts:303 > mx-list-link-item with actions > repo:RD-269 property 4: a change of the public shape > should move from 50% to null
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-button-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a set shape is removed in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-button-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a set percentage is removed in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-button-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a removed shape is set again in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-button-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a removed percentage is set again in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-button-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a set shape is removed in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-button-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a set percentage is removed in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-button-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a removed shape is set again in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-button-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a removed percentage is set again in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-link-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a set shape is removed in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-link-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a set percentage is removed in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-link-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a removed shape is set again in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-link-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a removed percentage is set again in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-link-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a set shape is removed in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-link-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a set percentage is removed in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-link-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a removed shape is set again in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-link-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a removed percentage is set again in motion
+tests/list/list-item-press.spec.browser.test.ts:366 > mx-list-button-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when the shape is set in a selection’s motion
+tests/list/list-item-press.spec.browser.test.ts:366 > mx-list-button-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when the shape is set in a selection’s motion
+tests/list/list-item-press.spec.browser.test.ts:366 > mx-list-link-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when the shape is set in a selection’s motion
+tests/list/list-item-press.spec.browser.test.ts:366 > mx-list-link-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when the shape is set in a selection’s motion
+tests/list/list-item-press.spec.browser.test.ts:390 > mx-list-button-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a press starts in the motion to 30px
+tests/list/list-item-press.spec.browser.test.ts:390 > mx-list-button-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a press starts in the motion to 30px
+tests/list/list-item-press.spec.browser.test.ts:390 > mx-list-link-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a press starts in the motion to 30px
+tests/list/list-item-press.spec.browser.test.ts:390 > mx-list-link-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a press starts in the motion to 30px
+tests/list/list-item-press.spec.browser.test.ts:416 > mx-list-button-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when the shape changes to 30px in a press
+tests/list/list-item-press.spec.browser.test.ts:416 > mx-list-button-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when the shape changes to 50% in a press
+tests/list/list-item-press.spec.browser.test.ts:416 > mx-list-button-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when the shape changes to 30px in a press
+tests/list/list-item-press.spec.browser.test.ts:416 > mx-list-button-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when the shape changes to 50% in a press
+tests/list/list-item-press.spec.browser.test.ts:416 > mx-list-link-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when the shape changes to 30px in a press
+tests/list/list-item-press.spec.browser.test.ts:416 > mx-list-link-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when the shape changes to 50% in a press
+tests/list/list-item-press.spec.browser.test.ts:416 > mx-list-link-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when the shape changes to 30px in a press
+tests/list/list-item-press.spec.browser.test.ts:416 > mx-list-link-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when the shape changes to 50% in a press
+tests/list/list-item-press.spec.browser.test.ts:440 > mx-list-button-item > repo:RD-164 property 5, repo:RD-269 property 3: the transitions > should transition the corner at rest and pressed and the public percentage on the fast spatial row, and not the corner itself
+tests/list/list-item-press.spec.browser.test.ts:440 > mx-list-button-item with actions > repo:RD-164 property 5, repo:RD-269 property 3: the transitions > should transition the corner at rest and pressed and the public percentage on the fast spatial row, and not the corner itself
+tests/list/list-item-press.spec.browser.test.ts:440 > mx-list-link-item > repo:RD-164 property 5, repo:RD-269 property 3: the transitions > should transition the corner at rest and pressed and the public percentage on the fast spatial row, and not the corner itself
+tests/list/list-item-press.spec.browser.test.ts:440 > mx-list-link-item with actions > repo:RD-164 property 5, repo:RD-269 property 3: the transitions > should transition the corner at rest and pressed and the public percentage on the fast spatial row, and not the corner itself
+tests/list/list-item-press.spec.browser.test.ts:217 > mx-list-button-item with actions > repo:RD-164 property 5: a press and a change of state > should mix the selection’s transition at rest with the press, with no transition of the corner
+tests/list/list-item-press.spec.browser.test.ts:217 > mx-list-link-item > repo:RD-164 property 5: a press and a change of state > should mix the selection’s transition at rest with the press, with no transition of the corner
+tests/list/list-item-press.spec.browser.test.ts:217 > mx-list-link-item with actions > repo:RD-164 property 5: a press and a change of state > should mix the selection’s transition at rest with the press, with no transition of the corner
+
+== the percentage not in the sum (chromium): 20 rows fail ==
+tests/list/list-item-press.spec.browser.test.ts:256 > mx-list-button-item > repo:RD-269 properties 1 and 5: the public shape > should draw a --md-list-item-container-shape of 50% at every press value
+tests/list/list-item-press.spec.browser.test.ts:256 > mx-list-button-item with actions > repo:RD-269 properties 1 and 5: the public shape > should draw a --md-list-item-container-shape of 50% at every press value
+tests/list/list-item-press.spec.browser.test.ts:256 > mx-list-link-item > repo:RD-269 properties 1 and 5: the public shape > should draw a --md-list-item-container-shape of 50% at every press value
+tests/list/list-item-press.spec.browser.test.ts:256 > mx-list-link-item with actions > repo:RD-269 properties 1 and 5: the public shape > should draw a --md-list-item-container-shape of 50% at every press value
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-button-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a set percentage is removed in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-button-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a set percentage is removed in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-link-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a set percentage is removed in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-link-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a set percentage is removed in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-button-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a removed percentage is set again in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-button-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a removed percentage is set again in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-link-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a removed percentage is set again in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-link-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a removed percentage is set again in motion
+tests/list/list-item-press.spec.browser.test.ts:390 > mx-list-button-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a press starts in the motion to 50%
+tests/list/list-item-press.spec.browser.test.ts:390 > mx-list-button-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a press starts in the motion to 50%
+tests/list/list-item-press.spec.browser.test.ts:390 > mx-list-link-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a press starts in the motion to 50%
+tests/list/list-item-press.spec.browser.test.ts:390 > mx-list-link-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a press starts in the motion to 50%
+tests/list/list-item-press.spec.browser.test.ts:416 > mx-list-button-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when the shape changes to 50% in a press
+tests/list/list-item-press.spec.browser.test.ts:416 > mx-list-button-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when the shape changes to 50% in a press
+tests/list/list-item-press.spec.browser.test.ts:416 > mx-list-link-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when the shape changes to 50% in a press
+tests/list/list-item-press.spec.browser.test.ts:416 > mx-list-link-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when the shape changes to 50% in a press
+
+== the percentage not in the sum (firefox): 20 rows fail ==
+tests/list/list-item-press.spec.browser.test.ts:256 > mx-list-button-item > repo:RD-269 properties 1 and 5: the public shape > should draw a --md-list-item-container-shape of 50% at every press value
+tests/list/list-item-press.spec.browser.test.ts:256 > mx-list-button-item with actions > repo:RD-269 properties 1 and 5: the public shape > should draw a --md-list-item-container-shape of 50% at every press value
+tests/list/list-item-press.spec.browser.test.ts:256 > mx-list-link-item > repo:RD-269 properties 1 and 5: the public shape > should draw a --md-list-item-container-shape of 50% at every press value
+tests/list/list-item-press.spec.browser.test.ts:256 > mx-list-link-item with actions > repo:RD-269 properties 1 and 5: the public shape > should draw a --md-list-item-container-shape of 50% at every press value
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-button-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a set percentage is removed in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-button-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a removed percentage is set again in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-button-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a set percentage is removed in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-button-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a removed percentage is set again in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-link-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a set percentage is removed in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-link-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a removed percentage is set again in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-link-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a set percentage is removed in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-link-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a removed percentage is set again in motion
+tests/list/list-item-press.spec.browser.test.ts:390 > mx-list-button-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a press starts in the motion to 50%
+tests/list/list-item-press.spec.browser.test.ts:390 > mx-list-button-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a press starts in the motion to 50%
+tests/list/list-item-press.spec.browser.test.ts:390 > mx-list-link-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a press starts in the motion to 50%
+tests/list/list-item-press.spec.browser.test.ts:390 > mx-list-link-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a press starts in the motion to 50%
+tests/list/list-item-press.spec.browser.test.ts:416 > mx-list-button-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when the shape changes to 50% in a press
+tests/list/list-item-press.spec.browser.test.ts:416 > mx-list-button-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when the shape changes to 50% in a press
+tests/list/list-item-press.spec.browser.test.ts:416 > mx-list-link-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when the shape changes to 50% in a press
+tests/list/list-item-press.spec.browser.test.ts:416 > mx-list-link-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when the shape changes to 50% in a press
+
+== the percentage not in the sum (webkit): 20 rows fail ==
+tests/list/list-item-press.spec.browser.test.ts:256 > mx-list-button-item > repo:RD-269 properties 1 and 5: the public shape > should draw a --md-list-item-container-shape of 50% at every press value
+tests/list/list-item-press.spec.browser.test.ts:256 > mx-list-button-item with actions > repo:RD-269 properties 1 and 5: the public shape > should draw a --md-list-item-container-shape of 50% at every press value
+tests/list/list-item-press.spec.browser.test.ts:256 > mx-list-link-item > repo:RD-269 properties 1 and 5: the public shape > should draw a --md-list-item-container-shape of 50% at every press value
+tests/list/list-item-press.spec.browser.test.ts:256 > mx-list-link-item with actions > repo:RD-269 properties 1 and 5: the public shape > should draw a --md-list-item-container-shape of 50% at every press value
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-button-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a set percentage is removed in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-button-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a removed percentage is set again in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-button-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a set percentage is removed in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-button-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a removed percentage is set again in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-link-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a set percentage is removed in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-link-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a removed percentage is set again in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-link-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a set percentage is removed in motion
+tests/list/list-item-press.spec.browser.test.ts:343 > mx-list-link-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a removed percentage is set again in motion
+tests/list/list-item-press.spec.browser.test.ts:390 > mx-list-button-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a press starts in the motion to 50%
+tests/list/list-item-press.spec.browser.test.ts:390 > mx-list-button-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a press starts in the motion to 50%
+tests/list/list-item-press.spec.browser.test.ts:390 > mx-list-link-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a press starts in the motion to 50%
+tests/list/list-item-press.spec.browser.test.ts:390 > mx-list-link-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when a press starts in the motion to 50%
+tests/list/list-item-press.spec.browser.test.ts:416 > mx-list-button-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when the shape changes to 50% in a press
+tests/list/list-item-press.spec.browser.test.ts:416 > mx-list-button-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when the shape changes to 50% in a press
+tests/list/list-item-press.spec.browser.test.ts:416 > mx-list-link-item > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when the shape changes to 50% in a press
+tests/list/list-item-press.spec.browser.test.ts:416 > mx-list-link-item with actions > repo:RD-269 property 4: a change of the public shape > should go on from the drawn corner when the shape changes to 50% in a press
+
+== a division in place of the arctangent, in the buttons (chromium): 7 rows fail ==
+tests/button/button.override.spec.browser.test.ts:105 > repo:RD-268: a percentage in a public length of mx-button > should draw 0px for --md-button-leading-space: 10% in padding-inline-start
+tests/button/button.override.spec.browser.test.ts:105 > repo:RD-268: a percentage in a public length of mx-button > should draw 0px for --md-button-trailing-space: 10% in padding-inline-end
+tests/button/button.override.spec.browser.test.ts:105 > repo:RD-268: a percentage in a public length of mx-button > should draw 0px for --md-button-leading-space: calc(10% + 4px) in padding-inline-start
+tests/button/button.override.spec.browser.test.ts:105 > repo:RD-268: a percentage in a public length of mx-button > should draw 0px for --md-button-trailing-space: calc(10% + 4px) in padding-inline-end
+tests/button/button.override.spec.browser.test.ts:105 > repo:RD-268: a percentage in a public length of mx-button > should draw 0px for --md-button-container-height: 50% in border-top-left-radius
+tests/button-group/button-group.spec.browser.test.ts:324 > repo:RD-268: a percentage in --md-button-group-inner-corner-size > should draw inner corners of 0px for 50%
+tests/button-group/button-group.spec.browser.test.ts:324 > repo:RD-268: a percentage in --md-button-group-inner-corner-size > should draw inner corners of 0px for calc(10% + 4px)
+
+== a division in place of the arctangent, in the buttons (firefox): 0 rows fail ==
+
+== a division in place of the arctangent, in the buttons (webkit): 0 rows fail ==
+
+== a division in place of the arctangent, in the list items (chromium): 4 rows fail ==
+tests/list/list-item-press.spec.browser.test.ts:256 > mx-list-button-item > repo:RD-269 properties 1 and 5: the public shape > should draw a --md-list-item-container-shape of 50% at every press value
+tests/list/list-item-press.spec.browser.test.ts:256 > mx-list-button-item with actions > repo:RD-269 properties 1 and 5: the public shape > should draw a --md-list-item-container-shape of 50% at every press value
+tests/list/list-item-press.spec.browser.test.ts:256 > mx-list-link-item > repo:RD-269 properties 1 and 5: the public shape > should draw a --md-list-item-container-shape of 50% at every press value
+tests/list/list-item-press.spec.browser.test.ts:256 > mx-list-link-item with actions > repo:RD-269 properties 1 and 5: the public shape > should draw a --md-list-item-container-shape of 50% at every press value
+
+== a division in place of the arctangent, in the list items (firefox): 0 rows fail ==
+
+== a division in place of the arctangent, in the list items (webkit): 0 rows fail ==
+
+== the numbers of the buttons not rounded (chromium): 0 rows fail ==
+
+== the numbers of the buttons not rounded (firefox): 15 rows fail ==
+tests/button-group/button-group.spec.browser.test.ts:183 > mx-connected-button-group medium visual contract > should render a selected first button as a pill
+tests/button-group/button-group.spec.browser.test.ts:183 > mx-connected-button-group medium visual contract > should render a selected middle button as a pill
+tests/button-group/button-group.spec.browser.test.ts:183 > mx-connected-button-group medium visual contract > should render a selected last button as a pill
+tests/button-group/button-group.spec.browser.test.ts:270 > mx-connected-button-group medium visual contract > should render a selected first button as a pill in a square group
+tests/button-group/button-group.spec.browser.test.ts:280 > mx-connected-button-group medium visual contract > should render a selected button as a pill with the inner-corner override set
+tests/button-group/button-group.spec.browser.test.ts:183 > mx-connected-button-group large visual contract > should render a selected first button as a pill
+tests/button-group/button-group.spec.browser.test.ts:183 > mx-connected-button-group large visual contract > should render a selected middle button as a pill
+tests/button-group/button-group.spec.browser.test.ts:183 > mx-connected-button-group large visual contract > should render a selected last button as a pill
+tests/button-group/button-group.spec.browser.test.ts:270 > mx-connected-button-group large visual contract > should render a selected first button as a pill in a square group
+tests/button-group/button-group.spec.browser.test.ts:280 > mx-connected-button-group large visual contract > should render a selected button as a pill with the inner-corner override set
+tests/button-group/button-group.spec.browser.test.ts:183 > mx-connected-button-group xlarge visual contract > should render a selected first button as a pill
+tests/button-group/button-group.spec.browser.test.ts:183 > mx-connected-button-group xlarge visual contract > should render a selected middle button as a pill
+tests/button-group/button-group.spec.browser.test.ts:183 > mx-connected-button-group xlarge visual contract > should render a selected last button as a pill
+tests/button-group/button-group.spec.browser.test.ts:270 > mx-connected-button-group xlarge visual contract > should render a selected first button as a pill in a square group
+tests/button-group/button-group.spec.browser.test.ts:280 > mx-connected-button-group xlarge visual contract > should render a selected button as a pill with the inner-corner override set
+
+== the numbers of the buttons not rounded (webkit): 0 rows fail ==
+
+== no limit of the length in the list items (chromium): 0 rows fail ==
+
+== no limit of the length in the list items (firefox): 4 rows fail ==
+tests/list/list-item-press.spec.browser.test.ts:282 > mx-list-button-item > repo:RD-269 property 1: a public shape longer than the item > should draw full corners for calc(infinity * 1px)
+tests/list/list-item-press.spec.browser.test.ts:282 > mx-list-button-item with actions > repo:RD-269 property 1: a public shape longer than the item > should draw full corners for calc(infinity * 1px)
+tests/list/list-item-press.spec.browser.test.ts:282 > mx-list-link-item > repo:RD-269 property 1: a public shape longer than the item > should draw full corners for calc(infinity * 1px)
+tests/list/list-item-press.spec.browser.test.ts:282 > mx-list-link-item with actions > repo:RD-269 property 1: a public shape longer than the item > should draw full corners for calc(infinity * 1px)
+
+== no limit of the length in the list items (webkit): 0 rows fail ==
+
+== no limit of the inner corner in the group (chromium): 0 rows fail ==
+
+== no limit of the inner corner in the group (firefox): 1 rows fail ==
+tests/button-group/button-group.spec.browser.test.ts:311 > repo:RD-268: a long --md-button-group-inner-corner-size > should draw full inner corners for calc(infinity * 1px)
+
+== no limit of the inner corner in the group (webkit): 0 rows fail ==
+
+== the margin of the icon button without 1px (chromium): 11 rows fail ==
+tests/toolbar/docked-toolbar.spec.browser.test.ts:95 > mx-docked-toolbar box > ltr > should put the first and the last target at its leading and trailing spaces, with equal spaces between, when spaced
+tests/toolbar/docked-toolbar.spec.browser.test.ts:95 > mx-docked-toolbar box > rtl > should put the first and the last target at its leading and trailing spaces, with equal spaces between, when spaced
+tests/toolbar/docked-toolbar.spec.browser.test.ts:121 > mx-docked-toolbar box > ltr > should keep its minimum spacing between targets when its items overflow it
+tests/toolbar/docked-toolbar.spec.browser.test.ts:121 > mx-docked-toolbar box > rtl > should keep its minimum spacing between targets when its items overflow it
+tests/toolbar/docked-toolbar.spec.browser.test.ts:136 > mx-docked-toolbar box > ltr > should put its targets its maximum spacing apart, with equal distances to both edges, when centered
+tests/toolbar/docked-toolbar.spec.browser.test.ts:136 > mx-docked-toolbar box > rtl > should put its targets its maximum spacing apart, with equal distances to both edges, when centered
+tests/toolbar/floating-toolbar.spec.browser.test.ts:94 > mx-floating-toolbar container > horizontal, ltr > should be as wide as its content and as tall as the set's horizontal height
+tests/toolbar/floating-toolbar.spec.browser.test.ts:94 > mx-floating-toolbar container > horizontal, rtl > should be as wide as its content and as tall as the set's horizontal height
+tests/toolbar/floating-toolbar.spec.browser.test.ts:120 > mx-floating-toolbar container > horizontal, ltr > should put its first and last targets at its leading and trailing spaces, and its between space between targets
+tests/toolbar/floating-toolbar.spec.browser.test.ts:120 > mx-floating-toolbar container > horizontal, rtl > should put its first and last targets at its leading and trailing spaces, and its between space between targets
+tests/toolbar/floating-toolbar.spec.browser.test.ts:257 > mx-floating-toolbar spaces between targets > horizontal > should give each box under the target half the difference on each side, and the wide one none
+
+== the margin of the icon button without 1px (firefox): 11 rows fail ==
+tests/toolbar/docked-toolbar.spec.browser.test.ts:95 > mx-docked-toolbar box > ltr > should put the first and the last target at its leading and trailing spaces, with equal spaces between, when spaced
+tests/toolbar/docked-toolbar.spec.browser.test.ts:121 > mx-docked-toolbar box > ltr > should keep its minimum spacing between targets when its items overflow it
+tests/toolbar/docked-toolbar.spec.browser.test.ts:121 > mx-docked-toolbar box > rtl > should keep its minimum spacing between targets when its items overflow it
+tests/toolbar/docked-toolbar.spec.browser.test.ts:136 > mx-docked-toolbar box > ltr > should put its targets its maximum spacing apart, with equal distances to both edges, when centered
+tests/toolbar/docked-toolbar.spec.browser.test.ts:136 > mx-docked-toolbar box > rtl > should put its targets its maximum spacing apart, with equal distances to both edges, when centered
+tests/toolbar/docked-toolbar.spec.browser.test.ts:95 > mx-docked-toolbar box > rtl > should put the first and the last target at its leading and trailing spaces, with equal spaces between, when spaced
+tests/toolbar/floating-toolbar.spec.browser.test.ts:94 > mx-floating-toolbar container > horizontal, ltr > should be as wide as its content and as tall as the set's horizontal height
+tests/toolbar/floating-toolbar.spec.browser.test.ts:94 > mx-floating-toolbar container > horizontal, rtl > should be as wide as its content and as tall as the set's horizontal height
+tests/toolbar/floating-toolbar.spec.browser.test.ts:120 > mx-floating-toolbar container > horizontal, ltr > should put its first and last targets at its leading and trailing spaces, and its between space between targets
+tests/toolbar/floating-toolbar.spec.browser.test.ts:120 > mx-floating-toolbar container > horizontal, rtl > should put its first and last targets at its leading and trailing spaces, and its between space between targets
+tests/toolbar/floating-toolbar.spec.browser.test.ts:257 > mx-floating-toolbar spaces between targets > horizontal > should give each box under the target half the difference on each side, and the wide one none
+
+== the margin of the icon button without 1px (webkit): 11 rows fail ==
+tests/toolbar/docked-toolbar.spec.browser.test.ts:95 > mx-docked-toolbar box > ltr > should put the first and the last target at its leading and trailing spaces, with equal spaces between, when spaced
+tests/toolbar/docked-toolbar.spec.browser.test.ts:95 > mx-docked-toolbar box > rtl > should put the first and the last target at its leading and trailing spaces, with equal spaces between, when spaced
+tests/toolbar/docked-toolbar.spec.browser.test.ts:121 > mx-docked-toolbar box > ltr > should keep its minimum spacing between targets when its items overflow it
+tests/toolbar/docked-toolbar.spec.browser.test.ts:121 > mx-docked-toolbar box > rtl > should keep its minimum spacing between targets when its items overflow it
+tests/toolbar/docked-toolbar.spec.browser.test.ts:136 > mx-docked-toolbar box > ltr > should put its targets its maximum spacing apart, with equal distances to both edges, when centered
+tests/toolbar/docked-toolbar.spec.browser.test.ts:136 > mx-docked-toolbar box > rtl > should put its targets its maximum spacing apart, with equal distances to both edges, when centered
+tests/toolbar/floating-toolbar.spec.browser.test.ts:94 > mx-floating-toolbar container > horizontal, ltr > should be as wide as its content and as tall as the set's horizontal height
+tests/toolbar/floating-toolbar.spec.browser.test.ts:120 > mx-floating-toolbar container > horizontal, ltr > should put its first and last targets at its leading and trailing spaces, and its between space between targets
+tests/toolbar/floating-toolbar.spec.browser.test.ts:120 > mx-floating-toolbar container > horizontal, rtl > should put its first and last targets at its leading and trailing spaces, and its between space between targets
+tests/toolbar/floating-toolbar.spec.browser.test.ts:94 > mx-floating-toolbar container > horizontal, rtl > should be as wide as its content and as tall as the set's horizontal height
+tests/toolbar/floating-toolbar.spec.browser.test.ts:257 > mx-floating-toolbar spaces between targets > horizontal > should give each box under the target half the difference on each side, and the wide one none
+
+== a syntax that is a constant (chromium): 1 rows fail ==
+tests/registered-lengths.node.test.ts:34 > repo:RD-265 property 1: the registered syntaxes > should register no custom property as a length, nor by a syntax that this row cannot read
+
+After the recheck of #1204 (reviewer-6), with main at d9f161b2d merged: the limit gone from one of the list items' two numbers, in both rules
+of the sheet. list-item-press.spec, in Firefox only, which alone has the fault.
+
+== no limit of the resting number, in the list items (firefox): 4 rows fail ==
+Tests  4 failed | 99 passed (103)
+tests/list/list-item-press.spec.browser.test.ts:282 > mx-list-button-item > repo:RD-269 property 1: a public shape longer than the item > should draw full corners for calc(infinity * 1px), at rest and pressed
+tests/list/list-item-press.spec.browser.test.ts:282 > mx-list-button-item with actions > repo:RD-269 property 1: a public shape longer than the item > should draw full corners for calc(infinity * 1px), at rest and pressed
+tests/list/list-item-press.spec.browser.test.ts:282 > mx-list-link-item > repo:RD-269 property 1: a public shape longer than the item > should draw full corners for calc(infinity * 1px), at rest and pressed
+tests/list/list-item-press.spec.browser.test.ts:282 > mx-list-link-item with actions > repo:RD-269 property 1: a public shape longer than the item > should draw full corners for calc(infinity * 1px), at rest and pressed
+AssertionError: expected -22877300 to be greater than 1232
+
+== no limit of the pressed number, in the list items (firefox): 4 rows fail ==
+Tests  4 failed | 99 passed (103)
+tests/list/list-item-press.spec.browser.test.ts:282 > mx-list-button-item > repo:RD-269 property 1: a public shape longer than the item > should draw full corners for calc(infinity * 1px), at rest and pressed
+tests/list/list-item-press.spec.browser.test.ts:282 > mx-list-button-item with actions > repo:RD-269 property 1: a public shape longer than the item > should draw full corners for calc(infinity * 1px), at rest and pressed
+tests/list/list-item-press.spec.browser.test.ts:282 > mx-list-link-item > repo:RD-269 property 1: a public shape longer than the item > should draw full corners for calc(infinity * 1px), at rest and pressed
+tests/list/list-item-press.spec.browser.test.ts:282 > mx-list-link-item with actions > repo:RD-269 property 1: a public shape longer than the item > should draw full corners for calc(infinity * 1px), at rest and pressed
+AssertionError: expected -22877300 to be greater than 1232

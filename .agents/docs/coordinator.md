@@ -54,6 +54,14 @@ Ask the owner about goals, scope, priorities and product tradeoffs. Route techni
 
 Keep durable results in their owning repository records, using qualified addresses such as `drag:DRD-13` or `repo:RD-1`. Do not create another decision ledger or import another project's identifier scheme. The work queue is not one: it holds what is next and whom it waits on, never a decision or a reason. Stop at an owner decision, a lack-of-progress checkpoint or the authorized completion boundary. Starting another phase and releasing each require authorization. A merge is armed as [Arm a pull request](#arm-a-pull-request) says, or is the owner's.
 
+## When the owner pauses the work
+
+**A pause stops only the handing out of tasks.** Each session finishes the task that it has, and you wait for the returns. Don't interrupt a session, and don't ask it to save its work and stop.
+
+- **During the pause,** verify each return, and note it with the step that follows it. Send no task until the owner says that the work goes on.
+- **A pull request that is ready may still be armed,** because arming gives no session a task.
+- **A shutdown is another case.** Only when the owner says that he stops the container or the machine, ask each busy session to commit and push what it has, and tell him when all of them have.
+
 ## Questions from the role sessions
 
 **A role session sends you its question and goes on with the rest of its task** ([`AGENTS.md` §Questions](../../AGENTS.md#questions)). For each question:

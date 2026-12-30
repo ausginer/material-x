@@ -22,6 +22,15 @@ dev:
 preview *ARGS:
     astro preview {{ ARGS }}
 
+# Build the site with a page of each project and serve it: open
+# `/material-x/projects/drag/`, whose links lead to the other three. The pages
+# are `tests/fixture/project-page.astro`, and no deployed build has them
+# (`repo:RD-277`). It reads material-x's build: build that package first. The
+# build takes about two minutes.
+projects *ARGS:
+    SITE_PROJECT_PAGE="$PWD/tests/fixture/project-page.astro" astro build --outDir tests/fixture/dist/projects
+    astro preview --outDir tests/fixture/dist/projects {{ ARGS }}
+
 # Write `roadmap-reading.json` from the public `Work queue` board, for the
 # entries of `roadmap.json` (`repo:RD-169` property 3). No credential is
 # needed. Commit its diff in a pull request.

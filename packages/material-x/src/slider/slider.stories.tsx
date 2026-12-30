@@ -15,7 +15,7 @@ const STACK_STYLES: CSSProperties = {
 };
 
 const meta: Meta = {
-  title: 'Slider',
+  title: 'Selection/Slider',
   decorators: [
     (Component: () => JSX.Element): JSX.Element => (
       <div style={STACK_STYLES}>

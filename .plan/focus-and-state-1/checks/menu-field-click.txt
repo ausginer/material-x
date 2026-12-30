@@ -1,0 +1,85 @@
+A field inside mx-menu that has the focus when an item is clicked: readings by the
+architect, 2026-12-28, for #1170 and repo:RD-263
+
+In Playwright's Chromium, Firefox and WebKit on Linux, at 16e9a14ae ("head") and with
+probes/menu-item-focus.patch.txt ("ruled"), where the menu moves focus only when an item
+has it. The probes are probes/menu-field-click.browser.test.ts.txt, in which Enter in the
+field calls the item's click(), and the implementer's
+probes/menu-canceled-mousedown.browser.test.ts.txt, whose readings at head are in
+canceled-mousedown.txt. tests/menu/menu.browser.test.ts passes with the patch in each engine.
+
+"at" is the focus that the click's listener finds, "act" the focus at the end, after the
+dialog in the case with one, "open" whether the menu is open, and "log" the blur events of
+the element that had the focus. The patch isn't a design.
+
+== head, chromium
+
+chromium Enter in a field of the menu clicks an item, cancel | {"at":"button#b","act":"mx-menu-item#i2","open":true,"log":["blur"]}
+chromium Enter in a field of the menu clicks an item, nothing | {"at":"button#b","act":"button#b","open":false,"log":["blur"]}
+chromium Enter in a field of the menu clicks an item, dialog | {"at":"button#b","act":"button#b","open":false,"log":["blur"]}
+
+== head, firefox
+
+firefox Enter in a field of the menu clicks an item, cancel | {"at":"button#b","act":"mx-menu-item#i2","open":true,"log":["blur"]}
+firefox Enter in a field of the menu clicks an item, nothing | {"at":"button#b","act":"button#b","open":false,"log":["blur"]}
+firefox Enter in a field of the menu clicks an item, dialog | {"at":"button#b","act":"button#b","open":false,"log":["blur"]}
+
+== head, webkit
+
+webkit Enter in a field of the menu clicks an item, cancel | {"at":"button#b","act":"mx-menu-item#i2","open":true,"log":["blur"]}
+webkit Enter in a field of the menu clicks an item, nothing | {"at":"button#b","act":"button#b","open":false,"log":["blur"]}
+webkit Enter in a field of the menu clicks an item, dialog | {"at":"button#b","act":"button#b","open":false,"log":["blur"]}
+
+== ruled, chromium
+
+chromium Enter in a field of the menu clicks an item, cancel | {"at":"input#inner","act":"input#inner","open":true,"log":[]}
+chromium Enter in a field of the menu clicks an item, nothing | {"at":"input#inner","act":"button#b","open":false,"log":["blur"]}
+chromium Enter in a field of the menu clicks an item, dialog | {"at":"input#inner","act":"body","open":false,"log":["blur"]}
+chromium cancelClick=true focus=i1 cancelDown=true | {"at":"button#b","act":"mx-menu-item#i1","open":true,"log":["blur"]}
+chromium cancelClick=true focus=i1 cancelDown=false | {"at":"button#b","act":"mx-menu-item#i2","open":true,"log":["blur"]}
+chromium cancelClick=true focus=inner cancelDown=true | {"at":"input#inner","act":"input#inner","open":true,"log":[]}
+chromium cancelClick=true focus=inner cancelDown=false | {"at":"button#b","act":"mx-menu-item#i2","open":true,"log":["blur"]}
+chromium cancelClick=true focus=outer cancelDown=true | {"at":"input#outer","act":"input#outer","open":true,"log":[]}
+chromium cancelClick=true focus=outer cancelDown=false | {"at":"button#b","act":"mx-menu-item#i2","open":true,"log":["blur"]}
+chromium cancelClick=false focus=i1 cancelDown=true | {"at":"button#b","act":"button#b","open":false,"log":["blur"]}
+chromium cancelClick=false focus=i1 cancelDown=false | {"at":"button#b","act":"button#b","open":false,"log":["blur"]}
+chromium cancelClick=false focus=inner cancelDown=true | {"at":"input#inner","act":"button#b","open":false,"log":["blur"]}
+chromium cancelClick=false focus=inner cancelDown=false | {"at":"button#b","act":"button#b","open":false,"log":["blur"]}
+chromium cancelClick=false focus=outer cancelDown=true | {"at":"input#outer","act":"input#outer","open":false,"log":[]}
+chromium cancelClick=false focus=outer cancelDown=false | {"at":"button#b","act":"button#b","open":false,"log":["blur"]}
+
+== ruled, firefox
+
+firefox Enter in a field of the menu clicks an item, cancel | {"at":"input#inner","act":"input#inner","open":true,"log":[]}
+firefox Enter in a field of the menu clicks an item, nothing | {"at":"input#inner","act":"button#b","open":false,"log":["blur"]}
+firefox Enter in a field of the menu clicks an item, dialog | {"at":"input#inner","act":"body","open":false,"log":["blur"]}
+firefox cancelClick=true focus=i1 cancelDown=true | {"at":"button#b","act":"mx-menu-item#i1","open":true,"log":["blur"]}
+firefox cancelClick=true focus=i1 cancelDown=false | {"at":"button#b","act":"mx-menu-item#i2","open":true,"log":["blur"]}
+firefox cancelClick=true focus=inner cancelDown=true | {"at":"input#inner","act":"input#inner","open":true,"log":[]}
+firefox cancelClick=true focus=inner cancelDown=false | {"at":"button#b","act":"mx-menu-item#i2","open":true,"log":["blur"]}
+firefox cancelClick=true focus=outer cancelDown=true | {"at":"input#outer","act":"input#outer","open":true,"log":[]}
+firefox cancelClick=true focus=outer cancelDown=false | {"at":"button#b","act":"mx-menu-item#i2","open":true,"log":["blur"]}
+firefox cancelClick=false focus=i1 cancelDown=true | {"at":"button#b","act":"button#b","open":false,"log":["blur"]}
+firefox cancelClick=false focus=i1 cancelDown=false | {"at":"button#b","act":"button#b","open":false,"log":["blur"]}
+firefox cancelClick=false focus=inner cancelDown=true | {"at":"input#inner","act":"button#b","open":false,"log":["blur"]}
+firefox cancelClick=false focus=inner cancelDown=false | {"at":"button#b","act":"button#b","open":false,"log":["blur"]}
+firefox cancelClick=false focus=outer cancelDown=true | {"at":"input#outer","act":"input#outer","open":false,"log":[]}
+firefox cancelClick=false focus=outer cancelDown=false | {"at":"button#b","act":"button#b","open":false,"log":["blur"]}
+
+== ruled, webkit
+
+webkit Enter in a field of the menu clicks an item, cancel | {"at":"input#inner","act":"input#inner","open":true,"log":[]}
+webkit Enter in a field of the menu clicks an item, nothing | {"at":"input#inner","act":"button#b","open":false,"log":["blur"]}
+webkit Enter in a field of the menu clicks an item, dialog | {"at":"input#inner","act":"body","open":false,"log":["blur"]}
+webkit cancelClick=true focus=i1 cancelDown=true | {"at":"button#b","act":"mx-menu-item#i1","open":true,"log":["blur"]}
+webkit cancelClick=true focus=i1 cancelDown=false | {"at":"button#b","act":"mx-menu-item#i2","open":true,"log":["blur"]}
+webkit cancelClick=true focus=inner cancelDown=true | {"at":"input#inner","act":"input#inner","open":true,"log":[]}
+webkit cancelClick=true focus=inner cancelDown=false | {"at":"button#b","act":"mx-menu-item#i2","open":true,"log":["blur"]}
+webkit cancelClick=true focus=outer cancelDown=true | {"at":"input#outer","act":"input#outer","open":true,"log":[]}
+webkit cancelClick=true focus=outer cancelDown=false | {"at":"button#b","act":"mx-menu-item#i2","open":true,"log":["blur"]}
+webkit cancelClick=false focus=i1 cancelDown=true | {"at":"button#b","act":"button#b","open":false,"log":["blur"]}
+webkit cancelClick=false focus=i1 cancelDown=false | {"at":"button#b","act":"button#b","open":false,"log":["blur"]}
+webkit cancelClick=false focus=inner cancelDown=true | {"at":"input#inner","act":"button#b","open":false,"log":["blur"]}
+webkit cancelClick=false focus=inner cancelDown=false | {"at":"button#b","act":"button#b","open":false,"log":["blur"]}
+webkit cancelClick=false focus=outer cancelDown=true | {"at":"input#outer","act":"input#outer","open":false,"log":[]}
+webkit cancelClick=false focus=outer cancelDown=false | {"at":"button#b","act":"button#b","open":false,"log":["blur"]}

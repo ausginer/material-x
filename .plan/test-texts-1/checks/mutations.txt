@@ -1,0 +1,128 @@
+== the texts of planned and not started in each other's place: exit 1, source unchanged during the run: true
+vitest run -c vitest.config.ts tests/rows/roadmap.node.test.ts --no-color
+
+ RUN  v5.1.0 /workspaces/worktrees/e/packages/site
+
+ ❯ |rows| tests/rows/roadmap.node.test.ts (42 tests | 1 failed) 18977ms
+   ❯ #1231: the statuses' texts (1)
+     × should give each status its own text in the legend 12ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |rows| tests/rows/roadmap.node.test.ts:407 > #1231: the statuses' texts > should give each status its own text in the legend
+AssertionError: expected [ [ 'available', 'available' ], …(3) ] to deeply equal [ [ 'available', 'available' ], …(3) ]
+
+- Expected
++ Received
+
+@@ -7,12 +7,12 @@
+      "in-progress",
+      "in progress",
+    ],
+    [
+      "planned",
+-     "planned",
++     "not started",
+    ],
+    [
+      "not-started",
+-     "not started",
++     "planned",
+    ],
+  ]
+
+ ❯ tests/rows/roadmap.node.test.ts:420:7
+    418|         text(item),
+    419|       ]),
+    420|     ).toEqual([
+       |       ^
+    421|       ['available', 'available'],
+    422|       ['in-progress', 'in progress'],
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 41 passed (42)
+   Start at  17:10:03
+   Duration  378.26s (tests 96%, import 3%, transform 1%)
+
+error: recipe `test` failed on line 46 with exit code 1
+
+== the texts of available and in progress in each other's place: exit 1, source unchanged during the run: true
+vitest run -c vitest.config.ts tests/rows/roadmap.node.test.ts --no-color
+
+ RUN  v5.1.0 /workspaces/worktrees/e/packages/site
+
+ ❯ |rows| tests/rows/roadmap.node.test.ts (42 tests | 2 failed) 18275ms
+   ❯ RM5: the components' status (4)
+     × should count the available components over 34, and those in progress 13ms
+   ❯ #1231: the statuses' texts (1)
+     × should give each status its own text in the legend 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |rows| tests/rows/roadmap.node.test.ts:389 > RM5: the components' status > should count the available components over 34, and those in progress
+AssertionError: expected [ '32/34', '2' ] to deeply equal [ '2/34', '32' ]
+
+- Expected
++ Received
+
+  [
+-   "2/34",
+-   "32",
++   "32/34",
++   "2",
+  ]
+
+ ❯ tests/rows/roadmap.node.test.ts:396:39
+    394|         glyphs.filter((glyph) => glyph.endsWith(`: ${status}`)).length;
+    395|
+    396|       expect([available, inProgress]).toEqual([
+       |                                       ^
+    397|         `${count('available')}/34`,
+    398|         String(count('in progress')),
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |rows| tests/rows/roadmap.node.test.ts:407 > #1231: the statuses' texts > should give each status its own text in the legend
+AssertionError: expected [ Array(4) ] to deeply equal [ [ 'available', 'available' ], …(3) ]
+
+- Expected
++ Received
+
+@@ -1,13 +1,13 @@
+  [
+    [
+      "available",
+-     "available",
++     "in progress",
+    ],
+    [
+      "in-progress",
+-     "in progress",
++     "available",
+    ],
+    [
+      "planned",
+      "planned",
+    ],
+
+ ❯ tests/rows/roadmap.node.test.ts:420:7
+    418|         text(item),
+    419|       ]),
+    420|     ).toEqual([
+       |       ^
+    421|       ['available', 'available'],
+    422|       ['in-progress', 'in progress'],
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 40 passed (42)
+   Start at  17:16:23
+   Duration  305.65s (tests 95%, import 4%)
+
+error: recipe `test` failed on line 46 with exit code 1
+

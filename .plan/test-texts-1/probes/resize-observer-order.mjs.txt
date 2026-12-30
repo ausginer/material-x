@@ -1,0 +1,58 @@
+import { chromium, firefox, webkit } from 'playwright';
+const CASES = {
+  'keeps observing, resized before the call': { before: (o, a) => { a.style.width = '50px'; } },
+  'keeps observing, resized after the call': { after: (o, a) => { a.style.width = '50px'; } },
+  'disconnects and observes again before the call': { before: (o, a) => { o.disconnect(); o.observe(a); } },
+  'disconnects and observes again after the call': { after: (o, a) => { o.disconnect(); o.observe(a); } },
+  'unobserves and observes again after the call': { after: (o, a) => { o.unobserve(a); o.observe(a); } },
+  'observes the same element again after the call': { after: (o, a) => { o.observe(a); } },
+  'observes one more element after the call': { after: (o, a, b) => { o.observe(b); } },
+  'observes a first element after the call': { idle: true, after: (o, a) => { o.observe(a); } },
+  'has no size change to report': {},
+  'resized by an earlier observer callback in the frame': { chain: true },
+  'created after the call': { late: true },
+};
+const run = async ({ name, before, after, idle, chain, late, inFrame }) => {
+  const f = (s) => (s ? eval('(' + s + ')') : () => {});
+  document.body.innerHTML = '<div><div id="a" style="width:100px;height:10px"></div><div id="b" style="width:100px;height:10px"></div></div>';
+  const [a, b] = ['a', 'b'].map((id) => document.getElementById(id));
+  const log = [];
+  const frame = () => new Promise((r) => requestAnimationFrame(r));
+  let first;
+  if (chain) { first = new ResizeObserver(() => { if (first.armed) a.style.width = '70px'; }); first.observe(b); }
+  const make = () => new ResizeObserver(() => log.push('other'));
+  let other = late ? null : make();
+  if (other && !idle) other.observe(a);
+  await frame(); await frame();
+  await new Promise((r) => setTimeout(r));
+  if (inFrame) await frame();
+  log.length = 0;
+  if (chain) { first.armed = true; b.style.width = '50px'; }
+  f(before)(other, a, b);
+  const helper = new Promise((resolve) => {
+    const o = new ResizeObserver(() => { o.disconnect(); resolve(); });
+    o.observe(document.documentElement);
+  }).then(() => log.push('helper resolved'));
+  if (late) { other = make(); other.observe(a); }
+  f(after)(other, a, b);
+  let next = false;
+  requestAnimationFrame(() => log.push('| next frame'));
+  await helper; await frame(); await frame();
+  other.disconnect(); first?.disconnect();
+  return log.join(', ');
+};
+for (const type of [chromium, firefox, webkit]) {
+  const browser = await type.launch();
+  const page = await browser.newPage();
+  console.log('== ' + type.name() + ' ' + browser.version());
+  for (const inFrame of [true, false]) {
+    console.log(inFrame ? '-- called in an animation frame callback' : '-- called in a task');
+    for (const [name, c] of Object.entries(CASES)) {
+      const arg = { name, inFrame, idle: c.idle, chain: c.chain, late: c.late, before: c.before?.toString(), after: c.after?.toString() };
+      const seen = new Set();
+      for (let i = 0; i < 5; i += 1) seen.add(await page.evaluate(run, arg));
+      console.log(name + ': ' + [...seen].join(' / '));
+    }
+  }
+  await browser.close();
+}

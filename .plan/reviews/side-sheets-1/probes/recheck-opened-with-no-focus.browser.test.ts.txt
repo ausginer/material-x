@@ -1,0 +1,34 @@
+import '../../src/text-field/text-field.ts';
+import { afterEach, describe, it } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import { clickCentre, nextFrame } from '../browser.ts';
+import { createSheet, open, start } from './side-sheet.fixtures.ts';
+const out = (name: string, value: unknown) => { console.log('PROBE|' + server.browser + '|' + name + '|' + JSON.stringify(value)); };
+const nameOf = (e: Element | null) => e ? e.localName + (e.id ? '#' + e.id : '') : null;
+const wait = async (ms: number) => { await new Promise((r) => { setTimeout(r, ms); }); };
+afterEach(async () => { await commands.pointerRelease().catch(() => {}); document.body.replaceChildren(); });
+const tally = (list: readonly string[]) => Object.fromEntries([...new Set(list)].map((v) => [v, list.filter((x) => x === v).length]));
+describe.each(['show()', 'show({ initial: true })'])('opened by %s', (how) => {
+  for (const where of ['a button of the page', 'nothing']) for (const kind of ['frame', 'mx-text-field'])
+    it([where, kind].join(), async () => {
+      const r: string[] = [];
+      for (let i = 0; i < 6; i += 1) {
+        const frame = document.createElement('iframe'); frame.style.cssText = 'inline-size: 200px; block-size: 60px; border: 0;';
+        frame.srcdoc = '<!doctype html><style>* { margin: 0; box-sizing: border-box; } input { inline-size: 200px; block-size: 60px; }</style><input value="abcdef">';
+        const field = document.createElement('mx-text-field'); field.value = 'abcdef';
+        const loaded = new Promise((x) => { frame.addEventListener('load', x); });
+        const sheet = await createSheet({ content: [kind === 'frame' ? frame : field] }); if (kind === 'frame') await loaded;
+        if (where === 'nothing') sheet.opener.blur();
+        if (how === 'show()') await open(sheet, false); else { sheet.host.show({ initial: true }); await nextFrame(); }
+        const input = kind === 'frame' ? frame.contentDocument!.querySelector('input')! : field.shadowRoot!.querySelector('input')!;
+        await clickCentre(kind === 'frame' ? frame : field); input.setSelectionRange(3, 3); await wait(50);
+        const before = input.matches(':focus');
+        start(sheet, true); await nextFrame(); await wait(50);
+        const kept = input.matches(':focus');
+        await userEvent.keyboard('X'); await wait(50);
+        r.push('before ' + before + ', kept ' + kept + ', page ' + nameOf(document.activeElement) + ', ' + input.value);
+        sheet.host.close(); sheet.row.remove(); await nextFrame();
+      }
+      out(['press in the ' + kind, 'opened by ' + how, 'focus before on ' + where, 'to modal'].join(', '), tally(r));
+    });
+});

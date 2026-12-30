@@ -1,0 +1,31 @@
+import { describe, it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import '../../src/fab/fab.ts';
+import '../../src/icon/icon.ts';
+import '../../src/navigation/navigation-rail.ts';
+import { centreOf, nextFrame } from '../browser.ts';
+const r = (n: number) => Math.round(n * 10) / 10;
+const host = (fab: Element) => fab.shadowRoot!.querySelector<HTMLElement>('.host')!;
+describe('review', { tags: ['playwright'], timeout: 240000 }, () => {
+  it('slow reversal', async () => {
+    for (const rail of [false, true]) for (const lv of [false, true]) for (const at of [100, 400, 900]) for (const [a, b] of [['closed', 'open'], ['open', 'closed']] as const) {
+      const box = document.createElement('div');
+      box.innerHTML = (rail ? '<mx-navigation-rail expanded>' : '') + '<mx-fab ' + (rail ? 'slot="fab" ' : '') + 'size="large" extended="' + a + '" style="--md-fab-unfold-duration:3s;--md-fab-level:3"><mx-icon slot="icon">add</mx-icon>Compose</mx-fab>' + (rail ? '</mx-navigation-rail>' : '');
+      document.body.append(box);
+      const fab = box.querySelector('mx-fab')!;
+      const read = () => [host(fab).getBoundingClientRect().width, Number.parseFloat(getComputedStyle(host(fab)).paddingLeft)] as const;
+      await nextFrame(); await nextFrame();
+      if (lv) await commands.pointerMove(...centreOf(host(fab)), 1);
+      fab.setAttribute('extended', b);
+      const t0 = performance.now();
+      while (performance.now() - t0 < at) await nextFrame();
+      const w0 = read(); const f0 = performance.now();
+      fab.setAttribute('extended', a);
+      const w1 = read();
+      let last = w1, step = 0, pstep = 0, ms = 0, n = 0, prev = performance.now();
+      while (performance.now() - f0 < 3200) { await nextFrame(); const w = read(); const now = performance.now(); const d = Math.abs(w[0] - last[0]); if (d > step) { step = d; ms = now - prev; } pstep = Math.max(pstep, Math.abs(w[1] - last[1])); last = w; prev = now; n++; }
+      console.log('PROBE ' + server.browser + ' | slow rail ' + rail + ' hover ' + lv + ' ' + a + '>' + b + ' reversed at ' + at + ' | ' + JSON.stringify({ before: w0.map(r), justAfter: w1.map(r), maxFrameStep: r(step), inMs: r(ms), padStep: r(pstep), frames: n, end: last.map(r) }));
+      box.remove(); await commands.pointerMove(700, 500, 1);
+    }
+  });
+});

@@ -78,6 +78,7 @@ export default class FilterChip extends FilterChipConstructor {
     const target = root.querySelector<HTMLButtonElement>('.host')!;
     useChipBehavior(
       this,
+      root,
       target,
       root.querySelector<HTMLElement>('.ripple')!,
       root.querySelector<HTMLSlotElement>('.icon')!,

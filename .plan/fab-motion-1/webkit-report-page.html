@@ -1,0 +1,84 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>
+  Transitions jump to their end while a registered custom property moves
+</title>
+<style>
+  @property --n {
+    syntax: '<number>';
+    inherits: false;
+    initial-value: 0;
+  }
+
+  .box {
+    --size: 100px;
+    --constant: 10px;
+    --n: 0;
+    block-size: 30px;
+    margin-block: 10px;
+    background: teal;
+  }
+
+  .on {
+    --size: 300px;
+  }
+
+  .on.moves {
+    --n: 1;
+  }
+
+  #a,
+  #b {
+    inline-size: var(--size);
+    transition:
+      inline-size 2s linear,
+      --n 2s linear;
+  }
+
+  #c,
+  #d {
+    width: 100px;
+    padding: var(--constant);
+    margin-left: var(--size);
+    transition:
+      margin-left 2s linear,
+      --n 2s linear;
+  }
+
+  #e {
+    width: var(--size);
+    transition:
+      width 2s linear,
+      --n 2s linear;
+  }
+</style>
+<p>
+  A, B and E grow from 100px to 300px in 2 s. C and D move their left margin
+  from 100px to 300px. In B, D and E, --n moves too.
+</p>
+<div id="a" class="box"></div>
+<div id="b" class="box moves"></div>
+<div id="c" class="box"></div>
+<div id="d" class="box moves"></div>
+<div id="e" class="box moves"></div>
+<pre id="out"></pre>
+<script>
+  const boxes = document.querySelectorAll('.box');
+  const moving = (box) =>
+    Math.round(
+      parseFloat(
+        getComputedStyle(box)['cd'.includes(box.id) ? 'marginLeft' : 'width'],
+      ),
+    );
+
+  boxes.forEach(moving);
+  boxes.forEach((box) => box.classList.add('on'));
+  setTimeout(() => {
+    document.getElementById('out').textContent = [...boxes]
+      .map(
+        (box) =>
+          `${box.id.toUpperCase()}: ${moving(box)}px after 1 s, expected about 200px`,
+      )
+      .join('\n');
+  }, 1000);
+</script>

@@ -1,0 +1,33 @@
+import { afterEach, it, vi } from 'vitest';
+import { server, userEvent } from 'vitest/browser';
+import '../../src/fab-menu/fab-menu.ts';
+import '../../src/icon/icon.ts';
+import '../../src/dialog/dialog.ts';
+import { nextFrame } from '../browser.ts';
+import { TAB } from '../focus-indicator.ts';
+import { CORNER, markup, partsOf, render, open, isOpen, settle, type FABMenuParts } from './fab-menu.fixtures.ts';
+import { deepActiveElement } from '../tooltip/tooltip.fixtures.ts';
+const out = (id: string, v: unknown) => { console.log('PROBE ' + server.browser + ' ' + id + ' ' + JSON.stringify(v)); };
+const wait = async (ms: number) => await new Promise((q) => { setTimeout(q, ms); });
+const foc = (p: FABMenuParts) => { const d = deepActiveElement(); return d === p.fab ? 'fab' : p.buttons.includes(d as HTMLButtonElement) ? 'item' + p.buttons.indexOf(d as HTMLButtonElement) : (d as HTMLElement | null)?.id || d?.localName; };
+const end = (p: FABMenuParts, n?: object) => ({ open: isOpen(p), focus: foc(p), expanded: p.fab.getAttribute('aria-expanded'), ...n });
+const fake = () => vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+afterEach(() => { vi.useRealTimers(); });
+const count = (p: FABMenuParts) => { const n = { fab: 0 }; p.fab.addEventListener('click', () => n.fab++); return n; };
+/* K1: each key with no task of the click run, and which events the FAB gets uncanceled. */
+for (const key of ['{Enter}', ' ', TAB, '{Escape}', 'a', '{ArrowDown}', '{Home}', '{F5x}'].slice(0, 7)) it('K1 ' + key, async () => {
+  const p = await render(); await open(p); p.items[1]!.addEventListener('click', (e) => { e.preventDefault(); }); p.items[1]!.focus(); fake(); await userEvent.keyboard('{Enter>}'); await userEvent.keyboard('{/Enter}');
+  const n = count(p); const seen: string[] = []; for (const t of ['keydown', 'keypress', 'keyup']) document.addEventListener(t, (e) => { seen.push(t + (e.defaultPrevented ? '-canceled' : '')); }, { once: true });
+  await userEvent.keyboard(key); const a = end(p, n); vi.runAllTimers(); vi.useRealTimers(); await wait(30); out('K1 ' + key, { seen, before: a, after: end(p) });
+});
+/* K2: after it, the FAB takes keys again: canceled, then Shift+Tab back to the FAB and Enter / Space. */
+for (const key of ['{Enter}', ' ']) it('K2 ' + key, async () => { const p = await render(); await open(p); p.items[0]!.addEventListener('click', (e) => { e.preventDefault(); }); p.items[0]!.focus(); await userEvent.keyboard('{Enter}'); await wait(50); const a = end(p); p.fab.focus(); await userEvent.keyboard(key); await wait(50); const b = end(p); await userEvent.keyboard(key); await wait(50); out('K2 ' + key, { a, b, c: end(p) }); });
+/* K3: the FAB menu leaves the page in the listener and comes back; the item leaves; the listener throws. */
+it('K3 removed', async () => { const p = await render(); await open(p); p.items[0]!.addEventListener('click', () => { p.menu.remove(); }); p.items[0]!.focus(); await userEvent.keyboard('{Enter}'); await wait(50); document.body.append(p.menu); await nextFrame(); const a = end(p); p.fab.focus(); await userEvent.keyboard('{Enter}'); await wait(50); out('K3 removed', { a, b: end(p) }); });
+it('K3 item removed', async () => { const p = await render(); await open(p); p.items[0]!.addEventListener('click', (e) => { e.preventDefault(); p.items[0]!.remove(); }); p.items[0]!.focus(); await userEvent.keyboard('{Enter}'); await wait(50); const a = end(p); await userEvent.keyboard('{Enter}'); await wait(50); out('K3 item removed', { a, b: end(p) }); });
+/* K4: two clicks before a task: the second on another item; then a key. */
+it('K4', async () => { const p = await render(); await open(p); const got: string[] = []; for (const [i, e] of p.items.entries()) e.addEventListener('click', (ev) => { got.push('i' + i); ev.preventDefault(); }); p.items[0]!.focus(); fake(); p.items[0]!.click(); p.items[1]!.click(); await userEvent.keyboard('{Enter}'); const a = end(p); vi.runAllTimers(); vi.useRealTimers(); await wait(30); out('K4', { got, a, b: end(p) }); });
+/* K5: a dialog from the listener, native and mx-dialog: its keys work at once and focus comes back. */
+for (const [n, html] of [['dialog', '<dialog id="d"><button id="ok">OK</button></dialog>'], ['mx-dialog', '<mx-dialog id="d"><button id="ok" slot="actions">OK</button></mx-dialog>']] as const) it('K5 ' + n, async () => { const p = await render(markup() + html); await open(p); const d = document.querySelector<any>('#d')!; let ok = 0; document.querySelector('#ok')!.addEventListener('click', () => { ok += 1; }); p.items[0]!.addEventListener('click', () => { if (d.showModal) d.showModal(); else d.open = true; document.querySelector<HTMLElement>('#ok')!.focus(); }); p.items[0]!.focus(); fake(); await userEvent.keyboard('{Enter>}'); await userEvent.keyboard('{/Enter}'); await userEvent.keyboard('{Enter}'); const a = { ok, ...end(p) }; vi.runAllTimers(); vi.useRealTimers(); await wait(50); await userEvent.keyboard('{Escape}'); await wait(600); out('K5 ' + n, { a, b: end(p) }); });
+/* K6: an ordinary click by Enter with a second Enter before its tasks, then after them. */
+it('K6', async () => { const p = await render(); await open(p); p.items[0]!.focus(); fake(); await userEvent.keyboard('{Enter}'); await userEvent.keyboard('{Enter}'); const a = end(p); vi.runAllTimers(); vi.useRealTimers(); await wait(500); const b = end(p); await userEvent.keyboard('{Enter}'); await wait(50); out('K6', { a, b, c: end(p) }); });

@@ -1,0 +1,58 @@
+== material-x, chromium: tests/tabs and tests/navigation
+ Test Files  13 passed (13)
+      Tests  481 passed (481)
+== material-x, firefox: tests/tabs and tests/navigation
+ Test Files  13 passed (13)
+      Tests  471 passed | 10 skipped (481)
+== material-x, webkit: tests/tabs and tests/navigation
+ Test Files  13 passed (13)
+      Tests  466 passed | 15 skipped (481)
+== the site, chromium: snapshot*, components, code-card, output, chrome
+ Test Files  7 passed (7)
+      Tests  483 passed (483)
+== the site, firefox: the rows of #1173 and #1174
+ Test Files  2 passed (2)
+      Tests  7 passed | 287 skipped (294)
+== the site, webkit: the rows of #1173 and #1174
+ Test Files  2 passed (2)
+      Tests  7 passed | 287 skipped (294)
+
+#### After the feature proof, the repair on main at 994d493ea
+
+== the site, types: 0 errors
+== the site, chromium: snapshot-fixture, components, tests/snapshot
+ Test Files  3 passed (3)
+      Tests  331 passed (331)
+== the site, firefox: snapshot-fixture, components
+ Test Files  2 passed (2)
+      Tests  293 passed | 4 skipped (297)
+== the site, webkit: snapshot-fixture, components
+ Test Files  2 passed (2)
+      Tests  293 passed | 4 skipped (297)
+
+#### After the feature proof, at cf51a8f73
+
+== material-x chromium
+ Test Files  6 passed (6)
+      Tests  407 passed (407)
+== material-x firefox
+ Test Files  6 passed (6)
+      Tests  394 passed | 13 skipped (407)
+== material-x webkit
+ Test Files  6 passed (6)
+      Tests  389 passed | 18 skipped (407)
+tsrs -p tsconfig.json --noEmit
+oxlint src/tabs/TabsCore.ts tests/tabs/tabs.browser.test.ts
+eslint --flag unstable_native_nodejs_ts_config -c eslint.config.ts src/tabs/TabsCore.ts tests/tabs/tabs.browser.test.ts
+== site chromium
+ Test Files  2 passed (2)
+      Tests  7 passed | 290 skipped (297)
+== site firefox
+ Test Files  2 passed (2)
+      Tests  7 passed | 290 skipped (297)
+== site webkit
+ Test Files  2 passed (2)
+      Tests  7 passed | 290 skipped (297)
+== site chromium rows/snapshot
+ Test Files  1 passed (1)
+      Tests  68 passed (68)

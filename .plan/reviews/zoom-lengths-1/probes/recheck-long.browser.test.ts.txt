@@ -1,0 +1,15 @@
+import { it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import { ACT, S } from './zz-fp-common.ts';
+import { mountZoomed, pressAt } from './zoom.fixtures.ts';
+it('long shape in a press',{timeout:100000},async()=>{
+ const out:Record<string,unknown>={};
+ for(const t of ['mx-list-button-item','mx-list-link-item']) for(const a of ['',ACT]) for(const v of ['9999px','calc(infinity * 1px)']) for(const ms of [0,50,139,400]){
+  await commands.pointerMove(1200,700,1);
+  const f=await mountZoomed('<mx-list style="width:200px"><'+t+' href="#a" style="'+S+':'+v+'">Label'+a+'</'+t+'></mx-list>',1); const e=f.querySelector<HTMLElement>(t)!;
+  await pressAt(f,e,ms); const b=a?e:e.shadowRoot!.querySelector('.host')!; out[[t+(a?' actions':''),v,ms].join(' | ')]=getComputedStyle(b).borderTopLeftRadius+' press '+getComputedStyle(b).getPropertyValue('--_press'); await commands.pointerRelease(); f.remove(); }
+ // nested: an item with actions in an outer item's actions, whose own shape is of the other kind
+ const f=await mountZoomed('<mx-list style="width:300px"><mx-list-link-item href="#a" style="'+S+':30px">A<mx-list-button-item slot="actions" style="'+S+':50%">B'+ACT+'</mx-list-button-item></mx-list-link-item></mx-list>',1);
+ out['nested 30px > 50%']=getComputedStyle(f.querySelector('mx-list-button-item')!).borderTopLeftRadius; f.remove();
+ await commands.writeFile('./zz-out/long-'+server.browser+'-'+import.meta.env['VITE_ZZ']+'.json',JSON.stringify(out));
+});

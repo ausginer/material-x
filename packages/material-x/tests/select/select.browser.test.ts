@@ -223,6 +223,42 @@ afterEach(async () => {
   window.scrollTo(0, 0);
 });
 
+describe('mx-select whose menu a dialog closes (#1169)', () => {
+  it.each([
+    ['showModal', 'at once', async () => {}],
+    ['showModal', 'after a frame', nextPaint],
+    ['show', 'at once', async () => {}],
+    ['show', 'after a frame', nextPaint],
+  ] as const)(
+    'should say that its menu is closed under and after a dialog of %s(), %s, and open on a press then',
+    async (method, _, wait) => {
+      const select = createSelect();
+      const dialog = document.createElement('dialog');
+      // Away from the field, which `show()` leaves open to a press.
+      dialog.style.cssText = 'inset: auto 0 0 auto; margin: 0';
+      dialog.innerHTML = '<button>OK</button>';
+      document.body.append(dialog);
+      await press(fieldOf(select));
+
+      expect(readMenuState(select)).toEqual(openStateOf(select));
+
+      await wait();
+      dialog[method]();
+
+      await expect.poll(() => readMenuState(select)).toEqual(CLOSED);
+
+      dialog.close();
+      await nextPaint();
+
+      expect(readMenuState(select)).toEqual(CLOSED);
+
+      await press(fieldOf(select));
+
+      expect(readMenuState(select)).toEqual(openStateOf(select));
+    },
+  );
+});
+
 describe('mx-select value', () => {
   it('should show the label of the option whose value it has', () => {
     const select = createSelect({ value: 'Banana' });

@@ -1,10 +1,8 @@
-import '../button/icon-button.ts';
 import {
   transfer,
   useAttributes,
 } from '@ydinjs/core/controllers/useAttributes.js';
 import { useImplicitSubmission } from '@ydinjs/core/controllers/useImplicitSubmission.js';
-import '../icon/icon.ts';
 import textFieldTemplate from './text-field.tpl.html' with { type: 'html' };
 import { input, TextFieldCore } from './TextFieldCore.ts';
 
@@ -47,6 +45,9 @@ export type {
  * sanitization of the text, and doesn't validate.
  * @attr {"text"|"numeric"|"tel"|"search"|"url"|"decimal"|"email"|"none"} inputmode -
  * Virtual keyboard hint.
+ * @attr {"enter"|"done"|"go"|"next"|"previous"|"search"|"send"} enterkeyhint -
+ * What the Enter key of an on-screen keyboard shows. It doesn't change what
+ * Enter does, so `next` doesn't move the focus.
  * @attr {boolean} outlined - Enables outlined style.
  * @attr {boolean} disabled - Disables interaction and form participation.
  * @attr {string} name - Name submitted with form data.

@@ -1,0 +1,36 @@
+import { it } from 'vitest';
+import { server, userEvent } from 'vitest/browser';
+import '../src/button/button.ts';
+import '../src/text-field/text-field.ts';
+import '../src/tooltip/rich-tooltip.ts';
+import { clickCentre, nextFrame } from './browser.ts';
+
+/* When mx-rich-tooltip moves focus at the click of an action, and what follows. */
+const wait = async (ms: number) => await new Promise((r) => { setTimeout(r, ms); });
+const $ = <T extends HTMLElement = any>(s: string) => document.querySelector<T>(s)!;
+const name = (e: any) => (e ? e.localName + (e.id ? '#' + e.id : '') : null);
+const act = () => name(document.activeElement);
+const tip = () => $('#t').open as boolean;
+const out = (id: string, value: unknown) => { console.log('PROBE ' + server.browser + ' | ' + id + ' ' + JSON.stringify(value)); };
+const ACTION = '<mx-button id="a" slot="action" color="text">Open</mx-button>';
+const html = (kind: string, action = ACTION, anchor = '<button id="b">b</button>', text = 'Text') => '<input id="x"><div style="padding:100px"><mx-rich-tooltip id="t" ' + kind + '>' + anchor + '<span slot="supporting-text">' + text + '</span>' + action + '</mx-rich-tooltip></div><dialog id="d"><button id="ok">OK</button></dialog>';
+const render = async (h: string) => { (document.activeElement as any)?.blur?.(); document.body.innerHTML = h; await nextFrame(); await nextFrame(); };
+const show = async () => { $('#t').show(); await wait(350); };
+const press = async (e: HTMLElement) => { await clickCentre(e.shadowRoot ? e.shadowRoot.querySelector<HTMLElement>('button')! : e); };
+const opens = (s = '#a') => $(s).addEventListener('click', () => $('#d').showModal());
+
+for (const kind of ['', 'persistent']) it('kind ' + kind, async () => {
+  const k = (kind || 'transient') + ' ';
+  for (const how of ['Enter', 'press']) for (const end of ['Escape', 'press']) {
+    await render(html(kind)); opens(); $('#b').focus(); await show(); if (how === 'Enter') { $('#a').focus(); await userEvent.keyboard('{Enter}'); } else await press($('#a')); await wait(300); const o = $('#d').open; const under = tip(); if (end === 'Escape') await userEvent.keyboard('{Escape}'); else await clickCentre($('#ok')); if ($('#d').open) $('#d').close(); await wait(400); const r = { o, under, act: act(), tip: tip() }; await wait(2000); out('1 ' + k + how + ', the dialog closed by ' + end, { ...r, later: tip() });
+  }
+  for (const how of ['Enter', 'press']) { await render(html(kind)); let clicks = 0; let at = ''; const log: string[] = []; $('#a').addEventListener('click', () => { clicks++; at = act()!; }); $('#b').focus(); await show(); for (const t of ['focus', 'blur']) $('#b').addEventListener(t, () => log.push(t)); if (how === 'Enter') { $('#a').focus(); log.length = 0; await userEvent.keyboard('{Enter}'); } else { log.length = 0; await press($('#a')); } await wait(200); out('2 ' + k + how + ', the click opens nothing', { clicks, at, act: act(), tip: tip(), log }); }
+  for (const how of ['Enter', 'press']) for (const dialog of [true, false]) { await render(html(kind, '<div slot="action" id="w"><button id="a">Open</button></div>')); if (dialog) opens(); $('#b').focus(); await show(); if (how === 'Enter') { $('#a').focus(); await userEvent.keyboard('{Enter}'); } else await press($('#a')); await wait(300); if ($('#d').open) { await userEvent.keyboard('{Escape}'); await wait(300); } out('3 ' + k + how + ', an action in a wrapper, dialog ' + dialog, { act: act(), tip: tip() }); }
+  for (const prevent of [true, false]) for (const dialog of [true, false]) { await render(html(kind)); if (dialog) opens(); if (prevent) $('#a').addEventListener('mousedown', (e: Event) => e.preventDefault()); await show(); $('#x').focus(); await press($('#a')); await wait(300); const during = act(); if ($('#d').open) { $('#d').close(); await wait(300); } out('4 ' + k + 'focus in a field, a press, mousedown prevented ' + prevent + ', dialog ' + dialog, { during, act: act(), tip: tip() }); }
+  await render(html(kind, ACTION, '<mx-text-field id="b"><span slot="label">L</span></mx-text-field>')); { $('#a').addEventListener('mousedown', (e: Event) => e.preventDefault()); await show(); $('#b').focus(); await press($('#a')); await wait(300); out('5 ' + k + 'the anchor is a focused text field, a press, mousedown prevented', { act: act(), tip: tip() }); }
+  await render(html(kind)); { await show(); $('#x').focus(); $('#a').click(); await wait(200); out('6 ' + k + 'a script clicks, focus in a field', { act: act() }); }
+  await render(html(kind)); { $('#a').addEventListener('click', () => $('#x').focus()); await show(); $('#a').focus(); await userEvent.keyboard('{Enter}'); await wait(200); out('7 ' + k + 'a listener focuses a field', { act: act(), tip: tip() }); }
+  await render(html(kind)); { $('#a').addEventListener('click', () => $('#t').close()); await show(); $('#a').focus(); await userEvent.keyboard('{Enter}'); await wait(300); out('8 ' + k + 'a listener closes the tooltip', { act: act(), tip: tip() }); }
+  await render(html(kind, ACTION, '<span id="b">b</span>')); { opens(); await show(); $('#a').focus(); await userEvent.keyboard('{Enter}'); await wait(300); await userEvent.keyboard('{Escape}'); await wait(300); out('9 ' + k + 'an anchor that takes no focus, dialog', { act: act() }); await render(html(kind, ACTION, '<span id="b">b</span>')); await show(); $('#a').focus(); await userEvent.keyboard('{Enter}'); await wait(200); out('9b ' + k + 'the same, no dialog', { act: act(), tip: tip() }); }
+  await render(html(kind, '', '<button id="b">b</button>', 'Text <a id="l" href="#x">link</a>')); { $('#l').addEventListener('click', (e: Event) => { e.preventDefault(); $('#d').showModal(); }); $('#b').focus(); await show(); $('#l').focus(); await userEvent.keyboard('{Enter}'); await wait(300); await userEvent.keyboard('{Escape}'); await wait(300); out('10 ' + k + 'a link in the text opens the dialog', { act: act() }); }
+}, 120000);

@@ -1,0 +1,123 @@
+The recheck of #1200 at f689b3927, 2026-12-28, in Playwright's Chromium, Firefox and WebKit, one engine at a time.
+The probes are in ../probes/. Each is copied into packages/material-x/tests/fab/ and run with --reporter=default.
+
+# Under a zoom, in real frames: recheck-zoom.browser.test.ts.txt
+A FAB at zoom 1 and six at 0.75, 1.5 and 2, on an ancestor and on the FAB, change in one task. Each frame's width, height and
+inline paddings, divided by the zoom, are compared with those at zoom 1. The number is the largest difference, in the FAB's px.
+chromium, f689b3927: rest, one way: width 0.04, height 0, start padding 0.02, end padding 0.03 (50 motions, 2371 frames)
+chromium, f689b3927: reversed halfway: width 0.05, height 0, start padding 0.02, end padding 0.04 (28 motions, 1669 frames)
+firefox, f689b3927: rest, one way: width 0.1, height 0, start padding 0.02, end padding 0.03 (50 motions, 2322 frames)
+firefox, f689b3927: reversed halfway: width 1.02, height 0, start padding 0.25, end padding 0.47 (28 motions, 1556 frames)
+webkit, f689b3927: rest, one way: width 0.04, height 0, start padding 0.02, end padding 0.02 (50 motions, 1373 frames)
+webkit, f689b3927: reversed halfway: width 0.04, height 0, start padding 0.02, end padding 0.03 (28 motions, 479 frames)
+firefox, src/fab of ab464709a: rest, one way: width 0.08, height 0, start padding 0.02, end padding 0.03 (50 motions, 2280 frames)
+firefox, src/fab of ab464709a: reversed halfway: width 0.62, height 0, start padding 0.22, end padding 0.23 (28 motions, 1538 frames)
+In Firefox the first frames of a reversal differ, by up to 0.62px also with the sources from before #1177. The difference is a time and not a size: with a duration of 900 ms
+and no width of its own it is 0.09px at most.
+
+# With the pointer arriving at the start, so that the elevation moves, in real frames, at zoom 1 and 1.5
+chromium POINTER z1 large closed>open | frames 58 | biggest step of the width 15.54, of the padding 0.27 | pads 27.8..30
+chromium POINTER z1 large open>closed | frames 58 | biggest step of the width 15.44, of the padding 0.27 | pads 28..30.19
+chromium POINTER z1 large closed>open>closed | frames 72 | biggest step of the width 16.99, of the padding 0.3 | pads 27.8..30.2
+chromium POINTER z1.5 large closed>open | frames 58 | biggest step of the width 15.43, of the padding 0.27 | pads 27.8..30
+chromium POINTER z1.5 large open>closed | frames 58 | biggest step of the width 15.52, of the padding 0.27 | pads 28..30.19
+chromium POINTER z1.5 large closed>open>closed | frames 72 | biggest step of the width 16.88, of the padding 0.3 | pads 27.8..30.2
+firefox POINTER z1 large closed>open | frames 58 | biggest step of the width 15.89, of the padding 0.29 | pads 27.82..30
+firefox POINTER z1 large open>closed | frames 58 | biggest step of the width 15.91, of the padding 0.27 | pads 28..30.18
+firefox POINTER z1 large closed>open>closed | frames 72 | biggest step of the width 17.05, of the padding 0.3 | pads 27.82..30.2
+firefox POINTER z1.5 large closed>open | frames 58 | biggest step of the width 15.93, of the padding 0.28 | pads 27.81..30
+firefox POINTER z1.5 large open>closed | frames 58 | biggest step of the width 15.88, of the padding 0.28 | pads 28..30.19
+firefox POINTER z1.5 large closed>open>closed | frames 72 | biggest step of the width 17.37, of the padding 0.31 | pads 27.81..30.21
+webkit POINTER z1 large closed>open | frames 60 | biggest step of the width 14.86, of the padding 0.27 | pads 27.8..30
+webkit POINTER z1 large open>closed | frames 58 | biggest step of the width 15.8, of the padding 0.28 | pads 28..30.19
+webkit POINTER z1 large closed>open>closed | frames 70 | biggest step of the width 18.39, of the padding 0.31 | pads 27.81..30.2
+webkit POINTER z1.5 large closed>open | frames 58 | biggest step of the width 14.89, of the padding 0.26 | pads 27.8..30
+webkit POINTER z1.5 large open>closed | frames 60 | biggest step of the width 14.88, of the padding 0.26 | pads 28..30.19
+webkit POINTER z1.5 large closed>open>closed | frames 70 | biggest step of the width 29.75, of the padding 0.52 | pads 27.8..30.2
+
+# Without a zoom, held at each 10 ms: recheck-unfolding.browser.test.ts.txt
+302 motions in each engine: both elements, each size, the six ways between none, closed and open, with and without the level,
+reversed, with a width of its own, in five boxes, a toolbar and a rail, with other easings and reduced motion.
+Width, height, icon, both paddings, level and the label's opacity, against src/fab of 7729387a6, within 0.05.
+chromium: 246 the same; 43 with an invalid width (auto, 0, fit-content, max-content); 13 in which an end itself changes; 0 others
+firefox: 236 the same; 43 with an invalid width (auto, 0, fit-content, max-content); 13 in which an end itself changes; 10 others, each held at a reversal, where a paused transition in Firefox goes back from another time, as the first proof says: the label's opacity differs with the width
+webkit: 246 the same; 43 with an invalid width (auto, 0, fit-content, max-content); 13 in which an end itself changes; 0 others
+
+# When an end itself changes, in real frames, 900 ms: recheck-ends.browser.test.ts.txt
+width/height/icon's place; after the bar, the frame of the change and then each sixth frame
+## chromium, f689b3927
+size regular>large open :: rest 133.4/56/16 | 190.6/96/28 191/96/28 199.8/96/28 208.7/96/28 212.3/96/28 212.2/96/28 211.3/96/28 210.6/96/28 210.5/96/28 210.5/96/28 210.6/96/28 210.6/96/28 210.6/96/28 210.6/96/28 210.6/96/28 210.6/96/28 210.6/96/28 end 210.6/96/28
+size large>regular open :: rest 210.6/96/28 | 153.4/56/16 153/56/16 144.2/56/16 135.3/56/16 131.7/56/16 131.8/56/16 132.7/56/16 133.4/56/16 133.5/56/16 133.5/56/16 133.4/56/16 133.4/56/16 133.4/56/16 133.4/56/16 133.4/56/16 133.4/56/16 133.4/56/16 end 133.4/56/16
+size medium>large open :: rest 186.1/80/26 | 198.6/96/28 198.8/96/28 204.1/96/28 209.5/96/28 211.6/96/28 211.6/96/28 211/96/28 210.6/96/28 210.5/96/28 210.6/96/28 210.6/96/28 210.6/96/28 210.6/96/28 210.6/96/28 210.6/96/28 210.6/96/28 210.6/96/28 end 210.6/96/28
+icon size 36>60 open :: rest 210.6/96/28 | 210.6/96/28 211/96/28 221.7/96/28 232.3/96/28 236.6/96/28 236.6/96/28 235.4/96/28 234.6/96/28 234.4/96/28 234.5/96/28 234.6/96/28 234.6/96/28 234.6/96/28 234.6/96/28 234.6/96/28 234.6/96/28 end 234.6/96/28
+width 96>160 open :: rest 210.6/96/28 | 210.6/96/28 210.6/96/28 210.6/96/28 210.6/96/28 210.6/96/28 210.6/96/28 210.6/96/28 210.6/96/28 210.6/96/28 210.6/96/28 210.6/96/28 210.6/96/28 210.6/96/28 210.6/96/28 210.6/96/28 210.6/96/28 end 210.6/96/28
+auto at rest open :: rest 154.6/96/0 end 154.6/96/0
+size regular>large closed :: rest 56/56/16 | 84/96/30 84.2/96/30 89.5/96/30 94.8/96/30 97/96/30 97/96/30 96.4/96/30 96/96/30 95.9/96/30 95.9/96/30 96/96/30 96/96/30 96/96/30 96/96/30 96/96/30 96/96/30 96/96/30 end 96/96/30
+size large>regular closed :: rest 96/96/30 | 68/56/16 67.8/56/16 62.5/56/16 57.1/56/16 55/56/16 55/56/16 55.6/56/16 56/56/16 56.1/56/16 56.1/56/16 56/56/16 56/56/16 56/56/16 56/56/16 56/56/16 56/56/16 end 56/56/16
+size medium>large closed :: rest 80/80/26 | 88/96/30 88.1/96/30 91.7/96/30 95.2/96/30 96.7/96/30 96.6/96/30 96.3/96/30 96/96/30 95.9/96/30 96/96/30 96/96/30 96/96/30 96/96/30 96/96/30 96/96/30 96/96/30 96/96/30 end 96/96/30
+icon size 36>60 closed :: rest 96/96/30 | 72/96/18 72.4/96/18 83/96/18 93.7/96/18 98/96/18 97.9/96/18 96.8/96/18 96/96/18 95.8/96/18 95.9/96/18 96/96/18 96/96/18 96/96/18 96/96/18 96/96/18 96/96/18 96/96/18 end 96/96/18
+width 96>160 closed :: rest 96/96/30 | 160/96/62 160/96/62 160/96/62 160/96/62 160/96/62 160/96/62 160/96/62 160/96/62 160/96/62 160/96/62 160/96/62 160/96/62 160/96/62 160/96/62 160/96/62 160/96/62 160/96/62 end 160/96/62
+auto at rest closed :: rest 36/96/0 end 36/96/0
+size regular>large while closed>open :: rest 56/56/16 | 56/56/16 57.2/56/16 91.5/56/16 126/56/16 | 189.9/96/28 193.6/96/27.8 204.3/96/27.8 211/96/27.9 212.5/96/28 211.8/96/28 210.9/96/28 210.5/96/28 210.5/96/28 210.6/96/28 210.6/96/28 210.6/96/28 210.6/96/28 end 210.6/96/28
+size large>regular while closed>open :: rest 96/96/30 | 96/96/30 97.8/96/30 148.7/96/29.1 199.7/96/28.2 | 152.8/56/16 149/56/16 139/56/16 132.9/56/16 131.5/56/16 132.3/56/16 133.1/56/16 133.5/56/16 133.5/56/16 133.4/56/16 133.4/56/16 133.4/56/16 133.4/56/16 133.4/56/16 end 133.4/56/16
+size regular>large while open>closed :: rest 133.4/56/16 | 133.4/56/16 132.1/56/16 97.8/56/16 63.4/56/16 | 84.8/96/30 87.2/96/30.2 93.1/96/30.2 96.4/96/30.1 97.1/96/30 96.7/96/30 96.1/96/30 95.9/96/30 95.9/96/30 96/96/30 96/96/30 96/96/30 96/96/30 end 96/96/30
+size large>regular while open>closed :: rest 210.6/96/28 | 210.6/96/28 208.8/96/28 157.9/96/28.9 106.9/96/29.8 | 68/56/16 66.6/56/16 60.4/56/16 56.1/56/16 55/56/16 55.5/56/16 55.9/56/16 56/56/16 56.1/56/16 56/56/16 56/56/16 56/56/16 56/56/16 56/56/16 end 56/56/16
+## firefox, f689b3927
+size regular>large open :: rest 133.4/56/16 | 190.6/96/28 190.9/96/28 199.8/96/28 208.7/96/28 212.3/96/28 212.3/96/28 211.3/96/28 210.6/96/28 210.5/96/28 210.5/96/28 210.6/96/28 210.6/96/28 210.6/96/28 210.6/96/28 210.6/96/28 210.6/96/28 end 210.6/96/28
+size large>regular open :: rest 210.6/96/28 | 153.4/56/16 153.1/56/16 144.1/56/16 135.3/56/16 131.8/56/16 131.8/56/16 132.8/56/16 133.4/56/16 133.6/56/16 133.5/56/16 133.4/56/16 133.4/56/16 133.4/56/16 133.4/56/16 133.4/56/16 133.4/56/16 end 133.4/56/16
+size medium>large open :: rest 186.1/80/26 | 198.6/96/28 198.8/96/28 204.1/96/28 209.5/96/28 211.6/96/28 211.6/96/28 211/96/28 210.6/96/28 210.5/96/28 210.6/96/28 210.6/96/28 210.6/96/28 210.6/96/28 210.6/96/28 210.6/96/28 210.6/96/28 end 210.6/96/28
+icon size 36>60 open :: rest 210.6/96/28 | 210.6/96/28 211/96/28 221.7/96/28 232.4/96/28 236.6/96/28 236.6/96/28 235.4/96/28 234.6/96/28 234.4/96/28 234.5/96/28 234.6/96/28 234.6/96/28 234.6/96/28 234.6/96/28 234.6/96/28 234.6/96/28 234.6/96/28 end 234.6/96/28
+width 96>160 open :: rest 210.6/96/28 | 210.6/96/28 210.6/96/28 210.6/96/28 210.6/96/28 210.6/96/28 210.6/96/28 210.6/96/28 210.6/96/28 210.6/96/28 210.6/96/28 210.6/96/28 210.6/96/28 210.6/96/28 210.6/96/28 210.6/96/28 210.6/96/28 210.6/96/28 end 210.6/96/28
+auto at rest open :: rest 154.6/96/0 end 154.6/96/0
+size regular>large closed :: rest 56/56/16 | 84/96/30 84.2/96/30 89.5/96/30 94.9/96/30 97/96/30 97/96/30 96.4/96/30 96/96/30 95.9/96/30 95.9/96/30 96/96/30 96/96/30 96/96/30 96/96/30 96/96/30 96/96/30 end 96/96/30
+size large>regular closed :: rest 96/96/30 | 68/56/16 67.8/56/16 62.5/56/16 57.1/56/16 55/56/16 55/56/16 55.6/56/16 56/56/16 56.1/56/16 56.1/56/16 56/56/16 56/56/16 56/56/16 56/56/16 56/56/16 56/56/16 56/56/16 end 56/56/16
+size medium>large closed :: rest 80/80/26 | 88/96/30 88.1/96/30 91.7/96/30 95.2/96/30 96.6/96/30 96.6/96/30 96.3/96/30 96/96/30 95.9/96/30 95.9/96/30 96/96/30 96/96/30 96/96/30 96/96/30 96/96/30 96/96/30 96/96/30 end 96/96/30
+icon size 36>60 closed :: rest 96/96/30 | 72/96/18 72.4/96/18 83/96/18 93.7/96/18 98/96/18 97.9/96/18 96.8/96/18 96/96/18 95.8/96/18 95.9/96/18 96/96/18 96/96/18 96/96/18 96/96/18 96/96/18 96/96/18 end 96/96/18
+width 96>160 closed :: rest 96/96/30 | 160/96/62 160/96/62 160/96/62 160/96/62 160/96/62 160/96/62 160/96/62 160/96/62 160/96/62 160/96/62 160/96/62 160/96/62 160/96/62 160/96/62 160/96/62 160/96/62 160/96/62 end 160/96/62
+auto at rest closed :: rest 36/96/0 end 36/96/0
+size regular>large while closed>open :: rest 56/56/16 | 56/56/16 57.3/56/16 91.6/56/16 125.9/56/16 | 190.3/96/28 193.8/96/27.8 204.4/96/27.8 211/96/27.9 212.5/96/28 211.8/96/28 210.9/96/28 210.5/96/28 210.5/96/28 210.6/96/28 210.6/96/28 210.6/96/28 210.6/96/28 end 210.6/96/28
+size large>regular while closed>open :: rest 96/96/30 | 96/96/30 97.9/96/30 148.7/96/29.1 199.6/96/28.2 | 153.1/56/16 149.3/56/16 139.1/56/16 132.9/56/16 131.5/56/16 132.3/56/16 133.1/56/16 133.5/56/16 133.6/56/16 133.4/56/16 133.4/56/16 133.4/56/16 133.4/56/16 133.4/56/16 end 133.4/56/16
+size regular>large while open>closed :: rest 133.4/56/16 | 133.4/56/16 132.3/56/16 97.8/56/16 63.5/56/16 | 84.1/96/30.1 85.8/96/30.2 91.9/96/30.2 96/96/30.1 97.4/96/30 97/96/30 96.3/96/30 95.9/96/30 95.9/96/30 96/96/30 96/96/30 96/96/30 96/96/30 end 96/96/30
+size large>regular while open>closed :: rest 210.6/96/28 | 210.6/96/28 208.6/96/28 157.8/96/28.9 106.6/96/29.8 | 68/56/16 66.6/56/16 60.4/56/16 56.1/56/16 55.1/56/16 55.5/56/16 55.9/56/16 56.1/56/16 56.1/56/16 56/56/16 56/56/16 56/56/16 56/56/16 56/56/16 end 56/56/16
+## webkit, f689b3927
+size regular>large open :: rest 133.4/56/16 | 190.6/96/28 191.7/96/28 205.8/96/28 212.5/96/28 211.4/96/28 210.5/96/28 210.6/96/28 210.6/96/28 210.6/96/28 210.6/96/28 210.6/96/28 210.6/96/28 210.6/96/28 end 210.6/96/28
+size large>regular open :: rest 210.6/96/28 | 153.4/56/16 153/56/16 144.6/56/16 135.8/56/16 131.9/56/16 131.7/56/16 132.6/56/16 133.3/56/16 133.5/56/16 133.5/56/16 133.4/56/16 133.4/56/16 133.4/56/16 133.4/56/16 133.4/56/16 133.4/56/16 133.4/56/16 end 133.4/56/16
+size medium>large open :: rest 186.1/80/26 | 198.6/96/28 198.8/96/28 203.9/96/28 209.3/96/28 211.5/96/28 211.6/96/28 211.1/96/28 210.7/96/28 210.5/96/28 210.5/96/28 210.6/96/28 210.6/96/28 210.6/96/28 210.6/96/28 210.6/96/28 210.6/96/28 210.6/96/28 end 210.6/96/28
+icon size 36>60 open :: rest 210.6/96/28 | 210.6/96/28 211/96/28 221/96/28 231.8/96/28 236.4/96/28 236.7/96/28 235.6/96/28 234.7/96/28 234.4/96/28 234.5/96/28 234.6/96/28 234.6/96/28 234.6/96/28 234.6/96/28 234.6/96/28 234.6/96/28 234.6/96/28 end 234.6/96/28
+width 96>160 open :: rest 210.6/96/28 | 210.6/96/28 210.6/96/28 210.6/96/28 210.6/96/28 210.6/96/28 210.6/96/28 210.6/96/28 210.6/96/28 210.6/96/28 210.6/96/28 210.6/96/28 210.6/96/28 210.6/96/28 210.6/96/28 210.6/96/28 210.6/96/28 210.6/96/28 end 210.6/96/28
+auto at rest open :: rest 154.6/96/0 end 154.6/96/0
+size regular>large closed :: rest 56/56/16 | 84/96/30 84.2/96/30 89.8/96/30 95.2/96/30 97/96/30 97/96/30 96.4/96/30 96/96/30 95.9/96/30 96/96/30 96/96/30 96/96/30 96/96/30 96/96/30 96/96/30 96/96/30 96/96/30 end 96/96/30
+size large>regular closed :: rest 96/96/30 | 68/56/16 67.8/56/16 62.8/56/16 57.4/56/16 55.1/56/16 55/56/16 55.6/56/16 56/56/16 56.1/56/16 56/56/16 56/56/16 56/56/16 56/56/16 56/56/16 56/56/16 56/56/16 56/56/16 end 56/56/16
+size medium>large closed :: rest 80/80/26 | 88/96/30 88.1/96/30 91.5/96/30 95/96/30 96.6/96/30 96.7/96/30 96.3/96/30 96/96/30 95.9/96/30 95.9/96/30 96/96/30 96/96/30 96/96/30 96/96/30 96/96/30 96/96/30 96/96/30 end 96/96/30
+icon size 36>60 closed :: rest 96/96/30 | 72/96/18 72.3/96/18 82.5/96/18 93.1/96/18 97.8/96/18 98/96/18 97/96/18 96.1/96/18 95.8/96/18 95.8/96/18 96/96/18 96/96/18 96/96/18 96/96/18 96/96/18 96/96/18 96/96/18 end 96/96/18
+width 96>160 closed :: rest 96/96/30 | 160/96/62 160/96/62 160/96/62 160/96/62 160/96/62 160/96/62 160/96/62 160/96/62 160/96/62 160/96/62 160/96/62 160/96/62 160/96/62 160/96/62 160/96/62 160/96/62 160/96/62 end 160/96/62
+auto at rest closed :: rest 36/96/0 end 36/96/0
+size regular>large while closed>open :: rest 56/56/16 | 56/56/16 57.1/56/16 89.6/56/16 124.1/56/16 | 190.7/96/28 192.6/96/27.8 202.5/96/27.8 209.9/96/27.9 212.3/96/28 212/96/28 211.1/96/28 210.6/96/28 210.5/96/28 210.5/96/28 210.6/96/28 210.6/96/28 210.6/96/28 210.6/96/28 end 210.6/96/28
+size large>regular while closed>open :: rest 96/96/30 | 96/96/30 97.7/96/30 145.8/96/29.1 196.9/96/28.2 | 153.5/56/16 151.3/56/16 141.3/56/16 133.9/56/16 131.4/56/16 131.9/56/16 132.8/56/16 133.4/56/16 133.5/56/16 133.5/56/16 133.4/56/16 133.4/56/16 133.4/56/16 133.4/56/16 end 133.4/56/16
+size regular>large while open>closed :: rest 133.4/56/16 | 133.4/56/16 132.2/56/16 99.8/56/16 65.3/56/16 | 84/96/30 85.5/96/30.1 91.5/96/30.2 95.8/96/30.1 97.1/96/30 96.9/96/30 96.3/96/30 95.9/96/30 95.9/96/30 95.9/96/30 96/96/30 96/96/30 96/96/30 96/96/30 end 96/96/30
+size large>regular while open>closed :: rest 210.6/96/28 | 210.6/96/28 208.7/96/28 160.8/96/28.9 109.7/96/29.8 | 68/56/16 66.7/56/16 60.7/56/16 56.3/56/16 54.9/56/16 55.3/56/16 55.8/56/16 56/56/16 56.1/56/16 56/56/16 56/56/16 56/56/16 56/56/16 56/56/16 end 56/56/16
+## chromium, src/fab of ab464709a
+size regular>large open :: rest 133.4/56/16 | 166.6/96/16 167.3/96/16.2 186.8/96/21.5 206.4/96/26.8 214.3/96/29 214.1/96/29 212/96/28.4 210.6/96/28 210.2/96/27.9 210.4/96/27.9 210.6/96/28 210.6/96/28 210.6/96/28 210.6/96/28 210.6/96/28 210.6/96/28 210.6/96/28 end 210.6/96/28
+size large>regular open :: rest 210.6/96/28 | 177.4/56/28 176.6/56/27.8 157.2/56/22.5 137.6/56/17.1 129.7/56/15 129.8/56/15 132/56/15.6 133.4/56/16 133.7/56/16.1 133.6/56/16.1 133.4/56/16 133.4/56/16 133.4/56/16 133.4/56/16 133.4/56/16 133.4/56/16 133.4/56/16 end 133.4/56/16
+size medium>large open :: rest 186.1/80/26 | 194.6/96/26 194.9/96/26 202/96/26.9 209.1/96/27.8 211.9/96/28.2 211.9/96/28.2 211.1/96/28.1 210.6/96/28 210.5/96/28 210.5/96/28 210.6/96/28 210.6/96/28 210.6/96/28 210.6/96/28 210.6/96/28 210.6/96/28 end 210.6/96/28
+icon size 36>60 open :: rest 210.6/96/28 | 210.6/96/28 211/96/28 221.7/96/28 232.3/96/28 236.6/96/28 236.6/96/28 235.4/96/28 234.6/96/28 234.4/96/28 234.5/96/28 234.6/96/28 234.6/96/28 234.6/96/28 234.6/96/28 234.6/96/28 234.6/96/28 234.6/96/28 end 234.6/96/28
+width 96>160 open :: rest 210.6/96/28 | 210.6/96/28 210.6/96/28 210.6/96/28 210.6/96/28 210.6/96/28 210.6/96/28 210.6/96/28 210.6/96/28 210.6/96/28 210.6/96/28 210.6/96/28 210.6/96/28 210.6/96/28 210.6/96/28 210.6/96/28 210.6/96/28 210.6/96/28 end 210.6/96/28
+auto at rest open :: rest 210.6/36/28 end 210.6/36/28
+size regular>large closed :: rest 56/56/16 | 56/96/16 56.6/96/16.2 74.3/96/22.4 92.2/96/28.7 99.3/96/31.1 99.2/96/31.1 97.3/96/30.4 96/96/30 95.6/96/29.9 95.8/96/29.9 96/96/30 96/96/30 96/96/30 96/96/30 96/96/30 96/96/30 96/96/30 end 96/96/30
+size large>regular closed :: rest 96/96/30 | 96/56/30 95.3/56/29.8 77.6/56/23.6 59.8/56/17.3 52.7/56/14.8 52.8/56/14.9 54.7/56/15.5 56/56/16 56.3/56/16.1 56.2/56/16.1 56/56/16 56/56/16 56/56/16 56/56/16 56/56/16 56/56/16 56/56/16 end 56/56/16
+size medium>large closed :: rest 80/80/26 | 80/96/26 80.3/96/26.1 87.3/96/27.8 94.5/96/29.6 97.3/96/30.3 97.3/96/30.3 96.5/96/30.1 96/96/30 95.8/96/30 95.9/96/30 96/96/30 96/96/30 96/96/30 96/96/30 96/96/30 96/96/30 96/96/30 end 96/96/30
+icon size 36>60 closed :: rest 96/96/30 | 96/96/30 96/96/29.8 96/96/24.5 96/96/19.1 96/96/17 96/96/17 96/96/17.6 96/96/18 96/96/18.1 96/96/18.1 96/96/18 96/96/18 96/96/18 96/96/18 96/96/18 96/96/18 96/96/18 end 96/96/18
+width 96>160 closed :: rest 96/96/30 | 96/96/30 97/96/30.5 125.4/96/44.7 153.9/96/59 165.3/96/64.6 165.1/96/64.6 162/96/63 159.9/96/62 159.4/96/61.7 159.7/96/61.8 160/96/62 160/96/62 160/96/62 160/96/62 160/96/62 160/96/62 160/96/62 end 160/96/62
+auto at rest closed :: rest 36/36/0 end 36/36/0
+size regular>large while closed>open :: rest 56/56/16 | 56/56/16 57.2/56/16 91.5/56/16 126/56/16 | 165.8/96/16 174.5/96/18.3 197.7/96/24.5 211.7/96/28.3 214.8/96/29.1 213.1/96/28.7 211.2/96/28.1 210.3/96/27.9 210.3/96/27.9 210.5/96/28 210.6/96/28 210.6/96/28 210.6/96/28 end 210.6/96/28
+size large>regular while closed>open :: rest 96/96/30 | 96/96/30 97.8/96/30 148.6/96/29.1 199.7/96/28.2 | 176.8/56/28 168.3/56/25.7 145.8/56/19.5 132.3/56/15.7 129.2/56/14.9 130.9/56/15.3 132.8/56/15.8 133.7/56/16.1 133.7/56/16.1 133.4/56/16 133.4/56/16 133.4/56/16 133.4/56/16 end 133.4/56/16
+size regular>large while open>closed :: rest 133.4/56/16 | 133.4/56/16 132.1/56/16 97.8/56/16 63.3/56/16 | 56.8/96/16 64.3/96/18.7 84.7/96/26 97/96/30.3 99.8/96/31.3 98.3/96/30.8 96.5/96/30.2 95.7/96/29.9 95.7/96/29.9 95.9/96/30 96/96/30 96/96/30 96/96/30 96/96/30 end 96/96/30
+size large>regular while open>closed :: rest 210.6/96/28 | 210.6/96/28 208.8/96/28 157.9/96/28.9 106.9/96/29.8 | 96.1/56/30 91.3/56/28.4 70.7/56/21.1 56.3/56/16.1 52.4/56/14.7 53.6/56/15.1 55.4/56/15.7 56.2/56/16.1 56.3/56/16.1 56.1/56/16 56/56/16 56/56/16 56/56/16 56/56/16 end 56/56/16
+
+# The FAB menu's way, by ../../../fab-motion-1/probes/moved-container-width.browser.test.ts.txt
+At f689b3927 the six readings are those that ../../../fab-motion-1/checks/becoming-extended-repair.txt has for 4818a2107.
+
+# The affected files, unmutated, at f689b3927
+chromium: Test Files  31 passed (31) | Tests  1586 passed (1586)
+firefox: Test Files  30 passed | 1 skipped (31) | Tests  1380 passed | 206 skipped (1586)
+webkit: Test Files  29 passed | 2 skipped (31) | Tests  1192 passed | 394 skipped (1586)

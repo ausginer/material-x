@@ -1,0 +1,31 @@
+// The label of the first large item and of the medium item at rest, with and without forced colors, over widths of the carousel
+// and values of largemaxwidth. Copy it into packages/material-x/tests/carousel/ as a .spec.browser.test.ts. The row throws its reading.
+import { it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import { arranged, boxOf, createCarousel, shownOf } from './carousel.fixtures.ts';
+const labelOf = (i: Element) => Number(getComputedStyle(i.shadowRoot!.querySelector('.label')!).opacity);
+const textAt = (i: Element) => { const b = boxOf(i).getBoundingClientRect(); const t = i.querySelector('span')!.getBoundingClientRect(); return (t.left - b.left).toFixed(2) + ',' + (b.bottom - t.bottom).toFixed(2); };
+it('sweep', { tags: ['playwright'], timeout: 900_000 }, async () => {
+  const lines: string[] = []; const seen = new Map<string, string>(); let moved = 0; let compared = 0;
+  for (const forced of server.browser === 'webkit' ? [false] : [false, true]) {
+    await commands.emulateForcedColors(forced);
+    for (const layout of ['multi-browse', 'hero'] as const) for (const largeMaxWidth of [64, 70, 75, 80, 84, 90, 96, 100, 120, 200]) {
+      const { carousel, items } = await createCarousel({ layout, largeMaxWidth, count: 26 });
+      let n = 0; let low = 1; let faded = 0; let hidden = 0; let example = ''; let medium = 1; let wider = 0;
+      for (let width = 320; width <= 1280; width += 40) {
+        carousel.style.inlineSize = width + 'px'; await arranged(); await arranged();
+        for (const a of [...carousel.shadowRoot!.querySelectorAll('slot')].flatMap((s) => s.getAnimations())) a.finish(); await arranged();
+        const shown = shownOf(carousel); const first = labelOf(items[0]!); const m = shown.at(-2)!; const mo = labelOf(items[m[0]]!); n++;
+        if (layout === 'multi-browse') { medium = Math.min(medium, mo); if (m[2] >= shown[0]![2]) wider++; }
+        if (first < 0.999) { if (first <= 0) hidden++; else faded++; if (first < low && first > 0 || !example) { example = width + 'px: ' + shown.map(([, , w]) => w.toFixed(0)).join(' ') + ', the first label at ' + first.toFixed(2); } low = Math.min(low, first); }
+        const key = [layout, largeMaxWidth, width].join(); const value = first.toFixed(3) + ' ' + mo.toFixed(3) + ' ' + textAt(items[0]!) + ' ' + textAt(items[m[0]]!) + ' ' + shown.map((s) => s[2].toFixed(1)).join();
+        if (forced) { compared++; if (seen.get(key) !== value) { moved++; if (moved < 6) lines.push('DIFFERS ' + key + ': ' + seen.get(key) + ' / ' + value); } } else seen.set(key, value);
+      }
+      lines.push((forced ? 'forced ' : 'normal ') + layout + ' ' + largeMaxWidth + ': of ' + n + ' widths, large label hidden ' + hidden + ', partly transparent ' + faded + (layout === 'multi-browse' ? ', medium at least as wide as large ' + wider + ', lowest medium label ' + medium.toFixed(3) : '') + (example ? '; ' + example : ''));
+      carousel.remove();
+    }
+  }
+  lines.push('forced against normal: ' + compared + ' compared, ' + moved + ' differ');
+  await commands.emulateForcedColors(false);
+  throw new Error('PROBE ' + server.browser + '\n' + lines.join('\n') + '\nENDPROBE');
+});

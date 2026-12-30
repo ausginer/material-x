@@ -1,0 +1,10 @@
+$ node .plan/side-sheets-1/probes/frame-focus.ts
+chromium 158.0.8127.18
+  drawn: to modal active frame, field abcdef; to standard active frame, field abcdef
+  not drawn: to modal active frame, field abcdef; to standard active frame, field abcdef
+firefox 159.0
+  drawn: to modal active frame, field abcdef; to standard active frame, field abcdef
+  not drawn: to modal active frame, field abcXdef; to standard active frame, field abcXdef
+webkit 27.2
+  drawn: to modal active frame, field abcXdef; to standard active frame, field abcXdef
+  not drawn: to modal active frame, field abcXdef; to standard active frame, field abcXdef

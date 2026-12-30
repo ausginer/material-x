@@ -1,0 +1,124 @@
+The labels of the first large item and of the medium one at rest, read 2026-12-28 at 5848d465d by probes/recheck-3-narrow-large.spec.browser.test.ts.txt.
+26 items, 25 widths of the carousel from 320 to 1280 in steps of 40, for each layout and largemaxwidth. "Hidden" is opacity 0, "partly transparent" is between 0 and
+0.999. The example has the widths of the shown items, the lowest visible opacity or, with none, the first hidden one. The last line of an engine compares each label's
+opacity, its place and every shown width with forced colors against those without. Playwright doesn't emulate forced colors in WebKit.
+
+PROBE chromium
+normal multi-browse 64: of 25 widths, large label hidden 2, partly transparent 15, medium at least as wide as large 21, lowest medium label 0.998; 400px: 54 54 54 54 57 55, the first label at 0.00
+normal multi-browse 70: of 25 widths, large label hidden 1, partly transparent 10, medium at least as wide as large 16, lowest medium label 0.998; 400px: 54 54 54 54 57 55, the first label at 0.00
+normal multi-browse 75: of 25 widths, large label hidden 0, partly transparent 4, medium at least as wide as large 7, lowest medium label 1.000; 1080px: 68 68 68 68 68 68 68 68 68 68 68 68 72 56, the first label at 0.75
+normal multi-browse 80: of 25 widths, large label hidden 0, partly transparent 2, medium at least as wide as large 4, lowest medium label 1.000; 1240px: 74 74 74 74 74 74 74 74 74 74 74 74 74 78 56, the first label at 0.82
+normal multi-browse 84: of 25 widths, large label hidden 0, partly transparent 1, medium at least as wide as large 2, lowest medium label 1.000; 1280px: 77 77 77 77 77 77 77 77 77 77 77 77 77 79 56, the first label at 0.91
+normal multi-browse 90: of 25 widths, large label hidden 0, partly transparent 0, medium at least as wide as large 0, lowest medium label 1.000
+normal multi-browse 96: of 25 widths, large label hidden 0, partly transparent 0, medium at least as wide as large 0, lowest medium label 1.000
+normal multi-browse 100: of 25 widths, large label hidden 0, partly transparent 0, medium at least as wide as large 0, lowest medium label 1.000
+normal multi-browse 120: of 25 widths, large label hidden 0, partly transparent 0, medium at least as wide as large 0, lowest medium label 1.000
+normal multi-browse 200: of 25 widths, large label hidden 0, partly transparent 0, medium at least as wide as large 0, lowest medium label 1.000
+normal hero 64: of 25 widths, large label hidden 3, partly transparent 0; 560px: 59 59 59 59 59 59 59 59, the first label at 0.00
+normal hero 70: of 25 widths, large label hidden 3, partly transparent 0; 560px: 59 59 59 59 59 59 59 59, the first label at 0.00
+normal hero 75: of 25 widths, large label hidden 0, partly transparent 0
+normal hero 80: of 25 widths, large label hidden 0, partly transparent 0
+normal hero 84: of 25 widths, large label hidden 0, partly transparent 0
+normal hero 90: of 25 widths, large label hidden 0, partly transparent 0
+normal hero 96: of 25 widths, large label hidden 0, partly transparent 0
+normal hero 100: of 25 widths, large label hidden 0, partly transparent 0
+normal hero 120: of 25 widths, large label hidden 0, partly transparent 0
+normal hero 200: of 25 widths, large label hidden 0, partly transparent 0
+forced multi-browse 64: of 25 widths, large label hidden 2, partly transparent 15, medium at least as wide as large 21, lowest medium label 0.998; 400px: 54 54 54 54 57 55, the first label at 0.00
+forced multi-browse 70: of 25 widths, large label hidden 1, partly transparent 10, medium at least as wide as large 16, lowest medium label 0.998; 400px: 54 54 54 54 57 55, the first label at 0.00
+forced multi-browse 75: of 25 widths, large label hidden 0, partly transparent 4, medium at least as wide as large 7, lowest medium label 1.000; 1080px: 68 68 68 68 68 68 68 68 68 68 68 68 72 56, the first label at 0.75
+forced multi-browse 80: of 25 widths, large label hidden 0, partly transparent 2, medium at least as wide as large 4, lowest medium label 1.000; 1240px: 74 74 74 74 74 74 74 74 74 74 74 74 74 78 56, the first label at 0.82
+forced multi-browse 84: of 25 widths, large label hidden 0, partly transparent 1, medium at least as wide as large 2, lowest medium label 1.000; 1280px: 77 77 77 77 77 77 77 77 77 77 77 77 77 79 56, the first label at 0.91
+forced multi-browse 90: of 25 widths, large label hidden 0, partly transparent 0, medium at least as wide as large 0, lowest medium label 1.000
+forced multi-browse 96: of 25 widths, large label hidden 0, partly transparent 0, medium at least as wide as large 0, lowest medium label 1.000
+forced multi-browse 100: of 25 widths, large label hidden 0, partly transparent 0, medium at least as wide as large 0, lowest medium label 1.000
+forced multi-browse 120: of 25 widths, large label hidden 0, partly transparent 0, medium at least as wide as large 0, lowest medium label 1.000
+forced multi-browse 200: of 25 widths, large label hidden 0, partly transparent 0, medium at least as wide as large 0, lowest medium label 1.000
+forced hero 64: of 25 widths, large label hidden 3, partly transparent 0; 560px: 59 59 59 59 59 59 59 59, the first label at 0.00
+forced hero 70: of 25 widths, large label hidden 3, partly transparent 0; 560px: 59 59 59 59 59 59 59 59, the first label at 0.00
+forced hero 75: of 25 widths, large label hidden 0, partly transparent 0
+forced hero 80: of 25 widths, large label hidden 0, partly transparent 0
+forced hero 84: of 25 widths, large label hidden 0, partly transparent 0
+forced hero 90: of 25 widths, large label hidden 0, partly transparent 0
+forced hero 96: of 25 widths, large label hidden 0, partly transparent 0
+forced hero 100: of 25 widths, large label hidden 0, partly transparent 0
+forced hero 120: of 25 widths, large label hidden 0, partly transparent 0
+forced hero 200: of 25 widths, large label hidden 0, partly transparent 0
+forced against normal: 500 compared, 0 differ
+
+PROBE firefox
+normal multi-browse 64: of 25 widths, large label hidden 3, partly transparent 15, medium at least as wide as large 21, lowest medium label 0.000; 400px: 54 54 54 54 57 55, the first label at 0.00
+normal multi-browse 70: of 25 widths, large label hidden 1, partly transparent 10, medium at least as wide as large 16, lowest medium label 1.000; 400px: 54 54 54 54 57 55, the first label at 0.00
+normal multi-browse 75: of 25 widths, large label hidden 0, partly transparent 4, medium at least as wide as large 7, lowest medium label 1.000; 1080px: 68 68 68 68 68 68 68 68 68 68 68 68 72 56, the first label at 0.75
+normal multi-browse 80: of 25 widths, large label hidden 0, partly transparent 2, medium at least as wide as large 4, lowest medium label 1.000; 1240px: 74 74 74 74 74 74 74 74 74 74 74 74 74 78 56, the first label at 0.82
+normal multi-browse 84: of 25 widths, large label hidden 0, partly transparent 1, medium at least as wide as large 2, lowest medium label 1.000; 1280px: 77 77 77 77 77 77 77 77 77 77 77 77 77 79 56, the first label at 0.91
+normal multi-browse 90: of 25 widths, large label hidden 0, partly transparent 0, medium at least as wide as large 0, lowest medium label 1.000
+normal multi-browse 96: of 25 widths, large label hidden 0, partly transparent 0, medium at least as wide as large 0, lowest medium label 1.000
+normal multi-browse 100: of 25 widths, large label hidden 0, partly transparent 0, medium at least as wide as large 0, lowest medium label 1.000
+normal multi-browse 120: of 25 widths, large label hidden 0, partly transparent 0, medium at least as wide as large 0, lowest medium label 1.000
+normal multi-browse 200: of 25 widths, large label hidden 0, partly transparent 0, medium at least as wide as large 0, lowest medium label 1.000
+normal hero 64: of 25 widths, large label hidden 4, partly transparent 0; 560px: 59 59 59 59 59 59 59 59, the first label at 0.00
+normal hero 70: of 25 widths, large label hidden 3, partly transparent 0; 560px: 59 59 59 59 59 59 59 59, the first label at 0.00
+normal hero 75: of 25 widths, large label hidden 0, partly transparent 0
+normal hero 80: of 25 widths, large label hidden 0, partly transparent 0
+normal hero 84: of 25 widths, large label hidden 0, partly transparent 0
+normal hero 90: of 25 widths, large label hidden 0, partly transparent 0
+normal hero 96: of 25 widths, large label hidden 0, partly transparent 0
+normal hero 100: of 25 widths, large label hidden 0, partly transparent 0
+normal hero 120: of 25 widths, large label hidden 0, partly transparent 0
+normal hero 200: of 25 widths, large label hidden 0, partly transparent 0
+forced multi-browse 64: of 25 widths, large label hidden 3, partly transparent 15, medium at least as wide as large 21, lowest medium label 0.000; 400px: 54 54 54 54 57 55, the first label at 0.00
+forced multi-browse 70: of 25 widths, large label hidden 1, partly transparent 10, medium at least as wide as large 16, lowest medium label 1.000; 400px: 54 54 54 54 57 55, the first label at 0.00
+forced multi-browse 75: of 25 widths, large label hidden 0, partly transparent 4, medium at least as wide as large 7, lowest medium label 1.000; 1080px: 68 68 68 68 68 68 68 68 68 68 68 68 72 56, the first label at 0.75
+forced multi-browse 80: of 25 widths, large label hidden 0, partly transparent 2, medium at least as wide as large 4, lowest medium label 1.000; 1240px: 74 74 74 74 74 74 74 74 74 74 74 74 74 78 56, the first label at 0.82
+forced multi-browse 84: of 25 widths, large label hidden 0, partly transparent 1, medium at least as wide as large 2, lowest medium label 1.000; 1280px: 77 77 77 77 77 77 77 77 77 77 77 77 77 79 56, the first label at 0.91
+forced multi-browse 90: of 25 widths, large label hidden 0, partly transparent 0, medium at least as wide as large 0, lowest medium label 1.000
+forced multi-browse 96: of 25 widths, large label hidden 0, partly transparent 0, medium at least as wide as large 0, lowest medium label 1.000
+forced multi-browse 100: of 25 widths, large label hidden 0, partly transparent 0, medium at least as wide as large 0, lowest medium label 1.000
+forced multi-browse 120: of 25 widths, large label hidden 0, partly transparent 0, medium at least as wide as large 0, lowest medium label 1.000
+forced multi-browse 200: of 25 widths, large label hidden 0, partly transparent 0, medium at least as wide as large 0, lowest medium label 1.000
+forced hero 64: of 25 widths, large label hidden 4, partly transparent 0; 560px: 59 59 59 59 59 59 59 59, the first label at 0.00
+forced hero 70: of 25 widths, large label hidden 3, partly transparent 0; 560px: 59 59 59 59 59 59 59 59, the first label at 0.00
+forced hero 75: of 25 widths, large label hidden 0, partly transparent 0
+forced hero 80: of 25 widths, large label hidden 0, partly transparent 0
+forced hero 84: of 25 widths, large label hidden 0, partly transparent 0
+forced hero 90: of 25 widths, large label hidden 0, partly transparent 0
+forced hero 96: of 25 widths, large label hidden 0, partly transparent 0
+forced hero 100: of 25 widths, large label hidden 0, partly transparent 0
+forced hero 120: of 25 widths, large label hidden 0, partly transparent 0
+forced hero 200: of 25 widths, large label hidden 0, partly transparent 0
+forced against normal: 500 compared, 0 differ
+
+PROBE webkit
+normal multi-browse 64: of 25 widths, large label hidden 3, partly transparent 15, medium at least as wide as large 21, lowest medium label 0.000; 400px: 54 54 54 54 57 55, the first label at 0.00
+normal multi-browse 70: of 25 widths, large label hidden 1, partly transparent 10, medium at least as wide as large 16, lowest medium label 0.998; 400px: 54 54 54 54 57 55, the first label at 0.00
+normal multi-browse 75: of 25 widths, large label hidden 0, partly transparent 4, medium at least as wide as large 7, lowest medium label 1.000; 1080px: 68 68 68 68 68 68 68 68 68 68 68 68 72 56, the first label at 0.75
+normal multi-browse 80: of 25 widths, large label hidden 0, partly transparent 2, medium at least as wide as large 4, lowest medium label 1.000; 1240px: 74 74 74 74 74 74 74 74 74 74 74 74 74 78 56, the first label at 0.82
+normal multi-browse 84: of 25 widths, large label hidden 0, partly transparent 1, medium at least as wide as large 2, lowest medium label 1.000; 1280px: 77 77 77 77 77 77 77 77 77 77 77 77 77 79 56, the first label at 0.91
+normal multi-browse 90: of 25 widths, large label hidden 0, partly transparent 0, medium at least as wide as large 0, lowest medium label 1.000
+normal multi-browse 96: of 25 widths, large label hidden 0, partly transparent 0, medium at least as wide as large 0, lowest medium label 1.000
+normal multi-browse 100: of 25 widths, large label hidden 0, partly transparent 0, medium at least as wide as large 0, lowest medium label 1.000
+normal multi-browse 120: of 25 widths, large label hidden 0, partly transparent 0, medium at least as wide as large 0, lowest medium label 1.000
+normal multi-browse 200: of 25 widths, large label hidden 0, partly transparent 0, medium at least as wide as large 0, lowest medium label 1.000
+normal hero 64: of 25 widths, large label hidden 4, partly transparent 0; 560px: 59 59 59 59 59 59 59 59, the first label at 0.00
+normal hero 70: of 25 widths, large label hidden 3, partly transparent 0; 560px: 59 59 59 59 59 59 59 59, the first label at 0.00
+normal hero 75: of 25 widths, large label hidden 0, partly transparent 0
+normal hero 80: of 25 widths, large label hidden 0, partly transparent 0
+normal hero 84: of 25 widths, large label hidden 0, partly transparent 0
+normal hero 90: of 25 widths, large label hidden 0, partly transparent 0
+normal hero 96: of 25 widths, large label hidden 0, partly transparent 0
+normal hero 100: of 25 widths, large label hidden 0, partly transparent 0
+normal hero 120: of 25 widths, large label hidden 0, partly transparent 0
+normal hero 200: of 25 widths, large label hidden 0, partly transparent 0
+forced against normal: 0 compared, 0 differ
+
+By the formula of Arrangement.ts, for every whole width from 300 to 1600, multi-browse: the share of widths at which a large item is at most as wide as the medium one,
+and at most as wide as the small one.
+largemaxwidth 64: 80%, 11%
+largemaxwidth 70: 55%, 2%
+largemaxwidth 75: 35%, 0%
+largemaxwidth 80: 16%, 0%
+largemaxwidth 84: 7%, 0%
+largemaxwidth 90: 1%, 0%
+largemaxwidth 96: 0%, 0%
+largemaxwidth 100: 0%, 0%

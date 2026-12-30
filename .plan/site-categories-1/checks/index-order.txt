@@ -1,0 +1,56 @@
+probes/index-order.mjs.txt, run in the root at 8c5457c5d, then `storybook index -c .storybook`, Storybook 10.6.7. No build and no browser. The changes were reverted.
+
+301 entries, 52 titles, in the order of the index, each with the id of its first entry:
+
+Actions/Button/Icon  ->  actions-button-icon--docs
+Actions/Button/Link  ->  actions-button-link--docs
+Actions/Button/Link icon  ->  actions-button-link-icon--docs
+Actions/Button/Regular  ->  actions-button-regular--docs
+Actions/Button/Split  ->  actions-button-split--docs
+Actions/Button/Switch  ->  actions-button-switch--docs
+Actions/Button/Switch icon  ->  actions-button-switch-icon--docs
+Actions/Button group/Connected  ->  actions-button-group-connected--docs
+Actions/Button group/Standard  ->  actions-button-group-standard--docs
+Actions/FAB/Extended  ->  actions-fab-extended--docs
+Actions/FAB/Link  ->  actions-fab-link--docs
+Actions/FAB/Regular  ->  actions-fab-regular--docs
+Actions/Toolbar/Docked  ->  actions-toolbar-docked--docs
+Actions/Toolbar/Floating  ->  actions-toolbar-floating--docs
+Communication/Badge  ->  communication-badge--docs
+Communication/Loading indicator  ->  communication-loading-indicator--docs
+Communication/Progress indicator/Circular  ->  communication-progress-indicator-circular--docs
+Communication/Progress indicator/Linear  ->  communication-progress-indicator-linear--docs
+Communication/Snackbar  ->  communication-snackbar--docs
+Communication/Tooltip/Plain  ->  communication-tooltip-plain--docs
+Communication/Tooltip/Rich  ->  communication-tooltip-rich--docs
+Containment/Bottom sheet  ->  containment-bottom-sheet--docs
+Containment/Card/Interactive  ->  containment-card-interactive--docs
+Containment/Card/Regular  ->  containment-card-regular--docs
+Containment/Dialog  ->  containment-dialog--docs
+Containment/Divider  ->  containment-divider--docs
+Containment/List  ->  containment-list--docs
+Navigation/Navigation bar  ->  navigation-navigation-bar--docs
+Navigation/Navigation rail  ->  navigation-navigation-rail--docs
+Navigation/Tabs  ->  navigation-tabs--docs
+Navigation/Top app bar  ->  navigation-top-app-bar--docs
+Selection/Checkbox  ->  selection-checkbox--docs
+Selection/Chip/Assist  ->  selection-chip-assist--docs
+Selection/Chip/Filter  ->  selection-chip-filter--docs
+Selection/Chip/Input  ->  selection-chip-input--docs
+Selection/Chip/Set  ->  selection-chip-set--docs
+Selection/Chip/Suggestion  ->  selection-chip-suggestion--docs
+Selection/Menu  ->  selection-menu--docs
+Selection/Radio  ->  selection-radio--docs
+Selection/Select  ->  selection-select--docs
+Selection/Slider  ->  selection-slider--docs
+Selection/Switch  ->  selection-switch--docs
+Text input/Search  ->  text-input-search--docs
+Text input/Text field/Multiline  ->  text-input-text-field-multiline--docs
+Text input/Text field/Regular  ->  text-input-text-field-regular--docs
+Styles/Icon  ->  styles-icon--docs
+Styles/Shape  ->  styles-shape--docs
+Other packages/Box Quad  ->  other-packages-box-quad--docs
+Other packages/Drag/Custom behavior  ->  other-packages-drag-custom-behavior--resize-handle
+Other packages/Drag/Free drag  ->  other-packages-drag-free-drag--interactive
+Other packages/Drag/Sortable  ->  other-packages-drag-sortable--list
+Reference/API  ->  reference-api--docs

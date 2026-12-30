@@ -3,7 +3,11 @@
  * CP6, CC1 to CC16, CS1 and CG1 to CG4 of
  * `.plan/site-components-1/site-components-plan.md`, read from the built
  * site, from the site built with the roadmap's fixture and from functions of
- * the build, in the engine of the project.
+ * the build, in the engine of the project. CP1, CP4, CC9 and CC10 also hold
+ * CG1 and CG2 of `.plan/site-categories-1/site-categories-plan.md`
+ * (`repo:RD-258`), and the rows of #1163 the rest of CG2 and CG5. RC1 to RC4
+ * are those of `.plan/site-replaced-components-1/site-replaced-components-plan.md`
+ * (`repo:RD-272`).
  */
 import { execFileSync } from 'node:child_process';
 import { access, readdir, readFile } from 'node:fs/promises';
@@ -12,6 +16,7 @@ import { parse, type DefaultTreeAdapterMap } from 'parse5';
 import type { Browser, Locator, Page } from 'playwright';
 import { afterAll, beforeAll, describe, expect, inject, it } from 'vitest';
 import fonts from '../../fonts/fonts.json' with { type: 'json' };
+import { COMPONENT_CATEGORIES } from '../../src/components/categories.ts';
 import {
   checkContent,
   readContentEntries,
@@ -25,12 +30,17 @@ import {
 } from '../../src/components/declarations.ts';
 import { COMPONENT_ELEMENTS } from '../../src/components/elements.ts';
 import { COMPONENT_ICONS } from '../../src/components/icons.ts';
-import { hasPage, tilePath, tileTarget } from '../../src/components/pages.ts';
+import { hasPage, tilePath } from '../../src/components/pages.ts';
 import { ABSENT } from '../../src/components/playground-values.ts';
 import {
   readDeclaredElements,
   readStatuses,
 } from '../../src/components/status.ts';
+import {
+  checkSections,
+  findStories,
+  readStories,
+} from '../../src/components/stories.ts';
 import {
   joinRoadmap,
   readEntries,
@@ -39,6 +49,7 @@ import {
 import { findChanges } from '../../src/snapshot/page.ts';
 import { readCopy } from '../../src/spec/copy.ts';
 import { SEEDS } from '../../src/theme/seeds.ts';
+import { CATEGORIES } from '../support/categories.ts';
 import '../support/require-build.ts';
 import { serveSite, type SiteServer } from '../support/serve.ts';
 import {
@@ -134,6 +145,16 @@ const entries = new Map(
 );
 const states = readStatuses(copy.components, roadmap, declared);
 const withPage = states.filter(hasPage);
+/** The components with a page by category, in `repo:RD-258`'s order. */
+const withPageByCategory = CATEGORIES.map(
+  ([category, titles]) =>
+    [
+      category,
+      titles.flatMap(
+        (title) => withPage.find((state) => state.title === title) ?? [],
+      ),
+    ] as const,
+);
 const nameOf = (address: string) => address.slice(address.lastIndexOf('/') + 1);
 const [index, fixtureIndex, buttons] = await Promise.all([
   readPage('components'),
@@ -166,23 +187,22 @@ const STATUS_TITLES = {
 } as const;
 
 describe('CP1: tiles', () => {
-  it("should draw the copy's groups in order, each with its count of available components", () => {
-    const groups = [...Map.groupBy(states, ({ group }) => group)];
-
+  it('should draw the six categories in order, each with its count of available components and its components by title', () => {
     expect(
-      byClass(index, 'components-group').map((section) =>
+      byClass(index, 'components-group').map((section) => [
         text(find(section, ({ tagName }) => tagName === 'h2')!),
-      ),
+        readTiles(section).map(({ name }) => name),
+      ]),
     ).toEqual(
-      groups.map(
-        ([group, members]) =>
-          `${group} ${members.filter(({ status }) => status === 'available').length} of ${members.length} available`,
-      ),
+      CATEGORIES.map(([category, titles]) => [
+        `${category} ${states.filter(({ title, status }) => titles.includes(title) && status === 'available').length} of ${titles.length} available`,
+        titles,
+      ]),
     );
   });
 
-  it("should draw a tile for each of the 36 components in the copy's order, with its glyph, name, status and first element", () => {
-    expect(states).toHaveLength(36);
+  it('should draw a tile for each of the 34 components, with its glyph, name, status and first element', () => {
+    expect(states).toHaveLength(34);
     expect(
       readTiles(index).map(({ name, status, tag, glyph }) => ({
         name,
@@ -201,23 +221,49 @@ describe('CP1: tiles', () => {
   });
 });
 
+describe('RC1: the components that the spec copy leaves out', () => {
+  it("should be no component of the site, which has the copy's 34 entries whose page it holds", () => {
+    const held = new Set(copy.pages.map(({ address }) => address));
+
+    expect(copy.components).toHaveLength(34);
+    expect(copy.components.filter(({ address }) => !held.has(address))).toEqual(
+      [],
+    );
+    expect(copy.replaced).toEqual([
+      { title: 'Segmented buttons', instead: 'components/button-groups' },
+      { title: 'Navigation drawer', instead: 'components/navigation-rail' },
+    ]);
+  });
+
+  it.each([
+    ['/components/', 'components'],
+    ['/roadmap/', 'roadmap'],
+    ['Home', ''],
+  ])('should have no tile and no glyph on %s', async (_, path) => {
+    const document = await readPage(path);
+    const drawn = [
+      ...byClass(document, 'tile'),
+      ...byClass(document, 'glyph-text'),
+    ].map(text);
+
+    expect(drawn.length).toBeGreaterThan(0);
+    expect(
+      drawn.filter((each) => /segmented button|navigation drawer/iu.test(each)),
+    ).toEqual([]);
+  });
+});
+
 describe('CP2: where a tile leads', () => {
   const tiles = readTiles(index);
 
   it('should lead each tile of a component with a page to that page, and each other one to its spec page, which exist', async () => {
     expect(tiles.map(({ href }) => href)).toEqual(
-      states.map((state) => `${BASE}${tilePath(state, states)}`),
+      states.map((state) => `${BASE}${tilePath(state)}`),
     );
     await Promise.all(
       tiles.map(({ href }) =>
         access(resolve(DIST, href!.slice(BASE.length), 'index.html')),
       ),
-    );
-  });
-
-  it('should lead Segmented buttons to /components/button-groups/', () => {
-    expect(tiles.find(({ name }) => name === 'Segmented buttons')?.href).toBe(
-      `${BASE}components/button-groups/`,
     );
   });
 
@@ -394,13 +440,11 @@ describe('CP3: previews', () => {
         ),
       })),
     ).toEqual(
-      states.map((state) => {
-        const target = tileTarget(state, states);
-
-        return hasPage(target)
+      states.map((state) =>
+        hasPage(state)
           ? { inert: true, placeholder: undefined }
-          : { inert: false, placeholder: COMPONENT_ICONS[state.address] };
-      }),
+          : { inert: false, placeholder: COMPONENT_ICONS[state.address] },
+      ),
     );
   });
 
@@ -474,15 +518,19 @@ describe('CP3: previews', () => {
 });
 
 describe('CP4: the filter', () => {
-  /** The shown tiles' names and the shown groups' count. */
+  /** The shown tiles' statuses and the shown categories. */
   function readShown(page: Page) {
     return page.evaluate(() => ({
       tiles: [...document.querySelectorAll<HTMLElement>('.tiles > li')]
         .filter((item) => item.checkVisibility())
         .map((item) => item.dataset['status']),
-      groups: [
+      categories: [
         ...document.querySelectorAll<HTMLElement>('.components-group'),
-      ].filter((group) => group.checkVisibility()).length,
+      ]
+        .filter((section) => section.checkVisibility())
+        .map((section) =>
+          section.querySelector('h2')!.firstChild!.textContent!.trim(),
+        ),
     }));
   }
 
@@ -507,7 +555,7 @@ describe('CP4: the filter', () => {
       expect(choices).toEqual({
         value: 'all',
         counts: [
-          ['all', 36],
+          ['all', 34],
           ...Object.keys(STATUS_TITLES).map((status) => [
             status,
             count(status),
@@ -519,21 +567,30 @@ describe('CP4: the filter', () => {
     }
   });
 
-  it('should show only the tiles that are not started and their groups, then every tile again', async () => {
+  it('should show only the tiles of the chosen status and their categories, then every tile again', async () => {
     const page = await openComponents(1280);
-    const notStarted = states.filter(({ status }) => status === 'not-started');
+    // A status that has tiles. Those of the available ones are in each category.
+    const { status: chosen } =
+      states.find(({ status }) => status !== 'available') ?? states[0]!;
+    const shown = states.filter(({ status }) => status === chosen);
 
     try {
-      await page.getByRole('switch', { name: /^Not started/u }).click();
+      await page
+        .getByRole('switch', {
+          name: new RegExp(`^${STATUS_TITLES[chosen]}`, 'u'),
+        })
+        .click();
       await expect(readShown(page)).resolves.toEqual({
-        tiles: notStarted.map(() => 'not-started'),
-        groups: new Set(notStarted.map(({ group }) => group)).size,
+        tiles: shown.map(() => chosen),
+        categories: CATEGORIES.filter(([, titles]) =>
+          shown.some(({ title }) => titles.includes(title)),
+        ).map(([category]) => category),
       });
 
       await page.getByRole('switch', { name: /^All/u }).click();
       await expect(readShown(page)).resolves.toEqual({
         tiles: states.map(({ status }) => status),
-        groups: new Set(states.map(({ group }) => group)).size,
+        categories: CATEGORIES.map(([category]) => category),
       });
     } finally {
       await page.context().close();
@@ -807,7 +864,7 @@ describe('CC1: routes', () => {
     expect(built).toEqual(
       ['components', ...withPage.map(({ address }) => address)].sort(),
     );
-    expect(withPage).toHaveLength(29);
+    expect(withPage).toHaveLength(32);
   });
 
   it('should give no page to a component that a fixture mapping gives no element, and lead its tile to its spec page', () => {
@@ -816,7 +873,7 @@ describe('CC1: routes', () => {
     const fixtureButtons = fixture.find(({ address }) => address === BUTTONS)!;
 
     expect(hasPage(fixtureButtons)).toBe(false);
-    expect(tilePath(fixtureButtons, fixture)).toBe(`spec/${BUTTONS}/`);
+    expect(tilePath(fixtureButtons)).toBe(`spec/${BUTTONS}/`);
   });
 });
 
@@ -1013,11 +1070,14 @@ describe('CC4: the section bar', () => {
       height = HEIGHT,
       site = server,
       media = 'screen',
+      addition,
     }: Readonly<{
       hash?: string;
       height?: number;
       site?: SiteServer;
       media?: 'screen' | 'print';
+      /** Runs before the page's own scripts, as an extension's script does. */
+      addition?: () => void;
     }> = {},
   ): Promise<Page> {
     const page = await openPage(browser, {
@@ -1038,6 +1098,10 @@ describe('CC4: the section bar', () => {
           await route.abort();
         }
       });
+    }
+
+    if (addition) {
+      await context.addInitScript(addition);
     }
 
     // Each frame's displayed sections, from the page's first frame, and its
@@ -1174,6 +1238,50 @@ describe('CC4: the section bar', () => {
         // oxlint-disable-next-line no-await-in-loop -- read after the step
         expect(await readView(page), step).toEqual(expected);
       }
+    } finally {
+      await page.context().close();
+    }
+  });
+
+  it("should show the whole tab of the address's section in a bar too narrow for its tabs (#1174)", async () => {
+    const page = await openPage(browser, {
+      viewport: { width: 320, height: 800 },
+    });
+
+    try {
+      await page.goto(`${server.url}components/buttons/#accessibility`);
+      await page.waitForFunction(() => customElements.get('mx-link-tabs'));
+      await waitForFonts(page);
+
+      await expect(
+        page.locator('.section-bar').evaluate(async (host) => {
+          await new Promise((resolve) => {
+            requestAnimationFrame(() => {
+              requestAnimationFrame(resolve);
+            });
+          });
+
+          const bar = host.shadowRoot!.querySelector('.bar')!;
+          const selected = host.querySelector('mx-link-tab[selected]')!;
+          const view = bar.getBoundingClientRect();
+          const box = selected
+            .shadowRoot!.querySelector('.host')!
+            .getBoundingClientRect();
+
+          return {
+            href: selected.getAttribute('href'),
+            scrolls: bar.scrollWidth > bar.clientWidth,
+            // An engine can end a scroll at a whole pixel.
+            cut: [view.left - box.left, box.right - view.right].map((side) =>
+              Math.floor(Math.max(0, side)),
+            ),
+          };
+        }),
+      ).resolves.toEqual({
+        href: '#accessibility',
+        scrolls: true,
+        cut: [0, 0],
+      });
     } finally {
       await page.context().close();
     }
@@ -1808,6 +1916,67 @@ describe('CC4: the section bar', () => {
     }
   });
 
+  /**
+   * Adds an empty style before and after each style of the page as the parser
+   * adds it, as Dark Reader adds one after it, and records the page's errors.
+   */
+  const addStyles = () => {
+    const errors: string[] = [];
+    const added = new Set<Node>();
+
+    Object.defineProperty(window, '__errors', { value: errors });
+    addEventListener('error', ({ message }) => {
+      errors.push(message);
+    });
+    new MutationObserver((records) => {
+      for (const node of records.flatMap(({ addedNodes }) => [...addedNodes])) {
+        if (node instanceof HTMLStyleElement && !added.has(node)) {
+          const before = document.createElement('style');
+          const after = document.createElement('style');
+
+          added.add(before).add(after);
+          node.before(before);
+          node.after(after);
+        }
+      }
+    }).observe(document, { childList: true, subtree: true });
+  };
+
+  for (const [hash, id] of [
+    ['', 'playground'],
+    ['#tokens', 'tokens'],
+    ['#accessibility-title', 'accessibility'],
+  ] as const) {
+    it(`should draw the tabs, and only the section of ${hash || 'the bare address'} with its tab selected, on a load, after a press on a tab and after Back, when an extension adds styles beside the page's own (#1263)`, async () => {
+      const page = await openWithScripts('served', {
+        hash,
+        addition: addStyles,
+      });
+
+      try {
+        await waitForFonts(page);
+        const loaded = await readDrawnTabs(page);
+        await tab(page, 'variants').click();
+        const pressed = await readDrawnTabs(page);
+        await page.goBack();
+        const returned = await readDrawnTabs(page);
+
+        expect({ loaded, pressed, returned }).toMatchObject({
+          loaded: drawnTabs(id),
+          pressed: drawnTabs('variants'),
+          returned: drawnTabs(id),
+        });
+        await expect(
+          page.evaluate(
+            () => (window as unknown as { __errors: string[] }).__errors,
+          ),
+        ).resolves.toEqual([]);
+      } finally {
+        await page.context().close();
+      }
+    });
+  }
+
   it('should show every section in order with scripts disabled, and a tab should lead to its section', async () => {
     const page = await openComponents(1280, {
       path: `${BUTTONS}/`,
@@ -2221,7 +2390,12 @@ describe('CC7: variants', () => {
   }, 180_000);
 
   it('should give no Variants to a subject that only a script opens, nor a tab for them', () => {
-    for (const name of ['bottom-sheets', 'dialogs', 'snackbar']) {
+    for (const name of [
+      'bottom-sheets',
+      'dialogs',
+      'side-sheets',
+      'snackbar',
+    ]) {
       expect(ids(`components/${name}`), name).toEqual([
         'playground',
         'tokens',
@@ -2441,17 +2615,20 @@ describe('CC8: tokens', () => {
 });
 
 describe('CC9: previous and next', () => {
-  it("should lead each page's previous and next to its neighbors in the copy's order, and the ends to /components/", () => {
-    const read = [...pages].map(([, document]) => [
-      attribute(byClass(document, 'previous')[0]!, 'href'),
-      attribute(byClass(document, 'next')[0]!, 'href'),
-    ]);
+  it("should lead each page's previous and next to its neighbors through all the categories, and the ends to /components/", () => {
+    const ordered = withPageByCategory.flatMap(([, members]) => members);
+    const read = ordered.map(({ address }) =>
+      ['previous', 'next'].map((name) =>
+        attribute(byClass(pages.get(address)!, name)[0]!, 'href'),
+      ),
+    );
     const path = (index: number) =>
-      withPage[index]
-        ? `${BASE}components/${nameOf(withPage[index].address)}/`
+      ordered[index]
+        ? `${BASE}components/${nameOf(ordered[index].address)}/`
         : `${BASE}components/`;
 
-    expect(read).toEqual(withPage.map((_, at) => [path(at - 1), path(at + 1)]));
+    expect(ordered).toHaveLength(withPage.length);
+    expect(read).toEqual(ordered.map((_, at) => [path(at - 1), path(at + 1)]));
   });
 
   for (const width of [360, 599]) {
@@ -2508,7 +2685,7 @@ describe('CC9: previous and next', () => {
 });
 
 describe('CC10: the tree', () => {
-  it('should list the components with a page under their groups, the current one current in an open group', () => {
+  it('should list the components with a page under their categories, the current one current in an open category', () => {
     for (const [address, document] of pages) {
       const tree = byClass(document, 'component-tree')[0]!;
       const groups = byClass(tree, 'tree-group').map((group) => ({
@@ -2521,16 +2698,14 @@ describe('CC10: the tree', () => {
       }));
 
       expect(groups, address).toEqual(
-        [...Map.groupBy(withPage, ({ group }) => group)].map(
-          ([group, members]) => ({
-            group,
-            open: members.some((member) => member.address === address),
-            links: members.map((member) => [
-              `${BASE}components/${nameOf(member.address)}/`,
-              member.address === address ? 'page' : null,
-            ]),
-          }),
-        ),
+        withPageByCategory.map(([group, members]) => ({
+          group,
+          open: members.some((member) => member.address === address),
+          links: members.map((member) => [
+            `${BASE}components/${nameOf(member.address)}/`,
+            member.address === address ? 'page' : null,
+          ]),
+        })),
       );
     }
   });
@@ -2557,10 +2732,203 @@ describe('CC10: the tree', () => {
   });
 });
 
+describe("#1163: a component page's category", () => {
+  it("should be its stamp, and its breadcrumb, which leads to the category's heading on /components/", () => {
+    const headings = new Map(
+      byClass(index, 'components-group').map((section) => {
+        const heading = find(section, ({ tagName }) => tagName === 'h2')!;
+
+        return [
+          `${BASE}components/#${attribute(heading, 'id')}`,
+          text(heading).replace(/ \d+ of \d+ available$/u, ''),
+        ];
+      }),
+    );
+
+    for (const [category, members] of withPageByCategory) {
+      for (const { address } of members) {
+        const document = pages.get(address)!;
+        const [, breadcrumb] = findAll(
+          byClass(document, 'breadcrumbs')[0]!,
+          ({ tagName }) => tagName === 'a',
+        );
+
+        expect(
+          {
+            stamp: text(byClass(document, 'stamp-group')[0]!),
+            breadcrumb: text(breadcrumb!),
+            heading: headings.get(attribute(breadcrumb!, 'href')!),
+          },
+          address,
+        ).toEqual({
+          stamp: category,
+          breadcrumb: category,
+          heading: category,
+        });
+      }
+    }
+  });
+});
+
+describe('#1163: the build refuses other sections in Storybook', async () => {
+  const stories = await readStories([...declarations.values()], MATERIAL_X);
+  /** The stories with `title` as the title of `file`. */
+  const retitled = (file: string, title: string) =>
+    new Map(
+      [...stories].map(([dir, own]) => [
+        dir,
+        own.map((each) => (each.file === file ? { file, title } : each)),
+      ]),
+    );
+
+  it("should pass the real stories, and find those of each component's first element", () => {
+    expect(() => {
+      checkSections(states, declarations, stories);
+    }).not.toThrow();
+    expect(
+      states.filter(
+        ({ elements: [first] }) =>
+          first !== undefined &&
+          !findStories(declarations.get(first)!, stories),
+      ),
+    ).toEqual([]);
+  });
+
+  it("should refuse the stories of an element that isn't its component's first, naming the component, the file and both sections", () => {
+    expect(() => {
+      checkSections(
+        states,
+        declarations,
+        retitled('src/select/select.stories.tsx', 'Text input/Select'),
+      );
+    }).toThrow(
+      'components/menus is in Selection, and packages/material-x/src/select/select.stories.tsx is in Text input: change the title of the stories, or the category in packages/site/src/components/categories.ts',
+    );
+  });
+
+  it('should refuse a title without a section', () => {
+    expect(() => {
+      checkSections(
+        states,
+        declarations,
+        retitled('src/tabs/tabs.stories.tsx', 'Tabs'),
+      );
+    }).toThrow(
+      'components/tabs is in Navigation, and packages/material-x/src/tabs/tabs.stories.tsx is in Tabs:',
+    );
+  });
+
+  // The build itself finds the files here, so the row fails when its search
+  // leaves this one out.
+  it('should fail the build for a story file that is named after no element', () => {
+    expect(inject('categoriesFailOutput')).toContain(
+      'components/cards is in Communication, and packages/material-x/src/card/interactive-card.stories.tsx is in Containment:',
+    );
+  });
+
+  // The build's own search reads the fixture's files, so the row fails when it
+  // leaves such a file out or gives it a title.
+  it.each([
+    ['without a title', 'untitled'],
+    ['whose title is a variable', 'variable'],
+  ])('should refuse a story file %s, naming the file', async (_, name) => {
+    await expect(
+      readStories(
+        [{ path: `src/${name}/${name}.ts`, attributes: [] }],
+        resolve(SITE, 'tests/fixture/stories'),
+      ),
+    ).rejects.toThrow(
+      `material-x's src/${name}/${name}.stories.tsx has no title`,
+    );
+  });
+
+  it('should refuse a component without a category', () => {
+    const { 'components/carousel': _, ...categories } = COMPONENT_CATEGORIES;
+
+    expect(() =>
+      readStatuses(
+        copy.components,
+        roadmap,
+        declared,
+        COMPONENT_ELEMENTS,
+        categories,
+      ),
+    ).toThrow(
+      'components/carousel has no category: add it in packages/site/src/components/categories.ts',
+    );
+  });
+});
+
+/** An address of the copy's _Components_ page whose page it leaves out. */
+const LEFT_OUT = 'components/navigation-drawer';
+
+// `readStatuses` and `checkContent` are what the build calls, so each row
+// reads the build's refusal and not only the check's.
+describe('RC2: the build refuses an address that is no component', () => {
+  it('should refuse a mapping with an entry for it', () => {
+    expect(() =>
+      readStatuses(copy.components, roadmap, declared, {
+        ...COMPONENT_ELEMENTS,
+        [LEFT_OUT]: ['mx-navigation-rail'],
+      }),
+    ).toThrow(
+      `${LEFT_OUT} isn't a component whose page the spec copy holds: remove it from packages/site/src/components/elements.ts`,
+    );
+  });
+
+  it('should refuse categories with an entry for it', () => {
+    expect(() =>
+      readStatuses(copy.components, roadmap, declared, COMPONENT_ELEMENTS, {
+        ...COMPONENT_CATEGORIES,
+        [LEFT_OUT]: 'Navigation',
+      }),
+    ).toThrow(
+      `${LEFT_OUT} isn't a component whose page the spec copy holds: remove it from packages/site/src/components/categories.ts`,
+    );
+  });
+});
+
+describe('RC4: the text on a component that Material 3 replaced', () => {
+  it.each([
+    ['components/navigation-rail', 'Navigation drawer'],
+    ['components/button-groups', 'Segmented buttons'],
+  ])(
+    'should follow the summary on /%s/, name %s, and be indexed by Pagefind',
+    (address, title) => {
+      const body = byClass(pages.get(address)!, 'component-body')[0]!;
+      const paragraph = byClass(body, 'component-replaces')[0]!;
+      const siblings = body.childNodes.filter(
+        (node): node is Element5 => 'tagName' in node,
+      );
+      const around: Element5[] = [];
+
+      for (
+        let node: DefaultTreeAdapterMap['parentNode'] | null = paragraph;
+        node && 'tagName' in node;
+        node = node.parentNode
+      ) {
+        around.push(node);
+      }
+
+      expect(siblings.indexOf(paragraph)).toBe(
+        siblings.indexOf(byClass(body, 'component-summary')[0]!) + 1,
+      );
+      expect(text(paragraph).toLowerCase()).toContain(title.toLowerCase());
+      expect(attribute(body, 'data-pagefind-body')).toBeDefined();
+      expect(
+        around.filter(
+          (element) => attribute(element, 'data-pagefind-ignore') !== undefined,
+        ),
+      ).toEqual([]);
+    },
+  );
+});
+
 describe('CC11: the build refuses a mismatch', () => {
   const facts: ContentFacts = {
     pages: withPage,
     addresses: states.map(({ address }) => address),
+    replaced: copy.replaced,
     attributes: new Map(
       [...declarations].map(([tag, { attributes }]) => [tag, attributes]),
     ),
@@ -2609,17 +2977,17 @@ describe('CC11: the build refuses a mismatch', () => {
         new Map([
           ...entries,
           [
-            'carousel',
+            'time-pickers',
             {
               ...entries.get('buttons')!,
-              file: 'src/components/content/carousel.ts',
+              file: 'src/components/content/time-pickers.ts',
             },
           ],
         ]),
         facts,
       );
     }).toThrow(
-      'components/carousel has no page, and packages/site/src/components/content/carousel.ts is its content entry: remove it',
+      'components/time-pickers has no page, and packages/site/src/components/content/time-pickers.ts is its content entry: remove it',
     );
   });
 
@@ -2715,6 +3083,50 @@ describe('CC11: the build refuses a mismatch', () => {
       );
     }).toThrow(
       "components/extended-fab's playground gives mx-fab no extended, whose absence the entry doesn't offer: change packages/site/src/components/content/extended-fab.ts",
+    );
+  });
+
+  it('should refuse an icon of an address that is no component (RC2)', () => {
+    expect(() => {
+      checkContent(entries, {
+        ...facts,
+        icons: { ...COMPONENT_ICONS, [LEFT_OUT]: 'menu_open' },
+      });
+    }).toThrow(
+      `${LEFT_OUT} isn't a component whose page the spec copy holds: remove it from packages/site/src/components/icons.ts`,
+    );
+  });
+
+  it.each([
+    ['no text', undefined],
+    ["a text without the drawer's title", 'Material 3 replaced it.'],
+  ])(
+    "should refuse the navigation rail's entry with %s (RC3)",
+    (_, replaces) => {
+      const rail = entries.get('navigation-rail')!;
+
+      expect(() => {
+        checkContent(
+          new Map([
+            ...entries,
+            [
+              'navigation-rail',
+              { ...rail, entry: { ...rail.entry, replaces } },
+            ],
+          ]),
+          facts,
+        );
+      }).toThrow(
+        "components/navigation-rail replaces Navigation drawer, which its content entry's replaces doesn't name: change packages/site/src/components/content/navigation-rail.ts",
+      );
+    },
+  );
+
+  it('should refuse the text in the entry of a component that replaces none (RC3)', () => {
+    expect(() => {
+      checkContent(changed({ replaces: 'Segmented buttons.' }), facts);
+    }).toThrow(
+      "components/buttons's content entry has a replaces, and the spec copy leaves out no component for it: remove it from packages/site/src/components/content/buttons.ts",
     );
   });
 
@@ -2956,6 +3368,7 @@ describe('CC13: opening and closing', () => {
       ['bottom-sheets', 'mx-bottom-sheet', null, 8],
       ['dialogs', 'mx-dialog', null, 2],
       ['dialogs', 'mx-dialog', 'full-screen', 2],
+      ['side-sheets', 'mx-side-sheet', null, 3],
       ['snackbar', 'mx-snackbar', null, 1],
     ] as const) {
       it(`should open ${layout ? `a ${layout}` : 'the'} ${tag} by Show, close it by each of its buttons and open it again, by ${way}`, async () => {
@@ -3031,7 +3444,7 @@ describe('CC13: opening and closing', () => {
     });
   }
 
-  it('should draw Show on those three pages alone', () => {
+  it('should draw Show on those four pages alone', () => {
     expect(
       [...pages]
         .filter(
@@ -3042,6 +3455,7 @@ describe('CC13: opening and closing', () => {
     ).toEqual([
       'components/bottom-sheets',
       'components/dialogs',
+      'components/side-sheets',
       'components/snackbar',
     ]);
   });
@@ -3495,14 +3909,14 @@ describe('CS1: the status fact', () => {
     ]);
   });
 
-  it("should give Carousel's status as text with no link", async () => {
-    const carousel = states.find(
-      ({ address }) => address === 'components/carousel',
+  it("should give Time pickers' status as text with no link", async () => {
+    const timePickers = states.find(
+      ({ address }) => address === 'components/time-pickers',
     )!;
 
-    expect(carousel.status).not.toBe('available');
-    await expect(readFact('components/carousel')).resolves.toEqual([
-      STATUS_TITLES[carousel.status],
+    expect(timePickers.status).not.toBe('available');
+    await expect(readFact('components/time-pickers')).resolves.toEqual([
+      STATUS_TITLES[timePickers.status],
       null,
     ]);
   });
@@ -3570,7 +3984,12 @@ describe('CG1: no jump, no flash, no runtime', () => {
     };
   }
 
-  for (const path of ['components/', `${BUTTONS}/`]) {
+  for (const path of [
+    'components/',
+    `${BUTTONS}/`,
+    // The items' places come from a script (`repo:RD-256` property 2).
+    'components/carousel/',
+  ]) {
     for (const width of [599, 1280]) {
       for (const state of ['off', 'held'] as const) {
         it(`should draw /${path} at ${width}px, ${state}, as upgraded`, async () => {
@@ -3613,7 +4032,8 @@ describe('CG3: no finite animation on load', () => {
   /**
    * Records, as an init script, each animation of the document and of every
    * shadow root from the page's first frame, but a sheet's infinite CSS
-   * animation (`repo:RD-175` property 1), as its host, target and name. It
+   * animation (`repo:RD-175` property 1) and one on a scroll timeline
+   * (`repo:RD-256`), as its host, target and name. It
    * reads every frame and at each animation's or transition's start, so one
    * that starts and ends between two reads still counts.
    */
@@ -3637,6 +4057,7 @@ describe('CG3: no finite animation on load', () => {
       for (const animation of roots().flatMap((root) => root.getAnimations())) {
         if (
           !seen.has(animation) &&
+          !(animation.timeline instanceof ScrollTimeline) &&
           !(
             animation instanceof CSSAnimation &&
             animation.effect?.getComputedTiming().iterations === Infinity

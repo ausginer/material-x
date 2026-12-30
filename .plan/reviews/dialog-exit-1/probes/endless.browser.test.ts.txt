@@ -1,0 +1,54 @@
+/* Review probe of #1259: what no row of the unit reads. Logs readings, asserts nothing but that it ran. */
+import { describe, expect, it } from 'vitest';
+import { commands, page, server, userEvent } from 'vitest/browser';
+import '../../src/select/select.ts';
+import '../../src/select/option.ts';
+import '../../src/menu/menu.ts';
+import '../../src/menu/menu-item.ts';
+import '../../src/progress-indicator/circular-progress-indicator.ts';
+import { nextFrame, settleAnimations, clickCentre } from '../browser.ts';
+import { createDialog, open, type Dialog } from './dialog.fixtures.ts';
+
+const wait = async (ms: number) => await new Promise((r) => { setTimeout(r, ms); });
+const report = (name: string, value: unknown) => { console.log('PROBE ' + server.browser + ' | ' + name + ' | ' + JSON.stringify(value)); expect(true).toBe(true); };
+const root = (d: Dialog) => d.host.shadowRoot!;
+const layerOf = (d: Dialog) => root(d).querySelector<HTMLElement>('.layer') ?? d.dialog;
+const box = (d: Dialog) => { const r = d.dialog.getClientRects()[0]; return r ? [r.x, r.y, r.width, r.height].map((v) => Math.round(v * 100) / 100) : null; };
+const op = (d: Dialog) => Math.round(Number(getComputedStyle(d.dialog).opacity) * 1000) / 1000;
+const scrim = (d: Dialog) => Math.round(Number(getComputedStyle(layerOf(d), '::backdrop').opacity) * 1000) / 1000;
+async function settled(d: Dialog) { await open(d); await settleAnimations(d.host); }
+async function pause(d: Dialog) {
+  await expect.poll(() => d.host.open).toBe(false);
+  for (const a of root(d).getAnimations()) { a.pause(); a.currentTime = 40; }
+}
+async function gone(d: Dialog, ms = 1500) { const s = performance.now(); while (box(d) && performance.now() - s < ms) await nextFrame(); return box(d) === null; }
+
+import '../../src/bottom-sheet/bottom-sheet.ts';
+import { drawn as _d } from './zz-drawn.ts';
+void userEvent; void clickCentre; void scrim; void page; void pause;
+function css(text: string) { const s = document.createElement('style'); s.textContent = text; document.head.append(s); return s; }
+const shown = (d: Dialog) => { try { return layerOf(d).matches(':popover-open'); } catch { return false; } };
+describe('probe2', () => {
+  it.each([
+    ['endless pulse of opacity', '@keyframes zz { from { opacity: 1 } to { opacity: .9 } } .zz::part(impl) { animation: zz 300ms infinite alternate }'],
+    ['endless pulse of scale', '@keyframes zz { from { scale: 1 } to { scale: 1.02 } } .zz::part(impl) { animation: zz 300ms infinite alternate }'],
+    ['endless animation for the open dialog alone', '@keyframes zz { from { opacity: 1 } to { opacity: .9 } } .zz::part(impl):modal { animation: zz 300ms infinite alternate }'],
+    ['finite 1500ms animation, started at the opening', '@keyframes zz { from { outline-color: blue } to { outline-color: red } } .zz::part(impl) { animation: zz 1500ms }'],
+  ])('%s', async (name, text) => {
+    const s = css(text); const d = await createDialog(); d.host.classList.add('zz'); await open(d); await wait(300); d.host.close();
+    const t = performance.now(); await gone(d, 3000); const ms = Math.round(performance.now() - t);
+    const color = await _d(d.dialog);
+    report(name, { goneAfterMs: box(d) ? 'never in 3000' : ms, opacity: op(d), layerShown: shown(d), drawnAtCenter: color, fill: getComputedStyle(d.dialog).backgroundColor });
+    s.remove();
+  });
+  it('hidden during the fade, unpaused', async () => {
+    const d = await createDialog(); for (const f of ['--_exit', '--_scrim-exit']) d.host.style.setProperty(f + '-duration', '1000ms');
+    await settled(d); d.host.close(); await wait(100); const during = !!box(d); d.host.hidden = true; await wait(100); const shownHidden = shown(d); d.host.hidden = false; await nextFrame(); const back = [!!box(d), op(d)]; await wait(1300);
+    report('hidden during the fade, unpaused', { during, shownHidden, back, end: !!box(d) });
+  });
+  it('bottom sheet with the same endless animation', async () => {
+    const s = css('@keyframes zz { from { opacity: 1 } to { opacity: .9 } } .zz::part(impl) { animation: zz 300ms infinite alternate }');
+    const sheet = document.createElement('mx-bottom-sheet'); sheet.className = 'zz'; sheet.textContent = 'x'; document.body.append(sheet); sheet.showModal(); await wait(600); sheet.close(); await wait(1500);
+    const n = sheet.shadowRoot!.querySelector('dialog')!; report('mx-bottom-sheet, endless pulse of opacity, 1500 ms after close()', { open: n.open, box: n.getClientRects().length, opacity: getComputedStyle(n).opacity }); s.remove();
+  });
+});

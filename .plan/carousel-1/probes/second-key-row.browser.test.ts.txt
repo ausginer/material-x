@@ -1,0 +1,29 @@
+import { expect, it } from 'vitest';
+import { server } from 'vitest/browser';
+import { arranged, boxOf, createCarousel } from './carousel.fixtures.ts';
+// A candidate for a row: twelve carousels at once, each with two keys, 8 to 41ms apart.
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+const key = (item: HTMLElement, name: string) => boxOf(item).dispatchEvent(new KeyboardEvent('keydown', { key: name, bubbles: true, cancelable: true, composed: true }));
+it('second key, twelve carousels', async () => {
+  const lines: string[] = [];
+  for (let run = 0; run < 20; run++) {
+    const all = [];
+    for (let i = 0; i < 12; i++) all.push(await createCarousel({ height: 48, dir: i % 2 ? 'rtl' : 'ltr' }));
+    const at = await Promise.all(all.map(async ({ carousel, items }, i) => {
+      const rtl = i % 2 === 1;
+      await wait(i * 60);
+      items[0]!.focus();
+      key(items[0]!, rtl ? 'ArrowLeft' : 'ArrowRight');
+      await wait(8 + i * 3);
+      const from = carousel.scrollLeft;
+      key(items[1]!, i % 3 ? 'Home' : rtl ? 'ArrowRight' : 'ArrowLeft');
+      await wait(1000);
+      return [8 + i * 3, from, carousel.scrollLeft] as const;
+    }));
+    const off = at.filter(([, , now]) => Math.abs(now) > 0.5);
+    lines.push('run ' + run + ': ' + off.length + ' of 12 off the stop, read at 0 by the second key in ' + at.filter(([, f]) => f === 0).length + (off.length ? ': ' + off.map(([g, f, n]) => g + 'ms from ' + f.toFixed(1) + ' at ' + n.toFixed(1)).join('; ') : ''));
+    for (const { carousel } of all) carousel.remove();
+    await arranged();
+  }
+  throw new Error('PROBE ' + server.browser + '\n' + lines.join('\n') + '\nENDPROBE');
+}, 560_000);

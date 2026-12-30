@@ -1,0 +1,42 @@
+// The tab stop of a toolbar whose wrapper hides one of its slots after the page
+// is drawn. Copy it to packages/material-x/tests as a .browser.test.ts file.
+import { expect, it } from 'vitest';
+import { userEvent } from 'vitest/browser';
+import '../src/button/button.ts';
+import '../src/toolbar/docked-toolbar.ts';
+import { nextFrame } from './browser.ts';
+
+it('hides later', async () => {
+  const out: string[] = [];
+
+  for (const mode of ['direct', 'open', 'closed'] as const) {
+    document.body.innerHTML =
+      '<button id="before">b</button><div id="w"></div><button id="after">a</button>';
+    const w = document.querySelector('#w')!;
+    const items =
+      '<mx-button slot="extra" id="x">X</mx-button><mx-button id="a">A</mx-button><mx-button id="b">B</mx-button>';
+    let hidden: Element;
+
+    if (mode === 'direct') {
+      w.innerHTML =
+        '<mx-docked-toolbar aria-label="T">' + items.replace('slot="extra"', '') + '</mx-docked-toolbar>';
+      hidden = w.querySelector('#x')!;
+    } else {
+      const root = w.attachShadow({ mode });
+      root.innerHTML =
+        '<mx-docked-toolbar aria-label="T"><slot name="extra"></slot><slot></slot></mx-docked-toolbar>';
+      w.innerHTML = items;
+      hidden = root.querySelector('[name=extra]')!;
+    }
+
+    await nextFrame();
+    hidden.toggleAttribute('hidden', true);
+    await nextFrame();
+    await nextFrame();
+    document.querySelector<HTMLElement>('#before')!.focus();
+    await userEvent.keyboard('{Tab}');
+    out.push(mode + ': Tab goes to ' + document.activeElement?.id);
+  }
+
+  expect(out).toEqual([]);
+});

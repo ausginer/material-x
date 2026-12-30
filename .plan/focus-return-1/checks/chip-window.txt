@@ -1,0 +1,148 @@
+A chip's removal while another window has focus: readings by the architect for repo:RD-154 property 10, 2026-12-28
+
+Read at 86aeb498a, with four forms of packages/material-x/src/chip/hooks/useRemovedFocus.ts. The code was undone after the builds. The browsers ran
+without automation on Xvfb, with no window manager: Chromium 158 and WebKit 27.2 (GTK) of Playwright, and Mozilla's own Firefox 162.0.2.
+../probes/chip-window.ts.txt is the page. The set has chips A, B, C and D, and after "->" is document.activeElement. Last come the set's events.
+
+  head       the file at 86aeb498a
+  unit       the search ends at a chip that has focus by its own shadow root, also when no focus event came. It has the place of chip-place.txt
+             too, without its bounds by the chips that stay, which no step here reaches
+  ask chip   "unit", and after a focusout without relatedTarget the set asks the chip, by its own shadow root, whether it still has focus
+  document   "ask chip", and before it moves focus the set reads whether document.activeElement is an element other than body: RD-154 Q4 (a)
+
+"ask chip" takes focus from #after in Chromium and Firefox. "document" doesn't.
+
+=== head ===
+chromium
+  no change of the window | key Delete -> B; remove -> C | focusin B, focusout B, focusin C
+  the window comes back before the removal | key Delete -> B; away -> B; back -> B; remove -> C | focusin B, focusout B, focusin B, focusout B, focusin C
+  the removal while another window has focus | key Delete -> B; away -> B; remove -> body; back -> body | focusin B, focusout B
+  the page focuses #after, then a change of the window | key Delete -> B; focus after -> after; away -> after; back -> after; remove -> after | focusin B, focusout B
+  blur() in an earlier task, then the removal while away | key Delete -> B; blur -> body; away -> body; remove -> body; back -> body | focusin B, focusout B
+  the page focuses #after while away, then the removal | key Delete -> B; away -> B; focus after -> after; remove -> after; back -> after | focusin B, focusout B
+  the page focuses #after and removes in one task while away | key Delete -> B; away -> B; focus after and remove -> after; back -> after | focusin B, focusout B
+  two removals while away | key Delete -> B; away -> B; remove -> body; ask C -> body; remove C -> body; back -> body | focusin B, focusout B
+  the last chip, removal while another window has focus | after the removal body, back body | focusin B, focusout B, focusin D, focusout D
+firefox
+  no change of the window | key Delete -> B; remove -> C | focusin B, focusin C
+  the window comes back before the removal | key Delete -> B; away -> B; back -> B; remove -> C | focusin B, focusout B, focusin B, focusin C
+  the removal while another window has focus | key Delete -> B; away -> B; remove -> body; back -> body | focusin B, focusout B
+  the page focuses #after, then a change of the window | key Delete -> B; focus after -> after; away -> after; back -> after; remove -> after | focusin B, focusout B
+  blur() in an earlier task, then the removal while away | key Delete -> B; blur -> body; away -> body; remove -> body; back -> body | focusin B, focusout B
+  the page focuses #after while away, then the removal | key Delete -> B; away -> B; focus after -> after; remove -> after; back -> after | focusin B, focusout B
+  the page focuses #after and removes in one task while away | key Delete -> B; away -> B; focus after and remove -> after; back -> after | focusin B, focusout B
+  two removals while away | key Delete -> B; away -> B; remove -> body; ask C -> body; remove C -> body; back -> body | focusin B, focusout B
+  the last chip, removal while another window has focus | after the removal body, back body | focusin B, focusout B, focusin D, focusout D
+webkit
+  no change of the window | key Delete -> B; remove -> C | focusin B, focusin C
+  the window comes back before the removal | key Delete -> B; away -> B; back -> B; remove -> C | focusin B, focusin C
+  the removal while another window has focus | key Delete -> B; away -> B; remove -> A; back -> A | focusin B, focusin C, focusout C, focusin D, focusout D, focusin A
+  the page focuses #after, then a change of the window | key Delete -> B; focus after -> after; away -> after; back -> after; remove -> after | focusin B, focusout B
+  blur() in an earlier task, then the removal while away | key Delete -> B; blur -> body; away -> body; remove -> body; back -> body | focusin B, focusout B
+  the page focuses #after while away, then the removal | key Delete -> B; away -> B; focus after -> after; remove -> after; back -> after | focusin B, focusout B
+  the page focuses #after and removes in one task while away | key Delete -> B; away -> B; focus after and remove -> after; back -> after | focusin B, focusout B
+  two removals while away | key Delete -> B; away -> B; remove -> A; ask C -> A; remove C -> A; back -> A | focusin B, focusin C, focusout C, focusin D, focusout D, focusin A
+  the last chip, removal while another window has focus | after the removal A, back A | focusin B, focusout B, focusin D, focusin C, focusout C, focusin B, focusout B, focusin A
+=== unit ===
+chromium
+  no change of the window | key Delete -> B; remove -> C | focusin B, focusout B, focusin C
+  the window comes back before the removal | key Delete -> B; away -> B; back -> B; remove -> C | focusin B, focusout B, focusin B, focusout B, focusin C
+  the removal while another window has focus | key Delete -> B; away -> B; remove -> body; back -> body | focusin B, focusout B
+  the page focuses #after, then a change of the window | key Delete -> B; focus after -> after; away -> after; back -> after; remove -> after | focusin B, focusout B
+  blur() in an earlier task, then the removal while away | key Delete -> B; blur -> body; away -> body; remove -> body; back -> body | focusin B, focusout B
+  the page focuses #after while away, then the removal | key Delete -> B; away -> B; focus after -> after; remove -> after; back -> after | focusin B, focusout B
+  the page focuses #after and removes in one task while away | key Delete -> B; away -> B; focus after and remove -> after; back -> after | focusin B, focusout B
+  two removals while away | key Delete -> B; away -> B; remove -> body; ask C -> body; remove C -> body; back -> body | focusin B, focusout B
+  the last chip, removal while another window has focus | after the removal body, back body | focusin B, focusout B, focusin D, focusout D
+firefox
+  no change of the window | key Delete -> B; remove -> C | focusin B, focusin C
+  the window comes back before the removal | key Delete -> B; away -> B; back -> B; remove -> C | focusin B, focusout B, focusin B, focusin C
+  the removal while another window has focus | key Delete -> B; away -> B; remove -> body; back -> body | focusin B, focusout B
+  the page focuses #after, then a change of the window | key Delete -> B; focus after -> after; away -> after; back -> after; remove -> after | focusin B, focusout B
+  blur() in an earlier task, then the removal while away | key Delete -> B; blur -> body; away -> body; remove -> body; back -> body | focusin B, focusout B
+  the page focuses #after while away, then the removal | key Delete -> B; away -> B; focus after -> after; remove -> after; back -> after | focusin B, focusout B
+  the page focuses #after and removes in one task while away | key Delete -> B; away -> B; focus after and remove -> after; back -> after | focusin B, focusout B
+  two removals while away | key Delete -> B; away -> B; remove -> body; ask C -> body; remove C -> body; back -> body | focusin B, focusout B
+  the last chip, removal while another window has focus | after the removal body, back body | focusin B, focusout B, focusin D, focusout D
+webkit
+  no change of the window | key Delete -> B; remove -> C | focusin B, focusin C
+  the window comes back before the removal | key Delete -> B; away -> B; back -> B; remove -> C | focusin B, focusin C
+  the removal while another window has focus | key Delete -> B; away -> B; remove -> C; back -> C | focusin B, focusin C
+  the page focuses #after, then a change of the window | key Delete -> B; focus after -> after; away -> after; back -> after; remove -> after | focusin B, focusout B
+  blur() in an earlier task, then the removal while away | key Delete -> B; blur -> body; away -> body; remove -> body; back -> body | focusin B, focusout B
+  the page focuses #after while away, then the removal | key Delete -> B; away -> B; focus after -> after; remove -> after; back -> after | focusin B, focusout B
+  the page focuses #after and removes in one task while away | key Delete -> B; away -> B; focus after and remove -> after; back -> after | focusin B, focusout B
+  two removals while away | key Delete -> B; away -> B; remove -> C; ask C -> C; remove C -> D; back -> D | focusin B, focusin C, focusin D
+  the last chip, removal while another window has focus | after the removal C, back C | focusin B, focusout B, focusin D, focusin C
+=== ask chip ===
+chromium
+  no change of the window | key Delete -> B; remove -> C | focusin B, focusout B, focusin C
+  the window comes back before the removal | key Delete -> B; away -> B; back -> B; remove -> C | focusin B, focusout B, focusin B, focusout B, focusin C
+  the removal while another window has focus | key Delete -> B; away -> B; remove -> C; back -> C | focusin B, focusout B, focusin C
+  the page focuses #after, then a change of the window | key Delete -> B; focus after -> after; away -> after; back -> after; remove -> after | focusin B, focusout B
+  blur() in an earlier task, then the removal while away | key Delete -> B; blur -> body; away -> body; remove -> body; back -> body | focusin B, focusout B
+  the page focuses #after while away, then the removal | key Delete -> B; away -> B; focus after -> after; remove -> C; back -> C | focusin B, focusout B, focusin C
+  the page focuses #after and removes in one task while away | key Delete -> B; away -> B; focus after and remove -> C; back -> C | focusin B, focusout B, focusin C
+  two removals while away | key Delete -> B; away -> B; remove -> C; ask C -> C; remove C -> D; back -> D | focusin B, focusout B, focusin D
+  the last chip, removal while another window has focus | after the removal C, back C | focusin B, focusout B, focusin D, focusout D, focusin C
+firefox
+  no change of the window | key Delete -> B; remove -> C | focusin B, focusin C
+  the window comes back before the removal | key Delete -> B; away -> B; back -> B; remove -> C | focusin B, focusout B, focusin B, focusin C
+  the removal while another window has focus | key Delete -> B; away -> B; remove -> C; back -> C | focusin B, focusout B, focusin C
+  the page focuses #after, then a change of the window | key Delete -> B; focus after -> after; away -> after; back -> after; remove -> after | focusin B, focusout B
+  blur() in an earlier task, then the removal while away | key Delete -> B; blur -> body; away -> body; remove -> body; back -> body | focusin B, focusout B
+  the page focuses #after while away, then the removal | key Delete -> B; away -> B; focus after -> after; remove -> C; back -> C | focusin B, focusout B, focusin C
+  the page focuses #after and removes in one task while away | key Delete -> B; away -> B; focus after and remove -> C; back -> C | focusin B, focusout B, focusin C
+  two removals while away | key Delete -> B; away -> B; remove -> C; ask C -> C; remove C -> D; back -> D | focusin B, focusout B, focusin D
+  the last chip, removal while another window has focus | after the removal C, back C | focusin B, focusout B, focusin D, focusout D, focusin C
+webkit
+  no change of the window | key Delete -> B; remove -> C | focusin B, focusin C
+  the window comes back before the removal | key Delete -> B; away -> B; back -> B; remove -> C | focusin B, focusin C
+  the removal while another window has focus | key Delete -> B; away -> B; remove -> C; back -> C | focusin B, focusin C
+  the page focuses #after, then a change of the window | key Delete -> B; focus after -> after; away -> after; back -> after; remove -> after | focusin B, focusout B
+  blur() in an earlier task, then the removal while away | key Delete -> B; blur -> body; away -> body; remove -> body; back -> body | focusin B, focusout B
+  the page focuses #after while away, then the removal | key Delete -> B; away -> B; focus after -> after; remove -> after; back -> after | focusin B, focusout B
+  the page focuses #after and removes in one task while away | key Delete -> B; away -> B; focus after and remove -> after; back -> after | focusin B, focusout B
+  two removals while away | key Delete -> B; away -> B; remove -> C; ask C -> C; remove C -> D; back -> D | focusin B, focusin C, focusin D
+  the last chip, removal while another window has focus | after the removal C, back C | focusin B, focusout B, focusin D, focusin C
+=== document ===
+chromium
+  no change of the window | key Delete -> B; remove -> C | focusin B, focusout B, focusin C
+  the window comes back before the removal | key Delete -> B; away -> B; back -> B; remove -> C | focusin B, focusout B, focusin B, focusout B, focusin C
+  the removal while another window has focus | key Delete -> B; away -> B; remove -> C; back -> C | focusin B, focusout B, focusin C
+  the page focuses #after, then a change of the window | key Delete -> B; focus after -> after; away -> after; back -> after; remove -> after | focusin B, focusout B
+  blur() in an earlier task, then the removal while away | key Delete -> B; blur -> body; away -> body; remove -> body; back -> body | focusin B, focusout B
+  the page focuses #after while away, then the removal | key Delete -> B; away -> B; focus after -> after; remove -> after; back -> after | focusin B, focusout B
+  the page focuses #after and removes in one task while away | key Delete -> B; away -> B; focus after and remove -> after; back -> after | focusin B, focusout B
+  two removals while away | key Delete -> B; away -> B; remove -> C; ask C -> C; remove C -> D; back -> D | focusin B, focusout B, focusin D
+  the last chip, removal while another window has focus | after the removal C, back C | focusin B, focusout B, focusin D, focusout D, focusin C
+firefox
+  no change of the window | key Delete -> B; remove -> C | focusin B, focusin C
+  the window comes back before the removal | key Delete -> B; away -> B; back -> B; remove -> C | focusin B, focusout B, focusin B, focusin C
+  the removal while another window has focus | key Delete -> B; away -> B; remove -> C; back -> C | focusin B, focusout B, focusin C
+  the page focuses #after, then a change of the window | key Delete -> B; focus after -> after; away -> after; back -> after; remove -> after | focusin B, focusout B
+  blur() in an earlier task, then the removal while away | key Delete -> B; blur -> body; away -> body; remove -> body; back -> body | focusin B, focusout B
+  the page focuses #after while away, then the removal | key Delete -> B; away -> B; focus after -> after; remove -> after; back -> after | focusin B, focusout B
+  the page focuses #after and removes in one task while away | key Delete -> B; away -> B; focus after and remove -> after; back -> after | focusin B, focusout B
+  two removals while away | key Delete -> B; away -> B; remove -> C; ask C -> C; remove C -> D; back -> D | focusin B, focusout B, focusin D
+  the last chip, removal while another window has focus | after the removal C, back C | focusin B, focusout B, focusin D, focusout D, focusin C
+webkit
+  no change of the window | key Delete -> B; remove -> C | focusin B, focusin C
+  the window comes back before the removal | key Delete -> B; away -> B; back -> B; remove -> C | focusin B, focusin C
+  the removal while another window has focus | key Delete -> B; away -> B; remove -> C; back -> C | focusin B, focusin C
+  the page focuses #after, then a change of the window | key Delete -> B; focus after -> after; away -> after; back -> after; remove -> after | focusin B, focusout B
+  blur() in an earlier task, then the removal while away | key Delete -> B; blur -> body; away -> body; remove -> body; back -> body | focusin B, focusout B
+  the page focuses #after while away, then the removal | key Delete -> B; away -> B; focus after -> after; remove -> after; back -> after | focusin B, focusout B
+  the page focuses #after and removes in one task while away | key Delete -> B; away -> B; focus after and remove -> after; back -> after | focusin B, focusout B
+  two removals while away | key Delete -> B; away -> B; remove -> C; ask C -> C; remove C -> D; back -> D | focusin B, focusin C, focusin D
+  the last chip, removal while another window has focus | after the removal C, back C | focusin B, focusout B, focusin D, focusin C
+
+=== imitations: ../probes/chip-window-events.browser.test.ts.txt, in Playwright's three engines, which agree ===
+A focusout without relatedTarget at the chip, the next task, then the removal with no focus events; of B and of D
+  head: body, body    unit: body, body    ask chip: C, C    document: C, C
+The removal with no focus event; of B and of D
+  head: A, A    unit: C, C    ask chip and document: not read
+A button in the document around the test's own frame is no imitation: focus on it makes activeElement body in the frame, in the three engines.
+
+=== the reviewer's probe, ../../reviews/focus-return-1/probes/feature-proof-focus.browser.test.ts.txt, with "document" ===
+The four cases of proof-3 and "the page focuses a button in an iframe, removal: one task" leave focus where the page put it, in the three engines.

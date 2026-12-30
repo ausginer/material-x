@@ -4,7 +4,7 @@ import css from '../story.module.css';
 import './loading-indicator.ts';
 
 const meta: Meta = {
-  title: 'Loading indicator',
+  title: 'Communication/Loading indicator',
   decorators: [
     (Component: () => JSX.Element): JSX.Element => (
       <div className={css['layout']}>

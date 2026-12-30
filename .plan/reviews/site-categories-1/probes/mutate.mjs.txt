@@ -1,0 +1,49 @@
+// node mutate.mjs <slot> <set>: applies a set of mutations; each replacement must match once.
+import { readFileSync, writeFileSync } from 'node:fs';
+const [,, slot, set] = process.argv;
+const S = slot + '/packages/site/src/';
+const change = (file, from, to) => {
+  const text = readFileSync(S + file, 'utf8');
+  if (text.split(from).length !== 2) throw new Error(file + ': ' + from);
+  writeFileSync(S + file, text.replace(from, () => to));
+};
+const sets = {
+  A() {
+    // the copy's headings, back as a component's group
+    change('spec/copy.ts', "const lines = text.split('\\n');\n", "const lines = text.split('\\n');\n  let heading: string | null = null;\n");
+    change('spec/copy.ts', "    const link = COMPONENT_LINK.exec(line)?.groups;\n", "    heading = /^### (?<name>.+)$/u.exec(line)?.groups?.['name'] ?? heading;\n    const link = COMPONENT_LINK.exec(line)?.groups;\n");
+    change('spec/copy.ts', "        title: link['title']!,", "        // @ts-ignore\n        group: heading,\n        title: link['title']!,");
+    // CG1, CG2: the copy's order
+    change('components/status.ts', "return unordered.toSorted(\n    (a, b) =>\n      CATEGORIES.indexOf(a.category) - CATEGORIES.indexOf(b.category) ||\n      a.title.localeCompare(b.title, 'en'),\n  );", 'return unordered;');
+    // CG2: the breadcrumb's address from another name than the heading's
+    change('pages/components/[name].astro', 'components/#${categoryId(page.category)}', 'components/#group-${page.category.toLowerCase()}');
+    // CG3
+    change('roadmap/CoverageGlyphs.astro', '({ category }) => category', '(state) => (state as any).group');
+    // CG4
+    change('pages/spec/[...address].astro', '{component.category}', '{(component as any).group}');
+    // CG5: the first element alone
+    change('components/stories.ts', 'new Set(elements.map(', 'new Set(elements.slice(0, 1).map(');
+  },
+  B() {
+    // CG1, CG3, CG4: one component in another category
+    change('components/categories.ts', "'components/carousel': 'Containment'", "'components/carousel': 'Selection'");
+    // CG5: the components with a page alone
+    change('components/pages.ts', 'checkSections(states, ', 'checkSections(withPage, ');
+    // CG5: the files found by the names of the elements' modules and of the directory
+    change('components/stories.ts', ".filter((name) => name.endsWith('.stories.tsx'))", ".filter((name) => name.endsWith('.stories.tsx') && (name === basename(dir) + '.stories.tsx' || declarations.some(({ path }) => path === dir + '/' + name.replace(/\\.stories\\.tsx$/u, '.ts'))))");
+    // CG5: a component without a category gets one
+    change('components/status.ts', 'const category = categories[component.address];', "const category = categories[component.address] ?? 'Actions';");
+    // the reviewer's: a title that the build can't read passes
+    change('components/stories.ts', "throw new Error(`material-x's ${file} has no title`);", "return { file, title: 'Actions' };");
+  },
+  C() {
+    // the reviewer's: the build doesn't call the check
+    change('components/pages.ts', 'checkSections(states, declarations, stories);', '');
+    // the reviewer's: the categories in order, and the copy's order in each
+    change('components/status.ts', "a.title.localeCompare(b.title, 'en')", '0');
+    // the reviewer's: every page of a component keeps the first category's stamp on /spec/
+    change('pages/spec/[...address].astro', '{component && <li', '{<li');
+    change('pages/spec/[...address].astro', '{component.category}', "{component?.category ?? 'Actions'}");
+  },
+};
+sets[set]();

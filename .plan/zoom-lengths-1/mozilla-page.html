@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <title>
+    CSS zoom applies twice to a registered custom property that holds a length
+  </title>
+  <style>
+    @property --length {
+      syntax: '<length>';
+      inherits: false;
+      initial-value: 0px;
+    }
+
+    @property --length-percentage {
+      syntax: '<length-percentage>';
+      inherits: false;
+      initial-value: 0px;
+    }
+
+    section {
+      zoom: 1.5;
+    }
+
+    div {
+      height: 20px;
+      margin: 4px 0;
+      background: lightgreen;
+    }
+
+    #literal {
+      width: 100px;
+    }
+
+    #unregistered {
+      --unregistered: 100px;
+      width: var(--unregistered);
+    }
+
+    #length {
+      --length: 100px;
+      width: var(--length);
+    }
+
+    #length-percentage {
+      --length-percentage: 100px;
+      width: var(--length-percentage);
+    }
+  </style>
+  <p>The four boxes should have one width, 150px.</p>
+  <section>
+    <div id="literal"></div>
+    <div id="unregistered"></div>
+    <div id="length"></div>
+    <div id="length-percentage"></div>
+  </section>
+  <pre id="result"></pre>
+  <script>
+    document.querySelector('#result').textContent = [
+      ...document.querySelectorAll('div'),
+    ]
+      .map((box) => {
+        const { width } = box.getBoundingClientRect();
+        return `${box.id}: ${width}px, ${width === 150 ? 'PASS' : 'FAIL'}`;
+      })
+      .join('\n');
+  </script>
+</html>

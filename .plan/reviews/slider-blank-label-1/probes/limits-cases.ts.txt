@@ -1,0 +1,41 @@
+// The cases of the recheck at da914b111: the two limits of slider.mdx and of the JSDoc, and the way out that they name.
+// They take the place of CONTENTS, SOURCES and CASES in names.ts.txt, whose readers are unchanged.
+const NAMED = 'role="img" aria-label="Own"';
+const SOURCES = [
+  ['<label for>', FOR, '', ''],
+  ['<label> around', '<label>Page ', '', '</label>'],
+  ['aria-label', '', 'aria-label="Aria"', ''],
+  ['aria-label, <label for>', FOR, 'aria-label="Aria"', ''],
+  ['no other source', '', '', ''],
+] as const;
+const CONTENTS = [
+  ['nothing', '', ''],
+  ['text', own('Own'), ''],
+  ['a space', own(' '), ''],
+  // Limit 1: text that isn't rendered, or is hidden from assistive technology
+  ['text, hidden', own('Own', 'hidden'), ''],
+  ['text, display: none', own('Own', 'style="display:none"'), ''],
+  ['text, visibility: hidden', own('Own', 'style="visibility:hidden"'), ''],
+  ['text, aria-hidden', own('Own', 'aria-hidden="true"'), ''],
+  ['mx-icon', ICON, ''],
+  ['mx-icon inside an element', own('<mx-icon>volume_up</mx-icon>'), ''],
+  ['mx-icon with an svg', '<mx-icon slot="label"><svg></svg></mx-icon>', ''],
+  ['mx-icon beside text', ICON + own('Own'), ''],
+  ['hidden text beside text', own('Not', 'hidden') + own('Own'), ''],
+  // The way out
+  ['mx-icon, role and aria-label', '<mx-icon slot="label" ' + NAMED + '>volume_up</mx-icon>', ''],
+  ['the same inside an element', own('<mx-icon ' + NAMED + '>volume_up</mx-icon>'), ''],
+  ['the same with an svg', '<mx-icon slot="label" ' + NAMED + '><svg></svg></mx-icon>', ''],
+  // Limit 2: a no-break space
+  ['a no-break space', own('&nbsp;'), ''],
+  ['a no-break space and spaces', own(' &nbsp; '), ''],
+  ['a no-break space, forwarded', forwarded('&nbsp;'), ''],
+  ['a no-break space beside text', own('&nbsp;') + own('Own'), ''],
+] as const;
+const CASES: readonly Case[] = [
+  ...SOURCES.flatMap(([source, before, attrs, after]) =>
+    CONTENTS.map(([content, slots, light]): Case => [source + ' | ' + content, before + slider(attrs, slots) + after, light, RANGE]),
+  ),
+  ['<label for> | mx-icon taken out', FOR + slider('', ICON), '', RANGE, 's.replaceChildren()'],
+  ['<label for> | mx-icon named later', FOR + slider('', ICON), '', RANGE, 's.firstChild.role = "img"; s.firstChild.ariaLabel = "Own"'],
+];

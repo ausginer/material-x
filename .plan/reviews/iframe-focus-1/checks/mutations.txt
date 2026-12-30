@@ -1,0 +1,192 @@
+Mutations of focusDialog.ts at 14b743358, 2026-12-28. The first four ran the frame rows of the three elements' .browser files (22 tests match "frame", 20 of them the unit's). The last ran the 12 files of the report whole.
+
+chromium, the source of d9f161b2d: 7 passed, 15 failed
+    bottom-sheet: a modal sheet should focus a frame with autofocus, after a button, and no other slotted element
+    bottom-sheet: a modal sheet should focus a frame before a button, and no other slotted element
+    bottom-sheet: a modal sheet should focus a frame of another origin with autofocus, after a button, and no other slotted element
+    bottom-sheet: a standard sheet should focus a frame with autofocus, after a button, and no other slotted element
+    bottom-sheet: a standard sheet should focus a frame before a button, and no other slotted element
+    bottom-sheet: a standard sheet should focus a frame of another origin with autofocus, after a button, and no other slotted element
+    dialog: should focus a frame with autofocus, after a button, and no other slotted element
+    dialog: should focus a frame before a button, and no other slotted element
+    dialog: should focus a frame of another origin with autofocus, after a button, and no other slotted element
+    side-sheet: a modal sheet should focus a frame with autofocus, after a button, and no other slotted element
+    side-sheet: a modal sheet should focus a frame before a button, and no other slotted element
+    side-sheet: a modal sheet should focus a frame of another origin with autofocus, after a button, and no other slotted element
+    side-sheet: a standard sheet should focus a frame with autofocus, after a button, and no other slotted element
+    side-sheet: a standard sheet should focus a frame before a button, and no other slotted element
+    side-sheet: a standard sheet should focus a frame of another origin with autofocus, after a button, and no other slotted element
+
+firefox, the source of d9f161b2d: 7 passed, 15 failed
+    bottom-sheet: a modal sheet should focus a frame with autofocus, after a button, and no other slotted element
+    bottom-sheet: a modal sheet should focus a frame before a button, and no other slotted element
+    bottom-sheet: a modal sheet should focus a frame of another origin with autofocus, after a button, and no other slotted element
+    bottom-sheet: a standard sheet should focus a frame with autofocus, after a button, and no other slotted element
+    bottom-sheet: a standard sheet should focus a frame before a button, and no other slotted element
+    bottom-sheet: a standard sheet should focus a frame of another origin with autofocus, after a button, and no other slotted element
+    dialog: should focus a frame with autofocus, after a button, and no other slotted element
+    dialog: should focus a frame before a button, and no other slotted element
+    dialog: should focus a frame of another origin with autofocus, after a button, and no other slotted element
+    side-sheet: a modal sheet should focus a frame with autofocus, after a button, and no other slotted element
+    side-sheet: a modal sheet should focus a frame before a button, and no other slotted element
+    side-sheet: a modal sheet should focus a frame of another origin with autofocus, after a button, and no other slotted element
+    side-sheet: a standard sheet should focus a frame with autofocus, after a button, and no other slotted element
+    side-sheet: a standard sheet should focus a frame before a button, and no other slotted element
+    side-sheet: a standard sheet should focus a frame of another origin with autofocus, after a button, and no other slotted element
+
+webkit, the source of d9f161b2d: 7 passed, 15 failed
+    bottom-sheet: a modal sheet should focus a frame with autofocus, after a button, and no other slotted element
+    bottom-sheet: a modal sheet should focus a frame before a button, and no other slotted element
+    bottom-sheet: a modal sheet should focus a frame of another origin with autofocus, after a button, and no other slotted element
+    bottom-sheet: a standard sheet should focus a frame with autofocus, after a button, and no other slotted element
+    bottom-sheet: a standard sheet should focus a frame before a button, and no other slotted element
+    bottom-sheet: a standard sheet should focus a frame of another origin with autofocus, after a button, and no other slotted element
+    dialog: should focus a frame with autofocus, after a button, and no other slotted element
+    dialog: should focus a frame before a button, and no other slotted element
+    dialog: should focus a frame of another origin with autofocus, after a button, and no other slotted element
+    side-sheet: a modal sheet should focus a frame with autofocus, after a button, and no other slotted element
+    side-sheet: a modal sheet should focus a frame before a button, and no other slotted element
+    side-sheet: a modal sheet should focus a frame of another origin with autofocus, after a button, and no other slotted element
+    side-sheet: a standard sheet should focus a frame with autofocus, after a button, and no other slotted element
+    side-sheet: a standard sheet should focus a frame before a button, and no other slotted element
+    side-sheet: a standard sheet should focus a frame of another origin with autofocus, after a button, and no other slotted element
+
+chromium, every frame counts as focused: 20 passed, 2 failed
+    bottom-sheet: a modal sheet should focus the button before a hidden frame with autofocus, and no other slotted element
+    bottom-sheet: a standard sheet should focus the button before a hidden frame with autofocus, and no other slotted element
+
+firefox, every frame counts as focused: 17 passed, 5 failed
+    bottom-sheet: a modal sheet should focus the button before a hidden frame with autofocus, and no other slotted element
+    bottom-sheet: a standard sheet should focus the button before a hidden frame with autofocus, and no other slotted element
+    dialog: should focus the button before a hidden frame with autofocus, and no other slotted element
+    side-sheet: a modal sheet should focus the button before a hidden frame with autofocus, and no other slotted element
+    side-sheet: a standard sheet should focus the button before a hidden frame with autofocus, and no other slotted element
+
+webkit, every frame counts as focused: 17 passed, 5 failed
+    bottom-sheet: a modal sheet should focus the button before a hidden frame with autofocus, and no other slotted element
+    bottom-sheet: a standard sheet should focus the button before a hidden frame with autofocus, and no other slotted element
+    dialog: should focus the button before a hidden frame with autofocus, and no other slotted element
+    side-sheet: a modal sheet should focus the button before a hidden frame with autofocus, and no other slotted element
+    side-sheet: a standard sheet should focus the button before a hidden frame with autofocus, and no other slotted element
+
+chromium, focusDialog does nothing: 18 passed, 4 failed
+    bottom-sheet: a modal sheet should focus a frame before a button, and no other slotted element
+    bottom-sheet: a modal sheet should focus the button before a hidden frame with autofocus, and no other slotted element
+    bottom-sheet: a standard sheet should focus a frame before a button, and no other slotted element
+    bottom-sheet: a standard sheet should focus the button before a hidden frame with autofocus, and no other slotted element
+
+firefox, focusDialog does nothing: 2 passed, 20 failed
+    bottom-sheet: a modal sheet should focus a frame with autofocus, after a button, and no other slotted element
+    bottom-sheet: a modal sheet should focus a frame before a button, and no other slotted element
+    bottom-sheet: a modal sheet should focus a frame of another origin with autofocus, after a button, and no other slotted element
+    bottom-sheet: a modal sheet should focus the button before a hidden frame with autofocus, and no other slotted element
+    bottom-sheet: a standard sheet should focus a frame with autofocus, after a button, and no other slotted element
+    bottom-sheet: a standard sheet should focus a frame before a button, and no other slotted element
+    bottom-sheet: a standard sheet should focus a frame of another origin with autofocus, after a button, and no other slotted element
+    bottom-sheet: a standard sheet should focus the button before a hidden frame with autofocus, and no other slotted element
+    dialog: should focus a frame with autofocus, after a button, and no other slotted element
+    dialog: should focus a frame before a button, and no other slotted element
+    dialog: should focus a frame of another origin with autofocus, after a button, and no other slotted element
+    dialog: should focus the button before a hidden frame with autofocus, and no other slotted element
+    side-sheet: a modal sheet should focus a frame with autofocus, after a button, and no other slotted element
+    side-sheet: a modal sheet should focus a frame before a button, and no other slotted element
+    side-sheet: a modal sheet should focus a frame of another origin with autofocus, after a button, and no other slotted element
+    side-sheet: a modal sheet should focus the button before a hidden frame with autofocus, and no other slotted element
+    side-sheet: a standard sheet should focus a frame with autofocus, after a button, and no other slotted element
+    side-sheet: a standard sheet should focus a frame before a button, and no other slotted element
+    side-sheet: a standard sheet should focus a frame of another origin with autofocus, after a button, and no other slotted element
+    side-sheet: a standard sheet should focus the button before a hidden frame with autofocus, and no other slotted element
+
+webkit, focusDialog does nothing: 2 passed, 20 failed
+    bottom-sheet: a modal sheet should focus a frame with autofocus, after a button, and no other slotted element
+    bottom-sheet: a modal sheet should focus a frame before a button, and no other slotted element
+    bottom-sheet: a modal sheet should focus a frame of another origin with autofocus, after a button, and no other slotted element
+    bottom-sheet: a modal sheet should focus the button before a hidden frame with autofocus, and no other slotted element
+    bottom-sheet: a standard sheet should focus a frame with autofocus, after a button, and no other slotted element
+    bottom-sheet: a standard sheet should focus a frame before a button, and no other slotted element
+    bottom-sheet: a standard sheet should focus a frame of another origin with autofocus, after a button, and no other slotted element
+    bottom-sheet: a standard sheet should focus the button before a hidden frame with autofocus, and no other slotted element
+    dialog: should focus a frame with autofocus, after a button, and no other slotted element
+    dialog: should focus a frame before a button, and no other slotted element
+    dialog: should focus a frame of another origin with autofocus, after a button, and no other slotted element
+    dialog: should focus the button before a hidden frame with autofocus, and no other slotted element
+    side-sheet: a modal sheet should focus a frame with autofocus, after a button, and no other slotted element
+    side-sheet: a modal sheet should focus a frame before a button, and no other slotted element
+    side-sheet: a modal sheet should focus a frame of another origin with autofocus, after a button, and no other slotted element
+    side-sheet: a modal sheet should focus the button before a hidden frame with autofocus, and no other slotted element
+    side-sheet: a standard sheet should focus a frame with autofocus, after a button, and no other slotted element
+    side-sheet: a standard sheet should focus a frame before a button, and no other slotted element
+    side-sheet: a standard sheet should focus a frame of another origin with autofocus, after a button, and no other slotted element
+    side-sheet: a standard sheet should focus the button before a hidden frame with autofocus, and no other slotted element
+
+chromium, with a frame among the elements, focusDialog focuses the dialog: 2 passed, 20 failed
+    bottom-sheet: a modal sheet should focus a frame with autofocus, after a button, and no other slotted element
+    bottom-sheet: a modal sheet should focus a frame before a button, and no other slotted element
+    bottom-sheet: a modal sheet should focus a frame of another origin with autofocus, after a button, and no other slotted element
+    bottom-sheet: a modal sheet should focus the button before a hidden frame with autofocus, and no other slotted element
+    bottom-sheet: a standard sheet should focus a frame with autofocus, after a button, and no other slotted element
+    bottom-sheet: a standard sheet should focus a frame before a button, and no other slotted element
+    bottom-sheet: a standard sheet should focus a frame of another origin with autofocus, after a button, and no other slotted element
+    bottom-sheet: a standard sheet should focus the button before a hidden frame with autofocus, and no other slotted element
+    dialog: should focus a frame with autofocus, after a button, and no other slotted element
+    dialog: should focus a frame before a button, and no other slotted element
+    dialog: should focus a frame of another origin with autofocus, after a button, and no other slotted element
+    dialog: should focus the button before a hidden frame with autofocus, and no other slotted element
+    side-sheet: a modal sheet should focus a frame with autofocus, after a button, and no other slotted element
+    side-sheet: a modal sheet should focus a frame before a button, and no other slotted element
+    side-sheet: a modal sheet should focus a frame of another origin with autofocus, after a button, and no other slotted element
+    side-sheet: a modal sheet should focus the button before a hidden frame with autofocus, and no other slotted element
+    side-sheet: a standard sheet should focus a frame with autofocus, after a button, and no other slotted element
+    side-sheet: a standard sheet should focus a frame before a button, and no other slotted element
+    side-sheet: a standard sheet should focus a frame of another origin with autofocus, after a button, and no other slotted element
+    side-sheet: a standard sheet should focus the button before a hidden frame with autofocus, and no other slotted element
+
+firefox, with a frame among the elements, focusDialog focuses the dialog: 2 passed, 20 failed
+    bottom-sheet: a modal sheet should focus a frame with autofocus, after a button, and no other slotted element
+    bottom-sheet: a modal sheet should focus a frame before a button, and no other slotted element
+    bottom-sheet: a modal sheet should focus a frame of another origin with autofocus, after a button, and no other slotted element
+    bottom-sheet: a modal sheet should focus the button before a hidden frame with autofocus, and no other slotted element
+    bottom-sheet: a standard sheet should focus a frame with autofocus, after a button, and no other slotted element
+    bottom-sheet: a standard sheet should focus a frame before a button, and no other slotted element
+    bottom-sheet: a standard sheet should focus a frame of another origin with autofocus, after a button, and no other slotted element
+    bottom-sheet: a standard sheet should focus the button before a hidden frame with autofocus, and no other slotted element
+    dialog: should focus a frame with autofocus, after a button, and no other slotted element
+    dialog: should focus a frame before a button, and no other slotted element
+    dialog: should focus a frame of another origin with autofocus, after a button, and no other slotted element
+    dialog: should focus the button before a hidden frame with autofocus, and no other slotted element
+    side-sheet: a modal sheet should focus a frame with autofocus, after a button, and no other slotted element
+    side-sheet: a modal sheet should focus a frame before a button, and no other slotted element
+    side-sheet: a modal sheet should focus a frame of another origin with autofocus, after a button, and no other slotted element
+    side-sheet: a modal sheet should focus the button before a hidden frame with autofocus, and no other slotted element
+    side-sheet: a standard sheet should focus a frame with autofocus, after a button, and no other slotted element
+    side-sheet: a standard sheet should focus a frame before a button, and no other slotted element
+    side-sheet: a standard sheet should focus a frame of another origin with autofocus, after a button, and no other slotted element
+    side-sheet: a standard sheet should focus the button before a hidden frame with autofocus, and no other slotted element
+
+webkit, with a frame among the elements, focusDialog focuses the dialog: 2 passed, 20 failed
+    bottom-sheet: a modal sheet should focus a frame with autofocus, after a button, and no other slotted element
+    bottom-sheet: a modal sheet should focus a frame before a button, and no other slotted element
+    bottom-sheet: a modal sheet should focus a frame of another origin with autofocus, after a button, and no other slotted element
+    bottom-sheet: a modal sheet should focus the button before a hidden frame with autofocus, and no other slotted element
+    bottom-sheet: a standard sheet should focus a frame with autofocus, after a button, and no other slotted element
+    bottom-sheet: a standard sheet should focus a frame before a button, and no other slotted element
+    bottom-sheet: a standard sheet should focus a frame of another origin with autofocus, after a button, and no other slotted element
+    bottom-sheet: a standard sheet should focus the button before a hidden frame with autofocus, and no other slotted element
+    dialog: should focus a frame with autofocus, after a button, and no other slotted element
+    dialog: should focus a frame before a button, and no other slotted element
+    dialog: should focus a frame of another origin with autofocus, after a button, and no other slotted element
+    dialog: should focus the button before a hidden frame with autofocus, and no other slotted element
+    side-sheet: a modal sheet should focus a frame with autofocus, after a button, and no other slotted element
+    side-sheet: a modal sheet should focus a frame before a button, and no other slotted element
+    side-sheet: a modal sheet should focus a frame of another origin with autofocus, after a button, and no other slotted element
+    side-sheet: a modal sheet should focus the button before a hidden frame with autofocus, and no other slotted element
+    side-sheet: a standard sheet should focus a frame with autofocus, after a button, and no other slotted element
+    side-sheet: a standard sheet should focus a frame before a button, and no other slotted element
+    side-sheet: a standard sheet should focus a frame of another origin with autofocus, after a button, and no other slotted element
+    side-sheet: a standard sheet should focus the button before a hidden frame with autofocus, and no other slotted element
+
+chromium, document.activeElement in place of the tree's: 721 passed, 0 failed
+
+firefox, document.activeElement in place of the tree's: 699 passed, 0 failed
+
+webkit, document.activeElement in place of the tree's: 676 passed, 0 failed

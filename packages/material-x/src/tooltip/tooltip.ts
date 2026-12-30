@@ -67,9 +67,11 @@ export type TooltipCSSProperties = EmptyObject;
  * @csspart impl - The container. A page places it by its `position-area`,
  * `position-try-fallbacks` and `margin`.
  *
- * @event close - Fired each time the tooltip closes, with two exceptions: a
- * tooltip that is removed from the document while open, and one that shows
- * again before the `close` has fired, in the same task or in a later one.
+ * @event close - Fired each time the tooltip closes, with three exceptions: a
+ * tooltip that is removed from the document while open, one that shows again
+ * before the `close` has fired, in the same task or in a later one, and, in
+ * WebKit, one that a dialog closes and that is removed or moved before the
+ * browser's next frame.
  */
 export default class Tooltip extends ControlledElement {
   readonly #control: TooltipControl;

@@ -1,0 +1,39 @@
+diff --git a/packages/material-x/src/fab-menu/hooks/useItemClickFocus.ts b/packages/material-x/src/fab-menu/hooks/useItemClickFocus.ts
+index 131f31fae..8ebd0da43 100644
+--- a/packages/material-x/src/fab-menu/hooks/useItemClickFocus.ts
++++ b/packages/material-x/src/fab-menu/hooks/useItemClickFocus.ts
+@@ -13,6 +13,18 @@ export function useItemClickFocus(
+   list: HTMLElement,
+   getItems: () => readonly HTMLElement[],
+ ): void {
++  // Whether the FAB has the focus for a `click`, whose two tasks haven't run yet.
++  let hasLentFocus = false;
++
++  // The person never sees that focus, so no key but `Escape` is for the FAB then.
++  for (const type of ['keydown', 'keypress', 'keyup'] as const) {
++    fab.addEventListener(type, (event) => {
++      if (hasLentFocus && event.key !== 'Escape') {
++        event.preventDefault();
++      }
++    }, { capture: true });
++  }
++
+   host.addEventListener(
+     'click',
+     (event) => {
+@@ -27,12 +39,15 @@ export function useItemClickFocus(
+       const focused =
+         items.find((item) => item.matches(':focus-within')) ?? clicked;
+ 
++      hasLentFocus = true;
+       fab.focus({ preventScroll: true });
+ 
+       // The close on an item's `click` comes in a task that a later listener
+       // queues, so the first task here runs before it and the second after it.
+       setTimeout(() => {
+         setTimeout(() => {
++          hasLentFocus = false;
++
+           // A listener may have moved focus on.
+           if (
+             popover.matches(':popover-open') &&

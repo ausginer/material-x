@@ -9,9 +9,9 @@
   margin-inline: max(
     0px,
     (
-        var(--_toolbar-target-inline-size, 0px) - var(--_rest-leading-space) -
+        var(--_toolbar-target-inline-size, 0px) -
           var(--md-button-icon-size, var(--_icon-size)) -
-          var(--_rest-trailing-space)
+          (var(--_rest-leading-space) + var(--_rest-trailing-space)) * 1px
       ) /
       2
   );
@@ -19,6 +19,16 @@
     0px,
     (var(--_toolbar-target-block-size, 0px) - var(--_height)) / 2
   );
+}
+
+/*
+ * A disabled standard or outlined icon button draws no container. The rule for
+ * every disabled button gives it one, and so does the outlined sheet, which is
+ * `mx-button`'s. A checked outlined button has a rule of its own, which is more
+ * specific and draws the container.
+ */
+:host(:is(:state(standard), :state(outlined)):state(disabled)) {
+  --_container-opacity: 0;
 }
 
 /* The private properties that this sheet reads and that the host doesn't

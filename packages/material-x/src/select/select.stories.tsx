@@ -17,7 +17,7 @@ const STACK_STYLES: CSSProperties = {
 const FIELD_STYLES: CSSProperties = { inlineSize: '240px' };
 
 const meta: Meta = {
-  title: 'Select',
+  title: 'Selection/Select',
   decorators: [
     (Component: () => JSX.Element): JSX.Element => (
       <div style={STACK_STYLES}>

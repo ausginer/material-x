@@ -1,0 +1,39 @@
+/**
+ * Probe: the focus after an opening by a mouse press, a key and a script, whether it matches `:focus-visible`,
+ * which element the opener's `blur` names, and the focus after `close()`.
+ *
+ * Copy it to packages/material-x/tests/dialog/zz-probe.browser.test.ts. Every case "fails" with its
+ * reading. Run it in packages/material-x, once for each engine:
+ *
+ * MX_TEST_ENGINES=firefox aube exec vitest run -c vitest.config.ts --reporter=json tests/dialog/zz-probe.browser.test.ts
+ */
+import { afterEach, it } from 'vitest';
+import { commands, userEvent } from 'vitest/browser';
+import '../../src/bottom-sheet/bottom-sheet.ts';
+import '../../src/button/button.ts';
+import '../../src/dialog/dialog.ts';
+import '../../src/side-sheet/side-sheet.ts';
+const CASES: Record<string,string> = { button: '<button id="b">B</button>', 'mx-button': '<mx-button id="m">M</mx-button>', text: '<p>text</p>' };
+const HOSTS = [['mx-dialog','showModal'],['mx-bottom-sheet','showModal'],['mx-bottom-sheet','show'],['mx-side-sheet','showModal'],['mx-side-sheet','show']] as const;
+afterEach(() => { document.body.replaceChildren(); });
+for (const input of ['mouse','key','script']) for (const [tag, method] of HOSTS) for (const [key, html] of Object.entries(CASES)) {
+  it([input, tag, method, key].join(' | '), async () => {
+    const opener = document.createElement('button'); opener.textContent='open'; opener.id='opener';
+    opener.style.cssText='position:fixed;left:0;top:0;width:80px;height:40px';
+    const host = document.createElement(tag) as any; host.innerHTML = html;
+    document.body.append(opener, host);
+    const log: string[] = [];
+    opener.addEventListener('blur', (e) => log.push('opener blur to ' + ((e.relatedTarget as any)?.id || (e.relatedTarget as any)?.localName)));
+    opener.addEventListener('click', () => { host[method](); });
+    await new Promise((r) => setTimeout(r, 50));
+    if (input === 'mouse') { await commands.pointerPress(20, 20); await commands.pointerRelease(); }
+    else if (input === 'key') { opener.focus(); await userEvent.keyboard('{Enter}'); }
+    else { opener.click(); }
+    await new Promise((r) => setTimeout(r, 100));
+    let a: any = document.activeElement; while (a?.shadowRoot?.activeElement) a = a.shadowRoot.activeElement;
+    const reading = (a.id || a.localName) + ' ring=' + a.matches(':focus-visible') + ' ' + log.join(';');
+    host.close(); await new Promise((r) => setTimeout(r, 500));
+    const o = document.activeElement as any;
+    const error = new Error(reading + ' closed=' + (o.id||o.localName) + ' ring=' + o.matches(':focus-visible')); error.stack = error.message; throw error;
+  });
+}

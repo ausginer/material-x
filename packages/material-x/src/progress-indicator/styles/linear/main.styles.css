@@ -12,6 +12,17 @@
  * caps are circles on the wave. The track's three pieces are clipped boxes.
  * Only `clip-path`, `translate`, `scale` and `opacity` move, so no motion
  * changes the layout.
+ *
+ * The parts measure the width by a container unit, to which WebKit applies a
+ * CSS `zoom` twice (#1236). `.indicator` measures that error by the known
+ * width of `.ruler`, and the parts divide by it. The ruler has no height, so it
+ * adds nothing to the page's layout or scroll, and it isn't positioned, so
+ * `.indicator` takes its place from the host. Its margin puts it on the host's
+ * start side, where a box doesn't scroll. Without that, a host narrower than the
+ * ruler would scroll, and could be a tab stop, where a page makes it a scroll
+ * container. A smaller width would make the error less exact, because layout
+ * rounds the width to 1/64px. The host is a container so that its own width
+ * doesn't come from the ruler's.
  */
 :host {
   display: block;
@@ -24,7 +35,16 @@
   block-size: var(--_with-wave-height);
 }
 
+.ruler {
+  inline-size: 64px;
+  margin-inline-start: -64px;
+  container-type: inline-size;
+}
+
 .indicator {
+  --_progress-indicator-unit-error: calc(100cqw / 64px);
+  /* The indicator's width, in its parts, whose container it is. */
+  --_width: calc(100cqw / var(--_progress-indicator-unit-error));
   --_r: calc(var(--_active-indicator-thickness) / 2);
   --_center: calc(var(--_height) / 2);
   --_wavelength: var(--_active-indicator-wave-wavelength);
@@ -32,7 +52,7 @@
   --_gap: tan(
     atan2(
       var(--_track-active-indicator-space) + var(--_active-indicator-thickness),
-      100cqw
+      var(--_width)
     )
   );
   --_line1: clamp(
@@ -48,6 +68,7 @@
     1
   );
   --_progress-indicator-head1: var(--_progress-indicator-progress);
+  container-type: inline-size;
   position: absolute;
   inset: 0;
   color: var(--md-progress-indicator-color, var(--_active-indicator-color));
@@ -77,14 +98,14 @@
     0
       clamp(
         0px,
-        (1 - var(--_to)) * 100cqw - var(--_track-r),
-        100cqw - 2 * var(--_track-r)
+        (1 - var(--_to)) * var(--_width) - var(--_track-r),
+        var(--_width) - 2 * var(--_track-r)
       )
       0
       clamp(
         0px,
-        var(--_from) * 100cqw - var(--_track-r),
-        100cqw - 2 * var(--_track-r)
+        var(--_from) * var(--_width) - var(--_track-r),
+        var(--_width) - 2 * var(--_track-r)
       )
       round var(--_track-r)
   );
@@ -116,8 +137,16 @@
 .line {
   --_head: var(--_progress-indicator-head1);
   --_tail: var(--_progress-indicator-tail1);
-  --_head-x: clamp(var(--_r), var(--_head) * 100cqw, 100cqw - var(--_r));
-  --_tail-x: clamp(var(--_r), var(--_tail) * 100cqw, 100cqw - var(--_r));
+  --_head-x: clamp(
+    var(--_r),
+    var(--_head) * var(--_width),
+    var(--_width) - var(--_r)
+  );
+  --_tail-x: clamp(
+    var(--_r),
+    var(--_tail) * var(--_width),
+    var(--_width) - var(--_r)
+  );
   position: absolute;
   inset: 0;
   opacity: clamp(0, (var(--_head) - var(--_tail)) * 100000, 1);
@@ -134,7 +163,7 @@ svg {
   inline-size: 100%;
   block-size: 100%;
   overflow: visible;
-  clip-path: inset(0 calc(100cqw - var(--_head-x)) 0 var(--_tail-x));
+  clip-path: inset(0 calc(var(--_width) - var(--_head-x)) 0 var(--_tail-x));
 }
 
 /*
@@ -210,7 +239,7 @@ path {
       0,
       tan(
         atan2(
-          (1 - var(--_progress-indicator-progress)) * 100cqw,
+          (1 - var(--_progress-indicator-progress)) * var(--_width),
           var(--_stop-indicator-size)
         )
       ),
@@ -330,12 +359,14 @@ path {
     --_progress-indicator-progress: initial;
     --_progress-indicator-tail1: initial;
     --_progress-indicator-tail2: initial;
+    --_progress-indicator-unit-error: initial;
     --_r: initial;
     --_tail: initial;
     --_tail-x: initial;
     --_to: initial;
     --_track-r: initial;
     --_wavelength: initial;
+    --_width: initial;
     --_x: initial;
   }
 }

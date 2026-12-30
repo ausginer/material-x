@@ -1,0 +1,23 @@
+import { it } from 'vitest';
+import { server, userEvent } from 'vitest/browser';
+import '../src/menu/menu.ts';
+import '../src/menu/menu-item.ts';
+import { nextFrame } from './browser.ts';
+
+/* A field inside mx-menu that has focus while a script, such as the field's own key
+   handler, clicks an item. */
+const wait = async (ms: number) => await new Promise((r) => { setTimeout(r, ms); });
+const $ = (s: string): any => document.querySelector(s);
+const act = () => { const e = document.activeElement; return e ? e.localName + (e.id ? '#' + e.id : '') : null; };
+const HTML = '<button id="b" popovertarget="m">b</button><mx-menu id="m"><div id="w"><input id="inner"></div><mx-menu-item id="i1">One</mx-menu-item><mx-menu-item id="i2">Two</mx-menu-item></mx-menu><dialog id="d"><button>OK</button></dialog>';
+it('field', async () => {
+  for (const what of ['cancel', 'nothing', 'dialog']) {
+    document.body.innerHTML = HTML; await nextFrame(); await nextFrame();
+    $('#b').focus(); await userEvent.keyboard('{Enter}'); await wait(250); $('#inner').focus();
+    const log: string[] = []; $('#inner').addEventListener('blur', () => log.push('blur'));
+    $('#inner').addEventListener('keydown', (e: KeyboardEvent) => { if (e.key === 'Enter') { e.preventDefault(); $('#i2').click(); } });
+    let at: string | null = ''; $('#i2').addEventListener('click', (e: Event) => { at = act(); if (what === 'cancel') e.preventDefault(); if (what === 'dialog') $('#d').showModal(); });
+    await userEvent.keyboard('{Enter}'); await wait(250); if ($('#d').open) { await userEvent.keyboard('{Escape}'); await wait(250); }
+    console.log('PROBE ' + server.browser + ' Enter in a field of the menu clicks an item, ' + what + ' | ' + JSON.stringify({ at, act: act(), open: $('#m').matches(':popover-open'), log }));
+  }
+});

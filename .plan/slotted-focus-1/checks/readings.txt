@@ -1,0 +1,1163 @@
+Readings of 2026-12-28, in Playwright's Chromium, Firefox and WebKit, one engine at a time.
+"base" is 1e7e0e20a. "inert dialog" is the variant that makes the native dialog itself inert while it opens. "this unit" makes the dialog's content inert.
+
+# 1. probes/chip-removal.browser.test.ts.txt
+
+## chromium, base
+open, remove | mx-dialog | showModal
+    fired=true active=b [in b]
+open, remove | mx-bottom-sheet | showModal
+    fired=true active=b [in b]
+open, remove | mx-bottom-sheet | show
+    fired=true active=b [in b]
+open, remove | mx-side-sheet | showModal
+    fired=true active=b [in b]
+open, remove | mx-side-sheet | show
+    fired=true active=b [in b]
+remove, open | mx-dialog | showModal
+    fired=true active=b [in b]
+remove, open | mx-bottom-sheet | showModal
+    fired=true active=b [in b]
+remove, open | mx-bottom-sheet | show
+    fired=true active=c3 [in b, in c3]
+remove, open | mx-side-sheet | showModal
+    fired=true active=b [in b]
+remove, open | mx-side-sheet | show
+    fired=true active=c3 [in b, in c3]
+open, await, remove | mx-dialog | showModal
+    fired=true active=b [in b]
+open, await, remove | mx-bottom-sheet | showModal
+    fired=true active=b [in b]
+open, await, remove | mx-bottom-sheet | show
+    fired=true active=b [in b]
+open, await, remove | mx-side-sheet | showModal
+    fired=true active=b [in b]
+open, await, remove | mx-side-sheet | show
+    fired=true active=b [in b]
+
+## firefox, base
+open, remove | mx-dialog | showModal
+    fired=true active=b [in , in b]
+open, remove | mx-bottom-sheet | showModal
+    fired=true active=b [in , in b]
+open, remove | mx-bottom-sheet | show
+    fired=true active=b [in , in b]
+open, remove | mx-side-sheet | showModal
+    fired=true active=b [in , in b]
+open, remove | mx-side-sheet | show
+    fired=true active=b [in , in b]
+remove, open | mx-dialog | showModal
+    fired=true active=b [in , in b]
+remove, open | mx-bottom-sheet | showModal
+    fired=true active=b [in , in b]
+remove, open | mx-bottom-sheet | show
+    fired=true active=c3 [in , in b, in c3]
+remove, open | mx-side-sheet | showModal
+    fired=true active=b [in , in b]
+remove, open | mx-side-sheet | show
+    fired=true active=c3 [in , in b, in c3]
+open, await, remove | mx-dialog | showModal
+    fired=true active=b [in , in b]
+open, await, remove | mx-bottom-sheet | showModal
+    fired=true active=b [in , in b]
+open, await, remove | mx-bottom-sheet | show
+    fired=true active=b [in , in b]
+open, await, remove | mx-side-sheet | showModal
+    fired=true active=b [in , in b]
+open, await, remove | mx-side-sheet | show
+    fired=true active=b [in , in b]
+
+## webkit, base
+open, remove | mx-dialog | showModal
+    fired=true active=b [in , in b]
+open, remove | mx-bottom-sheet | showModal
+    fired=true active=b [in , in b]
+open, remove | mx-bottom-sheet | show
+    fired=true active=b [in , in b]
+open, remove | mx-side-sheet | showModal
+    fired=true active=b [in , in b]
+open, remove | mx-side-sheet | show
+    fired=true active=b [in , in b]
+remove, open | mx-dialog | showModal
+    fired=true active=b [in , in b]
+remove, open | mx-bottom-sheet | showModal
+    fired=true active=b [in , in b]
+remove, open | mx-bottom-sheet | show
+    fired=true active=c3 [in , in b, in c3]
+remove, open | mx-side-sheet | showModal
+    fired=true active=b [in , in b]
+remove, open | mx-side-sheet | show
+    fired=true active=c3 [in , in b, in c3]
+open, await, remove | mx-dialog | showModal
+    fired=true active=b [in , in b]
+open, await, remove | mx-bottom-sheet | showModal
+    fired=true active=b [in , in b]
+open, await, remove | mx-bottom-sheet | show
+    fired=true active=b [in , in b]
+open, await, remove | mx-side-sheet | showModal
+    fired=true active=b [in , in b]
+open, await, remove | mx-side-sheet | show
+    fired=true active=b [in , in b]
+
+## chromium, inert dialog
+open, remove | mx-dialog | showModal
+    fired=true active=b [in b]
+open, remove | mx-bottom-sheet | showModal
+    fired=true active=b [in b]
+open, remove | mx-bottom-sheet | show
+    fired=true active=c3 [in b, in c3]
+open, remove | mx-side-sheet | showModal
+    fired=true active=b [in b]
+open, remove | mx-side-sheet | show
+    fired=true active=c3 [in b, in c3]
+remove, open | mx-dialog | showModal
+    fired=true active=b [in b]
+remove, open | mx-bottom-sheet | showModal
+    fired=true active=b [in b]
+remove, open | mx-bottom-sheet | show
+    fired=true active=c3 [in b, in c3]
+remove, open | mx-side-sheet | showModal
+    fired=true active=b [in b]
+remove, open | mx-side-sheet | show
+    fired=true active=c3 [in b, in c3]
+open, await, remove | mx-dialog | showModal
+    fired=true active=b [in b]
+open, await, remove | mx-bottom-sheet | showModal
+    fired=true active=b [in b]
+open, await, remove | mx-bottom-sheet | show
+    fired=true active=b [in b]
+open, await, remove | mx-side-sheet | showModal
+    fired=true active=b [in b]
+open, await, remove | mx-side-sheet | show
+    fired=true active=b [in b]
+
+## firefox, inert dialog
+open, remove | mx-dialog | showModal
+    fired=true active=b [in b]
+open, remove | mx-bottom-sheet | showModal
+    fired=true active=b [in b]
+open, remove | mx-bottom-sheet | show
+    fired=true active=b [in b]
+open, remove | mx-side-sheet | showModal
+    fired=true active=b [in b]
+open, remove | mx-side-sheet | show
+    fired=true active=b [in b]
+remove, open | mx-dialog | showModal
+    fired=true active=b [in b]
+remove, open | mx-bottom-sheet | showModal
+    fired=true active=b [in b]
+remove, open | mx-bottom-sheet | show
+    fired=true active=c3 [in b, in c3]
+remove, open | mx-side-sheet | showModal
+    fired=true active=b [in b]
+remove, open | mx-side-sheet | show
+    fired=true active=c3 [in b, in c3]
+open, await, remove | mx-dialog | showModal
+    fired=true active=b [in b]
+open, await, remove | mx-bottom-sheet | showModal
+    fired=true active=b [in b]
+open, await, remove | mx-bottom-sheet | show
+    fired=true active=b [in b]
+open, await, remove | mx-side-sheet | showModal
+    fired=true active=b [in b]
+open, await, remove | mx-side-sheet | show
+    fired=true active=b [in b]
+
+## webkit, inert dialog
+open, remove | mx-dialog | showModal
+    fired=true active=b [in b]
+open, remove | mx-bottom-sheet | showModal
+    fired=true active=b [in b]
+open, remove | mx-bottom-sheet | show
+    fired=true active=b [in b]
+open, remove | mx-side-sheet | showModal
+    fired=true active=b [in b]
+open, remove | mx-side-sheet | show
+    fired=true active=b [in b]
+remove, open | mx-dialog | showModal
+    fired=true active=b [in b]
+remove, open | mx-bottom-sheet | showModal
+    fired=true active=b [in b]
+remove, open | mx-bottom-sheet | show
+    fired=true active=c3 [in b, in c3]
+remove, open | mx-side-sheet | showModal
+    fired=true active=b [in b]
+remove, open | mx-side-sheet | show
+    fired=true active=c3 [in b, in c3]
+open, await, remove | mx-dialog | showModal
+    fired=true active=b [in b]
+open, await, remove | mx-bottom-sheet | showModal
+    fired=true active=b [in b]
+open, await, remove | mx-bottom-sheet | show
+    fired=true active=b [in b]
+open, await, remove | mx-side-sheet | showModal
+    fired=true active=b [in b]
+open, await, remove | mx-side-sheet | show
+    fired=true active=b [in b]
+
+## chromium, this unit
+open, remove | mx-dialog | showModal
+    fired=true active=b [in , in b]
+open, remove | mx-bottom-sheet | showModal
+    fired=true active=b [in , in b]
+open, remove | mx-bottom-sheet | show
+    fired=true active=b [in , in b]
+open, remove | mx-side-sheet | showModal
+    fired=true active=b [in , in b]
+open, remove | mx-side-sheet | show
+    fired=true active=b [in , in b]
+remove, open | mx-dialog | showModal
+    fired=true active=b [in , in b]
+remove, open | mx-bottom-sheet | showModal
+    fired=true active=b [in , in b]
+remove, open | mx-bottom-sheet | show
+    fired=true active=c3 [in , in b, in c3]
+remove, open | mx-side-sheet | showModal
+    fired=true active=b [in , in b]
+remove, open | mx-side-sheet | show
+    fired=true active=c3 [in , in b, in c3]
+open, await, remove | mx-dialog | showModal
+    fired=true active=b [in , in b]
+open, await, remove | mx-bottom-sheet | showModal
+    fired=true active=b [in , in b]
+open, await, remove | mx-bottom-sheet | show
+    fired=true active=b [in , in b]
+open, await, remove | mx-side-sheet | showModal
+    fired=true active=b [in , in b]
+open, await, remove | mx-side-sheet | show
+    fired=true active=b [in , in b]
+
+## firefox, this unit
+open, remove | mx-dialog | showModal
+    fired=true active=b [in , in b]
+open, remove | mx-bottom-sheet | showModal
+    fired=true active=b [in , in b]
+open, remove | mx-bottom-sheet | show
+    fired=true active=b [in , in b]
+open, remove | mx-side-sheet | showModal
+    fired=true active=b [in , in b]
+open, remove | mx-side-sheet | show
+    fired=true active=b [in , in b]
+remove, open | mx-dialog | showModal
+    fired=true active=b [in , in b]
+remove, open | mx-bottom-sheet | showModal
+    fired=true active=b [in , in b]
+remove, open | mx-bottom-sheet | show
+    fired=true active=c3 [in , in b, in c3]
+remove, open | mx-side-sheet | showModal
+    fired=true active=b [in , in b]
+remove, open | mx-side-sheet | show
+    fired=true active=c3 [in , in b, in c3]
+open, await, remove | mx-dialog | showModal
+    fired=true active=b [in , in b]
+open, await, remove | mx-bottom-sheet | showModal
+    fired=true active=b [in , in b]
+open, await, remove | mx-bottom-sheet | show
+    fired=true active=b [in , in b]
+open, await, remove | mx-side-sheet | showModal
+    fired=true active=b [in , in b]
+open, await, remove | mx-side-sheet | show
+    fired=true active=b [in , in b]
+
+## webkit, this unit
+open, remove | mx-dialog | showModal
+    fired=true active=b [in , in b]
+open, remove | mx-bottom-sheet | showModal
+    fired=true active=b [in , in b]
+open, remove | mx-bottom-sheet | show
+    fired=true active=b [in , in b]
+open, remove | mx-side-sheet | showModal
+    fired=true active=b [in , in b]
+open, remove | mx-side-sheet | show
+    fired=true active=b [in , in b]
+remove, open | mx-dialog | showModal
+    fired=true active=b [in , in b]
+remove, open | mx-bottom-sheet | showModal
+    fired=true active=b [in , in b]
+remove, open | mx-bottom-sheet | show
+    fired=true active=c3 [in , in b, in c3]
+remove, open | mx-side-sheet | showModal
+    fired=true active=b [in , in b]
+remove, open | mx-side-sheet | show
+    fired=true active=c3 [in , in b, in c3]
+open, await, remove | mx-dialog | showModal
+    fired=true active=b [in , in b]
+open, await, remove | mx-bottom-sheet | showModal
+    fired=true active=b [in , in b]
+open, await, remove | mx-bottom-sheet | show
+    fired=true active=b [in , in b]
+open, await, remove | mx-side-sheet | showModal
+    fired=true active=b [in , in b]
+open, await, remove | mx-side-sheet | show
+    fired=true active=b [in , in b]
+
+# 2. probes/focus-ring.browser.test.ts.txt
+
+## chromium, base
+mouse | mx-dialog | showModal | button
+    b ring=false opener blur to b closed=opener ring=false
+mouse | mx-dialog | showModal | mx-button
+    button ring=false opener blur to mx-dialog closed=opener ring=false
+mouse | mx-dialog | showModal | text
+    dialog ring=false opener blur to mx-dialog closed=opener ring=false
+mouse | mx-bottom-sheet | showModal | button
+    b ring=false opener blur to b closed=opener ring=false
+mouse | mx-bottom-sheet | showModal | mx-button
+    button ring=false opener blur to mx-bottom-sheet closed=opener ring=false
+mouse | mx-bottom-sheet | showModal | text
+    dialog ring=false opener blur to mx-bottom-sheet closed=opener ring=false
+mouse | mx-bottom-sheet | show | button
+    b ring=false opener blur to b closed=opener ring=false
+mouse | mx-bottom-sheet | show | mx-button
+    button ring=false opener blur to mx-bottom-sheet closed=opener ring=false
+mouse | mx-bottom-sheet | show | text
+    dialog ring=false opener blur to mx-bottom-sheet closed=opener ring=false
+mouse | mx-side-sheet | showModal | button
+    b ring=false opener blur to b closed=opener ring=false
+mouse | mx-side-sheet | showModal | mx-button
+    button ring=false opener blur to m closed=opener ring=false
+mouse | mx-side-sheet | showModal | text
+    dialog ring=false opener blur to mx-side-sheet closed=opener ring=false
+mouse | mx-side-sheet | show | button
+    b ring=false opener blur to b closed=opener ring=false
+mouse | mx-side-sheet | show | mx-button
+    button ring=false opener blur to mx-side-sheet closed=opener ring=false
+mouse | mx-side-sheet | show | text
+    dialog ring=false opener blur to mx-side-sheet closed=opener ring=false
+key | mx-dialog | showModal | button
+    b ring=true opener blur to b closed=opener ring=true
+key | mx-dialog | showModal | mx-button
+    button ring=true opener blur to mx-dialog closed=opener ring=true
+key | mx-dialog | showModal | text
+    dialog ring=true opener blur to mx-dialog closed=opener ring=true
+key | mx-bottom-sheet | showModal | button
+    b ring=true opener blur to b closed=opener ring=true
+key | mx-bottom-sheet | showModal | mx-button
+    button ring=true opener blur to mx-bottom-sheet closed=opener ring=true
+key | mx-bottom-sheet | showModal | text
+    dialog ring=true opener blur to mx-bottom-sheet closed=opener ring=true
+key | mx-bottom-sheet | show | button
+    b ring=true opener blur to b closed=opener ring=true
+key | mx-bottom-sheet | show | mx-button
+    button ring=true opener blur to mx-bottom-sheet closed=opener ring=true
+key | mx-bottom-sheet | show | text
+    dialog ring=true opener blur to mx-bottom-sheet closed=opener ring=true
+key | mx-side-sheet | showModal | button
+    b ring=true opener blur to b closed=opener ring=true
+key | mx-side-sheet | showModal | mx-button
+    button ring=true opener blur to m closed=opener ring=true
+key | mx-side-sheet | showModal | text
+    dialog ring=true opener blur to mx-side-sheet closed=opener ring=true
+key | mx-side-sheet | show | button
+    b ring=true opener blur to b closed=opener ring=true
+key | mx-side-sheet | show | mx-button
+    button ring=true opener blur to mx-side-sheet closed=opener ring=true
+key | mx-side-sheet | show | text
+    dialog ring=true opener blur to mx-side-sheet closed=opener ring=true
+script | mx-dialog | showModal | button
+    b ring=true  closed=body ring=false
+script | mx-dialog | showModal | mx-button
+    button ring=true  closed=body ring=false
+script | mx-dialog | showModal | text
+    dialog ring=true  closed=body ring=false
+script | mx-bottom-sheet | showModal | button
+    b ring=true  closed=body ring=false
+script | mx-bottom-sheet | showModal | mx-button
+    button ring=true  closed=body ring=false
+script | mx-bottom-sheet | showModal | text
+    dialog ring=true  closed=body ring=false
+script | mx-bottom-sheet | show | button
+    b ring=true  closed=body ring=false
+script | mx-bottom-sheet | show | mx-button
+    button ring=true  closed=body ring=false
+script | mx-bottom-sheet | show | text
+    dialog ring=true  closed=body ring=false
+script | mx-side-sheet | showModal | button
+    b ring=true  closed=body ring=false
+script | mx-side-sheet | showModal | mx-button
+    button ring=true  closed=body ring=false
+script | mx-side-sheet | showModal | text
+    dialog ring=true  closed=body ring=false
+script | mx-side-sheet | show | button
+    b ring=true  closed=body ring=false
+script | mx-side-sheet | show | mx-button
+    button ring=true  closed=body ring=false
+script | mx-side-sheet | show | text
+    dialog ring=true  closed=body ring=false
+
+## firefox, base
+mouse | mx-dialog | showModal | button
+    b ring=false opener blur to mx-dialog closed=opener ring=false
+mouse | mx-dialog | showModal | mx-button
+    button ring=false opener blur to mx-dialog closed=opener ring=false
+mouse | mx-dialog | showModal | text
+    dialog ring=false opener blur to mx-dialog closed=opener ring=false
+mouse | mx-bottom-sheet | showModal | button
+    b ring=false opener blur to mx-bottom-sheet closed=opener ring=false
+mouse | mx-bottom-sheet | showModal | mx-button
+    button ring=false opener blur to mx-bottom-sheet closed=opener ring=false
+mouse | mx-bottom-sheet | showModal | text
+    dialog ring=false opener blur to mx-bottom-sheet closed=opener ring=false
+mouse | mx-bottom-sheet | show | button
+    b ring=false opener blur to mx-bottom-sheet closed=opener ring=false
+mouse | mx-bottom-sheet | show | mx-button
+    button ring=false opener blur to mx-bottom-sheet closed=opener ring=false
+mouse | mx-bottom-sheet | show | text
+    dialog ring=false opener blur to mx-bottom-sheet closed=opener ring=false
+mouse | mx-side-sheet | showModal | button
+    b ring=false opener blur to mx-side-sheet closed=opener ring=false
+mouse | mx-side-sheet | showModal | mx-button
+    button ring=false opener blur to mx-side-sheet closed=opener ring=false
+mouse | mx-side-sheet | showModal | text
+    dialog ring=false opener blur to mx-side-sheet closed=opener ring=false
+mouse | mx-side-sheet | show | button
+    b ring=false opener blur to mx-side-sheet closed=opener ring=false
+mouse | mx-side-sheet | show | mx-button
+    button ring=false opener blur to mx-side-sheet closed=opener ring=false
+mouse | mx-side-sheet | show | text
+    dialog ring=false opener blur to mx-side-sheet closed=opener ring=false
+key | mx-dialog | showModal | button
+    b ring=true opener blur to mx-dialog closed=opener ring=true
+key | mx-dialog | showModal | mx-button
+    button ring=true opener blur to mx-dialog closed=opener ring=true
+key | mx-dialog | showModal | text
+    dialog ring=true opener blur to mx-dialog closed=opener ring=true
+key | mx-bottom-sheet | showModal | button
+    b ring=true opener blur to mx-bottom-sheet closed=opener ring=true
+key | mx-bottom-sheet | showModal | mx-button
+    button ring=true opener blur to mx-bottom-sheet closed=opener ring=true
+key | mx-bottom-sheet | showModal | text
+    dialog ring=true opener blur to mx-bottom-sheet closed=opener ring=true
+key | mx-bottom-sheet | show | button
+    b ring=true opener blur to mx-bottom-sheet closed=opener ring=true
+key | mx-bottom-sheet | show | mx-button
+    button ring=true opener blur to mx-bottom-sheet closed=opener ring=true
+key | mx-bottom-sheet | show | text
+    dialog ring=true opener blur to mx-bottom-sheet closed=opener ring=true
+key | mx-side-sheet | showModal | button
+    b ring=true opener blur to mx-side-sheet closed=opener ring=true
+key | mx-side-sheet | showModal | mx-button
+    button ring=true opener blur to mx-side-sheet closed=opener ring=true
+key | mx-side-sheet | showModal | text
+    dialog ring=true opener blur to mx-side-sheet closed=opener ring=true
+key | mx-side-sheet | show | button
+    b ring=true opener blur to mx-side-sheet closed=opener ring=true
+key | mx-side-sheet | show | mx-button
+    button ring=true opener blur to mx-side-sheet closed=opener ring=true
+key | mx-side-sheet | show | text
+    dialog ring=true opener blur to mx-side-sheet closed=opener ring=true
+script | mx-dialog | showModal | button
+    b ring=true  closed=body ring=false
+script | mx-dialog | showModal | mx-button
+    button ring=true  closed=body ring=false
+script | mx-dialog | showModal | text
+    dialog ring=true  closed=body ring=false
+script | mx-bottom-sheet | showModal | button
+    b ring=true  closed=body ring=false
+script | mx-bottom-sheet | showModal | mx-button
+    button ring=true  closed=body ring=false
+script | mx-bottom-sheet | showModal | text
+    dialog ring=true  closed=body ring=false
+script | mx-bottom-sheet | show | button
+    b ring=true  closed=body ring=false
+script | mx-bottom-sheet | show | mx-button
+    button ring=true  closed=body ring=false
+script | mx-bottom-sheet | show | text
+    dialog ring=true  closed=body ring=false
+script | mx-side-sheet | showModal | button
+    b ring=true  closed=body ring=false
+script | mx-side-sheet | showModal | mx-button
+    button ring=true  closed=body ring=false
+script | mx-side-sheet | showModal | text
+    dialog ring=true  closed=body ring=false
+script | mx-side-sheet | show | button
+    b ring=true  closed=body ring=false
+script | mx-side-sheet | show | mx-button
+    button ring=true  closed=body ring=false
+script | mx-side-sheet | show | text
+    dialog ring=true  closed=body ring=false
+
+## webkit, base
+mouse | mx-dialog | showModal | button
+    b ring=true opener blur to mx-dialog closed=opener ring=true
+mouse | mx-dialog | showModal | mx-button
+    button ring=true opener blur to mx-dialog closed=opener ring=true
+mouse | mx-dialog | showModal | text
+    dialog ring=true opener blur to mx-dialog closed=opener ring=true
+mouse | mx-bottom-sheet | showModal | button
+    b ring=true opener blur to mx-bottom-sheet closed=opener ring=true
+mouse | mx-bottom-sheet | showModal | mx-button
+    button ring=true opener blur to mx-bottom-sheet closed=opener ring=true
+mouse | mx-bottom-sheet | showModal | text
+    dialog ring=true opener blur to mx-bottom-sheet closed=opener ring=true
+mouse | mx-bottom-sheet | show | button
+    b ring=true opener blur to mx-bottom-sheet closed=opener ring=true
+mouse | mx-bottom-sheet | show | mx-button
+    button ring=true opener blur to mx-bottom-sheet closed=opener ring=true
+mouse | mx-bottom-sheet | show | text
+    dialog ring=true opener blur to mx-bottom-sheet closed=opener ring=true
+mouse | mx-side-sheet | showModal | button
+    b ring=true opener blur to mx-side-sheet closed=opener ring=true
+mouse | mx-side-sheet | showModal | mx-button
+    button ring=true opener blur to mx-side-sheet closed=opener ring=true
+mouse | mx-side-sheet | showModal | text
+    dialog ring=true opener blur to mx-side-sheet closed=opener ring=true
+mouse | mx-side-sheet | show | button
+    b ring=true opener blur to mx-side-sheet closed=opener ring=true
+mouse | mx-side-sheet | show | mx-button
+    button ring=true opener blur to mx-side-sheet closed=opener ring=true
+mouse | mx-side-sheet | show | text
+    dialog ring=true opener blur to mx-side-sheet closed=opener ring=true
+key | mx-dialog | showModal | button
+    b ring=true opener blur to mx-dialog closed=opener ring=true
+key | mx-dialog | showModal | mx-button
+    button ring=true opener blur to mx-dialog closed=opener ring=true
+key | mx-dialog | showModal | text
+    dialog ring=true opener blur to mx-dialog closed=opener ring=true
+key | mx-bottom-sheet | showModal | button
+    b ring=true opener blur to mx-bottom-sheet closed=opener ring=true
+key | mx-bottom-sheet | showModal | mx-button
+    button ring=true opener blur to mx-bottom-sheet closed=opener ring=true
+key | mx-bottom-sheet | showModal | text
+    dialog ring=true opener blur to mx-bottom-sheet closed=opener ring=true
+key | mx-bottom-sheet | show | button
+    b ring=true opener blur to mx-bottom-sheet closed=opener ring=true
+key | mx-bottom-sheet | show | mx-button
+    button ring=true opener blur to mx-bottom-sheet closed=opener ring=true
+key | mx-bottom-sheet | show | text
+    dialog ring=true opener blur to mx-bottom-sheet closed=opener ring=true
+key | mx-side-sheet | showModal | button
+    b ring=true opener blur to mx-side-sheet closed=opener ring=true
+key | mx-side-sheet | showModal | mx-button
+    button ring=true opener blur to mx-side-sheet closed=opener ring=true
+key | mx-side-sheet | showModal | text
+    dialog ring=true opener blur to mx-side-sheet closed=opener ring=true
+key | mx-side-sheet | show | button
+    b ring=true opener blur to mx-side-sheet closed=opener ring=true
+key | mx-side-sheet | show | mx-button
+    button ring=true opener blur to mx-side-sheet closed=opener ring=true
+key | mx-side-sheet | show | text
+    dialog ring=true opener blur to mx-side-sheet closed=opener ring=true
+script | mx-dialog | showModal | button
+    b ring=true  closed=body ring=false
+script | mx-dialog | showModal | mx-button
+    button ring=true  closed=body ring=false
+script | mx-dialog | showModal | text
+    dialog ring=true  closed=body ring=false
+script | mx-bottom-sheet | showModal | button
+    b ring=true  closed=body ring=false
+script | mx-bottom-sheet | showModal | mx-button
+    button ring=true  closed=body ring=false
+script | mx-bottom-sheet | showModal | text
+    dialog ring=true  closed=body ring=false
+script | mx-bottom-sheet | show | button
+    b ring=true  closed=body ring=false
+script | mx-bottom-sheet | show | mx-button
+    button ring=true  closed=body ring=false
+script | mx-bottom-sheet | show | text
+    dialog ring=true  closed=body ring=false
+script | mx-side-sheet | showModal | button
+    b ring=true  closed=body ring=false
+script | mx-side-sheet | showModal | mx-button
+    button ring=true  closed=body ring=false
+script | mx-side-sheet | showModal | text
+    dialog ring=true  closed=body ring=false
+script | mx-side-sheet | show | button
+    b ring=true  closed=body ring=false
+script | mx-side-sheet | show | mx-button
+    button ring=true  closed=body ring=false
+script | mx-side-sheet | show | text
+    dialog ring=true  closed=body ring=false
+
+## chromium, inert dialog
+mouse | mx-dialog | showModal | button
+    b ring=false opener blur to undefined closed=opener ring=false
+mouse | mx-dialog | showModal | mx-button
+    button ring=false opener blur to undefined closed=opener ring=false
+mouse | mx-dialog | showModal | text
+    dialog ring=false opener blur to undefined closed=opener ring=false
+mouse | mx-bottom-sheet | showModal | button
+    b ring=false opener blur to undefined closed=opener ring=false
+mouse | mx-bottom-sheet | showModal | mx-button
+    button ring=false opener blur to undefined closed=opener ring=false
+mouse | mx-bottom-sheet | showModal | text
+    dialog ring=false opener blur to undefined closed=opener ring=false
+mouse | mx-bottom-sheet | show | button
+    b ring=false opener blur to undefined closed=opener ring=false
+mouse | mx-bottom-sheet | show | mx-button
+    button ring=false opener blur to undefined closed=opener ring=false
+mouse | mx-bottom-sheet | show | text
+    dialog ring=false opener blur to undefined closed=opener ring=false
+mouse | mx-side-sheet | showModal | button
+    b ring=false opener blur to undefined closed=opener ring=false
+mouse | mx-side-sheet | showModal | mx-button
+    button ring=false opener blur to undefined closed=opener ring=false
+mouse | mx-side-sheet | showModal | text
+    dialog ring=false opener blur to undefined closed=opener ring=false
+mouse | mx-side-sheet | show | button
+    b ring=false opener blur to undefined closed=opener ring=false
+mouse | mx-side-sheet | show | mx-button
+    button ring=false opener blur to undefined closed=opener ring=false
+mouse | mx-side-sheet | show | text
+    dialog ring=false opener blur to undefined closed=opener ring=false
+key | mx-dialog | showModal | button
+    b ring=true opener blur to undefined closed=opener ring=true
+key | mx-dialog | showModal | mx-button
+    button ring=true opener blur to undefined closed=opener ring=true
+key | mx-dialog | showModal | text
+    dialog ring=true opener blur to undefined closed=opener ring=true
+key | mx-bottom-sheet | showModal | button
+    b ring=true opener blur to undefined closed=opener ring=true
+key | mx-bottom-sheet | showModal | mx-button
+    button ring=true opener blur to undefined closed=opener ring=true
+key | mx-bottom-sheet | showModal | text
+    dialog ring=true opener blur to undefined closed=opener ring=true
+key | mx-bottom-sheet | show | button
+    b ring=true opener blur to undefined closed=opener ring=true
+key | mx-bottom-sheet | show | mx-button
+    button ring=true opener blur to undefined closed=opener ring=true
+key | mx-bottom-sheet | show | text
+    dialog ring=true opener blur to undefined closed=opener ring=true
+key | mx-side-sheet | showModal | button
+    b ring=true opener blur to undefined closed=opener ring=true
+key | mx-side-sheet | showModal | mx-button
+    button ring=true opener blur to undefined closed=opener ring=true
+key | mx-side-sheet | showModal | text
+    dialog ring=true opener blur to undefined closed=opener ring=true
+key | mx-side-sheet | show | button
+    b ring=true opener blur to undefined closed=opener ring=true
+key | mx-side-sheet | show | mx-button
+    button ring=true opener blur to undefined closed=opener ring=true
+key | mx-side-sheet | show | text
+    dialog ring=true opener blur to undefined closed=opener ring=true
+script | mx-dialog | showModal | button
+    b ring=true  closed=body ring=false
+script | mx-dialog | showModal | mx-button
+    button ring=true  closed=body ring=false
+script | mx-dialog | showModal | text
+    dialog ring=true  closed=body ring=false
+script | mx-bottom-sheet | showModal | button
+    b ring=true  closed=body ring=false
+script | mx-bottom-sheet | showModal | mx-button
+    button ring=true  closed=body ring=false
+script | mx-bottom-sheet | showModal | text
+    dialog ring=true  closed=body ring=false
+script | mx-bottom-sheet | show | button
+    b ring=true  closed=body ring=false
+script | mx-bottom-sheet | show | mx-button
+    button ring=true  closed=body ring=false
+script | mx-bottom-sheet | show | text
+    dialog ring=true  closed=body ring=false
+script | mx-side-sheet | showModal | button
+    b ring=true  closed=body ring=false
+script | mx-side-sheet | showModal | mx-button
+    button ring=true  closed=body ring=false
+script | mx-side-sheet | showModal | text
+    dialog ring=true  closed=body ring=false
+script | mx-side-sheet | show | button
+    b ring=true  closed=body ring=false
+script | mx-side-sheet | show | mx-button
+    button ring=true  closed=body ring=false
+script | mx-side-sheet | show | text
+    dialog ring=true  closed=body ring=false
+
+## firefox, inert dialog
+mouse | mx-dialog | showModal | button
+    b ring=false opener blur to undefined closed=opener ring=false
+mouse | mx-dialog | showModal | mx-button
+    button ring=false opener blur to undefined closed=opener ring=false
+mouse | mx-dialog | showModal | text
+    dialog ring=false opener blur to undefined closed=opener ring=false
+mouse | mx-bottom-sheet | showModal | button
+    b ring=false opener blur to undefined closed=opener ring=false
+mouse | mx-bottom-sheet | showModal | mx-button
+    button ring=false opener blur to undefined closed=opener ring=false
+mouse | mx-bottom-sheet | showModal | text
+    dialog ring=false opener blur to undefined closed=opener ring=false
+mouse | mx-bottom-sheet | show | button
+    b ring=false opener blur to b closed=opener ring=false
+mouse | mx-bottom-sheet | show | mx-button
+    button ring=false opener blur to m closed=opener ring=false
+mouse | mx-bottom-sheet | show | text
+    dialog ring=false opener blur to mx-bottom-sheet closed=opener ring=false
+mouse | mx-side-sheet | showModal | button
+    b ring=false opener blur to undefined closed=opener ring=false
+mouse | mx-side-sheet | showModal | mx-button
+    button ring=false opener blur to undefined closed=opener ring=false
+mouse | mx-side-sheet | showModal | text
+    dialog ring=false opener blur to undefined closed=opener ring=false
+mouse | mx-side-sheet | show | button
+    b ring=false opener blur to b closed=opener ring=false
+mouse | mx-side-sheet | show | mx-button
+    button ring=false opener blur to m closed=opener ring=false
+mouse | mx-side-sheet | show | text
+    dialog ring=false opener blur to mx-side-sheet closed=opener ring=false
+key | mx-dialog | showModal | button
+    b ring=true opener blur to undefined closed=opener ring=true
+key | mx-dialog | showModal | mx-button
+    button ring=true opener blur to undefined closed=opener ring=true
+key | mx-dialog | showModal | text
+    dialog ring=true opener blur to undefined closed=opener ring=true
+key | mx-bottom-sheet | showModal | button
+    b ring=true opener blur to undefined closed=opener ring=true
+key | mx-bottom-sheet | showModal | mx-button
+    button ring=true opener blur to undefined closed=opener ring=true
+key | mx-bottom-sheet | showModal | text
+    dialog ring=true opener blur to undefined closed=opener ring=true
+key | mx-bottom-sheet | show | button
+    b ring=true opener blur to b closed=opener ring=true
+key | mx-bottom-sheet | show | mx-button
+    button ring=true opener blur to m closed=opener ring=true
+key | mx-bottom-sheet | show | text
+    dialog ring=true opener blur to mx-bottom-sheet closed=opener ring=true
+key | mx-side-sheet | showModal | button
+    b ring=true opener blur to undefined closed=opener ring=true
+key | mx-side-sheet | showModal | mx-button
+    button ring=true opener blur to undefined closed=opener ring=true
+key | mx-side-sheet | showModal | text
+    dialog ring=true opener blur to undefined closed=opener ring=true
+key | mx-side-sheet | show | button
+    b ring=true opener blur to b closed=opener ring=true
+key | mx-side-sheet | show | mx-button
+    button ring=true opener blur to m closed=opener ring=true
+key | mx-side-sheet | show | text
+    dialog ring=true opener blur to mx-side-sheet closed=opener ring=true
+script | mx-dialog | showModal | button
+    b ring=true  closed=body ring=false
+script | mx-dialog | showModal | mx-button
+    button ring=true  closed=body ring=false
+script | mx-dialog | showModal | text
+    dialog ring=true  closed=body ring=false
+script | mx-bottom-sheet | showModal | button
+    b ring=true  closed=body ring=false
+script | mx-bottom-sheet | showModal | mx-button
+    button ring=true  closed=body ring=false
+script | mx-bottom-sheet | showModal | text
+    dialog ring=true  closed=body ring=false
+script | mx-bottom-sheet | show | button
+    b ring=true  closed=body ring=false
+script | mx-bottom-sheet | show | mx-button
+    button ring=true  closed=body ring=false
+script | mx-bottom-sheet | show | text
+    dialog ring=true  closed=body ring=false
+script | mx-side-sheet | showModal | button
+    b ring=true  closed=body ring=false
+script | mx-side-sheet | showModal | mx-button
+    button ring=true  closed=body ring=false
+script | mx-side-sheet | showModal | text
+    dialog ring=true  closed=body ring=false
+script | mx-side-sheet | show | button
+    b ring=true  closed=body ring=false
+script | mx-side-sheet | show | mx-button
+    button ring=true  closed=body ring=false
+script | mx-side-sheet | show | text
+    dialog ring=true  closed=body ring=false
+
+## webkit, inert dialog
+mouse | mx-dialog | showModal | button
+    b ring=false opener blur to undefined closed=opener ring=true
+mouse | mx-dialog | showModal | mx-button
+    button ring=false opener blur to undefined closed=opener ring=true
+mouse | mx-dialog | showModal | text
+    dialog ring=false opener blur to undefined closed=opener ring=true
+mouse | mx-bottom-sheet | showModal | button
+    b ring=false opener blur to undefined closed=opener ring=true
+mouse | mx-bottom-sheet | showModal | mx-button
+    button ring=false opener blur to undefined closed=opener ring=true
+mouse | mx-bottom-sheet | showModal | text
+    dialog ring=false opener blur to undefined closed=opener ring=true
+mouse | mx-bottom-sheet | show | button
+    b ring=false opener blur to b closed=opener ring=true
+mouse | mx-bottom-sheet | show | mx-button
+    button ring=false opener blur to m closed=opener ring=true
+mouse | mx-bottom-sheet | show | text
+    dialog ring=false opener blur to mx-bottom-sheet closed=opener ring=true
+mouse | mx-side-sheet | showModal | button
+    b ring=false opener blur to undefined closed=opener ring=true
+mouse | mx-side-sheet | showModal | mx-button
+    button ring=false opener blur to undefined closed=opener ring=true
+mouse | mx-side-sheet | showModal | text
+    dialog ring=false opener blur to undefined closed=opener ring=true
+mouse | mx-side-sheet | show | button
+    b ring=false opener blur to b closed=opener ring=true
+mouse | mx-side-sheet | show | mx-button
+    button ring=false opener blur to m closed=opener ring=true
+mouse | mx-side-sheet | show | text
+    dialog ring=false opener blur to mx-side-sheet closed=opener ring=true
+key | mx-dialog | showModal | button
+    b ring=true opener blur to undefined closed=opener ring=true
+key | mx-dialog | showModal | mx-button
+    button ring=true opener blur to undefined closed=opener ring=true
+key | mx-dialog | showModal | text
+    dialog ring=true opener blur to undefined closed=opener ring=true
+key | mx-bottom-sheet | showModal | button
+    b ring=true opener blur to undefined closed=opener ring=true
+key | mx-bottom-sheet | showModal | mx-button
+    button ring=true opener blur to undefined closed=opener ring=true
+key | mx-bottom-sheet | showModal | text
+    dialog ring=true opener blur to undefined closed=opener ring=true
+key | mx-bottom-sheet | show | button
+    b ring=true opener blur to b closed=opener ring=true
+key | mx-bottom-sheet | show | mx-button
+    button ring=true opener blur to m closed=opener ring=true
+key | mx-bottom-sheet | show | text
+    dialog ring=true opener blur to mx-bottom-sheet closed=opener ring=true
+key | mx-side-sheet | showModal | button
+    b ring=true opener blur to undefined closed=opener ring=true
+key | mx-side-sheet | showModal | mx-button
+    button ring=true opener blur to undefined closed=opener ring=true
+key | mx-side-sheet | showModal | text
+    dialog ring=true opener blur to undefined closed=opener ring=true
+key | mx-side-sheet | show | button
+    b ring=true opener blur to b closed=opener ring=true
+key | mx-side-sheet | show | mx-button
+    button ring=true opener blur to m closed=opener ring=true
+key | mx-side-sheet | show | text
+    dialog ring=true opener blur to mx-side-sheet closed=opener ring=true
+script | mx-dialog | showModal | button
+    b ring=true  closed=body ring=false
+script | mx-dialog | showModal | mx-button
+    button ring=true  closed=body ring=false
+script | mx-dialog | showModal | text
+    dialog ring=true  closed=body ring=false
+script | mx-bottom-sheet | showModal | button
+    b ring=true  closed=body ring=false
+script | mx-bottom-sheet | showModal | mx-button
+    button ring=true  closed=body ring=false
+script | mx-bottom-sheet | showModal | text
+    dialog ring=true  closed=body ring=false
+script | mx-bottom-sheet | show | button
+    b ring=true  closed=body ring=false
+script | mx-bottom-sheet | show | mx-button
+    button ring=true  closed=body ring=false
+script | mx-bottom-sheet | show | text
+    dialog ring=true  closed=body ring=false
+script | mx-side-sheet | showModal | button
+    b ring=true  closed=body ring=false
+script | mx-side-sheet | showModal | mx-button
+    button ring=true  closed=body ring=false
+script | mx-side-sheet | showModal | text
+    dialog ring=true  closed=body ring=false
+script | mx-side-sheet | show | button
+    b ring=true  closed=body ring=false
+script | mx-side-sheet | show | mx-button
+    button ring=true  closed=body ring=false
+script | mx-side-sheet | show | text
+    dialog ring=true  closed=body ring=false
+
+## chromium, this unit
+mouse | mx-dialog | showModal | button
+    b ring=false opener blur to mx-dialog closed=opener ring=false
+mouse | mx-dialog | showModal | mx-button
+    button ring=false opener blur to mx-dialog closed=opener ring=false
+mouse | mx-dialog | showModal | text
+    dialog ring=false opener blur to mx-dialog closed=opener ring=false
+mouse | mx-bottom-sheet | showModal | button
+    b ring=false opener blur to mx-bottom-sheet closed=opener ring=false
+mouse | mx-bottom-sheet | showModal | mx-button
+    button ring=false opener blur to mx-bottom-sheet closed=opener ring=false
+mouse | mx-bottom-sheet | showModal | text
+    dialog ring=false opener blur to mx-bottom-sheet closed=opener ring=false
+mouse | mx-bottom-sheet | show | button
+    b ring=false opener blur to mx-bottom-sheet closed=opener ring=false
+mouse | mx-bottom-sheet | show | mx-button
+    button ring=false opener blur to mx-bottom-sheet closed=opener ring=false
+mouse | mx-bottom-sheet | show | text
+    dialog ring=false opener blur to mx-bottom-sheet closed=opener ring=false
+mouse | mx-side-sheet | showModal | button
+    b ring=false opener blur to mx-side-sheet closed=opener ring=false
+mouse | mx-side-sheet | showModal | mx-button
+    button ring=false opener blur to mx-side-sheet closed=opener ring=false
+mouse | mx-side-sheet | showModal | text
+    dialog ring=false opener blur to mx-side-sheet closed=opener ring=false
+mouse | mx-side-sheet | show | button
+    b ring=false opener blur to mx-side-sheet closed=opener ring=false
+mouse | mx-side-sheet | show | mx-button
+    button ring=false opener blur to mx-side-sheet closed=opener ring=false
+mouse | mx-side-sheet | show | text
+    dialog ring=false opener blur to mx-side-sheet closed=opener ring=false
+key | mx-dialog | showModal | button
+    b ring=true opener blur to mx-dialog closed=opener ring=true
+key | mx-dialog | showModal | mx-button
+    button ring=true opener blur to mx-dialog closed=opener ring=true
+key | mx-dialog | showModal | text
+    dialog ring=true opener blur to mx-dialog closed=opener ring=true
+key | mx-bottom-sheet | showModal | button
+    b ring=true opener blur to mx-bottom-sheet closed=opener ring=true
+key | mx-bottom-sheet | showModal | mx-button
+    button ring=true opener blur to mx-bottom-sheet closed=opener ring=true
+key | mx-bottom-sheet | showModal | text
+    dialog ring=true opener blur to mx-bottom-sheet closed=opener ring=true
+key | mx-bottom-sheet | show | button
+    b ring=true opener blur to mx-bottom-sheet closed=opener ring=true
+key | mx-bottom-sheet | show | mx-button
+    button ring=true opener blur to mx-bottom-sheet closed=opener ring=true
+key | mx-bottom-sheet | show | text
+    dialog ring=true opener blur to mx-bottom-sheet closed=opener ring=true
+key | mx-side-sheet | showModal | button
+    b ring=true opener blur to mx-side-sheet closed=opener ring=true
+key | mx-side-sheet | showModal | mx-button
+    button ring=true opener blur to mx-side-sheet closed=opener ring=true
+key | mx-side-sheet | showModal | text
+    dialog ring=true opener blur to mx-side-sheet closed=opener ring=true
+key | mx-side-sheet | show | button
+    b ring=true opener blur to mx-side-sheet closed=opener ring=true
+key | mx-side-sheet | show | mx-button
+    button ring=true opener blur to mx-side-sheet closed=opener ring=true
+key | mx-side-sheet | show | text
+    dialog ring=true opener blur to mx-side-sheet closed=opener ring=true
+script | mx-dialog | showModal | button
+    b ring=true  closed=body ring=false
+script | mx-dialog | showModal | mx-button
+    button ring=true  closed=body ring=false
+script | mx-dialog | showModal | text
+    dialog ring=true  closed=body ring=false
+script | mx-bottom-sheet | showModal | button
+    b ring=true  closed=body ring=false
+script | mx-bottom-sheet | showModal | mx-button
+    button ring=true  closed=body ring=false
+script | mx-bottom-sheet | showModal | text
+    dialog ring=true  closed=body ring=false
+script | mx-bottom-sheet | show | button
+    b ring=true  closed=body ring=false
+script | mx-bottom-sheet | show | mx-button
+    button ring=true  closed=body ring=false
+script | mx-bottom-sheet | show | text
+    dialog ring=true  closed=body ring=false
+script | mx-side-sheet | showModal | button
+    b ring=true  closed=body ring=false
+script | mx-side-sheet | showModal | mx-button
+    button ring=true  closed=body ring=false
+script | mx-side-sheet | showModal | text
+    dialog ring=true  closed=body ring=false
+script | mx-side-sheet | show | button
+    b ring=true  closed=body ring=false
+script | mx-side-sheet | show | mx-button
+    button ring=true  closed=body ring=false
+script | mx-side-sheet | show | text
+    dialog ring=true  closed=body ring=false
+
+## firefox, this unit
+mouse | mx-dialog | showModal | button
+    b ring=false opener blur to mx-dialog closed=opener ring=false
+mouse | mx-dialog | showModal | mx-button
+    button ring=false opener blur to mx-dialog closed=opener ring=false
+mouse | mx-dialog | showModal | text
+    dialog ring=false opener blur to mx-dialog closed=opener ring=false
+mouse | mx-bottom-sheet | showModal | button
+    b ring=false opener blur to mx-bottom-sheet closed=opener ring=false
+mouse | mx-bottom-sheet | showModal | mx-button
+    button ring=false opener blur to mx-bottom-sheet closed=opener ring=false
+mouse | mx-bottom-sheet | showModal | text
+    dialog ring=false opener blur to mx-bottom-sheet closed=opener ring=false
+mouse | mx-bottom-sheet | show | button
+    b ring=false opener blur to mx-bottom-sheet closed=opener ring=false
+mouse | mx-bottom-sheet | show | mx-button
+    button ring=false opener blur to mx-bottom-sheet closed=opener ring=false
+mouse | mx-bottom-sheet | show | text
+    dialog ring=false opener blur to mx-bottom-sheet closed=opener ring=false
+mouse | mx-side-sheet | showModal | button
+    b ring=false opener blur to mx-side-sheet closed=opener ring=false
+mouse | mx-side-sheet | showModal | mx-button
+    button ring=false opener blur to mx-side-sheet closed=opener ring=false
+mouse | mx-side-sheet | showModal | text
+    dialog ring=false opener blur to mx-side-sheet closed=opener ring=false
+mouse | mx-side-sheet | show | button
+    b ring=false opener blur to mx-side-sheet closed=opener ring=false
+mouse | mx-side-sheet | show | mx-button
+    button ring=false opener blur to mx-side-sheet closed=opener ring=false
+mouse | mx-side-sheet | show | text
+    dialog ring=false opener blur to mx-side-sheet closed=opener ring=false
+key | mx-dialog | showModal | button
+    b ring=true opener blur to mx-dialog closed=opener ring=true
+key | mx-dialog | showModal | mx-button
+    button ring=true opener blur to mx-dialog closed=opener ring=true
+key | mx-dialog | showModal | text
+    dialog ring=true opener blur to mx-dialog closed=opener ring=true
+key | mx-bottom-sheet | showModal | button
+    b ring=true opener blur to mx-bottom-sheet closed=opener ring=true
+key | mx-bottom-sheet | showModal | mx-button
+    button ring=true opener blur to mx-bottom-sheet closed=opener ring=true
+key | mx-bottom-sheet | showModal | text
+    dialog ring=true opener blur to mx-bottom-sheet closed=opener ring=true
+key | mx-bottom-sheet | show | button
+    b ring=true opener blur to mx-bottom-sheet closed=opener ring=true
+key | mx-bottom-sheet | show | mx-button
+    button ring=true opener blur to mx-bottom-sheet closed=opener ring=true
+key | mx-bottom-sheet | show | text
+    dialog ring=true opener blur to mx-bottom-sheet closed=opener ring=true
+key | mx-side-sheet | showModal | button
+    b ring=true opener blur to mx-side-sheet closed=opener ring=true
+key | mx-side-sheet | showModal | mx-button
+    button ring=true opener blur to mx-side-sheet closed=opener ring=true
+key | mx-side-sheet | showModal | text
+    dialog ring=true opener blur to mx-side-sheet closed=opener ring=true
+key | mx-side-sheet | show | button
+    b ring=true opener blur to mx-side-sheet closed=opener ring=true
+key | mx-side-sheet | show | mx-button
+    button ring=true opener blur to mx-side-sheet closed=opener ring=true
+key | mx-side-sheet | show | text
+    dialog ring=true opener blur to mx-side-sheet closed=opener ring=true
+script | mx-dialog | showModal | button
+    b ring=true  closed=body ring=false
+script | mx-dialog | showModal | mx-button
+    button ring=true  closed=body ring=false
+script | mx-dialog | showModal | text
+    dialog ring=true  closed=body ring=false
+script | mx-bottom-sheet | showModal | button
+    b ring=true  closed=body ring=false
+script | mx-bottom-sheet | showModal | mx-button
+    button ring=true  closed=body ring=false
+script | mx-bottom-sheet | showModal | text
+    dialog ring=true  closed=body ring=false
+script | mx-bottom-sheet | show | button
+    b ring=true  closed=body ring=false
+script | mx-bottom-sheet | show | mx-button
+    button ring=true  closed=body ring=false
+script | mx-bottom-sheet | show | text
+    dialog ring=true  closed=body ring=false
+script | mx-side-sheet | showModal | button
+    b ring=true  closed=body ring=false
+script | mx-side-sheet | showModal | mx-button
+    button ring=true  closed=body ring=false
+script | mx-side-sheet | showModal | text
+    dialog ring=true  closed=body ring=false
+script | mx-side-sheet | show | button
+    b ring=true  closed=body ring=false
+script | mx-side-sheet | show | mx-button
+    button ring=true  closed=body ring=false
+script | mx-side-sheet | show | text
+    dialog ring=true  closed=body ring=false
+
+## webkit, this unit
+mouse | mx-dialog | showModal | button
+    b ring=true opener blur to mx-dialog closed=opener ring=true
+mouse | mx-dialog | showModal | mx-button
+    button ring=true opener blur to mx-dialog closed=opener ring=true
+mouse | mx-dialog | showModal | text
+    dialog ring=true opener blur to mx-dialog closed=opener ring=true
+mouse | mx-bottom-sheet | showModal | button
+    b ring=true opener blur to mx-bottom-sheet closed=opener ring=true
+mouse | mx-bottom-sheet | showModal | mx-button
+    button ring=true opener blur to mx-bottom-sheet closed=opener ring=true
+mouse | mx-bottom-sheet | showModal | text
+    dialog ring=true opener blur to mx-bottom-sheet closed=opener ring=true
+mouse | mx-bottom-sheet | show | button
+    b ring=true opener blur to mx-bottom-sheet closed=opener ring=true
+mouse | mx-bottom-sheet | show | mx-button
+    button ring=true opener blur to mx-bottom-sheet closed=opener ring=true
+mouse | mx-bottom-sheet | show | text
+    dialog ring=true opener blur to mx-bottom-sheet closed=opener ring=true
+mouse | mx-side-sheet | showModal | button
+    b ring=true opener blur to mx-side-sheet closed=opener ring=true
+mouse | mx-side-sheet | showModal | mx-button
+    button ring=true opener blur to mx-side-sheet closed=opener ring=true
+mouse | mx-side-sheet | showModal | text
+    dialog ring=true opener blur to mx-side-sheet closed=opener ring=true
+mouse | mx-side-sheet | show | button
+    b ring=true opener blur to mx-side-sheet closed=opener ring=true
+mouse | mx-side-sheet | show | mx-button
+    button ring=true opener blur to mx-side-sheet closed=opener ring=true
+mouse | mx-side-sheet | show | text
+    dialog ring=true opener blur to mx-side-sheet closed=opener ring=true
+key | mx-dialog | showModal | button
+    b ring=true opener blur to mx-dialog closed=opener ring=true
+key | mx-dialog | showModal | mx-button
+    button ring=true opener blur to mx-dialog closed=opener ring=true
+key | mx-dialog | showModal | text
+    dialog ring=true opener blur to mx-dialog closed=opener ring=true
+key | mx-bottom-sheet | showModal | button
+    b ring=true opener blur to mx-bottom-sheet closed=opener ring=true
+key | mx-bottom-sheet | showModal | mx-button
+    button ring=true opener blur to mx-bottom-sheet closed=opener ring=true
+key | mx-bottom-sheet | showModal | text
+    dialog ring=true opener blur to mx-bottom-sheet closed=opener ring=true
+key | mx-bottom-sheet | show | button
+    b ring=true opener blur to mx-bottom-sheet closed=opener ring=true
+key | mx-bottom-sheet | show | mx-button
+    button ring=true opener blur to mx-bottom-sheet closed=opener ring=true
+key | mx-bottom-sheet | show | text
+    dialog ring=true opener blur to mx-bottom-sheet closed=opener ring=true
+key | mx-side-sheet | showModal | button
+    b ring=true opener blur to mx-side-sheet closed=opener ring=true
+key | mx-side-sheet | showModal | mx-button
+    button ring=true opener blur to mx-side-sheet closed=opener ring=true
+key | mx-side-sheet | showModal | text
+    dialog ring=true opener blur to mx-side-sheet closed=opener ring=true
+key | mx-side-sheet | show | button
+    b ring=true opener blur to mx-side-sheet closed=opener ring=true
+key | mx-side-sheet | show | mx-button
+    button ring=true opener blur to mx-side-sheet closed=opener ring=true
+key | mx-side-sheet | show | text
+    dialog ring=true opener blur to mx-side-sheet closed=opener ring=true
+script | mx-dialog | showModal | button
+    b ring=true  closed=body ring=false
+script | mx-dialog | showModal | mx-button
+    button ring=true  closed=body ring=false
+script | mx-dialog | showModal | text
+    dialog ring=true  closed=body ring=false
+script | mx-bottom-sheet | showModal | button
+    b ring=true  closed=body ring=false
+script | mx-bottom-sheet | showModal | mx-button
+    button ring=true  closed=body ring=false
+script | mx-bottom-sheet | showModal | text
+    dialog ring=true  closed=body ring=false
+script | mx-bottom-sheet | show | button
+    b ring=true  closed=body ring=false
+script | mx-bottom-sheet | show | mx-button
+    button ring=true  closed=body ring=false
+script | mx-bottom-sheet | show | text
+    dialog ring=true  closed=body ring=false
+script | mx-side-sheet | showModal | button
+    b ring=true  closed=body ring=false
+script | mx-side-sheet | showModal | mx-button
+    button ring=true  closed=body ring=false
+script | mx-side-sheet | showModal | text
+    dialog ring=true  closed=body ring=false
+script | mx-side-sheet | show | button
+    b ring=true  closed=body ring=false
+script | mx-side-sheet | show | mx-button
+    button ring=true  closed=body ring=false
+script | mx-side-sheet | show | text
+    dialog ring=true  closed=body ring=false
+
+# 3. The mutations of openDialog and focuses, in Chromium, on the behavior files of the three elements
+
+## no inert content, as at the base
+passed 261, failed 15
+    bottom-sheet a modal sheet should focus the button after a page’s element that has a button in it
+    bottom-sheet a modal sheet should focus the button after a page’s element that has a frame in it
+    bottom-sheet a modal sheet should focus the dialog around a page’s element alone that has a button in it
+    bottom-sheet a standard sheet should focus the button after a page’s element that has a button in it
+    bottom-sheet a standard sheet should focus the button after a page’s element that has a frame in it
+    bottom-sheet a standard sheet should focus the dialog around a page’s element alone that has a button in it
+    dialog should focus the button after a page’s element that has a button in it
+    dialog should focus the button after a page’s element that has a frame in it
+    dialog should focus the dialog around a page’s element alone that has a button in it
+    side-sheet a modal sheet should focus the button after a page’s element that has a button in it
+    side-sheet a modal sheet should focus the button after a page’s element that has a frame in it
+    side-sheet a modal sheet should focus the dialog around a page’s element alone that has a button in it
+    side-sheet a standard sheet should focus the button after a page’s element that has a button in it
+    side-sheet a standard sheet should focus the button after a page’s element that has a frame in it
+    side-sheet a standard sheet should focus the dialog around a page’s element alone that has a button in it
+
+## the dialog inert, and not its content
+passed 274, failed 2
+    bottom-sheet a modal sheet should take the focus from the opener, whose blur event names the sheet
+    bottom-sheet a standard sheet should take the focus from the opener, whose blur event names the sheet
+
+## no inert content, and the dialog's focus() right after the native opening
+passed 271, failed 5
+    bottom-sheet a modal sheet should focus a text field with no blur event on it
+    bottom-sheet a standard sheet should focus a text field with no blur event on it
+    dialog should focus a text field with no blur event on it
+    side-sheet a modal sheet should focus a text field with no blur event on it
+    side-sheet a standard sheet should focus a text field with no blur event on it
+
+## every frame counts as focused
+passed 271, failed 5
+    bottom-sheet a modal sheet should focus the button before a hidden frame with autofocus, and no other slotted element
+    bottom-sheet a standard sheet should focus the button before a hidden frame with autofocus, and no other slotted element
+    dialog should focus the button before a hidden frame with autofocus, and no other slotted element
+    side-sheet a modal sheet should focus the button before a hidden frame with autofocus, and no other slotted element
+    side-sheet a standard sheet should focus the button before a hidden frame with autofocus, and no other slotted element

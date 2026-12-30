@@ -1,0 +1,56 @@
+import { it, onTestFinished } from 'vitest';
+import { page, server } from 'vitest/browser';
+import '../../src/fab/fab.ts';
+import { nextFrame } from '../browser.ts';
+import { CORNER, SIX_LABELS, markup, open, render, setWindow, stopAt } from './fab-menu.fixtures.ts';
+const r1 = (v: number) => Math.round(v * 10) / 10;
+const box = (e: Element) => { const r = e.getBoundingClientRect(); return [r1(r.left), r1(r.top), r1(r.right), r1(r.bottom)]; };
+const out = (n: string, v: unknown) => console.log('PROBE ' + server.browser + ' ' + n + ' ' + JSON.stringify(v));
+const wait = async (ms: number) => await new Promise((r) => { setTimeout(r, ms); });
+const deep = (x: number, y: number) => { let e = document.elementFromPoint(x, y); while (e?.shadowRoot) { const n = e.shadowRoot.elementFromPoint(x, y); if (!n || n === e) break; e = n; } return e; };
+it('S1 longest word', async () => {
+  await setWindow(320, 600); onTestFinished(async () => await setWindow(1280, 720));
+  const p = await render('<mx-fab-menu aria-label="m" style="' + CORNER + '"><mx-icon slot="icon">add</mx-icon><mx-fab-menu-item>Donaudampfschifffahrtsgesellschaftskapitaensmuetze</mx-fab-menu-item><mx-fab-menu-item>Short</mx-fab-menu-item></mx-fab-menu>');
+  await open(p); const b = p.buttons[0]!; const label = b.querySelector('.label')!;
+  out('S1', { b: box(b), label: box(label), over: [b.scrollWidth, b.clientWidth] });
+});
+it('S2 place scrolled out of a clipping box', async () => {
+  const p = await render('<div id="sc" style="position:fixed;right:40px;bottom:40px;width:300px;height:200px;overflow:auto"><div style="height:120px"></div>' + markup('') + '<div style="height:900px"></div></div>');
+  await open(p); const sc = document.querySelector('#sc')!; sc.scrollTop = 0; await nextFrame();
+  const seen = () => { const [l, t, r, b] = box(p.fab) as [number, number, number, number]; const e = deep((l + r) / 2, (t + b) / 2); return [box(p.fab), !!e && p.fab.contains(e), getComputedStyle(p.popover).visibility]; };
+  const a = seen(); sc.scrollTop = 185; await nextFrame(); await nextFrame(); await wait(60);
+  out('S2', { a, partly: seen() }); sc.scrollTop = 400; await nextFrame(); await nextFrame(); await wait(60); out('S2 wholly', seen());
+});
+it('S3 origin', async () => {
+  for (const dir of ['ltr', 'rtl']) {
+    const p = await render('<div dir="' + dir + '">' + markup('style="position:fixed;inset-inline-end:16px;bottom:16px"') + '</div>');
+    await open(p); const end = p.buttons.map(box); p.menu.querySelector('mx-fab-menu-item'); p.fab.click(); p.fab.click(); await wait(600);
+    const q = await render('<div dir="' + dir + '">' + markup('style="position:fixed;inset-inline-end:16px;bottom:16px"') + '</div>');
+    q.fab.click(); stopAt(q, 60); await nextFrame();
+    out('S3 ' + dir, { end: end.map((b) => dir === 'ltr' ? b[2] : b[0]), at60: q.buttons.map(box).map((b) => dir === 'ltr' ? b[2] : b[0]), op: q.buttons.map((b) => r1(Number(getComputedStyle(b).opacity))), scale: q.buttons.map((b) => getComputedStyle(b).scale) });
+  }
+});
+it('S4 first opening', async () => {
+  const p = await render(); const f: unknown[] = []; p.fab.click();
+  for (let i = 0; i < 5; i += 1) { f.push(p.buttons.map((b) => r1(Number(getComputedStyle(b).opacity)))); await nextFrame(); }
+  out('S4', f);
+});
+it('S5 button above', async () => {
+  await setWindow(1280, 300); onTestFinished(async () => await setWindow(1280, 720));
+  const p = await render(markup('style="' + CORNER + '"', SIX_LABELS)); await open(p);
+  const list = p.menu.shadowRoot!.querySelector('.items')!; list.scrollTop = list.scrollHeight / 2 - 60; await nextFrame();
+  const [l, t, r, b] = box(p.fab) as [number, number, number, number]; const x = (l + r) / 2, y = (t + b) / 2;
+  const all = document.elementsFromPoint(x, y).map((e) => e.localName);
+  const top = document.elementFromPoint(x, y)!; const inner = p.menu.shadowRoot!.elementFromPoint(x, y);
+  out('S5', { all, top: top.localName, inner: inner && inner.localName + '.' + inner.className });
+});
+it('S6 svg in mx-fab', async () => {
+  const svg = '<svg slot="icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"></svg>';
+  await render('<mx-fab size="large" aria-label="x">' + svg + '</mx-fab>' + markup(''));
+  out('S6', box(document.querySelector('mx-fab')!.shadowRoot!.querySelector('button')!));
+});
+it('S7 picture', async () => {
+  const p = await render('<div id="shot" style="position:fixed;right:0;bottom:0;width:420px;height:420px;background:#fff"></div><div style="zoom:1.5"><mx-fab-menu size="large" aria-label="m" style="' + CORNER + '"><mx-icon slot="icon">add</mx-icon><mx-fab-menu-item>Edit</mx-fab-menu-item><mx-fab-menu-item>Share</mx-fab-menu-item></mx-fab-menu><mx-fab size="large" aria-label="f" style="position:fixed;right:150px;bottom:16px"><mx-icon slot="icon">add</mx-icon></mx-fab></div>');
+  await wait(300); const el = document.querySelector('#shot')!;
+  const b = await page.screenshot({ element: el, save: false } as never) as unknown; console.log('PNG=' + (typeof b === 'string' ? b : JSON.stringify(b)) + '=PNG'); void p;
+});

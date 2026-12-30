@@ -1,0 +1,271 @@
+Probes of the second feature proof, 2026-12-28, on 9bd77541d, in Playwright's Chromium 1254, Firefox 1572 and WebKit 2388.
+The sources are in ../probes. A box is [left, top, right, bottom], and a size [width, height, corner radius].
+
+=== Zoom, on the head (proof-2-zoom). `fab` is an `mx-fab` of the same size beside the FAB menu, `button` an `mx-button`
+chromium Z 1 regular {"closed":[56,56,16],"fab":[56,56,16],"host":[56,56,0],"open":[56,56,28],"item":[90,56,28],"button":[66.5,40,20]}
+chromium Z 1 large {"closed":[96,96,28],"fab":[96,96,28],"host":[96,96,0],"open":[56,56,28],"item":[90,56,28],"button":[66.5,40,20]}
+chromium Z 0.75 regular {"closed":[42,42,16],"fab":[42,42,16],"host":[42,42,0],"open":[42,42,28],"item":[67.5,42,28],"button":[49.9,30,20]}
+chromium Z 0.75 large {"closed":[72,72,28],"fab":[72,72,28],"host":[72,72,0],"open":[42,42,28],"item":[67.5,42,28],"button":[49.9,30,20]}
+chromium Z 1.5 regular {"closed":[84,84,16],"fab":[84,84,16],"host":[84,84,0],"open":[84,84,28],"item":[135,84,28],"button":[99.8,60,20]}
+chromium Z 1.5 large {"closed":[144,144,28],"fab":[144,144,28],"host":[144,144,0],"open":[84,84,28],"item":[135,84,28],"button":[99.8,60,20]}
+chromium Z 2 regular {"closed":[112,112,16],"fab":[112,112,16],"host":[112,112,0],"open":[112,112,28],"item":[180.1,112,28],"button":[133.1,80,20]}
+chromium Z 2 large {"closed":[192,192,28],"fab":[192,192,28],"host":[192,192,0],"open":[112,112,28],"item":[180.1,112,28],"button":[133.1,80,20]}
+firefox Z 1 regular {"closed":[56,56,16],"fab":[56,56,16],"host":[56,56,0],"open":[56,56,28],"item":[90,56,28],"button":[66.6,40,20]}
+firefox Z 1 large {"closed":[96,96,28],"fab":[96,96,28],"host":[96,96,0],"open":[56,56,28],"item":[90,56,28],"button":[66.6,40,20]}
+firefox Z 0.75 regular {"closed":[31.5,31.5,12],"fab":[42,42,16],"host":[42,42,0],"open":[31.5,31.5,21],"item":[67.6,42,28],"button":[43.9,30,15]}
+firefox Z 0.75 large {"closed":[54,54,21],"fab":[72,72,28],"host":[72,72,0],"open":[31.5,31.5,21],"item":[67.6,42,28],"button":[43.9,30,15]}
+firefox Z 1.5 regular {"closed":[126,126,24],"fab":[84,84,16],"host":[84,84,0],"open":[126,126,42],"item":[135.1,84,28],"button":[123.8,60,30]}
+firefox Z 1.5 large {"closed":[216,216,42],"fab":[144,144,28],"host":[144,144,0],"open":[126,126,42],"item":[135.1,84,28],"button":[123.8,60,30]}
+firefox Z 2 regular {"closed":[224,224,32],"fab":[112,112,16],"host":[112,112,0],"open":[224,224,56],"item":[180.1,112,28],"button":[197.1,80,40]}
+firefox Z 2 large {"closed":[384,384,56],"fab":[192,192,28],"host":[192,192,0],"open":[224,224,56],"item":[180.1,112,28],"button":[197.1,80,40]}
+webkit Z 1 regular {"closed":[56,56,16],"fab":[56,56,16],"host":[56,56,0],"open":[56,56,28],"item":[90,56,28],"button":[66.5,40,20]}
+webkit Z 1 large {"closed":[96,96,28],"fab":[96,96,28],"host":[96,96,0],"open":[56,56,28],"item":[90,56,28],"button":[66.5,40,20]}
+webkit Z 0.75 regular {"closed":[42,42,16],"fab":[42,42,16],"host":[42,42,0],"open":[42,42,28],"item":[67.5,42,28],"button":[49.9,30,20]}
+webkit Z 0.75 large {"closed":[72,72,28],"fab":[72,72,28],"host":[72,72,0],"open":[42,42,28],"item":[67.5,42,28],"button":[49.9,30,20]}
+webkit Z 1.5 regular {"closed":[84,84,16],"fab":[84,84,16],"host":[84,84,0],"open":[84,84,28],"item":[135,84,28],"button":[99.8,60,20]}
+webkit Z 1.5 large {"closed":[144,144,28],"fab":[144,144,28],"host":[144,144,0],"open":[84,84,28],"item":[135,84,28],"button":[99.8,60,20]}
+webkit Z 2 regular {"closed":[112,112,16],"fab":[112,112,16],"host":[112,112,0],"open":[112,112,28],"item":[180.1,112,28],"button":[133.1,80,20]}
+webkit Z 2 large {"closed":[192,192,28],"fab":[192,192,28],"host":[192,192,0],"open":[112,112,28],"item":[180.1,112,28],"button":[133.1,80,20]}
+
+=== Zoom, in Firefox, with fab-menu.ts, main.styles.css and tokens.ts of 4d485035f, before the registered lengths
+firefox Z 1 regular {"closed":[56,56,16],"fab":[56,56,16],"host":[56,56,0],"open":[56,56,28],"item":[90,56,28],"button":[66.6,40,20]}
+firefox Z 1 large {"closed":[96,96,28],"fab":[96,96,28],"host":[96,96,0],"open":[56,56,28],"item":[90,56,28],"button":[66.6,40,20]}
+firefox Z 0.75 regular {"closed":[42,42,16],"fab":[42,42,16],"host":[42,42,0],"open":[42,42,28],"item":[67.6,42,28],"button":[43.9,30,15]}
+firefox Z 0.75 large {"closed":[72,72,28],"fab":[72,72,28],"host":[72,72,0],"open":[42,42,28],"item":[67.6,42,28],"button":[43.9,30,15]}
+firefox Z 1.5 regular {"closed":[84,84,16],"fab":[84,84,16],"host":[84,84,0],"open":[84,84,28],"item":[135.1,84,28],"button":[123.8,60,30]}
+firefox Z 1.5 large {"closed":[144,144,28],"fab":[144,144,28],"host":[144,144,0],"open":[84,84,28],"item":[135.1,84,28],"button":[123.8,60,30]}
+firefox Z 2 regular {"closed":[112,112,16],"fab":[112,112,16],"host":[112,112,0],"open":[112,112,28],"item":[180.1,112,28],"button":[197.1,80,40]}
+firefox Z 2 large {"closed":[192,192,28],"fab":[192,192,28],"host":[192,192,0],"open":[112,112,28],"item":[180.1,112,28],"button":[197.1,80,40]}
+
+=== Edges (proof-2-edges). E13 and E16 are in proof-2-real-frames
+chromium E1 showModal {"before":"button#.host","during":{"open":false,"state":false,"layer":false,"exp":"false","w":56,"items":false,"act":"button#ok."},"after":{"open":false,"state":false,"layer":false,"exp":"false","w":56,"items":false,"act":"body#.mx-test-body"}}
+chromium E1 show {"before":"button#.host","during":{"open":false,"state":false,"layer":false,"exp":"false","w":56,"items":false,"act":"button#ok."},"after":{"open":false,"state":false,"layer":false,"exp":"false","w":56,"items":false,"act":"button#.host"}}
+chromium E2 {"during":{"open":false,"state":false,"layer":false,"exp":"false","w":56,"items":false,"act":"button#ok."},"after":{"open":false,"state":false,"layer":false,"exp":"false","w":56,"items":false,"act":"button#.host"}}
+chromium E3 key {"during":{"open":false,"state":false,"layer":false,"exp":"false","w":56,"items":false,"act":"button#ok."},"after":{"open":false,"state":false,"layer":false,"exp":"false","w":56,"items":false,"act":"button#.host"}}
+chromium E3b key {"open":true,"state":true,"layer":true,"exp":"true","w":56,"items":true,"act":"button#.host"}
+chromium E3 press {"during":{"open":false,"state":false,"layer":false,"exp":"false","w":56,"items":false,"act":"button#ok."},"after":{"open":false,"state":false,"layer":false,"exp":"false","w":56,"items":false,"act":"button#.host"}}
+chromium E3b press {"open":true,"state":true,"layer":true,"exp":"true","w":56,"items":true,"act":"button#.host"}
+chromium E4 {"during":[true,{"open":false,"state":false,"layer":false,"exp":"false","w":56,"items":false,"act":"mx-menu-item#mi."}],"after":[false,{"open":false,"state":false,"layer":false,"exp":"false","w":56,"items":false,"act":"button#.host"}]}
+chromium E5 {Enter} {"open":true,"state":true,"layer":true,"exp":"true","w":56,"items":true,"act":"button#.host"}
+chromium E5   {"open":true,"state":true,"layer":true,"exp":"true","w":56,"items":true,"act":"button#.host"}
+chromium E5 presses 2 {"open":false,"state":false,"layer":false,"exp":"false","w":56,"items":false,"act":"button#.host"}
+chromium E5 presses 3 {"open":true,"state":true,"layer":true,"exp":"true","w":56,"items":true,"act":"button#.host"}
+chromium E6 0.75 {"closed":[1196,636,1268,708],"open":[1226,636,1268,678],"host":[1196,636,1268,708],"last":[1190.8,588,1268,630]}
+chromium E6 1.5 {"closed":[1112,552,1256,696],"open":[1172,552,1256,636],"host":[1112,552,1256,696],"last":[1101.7,456,1256,540]}
+chromium E7 {"a":[[1168,608,1264,704],[1208,608,1264,664],[1161.1,544,1264,600],"rgb(76, 102, 43)"],"closed":[[1168,608,1264,704],[1168,608,1264,704],{"open":false,"state":false,"layer":false,"exp":"false","w":96,"items":false,"act":"button#.host"}]}
+chromium E8 {"a":[{"open":true,"state":true,"layer":true,"exp":"true","w":0,"items":false,"act":"body#.mx-test-body"},false],"b":{"open":true,"state":true,"layer":true,"exp":"true","w":56,"items":true,"act":"body#.mx-test-body"},"c":{"open":false,"state":false,"layer":false,"exp":"false","w":0,"items":false,"act":"body#.mx-test-body"},"again":{"open":true,"state":true,"layer":true,"exp":"true","w":56,"items":true,"act":"button#.host"}}
+chromium E9 open {"moved":{"open":true,"state":true,"layer":true,"exp":"true","w":56,"items":true,"act":"button#.host"},"closed":{"open":false,"state":false,"layer":false,"exp":"false","w":56,"items":false,"act":"button#.host"},"again":{"open":true,"state":true,"layer":true,"exp":"true","w":56,"items":true,"act":"button#.host"}}
+chromium E9 closing {"moved":{"open":false,"state":false,"layer":false,"exp":"false","w":56,"items":false,"act":"button#.host"},"closed":{"open":false,"state":false,"layer":false,"exp":"false","w":56,"items":false,"act":"button#.host"},"again":{"open":true,"state":true,"layer":true,"exp":"true","w":56,"items":true,"act":"button#.host"}}
+chromium E10 {"p":[{"open":false,"state":false,"layer":false,"exp":"false","w":56,"items":false,"act":"button#.host"},[1208,648,1264,704],[1208,648,1264,704]],"q":[{"open":true,"state":true,"layer":true,"exp":"true","w":56,"items":true,"act":"button#.host"},[540,608,596,664],[500,608,596,704]]}
+chromium E11 {"s1":[{"open":true,"state":true,"layer":true,"exp":"true","w":37.8,"items":false,"act":"button#.host"},[[1228.7,502.4,1264,536],[1229,562.3,1264,596],[1225.3,616.7,1264,653.6]],["0.06s","0.03s","0s"],[1226.2,648,1264,708]],"act1":"button#.host","after":{"open":false,"state":false,"layer":false,"exp":"false","w":37.8,"items":false,"act":"button#.host"}}
+chromium E12 none {"closed":[1168,608,1228,668],"open":[1244,608,1264,628],"host":[1168,608,1264,704],"glyph":[1244,608,1264,628],"svg":null}
+chromium E12 svg {"closed":[1168,608,1252,692],"open":[1220,608,1264,652],"host":[1168,608,1264,704],"glyph":[1232,620,1252,640],"svg":"rgb(0, 0, 0)"}
+chromium E12 big {"closed":[1156,596,1264,704],"open":[1196,608,1264,676],"host":[1168,608,1264,704],"glyph":[1220,632,1240,652],"svg":null}
+chromium E14 {"res":[[16,16,304,144],[160.7,25,304,81],[214,34,304,90],[201.1,25,304,81],[216.3,34,304,90],[202,25,304,81],[209.5,34,304,90]],"fab":[248,98,304,154],"list":[0,0,320,154]}
+chromium E15 {"at":113,"now":"0.1|17.8392|5px|3","later":"0.1|none|0px|0"}
+chromium E15 {"at":145,"now":"0.1|17.8392|5px|3","later":"0.1|none|0px|0"}
+chromium E15 {"at":151,"now":"0.1|17.8392|5px|3","later":"0.1|none|0px|0"}
+chromium E17 {"closed":{"open":true,"state":true,"layer":true,"exp":"true","w":0,"items":false,"act":"body#.mx-test-body"},"shown":{"open":false,"state":false,"layer":false,"exp":"false","w":96,"items":false,"act":"button#.host"},"again":{"open":true,"state":true,"layer":true,"exp":"true","w":56,"items":true,"act":"button#.host"}}
+chromium E18 {"added":[[1183.8,584,1264,640],[1208,648,1264,704],"1"],"s":{"open":true,"state":true,"layer":true,"exp":"true","w":56,"items":true,"act":"body#.mx-test-body"},"after":{"open":false,"state":false,"layer":false,"exp":"false","w":56,"items":false,"act":"body#.mx-test-body"}}
+chromium E19 {"closed":[1168,608,1264,704],"open":[56,648,112,704],"host":[1168,608,1264,704],"items":[[240,560.7,296,704],[180,614,236,704],[120,601.1,176,704]]}
+chromium E20 {"fab":[54.9,24,110.9,80],"menu":[114.8,24,170.8,80]}
+firefox E1 showModal {"before":"button#.host","during":{"open":false,"state":false,"layer":false,"exp":"false","w":56,"items":false,"act":"button#ok."},"after":{"open":false,"state":false,"layer":false,"exp":"false","w":56,"items":false,"act":"body#.mx-test-body"}}
+firefox E1 show {"before":"button#.host","during":{"open":false,"state":false,"layer":false,"exp":"false","w":56,"items":false,"act":"button#ok."},"after":{"open":false,"state":false,"layer":false,"exp":"false","w":56,"items":false,"act":"body#.mx-test-body"}}
+firefox E2 {"during":{"open":false,"state":false,"layer":false,"exp":"false","w":56,"items":false,"act":"button#ok."},"after":{"open":false,"state":false,"layer":false,"exp":"false","w":56,"items":false,"act":"button#.host"}}
+firefox E3 key {"during":{"open":false,"state":false,"layer":false,"exp":"false","w":56,"items":false,"act":"button#ok."},"after":{"open":false,"state":false,"layer":false,"exp":"false","w":56,"items":false,"act":"button#.host"}}
+firefox E3b key {"open":true,"state":true,"layer":true,"exp":"true","w":56,"items":true,"act":"button#.host"}
+firefox E3 press {"during":{"open":false,"state":false,"layer":false,"exp":"false","w":56,"items":false,"act":"button#ok."},"after":{"open":false,"state":false,"layer":false,"exp":"false","w":56,"items":false,"act":"button#.host"}}
+firefox E3b press {"open":true,"state":true,"layer":true,"exp":"true","w":56,"items":true,"act":"button#.host"}
+firefox E4 {"during":[true,{"open":false,"state":false,"layer":false,"exp":"false","w":56,"items":false,"act":"mx-menu-item#mi."}],"after":[false,{"open":false,"state":false,"layer":false,"exp":"false","w":56,"items":false,"act":"button#.host"}]}
+firefox E5 {Enter} {"open":true,"state":true,"layer":true,"exp":"true","w":56,"items":true,"act":"button#.host"}
+firefox E5   {"open":true,"state":true,"layer":true,"exp":"true","w":56,"items":true,"act":"button#.host"}
+firefox E5 presses 2 {"open":false,"state":false,"layer":false,"exp":"false","w":56,"items":false,"act":"button#.host"}
+firefox E5 presses 3 {"open":true,"state":true,"layer":true,"exp":"true","w":56,"items":true,"act":"button#.host"}
+firefox E6 0.75 {"closed":[1196,636,1250,690],"open":[1236.5,636,1268,667.5],"host":[1196,636,1268,708],"last":[1190.8,588,1268,630]}
+firefox E6 1.5 {"closed":[1040,480,1256,696],"open":[1130,552,1256,678],"host":[1112,552,1256,696],"last":[1101.6,456,1256,540]}
+firefox E7 {"a":[[1168,608,1264,704],[1208,608,1264,664],[1161.1,544,1264,600],"rgb(76, 102, 43)"],"closed":[[1168,608,1264,704],[1168,608,1264,704],{"open":false,"state":false,"layer":false,"exp":"false","w":96,"items":false,"act":"button#.host"}]}
+firefox E8 {"a":[{"open":true,"state":true,"layer":true,"exp":"true","w":0,"items":false,"act":"body#.mx-test-body"},false],"b":{"open":true,"state":true,"layer":true,"exp":"true","w":56,"items":true,"act":"body#.mx-test-body"},"c":{"open":false,"state":false,"layer":false,"exp":"false","w":0,"items":false,"act":"body#.mx-test-body"},"again":{"open":true,"state":true,"layer":true,"exp":"true","w":56,"items":true,"act":"button#.host"}}
+firefox E9 open {"moved":{"open":false,"state":false,"layer":false,"exp":"false","w":56,"items":false,"act":"button#.host"},"closed":{"open":false,"state":false,"layer":false,"exp":"false","w":56,"items":false,"act":"button#.host"},"again":{"open":true,"state":true,"layer":true,"exp":"true","w":56,"items":true,"act":"button#.host"}}
+firefox E9 closing {"moved":{"open":false,"state":false,"layer":false,"exp":"false","w":56,"items":false,"act":"button#.host"},"closed":{"open":false,"state":false,"layer":false,"exp":"false","w":56,"items":false,"act":"button#.host"},"again":{"open":true,"state":true,"layer":true,"exp":"true","w":56,"items":true,"act":"button#.host"}}
+firefox E10 {"p":[{"open":false,"state":false,"layer":false,"exp":"false","w":56,"items":false,"act":"button#.host"},[1208,648,1264,704],[1208,648,1264,704]],"q":[{"open":true,"state":true,"layer":true,"exp":"true","w":56,"items":true,"act":"button#.host"},[540,608,596,664],[500,608,596,704]]}
+firefox E11 {"s1":[{"open":true,"state":true,"layer":true,"exp":"true","w":37.8,"items":false,"act":"button#.host"},[[1228.7,502.4,1264,536],[1229,562.3,1264,596],[1225.4,616.7,1264,653.6]],["0.06s","0.03s","0s"],[1226.2,648,1264,709]],"act1":"button#.host","after":{"open":false,"state":false,"layer":false,"exp":"false","w":37.8,"items":false,"act":"button#.host"}}
+firefox E12 none {"closed":[1168,608,1228,668],"open":[1244,608,1264,628],"host":[1168,608,1264,704],"glyph":[1244,608,1264,628],"svg":null}
+firefox E12 svg {"closed":[1168,608,1252,692],"open":[1220,608,1264,652],"host":[1168,608,1264,704],"glyph":[1232,620,1252,640],"svg":"rgb(0, 0, 0)"}
+firefox E12 big {"closed":[1156,596,1264,704],"open":[1196,608,1264,676],"host":[1168,608,1264,704],"glyph":[1220,632,1240,652],"svg":null}
+firefox E14 {"res":[[16,16,304,144],[160.7,25,304,81],[214,25,304,81],[201.1,25,304,81],[216.3,25,304,81],[202,25,304,81],[209.5,34,304,90]],"fab":[248,98,304,154],"list":[0,0,320,154]}
+firefox E15 {"at":101,"now":"0.1|17.8392|5px|2","later":"0.1|none|0px|0"}
+firefox E15 {"at":115,"now":"0.1|17.8392|5px|2","later":"0.1|none|0px|0"}
+firefox E15 {"at":130,"now":"0.1|17.8392|5px|2","later":"0.1|none|0px|0"}
+firefox E17 {"closed":{"open":true,"state":true,"layer":true,"exp":"true","w":0,"items":false,"act":"body#.mx-test-body"},"shown":{"open":false,"state":false,"layer":false,"exp":"false","w":96,"items":false,"act":"button#.host"},"again":{"open":true,"state":true,"layer":true,"exp":"true","w":56,"items":true,"act":"button#.host"}}
+firefox E18 {"added":[[1183.8,584,1264,640],[1208,648,1264,704],"1"],"s":{"open":true,"state":true,"layer":true,"exp":"true","w":56,"items":true,"act":"body#.mx-test-body"},"after":{"open":false,"state":false,"layer":false,"exp":"false","w":56,"items":false,"act":"body#.mx-test-body"}}
+firefox E19 {"closed":[1168,608,1264,704],"open":[56,648,112,704],"host":[1168,608,1264,704],"items":[[240,560.7,296,704],[180,614,236,704],[120,601.1,176,704]]}
+firefox E20 {"fab":[54.9,24,110.9,80],"menu":[114.8,24,170.8,80]}
+webkit E1 showModal {"before":"button#.host","during":{"open":false,"state":false,"layer":false,"exp":"false","w":56,"items":false,"act":"button#ok."},"after":{"open":false,"state":false,"layer":false,"exp":"false","w":56,"items":false,"act":"body#.mx-test-body"}}
+webkit E1 show {"before":"button#.host","during":{"open":false,"state":false,"layer":false,"exp":"false","w":56,"items":false,"act":"button#ok."},"after":{"open":false,"state":false,"layer":false,"exp":"false","w":56,"items":false,"act":"body#.mx-test-body"}}
+webkit E2 {"during":{"open":false,"state":false,"layer":false,"exp":"false","w":56,"items":false,"act":"button#ok."},"after":{"open":false,"state":false,"layer":false,"exp":"false","w":56,"items":false,"act":"button#.host"}}
+webkit E3 key {"during":{"open":false,"state":false,"layer":false,"exp":"false","w":56,"items":false,"act":"button#ok."},"after":{"open":false,"state":false,"layer":false,"exp":"false","w":56,"items":false,"act":"button#.host"}}
+webkit E3b key {"open":true,"state":true,"layer":true,"exp":"true","w":56,"items":true,"act":"button#.host"}
+webkit E3 press {"during":{"open":false,"state":false,"layer":false,"exp":"false","w":56,"items":false,"act":"button#ok."},"after":{"open":false,"state":false,"layer":false,"exp":"false","w":56,"items":false,"act":"button#.host"}}
+webkit E3b press {"open":true,"state":true,"layer":true,"exp":"true","w":56,"items":true,"act":"button#.host"}
+webkit E4 {"during":[true,{"open":false,"state":false,"layer":false,"exp":"false","w":56,"items":false,"act":"mx-menu-item#mi."}],"after":[false,{"open":false,"state":false,"layer":false,"exp":"false","w":56,"items":false,"act":"button#.host"}]}
+webkit E5 {Enter} {"open":true,"state":true,"layer":true,"exp":"true","w":56,"items":true,"act":"button#.host"}
+webkit E5   {"open":true,"state":true,"layer":true,"exp":"true","w":56,"items":true,"act":"button#.host"}
+webkit E5 presses 2 {"open":false,"state":false,"layer":false,"exp":"false","w":56,"items":false,"act":"button#.host"}
+webkit E5 presses 3 {"open":true,"state":true,"layer":true,"exp":"true","w":56,"items":true,"act":"button#.host"}
+webkit E6 0.75 {"closed":[1196,636,1268,708],"open":[1226,636,1268,678],"host":[1196,636,1268,708],"last":[1190.8,588,1268,630]}
+webkit E6 1.5 {"closed":[1112,552,1256,696],"open":[1172,552,1256,636],"host":[1112,552,1256,696],"last":[1101.7,456,1256,540]}
+webkit E7 {"a":[[1168,608,1264,704],[1208,608,1264,664],[1161.1,544,1264,600],"rgb(76, 102, 43)"],"closed":[[1168,608,1264,704],[1168,608,1264,704],{"open":false,"state":false,"layer":false,"exp":"false","w":96,"items":false,"act":"button#.host"}]}
+webkit E8 {"a":[{"open":true,"state":true,"layer":true,"exp":"true","w":0,"items":false,"act":"body#.mx-test-body"},false],"b":{"open":true,"state":true,"layer":true,"exp":"true","w":56,"items":true,"act":"body#.mx-test-body"},"c":{"open":false,"state":false,"layer":false,"exp":"false","w":0,"items":false,"act":"body#.mx-test-body"},"again":{"open":true,"state":true,"layer":true,"exp":"true","w":56,"items":true,"act":"button#.host"}}
+webkit E9 "none"
+webkit E10 {"p":[{"open":false,"state":false,"layer":false,"exp":"false","w":56,"items":false,"act":"button#.host"},[1208,648,1264,704],[1208,648,1264,704]],"q":[{"open":true,"state":true,"layer":true,"exp":"true","w":56,"items":true,"act":"button#.host"},[540,608,596,664],[500,608,596,704]]}
+webkit E11 {"s1":[{"open":true,"state":true,"layer":true,"exp":"true","w":37.8,"items":false,"act":"button#.host"},[[1228.8,502.4,1264.1,536],[1226.8,558.9,1263.9,594.5],[1220.6,608.8,1264.1,650.3]],["0.06s","0.03s","0s"],[1226.2,648,1264,708]],"act1":"button#.host","after":{"open":false,"state":false,"layer":false,"exp":"false","w":37.8,"items":false,"act":"button#.host"}}
+webkit E12 none {"closed":[1168,608,1228,668],"open":[1244,608,1264,628],"host":[1168,608,1264,704],"glyph":[1244,608,1264,628],"svg":null}
+webkit E12 svg {"closed":[1168,608,1252,692],"open":[1220,608,1264,652],"host":[1168,608,1264,704],"glyph":[1232,620,1252,640],"svg":"rgb(0, 0, 0)"}
+webkit E12 big {"closed":[1156,596,1264,704],"open":[1196,608,1264,676],"host":[1168,608,1264,704],"glyph":[1220,632,1240,652],"svg":null}
+webkit E14 {"res":[[16,16,304,144],[160.7,34,304,90],[214,34,304,90],[201.1,34,304,90],[216.3,34,304,90],[202,34,304,90],[209.5,34,304,90]],"fab":[248,98,304,154],"list":[0,0,320,154]}
+webkit E15 {"at":284,"now":"0.1|17.839192|5px|2","later":"0.1|none|0px|0"}
+webkit E15 {"at":309,"now":"0.1|17.839192|5px|3","later":"0.1|none|0px|0"}
+webkit E15 {"at":220,"now":"0.1|17.839192|5px|2","later":"0.1|none|0px|0"}
+webkit E17 {"closed":{"open":true,"state":true,"layer":true,"exp":"true","w":0,"items":false,"act":"body#.mx-test-body"},"shown":{"open":false,"state":false,"layer":false,"exp":"false","w":96,"items":false,"act":"button#.host"},"again":{"open":true,"state":true,"layer":true,"exp":"true","w":56,"items":true,"act":"button#.host"}}
+webkit E18 {"added":[[1183.8,584,1264,640],[1208,648,1264,704],"1"],"s":{"open":true,"state":true,"layer":true,"exp":"true","w":56,"items":true,"act":"body#.mx-test-body"},"after":{"open":false,"state":false,"layer":false,"exp":"false","w":56,"items":false,"act":"body#.mx-test-body"}}
+webkit E19 {"closed":[1168,608,1264,704],"open":[56,648,112,704],"host":[1168,608,1264,704],"items":[[240,560.7,296,704],[180,614,236,704],[120,601.1,176,704]]}
+webkit E20 {"fab":[54.9,24,110.9,80],"menu":[114.8,24,170.8,80]}
+
+=== Frames in real time (proof-2-real-frames). E13: ms/width/corner/elevation/how far the corner is from its place.
+=== E21: width before the second click, read right after it, and in the next frame
+chromium E13 large rest opening "1/96/28/8/0 86/94.2/28/8/0 101/90/28/8/0 116/84.8/28/8/0 134/79.3/28/8/0 153/74.2/28/8/0 175/69.6/28/8/0 190/65.8/28/8/0 204/62.7/28/8/0 224/60.3/28/8/0 236/58.6/28/8/0 253/57.3/28/8/0 272/56.5/28/8/0 288/55.9/28/8/0 302/55.6/28/8/0 322/55.5/28/8/0 340/55.4/28/8/0 370/55.5/28/8/0 401/55.6/28/8/0 418/55.7/28/8/0 437/55.8/28/8/0 467/55.9/28/8/0 488/56/28/8/0"
+chromium E13 large rest closing "1/56/28/8/0 84/57.8/28/8/0 103/61.9/28/8/0 115/67.2/28/8/0 132/72.7/28/8/0 148/77.8/28/8/0 166/82.3/28/8/0 188/86.2/28/8/0 203/89.3/28/8/0 214/91.6/28/8/0 235/93.4/28/8/0 250/94.6/28/8/0 263/95.5/28/8/0 282/96.1/28/8/0 301/96.4/28/8/0 315/96.5/28/8/0 331/96.6/28/8/0 373/96.5/28/8/0 383/96.4/28/8/0 398/96.3/28/8/0 432/96.2/28/8/0 451/96.1/28/8/0 465/96/28/8/0"
+chromium E13 large arrive opening "0/96/28/6/0 26/96/28/6.2/0 43/96/28/6.6/0 61/96/28/7.1/0 81/94.2/28/7.5/0 95/90/28/7.8/0 114/84.8/28/8/0 128/79.3/28/8.1/0 146/74.2/28/8.2/0 163/69.6/28/8.2/0 180/65.8/28/8.1/0 200/62.7/28/8.1/0 212/60.3/28/8.1/0 232/58.6/28/8/0 244/57.3/28/8/0 263/56.5/28/8/0 277/55.9/28/8/0 296/55.6/28/8/0 312/55.5/28/8/0 330/55.4/28/8/0 363/55.5/28/8/0 396/55.6/28/8/0 413/55.7/28/8/0 431/55.8/28/8/0 462/55.9/28/8/0 479/56/28/8/0"
+chromium E13 large arrive closing "1/56/28/6/0 34/56/28/6.5/0 49/56/28/7.2/0 69/56/28/7.6/0 84/57.8/28/7.8/0 101/61.9/28/7.9/0 121/67.2/28/8/0 134/72.7/28/8/0 150/77.8/28/8/0 167/82.4/28/8/0 185/86.2/28/8/0 200/89.3/28/8/0 218/91.6/28/8/0 235/93.4/28/8/0 251/94.6/28/8/0 268/95.5/28/8/0 285/96.1/28/8/0 301/96.4/28/8/0 318/96.5/28/8/0 335/96.6/28/8/0 373/96.5/28/8/0 386/96.4/28/8/0 402/96.3/28/8/0 435/96.2/28/8/0 451/96.1/28/8/0 466/96/28/8/0"
+chromium E13 large leave opening "3/96/28/8/0 88/94.2/28/8/0 99/90/28/8/0 116/84.8/28/7.4/0 134/79.3/28/6.8/0 148/74.1/28/6.4/0 164/69.6/28/6.2/0 182/65.8/28/6.1/0 196/62.7/28/6/0 214/60.3/28/6/0 231/58.6/28/6/0 248/57.3/28/6/0 264/56.5/28/6/0 281/55.9/28/6/0 298/55.6/28/6/0 314/55.5/28/6/0 332/55.4/28/6/0 368/55.5/28/6/0 401/55.6/28/6/0 417/55.7/28/6/0 432/55.8/28/6/0 467/55.9/28/6/0 485/56/28/6/0"
+chromium E13 large leave closing "6/56/28/8/0 103/57.8/28/8/0 121/61.9/28/8/0 133/67.2/28/7.4/0 149/72.7/28/6.8/0 166/77.8/28/6.4/0 186/82.4/28/6.2/0 198/86.2/28/6.1/0 217/89.3/28/6/0 235/91.6/28/6/0 256/93.4/28/6/0 267/94.6/28/6/0 281/95.5/28/6/0 297/96.1/28/6/0 313/96.4/28/6/0 330/96.5/28/6/0 348/96.6/28/6/0 386/96.5/28/6/0 404/96.4/28/6/0 414/96.3/28/6/0 452/96.2/28/6/0 464/96.1/28/6/0 480/96/28/6/0"
+chromium E13 regular rest opening "1/56/16/8/0 79/56/16.5/8/0 98/56/17.8/8/0 112/56/19.4/8/0 129/56/21/8/0 145/56/22.6/8/0 162/56/23.9/8/0 182/56/25.1/8/0 197/56/26/8/0 213/56/26.7/8/0 229/56/27.2/8/0 245/56/27.6/8/0 262/56/27.9/8/0 280/56/28/8/0 295/56/28.1/8/0 315/56/28.2/8/0 377/56/28.1/8/0 444/56/28/8/0"
+chromium E13 regular rest closing "1/56/28/8/0 78/56/27.5/8/0 95/56/26.2/8/0 112/56/24.6/8/0 130/56/23/8/0 146/56/21.4/8/0 164/56/20.1/8/0 180/56/18.9/8/0 196/56/18/8/0 212/56/17.3/8/0 229/56/16.8/8/0 245/56/16.4/8/0 264/56/16.1/8/0 279/56/16/8/0 297/56/15.9/8/0 315/56/15.8/8/0 378/56/15.9/8/0 444/56/16/8/0"
+chromium E13 regular arrive opening "5/56/16/6/0 33/56/16/6.2/0 49/56/16/6.6/0 65/56/16/7.1/0 97/56/16/7.5/0 106/56/16/7.8/0 116/56/16.5/8/0 137/56/17.8/8.1/0 152/56/19.4/8.2/0 170/56/21/8.2/0 189/56/22.6/8.1/0 201/56/23.9/8.1/0 220/56/25.1/8.1/0 231/56/26/8/0 251/56/26.7/8/0 267/56/27.2/8/0 283/56/27.6/8/0 299/56/27.9/8/0 319/56/28/8/0 333/56/28.1/8/0 355/56/28.2/8/0 416/56/28.1/8/0 494/56/28/8/0"
+chromium E13 regular arrive closing "1/56/28/6/0 27/56/28/6.5/0 42/56/28/7.2/0 73/56/28/7.6/0 79/56/28/7.8/0 97/56/27.5/7.9/0 111/56/26.2/8/0 126/56/24.6/8/0 143/56/23/8/0 159/56/21.4/8/0 175/56/20.1/8/0 191/56/18.9/8/0 209/56/18/8/0 227/56/17.3/8/0 241/56/16.8/8/0 259/56/16.4/8/0 276/56/16.1/8/0 295/56/16/8/0 309/56/15.9/8/0 325/56/15.8/8/0 391/56/15.9/8/0 458/56/16/8/0"
+chromium E13 regular leave opening "1/56/16/8/0 63/56/16.5/8/0 77/56/17.8/7.5/0 94/56/19.4/6.8/0 109/56/21/6.4/0 129/56/22.6/6.2/0 148/56/23.9/6.1/0 160/56/25.1/6/0 176/56/26/6/0 193/56/26.7/6/0 210/56/27.2/6/0 225/56/27.6/6/0 242/56/27.9/6/0 262/56/28/6/0 277/56/28.1/6/0 295/56/28.2/6/0 359/56/28.1/6/0 427/56/28/6/0"
+chromium E13 regular leave closing "0/56/28/8/0 66/56/27.5/8/0 81/56/26.2/7.4/0 97/56/24.6/6.8/0 114/56/23/6.4/0 130/56/21.4/6.2/0 148/56/20.1/6.1/0 163/56/18.9/6/0 183/56/18/6/0 198/56/17.3/6/0 219/56/16.8/6/0 231/56/16.4/6/0 247/56/16.1/6/0 265/56/16/6/0 280/56/15.9/6/0 297/56/15.8/6/0 363/56/15.9/6/0 431/56/16/6/0"
+chromium E16 {"ms":282,"s":{"open":false,"state":false,"layer":false,"exp":"false","w":96,"items":false,"act":"button#.host"}}
+chromium E21 closing [72.7,72.7,72.7,"delta 0","frame 17"]
+chromium E21 closing [72.7,72.7,72.7,"delta 0","frame 17"]
+chromium E21 closing [72.6,72.6,72.6,"delta 0","frame 13"]
+chromium E21 closing [72.7,72.7,72.7,"delta 0","frame 15"]
+chromium E21 closing [72.6,72.6,72.6,"delta 0","frame 16"]
+chromium E21 closing [72.7,72.7,72.7,"delta 0","frame 17"]
+chromium E21 closing [72.6,72.6,72.6,"delta 0","frame 17"]
+chromium E21 closing [72.7,72.7,72.7,"delta 0","frame 17"]
+chromium E21 closing [72.6,72.6,72.6,"delta 0","frame 17"]
+chromium E21 closing [72.7,72.7,72.7,"delta 0","frame 16"]
+chromium E21 closing [72.6,72.6,72.6,"delta 0","frame 16"]
+chromium E21 closing [72.7,72.7,72.7,"delta 0","frame 16"]
+chromium E21 opening [79.3,79.3,79.3,"delta 0","frame 16"]
+chromium E21 opening [79.3,79.3,79.3,"delta 0","frame 16"]
+chromium E21 opening [79.3,79.3,79.3,"delta 0","frame 16"]
+chromium E21 opening [79.3,79.3,79.3,"delta 0","frame 18"]
+chromium E21 opening [79.3,79.3,79.3,"delta 0","frame 17"]
+chromium E21 opening [79.3,79.3,79.3,"delta 0","frame 18"]
+chromium E21 opening [79.3,79.3,79.3,"delta 0","frame 17"]
+chromium E21 opening [79.3,79.3,79.3,"delta 0","frame 16"]
+chromium E21 opening [79.3,79.3,79.3,"delta 0","frame 19"]
+chromium E21 opening [79.3,79.3,79.3,"delta 0","frame 17"]
+chromium E21 opening [79.3,79.3,79.3,"delta 0","frame 19"]
+chromium E21 opening [79.3,79.3,79.3,"delta 0","frame 17"]
+firefox E13 large rest opening "1/96/28/8/0 83/94.1/28/8/0 99/90.1/28/8/0 116/84.6/28/8/0 134/79.3/28/8/0 151/74/28/8/0 166/69.5/28/8/0 183/65.8/28/8/0 200/62.7/28/8/0 216/60.4/28/8/0 234/58.6/28/8/0 250/57.4/28/8/0 267/56.5/28/8/0 283/55.9/28/8/0 302/55.6/28/8/0 316/55.5/28/8/0 335/55.4/28/8/0 366/55.5/28/8/0 382/55.6/28/8/0 416/55.7/28/8/0 434/55.8/28/8/0 448/55.9/28/8/0 483/56/28/8/0"
+firefox E13 large rest closing "0/56/28/8/0 48/57.9/28/8/0 66/61.9/28/8/0 82/67.3/28/8/0 99/72.6/28/8/0 115/77.9/28/8/0 133/82.6/28/8/0 149/86.2/28/8/0 165/89.4/28/8/0 182/91.6/28/8/0 199/93.5/28/8/0 215/94.7/28/8/0 233/95.5/28/8/0 249/96.1/28/8/0 266/96.4/28/8/0 283/96.5/28/8/0 300/96.6/28/8/0 332/96.5/28/8/0 350/96.4/28/8/0 385/96.3/28/8/0 407/96.2/28/8/0 421/96.1/28/8/0 451/96/28/8/0"
+firefox E13 large arrive opening "1/96/28/6/0 35/96/28/6.2/0 55/96/28/6.6/0 70/94.1/28/7.1/0 86/90.1/28/7.5/0 102/84.6/28/7.8/0 119/79.3/28/8/0 136/74/28/8.1/0 152/69.7/28/8.2/0 169/65.7/28/8.2/0 187/62.6/28/8.1/0 202/60.3/28/8.1/0 219/58.5/28/8.1/0 235/57.3/28/8/0 252/56.5/28/8/0 269/55.9/28/8/0 286/55.6/28/8/0 302/55.5/28/8/0 318/55.4/28/8/0 352/55.5/28/8/0 369/55.6/28/8/0 402/55.7/28/8/0 419/55.8/28/8/0 435/55.9/28/8/0 469/56/28/8/0"
+firefox E13 large arrive closing "0/56/28/6/0 33/56/28/6.6/0 51/56/28/7.2/0 67/57.9/28/7.6/0 84/61.9/28/7.8/0 101/67.3/28/7.9/0 116/72.6/28/8/0 133/77.9/28/8/0 150/82.5/28/8/0 167/86.2/28/8/0 184/89.3/28/8/0 201/91.6/28/8/0 217/93.4/28/8/0 233/94.6/28/8/0 251/95.5/28/8/0 266/96.1/28/8/0 285/96.4/28/8/0 301/96.5/28/8/0 317/96.6/28/8/0 350/96.5/28/8/0 368/96.4/28/8/0 400/96.3/28/8/0 416/96.2/28/8/0 433/96.1/28/8/0 470/96/28/8/0"
+firefox E13 large leave opening "1/96/28/8/0 48/94.1/28/8/0 64/90/28/8/0 79/84.6/28/7.4/0 95/79.3/28/6.8/0 113/74/28/6.4/0 130/69.6/28/6.2/0 151/65.7/28/6.1/0 162/62.7/28/6/0 180/60.4/28/6/0 196/58.6/28/6/0 212/57.4/28/6/0 230/56.5/28/6/0 245/55.9/28/6/0 262/55.6/28/6/0 279/55.5/28/6/0 295/55.4/28/6/0 328/55.5/28/6/0 346/55.6/28/6/0 379/55.7/28/6/0 398/55.8/28/6/0 412/55.9/28/6/0 447/56/28/6/0"
+firefox E13 large leave closing "0/56/28/8/0 52/57.9/28/8/0 65/61.9/28/7.5/0 83/67.3/28/6.8/0 99/72.6/28/6.4/0 116/77.9/28/6.2/0 132/82.3/28/6.1/0 149/86.2/28/6/0 165/89.2/28/6/0 182/91.6/28/6/0 202/93.5/28/6/0 218/94.6/28/6/0 232/95.5/28/6/0 248/96.1/28/6/0 267/96.4/28/6/0 281/96.5/28/6/0 300/96.6/28/6/0 336/96.5/28/6/0 349/96.4/28/6/0 383/96.3/28/6/0 399/96.2/28/6/0 417/96.1/28/6/0 452/96/28/6/0"
+firefox E13 regular rest opening "1/56/16/8/0 53/56/16.5/8/0 73/56/17.7/8/0 84/56/19.3/8/0 98/56/20.9/8/0 116/56/22.5/8/0 132/56/23.9/8/0 148/56/25.1/8/0 165/56/26/8/0 182/56/26.7/8/0 198/56/27.2/8/0 215/56/27.6/8/0 232/56/27.9/8/0 248/56/28/8/0 267/56/28.1/8/0 282/56/28.2/8/0 348/56/28.1/8/0 413/56/28/8/0"
+firefox E13 regular rest closing "1/56/28/8/0 47/56/27.5/8/0 63/56/26.2/8/0 80/56/24.7/8/0 96/56/23/8/0 116/56/21.4/8/0 132/56/20.1/8/0 148/56/18.9/8/0 164/56/18/8/0 181/56/17.3/8/0 197/56/16.8/8/0 214/56/16.4/8/0 231/56/16.1/8/0 247/56/16/8/0 264/56/15.9/8/0 280/56/15.8/8/0 348/56/15.9/8/0 416/56/16/8/0"
+firefox E13 regular arrive opening "0/56/16/6/0 35/56/16/6.2/0 55/56/16/6.6/0 68/56/16.6/7.1/0 85/56/17.8/7.5/0 102/56/19.4/7.8/0 120/56/21.1/8/0 135/56/22.6/8.1/0 152/56/24/8.2/0 168/56/25.1/8.2/0 185/56/26/8.1/0 201/56/26.7/8.1/0 219/56/27.2/8.1/0 236/56/27.6/8/0 252/56/27.9/8/0 270/56/28/8/0 285/56/28.1/8/0 303/56/28.2/8/0 369/56/28.1/8/0 436/56/28/8/0"
+firefox E13 regular arrive closing "1/56/28/6/0 34/56/28/6.5/0 61/56/28/7.2/0 67/56/27.5/7.6/0 92/56/26.3/7.8/0 100/56/24.7/7.9/0 117/56/23.1/8/0 133/56/21.5/8/0 151/56/20.1/8/0 167/56/19/8/0 184/56/18/8/0 200/56/17.3/8/0 218/56/16.8/8/0 234/56/16.4/8/0 251/56/16.2/8/0 267/56/16/8/0 286/56/15.9/8/0 303/56/15.8/8/0 367/56/15.9/8/0 433/56/16/8/0"
+firefox E13 regular leave opening "0/56/16/8/0 51/56/16.5/8/0 65/56/17.8/7.4/0 81/56/19.3/6.8/0 99/56/21/6.4/0 114/56/22.5/6.2/0 132/56/23.9/6.1/0 149/56/25.1/6/0 166/56/26/6/0 181/56/26.7/6/0 199/56/27.2/6/0 217/56/27.6/6/0 231/56/27.8/6/0 249/56/28/6/0 266/56/28.1/6/0 281/56/28.2/6/0 351/56/28.1/6/0 417/56/28/6/0"
+firefox E13 regular leave closing "1/56/28/8/0 48/56/27.4/8/0 63/56/26.1/7.4/0 80/56/24.6/6.8/0 97/56/23/6.4/0 113/56/21.4/6.2/0 129/56/20.1/6.1/0 147/56/18.9/6/0 163/56/18/6/0 180/56/17.3/6/0 197/56/16.8/6/0 213/56/16.4/6/0 230/56/16.1/6/0 248/56/16/6/0 264/56/15.9/6/0 279/56/15.8/6/0 346/56/15.9/6/0 416/56/16/6/0"
+firefox E16 {"ms":277,"s":{"open":false,"state":false,"layer":false,"exp":"false","w":96,"items":false,"act":"button#.host"}}
+firefox E21 closing [72.6,76.5,72.2,"delta 3.9","frame 17"]
+firefox E21 closing [72.4,76.6,72.1,"delta 4.2","frame 6"]
+firefox E21 closing [72.6,77.2,73.2,"delta 4.5","frame 18"]
+firefox E21 closing [72.6,76.5,72.1,"delta 3.9","frame 16"]
+firefox E21 closing [72.9,76.4,72.6,"delta 3.5","frame 17"]
+firefox E21 closing [72.7,76.1,72.3,"delta 3.5","frame 18"]
+firefox E21 closing [72.7,75,71.4,"delta 2.4","frame 17"]
+firefox E21 closing [72.8,76.5,72.7,"delta 3.8","frame 16"]
+firefox E21 closing [72.6,76.7,72.3,"delta 4.1","frame 17"]
+firefox E21 closing [72.6,78.1,73.9,"delta 5.5","frame 24"]
+firefox E21 closing [72.4,76.1,71.8,"delta 3.7","frame 16"]
+firefox E21 closing [72.7,74.5,70.6,"delta 1.8","frame 16"]
+firefox E21 opening [79.4,75.3,79.7,"delta 4.1","frame 16"]
+firefox E21 opening [80.2,78,81.7,"delta 2.3","frame 18"]
+firefox E21 opening [79.5,76,80.3,"delta 3.5","frame 14"]
+firefox E21 opening [80.6,74.1,86.5,"delta 6.6","frame 18"]
+firefox E21 opening [79.3,75.9,79.9,"delta 3.4","frame 17"]
+firefox E21 opening [79.4,77.4,81.3,"delta 2.1","frame 15"]
+firefox E21 opening [79.1,75.7,79.4,"delta 3.4","frame 19"]
+firefox E21 opening [79.4,76.2,80.4,"delta 3.2","frame 17"]
+firefox E21 opening [79.5,74.3,78.8,"delta 5.2","frame 21"]
+firefox E21 opening [75.9,72.6,76.2,"delta 3.4","frame 11"]
+firefox E21 opening [79.3,75.4,79.6,"delta 3.9","frame 12"]
+firefox E21 opening [76.7,68.5,80.4,"delta 8.2","frame 26"]
+webkit E13 large rest opening "10/96/28/8/0 91/88/28/8/0 130/74.8/28/8/0 177/63.6/28/8/0 217/58.6/28/8/0 256/56.2/28/8/0 290/55.5/28/8/0 330/55.4/28/8/0 359/55.5/28/8/0 395/55.7/28/8/0 426/55.8/28/8/0 441/55.9/28/8/0 466/56/28/8/0"
+webkit E13 large rest closing "16/56/28/8/0 72/59.7/28/8/0 119/73.7/28/8/0 149/83.6/28/8/0 171/88.2/28/8/0 189/90.7/28/8/0 226/94.4/28/8/0 253/95.8/28/8/0 291/96.5/28/8/0 318/96.6/28/8/0 349/96.5/28/8/0 376/96.4/28/8/0 406/96.2/28/8/0 431/96.1/28/8/0 455/96/28/8/0"
+webkit E13 large arrive opening "18/96/28/6.1/0 41/96/28/6.6/0 70/96/28/7.4/0 101/91.3/28/7.9/0 136/79.8/28/8.2/0 171/69.8/28/8.2/0 211/62.6/28/8.1/0 246/58/28/8/0 276/56.2/28/8/0 307/55.6/28/8/0 335/55.4/28/8/0 375/55.5/28/8/0 394/55.6/28/8/0 436/55.8/28/8/0 477/56/28/8/0"
+webkit E13 large arrive closing "18/56/28/6.3/0 56/56/28/7.5/0 81/56/28/7.9/0 134/65.6/28/8/0 177/80.8/28/8/0 238/92.5/28/8/0 296/96/28/8/0 323/96.4/28/8/0 352/96.6/28/8/0 388/96.5/28/8/0 430/96.3/28/8/0 474/96.1/28/8/0 514/96/28/8/0"
+webkit E13 large leave opening "10/96/28/8/0 90/86.1/28/7.1/0 136/71.7/28/6.1/0 182/62.4/28/6/0 274/55.7/28/6/0 294/55.5/28/6/0 307/55.4/28/6/0 365/55.6/28/6/0 416/55.8/28/6/0 444/55.9/28/6/0 495/56/28/6/0"
+webkit E13 large leave closing "16/56/28/8/0 73/61.3/28/7.7/0 128/77.7/28/6.2/0 184/91.3/28/6/0 244/95.8/28/6/0 283/96.5/28/6/0 384/96.3/28/6/0 430/96.1/28/6/0 463/96/28/6/0"
+webkit E13 regular rest opening "19/56/16/8/0 152/56/20.9/8/0 260/56/27.4/8/0 300/56/28/8/0 348/56/28.2/8/0 409/56/28.1/8/0 461/56/28/8/0"
+webkit E13 regular rest closing "12/56/28/8/0 62/56/26.7/8/0 109/56/22.1/8/0 154/56/18.6/8/0 190/56/17/8/0 253/56/16/8/0 271/56/15.9/8/0 296/56/15.8/8/0 361/56/15.9/8/0 418/56/16/8/0"
+webkit E13 regular arrive opening "20/56/16/6/0 46/56/16/6.6/0 94/56/16.7/7.7/0 174/56/23.7/8.2/0 257/56/27.6/8/0 325/56/28.1/8/0 454/56/28/8/0"
+webkit E13 regular arrive closing "18/56/28/6.3/0 72/56/28/7.8/0 121/56/27/8/0 153/56/23.7/8/0 215/56/18.5/8/0 243/56/17.3/8/0 277/56/16.3/8/0 292/56/16.1/8/0 323/56/15.9/8/0 358/56/15.8/8/0 407/56/15.9/8/0 477/56/16/8/0"
+webkit E13 regular leave opening "7/56/16/8/0 120/56/20.7/8/0 221/56/27.2/6/0 268/56/28/6/0 333/56/28.2/6/0 367/56/28.1/6/0 427/56/28/6/0"
+webkit E13 regular leave closing "15/56/28/8/0 76/56/25.7/8/0 122/56/21.1/6.4/0 189/56/17.2/6/0 228/56/16.2/6/0 258/56/15.9/6/0 294/56/15.8/6/0 352/56/15.9/6/0 431/56/16/6/0"
+webkit E16 {"ms":289,"s":{"open":false,"state":false,"layer":false,"exp":"false","w":96,"items":false,"act":"button#.host"}}
+webkit E21 closing [78.6,78.6,64.9,"delta 0","frame 36"]
+webkit E21 closing [76.5,76.5,64.1,"delta 0","frame 33"]
+webkit E21 closing [71.2,71.2,57.9,"delta 0","frame 17"]
+webkit E21 closing [73.1,73.1,63.6,"delta 0","frame 35"]
+webkit E21 closing [77.4,77.4,62.9,"delta 0","frame 29"]
+webkit E21 closing [73.4,73.4,64.6,"delta 0","frame 20"]
+webkit E21 closing [72.8,72.8,58.8,"delta 0","frame 32"]
+webkit E21 closing [74,74,59.4,"delta 0","frame 35"]
+webkit E21 closing [81.8,81.8,73.4,"delta 0","frame 37"]
+webkit E21 closing [72.4,72.4,62.1,"delta 0","frame 23"]
+webkit E21 closing [79.2,79.2,68.1,"delta 0","frame 39"]
+webkit E21 closing [72.1,72.1,59.9,"delta 0","frame 30"]
+webkit E21 opening [73.9,73.9,85.4,"delta 0","frame 35"]
+webkit E21 opening [74.3,74.3,84.8,"delta 0","frame 25"]
+webkit E21 opening [77.9,77.9,92,"delta 0","frame 31"]
+webkit E21 opening [73.7,73.7,84.8,"delta 0","frame 31"]
+webkit E21 opening [73.7,73.7,86.6,"delta 0","frame 25"]
+webkit E21 opening [74.3,74.3,89.2,"delta 0","frame 37"]
+webkit E21 opening [75.4,75.4,82.6,"delta 0","frame 62"]
+webkit E21 opening [76.4,76.4,87.1,"delta 0","frame 30"]
+webkit E21 opening [80.2,80.2,89.1,"delta 0","frame 48"]
+webkit E21 opening [78.3,78.3,91.7,"delta 0","frame 22"]
+webkit E21 opening [64.7,64.7,71.8,"delta 0","frame 61"]
+webkit E21 opening [71.4,71.4,87.8,"delta 0","frame 35"]
+
+=== The rows of "during closing" in Firefox, 12 runs: 1 fails, "expected 8.566665649414062 to be less than 8".
+=== In the whole run of the affected files in Firefox: "expected 9 to be less than 8"
+
+=== Mutations that no row fails for (proof-2-survivors-1, -2), read by a probe
+origin of an item in a right-to-left page, removed: the items' left edges at 60ms, 16 with the rule
+without it: chromium S3 rtl {"end":[16,16,16],"at60":[73.3,47.5,42.2],"op":[0,0.6,0.9],"scale":["0.6","0.650108","0.744992"]}
+without it: firefox S3 rtl {"end":[16,16,16],"at60":[73.3,47.5,42.2],"op":[0,0.6,0.9],"scale":["0.6","0.650109","0.744992"]}
+without it: webkit S3 rtl {"end":[16,16,16],"at60":[73.2,47.5,42.3],"op":[0,0.6,0.9],"scale":["0.6","0.650108","0.744992"]}
+position-visibility removed, with the FAB's place scrolled out of a box that clips. differsFromHidden: whether anything is drawn
+with the rule:
+chromium S2 {"before":[1,1,1,1],"wholly":[0,0,0,0],"differsFromHidden":true}
+firefox S2 {"before":[1,1,1,1],"wholly":[0,0,0,0],"differsFromHidden":true}
+webkit S2 {"before":[1,1,1,1],"wholly":[0,0,0,0],"differsFromHidden":true}
+without it:
+chromium S2 {"before":[1,1,1,1],"wholly":[0,0,0,0],"differsFromHidden":false}
+firefox S2 {"before":[1,1,1,1],"wholly":[0,0,0,0],"differsFromHidden":true}
+webkit S2 {"before":[1,1,1,1],"wholly":[0,0,0,0],"differsFromHidden":false}
+z-index of the button removed, with an item behind it: the element on top, what the shadow root says, and the row's reading
+chromium S5 regular 200 ["mx-fab-menu-item, root says mx-fab-menu-item, row passes false"]
+chromium S5 large 200 ["mx-fab-menu-item, root says mx-fab-menu-item, row passes false"]
+firefox S5 regular 200 ["mx-fab-menu-item, root says path, row passes true"]
+firefox S5 large 200 ["mx-fab-menu-item, root says path, row passes true"]
+webkit S5 regular 200 ["mx-fab-menu-item, root says mx-fab-menu-item, row passes false"]
+webkit S5 large 200 ["mx-fab-menu-item, root says mx-fab-menu-item, row passes false"]

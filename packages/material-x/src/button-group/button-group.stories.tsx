@@ -14,7 +14,7 @@ import './button-group.ts';
 import type ButtonGroup from './button-group.ts';
 
 const meta: Meta = {
-  title: 'Button Group/Standard',
+  title: 'Actions/Button group/Standard',
   decorators: [
     (Component: () => JSX.Element): JSX.Element => (
       <div className={`${css['layout']} ${css['vertical']}`}>

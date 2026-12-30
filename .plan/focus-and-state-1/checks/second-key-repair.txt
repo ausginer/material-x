@@ -1,0 +1,56 @@
+A key pressed right after the one that clicks an action of mx-rich-tooltip (#1170, the
+twenty-first amendment of repo:RD-155): readings by the implementer, 2026-12-28
+
+In Playwright's Chromium, Firefox and WebKit on Linux, at f922e0038 with the repair in
+useActionClickFocus.ts. Each mutation was made alone and restored, with the five rows of a key
+that clicks an action run.
+
+## a keydown that reaches a focused action is canceled too, as at c0cf9ff5e
+### chromium exit 1
+     × should type a character into a field in the action slot that the click focuses, right after the Enter that clicked the action 516ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected '' to be 'x' // Object.is equality
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed | 104 skipped (109)
+### firefox exit 1
+     × should type a character into a field in the action slot that the click focuses, right after the Enter that clicked the action 246ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected '' to be 'x' // Object.is equality
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed | 104 skipped (109)
+### webkit exit 1
+     × should type a character into a field in the action slot that the click focuses, right after the Enter that clicked the action 262ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected '' to be 'x' // Object.is equality
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed | 104 skipped (109)
+## a keydown that arrives after the click is not canceled
+### chromium exit 1
+     × should not click a submit button that is the anchor at Enter when a capture listener on the document clicks a page's own action 246ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [ 1, 1 ] to deeply equal [ 1, +0 ]
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed | 104 skipped (109)
+### firefox exit 1
+     × should not click a submit button that is the anchor at Enter when a capture listener on the document clicks a page's own action 248ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [ 1, 1 ] to deeply equal [ 1, +0 ]
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed | 104 skipped (109)
+### webkit exit 1
+     × should not click a submit button that is the anchor at Enter when a capture listener on the document clicks a page's own action 402ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [ 1, 1 ] to deeply equal [ 1, +0 ]
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed | 104 skipped (109)
+
+## tests/tooltip with the repair
+### chromium exit 0
+ Test Files  7 passed (7)
+      Tests  307 passed | 2 skipped (309)
+### firefox exit 0
+ Test Files  7 passed (7)
+      Tests  267 passed | 42 skipped (309)
+### webkit exit 0
+ Test Files  7 passed (7)
+      Tests  265 passed | 2 expected fail | 42 skipped (309)

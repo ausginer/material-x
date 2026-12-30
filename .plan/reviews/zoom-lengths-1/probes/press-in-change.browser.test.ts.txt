@@ -1,0 +1,21 @@
+
+import { it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import { ACT, S } from './zz-fp-common.ts';
+import { mountZoomed } from './zoom.fixtures.ts';
+import { centreOf } from './browser.ts';
+const live:Record<string,unknown>={};
+it('press in a change of the shape',{timeout:120000},async()=>{
+ for(const t of ['mx-list-button-item','mx-list-link-item']) for(const a of ['',ACT]) for(const kind of ['set, press','press, set, release','change, press']){
+  await commands.pointerMove(1200,700,1);
+  const f=await mountZoomed('<style>.i{'+S+':10px}.h{'+S+':40px}</style><mx-list style="width:200px"><'+t+' href="#a" class="'+(kind[0]==='c'?'i':'')+'">Label'+a+'</'+t+'></mx-list>',1);
+  const e=f.querySelector<HTMLElement>(t)!; const host=e.shadowRoot!.querySelector('.host')!; const box=a?e:host; const [x,y]=centreOf(host);
+  await commands.pointerMove(x,y,1); await new Promise((r)=>setTimeout(r,500));
+  const r:[number,number,number,string][]=[]; const t0=performance.now(); let phase='set'; let on=true;
+  const tick=()=>{ if(!on) return; const s=getComputedStyle(box); r.push([Math.round(performance.now()-t0),Number.parseFloat(s.borderTopLeftRadius),Number(getComputedStyle(e).getPropertyValue('--_press')),phase]); requestAnimationFrame(tick); };
+  if(kind.startsWith('press')){ await commands.pointerPress(x,y); await new Promise((r)=>setTimeout(r,60)); tick(); e.classList.add('h'); await new Promise((r)=>setTimeout(r,450)); phase='release'; await commands.pointerRelease(); await new Promise((r)=>setTimeout(r,300)); }
+  else { tick(); e.classList.remove('i'); e.classList.add('h'); await new Promise((r)=>setTimeout(r,20)); await commands.pointerPress(x,y); await new Promise((r)=>setTimeout(r,450)); await commands.pointerRelease(); }
+  on=false; live[t+(a?' actions':'')+' | '+kind]=r; f.remove();
+ }
+ await commands.writeFile('./zz-out/three-'+server.browser+'-'+import.meta.env['VITE_ZZ']+'.json',JSON.stringify(live));
+});

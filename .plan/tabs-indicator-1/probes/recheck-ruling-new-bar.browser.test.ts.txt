@@ -1,0 +1,40 @@
+import { expect, it } from 'vitest';
+import { nextFrame, nextPaint, resizeObserved } from '../browser.ts';
+import { barOf, createTab, createTabs, cutOf, implOf } from './tabs.fixtures.ts';
+
+// The architect's probe for recheck-3 of #1228: which pages WebKit gives a
+// first position from a tab without its sheet. Each file is a page of its own.
+// It fails on purpose: the message has the reading.
+const KIND = '%KIND%' as 'tabs' | 'link-tabs';
+const CASE = '%CASE%' as string;
+const WHEN = '%WHEN%' as string;
+
+it('reads the first position', async () => {
+  const labels = Array.from({ length: 20 }, (_, i) => 'Tab ' + i);
+  const task = async () => { await new Promise((resolve) => { setTimeout(resolve); }); };
+  let tabs: HTMLElement;
+  let item: HTMLElement;
+  if (WHEN === 'in a task') await task(); else await nextFrame();
+  if (CASE === 'a new bar with a selected tab') {
+    const fixture = await createTabs({ kind: KIND, labels, width: 400, selected: 19, layout: 'scrollable' });
+    tabs = fixture.tabs;
+    item = fixture.items[19]!;
+  } else {
+    const fixture = await createTabs({ kind: KIND, labels, width: 400, layout: 'scrollable' });
+    tabs = fixture.tabs;
+    item = createTab(KIND, 'Added');
+    item.toggleAttribute('selected', true);
+    if (WHEN === 'in a task') { await nextPaint(); await task(); }
+    fixture.items[19]!.after(item);
+    if (WHEN === 'in a task') await nextFrame();
+  }
+  await resizeObserved();
+  const name = ([left, right]: readonly [number, number]) => (left === 0 && right === 0 ? 'shown' : 'cut off');
+  const width = Math.round(implOf(item).getBoundingClientRect().width);
+  const first = name(cutOf(tabs, item));
+  await nextPaint();
+  await nextPaint();
+  const [left, right] = cutOf(tabs, item);
+  const later = Math.round(implOf(item).getBoundingClientRect().width);
+  expect.fail('READING #%N% ' + KIND + ' | ' + CASE + ' | ' + WHEN + ' | first frame: ' + first + (width === later ? '' : ', of another width') + ' | later: ' + name([left, right]) + (left + right > 0 ? ' by ' + (left + right) + 'px of ' + later : '') + (barOf(tabs).scrollLeft > 0 ? '' : ', bar at its start') + ' ENDR');
+});

@@ -1,0 +1,9 @@
+import {pw,doc,engines} from './lib.mjs';import crypto from 'node:crypto';
+const h=b=>crypto.createHash('sha1').update(b).digest('hex').slice(0,10);
+const it=n=>Array.from({length:n},(_,i)=>'<mx-carousel-button-item><div style="height:100%;background:linear-gradient(90deg,#ace,#48a)"></div><span slot=label>Label '+i+'</span></mx-carousel-button-item>').join('');
+for(const n of engines){const b=await pw[n].launch();const R={};for(const v of ['base','ruler']){const p=await b.newPage({viewport:{width:900,height:400}});
+ for(const layout of ['multi-browse','hero','center-aligned-hero'])for(const dir of ['ltr','rtl'])for(const w of [90,140,200,412,800])for(const c of [3,8]){await p.setContent(doc(v,'<mx-carousel aria-label=x dir='+dir+' layout='+layout+' style="scroll-snap-type:none;inline-size:'+w+'px;block-size:200px">'+it(c)+'</mx-carousel>'));
+ for(const s of [0,.5,1]){const r=await p.evaluate(async([s,d])=>{const e=document.querySelector('mx-carousel');const f=async()=>{for(let i=0;i<3;i++)await new Promise(r=>requestAnimationFrame(r))};await f();const m=e.scrollWidth-e.clientWidth;e.scrollTo({left:(d==='rtl'?-1:1)*Math.round(m*s),behavior:'instant'});await f();return JSON.stringify([m,[...e.children].map(x=>{const q=x.shadowRoot.querySelector('.host').getBoundingClientRect();return [q.x,q.width,+(+getComputedStyle(x.shadowRoot.querySelector('.label')).opacity).toFixed(6)]})])},[s,dir]);
+ (R[[layout,dir,w,c,s]]??={})[v]=r+h(await p.screenshot());}}
+ await p.close();}
+ const ks=Object.keys(R),d=ks.filter(k=>R[k].base!==R[k].ruler);console.log(n,ks.length,'states,',d.length,'differ');for(const k of d.slice(0,4))console.log(k,'\n',R[k].base.slice(0,400),'\n',R[k].ruler.slice(0,400));await b.close();}

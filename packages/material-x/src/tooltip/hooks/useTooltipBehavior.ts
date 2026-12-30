@@ -1,6 +1,8 @@
+import { useConnected } from '@ydinjs/core/controllers/useConnected.js';
 import { use, type ControlledElement } from '@ydinjs/core/element.js';
 import { descriptionContext } from '../../core/utils/descriptionContext.ts';
 import { useChildren } from '../../core/utils/useChildren.ts';
+import { useUnreportedClose } from '../../core/utils/useUnreportedClose.ts';
 
 /** What a tooltip element's public members call. */
 export type TooltipControl = Readonly<{
@@ -24,10 +26,54 @@ const LONG_PRESS = 500;
 const HIDE_DELAY = 1500;
 
 /**
+ * Whether an element of `anchor`'s list can be `element`: only one of the
+ * anchor's own tree, or of a tree around it, whose shadow trees hold the anchor.
+ */
+function canDescribe(anchor: Element, element: Element): boolean {
+  const tree = element.getRootNode();
+  let root = anchor.getRootNode();
+
+  while (root !== tree && root instanceof ShadowRoot) {
+    root = root.host.getRootNode();
+  }
+
+  return root === tree;
+}
+
+/**
+ * The elements that describe an anchor with the text that `slot` shows: the
+ * elements that reach it. A text that is in no element has only its slot to
+ * name it, so the forwarded slot that such a text is assigned to, or that shows
+ * it as its fallback content, stands for all that it passes on
+ * (`repo:RD-155` property 7). White space beside an element isn't such a text.
+ * Without an element it is, because its characters can come later without a
+ * `slotchange`.
+ */
+function getDescribing(slot: HTMLSlotElement): readonly Element[] {
+  const assigned = slot.assignedNodes();
+  const nodes = assigned.length ? assigned : [...slot.childNodes];
+  const texts = nodes.filter((node) => node instanceof Text);
+  const elements = nodes
+    .filter((node) => node instanceof Element)
+    .flatMap((element) =>
+      element instanceof HTMLSlotElement &&
+      element.getRootNode() instanceof ShadowRoot
+        ? getDescribing(element)
+        : [element],
+    );
+
+  return texts.length &&
+    (!elements.length || texts.some(({ data }) => data.trim()))
+    ? [slot]
+    : elements;
+}
+
+/**
  * Attaches a tooltip's behaviour to the elements of its shadow tree that the
  * component finds and passes: the default slot, whose first element is the
  * anchor, the popover, the slots whose elements describe the anchor, in
- * order, and the slots of the actions.
+ * order, and the slots of the actions. A slot's elements are the ones that
+ * reach it, also through the slots that a page's own element forwards to it.
  *
  * A transient tooltip shows 250 ms after a mouse or a pen enters the anchor,
  * at once when the anchor takes a visible focus, or in a task after another
@@ -50,12 +96,16 @@ const HIDE_DELAY = 1500;
  * opens, it focuses the anchor: the platform returns focus only from a
  * popover's own descendants, and only on a close request or `hidePopover()`.
  * A press outside has already moved focus when the platform closes the
- * tooltip.
+ * tooltip. When it closes during a `keydown`, it also cancels that `keydown`,
+ * so the key doesn't act at the anchor.
  *
- * The anchor's `ariaDescribedByElements` is the text slots' elements, unless
- * the anchor has a description of the page's: an `aria-describedby` attribute,
- * which setting `ariaDescribedByElements` also writes, that the tooltip didn't
- * set. The list that the tooltip set is its own until the page writes an
+ * The anchor's `ariaDescribedByElements` is the text slots' elements, or the
+ * forwarded slot of a text that is in no element, that are in the anchor's tree
+ * or in a tree around it, because the anchor can refer to no other
+ * (`repo:RD-155` property 7). The tooltip sets none without such an
+ * element, or when the anchor has a description of the page's: an
+ * `aria-describedby` attribute, which setting `ariaDescribedByElements` also
+ * writes, that the tooltip didn't set. The list that the tooltip set is its own until the page writes an
  * attribute with a value, or a write of the page's changes the elements in the
  * list or their order. A write that leaves the attribute empty and the list as
  * it was, such as an empty attribute in WebKit, doesn't make it the page's. The
@@ -84,7 +134,7 @@ export function useTooltipBehavior(
   isPersistent: () => boolean = () => false,
 ): TooltipControl {
   let anchor: HTMLElement | undefined;
-  // The elements of the text slots, in order.
+  // The elements that describe the anchor with the text slots' text, in order.
   let text: readonly Element[] = [];
   // The anchor, unless it takes the text as a value: the element on which the
   // tooltip writes its list.
@@ -106,15 +156,18 @@ export function useTooltipBehavior(
   // Whether the tooltip was open at the pointer's press on the anchor, before
   // an `auto` popover's light dismiss closes it, and until the `click`.
   let openAtPress: boolean | undefined;
+  // The last `keydown` in the tooltip.
+  let lastKeydown: KeyboardEvent | undefined;
 
   const isOpen = () => popover.matches(':popover-open');
 
   // A change of `persistent` takes effect at the next opening.
   const isTransient = () => !(isOpen() ? persistent : isPersistent());
 
-  const isInAnchor = (target: EventTarget | null) =>
-    // oxlint-disable-next-line typescript/no-unsafe-type-assertion
-    !!anchor?.contains(target as Node | null);
+  // The path also has the anchor for an element that a page's own element
+  // passes on into it, which isn't its descendant.
+  const isInAnchor = (event: Event) =>
+    !!anchor && event.composedPath().includes(anchor);
 
   const show = () => {
     clearTimeout(showTimer);
@@ -196,7 +249,12 @@ export function useTooltipBehavior(
   // the list is then removed.
   const describe = () => {
     // oxlint-disable-next-line typescript/no-unsafe-type-assertion
-    anchor = anchorSlot.assignedElements()[0] as HTMLElement | undefined;
+    anchor = anchorSlot.assignedElements({ flatten: true })[0] as
+      | HTMLElement
+      | undefined;
+    const list = text.filter(
+      (element) => anchor && canDescribe(anchor, element),
+    );
     const next = anchor && descriptionContext.has(anchor) ? undefined : anchor;
 
     // A write since the tooltip's own is the page's.
@@ -224,7 +282,7 @@ export function useTooltipBehavior(
 
     if (described) {
       if (written || !hasPageDescription(described)) {
-        written = text.length ? text : undefined;
+        written = list.length ? list : undefined;
         described.ariaDescribedByElements = written ?? null;
       }
 
@@ -233,7 +291,7 @@ export function useTooltipBehavior(
     }
 
     for (const child of children.get()) {
-      children.giveTo(child, { description: child === anchor ? text : [] });
+      children.giveTo(child, { description: child === anchor ? list : [] });
     }
   };
 
@@ -251,6 +309,21 @@ export function useTooltipBehavior(
     describe();
   });
 
+  const readText = () => {
+    text = textSlots.flatMap(getDescribing);
+  };
+
+  // The insertion of a tooltip that was built earlier with a forwarded slot can
+  // change the text without a `slotchange`. A text that hasn't been read has its
+  // `slotchange` still to come, and the anchor may not be defined before it: the
+  // tooltip would write on an anchor that takes the text as a value. The read
+  // comes before the one below, which describes the anchor.
+  useConnected(host, () => {
+    if (text.length) {
+      readText();
+    }
+  });
+
   // The read of the default slot runs `describe` at each change of the slot
   // and at each connection of the tooltip.
   const children = useChildren(host, anchorSlot, descriptionContext, {
@@ -265,13 +338,11 @@ export function useTooltipBehavior(
     }
   };
 
-  const readText = () => {
-    text = textSlots.flatMap((slot) => slot.assignedElements());
-    describe();
-  };
-
   for (const slot of textSlots) {
-    slot.addEventListener('slotchange', readText);
+    slot.addEventListener('slotchange', () => {
+      readText();
+      describe();
+    });
   }
 
   use(host, {
@@ -296,11 +367,10 @@ export function useTooltipBehavior(
       showTimer = setTimeout(showOnInput, HOVER_DELAY);
     }
   });
-  // A pointer that moves to an element of the anchor or the tooltip, which
-  // are the host's children or, retargeted, the host, still hovers.
-  host.addEventListener('pointerout', ({ relatedTarget }) => {
-    // oxlint-disable-next-line typescript/no-unsafe-type-assertion
-    if (hovering && !host.contains(relatedTarget as Node | null)) {
+  // The host gets no `pointerleave` while the pointer moves between the
+  // elements that it shows, whichever tree they are in.
+  host.addEventListener('pointerleave', () => {
+    if (hovering) {
       hovering = false;
       clearTimeout(showTimer);
       update();
@@ -309,13 +379,13 @@ export function useTooltipBehavior(
   // The anchor's focus shows the tooltip when it is visible. A component that
   // takes focus through its shadow tree never matches `:focus-visible` and has
   // the custom state in its place. Focus in the tooltip keeps it open.
-  host.addEventListener('focusin', ({ target }) => {
+  host.addEventListener('focusin', (event) => {
     if (!isTransient()) {
       return;
     }
 
     focused =
-      !isInAnchor(target) ||
+      !isInAnchor(event) ||
       anchor!.matches(':is(:focus-visible, :state(focus-visible))');
     update();
 
@@ -333,15 +403,14 @@ export function useTooltipBehavior(
       }
     }
   });
-  host.addEventListener('focusout', ({ relatedTarget }) => {
-    // oxlint-disable-next-line typescript/no-unsafe-type-assertion
-    if (!host.contains(relatedTarget as Node | null)) {
-      focused = false;
-      update();
-    }
+  // Focus that moves inside the tooltip has its `focusin` right after, which
+  // stops the hiding that this starts.
+  host.addEventListener('focusout', () => {
+    focused = false;
+    update();
   });
-  host.addEventListener('pointerdown', ({ pointerType, target }) => {
-    if (!isInAnchor(target)) {
+  host.addEventListener('pointerdown', (event) => {
+    if (!isInAnchor(event)) {
       return;
     }
 
@@ -351,7 +420,7 @@ export function useTooltipBehavior(
     // the time again before the pointer has left.
     clearTimeout(showTimer);
 
-    if (pointerType === 'touch' && isTransient()) {
+    if (event.pointerType === 'touch' && isTransient()) {
       touching = true;
       update();
       showTimer = setTimeout(() => {
@@ -379,11 +448,11 @@ export function useTooltipBehavior(
   });
   // A click from the keyboard has no press, and reads the open state. A
   // tooltip that is out of the document can't be shown.
-  host.addEventListener('click', ({ target }) => {
+  host.addEventListener('click', (event) => {
     const wasOpen = openAtPress ?? isOpen();
     openAtPress = undefined;
 
-    if (!isTransient() && isInAnchor(target)) {
+    if (!isTransient() && isInAnchor(event)) {
       if (wasOpen) {
         close();
       } else if (host.isConnected) {
@@ -392,28 +461,48 @@ export function useTooltipBehavior(
     }
   });
 
+  // The capture phase comes before the page's listeners on the slotted elements,
+  // which can close the tooltip or stop the event.
+  host.addEventListener(
+    'keydown',
+    (event) => {
+      lastKeydown = event;
+    },
+    { capture: true },
+  );
+
   // The popover's `beforetoggle` and `toggle` don't reach the host.
   popover.addEventListener('beforetoggle', ({ newState }) => {
     if (
       newState === 'closed' &&
       [...textSlots, ...actionSlots].some((slot) =>
         slot
-          .assignedElements()
+          .assignedElements({ flatten: true })
           .some((element) => element.matches(':focus-within')),
       )
     ) {
       anchor?.focus();
+      // The browser runs a key's default action at the element that has focus
+      // once the `keydown` listeners have run, which is now the anchor: `Enter`
+      // would click a button there (#1203). On a `keydown` whose listeners have
+      // all run, this has no effect.
+      lastKeydown?.preventDefault();
     }
   });
+  const fireClose = () => {
+    host.dispatchEvent(new Event('close'));
+  };
+
   // The platform queues no `toggle` for a popover that is removed from the
   // document while open. It merges the `toggle` events of a popover that shows
   // again before the first has fired, in the same task or in a later one, into
   // one to `open`. Neither fires `close`.
   popover.addEventListener('toggle', ({ newState }) => {
     if (newState === 'closed') {
-      host.dispatchEvent(new Event('close'));
+      fireClose();
     }
   });
+  useUnreportedClose(host, popover, fireClose);
 
   return { isOpen, show, close };
 }

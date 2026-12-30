@@ -1,0 +1,22 @@
+The mutations of the recheck at 56b1bd587, 2026-12-28, by .plan/carousel-1/probes/witnesses.mjs in a copy of the tree, one engine after another.
+The numbers are the failing rows of the mutation's own file.
+
+C15a    the keyframes read the press value                                           chromium  0  firefox 12  webkit  0
+C15b    items without keyframes don't widen                                          chromium  2  firefox  2  webkit  2
+C18a    the motion starts at the new places                                          chromium 17  firefox 17  webkit 17
+C18b    a second motion starts from rest                                             chromium  1  firefox  1  webkit  1
+C18c    the cells move with the drawing                                              chromium 10  firefox 10  webkit 11
+C20a    a neighbor's spring starts apart from the rearrangement's                    chromium  5  firefox  0  webkit  0
+C20b    the springs start one after another                                          chromium 17  firefox  0  webkit  0
+C20c    getAnimations() is read                                                      chromium 14  firefox  0  webkit  0
+C20d    the tab stop is chosen twice                                                 chromium  1  firefox  2  webkit  1
+C20e    a change of the layout chooses the tab stop                                  chromium  2  firefox  1  webkit  1
+C20f    the neighbors are told of a returned press apart from the arrangement        chromium  4  firefox  0  webkit  0
+C31a    the keyframes of the placed box have the numbers of the motion               chromium  0  firefox  0  webkit  4
+C31b    the items' part in the motion doesn't follow the scroll                      chromium  4  firefox  4  webkit  4
+RD-265  the shifts are registered as lengths                                         chromium  0  firefox  6  webkit  0
+C32     the return of a held item is taken for a press alone                         chromium  3  firefox  3  webkit  3
+C33     the items have no scroll-snap-stop                                           chromium  3  firefox  3  webkit  3
+C34a    the inline axis has no overscroll-behavior                                   chromium  2  firefox  1  webkit  2
+C34b    the block axis of full-screen has no overscroll-behavior                     chromium  2  firefox  1  webkit  2
+C35     the scroll to a focused item is smooth under reduced motion                  chromium  1  firefox  1  webkit  1

@@ -5,14 +5,23 @@
 import { afterEach, describe, expect, it, onTestFinished } from 'vitest';
 import { commands, server, userEvent } from 'vitest/browser';
 import { clickCentre, nextFrame } from '../browser.ts';
+import {
+  CONTROL_HOLDER_CASES,
+  createTextFieldCase,
+} from '../dialog-focus.fixtures.ts';
+import { FRAME_CASES } from '../dialog-frame.fixtures.ts';
 import { SHIFT_TAB, TAB } from '../focus-indicator.ts';
+import {
+  createLongText,
+  isAtEnd,
+  stopsAtScroller,
+} from '../scroller.fixtures.ts';
 import { findRole } from '../search/search.a11y.ts';
 import {
   animations,
   boxOf,
   COLLAPSED,
   createCover,
-  createLongText,
   createSheet,
   deepActiveElement,
   EXPANDED,
@@ -212,25 +221,6 @@ describe('mx-bottom-sheet handle (B5)', () => {
 });
 
 describe('mx-bottom-sheet long text (B19)', () => {
-  const isAtEnd = ({ scrollTop, scrollHeight, clientHeight }: Element) =>
-    scrollTop > 0 && Math.abs(scrollHeight - clientHeight - scrollTop) < 1;
-
-  /** Whether the browser makes a plain scroller of the page a Tab stop. */
-  async function stopsAtScroller(): Promise<boolean> {
-    const before = createButton('Before');
-    const scroller = document.createElement('div');
-    scroller.style.cssText = 'overflow: auto; block-size: 100px;';
-    scroller.append(createLongText());
-    document.body.append(before, scroller);
-    before.focus();
-    await userEvent.keyboard(TAB);
-    const stops = deepActiveElement() === scroller;
-    before.remove();
-    scroller.remove();
-
-    return stops;
-  }
-
   it('should scroll from the keyboard after Tab from the handle, where the browser stops at a scroller', async ({
     skip,
   }) => {
@@ -658,6 +648,48 @@ describe('mx-bottom-sheet initial focus (B11)', () => {
       await open(sheet, modal);
 
       expect(deepActiveElement()).toBe(marked);
+    });
+
+    it.each(FRAME_CASES)(
+      'should focus %s, and no other slotted element',
+      async (_name, create) => {
+        const { content, target, others, loaded } = create();
+        const sheet = await createSheet({ content });
+        await loaded;
+        await open(sheet, modal);
+
+        expect([document.activeElement, others]).toEqual([target, []]);
+      },
+    );
+
+    // Without the handle, which Chromium's own opening would focus first.
+    it.each(CONTROL_HOLDER_CASES)('should focus %s', async (_name, create) => {
+      const { content, target, loaded } = create();
+      const sheet = await createSheet({ content, handle: false });
+      await loaded;
+      await open(sheet, modal);
+
+      expect(deepActiveElement()).toBe(target ?? sheet.dialog);
+    });
+
+    it('should focus a text field with no blur event on it', async () => {
+      const { content, field, events } = createTextFieldCase();
+      const sheet = await createSheet({ content, handle: false });
+      await open(sheet, modal);
+
+      expect([document.activeElement, events]).toEqual([field, ['focus']]);
+    });
+
+    // One element is enough, because the three open their dialog by one function.
+    it('should take the focus from the opener, whose blur event names the sheet', async () => {
+      const sheet = await createSheet({ content: [createButton('Button')] });
+      const takers: Array<EventTarget | null> = [];
+      sheet.opener.addEventListener('blur', ({ relatedTarget }) => {
+        takers.push(relatedTarget);
+      });
+      await open(sheet, modal);
+
+      expect(takers).toEqual([sheet.host]);
     });
 
     it('should focus the first slotted element that takes focus, and not the handle', async () => {

@@ -566,6 +566,123 @@ describe.runIf(ENGINE === 'chromium')(
   },
 );
 
+describe('#1173: the scroll position of tabs and of a rail before the upgrade, on the fixture', () => {
+  type Reading = Readonly<{
+    /** The element's scroll position. */
+    position: number;
+    /** The page's. */
+    page: number;
+  }>;
+
+  /**
+   * Scrolls the page, then the element that `selector` finds by `wheel`, a turn
+   * of the mouse's wheel over it. Then it defines the held elements in `order`
+   * and reads the element before, in the first frame, once that frame's resize
+   * observers have run, and 30 frames later. `cut` is how much of a bar's
+   * selected tab is out of view before.
+   */
+  async function scrollAndDefine(
+    selector: string,
+    wheel: readonly [x: number, y: number],
+    order: 'containers' | 'items',
+  ): Promise<Readonly<{ cut: number; readings: readonly Reading[] }>> {
+    const page = await open('scroll/', 'held');
+
+    try {
+      await page.evaluate(() => {
+        scrollTo(0, 60);
+      });
+      const host = page.locator(selector);
+      await host.hover();
+      await page.mouse.wheel(...wheel);
+
+      return await host.evaluate(async (element, chosen) => {
+        // The rail's host scrolls, and the bar in the tabs' root, which the
+        // upgrade replaces.
+        const scroller = () =>
+          element.shadowRoot!.querySelector('.bar') ?? element;
+        const read = () => ({
+          position: scroller().scrollLeft || scroller().scrollTop,
+          page: scrollY,
+        });
+        const frame = () =>
+          new Promise((resolve) => {
+            requestAnimationFrame(resolve);
+          });
+
+        // The wheel's scroll has ended once 20 frames read one position.
+        for (let still = 0, last = 0; still < 20; still += 1) {
+          // oxlint-disable-next-line no-await-in-loop -- one frame a turn
+          await frame();
+          const { position } = read();
+
+          if (position === 0 || position !== last) {
+            still = 0;
+            last = position;
+          }
+        }
+
+        const before = read();
+        const tab = element
+          .querySelector('[selected]')
+          ?.shadowRoot!.querySelector('.host')!
+          .getBoundingClientRect();
+        const view = scroller().getBoundingClientRect();
+        const cut = tab
+          ? Math.max(view.left - tab.left, tab.right - view.right)
+          : 0;
+
+        window.__release!(chosen);
+        // The observer is newer than the elements', so its callback comes last
+        // in the frame.
+        const first = await new Promise<ReturnType<typeof read>>((resolve) => {
+          requestAnimationFrame(() => {
+            const observer = new ResizeObserver(() => {
+              observer.disconnect();
+              resolve(read());
+            });
+            observer.observe(document.documentElement);
+          });
+        });
+
+        for (let turn = 0; turn < 30; turn += 1) {
+          // oxlint-disable-next-line no-await-in-loop -- one frame a turn
+          await frame();
+        }
+
+        return { cut, readings: [before, first, read()] };
+      }, order);
+    } finally {
+      await page.context().close();
+    }
+  }
+
+  for (const [name, selector, wheel] of [
+    ['mx-link-tabs', 'mx-link-tabs', [150, 0]],
+    ['mx-tabs in right-to-left text', 'mx-tabs', [-150, 0]],
+    ['mx-navigation-rail', 'mx-navigation-rail', [0, 80]],
+  ] as const) {
+    for (const order of ['containers', 'items'] as const) {
+      it(`should keep the position of ${name} and of the page with the ${order} defined first`, async () => {
+        const {
+          cut,
+          readings: [before, ...after],
+        } = await scrollAndDefine(selector, wheel, order);
+
+        expect(Math.abs(before!.position)).toBeGreaterThan(40);
+        expect(before!.page).toBe(60);
+        // A selected tab out of view doesn't bring the bar back (#1174).
+        expect(cut > 20).toBe(selector !== 'mx-navigation-rail');
+
+        for (const { position, page } of after) {
+          expect(Math.abs(position - before!.position)).toBeLessThanOrEqual(1);
+          expect(page).toBe(before!.page);
+        }
+      });
+    }
+  }
+});
+
 describe('#741: the marks of a checked and an indeterminate checkbox, on the fixture', () => {
   /** The animations recorded so far, after `frames` more frames. */
   const recordedAfter = (page: Page, frames: number) =>

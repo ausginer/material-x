@@ -1,0 +1,34 @@
+import { it } from 'vitest';
+import { server, userEvent } from 'vitest/browser';
+import '../../src/menu/menu.ts';
+import '../../src/menu/menu-item.ts';
+import { deepActiveElement, frameAndTask } from '../tooltip/tooltip.fixtures.ts';
+import { isOpen, markup, open, render } from './fab-menu.fixtures.ts';
+const out = (n: string, v: unknown) => console.log('PROBE|' + server.browser + '|' + n + '|' + JSON.stringify(v));
+const wait = async () => { await frameAndTask(); await frameAndTask(); await new Promise((r) => setTimeout(r, 100)); };
+const ACTS: Record<string, (i: HTMLElement, e: Event) => void> = {
+  'does nothing': () => {},
+  'removes the item': (i) => i.remove(),
+  'replaces the item in a microtask': (i) => queueMicrotask(() => { const n = document.createElement(i.localName); n.textContent = 'New'; i.replaceWith(n); }),
+  'removes the item in a task': (i) => { setTimeout(() => i.remove()); },
+  'removes the item and cancels': (i, e) => { e.preventDefault(); i.remove(); },
+  'removes the item and stops': (i, e) => { e.stopPropagation(); i.remove(); },
+};
+for (const [name, act] of Object.entries(ACTS))
+  for (const by of ['mouse', 'Enter'])
+    it(name + by, async () => {
+      document.body.innerHTML = '<button id="b" popovertarget="m">Open</button><mx-menu id="m"><mx-menu-item>One</mx-menu-item><mx-menu-item id="i">Two</mx-menu-item></mx-menu>';
+      const m = document.querySelector<HTMLElement>('#m')!, i = document.querySelector<HTMLElement>('#i')!;
+      await wait(); await userEvent.click(document.querySelector('#b')!); await wait();
+      i.addEventListener('click', (e) => act(i, e), { once: true });
+      if (by === 'mouse') await userEvent.click(i); else { i.focus(); await userEvent.keyboard('{Enter}'); }
+      await wait();
+      const a = deepActiveElement() as HTMLElement | null;
+      const menu = { open: m.matches(':popover-open'), focus: a?.id || a?.localName };
+      const parts = await render(markup()); await open(parts); const f = parts.items[1]!;
+      f.addEventListener('click', (e) => act(f, e), { once: true });
+      if (by === 'mouse') await userEvent.click(parts.buttons[1]!); else { f.focus(); await userEvent.keyboard('{Enter}'); }
+      await wait();
+      const g = deepActiveElement() as HTMLElement | null;
+      out('the listener ' + name + ', by ' + by, { 'mx-menu': menu, 'mx-fab-menu': { open: isOpen(parts), focus: g === parts.fab ? 'FAB' : g?.localName } });
+    });

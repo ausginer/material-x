@@ -10,7 +10,7 @@ import type { TabsLayout, TabsVariant } from './tabs-like.ts';
 import './tabs.ts';
 
 const meta: Meta = {
-  title: 'Tabs',
+  title: 'Navigation/Tabs',
 };
 
 export default meta;
