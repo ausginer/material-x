@@ -4,7 +4,7 @@ The plan of [#1170](https://github.com/ausginer/material-x/issues/1170), [#1225]
 
 ## State of the plan
 
-**An implementer can start.** Nothing is open: the owner answered `RD-280` Q1 on 2026-12-29, and the attribute of property 2 is `keepopen`.
+**An implementer can start on [what the feature proof left](#what-the-feature-proof-left).** The rest of the work is done, in #1268. Nothing is open for the owner: he answered `RD-280` Q1 on 2026-12-29, and the attribute of property 2 is `keepopen`.
 
 ## The approach
 
@@ -41,6 +41,26 @@ The plan of [#1170](https://github.com/ausginer/material-x/issues/1170), [#1225]
 6. **The rows of #1257,** as the next section says.
 
 **The tests that can fail for this change** are those of `tests/menu`, `tests/fab-menu`, `tests/tooltip`, `tests/button/split-button*` and `tests/select`, because the select shows an `mx-menu`. The trial's result for them is in the readings.
+
+## What the feature proof left
+
+The [feature proof](../reviews/menus-close-first-1/feature-proof-claude.md) of #1268 has four findings. The architect ruled on them on 2026-12-30, and the reasons are in `RD-280`, at the end. #1225 is at revision 4.
+
+1. **proof-2: `RD-280` property 5.4 as amended,** for `mx-menu`. Its witnesses are in #1225. [One condition](probes/closed-menu-keys.patch.txt) was enough in the [readings](checks/after-the-close.txt). It is evidence and not a draft.
+2. **proof-1: text alone,** for the fifth limit of property 7. `menu.mdx` and `fab-menu.mdx`, in the list next to _Activation_, and the JSDoc of `mx-menu` and `mx-fab-menu` say three things:
+   - A `keydown` listener that calls an item's `click()` cancels the key with `preventDefault()`.
+   - Why: the menu closes in that listener, and the key then acts at the element that has the focus.
+   - An example of what goes wrong: in `mx-menu`, `Backspace` deletes text in the field that had the focus. In `mx-fab-menu`, `Enter` opens the FAB menu again.
+3. **proof-3: each sentence on a dialog is true for the menus that it speaks of.** That is the first item of the list in `menu.mdx`, and the sentences on a dialog under _Activation_ in the JSDoc of `mx-menu`. They speak of a menu with the default `popover="auto"`. With `popover="manual"` the menu stays open, its item has the focus again after the dialog, and the page needs no `hidePopover()`.
+4. **proof-4: a row for `mx-fab-menu` with a script's `click()`** on an item: the FAB menu is closed when the item's listener runs. It fails when the close waits for a microtask.
+5. **#1280:** its branch merges first. Then merge `main`, and give the two rows that this unit adds to _mx-fab-menu and a dialog_ the limit that #1280 gives the others.
+6. **The report** gets the new rows and mutations, and `RD-280`'s amendment its status.
+
+**`fab-menu.mdx` keeps `focus()` at the dialog's `close` event.** `RD-280` property 7 now says so.
+
+**The recheck** is of these parts. The tests that can fail for item 1 are those of `tests/menu` and `tests/select`.
+
+**#1260 stays a unit of its own,** after this one. Item 1 doesn't repair it: there, the menu is open again when the repeat comes.
 
 ## Pull request #1257 and #1247
 
