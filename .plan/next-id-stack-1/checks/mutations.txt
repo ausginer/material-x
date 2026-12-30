@@ -14,3 +14,10 @@ a git that didn't end by itself has the status 1 again
      × should reserve nothing when git is stopped while it reads the branches (#1282) 902ms
 AssertionError: expected +0 to be 1 // Object.is equality
       Tests  1 failed | 24 passed (25)
+
+Read 2026-12-30 in slot o, at 54c24e047, with the 26 rows. Only the fourth change was taken back. Without a mutation, 26 passed.
+
+what git grep writes to standard error is ignored again when it exits 0 or 1
+     × should reserve nothing when git can't read a file on a branch (#1282) 691ms
+AssertionError: expected +0 to be 1 // Object.is equality
+      Tests  1 failed | 25 passed (26)
