@@ -2,7 +2,7 @@
 
 By the implementer, on the coordinator's task for #936, by unit 1 of the [plan](date-pickers-plan.md#work), against [`repo:RD-217`](../decisions/RD-217.md) and [`repo:RD-218`](../decisions/RD-218.md). The element, its rows with their witnesses, its documentation and the site's page are here. The field and the range dialog are units 2 and 3.
 
-**Status: implemented** by #1178, and [repaired](#the-repair-after-the-feature-proof) after its [feature proof](../reviews/date-pickers-1/feature-proof-claude.md). After the [second feature proof](../reviews/date-pickers-1/feature-proof-2-claude.md), the [months stand at fixed places](#the-months-at-fixed-places). After the [third](../reviews/date-pickers-1/feature-proof-3-claude.md), [one rule ends every scroll](#one-end-for-every-scroll), with [one known limit in WebKit](#a-picker-that-webkit-moves-at-rest). After the [fourth](../reviews/date-pickers-1/feature-proof-4-claude.md), the owner kept the swipe. The repair stopped once by its rule, at [a direction that changes and changes back](#a-direction-that-changes-and-changes-back), and is now [done](#the-repair-that-keeps-the-swipe). Three rows then [stopped depending on a busy machine](#the-rows-on-a-busy-machine), and **two readings wait for the architect:** the picker takes a user's wheel back when the page hears of it late, and a wheel at rest can lose its month.
+**Status: implemented** by #1178, and [repaired](#the-repair-after-the-feature-proof) after its [feature proof](../reviews/date-pickers-1/feature-proof-claude.md). After the [second feature proof](../reviews/date-pickers-1/feature-proof-2-claude.md), the [months stand at fixed places](#the-months-at-fixed-places). After the [third](../reviews/date-pickers-1/feature-proof-3-claude.md), [one rule ends every scroll](#one-end-for-every-scroll), with [one known limit in WebKit](#a-picker-that-webkit-moves-at-rest). After the [fourth](../reviews/date-pickers-1/feature-proof-4-claude.md), the owner kept the swipe. The repair stopped once by its rule, at [a direction that changes and changes back](#a-direction-that-changes-and-changes-back), and is now [done](#the-repair-that-keeps-the-swipe). Three rows then [stopped depending on a busy machine](#the-rows-on-a-busy-machine). Two ways in which a busy machine undoes a turn of the wheel are known limits now (#1293), and [their rows repeat such a try](#the-rows-that-repeat-a-try).
 
 ## What there is
 
@@ -361,8 +361,36 @@ By the implementer, 2026-12-30, by the architect's [list](date-pickers-plan.md#t
 - **The picker's eight behavior and spec files,** once: 366 rows pass. DP-64 and DP-15 can still fail on a busy machine.
 - The typecheck of material-x passes, and the legacy scan has no finding.
 
+## The rows that repeat a try
+
+By the implementer, 2026-12-30, by the architect's [final list](date-pickers-plan.md#what-the-implementer-owes) at `bf5182212`, all in Chromium. **Only rows changed, and no code of the picker.** The [readings](checks/repair-15-rows.txt) have each try.
+
+**The merge:** `main` at `cef71505a` came in with no conflict (`815f6fb43`), and nothing in the picker needed a change for it.
+
+| Row | What repeats a try, up to nine times | Tries in 20 runs | Repeated | Most in one row and run |
+| --- | --- | --- | --- | --- |
+| DP-64, a wheel that turns the button's scroll back, left to right | The page heard of the wheel 200ms or more after the last scroll event before it | 27 | 7 | 2 |
+| The same, right to left | The same | 27 | 7 | 2 |
+| DP-64, the same turn with Shift | The same | 22 | 2 | 1 |
+| DP-15, a scroll by the wheel | The months went from September back to August, with no call of the picker's own `scrollTo()` | 25 | 5 | 2 |
+
+- **Each row passed 20 of 20 runs alone.** The load was 41 to 76 for DP-64 and 37 to 48 for DP-15, on 12 cores. Four busy loops of my own held it up for DP-15 from the third run.
+- **The row with Shift repeats a try too.** The list says _"the row"_. This one makes the same turn during the same scroll, so the same limit can fail it.
+- **DP-15's case comes with the row alone, too:** in 5 of 25 tries, in 4 of the 20 runs. The architect's probes didn't find it in 144 tries, and the earlier failures came in runs of the eight files. So this row, alone at such a load, is a way to read the cause for #1293. I didn't trace it.
+- **The rows still fail on a defect of the picker's.** A wheel that leaves the button's month in place fails DP-64's three rows in 3 of 3 runs. A picker that sends the months back itself fails DP-15's in 3 of 3, with no try repeated. The plan's witnesses of DP-64 and DP-15 are for their other rows, which didn't change, so I didn't run them again.
+
+**The runs, after the merge:**
+
+- **The picker's eight behavior and spec files, and the shared suites that list it,** once: 1,249 rows pass, and none was skipped. DP-20 and DP-48 to DP-50, the dialog's closing and its layer, are among them.
+- **The site's rows** of the components and the roadmap: 299 pass. The typecheck of the site passes.
+- **`docs-build`** passes, and `docs-smoke` passes all 454 pages.
+- The typecheck of material-x passes, and the legacy scan of the unit's files has no finding.
+
+**The images:** I expect none to change by the merge. Of what it brings, the picker uses only `useDialogLayer`, which now waits for less at a closing, and the visual rows draw open dialogs. I didn't record them.
+
 ## Not checked
 
+- DP-64's and DP-15's rows that repeat a try, in Firefox and WebKit.
 - The rows as amended on 2026-12-30 in Firefox and WebKit. The finger's rows run in Chromium alone, and DP-72's new try runs in all three.
 
 - A screen reader, a page in React, and a phone. The owner tried prototype P2 on his phone, and not this code.
