@@ -1,13 +1,13 @@
 /**
  * The Astro integration that writes a redirect at each old address of the site,
  * and at `/`, which leads to Material X until ydinjs has a Home
- * (`repo:RD-276` properties 1, 4 and 5). They aren't pages of Astro's, so the
- * sitemap doesn't list them, and they have no `data-pagefind-body`, so the
+ * (`repo:RD-276` properties 1, 4, 5 and 8). They aren't pages of Astro's, so
+ * the sitemap doesn't list them, and they have no `data-pagefind-body`, so the
  * search doesn't find them.
  */
 import { mkdir, writeFile } from 'node:fs/promises';
 import type { AstroIntegration } from 'astro';
-import { OLD_ADDRESSES } from './old-addresses.ts';
+import { COPY_ADDRESSES, OLD_ADDRESSES } from './old-addresses.ts';
 import { openNewAddress } from './open-new-address.ts';
 
 /**
@@ -52,20 +52,22 @@ export function redirectsIntegration(): AstroIntegration {
       'astro:build:done': async ({ dir }) => {
         const write = async (
           oldPath: string,
-          storybook: string | null,
+          newPath: string,
+          storybook: string | null = null,
         ): Promise<void> => {
           const directory = new URL(oldPath, dir);
 
           await mkdir(directory, { recursive: true });
           await writeFile(
             new URL('index.html', directory),
-            renderRedirect(`/material-x/${oldPath}`, storybook, site),
+            renderRedirect(`/${newPath}`, storybook, site),
           );
         };
 
         await Promise.all([
-          write('', '/storybook/'),
-          ...OLD_ADDRESSES.map((path) => write(path, null)),
+          write('', 'material-x/', '/storybook/'),
+          ...OLD_ADDRESSES.map((path) => write(path, `material-x/${path}`)),
+          ...COPY_ADDRESSES.map((path) => write(`material-x/${path}`, path)),
         ]);
       },
     },

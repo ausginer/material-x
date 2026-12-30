@@ -215,10 +215,13 @@ export async function openPicker(page: Page): Promise<void> {
 
 /**
  * Whether a build's file is the redirect of an old address, or of `/`
- * (`repo:RD-276`), and not a page of the site.
+ * (`repo:RD-276`), and not a page of the site. No page of Material X takes the
+ * paths `roadmap`, `api` and `storybook`.
  */
 export function isRedirect(path: string): boolean {
-  return /^(?:index\.html$|(?:components|spec|get-started)\/)/u.test(path);
+  return /^(?:index\.html$|(?:components|spec|get-started|material-x\/(?:roadmap|api|storybook))\/)/u.test(
+    path,
+  );
 }
 
 /** Every page that the build writes, by its path under the output. */

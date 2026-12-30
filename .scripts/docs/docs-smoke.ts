@@ -65,8 +65,13 @@ const docs = new URL('.docs/', root);
 const storybook = new URL('storybook/', docs);
 /** The host of the site before it had a domain of its own. */
 const OLD_HOST = 'ausginer.github.io';
-/** The site's old addresses, which are redirects (`repo:RD-276` property 4). */
-const OLD_PATHS = /^(?:components|spec|get-started)(?:\/|$)/u;
+/**
+ * The site's old addresses, which are redirects (`repo:RD-276` properties 4
+ * and 8). The second part has the five under `material-x/` and no address below
+ * them, because those have no redirect.
+ */
+const OLD_PATHS =
+  /^(?:(?:components|spec|get-started)(?:\/|$)|material-x\/(?:roadmap|api(?:\/(?:box-quad|core))?|storybook)\/?(?:index\.html)?$)/u;
 const PAGE_TIMEOUT = 30_000;
 const CONCURRENCY = 4;
 

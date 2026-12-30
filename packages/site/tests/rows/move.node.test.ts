@@ -1,7 +1,7 @@
 /**
- * The rows of the site's old addresses: A-1, A-2, A-3 and A-5 of
+ * The rows of the site's old addresses: A-1, A-2, A-3, A-5, A-8 and A-9 of
  * `.plan/ydinjs-site-1/ydinjs-site-plan.md` (`repo:RD-276`). PB1 of
- * `publish.node.test.ts` is A-4, and `docs-smoke` holds A-6 and A-7.
+ * `publish.node.test.ts` is A-4, and `docs-smoke` holds A-6, A-7 and A-10.
  *
  * `tests/fixture/old-sitemap.xml` is the last sitemap of the site at
  * `ausginer.github.io/material-x/`. GitHub redirects each address under it to
@@ -42,11 +42,20 @@ const oldPaths = pathsOf(
   OLD_ROOT,
 );
 const paths = pathsOf(await readBuiltFile('sitemap.xml'), ROOT);
+/** Whether `path`, which ends in a slash or is empty, has a redirect. */
 const hasMoved = (path: string) => isRedirect(`${path}index.html`);
 /** The old path and the new one of each page that has moved. */
 const moves = oldPaths
   .filter(hasMoved)
   .map((path) => [path, `material-x/${path}`] as const);
+/** The same for the addresses that only the output's copy of itself gave. */
+const copyMoves = [
+  'roadmap/',
+  'api/',
+  'api/box-quad/',
+  'api/core/',
+  'storybook/',
+].map((path) => [`material-x/${path}`, path] as const);
 
 let browser: Browser;
 let server: SiteServer;
@@ -79,17 +88,39 @@ async function follow(page: Page, path: string): Promise<string> {
   return page.url().slice(server.url.length);
 }
 
+/**
+ * Answers each address that isn't a redirect with an empty page. It stands in
+ * for the pages that a row doesn't read, and for Storybook and the packages'
+ * sections of the API reference, which the site's build doesn't hold.
+ */
+async function standInForPages(page: Page): Promise<void> {
+  await page.route(
+    ({ pathname }) => !hasMoved(pathname.slice(1)),
+    (route) =>
+      route.fulfill({ contentType: 'text/html', body: '<!doctype html>' }),
+  );
+}
+
+/** The `href` of each link that the redirect at `path` shows. */
+async function readLinks(path: string) {
+  return byTag(await readPage(path), 'a').map((link) =>
+    attribute(link, 'href'),
+  );
+}
+
+/** Each address that the redirect at `path` names as canonical. */
+async function readCanonicals(path: string) {
+  return byTag(await readPage(path), 'link')
+    .filter((link) => attribute(link, 'rel') === 'canonical')
+    .map((link) => attribute(link, 'href'));
+}
+
 describe('A-1: each old address', () => {
   it('should end at the page of the new sitemap with the same path, under /material-x/ where it moved', async () => {
     const page = await openPage(browser);
 
     try {
-      // Only the redirects are read, so an empty page stands in for the rest.
-      await page.route(
-        ({ pathname }) => !hasMoved(pathname.slice(1)),
-        (route) =>
-          route.fulfill({ contentType: 'text/html', body: '<!doctype html>' }),
-      );
+      await standInForPages(page);
       await page.goto(`${server.url}roadmap/`);
 
       const ends: string[] = [];
@@ -154,11 +185,7 @@ describe('A-3: a redirect with scripts disabled', () => {
   });
 
   it('should have a link to the new address', async () => {
-    const links = await Promise.all(
-      moves.map(async ([path]) =>
-        byTag(await readPage(path), 'a').map((link) => attribute(link, 'href')),
-      ),
-    );
+    const links = await Promise.all(moves.map(([path]) => readLinks(path)));
 
     expect(links).toEqual(moves.map(([, path]) => [`/${path}`]));
   });
@@ -167,11 +194,7 @@ describe('A-3: a redirect with scripts disabled', () => {
 describe('A-5: what lists the pages', () => {
   it('should give each redirect its new address as canonical', async () => {
     const canonicals = await Promise.all(
-      moves.map(async ([path]) =>
-        byTag(await readPage(path), 'link')
-          .filter((link) => attribute(link, 'rel') === 'canonical')
-          .map((link) => attribute(link, 'href')),
-      ),
+      moves.map(([path]) => readCanonicals(path)),
     );
 
     expect(canonicals).toEqual(moves.map(([, path]) => [`${ROOT}${path}`]));
@@ -201,4 +224,62 @@ describe('A-5: what lists the pages', () => {
       await page.context().close();
     }
   });
+});
+
+describe('A-8: an address that only the copy under /material-x/ gave', () => {
+  it.each([
+    ...copyMoves.map(([path, end]) => [
+      `${path}?a=b&c#tokens`,
+      `${end}?a=b&c#tokens`,
+    ]),
+    [
+      'material-x/storybook/?path=/docs/x--docs&globals=theme:dark#y',
+      'storybook/?path=/docs/x--docs&globals=theme:dark#y',
+    ],
+  ])(
+    'should lead /%s to /%s, and Back to the page before',
+    async (path, end) => {
+      const page = await openPage(browser);
+
+      try {
+        await standInForPages(page);
+        await page.goto(`${server.url}material-x/components/`);
+
+        await expect(follow(page, path)).resolves.toBe(end);
+
+        await page.goBack();
+
+        expect(page.url()).toBe(`${server.url}material-x/components/`);
+      } finally {
+        await page.context().close();
+      }
+    },
+  );
+});
+
+// PB2 reads the sitemap, and A-5 the search.
+describe('A-9: the redirect of such an address', () => {
+  it.each(copyMoves)(
+    'should lead /%s to /%s with scripts disabled',
+    async (path, end) => {
+      const page = await openPage(browser, { javaScriptEnabled: false });
+
+      try {
+        await standInForPages(page);
+        await page.goto(`${server.url}${path}`, { waitUntil: 'commit' });
+        await page.waitForURL(`${server.url}${end}`, { timeout: 5000 });
+      } finally {
+        await page.context().close();
+      }
+    },
+  );
+
+  it.each(copyMoves)(
+    'should have at /%s a link to /%s, and name it as canonical',
+    async (path, end) => {
+      await expect(
+        Promise.all([readLinks(path), readCanonicals(path)]),
+      ).resolves.toEqual([[`/${end}`], [`${ROOT}${end}`]]);
+    },
+  );
 });

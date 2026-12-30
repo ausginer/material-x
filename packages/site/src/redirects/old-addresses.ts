@@ -1,9 +1,10 @@
 /**
  * The addresses of the site's pages at `ausginer.github.io/material-x/`, by
  * their paths under it, whose pages are now at the same paths under
- * `/material-x/` (`repo:RD-276` property 4). A page that the site gets later
- * never had such an address, so the list doesn't grow. An address stays in it
- * when its page goes, and its row then fails until it leads to another page.
+ * `/material-x/` (`repo:RD-276` property 4). A page that the site gets after
+ * the move never had such an address, so the list doesn't grow. An address stays
+ * in it when its page goes, and its row then fails until it leads to another
+ * page.
  */
 export const OLD_ADDRESSES: readonly string[] = [
   'components/',
@@ -120,4 +121,19 @@ export const OLD_ADDRESSES: readonly string[] = [
   'spec/styles/shape/',
   'spec/styles/spacing/',
   'spec/styles/typography/',
+];
+
+/**
+ * The paths whose pages were also under `/material-x/` while the site's output
+ * held a copy of itself there, and which the site's own pages linked there
+ * (`repo:RD-276` property 8). The address under `/material-x/` leads to the same
+ * path without it. The copy's other addresses are given up, so the list doesn't
+ * grow with a new section of the API reference.
+ */
+export const COPY_ADDRESSES: readonly string[] = [
+  'api/',
+  'api/box-quad/',
+  'api/core/',
+  'roadmap/',
+  'storybook/',
 ];
