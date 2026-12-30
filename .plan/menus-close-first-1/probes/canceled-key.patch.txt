@@ -1,0 +1,7 @@
+--- a/packages/material-x/src/menu/hooks/useMenuKeyboard.ts
++++ b/packages/material-x/src/menu/hooks/useMenuKeyboard.ts
+@@ the start of the keydown listener @@
+-    if (event.altKey || event.ctrlKey || event.metaKey) {
++    if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) {
+       return;
+     }

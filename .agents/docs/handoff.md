@@ -67,6 +67,16 @@ To read a guide that a finding or another guide names, run `aube exec modern-web
 
 When the version of `modern-web-guidance` changes, run `aube exec just legacy-scan packages` once.
 
+### The growth report
+
+At the end of a unit that changes a JSDoc in the sources of `packages/`, the implementer runs the growth report on the committed state (`repo:RD-286`), from the repository root. The base is `origin/main` by default, and a stack's upper unit gives its lower branch.
+
+```sh
+aube exec just jsdoc-growth [<base>]
+```
+
+It gives the words of each changed JSDoc before and after, and how many times in a row that JSDoc had already grown on `main`. Read each one that grew again as a whole, against [`documentation.md` §5.4](documentation.md#54-how-a-jsdoc-is-built), and repair what breaks it. A growth alone isn't a fault, and the report never fails because of one.
+
 ### Markdown
 
 Every created or updated Markdown file owes these checks. A unit changing only Markdown does not also require TypeScript builds or tests.

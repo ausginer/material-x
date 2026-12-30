@@ -1,0 +1,1287 @@
+The architect's readings of canceled keys, 2026-12-30, at cef71505a (origin/main), in Playwright's Chromium, Firefox and WebKit, one engine at a time.
+For #1310, #1311, #1312 and #1313.
+Probe: ../probes/canceled-keys.browser.test.ts.txt, put in packages/material-x/tests/ as canceled-keys.browser.test.ts. The trial is ../probes/trial.patch.txt, evidence and not a draft.
+A line is: the group, the element, the key, where the listener of the page that cancels the key is ("none" cancels nothing), and what was read after it.
+Groups A to E and G of the unit, then of the trial. Group F (the pressed look) was read later with the list and carousel items added, and its trial starts the press at once and ends it in a task.
+Suites with the trial in Chromium: tests/{select,core,checkbox,radio,switch,snackbar,button,button-group,list,carousel}: 5275 passed, 1 failed, with an earlier form of the press trial that delayed the start (button-group-press-styles, #1030). With the form in ../probes/trial.patch.txt, the 19 files whose name has "press": 898 passed.
+
+#### unit, A to E and G
+== chromium
+A mx-select closed, Enter, none|{"open":true}
+A native select closed, Enter, none|{"open":true,"value":"Banana"}
+A mx-select closed, Enter, control|{"open":true}
+A native select closed, Enter, control|{"open":false,"value":"Banana"}
+A mx-select closed, Enter, control capture|{"open":true}
+A native select closed, Enter, control capture|{"open":false,"value":"Banana"}
+A mx-select closed, Enter, parent|{"open":true}
+A native select closed, Enter, parent|{"open":false,"value":"Banana"}
+A mx-select closed, Enter, document capture|{"open":true}
+A native select closed, Enter, document capture|{"open":false,"value":"Banana"}
+A mx-select closed, Space, none|{"open":true}
+A native select closed, Space, none|{"open":true,"value":"Banana"}
+A mx-select closed, Space, control|{"open":true}
+A native select closed, Space, control|{"open":false,"value":"Banana"}
+A mx-select closed, Space, control capture|{"open":true}
+A native select closed, Space, control capture|{"open":false,"value":"Banana"}
+A mx-select closed, Space, parent|{"open":true}
+A native select closed, Space, parent|{"open":false,"value":"Banana"}
+A mx-select closed, Space, document capture|{"open":true}
+A native select closed, Space, document capture|{"open":false,"value":"Banana"}
+A mx-select closed, ArrowDown, none|{"open":true}
+A native select closed, ArrowDown, none|{"open":false,"value":"Cherry"}
+A mx-select closed, ArrowDown, control|{"open":true}
+A native select closed, ArrowDown, control|{"open":false,"value":"Banana"}
+A mx-select closed, ArrowDown, control capture|{"open":true}
+A native select closed, ArrowDown, control capture|{"open":false,"value":"Banana"}
+A mx-select closed, ArrowDown, parent|{"open":true}
+A native select closed, ArrowDown, parent|{"open":false,"value":"Banana"}
+A mx-select closed, ArrowDown, document capture|{"open":true}
+A native select closed, ArrowDown, document capture|{"open":false,"value":"Banana"}
+A mx-select closed, End, none|{"open":true}
+A native select closed, End, none|{"open":false,"value":"Date"}
+A mx-select closed, End, control|{"open":true}
+A native select closed, End, control|{"open":false,"value":"Banana"}
+A mx-select closed, End, control capture|{"open":true}
+A native select closed, End, control capture|{"open":false,"value":"Banana"}
+A mx-select closed, End, parent|{"open":true}
+A native select closed, End, parent|{"open":false,"value":"Banana"}
+A mx-select closed, End, document capture|{"open":true}
+A native select closed, End, document capture|{"open":false,"value":"Banana"}
+A mx-select closed, c, none|{"open":true}
+A native select closed, c, none|{"open":false,"value":"Cherry"}
+A mx-select closed, c, control|{"open":true}
+A native select closed, c, control|{"open":false,"value":"Banana"}
+A mx-select closed, c, control capture|{"open":true}
+A native select closed, c, control capture|{"open":false,"value":"Banana"}
+A mx-select closed, c, parent|{"open":true}
+A native select closed, c, parent|{"open":false,"value":"Banana"}
+A mx-select closed, c, document capture|{"open":true}
+A native select closed, c, document capture|{"open":false,"value":"Banana"}
+B mx-select open, Enter, none|{"before":"Cherry","active":null,"open":false,"seen":"change","asked":"Banana","focus":"s"}
+B mx-select open, Enter, control|{"before":"Cherry","active":null,"open":false,"seen":"change","asked":"Banana","focus":"s"}
+B mx-select open, Enter, control capture|{"before":"Cherry","active":null,"open":false,"seen":"change","asked":"Banana","focus":"s"}
+B mx-select open, Enter, parent|{"before":"Cherry","active":null,"open":false,"seen":"change","asked":"Banana","focus":"s"}
+B mx-select open, Enter, document capture|{"before":"Cherry","active":null,"open":false,"seen":"change","asked":"Banana","focus":"s"}
+B mx-select open, Space, none|{"before":"Cherry","active":null,"open":false,"seen":"change","asked":"Banana","focus":"s"}
+B mx-select open, Space, control|{"before":"Cherry","active":null,"open":false,"seen":"change","asked":"Banana","focus":"s"}
+B mx-select open, Space, control capture|{"before":"Cherry","active":null,"open":false,"seen":"change","asked":"Banana","focus":"s"}
+B mx-select open, Space, parent|{"before":"Cherry","active":null,"open":false,"seen":"change","asked":"Banana","focus":"s"}
+B mx-select open, Space, document capture|{"before":"Cherry","active":null,"open":false,"seen":"change","asked":"Banana","focus":"s"}
+B mx-select open, ArrowDown, none|{"before":"Cherry","active":"Date","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, ArrowDown, control|{"before":"Cherry","active":"Date","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, ArrowDown, control capture|{"before":"Cherry","active":"Date","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, ArrowDown, parent|{"before":"Cherry","active":"Date","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, ArrowDown, document capture|{"before":"Cherry","active":"Date","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, Home, none|{"before":"Cherry","active":"Apple","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, Home, control|{"before":"Cherry","active":"Apple","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, Home, control capture|{"before":"Cherry","active":"Apple","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, Home, parent|{"before":"Cherry","active":"Apple","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, Home, document capture|{"before":"Cherry","active":"Apple","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, a, none|{"before":"Cherry","active":"Apple","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, a, control|{"before":"Cherry","active":"Apple","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, a, control capture|{"before":"Cherry","active":"Apple","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, a, parent|{"before":"Cherry","active":"Apple","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, a, document capture|{"before":"Cherry","active":"Apple","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, Tab, none|{"before":"Cherry","active":null,"open":false,"seen":"change","asked":"Banana","focus":"after"}
+B mx-select open, Tab, control|{"before":"Cherry","active":null,"open":false,"seen":"change","asked":"Banana","focus":"s"}
+B mx-select open, Tab, control capture|{"before":"Cherry","active":null,"open":false,"seen":"change","asked":"Banana","focus":"s"}
+B mx-select open, Tab, parent|{"before":"Cherry","active":null,"open":false,"seen":"change","asked":"Banana","focus":"s"}
+B mx-select open, Tab, document capture|{"before":"Cherry","active":null,"open":false,"seen":"change","asked":"Banana","focus":"s"}
+B mx-select open, Escape, none|{"before":"Cherry","active":null,"open":false,"seen":"","asked":"","focus":"s"}
+B mx-select open, Escape, control|{"before":"Cherry","active":"Cherry","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, Escape, control capture|{"before":"Cherry","active":"Cherry","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, Escape, parent|{"before":"Cherry","active":"Cherry","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, Escape, document capture|{"before":"Cherry","active":"Cherry","open":true,"seen":"","asked":"","focus":"s"}
+C mx-checkbox, Space keydown, none|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-checkbox, Space keydown, control|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-checkbox, Space keydown, control capture|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-checkbox, Space keydown, parent|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-checkbox, Space keydown, document capture|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-checkbox, Space keyup, control|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-checkbox, Space keyup, control capture|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-checkbox, Space keyup, parent|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-checkbox, Space keyup, document capture|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-radio, Space keydown, none|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-radio, Space keydown, control|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-radio, Space keydown, control capture|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-radio, Space keydown, parent|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-radio, Space keydown, document capture|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-radio, Space keyup, control|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-radio, Space keyup, control capture|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-radio, Space keyup, parent|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-radio, Space keyup, document capture|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-switch, Space keydown, none|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-switch, Space keydown, control|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-switch, Space keydown, control capture|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-switch, Space keydown, parent|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-switch, Space keydown, document capture|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-switch, Space keyup, control|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-switch, Space keyup, control capture|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-switch, Space keyup, parent|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-switch, Space keyup, document capture|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-switch, Enter keydown, none|{"events":"click,input,change","pressedWhileHeld":""}
+C mx-switch, Enter keydown, control|{"events":"click,input,change","pressedWhileHeld":""}
+C mx-switch, Enter keydown, control capture|{"events":"click,input,change","pressedWhileHeld":""}
+C mx-switch, Enter keydown, parent|{"events":"click,input,change","pressedWhileHeld":""}
+C mx-switch, Enter keydown, document capture|{"events":"click,input,change","pressedWhileHeld":""}
+C native checkbox, Space keydown, none|{"events":"click,input,change","pressedWhileHeld":true}
+C native checkbox, Space keydown, control|{"events":"","pressedWhileHeld":false}
+C native checkbox, Space keydown, control capture|{"events":"","pressedWhileHeld":false}
+C native checkbox, Space keydown, parent|{"events":"","pressedWhileHeld":false}
+C native checkbox, Space keydown, document capture|{"events":"","pressedWhileHeld":false}
+C native checkbox, Space keyup, control|{"events":"","pressedWhileHeld":true}
+C native checkbox, Space keyup, control capture|{"events":"","pressedWhileHeld":true}
+C native checkbox, Space keyup, parent|{"events":"","pressedWhileHeld":true}
+C native checkbox, Space keyup, document capture|{"events":"","pressedWhileHeld":true}
+C native radio, Space keydown, none|{"events":"click,input,change","pressedWhileHeld":true}
+C native radio, Space keydown, control|{"events":"","pressedWhileHeld":false}
+C native radio, Space keydown, control capture|{"events":"","pressedWhileHeld":false}
+C native radio, Space keydown, parent|{"events":"","pressedWhileHeld":false}
+C native radio, Space keydown, document capture|{"events":"","pressedWhileHeld":false}
+C native radio, Space keyup, control|{"events":"","pressedWhileHeld":true}
+C native radio, Space keyup, control capture|{"events":"","pressedWhileHeld":true}
+C native radio, Space keyup, parent|{"events":"","pressedWhileHeld":true}
+C native radio, Space keyup, document capture|{"events":"","pressedWhileHeld":true}
+C native button, Space keydown, none|{"events":"click","pressedWhileHeld":true}
+C native button, Space keydown, control|{"events":"","pressedWhileHeld":false}
+C native button, Space keydown, control capture|{"events":"","pressedWhileHeld":false}
+C native button, Space keydown, parent|{"events":"","pressedWhileHeld":false}
+C native button, Space keydown, document capture|{"events":"","pressedWhileHeld":false}
+C native button, Space keyup, control|{"events":"","pressedWhileHeld":true}
+C native button, Space keyup, control capture|{"events":"","pressedWhileHeld":true}
+C native button, Space keyup, parent|{"events":"","pressedWhileHeld":true}
+C native button, Space keyup, document capture|{"events":"","pressedWhileHeld":true}
+C native button, Enter keydown, none|{"events":"click","pressedWhileHeld":""}
+C native button, Enter keydown, control|{"events":"","pressedWhileHeld":""}
+C native button, Enter keydown, control capture|{"events":"","pressedWhileHeld":""}
+C native button, Enter keydown, parent|{"events":"","pressedWhileHeld":""}
+C native button, Enter keydown, document capture|{"events":"","pressedWhileHeld":""}
+D mx-checkbox, the page cancels Space and calls click(), control|{"clicks":2}
+D mx-checkbox, the page cancels Space and calls click(), document capture|{"clicks":2}
+D mx-checkbox, the page cancels Enter and calls click(), control|{"clicks":1}
+D mx-checkbox, the page cancels Enter and calls click(), document capture|{"clicks":1}
+D mx-switch, the page cancels Space and calls click(), control|{"clicks":2}
+D mx-switch, the page cancels Space and calls click(), document capture|{"clicks":2}
+D mx-switch, the page cancels Enter and calls click(), control|{"clicks":2}
+D mx-switch, the page cancels Enter and calls click(), document capture|{"clicks":2}
+D native checkbox, the page cancels Space and calls click(), control|{"clicks":1}
+D native checkbox, the page cancels Space and calls click(), document capture|{"clicks":1}
+D native checkbox, the page cancels Enter and calls click(), control|{"clicks":1}
+D native checkbox, the page cancels Enter and calls click(), document capture|{"clicks":1}
+D native button, the page cancels Space and calls click(), control|{"clicks":1}
+D native button, the page cancels Space and calls click(), document capture|{"clicks":1}
+D native button, the page cancels Enter and calls click(), control|{"clicks":1}
+D native button, the page cancels Enter and calls click(), document capture|{"clicks":1}
+E mx-snackbar, Escape, none|{"open":false}
+E native popover, Escape, none|{"open":false}
+E mx-snackbar, Escape, action|{"open":false}
+E native popover, Escape, action|{"open":true}
+E mx-snackbar, Escape, control|{"open":false}
+E native popover, Escape, control|{"open":true}
+E mx-snackbar, Escape, control capture|{"open":false}
+E native popover, Escape, control capture|{"open":true}
+E mx-snackbar, Escape, parent|{"open":false}
+E native popover, Escape, parent|{"open":true}
+E mx-snackbar, Escape, document capture|{"open":false}
+E native popover, Escape, document capture|{"open":true}
+G mx-tabs, ArrowRight, none|{"focus":"two"}
+G mx-input-chip, Delete, none|{"removes":1}
+G mx-tabs, ArrowRight, item|{"focus":"one"}
+G mx-tabs, ArrowRight, control|{"focus":"two"}
+G mx-input-chip, Delete, control|{"removes":1}
+G mx-tabs, ArrowRight, control capture|{"focus":"one"}
+G mx-input-chip, Delete, control capture|{"removes":0}
+G mx-tabs, ArrowRight, document capture|{"focus":"one"}
+G mx-input-chip, Delete, document capture|{"removes":0}
+
+== firefox
+A mx-select closed, Enter, none|{"open":true}
+A native select closed, Enter, none|{"open":false,"value":"Banana"}
+A mx-select closed, Enter, control|{"open":true}
+A native select closed, Enter, control|{"open":false,"value":"Banana"}
+A mx-select closed, Enter, control capture|{"open":true}
+A native select closed, Enter, control capture|{"open":false,"value":"Banana"}
+A mx-select closed, Enter, parent|{"open":true}
+A native select closed, Enter, parent|{"open":false,"value":"Banana"}
+A mx-select closed, Enter, document capture|{"open":true}
+A native select closed, Enter, document capture|{"open":false,"value":"Banana"}
+A mx-select closed, Space, none|{"open":true}
+A native select closed, Space, none|{"open":true,"value":"Banana"}
+A mx-select closed, Space, control|{"open":true}
+A native select closed, Space, control|{"open":false,"value":"Banana"}
+A mx-select closed, Space, control capture|{"open":true}
+A native select closed, Space, control capture|{"open":false,"value":"Banana"}
+A mx-select closed, Space, parent|{"open":true}
+A native select closed, Space, parent|{"open":false,"value":"Banana"}
+A mx-select closed, Space, document capture|{"open":true}
+A native select closed, Space, document capture|{"open":false,"value":"Banana"}
+A mx-select closed, ArrowDown, none|{"open":true}
+A native select closed, ArrowDown, none|{"open":false,"value":"Cherry"}
+A mx-select closed, ArrowDown, control|{"open":true}
+A native select closed, ArrowDown, control|{"open":false,"value":"Banana"}
+A mx-select closed, ArrowDown, control capture|{"open":true}
+A native select closed, ArrowDown, control capture|{"open":false,"value":"Banana"}
+A mx-select closed, ArrowDown, parent|{"open":true}
+A native select closed, ArrowDown, parent|{"open":false,"value":"Banana"}
+A mx-select closed, ArrowDown, document capture|{"open":true}
+A native select closed, ArrowDown, document capture|{"open":false,"value":"Banana"}
+A mx-select closed, End, none|{"open":true}
+A native select closed, End, none|{"open":false,"value":"Date"}
+A mx-select closed, End, control|{"open":true}
+A native select closed, End, control|{"open":false,"value":"Banana"}
+A mx-select closed, End, control capture|{"open":true}
+A native select closed, End, control capture|{"open":false,"value":"Banana"}
+A mx-select closed, End, parent|{"open":true}
+A native select closed, End, parent|{"open":false,"value":"Banana"}
+A mx-select closed, End, document capture|{"open":true}
+A native select closed, End, document capture|{"open":false,"value":"Banana"}
+A mx-select closed, c, none|{"open":true}
+A native select closed, c, none|{"open":false,"value":"Cherry"}
+A mx-select closed, c, control|{"open":true}
+A native select closed, c, control|{"open":false,"value":"Banana"}
+A mx-select closed, c, control capture|{"open":true}
+A native select closed, c, control capture|{"open":false,"value":"Banana"}
+A mx-select closed, c, parent|{"open":true}
+A native select closed, c, parent|{"open":false,"value":"Banana"}
+A mx-select closed, c, document capture|{"open":true}
+A native select closed, c, document capture|{"open":false,"value":"Banana"}
+B mx-select open, Enter, none|{"before":"Cherry","active":null,"open":false,"seen":"change","asked":"Banana","focus":"s"}
+B mx-select open, Enter, control|{"before":"Cherry","active":null,"open":false,"seen":"change","asked":"Banana","focus":"s"}
+B mx-select open, Enter, control capture|{"before":"Cherry","active":null,"open":false,"seen":"change","asked":"Banana","focus":"s"}
+B mx-select open, Enter, parent|{"before":"Cherry","active":null,"open":false,"seen":"change","asked":"Banana","focus":"s"}
+B mx-select open, Enter, document capture|{"before":"Cherry","active":null,"open":false,"seen":"change","asked":"Banana","focus":"s"}
+B mx-select open, Space, none|{"before":"Cherry","active":null,"open":false,"seen":"change","asked":"Banana","focus":"s"}
+B mx-select open, Space, control|{"before":"Cherry","active":null,"open":false,"seen":"change","asked":"Banana","focus":"s"}
+B mx-select open, Space, control capture|{"before":"Cherry","active":null,"open":false,"seen":"change","asked":"Banana","focus":"s"}
+B mx-select open, Space, parent|{"before":"Cherry","active":null,"open":false,"seen":"change","asked":"Banana","focus":"s"}
+B mx-select open, Space, document capture|{"before":"Cherry","active":null,"open":false,"seen":"change","asked":"Banana","focus":"s"}
+B mx-select open, ArrowDown, none|{"before":"Cherry","active":"Date","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, ArrowDown, control|{"before":"Cherry","active":"Date","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, ArrowDown, control capture|{"before":"Cherry","active":"Date","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, ArrowDown, parent|{"before":"Cherry","active":"Date","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, ArrowDown, document capture|{"before":"Cherry","active":"Date","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, Home, none|{"before":"Cherry","active":"Apple","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, Home, control|{"before":"Cherry","active":"Apple","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, Home, control capture|{"before":"Cherry","active":"Apple","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, Home, parent|{"before":"Cherry","active":"Apple","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, Home, document capture|{"before":"Cherry","active":"Apple","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, a, none|{"before":"Cherry","active":"Apple","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, a, control|{"before":"Cherry","active":"Apple","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, a, control capture|{"before":"Cherry","active":"Apple","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, a, parent|{"before":"Cherry","active":"Apple","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, a, document capture|{"before":"Cherry","active":"Apple","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, Tab, none|{"before":"Cherry","active":null,"open":false,"seen":"change","asked":"Banana","focus":"after"}
+B mx-select open, Tab, control|{"before":"Cherry","active":null,"open":false,"seen":"change","asked":"Banana","focus":"s"}
+B mx-select open, Tab, control capture|{"before":"Cherry","active":null,"open":false,"seen":"change","asked":"Banana","focus":"s"}
+B mx-select open, Tab, parent|{"before":"Cherry","active":null,"open":false,"seen":"change","asked":"Banana","focus":"s"}
+B mx-select open, Tab, document capture|{"before":"Cherry","active":null,"open":false,"seen":"change","asked":"Banana","focus":"s"}
+B mx-select open, Escape, none|{"before":"Cherry","active":null,"open":false,"seen":"","asked":"","focus":"s"}
+B mx-select open, Escape, control|{"before":"Cherry","active":"Cherry","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, Escape, control capture|{"before":"Cherry","active":"Cherry","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, Escape, parent|{"before":"Cherry","active":"Cherry","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, Escape, document capture|{"before":"Cherry","active":"Cherry","open":true,"seen":"","asked":"","focus":"s"}
+C mx-checkbox, Space keydown, none|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-checkbox, Space keydown, control|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-checkbox, Space keydown, control capture|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-checkbox, Space keydown, parent|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-checkbox, Space keydown, document capture|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-checkbox, Space keyup, control|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-checkbox, Space keyup, control capture|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-checkbox, Space keyup, parent|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-checkbox, Space keyup, document capture|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-radio, Space keydown, none|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-radio, Space keydown, control|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-radio, Space keydown, control capture|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-radio, Space keydown, parent|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-radio, Space keydown, document capture|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-radio, Space keyup, control|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-radio, Space keyup, control capture|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-radio, Space keyup, parent|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-radio, Space keyup, document capture|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-switch, Space keydown, none|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-switch, Space keydown, control|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-switch, Space keydown, control capture|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-switch, Space keydown, parent|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-switch, Space keydown, document capture|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-switch, Space keyup, control|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-switch, Space keyup, control capture|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-switch, Space keyup, parent|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-switch, Space keyup, document capture|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-switch, Enter keydown, none|{"events":"click,input,change","pressedWhileHeld":""}
+C mx-switch, Enter keydown, control|{"events":"click,input,change","pressedWhileHeld":""}
+C mx-switch, Enter keydown, control capture|{"events":"click,input,change","pressedWhileHeld":""}
+C mx-switch, Enter keydown, parent|{"events":"click,input,change","pressedWhileHeld":""}
+C mx-switch, Enter keydown, document capture|{"events":"click,input,change","pressedWhileHeld":""}
+C native checkbox, Space keydown, none|{"events":"click,input,change","pressedWhileHeld":true}
+C native checkbox, Space keydown, control|{"events":"","pressedWhileHeld":false}
+C native checkbox, Space keydown, control capture|{"events":"","pressedWhileHeld":false}
+C native checkbox, Space keydown, parent|{"events":"","pressedWhileHeld":false}
+C native checkbox, Space keydown, document capture|{"events":"","pressedWhileHeld":false}
+C native checkbox, Space keyup, control|{"events":"","pressedWhileHeld":true}
+C native checkbox, Space keyup, control capture|{"events":"","pressedWhileHeld":true}
+C native checkbox, Space keyup, parent|{"events":"","pressedWhileHeld":true}
+C native checkbox, Space keyup, document capture|{"events":"","pressedWhileHeld":true}
+C native radio, Space keydown, none|{"events":"click,input,change","pressedWhileHeld":true}
+C native radio, Space keydown, control|{"events":"","pressedWhileHeld":false}
+C native radio, Space keydown, control capture|{"events":"","pressedWhileHeld":false}
+C native radio, Space keydown, parent|{"events":"","pressedWhileHeld":false}
+C native radio, Space keydown, document capture|{"events":"","pressedWhileHeld":false}
+C native radio, Space keyup, control|{"events":"","pressedWhileHeld":true}
+C native radio, Space keyup, control capture|{"events":"","pressedWhileHeld":true}
+C native radio, Space keyup, parent|{"events":"","pressedWhileHeld":true}
+C native radio, Space keyup, document capture|{"events":"","pressedWhileHeld":true}
+C native button, Space keydown, none|{"events":"click","pressedWhileHeld":false}
+C native button, Space keydown, control|{"events":"","pressedWhileHeld":false}
+C native button, Space keydown, control capture|{"events":"","pressedWhileHeld":false}
+C native button, Space keydown, parent|{"events":"","pressedWhileHeld":false}
+C native button, Space keydown, document capture|{"events":"","pressedWhileHeld":false}
+C native button, Space keyup, control|{"events":"","pressedWhileHeld":false}
+C native button, Space keyup, control capture|{"events":"","pressedWhileHeld":false}
+C native button, Space keyup, parent|{"events":"","pressedWhileHeld":false}
+C native button, Space keyup, document capture|{"events":"","pressedWhileHeld":false}
+C native button, Enter keydown, none|{"events":"click","pressedWhileHeld":""}
+C native button, Enter keydown, control|{"events":"","pressedWhileHeld":""}
+C native button, Enter keydown, control capture|{"events":"","pressedWhileHeld":""}
+C native button, Enter keydown, parent|{"events":"","pressedWhileHeld":""}
+C native button, Enter keydown, document capture|{"events":"","pressedWhileHeld":""}
+D mx-checkbox, the page cancels Space and calls click(), control|{"clicks":2}
+D mx-checkbox, the page cancels Space and calls click(), document capture|{"clicks":2}
+D mx-checkbox, the page cancels Enter and calls click(), control|{"clicks":1}
+D mx-checkbox, the page cancels Enter and calls click(), document capture|{"clicks":1}
+D mx-switch, the page cancels Space and calls click(), control|{"clicks":2}
+D mx-switch, the page cancels Space and calls click(), document capture|{"clicks":2}
+D mx-switch, the page cancels Enter and calls click(), control|{"clicks":2}
+D mx-switch, the page cancels Enter and calls click(), document capture|{"clicks":2}
+D native checkbox, the page cancels Space and calls click(), control|{"clicks":1}
+D native checkbox, the page cancels Space and calls click(), document capture|{"clicks":1}
+D native checkbox, the page cancels Enter and calls click(), control|{"clicks":1}
+D native checkbox, the page cancels Enter and calls click(), document capture|{"clicks":1}
+D native button, the page cancels Space and calls click(), control|{"clicks":1}
+D native button, the page cancels Space and calls click(), document capture|{"clicks":1}
+D native button, the page cancels Enter and calls click(), control|{"clicks":1}
+D native button, the page cancels Enter and calls click(), document capture|{"clicks":1}
+E mx-snackbar, Escape, none|{"open":false}
+E native popover, Escape, none|{"open":false}
+E mx-snackbar, Escape, action|{"open":false}
+E native popover, Escape, action|{"open":true}
+E mx-snackbar, Escape, control|{"open":false}
+E native popover, Escape, control|{"open":true}
+E mx-snackbar, Escape, control capture|{"open":false}
+E native popover, Escape, control capture|{"open":true}
+E mx-snackbar, Escape, parent|{"open":false}
+E native popover, Escape, parent|{"open":true}
+E mx-snackbar, Escape, document capture|{"open":false}
+E native popover, Escape, document capture|{"open":true}
+G mx-tabs, ArrowRight, none|{"focus":"two"}
+G mx-input-chip, Delete, none|{"removes":1}
+G mx-tabs, ArrowRight, item|{"focus":"one"}
+G mx-tabs, ArrowRight, control|{"focus":"two"}
+G mx-input-chip, Delete, control|{"removes":1}
+G mx-tabs, ArrowRight, control capture|{"focus":"one"}
+G mx-input-chip, Delete, control capture|{"removes":0}
+G mx-tabs, ArrowRight, document capture|{"focus":"one"}
+G mx-input-chip, Delete, document capture|{"removes":0}
+
+== webkit
+A mx-select closed, Enter, none|{"open":true}
+A native select closed, Enter, none|{"open":false,"value":"Banana"}
+A mx-select closed, Enter, control|{"open":true}
+A native select closed, Enter, control|{"open":false,"value":"Banana"}
+A mx-select closed, Enter, control capture|{"open":true}
+A native select closed, Enter, control capture|{"open":false,"value":"Banana"}
+A mx-select closed, Enter, parent|{"open":true}
+A native select closed, Enter, parent|{"open":false,"value":"Banana"}
+A mx-select closed, Enter, document capture|{"open":true}
+A native select closed, Enter, document capture|{"open":false,"value":"Banana"}
+A mx-select closed, Space, none|{"open":true}
+A native select closed, Space, none|{"open":false,"value":"Banana"}
+A mx-select closed, Space, control|{"open":true}
+A native select closed, Space, control|{"open":false,"value":"Banana"}
+A mx-select closed, Space, control capture|{"open":true}
+A native select closed, Space, control capture|{"open":false,"value":"Banana"}
+A mx-select closed, Space, parent|{"open":true}
+A native select closed, Space, parent|{"open":false,"value":"Banana"}
+A mx-select closed, Space, document capture|{"open":true}
+A native select closed, Space, document capture|{"open":false,"value":"Banana"}
+A mx-select closed, ArrowDown, none|{"open":true}
+A native select closed, ArrowDown, none|{"open":false,"value":"Cherry"}
+A mx-select closed, ArrowDown, control|{"open":true}
+A native select closed, ArrowDown, control|{"open":false,"value":"Banana"}
+A mx-select closed, ArrowDown, control capture|{"open":true}
+A native select closed, ArrowDown, control capture|{"open":false,"value":"Banana"}
+A mx-select closed, ArrowDown, parent|{"open":true}
+A native select closed, ArrowDown, parent|{"open":false,"value":"Banana"}
+A mx-select closed, ArrowDown, document capture|{"open":true}
+A native select closed, ArrowDown, document capture|{"open":false,"value":"Banana"}
+A mx-select closed, End, none|{"open":true}
+A native select closed, End, none|{"open":false,"value":"Date"}
+A mx-select closed, End, control|{"open":true}
+A native select closed, End, control|{"open":false,"value":"Banana"}
+A mx-select closed, End, control capture|{"open":true}
+A native select closed, End, control capture|{"open":false,"value":"Banana"}
+A mx-select closed, End, parent|{"open":true}
+A native select closed, End, parent|{"open":false,"value":"Banana"}
+A mx-select closed, End, document capture|{"open":true}
+A native select closed, End, document capture|{"open":false,"value":"Banana"}
+A mx-select closed, c, none|{"open":true}
+A native select closed, c, none|{"open":false,"value":"Cherry"}
+A mx-select closed, c, control|{"open":true}
+A native select closed, c, control|{"open":false,"value":"Banana"}
+A mx-select closed, c, control capture|{"open":true}
+A native select closed, c, control capture|{"open":false,"value":"Banana"}
+A mx-select closed, c, parent|{"open":true}
+A native select closed, c, parent|{"open":false,"value":"Banana"}
+A mx-select closed, c, document capture|{"open":true}
+A native select closed, c, document capture|{"open":false,"value":"Banana"}
+B mx-select open, Enter, none|{"before":"Cherry","active":null,"open":false,"seen":"change","asked":"Banana","focus":"s"}
+B mx-select open, Enter, control|{"before":"Cherry","active":null,"open":false,"seen":"change","asked":"Banana","focus":"s"}
+B mx-select open, Enter, control capture|{"before":"Cherry","active":null,"open":false,"seen":"change","asked":"Banana","focus":"s"}
+B mx-select open, Enter, parent|{"before":"Cherry","active":null,"open":false,"seen":"change","asked":"Banana","focus":"s"}
+B mx-select open, Enter, document capture|{"before":"Cherry","active":null,"open":false,"seen":"change","asked":"Banana","focus":"s"}
+B mx-select open, Space, none|{"before":"Cherry","active":null,"open":false,"seen":"change","asked":"Banana","focus":"s"}
+B mx-select open, Space, control|{"before":"Cherry","active":null,"open":false,"seen":"change","asked":"Banana","focus":"s"}
+B mx-select open, Space, control capture|{"before":"Cherry","active":null,"open":false,"seen":"change","asked":"Banana","focus":"s"}
+B mx-select open, Space, parent|{"before":"Cherry","active":null,"open":false,"seen":"change","asked":"Banana","focus":"s"}
+B mx-select open, Space, document capture|{"before":"Cherry","active":null,"open":false,"seen":"change","asked":"Banana","focus":"s"}
+B mx-select open, ArrowDown, none|{"before":"Cherry","active":"Date","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, ArrowDown, control|{"before":"Cherry","active":"Date","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, ArrowDown, control capture|{"before":"Cherry","active":"Date","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, ArrowDown, parent|{"before":"Cherry","active":"Date","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, ArrowDown, document capture|{"before":"Cherry","active":"Date","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, Home, none|{"before":"Cherry","active":"Apple","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, Home, control|{"before":"Cherry","active":"Apple","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, Home, control capture|{"before":"Cherry","active":"Apple","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, Home, parent|{"before":"Cherry","active":"Apple","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, Home, document capture|{"before":"Cherry","active":"Apple","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, a, none|{"before":"Cherry","active":"Apple","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, a, control|{"before":"Cherry","active":"Apple","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, a, control capture|{"before":"Cherry","active":"Apple","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, a, parent|{"before":"Cherry","active":"Apple","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, a, document capture|{"before":"Cherry","active":"Apple","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, Tab, none|{"before":"Cherry","active":null,"open":false,"seen":"change","asked":"Banana","focus":"after"}
+B mx-select open, Tab, control|{"before":"Cherry","active":null,"open":false,"seen":"change","asked":"Banana","focus":"s"}
+B mx-select open, Tab, control capture|{"before":"Cherry","active":null,"open":false,"seen":"change","asked":"Banana","focus":"s"}
+B mx-select open, Tab, parent|{"before":"Cherry","active":null,"open":false,"seen":"change","asked":"Banana","focus":"s"}
+B mx-select open, Tab, document capture|{"before":"Cherry","active":null,"open":false,"seen":"change","asked":"Banana","focus":"s"}
+B mx-select open, Escape, none|{"before":"Cherry","active":null,"open":false,"seen":"","asked":"","focus":"s"}
+B mx-select open, Escape, control|{"before":"Cherry","active":"Cherry","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, Escape, control capture|{"before":"Cherry","active":"Cherry","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, Escape, parent|{"before":"Cherry","active":"Cherry","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, Escape, document capture|{"before":"Cherry","active":"Cherry","open":true,"seen":"","asked":"","focus":"s"}
+C mx-checkbox, Space keydown, none|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-checkbox, Space keydown, control|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-checkbox, Space keydown, control capture|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-checkbox, Space keydown, parent|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-checkbox, Space keydown, document capture|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-checkbox, Space keyup, control|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-checkbox, Space keyup, control capture|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-checkbox, Space keyup, parent|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-checkbox, Space keyup, document capture|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-radio, Space keydown, none|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-radio, Space keydown, control|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-radio, Space keydown, control capture|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-radio, Space keydown, parent|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-radio, Space keydown, document capture|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-radio, Space keyup, control|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-radio, Space keyup, control capture|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-radio, Space keyup, parent|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-radio, Space keyup, document capture|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-switch, Space keydown, none|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-switch, Space keydown, control|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-switch, Space keydown, control capture|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-switch, Space keydown, parent|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-switch, Space keydown, document capture|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-switch, Space keyup, control|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-switch, Space keyup, control capture|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-switch, Space keyup, parent|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-switch, Space keyup, document capture|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-switch, Enter keydown, none|{"events":"click,input,change","pressedWhileHeld":""}
+C mx-switch, Enter keydown, control|{"events":"click,input,change","pressedWhileHeld":""}
+C mx-switch, Enter keydown, control capture|{"events":"click,input,change","pressedWhileHeld":""}
+C mx-switch, Enter keydown, parent|{"events":"click,input,change","pressedWhileHeld":""}
+C mx-switch, Enter keydown, document capture|{"events":"click,input,change","pressedWhileHeld":""}
+C native checkbox, Space keydown, none|{"events":"click,input,change","pressedWhileHeld":true}
+C native checkbox, Space keydown, control|{"events":"","pressedWhileHeld":false}
+C native checkbox, Space keydown, control capture|{"events":"","pressedWhileHeld":false}
+C native checkbox, Space keydown, parent|{"events":"","pressedWhileHeld":false}
+C native checkbox, Space keydown, document capture|{"events":"","pressedWhileHeld":false}
+C native checkbox, Space keyup, control|{"events":"","pressedWhileHeld":true}
+C native checkbox, Space keyup, control capture|{"events":"","pressedWhileHeld":true}
+C native checkbox, Space keyup, parent|{"events":"","pressedWhileHeld":true}
+C native checkbox, Space keyup, document capture|{"events":"","pressedWhileHeld":true}
+C native radio, Space keydown, none|{"events":"click,input,change","pressedWhileHeld":true}
+C native radio, Space keydown, control|{"events":"","pressedWhileHeld":false}
+C native radio, Space keydown, control capture|{"events":"","pressedWhileHeld":false}
+C native radio, Space keydown, parent|{"events":"","pressedWhileHeld":false}
+C native radio, Space keydown, document capture|{"events":"","pressedWhileHeld":false}
+C native radio, Space keyup, control|{"events":"","pressedWhileHeld":true}
+C native radio, Space keyup, control capture|{"events":"","pressedWhileHeld":true}
+C native radio, Space keyup, parent|{"events":"","pressedWhileHeld":true}
+C native radio, Space keyup, document capture|{"events":"","pressedWhileHeld":true}
+C native button, Space keydown, none|{"events":"click","pressedWhileHeld":true}
+C native button, Space keydown, control|{"events":"","pressedWhileHeld":false}
+C native button, Space keydown, control capture|{"events":"","pressedWhileHeld":false}
+C native button, Space keydown, parent|{"events":"","pressedWhileHeld":false}
+C native button, Space keydown, document capture|{"events":"","pressedWhileHeld":false}
+C native button, Space keyup, control|{"events":"","pressedWhileHeld":true}
+C native button, Space keyup, control capture|{"events":"","pressedWhileHeld":true}
+C native button, Space keyup, parent|{"events":"","pressedWhileHeld":true}
+C native button, Space keyup, document capture|{"events":"","pressedWhileHeld":true}
+C native button, Enter keydown, none|{"events":"click","pressedWhileHeld":""}
+C native button, Enter keydown, control|{"events":"","pressedWhileHeld":""}
+C native button, Enter keydown, control capture|{"events":"","pressedWhileHeld":""}
+C native button, Enter keydown, parent|{"events":"","pressedWhileHeld":""}
+C native button, Enter keydown, document capture|{"events":"","pressedWhileHeld":""}
+D mx-checkbox, the page cancels Space and calls click(), control|{"clicks":2}
+D mx-checkbox, the page cancels Space and calls click(), document capture|{"clicks":2}
+D mx-checkbox, the page cancels Enter and calls click(), control|{"clicks":1}
+D mx-checkbox, the page cancels Enter and calls click(), document capture|{"clicks":1}
+D mx-switch, the page cancels Space and calls click(), control|{"clicks":2}
+D mx-switch, the page cancels Space and calls click(), document capture|{"clicks":2}
+D mx-switch, the page cancels Enter and calls click(), control|{"clicks":2}
+D mx-switch, the page cancels Enter and calls click(), document capture|{"clicks":2}
+D native checkbox, the page cancels Space and calls click(), control|{"clicks":1}
+D native checkbox, the page cancels Space and calls click(), document capture|{"clicks":1}
+D native checkbox, the page cancels Enter and calls click(), control|{"clicks":1}
+D native checkbox, the page cancels Enter and calls click(), document capture|{"clicks":1}
+D native button, the page cancels Space and calls click(), control|{"clicks":1}
+D native button, the page cancels Space and calls click(), document capture|{"clicks":1}
+D native button, the page cancels Enter and calls click(), control|{"clicks":1}
+D native button, the page cancels Enter and calls click(), document capture|{"clicks":1}
+E mx-snackbar, Escape, none|{"open":false}
+E native popover, Escape, none|{"open":false}
+E mx-snackbar, Escape, action|{"open":false}
+E native popover, Escape, action|{"open":true}
+E mx-snackbar, Escape, control|{"open":false}
+E native popover, Escape, control|{"open":true}
+E mx-snackbar, Escape, control capture|{"open":false}
+E native popover, Escape, control capture|{"open":true}
+E mx-snackbar, Escape, parent|{"open":false}
+E native popover, Escape, parent|{"open":true}
+E mx-snackbar, Escape, document capture|{"open":false}
+E native popover, Escape, document capture|{"open":true}
+G mx-tabs, ArrowRight, none|{"focus":"two"}
+G mx-input-chip, Delete, none|{"removes":1}
+G mx-tabs, ArrowRight, item|{"focus":"one"}
+G mx-tabs, ArrowRight, control|{"focus":"two"}
+G mx-input-chip, Delete, control|{"removes":1}
+G mx-tabs, ArrowRight, control capture|{"focus":"one"}
+G mx-input-chip, Delete, control capture|{"removes":0}
+G mx-tabs, ArrowRight, document capture|{"focus":"one"}
+G mx-input-chip, Delete, document capture|{"removes":0}
+
+#### trial, A to E and G
+== chromium
+A mx-select closed, Enter, none|{"open":true}
+A native select closed, Enter, none|{"open":true,"value":"Banana"}
+A mx-select closed, Enter, control|{"open":true}
+A native select closed, Enter, control|{"open":false,"value":"Banana"}
+A mx-select closed, Enter, control capture|{"open":false}
+A native select closed, Enter, control capture|{"open":false,"value":"Banana"}
+A mx-select closed, Enter, parent|{"open":true}
+A native select closed, Enter, parent|{"open":false,"value":"Banana"}
+A mx-select closed, Enter, document capture|{"open":false}
+A native select closed, Enter, document capture|{"open":false,"value":"Banana"}
+A mx-select closed, Space, none|{"open":true}
+A native select closed, Space, none|{"open":true,"value":"Banana"}
+A mx-select closed, Space, control|{"open":true}
+A native select closed, Space, control|{"open":false,"value":"Banana"}
+A mx-select closed, Space, control capture|{"open":false}
+A native select closed, Space, control capture|{"open":false,"value":"Banana"}
+A mx-select closed, Space, parent|{"open":true}
+A native select closed, Space, parent|{"open":false,"value":"Banana"}
+A mx-select closed, Space, document capture|{"open":false}
+A native select closed, Space, document capture|{"open":false,"value":"Banana"}
+A mx-select closed, ArrowDown, none|{"open":true}
+A native select closed, ArrowDown, none|{"open":false,"value":"Cherry"}
+A mx-select closed, ArrowDown, control|{"open":true}
+A native select closed, ArrowDown, control|{"open":false,"value":"Banana"}
+A mx-select closed, ArrowDown, control capture|{"open":false}
+A native select closed, ArrowDown, control capture|{"open":false,"value":"Banana"}
+A mx-select closed, ArrowDown, parent|{"open":true}
+A native select closed, ArrowDown, parent|{"open":false,"value":"Banana"}
+A mx-select closed, ArrowDown, document capture|{"open":false}
+A native select closed, ArrowDown, document capture|{"open":false,"value":"Banana"}
+A mx-select closed, End, none|{"open":true}
+A native select closed, End, none|{"open":false,"value":"Date"}
+A mx-select closed, End, control|{"open":true}
+A native select closed, End, control|{"open":false,"value":"Banana"}
+A mx-select closed, End, control capture|{"open":false}
+A native select closed, End, control capture|{"open":false,"value":"Banana"}
+A mx-select closed, End, parent|{"open":true}
+A native select closed, End, parent|{"open":false,"value":"Banana"}
+A mx-select closed, End, document capture|{"open":false}
+A native select closed, End, document capture|{"open":false,"value":"Banana"}
+A mx-select closed, c, none|{"open":true}
+A native select closed, c, none|{"open":false,"value":"Cherry"}
+A mx-select closed, c, control|{"open":true}
+A native select closed, c, control|{"open":false,"value":"Banana"}
+A mx-select closed, c, control capture|{"open":false}
+A native select closed, c, control capture|{"open":false,"value":"Banana"}
+A mx-select closed, c, parent|{"open":true}
+A native select closed, c, parent|{"open":false,"value":"Banana"}
+A mx-select closed, c, document capture|{"open":false}
+A native select closed, c, document capture|{"open":false,"value":"Banana"}
+B mx-select open, Enter, none|{"before":"Cherry","active":null,"open":false,"seen":"change","asked":"Banana","focus":"s"}
+B mx-select open, Enter, control|{"before":"Cherry","active":null,"open":false,"seen":"change","asked":"Banana","focus":"s"}
+B mx-select open, Enter, control capture|{"before":"Cherry","active":"Cherry","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, Enter, parent|{"before":"Cherry","active":null,"open":false,"seen":"change","asked":"Banana","focus":"s"}
+B mx-select open, Enter, document capture|{"before":"Cherry","active":"Cherry","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, Space, none|{"before":"Cherry","active":null,"open":false,"seen":"change","asked":"Banana","focus":"s"}
+B mx-select open, Space, control|{"before":"Cherry","active":null,"open":false,"seen":"change","asked":"Banana","focus":"s"}
+B mx-select open, Space, control capture|{"before":"Cherry","active":"Cherry","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, Space, parent|{"before":"Cherry","active":null,"open":false,"seen":"change","asked":"Banana","focus":"s"}
+B mx-select open, Space, document capture|{"before":"Cherry","active":"Cherry","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, ArrowDown, none|{"before":"Cherry","active":"Date","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, ArrowDown, control|{"before":"Cherry","active":"Date","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, ArrowDown, control capture|{"before":"Cherry","active":"Cherry","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, ArrowDown, parent|{"before":"Cherry","active":"Date","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, ArrowDown, document capture|{"before":"Cherry","active":"Cherry","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, Home, none|{"before":"Cherry","active":"Apple","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, Home, control|{"before":"Cherry","active":"Apple","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, Home, control capture|{"before":"Cherry","active":"Cherry","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, Home, parent|{"before":"Cherry","active":"Apple","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, Home, document capture|{"before":"Cherry","active":"Cherry","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, a, none|{"before":"Cherry","active":"Apple","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, a, control|{"before":"Cherry","active":"Apple","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, a, control capture|{"before":"Cherry","active":"Cherry","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, a, parent|{"before":"Cherry","active":"Apple","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, a, document capture|{"before":"Cherry","active":"Cherry","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, Tab, none|{"before":"Cherry","active":null,"open":false,"seen":"change","asked":"Banana","focus":"after"}
+B mx-select open, Tab, control|{"before":"Cherry","active":null,"open":false,"seen":"change","asked":"Banana","focus":"s"}
+B mx-select open, Tab, control capture|{"before":"Cherry","active":"Cherry","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, Tab, parent|{"before":"Cherry","active":null,"open":false,"seen":"change","asked":"Banana","focus":"s"}
+B mx-select open, Tab, document capture|{"before":"Cherry","active":"Cherry","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, Escape, none|{"before":"Cherry","active":null,"open":false,"seen":"","asked":"","focus":"s"}
+B mx-select open, Escape, control|{"before":"Cherry","active":"Cherry","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, Escape, control capture|{"before":"Cherry","active":"Cherry","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, Escape, parent|{"before":"Cherry","active":"Cherry","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, Escape, document capture|{"before":"Cherry","active":"Cherry","open":true,"seen":"","asked":"","focus":"s"}
+C mx-checkbox, Space keydown, none|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-checkbox, Space keydown, control|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-checkbox, Space keydown, control capture|{"events":"","pressedWhileHeld":false}
+C mx-checkbox, Space keydown, parent|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-checkbox, Space keydown, document capture|{"events":"","pressedWhileHeld":false}
+C mx-checkbox, Space keyup, control|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-checkbox, Space keyup, control capture|{"events":"","pressedWhileHeld":true}
+C mx-checkbox, Space keyup, parent|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-checkbox, Space keyup, document capture|{"events":"","pressedWhileHeld":true}
+C mx-radio, Space keydown, none|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-radio, Space keydown, control|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-radio, Space keydown, control capture|{"events":"","pressedWhileHeld":false}
+C mx-radio, Space keydown, parent|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-radio, Space keydown, document capture|{"events":"","pressedWhileHeld":false}
+C mx-radio, Space keyup, control|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-radio, Space keyup, control capture|{"events":"","pressedWhileHeld":true}
+C mx-radio, Space keyup, parent|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-radio, Space keyup, document capture|{"events":"","pressedWhileHeld":true}
+C mx-switch, Space keydown, none|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-switch, Space keydown, control|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-switch, Space keydown, control capture|{"events":"","pressedWhileHeld":false}
+C mx-switch, Space keydown, parent|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-switch, Space keydown, document capture|{"events":"","pressedWhileHeld":false}
+C mx-switch, Space keyup, control|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-switch, Space keyup, control capture|{"events":"","pressedWhileHeld":true}
+C mx-switch, Space keyup, parent|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-switch, Space keyup, document capture|{"events":"","pressedWhileHeld":true}
+C mx-switch, Enter keydown, none|{"events":"click,input,change","pressedWhileHeld":""}
+C mx-switch, Enter keydown, control|{"events":"click,input,change","pressedWhileHeld":""}
+C mx-switch, Enter keydown, control capture|{"events":"","pressedWhileHeld":""}
+C mx-switch, Enter keydown, parent|{"events":"click,input,change","pressedWhileHeld":""}
+C mx-switch, Enter keydown, document capture|{"events":"","pressedWhileHeld":""}
+C native checkbox, Space keydown, none|{"events":"click,input,change","pressedWhileHeld":true}
+C native checkbox, Space keydown, control|{"events":"","pressedWhileHeld":false}
+C native checkbox, Space keydown, control capture|{"events":"","pressedWhileHeld":false}
+C native checkbox, Space keydown, parent|{"events":"","pressedWhileHeld":false}
+C native checkbox, Space keydown, document capture|{"events":"","pressedWhileHeld":false}
+C native checkbox, Space keyup, control|{"events":"","pressedWhileHeld":true}
+C native checkbox, Space keyup, control capture|{"events":"","pressedWhileHeld":true}
+C native checkbox, Space keyup, parent|{"events":"","pressedWhileHeld":true}
+C native checkbox, Space keyup, document capture|{"events":"","pressedWhileHeld":true}
+C native radio, Space keydown, none|{"events":"click,input,change","pressedWhileHeld":true}
+C native radio, Space keydown, control|{"events":"","pressedWhileHeld":false}
+C native radio, Space keydown, control capture|{"events":"","pressedWhileHeld":false}
+C native radio, Space keydown, parent|{"events":"","pressedWhileHeld":false}
+C native radio, Space keydown, document capture|{"events":"","pressedWhileHeld":false}
+C native radio, Space keyup, control|{"events":"","pressedWhileHeld":true}
+C native radio, Space keyup, control capture|{"events":"","pressedWhileHeld":true}
+C native radio, Space keyup, parent|{"events":"","pressedWhileHeld":true}
+C native radio, Space keyup, document capture|{"events":"","pressedWhileHeld":true}
+C native button, Space keydown, none|{"events":"click","pressedWhileHeld":true}
+C native button, Space keydown, control|{"events":"","pressedWhileHeld":false}
+C native button, Space keydown, control capture|{"events":"","pressedWhileHeld":false}
+C native button, Space keydown, parent|{"events":"","pressedWhileHeld":false}
+C native button, Space keydown, document capture|{"events":"","pressedWhileHeld":false}
+C native button, Space keyup, control|{"events":"","pressedWhileHeld":true}
+C native button, Space keyup, control capture|{"events":"","pressedWhileHeld":true}
+C native button, Space keyup, parent|{"events":"","pressedWhileHeld":true}
+C native button, Space keyup, document capture|{"events":"","pressedWhileHeld":true}
+C native button, Enter keydown, none|{"events":"click","pressedWhileHeld":""}
+C native button, Enter keydown, control|{"events":"","pressedWhileHeld":""}
+C native button, Enter keydown, control capture|{"events":"","pressedWhileHeld":""}
+C native button, Enter keydown, parent|{"events":"","pressedWhileHeld":""}
+C native button, Enter keydown, document capture|{"events":"","pressedWhileHeld":""}
+D mx-checkbox, the page cancels Space and calls click(), control|{"clicks":2}
+D mx-checkbox, the page cancels Space and calls click(), document capture|{"clicks":1}
+D mx-checkbox, the page cancels Enter and calls click(), control|{"clicks":1}
+D mx-checkbox, the page cancels Enter and calls click(), document capture|{"clicks":1}
+D mx-switch, the page cancels Space and calls click(), control|{"clicks":2}
+D mx-switch, the page cancels Space and calls click(), document capture|{"clicks":1}
+D mx-switch, the page cancels Enter and calls click(), control|{"clicks":2}
+D mx-switch, the page cancels Enter and calls click(), document capture|{"clicks":1}
+D native checkbox, the page cancels Space and calls click(), control|{"clicks":1}
+D native checkbox, the page cancels Space and calls click(), document capture|{"clicks":1}
+D native checkbox, the page cancels Enter and calls click(), control|{"clicks":1}
+D native checkbox, the page cancels Enter and calls click(), document capture|{"clicks":1}
+D native button, the page cancels Space and calls click(), control|{"clicks":1}
+D native button, the page cancels Space and calls click(), document capture|{"clicks":1}
+D native button, the page cancels Enter and calls click(), control|{"clicks":1}
+D native button, the page cancels Enter and calls click(), document capture|{"clicks":1}
+E mx-snackbar, Escape, none|{"open":false}
+E native popover, Escape, none|{"open":false}
+E mx-snackbar, Escape, action|{"open":true}
+E native popover, Escape, action|{"open":true}
+E mx-snackbar, Escape, control|{"open":false}
+E native popover, Escape, control|{"open":true}
+E mx-snackbar, Escape, control capture|{"open":true}
+E native popover, Escape, control capture|{"open":true}
+E mx-snackbar, Escape, parent|{"open":false}
+E native popover, Escape, parent|{"open":true}
+E mx-snackbar, Escape, document capture|{"open":true}
+E native popover, Escape, document capture|{"open":true}
+G mx-tabs, ArrowRight, none|{"focus":"two"}
+G mx-input-chip, Delete, none|{"removes":1}
+G mx-tabs, ArrowRight, item|{"focus":"one"}
+G mx-tabs, ArrowRight, control|{"focus":"two"}
+G mx-input-chip, Delete, control|{"removes":1}
+G mx-tabs, ArrowRight, control capture|{"focus":"one"}
+G mx-input-chip, Delete, control capture|{"removes":0}
+G mx-tabs, ArrowRight, document capture|{"focus":"one"}
+G mx-input-chip, Delete, document capture|{"removes":0}
+
+== firefox
+A mx-select closed, Enter, none|{"open":true}
+A native select closed, Enter, none|{"open":false,"value":"Banana"}
+A mx-select closed, Enter, control|{"open":true}
+A native select closed, Enter, control|{"open":false,"value":"Banana"}
+A mx-select closed, Enter, control capture|{"open":false}
+A native select closed, Enter, control capture|{"open":false,"value":"Banana"}
+A mx-select closed, Enter, parent|{"open":true}
+A native select closed, Enter, parent|{"open":false,"value":"Banana"}
+A mx-select closed, Enter, document capture|{"open":false}
+A native select closed, Enter, document capture|{"open":false,"value":"Banana"}
+A mx-select closed, Space, none|{"open":true}
+A native select closed, Space, none|{"open":true,"value":"Banana"}
+A mx-select closed, Space, control|{"open":true}
+A native select closed, Space, control|{"open":false,"value":"Banana"}
+A mx-select closed, Space, control capture|{"open":false}
+A native select closed, Space, control capture|{"open":false,"value":"Banana"}
+A mx-select closed, Space, parent|{"open":true}
+A native select closed, Space, parent|{"open":false,"value":"Banana"}
+A mx-select closed, Space, document capture|{"open":false}
+A native select closed, Space, document capture|{"open":false,"value":"Banana"}
+A mx-select closed, ArrowDown, none|{"open":true}
+A native select closed, ArrowDown, none|{"open":false,"value":"Cherry"}
+A mx-select closed, ArrowDown, control|{"open":true}
+A native select closed, ArrowDown, control|{"open":false,"value":"Banana"}
+A mx-select closed, ArrowDown, control capture|{"open":false}
+A native select closed, ArrowDown, control capture|{"open":false,"value":"Banana"}
+A mx-select closed, ArrowDown, parent|{"open":true}
+A native select closed, ArrowDown, parent|{"open":false,"value":"Banana"}
+A mx-select closed, ArrowDown, document capture|{"open":false}
+A native select closed, ArrowDown, document capture|{"open":false,"value":"Banana"}
+A mx-select closed, End, none|{"open":true}
+A native select closed, End, none|{"open":false,"value":"Date"}
+A mx-select closed, End, control|{"open":true}
+A native select closed, End, control|{"open":false,"value":"Banana"}
+A mx-select closed, End, control capture|{"open":false}
+A native select closed, End, control capture|{"open":false,"value":"Banana"}
+A mx-select closed, End, parent|{"open":true}
+A native select closed, End, parent|{"open":false,"value":"Banana"}
+A mx-select closed, End, document capture|{"open":false}
+A native select closed, End, document capture|{"open":false,"value":"Banana"}
+A mx-select closed, c, none|{"open":true}
+A native select closed, c, none|{"open":false,"value":"Cherry"}
+A mx-select closed, c, control|{"open":true}
+A native select closed, c, control|{"open":false,"value":"Banana"}
+A mx-select closed, c, control capture|{"open":false}
+A native select closed, c, control capture|{"open":false,"value":"Banana"}
+A mx-select closed, c, parent|{"open":true}
+A native select closed, c, parent|{"open":false,"value":"Banana"}
+A mx-select closed, c, document capture|{"open":false}
+A native select closed, c, document capture|{"open":false,"value":"Banana"}
+B mx-select open, Enter, none|{"before":"Cherry","active":null,"open":false,"seen":"change","asked":"Banana","focus":"s"}
+B mx-select open, Enter, control|{"before":"Cherry","active":null,"open":false,"seen":"change","asked":"Banana","focus":"s"}
+B mx-select open, Enter, control capture|{"before":"Cherry","active":"Cherry","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, Enter, parent|{"before":"Cherry","active":null,"open":false,"seen":"change","asked":"Banana","focus":"s"}
+B mx-select open, Enter, document capture|{"before":"Cherry","active":"Cherry","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, Space, none|{"before":"Cherry","active":null,"open":false,"seen":"change","asked":"Banana","focus":"s"}
+B mx-select open, Space, control|{"before":"Cherry","active":null,"open":false,"seen":"change","asked":"Banana","focus":"s"}
+B mx-select open, Space, control capture|{"before":"Cherry","active":"Cherry","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, Space, parent|{"before":"Cherry","active":null,"open":false,"seen":"change","asked":"Banana","focus":"s"}
+B mx-select open, Space, document capture|{"before":"Cherry","active":"Cherry","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, ArrowDown, none|{"before":"Cherry","active":"Date","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, ArrowDown, control|{"before":"Cherry","active":"Date","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, ArrowDown, control capture|{"before":"Cherry","active":"Cherry","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, ArrowDown, parent|{"before":"Cherry","active":"Date","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, ArrowDown, document capture|{"before":"Cherry","active":"Cherry","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, Home, none|{"before":"Cherry","active":"Apple","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, Home, control|{"before":"Cherry","active":"Apple","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, Home, control capture|{"before":"Cherry","active":"Cherry","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, Home, parent|{"before":"Cherry","active":"Apple","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, Home, document capture|{"before":"Cherry","active":"Cherry","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, a, none|{"before":"Cherry","active":"Apple","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, a, control|{"before":"Cherry","active":"Apple","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, a, control capture|{"before":"Cherry","active":"Cherry","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, a, parent|{"before":"Cherry","active":"Apple","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, a, document capture|{"before":"Cherry","active":"Cherry","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, Tab, none|{"before":"Cherry","active":null,"open":false,"seen":"change","asked":"Banana","focus":"after"}
+B mx-select open, Tab, control|{"before":"Cherry","active":null,"open":false,"seen":"change","asked":"Banana","focus":"s"}
+B mx-select open, Tab, control capture|{"before":"Cherry","active":"Cherry","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, Tab, parent|{"before":"Cherry","active":null,"open":false,"seen":"change","asked":"Banana","focus":"s"}
+B mx-select open, Tab, document capture|{"before":"Cherry","active":"Cherry","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, Escape, none|{"before":"Cherry","active":null,"open":false,"seen":"","asked":"","focus":"s"}
+B mx-select open, Escape, control|{"before":"Cherry","active":"Cherry","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, Escape, control capture|{"before":"Cherry","active":"Cherry","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, Escape, parent|{"before":"Cherry","active":"Cherry","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, Escape, document capture|{"before":"Cherry","active":"Cherry","open":true,"seen":"","asked":"","focus":"s"}
+C mx-checkbox, Space keydown, none|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-checkbox, Space keydown, control|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-checkbox, Space keydown, control capture|{"events":"","pressedWhileHeld":false}
+C mx-checkbox, Space keydown, parent|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-checkbox, Space keydown, document capture|{"events":"","pressedWhileHeld":false}
+C mx-checkbox, Space keyup, control|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-checkbox, Space keyup, control capture|{"events":"","pressedWhileHeld":true}
+C mx-checkbox, Space keyup, parent|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-checkbox, Space keyup, document capture|{"events":"","pressedWhileHeld":true}
+C mx-radio, Space keydown, none|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-radio, Space keydown, control|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-radio, Space keydown, control capture|{"events":"","pressedWhileHeld":false}
+C mx-radio, Space keydown, parent|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-radio, Space keydown, document capture|{"events":"","pressedWhileHeld":false}
+C mx-radio, Space keyup, control|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-radio, Space keyup, control capture|{"events":"","pressedWhileHeld":true}
+C mx-radio, Space keyup, parent|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-radio, Space keyup, document capture|{"events":"","pressedWhileHeld":true}
+C mx-switch, Space keydown, none|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-switch, Space keydown, control|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-switch, Space keydown, control capture|{"events":"","pressedWhileHeld":false}
+C mx-switch, Space keydown, parent|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-switch, Space keydown, document capture|{"events":"","pressedWhileHeld":false}
+C mx-switch, Space keyup, control|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-switch, Space keyup, control capture|{"events":"","pressedWhileHeld":true}
+C mx-switch, Space keyup, parent|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-switch, Space keyup, document capture|{"events":"","pressedWhileHeld":true}
+C mx-switch, Enter keydown, none|{"events":"click,input,change","pressedWhileHeld":""}
+C mx-switch, Enter keydown, control|{"events":"click,input,change","pressedWhileHeld":""}
+C mx-switch, Enter keydown, control capture|{"events":"","pressedWhileHeld":""}
+C mx-switch, Enter keydown, parent|{"events":"click,input,change","pressedWhileHeld":""}
+C mx-switch, Enter keydown, document capture|{"events":"","pressedWhileHeld":""}
+C native checkbox, Space keydown, none|{"events":"click,input,change","pressedWhileHeld":true}
+C native checkbox, Space keydown, control|{"events":"","pressedWhileHeld":false}
+C native checkbox, Space keydown, control capture|{"events":"","pressedWhileHeld":false}
+C native checkbox, Space keydown, parent|{"events":"","pressedWhileHeld":false}
+C native checkbox, Space keydown, document capture|{"events":"","pressedWhileHeld":false}
+C native checkbox, Space keyup, control|{"events":"","pressedWhileHeld":true}
+C native checkbox, Space keyup, control capture|{"events":"","pressedWhileHeld":true}
+C native checkbox, Space keyup, parent|{"events":"","pressedWhileHeld":true}
+C native checkbox, Space keyup, document capture|{"events":"","pressedWhileHeld":true}
+C native radio, Space keydown, none|{"events":"click,input,change","pressedWhileHeld":true}
+C native radio, Space keydown, control|{"events":"","pressedWhileHeld":false}
+C native radio, Space keydown, control capture|{"events":"","pressedWhileHeld":false}
+C native radio, Space keydown, parent|{"events":"","pressedWhileHeld":false}
+C native radio, Space keydown, document capture|{"events":"","pressedWhileHeld":false}
+C native radio, Space keyup, control|{"events":"","pressedWhileHeld":true}
+C native radio, Space keyup, control capture|{"events":"","pressedWhileHeld":true}
+C native radio, Space keyup, parent|{"events":"","pressedWhileHeld":true}
+C native radio, Space keyup, document capture|{"events":"","pressedWhileHeld":true}
+C native button, Space keydown, none|{"events":"click","pressedWhileHeld":false}
+C native button, Space keydown, control|{"events":"","pressedWhileHeld":false}
+C native button, Space keydown, control capture|{"events":"","pressedWhileHeld":false}
+C native button, Space keydown, parent|{"events":"","pressedWhileHeld":false}
+C native button, Space keydown, document capture|{"events":"","pressedWhileHeld":false}
+C native button, Space keyup, control|{"events":"","pressedWhileHeld":false}
+C native button, Space keyup, control capture|{"events":"","pressedWhileHeld":false}
+C native button, Space keyup, parent|{"events":"","pressedWhileHeld":false}
+C native button, Space keyup, document capture|{"events":"","pressedWhileHeld":false}
+C native button, Enter keydown, none|{"events":"click","pressedWhileHeld":""}
+C native button, Enter keydown, control|{"events":"","pressedWhileHeld":""}
+C native button, Enter keydown, control capture|{"events":"","pressedWhileHeld":""}
+C native button, Enter keydown, parent|{"events":"","pressedWhileHeld":""}
+C native button, Enter keydown, document capture|{"events":"","pressedWhileHeld":""}
+D mx-checkbox, the page cancels Space and calls click(), control|{"clicks":2}
+D mx-checkbox, the page cancels Space and calls click(), document capture|{"clicks":1}
+D mx-checkbox, the page cancels Enter and calls click(), control|{"clicks":1}
+D mx-checkbox, the page cancels Enter and calls click(), document capture|{"clicks":1}
+D mx-switch, the page cancels Space and calls click(), control|{"clicks":2}
+D mx-switch, the page cancels Space and calls click(), document capture|{"clicks":1}
+D mx-switch, the page cancels Enter and calls click(), control|{"clicks":2}
+D mx-switch, the page cancels Enter and calls click(), document capture|{"clicks":1}
+D native checkbox, the page cancels Space and calls click(), control|{"clicks":1}
+D native checkbox, the page cancels Space and calls click(), document capture|{"clicks":1}
+D native checkbox, the page cancels Enter and calls click(), control|{"clicks":1}
+D native checkbox, the page cancels Enter and calls click(), document capture|{"clicks":1}
+D native button, the page cancels Space and calls click(), control|{"clicks":1}
+D native button, the page cancels Space and calls click(), document capture|{"clicks":1}
+D native button, the page cancels Enter and calls click(), control|{"clicks":1}
+D native button, the page cancels Enter and calls click(), document capture|{"clicks":1}
+E mx-snackbar, Escape, none|{"open":false}
+E native popover, Escape, none|{"open":false}
+E mx-snackbar, Escape, action|{"open":true}
+E native popover, Escape, action|{"open":true}
+E mx-snackbar, Escape, control|{"open":false}
+E native popover, Escape, control|{"open":true}
+E mx-snackbar, Escape, control capture|{"open":true}
+E native popover, Escape, control capture|{"open":true}
+E mx-snackbar, Escape, parent|{"open":false}
+E native popover, Escape, parent|{"open":true}
+E mx-snackbar, Escape, document capture|{"open":true}
+E native popover, Escape, document capture|{"open":true}
+G mx-tabs, ArrowRight, none|{"focus":"two"}
+G mx-input-chip, Delete, none|{"removes":1}
+G mx-tabs, ArrowRight, item|{"focus":"one"}
+G mx-tabs, ArrowRight, control|{"focus":"two"}
+G mx-input-chip, Delete, control|{"removes":1}
+G mx-tabs, ArrowRight, control capture|{"focus":"one"}
+G mx-input-chip, Delete, control capture|{"removes":0}
+G mx-tabs, ArrowRight, document capture|{"focus":"one"}
+G mx-input-chip, Delete, document capture|{"removes":0}
+
+== webkit
+A mx-select closed, Enter, none|{"open":true}
+A native select closed, Enter, none|{"open":false,"value":"Banana"}
+A mx-select closed, Enter, control|{"open":true}
+A native select closed, Enter, control|{"open":false,"value":"Banana"}
+A mx-select closed, Enter, control capture|{"open":false}
+A native select closed, Enter, control capture|{"open":false,"value":"Banana"}
+A mx-select closed, Enter, parent|{"open":true}
+A native select closed, Enter, parent|{"open":false,"value":"Banana"}
+A mx-select closed, Enter, document capture|{"open":false}
+A native select closed, Enter, document capture|{"open":false,"value":"Banana"}
+A mx-select closed, Space, none|{"open":true}
+A native select closed, Space, none|{"open":false,"value":"Banana"}
+A mx-select closed, Space, control|{"open":true}
+A native select closed, Space, control|{"open":false,"value":"Banana"}
+A mx-select closed, Space, control capture|{"open":false}
+A native select closed, Space, control capture|{"open":false,"value":"Banana"}
+A mx-select closed, Space, parent|{"open":true}
+A native select closed, Space, parent|{"open":false,"value":"Banana"}
+A mx-select closed, Space, document capture|{"open":false}
+A native select closed, Space, document capture|{"open":false,"value":"Banana"}
+A mx-select closed, ArrowDown, none|{"open":true}
+A native select closed, ArrowDown, none|{"open":false,"value":"Cherry"}
+A mx-select closed, ArrowDown, control|{"open":true}
+A native select closed, ArrowDown, control|{"open":false,"value":"Banana"}
+A mx-select closed, ArrowDown, control capture|{"open":false}
+A native select closed, ArrowDown, control capture|{"open":false,"value":"Banana"}
+A mx-select closed, ArrowDown, parent|{"open":true}
+A native select closed, ArrowDown, parent|{"open":false,"value":"Banana"}
+A mx-select closed, ArrowDown, document capture|{"open":false}
+A native select closed, ArrowDown, document capture|{"open":false,"value":"Banana"}
+A mx-select closed, End, none|{"open":true}
+A native select closed, End, none|{"open":false,"value":"Date"}
+A mx-select closed, End, control|{"open":true}
+A native select closed, End, control|{"open":false,"value":"Banana"}
+A mx-select closed, End, control capture|{"open":false}
+A native select closed, End, control capture|{"open":false,"value":"Banana"}
+A mx-select closed, End, parent|{"open":true}
+A native select closed, End, parent|{"open":false,"value":"Banana"}
+A mx-select closed, End, document capture|{"open":false}
+A native select closed, End, document capture|{"open":false,"value":"Banana"}
+A mx-select closed, c, none|{"open":true}
+A native select closed, c, none|{"open":false,"value":"Cherry"}
+A mx-select closed, c, control|{"open":true}
+A native select closed, c, control|{"open":false,"value":"Banana"}
+A mx-select closed, c, control capture|{"open":false}
+A native select closed, c, control capture|{"open":false,"value":"Banana"}
+A mx-select closed, c, parent|{"open":true}
+A native select closed, c, parent|{"open":false,"value":"Banana"}
+A mx-select closed, c, document capture|{"open":false}
+A native select closed, c, document capture|{"open":false,"value":"Banana"}
+B mx-select open, Enter, none|{"before":"Cherry","active":null,"open":false,"seen":"change","asked":"Banana","focus":"s"}
+B mx-select open, Enter, control|{"before":"Cherry","active":null,"open":false,"seen":"change","asked":"Banana","focus":"s"}
+B mx-select open, Enter, control capture|{"before":"Cherry","active":"Cherry","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, Enter, parent|{"before":"Cherry","active":null,"open":false,"seen":"change","asked":"Banana","focus":"s"}
+B mx-select open, Enter, document capture|{"before":"Cherry","active":"Cherry","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, Space, none|{"before":"Cherry","active":null,"open":false,"seen":"change","asked":"Banana","focus":"s"}
+B mx-select open, Space, control|{"before":"Cherry","active":null,"open":false,"seen":"change","asked":"Banana","focus":"s"}
+B mx-select open, Space, control capture|{"before":"Cherry","active":"Cherry","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, Space, parent|{"before":"Cherry","active":null,"open":false,"seen":"change","asked":"Banana","focus":"s"}
+B mx-select open, Space, document capture|{"before":"Cherry","active":"Cherry","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, ArrowDown, none|{"before":"Cherry","active":"Date","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, ArrowDown, control|{"before":"Cherry","active":"Date","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, ArrowDown, control capture|{"before":"Cherry","active":"Cherry","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, ArrowDown, parent|{"before":"Cherry","active":"Date","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, ArrowDown, document capture|{"before":"Cherry","active":"Cherry","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, Home, none|{"before":"Cherry","active":"Apple","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, Home, control|{"before":"Cherry","active":"Apple","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, Home, control capture|{"before":"Cherry","active":"Cherry","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, Home, parent|{"before":"Cherry","active":"Apple","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, Home, document capture|{"before":"Cherry","active":"Cherry","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, a, none|{"before":"Cherry","active":"Apple","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, a, control|{"before":"Cherry","active":"Apple","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, a, control capture|{"before":"Cherry","active":"Cherry","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, a, parent|{"before":"Cherry","active":"Apple","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, a, document capture|{"before":"Cherry","active":"Cherry","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, Tab, none|{"before":"Cherry","active":null,"open":false,"seen":"change","asked":"Banana","focus":"after"}
+B mx-select open, Tab, control|{"before":"Cherry","active":null,"open":false,"seen":"change","asked":"Banana","focus":"s"}
+B mx-select open, Tab, control capture|{"before":"Cherry","active":"Cherry","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, Tab, parent|{"before":"Cherry","active":null,"open":false,"seen":"change","asked":"Banana","focus":"s"}
+B mx-select open, Tab, document capture|{"before":"Cherry","active":"Cherry","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, Escape, none|{"before":"Cherry","active":null,"open":false,"seen":"","asked":"","focus":"s"}
+B mx-select open, Escape, control|{"before":"Cherry","active":"Cherry","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, Escape, control capture|{"before":"Cherry","active":"Cherry","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, Escape, parent|{"before":"Cherry","active":"Cherry","open":true,"seen":"","asked":"","focus":"s"}
+B mx-select open, Escape, document capture|{"before":"Cherry","active":"Cherry","open":true,"seen":"","asked":"","focus":"s"}
+C mx-checkbox, Space keydown, none|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-checkbox, Space keydown, control|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-checkbox, Space keydown, control capture|{"events":"","pressedWhileHeld":false}
+C mx-checkbox, Space keydown, parent|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-checkbox, Space keydown, document capture|{"events":"","pressedWhileHeld":false}
+C mx-checkbox, Space keyup, control|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-checkbox, Space keyup, control capture|{"events":"","pressedWhileHeld":true}
+C mx-checkbox, Space keyup, parent|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-checkbox, Space keyup, document capture|{"events":"","pressedWhileHeld":true}
+C mx-radio, Space keydown, none|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-radio, Space keydown, control|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-radio, Space keydown, control capture|{"events":"","pressedWhileHeld":false}
+C mx-radio, Space keydown, parent|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-radio, Space keydown, document capture|{"events":"","pressedWhileHeld":false}
+C mx-radio, Space keyup, control|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-radio, Space keyup, control capture|{"events":"","pressedWhileHeld":true}
+C mx-radio, Space keyup, parent|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-radio, Space keyup, document capture|{"events":"","pressedWhileHeld":true}
+C mx-switch, Space keydown, none|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-switch, Space keydown, control|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-switch, Space keydown, control capture|{"events":"","pressedWhileHeld":false}
+C mx-switch, Space keydown, parent|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-switch, Space keydown, document capture|{"events":"","pressedWhileHeld":false}
+C mx-switch, Space keyup, control|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-switch, Space keyup, control capture|{"events":"","pressedWhileHeld":true}
+C mx-switch, Space keyup, parent|{"events":"click,input,change","pressedWhileHeld":true}
+C mx-switch, Space keyup, document capture|{"events":"","pressedWhileHeld":true}
+C mx-switch, Enter keydown, none|{"events":"click,input,change","pressedWhileHeld":""}
+C mx-switch, Enter keydown, control|{"events":"click,input,change","pressedWhileHeld":""}
+C mx-switch, Enter keydown, control capture|{"events":"","pressedWhileHeld":""}
+C mx-switch, Enter keydown, parent|{"events":"click,input,change","pressedWhileHeld":""}
+C mx-switch, Enter keydown, document capture|{"events":"","pressedWhileHeld":""}
+C native checkbox, Space keydown, none|{"events":"click,input,change","pressedWhileHeld":true}
+C native checkbox, Space keydown, control|{"events":"","pressedWhileHeld":false}
+C native checkbox, Space keydown, control capture|{"events":"","pressedWhileHeld":false}
+C native checkbox, Space keydown, parent|{"events":"","pressedWhileHeld":false}
+C native checkbox, Space keydown, document capture|{"events":"","pressedWhileHeld":false}
+C native checkbox, Space keyup, control|{"events":"","pressedWhileHeld":true}
+C native checkbox, Space keyup, control capture|{"events":"","pressedWhileHeld":true}
+C native checkbox, Space keyup, parent|{"events":"","pressedWhileHeld":true}
+C native checkbox, Space keyup, document capture|{"events":"","pressedWhileHeld":true}
+C native radio, Space keydown, none|{"events":"click,input,change","pressedWhileHeld":true}
+C native radio, Space keydown, control|{"events":"","pressedWhileHeld":false}
+C native radio, Space keydown, control capture|{"events":"","pressedWhileHeld":false}
+C native radio, Space keydown, parent|{"events":"","pressedWhileHeld":false}
+C native radio, Space keydown, document capture|{"events":"","pressedWhileHeld":false}
+C native radio, Space keyup, control|{"events":"","pressedWhileHeld":true}
+C native radio, Space keyup, control capture|{"events":"","pressedWhileHeld":true}
+C native radio, Space keyup, parent|{"events":"","pressedWhileHeld":true}
+C native radio, Space keyup, document capture|{"events":"","pressedWhileHeld":true}
+C native button, Space keydown, none|{"events":"click","pressedWhileHeld":true}
+C native button, Space keydown, control|{"events":"","pressedWhileHeld":false}
+C native button, Space keydown, control capture|{"events":"","pressedWhileHeld":false}
+C native button, Space keydown, parent|{"events":"","pressedWhileHeld":false}
+C native button, Space keydown, document capture|{"events":"","pressedWhileHeld":false}
+C native button, Space keyup, control|{"events":"","pressedWhileHeld":true}
+C native button, Space keyup, control capture|{"events":"","pressedWhileHeld":true}
+C native button, Space keyup, parent|{"events":"","pressedWhileHeld":true}
+C native button, Space keyup, document capture|{"events":"","pressedWhileHeld":true}
+C native button, Enter keydown, none|{"events":"click","pressedWhileHeld":""}
+C native button, Enter keydown, control|{"events":"","pressedWhileHeld":""}
+C native button, Enter keydown, control capture|{"events":"","pressedWhileHeld":""}
+C native button, Enter keydown, parent|{"events":"","pressedWhileHeld":""}
+C native button, Enter keydown, document capture|{"events":"","pressedWhileHeld":""}
+D mx-checkbox, the page cancels Space and calls click(), control|{"clicks":2}
+D mx-checkbox, the page cancels Space and calls click(), document capture|{"clicks":1}
+D mx-checkbox, the page cancels Enter and calls click(), control|{"clicks":1}
+D mx-checkbox, the page cancels Enter and calls click(), document capture|{"clicks":1}
+D mx-switch, the page cancels Space and calls click(), control|{"clicks":2}
+D mx-switch, the page cancels Space and calls click(), document capture|{"clicks":1}
+D mx-switch, the page cancels Enter and calls click(), control|{"clicks":2}
+D mx-switch, the page cancels Enter and calls click(), document capture|{"clicks":1}
+D native checkbox, the page cancels Space and calls click(), control|{"clicks":1}
+D native checkbox, the page cancels Space and calls click(), document capture|{"clicks":1}
+D native checkbox, the page cancels Enter and calls click(), control|{"clicks":1}
+D native checkbox, the page cancels Enter and calls click(), document capture|{"clicks":1}
+D native button, the page cancels Space and calls click(), control|{"clicks":1}
+D native button, the page cancels Space and calls click(), document capture|{"clicks":1}
+D native button, the page cancels Enter and calls click(), control|{"clicks":1}
+D native button, the page cancels Enter and calls click(), document capture|{"clicks":1}
+E mx-snackbar, Escape, none|{"open":false}
+E native popover, Escape, none|{"open":false}
+E mx-snackbar, Escape, action|{"open":true}
+E native popover, Escape, action|{"open":true}
+E mx-snackbar, Escape, control|{"open":false}
+E native popover, Escape, control|{"open":true}
+E mx-snackbar, Escape, control capture|{"open":true}
+E native popover, Escape, control capture|{"open":true}
+E mx-snackbar, Escape, parent|{"open":false}
+E native popover, Escape, parent|{"open":true}
+E mx-snackbar, Escape, document capture|{"open":true}
+E native popover, Escape, document capture|{"open":true}
+G mx-tabs, ArrowRight, none|{"focus":"two"}
+G mx-input-chip, Delete, none|{"removes":1}
+G mx-tabs, ArrowRight, item|{"focus":"one"}
+G mx-tabs, ArrowRight, control|{"focus":"two"}
+G mx-input-chip, Delete, control|{"removes":1}
+G mx-tabs, ArrowRight, control capture|{"focus":"one"}
+G mx-input-chip, Delete, control capture|{"removes":0}
+G mx-tabs, ArrowRight, document capture|{"focus":"one"}
+G mx-input-chip, Delete, document capture|{"removes":0}
+
+#### unit, F
+== chromium
+F mx-button, Space held, none|{"press":1,"active":true,"clicks":1}
+F mx-list-button-item, Space held, none|{"press":1,"active":true,"clicks":1}
+F mx-carousel-button-item, Space held, none|{"press":1,"active":true,"clicks":1}
+F native button, Space held, none|{"press":0,"active":true,"clicks":1}
+F mx-button, Space held, control|{"press":1,"active":false,"clicks":0}
+F mx-list-button-item, Space held, control|{"press":1,"active":false,"clicks":0}
+F mx-carousel-button-item, Space held, control|{"press":1,"active":false,"clicks":0}
+F native button, Space held, control|{"press":0,"active":false,"clicks":0}
+F mx-button, Space held, control capture|{"press":1,"active":false,"clicks":0}
+F mx-list-button-item, Space held, control capture|{"press":1,"active":false,"clicks":0}
+F mx-carousel-button-item, Space held, control capture|{"press":1,"active":false,"clicks":0}
+F native button, Space held, control capture|{"press":0,"active":false,"clicks":0}
+F mx-button, Space held, parent|{"press":1,"active":false,"clicks":0}
+F mx-list-button-item, Space held, parent|{"press":1,"active":false,"clicks":0}
+F mx-carousel-button-item, Space held, parent|{"press":1,"active":false,"clicks":0}
+F native button, Space held, parent|{"press":0,"active":false,"clicks":0}
+F mx-button, Space held, document capture|{"press":1,"active":false,"clicks":0}
+F mx-list-button-item, Space held, document capture|{"press":1,"active":false,"clicks":0}
+F mx-carousel-button-item, Space held, document capture|{"press":1,"active":false,"clicks":0}
+F native button, Space held, document capture|{"press":0,"active":false,"clicks":0}
+
+== firefox
+F mx-button, Space held, none|{"press":1,"active":false,"clicks":1}
+F mx-list-button-item, Space held, none|{"press":1,"active":false,"clicks":1}
+F mx-carousel-button-item, Space held, none|{"press":1,"active":false,"clicks":1}
+F native button, Space held, none|{"press":0,"active":false,"clicks":1}
+F mx-button, Space held, control|{"press":1,"active":false,"clicks":0}
+F mx-list-button-item, Space held, control|{"press":1,"active":false,"clicks":0}
+F mx-carousel-button-item, Space held, control|{"press":1,"active":false,"clicks":0}
+F native button, Space held, control|{"press":0,"active":false,"clicks":0}
+F mx-button, Space held, control capture|{"press":1,"active":false,"clicks":0}
+F mx-list-button-item, Space held, control capture|{"press":1,"active":false,"clicks":0}
+F mx-carousel-button-item, Space held, control capture|{"press":1,"active":false,"clicks":0}
+F native button, Space held, control capture|{"press":0,"active":false,"clicks":0}
+F mx-button, Space held, parent|{"press":1,"active":false,"clicks":0}
+F mx-list-button-item, Space held, parent|{"press":1,"active":false,"clicks":0}
+F mx-carousel-button-item, Space held, parent|{"press":1,"active":false,"clicks":0}
+F native button, Space held, parent|{"press":0,"active":false,"clicks":0}
+F mx-button, Space held, document capture|{"press":1,"active":false,"clicks":0}
+F mx-list-button-item, Space held, document capture|{"press":1,"active":false,"clicks":0}
+F mx-carousel-button-item, Space held, document capture|{"press":1,"active":false,"clicks":0}
+F native button, Space held, document capture|{"press":0,"active":false,"clicks":0}
+
+== webkit
+F mx-button, Space held, none|{"press":1,"active":true,"clicks":1}
+F mx-list-button-item, Space held, none|{"press":1,"active":true,"clicks":1}
+F mx-carousel-button-item, Space held, none|{"press":1,"active":true,"clicks":1}
+F native button, Space held, none|{"press":0,"active":true,"clicks":1}
+F mx-button, Space held, control|{"press":1,"active":false,"clicks":0}
+F mx-list-button-item, Space held, control|{"press":1,"active":false,"clicks":0}
+F mx-carousel-button-item, Space held, control|{"press":1,"active":false,"clicks":0}
+F native button, Space held, control|{"press":0,"active":false,"clicks":0}
+F mx-button, Space held, control capture|{"press":1,"active":false,"clicks":0}
+F mx-list-button-item, Space held, control capture|{"press":1,"active":false,"clicks":0}
+F mx-carousel-button-item, Space held, control capture|{"press":1,"active":false,"clicks":0}
+F native button, Space held, control capture|{"press":0,"active":false,"clicks":0}
+F mx-button, Space held, parent|{"press":1,"active":false,"clicks":0}
+F mx-list-button-item, Space held, parent|{"press":1,"active":false,"clicks":0}
+F mx-carousel-button-item, Space held, parent|{"press":1,"active":false,"clicks":0}
+F native button, Space held, parent|{"press":0,"active":false,"clicks":0}
+F mx-button, Space held, document capture|{"press":1,"active":false,"clicks":0}
+F mx-list-button-item, Space held, document capture|{"press":1,"active":false,"clicks":0}
+F mx-carousel-button-item, Space held, document capture|{"press":1,"active":false,"clicks":0}
+F native button, Space held, document capture|{"press":0,"active":false,"clicks":0}
+
+#### trial, F
+== chromium
+F mx-button, Space held, none|{"press":1,"active":true,"clicks":1}
+F mx-list-button-item, Space held, none|{"press":1,"active":true,"clicks":1}
+F mx-carousel-button-item, Space held, none|{"press":1,"active":true,"clicks":1}
+F native button, Space held, none|{"press":0,"active":true,"clicks":1}
+F mx-button, Space held, control|{"press":0,"active":false,"clicks":0}
+F mx-list-button-item, Space held, control|{"press":0,"active":false,"clicks":0}
+F mx-carousel-button-item, Space held, control|{"press":0,"active":false,"clicks":0}
+F native button, Space held, control|{"press":0,"active":false,"clicks":0}
+F mx-button, Space held, control capture|{"press":0,"active":false,"clicks":0}
+F mx-list-button-item, Space held, control capture|{"press":0,"active":false,"clicks":0}
+F mx-carousel-button-item, Space held, control capture|{"press":0,"active":false,"clicks":0}
+F native button, Space held, control capture|{"press":0,"active":false,"clicks":0}
+F mx-button, Space held, parent|{"press":0,"active":false,"clicks":0}
+F mx-list-button-item, Space held, parent|{"press":0,"active":false,"clicks":0}
+F mx-carousel-button-item, Space held, parent|{"press":0,"active":false,"clicks":0}
+F native button, Space held, parent|{"press":0,"active":false,"clicks":0}
+F mx-button, Space held, document capture|{"press":0,"active":false,"clicks":0}
+F mx-list-button-item, Space held, document capture|{"press":0,"active":false,"clicks":0}
+F mx-carousel-button-item, Space held, document capture|{"press":0,"active":false,"clicks":0}
+F native button, Space held, document capture|{"press":0,"active":false,"clicks":0}
+
+== firefox
+F mx-button, Space held, none|{"press":1,"active":false,"clicks":1}
+F mx-list-button-item, Space held, none|{"press":1,"active":false,"clicks":1}
+F mx-carousel-button-item, Space held, none|{"press":1,"active":false,"clicks":1}
+F native button, Space held, none|{"press":0,"active":false,"clicks":1}
+F mx-button, Space held, control|{"press":0,"active":false,"clicks":0}
+F mx-list-button-item, Space held, control|{"press":0,"active":false,"clicks":0}
+F mx-carousel-button-item, Space held, control|{"press":0,"active":false,"clicks":0}
+F native button, Space held, control|{"press":0,"active":false,"clicks":0}
+F mx-button, Space held, control capture|{"press":0,"active":false,"clicks":0}
+F mx-list-button-item, Space held, control capture|{"press":0,"active":false,"clicks":0}
+F mx-carousel-button-item, Space held, control capture|{"press":0,"active":false,"clicks":0}
+F native button, Space held, control capture|{"press":0,"active":false,"clicks":0}
+F mx-button, Space held, parent|{"press":0,"active":false,"clicks":0}
+F mx-list-button-item, Space held, parent|{"press":0,"active":false,"clicks":0}
+F mx-carousel-button-item, Space held, parent|{"press":0,"active":false,"clicks":0}
+F native button, Space held, parent|{"press":0,"active":false,"clicks":0}
+F mx-button, Space held, document capture|{"press":0,"active":false,"clicks":0}
+F mx-list-button-item, Space held, document capture|{"press":0,"active":false,"clicks":0}
+F mx-carousel-button-item, Space held, document capture|{"press":0,"active":false,"clicks":0}
+F native button, Space held, document capture|{"press":0,"active":false,"clicks":0}
+
+== webkit
+F mx-button, Space held, none|{"press":1,"active":true,"clicks":1}
+F mx-list-button-item, Space held, none|{"press":1,"active":true,"clicks":1}
+F mx-carousel-button-item, Space held, none|{"press":1,"active":true,"clicks":1}
+F native button, Space held, none|{"press":0,"active":true,"clicks":1}
+F mx-button, Space held, control|{"press":0,"active":false,"clicks":0}
+F mx-list-button-item, Space held, control|{"press":0,"active":false,"clicks":0}
+F mx-carousel-button-item, Space held, control|{"press":0.002795,"active":false,"clicks":0}
+F native button, Space held, control|{"press":0,"active":false,"clicks":0}
+F mx-button, Space held, control capture|{"press":0,"active":false,"clicks":0}
+F mx-list-button-item, Space held, control capture|{"press":0,"active":false,"clicks":0}
+F mx-carousel-button-item, Space held, control capture|{"press":0,"active":false,"clicks":0}
+F native button, Space held, control capture|{"press":0,"active":false,"clicks":0}
+F mx-button, Space held, parent|{"press":0,"active":false,"clicks":0}
+F mx-list-button-item, Space held, parent|{"press":0,"active":false,"clicks":0}
+F mx-carousel-button-item, Space held, parent|{"press":0,"active":false,"clicks":0}
+F native button, Space held, parent|{"press":0,"active":false,"clicks":0}
+F mx-button, Space held, document capture|{"press":0,"active":false,"clicks":0}
+F mx-list-button-item, Space held, document capture|{"press":0,"active":false,"clicks":0}
+F mx-carousel-button-item, Space held, document capture|{"press":0,"active":false,"clicks":0}
+F native button, Space held, document capture|{"press":0,"active":false,"clicks":0}
+
+#### H, read last, with the trial in place, which does not touch the dialog
+== chromium
+H mx-dialog, Escape, none|{"open":false}
+H mx-dialog, Escape, control|{"open":true}
+H mx-dialog, Escape, control capture|{"open":true}
+H mx-dialog, Escape, document capture|{"open":true}
+== firefox
+H mx-dialog, Escape, none|{"open":false}
+H mx-dialog, Escape, control|{"open":true}
+H mx-dialog, Escape, control capture|{"open":true}
+H mx-dialog, Escape, document capture|{"open":true}
+== webkit
+H mx-dialog, Escape, none|{"open":false}
+H mx-dialog, Escape, control|{"open":true}
+H mx-dialog, Escape, control capture|{"open":true}
+H mx-dialog, Escape, document capture|{"open":true}

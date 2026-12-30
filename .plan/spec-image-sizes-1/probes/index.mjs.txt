@@ -1,0 +1,11 @@
+
+import { createRequire } from 'node:module';
+const require = createRequire('/workspaces/worktrees/i/packages/site/package.json');
+const { chromium } = require('playwright');
+const b = await chromium.launch();
+const c = await b.newContext({viewport:{width:1920,height:1000}}); const p = await c.newPage();
+await p.goto('https://m3.material.io/components',{waitUntil:'domcontentloaded',timeout:60000}); await p.waitForTimeout(6000);
+for (let i=0;i<30;i++){ await p.mouse.move(900,500); await p.mouse.wheel(0,800); await p.waitForTimeout(200);} await p.waitForTimeout(2000);
+const m = await p.evaluate(()=>{ const out={}; const walk=(root)=>{ for (const e of root.querySelectorAll('*')) { if (e.tagName==='IMG'||e.tagName==='PICTURE'||e.tagName==='VIDEO') {const k=e.tagName+':'+(e.naturalWidth||e.videoWidth||0)+'→'+Math.round(e.getBoundingClientRect().width); out[k]=(out[k]||0)+1;} const bg=getComputedStyle(e).backgroundImage; if (bg&&bg.startsWith('url')) {const k='bg→'+Math.round(e.getBoundingClientRect().width); out[k]=(out[k]||0)+1;} if (e.shadowRoot) walk(e.shadowRoot);} }; walk(document); return out; });
+console.log(JSON.stringify(m));
+await b.close();

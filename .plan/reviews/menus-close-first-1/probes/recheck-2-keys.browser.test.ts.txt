@@ -1,0 +1,47 @@
+// The reviewer's probe for the second recheck of #1268 at 47b8c5788. It asserts nothing.
+import { it } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import '../../src/menu/menu.ts';
+import { nextFrame, settleAnimations } from '../browser.ts';
+const out = (n: string, v: unknown) => console.log('PROBE|' + server.browser + '|' + n + '|' + JSON.stringify(v));
+const task = async (ms = 0) => { await new Promise((r) => { setTimeout(r, ms); }); };
+const ITEMS = '<mx-menu-item id="one">One</mx-menu-item><mx-menu-item id="two">Two</mx-menu-item><mx-menu-item id="three">Other</mx-menu-item>';
+async function build(keepopen: boolean, wrapped: boolean) {
+  document.body.innerHTML = '<div style="position:absolute;top:100px;left:200px"><button id="opener">M</button><div id="wrap"></div></div>';
+  const wrap = document.querySelector<HTMLElement>('#wrap')!;
+  const menuHtml = (inner: string) => '<mx-menu id="list" aria-label="M">' + inner + '</mx-menu>';
+  let list: HTMLElement;
+  if (wrapped) { wrap.innerHTML = ITEMS; const root = wrap.attachShadow({ mode: 'open' }); root.innerHTML = menuHtml('<slot></slot>'); list = root.querySelector<HTMLElement>('#list')!; }
+  else { wrap.innerHTML = menuHtml(ITEMS); list = wrap.querySelector<HTMLElement>('#list')!; }
+  await nextFrame(); await task(30);
+  const two = document.querySelector<HTMLElement>('#two')!; two.toggleAttribute('keepopen', keepopen);
+  document.querySelector<HTMLElement>('#opener')!.focus(); list.showPopover(); await nextFrame(); await task(30); await settleAnimations(list); await nextFrame(); two.focus();
+  let clicks = 0; two.addEventListener('click', () => { clicks++; });
+  return { list, two, wrap, clicks: () => clicks };
+}
+const state = (f: { list: HTMLElement; clicks: () => number }) => ({ clicks: f.clicks(), open: f.list.matches(':popover-open'), focus: document.activeElement!.id || 'nothing' });
+// Q. A canceling listener in places that the readings leave out.
+for (const wrapped of [false, true]) for (const place of ['item', 'menu capture', 'wrapper capture', 'wrapper']) for (const key of ['{Enter}', ' ', '{ArrowDown}']) for (const act of ['click()', 'nothing'])
+  it('Q ' + [wrapped, place, key, act].join(), async () => {
+    const f = await build(true, wrapped);
+    (place === 'item' ? f.two : place === 'menu capture' ? f.list : f.wrap).addEventListener('keydown', (e) => { e.preventDefault(); if (act === 'click()') f.two.click(); }, { capture: place.endsWith('capture') });
+    await userEvent.keyboard(key); await task(60);
+    out('Q keepopen, ' + [wrapped ? 'passed on' : 'own', place, key === ' ' ? 'Space' : key.replace(/[{}]/g, ''), act, 'canceled'].join(', '), state(f));
+  });
+// R. A canceled letter isn't typed text, so a Space right after it activates the item. Without the cancellation the Space is typed.
+for (const cancel of [true, false]) it('R ' + cancel, async () => {
+  const f = await build(true, false); f.two.addEventListener('keydown', (e) => { if (cancel && e.key === 't') e.preventDefault(); });
+  await userEvent.keyboard('t '); await task(60); out('R t then Space, t ' + (cancel ? 'canceled' : 'not canceled'), state(f));
+});
+// T. A canceled key leaves the next one alone, and the menu's other keys and ways to close work.
+it('T', async () => {
+  const f = await build(true, false); let n = 0; f.two.addEventListener('keydown', (e) => { if (n++ === 0) e.preventDefault(); });
+  await userEvent.keyboard('{Enter}'); const a = state(f); await userEvent.keyboard('{Enter}'); const b = state(f); await userEvent.keyboard('{ArrowDown}'); const c = state(f); await userEvent.keyboard('{Escape}'); await task(60);
+  out('T Enter canceled, Enter, ArrowDown, Escape', [a, b, c, state(f)]);
+});
+// U. A held key whose listener cancels each keydown and clicks at the first.
+for (const key of ['Enter', ' ']) it('U ' + key, { tags: ['playwright'] }, async () => {
+  const f = await build(true, false); f.two.addEventListener('keydown', (e) => { e.preventDefault(); if (!e.repeat) f.two.click(); });
+  await commands.keyPress(key); await commands.keyPress(key); await commands.keyPress(key); await commands.keyRelease(key); await task(60);
+  out('U held ' + (key === ' ' ? 'Space' : key) + ', each canceled, clicked at the first', state(f));
+});

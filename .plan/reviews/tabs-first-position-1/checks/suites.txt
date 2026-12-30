@@ -1,0 +1,30 @@
+The report's 15 files, unmutated, at 57e475cfd, 2026-12-28, one engine at a time, load average about 25.
+
+chromium:  Test Files 15 passed (15)  Tests 1382 passed (1382) 
+firefox:  Test Files 14 passed | 1 skipped (15)  Tests 1191 passed | 191 skipped (1382) 
+webkit:  Test Files 1 failed | 13 passed | 1 skipped (15)  Tests 1 failed | 1185 passed | 196 skipped (1382) 
+
+The row that failed in WebKit:
+ FAIL  |browser/webkit (webkit)| tests/tabs/tabs.browser.test.ts:461 > the first frame of a scrollable mx-link-tabs > should show a selected tab that the page appends in the task in which it selected another and left it
+AssertionError: expected [ +0, 721 ] to deeply equal [ +0, +0 ]
+- Expected
++ Received
+  [
+    0,
+-   0,
++   721,
+  ]
+ ❯ tests/tabs/tabs.browser.test.ts:476:34
+    474|       await resizeObserved();
+    475|
+    476|       expect(cutOf(tabs, added)).toEqual([0, 0]);
+       |                                  ^
+    477|     });
+
+packages/site: tests/rows/snapshot-fixture.node.test.ts -t 1173, with material-x built from 57e475cfd
+== chromium
+      Tests  6 passed | 54 skipped (60)
+== firefox
+      Tests  6 passed | 54 skipped (60)
+== webkit
+      Tests  6 passed | 54 skipped (60)

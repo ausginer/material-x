@@ -9,9 +9,9 @@ export type Project = Readonly<{
   shape: string;
   swatch: Readonly<{
     /**
-     * The side of the shape's box, in px. The swatches are 56px apart, and a
-     * shape reaches past its box as it turns, by up to a fifth of the side for
-     * `cookie-4-sided`. The line around the shape adds 3px to the side.
+     * The side of the shape's box, in px, with the swatch's line and gap in it.
+     * The swatches are 56px apart, and a shape reaches past its box as it
+     * turns, by up to a fifth of the side for `cookie-4-sided`.
      */
     size: number;
     /** A turn that keeps the form of the shape's outline, in degrees. */

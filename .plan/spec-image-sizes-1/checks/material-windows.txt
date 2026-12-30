@@ -1,0 +1,12 @@
+Read 2026-12-29 by the architect, with probes/widths.mjs.txt, in Chromium.
+m3.material.io/components/cards/guidelines at four window widths: each image's file width → its drawn width, with count.
+Then the width of the article of https://ydinjs.ausginer.com/material-x/spec/components/cards/ in the same window.
+
+1280 material {"2048→1016":3,"1352→671":16,"656→325":16} site article 864
+1440 material {"2048→944":3,"1352→623":16,"656→301":16} site article 1024
+1920 material {"2048→1024":3,"1352→676":16,"656→328":16} site article 1152
+2560 material {"2048→1024":3,"1352→676":16,"656→328":16} site article 1792
+
+Material's content is 1024px at its widest, from a window of 1920px; there its cells are 328, 676 and 1024, half the files.
+At 1440 its navigation drawer leaves 944px, and at 1280 1016px.
+The site's article is wider than 1024px from about 1500px, and 1792px at 2560.

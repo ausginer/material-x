@@ -1,0 +1,173 @@
+The live site after the deployment of #1270 (2c1e243f7, run 52828288308, job deploy, completed 2026-12-30T20:01:25Z)
+
+"ok" for a page that moved: the address answers 200 with the redirect page, whose canonical address, script,
+refresh and link name the right address, and that address answers 200 with no redirect. "ok" for any other
+address: it answers 200 at the same path at the new domain and isn't a redirect page.
+
+# Read 2026-12-30T20:19:59.969Z with curl 8.14.1
+
+## The 117 addresses of the fixture
+ok   https://ausginer.github.io/material-x/  1 redirect(s) -> https://ydinjs.ausginer.com/ 200, names https://ydinjs.ausginer.com/material-x/ 200
+ok   https://ausginer.github.io/material-x/api/  1 redirect(s) -> https://ydinjs.ausginer.com/api/ 200
+ok   https://ausginer.github.io/material-x/components/  1 redirect(s) -> https://ydinjs.ausginer.com/components/ 200, names https://ydinjs.ausginer.com/material-x/components/ 200
+ok   https://ausginer.github.io/material-x/components/app-bars/  1 redirect(s) -> https://ydinjs.ausginer.com/components/app-bars/ 200, names https://ydinjs.ausginer.com/material-x/components/app-bars/ 200
+ok   https://ausginer.github.io/material-x/components/badges/  1 redirect(s) -> https://ydinjs.ausginer.com/components/badges/ 200, names https://ydinjs.ausginer.com/material-x/components/badges/ 200
+ok   https://ausginer.github.io/material-x/components/bottom-sheets/  1 redirect(s) -> https://ydinjs.ausginer.com/components/bottom-sheets/ 200, names https://ydinjs.ausginer.com/material-x/components/bottom-sheets/ 200
+ok   https://ausginer.github.io/material-x/components/button-groups/  1 redirect(s) -> https://ydinjs.ausginer.com/components/button-groups/ 200, names https://ydinjs.ausginer.com/material-x/components/button-groups/ 200
+ok   https://ausginer.github.io/material-x/components/buttons/  1 redirect(s) -> https://ydinjs.ausginer.com/components/buttons/ 200, names https://ydinjs.ausginer.com/material-x/components/buttons/ 200
+ok   https://ausginer.github.io/material-x/components/cards/  1 redirect(s) -> https://ydinjs.ausginer.com/components/cards/ 200, names https://ydinjs.ausginer.com/material-x/components/cards/ 200
+ok   https://ausginer.github.io/material-x/components/carousel/  1 redirect(s) -> https://ydinjs.ausginer.com/components/carousel/ 200, names https://ydinjs.ausginer.com/material-x/components/carousel/ 200
+ok   https://ausginer.github.io/material-x/components/checkbox/  1 redirect(s) -> https://ydinjs.ausginer.com/components/checkbox/ 200, names https://ydinjs.ausginer.com/material-x/components/checkbox/ 200
+ok   https://ausginer.github.io/material-x/components/chips/  1 redirect(s) -> https://ydinjs.ausginer.com/components/chips/ 200, names https://ydinjs.ausginer.com/material-x/components/chips/ 200
+ok   https://ausginer.github.io/material-x/components/dialogs/  1 redirect(s) -> https://ydinjs.ausginer.com/components/dialogs/ 200, names https://ydinjs.ausginer.com/material-x/components/dialogs/ 200
+ok   https://ausginer.github.io/material-x/components/divider/  1 redirect(s) -> https://ydinjs.ausginer.com/components/divider/ 200, names https://ydinjs.ausginer.com/material-x/components/divider/ 200
+ok   https://ausginer.github.io/material-x/components/extended-fab/  1 redirect(s) -> https://ydinjs.ausginer.com/components/extended-fab/ 200, names https://ydinjs.ausginer.com/material-x/components/extended-fab/ 200
+ok   https://ausginer.github.io/material-x/components/fab-menu/  1 redirect(s) -> https://ydinjs.ausginer.com/components/fab-menu/ 200, names https://ydinjs.ausginer.com/material-x/components/fab-menu/ 200
+ok   https://ausginer.github.io/material-x/components/floating-action-button/  1 redirect(s) -> https://ydinjs.ausginer.com/components/floating-action-button/ 200, names https://ydinjs.ausginer.com/material-x/components/floating-action-button/ 200
+ok   https://ausginer.github.io/material-x/components/icon-buttons/  1 redirect(s) -> https://ydinjs.ausginer.com/components/icon-buttons/ 200, names https://ydinjs.ausginer.com/material-x/components/icon-buttons/ 200
+ok   https://ausginer.github.io/material-x/components/lists/  1 redirect(s) -> https://ydinjs.ausginer.com/components/lists/ 200, names https://ydinjs.ausginer.com/material-x/components/lists/ 200
+ok   https://ausginer.github.io/material-x/components/loading-indicator/  1 redirect(s) -> https://ydinjs.ausginer.com/components/loading-indicator/ 200, names https://ydinjs.ausginer.com/material-x/components/loading-indicator/ 200
+ok   https://ausginer.github.io/material-x/components/menus/  1 redirect(s) -> https://ydinjs.ausginer.com/components/menus/ 200, names https://ydinjs.ausginer.com/material-x/components/menus/ 200
+ok   https://ausginer.github.io/material-x/components/navigation-bar/  1 redirect(s) -> https://ydinjs.ausginer.com/components/navigation-bar/ 200, names https://ydinjs.ausginer.com/material-x/components/navigation-bar/ 200
+ok   https://ausginer.github.io/material-x/components/navigation-rail/  1 redirect(s) -> https://ydinjs.ausginer.com/components/navigation-rail/ 200, names https://ydinjs.ausginer.com/material-x/components/navigation-rail/ 200
+ok   https://ausginer.github.io/material-x/components/progress-indicators/  1 redirect(s) -> https://ydinjs.ausginer.com/components/progress-indicators/ 200, names https://ydinjs.ausginer.com/material-x/components/progress-indicators/ 200
+ok   https://ausginer.github.io/material-x/components/radio-button/  1 redirect(s) -> https://ydinjs.ausginer.com/components/radio-button/ 200, names https://ydinjs.ausginer.com/material-x/components/radio-button/ 200
+ok   https://ausginer.github.io/material-x/components/search/  1 redirect(s) -> https://ydinjs.ausginer.com/components/search/ 200, names https://ydinjs.ausginer.com/material-x/components/search/ 200
+ok   https://ausginer.github.io/material-x/components/side-sheets/  1 redirect(s) -> https://ydinjs.ausginer.com/components/side-sheets/ 200, names https://ydinjs.ausginer.com/material-x/components/side-sheets/ 200
+ok   https://ausginer.github.io/material-x/components/sliders/  1 redirect(s) -> https://ydinjs.ausginer.com/components/sliders/ 200, names https://ydinjs.ausginer.com/material-x/components/sliders/ 200
+ok   https://ausginer.github.io/material-x/components/snackbar/  1 redirect(s) -> https://ydinjs.ausginer.com/components/snackbar/ 200, names https://ydinjs.ausginer.com/material-x/components/snackbar/ 200
+ok   https://ausginer.github.io/material-x/components/split-button/  1 redirect(s) -> https://ydinjs.ausginer.com/components/split-button/ 200, names https://ydinjs.ausginer.com/material-x/components/split-button/ 200
+ok   https://ausginer.github.io/material-x/components/switch/  1 redirect(s) -> https://ydinjs.ausginer.com/components/switch/ 200, names https://ydinjs.ausginer.com/material-x/components/switch/ 200
+ok   https://ausginer.github.io/material-x/components/tabs/  1 redirect(s) -> https://ydinjs.ausginer.com/components/tabs/ 200, names https://ydinjs.ausginer.com/material-x/components/tabs/ 200
+ok   https://ausginer.github.io/material-x/components/text-fields/  1 redirect(s) -> https://ydinjs.ausginer.com/components/text-fields/ 200, names https://ydinjs.ausginer.com/material-x/components/text-fields/ 200
+ok   https://ausginer.github.io/material-x/components/toolbars/  1 redirect(s) -> https://ydinjs.ausginer.com/components/toolbars/ 200, names https://ydinjs.ausginer.com/material-x/components/toolbars/ 200
+ok   https://ausginer.github.io/material-x/components/tooltips/  1 redirect(s) -> https://ydinjs.ausginer.com/components/tooltips/ 200, names https://ydinjs.ausginer.com/material-x/components/tooltips/ 200
+ok   https://ausginer.github.io/material-x/get-started/  1 redirect(s) -> https://ydinjs.ausginer.com/get-started/ 200, names https://ydinjs.ausginer.com/material-x/get-started/ 200
+ok   https://ausginer.github.io/material-x/roadmap/  1 redirect(s) -> https://ydinjs.ausginer.com/roadmap/ 200
+ok   https://ausginer.github.io/material-x/spec/  1 redirect(s) -> https://ydinjs.ausginer.com/spec/ 200, names https://ydinjs.ausginer.com/material-x/spec/ 200
+ok   https://ausginer.github.io/material-x/spec/components/  1 redirect(s) -> https://ydinjs.ausginer.com/spec/components/ 200, names https://ydinjs.ausginer.com/material-x/spec/components/ 200
+ok   https://ausginer.github.io/material-x/spec/components/all-buttons/  1 redirect(s) -> https://ydinjs.ausginer.com/spec/components/all-buttons/ 200, names https://ydinjs.ausginer.com/material-x/spec/components/all-buttons/ 200
+ok   https://ausginer.github.io/material-x/spec/components/app-bars/  1 redirect(s) -> https://ydinjs.ausginer.com/spec/components/app-bars/ 200, names https://ydinjs.ausginer.com/material-x/spec/components/app-bars/ 200
+ok   https://ausginer.github.io/material-x/spec/components/badges/  1 redirect(s) -> https://ydinjs.ausginer.com/spec/components/badges/ 200, names https://ydinjs.ausginer.com/material-x/spec/components/badges/ 200
+ok   https://ausginer.github.io/material-x/spec/components/bottom-sheets/  1 redirect(s) -> https://ydinjs.ausginer.com/spec/components/bottom-sheets/ 200, names https://ydinjs.ausginer.com/material-x/spec/components/bottom-sheets/ 200
+ok   https://ausginer.github.io/material-x/spec/components/button-groups/  1 redirect(s) -> https://ydinjs.ausginer.com/spec/components/button-groups/ 200, names https://ydinjs.ausginer.com/material-x/spec/components/button-groups/ 200
+ok   https://ausginer.github.io/material-x/spec/components/buttons/  1 redirect(s) -> https://ydinjs.ausginer.com/spec/components/buttons/ 200, names https://ydinjs.ausginer.com/material-x/spec/components/buttons/ 200
+ok   https://ausginer.github.io/material-x/spec/components/cards/  1 redirect(s) -> https://ydinjs.ausginer.com/spec/components/cards/ 200, names https://ydinjs.ausginer.com/material-x/spec/components/cards/ 200
+ok   https://ausginer.github.io/material-x/spec/components/carousel/  1 redirect(s) -> https://ydinjs.ausginer.com/spec/components/carousel/ 200, names https://ydinjs.ausginer.com/material-x/spec/components/carousel/ 200
+ok   https://ausginer.github.io/material-x/spec/components/checkbox/  1 redirect(s) -> https://ydinjs.ausginer.com/spec/components/checkbox/ 200, names https://ydinjs.ausginer.com/material-x/spec/components/checkbox/ 200
+ok   https://ausginer.github.io/material-x/spec/components/chips/  1 redirect(s) -> https://ydinjs.ausginer.com/spec/components/chips/ 200, names https://ydinjs.ausginer.com/material-x/spec/components/chips/ 200
+ok   https://ausginer.github.io/material-x/spec/components/date-pickers/  1 redirect(s) -> https://ydinjs.ausginer.com/spec/components/date-pickers/ 200, names https://ydinjs.ausginer.com/material-x/spec/components/date-pickers/ 200
+ok   https://ausginer.github.io/material-x/spec/components/dialogs/  1 redirect(s) -> https://ydinjs.ausginer.com/spec/components/dialogs/ 200, names https://ydinjs.ausginer.com/material-x/spec/components/dialogs/ 200
+ok   https://ausginer.github.io/material-x/spec/components/divider/  1 redirect(s) -> https://ydinjs.ausginer.com/spec/components/divider/ 200, names https://ydinjs.ausginer.com/material-x/spec/components/divider/ 200
+ok   https://ausginer.github.io/material-x/spec/components/extended-fab/  1 redirect(s) -> https://ydinjs.ausginer.com/spec/components/extended-fab/ 200, names https://ydinjs.ausginer.com/material-x/spec/components/extended-fab/ 200
+ok   https://ausginer.github.io/material-x/spec/components/fab-menu/  1 redirect(s) -> https://ydinjs.ausginer.com/spec/components/fab-menu/ 200, names https://ydinjs.ausginer.com/material-x/spec/components/fab-menu/ 200
+ok   https://ausginer.github.io/material-x/spec/components/floating-action-button/  1 redirect(s) -> https://ydinjs.ausginer.com/spec/components/floating-action-button/ 200, names https://ydinjs.ausginer.com/material-x/spec/components/floating-action-button/ 200
+ok   https://ausginer.github.io/material-x/spec/components/icon-buttons/  1 redirect(s) -> https://ydinjs.ausginer.com/spec/components/icon-buttons/ 200, names https://ydinjs.ausginer.com/material-x/spec/components/icon-buttons/ 200
+ok   https://ausginer.github.io/material-x/spec/components/lists/  1 redirect(s) -> https://ydinjs.ausginer.com/spec/components/lists/ 200, names https://ydinjs.ausginer.com/material-x/spec/components/lists/ 200
+ok   https://ausginer.github.io/material-x/spec/components/loading-indicator/  1 redirect(s) -> https://ydinjs.ausginer.com/spec/components/loading-indicator/ 200, names https://ydinjs.ausginer.com/material-x/spec/components/loading-indicator/ 200
+ok   https://ausginer.github.io/material-x/spec/components/menus/  1 redirect(s) -> https://ydinjs.ausginer.com/spec/components/menus/ 200, names https://ydinjs.ausginer.com/material-x/spec/components/menus/ 200
+ok   https://ausginer.github.io/material-x/spec/components/navigation-bar/  1 redirect(s) -> https://ydinjs.ausginer.com/spec/components/navigation-bar/ 200, names https://ydinjs.ausginer.com/material-x/spec/components/navigation-bar/ 200
+ok   https://ausginer.github.io/material-x/spec/components/navigation-rail/  1 redirect(s) -> https://ydinjs.ausginer.com/spec/components/navigation-rail/ 200, names https://ydinjs.ausginer.com/material-x/spec/components/navigation-rail/ 200
+ok   https://ausginer.github.io/material-x/spec/components/progress-indicators/  1 redirect(s) -> https://ydinjs.ausginer.com/spec/components/progress-indicators/ 200, names https://ydinjs.ausginer.com/material-x/spec/components/progress-indicators/ 200
+ok   https://ausginer.github.io/material-x/spec/components/radio-button/  1 redirect(s) -> https://ydinjs.ausginer.com/spec/components/radio-button/ 200, names https://ydinjs.ausginer.com/material-x/spec/components/radio-button/ 200
+ok   https://ausginer.github.io/material-x/spec/components/scroll-fields/  1 redirect(s) -> https://ydinjs.ausginer.com/spec/components/scroll-fields/ 200, names https://ydinjs.ausginer.com/material-x/spec/components/scroll-fields/ 200
+ok   https://ausginer.github.io/material-x/spec/components/search/  1 redirect(s) -> https://ydinjs.ausginer.com/spec/components/search/ 200, names https://ydinjs.ausginer.com/material-x/spec/components/search/ 200
+ok   https://ausginer.github.io/material-x/spec/components/side-sheets/  1 redirect(s) -> https://ydinjs.ausginer.com/spec/components/side-sheets/ 200, names https://ydinjs.ausginer.com/material-x/spec/components/side-sheets/ 200
+ok   https://ausginer.github.io/material-x/spec/components/sliders/  1 redirect(s) -> https://ydinjs.ausginer.com/spec/components/sliders/ 200, names https://ydinjs.ausginer.com/material-x/spec/components/sliders/ 200
+ok   https://ausginer.github.io/material-x/spec/components/snackbar/  1 redirect(s) -> https://ydinjs.ausginer.com/spec/components/snackbar/ 200, names https://ydinjs.ausginer.com/material-x/spec/components/snackbar/ 200
+ok   https://ausginer.github.io/material-x/spec/components/split-button/  1 redirect(s) -> https://ydinjs.ausginer.com/spec/components/split-button/ 200, names https://ydinjs.ausginer.com/material-x/spec/components/split-button/ 200
+ok   https://ausginer.github.io/material-x/spec/components/switch/  1 redirect(s) -> https://ydinjs.ausginer.com/spec/components/switch/ 200, names https://ydinjs.ausginer.com/material-x/spec/components/switch/ 200
+ok   https://ausginer.github.io/material-x/spec/components/tabs/  1 redirect(s) -> https://ydinjs.ausginer.com/spec/components/tabs/ 200, names https://ydinjs.ausginer.com/material-x/spec/components/tabs/ 200
+ok   https://ausginer.github.io/material-x/spec/components/text-fields/  1 redirect(s) -> https://ydinjs.ausginer.com/spec/components/text-fields/ 200, names https://ydinjs.ausginer.com/material-x/spec/components/text-fields/ 200
+ok   https://ausginer.github.io/material-x/spec/components/time-pickers/  1 redirect(s) -> https://ydinjs.ausginer.com/spec/components/time-pickers/ 200, names https://ydinjs.ausginer.com/material-x/spec/components/time-pickers/ 200
+ok   https://ausginer.github.io/material-x/spec/components/toolbars/  1 redirect(s) -> https://ydinjs.ausginer.com/spec/components/toolbars/ 200, names https://ydinjs.ausginer.com/material-x/spec/components/toolbars/ 200
+ok   https://ausginer.github.io/material-x/spec/components/tooltips/  1 redirect(s) -> https://ydinjs.ausginer.com/spec/components/tooltips/ 200, names https://ydinjs.ausginer.com/material-x/spec/components/tooltips/ 200
+ok   https://ausginer.github.io/material-x/spec/foundations/  1 redirect(s) -> https://ydinjs.ausginer.com/spec/foundations/ 200, names https://ydinjs.ausginer.com/material-x/spec/foundations/ 200
+ok   https://ausginer.github.io/material-x/spec/foundations/building-for-all/  1 redirect(s) -> https://ydinjs.ausginer.com/spec/foundations/building-for-all/ 200, names https://ydinjs.ausginer.com/material-x/spec/foundations/building-for-all/ 200
+ok   https://ausginer.github.io/material-x/spec/foundations/content-design/alt-text/  1 redirect(s) -> https://ydinjs.ausginer.com/spec/foundations/content-design/alt-text/ 200, names https://ydinjs.ausginer.com/material-x/spec/foundations/content-design/alt-text/ 200
+ok   https://ausginer.github.io/material-x/spec/foundations/content-design/global-writing/  1 redirect(s) -> https://ydinjs.ausginer.com/spec/foundations/content-design/global-writing/ 200, names https://ydinjs.ausginer.com/material-x/spec/foundations/content-design/global-writing/ 200
+ok   https://ausginer.github.io/material-x/spec/foundations/content-design/notifications/  1 redirect(s) -> https://ydinjs.ausginer.com/spec/foundations/content-design/notifications/ 200, names https://ydinjs.ausginer.com/material-x/spec/foundations/content-design/notifications/ 200
+ok   https://ausginer.github.io/material-x/spec/foundations/content-design/overview/  1 redirect(s) -> https://ydinjs.ausginer.com/spec/foundations/content-design/overview/ 200, names https://ydinjs.ausginer.com/material-x/spec/foundations/content-design/overview/ 200
+ok   https://ausginer.github.io/material-x/spec/foundations/content-design/style-guide/  1 redirect(s) -> https://ydinjs.ausginer.com/spec/foundations/content-design/style-guide/ 200, names https://ydinjs.ausginer.com/material-x/spec/foundations/content-design/style-guide/ 200
+ok   https://ausginer.github.io/material-x/spec/foundations/customization/  1 redirect(s) -> https://ydinjs.ausginer.com/spec/foundations/customization/ 200, names https://ydinjs.ausginer.com/material-x/spec/foundations/customization/ 200
+ok   https://ausginer.github.io/material-x/spec/foundations/design-tokens/  1 redirect(s) -> https://ydinjs.ausginer.com/spec/foundations/design-tokens/ 200, names https://ydinjs.ausginer.com/material-x/spec/foundations/design-tokens/ 200
+ok   https://ausginer.github.io/material-x/spec/foundations/designing/  1 redirect(s) -> https://ydinjs.ausginer.com/spec/foundations/designing/ 200, names https://ydinjs.ausginer.com/material-x/spec/foundations/designing/ 200
+ok   https://ausginer.github.io/material-x/spec/foundations/desktop/  1 redirect(s) -> https://ydinjs.ausginer.com/spec/foundations/desktop/ 200, names https://ydinjs.ausginer.com/material-x/spec/foundations/desktop/ 200
+ok   https://ausginer.github.io/material-x/spec/foundations/glossary/  1 redirect(s) -> https://ydinjs.ausginer.com/spec/foundations/glossary/ 200, names https://ydinjs.ausginer.com/material-x/spec/foundations/glossary/ 200
+ok   https://ausginer.github.io/material-x/spec/foundations/interaction/gestures/  1 redirect(s) -> https://ydinjs.ausginer.com/spec/foundations/interaction/gestures/ 200, names https://ydinjs.ausginer.com/material-x/spec/foundations/interaction/gestures/ 200
+ok   https://ausginer.github.io/material-x/spec/foundations/interaction/inputs/  1 redirect(s) -> https://ydinjs.ausginer.com/spec/foundations/interaction/inputs/ 200, names https://ydinjs.ausginer.com/material-x/spec/foundations/interaction/inputs/ 200
+ok   https://ausginer.github.io/material-x/spec/foundations/interaction/selection/  1 redirect(s) -> https://ydinjs.ausginer.com/spec/foundations/interaction/selection/ 200, names https://ydinjs.ausginer.com/material-x/spec/foundations/interaction/selection/ 200
+ok   https://ausginer.github.io/material-x/spec/foundations/interaction/states/  1 redirect(s) -> https://ydinjs.ausginer.com/spec/foundations/interaction/states/ 200, names https://ydinjs.ausginer.com/material-x/spec/foundations/interaction/states/ 200
+ok   https://ausginer.github.io/material-x/spec/foundations/layout/bidirectionality-rtl/  1 redirect(s) -> https://ydinjs.ausginer.com/spec/foundations/layout/bidirectionality-rtl/ 200, names https://ydinjs.ausginer.com/material-x/spec/foundations/layout/bidirectionality-rtl/ 200
+ok   https://ausginer.github.io/material-x/spec/foundations/layout/breakpoints/  1 redirect(s) -> https://ydinjs.ausginer.com/spec/foundations/layout/breakpoints/ 200, names https://ydinjs.ausginer.com/material-x/spec/foundations/layout/breakpoints/ 200
+ok   https://ausginer.github.io/material-x/spec/foundations/layout/canonical-examples/  1 redirect(s) -> https://ydinjs.ausginer.com/spec/foundations/layout/canonical-examples/ 200, names https://ydinjs.ausginer.com/material-x/spec/foundations/layout/canonical-examples/ 200
+ok   https://ausginer.github.io/material-x/spec/foundations/layout/grids-spacing/  1 redirect(s) -> https://ydinjs.ausginer.com/spec/foundations/layout/grids-spacing/ 200, names https://ydinjs.ausginer.com/material-x/spec/foundations/layout/grids-spacing/ 200
+ok   https://ausginer.github.io/material-x/spec/foundations/layout/layout-overview/  1 redirect(s) -> https://ydinjs.ausginer.com/spec/foundations/layout/layout-overview/ 200, names https://ydinjs.ausginer.com/material-x/spec/foundations/layout/layout-overview/ 200
+ok   https://ausginer.github.io/material-x/spec/foundations/layout/scaffold/  1 redirect(s) -> https://ydinjs.ausginer.com/spec/foundations/layout/scaffold/ 200, names https://ydinjs.ausginer.com/material-x/spec/foundations/layout/scaffold/ 200
+ok   https://ausginer.github.io/material-x/spec/foundations/overview/  1 redirect(s) -> https://ydinjs.ausginer.com/spec/foundations/overview/ 200, names https://ydinjs.ausginer.com/material-x/spec/foundations/overview/ 200
+ok   https://ausginer.github.io/material-x/spec/foundations/usability/  1 redirect(s) -> https://ydinjs.ausginer.com/spec/foundations/usability/ 200, names https://ydinjs.ausginer.com/material-x/spec/foundations/usability/ 200
+ok   https://ausginer.github.io/material-x/spec/foundations/watches/  1 redirect(s) -> https://ydinjs.ausginer.com/spec/foundations/watches/ 200, names https://ydinjs.ausginer.com/material-x/spec/foundations/watches/ 200
+ok   https://ausginer.github.io/material-x/spec/foundations/writing/  1 redirect(s) -> https://ydinjs.ausginer.com/spec/foundations/writing/ 200, names https://ydinjs.ausginer.com/material-x/spec/foundations/writing/ 200
+ok   https://ausginer.github.io/material-x/spec/foundations/xr/components/  1 redirect(s) -> https://ydinjs.ausginer.com/spec/foundations/xr/components/ 200, names https://ydinjs.ausginer.com/material-x/spec/foundations/xr/components/ 200
+ok   https://ausginer.github.io/material-x/spec/foundations/xr/design/  1 redirect(s) -> https://ydinjs.ausginer.com/spec/foundations/xr/design/ 200, names https://ydinjs.ausginer.com/material-x/spec/foundations/xr/design/ 200
+ok   https://ausginer.github.io/material-x/spec/styles/  1 redirect(s) -> https://ydinjs.ausginer.com/spec/styles/ 200, names https://ydinjs.ausginer.com/material-x/spec/styles/ 200
+ok   https://ausginer.github.io/material-x/spec/styles/color/advanced/  1 redirect(s) -> https://ydinjs.ausginer.com/spec/styles/color/advanced/ 200, names https://ydinjs.ausginer.com/material-x/spec/styles/color/advanced/ 200
+ok   https://ausginer.github.io/material-x/spec/styles/color/choosing-a-scheme/  1 redirect(s) -> https://ydinjs.ausginer.com/spec/styles/color/choosing-a-scheme/ 200, names https://ydinjs.ausginer.com/material-x/spec/styles/color/choosing-a-scheme/ 200
+ok   https://ausginer.github.io/material-x/spec/styles/color/dynamic/  1 redirect(s) -> https://ydinjs.ausginer.com/spec/styles/color/dynamic/ 200, names https://ydinjs.ausginer.com/material-x/spec/styles/color/dynamic/ 200
+ok   https://ausginer.github.io/material-x/spec/styles/color/resources/  1 redirect(s) -> https://ydinjs.ausginer.com/spec/styles/color/resources/ 200, names https://ydinjs.ausginer.com/material-x/spec/styles/color/resources/ 200
+ok   https://ausginer.github.io/material-x/spec/styles/color/roles/  1 redirect(s) -> https://ydinjs.ausginer.com/spec/styles/color/roles/ 200, names https://ydinjs.ausginer.com/material-x/spec/styles/color/roles/ 200
+ok   https://ausginer.github.io/material-x/spec/styles/color/static/  1 redirect(s) -> https://ydinjs.ausginer.com/spec/styles/color/static/ 200, names https://ydinjs.ausginer.com/material-x/spec/styles/color/static/ 200
+ok   https://ausginer.github.io/material-x/spec/styles/color/system/  1 redirect(s) -> https://ydinjs.ausginer.com/spec/styles/color/system/ 200, names https://ydinjs.ausginer.com/material-x/spec/styles/color/system/ 200
+ok   https://ausginer.github.io/material-x/spec/styles/elevation/  1 redirect(s) -> https://ydinjs.ausginer.com/spec/styles/elevation/ 200, names https://ydinjs.ausginer.com/material-x/spec/styles/elevation/ 200
+ok   https://ausginer.github.io/material-x/spec/styles/icons/  1 redirect(s) -> https://ydinjs.ausginer.com/spec/styles/icons/ 200, names https://ydinjs.ausginer.com/material-x/spec/styles/icons/ 200
+ok   https://ausginer.github.io/material-x/spec/styles/motion/overview/  1 redirect(s) -> https://ydinjs.ausginer.com/spec/styles/motion/overview/ 200, names https://ydinjs.ausginer.com/material-x/spec/styles/motion/overview/ 200
+ok   https://ausginer.github.io/material-x/spec/styles/shape/  1 redirect(s) -> https://ydinjs.ausginer.com/spec/styles/shape/ 200, names https://ydinjs.ausginer.com/material-x/spec/styles/shape/ 200
+ok   https://ausginer.github.io/material-x/spec/styles/spacing/  1 redirect(s) -> https://ydinjs.ausginer.com/spec/styles/spacing/ 200, names https://ydinjs.ausginer.com/material-x/spec/styles/spacing/ 200
+ok   https://ausginer.github.io/material-x/spec/styles/typography/  1 redirect(s) -> https://ydinjs.ausginer.com/spec/styles/typography/ 200, names https://ydinjs.ausginer.com/material-x/spec/styles/typography/ 200
+
+## box-quad's README links, and llms.txt
+ok   https://ausginer.github.io/material-x/api/box-quad/  1 redirect(s) -> https://ydinjs.ausginer.com/api/box-quad/ 200
+ok   https://ausginer.github.io/material-x/llms.txt  1 redirect(s) -> https://ydinjs.ausginer.com/llms.txt 200
+ok   https://ydinjs.ausginer.com/api/box-quad/  0 redirect(s) -> https://ydinjs.ausginer.com/api/box-quad/ 200
+
+## Storybook addresses with ?path=
+ok   https://ausginer.github.io/material-x/?path=/docs/reference-api--docs  1 redirect(s) -> https://ydinjs.ausginer.com/?path=/docs/reference-api--docs 200, names https://ydinjs.ausginer.com/storybook/?path=/docs/reference-api--docs 200
+ok   https://ausginer.github.io/material-x/storybook/?path=/docs/reference-api--docs  1 redirect(s) -> https://ydinjs.ausginer.com/storybook/?path=/docs/reference-api--docs 200
+
+## The five addresses of RD-276 property 8
+ok   https://ydinjs.ausginer.com/material-x/roadmap/  0 redirect(s) -> https://ydinjs.ausginer.com/material-x/roadmap/ 200, names https://ydinjs.ausginer.com/roadmap/ 200
+ok   https://ydinjs.ausginer.com/material-x/api/  0 redirect(s) -> https://ydinjs.ausginer.com/material-x/api/ 200, names https://ydinjs.ausginer.com/api/ 200
+ok   https://ydinjs.ausginer.com/material-x/api/box-quad/  0 redirect(s) -> https://ydinjs.ausginer.com/material-x/api/box-quad/ 200, names https://ydinjs.ausginer.com/api/box-quad/ 200
+ok   https://ydinjs.ausginer.com/material-x/api/core/  0 redirect(s) -> https://ydinjs.ausginer.com/material-x/api/core/ 200, names https://ydinjs.ausginer.com/api/core/ 200
+ok   https://ydinjs.ausginer.com/material-x/storybook/  0 redirect(s) -> https://ydinjs.ausginer.com/material-x/storybook/ 200, names https://ydinjs.ausginer.com/storybook/ 200
+
+## Addresses that never existed: 404 is the pass
+ok   https://ausginer.github.io/material-x/never-existed/  1 redirect(s) -> https://ydinjs.ausginer.com/never-existed/ 404
+ok   https://ydinjs.ausginer.com/never-existed/  0 redirect(s) -> https://ydinjs.ausginer.com/never-existed/ 404
+
+## Beyond the plan: the addresses in the live sitemap (117) and in llms.txt (79)
+ok   each answers 200 with no redirect
+
+0 addresses failed
+
+
+The next part is the browser. "ok": the page ends at the right address, and has no response of 400 or more, no failed
+request, no page error and no console error. The site's pages are scrolled to the end. Storybook's waits for
+the story or the docs page in its frame.
+
+# Read 2026-12-30T20:20:00.991Z in Chromium 158.0.8127.18, 1280 x 800, a new context for each page
+ok   Home, from /: https://ydinjs.ausginer.com/ -> https://ydinjs.ausginer.com/material-x/, "Material X", 30 responses
+ok   Home: https://ydinjs.ausginer.com/material-x/ -> https://ydinjs.ausginer.com/material-x/, "Material X", 29 responses
+ok   a component page: https://ydinjs.ausginer.com/material-x/components/buttons/ -> https://ydinjs.ausginer.com/material-x/components/buttons/, "Buttons · Material X", 31 responses
+ok   a spec page: https://ydinjs.ausginer.com/material-x/spec/components/buttons/ -> https://ydinjs.ausginer.com/material-x/spec/components/buttons/, "Buttons · Spec · Material X", 93 responses
+ok   Storybook: https://ydinjs.ausginer.com/storybook/ -> https://ydinjs.ausginer.com/storybook/?path=/docs/actions-button-icon--docs, "Actions / Button / Icon - Docs ⋅ Storybook", 77 responses
+ok   Storybook, a page: https://ydinjs.ausginer.com/storybook/?path=/docs/actions-button-icon--docs -> https://ydinjs.ausginer.com/storybook/?path=/docs/actions-button-icon--docs, "Actions / Button / Icon - Docs ⋅ Storybook", 77 responses
+ok   an old address of a page: https://ausginer.github.io/material-x/components/buttons/?a=1#b -> https://ydinjs.ausginer.com/material-x/components/buttons/?a=1#b, "Buttons · Material X", 33 responses
+ok   an old address of Storybook: https://ausginer.github.io/material-x/?path=/docs/reference-api--docs -> https://ydinjs.ausginer.com/storybook/?path=/docs/reference-api--docs, "Reference / API - Docs ⋅ Storybook", 43 responses
+ok   property 8: https://ydinjs.ausginer.com/material-x/roadmap/ -> https://ydinjs.ausginer.com/roadmap/, "Roadmap · Material X", 17 responses
+ok   property 8: https://ydinjs.ausginer.com/material-x/api/ -> https://ydinjs.ausginer.com/api/, "API reference · Material X", 19 responses
+ok   property 8: https://ydinjs.ausginer.com/material-x/api/box-quad/ -> https://ydinjs.ausginer.com/api/box-quad/, "@ydinjs/box-quad", 9 responses
+ok   property 8: https://ydinjs.ausginer.com/material-x/api/core/ -> https://ydinjs.ausginer.com/api/core/, "@ydinjs/core", 10 responses
+ok   property 8: https://ydinjs.ausginer.com/material-x/storybook/?path=/docs/actions-button-icon--docs -> https://ydinjs.ausginer.com/storybook/?path=/docs/actions-button-icon--docs, "Actions / Button / Icon - Docs ⋅ Storybook", 78 responses
+
+0 pages with a failure

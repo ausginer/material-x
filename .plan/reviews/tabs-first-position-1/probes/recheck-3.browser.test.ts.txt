@@ -1,0 +1,179 @@
+/**
+ * The short recheck of #1241 after its merge with #1255: each way in which the
+ * drawn tab leaves its bar or loses its line, and what the next selection does.
+ */
+import { describe, expect, it } from 'vitest';
+import { nextFrame, nextPaint, settleAnimations, slotChanged } from '../browser.ts';
+import { createWrapper } from '../wrapper.fixtures.ts';
+import {
+  barOf, createTab, createTabs, cutOf, indicatorDrawn, indicatorLaidOut,
+  indicatorOf, nextTask, openPrerenderedTabs, select,
+} from './tabs.fixtures.ts';
+
+const DURATION = 350;
+const animationsOf = (item: HTMLElement) =>
+  item.shadowRoot!.getAnimations().filter(
+    ({ effect }) => (effect as KeyframeEffect).target === indicatorOf(item));
+
+/** 'none', or the distance of the motion's start from 'line'. */
+const startOf = (item: HTMLElement, line: number) => {
+  const [animation] = animationsOf(item);
+  if (!animation) return 'none';
+  animation.pause();
+  animation.currentTime = 0;
+  return Math.abs(indicatorOf(item).getBoundingClientRect().left - line) < 1 ? 'from the line' : 'from elsewhere';
+};
+
+type Bar = { bar: HTMLElement; other: HTMLElement; light: HTMLElement; items: HTMLElement[] };
+
+/** Two bars in the shadow tree of a page's element. The items reach the first through a forwarded slot. */
+async function twoBars(kind: 'tabs' | 'link-tabs', labels: string[], selected?: number, attributes = ''): Promise<Bar> {
+  const container = (slot: string) => `<mx-${kind} ${attributes}>${slot}</mx-${kind}>`;
+  const { wrapper, root } = createWrapper(
+    container('<slot></slot>') + container('<slot name="other"></slot>') + '<div><slot name="plain"></slot></div>');
+  const [bar, other] = [...root.querySelectorAll<HTMLElement>(`mx-${kind}`)];
+  const items = labels.map((label) => createTab(kind, label));
+  if (selected !== undefined) items[selected]!.toggleAttribute('selected', true);
+  wrapper.append(...items);
+  if (selected === undefined) { await nextPaint(); } else { await indicatorDrawn(items[selected]!); }
+  return { bar: bar!, other: other!, light: wrapper, items };
+}
+
+const LABELS = ['One', 'Two', 'Three', 'Four'];
+const WIDE = 'style="inline-size: 800px"';
+const LEAVE = {
+  removal: (_: Bar, item: HTMLElement) => { item.remove(); },
+  'append to the other bar': ({ other }: Bar, item: HTMLElement) => { other.append(item); },
+  'its slot attribute': (_: Bar, item: HTMLElement) => { item.slot = 'other'; },
+  'its slot attribute, to a plain element': (_: Bar, item: HTMLElement) => { item.slot = 'plain'; },
+};
+const comeBack = ({ light }: Bar, item: HTMLElement) => { item.removeAttribute('slot'); light.prepend(item); };
+
+describe.each(['tabs', 'link-tabs'] as const)('mx-%s', (kind) => {
+  const lineOf = (item: HTMLElement) => indicatorOf(item).getBoundingClientRect().left;
+
+  it('forwarded, nothing leaves: from the line', async () => {
+    const { items } = await twoBars(kind, LABELS, 0, WIDE);
+    const line = lineOf(items[0]!);
+    select(items, items[2]!);
+    expect(startOf(items[2]!, line)).toBe('from the line');
+  });
+
+  describe.each(Object.keys(LEAVE) as (keyof typeof LEAVE)[])('leaves by %s', (way) => {
+    it('selection in the same task: none', async () => {
+      const f = await twoBars(kind, LABELS, 0, WIDE);
+      const line = lineOf(f.items[0]!);
+      LEAVE[way](f, f.items[0]!);
+      f.items[2]!.toggleAttribute('selected', true);
+      expect(startOf(f.items[2]!, line)).toBe('none');
+    });
+    it('selection after a frame: none', async () => {
+      const f = await twoBars(kind, LABELS, 0, WIDE);
+      const line = lineOf(f.items[0]!);
+      LEAVE[way](f, f.items[0]!);
+      await nextPaint();
+      f.items[2]!.toggleAttribute('selected', true);
+      expect(startOf(f.items[2]!, line)).toBe('none');
+    });
+    it('comes back in the same task, selected: from the line', async () => {
+      const f = await twoBars(kind, LABELS, 0, WIDE);
+      const line = lineOf(f.items[0]!);
+      LEAVE[way](f, f.items[0]!);
+      comeBack(f, f.items[0]!);
+      select(f.items, f.items[2]!);
+      expect(startOf(f.items[2]!, line)).toBe('from the line');
+    });
+    it('comes back in the same task, unselected, and frames pass without a line: READ', async () => {
+      const f = await twoBars(kind, LABELS, 0, WIDE);
+      const line = lineOf(f.items[0]!);
+      LEAVE[way](f, f.items[0]!);
+      f.items[0]!.toggleAttribute('selected', false);
+      comeBack(f, f.items[0]!);
+      await nextPaint();
+      select(f.items, f.items[2]!);
+      expect(startOf(f.items[2]!, line)).toBe('from the line');
+    });
+    it('comes back after a frame, unselected (the new row): none', async () => {
+      const f = await twoBars(kind, LABELS, 0, WIDE);
+      const line = lineOf(f.items[0]!);
+      LEAVE[way](f, f.items[0]!);
+      await nextPaint();
+      f.items[0]!.toggleAttribute('selected', false);
+      comeBack(f, f.items[0]!);
+      await nextPaint();
+      select(f.items, f.items[2]!);
+      expect(startOf(f.items[2]!, line)).toBe('none');
+    });
+    it('comes back after a frame, selected and drawn again: from the line', async () => {
+      const f = await twoBars(kind, LABELS, 0, WIDE);
+      LEAVE[way](f, f.items[0]!);
+      await nextPaint();
+      comeBack(f, f.items[0]!);
+      await indicatorDrawn(f.items[0]!);
+      const line = lineOf(f.items[0]!);
+      select(f.items, f.items[2]!);
+      expect(startOf(f.items[2]!, line)).toBe('from the line');
+    });
+    it.each(['at once', 'after the slotchange'])('during the own motion of the selected tab, %s: ends', async (moment) => {
+      const f = await twoBars(kind, LABELS, 0, WIDE + ' layout="scrollable"');
+      const { items } = f;
+      const rest = lineOf(items[1]!);
+      select(items, items[1]!);
+      const [motion] = animationsOf(items[1]!);
+      motion!.pause();
+      motion!.currentTime = DURATION / 2;
+      await nextPaint();
+      select(items, items[2]!);
+      await nextPaint();
+      LEAVE[way](f, items[2]!);
+      if (moment !== 'at once') await slotChanged();
+      select(items, items[1]!);
+      const out: unknown[] = [];
+      const end = performance.now() + DURATION;
+      do {
+        if (lineOf(items[1]!) !== rest || animationsOf(items[1]!).length > 0) out.push(lineOf(items[1]!) - rest);
+        await nextFrame();
+      } while (performance.now() < end);
+      expect(out).toEqual([]);
+    });
+
+    const BAR = 'style="inline-size: 400px" layout="scrollable"';
+    const TWENTY = Array.from({ length: 20 }, (_, index) => `Tab ${index}`);
+    it.each([0, 300])('first position: selects a tab, which leaves, and appends a selected one, bar at %i', async (scrolled) => {
+      const f = await twoBars(kind, TWENTY, undefined, BAR);
+      barOf(f.bar).scrollLeft = scrolled;
+      await nextPaint();
+      await nextTask();
+      const added = createTab(kind, 'Added');
+      added.toggleAttribute('selected', true);
+      f.items[12]!.toggleAttribute('selected', true);
+      LEAVE[way](f, f.items[12]!);
+      f.light.append(added);
+      await indicatorLaidOut(added);
+      if (scrolled) { expect(barOf(f.bar).scrollLeft).toBe(300); } else { expect(cutOf(f.bar, added)).toEqual([0, 0]); }
+    });
+  });
+
+  it('only deselected, and frames pass without a line: READ', async () => {
+    const { items } = await createTabs({ kind, selected: 0, width: 800 });
+    await indicatorDrawn(items[0]!);
+    const line = lineOf(items[0]!);
+    items[0]!.toggleAttribute('selected', false);
+    await nextPaint();
+    await nextPaint();
+    select(items, items[2]!);
+    expect(startOf(items[2]!, line)).toBe('from the line');
+  });
+
+  it.each(['removed', 'moved to another container'])('upgrade, the marked tab %s, and a selection in its task: none', async (way) => {
+    const { tabs, items, upgrade } = await openPrerenderedTabs({ kind, selected: 0, width: 800 });
+    const page = tabs.ownerDocument;
+    const other = page.createElement(tabs.localName);
+    page.body.append(other);
+    upgrade();
+    if (way === 'removed') items[0]!.remove(); else other.append(items[0]!);
+    items[2]!.toggleAttribute('selected', true);
+    expect(startOf(items[2]!, 0)).toBe('none');
+  });
+});
+void settleAnimations;

@@ -1,0 +1,4 @@
+Read 2026-12-29 by the architect, with probes/index.mjs.txt, in Chromium at 1920x1000.
+m3.material.io/components draws its 36 tiles as CSS background images, each 395px wide, and one at 784px.
+The copy's components.md has 33 images of 1120x560, and foundations.md and styles.md 13 of 960x540 or so; RD-282
+draws them at 560px and 480px. Material's foundations and styles pages weren't read.

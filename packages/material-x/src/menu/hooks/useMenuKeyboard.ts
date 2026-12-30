@@ -6,7 +6,8 @@ import { isCharacter, menuItemLabels } from '../utils.ts';
 
 /**
  * Handles the menu's keys: they move focus between the items that `getItems`
- * returns, and activate the focused one.
+ * returns, and activate the focused one while the menu is open. A key that a
+ * listener of the page has canceled by then does neither.
  *
  * @param slot - The menu's slot, which is its scroll container.
  */
@@ -20,7 +21,12 @@ export function useMenuKeyboard(
   );
 
   host.addEventListener('keydown', (event) => {
-    if (event.altKey || event.ctrlKey || event.metaKey) {
+    if (
+      event.defaultPrevented ||
+      event.altKey ||
+      event.ctrlKey ||
+      event.metaKey
+    ) {
       return;
     }
 
@@ -47,7 +53,11 @@ export function useMenuKeyboard(
       event.key === 'Enter' ||
       (event.key === ' ' && !typeahead.isTyping(event.timeStamp))
     ) {
-      item.click();
+      // An item can keep the focus for a moment after the close, and a listener
+      // of the page can have closed the menu at this very key.
+      if (host.matches(':popover-open')) {
+        item.click();
+      }
     } else if (isCharacter(event.key)) {
       next = typeahead.find(event.key, event.timeStamp, items, item);
     } else {

@@ -1,0 +1,412 @@
+The architect's readings for the ruling on proof-1 and proof-2 of the feature proof of #1268.
+Read on 2026-12-30 at 3ca510b13, whose packages/ are those of d00cd2021, in Playwright's Chromium, Firefox and WebKit, on a machine with a load of about 45 on 12 cores.
+Probe: ../probes/after-the-close.browser.test.ts.txt, put in packages/material-x/tests/menu/. "main" is the same probe with origin/main's src/menu and useCloseOnItemClick.ts.
+
+Forms:
+- closed-menu-keys.patch.txt: the menu calls no click() on an item while it is closed, and still cancels the key.
+- early-blur.patch.txt: at beforetoggle, the menu blurs what still has the focus. Rejected: the button in a closed shadow tree loses the focus in WebKit.
+- late-blur.patch.txt: after the browser's own return, the menu blurs its item. Rejected: it needs two more listeners and leaves the moment after Escape in Chromium.
+
+PART K. A keydown listener on the item closes the popover and stops the key. A text field has the caret in the middle of "abcd" and opened it.
+
+---- the unit
+== chromium
+K native popover, hidePopover(), Backspace, not canceled {"value":"acd","submits":0,"open":false,"focus":"opener"}
+K native popover, hidePopover(), Backspace, canceled {"value":"abcd","submits":0,"open":false,"focus":"opener"}
+K native popover, hidePopover(), Enter, not canceled {"value":"abcd","submits":1,"open":false,"focus":"opener"}
+K native popover, hidePopover(), Enter, canceled {"value":"abcd","submits":0,"open":false,"focus":"opener"}
+K mx-menu, hidePopover(), Backspace, not canceled {"value":"acd","submits":0,"open":false,"focus":"opener"}
+K mx-menu, hidePopover(), Backspace, canceled {"value":"abcd","submits":0,"open":false,"focus":"opener"}
+K mx-menu, hidePopover(), Enter, not canceled {"value":"abcd","submits":1,"open":false,"focus":"opener"}
+K mx-menu, hidePopover(), Enter, canceled {"value":"abcd","submits":0,"open":false,"focus":"opener"}
+K mx-menu, click(), Backspace, not canceled {"value":"acd","submits":0,"open":false,"focus":"opener"}
+K mx-menu, click(), Backspace, canceled {"value":"abcd","submits":0,"open":false,"focus":"opener"}
+K mx-menu, click(), Enter, not canceled {"value":"abcd","submits":1,"open":false,"focus":"opener"}
+K mx-menu, click(), Enter, canceled {"value":"abcd","submits":0,"open":false,"focus":"opener"}
+== firefox
+K native popover, hidePopover(), Backspace, not canceled {"value":"acd","submits":0,"open":false,"focus":"opener"}
+K native popover, hidePopover(), Backspace, canceled {"value":"abcd","submits":0,"open":false,"focus":"opener"}
+K native popover, hidePopover(), Enter, not canceled {"value":"abcd","submits":1,"open":false,"focus":"opener"}
+K native popover, hidePopover(), Enter, canceled {"value":"abcd","submits":0,"open":false,"focus":"opener"}
+K mx-menu, hidePopover(), Backspace, not canceled {"value":"acd","submits":0,"open":false,"focus":"opener"}
+K mx-menu, hidePopover(), Backspace, canceled {"value":"abcd","submits":0,"open":false,"focus":"opener"}
+K mx-menu, hidePopover(), Enter, not canceled {"value":"abcd","submits":1,"open":false,"focus":"opener"}
+K mx-menu, hidePopover(), Enter, canceled {"value":"abcd","submits":0,"open":false,"focus":"opener"}
+K mx-menu, click(), Backspace, not canceled {"value":"acd","submits":0,"open":false,"focus":"opener"}
+K mx-menu, click(), Backspace, canceled {"value":"abcd","submits":0,"open":false,"focus":"opener"}
+K mx-menu, click(), Enter, not canceled {"value":"abcd","submits":1,"open":false,"focus":"opener"}
+K mx-menu, click(), Enter, canceled {"value":"abcd","submits":0,"open":false,"focus":"opener"}
+== webkit
+K native popover, hidePopover(), Backspace, not canceled {"value":"acd","submits":0,"open":false,"focus":"opener"}
+K native popover, hidePopover(), Backspace, canceled {"value":"abcd","submits":0,"open":false,"focus":"opener"}
+K native popover, hidePopover(), Enter, not canceled {"value":"abcd","submits":1,"open":false,"focus":"opener"}
+K native popover, hidePopover(), Enter, canceled {"value":"abcd","submits":0,"open":false,"focus":"opener"}
+K mx-menu, hidePopover(), Backspace, not canceled {"value":"acd","submits":0,"open":false,"focus":"opener"}
+K mx-menu, hidePopover(), Backspace, canceled {"value":"abcd","submits":0,"open":false,"focus":"opener"}
+K mx-menu, hidePopover(), Enter, not canceled {"value":"abcd","submits":1,"open":false,"focus":"opener"}
+K mx-menu, hidePopover(), Enter, canceled {"value":"abcd","submits":0,"open":false,"focus":"opener"}
+K mx-menu, click(), Backspace, not canceled {"value":"acd","submits":0,"open":false,"focus":"opener"}
+K mx-menu, click(), Backspace, canceled {"value":"abcd","submits":0,"open":false,"focus":"opener"}
+K mx-menu, click(), Enter, not canceled {"value":"abcd","submits":1,"open":false,"focus":"opener"}
+K mx-menu, click(), Enter, canceled {"value":"abcd","submits":0,"open":false,"focus":"opener"}
+
+---- main
+== webkit
+K native popover, hidePopover(), Backspace, not canceled {"value":"acd","submits":0,"open":false,"focus":"opener"}
+K native popover, hidePopover(), Backspace, canceled {"value":"abcd","submits":0,"open":false,"focus":"opener"}
+K native popover, hidePopover(), Enter, not canceled {"value":"abcd","submits":1,"open":false,"focus":"opener"}
+K native popover, hidePopover(), Enter, canceled {"value":"abcd","submits":0,"open":false,"focus":"opener"}
+K mx-menu, hidePopover(), Backspace, not canceled {"value":"acd","submits":0,"open":false,"focus":"opener"}
+K mx-menu, hidePopover(), Backspace, canceled {"value":"abcd","submits":0,"open":false,"focus":"opener"}
+K mx-menu, hidePopover(), Enter, not canceled {"value":"abcd","submits":1,"open":false,"focus":"opener"}
+K mx-menu, hidePopover(), Enter, canceled {"value":"abcd","submits":0,"open":false,"focus":"opener"}
+K mx-menu, click(), Backspace, not canceled {"value":"abcd","submits":0,"open":false,"focus":"opener"}
+K mx-menu, click(), Backspace, canceled {"value":"abcd","submits":0,"open":false,"focus":"opener"}
+K mx-menu, click(), Enter, not canceled {"value":"abcd","submits":0,"open":false,"focus":"opener"}
+K mx-menu, click(), Enter, canceled {"value":"abcd","submits":0,"open":false,"focus":"opener"}
+== chromium
+K native popover, hidePopover(), Backspace, not canceled {"value":"acd","submits":0,"open":false,"focus":"opener"}
+K native popover, hidePopover(), Backspace, canceled {"value":"abcd","submits":0,"open":false,"focus":"opener"}
+K native popover, hidePopover(), Enter, not canceled {"value":"abcd","submits":1,"open":false,"focus":"opener"}
+K native popover, hidePopover(), Enter, canceled {"value":"abcd","submits":0,"open":false,"focus":"opener"}
+K mx-menu, hidePopover(), Backspace, not canceled {"value":"acd","submits":0,"open":false,"focus":"opener"}
+K mx-menu, hidePopover(), Backspace, canceled {"value":"abcd","submits":0,"open":false,"focus":"opener"}
+K mx-menu, hidePopover(), Enter, not canceled {"value":"abcd","submits":1,"open":false,"focus":"opener"}
+K mx-menu, hidePopover(), Enter, canceled {"value":"abcd","submits":0,"open":false,"focus":"opener"}
+K mx-menu, click(), Backspace, not canceled {"value":"abcd","submits":0,"open":false,"focus":"opener"}
+K mx-menu, click(), Backspace, canceled {"value":"abcd","submits":0,"open":false,"focus":"opener"}
+K mx-menu, click(), Enter, not canceled {"value":"abcd","submits":0,"open":false,"focus":"opener"}
+K mx-menu, click(), Enter, canceled {"value":"abcd","submits":0,"open":false,"focus":"opener"}
+== firefox
+K native popover, hidePopover(), Backspace, not canceled {"value":"acd","submits":0,"open":false,"focus":"opener"}
+K native popover, hidePopover(), Backspace, canceled {"value":"abcd","submits":0,"open":false,"focus":"opener"}
+K native popover, hidePopover(), Enter, not canceled {"value":"abcd","submits":1,"open":false,"focus":"opener"}
+K native popover, hidePopover(), Enter, canceled {"value":"abcd","submits":0,"open":false,"focus":"opener"}
+K mx-menu, hidePopover(), Backspace, not canceled {"value":"acd","submits":0,"open":false,"focus":"opener"}
+K mx-menu, hidePopover(), Backspace, canceled {"value":"abcd","submits":0,"open":false,"focus":"opener"}
+K mx-menu, hidePopover(), Enter, not canceled {"value":"abcd","submits":1,"open":false,"focus":"opener"}
+K mx-menu, hidePopover(), Enter, canceled {"value":"abcd","submits":0,"open":false,"focus":"opener"}
+K mx-menu, click(), Backspace, not canceled {"value":"abcd","submits":0,"open":false,"focus":"opener"}
+K mx-menu, click(), Backspace, canceled {"value":"abcd","submits":0,"open":false,"focus":"opener"}
+K mx-menu, click(), Enter, not canceled {"value":"abcd","submits":0,"open":false,"focus":"opener"}
+K mx-menu, click(), Enter, canceled {"value":"abcd","submits":0,"open":false,"focus":"opener"}
+
+PART L. A keydown listener of the page calls an item's click(), and neither cancels nor stops the key. c, w and f are the engines.
+
+---- main
+L field, item, Enter cwf{"value":"abcd","submits":0,"open":false,"clicks":2}
+L field, item, Space cwf{"value":"abcd","submits":0,"open":false,"clicks":2}
+L field, item, Backspace cwf{"value":"abcd","submits":0,"open":false,"clicks":1}
+L field, menu, Enter cwf{"value":"abcd","submits":0,"open":false,"clicks":2}
+L field, menu, Space cwf{"value":"abcd","submits":0,"open":false,"clicks":2}
+L field, menu, Backspace cwf{"value":"abcd","submits":0,"open":false,"clicks":1}
+L field, document, Enter cwf{"value":"abcd","submits":0,"open":false,"clicks":2}
+L field, document, Space cwf{"value":"abcd","submits":0,"open":false,"clicks":2}
+L field, document, Backspace cwf{"value":"abcd","submits":0,"open":false,"clicks":1}
+L field, document capture, Enter cwf{"value":"abcd","submits":0,"open":false,"clicks":2}
+L field, document capture, Space cwf{"value":"abcd","submits":0,"open":false,"clicks":2}
+L field, document capture, Backspace cwf{"value":"abcd","submits":0,"open":false,"clicks":1}
+L button, item, Enter cwf{"value":"","submits":0,"open":false,"clicks":2}
+L button, item, Space cwf{"value":"","submits":0,"open":false,"clicks":2}
+L button, item, Backspace cwf{"value":"","submits":0,"open":false,"clicks":1}
+L button, menu, Enter cwf{"value":"","submits":0,"open":false,"clicks":2}
+L button, menu, Space cwf{"value":"","submits":0,"open":false,"clicks":2}
+L button, menu, Backspace cwf{"value":"","submits":0,"open":false,"clicks":1}
+L button, document, Enter cwf{"value":"","submits":0,"open":false,"clicks":2}
+L button, document, Space cwf{"value":"","submits":0,"open":false,"clicks":2}
+L button, document, Backspace cwf{"value":"","submits":0,"open":false,"clicks":1}
+L button, document capture, Enter cwf{"value":"","submits":0,"open":false,"clicks":2}
+L button, document capture, Space cwf{"value":"","submits":0,"open":false,"clicks":2}
+L button, document capture, Backspace cwf{"value":"","submits":0,"open":false,"clicks":1}
+
+---- the unit
+L field, item, Enter cwf{"value":"abcd","submits":0,"open":false,"clicks":2}
+L field, item, Space cwf{"value":"abcd","submits":0,"open":false,"clicks":2}
+L field, item, Backspace cwf{"value":"acd","submits":0,"open":false,"clicks":1}
+L field, menu, Enter cwf{"value":"abcd","submits":0,"open":false,"clicks":2}
+L field, menu, Space cwf{"value":"abcd","submits":0,"open":false,"clicks":2}
+L field, menu, Backspace cwf{"value":"acd","submits":0,"open":false,"clicks":1}
+L field, document, Enter cwf{"value":"abcd","submits":0,"open":false,"clicks":2}
+L field, document, Space cwf{"value":"abcd","submits":0,"open":false,"clicks":2}
+L field, document, Backspace cwf{"value":"acd","submits":0,"open":false,"clicks":1}
+L field, document capture, Enter cwf{"value":"abcd","submits":0,"open":false,"clicks":2}
+L field, document capture, Space cwf{"value":"abcd","submits":0,"open":false,"clicks":2}
+L field, document capture, Backspace cwf{"value":"acd","submits":0,"open":false,"clicks":1}
+L button, item, Enter cwf{"value":"","submits":0,"open":false,"clicks":2}
+L button, item, Space cwf{"value":"","submits":0,"open":false,"clicks":2}
+L button, item, Backspace cwf{"value":"","submits":0,"open":false,"clicks":1}
+L button, menu, Enter cwf{"value":"","submits":0,"open":false,"clicks":2}
+L button, menu, Space cwf{"value":"","submits":0,"open":false,"clicks":2}
+L button, menu, Backspace cwf{"value":"","submits":0,"open":false,"clicks":1}
+L button, document, Enter cwf{"value":"","submits":0,"open":false,"clicks":2}
+L button, document, Space cwf{"value":"","submits":0,"open":false,"clicks":2}
+L button, document, Backspace cwf{"value":"","submits":0,"open":false,"clicks":1}
+L button, document capture, Enter cwf{"value":"","submits":0,"open":false,"clicks":2}
+L button, document capture, Space cwf{"value":"","submits":0,"open":false,"clicks":2}
+L button, document capture, Backspace cwf{"value":"","submits":0,"open":false,"clicks":1}
+
+---- with closed-menu-keys.patch.txt
+L field, item, Enter cwf{"value":"abcd","submits":0,"open":false,"clicks":1}
+L field, item, Space cwf{"value":"abcd","submits":0,"open":false,"clicks":1}
+L field, item, Backspace cwf{"value":"acd","submits":0,"open":false,"clicks":1}
+L field, menu, Enter cwf{"value":"abcd","submits":0,"open":false,"clicks":2}
+L field, menu, Space cwf{"value":"abcd","submits":0,"open":false,"clicks":2}
+L field, menu, Backspace cwf{"value":"acd","submits":0,"open":false,"clicks":1}
+L field, document, Enter cwf{"value":"abcd","submits":0,"open":false,"clicks":2}
+L field, document, Space cwf{"value":"abcd","submits":0,"open":false,"clicks":2}
+L field, document, Backspace cwf{"value":"acd","submits":0,"open":false,"clicks":1}
+L field, document capture, Enter cwf{"value":"abcd","submits":0,"open":false,"clicks":1}
+L field, document capture, Space cwf{"value":"abcd","submits":0,"open":false,"clicks":1}
+L field, document capture, Backspace cwf{"value":"acd","submits":0,"open":false,"clicks":1}
+L button, item, Enter cwf{"value":"","submits":0,"open":false,"clicks":1}
+L button, item, Space cwf{"value":"","submits":0,"open":false,"clicks":1}
+L button, item, Backspace cwf{"value":"","submits":0,"open":false,"clicks":1}
+L button, menu, Enter cwf{"value":"","submits":0,"open":false,"clicks":2}
+L button, menu, Space cwf{"value":"","submits":0,"open":false,"clicks":2}
+L button, menu, Backspace cwf{"value":"","submits":0,"open":false,"clicks":1}
+L button, document, Enter cwf{"value":"","submits":0,"open":false,"clicks":2}
+L button, document, Space cwf{"value":"","submits":0,"open":false,"clicks":2}
+L button, document, Backspace cwf{"value":"","submits":0,"open":false,"clicks":1}
+L button, document capture, Enter cwf{"value":"","submits":0,"open":false,"clicks":1}
+L button, document capture, Space cwf{"value":"","submits":0,"open":false,"clicks":1}
+L button, document capture, Backspace cwf{"value":"","submits":0,"open":false,"clicks":1}
+
+PART F. The clicks that the item got, how long it kept the focus after the close, and who has it in the end. "Enter" is held for 6 keydown events. Expected: 1 click by Enter, "Enter, Enter" and a press, and 0 by Escape, "Escape, Enter" and hidePopover().
+
+---- the unit: 39 of 360 readings have another number of clicks
+chromium | own | button => Enter: 1 click, 0 ms, opener; Enter, Enter: 1 click, 0 ms, opener; press: 1 click, 0 ms, opener; Escape: 0 click, 0 ms, opener; Escape, Enter: 0 click, 0 ms, opener; hidePopover(): 0 click, 0 ms, opener
+chromium | own | nothing focused => Enter: 1 click, 14 ms, nothing; Enter, Enter: 1 click, 1 ms, nothing; press: 1 click, 40 ms, nothing; Escape: 0 click, 62 ms, nothing; Escape, Enter: 0 click, 8 ms, nothing; hidePopover(): 0 click, 21 ms, nothing
+chromium | own | disabled => Enter: 1 click, 23 ms, nothing; Enter, Enter: 1 click, 23 ms, nothing; press: 1 click, 36 ms, nothing; Escape: 0 click, 21 ms, nothing; Escape, Enter: 0 click, 46 ms, nothing; hidePopover(): 0 click, 35 ms, nothing
+chromium | own | removed => Enter: 1 click, 28 ms, nothing; Enter, Enter: 1 click, 48 ms, nothing; press: 1 click, 28 ms, nothing; Escape: 0 click, 57 ms, nothing; Escape, Enter: 0 click, 60 ms, nothing; hidePopover(): 0 click, 10 ms, nothing
+chromium | passed on | button => Enter: 1 click, 0 ms, opener; Enter, Enter: 1 click, 0 ms, opener; press: 1 click, 0 ms, opener; Escape: 0 click, 0 ms, opener; Escape, Enter: 0 click, 0 ms, opener; hidePopover(): 0 click, 0 ms, opener
+chromium | passed on | nothing focused => Enter: 1 click, 14 ms, nothing; Enter, Enter: 1 click, 1 ms, nothing; press: 1 click, 30 ms, nothing; Escape: 0 click, 51 ms, nothing; Escape, Enter: 0 click, 0 ms, nothing; hidePopover(): 0 click, 32 ms, nothing
+chromium | passed on | disabled => Enter: 1 click, 5 ms, nothing; Enter, Enter: 1 click, 12 ms, nothing; press: 1 click, 39 ms, nothing; Escape: 0 click, 28 ms, nothing; Escape, Enter: 0 click, 14 ms, nothing; hidePopover(): 0 click, 9 ms, nothing
+chromium | passed on | removed => Enter: 1 click, 42 ms, nothing; Enter, Enter: 1 click, 16 ms, nothing; press: 1 click, 11 ms, nothing; Escape: 0 click, 45 ms, nothing; Escape, Enter: 0 click, 12 ms, nothing; hidePopover(): 0 click, 17 ms, nothing
+chromium | in a shadow tree | button => Enter: 1 click, 0 ms, opener; Enter, Enter: 1 click, 0 ms, opener; press: 1 click, 0 ms, opener; Escape: 0 click, 0 ms, opener; Escape, Enter: 0 click, 0 ms, opener; hidePopover(): 0 click, 0 ms, opener
+chromium | in a shadow tree | nothing focused => Enter: 1 click, 1 ms, nothing; Enter, Enter: 1 click, 5 ms, nothing; press: 1 click, 36 ms, nothing; Escape: 0 click, 28 ms, nothing; Escape, Enter: 0 click, 7 ms, nothing; hidePopover(): 0 click, 12 ms, nothing
+chromium | in a shadow tree | disabled => Enter: 1 click, 13 ms, nothing; Enter, Enter: 1 click, 3 ms, nothing; press: 1 click, 25 ms, nothing; Escape: 0 click, 11 ms, nothing; Escape, Enter: 0 click, 0 ms, nothing; hidePopover(): 0 click, 29 ms, nothing
+chromium | in a shadow tree | removed => Enter: 1 click, 20 ms, nothing; Enter, Enter: 1 click, 17 ms, nothing; press: 1 click, 10 ms, nothing; Escape: 0 click, 20 ms, nothing; Escape, Enter: 0 click, 9 ms, nothing; hidePopover(): 0 click, 15 ms, nothing
+chromium | in a closed shadow tree | button => Enter: 1 click, 1 ms, nothing; Enter, Enter: 1 click, 0 ms, nothing; press: 1 click, 21 ms, nothing; Escape: 0 click, 20 ms, nothing; Escape, Enter: 0 click, 2 ms, nothing; hidePopover(): 0 click, 22 ms, nothing
+chromium | in a closed shadow tree | nothing focused => Enter: 1 click, 11 ms, nothing; Enter, Enter: 1 click, 0 ms, nothing; press: 1 click, 39 ms, nothing; Escape: 0 click, 30 ms, nothing; Escape, Enter: 0 click, 0 ms, nothing; hidePopover(): 0 click, 25 ms, nothing
+chromium | in a closed shadow tree | disabled => Enter: 1 click, 7 ms, nothing; Enter, Enter: 1 click, 5 ms, nothing; press: 1 click, 13 ms, nothing; Escape: 0 click, 30 ms, nothing; Escape, Enter: 0 click, 2 ms, nothing; hidePopover(): 0 click, 20 ms, nothing
+chromium | in a closed shadow tree | removed => Enter: 1 click, 24 ms, nothing; Enter, Enter: 1 click, 32 ms, nothing; press: 1 click, 34 ms, nothing; Escape: 0 click, 22 ms, nothing; Escape, Enter: 0 click, 37 ms, nothing; hidePopover(): 0 click, 14 ms, nothing
+chromium | the button alone in a closed shadow tree | button => Enter: 1 click, 0 ms, opener; Enter, Enter: 1 click, 0 ms, opener; press: 1 click, 0 ms, opener; Escape: 0 click, 0 ms, opener; Escape, Enter: 0 click, 0 ms, opener; hidePopover(): 0 click, 0 ms, opener
+chromium | the button alone in a closed shadow tree | nothing focused => Enter: 1 click, 16 ms, nothing; Enter, Enter: 1 click, 31 ms, nothing; press: 1 click, 15 ms, nothing; Escape: 0 click, 26 ms, nothing; Escape, Enter: 0 click, 31 ms, nothing; hidePopover(): 0 click, 6 ms, nothing
+chromium | the button alone in a closed shadow tree | disabled => Enter: 1 click, 32 ms, nothing; Enter, Enter: 1 click, 32 ms, nothing; press: 1 click, 22 ms, nothing; Escape: 0 click, 23 ms, nothing; Escape, Enter: 0 click, 21 ms, nothing; hidePopover(): 0 click, 30 ms, nothing
+chromium | the button alone in a closed shadow tree | removed => Enter: 1 click, 12 ms, nothing; Enter, Enter: 1 click, 13 ms, nothing; press: 1 click, 42 ms, nothing; Escape: 0 click, 37 ms, nothing; Escape, Enter: 0 click, 15 ms, nothing; hidePopover(): 0 click, 34 ms, nothing
+webkit | own | button => Enter: 1 click, 0 ms, opener; Enter, Enter: 1 click, 0 ms, opener; press: 1 click, 0 ms, opener; Escape: 0 click, 0 ms, opener; Escape, Enter: 0 click, 0 ms, opener; hidePopover(): 0 click, 0 ms, opener
+webkit | own | nothing focused => Enter: 2 click, 69 ms, nothing; Enter, Enter: 2 click, 201 ms, nothing; press: 1 click, 26 ms, nothing; Escape: 0 click, 38 ms, nothing; Escape, Enter: 1 click, 299 ms, nothing; hidePopover(): 0 click, 176 ms, nothing
+webkit | own | disabled => Enter: 6 click, 231 ms, nothing; Enter, Enter: 2 click, 167 ms, nothing; press: 1 click, 32 ms, nothing; Escape: 0 click, 27 ms, nothing; Escape, Enter: 0 click, 13 ms, nothing; hidePopover(): 0 click, 79 ms, nothing
+webkit | own | removed => Enter: 3 click, 152 ms, nothing; Enter, Enter: 2 click, 154 ms, nothing; press: 1 click, 55 ms, nothing; Escape: 0 click, 74 ms, nothing; Escape, Enter: 1 click, 92 ms, nothing; hidePopover(): 0 click, 72 ms, nothing
+webkit | passed on | button => Enter: 1 click, 0 ms, opener; Enter, Enter: 1 click, 0 ms, opener; press: 1 click, 0 ms, opener; Escape: 0 click, 0 ms, opener; Escape, Enter: 0 click, 0 ms, opener; hidePopover(): 0 click, 0 ms, opener
+webkit | passed on | nothing focused => Enter: 1 click, 14 ms, nothing; Enter, Enter: 2 click, 250 ms, nothing; press: 1 click, 68 ms, nothing; Escape: 0 click, 27 ms, nothing; Escape, Enter: 1 click, 85 ms, nothing; hidePopover(): 0 click, 107 ms, nothing
+webkit | passed on | disabled => Enter: 6 click, 164 ms, nothing; Enter, Enter: 2 click, 86 ms, nothing; press: 1 click, 8 ms, nothing; Escape: 0 click, 36 ms, nothing; Escape, Enter: 1 click, 129 ms, nothing; hidePopover(): 0 click, 96 ms, nothing
+webkit | passed on | removed => Enter: 6 click, 102 ms, nothing; Enter, Enter: 1 click, 43 ms, nothing; press: 1 click, 42 ms, nothing; Escape: 0 click, 44 ms, nothing; Escape, Enter: 1 click, 84 ms, nothing; hidePopover(): 0 click, 139 ms, nothing
+webkit | in a shadow tree | button => Enter: 1 click, 0 ms, opener; Enter, Enter: 1 click, 0 ms, opener; press: 1 click, 0 ms, opener; Escape: 0 click, 0 ms, opener; Escape, Enter: 0 click, 0 ms, opener; hidePopover(): 0 click, 0 ms, opener
+webkit | in a shadow tree | nothing focused => Enter: 6 click, 135 ms, nothing; Enter, Enter: 2 click, 76 ms, nothing; press: 1 click, 3 ms, nothing; Escape: 0 click, 7 ms, nothing; Escape, Enter: 1 click, 56 ms, nothing; hidePopover(): 0 click, 84 ms, nothing
+webkit | in a shadow tree | disabled => Enter: 6 click, 109 ms, nothing; Enter, Enter: 2 click, 42 ms, nothing; press: 1 click, 10 ms, nothing; Escape: 0 click, 52 ms, nothing; Escape, Enter: 1 click, 167 ms, nothing; hidePopover(): 0 click, 67 ms, nothing
+webkit | in a shadow tree | removed => Enter: 2 click, 24 ms, nothing; Enter, Enter: 2 click, 47 ms, nothing; press: 1 click, 98 ms, nothing; Escape: 0 click, 51 ms, nothing; Escape, Enter: 1 click, 39 ms, nothing; hidePopover(): 0 click, 18 ms, nothing
+webkit | in a closed shadow tree | button => Enter: 1 click, 0 ms, opener; Enter, Enter: 1 click, 0 ms, opener; press: 1 click, 0 ms, opener; Escape: 0 click, 0 ms, opener; Escape, Enter: 0 click, 0 ms, opener; hidePopover(): 0 click, 0 ms, opener
+webkit | in a closed shadow tree | nothing focused => Enter: 2 click, 48 ms, nothing; Enter, Enter: 1 click, 16 ms, nothing; press: 1 click, 63 ms, nothing; Escape: 0 click, 8 ms, nothing; Escape, Enter: 1 click, 46 ms, nothing; hidePopover(): 0 click, 65 ms, nothing
+webkit | in a closed shadow tree | disabled => Enter: 6 click, 92 ms, nothing; Enter, Enter: 2 click, 48 ms, nothing; press: 1 click, 6 ms, nothing; Escape: 0 click, 164 ms, nothing; Escape, Enter: 1 click, 69 ms, nothing; hidePopover(): 0 click, 38 ms, nothing
+webkit | in a closed shadow tree | removed => Enter: 4 click, 47 ms, nothing; Enter, Enter: 2 click, 74 ms, nothing; press: 1 click, 55 ms, nothing; Escape: 0 click, 48 ms, nothing; Escape, Enter: 0 click, 11 ms, nothing; hidePopover(): 0 click, 70 ms, nothing
+webkit | the button alone in a closed shadow tree | button => Enter: 1 click, 0 ms, opener; Enter, Enter: 1 click, 0 ms, opener; press: 1 click, 0 ms, opener; Escape: 0 click, 0 ms, opener; Escape, Enter: 0 click, 0 ms, opener; hidePopover(): 0 click, 0 ms, opener
+webkit | the button alone in a closed shadow tree | nothing focused => Enter: 6 click, 267 ms, nothing; Enter, Enter: 2 click, 61 ms, nothing; press: 1 click, 3 ms, nothing; Escape: 0 click, 60 ms, nothing; Escape, Enter: 1 click, 42 ms, nothing; hidePopover(): 0 click, 103 ms, nothing
+webkit | the button alone in a closed shadow tree | disabled => Enter: 3 click, 59 ms, nothing; Enter, Enter: 2 click, 120 ms, nothing; press: 1 click, 15 ms, nothing; Escape: 0 click, 140 ms, nothing; Escape, Enter: 1 click, 80 ms, nothing; hidePopover(): 0 click, 117 ms, nothing
+webkit | the button alone in a closed shadow tree | removed => Enter: 5 click, 39 ms, nothing; Enter, Enter: 2 click, 58 ms, nothing; press: 1 click, 2 ms, nothing; Escape: 0 click, 47 ms, nothing; Escape, Enter: 0 click, 21 ms, nothing; hidePopover(): 0 click, 28 ms, nothing
+firefox | own | button => Enter: 1 click, 0 ms, opener; Enter, Enter: 1 click, 0 ms, opener; press: 1 click, 0 ms, opener; Escape: 0 click, 0 ms, opener; Escape, Enter: 0 click, 0 ms, opener; hidePopover(): 0 click, 0 ms, opener
+firefox | own | nothing focused => Enter: 1 click, 12 ms, nothing; Enter, Enter: 1 click, 2 ms, nothing; press: 1 click, 1 ms, nothing; Escape: 0 click, 15 ms, nothing; Escape, Enter: 0 click, 11 ms, nothing; hidePopover(): 0 click, 6 ms, nothing
+firefox | own | disabled => Enter: 1 click, 16 ms, nothing; Enter, Enter: 1 click, 12 ms, nothing; press: 1 click, 12 ms, nothing; Escape: 0 click, 13 ms, nothing; Escape, Enter: 0 click, 11 ms, nothing; hidePopover(): 0 click, 2 ms, nothing
+firefox | own | removed => Enter: 1 click, 15 ms, nothing; Enter, Enter: 1 click, 42 ms, nothing; press: 1 click, 0 ms, nothing; Escape: 0 click, 10 ms, nothing; Escape, Enter: 0 click, 7 ms, nothing; hidePopover(): 0 click, 1 ms, nothing
+firefox | passed on | button => Enter: 1 click, 0 ms, opener; Enter, Enter: 1 click, 0 ms, opener; press: 1 click, 0 ms, opener; Escape: 0 click, 0 ms, opener; Escape, Enter: 0 click, 0 ms, opener; hidePopover(): 0 click, 0 ms, opener
+firefox | passed on | nothing focused => Enter: 1 click, 12 ms, nothing; Enter, Enter: 1 click, 22 ms, nothing; press: 1 click, 0 ms, nothing; Escape: 0 click, 14 ms, nothing; Escape, Enter: 0 click, 10 ms, nothing; hidePopover(): 0 click, 13 ms, nothing
+firefox | passed on | disabled => Enter: 1 click, 8 ms, nothing; Enter, Enter: 1 click, 13 ms, nothing; press: 1 click, 1 ms, nothing; Escape: 0 click, 2 ms, nothing; Escape, Enter: 0 click, 5 ms, nothing; hidePopover(): 0 click, 1 ms, nothing
+firefox | passed on | removed => Enter: 1 click, 26 ms, nothing; Enter, Enter: 1 click, 2 ms, nothing; press: 1 click, 2 ms, nothing; Escape: 0 click, 2 ms, nothing; Escape, Enter: 0 click, 12 ms, nothing; hidePopover(): 0 click, 2 ms, nothing
+firefox | in a shadow tree | button => Enter: 1 click, 0 ms, opener; Enter, Enter: 1 click, 0 ms, opener; press: 1 click, 0 ms, opener; Escape: 0 click, 0 ms, opener; Escape, Enter: 0 click, 0 ms, opener; hidePopover(): 0 click, 0 ms, opener
+firefox | in a shadow tree | nothing focused => Enter: 1 click, 14 ms, nothing; Enter, Enter: 1 click, 9 ms, nothing; press: 1 click, 0 ms, nothing; Escape: 0 click, 10 ms, nothing; Escape, Enter: 0 click, 6 ms, nothing; hidePopover(): 0 click, 2 ms, nothing
+firefox | in a shadow tree | disabled => Enter: 1 click, 11 ms, nothing; Enter, Enter: 1 click, 11 ms, nothing; press: 1 click, 3 ms, nothing; Escape: 0 click, 12 ms, nothing; Escape, Enter: 0 click, 16 ms, nothing; hidePopover(): 0 click, 7 ms, nothing
+firefox | in a shadow tree | removed => Enter: 1 click, 2 ms, nothing; Enter, Enter: 1 click, 19 ms, nothing; press: 1 click, 1 ms, nothing; Escape: 0 click, 68 ms, nothing; Escape, Enter: 0 click, 11 ms, nothing; hidePopover(): 0 click, 8 ms, nothing
+firefox | in a closed shadow tree | button => Enter: 1 click, 0 ms, opener; Enter, Enter: 1 click, 0 ms, opener; press: 1 click, 0 ms, opener; Escape: 0 click, 0 ms, opener; Escape, Enter: 0 click, 0 ms, opener; hidePopover(): 0 click, 0 ms, opener
+firefox | in a closed shadow tree | nothing focused => Enter: 1 click, 5 ms, nothing; Enter, Enter: 1 click, 11 ms, nothing; press: 1 click, 0 ms, nothing; Escape: 0 click, 11 ms, nothing; Escape, Enter: 0 click, 13 ms, nothing; hidePopover(): 0 click, 1 ms, nothing
+firefox | in a closed shadow tree | disabled => Enter: 1 click, 16 ms, nothing; Enter, Enter: 1 click, 42 ms, nothing; press: 1 click, 6 ms, nothing; Escape: 0 click, 13 ms, nothing; Escape, Enter: 0 click, 3 ms, nothing; hidePopover(): 0 click, 7 ms, nothing
+firefox | in a closed shadow tree | removed => Enter: 1 click, 17 ms, nothing; Enter, Enter: 1 click, 8 ms, nothing; press: 1 click, 0 ms, nothing; Escape: 0 click, 1 ms, nothing; Escape, Enter: 0 click, 32 ms, nothing; hidePopover(): 0 click, 5 ms, nothing
+firefox | the button alone in a closed shadow tree | button => Enter: 1 click, 0 ms, opener; Enter, Enter: 1 click, 0 ms, opener; press: 1 click, 0 ms, opener; Escape: 0 click, 0 ms, opener; Escape, Enter: 0 click, 0 ms, opener; hidePopover(): 0 click, 0 ms, opener
+firefox | the button alone in a closed shadow tree | nothing focused => Enter: 1 click, 21 ms, nothing; Enter, Enter: 1 click, 8 ms, nothing; press: 1 click, 0 ms, nothing; Escape: 0 click, 14 ms, nothing; Escape, Enter: 0 click, 36 ms, nothing; hidePopover(): 0 click, 9 ms, nothing
+firefox | the button alone in a closed shadow tree | disabled => Enter: 1 click, 12 ms, nothing; Enter, Enter: 1 click, 3 ms, nothing; press: 1 click, 10 ms, nothing; Escape: 0 click, 5 ms, nothing; Escape, Enter: 0 click, 21 ms, nothing; hidePopover(): 0 click, 11 ms, nothing
+firefox | the button alone in a closed shadow tree | removed => Enter: 1 click, 26 ms, nothing; Enter, Enter: 1 click, 12 ms, nothing; press: 1 click, 2 ms, nothing; Escape: 0 click, 5 ms, nothing; Escape, Enter: 0 click, 11 ms, nothing; hidePopover(): 0 click, 4 ms, nothing
+
+---- with closed-menu-keys.patch.txt: 0 of 360
+chromium | own | button => Enter: 1 click, 0 ms, opener; Enter, Enter: 1 click, 0 ms, opener; press: 1 click, 0 ms, opener; Escape: 0 click, 0 ms, opener; Escape, Enter: 0 click, 0 ms, opener; hidePopover(): 0 click, 0 ms, opener
+chromium | own | nothing focused => Enter: 1 click, 7 ms, nothing; Enter, Enter: 1 click, 21 ms, nothing; press: 1 click, 14 ms, nothing; Escape: 0 click, 18 ms, nothing; Escape, Enter: 0 click, 18 ms, nothing; hidePopover(): 0 click, 6 ms, nothing
+chromium | own | disabled => Enter: 1 click, 13 ms, nothing; Enter, Enter: 1 click, 6 ms, nothing; press: 1 click, 13 ms, nothing; Escape: 0 click, 12 ms, nothing; Escape, Enter: 0 click, 11 ms, nothing; hidePopover(): 0 click, 6 ms, nothing
+chromium | own | removed => Enter: 1 click, 4 ms, nothing; Enter, Enter: 1 click, 7 ms, nothing; press: 1 click, 11 ms, nothing; Escape: 0 click, 10 ms, nothing; Escape, Enter: 0 click, 10 ms, nothing; hidePopover(): 0 click, 22 ms, nothing
+chromium | passed on | button => Enter: 1 click, 0 ms, opener; Enter, Enter: 1 click, 0 ms, opener; press: 1 click, 0 ms, opener; Escape: 0 click, 0 ms, opener; Escape, Enter: 0 click, 0 ms, opener; hidePopover(): 0 click, 0 ms, opener
+chromium | passed on | nothing focused => Enter: 1 click, 25 ms, nothing; Enter, Enter: 1 click, 10 ms, nothing; press: 1 click, 10 ms, nothing; Escape: 0 click, 12 ms, nothing; Escape, Enter: 0 click, 17 ms, nothing; hidePopover(): 0 click, 18 ms, nothing
+chromium | passed on | disabled => Enter: 1 click, 30 ms, nothing; Enter, Enter: 1 click, 18 ms, nothing; press: 1 click, 36 ms, nothing; Escape: 0 click, 14 ms, nothing; Escape, Enter: 0 click, 16 ms, nothing; hidePopover(): 0 click, 13 ms, nothing
+chromium | passed on | removed => Enter: 1 click, 11 ms, nothing; Enter, Enter: 1 click, 7 ms, nothing; press: 1 click, 10 ms, nothing; Escape: 0 click, 4 ms, nothing; Escape, Enter: 0 click, 14 ms, nothing; hidePopover(): 0 click, 8 ms, nothing
+chromium | in a shadow tree | button => Enter: 1 click, 0 ms, opener; Enter, Enter: 1 click, 0 ms, opener; press: 1 click, 0 ms, opener; Escape: 0 click, 0 ms, opener; Escape, Enter: 0 click, 0 ms, opener; hidePopover(): 0 click, 0 ms, opener
+chromium | in a shadow tree | nothing focused => Enter: 1 click, 9 ms, nothing; Enter, Enter: 1 click, 17 ms, nothing; press: 1 click, 18 ms, nothing; Escape: 0 click, 8 ms, nothing; Escape, Enter: 0 click, 10 ms, nothing; hidePopover(): 0 click, 5 ms, nothing
+chromium | in a shadow tree | disabled => Enter: 1 click, 12 ms, nothing; Enter, Enter: 1 click, 18 ms, nothing; press: 1 click, 13 ms, nothing; Escape: 0 click, 29 ms, nothing; Escape, Enter: 0 click, 21 ms, nothing; hidePopover(): 0 click, 22 ms, nothing
+chromium | in a shadow tree | removed => Enter: 1 click, 16 ms, nothing; Enter, Enter: 1 click, 13 ms, nothing; press: 1 click, 54 ms, nothing; Escape: 0 click, 9 ms, nothing; Escape, Enter: 0 click, 6 ms, nothing; hidePopover(): 0 click, 9 ms, nothing
+chromium | in a closed shadow tree | button => Enter: 1 click, 19 ms, nothing; Enter, Enter: 1 click, 10 ms, nothing; press: 1 click, 11 ms, nothing; Escape: 0 click, 13 ms, nothing; Escape, Enter: 0 click, 27 ms, nothing; hidePopover(): 0 click, 18 ms, nothing
+chromium | in a closed shadow tree | nothing focused => Enter: 1 click, 18 ms, nothing; Enter, Enter: 1 click, 11 ms, nothing; press: 1 click, 9 ms, nothing; Escape: 0 click, 11 ms, nothing; Escape, Enter: 0 click, 15 ms, nothing; hidePopover(): 0 click, 5 ms, nothing
+chromium | in a closed shadow tree | disabled => Enter: 1 click, 14 ms, nothing; Enter, Enter: 1 click, 16 ms, nothing; press: 1 click, 15 ms, nothing; Escape: 0 click, 10 ms, nothing; Escape, Enter: 0 click, 26 ms, nothing; hidePopover(): 0 click, 17 ms, nothing
+chromium | in a closed shadow tree | removed => Enter: 1 click, 13 ms, nothing; Enter, Enter: 1 click, 4 ms, nothing; press: 1 click, 14 ms, nothing; Escape: 0 click, 11 ms, nothing; Escape, Enter: 0 click, 6 ms, nothing; hidePopover(): 0 click, 5 ms, nothing
+chromium | the button alone in a closed shadow tree | button => Enter: 1 click, 0 ms, opener; Enter, Enter: 1 click, 0 ms, opener; press: 1 click, 0 ms, opener; Escape: 0 click, 0 ms, opener; Escape, Enter: 0 click, 0 ms, opener; hidePopover(): 0 click, 0 ms, opener
+chromium | the button alone in a closed shadow tree | nothing focused => Enter: 1 click, 9 ms, nothing; Enter, Enter: 1 click, 18 ms, nothing; press: 1 click, 12 ms, nothing; Escape: 0 click, 9 ms, nothing; Escape, Enter: 0 click, 7 ms, nothing; hidePopover(): 0 click, 7 ms, nothing
+chromium | the button alone in a closed shadow tree | disabled => Enter: 1 click, 26 ms, nothing; Enter, Enter: 1 click, 16 ms, nothing; press: 1 click, 14 ms, nothing; Escape: 0 click, 16 ms, nothing; Escape, Enter: 0 click, 10 ms, nothing; hidePopover(): 0 click, 10 ms, nothing
+chromium | the button alone in a closed shadow tree | removed => Enter: 1 click, 13 ms, nothing; Enter, Enter: 1 click, 18 ms, nothing; press: 1 click, 10 ms, nothing; Escape: 0 click, 12 ms, nothing; Escape, Enter: 0 click, 17 ms, nothing; hidePopover(): 0 click, 11 ms, nothing
+webkit | own | button => Enter: 1 click, 0 ms, opener; Enter, Enter: 1 click, 0 ms, opener; press: 1 click, 0 ms, opener; Escape: 0 click, 0 ms, opener; Escape, Enter: 0 click, 0 ms, opener; hidePopover(): 0 click, 0 ms, opener
+webkit | own | nothing focused => Enter: 1 click, 14 ms, nothing; Enter, Enter: 1 click, 33 ms, nothing; press: 1 click, 35 ms, nothing; Escape: 0 click, 22 ms, nothing; Escape, Enter: 0 click, 5 ms, nothing; hidePopover(): 0 click, 3 ms, nothing
+webkit | own | disabled => Enter: 1 click, 7 ms, nothing; Enter, Enter: 1 click, 10 ms, nothing; press: 1 click, 16 ms, nothing; Escape: 0 click, 1 ms, nothing; Escape, Enter: 0 click, 24 ms, nothing; hidePopover(): 0 click, 5 ms, nothing
+webkit | own | removed => Enter: 1 click, 24 ms, nothing; Enter, Enter: 1 click, 32 ms, nothing; press: 1 click, 27 ms, nothing; Escape: 0 click, 31 ms, nothing; Escape, Enter: 0 click, 41 ms, nothing; hidePopover(): 0 click, 33 ms, nothing
+webkit | passed on | button => Enter: 1 click, 0 ms, opener; Enter, Enter: 1 click, 0 ms, opener; press: 1 click, 0 ms, opener; Escape: 0 click, 0 ms, opener; Escape, Enter: 0 click, 0 ms, opener; hidePopover(): 0 click, 0 ms, opener
+webkit | passed on | nothing focused => Enter: 1 click, 13 ms, nothing; Enter, Enter: 1 click, 34 ms, nothing; press: 1 click, 31 ms, nothing; Escape: 0 click, 6 ms, nothing; Escape, Enter: 0 click, 31 ms, nothing; hidePopover(): 0 click, 134 ms, nothing
+webkit | passed on | disabled => Enter: 1 click, 29 ms, nothing; Enter, Enter: 1 click, 47 ms, nothing; press: 1 click, 29 ms, nothing; Escape: 0 click, 46 ms, nothing; Escape, Enter: 0 click, 55 ms, nothing; hidePopover(): 0 click, 10 ms, nothing
+webkit | passed on | removed => Enter: 1 click, 22 ms, nothing; Enter, Enter: 1 click, 11 ms, nothing; press: 1 click, 27 ms, nothing; Escape: 0 click, 17 ms, nothing; Escape, Enter: 0 click, 50 ms, nothing; hidePopover(): 0 click, 48 ms, nothing
+webkit | in a shadow tree | button => Enter: 1 click, 0 ms, opener; Enter, Enter: 1 click, 0 ms, opener; press: 1 click, 0 ms, opener; Escape: 0 click, 0 ms, opener; Escape, Enter: 0 click, 0 ms, opener; hidePopover(): 0 click, 0 ms, opener
+webkit | in a shadow tree | nothing focused => Enter: 1 click, 22 ms, nothing; Enter, Enter: 1 click, 14 ms, nothing; press: 1 click, 20 ms, nothing; Escape: 0 click, 9 ms, nothing; Escape, Enter: 0 click, 20 ms, nothing; hidePopover(): 0 click, 29 ms, nothing
+webkit | in a shadow tree | disabled => Enter: 1 click, 41 ms, nothing; Enter, Enter: 1 click, 6 ms, nothing; press: 1 click, 58 ms, nothing; Escape: 0 click, 6 ms, nothing; Escape, Enter: 0 click, 46 ms, nothing; hidePopover(): 0 click, 18 ms, nothing
+webkit | in a shadow tree | removed => Enter: 1 click, 46 ms, nothing; Enter, Enter: 1 click, 36 ms, nothing; press: 1 click, 39 ms, nothing; Escape: 0 click, 12 ms, nothing; Escape, Enter: 0 click, 28 ms, nothing; hidePopover(): 0 click, 14 ms, nothing
+webkit | in a closed shadow tree | button => Enter: 1 click, 0 ms, opener; Enter, Enter: 1 click, 0 ms, opener; press: 1 click, 0 ms, opener; Escape: 0 click, 0 ms, opener; Escape, Enter: 0 click, 0 ms, opener; hidePopover(): 0 click, 0 ms, opener
+webkit | in a closed shadow tree | nothing focused => Enter: 1 click, 39 ms, nothing; Enter, Enter: 1 click, 18 ms, nothing; press: 1 click, 6 ms, nothing; Escape: 0 click, 2 ms, nothing; Escape, Enter: 0 click, 2 ms, nothing; hidePopover(): 0 click, 2 ms, nothing
+webkit | in a closed shadow tree | disabled => Enter: 1 click, 25 ms, nothing; Enter, Enter: 1 click, 18 ms, nothing; press: 1 click, 8 ms, nothing; Escape: 0 click, 15 ms, nothing; Escape, Enter: 0 click, 29 ms, nothing; hidePopover(): 0 click, 5 ms, nothing
+webkit | in a closed shadow tree | removed => Enter: 1 click, 15 ms, nothing; Enter, Enter: 1 click, 21 ms, nothing; press: 1 click, 4 ms, nothing; Escape: 0 click, 2 ms, nothing; Escape, Enter: 0 click, 11 ms, nothing; hidePopover(): 0 click, 21 ms, nothing
+webkit | the button alone in a closed shadow tree | button => Enter: 1 click, 0 ms, opener; Enter, Enter: 1 click, 0 ms, opener; press: 1 click, 0 ms, opener; Escape: 0 click, 0 ms, opener; Escape, Enter: 0 click, 0 ms, opener; hidePopover(): 0 click, 0 ms, opener
+webkit | the button alone in a closed shadow tree | nothing focused => Enter: 1 click, 24 ms, nothing; Enter, Enter: 1 click, 2 ms, nothing; press: 1 click, 2 ms, nothing; Escape: 0 click, 17 ms, nothing; Escape, Enter: 0 click, 14 ms, nothing; hidePopover(): 0 click, 6 ms, nothing
+webkit | the button alone in a closed shadow tree | disabled => Enter: 1 click, 12 ms, nothing; Enter, Enter: 1 click, 29 ms, nothing; press: 1 click, 6 ms, nothing; Escape: 0 click, 6 ms, nothing; Escape, Enter: 0 click, 4 ms, nothing; hidePopover(): 0 click, 1 ms, nothing
+webkit | the button alone in a closed shadow tree | removed => Enter: 1 click, 6 ms, nothing; Enter, Enter: 1 click, 7 ms, nothing; press: 1 click, 10 ms, nothing; Escape: 0 click, 41 ms, nothing; Escape, Enter: 0 click, 31 ms, nothing; hidePopover(): 0 click, 8 ms, nothing
+firefox | own | button => Enter: 1 click, 0 ms, opener; Enter, Enter: 1 click, 0 ms, opener; press: 1 click, 0 ms, opener; Escape: 0 click, 0 ms, opener; Escape, Enter: 0 click, 0 ms, opener; hidePopover(): 0 click, 0 ms, opener
+firefox | own | nothing focused => Enter: 1 click, 8 ms, nothing; Enter, Enter: 1 click, 9 ms, nothing; press: 1 click, 0 ms, nothing; Escape: 0 click, 13 ms, nothing; Escape, Enter: 0 click, 6 ms, nothing; hidePopover(): 0 click, 8 ms, nothing
+firefox | own | disabled => Enter: 1 click, 8 ms, nothing; Enter, Enter: 1 click, 2 ms, nothing; press: 1 click, 2 ms, nothing; Escape: 0 click, 3 ms, nothing; Escape, Enter: 0 click, 3 ms, nothing; hidePopover(): 0 click, 8 ms, nothing
+firefox | own | removed => Enter: 1 click, 7 ms, nothing; Enter, Enter: 1 click, 3 ms, nothing; press: 1 click, 0 ms, nothing; Escape: 0 click, 15 ms, nothing; Escape, Enter: 0 click, 9 ms, nothing; hidePopover(): 0 click, 6 ms, nothing
+firefox | passed on | button => Enter: 1 click, 0 ms, opener; Enter, Enter: 1 click, 0 ms, opener; press: 1 click, 0 ms, opener; Escape: 0 click, 0 ms, opener; Escape, Enter: 0 click, 0 ms, opener; hidePopover(): 0 click, 0 ms, opener
+firefox | passed on | nothing focused => Enter: 1 click, 9 ms, nothing; Enter, Enter: 1 click, 3 ms, nothing; press: 1 click, 1 ms, nothing; Escape: 0 click, 15 ms, nothing; Escape, Enter: 0 click, 3 ms, nothing; hidePopover(): 0 click, 0 ms, nothing
+firefox | passed on | disabled => Enter: 1 click, 9 ms, nothing; Enter, Enter: 1 click, 8 ms, nothing; press: 1 click, 3 ms, nothing; Escape: 0 click, 2 ms, nothing; Escape, Enter: 0 click, 11 ms, nothing; hidePopover(): 0 click, 3 ms, nothing
+firefox | passed on | removed => Enter: 1 click, 13 ms, nothing; Enter, Enter: 1 click, 4 ms, nothing; press: 1 click, 1 ms, nothing; Escape: 0 click, 12 ms, nothing; Escape, Enter: 0 click, 2 ms, nothing; hidePopover(): 0 click, 12 ms, nothing
+firefox | in a shadow tree | button => Enter: 1 click, 0 ms, opener; Enter, Enter: 1 click, 0 ms, opener; press: 1 click, 0 ms, opener; Escape: 0 click, 0 ms, opener; Escape, Enter: 0 click, 0 ms, opener; hidePopover(): 0 click, 0 ms, opener
+firefox | in a shadow tree | nothing focused => Enter: 1 click, 17 ms, nothing; Enter, Enter: 1 click, 7 ms, nothing; press: 1 click, 2 ms, nothing; Escape: 0 click, 5 ms, nothing; Escape, Enter: 0 click, 5 ms, nothing; hidePopover(): 0 click, 15 ms, nothing
+firefox | in a shadow tree | disabled => Enter: 1 click, 13 ms, nothing; Enter, Enter: 1 click, 4 ms, nothing; press: 1 click, 13 ms, nothing; Escape: 0 click, 5 ms, nothing; Escape, Enter: 0 click, 4 ms, nothing; hidePopover(): 0 click, 1 ms, nothing
+firefox | in a shadow tree | removed => Enter: 1 click, 7 ms, nothing; Enter, Enter: 1 click, 7 ms, nothing; press: 1 click, 1 ms, nothing; Escape: 0 click, 6 ms, nothing; Escape, Enter: 0 click, 15 ms, nothing; hidePopover(): 0 click, 13 ms, nothing
+firefox | in a closed shadow tree | button => Enter: 1 click, 0 ms, opener; Enter, Enter: 1 click, 0 ms, opener; press: 1 click, 0 ms, opener; Escape: 0 click, 0 ms, opener; Escape, Enter: 0 click, 0 ms, opener; hidePopover(): 0 click, 0 ms, opener
+firefox | in a closed shadow tree | nothing focused => Enter: 1 click, 14 ms, nothing; Enter, Enter: 1 click, 5 ms, nothing; press: 1 click, 0 ms, nothing; Escape: 0 click, 8 ms, nothing; Escape, Enter: 0 click, 11 ms, nothing; hidePopover(): 0 click, 1 ms, nothing
+firefox | in a closed shadow tree | disabled => Enter: 1 click, 5 ms, nothing; Enter, Enter: 1 click, 10 ms, nothing; press: 1 click, 9 ms, nothing; Escape: 0 click, 5 ms, nothing; Escape, Enter: 0 click, 10 ms, nothing; hidePopover(): 0 click, 13 ms, nothing
+firefox | in a closed shadow tree | removed => Enter: 1 click, 9 ms, nothing; Enter, Enter: 1 click, 13 ms, nothing; press: 1 click, 0 ms, nothing; Escape: 0 click, 14 ms, nothing; Escape, Enter: 0 click, 7 ms, nothing; hidePopover(): 0 click, 4 ms, nothing
+firefox | the button alone in a closed shadow tree | button => Enter: 1 click, 0 ms, opener; Enter, Enter: 1 click, 0 ms, opener; press: 1 click, 0 ms, opener; Escape: 0 click, 0 ms, opener; Escape, Enter: 0 click, 0 ms, opener; hidePopover(): 0 click, 0 ms, opener
+firefox | the button alone in a closed shadow tree | nothing focused => Enter: 1 click, 16 ms, nothing; Enter, Enter: 1 click, 17 ms, nothing; press: 1 click, 0 ms, nothing; Escape: 0 click, 5 ms, nothing; Escape, Enter: 0 click, 10 ms, nothing; hidePopover(): 0 click, 6 ms, nothing
+firefox | the button alone in a closed shadow tree | disabled => Enter: 1 click, 3 ms, nothing; Enter, Enter: 1 click, 4 ms, nothing; press: 1 click, 5 ms, nothing; Escape: 0 click, 7 ms, nothing; Escape, Enter: 0 click, 6 ms, nothing; hidePopover(): 0 click, 7 ms, nothing
+firefox | the button alone in a closed shadow tree | removed => Enter: 1 click, 10 ms, nothing; Enter, Enter: 1 click, 2 ms, nothing; press: 1 click, 0 ms, nothing; Escape: 0 click, 10 ms, nothing; Escape, Enter: 0 click, 3 ms, nothing; hidePopover(): 0 click, 7 ms, nothing
+
+The rows of tests/menu and tests/select in Chromium, with the first form of that patch, which didn't cancel the key: 624 passed, 5 skipped.
+
+PART F, a closed shadow tree, with early-blur.patch.txt. "nothing" where the button had the focus on main and on the unit is the loss.
+chromium F in a closed shadow tree, button, Enter {"inListener":false,"clicks":1,"keptMs":0,"end":"nothing"}
+chromium F in a closed shadow tree, button, press {"inListener":false,"clicks":1,"keptMs":0,"end":"nothing"}
+chromium F in a closed shadow tree, button, Escape {"clicks":0,"keptMs":0,"end":"nothing"}
+chromium F in a closed shadow tree, button, hidePopover() {"afterCall":false,"clicks":0,"keptMs":0,"end":"nothing"}
+chromium F in a closed shadow tree, nothing focused, Enter {"inListener":false,"clicks":1,"keptMs":0,"end":"nothing"}
+chromium F in a closed shadow tree, nothing focused, press {"inListener":false,"clicks":1,"keptMs":0,"end":"nothing"}
+chromium F in a closed shadow tree, nothing focused, Escape {"clicks":0,"keptMs":0,"end":"nothing"}
+chromium F in a closed shadow tree, nothing focused, hidePopover() {"afterCall":false,"clicks":0,"keptMs":0,"end":"nothing"}
+chromium F in a closed shadow tree, disabled, Enter {"inListener":false,"clicks":1,"keptMs":0,"end":"nothing"}
+chromium F in a closed shadow tree, disabled, press {"inListener":false,"clicks":1,"keptMs":0,"end":"nothing"}
+chromium F in a closed shadow tree, disabled, Escape {"clicks":0,"keptMs":0,"end":"nothing"}
+chromium F in a closed shadow tree, disabled, hidePopover() {"afterCall":false,"clicks":0,"keptMs":0,"end":"nothing"}
+chromium F in a closed shadow tree, removed, Enter {"inListener":false,"clicks":1,"keptMs":0,"end":"nothing"}
+chromium F in a closed shadow tree, removed, press {"inListener":false,"clicks":1,"keptMs":0,"end":"nothing"}
+chromium F in a closed shadow tree, removed, Escape {"clicks":0,"keptMs":0,"end":"nothing"}
+chromium F in a closed shadow tree, removed, hidePopover() {"afterCall":false,"clicks":0,"keptMs":0,"end":"nothing"}
+webkit F in a closed shadow tree, button, Enter {"inListener":false,"clicks":1,"keptMs":0,"end":"nothing"}
+webkit F in a closed shadow tree, button, press {"inListener":false,"clicks":1,"keptMs":0,"end":"nothing"}
+webkit F in a closed shadow tree, button, Escape {"clicks":0,"keptMs":0,"end":"nothing"}
+webkit F in a closed shadow tree, button, hidePopover() {"afterCall":false,"clicks":0,"keptMs":0,"end":"nothing"}
+webkit F in a closed shadow tree, nothing focused, Enter {"inListener":false,"clicks":1,"keptMs":0,"end":"nothing"}
+webkit F in a closed shadow tree, nothing focused, press {"inListener":false,"clicks":1,"keptMs":0,"end":"nothing"}
+webkit F in a closed shadow tree, nothing focused, Escape {"clicks":0,"keptMs":0,"end":"nothing"}
+webkit F in a closed shadow tree, nothing focused, hidePopover() {"afterCall":false,"clicks":0,"keptMs":0,"end":"nothing"}
+webkit F in a closed shadow tree, disabled, Enter {"inListener":false,"clicks":1,"keptMs":0,"end":"nothing"}
+webkit F in a closed shadow tree, disabled, press {"inListener":false,"clicks":1,"keptMs":0,"end":"nothing"}
+webkit F in a closed shadow tree, disabled, Escape {"clicks":0,"keptMs":0,"end":"nothing"}
+webkit F in a closed shadow tree, disabled, hidePopover() {"afterCall":false,"clicks":0,"keptMs":0,"end":"nothing"}
+webkit F in a closed shadow tree, removed, Enter {"inListener":false,"clicks":1,"keptMs":0,"end":"nothing"}
+webkit F in a closed shadow tree, removed, press {"inListener":false,"clicks":1,"keptMs":0,"end":"nothing"}
+webkit F in a closed shadow tree, removed, Escape {"clicks":0,"keptMs":0,"end":"nothing"}
+webkit F in a closed shadow tree, removed, hidePopover() {"afterCall":false,"clicks":0,"keptMs":0,"end":"nothing"}
+firefox F in a closed shadow tree, button, Enter {"inListener":false,"clicks":1,"keptMs":0,"end":"opener"}
+firefox F in a closed shadow tree, button, press {"inListener":false,"clicks":1,"keptMs":0,"end":"opener"}
+firefox F in a closed shadow tree, button, Escape {"clicks":0,"keptMs":0,"end":"opener"}
+firefox F in a closed shadow tree, button, hidePopover() {"afterCall":false,"clicks":0,"keptMs":0,"end":"opener"}
+firefox F in a closed shadow tree, nothing focused, Enter {"inListener":true,"clicks":1,"keptMs":16,"end":"nothing"}
+firefox F in a closed shadow tree, nothing focused, press {"inListener":true,"clicks":1,"keptMs":1,"end":"nothing"}
+firefox F in a closed shadow tree, nothing focused, Escape {"clicks":0,"keptMs":9,"end":"nothing"}
+firefox F in a closed shadow tree, nothing focused, hidePopover() {"afterCall":true,"clicks":0,"keptMs":1,"end":"nothing"}
+firefox F in a closed shadow tree, disabled, Enter {"inListener":true,"clicks":1,"keptMs":17,"end":"nothing"}
+firefox F in a closed shadow tree, disabled, press {"inListener":true,"clicks":1,"keptMs":7,"end":"nothing"}
+firefox F in a closed shadow tree, disabled, Escape {"clicks":0,"keptMs":10,"end":"nothing"}
+firefox F in a closed shadow tree, disabled, hidePopover() {"afterCall":true,"clicks":0,"keptMs":10,"end":"nothing"}
+firefox F in a closed shadow tree, removed, Enter {"inListener":true,"clicks":1,"keptMs":5,"end":"nothing"}
+firefox F in a closed shadow tree, removed, press {"inListener":true,"clicks":1,"keptMs":0,"end":"nothing"}
+firefox F in a closed shadow tree, removed, Escape {"clicks":0,"keptMs":7,"end":"nothing"}
+firefox F in a closed shadow tree, removed, hidePopover() {"afterCall":true,"clicks":0,"keptMs":5,"end":"nothing"}
+
+PART F with late-blur.patch.txt, before the probe had "Enter, Enter" and "Escape, Enter"
+chromium | own | button => Enter: 1 click, 0 ms, opener; press: 1 click, 0 ms, opener; Escape: 0 click, 0 ms, opener; hidePopover(): 0 click, 0 ms, opener
+chromium | own | nothing focused => Enter: 1 click, 0 ms, nothing; press: 1 click, 2 ms, nothing; Escape: 0 click, 41 ms, nothing; hidePopover(): 0 click, 32 ms, nothing
+chromium | own | disabled => Enter: 1 click, 0 ms, nothing; press: 1 click, 20 ms, nothing; Escape: 0 click, 19 ms, nothing; hidePopover(): 0 click, 19 ms, nothing
+chromium | own | removed => Enter: 1 click, 0 ms, nothing; press: 1 click, 5 ms, nothing; Escape: 0 click, 15 ms, nothing; hidePopover(): 0 click, 20 ms, nothing
+chromium | passed on | button => Enter: 1 click, 0 ms, opener; press: 1 click, 0 ms, opener; Escape: 0 click, 0 ms, opener; hidePopover(): 0 click, 0 ms, opener
+chromium | passed on | nothing focused => Enter: 1 click, 0 ms, nothing; press: 1 click, 0 ms, nothing; Escape: 0 click, 23 ms, nothing; hidePopover(): 0 click, 14 ms, nothing
+chromium | passed on | disabled => Enter: 1 click, 0 ms, nothing; press: 1 click, 0 ms, nothing; Escape: 0 click, 27 ms, nothing; hidePopover(): 0 click, 25 ms, nothing
+chromium | passed on | removed => Enter: 1 click, 0 ms, nothing; press: 1 click, 1 ms, nothing; Escape: 0 click, 35 ms, nothing; hidePopover(): 0 click, 39 ms, nothing
+chromium | in a shadow tree | button => Enter: 1 click, 0 ms, opener; press: 1 click, 0 ms, opener; Escape: 0 click, 0 ms, opener; hidePopover(): 0 click, 0 ms, opener
+chromium | in a shadow tree | nothing focused => Enter: 1 click, 0 ms, nothing; press: 1 click, 0 ms, nothing; Escape: 0 click, 30 ms, nothing; hidePopover(): 0 click, 63 ms, nothing
+chromium | in a shadow tree | disabled => Enter: 1 click, 0 ms, nothing; press: 1 click, 0 ms, nothing; Escape: 0 click, 27 ms, nothing; hidePopover(): 0 click, 20 ms, nothing
+chromium | in a shadow tree | removed => Enter: 1 click, 0 ms, nothing; press: 1 click, 0 ms, nothing; Escape: 0 click, 35 ms, nothing; hidePopover(): 0 click, 20 ms, nothing
+chromium | in a closed shadow tree | button => Enter: 1 click, 0 ms, nothing; press: 1 click, 0 ms, nothing; Escape: 0 click, 17 ms, nothing; hidePopover(): 0 click, 29 ms, nothing
+chromium | in a closed shadow tree | nothing focused => Enter: 1 click, 0 ms, nothing; press: 1 click, 3 ms, nothing; Escape: 0 click, 27 ms, nothing; hidePopover(): 0 click, 36 ms, nothing
+chromium | in a closed shadow tree | disabled => Enter: 1 click, 0 ms, nothing; press: 1 click, 0 ms, nothing; Escape: 0 click, 33 ms, nothing; hidePopover(): 0 click, 38 ms, nothing
+chromium | in a closed shadow tree | removed => Enter: 1 click, 0 ms, nothing; press: 1 click, 1 ms, nothing; Escape: 0 click, 47 ms, nothing; hidePopover(): 0 click, 70 ms, nothing
+chromium | the button alone in a closed shadow tree | button => Enter: 1 click, 0 ms, opener; press: 1 click, 0 ms, opener; Escape: 0 click, 0 ms, opener; hidePopover(): 0 click, 0 ms, opener
+chromium | the button alone in a closed shadow tree | nothing focused => Enter: 1 click, 0 ms, nothing; press: 1 click, 0 ms, nothing; Escape: 0 click, 36 ms, nothing; hidePopover(): 0 click, 20 ms, nothing
+chromium | the button alone in a closed shadow tree | disabled => Enter: 1 click, 0 ms, nothing; press: 1 click, 21 ms, nothing; Escape: 0 click, 21 ms, nothing; hidePopover(): 0 click, 18 ms, nothing
+chromium | the button alone in a closed shadow tree | removed => Enter: 1 click, 0 ms, nothing; press: 1 click, 0 ms, nothing; Escape: 0 click, 18 ms, nothing; hidePopover(): 0 click, 18 ms, nothing
+webkit | own | button => Enter: 1 click, 0 ms, opener; press: 1 click, 0 ms, opener; Escape: 0 click, 0 ms, opener; hidePopover(): 0 click, 0 ms, opener
+webkit | own | nothing focused => Enter: 1 click, 0 ms, nothing; press: 1 click, 0 ms, nothing; Escape: 0 click, 0 ms, nothing; hidePopover(): 0 click, 1 ms, nothing
+webkit | own | disabled => Enter: 1 click, 0 ms, nothing; press: 1 click, 7 ms, nothing; Escape: 0 click, 0 ms, nothing; hidePopover(): 0 click, 7 ms, nothing
+webkit | own | removed => Enter: 1 click, 0 ms, nothing; press: 1 click, 0 ms, nothing; Escape: 0 click, 0 ms, nothing; hidePopover(): 0 click, 0 ms, nothing
+webkit | passed on | button => Enter: 1 click, 0 ms, opener; press: 1 click, 0 ms, opener; Escape: 0 click, 0 ms, opener; hidePopover(): 0 click, 0 ms, opener
+webkit | passed on | nothing focused => Enter: 1 click, 0 ms, nothing; press: 1 click, 3 ms, nothing; Escape: 0 click, 0 ms, nothing; hidePopover(): 0 click, 13 ms, nothing
+webkit | passed on | disabled => Enter: 1 click, 0 ms, nothing; press: 1 click, 0 ms, nothing; Escape: 0 click, 4 ms, nothing; hidePopover(): 0 click, 0 ms, nothing
+webkit | passed on | removed => Enter: 1 click, 0 ms, nothing; press: 1 click, 0 ms, nothing; Escape: 0 click, 0 ms, nothing; hidePopover(): 0 click, 1 ms, nothing
+webkit | in a shadow tree | button => Enter: 1 click, 0 ms, opener; press: 1 click, 0 ms, opener; Escape: 0 click, 0 ms, opener; hidePopover(): 0 click, 0 ms, opener
+webkit | in a shadow tree | nothing focused => Enter: 1 click, 0 ms, nothing; press: 1 click, 0 ms, nothing; Escape: 0 click, 0 ms, nothing; hidePopover(): 0 click, 0 ms, nothing
+webkit | in a shadow tree | disabled => Enter: 1 click, 0 ms, nothing; press: 1 click, 1 ms, nothing; Escape: 0 click, 0 ms, nothing; hidePopover(): 0 click, 6 ms, nothing
+webkit | in a shadow tree | removed => Enter: 1 click, 0 ms, nothing; press: 1 click, 0 ms, nothing; Escape: 0 click, 0 ms, nothing; hidePopover(): 0 click, 0 ms, nothing
+webkit | in a closed shadow tree | button => Enter: 1 click, 0 ms, opener; press: 1 click, 0 ms, opener; Escape: 0 click, 0 ms, opener; hidePopover(): 0 click, 0 ms, opener
+webkit | in a closed shadow tree | nothing focused => Enter: 1 click, 0 ms, nothing; press: 1 click, 0 ms, nothing; Escape: 0 click, 0 ms, nothing; hidePopover(): 0 click, 1 ms, nothing
+webkit | in a closed shadow tree | disabled => Enter: 1 click, 0 ms, nothing; press: 1 click, 11 ms, nothing; Escape: 0 click, 0 ms, nothing; hidePopover(): 0 click, 2 ms, nothing
+webkit | in a closed shadow tree | removed => Enter: 1 click, 0 ms, nothing; press: 1 click, 0 ms, nothing; Escape: 0 click, 0 ms, nothing; hidePopover(): 0 click, 0 ms, nothing
+webkit | the button alone in a closed shadow tree | button => Enter: 1 click, 0 ms, opener; press: 1 click, 0 ms, opener; Escape: 0 click, 0 ms, opener; hidePopover(): 0 click, 0 ms, opener
+webkit | the button alone in a closed shadow tree | nothing focused => Enter: 1 click, 0 ms, nothing; press: 1 click, 1 ms, nothing; Escape: 0 click, 0 ms, nothing; hidePopover(): 0 click, 0 ms, nothing
+webkit | the button alone in a closed shadow tree | disabled => Enter: 1 click, 0 ms, nothing; press: 1 click, 32 ms, nothing; Escape: 0 click, 0 ms, nothing; hidePopover(): 0 click, 33 ms, nothing
+webkit | the button alone in a closed shadow tree | removed => Enter: 1 click, 0 ms, nothing; press: 1 click, 0 ms, nothing; Escape: 0 click, 0 ms, nothing; hidePopover(): 0 click, 0 ms, nothing
+firefox | own | button => Enter: 1 click, 0 ms, opener; press: 1 click, 0 ms, opener; Escape: 0 click, 0 ms, opener; hidePopover(): 0 click, 0 ms, opener
+firefox | own | nothing focused => Enter: 1 click, 0 ms, nothing; press: 1 click, 0 ms, nothing; Escape: 0 click, 5 ms, nothing; hidePopover(): 0 click, 1 ms, nothing
+firefox | own | disabled => Enter: 1 click, 0 ms, nothing; press: 1 click, 7 ms, nothing; Escape: 0 click, 2 ms, nothing; hidePopover(): 0 click, 1 ms, nothing
+firefox | own | removed => Enter: 1 click, 0 ms, nothing; press: 1 click, 0 ms, nothing; Escape: 0 click, 5 ms, nothing; hidePopover(): 0 click, 1 ms, nothing
+firefox | passed on | button => Enter: 1 click, 0 ms, opener; press: 1 click, 0 ms, opener; Escape: 0 click, 0 ms, opener; hidePopover(): 0 click, 0 ms, opener
+firefox | passed on | nothing focused => Enter: 1 click, 0 ms, nothing; press: 1 click, 0 ms, nothing; Escape: 0 click, 2 ms, nothing; hidePopover(): 0 click, 0 ms, nothing
+firefox | passed on | disabled => Enter: 1 click, 0 ms, nothing; press: 1 click, 8 ms, nothing; Escape: 0 click, 12 ms, nothing; hidePopover(): 0 click, 0 ms, nothing
+firefox | passed on | removed => Enter: 1 click, 0 ms, nothing; press: 1 click, 0 ms, nothing; Escape: 0 click, 13 ms, nothing; hidePopover(): 0 click, 3 ms, nothing
+firefox | in a shadow tree | button => Enter: 1 click, 0 ms, opener; press: 1 click, 0 ms, opener; Escape: 0 click, 0 ms, opener; hidePopover(): 0 click, 0 ms, opener
+firefox | in a shadow tree | nothing focused => Enter: 1 click, 0 ms, nothing; press: 1 click, 0 ms, nothing; Escape: 0 click, 17 ms, nothing; hidePopover(): 0 click, 1 ms, nothing
+firefox | in a shadow tree | disabled => Enter: 1 click, 0 ms, nothing; press: 1 click, 1 ms, nothing; Escape: 0 click, 1 ms, nothing; hidePopover(): 0 click, 7 ms, nothing
+firefox | in a shadow tree | removed => Enter: 1 click, 0 ms, nothing; press: 1 click, 0 ms, nothing; Escape: 0 click, 3 ms, nothing; hidePopover(): 0 click, 0 ms, nothing
+firefox | in a closed shadow tree | button => Enter: 1 click, 0 ms, opener; press: 1 click, 0 ms, opener; Escape: 0 click, 0 ms, opener; hidePopover(): 0 click, 0 ms, opener
+firefox | in a closed shadow tree | nothing focused => Enter: 1 click, 0 ms, nothing; press: 1 click, 0 ms, nothing; Escape: 0 click, 7 ms, nothing; hidePopover(): 0 click, 0 ms, nothing
+firefox | in a closed shadow tree | disabled => Enter: 1 click, 0 ms, nothing; press: 1 click, 13 ms, nothing; Escape: 0 click, 5 ms, nothing; hidePopover(): 0 click, 1 ms, nothing
+firefox | in a closed shadow tree | removed => Enter: 1 click, 0 ms, nothing; press: 1 click, 1 ms, nothing; Escape: 0 click, 4 ms, nothing; hidePopover(): 0 click, 1 ms, nothing
+firefox | the button alone in a closed shadow tree | button => Enter: 1 click, 0 ms, opener; press: 1 click, 0 ms, opener; Escape: 0 click, 0 ms, opener; hidePopover(): 0 click, 0 ms, opener
+firefox | the button alone in a closed shadow tree | nothing focused => Enter: 1 click, 0 ms, nothing; press: 1 click, 0 ms, nothing; Escape: 0 click, 5 ms, nothing; hidePopover(): 0 click, 0 ms, nothing
+firefox | the button alone in a closed shadow tree | disabled => Enter: 1 click, 0 ms, nothing; press: 1 click, 15 ms, nothing; Escape: 0 click, 16 ms, nothing; hidePopover(): 0 click, 3 ms, nothing
+firefox | the button alone in a closed shadow tree | removed => Enter: 1 click, 0 ms, nothing; press: 1 click, 0 ms, nothing; Escape: 0 click, 2 ms, nothing; hidePopover(): 0 click, 0 ms, nothing

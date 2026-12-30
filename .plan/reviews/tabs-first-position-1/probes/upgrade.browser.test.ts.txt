@@ -1,0 +1,78 @@
+import { expect, it } from 'vitest';
+import { nextFrame, nextPaint } from '../browser.ts';
+import { openFrame } from '../support/frame-page.ts';
+import { barOf, createTab, createTabs, cutOf, indicatorOf } from './tabs.fixtures.ts';
+
+// The review's probe of an upgrade from a declarative root. Each file is a page
+// of its own. It fails on purpose: the message has the reading.
+const KIND = '%KIND%' as 'tabs' | 'link-tabs';
+const CASE = '%CASE%' as string;
+const MODULES = {
+  tabs: [new URL('../../src/tabs/tabs.ts', import.meta.url).href, new URL('../../src/tabs/tab.ts', import.meta.url).href],
+  'link-tabs': [new URL('../../src/tabs/link-tabs.ts', import.meta.url).href, new URL('../../src/tabs/link-tab.ts', import.meta.url).href],
+};
+
+it('reads the upgrade', async () => {
+  const isScroll = CASE.startsWith('scrolled');
+  const { tabs, items: made } = await createTabs({ kind: KIND, labels: isScroll ? Array.from({ length: 20 }, (_, i) => 'Tab ' + i) : ['Fl', 'Trips and more', 'Explore', 'M'], selected: isScroll ? 0 : 3, width: isScroll ? 400 : 800, layout: isScroll ? 'scrollable' : undefined, panels: 0 });
+  const box = document.createElement('div');
+  tabs.replaceWith(box); box.append(tabs);
+  const markup = box.getHTML({ shadowRoots: [tabs, ...made].map((e) => e.shadowRoot!) });
+  box.remove();
+  const isSplit = CASE.includes('frames between');
+  const modules = MODULES[KIND];
+  const { frame } = await openFrame({ markup, modules: isSplit ? [modules[CASE.includes('tabs first') ? 1 : 0]!] : modules, isHeld: true });
+  const page = frame.contentWindow as unknown as Window & { release: () => void; eval: (code: string) => Promise<unknown> };
+  const doc = page.document;
+  const host = doc.querySelector<HTMLElement>('mx-' + KIND)!;
+  const items = [...doc.querySelectorAll<HTMLElement>(made[0]!.localName)];
+  await nextPaint();
+  const select = (all: HTMLElement[], item: HTMLElement) => { for (const each of all) each.toggleAttribute('selected', each === item); };
+  let reading = '';
+  if (isScroll) {
+    const old = barOf(host);
+    old.style.cssText = 'display:flex;overflow-x:auto;inline-size:400px';
+    for (const item of items) item.style.cssText = 'flex:none;inline-size:75px';
+    await nextPaint();
+    old.scrollLeft = 300;
+    await nextPaint();
+    const before = Math.round(old.scrollLeft);
+    page.release();
+    for (const item of items) item.style.cssText = '';
+    if (CASE.includes('selects a tab out of view')) select(items, items[19]!);
+    if (CASE.includes('selects a tab in view')) {
+      const near = items[6]!; // about 440px to 510px, in view at 300
+      select(items, near);
+      if (CASE.includes('replaces the tabs')) {
+        const next = items.map((item) => { const copy = doc.createElement(item.localName); copy.textContent = item.textContent; return copy; });
+        next[19]!.toggleAttribute('selected', true);
+        items[0]!.before(...next);
+        for (const item of items) item.remove();
+      }
+    }
+    await nextPaint(); await nextPaint();
+    reading = 'before ' + before + ', after ' + Math.round(barOf(host).scrollLeft);
+  } else {
+    page.release();
+    if (isSplit) {
+      await nextPaint();
+      const other = modules[CASE.includes('tabs first') ? 0 : 1]!;
+      const script = doc.createElement('script'); script.type = 'module';
+      script.textContent = 'await import(' + JSON.stringify(other) + '); document.body.dataset.second = "";';
+      doc.body.append(script);
+      if (CASE.includes('task of the second')) {
+        // The page's own reaction to the second definition, in its task.
+        const name = CASE.includes('tabs first') ? 'mx-' + KIND : made[0]!.localName;
+        await (page as unknown as typeof globalThis).customElements.whenDefined(name);
+      } else {
+        await expect.poll(() => 'second' in doc.body.dataset).toBe(true);
+        await nextPaint();
+      }
+    }
+    const from = indicatorOf(items[3]!).getBoundingClientRect().left;
+    select(items, items[2]!);
+    const motion = items[2]!.shadowRoot!.getAnimations().find(({ effect }) => (effect as KeyframeEffect).target === indicatorOf(items[2]!));
+    if (motion) { motion.pause(); motion.currentTime = 0; const left = indicatorOf(items[2]!).getBoundingClientRect().left; reading = Math.abs(left - from) < 1 ? 'starts at the markup\'s' : 'starts at ' + left + ', the markup\'s is at ' + from; } else reading = 'no motion';
+  }
+  expect.fail('READING ' + KIND + ' | ' + CASE + ' | ' + reading + ' ENDR');
+});

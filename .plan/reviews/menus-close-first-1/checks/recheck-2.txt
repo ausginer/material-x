@@ -1,0 +1,77 @@
+The runs of the second recheck of #1268 at 47b8c5788, on 2026-12-30, in Playwright's Chromium, Firefox and WebKit, one engine at a time.
+c, f and w are the engines. "m" is the anon memory in MiB before the run, "s" its seconds.
+Probes: ../probes/recheck-2-keys.browser.test.ts.txt (mine) and the architect's .plan/menus-close-first-1/probes/canceled-key.browser.test.ts.txt (arch), both put in packages/material-x/tests/menu/ and run with --reporter=default, because the default for an agent hides the console.
+
+== Runs
+SUITE is tests/menu tests/select. MUT is one edit of the source, undone after its run, on tests/menu/menu-closing: the condition event.defaultPrevented in useMenuKeyboard.ts is gone.
+PROBE mine chromium {"m":9713,"s":32,"exit":0,"sum":"Test Files  1 passed (1) / Tests  53 passed (53)","fails":[]}
+PROBE mine firefox {"m":10902,"s":39,"exit":0,"sum":"Test Files  1 passed (1) / Tests  53 passed (53)","fails":[]}
+PROBE mine webkit {"m":9804,"s":38,"exit":0,"sum":"Test Files  1 passed (1) / Tests  53 passed (53)","fails":[]}
+MUT chromium | no check of the cancellation | {"m":10943,"s":32,"exit":1,"sum":"Test Files  1 failed (1) / Tests  4 failed | 35 passed (39)","fails":["× should give an item with keepopen one click by Enter, and stay open, when a keydown listener on the item clicks it","× should give an item with keepopen one click by Space, and stay open, when a keydown listener on the item clicks it","× should give an item no click by Enter, and stay open with focus on it, when a keydown listener on the item only cancels the key","× should give an item no click by ArrowDown, and stay open with focus on it, when a keydown listener on the item only cancels the key"]}
+MUT firefox | no check of the cancellation | {"m":10006,"s":38,"exit":1,"sum":"Test Files  1 failed (1) / Tests  4 failed | 35 passed (39)","fails":["× should give an item with keepopen one click by Enter, and stay open, when a keydown listener on the item clicks it","× should give an item with keepopen one click by Space, and stay open, when a keydown listener on the item clicks it","× should give an item no click by Enter, and stay open with focus on it, when a keydown listener on the item only cancels the key","× should give an item no click by ArrowDown, and stay open with focus on it, when a keydown listener on the item only cancels the key"]}
+MUT webkit | no check of the cancellation | {"m":10550,"s":51,"exit":1,"sum":"Test Files  1 failed (1) / Tests  4 failed | 35 passed (39)","fails":["× should give an item with keepopen one click by Enter, and stay open, when a keydown listener on the item clicks it","× should give an item with keepopen one click by Space, and stay open, when a keydown listener on the item clicks it","× should give an item no click by Enter, and stay open with focus on it, when a keydown listener on the item only cancels the key","× should give an item no click by ArrowDown, and stay open with focus on it, when a keydown listener on the item only cancels the key"]}
+SUITE chromium {"m":10336,"s":224,"exit":0,"sum":"Test Files  11 passed (11) / Tests  767 passed | 5 skipped (772)","fails":[]}
+SUITE firefox {"m":10773,"s":378,"exit":0,"sum":"Test Files  11 passed (11) / Tests  736 passed | 36 skipped (772)","fails":[]}
+SUITE webkit {"m":8965,"s":225,"exit":0,"sum":"Test Files  11 passed (11) / Tests  734 passed | 38 skipped (772)","fails":[]}
+PROBE arch chromium {"m":9942,"s":56,"exit":0,"sum":"Test Files  1 passed (1) / Tests  103 passed (103)","fails":[]}
+PROBE arch firefox {"m":9071,"s":67,"exit":0,"sum":"Test Files  1 passed (1) / Tests  103 passed (103)","fails":[]}
+PROBE arch webkit {"m":10687,"s":70,"exit":0,"sum":"Test Files  1 passed (1) / Tests  103 passed (103)","fails":[]}
+
+== The architect's probe at 47b8c5788
+Each of its 103 lines is the same as in the "trial" part of .plan/menus-close-first-1/checks/canceled-key.txt, in each engine. A script compared them.
+
+== Mine
+The item "two" has keepopen, and it has the focus. "own": the page writes the items in the menu. "passed on": a page's element passes them on into a menu in its shadow tree. "wrapper" is an element around the menu, and the page's element when it passes the items on.
+Q keepopen, own, item, Enter, click(), canceled :: cfw {"clicks":1,"open":true,"focus":"two"}
+Q keepopen, own, item, Enter, nothing, canceled :: cfw {"clicks":0,"open":true,"focus":"two"}
+Q keepopen, own, item, Space, click(), canceled :: cfw {"clicks":1,"open":true,"focus":"two"}
+Q keepopen, own, item, Space, nothing, canceled :: cfw {"clicks":0,"open":true,"focus":"two"}
+Q keepopen, own, item, ArrowDown, click(), canceled :: cfw {"clicks":1,"open":true,"focus":"two"}
+Q keepopen, own, item, ArrowDown, nothing, canceled :: cfw {"clicks":0,"open":true,"focus":"two"}
+Q keepopen, own, menu capture, Enter, click(), canceled :: cfw {"clicks":1,"open":true,"focus":"two"}
+Q keepopen, own, menu capture, Enter, nothing, canceled :: cfw {"clicks":0,"open":true,"focus":"two"}
+Q keepopen, own, menu capture, Space, click(), canceled :: cfw {"clicks":1,"open":true,"focus":"two"}
+Q keepopen, own, menu capture, Space, nothing, canceled :: cfw {"clicks":0,"open":true,"focus":"two"}
+Q keepopen, own, menu capture, ArrowDown, click(), canceled :: cfw {"clicks":1,"open":true,"focus":"two"}
+Q keepopen, own, menu capture, ArrowDown, nothing, canceled :: cfw {"clicks":0,"open":true,"focus":"two"}
+Q keepopen, own, wrapper capture, Enter, click(), canceled :: cfw {"clicks":1,"open":true,"focus":"two"}
+Q keepopen, own, wrapper capture, Enter, nothing, canceled :: cfw {"clicks":0,"open":true,"focus":"two"}
+Q keepopen, own, wrapper capture, Space, click(), canceled :: cfw {"clicks":1,"open":true,"focus":"two"}
+Q keepopen, own, wrapper capture, Space, nothing, canceled :: cfw {"clicks":0,"open":true,"focus":"two"}
+Q keepopen, own, wrapper capture, ArrowDown, click(), canceled :: cfw {"clicks":1,"open":true,"focus":"two"}
+Q keepopen, own, wrapper capture, ArrowDown, nothing, canceled :: cfw {"clicks":0,"open":true,"focus":"two"}
+Q keepopen, own, wrapper, Enter, click(), canceled :: cfw {"clicks":2,"open":true,"focus":"two"}
+Q keepopen, own, wrapper, Enter, nothing, canceled :: cfw {"clicks":1,"open":true,"focus":"two"}
+Q keepopen, own, wrapper, Space, click(), canceled :: cfw {"clicks":2,"open":true,"focus":"two"}
+Q keepopen, own, wrapper, Space, nothing, canceled :: cfw {"clicks":1,"open":true,"focus":"two"}
+Q keepopen, own, wrapper, ArrowDown, click(), canceled :: cfw {"clicks":1,"open":true,"focus":"three"}
+Q keepopen, own, wrapper, ArrowDown, nothing, canceled :: cfw {"clicks":0,"open":true,"focus":"three"}
+Q keepopen, passed on, item, Enter, click(), canceled :: cfw {"clicks":1,"open":true,"focus":"two"}
+Q keepopen, passed on, item, Enter, nothing, canceled :: cfw {"clicks":0,"open":true,"focus":"two"}
+Q keepopen, passed on, item, Space, click(), canceled :: cfw {"clicks":1,"open":true,"focus":"two"}
+Q keepopen, passed on, item, Space, nothing, canceled :: cfw {"clicks":0,"open":true,"focus":"two"}
+Q keepopen, passed on, item, ArrowDown, click(), canceled :: cfw {"clicks":1,"open":true,"focus":"two"}
+Q keepopen, passed on, item, ArrowDown, nothing, canceled :: cfw {"clicks":0,"open":true,"focus":"two"}
+Q keepopen, passed on, menu capture, Enter, click(), canceled :: cfw {"clicks":1,"open":true,"focus":"two"}
+Q keepopen, passed on, menu capture, Enter, nothing, canceled :: cfw {"clicks":0,"open":true,"focus":"two"}
+Q keepopen, passed on, menu capture, Space, click(), canceled :: cfw {"clicks":1,"open":true,"focus":"two"}
+Q keepopen, passed on, menu capture, Space, nothing, canceled :: cfw {"clicks":0,"open":true,"focus":"two"}
+Q keepopen, passed on, menu capture, ArrowDown, click(), canceled :: cfw {"clicks":1,"open":true,"focus":"two"}
+Q keepopen, passed on, menu capture, ArrowDown, nothing, canceled :: cfw {"clicks":0,"open":true,"focus":"two"}
+Q keepopen, passed on, wrapper capture, Enter, click(), canceled :: cfw {"clicks":1,"open":true,"focus":"two"}
+Q keepopen, passed on, wrapper capture, Enter, nothing, canceled :: cfw {"clicks":0,"open":true,"focus":"two"}
+Q keepopen, passed on, wrapper capture, Space, click(), canceled :: cfw {"clicks":1,"open":true,"focus":"two"}
+Q keepopen, passed on, wrapper capture, Space, nothing, canceled :: cfw {"clicks":0,"open":true,"focus":"two"}
+Q keepopen, passed on, wrapper capture, ArrowDown, click(), canceled :: cfw {"clicks":1,"open":true,"focus":"two"}
+Q keepopen, passed on, wrapper capture, ArrowDown, nothing, canceled :: cfw {"clicks":0,"open":true,"focus":"two"}
+Q keepopen, passed on, wrapper, Enter, click(), canceled :: cfw {"clicks":2,"open":true,"focus":"two"}
+Q keepopen, passed on, wrapper, Enter, nothing, canceled :: cfw {"clicks":1,"open":true,"focus":"two"}
+Q keepopen, passed on, wrapper, Space, click(), canceled :: cfw {"clicks":2,"open":true,"focus":"two"}
+Q keepopen, passed on, wrapper, Space, nothing, canceled :: cfw {"clicks":1,"open":true,"focus":"two"}
+Q keepopen, passed on, wrapper, ArrowDown, click(), canceled :: cfw {"clicks":1,"open":true,"focus":"three"}
+Q keepopen, passed on, wrapper, ArrowDown, nothing, canceled :: cfw {"clicks":0,"open":true,"focus":"three"}
+R t then Space, t canceled :: cfw {"clicks":1,"open":true,"focus":"two"}
+R t then Space, t not canceled :: cfw {"clicks":0,"open":true,"focus":"two"}
+T Enter canceled, Enter, ArrowDown, Escape :: cfw [{"clicks":0,"open":true,"focus":"two"},{"clicks":1,"open":true,"focus":"two"},{"clicks":1,"open":true,"focus":"three"},{"clicks":1,"open":false,"focus":"opener"}]
+U held Enter, each canceled, clicked at the first :: cfw {"clicks":1,"open":true,"focus":"two"}
+U held Space, each canceled, clicked at the first :: cfw {"clicks":1,"open":true,"focus":"two"}

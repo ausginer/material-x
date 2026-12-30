@@ -1,0 +1,638 @@
+# Readings of probes/control-in-view.browser.test.ts.txt
+
+2026-12-29, at 2b3f19a2e, one engine at a time, in a window of 1000px by 600px. Other sessions ran on the machine.
+Every case "fails" with its reading. "base" is the browser's own focus(), "head" the source, "rule" the ruling.
+"in A..B" is the view of the sheet's content, "content" its scroll position on both axes, "title" a heading before the element.
+
+## chromium
+
+mx-bottom-sheet | title, tall, <button> at its top
+    base: page 0,0, focus true on button IN VIEW (400..421 in 300..600), slotted PARTLY (400..1621), content 0,0, title IN VIEW (300..400)
+    head: page 0,0, focus true on button IN VIEW (300..321 in 300..600), slotted PARTLY (300..1521), content 0,100, title OUT OF VIEW (200..300)
+    rule: page 0,0, focus true on button IN VIEW (400..421 in 300..600), slotted PARTLY (400..1621), content 0,0, title IN VIEW (300..400)
+mx-side-sheet | title, tall, <button> at its top
+    base: page 0,0, focus true on button IN VIEW (124..145 in 0..600), slotted PARTLY (124..1345), content 0,0, title IN VIEW (24..124)
+    head: page 0,0, focus true on button IN VIEW (0..21 in 0..600), slotted PARTLY (0..1221), content 0,124, title OUT OF VIEW (-100..0)
+    rule: page 0,0, focus true on button IN VIEW (124..145 in 0..600), slotted PARTLY (124..1345), content 0,0, title IN VIEW (24..124)
+mx-bottom-sheet | title, tall, mx-button at its top
+    base: page 0,0, focus true on button IN VIEW (400..440 in 300..600), slotted PARTLY (400..1640), content 0,0, title IN VIEW (300..400)
+    head: page 0,0, focus true on button IN VIEW (300..340 in 300..600), slotted PARTLY (300..1540), content 0,100, title OUT OF VIEW (200..300)
+    rule: page 0,0, focus true on button IN VIEW (400..440 in 300..600), slotted PARTLY (400..1640), content 0,0, title IN VIEW (300..400)
+mx-side-sheet | title, tall, mx-button at its top
+    base: page 0,0, focus true on button IN VIEW (124..164 in 0..600), slotted PARTLY (124..1364), content 0,0, title IN VIEW (24..124)
+    head: page 0,0, focus true on button IN VIEW (0..40 in 0..600), slotted PARTLY (0..1240), content 0,124, title OUT OF VIEW (-100..0)
+    rule: page 0,0, focus true on button IN VIEW (124..164 in 0..600), slotted PARTLY (124..1364), content 0,0, title IN VIEW (24..124)
+mx-bottom-sheet | title, tall, mx-text-field at its top
+    base: page 0,0, focus true on input IN VIEW (416..440 in 300..600), slotted PARTLY (400..1656), content 0,0, title IN VIEW (300..400)
+    head: page 0,0, focus true on input IN VIEW (316..340 in 300..600), slotted PARTLY (300..1556), content 0,100, title OUT OF VIEW (200..300)
+    rule: page 0,0, focus true on input IN VIEW (416..440 in 300..600), slotted PARTLY (400..1656), content 0,0, title IN VIEW (300..400)
+mx-side-sheet | title, tall, mx-text-field at its top
+    base: page 0,0, focus true on input IN VIEW (140..164 in 0..600), slotted PARTLY (124..1380), content 0,0, title IN VIEW (24..124)
+    head: page 0,0, focus true on input IN VIEW (16..40 in 0..600), slotted PARTLY (0..1256), content 0,124, title OUT OF VIEW (-100..0)
+    rule: page 0,0, focus true on input IN VIEW (140..164 in 0..600), slotted PARTLY (124..1380), content 0,0, title IN VIEW (24..124)
+mx-bottom-sheet | title, tall closed tree, <button> at its top
+    base: page 0,0, focus true on button IN VIEW (400..421 in 300..600), slotted PARTLY (400..1621), content 0,0, title IN VIEW (300..400)
+    head: page 0,0, focus true on button IN VIEW (300..321 in 300..600), slotted PARTLY (300..1521), content 0,100, title OUT OF VIEW (200..300)
+    rule: page 0,0, focus true on button IN VIEW (400..421 in 300..600), slotted PARTLY (400..1621), content 0,0, title IN VIEW (300..400)
+mx-side-sheet | title, tall closed tree, <button> at its top
+    base: page 0,0, focus true on button IN VIEW (124..145 in 0..600), slotted PARTLY (124..1345), content 0,0, title IN VIEW (24..124)
+    head: page 0,0, focus true on button IN VIEW (0..21 in 0..600), slotted PARTLY (0..1221), content 0,124, title OUT OF VIEW (-100..0)
+    rule: page 0,0, focus true on button IN VIEW (124..145 in 0..600), slotted PARTLY (124..1345), content 0,0, title IN VIEW (24..124)
+mx-bottom-sheet | title, element that fits, its lower part below the view, <button> at its top
+    base: page 0,0, focus true on button IN VIEW (400..421 in 300..600), slotted PARTLY (400..651), content 0,0, title IN VIEW (300..400)
+    head: page 0,0, focus true on button IN VIEW (349..370 in 300..600), slotted IN VIEW (349..600), content 0,51, title PARTLY (249..349)
+    rule: page 0,0, focus true on button IN VIEW (400..421 in 300..600), slotted PARTLY (400..651), content 0,0, title IN VIEW (300..400)
+mx-side-sheet | title, element that fits, its lower part below the view, <button> at its top
+    base: page 0,0, focus true on button IN VIEW (124..145 in 0..600), slotted PARTLY (124..605), content 0,0, title IN VIEW (24..124)
+    head: page 0,0, focus true on button IN VIEW (119..140 in 0..600), slotted IN VIEW (119..600), content 0,5, title IN VIEW (19..119)
+    rule: page 0,0, focus true on button IN VIEW (124..145 in 0..600), slotted PARTLY (124..605), content 0,0, title IN VIEW (24..124)
+mx-bottom-sheet | title, element that fits, its lower part below the view, <button> at its end
+    base: page 0,0, focus true on button IN VIEW (439..460 in 300..600), slotted PARTLY (209..460), content 0,191, title OUT OF VIEW (109..209)
+    head: page 0,0, focus true on button IN VIEW (579..600 in 300..600), slotted IN VIEW (349..600), content 0,51, title PARTLY (249..349)
+    rule: page 0,0, focus true on button IN VIEW (579..600 in 300..600), slotted IN VIEW (349..600), content 0,51, title PARTLY (249..349)
+mx-side-sheet | title, element that fits, its lower part below the view, <button> at its end
+    base: page 0,0, focus true on button IN VIEW (579..600 in 0..600), slotted IN VIEW (119..600), content 0,5, title IN VIEW (19..119)
+    head: page 0,0, focus true on button IN VIEW (579..600 in 0..600), slotted IN VIEW (119..600), content 0,5, title IN VIEW (19..119)
+    rule: page 0,0, focus true on button IN VIEW (579..600 in 0..600), slotted IN VIEW (119..600), content 0,5, title IN VIEW (19..119)
+mx-bottom-sheet | title, tall, mx-button below the view, element top in view after the least scroll
+    base: page 0,0, focus true on button IN VIEW (430..470 in 300..600), slotted PARTLY (230..1670), content 0,220, title OUT OF VIEW (80..230)
+    head: page 0,0, focus true on button IN VIEW (500..540 in 300..600), slotted PARTLY (300..1740), content 0,150, title OUT OF VIEW (150..300)
+    rule: page 0,0, focus true on button IN VIEW (560..600 in 300..600), slotted PARTLY (360..1800), content 0,90, title PARTLY (210..360)
+mx-side-sheet | title, tall, mx-button below the view, element top in view after the least scroll
+    base: page 0,0, focus true on button IN VIEW (280..320 in 0..600), slotted PARTLY (-170..1520), content 0,344, title OUT OF VIEW (-320..-170)
+    head: page 0,0, focus true on button IN VIEW (450..490 in 0..600), slotted PARTLY (0..1690), content 0,174, title OUT OF VIEW (-150..0)
+    rule: page 0,0, focus true on button IN VIEW (560..600 in 0..600), slotted PARTLY (110..1800), content 0,64, title PARTLY (-40..110)
+mx-bottom-sheet | title, text that takes focus, 1200px
+    base: page 0,0, focus true on div PARTLY (300..1500 in 300..600), slotted PARTLY (300..1500), content 0,100, title OUT OF VIEW (200..300)
+    head: page 0,0, focus true on div PARTLY (300..1500 in 300..600), slotted PARTLY (300..1500), content 0,100, title OUT OF VIEW (200..300)
+    rule: page 0,0, focus true on div PARTLY (400..1600 in 300..600), slotted PARTLY (400..1600), content 0,0, title IN VIEW (300..400)
+mx-side-sheet | title, text that takes focus, 1200px
+    base: page 0,0, focus true on div PARTLY (0..1200 in 0..600), slotted PARTLY (0..1200), content 0,124, title OUT OF VIEW (-100..0)
+    head: page 0,0, focus true on div PARTLY (0..1200 in 0..600), slotted PARTLY (0..1200), content 0,124, title OUT OF VIEW (-100..0)
+    rule: page 0,0, focus true on div PARTLY (124..1324 in 0..600), slotted PARTLY (124..1324), content 0,0, title IN VIEW (24..124)
+mx-bottom-sheet | far text that takes focus, 1200px
+    base: page 0,0, focus true on div PARTLY (-150..1050 in 300..600), slotted PARTLY (-150..1050), content 0,1750, title OUT OF VIEW (-1450..-1350)
+    head: page 0,0, focus true on div PARTLY (300..1500 in 300..600), slotted PARTLY (300..1500), content 0,1300, title OUT OF VIEW (-1000..-900)
+    rule: page 0,0, focus true on div PARTLY (300..1500 in 300..600), slotted PARTLY (300..1500), content 0,1300, title OUT OF VIEW (-1000..-900)
+mx-side-sheet | far text that takes focus, 1200px
+    base: page 0,0, focus true on div PARTLY (-300..900 in 0..600), slotted PARTLY (-300..900), content 0,1624, title OUT OF VIEW (-1600..-1500)
+    head: page 0,0, focus true on div PARTLY (0..1200 in 0..600), slotted PARTLY (0..1200), content 0,1324, title OUT OF VIEW (-1300..-1200)
+    rule: page 0,0, focus true on div PARTLY (0..1200 in 0..600), slotted PARTLY (0..1200), content 0,1324, title OUT OF VIEW (-1300..-1200)
+mx-bottom-sheet | title, mx-button in view
+    base: page 0,0, focus true on button IN VIEW (400..440 in 300..600), slotted NO BOX (0..0), content 0,0, title IN VIEW (300..400)
+    head: page 0,0, focus true on button IN VIEW (400..440 in 300..600), slotted NO BOX (0..0), content 0,0, title IN VIEW (300..400)
+    rule: page 0,0, focus true on button IN VIEW (400..440 in 300..600), slotted NO BOX (0..0), content 0,0, title IN VIEW (300..400)
+mx-side-sheet | title, mx-button in view
+    base: page 0,0, focus true on button IN VIEW (124..164 in 0..600), slotted NO BOX (0..0), content 0,0, title IN VIEW (24..124)
+    head: page 0,0, focus true on button IN VIEW (124..164 in 0..600), slotted NO BOX (0..0), content 0,0, title IN VIEW (24..124)
+    rule: page 0,0, focus true on button IN VIEW (124..164 in 0..600), slotted NO BOX (0..0), content 0,0, title IN VIEW (24..124)
+mx-bottom-sheet | title, mx-text-field, input in view, box not
+    base: page 0,0, focus true on input IN VIEW (566..590 in 300..600), slotted PARTLY (550..606), content 0,0, title IN VIEW (300..550)
+    head: page 0,0, focus true on input IN VIEW (560..584 in 300..600), slotted IN VIEW (544..600), content 0,6, title PARTLY (294..544)
+    rule: page 0,0, focus true on input IN VIEW (566..590 in 300..600), slotted PARTLY (550..606), content 0,0, title IN VIEW (300..550)
+mx-side-sheet | title, mx-text-field, input in view, box not
+    base: page 0,0, focus true on input IN VIEW (566..590 in 0..600), slotted PARTLY (550..606), content 0,0, title IN VIEW (24..550)
+    head: page 0,0, focus true on input IN VIEW (560..584 in 0..600), slotted IN VIEW (544..600), content 0,6, title IN VIEW (18..544)
+    rule: page 0,0, focus true on input IN VIEW (566..590 in 0..600), slotted PARTLY (550..606), content 0,0, title IN VIEW (24..550)
+mx-bottom-sheet | far <button>
+    base: page 0,0, focus true on button IN VIEW (439..460 in 300..600), slotted IN VIEW (439..460), content 0,1061
+    head: page 0,0, focus true on button IN VIEW (579..600 in 300..600), slotted IN VIEW (579..600), content 0,921
+    rule: page 0,0, focus true on button IN VIEW (579..600 in 300..600), slotted IN VIEW (579..600), content 0,921
+mx-side-sheet | far <button>
+    base: page 0,0, focus true on button IN VIEW (289..310 in 0..600), slotted IN VIEW (289..310), content 0,935
+    head: page 0,0, focus true on button IN VIEW (579..600 in 0..600), slotted IN VIEW (579..600), content 0,645
+    rule: page 0,0, focus true on button IN VIEW (579..600 in 0..600), slotted IN VIEW (579..600), content 0,645
+mx-bottom-sheet | far mx-button
+    base: page 0,0, focus true on button IN VIEW (430..470 in 300..600), slotted NO BOX (0..0), content 0,1070
+    head: page 0,0, focus true on button IN VIEW (560..600 in 300..600), slotted NO BOX (0..0), content 0,940
+    rule: page 0,0, focus true on button IN VIEW (560..600 in 300..600), slotted NO BOX (0..0), content 0,940
+mx-side-sheet | far mx-button
+    base: page 0,0, focus true on button IN VIEW (280..320 in 0..600), slotted NO BOX (0..0), content 0,944
+    head: page 0,0, focus true on button IN VIEW (560..600 in 0..600), slotted NO BOX (0..0), content 0,664
+    rule: page 0,0, focus true on button IN VIEW (560..600 in 0..600), slotted NO BOX (0..0), content 0,664
+mx-bottom-sheet | far mx-text-field
+    base: page 0,0, focus true on input IN VIEW (438..462 in 300..600), slotted IN VIEW (422..478), content 0,1078
+    head: page 0,0, focus true on input IN VIEW (560..584 in 300..600), slotted IN VIEW (544..600), content 0,956
+    rule: page 0,0, focus true on input IN VIEW (560..584 in 300..600), slotted IN VIEW (544..600), content 0,956
+mx-side-sheet | far mx-text-field
+    base: page 0,0, focus true on input IN VIEW (288..312 in 0..600), slotted IN VIEW (272..328), content 0,952
+    head: page 0,0, focus true on input IN VIEW (560..584 in 0..600), slotted IN VIEW (544..600), content 0,680
+    rule: page 0,0, focus true on input IN VIEW (560..584 in 0..600), slotted IN VIEW (544..600), content 0,680
+mx-bottom-sheet | far mx-search-bar
+    base: page 0,0, focus true on button IN VIEW (422..478 in 300..600), slotted NO BOX (0..0), content 0,1078
+    head: page 0,0, focus true on button IN VIEW (544..600 in 300..600), slotted NO BOX (0..0), content 0,956
+    rule: page 0,0, focus true on button IN VIEW (544..600 in 300..600), slotted NO BOX (0..0), content 0,956
+mx-side-sheet | far mx-search-bar
+    base: page 0,0, focus true on button IN VIEW (272..328 in 0..600), slotted NO BOX (0..0), content 0,952
+    head: page 0,0, focus true on button IN VIEW (544..600 in 0..600), slotted NO BOX (0..0), content 0,680
+    rule: page 0,0, focus true on button IN VIEW (544..600 in 0..600), slotted NO BOX (0..0), content 0,680
+mx-bottom-sheet | tall, mx-text-field at 900px
+    base: page 0,0, focus true on input IN VIEW (438..462 in 300..600), slotted PARTLY (-478..778), content 0,778
+    head: page 0,0, focus true on input IN VIEW (560..584 in 300..600), slotted PARTLY (-356..900), content 0,656
+    rule: page 0,0, focus true on input IN VIEW (560..584 in 300..600), slotted PARTLY (-356..900), content 0,656
+mx-side-sheet | tall, mx-text-field at 900px
+    base: page 0,0, focus true on input IN VIEW (288..312 in 0..600), slotted PARTLY (-628..628), content 0,652
+    head: page 0,0, focus true on input IN VIEW (560..584 in 0..600), slotted PARTLY (-356..900), content 0,380
+    rule: page 0,0, focus true on input IN VIEW (560..584 in 0..600), slotted PARTLY (-356..900), content 0,380
+mx-bottom-sheet | tall, tall inside it, mx-button at 1800px
+    base: page 0,0, focus true on button IN VIEW (430..470 in 300..600), slotted PARTLY (-1370..1070), content 0,1670
+    head: page 0,0, focus true on button IN VIEW (560..600 in 300..600), slotted PARTLY (-1240..1200), content 0,1540
+    rule: page 0,0, focus true on button IN VIEW (560..600 in 300..600), slotted PARTLY (-1240..1200), content 0,1540
+mx-side-sheet | tall, tall inside it, mx-button at 1800px
+    base: page 0,0, focus true on button IN VIEW (280..320 in 0..600), slotted PARTLY (-1520..920), content 0,1544
+    head: page 0,0, focus true on button IN VIEW (560..600 in 0..600), slotted PARTLY (-1240..1200), content 0,1264
+    rule: page 0,0, focus true on button IN VIEW (560..600 in 0..600), slotted PARTLY (-1240..1200), content 0,1264
+mx-bottom-sheet | title, element that fits with a scroller of its own, <button> far down in it
+    base: page 0,0, focus true on button IN VIEW (579..600 in 300..600), slotted IN VIEW (350..600), content 0,50, title PARTLY (250..350)
+    head: page 0,0, focus true on button IN VIEW (579..600 in 300..600), slotted IN VIEW (350..600), content 0,50, title PARTLY (250..350)
+    rule: page 0,0, focus true on button IN VIEW (579..600 in 300..600), slotted IN VIEW (350..600), content 0,50, title PARTLY (250..350)
+mx-side-sheet | title, element that fits with a scroller of its own, <button> far down in it
+    base: page 0,0, focus true on button IN VIEW (579..600 in 0..600), slotted IN VIEW (100..600), content 0,24, title IN VIEW (0..100)
+    head: page 0,0, focus true on button IN VIEW (579..600 in 0..600), slotted IN VIEW (100..600), content 0,24, title IN VIEW (0..100)
+    rule: page 0,0, focus true on button IN VIEW (579..600 in 0..600), slotted IN VIEW (100..600), content 0,24, title IN VIEW (0..100)
+mx-bottom-sheet | title, element wider than the view, 40px from its edge, <button> at its start
+    base: page 0,0, focus true on button IN VIEW (529..550 in 429..600), slotted PARTLY (529..600), content 0,0, title IN VIEW (429..529)
+    head: page 0,0, focus true on button IN VIEW (529..550 in 429..600), slotted PARTLY (529..600), content 40,0, title PARTLY (429..529)
+    rule: page 0,0, focus true on button IN VIEW (529..550 in 429..600), slotted PARTLY (529..600), content 0,0, title IN VIEW (429..529)
+mx-side-sheet | title, element wider than the view, 40px from its edge, <button> at its start
+    base: page 0,0, focus true on button IN VIEW (124..145 in 0..600), slotted PARTLY (124..195), content 0,0, title IN VIEW (24..124)
+    head: page 0,0, focus true on button IN VIEW (124..145 in 0..600), slotted PARTLY (124..195), content 64,0, title PARTLY (24..124)
+    rule: page 0,0, focus true on button IN VIEW (124..145 in 0..600), slotted PARTLY (124..195), content 0,0, title IN VIEW (24..124)
+mx-bottom-sheet | snippet of the head, mx-button at 900px
+    base: page 0,0, focus true on button IN VIEW (430..470 in 300..600), slotted PARTLY (-470..770), content 0,770
+    head: page 0,0, focus true on button OUT OF VIEW (1200..1240 in 300..600), slotted PARTLY (300..1540), content 0,0
+    rule: page 0,0, focus true on button OUT OF VIEW (1200..1240 in 300..600), slotted PARTLY (300..1540), content 0,0
+mx-side-sheet | snippet of the head, mx-button at 900px
+    base: page 0,0, focus true on button IN VIEW (280..320 in 0..600), slotted PARTLY (-620..620), content 0,644
+    head: page 0,0, focus true on button OUT OF VIEW (900..940 in 0..600), slotted PARTLY (0..1240), content 0,24
+    rule: page 0,0, focus true on button OUT OF VIEW (924..964 in 0..600), slotted PARTLY (24..1264), content 0,0
+mx-bottom-sheet | new snippet, <button> at 900px
+    base: page 0,0, focus true on button IN VIEW (439..460 in 300..600), slotted PARTLY (-461..760), content 0,761
+    head: page 0,0, focus true on button IN VIEW (579..600 in 300..600), slotted PARTLY (-321..900), content 0,621
+    rule: page 0,0, focus true on button IN VIEW (579..600 in 300..600), slotted PARTLY (-321..900), content 0,621
+mx-side-sheet | new snippet, <button> at 900px
+    base: page 0,0, focus true on button IN VIEW (289..310 in 0..600), slotted PARTLY (-611..610), content 0,635
+    head: page 0,0, focus true on button IN VIEW (579..600 in 0..600), slotted PARTLY (-321..900), content 0,345
+    rule: page 0,0, focus true on button IN VIEW (579..600 in 0..600), slotted PARTLY (-321..900), content 0,345
+mx-bottom-sheet | new snippet, mx-button at 900px
+    base: page 0,0, focus true on button IN VIEW (430..470 in 300..600), slotted PARTLY (-470..770), content 0,770
+    head: page 0,0, focus true on button IN VIEW (560..600 in 300..600), slotted PARTLY (-340..900), content 0,640
+    rule: page 0,0, focus true on button IN VIEW (560..600 in 300..600), slotted PARTLY (-340..900), content 0,640
+mx-side-sheet | new snippet, mx-button at 900px
+    base: page 0,0, focus true on button IN VIEW (280..320 in 0..600), slotted PARTLY (-620..620), content 0,644
+    head: page 0,0, focus true on button IN VIEW (560..600 in 0..600), slotted PARTLY (-340..900), content 0,364
+    rule: page 0,0, focus true on button IN VIEW (560..600 in 0..600), slotted PARTLY (-340..900), content 0,364
+mx-bottom-sheet | new snippet, <input value> at 900px
+    base: page 0,0, focus true on input IN VIEW (439..460 in 300..600), slotted PARTLY (-461..760), content 0,761
+    head: page 0,0, focus true on input IN VIEW (579..600 in 300..600), slotted PARTLY (-321..900), content 0,621
+    rule: page 0,0, focus true on input IN VIEW (579..600 in 300..600), slotted PARTLY (-321..900), content 0,621
+mx-side-sheet | new snippet, <input value> at 900px
+    base: page 0,0, focus true on input IN VIEW (289..310 in 0..600), slotted PARTLY (-611..610), content 0,635
+    head: page 0,0, focus true on input IN VIEW (579..600 in 0..600), slotted PARTLY (-321..900), content 0,345
+    rule: page 0,0, focus true on input IN VIEW (579..600 in 0..600), slotted PARTLY (-321..900), content 0,345
+mx-bottom-sheet | new snippet, mx-text-field at 900px
+    base: page 0,0, focus true on input IN VIEW (438..462 in 300..600), slotted PARTLY (-478..778), content 0,778
+    head: page 0,0, focus true on input IN VIEW (576..600 in 300..600), slotted PARTLY (-340..916), content 0,640
+    rule: page 0,0, focus true on input IN VIEW (576..600 in 300..600), slotted PARTLY (-340..916), content 0,640
+mx-side-sheet | new snippet, mx-text-field at 900px
+    base: page 0,0, focus true on input IN VIEW (288..312 in 0..600), slotted PARTLY (-628..628), content 0,652
+    head: page 0,0, focus true on input IN VIEW (576..600 in 0..600), slotted PARTLY (-340..916), content 0,364
+    rule: page 0,0, focus true on input IN VIEW (576..600 in 0..600), slotted PARTLY (-340..916), content 0,364
+mx-bottom-sheet | new snippet, no box, mx-button far below
+    base: page 0,0, focus true on button IN VIEW (430..470 in 300..600), slotted NO BOX (0..0), content 0,1070
+    head: page 0,0, focus true on button IN VIEW (560..600 in 300..600), slotted NO BOX (0..0), content 0,940
+    rule: page 0,0, focus true on button IN VIEW (560..600 in 300..600), slotted NO BOX (0..0), content 0,940
+mx-side-sheet | new snippet, no box, mx-button far below
+    base: page 0,0, focus true on button IN VIEW (280..320 in 0..600), slotted NO BOX (0..0), content 0,944
+    head: page 0,0, focus true on button IN VIEW (560..600 in 0..600), slotted NO BOX (0..0), content 0,664
+    rule: page 0,0, focus true on button IN VIEW (560..600 in 0..600), slotted NO BOX (0..0), content 0,664
+mx-bottom-sheet | new snippet, title, mx-button at the top
+    base: page 0,0, focus true on button IN VIEW (400..440 in 300..600), slotted PARTLY (400..1640), content 0,0, title IN VIEW (300..400)
+    head: page 0,0, focus true on button IN VIEW (300..340 in 300..600), slotted PARTLY (300..1540), content 0,100, title OUT OF VIEW (200..300)
+    rule: page 0,0, focus true on button IN VIEW (400..440 in 300..600), slotted PARTLY (400..1640), content 0,0, title IN VIEW (300..400)
+mx-side-sheet | new snippet, title, mx-button at the top
+    base: page 0,0, focus true on button IN VIEW (124..164 in 0..600), slotted PARTLY (124..1364), content 0,0, title IN VIEW (24..124)
+    head: page 0,0, focus true on button IN VIEW (0..40 in 0..600), slotted PARTLY (0..1240), content 0,124, title OUT OF VIEW (-100..0)
+    rule: page 0,0, focus true on button IN VIEW (124..164 in 0..600), slotted PARTLY (124..1364), content 0,0, title IN VIEW (24..124)
+
+## firefox
+
+mx-bottom-sheet | title, tall, <button> at its top
+    base: page 0,0, focus true on button IN VIEW (400..423 in 300..600), slotted PARTLY (400..1623), content 0,0, title IN VIEW (300..400)
+    head: page 0,0, focus true on button IN VIEW (300..323 in 300..600), slotted PARTLY (300..1523), content 0,100, title OUT OF VIEW (200..300)
+    rule: page 0,0, focus true on button IN VIEW (400..423 in 300..600), slotted PARTLY (400..1623), content 0,0, title IN VIEW (300..400)
+mx-side-sheet | title, tall, <button> at its top
+    base: page 0,0, focus true on button IN VIEW (124..147 in 0..600), slotted PARTLY (124..1347), content 0,0, title IN VIEW (24..124)
+    head: page 0,0, focus true on button IN VIEW (0..23 in 0..600), slotted PARTLY (0..1223), content 0,124, title OUT OF VIEW (-100..0)
+    rule: page 0,0, focus true on button IN VIEW (124..147 in 0..600), slotted PARTLY (124..1347), content 0,0, title IN VIEW (24..124)
+mx-bottom-sheet | title, tall, mx-button at its top
+    base: page 0,0, focus true on button IN VIEW (400..440 in 300..600), slotted PARTLY (400..1640), content 0,0, title IN VIEW (300..400)
+    head: page 0,0, focus true on button IN VIEW (300..340 in 300..600), slotted PARTLY (300..1540), content 0,100, title OUT OF VIEW (200..300)
+    rule: page 0,0, focus true on button IN VIEW (400..440 in 300..600), slotted PARTLY (400..1640), content 0,0, title IN VIEW (300..400)
+mx-side-sheet | title, tall, mx-button at its top
+    base: page 0,0, focus true on button IN VIEW (124..164 in 0..600), slotted PARTLY (124..1364), content 0,0, title IN VIEW (24..124)
+    head: page 0,0, focus true on button IN VIEW (0..40 in 0..600), slotted PARTLY (0..1240), content 0,124, title OUT OF VIEW (-100..0)
+    rule: page 0,0, focus true on button IN VIEW (124..164 in 0..600), slotted PARTLY (124..1364), content 0,0, title IN VIEW (24..124)
+mx-bottom-sheet | title, tall, mx-text-field at its top
+    base: page 0,0, focus true on input IN VIEW (416..440 in 300..600), slotted PARTLY (400..1656), content 0,0, title IN VIEW (300..400)
+    head: page 0,0, focus true on input IN VIEW (316..340 in 300..600), slotted PARTLY (300..1556), content 0,100, title OUT OF VIEW (200..300)
+    rule: page 0,0, focus true on input IN VIEW (416..440 in 300..600), slotted PARTLY (400..1656), content 0,0, title IN VIEW (300..400)
+mx-side-sheet | title, tall, mx-text-field at its top
+    base: page 0,0, focus true on input IN VIEW (140..164 in 0..600), slotted PARTLY (124..1380), content 0,0, title IN VIEW (24..124)
+    head: page 0,0, focus true on input IN VIEW (16..40 in 0..600), slotted PARTLY (0..1256), content 0,124, title OUT OF VIEW (-100..0)
+    rule: page 0,0, focus true on input IN VIEW (140..164 in 0..600), slotted PARTLY (124..1380), content 0,0, title IN VIEW (24..124)
+mx-bottom-sheet | title, tall closed tree, <button> at its top
+    base: page 0,0, focus true on button IN VIEW (400..423 in 300..600), slotted PARTLY (400..1623), content 0,0, title IN VIEW (300..400)
+    head: page 0,0, focus true on button IN VIEW (300..323 in 300..600), slotted PARTLY (300..1523), content 0,100, title OUT OF VIEW (200..300)
+    rule: page 0,0, focus true on button IN VIEW (400..423 in 300..600), slotted PARTLY (400..1623), content 0,0, title IN VIEW (300..400)
+mx-side-sheet | title, tall closed tree, <button> at its top
+    base: page 0,0, focus true on button IN VIEW (124..147 in 0..600), slotted PARTLY (124..1347), content 0,0, title IN VIEW (24..124)
+    head: page 0,0, focus true on button IN VIEW (0..23 in 0..600), slotted PARTLY (0..1223), content 0,124, title OUT OF VIEW (-100..0)
+    rule: page 0,0, focus true on button IN VIEW (124..147 in 0..600), slotted PARTLY (124..1347), content 0,0, title IN VIEW (24..124)
+mx-bottom-sheet | title, element that fits, its lower part below the view, <button> at its top
+    base: page 0,0, focus true on button IN VIEW (400..423 in 300..600), slotted PARTLY (400..653), content 0,0, title IN VIEW (300..400)
+    head: page 0,0, focus true on button IN VIEW (347..370 in 300..600), slotted IN VIEW (347..600), content 0,53, title PARTLY (247..347)
+    rule: page 0,0, focus true on button IN VIEW (400..423 in 300..600), slotted PARTLY (400..653), content 0,0, title IN VIEW (300..400)
+mx-side-sheet | title, element that fits, its lower part below the view, <button> at its top
+    base: page 0,0, focus true on button IN VIEW (124..147 in 0..600), slotted PARTLY (124..607), content 0,0, title IN VIEW (24..124)
+    head: page 0,0, focus true on button IN VIEW (117..140 in 0..600), slotted IN VIEW (117..600), content 0,7, title IN VIEW (17..117)
+    rule: page 0,0, focus true on button IN VIEW (124..147 in 0..600), slotted PARTLY (124..607), content 0,0, title IN VIEW (24..124)
+mx-bottom-sheet | title, element that fits, its lower part below the view, <button> at its end
+    base: page 0,0, focus true on button IN VIEW (439..462 in 300..600), slotted PARTLY (209..462), content 0,192, title OUT OF VIEW (109..209)
+    head: page 0,0, focus true on button IN VIEW (577..600 in 300..600), slotted IN VIEW (347..600), content 0,53, title PARTLY (247..347)
+    rule: page 0,0, focus true on button IN VIEW (577..600 in 300..600), slotted IN VIEW (347..600), content 0,53, title PARTLY (247..347)
+mx-side-sheet | title, element that fits, its lower part below the view, <button> at its end
+    base: page 0,0, focus true on button IN VIEW (289..312 in 0..600), slotted PARTLY (-171..312), content 0,296, title OUT OF VIEW (-271..-171)
+    head: page 0,0, focus true on button IN VIEW (577..600 in 0..600), slotted IN VIEW (117..600), content 0,7, title IN VIEW (17..117)
+    rule: page 0,0, focus true on button IN VIEW (577..600 in 0..600), slotted IN VIEW (117..600), content 0,7, title IN VIEW (17..117)
+mx-bottom-sheet | title, tall, mx-button below the view, element top in view after the least scroll
+    base: page 0,0, focus true on button IN VIEW (430..470 in 300..600), slotted PARTLY (230..1670), content 0,220, title OUT OF VIEW (80..230)
+    head: page 0,0, focus true on button IN VIEW (500..540 in 300..600), slotted PARTLY (300..1740), content 0,150, title OUT OF VIEW (150..300)
+    rule: page 0,0, focus true on button IN VIEW (560..600 in 300..600), slotted PARTLY (360..1800), content 0,90, title PARTLY (210..360)
+mx-side-sheet | title, tall, mx-button below the view, element top in view after the least scroll
+    base: page 0,0, focus true on button IN VIEW (280..320 in 0..600), slotted PARTLY (-170..1520), content 0,344, title OUT OF VIEW (-320..-170)
+    head: page 0,0, focus true on button IN VIEW (450..490 in 0..600), slotted PARTLY (0..1690), content 0,174, title OUT OF VIEW (-150..0)
+    rule: page 0,0, focus true on button IN VIEW (560..600 in 0..600), slotted PARTLY (110..1800), content 0,64, title PARTLY (-40..110)
+mx-bottom-sheet | title, text that takes focus, 1200px
+    base: page 0,0, focus true on div PARTLY (400..1600 in 300..600), slotted PARTLY (400..1600), content 0,0, title IN VIEW (300..400)
+    head: page 0,0, focus true on div PARTLY (300..1500 in 300..600), slotted PARTLY (300..1500), content 0,100, title OUT OF VIEW (200..300)
+    rule: page 0,0, focus true on div PARTLY (400..1600 in 300..600), slotted PARTLY (400..1600), content 0,0, title IN VIEW (300..400)
+mx-side-sheet | title, text that takes focus, 1200px
+    base: page 0,0, focus true on div PARTLY (124..1324 in 0..600), slotted PARTLY (124..1324), content 0,0, title IN VIEW (24..124)
+    head: page 0,0, focus true on div PARTLY (0..1200 in 0..600), slotted PARTLY (0..1200), content 0,124, title OUT OF VIEW (-100..0)
+    rule: page 0,0, focus true on div PARTLY (124..1324 in 0..600), slotted PARTLY (124..1324), content 0,0, title IN VIEW (24..124)
+mx-bottom-sheet | far text that takes focus, 1200px
+    base: page 0,0, focus true on div PARTLY (-150..1050 in 300..600), slotted PARTLY (-150..1050), content 0,1750, title OUT OF VIEW (-1450..-1350)
+    head: page 0,0, focus true on div PARTLY (300..1500 in 300..600), slotted PARTLY (300..1500), content 0,1300, title OUT OF VIEW (-1000..-900)
+    rule: page 0,0, focus true on div PARTLY (300..1500 in 300..600), slotted PARTLY (300..1500), content 0,1300, title OUT OF VIEW (-1000..-900)
+mx-side-sheet | far text that takes focus, 1200px
+    base: page 0,0, focus true on div PARTLY (-300..900 in 0..600), slotted PARTLY (-300..900), content 0,1624, title OUT OF VIEW (-1600..-1500)
+    head: page 0,0, focus true on div PARTLY (0..1200 in 0..600), slotted PARTLY (0..1200), content 0,1324, title OUT OF VIEW (-1300..-1200)
+    rule: page 0,0, focus true on div PARTLY (0..1200 in 0..600), slotted PARTLY (0..1200), content 0,1324, title OUT OF VIEW (-1300..-1200)
+mx-bottom-sheet | title, mx-button in view
+    base: page 0,0, focus true on button IN VIEW (400..440 in 300..600), slotted NO BOX (0..0), content 0,0, title IN VIEW (300..400)
+    head: page 0,0, focus true on button IN VIEW (400..440 in 300..600), slotted NO BOX (0..0), content 0,0, title IN VIEW (300..400)
+    rule: page 0,0, focus true on button IN VIEW (400..440 in 300..600), slotted NO BOX (0..0), content 0,0, title IN VIEW (300..400)
+mx-side-sheet | title, mx-button in view
+    base: page 0,0, focus true on button IN VIEW (124..164 in 0..600), slotted NO BOX (0..0), content 0,0, title IN VIEW (24..124)
+    head: page 0,0, focus true on button IN VIEW (124..164 in 0..600), slotted NO BOX (0..0), content 0,0, title IN VIEW (24..124)
+    rule: page 0,0, focus true on button IN VIEW (124..164 in 0..600), slotted NO BOX (0..0), content 0,0, title IN VIEW (24..124)
+mx-bottom-sheet | title, mx-text-field, input in view, box not
+    base: page 0,0, focus true on input IN VIEW (566..590 in 300..600), slotted PARTLY (550..606), content 0,0, title IN VIEW (300..550)
+    head: page 0,0, focus true on input IN VIEW (560..584 in 300..600), slotted IN VIEW (544..600), content 0,6, title PARTLY (294..544)
+    rule: page 0,0, focus true on input IN VIEW (566..590 in 300..600), slotted PARTLY (550..606), content 0,0, title IN VIEW (300..550)
+mx-side-sheet | title, mx-text-field, input in view, box not
+    base: page 0,0, focus true on input IN VIEW (566..590 in 0..600), slotted PARTLY (550..606), content 0,0, title IN VIEW (24..550)
+    head: page 0,0, focus true on input IN VIEW (560..584 in 0..600), slotted IN VIEW (544..600), content 0,6, title IN VIEW (18..544)
+    rule: page 0,0, focus true on input IN VIEW (566..590 in 0..600), slotted PARTLY (550..606), content 0,0, title IN VIEW (24..550)
+mx-bottom-sheet | far <button>
+    base: page 0,0, focus true on button IN VIEW (439..462 in 300..600), slotted IN VIEW (439..462), content 0,1062
+    head: page 0,0, focus true on button IN VIEW (577..600 in 300..600), slotted IN VIEW (577..600), content 0,923
+    rule: page 0,0, focus true on button IN VIEW (577..600 in 300..600), slotted IN VIEW (577..600), content 0,923
+mx-side-sheet | far <button>
+    base: page 0,0, focus true on button IN VIEW (289..312 in 0..600), slotted IN VIEW (289..312), content 0,936
+    head: page 0,0, focus true on button IN VIEW (577..600 in 0..600), slotted IN VIEW (577..600), content 0,647
+    rule: page 0,0, focus true on button IN VIEW (577..600 in 0..600), slotted IN VIEW (577..600), content 0,647
+mx-bottom-sheet | far mx-button
+    base: page 0,0, focus true on button IN VIEW (430..470 in 300..600), slotted NO BOX (0..0), content 0,1070
+    head: page 0,0, focus true on button IN VIEW (560..600 in 300..600), slotted NO BOX (0..0), content 0,940
+    rule: page 0,0, focus true on button IN VIEW (560..600 in 300..600), slotted NO BOX (0..0), content 0,940
+mx-side-sheet | far mx-button
+    base: page 0,0, focus true on button IN VIEW (280..320 in 0..600), slotted NO BOX (0..0), content 0,944
+    head: page 0,0, focus true on button IN VIEW (560..600 in 0..600), slotted NO BOX (0..0), content 0,664
+    rule: page 0,0, focus true on button IN VIEW (560..600 in 0..600), slotted NO BOX (0..0), content 0,664
+mx-bottom-sheet | far mx-text-field
+    base: page 0,0, focus true on input IN VIEW (438..462 in 300..600), slotted IN VIEW (422..478), content 0,1078
+    head: page 0,0, focus true on input IN VIEW (560..584 in 300..600), slotted IN VIEW (544..600), content 0,956
+    rule: page 0,0, focus true on input IN VIEW (560..584 in 300..600), slotted IN VIEW (544..600), content 0,956
+mx-side-sheet | far mx-text-field
+    base: page 0,0, focus true on input IN VIEW (288..312 in 0..600), slotted IN VIEW (272..328), content 0,952
+    head: page 0,0, focus true on input IN VIEW (560..584 in 0..600), slotted IN VIEW (544..600), content 0,680
+    rule: page 0,0, focus true on input IN VIEW (560..584 in 0..600), slotted IN VIEW (544..600), content 0,680
+mx-bottom-sheet | far mx-search-bar
+    base: page 0,0, focus true on button IN VIEW (422..478 in 300..600), slotted NO BOX (0..0), content 0,1078
+    head: page 0,0, focus true on button IN VIEW (544..600 in 300..600), slotted NO BOX (0..0), content 0,956
+    rule: page 0,0, focus true on button IN VIEW (544..600 in 300..600), slotted NO BOX (0..0), content 0,956
+mx-side-sheet | far mx-search-bar
+    base: page 0,0, focus true on button IN VIEW (272..328 in 0..600), slotted NO BOX (0..0), content 0,952
+    head: page 0,0, focus true on button IN VIEW (544..600 in 0..600), slotted NO BOX (0..0), content 0,680
+    rule: page 0,0, focus true on button IN VIEW (544..600 in 0..600), slotted NO BOX (0..0), content 0,680
+mx-bottom-sheet | tall, mx-text-field at 900px
+    base: page 0,0, focus true on input IN VIEW (438..462 in 300..600), slotted PARTLY (-478..778), content 0,778
+    head: page 0,0, focus true on input IN VIEW (560..584 in 300..600), slotted PARTLY (-356..900), content 0,656
+    rule: page 0,0, focus true on input IN VIEW (560..584 in 300..600), slotted PARTLY (-356..900), content 0,656
+mx-side-sheet | tall, mx-text-field at 900px
+    base: page 0,0, focus true on input IN VIEW (288..312 in 0..600), slotted PARTLY (-628..628), content 0,652
+    head: page 0,0, focus true on input IN VIEW (560..584 in 0..600), slotted PARTLY (-356..900), content 0,380
+    rule: page 0,0, focus true on input IN VIEW (560..584 in 0..600), slotted PARTLY (-356..900), content 0,380
+mx-bottom-sheet | tall, tall inside it, mx-button at 1800px
+    base: page 0,0, focus true on button IN VIEW (430..470 in 300..600), slotted PARTLY (-1370..1070), content 0,1670
+    head: page 0,0, focus true on button IN VIEW (560..600 in 300..600), slotted PARTLY (-1240..1200), content 0,1540
+    rule: page 0,0, focus true on button IN VIEW (560..600 in 300..600), slotted PARTLY (-1240..1200), content 0,1540
+mx-side-sheet | tall, tall inside it, mx-button at 1800px
+    base: page 0,0, focus true on button IN VIEW (280..320 in 0..600), slotted PARTLY (-1520..920), content 0,1544
+    head: page 0,0, focus true on button IN VIEW (560..600 in 0..600), slotted PARTLY (-1240..1200), content 0,1264
+    rule: page 0,0, focus true on button IN VIEW (560..600 in 0..600), slotted PARTLY (-1240..1200), content 0,1264
+mx-bottom-sheet | title, element that fits with a scroller of its own, <button> far down in it
+    base: page 0,0, focus true on zz-e21 PARTLY (400..650 in 300..600), slotted PARTLY (400..650), content 0,0, title IN VIEW (300..400)
+    head: page 0,0, focus true on zz-e21 IN VIEW (350..600 in 300..600), slotted IN VIEW (350..600), content 0,50, title PARTLY (250..350)
+    rule: page 0,0, focus true on zz-e21 IN VIEW (350..600 in 300..600), slotted IN VIEW (350..600), content 0,50, title PARTLY (250..350)
+mx-side-sheet | title, element that fits with a scroller of its own, <button> far down in it
+    base: page 0,0, focus true on zz-e22 PARTLY (124..624 in 0..600), slotted PARTLY (124..624), content 0,0, title IN VIEW (24..124)
+    head: page 0,0, focus true on zz-e22 IN VIEW (100..600 in 0..600), slotted IN VIEW (100..600), content 0,24, title IN VIEW (0..100)
+    rule: page 0,0, focus true on zz-e22 IN VIEW (100..600 in 0..600), slotted IN VIEW (100..600), content 0,24, title IN VIEW (0..100)
+mx-bottom-sheet | title, element wider than the view, 40px from its edge, <button> at its start
+    base: page 0,0, focus true on button IN VIEW (527..550 in 427..600), slotted PARTLY (527..600), content 0,0, title IN VIEW (427..527)
+    head: page 0,0, focus true on button IN VIEW (527..550 in 427..600), slotted PARTLY (527..600), content 40,0, title PARTLY (427..527)
+    rule: page 0,0, focus true on button IN VIEW (527..550 in 427..600), slotted PARTLY (527..600), content 0,0, title IN VIEW (427..527)
+mx-side-sheet | title, element wider than the view, 40px from its edge, <button> at its start
+    base: page 0,0, focus true on button IN VIEW (124..147 in 0..600), slotted PARTLY (124..197), content 0,0, title IN VIEW (24..124)
+    head: page 0,0, focus true on button IN VIEW (124..147 in 0..600), slotted PARTLY (124..197), content 64,0, title PARTLY (24..124)
+    rule: page 0,0, focus true on button IN VIEW (124..147 in 0..600), slotted PARTLY (124..197), content 0,0, title IN VIEW (24..124)
+mx-bottom-sheet | snippet of the head, mx-button at 900px
+    base: page 0,0, focus true on button IN VIEW (430..470 in 300..600), slotted PARTLY (-470..770), content 0,770
+    head: page 0,0, focus true on button OUT OF VIEW (1200..1240 in 300..600), slotted PARTLY (300..1540), content 0,0
+    rule: page 0,0, focus true on button OUT OF VIEW (1200..1240 in 300..600), slotted PARTLY (300..1540), content 0,0
+mx-side-sheet | snippet of the head, mx-button at 900px
+    base: page 0,0, focus true on button IN VIEW (280..320 in 0..600), slotted PARTLY (-620..620), content 0,644
+    head: page 0,0, focus true on button OUT OF VIEW (900..940 in 0..600), slotted PARTLY (0..1240), content 0,24
+    rule: page 0,0, focus true on button OUT OF VIEW (924..964 in 0..600), slotted PARTLY (24..1264), content 0,0
+mx-bottom-sheet | new snippet, <button> at 900px
+    base: page 0,0, focus true on button IN VIEW (439..462 in 300..600), slotted PARTLY (-461..762), content 0,762
+    head: page 0,0, focus true on button IN VIEW (577..600 in 300..600), slotted PARTLY (-323..900), content 0,623
+    rule: page 0,0, focus true on button IN VIEW (577..600 in 300..600), slotted PARTLY (-323..900), content 0,623
+mx-side-sheet | new snippet, <button> at 900px
+    base: page 0,0, focus true on button IN VIEW (289..312 in 0..600), slotted PARTLY (-611..612), content 0,636
+    head: page 0,0, focus true on button IN VIEW (577..600 in 0..600), slotted PARTLY (-323..900), content 0,347
+    rule: page 0,0, focus true on button IN VIEW (577..600 in 0..600), slotted PARTLY (-323..900), content 0,347
+mx-bottom-sheet | new snippet, mx-button at 900px
+    base: page 0,0, focus true on button IN VIEW (430..470 in 300..600), slotted PARTLY (-470..770), content 0,770
+    head: page 0,0, focus true on button IN VIEW (560..600 in 300..600), slotted PARTLY (-340..900), content 0,640
+    rule: page 0,0, focus true on button IN VIEW (560..600 in 300..600), slotted PARTLY (-340..900), content 0,640
+mx-side-sheet | new snippet, mx-button at 900px
+    base: page 0,0, focus true on button IN VIEW (280..320 in 0..600), slotted PARTLY (-620..620), content 0,644
+    head: page 0,0, focus true on button IN VIEW (560..600 in 0..600), slotted PARTLY (-340..900), content 0,364
+    rule: page 0,0, focus true on button IN VIEW (560..600 in 0..600), slotted PARTLY (-340..900), content 0,364
+mx-bottom-sheet | new snippet, <input value> at 900px
+    base: page 0,0, focus true on input IN VIEW (439..462 in 300..600), slotted PARTLY (-461..762), content 0,762
+    head: page 0,0, focus true on input IN VIEW (577..600 in 300..600), slotted PARTLY (-323..900), content 0,623
+    rule: page 0,0, focus true on input IN VIEW (577..600 in 300..600), slotted PARTLY (-323..900), content 0,623
+mx-side-sheet | new snippet, <input value> at 900px
+    base: page 0,0, focus true on input IN VIEW (289..312 in 0..600), slotted PARTLY (-611..612), content 0,636
+    head: page 0,0, focus true on input IN VIEW (577..600 in 0..600), slotted PARTLY (-323..900), content 0,347
+    rule: page 0,0, focus true on input IN VIEW (577..600 in 0..600), slotted PARTLY (-323..900), content 0,347
+mx-bottom-sheet | new snippet, mx-text-field at 900px
+    base: page 0,0, focus true on input IN VIEW (438..462 in 300..600), slotted PARTLY (-478..778), content 0,778
+    head: page 0,0, focus true on input IN VIEW (576..600 in 300..600), slotted PARTLY (-340..916), content 0,640
+    rule: page 0,0, focus true on input IN VIEW (576..600 in 300..600), slotted PARTLY (-340..916), content 0,640
+mx-side-sheet | new snippet, mx-text-field at 900px
+    base: page 0,0, focus true on input IN VIEW (288..312 in 0..600), slotted PARTLY (-628..628), content 0,652
+    head: page 0,0, focus true on input IN VIEW (576..600 in 0..600), slotted PARTLY (-340..916), content 0,364
+    rule: page 0,0, focus true on input IN VIEW (576..600 in 0..600), slotted PARTLY (-340..916), content 0,364
+mx-bottom-sheet | new snippet, no box, mx-button far below
+    base: page 0,0, focus false on dialog IN VIEW (300..600 in 300..600), slotted NO BOX (0..0), content 0,0
+    head: page 0,0, focus false on dialog IN VIEW (300..600 in 300..600), slotted NO BOX (0..0), content 0,0
+    rule: page 0,0, focus false on dialog IN VIEW (300..600 in 300..600), slotted NO BOX (0..0), content 0,0
+mx-side-sheet | new snippet, no box, mx-button far below
+    base: page 0,0, focus false on dialog IN VIEW (0..600 in 0..600), slotted NO BOX (0..0), content 0,0
+    head: page 0,0, focus false on dialog IN VIEW (0..600 in 0..600), slotted NO BOX (0..0), content 0,0
+    rule: page 0,0, focus false on dialog IN VIEW (0..600 in 0..600), slotted NO BOX (0..0), content 0,0
+mx-bottom-sheet | new snippet, title, mx-button at the top
+    base: page 0,0, focus true on button IN VIEW (400..440 in 300..600), slotted PARTLY (400..1640), content 0,0, title IN VIEW (300..400)
+    head: page 0,0, focus true on button IN VIEW (300..340 in 300..600), slotted PARTLY (300..1540), content 0,100, title OUT OF VIEW (200..300)
+    rule: page 0,0, focus true on button IN VIEW (400..440 in 300..600), slotted PARTLY (400..1640), content 0,0, title IN VIEW (300..400)
+mx-side-sheet | new snippet, title, mx-button at the top
+    base: page 0,0, focus true on button IN VIEW (124..164 in 0..600), slotted PARTLY (124..1364), content 0,0, title IN VIEW (24..124)
+    head: page 0,0, focus true on button IN VIEW (0..40 in 0..600), slotted PARTLY (0..1240), content 0,124, title OUT OF VIEW (-100..0)
+    rule: page 0,0, focus true on button IN VIEW (124..164 in 0..600), slotted PARTLY (124..1364), content 0,0, title IN VIEW (24..124)
+
+## webkit
+
+mx-bottom-sheet | title, tall, <button> at its top
+    base: page 0,0, focus true on button IN VIEW (400..430 in 300..600), slotted PARTLY (400..1630), content 0,0, title IN VIEW (300..400)
+    head: page 0,0, focus true on button IN VIEW (300..330 in 300..600), slotted PARTLY (300..1530), content 0,100, title OUT OF VIEW (200..300)
+    rule: page 0,0, focus true on button IN VIEW (400..430 in 300..600), slotted PARTLY (400..1630), content 0,0, title IN VIEW (300..400)
+mx-side-sheet | title, tall, <button> at its top
+    base: page 0,0, focus true on button IN VIEW (124..154 in 0..600), slotted PARTLY (124..1354), content 0,0, title IN VIEW (24..124)
+    head: page 0,0, focus true on button IN VIEW (0..30 in 0..600), slotted PARTLY (0..1230), content 0,124, title OUT OF VIEW (-100..0)
+    rule: page 0,0, focus true on button IN VIEW (124..154 in 0..600), slotted PARTLY (124..1354), content 0,0, title IN VIEW (24..124)
+mx-bottom-sheet | title, tall, mx-button at its top
+    base: page 0,0, focus true on button IN VIEW (400..440 in 300..600), slotted PARTLY (400..1640), content 0,0, title IN VIEW (300..400)
+    head: page 0,0, focus true on button IN VIEW (300..340 in 300..600), slotted PARTLY (300..1540), content 0,100, title OUT OF VIEW (200..300)
+    rule: page 0,0, focus true on button IN VIEW (400..440 in 300..600), slotted PARTLY (400..1640), content 0,0, title IN VIEW (300..400)
+mx-side-sheet | title, tall, mx-button at its top
+    base: page 0,0, focus true on button IN VIEW (124..164 in 0..600), slotted PARTLY (124..1364), content 0,0, title IN VIEW (24..124)
+    head: page 0,0, focus true on button IN VIEW (0..40 in 0..600), slotted PARTLY (0..1240), content 0,124, title OUT OF VIEW (-100..0)
+    rule: page 0,0, focus true on button IN VIEW (124..164 in 0..600), slotted PARTLY (124..1364), content 0,0, title IN VIEW (24..124)
+mx-bottom-sheet | title, tall, mx-text-field at its top
+    base: page 0,134, focus true on input IN VIEW (416..440 in 300..600), slotted PARTLY (400..1656), content 0,0, title IN VIEW (300..400)
+    head: page 0,0, focus true on input IN VIEW (316..340 in 300..600), slotted PARTLY (300..1556), content 0,100, title OUT OF VIEW (200..300)
+    rule: page 0,0, focus true on input IN VIEW (416..440 in 300..600), slotted PARTLY (400..1656), content 0,0, title IN VIEW (300..400)
+mx-side-sheet | title, tall, mx-text-field at its top
+    base: page 69,0, focus true on input IN VIEW (140..164 in 0..600), slotted PARTLY (124..1380), content 0,0, title IN VIEW (24..124)
+    head: page 0,0, focus true on input IN VIEW (16..40 in 0..600), slotted PARTLY (0..1256), content 0,124, title OUT OF VIEW (-100..0)
+    rule: page 0,0, focus true on input IN VIEW (140..164 in 0..600), slotted PARTLY (124..1380), content 0,0, title IN VIEW (24..124)
+mx-bottom-sheet | title, tall closed tree, <button> at its top
+    base: page 0,0, focus true on button IN VIEW (400..430 in 300..600), slotted PARTLY (400..1630), content 0,0, title IN VIEW (300..400)
+    head: page 0,0, focus true on button IN VIEW (300..330 in 300..600), slotted PARTLY (300..1530), content 0,100, title OUT OF VIEW (200..300)
+    rule: page 0,0, focus true on button IN VIEW (400..430 in 300..600), slotted PARTLY (400..1630), content 0,0, title IN VIEW (300..400)
+mx-side-sheet | title, tall closed tree, <button> at its top
+    base: page 0,0, focus true on button IN VIEW (124..154 in 0..600), slotted PARTLY (124..1354), content 0,0, title IN VIEW (24..124)
+    head: page 0,0, focus true on button IN VIEW (0..30 in 0..600), slotted PARTLY (0..1230), content 0,124, title OUT OF VIEW (-100..0)
+    rule: page 0,0, focus true on button IN VIEW (124..154 in 0..600), slotted PARTLY (124..1354), content 0,0, title IN VIEW (24..124)
+mx-bottom-sheet | title, element that fits, its lower part below the view, <button> at its top
+    base: page 0,0, focus true on button IN VIEW (400..430 in 300..600), slotted PARTLY (400..660), content 0,0, title IN VIEW (300..400)
+    head: page 0,0, focus true on button IN VIEW (340..370 in 300..600), slotted IN VIEW (340..600), content 0,60, title PARTLY (240..340)
+    rule: page 0,0, focus true on button IN VIEW (400..430 in 300..600), slotted PARTLY (400..660), content 0,0, title IN VIEW (300..400)
+mx-side-sheet | title, element that fits, its lower part below the view, <button> at its top
+    base: page 0,0, focus true on button IN VIEW (124..154 in 0..600), slotted PARTLY (124..614), content 0,0, title IN VIEW (24..124)
+    head: page 0,0, focus true on button IN VIEW (110..140 in 0..600), slotted IN VIEW (110..600), content 0,14, title IN VIEW (10..110)
+    rule: page 0,0, focus true on button IN VIEW (124..154 in 0..600), slotted PARTLY (124..614), content 0,0, title IN VIEW (24..124)
+mx-bottom-sheet | title, element that fits, its lower part below the view, <button> at its end
+    base: page 0,0, focus true on button IN VIEW (435..465 in 300..600), slotted PARTLY (205..465), content 0,195, title OUT OF VIEW (105..205)
+    head: page 0,0, focus true on button IN VIEW (570..600 in 300..600), slotted IN VIEW (340..600), content 0,60, title PARTLY (240..340)
+    rule: page 0,0, focus true on button IN VIEW (570..600 in 300..600), slotted IN VIEW (340..600), content 0,60, title PARTLY (240..340)
+mx-side-sheet | title, element that fits, its lower part below the view, <button> at its end
+    base: page 0,0, focus true on button IN VIEW (570..600 in 0..600), slotted IN VIEW (110..600), content 0,14, title IN VIEW (10..110)
+    head: page 0,0, focus true on button IN VIEW (570..600 in 0..600), slotted IN VIEW (110..600), content 0,14, title IN VIEW (10..110)
+    rule: page 0,0, focus true on button IN VIEW (570..600 in 0..600), slotted IN VIEW (110..600), content 0,14, title IN VIEW (10..110)
+mx-bottom-sheet | title, tall, mx-button below the view, element top in view after the least scroll
+    base: page 0,0, focus true on button IN VIEW (430..470 in 300..600), slotted PARTLY (230..1670), content 0,220, title OUT OF VIEW (80..230)
+    head: page 0,0, focus true on button IN VIEW (500..540 in 300..600), slotted PARTLY (300..1740), content 0,150, title OUT OF VIEW (150..300)
+    rule: page 0,0, focus true on button IN VIEW (560..600 in 300..600), slotted PARTLY (360..1800), content 0,90, title PARTLY (210..360)
+mx-side-sheet | title, tall, mx-button below the view, element top in view after the least scroll
+    base: page 0,0, focus true on button IN VIEW (280..320 in 0..600), slotted PARTLY (-170..1520), content 0,344, title OUT OF VIEW (-320..-170)
+    head: page 0,0, focus true on button IN VIEW (450..490 in 0..600), slotted PARTLY (0..1690), content 0,174, title OUT OF VIEW (-150..0)
+    rule: page 0,0, focus true on button IN VIEW (560..600 in 0..600), slotted PARTLY (110..1800), content 0,64, title PARTLY (-40..110)
+mx-bottom-sheet | title, text that takes focus, 1200px
+    base: page 0,0, focus true on div PARTLY (300..1500 in 300..600), slotted PARTLY (300..1500), content 0,100, title OUT OF VIEW (200..300)
+    head: page 0,0, focus true on div PARTLY (300..1500 in 300..600), slotted PARTLY (300..1500), content 0,100, title OUT OF VIEW (200..300)
+    rule: page 0,0, focus true on div PARTLY (300..1500 in 300..600), slotted PARTLY (300..1500), content 0,100, title OUT OF VIEW (200..300)
+mx-side-sheet | title, text that takes focus, 1200px
+    base: page 0,0, focus true on div PARTLY (0..1200 in 0..600), slotted PARTLY (0..1200), content 0,124, title OUT OF VIEW (-100..0)
+    head: page 0,0, focus true on div PARTLY (0..1200 in 0..600), slotted PARTLY (0..1200), content 0,124, title OUT OF VIEW (-100..0)
+    rule: page 0,0, focus true on div PARTLY (0..1200 in 0..600), slotted PARTLY (0..1200), content 0,124, title OUT OF VIEW (-100..0)
+mx-bottom-sheet | far text that takes focus, 1200px
+    base: page 0,0, focus true on div PARTLY (-150..1050 in 300..600), slotted PARTLY (-150..1050), content 0,1750, title OUT OF VIEW (-1450..-1350)
+    head: page 0,0, focus true on div PARTLY (300..1500 in 300..600), slotted PARTLY (300..1500), content 0,1300, title OUT OF VIEW (-1000..-900)
+    rule: page 0,0, focus true on div PARTLY (300..1500 in 300..600), slotted PARTLY (300..1500), content 0,1300, title OUT OF VIEW (-1000..-900)
+mx-side-sheet | far text that takes focus, 1200px
+    base: page 0,0, focus true on div PARTLY (-300..900 in 0..600), slotted PARTLY (-300..900), content 0,1624, title OUT OF VIEW (-1600..-1500)
+    head: page 0,0, focus true on div PARTLY (0..1200 in 0..600), slotted PARTLY (0..1200), content 0,1324, title OUT OF VIEW (-1300..-1200)
+    rule: page 0,0, focus true on div PARTLY (0..1200 in 0..600), slotted PARTLY (0..1200), content 0,1324, title OUT OF VIEW (-1300..-1200)
+mx-bottom-sheet | title, mx-button in view
+    base: page 0,0, focus true on button IN VIEW (400..440 in 300..600), slotted NO BOX (0..0), content 0,0, title IN VIEW (300..400)
+    head: page 0,0, focus true on button IN VIEW (400..440 in 300..600), slotted NO BOX (0..0), content 0,0, title IN VIEW (300..400)
+    rule: page 0,0, focus true on button IN VIEW (400..440 in 300..600), slotted NO BOX (0..0), content 0,0, title IN VIEW (300..400)
+mx-side-sheet | title, mx-button in view
+    base: page 0,0, focus true on button IN VIEW (124..164 in 0..600), slotted NO BOX (0..0), content 0,0, title IN VIEW (24..124)
+    head: page 0,0, focus true on button IN VIEW (124..164 in 0..600), slotted NO BOX (0..0), content 0,0, title IN VIEW (24..124)
+    rule: page 0,0, focus true on button IN VIEW (124..164 in 0..600), slotted NO BOX (0..0), content 0,0, title IN VIEW (24..124)
+mx-bottom-sheet | title, mx-text-field, input in view, box not
+    base: page 0,285, focus true on input IN VIEW (566..590 in 300..600), slotted PARTLY (550..606), content 0,0, title IN VIEW (300..550)
+    head: page 0,0, focus true on input IN VIEW (560..584 in 300..600), slotted IN VIEW (544..600), content 0,6, title PARTLY (294..544)
+    rule: page 0,0, focus true on input IN VIEW (566..590 in 300..600), slotted PARTLY (550..606), content 0,0, title IN VIEW (300..550)
+mx-side-sheet | title, mx-text-field, input in view, box not
+    base: page 58,0, focus true on input IN VIEW (566..590 in 0..600), slotted PARTLY (550..606), content 0,0, title IN VIEW (24..550)
+    head: page 0,0, focus true on input IN VIEW (560..584 in 0..600), slotted IN VIEW (544..600), content 0,6, title IN VIEW (18..544)
+    rule: page 0,0, focus true on input IN VIEW (566..590 in 0..600), slotted PARTLY (550..606), content 0,0, title IN VIEW (24..550)
+mx-bottom-sheet | far <button>
+    base: page 0,0, focus true on button IN VIEW (435..465 in 300..600), slotted IN VIEW (435..465), content 0,1065
+    head: page 0,0, focus true on button IN VIEW (570..600 in 300..600), slotted IN VIEW (570..600), content 0,930
+    rule: page 0,0, focus true on button IN VIEW (570..600 in 300..600), slotted IN VIEW (570..600), content 0,930
+mx-side-sheet | far <button>
+    base: page 0,0, focus true on button IN VIEW (285..315 in 0..600), slotted IN VIEW (285..315), content 0,939
+    head: page 0,0, focus true on button IN VIEW (570..600 in 0..600), slotted IN VIEW (570..600), content 0,654
+    rule: page 0,0, focus true on button IN VIEW (570..600 in 0..600), slotted IN VIEW (570..600), content 0,654
+mx-bottom-sheet | far mx-button
+    base: page 0,0, focus true on button IN VIEW (430..470 in 300..600), slotted NO BOX (0..0), content 0,1070
+    head: page 0,0, focus true on button IN VIEW (560..600 in 300..600), slotted NO BOX (0..0), content 0,940
+    rule: page 0,0, focus true on button IN VIEW (560..600 in 300..600), slotted NO BOX (0..0), content 0,940
+mx-side-sheet | far mx-button
+    base: page 0,0, focus true on button IN VIEW (280..320 in 0..600), slotted NO BOX (0..0), content 0,944
+    head: page 0,0, focus true on button IN VIEW (560..600 in 0..600), slotted NO BOX (0..0), content 0,664
+    rule: page 0,0, focus true on button IN VIEW (560..600 in 0..600), slotted NO BOX (0..0), content 0,664
+mx-bottom-sheet | far mx-text-field
+    base: page 0,293, focus true on input PARTLY (579..603 in 300..600), slotted PARTLY (563..619), content 0,937
+    head: page 0,0, focus true on input IN VIEW (560..584 in 300..600), slotted IN VIEW (544..600), content 0,956
+    rule: page 0,0, focus true on input IN VIEW (560..584 in 300..600), slotted IN VIEW (544..600), content 0,956
+mx-side-sheet | far mx-text-field
+    base: page 37,0, focus true on input PARTLY (579..603 in 0..600), slotted PARTLY (563..619), content 0,661
+    head: page 0,0, focus true on input IN VIEW (560..584 in 0..600), slotted IN VIEW (544..600), content 0,680
+    rule: page 0,0, focus true on input IN VIEW (560..584 in 0..600), slotted IN VIEW (544..600), content 0,680
+mx-bottom-sheet | far mx-search-bar
+    base: page 0,0, focus true on button IN VIEW (422..478 in 300..600), slotted NO BOX (0..0), content 0,1078
+    head: page 0,0, focus true on button IN VIEW (544..600 in 300..600), slotted NO BOX (0..0), content 0,956
+    rule: page 0,0, focus true on button IN VIEW (544..600 in 300..600), slotted NO BOX (0..0), content 0,956
+mx-side-sheet | far mx-search-bar
+    base: page 0,0, focus true on button IN VIEW (272..328 in 0..600), slotted NO BOX (0..0), content 0,952
+    head: page 0,0, focus true on button IN VIEW (544..600 in 0..600), slotted NO BOX (0..0), content 0,680
+    rule: page 0,0, focus true on button IN VIEW (544..600 in 0..600), slotted NO BOX (0..0), content 0,680
+mx-bottom-sheet | tall, mx-text-field at 900px
+    base: page 0,146, focus true on input IN VIEW (438..462 in 300..600), slotted PARTLY (-478..778), content 0,778
+    head: page 0,0, focus true on input IN VIEW (560..584 in 300..600), slotted PARTLY (-356..900), content 0,656
+    rule: page 0,0, focus true on input IN VIEW (560..584 in 300..600), slotted PARTLY (-356..900), content 0,656
+mx-side-sheet | tall, mx-text-field at 900px
+    base: page 61,0, focus true on input PARTLY (579..603 in 0..600), slotted PARTLY (-337..919), content 0,361
+    head: page 0,0, focus true on input IN VIEW (560..584 in 0..600), slotted PARTLY (-356..900), content 0,380
+    rule: page 0,0, focus true on input IN VIEW (560..584 in 0..600), slotted PARTLY (-356..900), content 0,380
+mx-bottom-sheet | tall, tall inside it, mx-button at 1800px
+    base: page 0,0, focus true on button IN VIEW (429..469 in 300..600), slotted PARTLY (-1371..1069), content 0,1671
+    head: page 0,0, focus true on button IN VIEW (560..600 in 300..600), slotted PARTLY (-1240..1200), content 0,1540
+    rule: page 0,0, focus true on button IN VIEW (560..600 in 300..600), slotted PARTLY (-1240..1200), content 0,1540
+mx-side-sheet | tall, tall inside it, mx-button at 1800px
+    base: page 0,0, focus true on button IN VIEW (280..320 in 0..600), slotted PARTLY (-1520..920), content 0,1544
+    head: page 0,0, focus true on button IN VIEW (560..600 in 0..600), slotted PARTLY (-1240..1200), content 0,1264
+    rule: page 0,0, focus true on button IN VIEW (560..600 in 0..600), slotted PARTLY (-1240..1200), content 0,1264
+mx-bottom-sheet | title, element that fits with a scroller of its own, <button> far down in it
+    base: page 0,0, focus true on button IN VIEW (570..600 in 300..600), slotted IN VIEW (350..600), content 0,50, title PARTLY (250..350)
+    head: page 0,0, focus true on button IN VIEW (570..600 in 300..600), slotted IN VIEW (350..600), content 0,50, title PARTLY (250..350)
+    rule: page 0,0, focus true on button IN VIEW (570..600 in 300..600), slotted IN VIEW (350..600), content 0,50, title PARTLY (250..350)
+mx-side-sheet | title, element that fits with a scroller of its own, <button> far down in it
+    base: page 0,0, focus true on button IN VIEW (570..600 in 0..600), slotted IN VIEW (100..600), content 0,24, title IN VIEW (0..100)
+    head: page 0,0, focus true on button IN VIEW (570..600 in 0..600), slotted IN VIEW (100..600), content 0,24, title IN VIEW (0..100)
+    rule: page 0,0, focus true on button IN VIEW (570..600 in 0..600), slotted IN VIEW (100..600), content 0,24, title IN VIEW (0..100)
+mx-bottom-sheet | title, element wider than the view, 40px from its edge, <button> at its start
+    base: page 0,0, focus true on button IN VIEW (520..550 in 420..600), slotted PARTLY (520..600), content 0,0, title IN VIEW (420..520)
+    head: page 0,0, focus true on button IN VIEW (520..550 in 420..600), slotted PARTLY (520..600), content 40,0, title PARTLY (420..520)
+    rule: page 0,0, focus true on button IN VIEW (520..550 in 420..600), slotted PARTLY (520..600), content 0,0, title IN VIEW (420..520)
+mx-side-sheet | title, element wider than the view, 40px from its edge, <button> at its start
+    base: page 0,0, focus true on button IN VIEW (124..154 in 0..600), slotted PARTLY (124..204), content 0,0, title IN VIEW (24..124)
+    head: page 0,0, focus true on button IN VIEW (124..154 in 0..600), slotted PARTLY (124..204), content 64,0, title PARTLY (24..124)
+    rule: page 0,0, focus true on button IN VIEW (124..154 in 0..600), slotted PARTLY (124..204), content 0,0, title IN VIEW (24..124)
+mx-bottom-sheet | snippet of the head, mx-button at 900px
+    base: page 0,0, focus true on button IN VIEW (429..469 in 300..600), slotted PARTLY (-471..769), content 0,771
+    head: page 0,0, focus true on button OUT OF VIEW (1200..1240 in 300..600), slotted PARTLY (300..1540), content 0,0
+    rule: page 0,0, focus true on button IN VIEW (430..470 in 300..600), slotted PARTLY (-470..770), content 0,770
+mx-side-sheet | snippet of the head, mx-button at 900px
+    base: page 0,0, focus true on button IN VIEW (280..320 in 0..600), slotted PARTLY (-620..620), content 0,644
+    head: page 0,0, focus true on button OUT OF VIEW (900..940 in 0..600), slotted PARTLY (0..1240), content 0,24
+    rule: page 0,0, focus true on button IN VIEW (280..320 in 0..600), slotted PARTLY (-620..620), content 0,644
+mx-bottom-sheet | new snippet, <button> at 900px
+    base: page 0,0, focus true on button IN VIEW (570..600 in 300..600), slotted PARTLY (-330..900), content 0,630
+    head: page 0,0, focus true on button IN VIEW (570..600 in 300..600), slotted PARTLY (-330..900), content 0,630
+    rule: page 0,0, focus true on button IN VIEW (570..600 in 300..600), slotted PARTLY (-330..900), content 0,630
+mx-side-sheet | new snippet, <button> at 900px
+    base: page 0,0, focus true on button IN VIEW (570..600 in 0..600), slotted PARTLY (-330..900), content 0,354
+    head: page 0,0, focus true on button IN VIEW (570..600 in 0..600), slotted PARTLY (-330..900), content 0,354
+    rule: page 0,0, focus true on button IN VIEW (570..600 in 0..600), slotted PARTLY (-330..900), content 0,354
+mx-bottom-sheet | new snippet, mx-button at 900px
+    base: page 0,0, focus true on button IN VIEW (560..600 in 300..600), slotted PARTLY (-340..900), content 0,640
+    head: page 0,0, focus true on button IN VIEW (560..600 in 300..600), slotted PARTLY (-340..900), content 0,640
+    rule: page 0,0, focus true on button IN VIEW (560..600 in 300..600), slotted PARTLY (-340..900), content 0,640
+mx-side-sheet | new snippet, mx-button at 900px
+    base: page 0,0, focus true on button IN VIEW (560..600 in 0..600), slotted PARTLY (-340..900), content 0,364
+    head: page 0,0, focus true on button IN VIEW (560..600 in 0..600), slotted PARTLY (-340..900), content 0,364
+    rule: page 0,0, focus true on button IN VIEW (560..600 in 0..600), slotted PARTLY (-340..900), content 0,364
+mx-bottom-sheet | new snippet, <input value> at 900px
+    base: page 0,271, focus true on input IN VIEW (573..600 in 300..600), slotted PARTLY (-327..900), content 0,627
+    head: page 0,0, focus true on input IN VIEW (573..600 in 300..600), slotted PARTLY (-327..900), content 0,627
+    rule: page 0,0, focus true on input IN VIEW (573..600 in 300..600), slotted PARTLY (-327..900), content 0,627
+mx-side-sheet | new snippet, <input value> at 900px
+    base: page 46,0, focus true on input IN VIEW (573..600 in 0..600), slotted PARTLY (-327..900), content 0,351
+    head: page 0,0, focus true on input IN VIEW (573..600 in 0..600), slotted PARTLY (-327..900), content 0,351
+    rule: page 0,0, focus true on input IN VIEW (573..600 in 0..600), slotted PARTLY (-327..900), content 0,351
+mx-bottom-sheet | new snippet, mx-text-field at 900px
+    base: page 0,290, focus true on input IN VIEW (576..600 in 300..600), slotted PARTLY (-340..916), content 0,640
+    head: page 0,0, focus true on input IN VIEW (576..600 in 300..600), slotted PARTLY (-340..916), content 0,640
+    rule: page 0,0, focus true on input IN VIEW (576..600 in 300..600), slotted PARTLY (-340..916), content 0,640
+mx-side-sheet | new snippet, mx-text-field at 900px
+    base: page 56,0, focus true on input IN VIEW (576..600 in 0..600), slotted PARTLY (-340..916), content 0,364
+    head: page 0,0, focus true on input IN VIEW (576..600 in 0..600), slotted PARTLY (-340..916), content 0,364
+    rule: page 0,0, focus true on input IN VIEW (576..600 in 0..600), slotted PARTLY (-340..916), content 0,364
+mx-bottom-sheet | new snippet, no box, mx-button far below
+    base: page 0,0, focus true on button IN VIEW (560..600 in 300..600), slotted NO BOX (0..0), content 0,940
+    head: page 0,0, focus true on button IN VIEW (560..600 in 300..600), slotted NO BOX (0..0), content 0,940
+    rule: page 0,0, focus true on button IN VIEW (560..600 in 300..600), slotted NO BOX (0..0), content 0,940
+mx-side-sheet | new snippet, no box, mx-button far below
+    base: page 0,0, focus true on button IN VIEW (560..600 in 0..600), slotted NO BOX (0..0), content 0,664
+    head: page 0,0, focus true on button IN VIEW (560..600 in 0..600), slotted NO BOX (0..0), content 0,664
+    rule: page 0,0, focus true on button IN VIEW (560..600 in 0..600), slotted NO BOX (0..0), content 0,664
+mx-bottom-sheet | new snippet, title, mx-button at the top
+    base: page 0,0, focus true on button IN VIEW (400..440 in 300..600), slotted PARTLY (400..1640), content 0,0, title IN VIEW (300..400)
+    head: page 0,0, focus true on button IN VIEW (300..340 in 300..600), slotted PARTLY (300..1540), content 0,100, title OUT OF VIEW (200..300)
+    rule: page 0,0, focus true on button IN VIEW (400..440 in 300..600), slotted PARTLY (400..1640), content 0,0, title IN VIEW (300..400)
+mx-side-sheet | new snippet, title, mx-button at the top
+    base: page 0,0, focus true on button IN VIEW (124..164 in 0..600), slotted PARTLY (124..1364), content 0,0, title IN VIEW (24..124)
+    head: page 0,0, focus true on button IN VIEW (0..40 in 0..600), slotted PARTLY (0..1240), content 0,124, title OUT OF VIEW (-100..0)
+    rule: page 0,0, focus true on button IN VIEW (124..164 in 0..600), slotted PARTLY (124..1364), content 0,0, title IN VIEW (24..124)

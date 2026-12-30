@@ -103,7 +103,7 @@ field.addEventListener('change', () => {
 
 ## Accessibility
 
-- **Keyboard:** Focusable with `Tab`; `Space` activates it, and no other key does.
+- **Keyboard:** Focusable with `Tab`; `Space` activates it, and no other key does. To keep the key from the checkbox, cancel it with `preventDefault()` in a capture listener, on the checkbox or above it. A listener in the bubbling phase there runs after the checkbox has read the key.
 - **Focus indicator:** Drawn around the state-layer area, 40 × 40 px.
 - **Name:** the element is the checkbox, named by a wrapping `<label>`, a `<label for>`, or `aria-label` or `aria-labelledby` on the element.
 - **`indeterminate`:** Purely visual — it does not affect the submitted form value. Screen readers announce the element as "mixed". Clear `indeterminate` before toggling `checked` to reflect a definite state.

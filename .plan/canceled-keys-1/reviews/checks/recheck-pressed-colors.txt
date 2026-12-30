@@ -1,0 +1,82 @@
+The reviewer's readings for the recheck of reviewer-1 (#1313), 2026-12-30, at 55ca30863, in Playwright's Chromium, Firefox and WebKit, one engine at a time.
+Probe: ../probes/recheck-pressed-colors.browser.test.ts.txt, run as packages/material-x/tests/zz-pressed-color.browser.test.ts. Space is held for 6 keydowns and 900 ms. Other sessions' runs shared the machine.
+"changed" compares, before and during the hold, the painted color, background, border color, shadow and opacity of the host, of each element in its shadow tree and of their ::before and ::after, and eight private properties, such as --_state-layer-color. "press" is --_press of the native button.
+The pointer also hovers the control, so its lines show that the probe sees a changed value, and not which state changed it. The private names are the source's; the build shortens them.
+
+chromium|mx-button|Space, nothing canceled | host :active false, button :active true, press 1 | changed: nothing
+chromium|mx-button|Space, the first keydown canceled | host :active false, button :active true, press 0 | changed: nothing
+chromium|mx-button|pointer | host :active true, button :active true, press 1 | changed: 36 values, such as 0mx-button --_state-layer-opacity: .1 -> .08
+chromium|mx-button elevated|Space, nothing canceled | host :active false, button :active true, press 1 | changed: nothing
+chromium|mx-button elevated|Space, the first keydown canceled | host :active false, button :active true, press 0 | changed: nothing
+chromium|mx-button elevated|pointer | host :active true, button :active true, press 1 | changed: 18 values, such as 0mx-button --_state-layer-opacity: .1 -> .08
+chromium|mx-button outlined|Space, nothing canceled | host :active false, button :active true, press 1 | changed: nothing
+chromium|mx-button outlined|Space, the first keydown canceled | host :active false, button :active true, press 0 | changed: nothing
+chromium|mx-button outlined|pointer | host :active true, button :active true, press 1 | changed: 36 values, such as 0mx-button --_state-layer-opacity: .1 -> .08
+chromium|mx-button tonal|Space, nothing canceled | host :active false, button :active true, press 1 | changed: nothing
+chromium|mx-button tonal|Space, the first keydown canceled | host :active false, button :active true, press 0 | changed: nothing
+chromium|mx-button tonal|pointer | host :active true, button :active true, press 1 | changed: 36 values, such as 0mx-button --_state-layer-opacity: .1 -> .08
+chromium|mx-button text|Space, nothing canceled | host :active false, button :active true, press 1 | changed: nothing
+chromium|mx-button text|Space, the first keydown canceled | host :active false, button :active true, press 0 | changed: nothing
+chromium|mx-button text|pointer | host :active true, button :active true, press 1 | changed: 36 values, such as 0mx-button --_state-layer-opacity: .1 -> .08
+chromium|mx-icon-button|Space, nothing canceled | host :active false, button :active true, press 1 | changed: nothing
+chromium|mx-icon-button|Space, the first keydown canceled | host :active false, button :active true, press 0 | changed: nothing
+chromium|mx-icon-button|pointer | host :active true, button :active true, press 1 | changed: 30 values, such as 0mx-icon-button --_state-layer-opacity: .1 -> .08
+chromium|mx-list-button-item|Space, nothing canceled | host :active false, button :active true, press 1 | changed: nothing
+chromium|mx-list-button-item|Space, the first keydown canceled | host :active false, button :active true, press 0 | changed: nothing
+chromium|mx-list-button-item|pointer | host :active true, button :active true, press 1 | changed: 1 values, such as 8div.ripple::before opacity: 0 -> 0.08
+chromium|mx-carousel-button-item|Space, nothing canceled | host :active false, button :active true, press 1 | changed: nothing
+chromium|mx-carousel-button-item|Space, the first keydown canceled | host :active false, button :active true, press 0 | changed: nothing
+chromium|mx-carousel-button-item|pointer | host :active true, button :active true, press 1 | changed: nothing
+firefox|mx-button|Space, nothing canceled | host :active false, button :active false, press 1 | changed: nothing
+firefox|mx-button|Space, the first keydown canceled | host :active false, button :active false, press 0 | changed: nothing
+firefox|mx-button|pointer | host :active true, button :active true, press 1 | changed: 36 values, such as 0mx-button --_state-layer-opacity: .1 -> .08
+firefox|mx-button elevated|Space, nothing canceled | host :active false, button :active false, press 1 | changed: nothing
+firefox|mx-button elevated|Space, the first keydown canceled | host :active false, button :active false, press 0 | changed: nothing
+firefox|mx-button elevated|pointer | host :active true, button :active true, press 1 | changed: 18 values, such as 0mx-button --_state-layer-opacity: .1 -> .08
+firefox|mx-button outlined|Space, nothing canceled | host :active false, button :active false, press 1 | changed: nothing
+firefox|mx-button outlined|Space, the first keydown canceled | host :active false, button :active false, press 0 | changed: nothing
+firefox|mx-button outlined|pointer | host :active true, button :active true, press 1 | changed: 36 values, such as 0mx-button --_state-layer-opacity: .1 -> .08
+firefox|mx-button tonal|Space, nothing canceled | host :active false, button :active false, press 1 | changed: nothing
+firefox|mx-button tonal|Space, the first keydown canceled | host :active false, button :active false, press 0 | changed: nothing
+firefox|mx-button tonal|pointer | host :active true, button :active true, press 1 | changed: 36 values, such as 0mx-button --_state-layer-opacity: .1 -> .08
+firefox|mx-button text|Space, nothing canceled | host :active false, button :active false, press 1 | changed: nothing
+firefox|mx-button text|Space, the first keydown canceled | host :active false, button :active false, press 0 | changed: nothing
+firefox|mx-button text|pointer | host :active true, button :active true, press 1 | changed: 36 values, such as 0mx-button --_state-layer-opacity: .1 -> .08
+firefox|mx-icon-button|Space, nothing canceled | host :active false, button :active false, press 1 | changed: nothing
+firefox|mx-icon-button|Space, the first keydown canceled | host :active false, button :active false, press 0 | changed: nothing
+firefox|mx-icon-button|pointer | host :active true, button :active true, press 1 | changed: 30 values, such as 0mx-icon-button --_state-layer-opacity: .1 -> .08
+firefox|mx-list-button-item|Space, nothing canceled | host :active false, button :active false, press 1 | changed: nothing
+firefox|mx-list-button-item|Space, the first keydown canceled | host :active false, button :active false, press 0 | changed: nothing
+firefox|mx-list-button-item|pointer | host :active true, button :active true, press 1 | changed: 1 values, such as 8div.ripple::before opacity: 0 -> 0.08
+firefox|mx-carousel-button-item|Space, nothing canceled | host :active false, button :active false, press 1 | changed: nothing
+firefox|mx-carousel-button-item|Space, the first keydown canceled | host :active false, button :active false, press 0 | changed: nothing
+firefox|mx-carousel-button-item|pointer | host :active true, button :active true, press 1 | changed: nothing
+webkit|mx-button|Space, nothing canceled | host :active false, button :active true, press 1 | changed: nothing
+webkit|mx-button|Space, the first keydown canceled | host :active false, button :active true, press 0 | changed: nothing
+webkit|mx-button|pointer | host :active true, button :active true, press 1 | changed: 36 values, such as 0mx-button --_state-layer-opacity: .1 -> .08
+webkit|mx-button elevated|Space, nothing canceled | host :active false, button :active true, press 1 | changed: nothing
+webkit|mx-button elevated|Space, the first keydown canceled | host :active false, button :active true, press 0 | changed: nothing
+webkit|mx-button elevated|pointer | host :active true, button :active true, press 1 | changed: 18 values, such as 0mx-button --_state-layer-opacity: .1 -> .08
+webkit|mx-button outlined|Space, nothing canceled | host :active false, button :active true, press 1 | changed: nothing
+webkit|mx-button outlined|Space, the first keydown canceled | host :active false, button :active true, press 0 | changed: nothing
+webkit|mx-button outlined|pointer | host :active true, button :active true, press 1 | changed: 36 values, such as 0mx-button --_state-layer-opacity: .1 -> .08
+webkit|mx-button tonal|Space, nothing canceled | host :active false, button :active true, press 1 | changed: nothing
+webkit|mx-button tonal|Space, the first keydown canceled | host :active false, button :active true, press 0 | changed: nothing
+webkit|mx-button tonal|pointer | host :active true, button :active true, press 1 | changed: 36 values, such as 0mx-button --_state-layer-opacity: .1 -> .08
+webkit|mx-button text|Space, nothing canceled | host :active false, button :active true, press 1 | changed: nothing
+webkit|mx-button text|Space, the first keydown canceled | host :active false, button :active true, press 0 | changed: nothing
+webkit|mx-button text|pointer | host :active true, button :active true, press 1 | changed: 36 values, such as 0mx-button --_state-layer-opacity: .1 -> .08
+webkit|mx-icon-button|Space, nothing canceled | host :active false, button :active true, press 1 | changed: nothing
+webkit|mx-icon-button|Space, the first keydown canceled | host :active false, button :active true, press 0 | changed: nothing
+webkit|mx-icon-button|pointer | host :active true, button :active true, press 1 | changed: 30 values, such as 0mx-icon-button --_state-layer-opacity: .1 -> .08
+webkit|mx-list-button-item|Space, nothing canceled | host :active false, button :active true, press 1 | changed: nothing
+webkit|mx-list-button-item|Space, the first keydown canceled | host :active false, button :active true, press 0 | changed: nothing
+webkit|mx-list-button-item|pointer | host :active true, button :active true, press 1 | changed: 1 values, such as 8div.ripple::before opacity: 0 -> 0.08
+webkit|mx-carousel-button-item|Space, nothing canceled | host :active false, button :active true, press 1 | changed: nothing
+webkit|mx-carousel-button-item|Space, the first keydown canceled | host :active false, button :active true, press 0 | changed: nothing
+webkit|mx-carousel-button-item|pointer | host :active true, button :active true, press 1 | changed: nothing
+
+#### the rules for :active in the built sheets of button, button-group, card, carousel, chip, core and list
+$ grep -rhoE "[^{}]{0,160}:active[^{}]*\{[^}]{0,300}\}" button list carousel core card chip button-group --include=*.js --include=*.css | sort -u
+Every rule that sets a pressed color is on ":host(...:active...)". The one rule on an element of a shadow tree is the rotation of the split button's arrow:
+.tail:where(:not(:state(disabled))) .arrow:active{transform:rotate(180deg)}

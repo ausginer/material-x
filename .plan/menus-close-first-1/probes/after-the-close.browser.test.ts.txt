@@ -1,0 +1,64 @@
+// The architect's probe for the ruling on proof-1 and proof-2 of #1268. It asserts nothing.
+import { it } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import '../../src/menu/menu.ts';
+import { clickCentre, nextFrame, settleAnimations } from '../browser.ts';
+import { createWrapper } from '../wrapper.fixtures.ts';
+
+const out = (name: string, value: unknown) => console.log('PROBE|' + server.browser + '|' + name + '|' + JSON.stringify(value));
+const task = async (ms = 0) => { await new Promise((r) => { setTimeout(r, ms); }); };
+const deep = () => { let a: Element | null = document.activeElement; while (a?.shadowRoot?.activeElement) a = a.shadowRoot.activeElement; return a as HTMLElement | null; };
+const name = () => { const a = deep(); return a === document.body || !a ? 'nothing' : a.id || a.localName; };
+const ITEMS = '<mx-menu-item id="one">One</mx-menu-item><mx-menu-item id="two">Two</mx-menu-item>';
+const MENU = (content: string) => '<mx-menu id="list" aria-label="M">' + content + '</mx-menu>';
+
+// K. A page's keydown listener closes a popover that was opened from a text field, and doesn't cancel the key.
+const NATIVE = '<div popover id="list"><button id="one" autofocus>One</button><button id="two">Two</button></div>';
+for (const what of ['native popover', 'mx-menu']) for (const act of ['hidePopover()', 'click()']) for (const key of ['Backspace', 'Enter']) for (const cancel of [false, true]) {
+  if (what === 'native popover' && act === 'click()') continue;
+  it('K ' + [what, act, key, cancel].join(), async () => {
+    document.body.innerHTML = '<form><input id="opener" value="abcd"><button>S</button></form>' + (what === 'mx-menu' ? MENU(ITEMS) : NATIVE);
+    await nextFrame(); await task(30);
+    let submits = 0; document.querySelector('form')!.addEventListener('submit', (e) => { e.preventDefault(); submits++; });
+    const list = document.querySelector<HTMLElement>('#list')!; const two = document.querySelector<HTMLElement>('#two')!;
+    const opener = document.querySelector<HTMLInputElement>('#opener')!; opener.focus(); opener.setSelectionRange(2, 2);
+    list.showPopover(); await nextFrame(); await task(30); await settleAnimations(list); two.focus();
+    two.addEventListener('keydown', (e) => { if (e.key !== key) return; e.stopPropagation(); if (cancel) e.preventDefault(); if (act === 'click()') two.click(); else list.hidePopover(); });
+    await userEvent.keyboard('{' + key + '}'); await task(60);
+    out('K ' + [what, act, key, cancel ? 'canceled' : 'not canceled'].join(', '), { value: opener.value, submits, open: list.matches(':popover-open'), focus: name() });
+  });
+}
+
+// L. A page's keydown listener clicks an item, doesn't cancel the key and doesn't stop it.
+for (const from of ['field', 'button']) for (const place of ['item', 'menu', 'document', 'document capture']) for (const key of ['Enter', ' ', 'Backspace']) it('L ' + [from, place, key].join(), async () => {
+  document.body.innerHTML = '<form>' + (from === 'field' ? '<input id="opener" value="abcd">' : '<button type="button" id="opener" popovertarget="list">M</button>') + '<button>S</button></form>' + MENU(ITEMS);
+  await nextFrame(); await task(30); let submits = 0; document.querySelector('form')!.addEventListener('submit', (e) => { e.preventDefault(); submits++; });
+  const list = document.querySelector<HTMLElement>('#list')!; const two = document.querySelector<HTMLElement>('#two')!; const opener = document.querySelector<HTMLInputElement>('#opener')!;
+  opener.focus(); if (from === 'field') opener.setSelectionRange(2, 2); list.showPopover(); await nextFrame(); await task(30); await settleAnimations(list); two.focus();
+  let clicks = 0; two.addEventListener('click', () => { clicks++; }); const stop = new AbortController();
+  (place === 'item' ? two : place === 'menu' ? list : document).addEventListener('keydown', (e) => { if ((e as KeyboardEvent).key === key) two.click(); }, { capture: place === 'document capture', signal: stop.signal });
+  await userEvent.keyboard(key === ' ' ? ' ' : '{' + key + '}'); await task(60); stop.abort();
+  out('L ' + [from, place, key === ' ' ? 'Space' : key].join(', '), { value: from === 'field' ? opener.value : '', submits, open: list.matches(':popover-open'), clicks });
+});
+
+// F. Where the focus is in the call that closes the menu, and later, when the opener can't take it. Enter comes again and again.
+const FORMS: Record<string, () => { list: HTMLElement; two: HTMLElement; opener: HTMLElement; root: Element }> = {
+  own: () => { const root = document.createElement('div'); root.innerHTML = '<button id="opener">M</button>' + MENU(ITEMS); document.body.append(root); return { root, list: root.querySelector('#list')!, two: root.querySelector('#two')!, opener: root.querySelector('#opener')! }; },
+  'passed on': () => { const w = createWrapper('<button id="opener">M</button>' + MENU('<slot></slot>'), ITEMS); return { root: w.wrapper, list: w.find('#list') as HTMLElement, two: w.wrapper.querySelector('#two')!, opener: w.find('#opener') as HTMLElement }; },
+  'in a shadow tree': () => { const w = createWrapper('<button id="opener">M</button>' + MENU(ITEMS), ''); return { root: w.wrapper, list: w.find('#list') as HTMLElement, two: w.find('#two') as HTMLElement, opener: w.find('#opener') as HTMLElement }; },
+  'in a closed shadow tree': () => { const root = document.createElement('div'); const s = root.attachShadow({ mode: 'closed' }); s.innerHTML = '<button id="opener">M</button>' + MENU(ITEMS); document.body.append(root); return { root, list: s.querySelector('#list')!, two: s.querySelector('#two')!, opener: s.querySelector('#opener')! }; },
+};
+FORMS['the button alone in a closed shadow tree'] = () => { const root = document.createElement('div'); const s = root.attachShadow({ mode: 'closed' }); s.innerHTML = '<button id="opener">M</button>'; document.body.append(root); root.insertAdjacentHTML('afterend', MENU(ITEMS)); const list = root.nextElementSibling as HTMLElement; return { root, list, two: list.querySelector('#two')!, opener: s.querySelector('#opener')! }; };
+for (const form of Object.keys(FORMS)) for (const how of ['button', 'nothing focused', 'disabled', 'removed']) for (const act of ['Enter', 'Enter, Enter', 'press', 'Escape', 'Escape, Enter', 'hidePopover()'])
+  it('F ' + [form, how, act].join(), { tags: ['playwright'] }, async () => {
+    document.body.innerHTML = ''; const { list, two, opener } = FORMS[form]!(); await nextFrame(); await task(30);
+    const inside = () => two.matches(':focus');
+    if (how !== 'nothing focused') opener.focus(); list.showPopover(); await nextFrame(); await task(30); await settleAnimations(list); two.focus();
+    if (how === 'disabled') (opener as HTMLButtonElement).disabled = true; if (how === 'removed') opener.remove();
+    let clicks = 0; const r: Record<string, unknown> = {}; two.addEventListener('click', () => { clicks++; r['inListener'] ??= inside(); });
+    let kept = 0; let end = 0; list.addEventListener('beforetoggle', () => { end = performance.now(); const tick = () => { if (inside()) { kept = Math.round(performance.now() - end); requestAnimationFrame(tick); } }; queueMicrotask(tick); }, { once: true });
+    if (act === 'Enter') { for (let i = 0; i < 6; i++) await commands.keyPress('Enter'); await commands.keyRelease('Enter'); }
+    else if (act === 'Enter, Enter' || act === 'Escape, Enter') { const [a, b] = act.split(', ') as [string, string]; await commands.keyPress(a); await commands.keyRelease(a); await commands.keyPress(b); await commands.keyRelease(b); }
+    else if (act === 'press') await clickCentre(two); else if (act === 'Escape') await userEvent.keyboard('{Escape}'); else { list.hidePopover(); r['afterCall'] = inside(); }
+    await task(400); out('F ' + [form, how, act].join(', '), { ...r, clicks, keptMs: kept, end: inside() ? 'item' : opener.matches(':focus') ? 'opener' : 'nothing' });
+  });

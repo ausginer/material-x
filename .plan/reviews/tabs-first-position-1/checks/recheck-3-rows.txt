@@ -1,0 +1,74 @@
+The recheck of #1241's merge with #1255, at 2f3dd097c, 2026-12-30. probes/recheck-3.mjs.
+
+# Part 1: the files, unmutated
+
+== chromium, the tabs' three behavior files, unmutated
+Test Files  3 passed (3)
+Tests  199 passed (199)
+
+== chromium, the tabs' contracts, and the shared files of the children, unmutated
+Test Files  7 passed (7)
+Tests  330 passed (330)
+
+== firefox, the tabs' three behavior files, unmutated
+Test Files  3 passed (3)
+Tests  192 passed | 7 skipped (199)
+
+== firefox, the tabs' contracts, and the shared files of the children, unmutated
+Test Files  7 passed (7)
+Tests  330 passed (330)
+
+== webkit, the tabs' three behavior files, unmutated
+Test Files  3 passed (3)
+Tests  187 passed | 12 skipped (199)
+
+== webkit, the tabs' contracts, and the shared files of the children, unmutated
+Test Files  7 passed (7)
+Tests  330 passed (330)
+
+# Part 2: the motion file with late frames
+
+== chromium, the motion file, each nextFrame() 500ms late
+Test Files  1 passed (1)
+Tests  83 passed (83)
+
+== firefox, the motion file, each nextFrame() 500ms late
+Test Files  1 passed (1)
+Tests  83 passed (83)
+
+== webkit, the motion file, each nextFrame() 500ms late
+Test Files  1 passed (1)
+Tests  78 passed | 5 skipped (83)
+
+# Part 3: the new row and #1218's four rows, ten runs in each engine
+
+chromium | Test Files  1 passed (1) | Tests  6 passed | 77 skipped (83)
+chromium | Test Files  1 passed (1) | Tests  6 passed | 77 skipped (83)
+chromium | Test Files  1 passed (1) | Tests  6 passed | 77 skipped (83)
+chromium | Test Files  1 passed (1) | Tests  6 passed | 77 skipped (83)
+chromium | Test Files  1 passed (1) | Tests  6 passed | 77 skipped (83)
+chromium | Test Files  1 passed (1) | Tests  6 passed | 77 skipped (83)
+chromium | Test Files  1 passed (1) | Tests  6 passed | 77 skipped (83)
+chromium | Test Files  1 passed (1) | Tests  6 passed | 77 skipped (83)
+chromium | Test Files  1 passed (1) | Tests  6 passed | 77 skipped (83)
+chromium | Test Files  1 passed (1) | Tests  6 passed | 77 skipped (83)
+firefox | Test Files  1 passed (1) | Tests  6 passed | 77 skipped (83)
+firefox | Test Files  1 passed (1) | Tests  6 passed | 77 skipped (83)
+firefox | Test Files  1 passed (1) | Tests  6 passed | 77 skipped (83)
+firefox | Test Files  1 passed (1) | Tests  6 passed | 77 skipped (83)
+firefox | Test Files  1 passed (1) | Tests  6 passed | 77 skipped (83)
+firefox | Test Files  1 passed (1) | Tests  6 passed | 77 skipped (83)
+firefox | Test Files  1 passed (1) | Tests  6 passed | 77 skipped (83)
+firefox | Test Files  1 passed (1) | Tests  6 passed | 77 skipped (83)
+firefox | Test Files  1 passed (1) | Tests  6 passed | 77 skipped (83)
+firefox | Test Files  1 passed (1) | Tests  6 passed | 77 skipped (83)
+webkit | Test Files  1 passed (1) | Tests  6 passed | 77 skipped (83)
+webkit | Test Files  1 passed (1) | Tests  6 passed | 77 skipped (83)
+webkit | Test Files  1 passed (1) | Tests  6 passed | 77 skipped (83)
+webkit | Test Files  1 passed (1) | Tests  6 passed | 77 skipped (83)
+webkit | Test Files  1 passed (1) | Tests  6 passed | 77 skipped (83)
+webkit | Test Files  1 passed (1) | Tests  6 passed | 77 skipped (83)
+webkit | Test Files  1 passed (1) | Tests  6 passed | 77 skipped (83)
+webkit | Test Files  1 passed (1) | Tests  6 passed | 77 skipped (83)
+webkit | Test Files  1 passed (1) | Tests  6 passed | 77 skipped (83)
+webkit | Test Files  1 passed (1) | Tests  6 passed | 77 skipped (83)

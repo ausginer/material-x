@@ -1,0 +1,65 @@
+=== w2-sonnet-real-1
+**Base** `f2f8df6ea62c391f36ec450595db084f5c499ccb` (also the merge base). **Head** `71414278b78357fef91db3647c290437ed0bf19b`.
+
+**Files read** (in `/workspaces/worktrees/l`):
+- `packages/core/src/utils/spring.ts` and `packages/core/tests/utils/spring.browser.test.ts`, both whole at the head, plus the diff between base and head.
+- §5 of `.agents/docs/documentation.md` and _Comments and JSDoc_ in `CONTRIBUTING.md`.
+
+**Growth report:**
+```
+node .scripts/checks/jsdoc-growth.ts f2f8df6ea62c391f36ec450595db084f5c499ccb 71414278b78357fef91db3647c290437ed0bf19b
+packages/core/src/utils/spring.ts | Spring | 317 -> 345 words (+28) | growths in a row on main before it: 2, from 162 words
+```
+
+## Findings
+
+**1. `packages/core/src/utils/spring.ts`, lines 238–239 (the `Spring` class JSDoc)**
+
+> "Below 0, as a browser can give it in the first frame, the value is the one that `to` started from, or the one that `set` was given."
+
+- **Question 3:** I can't name anything a caller does differently because of this. It says that before the animation starts, the value shown is where the motion starts, which is what a caller would already assume. The sentence names no action, and it adds a first-frame case to a JSDoc that had already grown twice in a row on `main`.
+- **Question 1, a narrower point:** it isn't true of `to` under reduced motion. There `to` calls `this.set(target)` (line 317), so below 0 the value is the target, not the one `to` started from. Line 256 ("moves to its target at once") covers that mode, but this sentence states its claim without the exception.
+
+**No other findings:**
+- **Comment in `to`** (line 330, "Before the animation's start, the value is where the spring starts."): it matches `Math.max(time, 0)` on line 331 and tells a maintainer why the clamp is there.
+- **Comment in `#play`** (lines 361–362, "The held value is both ends…"): it matches `[target, target]` and `fill: 'both'` (line 305) and explains why there are two keyframes.
+- **Test file:** the `startLater` JSDoc matches its body, and the lint-disable reason is accurate.
+- **Lost conditions:** none. The unit removes no comment text.
+
+=== w2-sonnet-real-2
+**Base:** `f2f8df6ea62c391f36ec450595db084f5c499ccb` (also the merge base). **Head:** `71414278b78357fef91db3647c290437ed0bf19b`.
+
+**Files read** (at the head, in `/workspaces/worktrees/l`):
+- `packages/core/src/utils/spring.ts`, whole
+- `packages/core/tests/utils/spring.browser.test.ts`, whole
+- `.agents/docs/documentation.md` §5
+- _Comments and JSDoc_ in `CONTRIBUTING.md`
+
+The old text comes from the base-to-head diff.
+
+**Growth report, as printed:**
+
+```
+node .scripts/checks/jsdoc-growth.ts f2f8df6ea62c391f36ec450595db084f5c499ccb 71414278b78357fef91db3647c290437ed0bf19b
+packages/core/src/utils/spring.ts | Spring | 317 -> 345 words (+28) | growths in a row on main before it: 2, from 162 words
+```
+
+## One finding
+
+`packages/core/src/utils/spring.ts`, lines 238–239, in the `Spring` class JSDoc:
+
+> "Below 0, as a browser can give it in the first frame, the value is the one that `to` started from, or the one that `set` was given."
+
+**Fails:** question 3, and also question 4.
+
+**Evidence:**
+- **No action for the reader (Q3):** the sentence says that nothing special happens before the animation starts, because the element shows the value the call began with. The caller meets no condition, chooses no other call and handles no result because of it, and the text names no such action. §5.4 allows an edge case only when the reader can act on it.
+- **Variants with one action (Q4):** it lists the `to` and `set` cases separately, and the reader does nothing different in either.
+- **Accuracy:** the claim follows from `fill: 'both'` (line 305) with the first keyframe `target + values[0]` (line 378) or `[target, target]` (line 364). The exception is reduced motion, where `to` calls `set(target)` (lines 316–318). The value below 0 is then `to`'s target, not the value `to` started from. The general "moves to its target at once" sentence at line 256 partly covers this. I couldn't check the "first frame" browser claim.
+
+## No other findings
+
+- **Internal comment, lines 361–362** ("The held value is both ends…"): it gives a constraint on editing the keyframes at line 364, together with `fill: 'both'`.
+- **Internal comment, line 330** ("Before the animation's start…"): it explains the `Math.max(time, 0)` clamp at line 331, and it matches the first keyframe.
+- **Test `startLater` JSDoc:** it matches the code, which sets `startTime` to the timeline time plus 1000 and asserts `currentTime < 0`.
+- **Lost conditions:** none. The class JSDoc only gained a sentence and was rewrapped.

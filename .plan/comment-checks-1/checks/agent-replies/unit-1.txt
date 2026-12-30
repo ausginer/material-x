@@ -1,0 +1,37 @@
+**Base** `2fff6f9a60a8eb19ce1a5d68bd5f1d19092f4186` (also the merge base), **head** `57a768c18211ab4e4261cec453a3f96fa952e9e6`.
+
+**Growth report, as printed:**
+
+```
+node .scripts/checks/jsdoc-growth.ts 2fff6f9a60a8eb19ce1a5d68bd5f1d19092f4186 57a768c18211ab4e4261cec453a3f96fa952e9e6
+packages/material-x/src/menu/menu.ts | Menu | 587 -> 622 words (+35) | growths in a row on main before it: 5, from 334 words
+packages/material-x/src/tooltip/rich-tooltip.ts | RichTooltip | 569 -> 587 words (+18) | growths in a row on main before it: 2, from 445 words
+packages/material-x/src/tooltip/tooltip.ts | Tooltip | 471 -> 489 words (+18) | growths in a row on main before it: 2, from 365 words
+```
+
+**Files read at the head** (in full unless noted; paths under `/workspaces/worktrees/l/packages/material-x/`):
+- **The diff:** all code changes.
+- **In full:** `src/core/utils/useUnreportedClose.ts`, `src/tooltip/hooks/useTooltipBehavior.ts`, `src/tooltip/styles/main.styles.css`.
+- **In part:**
+  - `src/menu/menu.ts`, `src/tooltip/tooltip.ts`, `src/tooltip/rich-tooltip.ts` and `src/select/hooks/useListbox.ts`: the class JSDoc or the changed region, and the code around it.
+  - The four changed stylesheets (button, chip, input chip, FAB): the changed rules and the `.icon::slotted` rules.
+  - The forced-colors and tooltip tests: the changed regions and their helpers.
+  - The search-view and select tests: from the diff only.
+
+I didn't read every changed file whole, as you asked.
+
+## Findings
+
+**1. `src/core/utils/useUnreportedClose.ts:4-6`: fails question 1 (the stated exception is incomplete).**
+> "Runs `onClose` when the browser has closed `popover` without a `beforetoggle` or a `toggle`, as WebKit does for a dialog that opens. It doesn't run it for a popover that leaves the document while it is open."
+
+It also doesn't run `onClose` for a popover that a dialog has already closed, if the host is removed or moved before the observer reports. `disconnected()` at lines 37-41 sees `!isOpen()` and disconnects the observer. The same unit documents this case on both tooltips' `@event close` (`tooltip.ts:72-74`), and someone connecting the hook needs it too.
+
+**2. `tests/search/search-view.browser.test.ts`, the changed `should fire close once at the host` case: fails question 1.**
+> "// A second `close` would come in these."
+
+The comment a few lines above says a dialog's `close` "comes in a task of its own, which can come after any number of frames". Nothing in the test or the source shows that a second `close` must arrive within the `nextPaint()` that follows. A maintainer would trust that the "once" assertion covers more than it may.
+
+I found no lost precondition. The unit removes no comment.
+
+**Not a finding, but you may want to know:** the edited `@event beforetoggle` and `@event toggle` sentences in `menu.ts:148-153` list the exceptions without WebKit fullscreen. `.plan/focus-and-state-1/closure-acceptance.md:46` says fullscreen also closes the menu without either event, and that this is registered as #1239 and left out of this unit.

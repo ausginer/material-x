@@ -1,0 +1,36 @@
+// The architect's probe for reviewer-1 of the feature proof: does the press follow the browser's at a repeat of Space, and does a hold whose every keydown is canceled then flicker?
+// It needs a press.ts whose Space condition reads globalThis.variant (see ../checks/held-repeats-variants.txt). It asserts nothing.
+import { it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import '../src/button-group/button-group.ts';
+import '../src/button/button.ts';
+import { nextFrame, settleAnimations } from './browser.ts';
+const task = async (ms = 0) => { await new Promise((r) => { setTimeout(r, ms); }); };
+const HTML: Record<string, string> = {
+  'native button': '<button id="c">b</button>',
+  'mx-button': '<mx-button id="c">b</mx-button>',
+  'mx-button in a group': '<mx-button-group><mx-button>One</mx-button><mx-button id="c">Two</mx-button><mx-button>Three</mx-button></mx-button-group>',
+};
+const CANCELS: Record<string, (e: KeyboardEvent) => boolean> = { nothing: () => false, 'the first keydown': (e) => !e.repeat, 'the repeats': (e) => e.repeat, 'each keydown': () => true, 'nothing, and focus arrives during the hold': () => false };
+for (const variant of ['not a repeat', 'not held']) for (const [name, html] of Object.entries(HTML)) for (const [cancels, does] of Object.entries(CANCELS)) it(variant + name + cancels, { tags: ['playwright'], timeout: 20000 }, async () => {
+  if (name === 'native button' && variant === 'not held') return;
+  (globalThis as any).variant = variant;
+  document.body.innerHTML = '<div id="d" tabindex="0">d</div>' + html; await nextFrame(); await task(40);
+  const c: any = document.querySelector('#c'); const d: any = document.querySelector('#d'); let clicks = 0;
+  const inner = c.shadowRoot?.querySelector('.host') ?? c;
+  c.addEventListener('click', () => { clicks += 1; });
+  c.addEventListener('keydown', (e: KeyboardEvent) => { if (does(e)) e.preventDefault(); });
+  const arrives = cancels.includes('focus');
+  d.addEventListener('keydown', () => { c.focus(); });
+  (arrives ? d : c).focus(); await settleAnimations(document.body);
+  const press = () => Number(getComputedStyle(inner).getPropertyValue('--_press')) || 0;
+  const widths = () => [...document.querySelectorAll('mx-button')].map((b) => b.shadowRoot!.querySelector('.host')!.getBoundingClientRect().width);
+  const before = widths(); let frames = 0; let pressed = 0; let peak = 0; let shift = 0; let on = true;
+  const sample = () => { if (!on) return; frames += 1; const p = press(); peak = Math.max(peak, Math.abs(p)); if (p !== 0) pressed += 1; widths().forEach((w, i) => { shift = Math.max(shift, Math.abs(w - before[i]!)); }); requestAnimationFrame(sample); };
+  requestAnimationFrame(sample);
+  for (let i = 0; i < 24; i += 1) { await commands.keyPress('Space'); await task(30); }
+  await task(500);
+  on = false; const held = press(); const active = inner.matches(':active');
+  await commands.keyRelease('Space'); await task(600);
+  console.log('PROBE|' + server.browser + '|starts when ' + variant + '|' + name + ', canceled: ' + cancels + '|' + JSON.stringify({ held: +held.toFixed(3), peak: +peak.toFixed(4), pressedFrames: pressed + '/' + frames, widthShift: +shift.toFixed(2), active, after: +press().toFixed(3), clicks }));
+});

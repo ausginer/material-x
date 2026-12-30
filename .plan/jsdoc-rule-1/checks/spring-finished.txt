@@ -1,0 +1,43 @@
+The probe spring-finished.browser.test.ts, run in Chromium on 2026-12-28 with tests/utils/spring.browser.test.ts, whose rows are left out here.
+It ran as packages/core/tests/utils/zz-finished.browser.test.ts and was removed.
+
+Testing types with tsc and vue-tsc is an experimental feature.
+Breaking changes might not follow SemVer, please pin Vitest's version when using it.
+
+ RUN  v5.1.0 /workspaces/worktrees/d/packages/core
+
+ ✓ |browser (chromium)| tests/utils/zz-finished.browser.test.ts:156 > should be rejected AbortError by to after a motion that runs 16ms
+ ✓ |browser (chromium)| tests/utils/zz-finished.browser.test.ts:156 > should be rejected AbortError by set after a motion that runs 2ms
+ ✓ |browser (chromium)| tests/utils/zz-finished.browser.test.ts:156 > should be resolved by to after a motion that has finished 588ms
+ ✓ |browser (chromium)| tests/utils/zz-finished.browser.test.ts:156 > should be resolved by set after a motion that has finished 598ms
+ ✓ |browser (chromium)| tests/utils/zz-finished.browser.test.ts:156 > should be resolved by to after a motion that finish() ended in the same task 6ms
+ ✓ |browser (chromium)| tests/utils/zz-finished.browser.test.ts:156 > should be resolved by set after a motion that finish() ended in the same task 2ms
+ ✓ |browser (chromium)| tests/utils/zz-finished.browser.test.ts:156 > should be rejected AbortError by to after a motion paused at its end 105ms
+ ✓ |browser (chromium)| tests/utils/zz-finished.browser.test.ts:156 > should be rejected AbortError by set after a motion paused at its end 103ms
+ ✓ |browser (chromium)| tests/utils/zz-finished.browser.test.ts:156 > should be rejected AbortError by to after a finished motion sought back 8ms
+ ✓ |browser (chromium)| tests/utils/zz-finished.browser.test.ts:156 > should be rejected AbortError by set after a finished motion sought back 5ms
+ ✓ |browser (chromium)| tests/utils/zz-finished.browser.test.ts:156 > should be rejected AbortError by to after set, with nothing between 2ms
+ ✓ |browser (chromium)| tests/utils/zz-finished.browser.test.ts:156 > should be rejected AbortError by set after set, with nothing between 1ms
+ ✓ |browser (chromium)| tests/utils/zz-finished.browser.test.ts:156 > should be resolved by to after set and one microtask 3ms
+ ✓ |browser (chromium)| tests/utils/zz-finished.browser.test.ts:156 > should be resolved by set after set and one microtask 1ms
+ ✓ |browser (chromium)| tests/utils/zz-finished.browser.test.ts:156 > should be resolved by to after set in an earlier task 104ms
+ ✓ |browser (chromium)| tests/utils/zz-finished.browser.test.ts:156 > should be resolved by set after set in an earlier task 102ms
+ ✓ |browser (chromium)| tests/utils/zz-finished.browser.test.ts:156 > should be resolved by to after set whose finished was awaited 1ms
+ ✓ |browser (chromium)| tests/utils/zz-finished.browser.test.ts:156 > should be resolved by set after set whose finished was awaited 1ms
+ ✓ |browser (chromium)| tests/utils/zz-finished.browser.test.ts:156 > should be rejected AbortError by to after set, paused in the same task 102ms
+ ✓ |browser (chromium)| tests/utils/zz-finished.browser.test.ts:156 > should be rejected AbortError by set after set, paused in the same task 101ms
+ ✓ |browser (chromium)| tests/utils/zz-finished.browser.test.ts:156 > should be rejected AbortError by to after to the value that it has, with nothing between 4ms
+ ✓ |browser (chromium)| tests/utils/zz-finished.browser.test.ts:156 > should be rejected AbortError by set after to the value that it has, with nothing between 1ms
+ ✓ |browser (chromium)| tests/utils/zz-finished.browser.test.ts:156 > should be resolved by to after to the value that it has, in an earlier task 105ms
+ ✓ |browser (chromium)| tests/utils/zz-finished.browser.test.ts:156 > should be resolved by set after to the value that it has, in an earlier task 102ms
+ ✓ |browser (chromium)| tests/utils/zz-finished.browser.test.ts:156 > should be rejected AbortError by to after set in startTogether, with nothing between 4ms
+ ✓ |browser (chromium)| tests/utils/zz-finished.browser.test.ts:156 > should be rejected AbortError by set after set in startTogether, with nothing between 2ms
+ ✓ |browser (chromium)| tests/utils/zz-finished.browser.test.ts:174 > should resolve the finished of set later than the call 1ms
+
+ Test Files  2 passed (2)
+      Tests  96 passed (96)
+Type Errors  no errors
+   Start at  00:46:03
+   Duration  5.96s (worker 46%, tests 38%, setup 15%, import 2%)
+
+vitest exit 0
