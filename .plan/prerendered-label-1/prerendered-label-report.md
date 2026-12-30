@@ -39,16 +39,16 @@ The name rows run in Chromium and WebKit. Firefox exposes no name to a test, and
 
 **What ran,** in Chromium: text-field, select, forced-colors, private-properties, entered-value, form-state-restore, first-paint, reduced-motion, axe, custom-states-collected, slotted-content, validatable, aria-own-value and forwarded-slots, 23 files, 2530 passed and 5 skipped, with `--hookTimeout=240000` for the machine's load. Of the site, `rows/snapshot*.node.test.ts` and `snapshot.node.test.ts`: 203 passed and 2 failed. The two, _"should serialize the site to the same bytes a second time"_ and _"… with the network available"_, reached their limit of 240 s at a load of about 60 on 12 cores. Both passed in an earlier run, on the same source and with a load of about 37. In WebKit, the 12 rows of the three groups that this unit adds or changes in `text-field.browser.test.ts` pass.
 
-**Size,** in Brotli bytes, from `size-limit` on the two sources:
+**Size,** in Brotli bytes, from `size-limit` on the source at `413bec902` and on this branch's:
 
 | Row                               | Before | After | Change |
 | --------------------------------- | -----: | ----: | -----: |
-| `text-field/text-field`           |   6131 |  6160 |    +29 |
-| `text-field/multiline-text-field` |   5921 |  5952 |    +31 |
-| `select/select`                   |  10270 | 10298 |    +28 |
-| `complete`                        |  68127 | 68121 |     −6 |
+| `text-field/text-field`           |   6114 |  6160 |    +46 |
+| `text-field/multiline-text-field` |   5903 |  5952 |    +49 |
+| `select/select`                   |  10276 | 10298 |    +22 |
+| `complete`                        |  68332 | 68416 |    +84 |
 
-No other row changes. The select grows by the form of its rules alone.
+Each source was built with `just build` in material-x, and `verify`'s size table gives the same numbers. They replace the first readings, which the [feature proof](../reviews/prerendered-label-1/feature-proof-claude.md) found wrong (proof-3). Its own readings of `complete`, 68094 and 68121, didn't come back in these builds. No other row changes. The select grows by the form of its rules alone.
 
 **Not checked.**
 
