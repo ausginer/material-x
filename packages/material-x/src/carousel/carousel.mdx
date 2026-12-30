@@ -132,6 +132,8 @@ A label fades out as its item gets small, and stays in the item's name. Each ite
 
 <Canvas of={Stories.AdaptiveLabel} />
 
+In Safari, when the page has a size container of its own around the carousel, a `@container` rule for an element inside the slotted one reads the page's container and not the item. There, put the element that the rule changes into the slot `label` itself.
+
 ## Scrolling
 
 The carousel is a native scroll container. Scroll and follow it with the platform's own API: `scrollTo()`, an item's `scrollIntoView()`, `scroll` and `scrollend`.

@@ -1,0 +1,58 @@
+// Usage: node neighbors.ts <repository> <dist> <engine> [darkreader.js]
+// What a component page does when something else adds other elements than a
+// style beside each of its own, at addresses that the rows don't read, on other
+// pages, and while the page arrives in parts.
+import { createRequire } from 'node:module';
+import { readFile } from 'node:fs/promises';
+const [, , root, dist, engine, dr] = process.argv;
+const { serveSite } = await import(root + '/packages/site/tests/support/serve.ts');
+const pw = createRequire(root + '/packages/site/package.json')('playwright');
+const whole = await serveSite(dist);
+let page: any;
+const seen = async () => { const end = Date.now() + 15000; let first = -1;
+  while (Date.now() < end) {
+    const n = await page.evaluate(() => document.documentElement.hasAttribute('data-fonts') ? -1 : (window as any).__f.length).catch(() => -1);
+    if (n >= 0 && first < 0) first = n;
+    if (first >= 0 && n >= first + 2) return;
+    await new Promise((r) => setTimeout(r, 20)); }
+  console.log('  (not seen to stop)'); };
+const parts = await serveSite(dist, undefined, { isWithoutExpect: true, pause: seen, splitPage: (h: string) => {
+  const t = h.indexOf('</mx-link-tabs>') + 15, s = h.indexOf('<script', t), e = h.indexOf('</script>', s);
+  return [t, Math.round((s + e) / 2), e + 9, ...[...h.matchAll(/<section /gu)].map(({ index }) => index!).filter((i) => i > e + 9)]; } });
+const beside = (tag: string, text: string, only: string) => `{const mine=new Set();new MutationObserver((rs)=>{for(const n of rs.flatMap((r)=>[...r.addedNodes]))if(n.nodeType===1&&!mine.has(n)&&n.matches(${JSON.stringify(only)})&&n.parentElement){const a=document.createElement('${tag}'),b=document.createElement('${tag}');a.textContent=b.textContent=${JSON.stringify(text)};mine.add(a).add(b);n.before(a);n.after(b);}}).observe(document,{childList:true,subtree:true})}`;
+const additions: Record<string, string> = {
+  nothing: '',
+  'a span beside each element of the body': beside('span', '', 'body *'),
+  'a script beside each style and script': beside('script', ';', 'style,script'),
+  'a style with a rule beside each style, script, tab and section': beside('style', '.x{color:red}', 'style,script,mx-link-tab,mx-link-tabs,section'),
+};
+if (dr) additions['Dark Reader'] = (await readFile(dr, 'utf8')) + ";(()=>{const e=()=>{DarkReader.setFetchMethod(window.fetch);DarkReader.enable({brightness:100,contrast:90})};if(document.documentElement)e();else new MutationObserver((_,o)=>{if(document.documentElement){o.disconnect();e()}}).observe(document,{childList:true})})()";
+const recorder = `window.__f=[];{const r=()=>{const v=(e)=>e?.checkVisibility({opacityProperty:true,visibilityProperty:true})??false;const b=document.querySelector('.section-bar');const t=[...document.querySelectorAll('.section-bar mx-link-tab')];window.__f.push({ran:history.state!==null,bar:v(b)&&t.some((x)=>v(x.shadowRoot?.querySelector('a'))),shown:[...document.querySelectorAll('.component-section')].filter(v).map((s)=>s.id).join(),current:t.filter((x)=>x.hasAttribute('aria-current')).map((x)=>x.getAttribute('href')).join()});requestAnimationFrame(r)};requestAnimationFrame(r)}`;
+const browser = await pw[engine].launch(engine === 'chromium' ? { channel: 'chromium' } : {});
+let bad = 0, n = 0;
+for (const [name, script] of Object.entries(additions)) for (const [how, site] of [['whole', whole], ['in parts', parts]] as const)
+  for (const at of ['buttons', 'app-bars']) for (const [hash, want] of [['', 'playground'], ['#tokens', 'tokens'], ['#accessibility-title', 'accessibility'], ['#no-such-id', 'playground'], ['#tabs-hold', 'playground'], ['#shown-section', 'playground']] as const) {
+    if (at === 'app-bars' && (how === 'in parts' || hash === '#no-such-id')) continue;
+    const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    await context.route(({ hostname }: URL) => hostname !== '127.0.0.1', (route: any) => route.abort());
+    await context.addInitScript({ content: recorder }); if (script) await context.addInitScript({ content: script });
+    page = await context.newPage(); const errors: string[] = []; page.on('pageerror', (e: Error) => errors.push(e.message));
+    const read = async () => { await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))); const f = await page.evaluate(() => (window as any).__f.at(-1)); return f.bar + ' ' + f.shown + ' ' + f.current; };
+    let line = '';
+    try {
+      await page.goto(site.url + 'components/' + at + '/' + hash, { waitUntil: 'load', timeout: 60000 });
+      await page.waitForFunction(() => customElements.get('mx-link-tabs') && !document.documentElement.hasAttribute('data-fonts'));
+      const load = await read();
+      const early = await page.evaluate(() => (window as any).__f.filter((f: any) => (!f.ran && f.bar) || f.shown.includes(',') || (f.shown && f.current !== '#' + f.shown)).length);
+      const other = want === 'tokens' ? 'accessibility' : 'tokens';
+      await page.locator('.section-bar mx-link-tab[href="#' + other + '"]').click(); const press = await read();
+      await page.goBack(); const back = await read();
+      const w = (id: string) => 'true ' + id + ' #' + id;
+      const ok = load === w(want) && press === w(other) && back === w(want) && early === 0 && errors.length === 0;
+      line = (ok ? 'ok' : 'WRONG') + ' | load ' + load + ' | press ' + press + ' | back ' + back + ' | wrong frames ' + early + ' | errors ' + (errors.join('; ') || 0); if (!ok) bad++;
+    } catch (e) { bad++; line = 'WRONG ' + String(e).slice(0, 200); }
+    n++; console.log([engine, name, how, at, hash || 'bare'].join(', ') + ': ' + line);
+    await context.close();
+  }
+console.log(engine + ': ' + n + ' loads, ' + bad + ' wrong');
+await browser.close(); await whole.close(); await parts.close(); process.exit(0);

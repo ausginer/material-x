@@ -52,9 +52,6 @@ function createGrouper(tokens: ReadonlySet<string>): Grouper {
 
 /*
  * Values that no token of `md.comp.dialog` gives, for both layouts:
- * - the scrim's colour, and its opacity, which no page of the spec copy
- *   states and no set of the store has. It is the search view's value, the
- *   one commonly used for Material's scrim;
  * - the entry's and the exit's fade, `md.sys.motion`'s expressive default
  *   and fast effects curves (`components/dialogs`, "Behavior", "Enter and
  *   exit", whose video is a fade);
@@ -66,8 +63,6 @@ function createGrouper(tokens: ReadonlySet<string>): Grouper {
  *   "Guidelines", "Adaptive design", figure `guidelines-33`).
  */
 const BASIC_NAMED_TOKENS: TokenSet = {
-  'scrim.color': 'md.sys.color.scrim',
-  'scrim.opacity': 0.32,
   'enter.easing': motionEffects['expressive.default-effects'],
   'enter.duration': motionEffects['expressive.default-effects.duration'],
   'exit.easing': motionEffects['expressive.fast-effects'],

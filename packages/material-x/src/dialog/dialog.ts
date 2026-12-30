@@ -26,12 +26,16 @@ import {
 } from '@ydinjs/core/traits/composition.js';
 import { toggleState } from '@ydinjs/core/utils/DOM.js';
 import type { EmptyObject } from 'type-fest';
-import '../core/styles/elevation/elevation.runtime.ts';
 import { useHasSlottedPolyfill } from '../core/polyfills/has-slotted.ts';
-import { focusDialog, openDialog } from '../core/utils/focusDialog.ts';
-import { useCloseOnRemoval } from '../core/utils/useCloseOnRemoval.ts';
+import layerStyles from '../core/styles/dialog-layer/dialog-layer.css.ts' with { type: 'css' };
+import '../core/styles/elevation/elevation.runtime.ts';
+import { focusDialog } from '../core/utils/focusDialog.ts';
 import { useCore } from '../core/utils/useCore.ts';
 import { useDialogEvents } from '../core/utils/useDialogEvents.ts';
+import {
+  useDialogLayer,
+  type OpenDialogLayer,
+} from '../core/utils/useDialogLayer.ts';
 import template from './dialog.tpl.html' with { type: 'html' };
 import styles from './styles/main.css.ts' with { type: 'css' };
 
@@ -79,13 +83,21 @@ const DialogConstructor: Composed<
  * and the dialog fires `close`. `returnValue` is the value that `close()` or
  * `requestClose()` was given, and `""` after a close request or a `close()`
  * without one. A `<form method="dialog">` in the dialog doesn't close it: its
- * buttons call `close(value)`.
+ * buttons call `close(value)`. The closed dialog then fades out, under what was
+ * opened over it, and takes no press or focus meanwhile.
  *
  * A dialog that the page moves or removes while it is open, alone or with an
  * element around it, closes and fires `close`. Focus may then not return to
  * the element that had it, so a page that needs it back calls `close()` first.
  * A dialog that `moveBefore()` moves stays open where the browser keeps it
  * modal, as Chrome does.
+ *
+ * `showModal()` throws an `InvalidStateError` while another popover, such as a
+ * menu, is opening or closing: call it from that popover's `toggle` listener,
+ * and not from its `beforetoggle`.
+ *
+ * `--md-sys-color-scrim` on the dialog, or on an ancestor, changes the scrim's
+ * color. `::part(impl)::backdrop` doesn't reach the scrim.
  *
  * In Safari before 27.3, Escape in an open menu or an open select in the
  * dialog closes the dialog too.
@@ -138,10 +150,11 @@ export default class Dialog extends DialogConstructor {
   readonly #dialog: HTMLDialogElement;
   readonly #content: HTMLElement;
   readonly #slots: readonly HTMLSlotElement[];
+  readonly #openLayer: OpenDialogLayer;
 
   constructor() {
     super();
-    const root = useCore(this, [template], {}, [styles]);
+    const root = useCore(this, [template], {}, [styles, layerStyles]);
 
     this.#dialog = root.querySelector<HTMLDialogElement>('.host')!;
     this.#content = root.querySelector<HTMLElement>('.content')!;
@@ -181,7 +194,11 @@ export default class Dialog extends DialogConstructor {
     });
 
     useDialogEvents(this, this.#dialog);
-    useCloseOnRemoval(this, this.#dialog);
+    this.#openLayer = useDialogLayer(
+      this,
+      root.querySelector<HTMLElement>('.layer')!,
+      this.#dialog,
+    );
 
     // The full-screen header takes its on-scroll colour while the content is
     // scrolled from its start. Each opening reads the position again, because
@@ -210,17 +227,19 @@ export default class Dialog extends DialogConstructor {
 
   /**
    * Opens the dialog as a modal dialog, and focuses its first element. Does
-   * nothing on an open dialog.
+   * nothing on an open dialog, and throws an `InvalidStateError` while another
+   * popover opens or closes.
    */
   showModal(): void {
     if (this.#dialog.open) {
       return;
     }
 
+    this.#openLayer(true);
+
     // Engines differ on the value that a reopened dialog keeps after a close
     // request, so each opening starts from none.
     this.#dialog.returnValue = '';
-    openDialog(this.#dialog, true, this.#dialog.children);
     toggleState(internals(this), 'scrolled', this.#content.scrollTop > 0);
     focusDialog(this.#dialog, this.#slots);
   }

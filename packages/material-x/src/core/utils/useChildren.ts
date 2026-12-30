@@ -70,10 +70,14 @@ export type Children<
  *
  * A parent holds a child from its join to its release, and one parent holds it
  * at a time: a join first runs the release of the parent that holds the
- * child, which takes the child out of that parent's children, takes back its
- * values and runs its `update`. So a parent's children are always the
- * elements it holds. A child that leaves or that another parent takes loses
- * every value of this one, so a parent has nothing to clean up on it.
+ * child, which takes the child out of that parent's children and takes back
+ * its values. That parent's `update` runs at its next read, which the
+ * `slotchange` of the same move causes. So a parent's children are always the
+ * elements it holds, and until that read, what it derived from them can still
+ * be from before the move. A child that leaves or that another parent takes
+ * loses every value of this one, so a parent has nothing to clean up on it.
+ * One that comes back before the read has lost them too, so `update` gives again
+ * what the parent gave to it alone.
  *
  * @internal
  */
@@ -95,12 +99,12 @@ export function useChildren<
   // Whether a join queued a read that no read has run since.
   let queued = false;
 
-  // The release that another parent's join runs.
+  // The release that another parent's join runs. The child left `slot` for that
+  // parent, so a `slotchange` follows, and its read runs `update`.
   const release = (child: C): void => {
     held.delete(child);
     children = children.filter((element) => element !== child);
     context.get(child)!.withdraw();
-    update?.(children);
   };
 
   const hold = (child: C, link: ChildLink<V, A>): void => {

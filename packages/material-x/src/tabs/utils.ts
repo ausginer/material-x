@@ -25,10 +25,11 @@ export type TabActions = Readonly<{
   observeIndicator: (observer: ResizeObserver) => void;
   /**
    * Moves the tab's indicator into its place from `from`, the box of the
-   * indicator of the item that was selected before it. Without a width there,
-   * the indicator is drawn in its place, and a motion that it has ends.
+   * indicator of the item that was selected before it. Without one, or without
+   * a width there, the indicator is drawn in its place, and a motion that it
+   * has ends.
    */
-  moveIndicatorFrom: (from: DOMRect) => void;
+  moveIndicatorFrom: (from: DOMRect | undefined) => void;
 }>;
 
 /** What an `mx-tabs` gives its panel. */

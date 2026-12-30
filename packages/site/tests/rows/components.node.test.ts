@@ -1070,11 +1070,14 @@ describe('CC4: the section bar', () => {
       height = HEIGHT,
       site = server,
       media = 'screen',
+      addition,
     }: Readonly<{
       hash?: string;
       height?: number;
       site?: SiteServer;
       media?: 'screen' | 'print';
+      /** Runs before the page's own scripts, as an extension's script does. */
+      addition?: () => void;
     }> = {},
   ): Promise<Page> {
     const page = await openPage(browser, {
@@ -1095,6 +1098,10 @@ describe('CC4: the section bar', () => {
           await route.abort();
         }
       });
+    }
+
+    if (addition) {
+      await context.addInitScript(addition);
     }
 
     // Each frame's displayed sections, from the page's first frame, and its
@@ -1908,6 +1915,67 @@ describe('CC4: the section bar', () => {
       await page.context().close();
     }
   });
+
+  /**
+   * Adds an empty style before and after each style of the page as the parser
+   * adds it, as Dark Reader adds one after it, and records the page's errors.
+   */
+  const addStyles = () => {
+    const errors: string[] = [];
+    const added = new Set<Node>();
+
+    Object.defineProperty(window, '__errors', { value: errors });
+    addEventListener('error', ({ message }) => {
+      errors.push(message);
+    });
+    new MutationObserver((records) => {
+      for (const node of records.flatMap(({ addedNodes }) => [...addedNodes])) {
+        if (node instanceof HTMLStyleElement && !added.has(node)) {
+          const before = document.createElement('style');
+          const after = document.createElement('style');
+
+          added.add(before).add(after);
+          node.before(before);
+          node.after(after);
+        }
+      }
+    }).observe(document, { childList: true, subtree: true });
+  };
+
+  for (const [hash, id] of [
+    ['', 'playground'],
+    ['#tokens', 'tokens'],
+    ['#accessibility-title', 'accessibility'],
+  ] as const) {
+    it(`should draw the tabs, and only the section of ${hash || 'the bare address'} with its tab selected, on a load, after a press on a tab and after Back, when an extension adds styles beside the page's own (#1263)`, async () => {
+      const page = await openWithScripts('served', {
+        hash,
+        addition: addStyles,
+      });
+
+      try {
+        await waitForFonts(page);
+        const loaded = await readDrawnTabs(page);
+        await tab(page, 'variants').click();
+        const pressed = await readDrawnTabs(page);
+        await page.goBack();
+        const returned = await readDrawnTabs(page);
+
+        expect({ loaded, pressed, returned }).toMatchObject({
+          loaded: drawnTabs(id),
+          pressed: drawnTabs('variants'),
+          returned: drawnTabs(id),
+        });
+        await expect(
+          page.evaluate(
+            () => (window as unknown as { __errors: string[] }).__errors,
+          ),
+        ).resolves.toEqual([]);
+      } finally {
+        await page.context().close();
+      }
+    });
+  }
 
   it('should show every section in order with scripts disabled, and a tab should lead to its section', async () => {
     const page = await openComponents(1280, {

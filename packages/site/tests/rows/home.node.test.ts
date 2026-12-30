@@ -16,6 +16,7 @@ import type { Browser, Page } from 'playwright';
 import { parseSync } from 'vite';
 import { afterAll, beforeAll, describe, expect, inject, it } from 'vitest';
 import '../support/require-build.ts';
+import { PROJECTS } from '../../src/projects/projects.ts';
 import {
   placeOf,
   readEntries,
@@ -1166,7 +1167,7 @@ describe("HM13: the shape row's colors", () => {
   const colorsOf = (seed: string, colorScheme: 'light' | 'dark') =>
     SHAPE_ROW.map(([, role]) => {
       const pair =
-        schemes.schemes[schemeKey(seed, STARTING_VARIANT)]![
+        schemes.schemes[schemeKey(PROJECTS[0]!.id, seed, STARTING_VARIANT)]![
           schemes.roles.indexOf(role)
         ]!;
       const channels = pair[colorScheme === 'light' ? 0 : 1]

@@ -1,0 +1,13 @@
+
+import { readFileSync, readdirSync } from 'node:fs';
+const A='/tmp/claude-1000/s/669940877913/scratchpad/dist-base/', B='/tmp/claude-1000/s/669940877913/scratchpad/dist-head/';
+const files = readdirSync(B,{recursive:true}).filter((f)=>f.endsWith('.html')&&!f.startsWith('pagefind'));
+const norm=(s)=>s.replace(/_astro\/([\w.\[\]-]+?)\.[\w-]{8}\.(js|css|svg|png|webp|mp4|woff2)/g,'_astro/$1.H.$2').replace(/data-astro-cid-\w+/g,'cid');
+const tok=(s)=>norm(s).split(/(?=<)/);
+const kinds=new Map(); let same=0;
+for(const f of files){ const a=tok(readFileSync(A+f,'utf8')), b=tok(readFileSync(B+f,'utf8'));
+ const count=(l)=>{const m=new Map();for(const x of l)m.set(x,(m.get(x)??0)+1);return m}; const ca=count(a),cb=count(b); let any=false;
+ for(const [x,n] of ca) if((cb.get(x)??0)<n){any=true;const k='- '+x.slice(0,230);kinds.set(k,(kinds.get(k)??0)+1)}
+ for(const [x,n] of cb) if((ca.get(x)??0)<n){any=true;const k='+ '+x.slice(0,230);kinds.set(k,(kinds.get(k)??0)+1)}
+ if(!any) same++; }
+console.log('pages',files.length,'the same',same); for(const [k,n] of kinds) console.log(n,k);

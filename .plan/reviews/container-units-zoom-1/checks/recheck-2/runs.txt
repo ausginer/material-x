@@ -1,0 +1,85 @@
+Read 2026-12-29 by the reviewer at 8720a907b ("head") against 338f10d58 ("base"), in Playwright's Chromium, Firefox and WebKit, one engine at a time. Other sessions worked on the machine.
+
+## Unmutated: tests/progress-indicator/linear-progress-indicator.browser.test.ts tests/progress-indicator/linear-progress-indicator-a11y.browser.test.ts tests/progress-indicator/linear-progress-indicator.spec.browser.test.ts tests/progress-indicator/progress-indicator-upgrade.browser.test.ts
+chromium anon 10917 exit 0  Test Files  4 passed (4)
+         Tests  104 passed (104)
+firefox anon 10992 exit 0  Test Files  4 passed (4)
+         Tests  102 passed | 2 skipped (104)
+webkit anon 10806 exit 0  Test Files  4 passed (4)
+         Tests  100 passed | 4 skipped (104)
+
+## Mutations of the ruler's margin, linear-progress-indicator.browser.test.ts, the rows whose name matches "layout"
+The last three were read twice. The first reading isn't here: two scripts wrote the sheet at the same time.
+MUT no margin | chromium | anon 10318 exit 1        × should have nothing to scroll as a scroll container, ltr 417ms
+          × should have nothing to scroll as a scroll container, rtl 178ms
+    FAIL  |browser (chromium)| tests/progress-indicator/linear-progress-indicator.browser.test.ts:251 > mx-linear-progress-indicator > layout > should have nothing to scroll as a scroll container, ltr
+    FAIL  |browser (chromium)| tests/progress-indicator/linear-progress-indicator.browser.test.ts:251 > mx-linear-progress-indicator > layout > should have nothing to scroll as a scroll container, rtl
+   AssertionError: expected [ 64, 4 ] to strictly equal [ 30, 4 ]
+    Test Files  1 failed (1)
+         Tests  2 failed | 4 passed | 57 skipped (63)
+MUT no margin | firefox | anon 4840 exit 1        × should have nothing to scroll as a scroll container, ltr 1275ms
+          × should have nothing to scroll as a scroll container, rtl 1003ms
+    FAIL  |browser/firefox (firefox)| tests/progress-indicator/linear-progress-indicator.browser.test.ts:251 > mx-linear-progress-indicator > layout > should have nothing to scroll as a scroll container, ltr
+   AssertionError: expected [ 64, 4 ] to strictly equal [ 30, 4 ]
+    FAIL  |browser/firefox (firefox)| tests/progress-indicator/linear-progress-indicator.browser.test.ts:251 > mx-linear-progress-indicator > layout > should have nothing to scroll as a scroll container, rtl
+   AssertionError: expected [ 64, 4 ] to strictly equal [ 30, 4 ]
+    Test Files  1 failed (1)
+         Tests  2 failed | 4 passed | 57 skipped (63)
+MUT no margin | webkit | anon 9148 exit 1        × should have nothing to scroll as a scroll container, ltr 1214ms
+          × should have nothing to scroll as a scroll container, rtl 743ms
+    FAIL  |browser/webkit (webkit)| tests/progress-indicator/linear-progress-indicator.browser.test.ts:251 > mx-linear-progress-indicator > layout > should have nothing to scroll as a scroll container, ltr
+    FAIL  |browser/webkit (webkit)| tests/progress-indicator/linear-progress-indicator.browser.test.ts:251 > mx-linear-progress-indicator > layout > should have nothing to scroll as a scroll container, rtl
+   AssertionError: expected [ 64, 4 ] to strictly equal [ 30, 4 ]
+    Test Files  1 failed (1)
+         Tests  2 failed | 4 passed | 57 skipped (63)
+MUT margin-left | chromium | anon 10115 exit 0  Test Files  1 passed (1)
+         Tests  6 passed | 57 skipped (63)
+MUT margin-left | firefox | anon 9659 exit 0  Test Files  1 passed (1)
+         Tests  6 passed | 57 skipped (63)
+MUT margin-left | webkit | anon 10099 exit 0  Test Files  1 passed (1)
+         Tests  6 passed | 57 skipped (63)
+MUT margin for ltr only | chromium | anon 10230 exit 1        × should have nothing to scroll as a scroll container, rtl 768ms
+    FAIL  |browser (chromium)| tests/progress-indicator/linear-progress-indicator.browser.test.ts:251 > mx-linear-progress-indicator > layout > should have nothing to scroll as a scroll container, rtl
+   AssertionError: expected [ 64, 4 ] to strictly equal [ 30, 4 ]
+    Test Files  1 failed (1)
+         Tests  1 failed | 5 passed | 57 skipped (63)
+MUT margin for ltr only | firefox | anon 11060 exit 1        × should have nothing to scroll as a scroll container, rtl 1606ms
+    FAIL  |browser/firefox (firefox)| tests/progress-indicator/linear-progress-indicator.browser.test.ts:251 > mx-linear-progress-indicator > layout > should have nothing to scroll as a scroll container, rtl
+   AssertionError: expected [ 64, 4 ] to strictly equal [ 30, 4 ]
+    Test Files  1 failed (1)
+         Tests  1 failed | 5 passed | 57 skipped (63)
+MUT margin for ltr only | webkit | anon 10956 exit 1        × should have nothing to scroll as a scroll container, rtl 831ms
+    FAIL  |browser/webkit (webkit)| tests/progress-indicator/linear-progress-indicator.browser.test.ts:251 > mx-linear-progress-indicator > layout > should have nothing to scroll as a scroll container, rtl
+   AssertionError: expected [ 64, 4 ] to strictly equal [ 30, 4 ]
+    Test Files  1 failed (1)
+         Tests  1 failed | 5 passed | 57 skipped (63)
+MUT margin for rtl only | chromium | anon 10107 exit 1        × should have nothing to scroll as a scroll container, ltr 708ms
+    FAIL  |browser (chromium)| tests/progress-indicator/linear-progress-indicator.browser.test.ts:251 > mx-linear-progress-indicator > layout > should have nothing to scroll as a scroll container, ltr
+   AssertionError: expected [ 64, 4 ] to strictly equal [ 30, 4 ]
+    Test Files  1 failed (1)
+         Tests  1 failed | 5 passed | 57 skipped (63)
+MUT margin for rtl only | firefox | anon 10521 exit 1        × should have nothing to scroll as a scroll container, ltr 527ms
+    FAIL  |browser/firefox (firefox)| tests/progress-indicator/linear-progress-indicator.browser.test.ts:251 > mx-linear-progress-indicator > layout > should have nothing to scroll as a scroll container, ltr
+   AssertionError: expected [ 64, 4 ] to strictly equal [ 30, 4 ]
+    Test Files  1 failed (1)
+         Tests  1 failed | 5 passed | 57 skipped (63)
+MUT margin for rtl only | webkit | anon 9768 exit 1        × should have nothing to scroll as a scroll container, ltr 942ms
+    FAIL  |browser/webkit (webkit)| tests/progress-indicator/linear-progress-indicator.browser.test.ts:251 > mx-linear-progress-indicator > layout > should have nothing to scroll as a scroll container, ltr
+   AssertionError: expected [ 64, 4 ] to strictly equal [ 30, 4 ]
+    Test Files  1 failed (1)
+         Tests  1 failed | 5 passed | 57 skipped (63)
+MUT margin-left, ruler 1px high | chromium | anon 10080 exit 1        × should have nothing to scroll as a scroll container, rtl 600ms
+    FAIL  |browser (chromium)| tests/progress-indicator/linear-progress-indicator.browser.test.ts:251 > mx-linear-progress-indicator > layout > should have nothing to scroll as a scroll container, rtl
+   AssertionError: expected [ 64, 4 ] to strictly equal [ 30, 4 ]
+    Test Files  1 failed (1)
+         Tests  1 failed | 5 passed | 57 skipped (63)
+MUT margin-left, ruler 1px high | firefox | anon 10224 exit 1        × should have nothing to scroll as a scroll container, rtl 1226ms
+    FAIL  |browser/firefox (firefox)| tests/progress-indicator/linear-progress-indicator.browser.test.ts:251 > mx-linear-progress-indicator > layout > should have nothing to scroll as a scroll container, rtl
+   AssertionError: expected [ 64, 4 ] to strictly equal [ 30, 4 ]
+    Test Files  1 failed (1)
+         Tests  1 failed | 5 passed | 57 skipped (63)
+MUT margin-left, ruler 1px high | webkit | anon 9529 exit 1        × should have nothing to scroll as a scroll container, rtl 851ms
+    FAIL  |browser/webkit (webkit)| tests/progress-indicator/linear-progress-indicator.browser.test.ts:251 > mx-linear-progress-indicator > layout > should have nothing to scroll as a scroll container, rtl
+   AssertionError: expected [ 64, 4 ] to strictly equal [ 30, 4 ]
+    Test Files  1 failed (1)
+         Tests  1 failed | 5 passed | 57 skipped (63)
