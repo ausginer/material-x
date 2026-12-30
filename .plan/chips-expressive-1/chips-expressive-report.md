@@ -80,3 +80,14 @@ Brotli bytes ([every entry that changed](checks/sizes.txt)):
 - The site with #1286's and #1270's merged state, and the site's other rows.
 - The whole test suite of the package, and a build of Storybook.
 - `verify`: its first run starts with the pull request.
+
+## After the feature proof
+
+**2026-12-30, by the implementer,** on the [answers to the feature proof](feature-proof-answers.md). The readings are of the merge `697e27ab6` with the changes below.
+
+- **The merge of `repo/spec-rows-1` at `18f17c2d5`:** `styles/main.styles.css` stays deleted. The input chip's sheet and the spec file keep this branch's words on the space, and the sheet's paragraph on the 88px minimum is wrapped again. The citations of `guidelines-49` name the copy's release, which repairs `reviewer-3`.
+- **`reviewer-1`:** the JSDoc of `mx-input-chip` and _Anatomy_ on its page say that no press moves a remove-only chip's corners.
+- **`reviewer-2`:** the three comments are corrected, in `styles/tokens.ts`, `press.runtime.ts` and `chip.spec.browser.test.ts`.
+- **The deltas on the input chip's page** have an entry on the remove button's focus ring.
+
+**Runs, in Chromium:** 1220 rows of the chip files and the shared suites that list the chips pass, and so do 320 rows of the site's `components`, `roadmap`, `descriptions` and `api` files. Format, lint, the root typecheck and the check of the spelling are clean. The visual rows weren't run: 8 of them fail until #1320 is merged.

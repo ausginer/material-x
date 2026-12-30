@@ -105,8 +105,9 @@ export const filterTokens: ReadonlySignal<TokenPackage> = computed(() =>
 /**
  * What an elevated filter chip draws over the flat one's: its container's
  * color, opacity and level, and no outline. The set gives it no selected color
- * and nothing disabled, so it takes a flat chip's (`repo:RD-287` properties 6
- * and 7).
+ * and nothing disabled. So a selected one takes a flat selected chip's color,
+ * and a disabled one, selected or not, takes a flat selected disabled chip's
+ * fill and a flat chip's level at rest (`repo:RD-287` properties 6 and 7).
  */
 export const filterElevatedTokens: ReadonlySignal<TokenPackage> = computed(() =>
   t

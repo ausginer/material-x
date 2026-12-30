@@ -138,7 +138,7 @@ Use the live example below to inspect interaction states:
 
 The chip's host is its box and draws its container, around both buttons.
 
-The chip's corners are 12 px, or half of its height with an avatar. A press on the primary button moves them to 8 px, and they move back when it ends. A press by `Space` moves them too, and one by `Enter` doesn't. A press on the remove button doesn't move them, so a remove-only chip's corners never move. With the reduced-motion setting, the corners change at once.
+The chip's corners are 12 px, or half of its height with an avatar. A press on the primary button moves them to 8 px, and they move back when it ends. A press by `Space` moves them too, and one by `Enter` doesn't. A press on the remove button doesn't move them, so no press moves a remove-only chip's corners. With the reduced-motion setting, the corners change at once.
 
 ## Theming
 
@@ -156,6 +156,7 @@ The chip's corners are 12 px, or half of its height with an avatar. A press on t
 - Deltas:
   - The page removes the chip, and the page announces the removal.
   - Where Material's figures and tokens differ, the chip draws the tokens. No figure draws the shadow of a hovered chip.
+  - The remove button's focus ring has the tokens' offset from the icon, so it can touch the end of the label. Material's figure draws the ring closer to the icon.
   - No selected state, no editing, no dragged state, and no chips inside a text field.
 
 ## Changelog / stability

@@ -26,8 +26,8 @@ type ChipCase = Readonly<{
   name: 'flat' | 'elevated';
   /**
    * The chip's registered token package. An elevated chip's gives only what
-   * the set names under `filter.elevated.`, and the values that `RD-287`
-   * property 7 names for a disabled one.
+   * the set names under `filter.elevated.`, the color of a selected one, and
+   * the values that `RD-287` properties 6 and 7 name for a disabled one.
    */
   contract: string;
   /** The flat chip's package, which draws everything else of either chip. */

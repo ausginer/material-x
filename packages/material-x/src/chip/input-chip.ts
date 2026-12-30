@@ -83,7 +83,7 @@ const InputChipConstructor: Composed<
  * text.
  *
  * A press on the primary button moves the chip's corners. A press on the
- * remove button doesn't, and a remove-only chip's corners never move.
+ * remove button doesn't, so no press moves a remove-only chip's corners.
  *
  * An `aria-label` or `aria-labelledby` on the chip names the primary button.
  * An `aria-describedby` on it, or the text of a tooltip around it, describes
