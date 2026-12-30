@@ -7,7 +7,7 @@ import { createRequire } from 'node:module'; import { serve } from './serve.ts';
 const [,, dir, root]=process.argv; const pw=createRequire(root+'/package.json')('playwright');
 const m=JSON.parse(readFileSync(root+'/../../m3-spec/manifest.json','utf8'));const s=await serve(dir!);
 const pages=m.pages.filter((p:any)=>p.sha256&&p.tabs.length>1);
-const b=await pw.chromium.launch(); 
+const b=await pw.chromium.launch();
 for(const [w,h] of [[390,844],[800,900],[1024,768],[1440,900],[1920,1080],[2560,1440],[1440,2560]]){
  const p=await b.newPage({viewport:{width:w,height:h}});await p.route((u:URL)=>u.origin!==s.origin,(r:any)=>r.abort());
  const rows:any[]=[];
