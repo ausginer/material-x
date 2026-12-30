@@ -1,9 +1,9 @@
 /*
  * The bar holds the tabs in a row, on the container's colour, with the
- * divider across its whole inline size at its bottom, inside its block size
- * and under the tabs' indicators. Fixed tabs share its inline size equally,
- * and scrollable ones keep their own, which the bar scrolls along with no
- * scrollbar.
+ * divider across its whole inline size at its bottom. The divider is inside
+ * the bar's block size and below the tabs, in the bar's padding. Fixed tabs
+ * share its inline size equally, and scrollable ones keep their own, which the
+ * bar scrolls along with no scrollbar.
  */
 :host {
   display: block;
@@ -11,6 +11,7 @@
 
 .bar {
   display: flex;
+  padding-block-end: var(--_divider-thickness);
   background-color: var(--md-tabs-container-color, var(--_container-color));
   background-image: linear-gradient(var(--_divider-color) 0 0);
   background-position: bottom;
@@ -32,9 +33,11 @@
   --_flex: none;
 }
 
-/* Forced colors remove the divider's image, so it is a border. */
+/* Forced colors remove the divider's image, so it is a border, in the place of
+ * the padding. */
 @media (forced-colors: active) {
   .bar {
+    padding-block-end: 0;
     border-block-end: var(--_divider-thickness) solid CanvasText;
   }
 }

@@ -8,6 +8,9 @@
  * indicator is in the grid's last row, at the tab's bottom: on a primary tab
  * under the content, and on a secondary one across the tab. The ripple draws
  * the state layers over the whole tab.
+ *
+ * The variant's container height includes the bar's divider, which is below
+ * the tab, so the tab is shorter by the divider's thickness.
  */
 :host {
   --_label-color: var(--_inactive-label-text-color);
@@ -68,7 +71,7 @@
     '. label badge .'
     '. . . .';
   justify-content: center;
-  min-block-size: var(--_container-height);
+  min-block-size: calc(var(--_container-height) - var(--_divider-thickness));
   border-radius: var(--_container-shape-top-left)
     var(--_container-shape-top-right) var(--_container-shape-bottom-right)
     var(--_container-shape-bottom-left);
@@ -106,7 +109,9 @@
 
 /* A primary tab with an icon and a label is taller. */
 :host:has(.icon:has-slotted):has(:not([name]):has-slotted) .host {
-  min-block-size: var(--_icon-and-label-container-height);
+  min-block-size: calc(
+    var(--_icon-and-label-container-height) - var(--_divider-thickness)
+  );
 }
 
 /*
@@ -294,6 +299,7 @@
     --_container-shape-bottom-right: initial;
     --_container-shape-top-left: initial;
     --_container-shape-top-right: initial;
+    --_divider-thickness: initial;
     --_flex: initial;
     --_focus-indicator-color: initial;
     --_focus-indicator-outline-offset: initial;

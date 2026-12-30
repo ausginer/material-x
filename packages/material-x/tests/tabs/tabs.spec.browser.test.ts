@@ -18,6 +18,7 @@ import {
   implOf,
   indicatorOf,
   readFocusedIndicator,
+  type TabsFixture,
   type TabsOptions,
 } from './tabs.fixtures.ts';
 import {
@@ -26,12 +27,21 @@ import {
   resolveBar,
   resolveMaterialToken,
   resolveTab,
+  resolveTabHeight,
   slotOf,
   type Variant,
   variantOption,
 } from './tabs.spec.fixtures.ts';
 
 const SECONDARY = 'md.comp.secondary-navigation-tab';
+
+/** The heights of a bar and of its first tab. */
+function heights({ tabs, items }: TabsFixture): readonly [number, number] {
+  return [
+    barOf(tabs).getBoundingClientRect().height,
+    implOf(items[0]!).getBoundingClientRect().height,
+  ];
+}
 
 /** Labels whose scrollable tabs are wider together than a 300px bar. */
 const SCROLLING_LABELS: readonly string[] = [
@@ -76,22 +86,16 @@ describe.each(['primary', 'secondary'] as const)(
       ]);
     });
 
-    it('should be the container height with labels only', async () => {
+    it('should be the container height with labels only, the divider below the tabs', async () => {
       const values = await resolveTab(variant, ['container.height']);
-      const { tabs, items } = await createTabs({
-        variant: variantOption(variant),
-      });
+      const tabHeight = await resolveTabHeight(variant, 'container.height');
 
-      expect([
-        barOf(tabs).getBoundingClientRect().height,
-        implOf(items[0]!).getBoundingClientRect().height,
-      ]).toEqual([
-        pixels(values['container.height']!),
-        pixels(values['container.height']!),
-      ]);
+      expect(
+        heights(await createTabs({ variant: variantOption(variant) })),
+      ).toEqual([pixels(values['container.height']!), tabHeight]);
     });
 
-    it('should draw the divider across the whole bar at its bottom, under the indicator', async () => {
+    it('should draw the divider across the whole bar at its bottom, below the indicator', async () => {
       const { values } = await commands.resolveTokenContract({
         contract: 'tabs.divider',
         state: 'bar',
@@ -114,14 +118,16 @@ describe.each(['primary', 'secondary'] as const)(
       };
       const thickness = pixels(values['divider.thickness']!);
       const last = box.height - 1;
-      const under = indicatorOf(items[1]!).getBoundingClientRect();
+      const line = indicatorOf(items[1]!).getBoundingClientRect();
+      const centre = line.left - box.left + line.width / 2;
 
       expect({
         thickness,
         start: at(1, last),
         end: at(box.width - 2, last),
         above: at(box.width - 2, last - thickness),
-        underIndicator: at(under.left - box.left + under.width / 2, last),
+        belowIndicator: at(centre, last),
+        indicator: at(centre, last - thickness),
       }).toEqual({
         thickness: 1,
         start: srgb(
@@ -131,7 +137,10 @@ describe.each(['primary', 'secondary'] as const)(
           resolveComputed('color', String(values['divider.color'])),
         ).slice(0, 3),
         above: srgb(getComputedStyle(bar).backgroundColor).slice(0, 3),
-        underIndicator: srgb(
+        belowIndicator: srgb(
+          resolveComputed('color', String(values['divider.color'])),
+        ).slice(0, 3),
+        indicator: srgb(
           resolveComputed('color', String(indicator['active-indicator.color'])),
         ).slice(0, 3),
       });
@@ -209,7 +218,10 @@ describe.each(['primary', 'secondary'] as const)(
       },
     );
 
-    it('should draw the indicator at the bottom of the bar, at its height and in its colour, only while selected', async () => {
+    it('should draw the indicator on the divider, at its height and in its colour, only while selected', async () => {
+      const divider = pixels(
+        await resolveMaterialToken('md.comp.divider.thickness'),
+      );
       const values = await resolveTab(variant, [
         'active-indicator.height',
         'active-indicator.color',
@@ -227,7 +239,7 @@ describe.each(['primary', 'secondary'] as const)(
         items.map((item) => getComputedStyle(indicatorOf(item)).visibility),
       ]).toEqual([
         pixels(values['active-indicator.height']!),
-        barOf(tabs).getBoundingClientRect().bottom,
+        barOf(tabs).getBoundingClientRect().bottom - divider,
         resolveComputed(
           'background-color',
           String(values['active-indicator.color']),
@@ -280,16 +292,21 @@ describe('mx-tabs primary drawing', () => {
     const values = await resolveTab('primary', [
       'icon-and-label.container.height',
     ]);
-    const { items } = await createTabs({ icon: 'flight' });
+    const tabHeight = await resolveTabHeight(
+      'primary',
+      'icon-and-label.container.height',
+    );
+    const fixture = await createTabs({ icon: 'flight' });
+    const { items } = fixture;
     const icon = items[0]!.querySelector('mx-icon')!.getBoundingClientRect();
     const label = slotOf(items[0]!, 'label').getBoundingClientRect();
 
     expect([
-      implOf(items[0]!).getBoundingClientRect().height,
+      heights(fixture),
       icon.bottom <= label.top,
       near((icon.left + icon.right) / 2, (label.left + label.right) / 2),
     ]).toEqual([
-      pixels(values['icon-and-label.container.height']!),
+      [pixels(values['icon-and-label.container.height']!), tabHeight],
       true,
       true,
     ]);
@@ -401,14 +418,11 @@ describe('mx-tabs primary drawing', () => {
 describe('mx-tabs secondary drawing', () => {
   it('should keep the container height with an icon, which precedes the label', async () => {
     const height = await resolveMaterialToken(`${SECONDARY}.container.height`);
-    const { items } = await createTabs({
-      variant: 'secondary',
-      icon: 'flight',
-    });
+    const tabHeight = await resolveTabHeight('secondary', 'container.height');
 
-    expect(implOf(items[0]!).getBoundingClientRect().height).toBe(
-      pixels(height),
-    );
+    expect(
+      heights(await createTabs({ variant: 'secondary', icon: 'flight' })),
+    ).toEqual([pixels(height), tabHeight]);
   });
 
   describe.each(['ltr', 'rtl'] as const)('%s', (dir) => {

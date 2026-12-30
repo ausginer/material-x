@@ -966,6 +966,23 @@ describe.skipIf(server.browser === 'webkit')(
   'mx-tabs forced colors',
   { tags: ['playwright'] },
   () => {
+    it.each([undefined, 'secondary'] as const)(
+      'should keep the heights of the bar and its tabs, variant %s',
+      async (variant) => {
+        const read = async () => {
+          const { tabs, items } = await createTabs({ variant });
+
+          return [barOf(tabs), implOf(items[0]!)].map(
+            (element) => element.getBoundingClientRect().height,
+          );
+        };
+        const heights = await read();
+        await commands.emulateForcedColors(true);
+
+        expect(await read()).toEqual(heights);
+      },
+    );
+
     it('should draw the selected indicator and the divider in CanvasText', async () => {
       await commands.emulateForcedColors(true);
       const { tabs, items } = await createTabs({ selected: 1 });

@@ -49,6 +49,16 @@ The existing rows that state 22px, a 48px button box, a tab at the whole contain
 - **The site's code card** hides the line with `background-image: none`, and that keeps working. The free pixel stays, so its indicator ends 1px above the snippet. The site isn't changed.
 - **#1326** (`material-x/tabs-slot-move-1`) changes `TabsCore.ts` and `TabCore.ts`, which this unit doesn't. Either can merge first.
 
+## Result
+
+**Implemented on this branch.** The approach held, and the plan didn't change.
+
+- **Rows:** the nine behavior and spec files of the two components pass in Chromium, 496 rows. So do the eleven package files that use a sheet or tabs, 1211 rows, and the project `node`, 640 rows. The other engines are for the review and the merge queue.
+- **Witnesses:** each mutation of the table fails its row ([output](checks/witnesses.txt)).
+- **Images:** I looked at the new drawing on this machine. Its text differs from the runner's, so a comparison here fails for every image, the standard sheet's included, and doesn't say which ones change. In forced colors the tabs' images get 1px shorter for each bar, because the border no longer adds to the bar's height.
+
+**Not read:** the site's code card with the new bar. No site row was run here.
+
 ## Questions for the owner
 
 None.
