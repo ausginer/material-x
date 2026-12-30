@@ -69,6 +69,6 @@ The first five fail the same rows as in the author's record. With the third, a r
 ## Scope
 
 - **Covered:** the whole diff, the four repairs, the texts of #1218 r3, the plan and the answers.
-- **Not read:** #1241, the merge with it, and the author's trial of that merge (part 5 of his readings, and _What the merge with #1241 has to keep_ in his answers). The task leaves the merge out.
+- **Not checked:** #1241, the merge with it, and the author's trial of that merge (part 5 of his readings, and _What the merge with #1241 has to keep_ in his answers). The task leaves the merge out.
 - **Not covered:** the size of the built files, and what a screen reader says of the active option. The probe's sequences on `main`'s sources reached their time limit in WebKit, so that reading is missing. It isn't needed for the verdict.
 - **Baselines:** the unit has no proposal and changes nothing that a visual row draws at rest, so no inspection is owed.
