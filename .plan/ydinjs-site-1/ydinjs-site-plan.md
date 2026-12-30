@@ -184,6 +184,13 @@ No check in the repository holds this, because the comparison is right only unti
 
 **After A2's deployment** the implementer reads the live site with `curl`, following redirects: each address of the fixture at `ausginer.github.io/material-x/`, box-quad's README link, `llms.txt`, a Storybook address with `?path=`, and one address that never existed, which gives 404. At `ydinjs.ausginer.com` it also reads the five addresses of `RD-276` property 8. `curl` doesn't run a redirect's script, so for a page that moved the reading is that the address answers 200 with the redirect that names the right address, and that this address answers 200. The reading goes in the record.
 
+**Read 2026-12-30 at 20:20 UTC by the implementer,** after the deployment of #1270 at `2c1e243f7`: **no address fails.** The [readings](checks/live-site.txt) name each address.
+
+- **The fixture:** its 117 addresses at `ausginer.github.io/material-x/` each reach the new domain by one redirect of GitHub's and answer 200. For the 115 that moved, the redirect page names the right address, which answers 200. `api/` and `roadmap/` keep their paths.
+- **The other addresses:** both links that box-quad's README has had, the one in 1.0.0 on npm and today's, answer 200, and so do `llms.txt` and the two Storybook addresses with `?path=`. The five of `RD-276` property 8 name their new addresses, which answer 200. An address that never existed gives 404 at both domains.
+- **More than the paragraph asks:** the 117 addresses of the live sitemap and the 79 Markdown addresses in `llms.txt` answer 200.
+- **In Chromium:** Home, _Buttons_, its spec page and Storybook load with no failed request and no error, and `/` leads to `/material-x/`. An old page address keeps its query and fragment, an old Storybook address opens its page, and each of the five opens its page. No other browser was run.
+
 **Stop and report** when the live domain doesn't serve the files that A1 deployed.
 
 ### B: the colors (#1248)
