@@ -28,7 +28,7 @@ import {
   type Entry,
   type Reading,
 } from '../../src/roadmap/roadmap.ts';
-import { readComponents } from '../../src/spec/copy.ts';
+import { readCopy } from '../../src/spec/copy.ts';
 import { CATEGORIES } from '../support/categories.ts';
 import '../support/require-build.ts';
 import { serveSite, type SiteServer } from '../support/serve.ts';
@@ -39,12 +39,12 @@ import {
 } from '../support/snapshot.ts';
 import {
   attribute,
+  COPY,
   type Element,
   find,
   findAll,
   hasClass,
   PAGES,
-  readCopyPage,
   textOf,
 } from '../support/spec.ts';
 
@@ -78,7 +78,7 @@ const [
   reading,
   fixtureEntries,
   fixtureReading,
-  components,
+  { components },
 ] = await Promise.all([
   readRoadmapPage(DIST),
   readRoadmapPage(FIXTURE_DIST),
@@ -86,7 +86,7 @@ const [
   readReading(SITE),
   readEntries(FIXTURE),
   readReading(FIXTURE),
-  readCopyPage('components').then(readComponents),
+  readCopy(COPY),
 ]);
 
 /** The addresses of the spec copy's pages. */
@@ -339,19 +339,16 @@ function readMap(document: Document5) {
 describe("RM5: the components' status", () => {
   const fixtureRoadmap = joinRoadmap(fixtureEntries, fixtureReading, copy);
 
-  it("should draw each of the copy's 36 components in its category's row, by title, with the categories in order", () => {
+  it("should draw each of the 34 components in its category's row, by title, with the categories in order", () => {
     const { rows } = readMap(built);
 
-    expect(components).toHaveLength(36);
+    expect(components).toHaveLength(34);
     expect(
       rows.map(({ category, glyphs }) => [
         category,
         glyphs.map((glyph) => glyph.split(':')[0]),
       ]),
     ).toEqual(CATEGORIES);
-    expect(
-      components.filter(({ held }) => !held).map(({ title }) => title),
-    ).toEqual(['Segmented buttons', 'Navigation drawer']);
   });
 
   // The mapping is the row's own, so a unit that gives a component elements
@@ -383,13 +380,13 @@ describe("RM5: the components' status", () => {
       await readDeclaredElements(MANIFEST),
     );
 
-    expect(states).toHaveLength(36);
+    expect(states).toHaveLength(34);
     expect(readMap(fixture).rows.flatMap(({ glyphs }) => glyphs)).toEqual(
       states.map(({ title, status }) => `${title}: ${STATUS_LABELS[status]}`),
     );
   });
 
-  it('should count the available components over 36, and those in progress', () => {
+  it('should count the available components over 34, and those in progress', () => {
     for (const document of [built, fixture]) {
       const { rows, available, inProgress } = readMap(document);
       const glyphs = rows.flatMap(({ glyphs: list }) => list);
@@ -397,10 +394,35 @@ describe("RM5: the components' status", () => {
         glyphs.filter((glyph) => glyph.endsWith(`: ${status}`)).length;
 
       expect([available, inProgress]).toEqual([
-        `${count('available')}/36`,
+        `${count('available')}/34`,
         String(count('in progress')),
       ]);
     }
+  });
+});
+
+// The texts are the row's own, because RM5 takes them from the map that the
+// page draws with. The legend has every status, whichever the components have.
+describe("#1231: the statuses' texts", () => {
+  it('should give each status its own text in the legend', () => {
+    const legend = find(built, (element) =>
+      hasClass(element, 'coverage-legend'),
+    )!;
+
+    expect(
+      findAll(legend, ({ tagName }) => tagName === 'li').map((item) => [
+        attribute(
+          find(item, (element) => hasClass(element, 'glyph'))!,
+          'data-status',
+        ),
+        text(item),
+      ]),
+    ).toEqual([
+      ['available', 'available'],
+      ['in-progress', 'in progress'],
+      ['planned', 'planned'],
+      ['not-started', 'not started'],
+    ]);
   });
 });
 
@@ -446,7 +468,7 @@ describe('RM7: the map without color', () => {
       const snapshot = await page.locator('.coverage-groups').ariaSnapshot();
       const glyphs = readMap(built).rows.flatMap(({ glyphs: list }) => list);
 
-      expect(glyphs).toHaveLength(36);
+      expect(glyphs).toHaveLength(34);
       expect(
         glyphs.filter((glyph) => !snapshot.includes(`- listitem: "${glyph}"`)),
       ).toEqual([]);

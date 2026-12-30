@@ -1,0 +1,39 @@
+// Run in a copy of 4852842dc outside the slot, with two edits of the copy: tests/support/build-site.node.ts builds
+// the project pages alone, or nothing with ZZ_SKIP, and vitest-config.ts takes the site's testTimeout from ZZ_LIMIT.
+
+import { readFileSync, writeFileSync, appendFileSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+const S='/tmp/claude-1000/s/050456385289/scratchpad', C='/tmp/claude-1000/s/050456385289/scratchpad/colors-wt', SITE=C+'/packages/site';
+const sh=(c)=>spawnSync('bash',['-c',c],{encoding:'utf8',maxBuffer:1e9});
+const say=(s)=>appendFileSync(S+'/runs.log', new Date().toISOString().slice(11,19)+' '+s+'\n');
+const anon=()=>JSON.parse(sh('cd /workspaces/worktrees/f && bash .scripts/coordinator.sh status memory').stdout).memory.anon;
+const gate=()=>{ for(let i=0;i<360;i++){ const a=anon(); if(a<10900) return a; sh('sleep 10'); } throw new Error('memory'); };
+// Each: the file under src, its edits, the tests, the limit.
+const RUNS={
+ 'unmutated': { t:'', limit:30000 },
+ 'schemes-from-the-picked-seed': { f:'theme/schemes.ts', e:[['generateScheme(projectSeed(project, seed), variant.id)','generateScheme(seed.hex, variant.id)']], t:'B-1' },
+ 'paint-of-the-picked-seed': { f:'picker/ThemeControls.astro', e:[['style={`--seed: ${hex}`}','style={`--seed: ${SEEDS.find((seed) => seed.id === id)!.hex}`}']], t:'B-6' },
+ 'shape-of-material-x': { f:'picker/ThemeControls.astro', e:[['var(--md-shape-${shape})','var(--md-shape-cookie-9-sided)']], t:'B-6' },
+ 'drag-44px': { f:'projects/projects.ts', e:[["shape: 'cookie-4-sided',\n    swatch: { size: 40","shape: 'cookie-4-sided',\n    swatch: { size: 44"]], t:'B-6' },
+ 'no-shapes-loaded': { f:'picker/picker.ts', e:[['cookie9CSS +\n      squareCSS +\n      cookie4CSS +\n      circleCSS +\n','']], t:'B-6' },
+};
+RUNS['no-shapes-at-all']={ f:'picker/picker.ts', e:RUNS['no-shapes-loaded'].e, t:'B-6', also:true };
+const only=process.argv.slice(2);
+for(const [k,{f,e,t,also,limit=120000}] of Object.entries(RUNS)){
+  if(only.length&&!only.includes(k)) continue;
+  const p=f&&SITE+'/src/'+f, orig=p&&readFileSync(p,'utf8');
+  if(p){ let x=orig; for(const [a,b] of e){ if(x.split(a).length!==2) throw new Error(k+' NO MATCH'); x=x.replace(a,()=>b); } writeFileSync(p,x); }
+  const fx=SITE+'/tests/fixture/project-page.astro', fo=readFileSync(fx,'utf8'); if(also) writeFileSync(fx,fo.replaceAll(/^import '@ydinjs\/material-x\/shape\/.*\n/gmu,''));
+  try { let first=true;
+    for(const g of ['chromium','firefox','webkit']){
+      const a=gate(), at=Date.now(), out=S+'/r-'+k+'-'+g;
+      const r=sh('cd '+SITE+' && rm -f '+out+'.json && '+(first?'':'ZZ_SKIP=1 ')+'ZZ_LIMIT='+limit+' MX_TEST_ENGINES='+g+' aube exec vitest run -c vitest.config.ts tests/rows/project-colors --maxWorkers=1 --reporter=json --outputFile='+out+'.json'+(t?' -t "'+t+'"':'')+' > '+out+'.log 2>&1; echo $?');
+      first=false; let s;
+      try { const j=JSON.parse(readFileSync(out+'.json','utf8')); const q=j.testResults.flatMap((x)=>x.assertionResults).filter((x)=>['passed','failed'].includes(x.status)); const bad=q.filter((x)=>x.status==='failed');
+        s=bad.length+' of '+q.length+' failed'+(q.length?'; slowest '+q.toSorted((x,y)=>y.duration-x.duration).slice(0,3).map((x)=>(x.duration/1000).toFixed(1)+'s '+x.title).join(' | '):' FILE '+j.testResults.map((x)=>x.message).join().slice(0,600))+bad.map((x)=>'\n    FAILED '+x.title+' :: '+(x.failureMessages[0]??'').split('\n')[0].slice(0,200)).join('');
+      } catch(err){ s='no report '+err; }
+      say(k+' '+g+' exit '+r.stdout.trim()+' ('+Math.round((Date.now()-at)/1000)+'s, anon '+a+'): '+s);
+    }
+  } finally { writeFileSync(fx,fo); if(p) writeFileSync(p,orig); }
+}
+say('done');

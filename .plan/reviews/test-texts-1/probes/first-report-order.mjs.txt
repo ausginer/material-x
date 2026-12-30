@@ -1,0 +1,21 @@
+
+import { createRequire } from 'node:module';
+const { chromium, firefox, webkit } = createRequire('<root>/packages/site/package.json')('playwright');
+// "An observer's first report comes in the frame that it starts observing in, after the reports of the observers that were observing already."
+// 'already' observes a before the frame and its size changes in it. 'starter' starts observing b in that frame.
+const run = async (kind) => {
+  document.body.innerHTML = '<div id="a" style="width:100px;height:10px"></div><div id="b" style="width:100px;height:10px"></div>';
+  const [a,b] = ['a','b'].map(i=>document.getElementById(i)); const log=[]; const frame=()=>new Promise(r=>requestAnimationFrame(r));
+  const mk=(n)=>new ResizeObserver(()=>log.push(n));
+  let starter, already;
+  if (kind !== 'created in the frame') starter = mk('starter');
+  if (kind === 'observed before, and disconnected') { starter.observe(b); await frame(); await frame(); starter.disconnect(); }
+  already = mk('already'); already.observe(a);
+  await frame(); await frame(); await new Promise(r=>setTimeout(r)); await frame(); log.length=0;
+  a.style.width='50px'; starter ??= mk('starter'); starter.observe(b);
+  requestAnimationFrame(()=>log.push('|next frame'));
+  await frame(); await frame(); starter.disconnect(); already.disconnect(); return log.join(' ');
+};
+for (const type of [chromium, firefox, webkit]) { const browser = await type.launch(); const page = await browser.newPage(); console.log('== '+type.name()+' '+browser.version());
+  for (const k of ['created in the frame','created before, observes for the first time','observed before, and disconnected']) { const m=new Map(); for(let i=0;i<10;i+=1){const r=await page.evaluate(run,k); m.set(r,(m.get(r)??0)+1);} console.log('  the starter was '+k+': '+[...m].map(([r,n])=>n+'x '+r).join(' / ')); }
+  await browser.close(); }

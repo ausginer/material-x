@@ -17,6 +17,7 @@ import {
   slotChanged,
 } from '../browser.ts';
 import { focusFirst } from '../focus-indicator.ts';
+import { createWrapper } from '../wrapper.fixtures.ts';
 import {
   barOf,
   createTab,
@@ -517,6 +518,57 @@ describe('mx-tabs indicator motion', () => {
           ).toBeCloseTo(from, 0);
         },
       );
+    },
+  );
+
+  it.each(['tabs', 'link-tabs'] as const)(
+    'should start no motion when the page moves the selected tab to another mx-%s and selects another tab in one task (#1218)',
+    async (kind) => {
+      const { items } = await createDrawnTabs({
+        kind,
+        selected: 0,
+        width: 800,
+      });
+      const other = await createTabs({ kind, width: 800 });
+      const rest = indicatorOf(items[2]!).getBoundingClientRect().width;
+
+      other.tabs.append(items[0]!);
+      items[2]!.toggleAttribute('selected', true);
+
+      // The moved tab has a box in the other bar, which a motion could start
+      // from.
+      expect([
+        indicatorOf(items[0]!).getBoundingClientRect().width > 0,
+        animationsOf(items[2]!),
+        indicatorOf(items[2]!).getBoundingClientRect().width,
+      ]).toEqual([true, [], rest]);
+    },
+  );
+
+  it.each(['tabs', 'link-tabs'] as const)(
+    "should start no motion when the selected tab's slot attribute moves it to another mx-%s and the page selects another tab in one task (#1218)",
+    async (kind) => {
+      const container = (slot: string) =>
+        `<mx-${kind} style="inline-size: 800px">${slot}</mx-${kind}>`;
+      const { wrapper } = createWrapper(
+        container('<slot></slot>') + container('<slot name="other"></slot>'),
+      );
+      const items = ['One', 'Two', 'Three'].map((label) =>
+        createTab(kind, label),
+      );
+      items[0]!.toggleAttribute('selected', true);
+      wrapper.append(...items);
+      await indicatorDrawn(items[0]!);
+      const rest = indicatorOf(items[2]!).getBoundingClientRect().width;
+
+      items[0]!.slot = 'other';
+      items[2]!.toggleAttribute('selected', true);
+
+      expect([
+        indicatorOf(items[0]!).getBoundingClientRect().width > 0,
+        animationsOf(items[2]!),
+        indicatorOf(items[2]!).getBoundingClientRect().width,
+      ]).toEqual([true, [], rest]);
     },
   );
 

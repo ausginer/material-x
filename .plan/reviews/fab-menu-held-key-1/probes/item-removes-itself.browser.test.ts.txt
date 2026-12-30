@@ -1,0 +1,30 @@
+
+import { it } from 'vitest';
+import { server, userEvent } from 'vitest/browser';
+import '../../src/menu/menu.ts';
+import '../../src/menu/menu-item.ts';
+import { frameAndTask } from '../tooltip/tooltip.fixtures.ts';
+import { isOpen, markup, open, render } from './fab-menu.fixtures.ts';
+const out = (n: string, v: unknown) => console.log('PROBE|' + server.browser + '|' + n + '|' + JSON.stringify(v));
+const wait = async () => { await frameAndTask(); await frameAndTask(); await new Promise((r) => setTimeout(r, 100)); };
+it('W mx-menu', async () => {
+  for (const act of ['none', 'remove'] as const) {
+    document.body.innerHTML = '<mx-menu id="m"><mx-menu-item>One</mx-menu-item><mx-menu-item id="i">Two</mx-menu-item></mx-menu>';
+    const m = document.querySelector<HTMLElement>('#m')!, i = document.querySelector<HTMLElement>('#i')!;
+    await wait(); m.showPopover(); await wait();
+    let clicks = 0; m.addEventListener('click', () => clicks++);
+    i.addEventListener('click', () => { if (act === 'remove') i.remove(); });
+    await userEvent.click(i); await wait();
+    out('W menu ' + act, { reachedHost: clicks, open: m.matches(':popover-open') });
+  }
+});
+it('X fab-menu', async () => {
+  for (const act of ['none', 'remove', 'hide'] as const) {
+    const parts = await render(markup()); const i = parts.items[1]!; let clicks = 0, prevented: unknown;
+    await open(parts);
+    parts.menu.addEventListener('click', (e) => { clicks++; prevented = e.defaultPrevented; });
+    i.addEventListener('click', () => { if (act === 'remove') i.remove(); if (act === 'hide') i.style.display = 'none'; });
+    await userEvent.click(parts.buttons[1]!); await wait();
+    out('X fab-menu ' + act, { reachedHost: clicks, prevented, open: isOpen(parts) });
+  }
+});

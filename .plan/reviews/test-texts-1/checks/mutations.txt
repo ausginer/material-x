@@ -1,0 +1,43 @@
+# probes/mutations.mjs.txt at 8ce158b15: RM5's four rows and the row of #1231, on two new builds of the site for each source
+unmutated
+  build ["ok","ok"]
+  chromium: 0 of 5 fail
+  firefox: 0 of 5 fail
+  webkit: 0 of 5 fail
+planned-and-not-started-swapped
+  build ["ok","ok"]
+  chromium: 1 of 5 fail
+    x #1231: the statuses' texts should give each status its own text in the legend :: AssertionError: expected [ [ 'available', 'available' ], …(3) ] to deeply equal [ [ 'available', 'available' ], …(3) ]
+  firefox: 1 of 5 fail
+    x #1231: the statuses' texts should give each status its own text in the legend :: AssertionError: expected [ [ 'available', 'available' ], …(3) ] to deeply equal [ [ 'available', 'available' ], …(3) ]
+  webkit: 1 of 5 fail
+    x #1231: the statuses' texts should give each status its own text in the legend :: AssertionError: expected [ [ 'available', 'available' ], …(3) ] to deeply equal [ [ 'available', 'available' ], …(3) ]
+available-and-in-progress-swapped
+  build ["ok","ok"]
+  chromium: 2 of 5 fail
+    x RM5: the components' status should count the available components over 34, and those in progress :: AssertionError: expected [ '32/34', '2' ] to deeply equal [ '2/34', '32' ]
+    x #1231: the statuses' texts should give each status its own text in the legend :: AssertionError: expected [ Array(4) ] to deeply equal [ [ 'available', 'available' ], …(3) ]
+  firefox: 2 of 5 fail
+    x RM5: the components' status should count the available components over 34, and those in progress :: AssertionError: expected [ '32/34', '2' ] to deeply equal [ '2/34', '32' ]
+    x #1231: the statuses' texts should give each status its own text in the legend :: AssertionError: expected [ Array(4) ] to deeply equal [ [ 'available', 'available' ], …(3) ]
+  webkit: 2 of 5 fail
+    x RM5: the components' status should count the available components over 34, and those in progress :: AssertionError: expected [ '32/34', '2' ] to deeply equal [ '2/34', '32' ]
+    x #1231: the statuses' texts should give each status its own text in the legend :: AssertionError: expected [ Array(4) ] to deeply equal [ [ 'available', 'available' ], …(3) ]
+planned-and-not-started-swapped-in-the-glyphs-alone
+  build ["ok","ok"]
+  chromium: 1 of 5 fail
+    x RM5: the components' status should draw each component of the fixture's page with the status that the site's mapping gives it :: AssertionError: expected [ 'Button groups: available', …(33) ] to deeply equal [ 'Button groups: available', …(33) ]
+  firefox: 1 of 5 fail
+    x RM5: the components' status should draw each component of the fixture's page with the status that the site's mapping gives it :: AssertionError: expected [ 'Button groups: available', …(33) ] to deeply equal [ 'Button groups: available', …(33) ]
+  webkit: 1 of 5 fail
+    x RM5: the components' status should draw each component of the fixture's page with the status that the site's mapping gives it :: AssertionError: expected [ 'Button groups: available', …(33) ] to deeply equal [ 'Button groups: available', …(33) ]
+planned-and-not-started-swapped-in-the-legend-alone
+  build ["ok","ok"]
+  chromium: 1 of 5 fail
+    x #1231: the statuses' texts should give each status its own text in the legend :: AssertionError: expected [ [ 'available', 'available' ], …(3) ] to deeply equal [ [ 'available', 'available' ], …(3) ]
+  firefox: 1 of 5 fail
+    x #1231: the statuses' texts should give each status its own text in the legend :: AssertionError: expected [ [ 'available', 'available' ], …(3) ] to deeply equal [ [ 'available', 'available' ], …(3) ]
+  webkit: 1 of 5 fail
+    x #1231: the statuses' texts should give each status its own text in the legend :: AssertionError: expected [ [ 'available', 'available' ], …(3) ] to deeply equal [ [ 'available', 'available' ], …(3) ]
+restored build ["ok","ok"]
+git: clean

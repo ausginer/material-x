@@ -1,0 +1,97 @@
+#1203 on main at 57a768c18, 2026-12-28, by the architect. Playwright's Chromium, Firefox and WebKit on Linux, one engine at a time.
+
+== chromium
+PROBE chromium | button | keydown close() | "{Enter}" | {"clicks":1,"submits":1,"value":"","open":false,"act":"b","downsAtAnchorRepeat":[]}
+PROBE chromium | button | keydown close() | "{Enter}{Enter}" | {"clicks":2,"submits":2,"value":"","open":false,"act":"b","downsAtAnchorRepeat":[false]}
+PROBE chromium | button | keydown close() | "{Enter>3/}" | {"clicks":3,"submits":3,"value":"","open":false,"act":"b","downsAtAnchorRepeat":[true,true]}
+PROBE chromium | button | keydown close() | " " | {"clicks":0,"submits":0,"value":"","open":false,"act":"b","downsAtAnchorRepeat":[]}
+PROBE chromium | button | keydown close() | "{ >3/}" | {"clicks":1,"submits":1,"value":"","open":false,"act":"b","downsAtAnchorRepeat":[true,true]}
+PROBE chromium | button | keydown click() close() | "{Enter}" | {"clicks":1,"submits":1,"value":"","open":false,"act":"b","downsAtAnchorRepeat":[]}
+PROBE chromium | button | keydown click() close() | "{Enter}{Enter}" | {"clicks":2,"submits":2,"value":"","open":false,"act":"b","downsAtAnchorRepeat":[false]}
+PROBE chromium | button | keydown click() close() | "{Enter>3/}" | {"clicks":3,"submits":3,"value":"","open":false,"act":"b","downsAtAnchorRepeat":[true,true]}
+PROBE chromium | button | keydown click() close() | " " | {"clicks":0,"submits":0,"value":"","open":false,"act":"b","downsAtAnchorRepeat":[]}
+PROBE chromium | button | keydown click() close() | "{ >3/}" | {"clicks":1,"submits":1,"value":"","open":false,"act":"b","downsAtAnchorRepeat":[true,true]}
+PROBE chromium | button | native click close() | "{Enter}" | {"clicks":0,"submits":0,"value":"","open":false,"act":"b","downsAtAnchorRepeat":[]}
+PROBE chromium | button | native click close() | "{Enter}{Enter}" | {"clicks":1,"submits":1,"value":"","open":false,"act":"b","downsAtAnchorRepeat":[false]}
+PROBE chromium | button | native click close() | "{Enter>3/}" | {"clicks":2,"submits":2,"value":"","open":false,"act":"b","downsAtAnchorRepeat":[true,true]}
+PROBE chromium | button | native click close() | " " | {"clicks":0,"submits":0,"value":"","open":false,"act":"b","downsAtAnchorRepeat":[]}
+PROBE chromium | button | native click close() | "{ >3/}" | {"clicks":0,"submits":0,"value":"","open":false,"act":"b","downsAtAnchorRepeat":[]}
+PROBE chromium | input | keydown close() | "{Enter}" | {"clicks":0,"submits":1,"value":"","open":false,"act":"b","downsAtAnchorRepeat":[]}
+PROBE chromium | input | keydown close() | "{Enter}{Enter}" | {"clicks":0,"submits":2,"value":"","open":false,"act":"b","downsAtAnchorRepeat":[false]}
+PROBE chromium | input | keydown close() | "{Enter>3/}" | {"clicks":0,"submits":3,"value":"","open":false,"act":"b","downsAtAnchorRepeat":[true,true]}
+PROBE chromium | input | keydown close() | " " | {"clicks":0,"submits":0,"value":" ","open":false,"act":"b","downsAtAnchorRepeat":[]}
+PROBE chromium | input | keydown close() | "{ >3/}" | {"clicks":0,"submits":0,"value":"   ","open":false,"act":"b","downsAtAnchorRepeat":[true,true]}
+PROBE chromium | input | keydown click() close() | "{Enter}" | {"clicks":0,"submits":1,"value":"","open":false,"act":"b","downsAtAnchorRepeat":[]}
+PROBE chromium | input | keydown click() close() | "{Enter}{Enter}" | {"clicks":0,"submits":2,"value":"","open":false,"act":"b","downsAtAnchorRepeat":[false]}
+PROBE chromium | input | keydown click() close() | "{Enter>3/}" | {"clicks":0,"submits":3,"value":"","open":false,"act":"b","downsAtAnchorRepeat":[true,true]}
+PROBE chromium | input | keydown click() close() | " " | {"clicks":0,"submits":0,"value":" ","open":false,"act":"b","downsAtAnchorRepeat":[]}
+PROBE chromium | input | keydown click() close() | "{ >3/}" | {"clicks":0,"submits":0,"value":"   ","open":false,"act":"b","downsAtAnchorRepeat":[true,true]}
+PROBE chromium | input | native click close() | "{Enter}" | {"clicks":0,"submits":0,"value":"","open":false,"act":"b","downsAtAnchorRepeat":[]}
+PROBE chromium | input | native click close() | "{Enter}{Enter}" | {"clicks":0,"submits":1,"value":"","open":false,"act":"b","downsAtAnchorRepeat":[false]}
+PROBE chromium | input | native click close() | "{Enter>3/}" | {"clicks":0,"submits":2,"value":"","open":false,"act":"b","downsAtAnchorRepeat":[true,true]}
+PROBE chromium | input | native click close() | " " | {"clicks":0,"submits":0,"value":"","open":false,"act":"b","downsAtAnchorRepeat":[]}
+PROBE chromium | input | native click close() | "{ >3/}" | {"clicks":0,"submits":0,"value":"","open":false,"act":"b","downsAtAnchorRepeat":[]}
+
+== firefox
+PROBE firefox | button | keydown close() | "{Enter}" | {"clicks":1,"submits":1,"value":"","open":false,"act":"b","downsAtAnchorRepeat":[]}
+PROBE firefox | button | keydown close() | "{Enter}{Enter}" | {"clicks":2,"submits":2,"value":"","open":false,"act":"b","downsAtAnchorRepeat":[false]}
+PROBE firefox | button | keydown close() | "{Enter>3/}" | {"clicks":3,"submits":3,"value":"","open":false,"act":"b","downsAtAnchorRepeat":[true,true]}
+PROBE firefox | button | keydown close() | " " | {"clicks":0,"submits":0,"value":"","open":false,"act":"b","downsAtAnchorRepeat":[]}
+PROBE firefox | button | keydown close() | "{ >3/}" | {"clicks":1,"submits":1,"value":"","open":false,"act":"b","downsAtAnchorRepeat":[true,true]}
+PROBE firefox | button | keydown click() close() | "{Enter}" | {"clicks":1,"submits":1,"value":"","open":false,"act":"b","downsAtAnchorRepeat":[]}
+PROBE firefox | button | keydown click() close() | "{Enter}{Enter}" | {"clicks":2,"submits":2,"value":"","open":false,"act":"b","downsAtAnchorRepeat":[false]}
+PROBE firefox | button | keydown click() close() | "{Enter>3/}" | {"clicks":3,"submits":3,"value":"","open":false,"act":"b","downsAtAnchorRepeat":[true,true]}
+PROBE firefox | button | keydown click() close() | " " | {"clicks":0,"submits":0,"value":"","open":false,"act":"b","downsAtAnchorRepeat":[]}
+PROBE firefox | button | keydown click() close() | "{ >3/}" | {"clicks":1,"submits":1,"value":"","open":false,"act":"b","downsAtAnchorRepeat":[true,true]}
+PROBE firefox | button | native click close() | "{Enter}" | {"clicks":0,"submits":0,"value":"","open":false,"act":"b","downsAtAnchorRepeat":[]}
+PROBE firefox | button | native click close() | "{Enter}{Enter}" | {"clicks":1,"submits":1,"value":"","open":false,"act":"b","downsAtAnchorRepeat":[false]}
+PROBE firefox | button | native click close() | "{Enter>3/}" | {"clicks":2,"submits":2,"value":"","open":false,"act":"b","downsAtAnchorRepeat":[true,true]}
+PROBE firefox | button | native click close() | " " | {"clicks":0,"submits":0,"value":"","open":false,"act":"b","downsAtAnchorRepeat":[]}
+PROBE firefox | button | native click close() | "{ >3/}" | {"clicks":0,"submits":0,"value":"","open":false,"act":"b","downsAtAnchorRepeat":[]}
+PROBE firefox | input | keydown close() | "{Enter}" | {"clicks":0,"submits":1,"value":"","open":false,"act":"b","downsAtAnchorRepeat":[]}
+PROBE firefox | input | keydown close() | "{Enter}{Enter}" | {"clicks":0,"submits":2,"value":"","open":false,"act":"b","downsAtAnchorRepeat":[false]}
+PROBE firefox | input | keydown close() | "{Enter>3/}" | {"clicks":0,"submits":3,"value":"","open":false,"act":"b","downsAtAnchorRepeat":[true,true]}
+PROBE firefox | input | keydown close() | " " | {"clicks":0,"submits":0,"value":" ","open":false,"act":"b","downsAtAnchorRepeat":[]}
+PROBE firefox | input | keydown close() | "{ >3/}" | {"clicks":0,"submits":0,"value":"   ","open":false,"act":"b","downsAtAnchorRepeat":[true,true]}
+PROBE firefox | input | keydown click() close() | "{Enter}" | {"clicks":0,"submits":1,"value":"","open":false,"act":"b","downsAtAnchorRepeat":[]}
+PROBE firefox | input | keydown click() close() | "{Enter}{Enter}" | {"clicks":0,"submits":2,"value":"","open":false,"act":"b","downsAtAnchorRepeat":[false]}
+PROBE firefox | input | keydown click() close() | "{Enter>3/}" | {"clicks":0,"submits":3,"value":"","open":false,"act":"b","downsAtAnchorRepeat":[true,true]}
+PROBE firefox | input | keydown click() close() | " " | {"clicks":0,"submits":0,"value":" ","open":false,"act":"b","downsAtAnchorRepeat":[]}
+PROBE firefox | input | keydown click() close() | "{ >3/}" | {"clicks":0,"submits":0,"value":"   ","open":false,"act":"b","downsAtAnchorRepeat":[true,true]}
+PROBE firefox | input | native click close() | "{Enter}" | {"clicks":0,"submits":0,"value":"","open":false,"act":"b","downsAtAnchorRepeat":[]}
+PROBE firefox | input | native click close() | "{Enter}{Enter}" | {"clicks":0,"submits":1,"value":"","open":false,"act":"b","downsAtAnchorRepeat":[false]}
+PROBE firefox | input | native click close() | "{Enter>3/}" | {"clicks":0,"submits":2,"value":"","open":false,"act":"b","downsAtAnchorRepeat":[true,true]}
+PROBE firefox | input | native click close() | " " | {"clicks":0,"submits":0,"value":"","open":false,"act":"b","downsAtAnchorRepeat":[]}
+PROBE firefox | input | native click close() | "{ >3/}" | {"clicks":0,"submits":0,"value":"","open":false,"act":"b","downsAtAnchorRepeat":[]}
+
+== webkit
+PROBE webkit | button | keydown close() | "{Enter}" | {"clicks":1,"submits":1,"value":"","open":false,"act":"b","downsAtAnchorRepeat":[]}
+PROBE webkit | button | keydown close() | "{Enter}{Enter}" | {"clicks":2,"submits":2,"value":"","open":false,"act":"b","downsAtAnchorRepeat":[false]}
+PROBE webkit | button | keydown close() | "{Enter>3/}" | {"clicks":3,"submits":3,"value":"","open":false,"act":"b","downsAtAnchorRepeat":[true,true]}
+PROBE webkit | button | keydown close() | " " | {"clicks":0,"submits":0,"value":"","open":false,"act":"b","downsAtAnchorRepeat":[]}
+PROBE webkit | button | keydown close() | "{ >3/}" | {"clicks":1,"submits":1,"value":"","open":false,"act":"b","downsAtAnchorRepeat":[true,true]}
+PROBE webkit | button | keydown click() close() | "{Enter}" | {"clicks":1,"submits":1,"value":"","open":false,"act":"b","downsAtAnchorRepeat":[]}
+PROBE webkit | button | keydown click() close() | "{Enter}{Enter}" | {"clicks":2,"submits":2,"value":"","open":false,"act":"b","downsAtAnchorRepeat":[false]}
+PROBE webkit | button | keydown click() close() | "{Enter>3/}" | {"clicks":3,"submits":3,"value":"","open":false,"act":"b","downsAtAnchorRepeat":[true,true]}
+PROBE webkit | button | keydown click() close() | " " | {"clicks":0,"submits":0,"value":"","open":false,"act":"b","downsAtAnchorRepeat":[]}
+PROBE webkit | button | keydown click() close() | "{ >3/}" | {"clicks":1,"submits":1,"value":"","open":false,"act":"b","downsAtAnchorRepeat":[true,true]}
+PROBE webkit | button | native click close() | "{Enter}" | {"clicks":0,"submits":0,"value":"","open":false,"act":"b","downsAtAnchorRepeat":[]}
+PROBE webkit | button | native click close() | "{Enter}{Enter}" | {"clicks":1,"submits":1,"value":"","open":false,"act":"b","downsAtAnchorRepeat":[false]}
+PROBE webkit | button | native click close() | "{Enter>3/}" | {"clicks":2,"submits":2,"value":"","open":false,"act":"b","downsAtAnchorRepeat":[true,true]}
+PROBE webkit | button | native click close() | " " | {"clicks":0,"submits":0,"value":"","open":false,"act":"b","downsAtAnchorRepeat":[]}
+PROBE webkit | button | native click close() | "{ >3/}" | {"clicks":0,"submits":0,"value":"","open":false,"act":"b","downsAtAnchorRepeat":[]}
+PROBE webkit | input | keydown close() | "{Enter}" | {"clicks":0,"submits":1,"value":"","open":false,"act":"b","downsAtAnchorRepeat":[]}
+PROBE webkit | input | keydown close() | "{Enter}{Enter}" | {"clicks":0,"submits":2,"value":"","open":false,"act":"b","downsAtAnchorRepeat":[false]}
+PROBE webkit | input | keydown close() | "{Enter>3/}" | {"clicks":0,"submits":3,"value":"","open":false,"act":"b","downsAtAnchorRepeat":[true,true]}
+PROBE webkit | input | keydown close() | " " | {"clicks":0,"submits":0,"value":" ","open":false,"act":"b","downsAtAnchorRepeat":[]}
+PROBE webkit | input | keydown close() | "{ >3/}" | {"clicks":0,"submits":0,"value":"   ","open":false,"act":"b","downsAtAnchorRepeat":[true,true]}
+PROBE webkit | input | keydown click() close() | "{Enter}" | {"clicks":0,"submits":1,"value":"","open":false,"act":"b","downsAtAnchorRepeat":[]}
+PROBE webkit | input | keydown click() close() | "{Enter}{Enter}" | {"clicks":0,"submits":2,"value":"","open":false,"act":"b","downsAtAnchorRepeat":[false]}
+PROBE webkit | input | keydown click() close() | "{Enter>3/}" | {"clicks":0,"submits":3,"value":"","open":false,"act":"b","downsAtAnchorRepeat":[true,true]}
+PROBE webkit | input | keydown click() close() | " " | {"clicks":0,"submits":0,"value":" ","open":false,"act":"b","downsAtAnchorRepeat":[]}
+PROBE webkit | input | keydown click() close() | "{ >3/}" | {"clicks":0,"submits":0,"value":"   ","open":false,"act":"b","downsAtAnchorRepeat":[true,true]}
+PROBE webkit | input | native click close() | "{Enter}" | {"clicks":0,"submits":0,"value":"","open":false,"act":"b","downsAtAnchorRepeat":[]}
+PROBE webkit | input | native click close() | "{Enter}{Enter}" | {"clicks":0,"submits":1,"value":"","open":false,"act":"b","downsAtAnchorRepeat":[false]}
+PROBE webkit | input | native click close() | "{Enter>3/}" | {"clicks":0,"submits":2,"value":"","open":false,"act":"b","downsAtAnchorRepeat":[true,true]}
+PROBE webkit | input | native click close() | " " | {"clicks":0,"submits":0,"value":"","open":false,"act":"b","downsAtAnchorRepeat":[]}
+PROBE webkit | input | native click close() | "{ >3/}" | {"clicks":0,"submits":0,"value":"","open":false,"act":"b","downsAtAnchorRepeat":[]}

@@ -1,0 +1,207 @@
+Readings of the probes at ea66d645e (head) and with the element's four files of 3d324fb60 (old), in Playwright's engines.
+The probes pause the fade at 40 ms unless a line says unpaused. Boxes are x, y, width, height.
+
+== edges.browser.test.ts, head
+chromium | Tab during the fade | {"seen":["button:after","body:OpenDi","button:Open","button:after"],"box":true}
+chromium | a menu open in the dialog that closes | {"opened":[true,1,1],"during":[true,1,1],"after":[true,0,0],"re":[false,0,0],"events":["beforetoggle:open","toggle:open","beforetoggle:closed","toggle:closed"]}
+chromium | a nested basic dialog and its full-screen one close together | {"during":[true,true],"gone":[true,true],"focus":"Open"}
+chromium | a never opened dialog | {"layerDisplay":"none","box":null}
+chromium | a select open in the dialog that closes | {"opened":[true,[true],[1]],"during":[false,[false],[1]],"after":[false,[false],[0]],"re":[false,[false],[0]],"events":[]}
+chromium | box in a scrolled page | [[true,[500,270,280,180],700,700],[true,[0,0,1280,720],700,700]]
+chromium | box under contain: strict; width: 50px; height: 50px | [[true,[500,270,280,180],[500,270,280,180]],true,[true,[0,0,1280,720],[0,0,1280,720]],true]
+chromium | box under container-type: size; width: 90px; height: 90px | [[true,[500,270,280,180],[500,270,280,180]],true,[true,[0,0,1280,720],[0,0,1280,720]],true]
+chromium | box under filter: blur(1px) | [[true,[500,270,280,180],[500,270,280,180]],true,[true,[0,0,1280,720],[0,0,1280,720]],true]
+chromium | box under opacity: .5; overflow: hidden; width: 10px; height: 10px | [[true,[500,270,280,180],[500,270,280,180]],true,[true,[0,0,1280,720],[0,0,1280,720]],true]
+chromium | box under perspective: 100px | [[true,[500,270,280,180],[500,270,280,180]],true,[true,[0,0,1280,720],[0,0,1280,720]],true]
+chromium | box under transform: translateX(30px) scale(.8) | [[true,[500,270,280,180],[500,270,280,180]],true,[true,[0,0,1280,720],[0,0,1280,720]],true]
+chromium | box under will-change: transform; direction: rtl | [[true,[500,270,280,180],[500,270,280,180]],true,[true,[0,0,1280,720],[0,0,1280,720]],true]
+chromium | close() and showModal() in one task | {"now":[true,1,""],"later":[true,1,false,1],"focus":true,"gone":true,"closes":2}
+chromium | endless animation of the page on the part | {"gone":false,"drawn":[0,0,true],"pressReachesPage":1,"reopened":[true,true,1]}
+chromium | frames of the fade, unpaused | [[[5,1,1],[11,1,1],[28,0.725,0.725],[44,0.39,0.39],[63,0.188,0.188],[79,0.085,0.085],[94,0.037,0.037],[112,0.016,0.016],[128,0.007,0.007],[146,0.001,0.001]],162,[[9,1,1],[14,1,1],[33,0.725,0.725],[50,0.391,0.391],[69,0.188,0.188],[81,0.084,0.084],[97,0.037,0.037],[114,0.015,0.015],[131,0.007,0.007],[147,0.001,0.001]],166]
+chromium | hidden during the fade | {"boxAfter":false,"reopened":[true,1,true]}
+chromium | layout changed during the fade | [[[0,0,1280,720],0.295],true,[[500,270,280,180],0.295],true]
+chromium | placed by inset and margin | [true,[984,16,280,180],1280]
+chromium | refused opening during the fade | {"r":["InvalidStateError",false,"kept",0.295,0.295,0.295,true,true],"ended":true}
+chromium | removed in its close listener | {"errors":[],"connected":false,"focus":true}
+chromium | scrim press during the fade reaches the page | {"clicks":1,"box":true,"scrim":0.295}
+chromium | scrolled long content, box and scrollTop during the fade, then after an opening | [[true,[360,56,560,608],500],500,true,[true,[0,0,1280,720],500],500,true]
+chromium | showModal() and close() in one task | {"gone":true,"closes":1,"shown":false,"focus":true}
+chromium | slotted endless animation | {"during":true,"gone":true,"ms":153}
+chromium | the outer dialog closes under a nested open one | {"during":[true,true,1],"after":[false,false,true],"re":[true,false]}
+firefox | Tab during the fade | {"seen":["button:after","body:OpenDi","button:Open","button:after"],"box":true}
+firefox | a menu open in the dialog that closes | {"opened":[true,1,1],"during":[true,1,1],"after":[true,0,1],"re":[false,0,0],"events":["beforetoggle:open","toggle:open","beforetoggle:closed","toggle:closed"]}
+firefox | a nested basic dialog and its full-screen one close together | {"during":[true,true],"gone":[true,true],"focus":"Open"}
+firefox | a never opened dialog | {"layerDisplay":"none","box":null}
+firefox | a select open in the dialog that closes | {"opened":[true,[true],[1]],"during":[false,[false],[0]],"after":[false,[false],[0]],"re":[false,[false],[0]],"events":[]}
+firefox | box in a scrolled page | [[true,[500,270,280,180],700,700],[true,[0,0,1280,720],700,700]]
+firefox | box under contain: strict; width: 50px; height: 50px | [[true,[500,270,280,180],[500,270,280,180]],true,[true,[0,0,1280,720],[0,0,1280,720]],true]
+firefox | box under container-type: size; width: 90px; height: 90px | [[true,[500,270,280,180],[500,270,280,180]],true,[true,[0,0,1280,720],[0,0,1280,720]],true]
+firefox | box under filter: blur(1px) | [[true,[500,270,280,180],[500,270,280,180]],true,[true,[0,0,1280,720],[0,0,1280,720]],true]
+firefox | box under opacity: .5; overflow: hidden; width: 10px; height: 10px | [[true,[500,270,280,180],[500,270,280,180]],true,[true,[0,0,1280,720],[0,0,1280,720]],true]
+firefox | box under perspective: 100px | [[true,[500,270,280,180],[500,270,280,180]],true,[true,[0,0,1280,720],[0,0,1280,720]],true]
+firefox | box under transform: translateX(30px) scale(.8) | [[true,[500,270,280,180],[500,270,280,180]],true,[true,[0,0,1280,720],[0,0,1280,720]],true]
+firefox | box under will-change: transform; direction: rtl | [[true,[500,270,280,180],[500,270,280,180]],true,[true,[0,0,1280,720],[0,0,1280,720]],true]
+firefox | close() and showModal() in one task | {"now":[true,1,""],"later":[true,1,false,1],"focus":true,"gone":true,"closes":2}
+firefox | endless animation of the page on the part | {"gone":false,"drawn":[0,0,true],"pressReachesPage":1,"reopened":[true,true,1]}
+firefox | frames of the fade, unpaused | [[[4,1,1],[22,0.737,0.737],[71,0.084,0.084],[86,0.037,0.037],[120,0.007,0.007],[146,0.002,0.002]],175,[[7,1,1],[56,0.189,0.189],[74,0.084,0.084],[91,0.037,0.037],[104,0.015,0.015],[131,0.001,0.001]],150]
+firefox | hidden during the fade | {"boxAfter":false,"reopened":[true,1,true]}
+firefox | layout changed during the fade | [[[0,0,1280,720],0.295],true,[[500,270,280,180],0.295],true]
+firefox | placed by inset and margin | [true,[984,16,280,180],1280]
+firefox | refused opening during the fade | {"r":["InvalidStateError",false,"kept",0.295,0.295,0.295,true,true],"ended":true}
+firefox | removed in its close listener | {"errors":[],"connected":false,"focus":true}
+firefox | scrim press during the fade reaches the page | {"clicks":1,"box":true,"scrim":0.295}
+firefox | scrolled long content, box and scrollTop during the fade, then after an opening | [[true,[360,56,560,608],500],500,true,[true,[0,0,1280,720],500],500,true]
+firefox | showModal() and close() in one task | {"gone":true,"closes":1,"shown":false,"focus":true}
+firefox | slotted endless animation | {"during":true,"gone":true,"ms":166}
+firefox | the outer dialog closes under a nested open one | {"during":[true,true,1],"after":[false,false,true],"re":[true,false]}
+webkit | Tab during the fade | {"seen":["button:after","body:OpenDi","button:Open","button:after"],"box":true}
+webkit | a menu open in the dialog that closes | {"opened":[true,1,1],"during":[true,1,1],"after":[true,0,1],"re":[false,0,0],"events":["beforetoggle:open","toggle:open"]}
+webkit | a nested basic dialog and its full-screen one close together | {"during":[true,true],"gone":[true,true],"focus":"Open"}
+webkit | a never opened dialog | {"layerDisplay":"none","box":null}
+webkit | a select open in the dialog that closes | {"opened":[true,[true],[1]],"during":[false,[false],[0]],"after":[false,[false],[0]],"re":[false,[false],[0]],"events":[]}
+webkit | box in a scrolled page | [[true,[500,270,280,180],700,700],[true,[0,0,1280,720],700,700]]
+webkit | box under contain: strict; width: 50px; height: 50px | [[true,[500,270,280,180],[500,270,280,180]],true,[true,[0,0,1280,720],[0,0,1280,720]],true]
+webkit | box under container-type: size; width: 90px; height: 90px | [[true,[500,270,280,180],[500,270,280,180]],true,[true,[0,0,1280,720],[0,0,1280,720]],true]
+webkit | box under filter: blur(1px) | [[true,[500,270,280,180],[500,270,280,180]],true,[true,[0,0,1280,720],[0,0,1280,720]],true]
+webkit | box under opacity: .5; overflow: hidden; width: 10px; height: 10px | [[true,[500,270,280,180],[500,270,280,180]],true,[true,[0,0,1280,720],[0,0,1280,720]],true]
+webkit | box under perspective: 100px | [[true,[500,270,280,180],[500,270,280,180]],true,[true,[0,0,1280,720],[0,0,1280,720]],true]
+webkit | box under transform: translateX(30px) scale(.8) | [[true,[500,270,280,180],[500,270,280,180]],true,[true,[0,0,1280,720],[0,0,1280,720]],true]
+webkit | box under will-change: transform; direction: rtl | [[true,[500,270,280,180],[500,270,280,180]],true,[true,[0,0,1280,720],[0,0,1280,720]],true]
+webkit | close() and showModal() in one task | {"now":[true,1,""],"later":[true,1,false,1],"focus":true,"gone":true,"closes":2}
+webkit | endless animation of the page on the part | {"gone":false,"drawn":[0,0,true],"pressReachesPage":1,"reopened":[true,true,1]}
+webkit | frames of the fade, unpaused | [[[67,1,1]],217,[[86,1,1],[178,0.018,0.018]],237]
+webkit | hidden during the fade | {"boxAfter":true,"reopened":[true,1,true]}
+webkit | layout changed during the fade | [[[0,0,1280,720],0.295],true,[[500,270,280,180],0.295],true]
+webkit | placed by inset and margin | [true,[984,16,280,180],1280]
+webkit | refused opening during the fade | {"r":["InvalidStateError",false,"kept",0.295,0.295,0.295,true,true],"ended":true}
+webkit | removed in its close listener | {"errors":[],"connected":false,"focus":true}
+webkit | scrim press during the fade reaches the page | {"clicks":1,"box":true,"scrim":0.295}
+webkit | scrolled long content, box and scrollTop during the fade, then after an opening | [[true,[360,56,560,608],500],500,true,[true,[0,0,1280,720],500],500,true]
+webkit | showModal() and close() in one task | {"gone":true,"closes":1,"shown":false,"focus":true}
+webkit | slotted endless animation | {"during":true,"gone":true,"ms":298}
+webkit | the outer dialog closes under a nested open one | {"during":[true,true,1],"after":[false,false,true],"re":[true,false]}
+
+== edges.browser.test.ts, old exit
+chromium | Tab during the fade | {"seen":["button:after","body:OpenDi","button:Open","button:after"],"box":true}
+chromium | a menu open in the dialog that closes | {"opened":[true,1,1],"during":[true,1,1],"after":[true,0,0],"re":[false,0,0],"events":["beforetoggle:open","toggle:open","beforetoggle:closed","toggle:closed"]}
+chromium | a nested basic dialog and its full-screen one close together | {"during":[true,true],"gone":[true,true],"focus":"Open"}
+chromium | a never opened dialog | {"layerDisplay":"none","box":null}
+chromium | a select open in the dialog that closes | {"opened":[true,[true],[1]],"during":[false,[false],[1]],"after":[false,[false],[0]],"re":[false,[false],[0]],"events":[]}
+chromium | box in a scrolled page | [[true,[500,270,280,180],700,700],[true,[0,0,1280,720],700,700]]
+chromium | box under contain: strict; width: 50px; height: 50px | [[true,[500,270,280,180],[500,270,280,180]],true,[true,[0,0,1280,720],[0,0,1280,720]],true]
+chromium | box under container-type: size; width: 90px; height: 90px | [[true,[500,270,280,180],[500,270,280,180]],true,[true,[0,0,1280,720],[0,0,1280,720]],true]
+chromium | box under filter: blur(1px) | [[true,[500,270,280,180],[500,270,280,180]],true,[true,[0,0,1280,720],[0,0,1280,720]],true]
+chromium | box under opacity: .5; overflow: hidden; width: 10px; height: 10px | [[true,[500,270,280,180],[500,270,280,180]],true,[true,[0,0,1280,720],[0,0,1280,720]],true]
+chromium | box under perspective: 100px | [[true,[500,270,280,180],[500,270,280,180]],true,[true,[0,0,1280,720],[0,0,1280,720]],true]
+chromium | box under transform: translateX(30px) scale(.8) | [[true,[500,270,280,180],[500,270,280,180]],true,[true,[0,0,1280,720],[0,0,1280,720]],true]
+chromium | box under will-change: transform; direction: rtl | [[true,[500,270,280,180],[500,270,280,180]],true,[true,[0,0,1280,720],[0,0,1280,720]],true]
+chromium | close() and showModal() in one task | {"now":[true,1,""],"later":[true,1,false,1],"focus":true,"gone":true,"closes":2}
+chromium | endless animation of the page on the part | {"gone":true,"drawn":[0,0,false],"pressReachesPage":1,"reopened":[true,true,1]}
+chromium | frames of the fade, unpaused | [[[1,1,1],[16,1,1],[40,0.726,0.726],[48,0.391,0.391],[68,0.188,0.188],[82,0.084,0.084],[99,0.037,0.037],[115,0.015,0.015],[135,0.007,0.007],[150,0.001,0.001]],165,[[18,1,1],[22,1,1],[43,0.727,0.727],[60,0.391,0.391],[70,0.188,0.188],[87,0.084,0.084],[104,0.037,0.037],[120,0.015,0.015],[141,0.007,0.007],[153,0.001,0.001]],170]
+chromium | hidden during the fade | {"boxAfter":false,"reopened":[true,1,true]}
+chromium | layout changed during the fade | [[[0,0,1280,720],0.295],true,[[500,270,280,180],0.295],true]
+chromium | placed by inset and margin | [true,[984,16,280,180],1280]
+chromium | refused opening during the fade | {"r":["none",true,"",0.295,0.295,0.295,true,false],"ended":false}
+chromium | removed in its close listener | {"errors":[],"connected":false,"focus":true}
+chromium | scrim press during the fade reaches the page | {"clicks":1,"box":true,"scrim":0.295}
+chromium | scrolled long content, box and scrollTop during the fade, then after an opening | [[true,[360,56,560,608],500],500,true,[true,[0,0,1280,720],500],500,true]
+chromium | showModal() and close() in one task | {"gone":true,"closes":1,"shown":false,"focus":true}
+chromium | slotted endless animation | {"during":true,"gone":true,"ms":164}
+chromium | the outer dialog closes under a nested open one | {"during":[true,true,1],"after":[false,false,true],"re":[true,false]}
+firefox | Tab during the fade | {"seen":["button:after","body:OpenDi","button:Open","button:after"],"box":false}
+firefox | a menu open in the dialog that closes | {"opened":[true,1,1],"during":[true,0,1],"after":[true,0,1],"re":[false,0,0],"events":["beforetoggle:open","toggle:open","beforetoggle:closed","toggle:closed"]}
+firefox | a nested basic dialog and its full-screen one close together | {"during":[false,false],"gone":[true,true],"focus":"Open"}
+firefox | a never opened dialog | {"layerDisplay":"none","box":null}
+firefox | a select open in the dialog that closes | {"opened":[true,[true],[1]],"during":[false,[false],[0]],"after":[false,[false],[0]],"re":[false,[false],[0]],"events":[]}
+firefox | box in a scrolled page | [[false,[500,270,280,180],700,700],[false,[0,0,1280,720],700,700]]
+firefox | box under contain: strict; width: 50px; height: 50px | [[false,[500,270,280,180],null],true,[false,[0,0,1280,720],null],true]
+firefox | box under container-type: size; width: 90px; height: 90px | [[false,[500,270,280,180],null],true,[false,[0,0,1280,720],null],true]
+firefox | box under filter: blur(1px) | [[false,[500,270,280,180],null],true,[false,[0,0,1280,720],null],true]
+firefox | box under opacity: .5; overflow: hidden; width: 10px; height: 10px | [[false,[500,270,280,180],null],true,[false,[0,0,1280,720],null],true]
+firefox | box under perspective: 100px | [[false,[500,270,280,180],null],true,[false,[0,0,1280,720],null],true]
+firefox | box under transform: translateX(30px) scale(.8) | [[false,[500,270,280,180],null],true,[false,[0,0,1280,720],null],true]
+firefox | box under will-change: transform; direction: rtl | [[false,[500,270,280,180],null],true,[false,[0,0,1280,720],null],true]
+firefox | close() and showModal() in one task | {"now":[true,0,""],"later":[true,1,false,1],"focus":true,"gone":true,"closes":2}
+firefox | endless animation of the page on the part | {"gone":true,"drawn":[0,0,false],"pressReachesPage":1,"reopened":[true,true,1]}
+firefox | frames of the fade, unpaused | [[],0,[],0]
+firefox | hidden during the fade | {"boxAfter":false,"reopened":[true,1,true]}
+firefox | layout changed during the fade | [[null,0],true,[null,0],true]
+firefox | placed by inset and margin | [false,[984,16,280,180],1280]
+firefox | refused opening during the fade | {"r":["none",true,"",0,0,0,true,false],"ended":false}
+firefox | removed in its close listener | {"errors":[],"connected":false,"focus":true}
+firefox | scrim press during the fade reaches the page | {"clicks":1,"box":false,"scrim":0}
+firefox | scrolled long content, box and scrollTop during the fade, then after an opening | [[false,[360,56,560,608],0],500,true,[false,[0,0,1280,720],0],500,true]
+firefox | showModal() and close() in one task | {"gone":true,"closes":1,"shown":false,"focus":true}
+firefox | slotted endless animation | {"during":false,"gone":true,"ms":0}
+firefox | the outer dialog closes under a nested open one | {"during":[false,false,1],"after":[false,false,true],"re":[true,false]}
+webkit | Tab during the fade | {"seen":["button:after","body:OpenDi","button:Open","button:after"],"box":false}
+webkit | a menu open in the dialog that closes | {"opened":[true,1,1],"during":[true,0,1],"after":[true,0,1],"re":[false,0,0],"events":["beforetoggle:open","toggle:open"]}
+webkit | a nested basic dialog and its full-screen one close together | {"during":[false,false],"gone":[true,true],"focus":"Open"}
+webkit | a never opened dialog | {"layerDisplay":"none","box":null}
+webkit | a select open in the dialog that closes | {"opened":[true,[true],[1]],"during":[false,[false],[0]],"after":[false,[false],[0]],"re":[false,[false],[0]],"events":[]}
+webkit | box in a scrolled page | [[false,[500,270,280,180],700,700],[false,[0,0,1280,720],700,700]]
+webkit | box under contain: strict; width: 50px; height: 50px | [[false,[500,270,280,180],null],true,[false,[0,0,1280,720],null],true]
+webkit | box under container-type: size; width: 90px; height: 90px | [[false,[500,270,280,180],null],true,[false,[0,0,1280,720],null],true]
+webkit | box under filter: blur(1px) | [[false,[500,270,280,180],null],true,[false,[0,0,1280,720],null],true]
+webkit | box under opacity: .5; overflow: hidden; width: 10px; height: 10px | [[false,[500,270,280,180],null],true,[false,[0,0,1280,720],null],true]
+webkit | box under perspective: 100px | [[false,[500,270,280,180],null],true,[false,[0,0,1280,720],null],true]
+webkit | box under transform: translateX(30px) scale(.8) | [[false,[500,270,280,180],null],true,[false,[0,0,1280,720],null],true]
+webkit | box under will-change: transform; direction: rtl | [[false,[500,270,280,180],null],true,[false,[0,0,1280,720],null],true]
+webkit | close() and showModal() in one task | {"now":[true,0,""],"later":[true,1,false,1],"focus":true,"gone":true,"closes":2}
+webkit | endless animation of the page on the part | {"gone":true,"drawn":[0,0,false],"pressReachesPage":1,"reopened":[true,true,1]}
+webkit | frames of the fade, unpaused | [[],2,[],1]
+webkit | hidden during the fade | {"boxAfter":false,"reopened":[true,1,true]}
+webkit | layout changed during the fade | [[null,0],true,[null,0],true]
+webkit | placed by inset and margin | [false,[984,16,280,180],1280]
+webkit | refused opening during the fade | {"r":["none",true,"",0,0,0,true,false],"ended":false}
+webkit | removed in its close listener | {"errors":[],"connected":false,"focus":true}
+webkit | scrim press during the fade reaches the page | {"clicks":1,"box":false,"scrim":0}
+webkit | scrolled long content, box and scrollTop during the fade, then after an opening | [[false,[360,56,560,608],0],500,true,[false,[0,0,1280,720],0],500,true]
+webkit | showModal() and close() in one task | {"gone":true,"closes":1,"shown":false,"focus":true}
+webkit | slotted endless animation | {"during":false,"gone":true,"ms":0}
+webkit | the outer dialog closes under a nested open one | {"during":[false,false,1],"after":[false,false,true],"re":[true,false]}
+
+== endless.browser.test.ts, head
+chromium | endless animation for the open dialog alone | {"goneAfterMs":169,"opacity":0,"layerShown":false,"drawnAtCenter":[255,255,255],"fill":"rgb(232, 233, 222)"}
+chromium | endless pulse of opacity | {"goneAfterMs":"never in 3000","opacity":0.92,"layerShown":true,"drawnAtCenter":[233,234,223],"fill":"rgb(232, 233, 222)"}
+chromium | endless pulse of scale | {"goneAfterMs":"never in 3000","opacity":0,"layerShown":true,"drawnAtCenter":[255,255,255],"fill":"rgb(232, 233, 222)"}
+chromium | finite 1500ms animation, started at the opening | {"goneAfterMs":1163,"opacity":0,"layerShown":false,"drawnAtCenter":[255,255,255],"fill":"rgb(232, 233, 222)"}
+chromium | hidden during the fade, unpaused | {"during":true,"shownHidden":false,"back":[false,0],"end":false}
+chromium | mx-bottom-sheet, endless pulse of opacity, 1500 ms after close() | {"open":false,"box":1,"opacity":"0.900708"}
+firefox | endless animation for the open dialog alone | {"goneAfterMs":171,"opacity":0,"layerShown":false,"drawnAtCenter":[255,255,255],"fill":"rgb(232, 233, 222)"}
+firefox | endless pulse of opacity | {"goneAfterMs":"never in 3000","opacity":0.902,"layerShown":true,"drawnAtCenter":[234,235,225],"fill":"rgb(232, 233, 222)"}
+firefox | endless pulse of scale | {"goneAfterMs":"never in 3000","opacity":0,"layerShown":true,"drawnAtCenter":[255,255,255],"fill":"rgb(232, 233, 222)"}
+firefox | finite 1500ms animation, started at the opening | {"goneAfterMs":1150,"opacity":0,"layerShown":false,"drawnAtCenter":[255,255,255],"fill":"rgb(232, 233, 222)"}
+firefox | hidden during the fade, unpaused | {"during":true,"shownHidden":false,"back":[false,0],"end":false}
+firefox | mx-bottom-sheet, endless pulse of opacity, 1500 ms after close() | {"open":false,"box":1,"opacity":"0.900267"}
+webkit | endless animation for the open dialog alone | {"goneAfterMs":172,"opacity":0,"layerShown":false,"drawnAtCenter":[255,255,255],"fill":"rgb(232, 233, 222)"}
+webkit | endless pulse of opacity | {"goneAfterMs":"never in 3000","opacity":0.983,"layerShown":true,"drawnAtCenter":[234,235,225],"fill":"rgb(232, 233, 222)"}
+webkit | endless pulse of scale | {"goneAfterMs":"never in 3000","opacity":0,"layerShown":true,"drawnAtCenter":[255,255,255],"fill":"rgb(232, 233, 222)"}
+webkit | finite 1500ms animation, started at the opening | {"goneAfterMs":1127,"opacity":0,"layerShown":false,"drawnAtCenter":[255,255,255],"fill":"rgb(232, 233, 222)"}
+webkit | hidden during the fade, unpaused | {"during":true,"shownHidden":true,"back":[true,0],"end":false}
+webkit | mx-bottom-sheet, endless pulse of opacity, 1500 ms after close() | {"open":false,"box":1,"opacity":"0.900002"}
+
+== endless.browser.test.ts, old exit
+chromium | endless animation for the open dialog alone | {"goneAfterMs":155,"opacity":0,"layerShown":false,"drawnAtCenter":[255,255,255],"fill":"rgb(232, 233, 222)"}
+chromium | endless pulse of opacity | {"goneAfterMs":162,"opacity":0,"layerShown":false,"drawnAtCenter":[255,255,255],"fill":"rgb(232, 233, 222)"}
+chromium | endless pulse of scale | {"goneAfterMs":159,"opacity":0,"layerShown":false,"drawnAtCenter":[255,255,255],"fill":"rgb(232, 233, 222)"}
+chromium | finite 1500ms animation, started at the opening | {"goneAfterMs":151,"opacity":0,"layerShown":false,"drawnAtCenter":[255,255,255],"fill":"rgb(232, 233, 222)"}
+chromium | hidden during the fade, unpaused | {"during":true,"shownHidden":false,"back":[false,0],"end":false}
+chromium | mx-bottom-sheet, endless pulse of opacity, 1500 ms after close() | {"open":false,"box":1,"opacity":"0.900173"}
+firefox | endless animation for the open dialog alone | {"goneAfterMs":11,"opacity":0,"layerShown":false,"drawnAtCenter":[255,255,255],"fill":"rgb(232, 233, 222)"}
+firefox | endless pulse of opacity | {"goneAfterMs":2,"opacity":0,"layerShown":false,"drawnAtCenter":[255,255,255],"fill":"rgb(232, 233, 222)"}
+firefox | endless pulse of scale | {"goneAfterMs":8,"opacity":0,"layerShown":false,"drawnAtCenter":[255,255,255],"fill":"rgb(232, 233, 222)"}
+firefox | finite 1500ms animation, started at the opening | {"goneAfterMs":13,"opacity":0,"layerShown":false,"drawnAtCenter":[255,255,255],"fill":"rgb(232, 233, 222)"}
+firefox | hidden during the fade, unpaused | {"during":false,"shownHidden":false,"back":[false,0],"end":false}
+firefox | mx-bottom-sheet, endless pulse of opacity, 1500 ms after close() | {"open":false,"box":1,"opacity":"0.900145"}
+webkit | endless animation for the open dialog alone | {"goneAfterMs":6,"opacity":0,"layerShown":false,"drawnAtCenter":[255,255,255],"fill":"rgb(232, 233, 222)"}
+webkit | endless pulse of opacity | {"goneAfterMs":13,"opacity":0,"layerShown":false,"drawnAtCenter":[255,255,255],"fill":"rgb(232, 233, 222)"}
+webkit | endless pulse of scale | {"goneAfterMs":2,"opacity":0,"layerShown":false,"drawnAtCenter":[255,255,255],"fill":"rgb(232, 233, 222)"}
+webkit | finite 1500ms animation, started at the opening | {"goneAfterMs":0,"opacity":0,"layerShown":false,"drawnAtCenter":[255,255,255],"fill":"rgb(232, 233, 222)"}
+webkit | hidden during the fade, unpaused | {"during":false,"shownHidden":false,"back":[false,0],"end":false}
+webkit | mx-bottom-sheet, endless pulse of opacity, 1500 ms after close() | {"open":false,"box":1,"opacity":"0.900177"}
+
+== edges.browser.test.ts -t long, with the mutation m12_limits_open_only
+chromium | scrolled long content, box and scrollTop during the fade, then after an opening | [[false,[360,56,560,608],0],14,true,[true,[0,0,1280,720],500],500,true]
+firefox | scrolled long content, box and scrollTop during the fade, then after an opening | [[false,[360,56,560,608],0],0,false,[true,[0,0,1280,720],500],500,true]
+webkit | scrolled long content, box and scrollTop during the fade, then after an opening | [[false,[360,56,560,608],0],14,false,[true,[0,0,1280,720],500],500,true]

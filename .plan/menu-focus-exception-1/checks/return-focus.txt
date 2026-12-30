@@ -1,0 +1,558 @@
+Whether mx-menu can give focus back to the element that had it at the opening:
+readings by the architect, 2026-12-28, for #1170
+
+At 58ebc6642 with probes/return-focus.patch.txt, in Playwright's Chromium, Firefox and
+WebKit on Linux. The probe is probes/return-focus.browser.test.ts.txt, run from
+packages/material-x as tests/zz-menu-focus.browser.test.ts:
+
+  MX_TEST_ENGINES=<engine> aube exec vitest run -c vitest.config.ts --reporter=default \
+    --project 'browser*' tests/zz-menu-focus.browser.test.ts
+
+The patch isn't a design. It has six forms in one file, and the probe names one:
+
+  main    the menu as it is at 58ebc6642
+  claim   #1170's implementer's form: the relatedTarget of the focusin that the menu's own
+          focus() at the opening causes. At an item's click, before the page's listeners,
+          the menu focuses it, and two tasks later focuses the item again if the menu is
+          open and the element matches :focus-within
+  first   as claim, with two changes: the element is the relatedTarget of the first focusin
+          since the opening that comes from outside the menu, and the menu acts only when
+          it has focus itself
+  unread  as first, without the read of :focus-within
+  reopen  no reference: the menu closes before the page's listeners run, and opens again
+          when the click was cancelled
+  stale   as first, but an opening with nothing focused keeps the earlier opening's element
+
+"act" is the focused element once the dialog has closed, or after the case; "o" whether the
+dialog opened; "menu" and "open" whether the menu is open; "log" the button's focus events,
+the focus that the item's click listener finds, and the menu's events, up to the Escape
+that ends the case; "moved" how far the menu's box moved. In 10 and 13, each list is
+whether the tooltip is open, whether the menu is open, and the focused element.
+
+The forms main to reopen ran in one run of each engine. The lines after "second run" are
+of a later run, with the patch's lines for stale added.
+
+== chromium
+
+main | 1 dialog {Enter} listener {"o":true,"act":"body","menu":false}
+main | 1 dialog {Enter} task {"o":true,"act":"body","menu":false}
+main | 1 dialog {Enter} frame {"o":true,"act":"body","menu":false}
+main | 1 dialog {Enter} 20ms {"o":true,"act":"button#b","menu":false}
+main | 1 dialog   listener {"o":true,"act":"body","menu":false}
+main | 1 dialog   task {"o":true,"act":"body","menu":false}
+main | 1 dialog   frame {"o":true,"act":"body","menu":false}
+main | 1 dialog   20ms {"o":true,"act":"button#b","menu":false}
+main | 1 dialog press listener {"o":true,"act":"body","menu":false}
+main | 1 dialog press task {"o":true,"act":"body","menu":false}
+main | 1 dialog press frame {"o":true,"act":"body","menu":false}
+main | 1 dialog press 20ms {"o":true,"act":"button#b","menu":false}
+main | 1b opened by a press {"o":true,"act":"body"}
+main | 1c mx-dialog {"act":"body"}
+main | 2 mx-button {"o":true,"act":"body"}
+main | 3 a button in a host that delegates no focus {"dialog":"body","escape":"x-plain#b/button#in"}
+main | 4 cancel {Enter} {"act":"mx-menu-item#i","next":"mx-menu-item#j","open":true,"moved":0,"log":["in listener mx-menu-item#i","beforetoggle:closed","b:focus","toggle:closed"],"escape":"button#b"}
+main | 4 stop {Enter} {"act":"mx-menu-item#i","next":"mx-menu-item#j","open":true,"moved":0,"log":["in listener mx-menu-item#i","beforetoggle:closed","b:focus","toggle:closed"],"escape":"button#b"}
+main | 4 cancel   {"act":"mx-menu-item#i","next":"mx-menu-item#j","open":true,"moved":0,"log":["in listener mx-menu-item#i","beforetoggle:closed","b:focus","toggle:closed"],"escape":"button#b"}
+main | 4 stop   {"act":"mx-menu-item#i","next":"mx-menu-item#j","open":true,"moved":0,"log":["in listener mx-menu-item#i","beforetoggle:closed","b:focus","toggle:closed"],"escape":"button#b"}
+main | 4 cancel press {"act":"mx-menu-item#i","next":"mx-menu-item#j","open":true,"moved":0,"log":["in listener mx-menu-item#i","beforetoggle:closed","b:focus","toggle:closed"],"escape":"button#b"}
+main | 4 stop press {"act":"mx-menu-item#i","next":"mx-menu-item#j","open":true,"moved":0,"log":["in listener mx-menu-item#i","beforetoggle:closed","b:focus","toggle:closed"],"escape":"button#b"}
+main | 5 a listener focuses a field and cancels {"act":"input#x","menu":true}
+main | 5b a listener focuses a field {"act":"input#x","menu":false}
+main | 6 autofocus on the second item {"at":"mx-menu-item#i","o":true,"act":"body"}
+main | 7 a page focuses the second item after showPopover {"at":"mx-menu-item#i","o":true,"act":"body"}
+main | 8 the second opening has nothing focused {"before":"body","act":"body"}
+main | 9 a script clicks an item, focus in a field {"o":true,"act":"input#x"}
+main | 9b the same, cancelled {"act":"input#x","menu":true}
+main | 10 a tooltip around the button {"before":false,"cancelled":[false,true,"mx-menu-item#i"],"later":[false,true],"chosen":[true,false,"button#b"],"dialog":[false,false,true],"after":[false,"body"]}
+main | 11 a listener closes the menu itself {"act":"button#b"}
+main | 12 the button is disabled by then, cancelled {"act":"mx-menu-item#i","menu":true}
+claim | 1 dialog {Enter} listener {"o":true,"act":"button#b","menu":false}
+claim | 1 dialog {Enter} task {"o":true,"act":"button#b","menu":false}
+claim | 1 dialog {Enter} frame {"o":true,"act":"button#b","menu":false}
+claim | 1 dialog {Enter} 20ms {"o":true,"act":"button#b","menu":false}
+claim | 1 dialog   listener {"o":true,"act":"button#b","menu":false}
+claim | 1 dialog   task {"o":true,"act":"button#b","menu":false}
+claim | 1 dialog   frame {"o":true,"act":"button#b","menu":false}
+claim | 1 dialog   20ms {"o":true,"act":"button#b","menu":false}
+claim | 1 dialog press listener {"o":true,"act":"button#b","menu":false}
+claim | 1 dialog press task {"o":true,"act":"button#b","menu":false}
+claim | 1 dialog press frame {"o":true,"act":"button#b","menu":false}
+claim | 1 dialog press 20ms {"o":true,"act":"button#b","menu":false}
+claim | 1b opened by a press {"o":true,"act":"button#b"}
+claim | 1c mx-dialog {"act":"button#b"}
+claim | 2 mx-button {"o":true,"act":"mx-button#b/button"}
+claim | 3 a button in a host that delegates no focus {"dialog":"body","escape":"x-plain#b/button#in"}
+claim | 4 cancel {Enter} {"act":"mx-menu-item#i","next":"mx-menu-item#j","open":true,"moved":0,"log":["b:focus","in listener button#b","beforetoggle:closed","b:focus","toggle:closed"],"escape":"button#b"}
+claim | 4 stop {Enter} {"act":"mx-menu-item#i","next":"mx-menu-item#j","open":true,"moved":0,"log":["b:focus","in listener button#b","beforetoggle:closed","b:focus","toggle:closed"],"escape":"button#b"}
+claim | 4 cancel   {"act":"mx-menu-item#i","next":"mx-menu-item#j","open":true,"moved":0,"log":["b:focus","in listener button#b","beforetoggle:closed","b:focus","toggle:closed"],"escape":"button#b"}
+claim | 4 stop   {"act":"mx-menu-item#i","next":"mx-menu-item#j","open":true,"moved":0,"log":["b:focus","in listener button#b","beforetoggle:closed","b:focus","toggle:closed"],"escape":"button#b"}
+claim | 4 cancel press {"act":"mx-menu-item#i","next":"mx-menu-item#j","open":true,"moved":0,"log":["b:focus","in listener button#b","beforetoggle:closed","b:focus","toggle:closed"],"escape":"button#b"}
+claim | 4 stop press {"act":"mx-menu-item#i","next":"mx-menu-item#j","open":true,"moved":0,"log":["b:focus","in listener button#b","beforetoggle:closed","b:focus","toggle:closed"],"escape":"button#b"}
+claim | 5 a listener focuses a field and cancels {"act":"input#x","menu":true}
+claim | 5b a listener focuses a field {"act":"input#x","menu":false}
+claim | 6 autofocus on the second item {"at":"mx-menu-item#i","o":true,"act":"body"}
+claim | 7 a page focuses the second item after showPopover {"at":"mx-menu-item#i","o":true,"act":"body"}
+claim | 8 the second opening has nothing focused {"before":"body","act":"body"}
+claim | 9 a script clicks an item, focus in a field {"o":true,"act":"button#b"}
+claim | 9b the same, cancelled {"act":"mx-menu-item#i","menu":true}
+claim | 10 a tooltip around the button {"before":false,"cancelled":[true,true,"mx-menu-item#i"],"later":[false,true],"chosen":[true,false,"button#b"],"dialog":[false,false,true],"after":[true,"button#b"]}
+claim | 11 a listener closes the menu itself {"act":"button#b"}
+claim | 12 the button is disabled by then, cancelled {"act":"mx-menu-item#i","menu":true}
+first | 1 dialog {Enter} listener {"o":true,"act":"button#b","menu":false}
+first | 1 dialog {Enter} task {"o":true,"act":"button#b","menu":false}
+first | 1 dialog {Enter} frame {"o":true,"act":"button#b","menu":false}
+first | 1 dialog {Enter} 20ms {"o":true,"act":"button#b","menu":false}
+first | 1 dialog   listener {"o":true,"act":"button#b","menu":false}
+first | 1 dialog   task {"o":true,"act":"button#b","menu":false}
+first | 1 dialog   frame {"o":true,"act":"button#b","menu":false}
+first | 1 dialog   20ms {"o":true,"act":"button#b","menu":false}
+first | 1 dialog press listener {"o":true,"act":"button#b","menu":false}
+first | 1 dialog press task {"o":true,"act":"button#b","menu":false}
+first | 1 dialog press frame {"o":true,"act":"button#b","menu":false}
+first | 1 dialog press 20ms {"o":true,"act":"button#b","menu":false}
+first | 1b opened by a press {"o":true,"act":"button#b"}
+first | 1c mx-dialog {"act":"button#b"}
+first | 2 mx-button {"o":true,"act":"mx-button#b/button"}
+first | 3 a button in a host that delegates no focus {"dialog":"body","escape":"x-plain#b/button#in"}
+first | 4 cancel {Enter} {"act":"mx-menu-item#i","next":"mx-menu-item#j","open":true,"moved":0,"log":["b:focus","in listener button#b","beforetoggle:closed","b:focus","toggle:closed"],"escape":"button#b"}
+first | 4 stop {Enter} {"act":"mx-menu-item#i","next":"mx-menu-item#j","open":true,"moved":0,"log":["b:focus","in listener button#b","beforetoggle:closed","b:focus","toggle:closed"],"escape":"button#b"}
+first | 4 cancel   {"act":"mx-menu-item#i","next":"mx-menu-item#j","open":true,"moved":0,"log":["b:focus","in listener button#b","beforetoggle:closed","b:focus","toggle:closed"],"escape":"button#b"}
+first | 4 stop   {"act":"mx-menu-item#i","next":"mx-menu-item#j","open":true,"moved":0,"log":["b:focus","in listener button#b","beforetoggle:closed","b:focus","toggle:closed"],"escape":"button#b"}
+first | 4 cancel press {"act":"mx-menu-item#i","next":"mx-menu-item#j","open":true,"moved":0,"log":["b:focus","in listener button#b","beforetoggle:closed","b:focus","toggle:closed"],"escape":"button#b"}
+first | 4 stop press {"act":"mx-menu-item#i","next":"mx-menu-item#j","open":true,"moved":0,"log":["b:focus","in listener button#b","beforetoggle:closed","b:focus","toggle:closed"],"escape":"button#b"}
+first | 5 a listener focuses a field and cancels {"act":"input#x","menu":true}
+first | 5b a listener focuses a field {"act":"input#x","menu":false}
+first | 6 autofocus on the second item {"at":"mx-menu-item#i","o":true,"act":"button#b"}
+first | 7 a page focuses the second item after showPopover {"at":"mx-menu-item#i","o":true,"act":"button#b"}
+first | 8 the second opening has nothing focused {"before":"body","act":"body"}
+first | 9 a script clicks an item, focus in a field {"o":true,"act":"input#x"}
+first | 9b the same, cancelled {"act":"input#x","menu":true}
+first | 10 a tooltip around the button {"before":false,"cancelled":[true,true,"mx-menu-item#i"],"later":[false,true],"chosen":[true,false,"button#b"],"dialog":[false,false,true],"after":[true,"button#b"]}
+first | 11 a listener closes the menu itself {"act":"button#b"}
+first | 12 the button is disabled by then, cancelled {"act":"mx-menu-item#i","menu":true}
+unread | 1 dialog {Enter} listener {"o":true,"act":"button#b","menu":false}
+unread | 1 dialog {Enter} task {"o":true,"act":"button#b","menu":false}
+unread | 1 dialog {Enter} frame {"o":true,"act":"button#b","menu":false}
+unread | 1 dialog {Enter} 20ms {"o":true,"act":"button#b","menu":false}
+unread | 1 dialog   listener {"o":true,"act":"button#b","menu":false}
+unread | 1 dialog   task {"o":true,"act":"button#b","menu":false}
+unread | 1 dialog   frame {"o":true,"act":"button#b","menu":false}
+unread | 1 dialog   20ms {"o":true,"act":"button#b","menu":false}
+unread | 1 dialog press listener {"o":true,"act":"button#b","menu":false}
+unread | 1 dialog press task {"o":true,"act":"button#b","menu":false}
+unread | 1 dialog press frame {"o":true,"act":"button#b","menu":false}
+unread | 1 dialog press 20ms {"o":true,"act":"button#b","menu":false}
+unread | 1b opened by a press {"o":true,"act":"button#b"}
+unread | 1c mx-dialog {"act":"button#b"}
+unread | 2 mx-button {"o":true,"act":"mx-button#b/button"}
+unread | 3 a button in a host that delegates no focus {"dialog":"body","escape":"x-plain#b/button#in"}
+unread | 4 cancel {Enter} {"act":"mx-menu-item#i","next":"mx-menu-item#j","open":true,"moved":0,"log":["b:focus","in listener button#b","beforetoggle:closed","b:focus","toggle:closed"],"escape":"button#b"}
+unread | 4 stop {Enter} {"act":"mx-menu-item#i","next":"mx-menu-item#j","open":true,"moved":0,"log":["b:focus","in listener button#b","beforetoggle:closed","b:focus","toggle:closed"],"escape":"button#b"}
+unread | 4 cancel   {"act":"mx-menu-item#i","next":"mx-menu-item#j","open":true,"moved":0,"log":["b:focus","in listener button#b","beforetoggle:closed","b:focus","toggle:closed"],"escape":"button#b"}
+unread | 4 stop   {"act":"mx-menu-item#i","next":"mx-menu-item#j","open":true,"moved":0,"log":["b:focus","in listener button#b","beforetoggle:closed","b:focus","toggle:closed"],"escape":"button#b"}
+unread | 4 cancel press {"act":"mx-menu-item#i","next":"mx-menu-item#j","open":true,"moved":0,"log":["b:focus","in listener button#b","beforetoggle:closed","b:focus","toggle:closed"],"escape":"button#b"}
+unread | 4 stop press {"act":"mx-menu-item#i","next":"mx-menu-item#j","open":true,"moved":0,"log":["b:focus","in listener button#b","beforetoggle:closed","b:focus","toggle:closed"],"escape":"button#b"}
+unread | 5 a listener focuses a field and cancels {"act":"mx-menu-item#i","menu":true}
+unread | 5b a listener focuses a field {"act":"input#x","menu":false}
+unread | 6 autofocus on the second item {"at":"mx-menu-item#i","o":true,"act":"button#b"}
+unread | 7 a page focuses the second item after showPopover {"at":"mx-menu-item#i","o":true,"act":"button#b"}
+unread | 8 the second opening has nothing focused {"before":"body","act":"body"}
+unread | 9 a script clicks an item, focus in a field {"o":true,"act":"input#x"}
+unread | 9b the same, cancelled {"act":"input#x","menu":true}
+unread | 10 a tooltip around the button {"before":false,"cancelled":[true,true,"mx-menu-item#i"],"later":[false,true],"chosen":[true,false,"button#b"],"dialog":[false,false,true],"after":[true,"button#b"]}
+unread | 11 a listener closes the menu itself {"act":"button#b"}
+unread | 12 the button is disabled by then, cancelled {"act":"mx-menu-item#i","menu":true}
+reopen | 1 dialog {Enter} listener {"o":true,"act":"button#b","menu":false}
+reopen | 1 dialog {Enter} task {"o":true,"act":"button#b","menu":false}
+reopen | 1 dialog {Enter} frame {"o":true,"act":"button#b","menu":false}
+reopen | 1 dialog {Enter} 20ms {"o":true,"act":"button#b","menu":false}
+reopen | 1 dialog   listener {"o":true,"act":"button#b","menu":false}
+reopen | 1 dialog   task {"o":true,"act":"button#b","menu":false}
+reopen | 1 dialog   frame {"o":true,"act":"button#b","menu":false}
+reopen | 1 dialog   20ms {"o":true,"act":"button#b","menu":false}
+reopen | 1 dialog press listener {"o":true,"act":"button#b","menu":false}
+reopen | 1 dialog press task {"o":true,"act":"button#b","menu":false}
+reopen | 1 dialog press frame {"o":true,"act":"button#b","menu":false}
+reopen | 1 dialog press 20ms {"o":true,"act":"button#b","menu":false}
+reopen | 1b opened by a press {"o":true,"act":"button#b"}
+reopen | 1c mx-dialog {"act":"button#b"}
+reopen | 2 mx-button {"o":true,"act":"mx-button#b/button"}
+reopen | 3 a button in a host that delegates no focus {"dialog":"x-plain#b/button#in","escape":"x-plain#b/button#in"}
+reopen | 4 cancel {Enter} {"act":"mx-menu-item#i","next":"mx-menu-item#j","open":true,"moved":-45,"log":["beforetoggle:closed","b:focus","in listener button#b","toggle:closed","beforetoggle:open","toggle:open","beforetoggle:closed","b:focus","toggle:closed"],"escape":"button#b"}
+reopen | 4 stop {Enter} {"act":"button#b","next":"button#b","open":false,"moved":0,"log":["beforetoggle:closed","b:focus","in listener button#b","toggle:closed"],"escape":"button#b"}
+reopen | 4 cancel   {"act":"mx-menu-item#i","next":"mx-menu-item#j","open":true,"moved":-21,"log":["beforetoggle:closed","b:focus","in listener button#b","toggle:closed","beforetoggle:open","toggle:open","beforetoggle:closed","b:focus","toggle:closed"],"escape":"button#b"}
+reopen | 4 stop   {"act":"button#b","next":"button#b","open":false,"moved":0,"log":["beforetoggle:closed","b:focus","in listener button#b","toggle:closed"],"escape":"button#b"}
+reopen | 4 cancel press {"act":"mx-menu-item#i","next":"mx-menu-item#j","open":true,"moved":-45,"log":["beforetoggle:closed","b:focus","in listener button#b","toggle:closed","beforetoggle:open","toggle:open","beforetoggle:closed","b:focus","toggle:closed"],"escape":"button#b"}
+reopen | 4 stop press {"act":"button#b","next":"button#b","open":false,"moved":0,"log":["beforetoggle:closed","b:focus","in listener button#b","toggle:closed"],"escape":"button#b"}
+reopen | 5 a listener focuses a field and cancels {"act":"mx-menu-item#i","menu":true}
+reopen | 5b a listener focuses a field {"act":"input#x","menu":false}
+reopen | 6 autofocus on the second item {"at":"mx-menu-item#i","o":true,"act":"button#b"}
+reopen | 7 a page focuses the second item after showPopover {"at":"mx-menu-item#i","o":true,"act":"button#b"}
+reopen | 8 the second opening has nothing focused {"before":"body","act":"body"}
+reopen | 9 a script clicks an item, focus in a field {"o":true,"act":"input#x"}
+reopen | 9b the same, cancelled {"act":"mx-menu-item#i","menu":true}
+reopen | 10 a tooltip around the button {"before":false,"cancelled":[false,true,"mx-menu-item#i"],"later":[false,true],"chosen":[true,false,"button#b"],"dialog":[false,false,true],"after":[true,"button#b"]}
+reopen | 11 a listener closes the menu itself {"act":"button#b"}
+reopen | 12 the button is disabled by then, cancelled {"act":"mx-menu-item#i","menu":true}
+
+second run
+
+main | 8 the second opening has nothing focused {"before":"body","act":"body"}
+main | 13 a tooltip around the button, opened, cancelled by {Enter}, then Escape twice {"cancelled":[false,true,"mx-menu-item#i"],"escape":[true,false,"button#b"],"escape2":[false,false,"button#b"]}
+main | 13 a tooltip around the button, opened, cancelled by press, then Escape twice {"cancelled":[false,true,"mx-menu-item#i"],"escape":[true,false,"button#b"],"escape2":[false,false,"button#b"]}
+first | 8 the second opening has nothing focused {"before":"body","act":"body"}
+first | 13 a tooltip around the button, opened, cancelled by {Enter}, then Escape twice {"cancelled":[true,true,"mx-menu-item#i"],"escape":[false,true,"mx-menu-item#i"],"escape2":[true,false,"button#b"]}
+first | 13 a tooltip around the button, opened, cancelled by press, then Escape twice {"cancelled":[false,true,"mx-menu-item#i"],"escape":[true,false,"button#b"],"escape2":[false,false,"button#b"]}
+stale | 8 the second opening has nothing focused {"before":"body","act":"button#b"}
+stale | 13 a tooltip around the button, opened, cancelled by {Enter}, then Escape twice {"cancelled":[true,true,"mx-menu-item#i"],"escape":[false,true,"mx-menu-item#i"],"escape2":[true,false,"button#b"]}
+stale | 13 a tooltip around the button, opened, cancelled by press, then Escape twice {"cancelled":[false,true,"mx-menu-item#i"],"escape":[true,false,"button#b"],"escape2":[false,false,"button#b"]}
+
+== firefox
+
+main | 1 dialog {Enter} listener {"o":true,"act":"body","menu":false}
+main | 1 dialog {Enter} task {"o":true,"act":"body","menu":false}
+main | 1 dialog {Enter} frame {"o":true,"act":"button#b","menu":false}
+main | 1 dialog {Enter} 20ms {"o":true,"act":"button#b","menu":false}
+main | 1 dialog   listener {"o":true,"act":"body","menu":false}
+main | 1 dialog   task {"o":true,"act":"body","menu":false}
+main | 1 dialog   frame {"o":true,"act":"body","menu":false}
+main | 1 dialog   20ms {"o":true,"act":"button#b","menu":false}
+main | 1 dialog press listener {"o":true,"act":"body","menu":false}
+main | 1 dialog press task {"o":true,"act":"body","menu":false}
+main | 1 dialog press frame {"o":true,"act":"body","menu":false}
+main | 1 dialog press 20ms {"o":true,"act":"button#b","menu":false}
+main | 1b opened by a press {"o":true,"act":"body"}
+main | 1c mx-dialog {"act":"body"}
+main | 2 mx-button {"o":true,"act":"body"}
+main | 3 a button in a host that delegates no focus {"dialog":"body","escape":"x-plain#b/button#in"}
+main | 4 cancel {Enter} {"act":"mx-menu-item#i","next":"mx-menu-item#j","open":true,"moved":0,"log":["in listener mx-menu-item#i","beforetoggle:closed","b:focus","toggle:closed"],"escape":"button#b"}
+main | 4 stop {Enter} {"act":"mx-menu-item#i","next":"mx-menu-item#j","open":true,"moved":0,"log":["in listener mx-menu-item#i","beforetoggle:closed","b:focus","toggle:closed"],"escape":"button#b"}
+main | 4 cancel   {"act":"mx-menu-item#i","next":"mx-menu-item#j","open":true,"moved":0,"log":["in listener mx-menu-item#i","beforetoggle:closed","b:focus","toggle:closed"],"escape":"button#b"}
+main | 4 stop   {"act":"mx-menu-item#i","next":"mx-menu-item#j","open":true,"moved":0,"log":["in listener mx-menu-item#i","beforetoggle:closed","b:focus","toggle:closed"],"escape":"button#b"}
+main | 4 cancel press {"act":"mx-menu-item#i","next":"mx-menu-item#j","open":true,"moved":0,"log":["in listener mx-menu-item#i","beforetoggle:closed","b:focus","toggle:closed"],"escape":"button#b"}
+main | 4 stop press {"act":"mx-menu-item#i","next":"mx-menu-item#j","open":true,"moved":0,"log":["in listener mx-menu-item#i","beforetoggle:closed","b:focus","toggle:closed"],"escape":"button#b"}
+main | 5 a listener focuses a field and cancels {"act":"input#x","menu":true}
+main | 5b a listener focuses a field {"act":"input#x","menu":false}
+main | 6 autofocus on the second item {"at":"mx-menu-item#i","o":true,"act":"body"}
+main | 7 a page focuses the second item after showPopover {"at":"mx-menu-item#i","o":true,"act":"body"}
+main | 8 the second opening has nothing focused {"before":"body","act":"body"}
+main | 9 a script clicks an item, focus in a field {"o":true,"act":"input#x"}
+main | 9b the same, cancelled {"act":"input#x","menu":true}
+main | 10 a tooltip around the button {"before":false,"cancelled":[false,true,"mx-menu-item#i"],"later":[false,true],"chosen":[true,false,"button#b"],"dialog":[false,false,true],"after":[false,"body"]}
+main | 11 a listener closes the menu itself {"act":"button#b"}
+main | 12 the button is disabled by then, cancelled {"act":"mx-menu-item#i","menu":true}
+claim | 1 dialog {Enter} listener {"o":true,"act":"button#b","menu":false}
+claim | 1 dialog {Enter} task {"o":true,"act":"button#b","menu":false}
+claim | 1 dialog {Enter} frame {"o":true,"act":"button#b","menu":false}
+claim | 1 dialog {Enter} 20ms {"o":true,"act":"button#b","menu":false}
+claim | 1 dialog   listener {"o":true,"act":"button#b","menu":false}
+claim | 1 dialog   task {"o":true,"act":"button#b","menu":false}
+claim | 1 dialog   frame {"o":true,"act":"button#b","menu":false}
+claim | 1 dialog   20ms {"o":true,"act":"button#b","menu":false}
+claim | 1 dialog press listener {"o":true,"act":"button#b","menu":false}
+claim | 1 dialog press task {"o":true,"act":"button#b","menu":false}
+claim | 1 dialog press frame {"o":true,"act":"button#b","menu":false}
+claim | 1 dialog press 20ms {"o":true,"act":"button#b","menu":false}
+claim | 1b opened by a press {"o":true,"act":"button#b"}
+claim | 1c mx-dialog {"act":"button#b"}
+claim | 2 mx-button {"o":true,"act":"mx-button#b/button"}
+claim | 3 a button in a host that delegates no focus {"dialog":"body","escape":"x-plain#b/button#in"}
+claim | 4 cancel {Enter} {"act":"mx-menu-item#i","next":"mx-menu-item#j","open":true,"moved":0,"log":["b:focus","in listener button#b","beforetoggle:closed","b:focus","toggle:closed"],"escape":"button#b"}
+claim | 4 stop {Enter} {"act":"mx-menu-item#i","next":"mx-menu-item#j","open":true,"moved":0,"log":["b:focus","in listener button#b","beforetoggle:closed","b:focus","toggle:closed"],"escape":"button#b"}
+claim | 4 cancel   {"act":"mx-menu-item#i","next":"mx-menu-item#j","open":true,"moved":0,"log":["b:focus","in listener button#b","beforetoggle:closed","b:focus","toggle:closed"],"escape":"button#b"}
+claim | 4 stop   {"act":"mx-menu-item#i","next":"mx-menu-item#j","open":true,"moved":0,"log":["b:focus","in listener button#b","beforetoggle:closed","b:focus","toggle:closed"],"escape":"button#b"}
+claim | 4 cancel press {"act":"mx-menu-item#i","next":"mx-menu-item#j","open":true,"moved":0,"log":["b:focus","in listener button#b","beforetoggle:closed","b:focus","toggle:closed"],"escape":"button#b"}
+claim | 4 stop press {"act":"mx-menu-item#i","next":"mx-menu-item#j","open":true,"moved":0,"log":["b:focus","in listener button#b","beforetoggle:closed","b:focus","toggle:closed"],"escape":"button#b"}
+claim | 5 a listener focuses a field and cancels {"act":"input#x","menu":true}
+claim | 5b a listener focuses a field {"act":"input#x","menu":false}
+claim | 6 autofocus on the second item {"at":"mx-menu-item#i","o":true,"act":"body"}
+claim | 7 a page focuses the second item after showPopover {"at":"mx-menu-item#i","o":true,"act":"body"}
+claim | 8 the second opening has nothing focused {"before":"body","act":"body"}
+claim | 9 a script clicks an item, focus in a field {"o":true,"act":"button#b"}
+claim | 9b the same, cancelled {"act":"mx-menu-item#i","menu":true}
+claim | 10 a tooltip around the button {"before":false,"cancelled":[true,true,"mx-menu-item#i"],"later":[false,true],"chosen":[true,false,"button#b"],"dialog":[false,false,true],"after":[true,"button#b"]}
+claim | 11 a listener closes the menu itself {"act":"button#b"}
+claim | 12 the button is disabled by then, cancelled {"act":"mx-menu-item#i","menu":true}
+first | 1 dialog {Enter} listener {"o":true,"act":"button#b","menu":false}
+first | 1 dialog {Enter} task {"o":true,"act":"button#b","menu":false}
+first | 1 dialog {Enter} frame {"o":true,"act":"button#b","menu":false}
+first | 1 dialog {Enter} 20ms {"o":true,"act":"button#b","menu":false}
+first | 1 dialog   listener {"o":true,"act":"button#b","menu":false}
+first | 1 dialog   task {"o":true,"act":"button#b","menu":false}
+first | 1 dialog   frame {"o":true,"act":"button#b","menu":false}
+first | 1 dialog   20ms {"o":true,"act":"button#b","menu":false}
+first | 1 dialog press listener {"o":true,"act":"button#b","menu":false}
+first | 1 dialog press task {"o":true,"act":"button#b","menu":false}
+first | 1 dialog press frame {"o":true,"act":"button#b","menu":false}
+first | 1 dialog press 20ms {"o":true,"act":"button#b","menu":false}
+first | 1b opened by a press {"o":true,"act":"button#b"}
+first | 1c mx-dialog {"act":"button#b"}
+first | 2 mx-button {"o":true,"act":"mx-button#b/button"}
+first | 3 a button in a host that delegates no focus {"dialog":"body","escape":"x-plain#b/button#in"}
+first | 4 cancel {Enter} {"act":"mx-menu-item#i","next":"mx-menu-item#j","open":true,"moved":0,"log":["b:focus","in listener button#b","beforetoggle:closed","b:focus","toggle:closed"],"escape":"button#b"}
+first | 4 stop {Enter} {"act":"mx-menu-item#i","next":"mx-menu-item#j","open":true,"moved":0,"log":["b:focus","in listener button#b","beforetoggle:closed","b:focus","toggle:closed"],"escape":"button#b"}
+first | 4 cancel   {"act":"mx-menu-item#i","next":"mx-menu-item#j","open":true,"moved":0,"log":["b:focus","in listener button#b","beforetoggle:closed","b:focus","toggle:closed"],"escape":"button#b"}
+first | 4 stop   {"act":"mx-menu-item#i","next":"mx-menu-item#j","open":true,"moved":0,"log":["b:focus","in listener button#b","beforetoggle:closed","b:focus","toggle:closed"],"escape":"button#b"}
+first | 4 cancel press {"act":"mx-menu-item#i","next":"mx-menu-item#j","open":true,"moved":0,"log":["b:focus","in listener button#b","beforetoggle:closed","b:focus","toggle:closed"],"escape":"button#b"}
+first | 4 stop press {"act":"mx-menu-item#i","next":"mx-menu-item#j","open":true,"moved":0,"log":["b:focus","in listener button#b","beforetoggle:closed","b:focus","toggle:closed"],"escape":"button#b"}
+first | 5 a listener focuses a field and cancels {"act":"input#x","menu":true}
+first | 5b a listener focuses a field {"act":"input#x","menu":false}
+first | 6 autofocus on the second item {"at":"mx-menu-item#i","o":true,"act":"button#b"}
+first | 7 a page focuses the second item after showPopover {"at":"mx-menu-item#i","o":true,"act":"button#b"}
+first | 8 the second opening has nothing focused {"before":"body","act":"body"}
+first | 9 a script clicks an item, focus in a field {"o":true,"act":"input#x"}
+first | 9b the same, cancelled {"act":"input#x","menu":true}
+first | 10 a tooltip around the button {"before":false,"cancelled":[true,true,"mx-menu-item#i"],"later":[false,true],"chosen":[true,false,"button#b"],"dialog":[false,false,true],"after":[true,"button#b"]}
+first | 11 a listener closes the menu itself {"act":"button#b"}
+first | 12 the button is disabled by then, cancelled {"act":"mx-menu-item#i","menu":true}
+unread | 1 dialog {Enter} listener {"o":true,"act":"button#b","menu":false}
+unread | 1 dialog {Enter} task {"o":true,"act":"button#b","menu":false}
+unread | 1 dialog {Enter} frame {"o":true,"act":"button#b","menu":false}
+unread | 1 dialog {Enter} 20ms {"o":true,"act":"button#b","menu":false}
+unread | 1 dialog   listener {"o":true,"act":"button#b","menu":false}
+unread | 1 dialog   task {"o":true,"act":"button#b","menu":false}
+unread | 1 dialog   frame {"o":true,"act":"button#b","menu":false}
+unread | 1 dialog   20ms {"o":true,"act":"button#b","menu":false}
+unread | 1 dialog press listener {"o":true,"act":"button#b","menu":false}
+unread | 1 dialog press task {"o":true,"act":"button#b","menu":false}
+unread | 1 dialog press frame {"o":true,"act":"button#b","menu":false}
+unread | 1 dialog press 20ms {"o":true,"act":"button#b","menu":false}
+unread | 1b opened by a press {"o":true,"act":"button#b"}
+unread | 1c mx-dialog {"act":"button#b"}
+unread | 2 mx-button {"o":true,"act":"mx-button#b/button"}
+unread | 3 a button in a host that delegates no focus {"dialog":"body","escape":"x-plain#b/button#in"}
+unread | 4 cancel {Enter} {"act":"mx-menu-item#i","next":"mx-menu-item#j","open":true,"moved":0,"log":["b:focus","in listener button#b","beforetoggle:closed","b:focus","toggle:closed"],"escape":"button#b"}
+unread | 4 stop {Enter} {"act":"mx-menu-item#i","next":"mx-menu-item#j","open":true,"moved":0,"log":["b:focus","in listener button#b","beforetoggle:closed","b:focus","toggle:closed"],"escape":"button#b"}
+unread | 4 cancel   {"act":"mx-menu-item#i","next":"mx-menu-item#j","open":true,"moved":0,"log":["b:focus","in listener button#b","beforetoggle:closed","b:focus","toggle:closed"],"escape":"button#b"}
+unread | 4 stop   {"act":"mx-menu-item#i","next":"mx-menu-item#j","open":true,"moved":0,"log":["b:focus","in listener button#b","beforetoggle:closed","b:focus","toggle:closed"],"escape":"button#b"}
+unread | 4 cancel press {"act":"mx-menu-item#i","next":"mx-menu-item#j","open":true,"moved":0,"log":["b:focus","in listener button#b","beforetoggle:closed","b:focus","toggle:closed"],"escape":"button#b"}
+unread | 4 stop press {"act":"mx-menu-item#i","next":"mx-menu-item#j","open":true,"moved":0,"log":["b:focus","in listener button#b","beforetoggle:closed","b:focus","toggle:closed"],"escape":"button#b"}
+unread | 5 a listener focuses a field and cancels {"act":"mx-menu-item#i","menu":true}
+unread | 5b a listener focuses a field {"act":"input#x","menu":false}
+unread | 6 autofocus on the second item {"at":"mx-menu-item#i","o":true,"act":"button#b"}
+unread | 7 a page focuses the second item after showPopover {"at":"mx-menu-item#i","o":true,"act":"button#b"}
+unread | 8 the second opening has nothing focused {"before":"body","act":"body"}
+unread | 9 a script clicks an item, focus in a field {"o":true,"act":"input#x"}
+unread | 9b the same, cancelled {"act":"input#x","menu":true}
+unread | 10 a tooltip around the button {"before":false,"cancelled":[true,true,"mx-menu-item#i"],"later":[false,true],"chosen":[true,false,"button#b"],"dialog":[false,false,true],"after":[true,"button#b"]}
+unread | 11 a listener closes the menu itself {"act":"button#b"}
+unread | 12 the button is disabled by then, cancelled {"act":"mx-menu-item#i","menu":true}
+reopen | 1 dialog {Enter} listener {"o":true,"act":"button#b","menu":false}
+reopen | 1 dialog {Enter} task {"o":true,"act":"button#b","menu":false}
+reopen | 1 dialog {Enter} frame {"o":true,"act":"button#b","menu":false}
+reopen | 1 dialog {Enter} 20ms {"o":true,"act":"button#b","menu":false}
+reopen | 1 dialog   listener {"o":true,"act":"button#b","menu":false}
+reopen | 1 dialog   task {"o":true,"act":"button#b","menu":false}
+reopen | 1 dialog   frame {"o":true,"act":"button#b","menu":false}
+reopen | 1 dialog   20ms {"o":true,"act":"button#b","menu":false}
+reopen | 1 dialog press listener {"o":true,"act":"button#b","menu":false}
+reopen | 1 dialog press task {"o":true,"act":"button#b","menu":false}
+reopen | 1 dialog press frame {"o":true,"act":"button#b","menu":false}
+reopen | 1 dialog press 20ms {"o":true,"act":"button#b","menu":false}
+reopen | 1b opened by a press {"o":true,"act":"button#b"}
+reopen | 1c mx-dialog {"act":"button#b"}
+reopen | 2 mx-button {"o":true,"act":"mx-button#b/button"}
+reopen | 3 a button in a host that delegates no focus {"dialog":"x-plain#b/button#in","escape":"x-plain#b/button#in"}
+reopen | 4 cancel {Enter} {"act":"mx-menu-item#i","next":"mx-menu-item#j","open":true,"moved":0,"log":["beforetoggle:closed","b:focus","in listener button#b","toggle:closed","beforetoggle:open","toggle:open","beforetoggle:closed","b:focus","toggle:closed"],"escape":"button#b"}
+reopen | 4 stop {Enter} {"act":"button#b","next":"button#b","open":false,"moved":-47,"log":["beforetoggle:closed","b:focus","in listener button#b","toggle:closed"],"escape":"button#b"}
+reopen | 4 cancel   {"act":"mx-menu-item#i","next":"mx-menu-item#j","open":true,"moved":0,"log":["beforetoggle:closed","b:focus","in listener button#b","toggle:closed","beforetoggle:open","toggle:open","beforetoggle:closed","b:focus","toggle:closed"],"escape":"button#b"}
+reopen | 4 stop   {"act":"button#b","next":"button#b","open":false,"moved":-47,"log":["beforetoggle:closed","b:focus","in listener button#b","toggle:closed"],"escape":"button#b"}
+reopen | 4 cancel press {"act":"mx-menu-item#i","next":"mx-menu-item#j","open":true,"moved":0,"log":["beforetoggle:closed","b:focus","in listener button#b","toggle:closed","beforetoggle:open","toggle:open","beforetoggle:closed","b:focus","toggle:closed"],"escape":"button#b"}
+reopen | 4 stop press {"act":"button#b","next":"button#b","open":false,"moved":-47,"log":["beforetoggle:closed","b:focus","in listener button#b","toggle:closed"],"escape":"button#b"}
+reopen | 5 a listener focuses a field and cancels {"act":"mx-menu-item#i","menu":true}
+reopen | 5b a listener focuses a field {"act":"input#x","menu":false}
+reopen | 6 autofocus on the second item {"at":"mx-menu-item#i","o":true,"act":"button#b"}
+reopen | 7 a page focuses the second item after showPopover {"at":"mx-menu-item#i","o":true,"act":"button#b"}
+reopen | 8 the second opening has nothing focused {"before":"body","act":"body"}
+reopen | 9 a script clicks an item, focus in a field {"o":true,"act":"input#x"}
+reopen | 9b the same, cancelled {"act":"mx-menu-item#i","menu":true}
+reopen | 10 a tooltip around the button {"before":false,"cancelled":[false,true,"mx-menu-item#i"],"later":[false,true],"chosen":[true,false,"button#b"],"dialog":[false,false,true],"after":[true,"button#b"]}
+reopen | 11 a listener closes the menu itself {"act":"button#b"}
+reopen | 12 the button is disabled by then, cancelled {"act":"mx-menu-item#i","menu":true}
+
+second run
+
+main | 8 the second opening has nothing focused {"before":"body","act":"body"}
+main | 13 a tooltip around the button, opened, cancelled by {Enter}, then Escape twice {"cancelled":[false,true,"mx-menu-item#i"],"escape":[true,false,"button#b"],"escape2":[false,false,"button#b"]}
+main | 13 a tooltip around the button, opened, cancelled by press, then Escape twice {"cancelled":[false,true,"mx-menu-item#i"],"escape":[false,false,"button#b"],"escape2":[false,false,"button#b"]}
+first | 8 the second opening has nothing focused {"before":"body","act":"body"}
+first | 13 a tooltip around the button, opened, cancelled by {Enter}, then Escape twice {"cancelled":[true,true,"mx-menu-item#i"],"escape":[false,true,"mx-menu-item#i"],"escape2":[true,false,"button#b"]}
+first | 13 a tooltip around the button, opened, cancelled by press, then Escape twice {"cancelled":[false,true,"mx-menu-item#i"],"escape":[false,false,"button#b"],"escape2":[false,false,"button#b"]}
+stale | 8 the second opening has nothing focused {"before":"body","act":"button#b"}
+stale | 13 a tooltip around the button, opened, cancelled by {Enter}, then Escape twice {"cancelled":[true,true,"mx-menu-item#i"],"escape":[false,true,"mx-menu-item#i"],"escape2":[true,false,"button#b"]}
+stale | 13 a tooltip around the button, opened, cancelled by press, then Escape twice {"cancelled":[false,true,"mx-menu-item#i"],"escape":[false,false,"button#b"],"escape2":[false,false,"button#b"]}
+
+== webkit
+
+main | 1 dialog {Enter} listener {"o":true,"act":"body","menu":false}
+main | 1 dialog {Enter} task {"o":true,"act":"body","menu":false}
+main | 1 dialog {Enter} frame {"o":true,"act":"button#b","menu":false}
+main | 1 dialog {Enter} 20ms {"o":true,"act":"button#b","menu":false}
+main | 1 dialog   listener {"o":true,"act":"body","menu":false}
+main | 1 dialog   task {"o":true,"act":"body","menu":false}
+main | 1 dialog   frame {"o":true,"act":"button#b","menu":false}
+main | 1 dialog   20ms {"o":true,"act":"button#b","menu":false}
+main | 1 dialog press listener {"o":true,"act":"body","menu":false}
+main | 1 dialog press task {"o":true,"act":"body","menu":false}
+main | 1 dialog press frame {"o":true,"act":"button#b","menu":false}
+main | 1 dialog press 20ms {"o":true,"act":"button#b","menu":false}
+main | 1b opened by a press {"o":true,"act":"body"}
+main | 1c mx-dialog {"act":"body"}
+main | 2 mx-button {"o":true,"act":"body"}
+main | 3 a button in a host that delegates no focus {"dialog":"body","escape":"x-plain#b/button#in"}
+main | 4 cancel {Enter} {"act":"mx-menu-item#i","next":"mx-menu-item#j","open":true,"moved":0,"log":["in listener mx-menu-item#i","beforetoggle:closed","b:focus","toggle:closed"],"escape":"button#b"}
+main | 4 stop {Enter} {"act":"mx-menu-item#i","next":"mx-menu-item#j","open":true,"moved":0,"log":["in listener mx-menu-item#i","beforetoggle:closed","b:focus","toggle:closed"],"escape":"button#b"}
+main | 4 cancel   {"act":"mx-menu-item#i","next":"mx-menu-item#j","open":true,"moved":0,"log":["in listener mx-menu-item#i","beforetoggle:closed","b:focus","toggle:closed"],"escape":"button#b"}
+main | 4 stop   {"act":"mx-menu-item#i","next":"mx-menu-item#j","open":true,"moved":0,"log":["in listener mx-menu-item#i","beforetoggle:closed","b:focus","toggle:closed"],"escape":"button#b"}
+main | 4 cancel press {"act":"mx-menu-item#i","next":"mx-menu-item#j","open":true,"moved":0,"log":["in listener mx-menu-item#i","beforetoggle:closed","b:focus","toggle:closed"],"escape":"button#b"}
+main | 4 stop press {"act":"mx-menu-item#i","next":"mx-menu-item#j","open":true,"moved":0,"log":["in listener mx-menu-item#i","beforetoggle:closed","b:focus","toggle:closed"],"escape":"button#b"}
+main | 5 a listener focuses a field and cancels {"act":"input#x","menu":true}
+main | 5b a listener focuses a field {"act":"input#x","menu":false}
+main | 6 autofocus on the second item {"at":"mx-menu-item#i","o":true,"act":"body"}
+main | 7 a page focuses the second item after showPopover {"at":"mx-menu-item#i","o":true,"act":"body"}
+main | 8 the second opening has nothing focused {"before":"body","act":"body"}
+main | 9 a script clicks an item, focus in a field {"o":true,"act":"input#x"}
+main | 9b the same, cancelled {"act":"input#x","menu":true}
+main | 10 a tooltip around the button {"before":false,"cancelled":[false,true,"mx-menu-item#i"],"later":[false,true],"chosen":[true,false,"button#b"],"dialog":[false,false,true],"after":[false,"body"]}
+main | 11 a listener closes the menu itself {"act":"button#b"}
+main | 12 the button is disabled by then, cancelled {"act":"mx-menu-item#i","menu":true}
+claim | 1 dialog {Enter} listener {"o":true,"act":"button#b","menu":false}
+claim | 1 dialog {Enter} task {"o":true,"act":"button#b","menu":false}
+claim | 1 dialog {Enter} frame {"o":true,"act":"button#b","menu":false}
+claim | 1 dialog {Enter} 20ms {"o":true,"act":"button#b","menu":false}
+claim | 1 dialog   listener {"o":true,"act":"button#b","menu":false}
+claim | 1 dialog   task {"o":true,"act":"button#b","menu":false}
+claim | 1 dialog   frame {"o":true,"act":"button#b","menu":false}
+claim | 1 dialog   20ms {"o":true,"act":"button#b","menu":false}
+claim | 1 dialog press listener {"o":true,"act":"button#b","menu":false}
+claim | 1 dialog press task {"o":true,"act":"button#b","menu":false}
+claim | 1 dialog press frame {"o":true,"act":"button#b","menu":false}
+claim | 1 dialog press 20ms {"o":true,"act":"button#b","menu":false}
+claim | 1b opened by a press {"o":true,"act":"button#b"}
+claim | 1c mx-dialog {"act":"button#b"}
+claim | 2 mx-button {"o":true,"act":"mx-button#b/button"}
+claim | 3 a button in a host that delegates no focus {"dialog":"body","escape":"x-plain#b/button#in"}
+claim | 4 cancel {Enter} {"act":"mx-menu-item#i","next":"mx-menu-item#j","open":true,"moved":0,"log":["b:focus","in listener button#b","beforetoggle:closed","b:focus","toggle:closed"],"escape":"button#b"}
+claim | 4 stop {Enter} {"act":"mx-menu-item#i","next":"mx-menu-item#j","open":true,"moved":0,"log":["b:focus","in listener button#b","beforetoggle:closed","b:focus","toggle:closed"],"escape":"button#b"}
+claim | 4 cancel   {"act":"mx-menu-item#i","next":"mx-menu-item#j","open":true,"moved":0,"log":["b:focus","in listener button#b","beforetoggle:closed","b:focus","toggle:closed"],"escape":"button#b"}
+claim | 4 stop   {"act":"mx-menu-item#i","next":"mx-menu-item#j","open":true,"moved":0,"log":["b:focus","in listener button#b","beforetoggle:closed","b:focus","toggle:closed"],"escape":"button#b"}
+claim | 4 cancel press {"act":"mx-menu-item#i","next":"mx-menu-item#j","open":true,"moved":0,"log":["b:focus","in listener button#b","beforetoggle:closed","b:focus","toggle:closed"],"escape":"button#b"}
+claim | 4 stop press {"act":"mx-menu-item#i","next":"mx-menu-item#j","open":true,"moved":0,"log":["b:focus","in listener button#b","beforetoggle:closed","b:focus","toggle:closed"],"escape":"button#b"}
+claim | 5 a listener focuses a field and cancels {"act":"input#x","menu":true}
+claim | 5b a listener focuses a field {"act":"input#x","menu":false}
+claim | 6 autofocus on the second item {"at":"mx-menu-item#i","o":true,"act":"button#b"}
+claim | 7 a page focuses the second item after showPopover {"at":"mx-menu-item#i","o":true,"act":"body"}
+claim | 8 the second opening has nothing focused {"before":"body","act":"body"}
+claim | 9 a script clicks an item, focus in a field {"o":true,"act":"button#b"}
+claim | 9b the same, cancelled {"act":"mx-menu-item#i","menu":true}
+claim | 10 a tooltip around the button {"before":false,"cancelled":[true,true,"mx-menu-item#i"],"later":[false,true],"chosen":[true,false,"button#b"],"dialog":[false,false,true],"after":[true,"button#b"]}
+claim | 11 a listener closes the menu itself {"act":"button#b"}
+claim | 12 the button is disabled by then, cancelled {"act":"mx-menu-item#i","menu":true}
+first | 1 dialog {Enter} listener {"o":true,"act":"button#b","menu":false}
+first | 1 dialog {Enter} task {"o":true,"act":"button#b","menu":false}
+first | 1 dialog {Enter} frame {"o":true,"act":"button#b","menu":false}
+first | 1 dialog {Enter} 20ms {"o":true,"act":"button#b","menu":false}
+first | 1 dialog   listener {"o":true,"act":"button#b","menu":false}
+first | 1 dialog   task {"o":true,"act":"button#b","menu":false}
+first | 1 dialog   frame {"o":true,"act":"button#b","menu":false}
+first | 1 dialog   20ms {"o":true,"act":"button#b","menu":false}
+first | 1 dialog press listener {"o":true,"act":"button#b","menu":false}
+first | 1 dialog press task {"o":true,"act":"button#b","menu":false}
+first | 1 dialog press frame {"o":true,"act":"button#b","menu":false}
+first | 1 dialog press 20ms {"o":true,"act":"button#b","menu":false}
+first | 1b opened by a press {"o":true,"act":"button#b"}
+first | 1c mx-dialog {"act":"button#b"}
+first | 2 mx-button {"o":true,"act":"mx-button#b/button"}
+first | 3 a button in a host that delegates no focus {"dialog":"body","escape":"x-plain#b/button#in"}
+first | 4 cancel {Enter} {"act":"mx-menu-item#i","next":"mx-menu-item#j","open":true,"moved":0,"log":["b:focus","in listener button#b","beforetoggle:closed","b:focus","toggle:closed"],"escape":"button#b"}
+first | 4 stop {Enter} {"act":"mx-menu-item#i","next":"mx-menu-item#j","open":true,"moved":0,"log":["b:focus","in listener button#b","beforetoggle:closed","b:focus","toggle:closed"],"escape":"button#b"}
+first | 4 cancel   {"act":"mx-menu-item#i","next":"mx-menu-item#j","open":true,"moved":0,"log":["b:focus","in listener button#b","beforetoggle:closed","b:focus","toggle:closed"],"escape":"button#b"}
+first | 4 stop   {"act":"mx-menu-item#i","next":"mx-menu-item#j","open":true,"moved":0,"log":["b:focus","in listener button#b","beforetoggle:closed","b:focus","toggle:closed"],"escape":"button#b"}
+first | 4 cancel press {"act":"mx-menu-item#i","next":"mx-menu-item#j","open":true,"moved":0,"log":["b:focus","in listener button#b","beforetoggle:closed","b:focus","toggle:closed"],"escape":"button#b"}
+first | 4 stop press {"act":"mx-menu-item#i","next":"mx-menu-item#j","open":true,"moved":0,"log":["b:focus","in listener button#b","beforetoggle:closed","b:focus","toggle:closed"],"escape":"button#b"}
+first | 5 a listener focuses a field and cancels {"act":"input#x","menu":true}
+first | 5b a listener focuses a field {"act":"input#x","menu":false}
+first | 6 autofocus on the second item {"at":"mx-menu-item#i","o":true,"act":"button#b"}
+first | 7 a page focuses the second item after showPopover {"at":"mx-menu-item#i","o":true,"act":"button#b"}
+first | 8 the second opening has nothing focused {"before":"body","act":"body"}
+first | 9 a script clicks an item, focus in a field {"o":true,"act":"input#x"}
+first | 9b the same, cancelled {"act":"input#x","menu":true}
+first | 10 a tooltip around the button {"before":false,"cancelled":[true,true,"mx-menu-item#i"],"later":[false,true],"chosen":[true,false,"button#b"],"dialog":[false,false,true],"after":[true,"button#b"]}
+first | 11 a listener closes the menu itself {"act":"button#b"}
+first | 12 the button is disabled by then, cancelled {"act":"mx-menu-item#i","menu":true}
+unread | 1 dialog {Enter} listener {"o":true,"act":"button#b","menu":false}
+unread | 1 dialog {Enter} task {"o":true,"act":"button#b","menu":false}
+unread | 1 dialog {Enter} frame {"o":true,"act":"button#b","menu":false}
+unread | 1 dialog {Enter} 20ms {"o":true,"act":"button#b","menu":false}
+unread | 1 dialog   listener {"o":true,"act":"button#b","menu":false}
+unread | 1 dialog   task {"o":true,"act":"button#b","menu":false}
+unread | 1 dialog   frame {"o":true,"act":"button#b","menu":false}
+unread | 1 dialog   20ms {"o":true,"act":"button#b","menu":false}
+unread | 1 dialog press listener {"o":true,"act":"button#b","menu":false}
+unread | 1 dialog press task {"o":true,"act":"button#b","menu":false}
+unread | 1 dialog press frame {"o":true,"act":"button#b","menu":false}
+unread | 1 dialog press 20ms {"o":true,"act":"button#b","menu":false}
+unread | 1b opened by a press {"o":true,"act":"button#b"}
+unread | 1c mx-dialog {"act":"button#b"}
+unread | 2 mx-button {"o":true,"act":"mx-button#b/button"}
+unread | 3 a button in a host that delegates no focus {"dialog":"body","escape":"x-plain#b/button#in"}
+unread | 4 cancel {Enter} {"act":"mx-menu-item#i","next":"mx-menu-item#j","open":true,"moved":0,"log":["b:focus","in listener button#b","beforetoggle:closed","b:focus","toggle:closed"],"escape":"button#b"}
+unread | 4 stop {Enter} {"act":"mx-menu-item#i","next":"mx-menu-item#j","open":true,"moved":0,"log":["b:focus","in listener button#b","beforetoggle:closed","b:focus","toggle:closed"],"escape":"button#b"}
+unread | 4 cancel   {"act":"mx-menu-item#i","next":"mx-menu-item#j","open":true,"moved":0,"log":["b:focus","in listener button#b","beforetoggle:closed","b:focus","toggle:closed"],"escape":"button#b"}
+unread | 4 stop   {"act":"mx-menu-item#i","next":"mx-menu-item#j","open":true,"moved":0,"log":["b:focus","in listener button#b","beforetoggle:closed","b:focus","toggle:closed"],"escape":"button#b"}
+unread | 4 cancel press {"act":"mx-menu-item#i","next":"mx-menu-item#j","open":true,"moved":0,"log":["b:focus","in listener button#b","beforetoggle:closed","b:focus","toggle:closed"],"escape":"button#b"}
+unread | 4 stop press {"act":"mx-menu-item#i","next":"mx-menu-item#j","open":true,"moved":0,"log":["b:focus","in listener button#b","beforetoggle:closed","b:focus","toggle:closed"],"escape":"button#b"}
+unread | 5 a listener focuses a field and cancels {"act":"mx-menu-item#i","menu":true}
+unread | 5b a listener focuses a field {"act":"input#x","menu":false}
+unread | 6 autofocus on the second item {"at":"mx-menu-item#i","o":true,"act":"button#b"}
+unread | 7 a page focuses the second item after showPopover {"at":"mx-menu-item#i","o":true,"act":"button#b"}
+unread | 8 the second opening has nothing focused {"before":"body","act":"body"}
+unread | 9 a script clicks an item, focus in a field {"o":true,"act":"input#x"}
+unread | 9b the same, cancelled {"act":"input#x","menu":true}
+unread | 10 a tooltip around the button {"before":false,"cancelled":[true,true,"mx-menu-item#i"],"later":[false,true],"chosen":[true,false,"button#b"],"dialog":[false,false,true],"after":[true,"button#b"]}
+unread | 11 a listener closes the menu itself {"act":"button#b"}
+unread | 12 the button is disabled by then, cancelled {"act":"mx-menu-item#i","menu":true}
+reopen | 1 dialog {Enter} listener {"o":true,"act":"button#b","menu":false}
+reopen | 1 dialog {Enter} task {"o":true,"act":"button#b","menu":false}
+reopen | 1 dialog {Enter} frame {"o":true,"act":"button#b","menu":false}
+reopen | 1 dialog {Enter} 20ms {"o":true,"act":"button#b","menu":false}
+reopen | 1 dialog   listener {"o":true,"act":"button#b","menu":false}
+reopen | 1 dialog   task {"o":true,"act":"button#b","menu":false}
+reopen | 1 dialog   frame {"o":true,"act":"button#b","menu":false}
+reopen | 1 dialog   20ms {"o":true,"act":"button#b","menu":false}
+reopen | 1 dialog press listener {"o":true,"act":"button#b","menu":false}
+reopen | 1 dialog press task {"o":true,"act":"button#b","menu":false}
+reopen | 1 dialog press frame {"o":true,"act":"button#b","menu":false}
+reopen | 1 dialog press 20ms {"o":true,"act":"button#b","menu":false}
+reopen | 1b opened by a press {"o":true,"act":"button#b"}
+reopen | 1c mx-dialog {"act":"button#b"}
+reopen | 2 mx-button {"o":true,"act":"mx-button#b/button"}
+reopen | 3 a button in a host that delegates no focus {"dialog":"x-plain#b/button#in","escape":"x-plain#b/button#in"}
+reopen | 4 cancel {Enter} {"act":"mx-menu-item#i","next":"mx-menu-item#j","open":true,"moved":0,"log":["beforetoggle:closed","b:focus","in listener button#b","toggle:closed","beforetoggle:open","toggle:open","beforetoggle:closed","b:focus","toggle:closed"],"escape":"button#b"}
+reopen | 4 stop {Enter} {"act":"button#b","next":"button#b","open":false,"moved":-54,"log":["beforetoggle:closed","b:focus","in listener button#b","toggle:closed"],"escape":"button#b"}
+reopen | 4 cancel   {"act":"mx-menu-item#i","next":"mx-menu-item#j","open":true,"moved":24,"log":["beforetoggle:closed","b:focus","in listener button#b","toggle:closed","beforetoggle:open","toggle:open","beforetoggle:closed","b:focus","toggle:closed"],"escape":"button#b"}
+reopen | 4 stop   {"act":"button#b","next":"button#b","open":false,"moved":-30,"log":["beforetoggle:closed","b:focus","in listener button#b","toggle:closed"],"escape":"button#b"}
+reopen | 4 cancel press {"act":"mx-menu-item#i","next":"mx-menu-item#j","open":true,"moved":24,"log":["beforetoggle:closed","b:focus","in listener button#b","toggle:closed","beforetoggle:open","toggle:open","beforetoggle:closed","b:focus","toggle:closed"],"escape":"button#b"}
+reopen | 4 stop press {"act":"button#b","next":"button#b","open":false,"moved":-30,"log":["beforetoggle:closed","b:focus","in listener button#b","toggle:closed"],"escape":"button#b"}
+reopen | 5 a listener focuses a field and cancels {"act":"mx-menu-item#i","menu":true}
+reopen | 5b a listener focuses a field {"act":"input#x","menu":false}
+reopen | 6 autofocus on the second item {"at":"mx-menu-item#i","o":true,"act":"button#b"}
+reopen | 7 a page focuses the second item after showPopover {"at":"mx-menu-item#i","o":true,"act":"button#b"}
+reopen | 8 the second opening has nothing focused {"before":"body","act":"body"}
+reopen | 9 a script clicks an item, focus in a field {"o":true,"act":"input#x"}
+reopen | 9b the same, cancelled {"act":"mx-menu-item#i","menu":true}
+reopen | 10 a tooltip around the button {"before":false,"cancelled":[false,true,"mx-menu-item#i"],"later":[false,true],"chosen":[true,false,"button#b"],"dialog":[false,false,true],"after":[true,"button#b"]}
+reopen | 11 a listener closes the menu itself {"act":"button#b"}
+reopen | 12 the button is disabled by then, cancelled {"act":"mx-menu-item#i","menu":true}
+
+second run
+
+main | 8 the second opening has nothing focused {"before":"body","act":"body"}
+main | 13 a tooltip around the button, opened, cancelled by {Enter}, then Escape twice {"cancelled":[false,true,"mx-menu-item#i"],"escape":[true,false,"button#b"],"escape2":[false,false,"button#b"]}
+main | 13 a tooltip around the button, opened, cancelled by press, then Escape twice {"cancelled":[false,true,"mx-menu-item#i"],"escape":[true,false,"button#b"],"escape2":[false,false,"button#b"]}
+first | 8 the second opening has nothing focused {"before":"body","act":"body"}
+first | 13 a tooltip around the button, opened, cancelled by {Enter}, then Escape twice {"cancelled":[true,true,"mx-menu-item#i"],"escape":[false,true,"mx-menu-item#i"],"escape2":[true,false,"button#b"]}
+first | 13 a tooltip around the button, opened, cancelled by press, then Escape twice {"cancelled":[false,true,"mx-menu-item#i"],"escape":[true,false,"button#b"],"escape2":[false,false,"button#b"]}
+stale | 8 the second opening has nothing focused {"before":"body","act":"button#b"}
+stale | 13 a tooltip around the button, opened, cancelled by {Enter}, then Escape twice {"cancelled":[true,true,"mx-menu-item#i"],"escape":[false,true,"mx-menu-item#i"],"escape2":[true,false,"button#b"]}
+stale | 13 a tooltip around the button, opened, cancelled by press, then Escape twice {"cancelled":[false,true,"mx-menu-item#i"],"escape":[true,false,"button#b"],"escape2":[false,false,"button#b"]}

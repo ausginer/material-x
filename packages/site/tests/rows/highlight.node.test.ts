@@ -27,6 +27,7 @@ import {
   startTagParts,
   writeStartTag,
 } from '../../src/components/start-tag.ts';
+import { MATERIAL_X, PROJECTS } from '../../src/projects/projects.ts';
 import type { Schemes } from '../../src/theme/schemes.ts';
 import {
   schemeKey,
@@ -642,7 +643,7 @@ describe('SH6: a start tag that the script writes', () => {
 describe('SH7: the colors', () => {
   const MODES = ['light', 'dark'] as const;
 
-  it('should give each kind 4.5:1 with each surface of the code in the twelve themes, light and dark', async () => {
+  it('should give each kind 4.5:1 with each surface of the code in the twelve themes of each project, light and dark', async () => {
     const css = await readFile(
       resolve(SITE, 'src/styles/code.styles.css'),
       'utf8',
@@ -672,12 +673,15 @@ describe('SH7: the colors', () => {
       );
     });
 
-    expect([pairs.length, themes.length]).toEqual([5, 12]);
+    expect([pairs.length, themes.length]).toEqual([5, 12 * PROJECTS.length]);
     expect(low).toEqual([]);
   });
 
   it('should draw each code block on one of those surfaces', async () => {
-    const colors = schemes.schemes[schemeKey(STARTING_SEED, STARTING_VARIANT)]!;
+    const colors =
+      schemes.schemes[
+        schemeKey(MATERIAL_X.id, STARTING_SEED, STARTING_VARIANT)
+      ]!;
     const surfaces = SURFACES.map((role) =>
       toRGB(colors[schemes.roles.indexOf(role)]![0]),
     );
@@ -746,7 +750,8 @@ describe('SH7: the colors', () => {
       it(`should draw each kind on /${path} in its color in the ${mode} scheme, and in the same one after another seed is picked`, async () => {
         const page = await open(path, { colorScheme: mode });
         const expectColors = async (seed: string) => {
-          const theme = schemes.schemes[schemeKey(seed, STARTING_VARIANT)]!;
+          const theme =
+            schemes.schemes[schemeKey(MATERIAL_X.id, seed, STARTING_VARIANT)]!;
           const comment = theme[schemes.roles.indexOf(COMMENT_ROLE)]!;
 
           await expect

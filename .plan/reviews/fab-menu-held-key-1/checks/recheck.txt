@@ -1,0 +1,214 @@
+The recheck of PR #1238 at 98909d171, 2026-12-29, Playwright's Chromium, Firefox and WebKit on Linux, one engine at a time.
+Each probe was copied into packages/material-x/tests/fab-menu/ and removed. Each mutation was made alone in
+packages/material-x/src/fab-menu/hooks/ and restored. A pair is [clicks at the FAB, whether the FAB menu is open].
+
+1. Cases A to V (held-key.browser.test.ts.txt) and N1 to N9 (../../../fab-menu-held-key-1/probes/repeat-rule.browser.test.ts.txt)
+Run: MX_TEST_ENGINES=<engine> vitest run --project '*browser*' <files> --silent=false
+All 130 lines are those of part 2 of ../../../fab-menu-held-key-1/checks/repeat-rule.txt, compared by a script: none is missing and none is added.
+
+2. Cases X1 to X7 (../probes/recheck.browser.test.ts.txt) at 98909d171
+chromium|X1 page stops keydown; Enter held on fab [held][new Enter][new Space]|[[1,false],[2,true],[3,false]]
+chromium|X1 page stops keydown; Enter held on item closes [held][new Enter][new Space]|[[0,false],[1,true],[2,false]]
+chromium|X1 page stops keydown; Enter held on item removed [held][new Enter][new Space]|[[0,true],[1,false],[2,true]]
+chromium|X1 page stops keypress; Enter held on fab [held][new Enter][new Space]|[[1,false],[2,true],[3,false]]
+chromium|X1 page stops keypress; Enter held on item closes [held][new Enter][new Space]|[[0,false],[1,true],[2,false]]
+chromium|X1 page stops keypress; Enter held on item removed [held][new Enter][new Space]|[[0,true],[1,false],[2,true]]
+chromium|X1 page stops keydown,keypress; Enter held on fab [held][new Enter][new Space]|[[4,true],[5,false],[6,true]]
+chromium|X1 page stops keydown,keypress; Enter held on item closes [held][new Enter][new Space]|[[3,true],[4,false],[5,true]]
+chromium|X1 page stops keydown,keypress; Enter held on item removed [held][new Enter][new Space]|[[3,false],[4,true],[5,false]]
+chromium|X1 page stops keydown,keypress,keyup; Enter held on fab [held][new Enter][new Space]|[[4,true],[5,false],[6,true]]
+chromium|X1 page stops keydown,keypress,keyup; Enter held on item closes [held][new Enter][new Space]|[[3,true],[4,false],[5,true]]
+chromium|X1 page stops keydown,keypress,keyup; Enter held on item removed [held][new Enter][new Space]|[[3,false],[4,true],[5,false]]
+chromium|X2 item opens a dialog, a repeat closes it [dialog,open][focus fab][held][new press]|[[true,false],true,[0,false,false,1],[1,true]]
+chromium|X3 Shift+Enter held on the open FAB [held][new press]|[[1,false],[2,true]]
+chromium|X3 Control+Enter held on the open FAB [held][new press]|[[0,true],[1,false]]
+chromium|X4 NumpadEnter held on the open FAB [held][new press]|[[1,false],[2,true]]
+chromium|X5 Space held on the open FAB [held][released][new press]|[[0,true],[1,false],[2,true]]
+chromium|X6 Space held on an item that closes [held][released]|[[0,true],[0,false,true]]
+chromium|X7 canceled keydowns at the FAB|[[["a",false,false],["a",true,false],["ArrowDown",false,false],["ArrowDown",true,false],["PageDown",false,false],["PageDown",true,false],["Enter",false,false],["Enter",true,true],["Escape",false,false],["Escape",true,false]],1,false]
+firefox|X1 page stops keydown; Enter held on fab [held][new Enter][new Space]|[[1,false],[2,true],[3,false]]
+firefox|X1 page stops keydown; Enter held on item closes [held][new Enter][new Space]|[[0,false],[1,true],[2,false]]
+firefox|X1 page stops keydown; Enter held on item removed [held][new Enter][new Space]|[[0,true],[1,false],[2,true]]
+firefox|X1 page stops keypress; Enter held on fab [held][new Enter][new Space]|[[1,false],[2,true],[3,false]]
+firefox|X1 page stops keypress; Enter held on item closes [held][new Enter][new Space]|[[0,false],[1,true],[2,false]]
+firefox|X1 page stops keypress; Enter held on item removed [held][new Enter][new Space]|[[0,true],[1,false],[2,true]]
+firefox|X1 page stops keydown,keypress; Enter held on fab [held][new Enter][new Space]|[[4,true],[5,false],[6,true]]
+firefox|X1 page stops keydown,keypress; Enter held on item closes [held][new Enter][new Space]|[[3,true],[4,false],[5,true]]
+firefox|X1 page stops keydown,keypress; Enter held on item removed [held][new Enter][new Space]|[[3,false],[4,true],[5,false]]
+firefox|X1 page stops keydown,keypress,keyup; Enter held on fab [held][new Enter][new Space]|[[4,true],[5,false],[6,true]]
+firefox|X1 page stops keydown,keypress,keyup; Enter held on item closes [held][new Enter][new Space]|[[3,true],[4,false],[5,true]]
+firefox|X1 page stops keydown,keypress,keyup; Enter held on item removed [held][new Enter][new Space]|[[3,false],[4,true],[5,false]]
+firefox|X2 item opens a dialog, a repeat closes it [dialog,open][focus fab][held][new press]|[[true,false],true,[0,false,false,1],[1,true]]
+firefox|X3 Shift+Enter held on the open FAB [held][new press]|[[1,false],[2,true]]
+firefox|X3 Control+Enter held on the open FAB [held][new press]|[[1,false],[2,true]]
+firefox|X4 NumpadEnter held on the open FAB [held][new press]|[[1,false],[2,true]]
+firefox|X5 Space held on the open FAB [held][released][new press]|[[0,true],[1,false],[2,true]]
+firefox|X6 Space held on an item that closes [held][released]|[[0,true],[0,false,true]]
+firefox|X7 canceled keydowns at the FAB|[[["a",false,false],["a",true,false],["ArrowDown",false,false],["ArrowDown",true,false],["PageDown",false,false],["PageDown",true,false],["Enter",false,false],["Enter",true,true],["Escape",false,false],["Escape",true,false]],1,false]
+webkit|X1 page stops keydown; Enter held on fab [held][new Enter][new Space]|[[1,false],[2,true],[3,false]]
+webkit|X1 page stops keydown; Enter held on item closes [held][new Enter][new Space]|[[0,false],[1,true],[2,false]]
+webkit|X1 page stops keydown; Enter held on item removed [held][new Enter][new Space]|[[0,true],[1,false],[2,true]]
+webkit|X1 page stops keypress; Enter held on fab [held][new Enter][new Space]|[[1,false],[2,true],[3,false]]
+webkit|X1 page stops keypress; Enter held on item closes [held][new Enter][new Space]|[[0,false],[1,true],[2,false]]
+webkit|X1 page stops keypress; Enter held on item removed [held][new Enter][new Space]|[[0,true],[1,false],[2,true]]
+webkit|X1 page stops keydown,keypress; Enter held on fab [held][new Enter][new Space]|[[4,true],[5,false],[6,true]]
+webkit|X1 page stops keydown,keypress; Enter held on item closes [held][new Enter][new Space]|[[3,true],[4,false],[5,true]]
+webkit|X1 page stops keydown,keypress; Enter held on item removed [held][new Enter][new Space]|[[3,false],[4,true],[5,false]]
+webkit|X1 page stops keydown,keypress,keyup; Enter held on fab [held][new Enter][new Space]|[[4,true],[5,false],[6,true]]
+webkit|X1 page stops keydown,keypress,keyup; Enter held on item closes [held][new Enter][new Space]|[[3,true],[4,false],[5,true]]
+webkit|X1 page stops keydown,keypress,keyup; Enter held on item removed [held][new Enter][new Space]|[[3,false],[4,true],[5,false]]
+webkit|X2 item opens a dialog, a repeat closes it [dialog,open][focus fab][held][new press]|[[true,false],true,[0,false,false,1],[1,true]]
+webkit|X3 Shift+Enter held on the open FAB [held][new press]|[[1,false],[2,true]]
+webkit|X3 Control+Enter held on the open FAB [held][new press]|[[0,true],[1,false]]
+webkit|X4 NumpadEnter held on the open FAB [held][new press]|[[1,false],[2,true]]
+webkit|X5 Space held on the open FAB [held][released][new press]|[[0,true],[1,false],[2,true]]
+webkit|X6 Space held on an item that closes [held][released]|[[0,true],[0,false,true]]
+webkit|X7 canceled keydowns at the FAB|[[["a",false,false],["a",true,false],["ArrowDown",false,false],["ArrowDown",true,false],["PageDown",false,false],["PageDown",true,false],["Enter",false,false],["Enter",true,true],["Escape",false,false],["Escape",true,false]],1,false]
+
+3. The same with main's two hooks (57a768c18)
+chromium|X1 page stops keydown; Enter held on fab [held][new Enter][new Space]|[[4,true],[5,false],[6,true]]
+chromium|X1 page stops keydown; Enter held on item closes [held][new Enter][new Space]|[[3,true],[4,false],[5,true]]
+chromium|X1 page stops keydown; Enter held on item removed [held][new Enter][new Space]|[[3,false],[4,true],[5,false]]
+chromium|X1 page stops keypress; Enter held on fab [held][new Enter][new Space]|[[4,true],[5,false],[6,true]]
+chromium|X1 page stops keypress; Enter held on item closes [held][new Enter][new Space]|[[3,true],[4,false],[5,true]]
+chromium|X1 page stops keypress; Enter held on item removed [held][new Enter][new Space]|[[3,false],[4,true],[5,false]]
+chromium|X1 page stops keydown,keypress; Enter held on fab [held][new Enter][new Space]|[[4,true],[5,false],[6,true]]
+chromium|X1 page stops keydown,keypress; Enter held on item closes [held][new Enter][new Space]|[[3,true],[4,false],[5,true]]
+chromium|X1 page stops keydown,keypress; Enter held on item removed [held][new Enter][new Space]|[[3,false],[4,true],[5,false]]
+chromium|X1 page stops keydown,keypress,keyup; Enter held on fab [held][new Enter][new Space]|[[4,true],[5,false],[6,true]]
+chromium|X1 page stops keydown,keypress,keyup; Enter held on item closes [held][new Enter][new Space]|[[3,true],[4,false],[5,true]]
+chromium|X1 page stops keydown,keypress,keyup; Enter held on item removed [held][new Enter][new Space]|[[3,false],[4,true],[5,false]]
+chromium|X2 item opens a dialog, a repeat closes it [dialog,open][focus fab][held][new press]|[[true,false],true,[5,true,false,1],[6,false]]
+chromium|X3 Shift+Enter held on the open FAB [held][new press]|[[5,false],[6,true]]
+chromium|X3 Control+Enter held on the open FAB [held][new press]|[[0,true],[1,false]]
+chromium|X4 NumpadEnter held on the open FAB [held][new press]|[[5,false],[6,true]]
+chromium|X5 Space held on the open FAB [held][released][new press]|[[0,true],[1,false],[2,true]]
+chromium|X6 Space held on an item that closes [held][released]|[[0,true],[0,false,true]]
+chromium|X7 canceled keydowns at the FAB|[[["a",false,false],["a",true,false],["ArrowDown",false,false],["ArrowDown",true,false],["PageDown",false,false],["PageDown",true,false],["Enter",false,false],["Enter",true,false],["Escape",false,false],["Escape",true,false]],2,false]
+firefox|X1 page stops keydown; Enter held on fab [held][new Enter][new Space]|[[4,true],[5,false],[6,true]]
+firefox|X1 page stops keydown; Enter held on item closes [held][new Enter][new Space]|[[3,true],[4,false],[5,true]]
+firefox|X1 page stops keydown; Enter held on item removed [held][new Enter][new Space]|[[3,false],[4,true],[5,false]]
+firefox|X1 page stops keypress; Enter held on fab [held][new Enter][new Space]|[[4,true],[5,false],[6,true]]
+firefox|X1 page stops keypress; Enter held on item closes [held][new Enter][new Space]|[[3,true],[4,false],[5,true]]
+firefox|X1 page stops keypress; Enter held on item removed [held][new Enter][new Space]|[[3,false],[4,true],[5,false]]
+firefox|X1 page stops keydown,keypress; Enter held on fab [held][new Enter][new Space]|[[4,true],[5,false],[6,true]]
+firefox|X1 page stops keydown,keypress; Enter held on item closes [held][new Enter][new Space]|[[3,true],[4,false],[5,true]]
+firefox|X1 page stops keydown,keypress; Enter held on item removed [held][new Enter][new Space]|[[3,false],[4,true],[5,false]]
+firefox|X1 page stops keydown,keypress,keyup; Enter held on fab [held][new Enter][new Space]|[[4,true],[5,false],[6,true]]
+firefox|X1 page stops keydown,keypress,keyup; Enter held on item closes [held][new Enter][new Space]|[[3,true],[4,false],[5,true]]
+firefox|X1 page stops keydown,keypress,keyup; Enter held on item removed [held][new Enter][new Space]|[[3,false],[4,true],[5,false]]
+firefox|X2 item opens a dialog, a repeat closes it [dialog,open][focus fab][held][new press]|[[true,false],true,[5,true,false,1],[6,false]]
+firefox|X3 Shift+Enter held on the open FAB [held][new press]|[[5,false],[6,true]]
+firefox|X3 Control+Enter held on the open FAB [held][new press]|[[5,false],[6,true]]
+firefox|X4 NumpadEnter held on the open FAB [held][new press]|[[5,false],[6,true]]
+firefox|X5 Space held on the open FAB [held][released][new press]|[[0,true],[1,false],[2,true]]
+firefox|X6 Space held on an item that closes [held][released]|[[0,true],[0,false,true]]
+firefox|X7 canceled keydowns at the FAB|[[["a",false,false],["a",true,false],["ArrowDown",false,false],["ArrowDown",true,false],["PageDown",false,false],["PageDown",true,false],["Enter",false,false],["Enter",true,false],["Escape",false,false],["Escape",true,false]],2,false]
+webkit|X1 page stops keydown; Enter held on fab [held][new Enter][new Space]|[[4,true],[5,false],[6,true]]
+webkit|X1 page stops keydown; Enter held on item closes [held][new Enter][new Space]|[[3,true],[4,false],[5,true]]
+webkit|X1 page stops keydown; Enter held on item removed [held][new Enter][new Space]|[[3,false],[4,true],[5,false]]
+webkit|X1 page stops keypress; Enter held on fab [held][new Enter][new Space]|[[4,true],[5,false],[6,true]]
+webkit|X1 page stops keypress; Enter held on item closes [held][new Enter][new Space]|[[3,true],[4,false],[5,true]]
+webkit|X1 page stops keypress; Enter held on item removed [held][new Enter][new Space]|[[3,false],[4,true],[5,false]]
+webkit|X1 page stops keydown,keypress; Enter held on fab [held][new Enter][new Space]|[[4,true],[5,false],[6,true]]
+webkit|X1 page stops keydown,keypress; Enter held on item closes [held][new Enter][new Space]|[[3,true],[4,false],[5,true]]
+webkit|X1 page stops keydown,keypress; Enter held on item removed [held][new Enter][new Space]|[[3,false],[4,true],[5,false]]
+webkit|X1 page stops keydown,keypress,keyup; Enter held on fab [held][new Enter][new Space]|[[4,true],[5,false],[6,true]]
+webkit|X1 page stops keydown,keypress,keyup; Enter held on item closes [held][new Enter][new Space]|[[3,true],[4,false],[5,true]]
+webkit|X1 page stops keydown,keypress,keyup; Enter held on item removed [held][new Enter][new Space]|[[3,false],[4,true],[5,false]]
+webkit|X2 item opens a dialog, a repeat closes it [dialog,open][focus fab][held][new press]|[[true,false],true,[5,true,false,1],[6,false]]
+webkit|X3 Shift+Enter held on the open FAB [held][new press]|[[5,false],[6,true]]
+webkit|X3 Control+Enter held on the open FAB [held][new press]|[[0,true],[1,false]]
+webkit|X4 NumpadEnter held on the open FAB [held][new press]|[[5,false],[6,true]]
+webkit|X5 Space held on the open FAB [held][released][new press]|[[0,true],[1,false],[2,true]]
+webkit|X6 Space held on an item that closes [held][released]|[[0,true],[0,false,true]]
+webkit|X7 canceled keydowns at the FAB|[[["a",false,false],["a",true,false],["ArrowDown",false,false],["ArrowDown",true,false],["PageDown",false,false],["PageDown",true,false],["Enter",false,false],["Enter",true,false],["Escape",false,false],["Escape",true,false]],2,false]
+
+4. The mutations
+Run: vitest run --project '*browser*' packages/material-x/tests/fab-menu/fab-menu.browser.test.ts -t "mx-fab-menu closing"
+Passed/failed in Chromium, Firefox and WebKit. The failing rows are the same in the three engines, so each is listed once.
+"both" is useItemClickFocus.ts without its rule for a repeat, and main's useOpenPart.ts. "mine" isn't in the implementer's record.
+
+none: 34/0, 34/0, 34/0
+
+main's two hooks (57a768c18): 24/10, 24/10, 24/10
+  - should open once by a held Enter on the FAB (#1224)
+  - should stay closed by a held Enter after an item's click that closed it (#1224)
+  - should stay open by a held Enter after an item's click whose listener cancels it and hides it (#1224)
+  - should stay open by a held Enter after an item's click whose listener cancels it and makes it inert (#1224)
+  - should stay open by a held Enter after an item's click whose listener cancels it and removes it (#1224)
+  - should stay open by a held Enter after an item's click whose listener cancels it and removes it in a task (#1224)
+  - should stay open by a held Enter after the click of a removed item, and close by a new press of Enter, when the page stops each keydown (#1224)
+  - should stay open by a held Enter after the click of a removed item, and close by a new press of Space, when the page stops each keydown (#1224)
+  - should stay open by a held Enter when focus leaves the FAB and comes back after the click of a removed item (#1224)
+  - should stay open by a held Space whose keydown a listener of the page turns into a removed item's click (#1224)
+
+the first form (c4c202899): 29/5, 29/5, 29/5
+  - should open once by a held Enter on the FAB (#1224)
+  - should stay closed by a held Enter after an item's click that closed it (#1224)
+  - should stay open by a held Enter after the click of a removed item, and close by a new press of Enter, when the page stops each keydown (#1224)
+  - should stay open by a held Enter after the click of a removed item, and close by a new press of Space, when the page stops each keydown (#1224)
+  - should stay open by a held Enter when focus leaves the FAB and comes back after the click of a removed item (#1224)
+
+useOpenPart: no keydown: 33/1, 33/1, 33/1
+  - should stay open by a held Space whose keydown a listener of the page turns into a removed item's click (#1224)
+
+useOpenPart: no keypress: 32/2, 32/2, 32/2
+  - should stay open by a held Enter after the click of a removed item, and close by a new press of Enter, when the page stops each keydown (#1224)
+  - should stay open by a held Enter after the click of a removed item, and close by a new press of Space, when the page stops each keydown (#1224)
+
+useOpenPart: Enter alone: 33/1, 33/1, 33/1
+  - should stay open by a held Space whose keydown a listener of the page turns into a removed item's click (#1224)
+
+useOpenPart: Space alone (mine): 25/9, 25/9, 25/9
+  - should open once by a held Enter on the FAB (#1224)
+  - should stay closed by a held Enter after an item's click that closed it (#1224)
+  - should stay open by a held Enter after an item's click whose listener cancels it and hides it (#1224)
+  - should stay open by a held Enter after an item's click whose listener cancels it and makes it inert (#1224)
+  - should stay open by a held Enter after an item's click whose listener cancels it and removes it (#1224)
+  - should stay open by a held Enter after an item's click whose listener cancels it and removes it in a task (#1224)
+  - should stay open by a held Enter after the click of a removed item, and close by a new press of Enter, when the page stops each keydown (#1224)
+  - should stay open by a held Enter after the click of a removed item, and close by a new press of Space, when the page stops each keydown (#1224)
+  - should stay open by a held Enter when focus leaves the FAB and comes back after the click of a removed item (#1224)
+
+useOpenPart: every key: 33/1, 33/1, 33/1
+  - should let a held Tab move focus past the FAB (#1224)
+
+useOpenPart: new presses canceled too (mine): 28/6, 28/6, 28/6
+  - should close by Enter at the FAB after the tasks of an item's canceled click
+  - should close by Space at the FAB after the tasks of an item's canceled click
+  - should open by Enter at the FAB after the tasks of an item's click that closed it
+  - should open by Space at the FAB after the tasks of an item's click that closed it
+  - should open once by a held Enter on the FAB (#1224)
+  - should stay open by a held Enter after the click of a removed item, and close by a new press of Enter, when the page stops each keydown (#1224)
+
+useItemClickFocus: no keydown: 33/1, 33/1, 33/1
+  - should keep focus on the FAB by Tab before the tasks of an item's canceled click
+
+useItemClickFocus: no keypress: 33/1, 33/1, 33/1
+  - should stay open with focus on the item when a keydown listener of the page clicks it at Enter and its click is canceled
+
+useItemClickFocus: no keyup: 33/1, 33/1, 33/1
+  - should stay open by the release of a held Space whose keydown a listener of the page stops and turns into an item's canceled click
+
+useItemClickFocus: no rule (mine): 28/6, 28/6, 28/6
+  - should keep focus on the FAB by Tab before the tasks of an item's canceled click
+  - should stay open by Enter between the two tasks of an item's canceled click
+  - should stay open by a second Enter before the tasks of an item's click that is canceled by a listener on the document
+  - should stay open by a second Enter before the tasks of an item's click that is stopped at the item
+  - should stay open by the release of a held Space whose keydown a listener of the page stops and turns into an item's canceled click
+  - should stay open with focus on the item when a keydown listener of the page clicks it at Enter and its click is canceled
+
+no rule for a repeat before the tasks (both): 22/12, 22/12, 22/12
+  - should open once by a held Enter on the FAB (#1224)
+  - should stay closed by a held Enter after an item's click that closed it (#1224)
+  - should stay open by a held Enter after an item's click whose listener cancels it and hides it (#1224)
+  - should stay open by a held Enter after an item's click whose listener cancels it and makes it inert (#1224)
+  - should stay open by a held Enter after an item's click whose listener cancels it and removes it (#1224)
+  - should stay open by a held Enter after an item's click whose listener cancels it and removes it in a task (#1224)
+  - should stay open by a held Enter after the click of a removed item, and close by a new press of Enter, when the page stops each keydown (#1224)
+  - should stay open by a held Enter after the click of a removed item, and close by a new press of Space, when the page stops each keydown (#1224)
+  - should stay open by a held Enter when focus leaves the FAB and comes back after the click of a removed item (#1224)
+  - should stay open by a held Space whose keydown a listener of the page turns into a removed item's click (#1224)
+  - should stay open by a repeat of the key before the tasks of an item's click that is canceled by a listener on the document
+  - should stay open by a repeat of the key before the tasks of an item's click that is stopped at the item

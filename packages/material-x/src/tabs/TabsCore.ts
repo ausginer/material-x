@@ -164,9 +164,15 @@ export function useTabsBehavior(
       // The line is still at the drawn item when the page selects it again
       // before a frame.
       if (item !== drawn) {
+        // `drawn` can have left the slot since the last read, and its box is
+        // then out of this bar.
         items
           .actionsOf(item)
-          .moveIndicatorFrom(drawn && items.actionsOf(drawn).getIndicatorBox());
+          .moveIndicatorFrom(
+            drawn && slot.assignedElements({ flatten: true }).includes(drawn)
+              ? items.actionsOf(drawn).getIndicatorBox()
+              : undefined,
+          );
       }
 
       latest = item;

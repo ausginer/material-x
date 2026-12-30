@@ -1,6 +1,7 @@
 /**
- * The table of `repo:RD-258` property 1: each category in order, with the
- * titles of its components in order. The rows read the pages against it, and
+ * The table of `repo:RD-258` property 1, without the components that the spec
+ * copy leaves out (`repo:RD-272`): each category in order, with the titles of
+ * its components in order. The rows read the pages against it, and
  * not against the site's own module.
  */
 export const CATEGORIES: ReadonlyArray<
@@ -15,7 +16,6 @@ export const CATEGORIES: ReadonlyArray<
       'FAB menu',
       'Floating action buttons (FABs)',
       'Icon buttons',
-      'Segmented buttons',
       'Split buttons',
       'Toolbars',
     ],
@@ -42,16 +42,7 @@ export const CATEGORIES: ReadonlyArray<
       'Side sheets',
     ],
   ],
-  [
-    'Navigation',
-    [
-      'App bars',
-      'Navigation bar',
-      'Navigation drawer',
-      'Navigation rail',
-      'Tabs',
-    ],
-  ],
+  ['Navigation', ['App bars', 'Navigation bar', 'Navigation rail', 'Tabs']],
   [
     'Selection',
     [

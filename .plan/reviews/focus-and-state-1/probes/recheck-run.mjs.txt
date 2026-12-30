@@ -1,0 +1,27 @@
+import { readFileSync, writeFileSync, existsSync, rmSync, copyFileSync } from 'node:fs';
+import { spawnSync, execFileSync } from 'node:child_process';
+const S='/tmp/claude-1000/s/639230715550/scratchpad', P='/workspaces/worktrees/l/packages/material-x/'; const TH='src/tooltip/hooks/useActionClickFocus.ts', RT='src/tooltip/rich-tooltip.ts', UC='src/core/utils/useUnreportedClose.ts', TB='src/tooltip/hooks/useTooltipBehavior.ts';
+const HOOK="useActionClickFocus(this, popover, anchorSlot!, slots.at(-1)!);";
+const rich=['tests/tooltip/rich-tooltip.browser.test.ts','#1170'], tip=['tests/tooltip/tooltip.browser.test.ts',''];
+const M={
+ 'no hook':[rich,[[RT,HOOK,""]]],
+ 'a dispatching keydown not canceled':[rich,[[TH,"      if (keydown?.eventPhase) {\n        keydown.preventDefault();\n      }\n",""]]],
+ 'a keydown after the click not canceled':[rich,[[TH,"hasMovedFocus && !isActionFocused()","false"]]],
+ 'a focused action\'s keydown canceled too':[rich,[[TH,"hasMovedFocus && !isActionFocused()","hasMovedFocus"]]],
+ 'mine: the flag alone replaced by the focus':[rich,[[TH,"hasMovedFocus && !isActionFocused()","!isActionFocused()"]]],
+ 'mine: the flag never cleared':[rich,[[TH,"          hasMovedFocus = false;\n",""]]],
+ 'mine: every keydown in an action canceled':[rich,[[TH,"hasMovedFocus && !isActionFocused()","true"]]],
+ 'mine: the keydown canceled whatever its phase':[rich,[[TH,"keydown?.eventPhase","keydown"]]],
+ 'mine: no unreported close':[tip,[[TB,"useUnreportedClose(host, popover, fireClose);",""]]],
+ 'mine: close fired when a closed tooltip leaves':[tip,[[UC,"        observer.disconnect();\n      }\n    },","        observer.disconnect();\n        onClose();\n      }\n    },"]]],
+};
+const [mode,...a]=process.argv.slice(2); const out=S+'/'+a.pop(); const log=(s)=>writeFileSync(out,s+'\n',{flag:'a'});
+const withEdits=(edits,fn)=>{const orig=new Map();try{for(const [f,x,y] of edits){const s=readFileSync(P+f,'utf8');if(!orig.has(f))orig.set(f,s);if(s.split(x).length!==2)throw new Error('not applied '+f+' '+s.split(x).length);writeFileSync(P+f,s.replace(x,()=>y));}fn();}finally{for(const [f,s] of orig)writeFileSync(P+f,s);}};
+const gate=()=>{for(;;){const m=JSON.parse(execFileSync('.scripts/coordinator.sh',['status','memory'],{cwd:P+'../..',encoding:'utf8'})).memory.anon;if(m<11000)return;log('  waits, anon '+m);spawnSync('sleep',['20']);}};
+const CFG=P+'zz-recheck.config.ts';
+const vt=(e,args)=>(gate(),0)||spawnSync('aube',['exec','--','vitest','run','-c',mode==='probe'?'zz-recheck.config.ts':'vitest.config.ts',...args],{cwd:P,env:{...process.env,MX_TEST_ENGINES:e,NO_COLOR:'1'},encoding:'utf8',maxBuffer:1<<28});
+const json=(e,args)=>{const j=S+'/r.json';if(existsSync(j))rmSync(j);const r=vt(e,['--project','browser*','--project','spec*','--reporter=json','--outputFile='+j,...args]);try{const d=JSON.parse(readFileSync(j,'utf8'));const t=d.testResults.flatMap(x=>x.assertionResults);const c=(s)=>t.filter(x=>x.status===s).length;const f=t.filter(x=>x.status==='failed');log(e+' exit '+r.status+': '+f.length+' failed, '+c('passed')+' passed, '+(t.length-f.length-c('passed'))+' other'+d.testResults.filter(x=>x.message).map(x=>'\n    FILE '+x.name.split('/').pop()+' '+x.message.slice(0,300)).join('')+f.map(x=>'\n    x '+x.title+'\n        '+(x.failureMessages[0]??'').split('\n')[0].slice(0,200)).join(''));}catch{log(e+' exit '+r.status+' NO RESULT '+String(r.stdout).slice(-1500)+String(r.stderr).slice(-800));}};
+if(mode==='probe'){const [file,mut,engines]=a;const T=P+'tests/zz-recheck.browser.test.ts';copyFileSync(file,T);copyFileSync(S+'/zz-config.ts',CFG);try{withEdits(mut==='head'?[]:M[mut][1],()=>{for(const e of engines.split(',')){log('\n== '+mut+', '+e);const r=vt(e,['--silent=false','--project','browser*','tests/zz-recheck.browser.test.ts']);const l=(r.stdout+r.stderr).split('\n');log(l.filter(x=>x.includes('PROBE ')).map(x=>x.replace(/^.*?PROBE \w+ /,'')).join('\n'));log('exit '+r.status+' '+l.filter(x=>/Error|Tests  |Unhandled/.test(x)).slice(0,20).join(' ; '));}});}finally{rmSync(T);rmSync(CFG);}}
+if(mode==='suite'){for(const e of a[0].split(',')){log('\n== suite '+a.slice(1).join(' ')+', '+e);json(e,a.slice(1));}}
+if(mode==='mut'){for(const [n,[[f,t],edits]] of Object.entries(M)){log('\n## '+n);try{withEdits(edits,()=>{for(const e of a[0].split(','))json(e,t?[f,'-t',t]:[f]);});}catch(x){log(String(x));}}}
+log('DONE '+mode+' '+execFileSync('git',['status','--short'],{cwd:P,encoding:'utf8'}));

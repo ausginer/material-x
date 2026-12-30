@@ -1,0 +1,104 @@
+A press on an action or an item whose mousedown the page cancels: readings by the implementer,
+2026-12-28, for #1170, in Playwright's Chromium, Firefox and WebKit on Linux, with the
+repaired rich tooltip.
+
+== mx-rich-tooltip, cases 4 to 6 of probes/tooltip-action-focus.browser.test.ts.txt
+
+chromium | 4 transient focus in a field, a press, mousedown prevented true, dialog true {"during":"button#ok","act":"input#x","tip":false}
+chromium | 4 transient focus in a field, a press, mousedown prevented true, dialog false {"during":"input#x","act":"input#x","tip":true}
+chromium | 4 transient focus in a field, a press, mousedown prevented false, dialog true {"during":"button#ok","act":"button#b","tip":false}
+chromium | 4 transient focus in a field, a press, mousedown prevented false, dialog false {"during":"mx-button#a","act":"mx-button#a","tip":true}
+chromium | 5 transient the anchor is a focused text field, a press, mousedown prevented {"act":"mx-text-field#b","tip":true}
+chromium | 6 transient a script clicks, focus in a field {"act":"input#x"}
+chromium | 4 persistent focus in a field, a press, mousedown prevented true, dialog true {"during":"button#ok","act":"input#x","tip":false}
+chromium | 4 persistent focus in a field, a press, mousedown prevented true, dialog false {"during":"input#x","act":"input#x","tip":true}
+chromium | 4 persistent focus in a field, a press, mousedown prevented false, dialog true {"during":"button#ok","act":"button#b","tip":false}
+chromium | 4 persistent focus in a field, a press, mousedown prevented false, dialog false {"during":"mx-button#a","act":"mx-button#a","tip":true}
+chromium | 5 persistent the anchor is a focused text field, a press, mousedown prevented {"act":"mx-text-field#b","tip":true}
+chromium | 6 persistent a script clicks, focus in a field {"act":"input#x"}
+
+firefox | 4 transient focus in a field, a press, mousedown prevented true, dialog true {"during":"button#ok","act":"input#x","tip":false}
+firefox | 4 transient focus in a field, a press, mousedown prevented true, dialog false {"during":"input#x","act":"input#x","tip":true}
+firefox | 4 transient focus in a field, a press, mousedown prevented false, dialog true {"during":"button#ok","act":"button#b","tip":false}
+firefox | 4 transient focus in a field, a press, mousedown prevented false, dialog false {"during":"mx-button#a","act":"mx-button#a","tip":true}
+firefox | 5 transient the anchor is a focused text field, a press, mousedown prevented {"act":"mx-text-field#b","tip":true}
+firefox | 6 transient a script clicks, focus in a field {"act":"input#x"}
+firefox | 4 persistent focus in a field, a press, mousedown prevented true, dialog true {"during":"button#ok","act":"input#x","tip":false}
+firefox | 4 persistent focus in a field, a press, mousedown prevented true, dialog false {"during":"input#x","act":"input#x","tip":true}
+firefox | 4 persistent focus in a field, a press, mousedown prevented false, dialog true {"during":"button#ok","act":"button#b","tip":false}
+firefox | 4 persistent focus in a field, a press, mousedown prevented false, dialog false {"during":"mx-button#a","act":"mx-button#a","tip":true}
+firefox | 5 persistent the anchor is a focused text field, a press, mousedown prevented {"act":"mx-text-field#b","tip":true}
+firefox | 6 persistent a script clicks, focus in a field {"act":"input#x"}
+
+webkit | 4 transient focus in a field, a press, mousedown prevented true, dialog true {"during":"button#ok","act":"input#x","tip":false}
+webkit | 4 transient focus in a field, a press, mousedown prevented true, dialog false {"during":"input#x","act":"input#x","tip":true}
+webkit | 4 transient focus in a field, a press, mousedown prevented false, dialog true {"during":"button#ok","act":"button#b","tip":true}
+webkit | 4 transient focus in a field, a press, mousedown prevented false, dialog false {"during":"mx-button#a","act":"mx-button#a","tip":true}
+webkit | 5 transient the anchor is a focused text field, a press, mousedown prevented {"act":"mx-text-field#b","tip":true}
+webkit | 6 transient a script clicks, focus in a field {"act":"input#x"}
+webkit | 4 persistent focus in a field, a press, mousedown prevented true, dialog true {"during":"button#ok","act":"input#x","tip":false}
+webkit | 4 persistent focus in a field, a press, mousedown prevented true, dialog false {"during":"input#x","act":"input#x","tip":true}
+webkit | 4 persistent focus in a field, a press, mousedown prevented false, dialog true {"during":"button#ok","act":"button#b","tip":false}
+webkit | 4 persistent focus in a field, a press, mousedown prevented false, dialog false {"during":"mx-button#a","act":"mx-button#a","tip":true}
+webkit | 5 persistent the anchor is a focused text field, a press, mousedown prevented {"act":"mx-text-field#b","tip":true}
+webkit | 6 persistent a script clicks, focus in a field {"act":"input#x"}
+
+== mx-menu, probes/menu-canceled-mousedown.browser.test.ts.txt
+
+"focus" is the focused element at the press on item i2: item i1, a field inside the menu
+(inner) or a field outside it (outer). "at" is the focus that the click's listener finds,
+"act" the focus at the end, and "log" the blur events of the element in "focus".
+
+chromium cancelClick=true focus=i1 cancelDown=true | {"at":"button#b","act":"mx-menu-item#i1","open":true,"log":["blur"]}
+chromium cancelClick=true focus=i1 cancelDown=false | {"at":"button#b","act":"mx-menu-item#i2","open":true,"log":["blur"]}
+chromium cancelClick=true focus=inner cancelDown=true | {"at":"button#b","act":"mx-menu-item#i2","open":true,"log":["blur"]}
+chromium cancelClick=true focus=inner cancelDown=false | {"at":"button#b","act":"mx-menu-item#i2","open":true,"log":["blur"]}
+chromium cancelClick=true focus=outer cancelDown=true | {"at":"input#outer","act":"input#outer","open":true,"log":[]}
+chromium cancelClick=true focus=outer cancelDown=false | {"at":"button#b","act":"mx-menu-item#i2","open":true,"log":["blur"]}
+chromium cancelClick=false focus=i1 cancelDown=true | {"at":"button#b","act":"button#b","open":false,"log":["blur"]}
+chromium cancelClick=false focus=i1 cancelDown=false | {"at":"button#b","act":"button#b","open":false,"log":["blur"]}
+chromium cancelClick=false focus=inner cancelDown=true | {"at":"button#b","act":"button#b","open":false,"log":["blur"]}
+chromium cancelClick=false focus=inner cancelDown=false | {"at":"button#b","act":"button#b","open":false,"log":["blur"]}
+chromium cancelClick=false focus=outer cancelDown=true | {"at":"input#outer","act":"input#outer","open":false,"log":[]}
+chromium cancelClick=false focus=outer cancelDown=false | {"at":"button#b","act":"button#b","open":false,"log":["blur"]}
+
+firefox cancelClick=true focus=i1 cancelDown=true | {"at":"button#b","act":"mx-menu-item#i1","open":true,"log":["blur"]}
+firefox cancelClick=true focus=i1 cancelDown=false | {"at":"button#b","act":"mx-menu-item#i2","open":true,"log":["blur"]}
+firefox cancelClick=true focus=inner cancelDown=true | {"at":"button#b","act":"mx-menu-item#i2","open":true,"log":["blur"]}
+firefox cancelClick=true focus=inner cancelDown=false | {"at":"button#b","act":"mx-menu-item#i2","open":true,"log":["blur"]}
+firefox cancelClick=true focus=outer cancelDown=true | {"at":"input#outer","act":"input#outer","open":true,"log":[]}
+firefox cancelClick=true focus=outer cancelDown=false | {"at":"button#b","act":"mx-menu-item#i2","open":true,"log":["blur"]}
+firefox cancelClick=false focus=i1 cancelDown=true | {"at":"button#b","act":"button#b","open":false,"log":["blur"]}
+firefox cancelClick=false focus=i1 cancelDown=false | {"at":"button#b","act":"button#b","open":false,"log":["blur"]}
+firefox cancelClick=false focus=inner cancelDown=true | {"at":"button#b","act":"button#b","open":false,"log":["blur"]}
+firefox cancelClick=false focus=inner cancelDown=false | {"at":"button#b","act":"button#b","open":false,"log":["blur"]}
+firefox cancelClick=false focus=outer cancelDown=true | {"at":"input#outer","act":"input#outer","open":false,"log":[]}
+firefox cancelClick=false focus=outer cancelDown=false | {"at":"button#b","act":"button#b","open":false,"log":["blur"]}
+
+webkit cancelClick=true focus=i1 cancelDown=true | {"at":"button#b","act":"mx-menu-item#i1","open":true,"log":["blur"]}
+webkit cancelClick=true focus=i1 cancelDown=false | {"at":"button#b","act":"mx-menu-item#i2","open":true,"log":["blur"]}
+webkit cancelClick=true focus=inner cancelDown=true | {"at":"button#b","act":"mx-menu-item#i2","open":true,"log":["blur"]}
+webkit cancelClick=true focus=inner cancelDown=false | {"at":"button#b","act":"mx-menu-item#i2","open":true,"log":["blur"]}
+webkit cancelClick=true focus=outer cancelDown=true | {"at":"input#outer","act":"input#outer","open":true,"log":[]}
+webkit cancelClick=true focus=outer cancelDown=false | {"at":"button#b","act":"mx-menu-item#i2","open":true,"log":["blur"]}
+webkit cancelClick=false focus=i1 cancelDown=true | {"at":"button#b","act":"button#b","open":false,"log":["blur"]}
+webkit cancelClick=false focus=i1 cancelDown=false | {"at":"button#b","act":"button#b","open":false,"log":["blur"]}
+webkit cancelClick=false focus=inner cancelDown=true | {"at":"button#b","act":"button#b","open":false,"log":["blur"]}
+webkit cancelClick=false focus=inner cancelDown=false | {"at":"button#b","act":"button#b","open":false,"log":["blur"]}
+webkit cancelClick=false focus=outer cancelDown=true | {"at":"input#outer","act":"input#outer","open":false,"log":[]}
+webkit cancelClick=false focus=outer cancelDown=false | {"at":"button#b","act":"button#b","open":false,"log":["blur"]}
+
+== mx-menu without useItemClickFocus, as on main
+
+chromium cancelClick=true focus=i1 cancelDown=true | {"at":"mx-menu-item#i1","act":"mx-menu-item#i1","open":true,"log":[]}
+chromium cancelClick=true focus=i1 cancelDown=false | {"at":"mx-menu-item#i2","act":"mx-menu-item#i2","open":true,"log":["blur"]}
+chromium cancelClick=true focus=inner cancelDown=true | {"at":"input#inner","act":"input#inner","open":true,"log":[]}
+chromium cancelClick=true focus=inner cancelDown=false | {"at":"mx-menu-item#i2","act":"mx-menu-item#i2","open":true,"log":["blur"]}
+chromium cancelClick=true focus=outer cancelDown=true | {"at":"input#outer","act":"input#outer","open":true,"log":[]}
+chromium cancelClick=true focus=outer cancelDown=false | {"at":"mx-menu-item#i2","act":"mx-menu-item#i2","open":true,"log":["blur"]}
+chromium cancelClick=false focus=i1 cancelDown=true | {"at":"mx-menu-item#i1","act":"button#b","open":false,"log":["blur"]}
+chromium cancelClick=false focus=i1 cancelDown=false | {"at":"mx-menu-item#i2","act":"button#b","open":false,"log":["blur"]}
+chromium cancelClick=false focus=inner cancelDown=true | {"at":"input#inner","act":"button#b","open":false,"log":["blur"]}
+chromium cancelClick=false focus=inner cancelDown=false | {"at":"mx-menu-item#i2","act":"button#b","open":false,"log":["blur"]}
+chromium cancelClick=false focus=outer cancelDown=true | {"at":"input#outer","act":"input#outer","open":false,"log":[]}
+chromium cancelClick=false focus=outer cancelDown=false | {"at":"mx-menu-item#i2","act":"button#b","open":false,"log":["blur"]}

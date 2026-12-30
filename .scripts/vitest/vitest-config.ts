@@ -584,7 +584,7 @@ function createPlaywrightTag(engine: Engine): readonly TestTagDefinition[] {
     {
       name: 'playwright',
       description:
-        'Emulates a media feature or requests a garbage collection, which only Playwright performs. Skipped in Safari.',
+        'Emulates a media feature, repeats a held key or requests a garbage collection, which only Playwright performs. Skipped in Safari.',
       ...(engine === 'safari' ? { skip: true } : {}),
     },
   ];
@@ -895,6 +895,9 @@ function createSiteTestProjects(root: URL, scope?: string): UserConfig[] {
           hookTimeout: 60_000,
           globalSetup: ['tests/support/build-site.node.ts'],
           setupFiles: ['tests/support/require-build.ts'],
+          // The library imports a module without its extension, which Node
+          // refuses, so Vite transforms it, as in the site's `astro.config.ts`.
+          server: { deps: { inline: ['@material/material-color-utilities'] } },
         },
       }),
     );

@@ -265,6 +265,27 @@ describe('SR3: the words of Home and Get started', () => {
   }
 });
 
+describe('RC5: a component by the name of the one that it replaced', () => {
+  for (const [term, href] of [
+    ['navigation drawer', '/material-x/components/navigation-rail/'],
+    ['segmented buttons', '/material-x/components/button-groups/'],
+  ] as const) {
+    it(`should list ${href} for ${term}`, async () => {
+      const page = await open();
+
+      try {
+        await search(page, term);
+        await expect.poll(() => readStatus(page)).toMatch(/results?$/u);
+        await expect(readResults(page)).resolves.toContainEqual(
+          expect.objectContaining({ href, section: 'Components' }),
+        );
+      } finally {
+        await page.context().close();
+      }
+    });
+  }
+});
+
 /**
  * Cancels and records each navigation that the page starts from now on, by its
  * path. The record has it as soon as the script that starts it has run.

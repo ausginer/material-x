@@ -1,0 +1,30 @@
+The affected files on the build with the repair, one engine at a time, on a
+machine that other sessions load. Read at 7e615fc1b.
+
+Chromium: tests/rows/components.node.test.ts, tests/rows/snapshot.node.test.ts
+and tests/snapshot.node.test.ts: 366 passed.
+
+Firefox: tests/rows/components.node.test.ts and tests/rows/snapshot.node.test.ts:
+322 passed, 2 skipped, 8 failed. The 8 are rows of "should draw as selected only
+the tab of the section shown in each frame of a load of ... that arrives in
+parts", with "expected false to be true", which #1075 describes for a busy
+machine. The load average was 55 to 62 on 12 cores.
+
+Those rows with the ones that load the page whole, 24 in all, again in Firefox,
+in turn on the page with the repair and on the same page without the ids and with
+the lookups by position:
+
+repair load 34.94: passed 24, failed 
+before load 38.59: passed 23, failed  #tokens that arrives in parts, with the script held
+repair load 42.97: passed 23, failed  the bare address that arrives in parts, with the script held
+before load 38.12: passed 23, failed  #tokens that arrives in parts, with the script served
+
+WebKit: the same two files: 324 passed, 2 skipped, 6 failed, at a load average of
+40 to 50. Four are rows of the same title as in Firefox. Two ran out of time: the
+row of the previous and next links at 360px, and that of each page's width at
+360px. Each again alone in WebKit, on the build with the repair:
+
+CC9 at 360px load 44.27, 67 s: passed 1, failed none
+CC12 at 360px load 48.96, 94 s: passed 1, failed none
+24 rows load 32.34, 58 s: passed 24, failed none
+24 rows load 29.33, 63 s: passed 24, failed none

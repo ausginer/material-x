@@ -1,0 +1,232 @@
+Read 2026-12-29 and 2026-12-30 (UTC) at b320aa1e9, in slot q, one engine after the other, while other sessions used the machine. Each run started with anon under 11000 MB.
+The probe reports each reading as a failed row, so its rows fail by design.
+
+# 1. The probe, probes/recheck.browser.test.ts.txt
+== chromium probe at the head
+  start 2026-12-29T22:51:05.525Z, anon 10846, waited 71 s
+Test Files  1 failed (1)
+Tests  4 failed (4)
+FAIL  |browser (chromium)| tests/zz-recheck.browser.test.ts:26 > T tabs
+Error: PROBE chromium T tabs {"control, both stay":["translateX(-529.016px) scaleX(0.73528)","none"],"selected tab itself left by slot, second bar is empty":["translateX(-195.672px) scaleX(0.73528)","none"],"the same, a frame later false":["translateX(-195.672px) scaleX(0.73528)","none"],"selected tab itself left by slot, second bar has a selected tab":["translateX(71px) scaleX(0.73528)","none"],"the same, a frame later true":["translateX(71px) scaleX(0.73528)","none"],"running motion, former tab left by slot":{"running":2,"now":0,"later":0},"running motion, former tab left by div":{"running":2,"now":0,"later":0},"running motion, former tab left by remove":{"running":2,"now":0,"later":0},"former left by slot and came back":["translateX(-529.016px) scaleX(0.73528)","none"]}
+FAIL  |browser (chromium)| tests/zz-recheck.browser.test.ts:26 > T link-tabs
+Error: PROBE chromium T link-tabs {"control, both stay":["translateX(-529.016px) scaleX(0.73528)","none"],"selected tab itself left by slot, second bar is empty":["translateX(-195.672px) scaleX(0.73528)","none"],"the same, a frame later false":["translateX(-195.672px) scaleX(0.73528)","none"],"selected tab itself left by slot, second bar has a selected tab":["translateX(71px) scaleX(0.73528)","none"],"the same, a frame later true":["translateX(71px) scaleX(0.73528)","none"],"running motion, former tab left by slot":{"running":2,"now":0,"later":0},"running motion, former tab left by div":{"running":2,"now":0,"later":0},"running motion, former tab left by remove":{"running":2,"now":0,"later":0},"former left by slot and came back":["translateX(-529.016px) scaleX(0.73528)","none"]}
+FAIL  |browser (chromium)| tests/zz-recheck.browser.test.ts:68 > S sequences
+Error: PROBE chromium S sequences {"bad":[],"ends":{"active":19,"none":41}}
+FAIL  |browser (chromium)| tests/zz-recheck.browser.test.ts:94 > S after the return
+Error: PROBE chromium S after the return {"back":[["x"],"x"],"moved":[["y"],"y"],"up":[["x"],"x"],"closed":[[],null]}
+== chromium probe with the five sources of 2b1ffdacf
+  start 2026-12-29T22:51:30.514Z, anon 10478, waited 6 s
+Test Files  1 failed (1)
+Tests  4 failed (4)
+FAIL  |browser (chromium)| tests/zz-recheck.browser.test.ts:26 > T tabs
+Error: PROBE chromium T tabs {"control, both stay":["translateX(-529.016px) scaleX(0.73528)","none"],"selected tab itself left by slot, second bar is empty":["translateX(-195.672px) scaleX(0.73528)","none"],"the same, a frame later false":["translateX(-195.672px) scaleX(0.73528)","none"],"selected tab itself left by slot, second bar has a selected tab":["translateX(71px) scaleX(0.73528)","none"],"the same, a frame later true":["translateX(71px) scaleX(0.73528)","none"],"running motion, former tab left by slot":{"running":2,"now":2,"later":2},"running motion, former tab left by div":{"running":2,"now":2,"later":2},"running motion, former tab left by remove":{"running":2,"now":0,"later":0},"former left by slot and came back":["translateX(-529.016px) scaleX(0.73528)","none"]}
+FAIL  |browser (chromium)| tests/zz-recheck.browser.test.ts:26 > T link-tabs
+Error: PROBE chromium T link-tabs {"control, both stay":["translateX(-529.016px) scaleX(0.73528)","none"],"selected tab itself left by slot, second bar is empty":["translateX(-195.672px) scaleX(0.73528)","none"],"the same, a frame later false":["translateX(-195.672px) scaleX(0.73528)","none"],"selected tab itself left by slot, second bar has a selected tab":["translateX(71px) scaleX(0.73528)","none"],"the same, a frame later true":["translateX(71px) scaleX(0.73528)","none"],"running motion, former tab left by slot":{"running":2,"now":2,"later":2},"running motion, former tab left by div":{"running":2,"now":2,"later":2},"running motion, former tab left by remove":{"running":2,"now":0,"later":0},"former left by slot and came back":["translateX(-529.016px) scaleX(0.73528)","none"]}
+FAIL  |browser (chromium)| tests/zz-recheck.browser.test.ts:68 > S sequences
+Error: PROBE chromium S sequences {"bad":[],"ends":{"active":12,"none":48}}
+FAIL  |browser (chromium)| tests/zz-recheck.browser.test.ts:94 > S after the return
+Error: PROBE chromium S after the return {"back":[[],null],"moved":[["x"],"x"],"up":[["x"],"x"],"closed":[[],null]}
+== firefox probe at the head
+  start 2026-12-29T22:52:07.593Z, anon 9699, waited 17 s
+Test Files  1 failed (1)
+Tests  4 failed (4)
+FAIL  |browser/firefox (firefox)| tests/zz-recheck.browser.test.ts:26 > T tabs
+Error: PROBE firefox T tabs {"control, both stay":["translateX(-529.033px) scaleX(0.735444)","none"],"selected tab itself left by slot, second bar is empty":["translateX(-195.7px) scaleX(0.735444)","none"],"the same, a frame later false":["translateX(-195.7px) scaleX(0.735444)","none"],"selected tab itself left by slot, second bar has a selected tab":["translateX(70.9667px) scaleX(0.735444)","none"],"the same, a frame later true":["translateX(70.9667px) scaleX(0.735444)","none"],"running motion, former tab left by slot":{"running":2,"now":0,"later":0},"running motion, former tab left by div":{"running":2,"now":0,"later":0},"running motion, former tab left by remove":{"running":2,"now":0,"later":0},"former left by slot and came back":["translateX(-529.033px) scaleX(0.735444)","none"]}
+FAIL  |browser/firefox (firefox)| tests/zz-recheck.browser.test.ts:26 > T link-tabs
+Error: PROBE firefox T link-tabs {"control, both stay":["translateX(-529.033px) scaleX(0.735444)","none"],"selected tab itself left by slot, second bar is empty":["translateX(-195.7px) scaleX(0.735444)","none"],"the same, a frame later false":["translateX(-195.7px) scaleX(0.735444)","none"],"selected tab itself left by slot, second bar has a selected tab":["translateX(70.9667px) scaleX(0.735444)","none"],"the same, a frame later true":["translateX(70.9667px) scaleX(0.735444)","none"],"running motion, former tab left by slot":{"running":2,"now":0,"later":0},"running motion, former tab left by div":{"running":2,"now":0,"later":0},"running motion, former tab left by remove":{"running":2,"now":0,"later":0},"former left by slot and came back":["translateX(-529.033px) scaleX(0.735444)","none"]}
+FAIL  |browser/firefox (firefox)| tests/zz-recheck.browser.test.ts:68 > S sequences
+Error: PROBE firefox S sequences {"bad":[],"ends":{"active":19,"none":41}}
+FAIL  |browser/firefox (firefox)| tests/zz-recheck.browser.test.ts:94 > S after the return
+Error: PROBE firefox S after the return {"back":[["x"],"x"],"moved":[["y"],"y"],"up":[["x"],"x"],"closed":[[],null]}
+== firefox probe with the five sources of 2b1ffdacf
+  start 2026-12-29T22:52:50.835Z, anon 10664, waited 12 s
+Test Files  1 failed (1)
+Tests  4 failed (4)
+FAIL  |browser/firefox (firefox)| tests/zz-recheck.browser.test.ts:26 > T tabs
+Error: PROBE firefox T tabs {"control, both stay":["translateX(-529.033px) scaleX(0.735444)","none"],"selected tab itself left by slot, second bar is empty":["translateX(-195.7px) scaleX(0.735444)","none"],"the same, a frame later false":["translateX(-195.7px) scaleX(0.735444)","none"],"selected tab itself left by slot, second bar has a selected tab":["translateX(70.9667px) scaleX(0.735444)","none"],"the same, a frame later true":["translateX(70.9667px) scaleX(0.735444)","none"],"running motion, former tab left by slot":{"running":2,"now":2,"later":2},"running motion, former tab left by div":{"running":2,"now":2,"later":2},"running motion, former tab left by remove":{"running":2,"now":0,"later":0},"former left by slot and came back":["translateX(-529.033px) scaleX(0.735444)","none"]}
+FAIL  |browser/firefox (firefox)| tests/zz-recheck.browser.test.ts:26 > T link-tabs
+Error: PROBE firefox T link-tabs {"control, both stay":["translateX(-529.033px) scaleX(0.735444)","none"],"selected tab itself left by slot, second bar is empty":["translateX(-195.7px) scaleX(0.735444)","none"],"the same, a frame later false":["translateX(-195.7px) scaleX(0.735444)","none"],"selected tab itself left by slot, second bar has a selected tab":["translateX(70.9667px) scaleX(0.735444)","none"],"the same, a frame later true":["translateX(70.9667px) scaleX(0.735444)","none"],"running motion, former tab left by slot":{"running":2,"now":2,"later":2},"running motion, former tab left by div":{"running":2,"now":2,"later":2},"running motion, former tab left by remove":{"running":2,"now":0,"later":0},"former left by slot and came back":["translateX(-529.033px) scaleX(0.735444)","none"]}
+FAIL  |browser/firefox (firefox)| tests/zz-recheck.browser.test.ts:68 > S sequences
+Error: PROBE firefox S sequences {"bad":[],"ends":{"active":12,"none":48}}
+FAIL  |browser/firefox (firefox)| tests/zz-recheck.browser.test.ts:94 > S after the return
+Error: PROBE firefox S after the return {"back":[[],null],"moved":[["x"],"x"],"up":[["x"],"x"],"closed":[[],null]}
+== webkit probe at the head
+  start 2026-12-29T22:53:25.316Z, anon 9485, waited 6 s
+Test Files  1 failed (1)
+Tests  4 failed (4)
+FAIL  |browser/webkit (webkit)| tests/zz-recheck.browser.test.ts:26 > T tabs
+Error: PROBE webkit T tabs {"control, both stay":["translateX(-529.015625px) scaleX(0.73528)","none"],"selected tab itself left by slot, second bar is empty":["translateX(-195.671875px) scaleX(0.73528)","none"],"the same, a frame later false":["translateX(-195.671875px) scaleX(0.73528)","none"],"selected tab itself left by slot, second bar has a selected tab":["translateX(70.984375px) scaleX(0.73528)","none"],"the same, a frame later true":["translateX(70.984375px) scaleX(0.73528)","none"],"running motion, former tab left by slot":{"running":2,"now":0,"later":0},"running motion, former tab left by div":{"running":2,"now":0,"later":0},"running motion, former tab left by remove":{"running":2,"now":0,"later":0},"former left by slot and came back":["translateX(-529.015625px) scaleX(0.73528)","none"]}
+FAIL  |browser/webkit (webkit)| tests/zz-recheck.browser.test.ts:26 > T link-tabs
+Error: PROBE webkit T link-tabs {"control, both stay":["translateX(-529.015625px) scaleX(0.73528)","none"],"selected tab itself left by slot, second bar is empty":["translateX(-195.671875px) scaleX(0.73528)","none"],"the same, a frame later false":["translateX(-195.671875px) scaleX(0.73528)","none"],"selected tab itself left by slot, second bar has a selected tab":["translateX(70.984375px) scaleX(0.73528)","none"],"the same, a frame later true":["translateX(70.984375px) scaleX(0.73528)","none"],"running motion, former tab left by slot":{"running":2,"now":0,"later":0},"running motion, former tab left by div":{"running":2,"now":0,"later":0},"running motion, former tab left by remove":{"running":2,"now":0,"later":0},"former left by slot and came back":["translateX(-529.015625px) scaleX(0.73528)","none"]}
+FAIL  |browser/webkit (webkit)| tests/zz-recheck.browser.test.ts:68 > S sequences
+Error: PROBE webkit S sequences {"bad":[],"ends":{"active":19,"none":41}}
+FAIL  |browser/webkit (webkit)| tests/zz-recheck.browser.test.ts:94 > S after the return
+Error: PROBE webkit S after the return {"back":[["x"],"x"],"moved":[["y"],"y"],"up":[["x"],"x"],"closed":[[],null]}
+== webkit probe with the five sources of 2b1ffdacf
+  start 2026-12-29T22:53:59.310Z, anon 9284, waited 6 s
+Test Files  1 failed (1)
+Tests  4 failed (4)
+FAIL  |browser/webkit (webkit)| tests/zz-recheck.browser.test.ts:26 > T tabs
+Error: PROBE webkit T tabs {"control, both stay":["translateX(-529.015625px) scaleX(0.73528)","none"],"selected tab itself left by slot, second bar is empty":["translateX(-195.671875px) scaleX(0.73528)","none"],"the same, a frame later false":["translateX(-195.671875px) scaleX(0.73528)","none"],"selected tab itself left by slot, second bar has a selected tab":["translateX(70.984375px) scaleX(0.73528)","none"],"the same, a frame later true":["translateX(70.984375px) scaleX(0.73528)","none"],"running motion, former tab left by slot":{"running":2,"now":2,"later":2},"running motion, former tab left by div":{"running":2,"now":2,"later":2},"running motion, former tab left by remove":{"running":2,"now":0,"later":0},"former left by slot and came back":["translateX(-529.015625px) scaleX(0.73528)","none"]}
+FAIL  |browser/webkit (webkit)| tests/zz-recheck.browser.test.ts:26 > T link-tabs
+Error: PROBE webkit T link-tabs {"control, both stay":["translateX(-529.015625px) scaleX(0.73528)","none"],"selected tab itself left by slot, second bar is empty":["translateX(-195.671875px) scaleX(0.73528)","none"],"the same, a frame later false":["translateX(-195.671875px) scaleX(0.73528)","none"],"selected tab itself left by slot, second bar has a selected tab":["translateX(70.984375px) scaleX(0.73528)","none"],"the same, a frame later true":["translateX(70.984375px) scaleX(0.73528)","none"],"running motion, former tab left by slot":{"running":2,"now":2,"later":2},"running motion, former tab left by div":{"running":2,"now":2,"later":2},"running motion, former tab left by remove":{"running":2,"now":0,"later":0},"former left by slot and came back":["translateX(-529.015625px) scaleX(0.73528)","none"]}
+FAIL  |browser/webkit (webkit)| tests/zz-recheck.browser.test.ts:68 > S sequences
+Error: Test timed out in 15000ms.
+FAIL  |browser/webkit (webkit)| tests/zz-recheck.browser.test.ts:94 > S after the return
+Error: PROBE webkit S after the return {"back":[[],null],"moved":[["x"],"x"],"up":[["x"],"x"],"closed":[[],null]}
+DONE probe
+
+# 2. The mutations
+== chromium unmutated
+  start 2026-12-29T22:54:38.094Z, anon 9563, waited 6 s
+Test Files  4 passed (4)
+Tests  130 passed (130)
+== chromium release runs the former parent's update
+  start 2026-12-29T22:56:13.191Z, anon 9478, waited 17 s
+Test Files  2 failed | 2 passed (4)
+Tests  2 failed | 128 passed (130)
+FAIL  |browser (chromium)| tests/parent-child.browser.test.ts:266 > a child that leaves its parent and what only that parent gave > should still be the active option of an open select that it leaves for another and returns to in one task (#1218)
+FAIL  |browser (chromium)| tests/core/utils/useChildContext.browser.test.ts:204 > useChildContext > should update the former parent of a moved child once (#1218)
+== chromium select doesn't give active again
+  start 2026-12-29T22:57:40.366Z, anon 10007, waited 6 s
+Test Files  1 failed | 3 passed (4)
+Tests  1 failed | 129 passed (130)
+FAIL  |browser (chromium)| tests/parent-child.browser.test.ts:266 > a child that leaves its parent and what only that parent gave > should still be the active option of an open select that it leaves for another and returns to in one task (#1218)
+== chromium tabs ask their children, not their slot
+  start 2026-12-29T22:59:08.922Z, anon 9664, waited 6 s
+Test Files  1 failed | 3 passed (4)
+Tests  2 failed | 128 passed (130)
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:405 > mx-tabs indicator motion > should start no motion when the selected tab's slot attribute moves it to another mx-tabs and the page selects another tab in one task (#1218)
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:405 > mx-tabs indicator motion > should start no motion when the selected tab's slot attribute moves it to another mx-link-tabs and the page selects another tab in one task (#1218)
+== chromium tabs start a motion from any former tab
+  start 2026-12-29T23:00:32.341Z, anon 9882, waited 6 s
+Test Files  1 failed | 3 passed (4)
+Tests  4 failed | 126 passed (130)
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:385 > mx-tabs indicator motion > should start no motion when the page moves the selected tab to another mx-tabs and selects another tab in one task (#1218)
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:385 > mx-tabs indicator motion > should start no motion when the page moves the selected tab to another mx-link-tabs and selects another tab in one task (#1218)
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:405 > mx-tabs indicator motion > should start no motion when the selected tab's slot attribute moves it to another mx-tabs and the page selects another tab in one task (#1218)
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:405 > mx-tabs indicator motion > should start no motion when the selected tab's slot attribute moves it to another mx-link-tabs and the page selects another tab in one task (#1218)
+== chromium tabs leave a running motion when the former tab left
+  start 2026-12-29T23:02:13.742Z, anon 8351, waited 6 s
+Test Files  1 failed | 3 passed (4)
+Tests  1 failed | 129 passed (130)
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:593 > mx-tabs indicator motion > a former tab without a box > should draw the indicator in place when the page removes the former tab and selects a tab again during its own motion
+== chromium no style read at the start of moveIndicatorFrom
+  start 2026-12-29T23:04:01.222Z, anon 10763, waited 7 s
+Test Files  4 passed (4)
+Tests  130 passed (130)
+== firefox unmutated
+  start 2026-12-29T23:05:34.758Z, anon 10381, waited 6 s
+Test Files  4 passed (4)
+Tests  130 passed (130)
+== firefox release runs the former parent's update
+  start 2026-12-29T23:09:43.072Z, anon 10163, waited 11 s
+Test Files  2 failed | 2 passed (4)
+Tests  2 failed | 128 passed (130)
+FAIL  |browser/firefox (firefox)| tests/parent-child.browser.test.ts:266 > a child that leaves its parent and what only that parent gave > should still be the active option of an open select that it leaves for another and returns to in one task (#1218)
+FAIL  |browser/firefox (firefox)| tests/core/utils/useChildContext.browser.test.ts:204 > useChildContext > should update the former parent of a moved child once (#1218)
+== firefox select doesn't give active again
+  start 2026-12-29T23:13:29.665Z, anon 9611, waited 6 s
+Test Files  1 failed | 3 passed (4)
+Tests  1 failed | 129 passed (130)
+FAIL  |browser/firefox (firefox)| tests/parent-child.browser.test.ts:266 > a child that leaves its parent and what only that parent gave > should still be the active option of an open select that it leaves for another and returns to in one task (#1218)
+== firefox tabs ask their children, not their slot
+  start 2026-12-29T23:18:53.589Z, anon 7657, waited 9 s
+Test Files  2 failed | 2 passed (4)
+Tests  3 failed | 127 passed (130)
+FAIL  |browser/firefox (firefox)| tests/parent-child-sequences.browser.test.ts:457 > a child moved by every sequence of up to three operations in one task > should have the values of the parent it is assigned to in the tabs and their panels
+Error: Test timed out in 60000ms.
+FAIL  |browser/firefox (firefox)| tests/tabs/tabs-reduced-motion.browser.test.ts:405 > mx-tabs indicator motion > should start no motion when the selected tab's slot attribute moves it to another mx-tabs and the page selects another tab in one task (#1218)
+FAIL  |browser/firefox (firefox)| tests/tabs/tabs-reduced-motion.browser.test.ts:405 > mx-tabs indicator motion > should start no motion when the selected tab's slot attribute moves it to another mx-link-tabs and the page selects another tab in one task (#1218)
+== firefox tabs start a motion from any former tab
+  start 2026-12-29T23:27:26.202Z, anon 10348, waited 6 s
+Test Files  1 failed | 3 passed (4)
+Tests  4 failed | 126 passed (130)
+FAIL  |browser/firefox (firefox)| tests/tabs/tabs-reduced-motion.browser.test.ts:385 > mx-tabs indicator motion > should start no motion when the page moves the selected tab to another mx-tabs and selects another tab in one task (#1218)
+FAIL  |browser/firefox (firefox)| tests/tabs/tabs-reduced-motion.browser.test.ts:385 > mx-tabs indicator motion > should start no motion when the page moves the selected tab to another mx-link-tabs and selects another tab in one task (#1218)
+FAIL  |browser/firefox (firefox)| tests/tabs/tabs-reduced-motion.browser.test.ts:405 > mx-tabs indicator motion > should start no motion when the selected tab's slot attribute moves it to another mx-tabs and the page selects another tab in one task (#1218)
+FAIL  |browser/firefox (firefox)| tests/tabs/tabs-reduced-motion.browser.test.ts:405 > mx-tabs indicator motion > should start no motion when the selected tab's slot attribute moves it to another mx-link-tabs and the page selects another tab in one task (#1218)
+== firefox tabs leave a running motion when the former tab left
+  start 2026-12-29T23:31:55.901Z, anon 9890, waited 39 s
+Test Files  1 failed | 3 passed (4)
+Tests  1 failed | 129 passed (130)
+FAIL  |browser/firefox (firefox)| tests/tabs/tabs-reduced-motion.browser.test.ts:593 > mx-tabs indicator motion > a former tab without a box > should draw the indicator in place when the page removes the former tab and selects a tab again during its own motion
+== firefox no style read at the start of moveIndicatorFrom
+  start 2026-12-29T23:36:19.130Z, anon 10017, waited 24 s
+Test Files  4 passed (4)
+Tests  130 passed (130)
+== webkit unmutated
+  start 2026-12-29T23:41:40.676Z, anon 9040, waited 8 s
+Test Files  4 passed (4)
+Tests  125 passed | 5 skipped (130)
+== webkit release runs the former parent's update
+  start 2026-12-29T23:45:21.874Z, anon 8628, waited 8 s
+Test Files  2 failed | 2 passed (4)
+Tests  2 failed | 123 passed | 5 skipped (130)
+FAIL  |browser/webkit (webkit)| tests/parent-child.browser.test.ts:266 > a child that leaves its parent and what only that parent gave > should still be the active option of an open select that it leaves for another and returns to in one task (#1218)
+FAIL  |browser/webkit (webkit)| tests/core/utils/useChildContext.browser.test.ts:204 > useChildContext > should update the former parent of a moved child once (#1218)
+== webkit select doesn't give active again
+  start 2026-12-29T23:49:20.959Z, anon 10147, waited 7 s
+Test Files  1 failed | 3 passed (4)
+Tests  1 failed | 124 passed | 5 skipped (130)
+FAIL  |browser/webkit (webkit)| tests/parent-child.browser.test.ts:266 > a child that leaves its parent and what only that parent gave > should still be the active option of an open select that it leaves for another and returns to in one task (#1218)
+== webkit tabs ask their children, not their slot
+  start 2026-12-29T23:52:48.054Z, anon 10388, waited 6 s
+Test Files  1 failed | 3 passed (4)
+Tests  2 failed | 123 passed | 5 skipped (130)
+FAIL  |browser/webkit (webkit)| tests/tabs/tabs-reduced-motion.browser.test.ts:405 > mx-tabs indicator motion > should start no motion when the selected tab's slot attribute moves it to another mx-tabs and the page selects another tab in one task (#1218)
+FAIL  |browser/webkit (webkit)| tests/tabs/tabs-reduced-motion.browser.test.ts:405 > mx-tabs indicator motion > should start no motion when the selected tab's slot attribute moves it to another mx-link-tabs and the page selects another tab in one task (#1218)
+== webkit tabs start a motion from any former tab
+  start 2026-12-29T23:56:21.435Z, anon 8108, waited 6 s
+Test Files  1 failed | 3 passed (4)
+Tests  4 failed | 121 passed | 5 skipped (130)
+FAIL  |browser/webkit (webkit)| tests/tabs/tabs-reduced-motion.browser.test.ts:385 > mx-tabs indicator motion > should start no motion when the page moves the selected tab to another mx-tabs and selects another tab in one task (#1218)
+FAIL  |browser/webkit (webkit)| tests/tabs/tabs-reduced-motion.browser.test.ts:385 > mx-tabs indicator motion > should start no motion when the page moves the selected tab to another mx-link-tabs and selects another tab in one task (#1218)
+FAIL  |browser/webkit (webkit)| tests/tabs/tabs-reduced-motion.browser.test.ts:405 > mx-tabs indicator motion > should start no motion when the selected tab's slot attribute moves it to another mx-tabs and the page selects another tab in one task (#1218)
+FAIL  |browser/webkit (webkit)| tests/tabs/tabs-reduced-motion.browser.test.ts:405 > mx-tabs indicator motion > should start no motion when the selected tab's slot attribute moves it to another mx-link-tabs and the page selects another tab in one task (#1218)
+== webkit tabs leave a running motion when the former tab left
+  start 2026-12-29T23:59:58.197Z, anon 9165, waited 7 s
+Test Files  1 failed | 3 passed (4)
+Tests  1 failed | 124 passed | 5 skipped (130)
+FAIL  |browser/webkit (webkit)| tests/tabs/tabs-reduced-motion.browser.test.ts:593 > mx-tabs indicator motion > a former tab without a box > should draw the indicator in place when the page removes the former tab and selects a tab again during its own motion
+== webkit no style read at the start of moveIndicatorFrom
+  start 2026-12-30T00:02:57.252Z, anon 9177, waited 6 s
+Test Files  1 failed | 3 passed (4)
+Tests  1 failed | 124 passed | 5 skipped (130)
+FAIL  |browser/webkit (webkit)| tests/tabs/tabs-reduced-motion.browser.test.ts:593 > mx-tabs indicator motion > a former tab without a box > should draw the indicator in place when the page removes the former tab and selects a tab again during its own motion
+DONE mutate
+
+# 3. The affected files
+== chromium affected files
+  start 2026-12-30T00:05:41.083Z, anon 9729, waited 6 s
+Test Files  1 failed | 89 passed (90)
+Tests  1 failed | 5541 passed | 5 skipped (5547)
+FAIL  |spec (chromium)| tests/list/sortable-list.spec.browser.test.ts:185 > mx-sortable-list reorder contract > should render the state layer on a button item by its handle in a pointer drag
+== firefox affected files
+  start 2026-12-30T00:21:20.089Z, anon 8986, waited 8 s
+Test Files  89 passed | 1 skipped (90)
+Tests  5369 passed | 12 expected fail | 166 skipped (5547)
+== webkit affected files
+  start 2026-12-30T00:50:30.991Z, anon 6101, waited 6 s
+Test Files  89 passed | 1 skipped (90)
+Tests  5334 passed | 2 expected fail | 211 skipped (5547)
+DONE all
+
+# 4. Repeats of two rows
+== chromium sortable-list.spec alone, 1
+  start 2026-12-30T01:03:23.985Z, anon 8124, waited 6 s
+Test Files  1 passed (1)
+Tests  41 passed (41)
+== chromium sortable-list.spec alone, 2
+  start 2026-12-30T01:03:58.771Z, anon 8686, waited 6 s
+Test Files  1 passed (1)
+Tests  41 passed (41)
+== chromium sortable-list.spec alone, 3
+  start 2026-12-30T01:04:28.630Z, anon 8581, waited 6 s
+Test Files  1 passed (1)
+Tests  41 passed (41)
+== firefox tabs ask their children, not their slot: parent-child-sequences alone
+  start 2026-12-30T01:04:58.162Z, anon 5734, waited 6 s
+Test Files  1 passed (1)
+Tests  11 passed (11)
+DONE repeat
