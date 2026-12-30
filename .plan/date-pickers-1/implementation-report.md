@@ -2,7 +2,7 @@
 
 By the implementer, on the coordinator's task for #936, by unit 1 of the [plan](date-pickers-plan.md#work), against [`repo:RD-217`](../decisions/RD-217.md) and [`repo:RD-218`](../decisions/RD-218.md). The element, its rows with their witnesses, its documentation and the site's page are here. The field and the range dialog are units 2 and 3.
 
-**Status: implemented** by #1178, and [repaired](#the-repair-after-the-feature-proof) after its [feature proof](../reviews/date-pickers-1/feature-proof-claude.md). After the [second feature proof](../reviews/date-pickers-1/feature-proof-2-claude.md), the [months stand at fixed places](#the-months-at-fixed-places). After the [third](../reviews/date-pickers-1/feature-proof-3-claude.md), [one rule ends every scroll](#one-end-for-every-scroll), with [one known limit in WebKit](#a-picker-that-webkit-moves-at-rest). After the [fourth](../reviews/date-pickers-1/feature-proof-4-claude.md), the owner kept the swipe. The repair stopped once by its rule, at [a direction that changes and changes back](#a-direction-that-changes-and-changes-back), and is now [done](#the-repair-that-keeps-the-swipe).
+**Status: implemented** by #1178, and [repaired](#the-repair-after-the-feature-proof) after its [feature proof](../reviews/date-pickers-1/feature-proof-claude.md). After the [second feature proof](../reviews/date-pickers-1/feature-proof-2-claude.md), the [months stand at fixed places](#the-months-at-fixed-places). After the [third](../reviews/date-pickers-1/feature-proof-3-claude.md), [one rule ends every scroll](#one-end-for-every-scroll), with [one known limit in WebKit](#a-picker-that-webkit-moves-at-rest). After the [fourth](../reviews/date-pickers-1/feature-proof-4-claude.md), the owner kept the swipe. The repair stopped once by its rule, at [a direction that changes and changes back](#a-direction-that-changes-and-changes-back), and is now [done](#the-repair-that-keeps-the-swipe). Three rows then [stopped depending on a busy machine](#the-rows-on-a-busy-machine), and **two readings wait for the architect:** the picker takes a user's wheel back when the page hears of it late, and a wheel at rest can lose its month.
 
 ## What there is
 
@@ -302,7 +302,7 @@ By the implementer, 2026-12-29, by the plan's [repair](date-pickers-plan.md#the-
 | DP-68, a swipe that starts on a day draws no wave | 7 of 30 | 10 of 30 |
 | DP-63, a turn 5 frames after a finger has left | 5 of 144: the swipe ends in September after another month has passed, October in the two tries that recorded it | 1 of 48: it ends in November |
 
-DP-63's case is the known limit of a swipe that goes on. The cause of the other two wasn't traced.
+DP-63's case is the known limit of a swipe that goes on. The cause of the other two wasn't traced. _(Dated 2026-12-30: it is [now](#the-rows-on-a-busy-machine).)_
 
 **The runs:**
 
@@ -314,7 +314,56 @@ DP-63's case is the known limit of a swipe that goes on. The cause of the other 
 
 **Size,** Brotli: `date-picker/modal-date-picker` is 21,027 B, and it was 20,866 B before this repair and the merges of `main` since. `complete` is 75,201 B, with what came in with `main`.
 
+## The rows on a busy machine
+
+By the implementer, 2026-12-30, by the architect's [list](date-pickers-plan.md#the-implementers-notes-on-the-repair) at `f6a9d0f95`, all in Chromium. The [readings](checks/repair-13-rows.txt) have each number below, and the [probes](probes/repair-13/) are the rows with their recording. **Only rows changed, and no code of the picker.**
+
+### DP-64: the picker takes the user's wheel back
+
+**This is the case that the list sends back, so neither the row nor the code changed.** The row failed in 2 of its 20 tries, in ten runs of the picker's eight files. Both ended at September, the month of the button, after a wheel that had turned the months back.
+
+|  | Run 4, right to left | Run 6, left to right |
+| --- | --- | --- |
+| How far the button's scroll had come at its last event before the wheel's | 303 of 360px | 357 of 360px |
+| From that event until the page heard of the wheel | 214ms | 234ms |
+| Where the months stood then | 21px before August | 33px after August |
+| The months in view after the wheel | August, July, September | September |
+
+- **What happens.** The months stand still for 200ms (`STILL_TIME`) before the page hears of the wheel, so the picker sends them on to September by a smooth scroll of its own. The wheel's event then drops the month that the button named, but it doesn't end that smooth scroll, which goes on to September.
+- **What shows it.** In run 6, the picker's own `scrollTo()` came 32ms before the wheel's event. Run 4 didn't record those calls, so there it follows from the times. In the 18 tries that passed, the page heard of the wheel 82 to 188ms after the last scroll event, always under the 200ms.
+- **It isn't the row's expectation that failed.** By property 10, a wheel that turns across takes over a scroll that is under way. The button's scroll hadn't come to rest at September in either try.
+- **It is older than the last repair:** the source of `167716a6f` failed the row in 10 of 60. Whether those had this cause wasn't read.
+
+### DP-15: a wheel at rest can lose its month
+
+**This one isn't in the list.** The row _"should give the shown month its name and the tab stop after a scroll by the wheel"_ failed in 2 of the ten runs. A wheel by one month from rest reached September, the header named it, and the calendar then ended at August again. The second failure was recorded: the months went back by 360px between the wheel's scroll event and 45ms later, and the picker called no `scrollTo()`. So the browser moved them. Why wasn't traced. The row and the code are as they were.
+
+### The rows that changed
+
+- **DP-68, a swipe that starts on a day.** The architect's cause holds. In 60 tries of the row as it was, 3 drew a wave, and the `pointercancel` came 175 to 214ms after the `pointerdown` in them, by the events' times. The row now reads that time by the page's clock when the window hears of each event, and repeats a try of 150ms or more, up to nine times. The row's own commands took most of the time: it waited for the page to handle the touch's start before it sent the first move. Now it sends both at once, and the time was 1 to 47ms in 60 of 60 tries.
+- **DP-63, a turn after a finger.** The finger stands still for 100ms before it leaves.
+- **DP-72, a direction during a wheel.** The new try changes the direction 40ms after a wheel across by 0.8 of a month. The row already had one like it, a frame after a wheel of 0.4 of a month, which the list doesn't mention. Both stay.
+
+**The witnesses:**
+
+| Change | Rows that fail |
+| --- | --- |
+| The directions aren't compared during a scroll | DP-72's two tries of a wheel, in both directions |
+| A touch starts the wave at its `pointerdown` | DP-68's swipe |
+| M8, a place by the calendar's width | DP-63's finger, all 8 |
+| M9, the month placed at each new size | **None of DP-63's finger.** DP-37's swipe, all 4 |
+
+**M9 can't fail the finger's tries any more, against the list.** With the finger that moved until it left, M9 failed 0 to 2 of the 8 in each of three runs, and where the output names the reason, October had passed. That is the throw that the amended row excludes, and the row failed the same way without M9. With the finger that stands still, M9 failed none in four runs. Placed at once, the month is August or September, which the row allows. So M8 is the witness of the finger's tries. M9 has DP-37's swipe, and as an instant scroll it also failed DP-63's wheel once in two runs. The form of M9 in `repair-12-mutations.txt` isn't recorded, so I wrote it again, in two forms.
+
+**The runs:**
+
+- **Each amended row alone:** DP-63 passed 37 of 37 runs, DP-68 36 of 36 and DP-72 36 of 36. In 20 of each, the load was at least 36 on 12 cores at the start and at the end. The other sessions' load fell to 16 during these runs, so busy loops of my own held it up.
+- **The picker's eight behavior and spec files,** once: 366 rows pass. DP-64 and DP-15 can still fail on a busy machine.
+- The typecheck of material-x passes, and the legacy scan has no finding.
+
 ## Not checked
+
+- The rows as amended on 2026-12-30 in Firefox and WebKit. The finger's rows run in Chromium alone, and DP-72's new try runs in all three.
 
 - A screen reader, a page in React, and a phone. The owner tried prototype P2 on his phone, and not this code.
 - The package's rows in Firefox and WebKit, other than the picker's own and `traits-baseline`.
