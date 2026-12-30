@@ -1,7 +1,7 @@
-# On the repair of the feature proof's findings
+# On the repair of the recheck's findings
 
 == chromium, the source of eee5b7d84
-Tests  12 failed | 205 passed (217)
+Tests  16 failed | 205 passed (221)
 FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:597 > mx-tabs indicator motion > mx-tabs whose tabs a page’s own element passes on (#1281) > should draw the indicator in place when the slot attribute moves a tab to an empty container and the page selects it in one task
 FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:597 > mx-tabs indicator motion > mx-link-tabs whose tabs a page’s own element passes on (#1281) > should draw the indicator in place when the slot attribute moves a tab to an empty container and the page selects it in one task
 AssertionError: expected [ CSSTransition{} ] to deeply equal []
@@ -11,8 +11,14 @@ AssertionError: expected 137.75 to be close to 109.875, received difference is 2
 FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:627 > mx-tabs indicator motion > mx-tabs whose tabs a page’s own element passes on (#1281) > should draw the indicator in place when the page selects a tab and its slot attribute then moves it to another container in one task
 FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:627 > mx-tabs indicator motion > mx-link-tabs whose tabs a page’s own element passes on (#1281) > should draw the indicator in place when the page selects a tab and its slot attribute then moves it to another container in one task
 AssertionError: expected [ [ CSSTransition{} ], …(1) ] to deeply equal [ [], 'none' ]
-FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:640 > mx-tabs indicator motion > mx-tabs whose tabs a page’s own element passes on (#1281) > should draw the indicator in place when the page selects a tab and its slot attribute then moves it to another slot of the same container in one task
-FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:640 > mx-tabs indicator motion > mx-link-tabs whose tabs a page’s own element passes on (#1281) > should draw the indicator in place when the page selects a tab and its slot attribute then moves it to another slot of the same container in one task
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:640 > mx-tabs indicator motion > mx-tabs whose tabs a page’s own element passes on (#1281) > should move the indicator from the first container’s drawn tab when a tab loses its slot attribute, which moves it there, and the page selects it in one task
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:640 > mx-tabs indicator motion > mx-link-tabs whose tabs a page’s own element passes on (#1281) > should move the indicator from the first container’s drawn tab when a tab loses its slot attribute, which moves it there, and the page selects it in one task
+AssertionError: expected 209.875 to be close to 244.421875, received difference is 34.546875, but expected 0.5
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:657 > mx-tabs indicator motion > mx-tabs whose tabs a page’s own element passes on (#1281) > should draw the indicator in place when the page selects a tab and the tab then loses its slot attribute, which moves it to another container, in one task
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:657 > mx-tabs indicator motion > mx-link-tabs whose tabs a page’s own element passes on (#1281) > should draw the indicator in place when the page selects a tab and the tab then loses its slot attribute, which moves it to another container, in one task
+AssertionError: expected [ [ CSSTransition{} ], …(1) ] to deeply equal [ [], 'none' ]
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:673 > mx-tabs indicator motion > mx-tabs whose tabs a page’s own element passes on (#1281) > should draw the indicator in place when the page selects a tab and its slot attribute then moves it to another slot of the same container in one task
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:673 > mx-tabs indicator motion > mx-link-tabs whose tabs a page’s own element passes on (#1281) > should draw the indicator in place when the page selects a tab and its slot attribute then moves it to another slot of the same container in one task
 AssertionError: expected [ [ CSSTransition{} ], …(1) ] to deeply equal [ [], 'none' ]
 FAIL  |browser (chromium)| tests/tabs/tabs.browser.test.ts:360 > the scroll position of a scrollable mx-tabs > should show the tab in the second bar, and leave the first where the user scrolled it, when the slot attribute moves the tab there and the page selects it in one task (#1281)
 FAIL  |browser (chromium)| tests/tabs/tabs.browser.test.ts:360 > the scroll position of a scrollable mx-link-tabs > should show the tab in the second bar, and leave the first where the user scrolled it, when the slot attribute moves the tab there and the page selects it in one task (#1281)
@@ -23,57 +29,90 @@ FAIL  |browser (chromium)| tests/tabs/tabs.browser.test.ts:374 > the scroll posi
 AssertionError: expected 660 to be 60 // Object.is equality
 
 == chromium, the source of 47747f650
-Tests  4 failed | 213 passed (217)
-FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:686 > mx-tabs indicator motion > mx-tabs whose tab stays in its slot (#1281) > should move the indicator from the first tab when the page selects the third and changes its slot attribute from none to an empty one in one task
-FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:686 > mx-tabs indicator motion > mx-tabs whose tab stays in its slot (#1281) > should move the indicator from the first tab when the page selects the third and changes its slot attribute from an empty one to none in one task
-FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:686 > mx-tabs indicator motion > mx-link-tabs whose tab stays in its slot (#1281) > should move the indicator from the first tab when the page selects the third and changes its slot attribute from none to an empty one in one task
-FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:686 > mx-tabs indicator motion > mx-link-tabs whose tab stays in its slot (#1281) > should move the indicator from the first tab when the page selects the third and changes its slot attribute from an empty one to none in one task
+Tests  4 failed | 217 passed (221)
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:719 > mx-tabs indicator motion > mx-tabs whose tab stays in its slot (#1281) > should move the indicator from the first tab when the page selects the third and changes its slot attribute from none to an empty one in one task
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:719 > mx-tabs indicator motion > mx-tabs whose tab stays in its slot (#1281) > should move the indicator from the first tab when the page selects the third and changes its slot attribute from an empty one to none in one task
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:719 > mx-tabs indicator motion > mx-link-tabs whose tab stays in its slot (#1281) > should move the indicator from the first tab when the page selects the third and changes its slot attribute from none to an empty one in one task
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:719 > mx-tabs indicator motion > mx-link-tabs whose tab stays in its slot (#1281) > should move the indicator from the first tab when the page selects the third and changes its slot attribute from an empty one to none in one task
 TypeError: Cannot read properties of undefined (reading 'pause')
 
 == chromium, the tab doesn't announce that its slot moved it
-Tests  4 failed | 213 passed (217)
+Tests  6 failed | 215 passed (221)
 FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:607 > mx-tabs indicator motion > mx-tabs whose tabs a page’s own element passes on (#1281) > should move the indicator from the second container’s drawn tab when the slot attribute moves a tab there and the page selects it in one task
 FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:607 > mx-tabs indicator motion > mx-link-tabs whose tabs a page’s own element passes on (#1281) > should move the indicator from the second container’s drawn tab when the slot attribute moves a tab there and the page selects it in one task
+TypeError: Cannot read properties of undefined (reading 'pause')
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:640 > mx-tabs indicator motion > mx-tabs whose tabs a page’s own element passes on (#1281) > should move the indicator from the first container’s drawn tab when a tab loses its slot attribute, which moves it there, and the page selects it in one task
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:640 > mx-tabs indicator motion > mx-link-tabs whose tabs a page’s own element passes on (#1281) > should move the indicator from the first container’s drawn tab when a tab loses its slot attribute, which moves it there, and the page selects it in one task
 TypeError: Cannot read properties of undefined (reading 'pause')
 FAIL  |browser (chromium)| tests/tabs/tabs.browser.test.ts:360 > the scroll position of a scrollable mx-tabs > should show the tab in the second bar, and leave the first where the user scrolled it, when the slot attribute moves the tab there and the page selects it in one task (#1281)
 FAIL  |browser (chromium)| tests/tabs/tabs.browser.test.ts:360 > the scroll position of a scrollable mx-link-tabs > should show the tab in the second bar, and leave the first where the user scrolled it, when the slot attribute moves the tab there and the page selects it in one task (#1281)
 AssertionError: expected { first: 60, hasScrolled: false, …(1) } to deeply equal { first: 60, hasScrolled: true, …(1) }
 
 == chromium, the tab's motion goes on when its slot moves it
-Tests  4 failed | 213 passed (217)
+Tests  6 failed | 215 passed (221)
 FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:627 > mx-tabs indicator motion > mx-tabs whose tabs a page’s own element passes on (#1281) > should draw the indicator in place when the page selects a tab and its slot attribute then moves it to another container in one task
 FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:627 > mx-tabs indicator motion > mx-link-tabs whose tabs a page’s own element passes on (#1281) > should draw the indicator in place when the page selects a tab and its slot attribute then moves it to another container in one task
 AssertionError: expected [ [ CSSTransition{} ], …(1) ] to deeply equal [ [], 'none' ]
-FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:640 > mx-tabs indicator motion > mx-tabs whose tabs a page’s own element passes on (#1281) > should draw the indicator in place when the page selects a tab and its slot attribute then moves it to another slot of the same container in one task
-FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:640 > mx-tabs indicator motion > mx-link-tabs whose tabs a page’s own element passes on (#1281) > should draw the indicator in place when the page selects a tab and its slot attribute then moves it to another slot of the same container in one task
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:657 > mx-tabs indicator motion > mx-tabs whose tabs a page’s own element passes on (#1281) > should draw the indicator in place when the page selects a tab and the tab then loses its slot attribute, which moves it to another container, in one task
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:657 > mx-tabs indicator motion > mx-link-tabs whose tabs a page’s own element passes on (#1281) > should draw the indicator in place when the page selects a tab and the tab then loses its slot attribute, which moves it to another container, in one task
+AssertionError: expected [ [ CSSTransition{} ], …(1) ] to deeply equal [ [], 'none' ]
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:673 > mx-tabs indicator motion > mx-tabs whose tabs a page’s own element passes on (#1281) > should draw the indicator in place when the page selects a tab and its slot attribute then moves it to another slot of the same container in one task
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:673 > mx-tabs indicator motion > mx-link-tabs whose tabs a page’s own element passes on (#1281) > should draw the indicator in place when the page selects a tab and its slot attribute then moves it to another slot of the same container in one task
 AssertionError: expected [ [ CSSTransition{} ], …(1) ] to deeply equal [ [], 'none' ]
 
 == chromium, a slot attribute that leaves the tab in its slot ends the motion
-Tests  4 failed | 213 passed (217)
-FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:686 > mx-tabs indicator motion > mx-tabs whose tab stays in its slot (#1281) > should move the indicator from the first tab when the page selects the third and changes its slot attribute from none to an empty one in one task
-FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:686 > mx-tabs indicator motion > mx-tabs whose tab stays in its slot (#1281) > should move the indicator from the first tab when the page selects the third and changes its slot attribute from an empty one to none in one task
-FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:686 > mx-tabs indicator motion > mx-link-tabs whose tab stays in its slot (#1281) > should move the indicator from the first tab when the page selects the third and changes its slot attribute from none to an empty one in one task
-FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:686 > mx-tabs indicator motion > mx-link-tabs whose tab stays in its slot (#1281) > should move the indicator from the first tab when the page selects the third and changes its slot attribute from an empty one to none in one task
+Tests  4 failed | 217 passed (221)
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:719 > mx-tabs indicator motion > mx-tabs whose tab stays in its slot (#1281) > should move the indicator from the first tab when the page selects the third and changes its slot attribute from none to an empty one in one task
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:719 > mx-tabs indicator motion > mx-tabs whose tab stays in its slot (#1281) > should move the indicator from the first tab when the page selects the third and changes its slot attribute from an empty one to none in one task
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:719 > mx-tabs indicator motion > mx-link-tabs whose tab stays in its slot (#1281) > should move the indicator from the first tab when the page selects the third and changes its slot attribute from none to an empty one in one task
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:719 > mx-tabs indicator motion > mx-link-tabs whose tab stays in its slot (#1281) > should move the indicator from the first tab when the page selects the third and changes its slot attribute from an empty one to none in one task
 TypeError: Cannot read properties of undefined (reading 'pause')
 
+== chromium, the tab does nothing when it goes to the slot without a name
+Tests  4 failed | 217 passed (221)
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:640 > mx-tabs indicator motion > mx-tabs whose tabs a page’s own element passes on (#1281) > should move the indicator from the first container’s drawn tab when a tab loses its slot attribute, which moves it there, and the page selects it in one task
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:640 > mx-tabs indicator motion > mx-link-tabs whose tabs a page’s own element passes on (#1281) > should move the indicator from the first container’s drawn tab when a tab loses its slot attribute, which moves it there, and the page selects it in one task
+TypeError: Cannot read properties of undefined (reading 'pause')
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:657 > mx-tabs indicator motion > mx-tabs whose tabs a page’s own element passes on (#1281) > should draw the indicator in place when the page selects a tab and the tab then loses its slot attribute, which moves it to another container, in one task
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:657 > mx-tabs indicator motion > mx-link-tabs whose tabs a page’s own element passes on (#1281) > should draw the indicator in place when the page selects a tab and the tab then loses its slot attribute, which moves it to another container, in one task
+AssertionError: expected [ [ CSSTransition{} ], …(1) ] to deeply equal [ [], 'none' ]
+
 == chromium, the bar reacts to a tab that its slot no longer has
-Tests  2 failed | 215 passed (217)
+Tests  2 failed | 219 passed (221)
 FAIL  |browser (chromium)| tests/tabs/tabs.browser.test.ts:374 > the scroll position of a scrollable mx-tabs > should stay where the user scrolled it when the slot attribute moves a tab out of every bar and the page selects it in one task (#1281)
 AssertionError: expected 332 to be 60 // Object.is equality
 FAIL  |browser (chromium)| tests/tabs/tabs.browser.test.ts:374 > the scroll position of a scrollable mx-link-tabs > should stay where the user scrolled it when the slot attribute moves a tab out of every bar and the page selects it in one task (#1281)
 AssertionError: expected 660 to be 60 // Object.is equality
 
 == chromium, the bar doesn't find the tabs that a forwarded slot passes on
-Tests  6 failed | 211 passed (217)
+Tests  8 failed | 213 passed (221)
 FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:607 > mx-tabs indicator motion > mx-tabs whose tabs a page’s own element passes on (#1281) > should move the indicator from the second container’s drawn tab when the slot attribute moves a tab there and the page selects it in one task
 FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:607 > mx-tabs indicator motion > mx-link-tabs whose tabs a page’s own element passes on (#1281) > should move the indicator from the second container’s drawn tab when the slot attribute moves a tab there and the page selects it in one task
 TypeError: Cannot read properties of undefined (reading 'pause')
-FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:661 > mx-tabs indicator motion > mx-tabs whose tabs a page’s own element passes on (#1281) > should move the indicator from the first tab when the page selects the third
-FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:661 > mx-tabs indicator motion > mx-link-tabs whose tabs a page’s own element passes on (#1281) > should move the indicator from the first tab when the page selects the third
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:640 > mx-tabs indicator motion > mx-tabs whose tabs a page’s own element passes on (#1281) > should move the indicator from the first container’s drawn tab when a tab loses its slot attribute, which moves it there, and the page selects it in one task
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:640 > mx-tabs indicator motion > mx-link-tabs whose tabs a page’s own element passes on (#1281) > should move the indicator from the first container’s drawn tab when a tab loses its slot attribute, which moves it there, and the page selects it in one task
+TypeError: Cannot read properties of undefined (reading 'pause')
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:694 > mx-tabs indicator motion > mx-tabs whose tabs a page’s own element passes on (#1281) > should move the indicator from the first tab when the page selects the third
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:694 > mx-tabs indicator motion > mx-link-tabs whose tabs a page’s own element passes on (#1281) > should move the indicator from the first tab when the page selects the third
 TypeError: Cannot read properties of undefined (reading 'pause')
 FAIL  |browser (chromium)| tests/tabs/tabs.browser.test.ts:360 > the scroll position of a scrollable mx-tabs > should show the tab in the second bar, and leave the first where the user scrolled it, when the slot attribute moves the tab there and the page selects it in one task (#1281)
 FAIL  |browser (chromium)| tests/tabs/tabs.browser.test.ts:360 > the scroll position of a scrollable mx-link-tabs > should show the tab in the second bar, and leave the first where the user scrolled it, when the slot attribute moves the tab there and the page selects it in one task (#1281)
 AssertionError: expected { first: 60, hasScrolled: false, …(1) } to deeply equal { first: 60, hasScrolled: true, …(1) }
+
+== firefox, the tab does nothing when it goes to the slot without a name
+Tests  4 failed | 210 passed | 7 skipped (221)
+FAIL  |browser/firefox (firefox)| tests/tabs/tabs-reduced-motion.browser.test.ts:640 > mx-tabs indicator motion > mx-tabs whose tabs a page’s own element passes on (#1281) > should move the indicator from the first container’s drawn tab when a tab loses its slot attribute, which moves it there, and the page selects it in one task
+FAIL  |browser/firefox (firefox)| tests/tabs/tabs-reduced-motion.browser.test.ts:640 > mx-tabs indicator motion > mx-link-tabs whose tabs a page’s own element passes on (#1281) > should move the indicator from the first container’s drawn tab when a tab loses its slot attribute, which moves it there, and the page selects it in one task
+TypeError: can't access property "pause", animation is undefined
+FAIL  |browser/firefox (firefox)| tests/tabs/tabs-reduced-motion.browser.test.ts:657 > mx-tabs indicator motion > mx-tabs whose tabs a page’s own element passes on (#1281) > should draw the indicator in place when the page selects a tab and the tab then loses its slot attribute, which moves it to another container, in one task
+FAIL  |browser/firefox (firefox)| tests/tabs/tabs-reduced-motion.browser.test.ts:657 > mx-tabs indicator motion > mx-link-tabs whose tabs a page’s own element passes on (#1281) > should draw the indicator in place when the page selects a tab and the tab then loses its slot attribute, which moves it to another container, in one task
+AssertionError: expected [ [ CSSTransition{} ], …(1) ] to deeply equal [ [], 'none' ]
+
+== webkit, the tab does nothing when it goes to the slot without a name
+Tests  2 failed | 203 passed | 16 skipped (221)
+FAIL  |browser/webkit (webkit)| tests/tabs/tabs-reduced-motion.browser.test.ts:640 > mx-tabs indicator motion > mx-tabs whose tabs a page’s own element passes on (#1281) > should move the indicator from the first container’s drawn tab when a tab loses its slot attribute, which moves it there, and the page selects it in one task
+FAIL  |browser/webkit (webkit)| tests/tabs/tabs-reduced-motion.browser.test.ts:640 > mx-tabs indicator motion > mx-link-tabs whose tabs a page’s own element passes on (#1281) > should move the indicator from the first container’s drawn tab when a tab loses its slot attribute, which moves it there, and the page selects it in one task
+TypeError: undefined is not an object (evaluating 'animation.pause')
 
 # On the rows of 47747f650, before the feature proof
 

@@ -637,6 +637,39 @@ describe('mx-tabs indicator motion', () => {
         ]).toEqual([[], 'none']);
       });
 
+      it('should move the indicator from the first container’s drawn tab when a tab loses its slot attribute, which moves it there, and the page selects it in one task', async () => {
+        const { items, others } = await createSlottedBars({
+          kind,
+          others: ['Papa', 'Quebec', 'Romeo'],
+        });
+
+        items[0]!.toggleAttribute('selected', false);
+        others[0]!.toggleAttribute('selected', false);
+        others[2]!.removeAttribute('slot');
+        others[2]!.toggleAttribute('selected', true);
+        holdMotion(others[2]!, 0);
+
+        expect(
+          indicatorOf(others[2]!).getBoundingClientRect().left,
+        ).toBeCloseTo(indicatorOf(items[0]!).getBoundingClientRect().left, 0);
+      });
+
+      it('should draw the indicator in place when the page selects a tab and the tab then loses its slot attribute, which moves it to another container, in one task', async () => {
+        const { others } = await createSlottedBars({
+          kind,
+          others: ['Papa', 'Quebec', 'Romeo'],
+        });
+
+        select(others, others[2]!);
+        others[2]!.removeAttribute('slot');
+        await slotChanged();
+
+        expect([
+          animationsOf(others[2]!),
+          getComputedStyle(indicatorOf(others[2]!)).transform,
+        ]).toEqual([[], 'none']);
+      });
+
       it('should draw the indicator in place when the page selects a tab and its slot attribute then moves it to another slot of the same container in one task', async () => {
         const { wrapper } = createWrapper(
           `<mx-${kind} style="inline-size: 800px"><slot></slot><slot name="other"></slot></mx-${kind}>`,

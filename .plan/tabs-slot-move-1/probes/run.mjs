@@ -1,11 +1,11 @@
 // Runs the rows of #1281, unmutated and with each mutation of the repair. From the repository root:
-//   node .plan/tabs-slot-move-1/probes/run.mjs <output file> <engine> <rows|related|mutations>
-// Each mutation is one edit of the working tree's source, or the source of a commit, and is reverted after its run.
+//   node .plan/tabs-slot-move-1/probes/run.mjs <output file> <engine> <rows|related|mutations> [text]
+// With a text, only the mutations whose name has it run. Each mutation is one edit of the working tree's source, or the source of a commit, and is reverted after its run.
 // It waits before each run until the machine has memory for a browser.
 import { execFileSync, spawnSync } from 'node:child_process';
 import { appendFileSync, readFileSync, writeFileSync } from 'node:fs';
 
-const [, , out, engine, what] = process.argv;
+const [, , out, engine, what, only = ''] = process.argv;
 const BASE = 'eee5b7d84';
 const T = 'packages/material-x/src/tabs/';
 const TAB = T + 'TabCore.ts';
@@ -31,6 +31,12 @@ const MUTATIONS = [
     TAB,
     'if (!old && !value) {',
     'if (old === value) {',
+  ],
+  [
+    'the tab does nothing when it goes to the slot without a name',
+    TAB,
+    'if (!old && !value) {',
+    'if (!value) {',
   ],
   [
     'the bar reacts to a tab that its slot no longer has',
@@ -112,7 +118,9 @@ if (what === 'rows') {
 } else if (what === 'related') {
   report('the related files', run(RELATED));
 } else {
-  for (const [name, path, from, to] of MUTATIONS) {
+  for (const [name, path, from, to] of MUTATIONS.filter(([mutation]) =>
+    mutation.includes(only),
+  )) {
     const saved = SOURCES.map((source) => readFileSync(source, 'utf8'));
 
     try {

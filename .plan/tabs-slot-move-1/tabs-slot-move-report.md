@@ -1,6 +1,6 @@
 # A tab that its `slot` moves joins its new bar before the page selects it (#1281)
 
-Contract: [#1281](https://github.com/ausginer/material-x/issues/1281) at revision 3, with [`repo:RD-160`](../decisions/RD-160.md) property 8 and its rulings, [`repo:RD-270`](../decisions/RD-270.md) properties 1 and 4, and [`repo:RD-126`](../decisions/RD-126.md) properties 2 and 4, read at `dd0ecdc1f`. The base is `eee5b7d84`. The [feature proof](../reviews/tabs-slot-move-1/feature-proof-claude.md) read `47747f650`, and its [ruling](feature-proof-ruling.md) is implemented. The unit has no plan.
+Contract: [#1281](https://github.com/ausginer/material-x/issues/1281) at revision 3, with [`repo:RD-160`](../decisions/RD-160.md) property 8 and its rulings, [`repo:RD-270`](../decisions/RD-270.md) properties 1 and 4, and [`repo:RD-126`](../decisions/RD-126.md) properties 2 and 4, read at `dd0ecdc1f`. The base is `eee5b7d84`. The [feature proof](../reviews/tabs-slot-move-1/feature-proof-claude.md) read `47747f650`, and its [ruling](feature-proof-ruling.md) is implemented. The [recheck](../reviews/tabs-slot-move-1/recheck-claude.md) read `666d82700`, and its two findings are repaired. The unit has no plan.
 
 ## The repair
 
@@ -17,13 +17,15 @@ The tabs now have `slot` in `observedAttributes`, so the [snapshot of the elemen
 
 ## Rows
 
-Eighteen rows are new, nine for each of the two elements. The first seven are in _mx-tabs indicator motion_ of `tabs-reduced-motion.browser.test.ts`, and the last two in _the scroll position of a scrollable_ of `tabs.browser.test.ts`.
+Twenty-two rows are new, eleven for each of the two elements. The first nine are in _mx-tabs indicator motion_ of `tabs-reduced-motion.browser.test.ts`, and the last two in _the scroll position of a scrollable_ of `tabs.browser.test.ts`.
 
 | Row | From | On `eee5b7d84` |
 | --- | --- | --- |
 | The `slot`, then the selection, into an empty bar | #1281, `RD-160` | Fails in the three engines |
 | The same, into a bar with a drawn tab | #1281, `RD-160` | Fails in the three engines |
 | The selection, then the `slot` of another bar | #1281, `RD-160` | Fails in Chromium and Firefox, and passes in WebKit, as #1281 says |
+| A tab that loses its `slot`, then the selection, into a bar with a drawn tab | `recheck-1` | Fails in Chromium. Not run in Firefox and WebKit |
+| The selection, then the loss of the `slot`, into another bar | `recheck-1` | The same |
 | The selection, then another slot of the same bar | #1281, `RD-160` | Fails in Chromium, and passes in WebKit by itself, as #1281 says |
 | The selection, then a `slot` from none to an empty one | #1281, `RD-160` | Passes, and fails on `47747f650`. Not run in WebKit, which ends the motion |
 | The selection, then a `slot` from an empty one to none | #1281, `RD-160` | The same |
@@ -35,25 +37,26 @@ The tabs' three behavior files, unmutated ([readings](checks/rows.txt), [script]
 
 | Engine   | Passed | Skipped by an engine condition | Failed |
 | -------- | -----: | -----------------------------: | -----: |
-| Chromium |    217 |                              0 |      0 |
-| Firefox  |    210 |                              7 |      0 |
-| WebKit   |    201 |                             16 |      0 |
+| Chromium |    221 |                              0 |      0 |
+| Firefox  |    214 |                              7 |      0 |
+| WebKit   |    205 |                             16 |      0 |
 
 The related files, such as `parent-child`, `forwarded-children`, `tests/core` and `axe`, pass in Chromium: 2042 rows.
 
 ## Mutations
 
-Failing rows of the same three files ([readings](checks/mutations.txt)). Each ran in Chromium, on the repair of the feature proof's findings. Firefox and WebKit read the source of `eee5b7d84` with the twelve rows of `47747f650`.
+Failing rows of the same three files ([readings](checks/mutations.txt)). Each ran in Chromium, on the repair of the recheck's findings, and the recheck's own mutation in Firefox and WebKit too. These two also read the source of `eee5b7d84` with the twelve rows of `47747f650`.
 
 | Mutation | Failing rows |
 | --- | --: |
-| The source of `eee5b7d84` | 12 in Chromium. With the twelve rows, 10 in Firefox and 8 in WebKit |
+| The source of `eee5b7d84` | 16 in Chromium. With the twelve rows of `47747f650`, 10 in Firefox and 8 in WebKit |
 | The source of `47747f650` | 4: the `slot` between none and an empty one |
-| The tab doesn't announce that its `slot` moved it | 4: the bar with a drawn tab, and the two scrollable bars |
-| The tab's motion goes on when its `slot` moves it | 4: another bar, and another slot of the same bar |
+| The tab doesn't announce that its `slot` moved it | 6: the bar with a drawn tab in either direction, and the two scrollable bars |
+| The tab's motion goes on when its `slot` moves it | 6: another bar in either direction, and another slot of the same bar |
 | A `slot` that leaves the tab in its slot ends the motion | 4: the `slot` between none and an empty one |
+| The tab does nothing when it goes to the slot without a name | 4 in Chromium and Firefox: the rows of `recheck-1`. 2 in WebKit, which ends the motion by itself |
 | The bar reacts to a tab that its slot no longer has | 2: the plain element |
-| The bar doesn't find the tabs that a forwarded slot passes on | 6, the guard among them |
+| The bar doesn't find the tabs that a forwarded slot passes on | 8, the guard among them |
 
 ## Limits
 
