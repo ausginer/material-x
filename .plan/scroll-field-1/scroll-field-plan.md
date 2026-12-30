@@ -12,6 +12,8 @@
 
 **Amended 2026-12-26 by the architect:** a page's `enterkeyhint` reaches the text field, by `RD-225` property 7. The row S18 is new. Production waits for nothing more than before.
 
+**Accepted 2026-12-30 by the owner,** after the last recheck, with the pause in a long series of notches as a known limit. An architect who wrote none of the contract accepted the closure of #956 at `90fd0395f`, and [the record](closure-acceptance.md) says what the branch owes after #1270.
+
 ## Readings
 
 - **The page** [`components/scroll-fields`](https://m3.material.io/components/scroll-fields/overview), in the spec copy at release `2026-11-19_06-20-01`, with its images:
