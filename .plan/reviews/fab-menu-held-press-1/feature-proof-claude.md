@@ -69,3 +69,19 @@ For the architect: whether it is an issue of its own. #1318 has the same opening
 - A quiet machine: the load was 22 to 65 on 12 cores.
 - The visual rows, which are CI's, and the package's shared rows that also draw a FAB menu.
 - A full run of `verify` in Firefox and WebKit.
+
+## Recheck after the merge of `main`
+
+By the reviewer, on the coordinator's task, 2026-12-30. **Read at** `2441203dd`. **Subject:** that commit alone, the merge of `main` (`2c1e243f7`) into `713f0327e`.
+
+**Verdict: the proof holds on the merged tree, with no new finding. Closing waits for `verify` on this head.** It ran when this was written ([run 52833170660](https://github.com/ausginer/material-x/actions/runs/52833170660)), with Chromium's jobs only. `reviewer-1` stays as it is, for the architect.
+
+- **The three conflicts** were in the lower unit's report, one of its probes and its feature proof. Each is `main`'s text, byte for byte. The unit changed none of them.
+- **The unit's code is the same.** `src/fab-menu/` and `tests/fab-menu/` are identical at `f27467c38` and at the merge. Against `main`, the code of the unit is `useOpenPart.ts` and `fab-menu.browser.test.ts` alone.
+- **What `main` brings doesn't reach the FAB menu's behavior.** Of the files that the FAB menu and its tests import, directly or through others, it changes three: `ripple.ts`, where a literal function replaces an equal one, core's `runtime.ts`, which loses an export that nothing used, and `useChildren.ts`, which neither the FAB menu nor the menu calls.
+- **The FAB menu's behavior and accessibility files, unmutated:** 224 pass in Chromium, and 220 pass with 4 skipped in Firefox and in WebKit, as before the merge.
+- **The new row without the first read** fails in WebKit on the merged tree, with no transition in the `click`, as in part 3.
+
+The runs are in part 15 of [checks/proof.txt](checks/proof.txt).
+
+**Not run on the merged tree:** the spec file, which `verify` runs in Chromium, the other mutations and the probes. Their files are the same as at `f27467c38`.

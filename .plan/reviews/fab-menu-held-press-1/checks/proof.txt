@@ -513,3 +513,14 @@ repair | layer hidden | press motion running: a transition starts 12, none start
 repair | layer shown | press motion ended: a transition starts 25, none starts 0
 repair | layer shown | press motion not started: a transition starts 0, none starts 7
 repair | layer shown | press motion running: a transition starts 19, none starts 4
+
+## 15. After the merge of main, at 2441203dd, 2026-12-30
+# fab-menu.browser and fab-menu-a11y.browser, unmutated
+# chromium, anon 9195 | Tests  224 passed (224)
+# firefox, anon 9232 | Tests  220 passed | 4 skipped (224)
+# webkit, anon 10210 | Tests  220 passed | 4 skipped (224)
+# The new row without the first read of the style, -t 'held press'
+# webkit, anon 9938 | Tests  1 failed | 214 skipped (215)
+  × should move the elevation from the pressed one when the release of a held press opens it (#1305)
+  AssertionError: expected { pressed: 6, motion: [], open: true } to deeply equal { pressed: 6, motion: [ 6, 8 ], …(1) }
+# The source was restored after it.
