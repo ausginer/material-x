@@ -1,0 +1,47 @@
+
+import { execFileSync as x } from 'node:child_process';
+import { mkdtempSync, mkdirSync, writeFileSync, rmSync, renameSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { readJSDocGrowth } from '/workspaces/worktrees/l/.scripts/checks/jsdoc-growth.ts';
+const env={...process.env,GIT_CONFIG_GLOBAL:'/dev/null',GIT_AUTHOR_NAME:'F',GIT_AUTHOR_EMAIL:'f@e.invalid',GIT_COMMITTER_NAME:'F',GIT_COMMITTER_EMAIL:'f@e.invalid'};
+const w=n=>'word '.repeat(n).trim();
+const sp=(n,r='')=>'/** '+w(n)+' */\nexport class Spring {}\n'+r;
+async function P(name,fn){const root=mkdtempSync(process.argv[2]+'/p-');const g=(...a)=>x('git',a,{cwd:root,env,stdio:'pipe'});
+ const c=(s,p='packages/a/src/s.ts')=>{mkdirSync(dirname(join(root,p)),{recursive:true});writeFileSync(join(root,p),s);g('add','-A');g('commit','-q','--allow-empty','-m','c')};
+ const branch=()=>{g('update-ref','refs/remotes/origin/main','HEAD');g('switch','-q','-c','branch')};
+ g('init','-q','-b','main');
+ try{ await fn({root,g,c,branch}); console.log(name, JSON.stringify(await readJSDocGrowth(root))); }catch(e){console.log(name,'THROWS',String(e).slice(0,300))} finally{rmSync(root,{recursive:true,force:true})}}
+await P('JSDoc removed, declaration stays',({c,branch})=>{c(sp(10));c(sp(30));branch();c('export class Spring {}\n')});
+await P('JSDoc added to an old declaration',({c,branch})=>{c('export class Spring {}\n');branch();c(sp(30))});
+await P('merge commit on main',({c,branch,g})=>{c(sp(10));g('switch','-q','-c','side');c(sp(20));g('switch','-q','main');c('x','README');g('merge','-q','--no-ff','side','-m','m');branch();c(sp(30))});
+await P('side commits not counted on main',({c,branch,g})=>{c(sp(10));g('switch','-q','-c','side');c(sp(20));c(sp(30));c(sp(40));g('switch','-q','main');c('x','README');g('merge','-q','--no-ff','side','-m','m');branch();c(sp(50))});
+await P('branch merged main in',({c,branch,g})=>{c(sp(10));c(sp(20));branch();c('x','README');g('switch','-q','main');c(sp(30));g('update-ref','refs/remotes/origin/main','HEAD');g('switch','-q','branch');g('merge','-q','--no-ff','main','-m','m');c(sp(40))});
+await P('file deleted and restored on main',({c,branch,g,root})=>{c(sp(10));c(sp(20));rmSync(join(root,'packages/a/src/s.ts'));g('add','-A');g('commit','-q','-m','d');c(sp(30));c(sp(40));branch();c(sp(50))});
+await P('export { }',({c,branch})=>{const s=n=>'/** '+w(n)+' */\nclass Spring {}\nexport { Spring as S };\n';c(s(10));branch();c(s(20))});
+await P('export default expression',({c,branch})=>{const s=n=>'/** '+w(n)+' */\nconst A = 1;\nexport default A;\n';c(s(10));branch();c(s(20))});
+await P('call signature of an interface',({c,branch})=>{const s=n=>'export interface A {\n /** '+w(n)+' */\n (a: string): void;\n}\n';c(s(10));branch();c(s(20))});
+await P('steps of 5 words on main',({c,branch})=>{for(let n=10;n<=60;n+=5)c(sp(n));branch();c(sp(70))});
+await P('growth 6 then steps down 5,5',({c,branch})=>{c(sp(10));c(sp(20));c(sp(15));c(sp(10));branch();c(sp(20))});
+await P('lower branch renames, upper edits',({c,branch,g,root})=>{const b='export const v=['+'\n1,'.repeat(40)+'];\n';c(sp(10,b));c(sp(20,b));branch();renameSync(join(root,'packages/a/src/s.ts'),join(root,'packages/a/src/t.ts'));g('add','-A');g('commit','-q','-m','r');g('switch','-q','-c','upper');c(sp(30,b),'packages/a/src/t.ts');const r=readJSDocGrowth(root,'branch');return r.then(v=>console.log('  vs lower',JSON.stringify(v)))});
+
+const one=(name,a,b)=>P(name,({c,branch})=>{c(a);branch();c(b)});
+const D=n=>'/** '+w(n)+' */\n';
+await one('default export in place, object',D(10)+'export default { a: 1 };\n',D(20)+'export default { a: 1 };\n');
+await one('default export in place, call',D(10)+'export default f({ a: 1 });\n',D(20)+'export default f({ a: 1 });\n');
+await one('default export in place, arrow',D(10)+'export default () => 1;\n',D(20)+'export default () => 1;\n');
+await one('export default class without a name',D(10)+'export default class {}\n',D(20)+'export default class {}\n');
+await one('export default name satisfies T',D(10)+'const A = 1;\nexport default A satisfies number;\n',D(20)+'const A = 1;\nexport default A satisfies number;\n');
+await one('export default name as T',D(10)+'const A = 1;\nexport default A as number;\n',D(20)+'const A = 1;\nexport default A as number;\n');
+await one('export default (name)',D(10)+'const A = 1;\nexport default (A);\n',D(20)+'const A = 1;\nexport default (A);\n');
+await one('JSDoc on the statement export default name','const A = 1;\n'+D(10)+'export default A;\n','const A = 1;\n'+D(20)+'export default A;\n');
+await one('export { } and export default of one name',D(10)+'class A {}\nexport { A };\nexport default A;\n',D(20)+'class A {}\nexport { A };\nexport default A;\n');
+await one('construct and index signature','export interface A {\n'+D(10)+'new (a: string): A;\n'+D(10)+'[k: string]: unknown;\n}\n','export interface A {\n'+D(20)+'new (a: string): A;\n'+D(20)+'[k: string]: unknown;\n}\n');
+await one('index signature of a class','export class A {\n'+D(10)+'[k: string]: unknown;\n}\n','export class A {\n'+D(20)+'[k: string]: unknown;\n}\n');
+await one('JSDoc added to and removed from a member','export class A {\n'+D(10)+'a = 1;\nb = 1;\n}\n','export class A {\na = 1;\n'+D(10)+'b = 1;\n}\n');
+await one('an overload without a JSDoc added',D(10)+'export function a(b: 1): void;\nexport function a(b: unknown): void {}\n',D(10)+'export function a(b: 1): void;\nexport function a(b: 2): void;\nexport function a(b: unknown): void {}\n');
+await one('a declaration without a JSDoc added',sp(10),sp(10,'export class B {}\n'));
+await one('a new declaration with a JSDoc',sp(10),sp(10,D(10)+'export class B {}\n'));
+await one('a declaration removed',sp(10,D(10)+'export class B {}\n'),sp(10));
+await one('a line comment before an undocumented one','// x\nexport class B {}\n','// y z\nexport class B {}\n');
+await P('JSDoc removed on main and added again',({c,branch})=>{c(sp(10));c(sp(20));c('export class Spring {}\n');c(sp(30));c(sp(40));branch();c(sp(50))});
+await P('JSDoc removed on main, added on the branch',({c,branch})=>{c(sp(10));c(sp(20));c('export class Spring {}\n');branch();c(sp(50))});

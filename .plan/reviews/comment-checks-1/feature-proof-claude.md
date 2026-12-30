@@ -94,3 +94,40 @@ All were run by the reviewer, and none was read from the implementer's record. T
 ## CI and checks
 
 `verify` [run 52814828123](https://github.com/ausginer/material-x/actions/runs/52814828123) on `7d77a03b7`: `static`, `windows`, `docs`, `measurements` and `site-chromium` pass, and `chromium` was pending. The unit has no browser test, so no run in Chromium, Firefox or WebKit was owed or made. `oxfmt`, `oxlint` and `eslint` pass on the changed files, and `git diff --check` is clean.
+
+## Recheck of the repair, at `c8c4ef40a`
+
+**Verdict: accepted, with no new finding.** `reviewer-1`, `reviewer-2` and `reviewer-3` are closed, and `verify` passes on this head. Nothing blocks.
+
+**Read at** `c8c4ef40a`, 2026-12-30, against `0ec1b7d30`. **Scope:** the change of `jsdoc-growth.ts` and its test file, against `RD-286` property 1, and the implementer's [readings](../../comment-checks-1/checks/repair-witnesses.txt), tested as claims. The [output](checks/recheck-c8c4ef40a.txt) has this review's readings.
+
+| Finding | Reading |
+| --- | --- |
+| `reviewer-1` | Closed. Both kinds of change are reported: a declaration that `export default name` exports, and a JSDoc that the branch adds to or removes from a declaration that stays. A default export in place, and a call, construct or index signature, are read too. |
+| `reviewer-2` | Closed. The JSDoc of `readChangedPaths` is true of the map, and says that a file that is the same in both isn't in it. |
+| `reviewer-3` | Closed. Each of the five mutations now fails its own row. |
+
+- **Property 1 over the real sources.** A fixture has the 630 sources of `packages/*/src`, and each JSDoc in them grows by 7 words, is removed, or is added. TypeScript's own exports of each module give 1,497 JSDocs that the property names, or could. The report has all but four. Those four are on parameters of one function, `useCheckableBehavior`, which are neither declarations nor members in the property's sense. The three changes give the same 1,489 names, because four names have two JSDocs each.
+- **What was reported before still is.** On the last 60 commits of `main` that change these sources, both versions print 162 lines. Two lines differ, both in `c9cb511d6`: `Checkbox` has a row of 8 and not 6, and `Radio` of 5 and not 4. The new ones are right. An older version of each file has `export default Checkbox;` or `export default Radio;`, where the old script ended the row. So `reviewer-1` also made a row too short, which the first review didn't see.
+- **A limit, and no finding:** `export default name satisfies T`, `as T` and `(name)` still aren't read. No source of `packages/` has one.
+
+### The `comments` agent
+
+It read `.scripts/checks/jsdoc-growth.ts` and `.scripts/checks/jsdoc-growth.node.test.ts`, whole at the head. Its growth report: `No JSDoc of an exported declaration or its member changed.` That is right, because the files aren't in `packages/`. It found no false claim and no lost condition, and the diff shows none either. It has two findings, which it calls weak ([reply](checks/recheck-comments-agent-reply.txt)). Both sentences are true, and neither is a finding of this review:
+
+| Sentence | Why it isn't a finding |
+| --- | --- |
+| `readChangedPaths`: "A file that is the same in both, or that only one of them has, isn't in the map." | It is the repair of `reviewer-2`. It says why a caller can find no path, so a maintainer doesn't remove the fallback `?? oldPath`. |
+| `readJSDocGrowth`: "A JSDoc that the branch adds to one or removes from one is such a difference." | It repeats what "No JSDoc is 0" says at `before` and `after`. It also settles the reading of _differs_ that `reviewer-1` was about. Taking it out would lose little, and it misleads nobody. |
+
+### Mutations and checks
+
+- **23 mutations, all run by the reviewer, and none read from the implementer's record.** Each fails at least one row: the implementer's ten, which include the five of `reviewer-3`, the eleven that failed a row in the first review, and two more. The unchanged script passes all 27 rows. The file is a Node test, so no browser engine applies and each ran once.
+- **`verify` passes** on `c8c4ef40a`, `windows` and `chromium` included. `oxfmt`, `oxlint` and `eslint` pass on the two files, and `git diff --check` is clean.
+- **Baselines:** the unit draws nothing, so there is no proposal.
+
+### Not covered
+
+- The agent's definition and the documents of the unit, which the repair doesn't change.
+- Unit 2, properties 3 to 5.
+- The agent's effort, which a launch doesn't show, as before.
