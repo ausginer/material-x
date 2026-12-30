@@ -68,6 +68,12 @@ A new process reads the changed definitions, as `agent-workflow.md` says.
 
 Each reply is saved beside this plan. If the first or the second fails, the wording changes first. A second failure comes back as a question on the model.
 
+**The answer on the model, 2026-12-30.** The first witness failed twice on Sonnet ([readings](checks/agent-witnesses.md)), and its rate isn't accepted as a pass. The architect's [runs](checks/agent-model.md) show that the cause is the model and not the wording: a stricter wording leaves Sonnet at 3 of 7, and Opus finds the fault in 7 of 7 with the committed one. So the committed wording stays. The model is the owner's to change, because he ordered Sonnet: `RD-286` Q1. Only the `model:` line waits for his answer. The review of the unit doesn't, and #1308 merges after it.
+
+**What the implementer couldn't check is a witness for the review of #1308.** The unit changes comments in code, so its feature proof owes the agent anyway. The reviewer's session starts anew in a worktree at the branch's head, because a session reads the definitions when it starts.
+
+4. **Claude Code loads the definition, and the reviewer launches it.** The reviewer launches `subagent_type: "comments"` with only the base and the head. His report says whether the launch worked, which model it named, and that the reply has the growth report's lines. A launch that fails, or one that names another model than the definition does, is a finding on the unit. The effort isn't shown by a launch, so it stays unread.
+
 ## Unit 2
 
 ### The examples
