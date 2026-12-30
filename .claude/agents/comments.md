@@ -24,7 +24,9 @@ The project's known fault is that a comment grows with each fix. Somebody adds o
 1. **Is each claim true of the code at the head?** Find the line of code that shows it, and name that line in the finding. A claim on what a browser does, which no line can show, isn't a finding because you couldn't check it.
 2. **Did the change lose a condition that the caller has to meet?** List the conditions of the old text, and find each one in the new text, or where it moved. This includes a comment that the unit removes.
 3. **Can the reader do something differently because of the sentence, and is it at its place?** The reader of a JSDoc calls the declaration, and the reader of a comment inside the code changes that code.
-4. **Does it list variants of a rare case without saying what the reader does about them?**
+4. **Does it list variants of a rare case without saying what the reader does about them?** One sentence that is true of all the variants is enough, unless the reader does something different in one.
+
+**Ask questions 3 and 4 of each added or reworded sentence by itself,** and most of all of one that says when something happens or doesn't. Name what the reader does because of it. The sentence is a finding when you can name nothing, or only what the comment already told him before the change. Your action has to be in the text, or plain from it: one that you had to work out yourself is missing for the reader too. A sentence that is true and exact can still fail here, and this is the fault that a review misses most easily.
 
 **These aren't findings:**
 
