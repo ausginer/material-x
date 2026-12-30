@@ -11,7 +11,8 @@
  * (`repo:RD-169`), and with a page whose icons the font lacks and from a roadmap
  * whose entry that isn't shown has such an icon (`repo:RD-183`), and from
  * content entries that the build refuses (`repo:RD-172`), and the site built with `tests/fixture/packages/` in place
- * of the packages' files, and with a released material-x, from a spec copy
+ * of the packages' files, and with a page of each project,
+ * `tests/fixture/project-page.astro` (`repo:RD-277`), and with a released material-x, from a spec copy
  * without the page that Home shows and with a component on Home that isn't
  * available, each of which the build refuses (`repo:RD-173`), and with
  * a component in another category than its stories, which the build refuses
@@ -214,6 +215,13 @@ async function build(): Promise<Builds> {
     (await astroBuild(
       { outDir: `${FIXTURE}/dist/packages` },
       { SITE_PACKAGES: `${FIXTURE}/packages`, ...OFF },
+    )) ??
+    (await astroBuild(
+      { outDir: `${FIXTURE}/dist/projects` },
+      {
+        SITE_PROJECT_PAGE: resolve(ROOT, FIXTURE, 'project-page.astro'),
+        ...OFF,
+      },
     )) ??
     (await astroBuild(
       { root: FIXTURE, outDir: 'dist/pass' },

@@ -895,6 +895,9 @@ function createSiteTestProjects(root: URL, scope?: string): UserConfig[] {
           hookTimeout: 60_000,
           globalSetup: ['tests/support/build-site.node.ts'],
           setupFiles: ['tests/support/require-build.ts'],
+          // The library imports a module without its extension, which Node
+          // refuses, so Vite transforms it, as in the site's `astro.config.ts`.
+          server: { deps: { inline: ['@material/material-color-utilities'] } },
         },
       }),
     );

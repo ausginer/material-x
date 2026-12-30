@@ -5,6 +5,7 @@ import { iconCheckIntegration } from './src/fonts/icon-check.ts';
 import { fontLicensesIntegration } from './src/fonts/licenses.ts';
 import { renderPickerMotion } from './src/picker/motion.ts';
 import { previewIntegration } from './src/preview/integration.ts';
+import { projectPageIntegration } from './src/projects/fixture-page.ts';
 import { sitemapIntegration } from './src/sitemap.ts';
 import { snapshotIntegration } from './src/snapshot/integration.ts';
 import { specHastPlugins, specMdastPlugins } from './src/spec/markdown.ts';
@@ -24,6 +25,7 @@ const config: AstroUserConfig = defineConfig({
   build: { format: 'directory' },
   devToolbar: { enabled: false },
   integrations: [
+    projectPageIntegration(),
     iconCheckIntegration(),
     fontLicensesIntegration(),
     previewIntegration(),
