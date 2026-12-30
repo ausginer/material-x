@@ -1,0 +1,19 @@
+/** The setup of `rows.config.ts`: each build passed, and none runs. */
+import type { TestProject } from 'vitest/node';
+
+export function setup(project: TestProject): void {
+  for (const key of [
+    'siteBuildFailure',
+    'fixtureFailOutput',
+    'roadmapFailOutput',
+    'iconFailOutput',
+    'roadmapIconFailOutput',
+    'contentFailOutput',
+    'releaseFailOutput',
+    'excerptFailOutput',
+    'tilesFailOutput',
+    'categoriesFailOutput',
+  ] as const) {
+    project.provide(key, null);
+  }
+}
