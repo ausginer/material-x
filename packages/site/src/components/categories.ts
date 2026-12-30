@@ -1,8 +1,9 @@
 /**
  * The category of each component of the site, by the component's address
  * (`repo:RD-258` property 1). This is the only place of the site that says so.
- * A component's stories are in the section of the same name in Storybook, which
- * the build checks.
+ * A page of the copy that its _Components_ page doesn't list is a component of
+ * the site when it has a category here (`repo:RD-262`). A component's stories
+ * are in the section of the same name in Storybook, which the build checks.
  */
 
 /** The categories, in the order in which the site shows them. */
@@ -47,6 +48,7 @@ export const COMPONENT_CATEGORIES: Readonly<Record<string, Category>> = {
   'components/date-pickers': 'Selection',
   'components/menus': 'Selection',
   'components/radio-button': 'Selection',
+  'components/scroll-fields': 'Selection',
   'components/sliders': 'Selection',
   'components/switch': 'Selection',
   'components/time-pickers': 'Selection',

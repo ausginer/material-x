@@ -1,0 +1,42 @@
+chromium version: 158.0.8127.18
+chromium today, the number after a wheel: 0ms 72.0 57px, 32ms 73.0 45px, 44ms 73.0 46px, 61ms 73.0 49px, 77ms 73.0 51px, 94ms 73.0 54px, 110ms 73.0 56px, 126ms 73.0 57px, 143ms 73.0 58px, 227ms 73.0 57px, 458ms 73.0 45px, 476ms 73.0 46px, 492ms 73.0 49px, 509ms 73.0 51px, 526ms 73.0 54px, 543ms 73.0 56px, 559ms 73.0 57px, 576ms 73.0 58px, 659ms 73.0 57px
+chromium today, the number after ArrowDown: 0ms 73.0 57px, 67ms 73.5 45px, 101ms 73.5 46px, 117ms 73.5 49px, 134ms 73.5 51px, 151ms 73.5 54px, 167ms 73.5 56px, 185ms 73.5 57px, 201ms 73.5 58px, 284ms 73.5 57px, 400ms 73.5 45px, 418ms 73.5 46px, 435ms 73.5 49px, 452ms 73.5 51px, 469ms 73.5 54px, 485ms 73.5 56px, 500ms 73.5 57px, 518ms 73.5 58px, 601ms 73.5 57px
+chromium today, 40 notches of 120px, 16ms apart: 92.3 rows asked, 92 gone, change 1
+chromium today, 40 notches of 120px, 65ms apart: 92.3 rows asked, 88 gone, change 1
+chromium today, 20 notches of 120px, 165ms apart: 46.2 rows asked, 38 gone, change 1
+chromium today, 12 notches of 120px, 315ms apart: 27.7 rows asked, 24 gone, change 1
+chromium today, 12 notches of 120px, 500ms apart: 27.7 rows asked, 24 gone, change 12
+chromium today, 70 notches of 3px, 16ms apart: 4.0 rows asked, 4 gone, change 1
+chromium today, 104 notches of 2px, 60ms apart: 4.0 rows asked, 0 gone, change 0
+chromium today, 26 notches of 8px, 120ms apart: 4.0 rows asked, 0 gone, change 0
+chromium today, 12 notches of 20px, 250ms apart: 4.6 rows asked, 0 gone, change 0
+chromium today, 6 notches of 20px, 700ms apart: 2.3 rows asked, 0 gone, change 0
+chromium today, 6 notches of 40px, 700ms apart: 4.6 rows asked, 6 gone, change 6
+firefox version: 159.0
+firefox today, the number after a wheel: 1ms 72.0 57px, 37ms 73.0 45px, 46ms 73.0 46px, 62ms 73.0 48px, 81ms 73.0 51px, 99ms 73.0 54px, 114ms 73.0 56px, 130ms 73.0 57px, 146ms 73.0 58px, 229ms 73.0 57px, 247ms 73.0 45px, 263ms 73.0 46px, 280ms 73.0 48px, 296ms 73.0 51px, 313ms 73.0 54px, 328ms 73.0 56px, 346ms 73.0 57px, 362ms 73.0 58px, 444ms 73.0 57px
+firefox today, the number after ArrowDown: 0ms 73.0 57px, 136ms 73.5 45px, 155ms 73.5 46px, 174ms 73.5 49px, 188ms 73.5 51px, 207ms 73.5 54px, 223ms 73.5 56px, 237ms 73.5 57px, 254ms 73.5 58px, 337ms 73.5 57px, 770ms 73.5 45px, 786ms 73.5 46px, 805ms 73.5 49px, 821ms 73.5 51px, 838ms 73.5 54px, 854ms 73.5 56px, 871ms 73.5 57px, 886ms 73.5 58px, 969ms 73.5 57px
+firefox today, 40 notches of 120px, 16ms apart: 92.3 rows asked, 80 gone, change 1
+firefox today, 40 notches of 120px, 65ms apart: 92.3 rows asked, 80 gone, change 1
+firefox today, 20 notches of 120px, 165ms apart: 46.2 rows asked, 40 gone, change 1
+firefox today, 12 notches of 120px, 315ms apart: 27.7 rows asked, 24 gone, change 12
+firefox today, 12 notches of 120px, 500ms apart: 27.7 rows asked, 24 gone, change 12
+firefox today, 70 notches of 3px, 16ms apart: 4.0 rows asked, 70 gone, change 1
+firefox today, 104 notches of 2px, 60ms apart: 4.0 rows asked, 104 gone, change 1
+firefox today, 26 notches of 8px, 120ms apart: 4.0 rows asked, 26 gone, change 1
+firefox today, 12 notches of 20px, 250ms apart: 4.6 rows asked, 12 gone, change 12
+firefox today, 6 notches of 20px, 700ms apart: 2.3 rows asked, 6 gone, change 6
+firefox today, 6 notches of 40px, 700ms apart: 4.6 rows asked, 6 gone, change 6
+webkit version: 27.2
+webkit today, the number after a wheel: 0ms 72.0 57px, 52ms 72.5 45px, 63ms 72.5 46px, 79ms 72.5 48px, 95ms 72.5 51px, 112ms 72.5 53px, 127ms 72.5 56px, 149ms 72.5 57px, 161ms 72.5 58px, 243ms 72.5 57px, 502ms 72.5 45px, 518ms 72.5 46px, 534ms 72.5 48px, 550ms 72.5 51px, 566ms 72.5 53px, 584ms 72.5 55px, 602ms 72.5 57px, 616ms 72.5 58px, 697ms 72.5 57px
+webkit today, the number after ArrowDown: 1ms 72.5 57px, 33ms 73.0 45px, 52ms 73.0 46px, 67ms 73.0 49px, 85ms 73.0 52px, 100ms 73.0 54px, 116ms 73.0 56px, 133ms 73.0 57px, 151ms 73.0 58px, 230ms 73.0 57px, 487ms 73.0 45px, 504ms 73.0 46px, 520ms 73.0 48px, 536ms 73.0 51px, 552ms 73.0 54px, 568ms 73.0 56px, 584ms 73.0 57px, 601ms 73.0 58px, 685ms 73.0 57px
+webkit today, 40 notches of 120px, 16ms apart: 92.3 rows asked, 16 gone, change 1
+webkit today, 40 notches of 120px, 65ms apart: 92.3 rows asked, 53 gone, change 1
+webkit today, 20 notches of 120px, 165ms apart: 46.2 rows asked, 40 gone, change 1
+webkit today, 12 notches of 120px, 315ms apart: 27.7 rows asked, 24 gone, change 11
+webkit today, 12 notches of 120px, 500ms apart: 27.7 rows asked, 24 gone, change 12
+webkit today, 70 notches of 3px, 16ms apart: 4.0 rows asked, 36 gone, change 1
+webkit today, 104 notches of 2px, 60ms apart: 4.0 rows asked, 104 gone, change 1
+webkit today, 26 notches of 8px, 120ms apart: 4.0 rows asked, 26 gone, change 1
+webkit today, 12 notches of 20px, 250ms apart: 4.6 rows asked, 12 gone, change 2
+webkit today, 6 notches of 20px, 700ms apart: 2.3 rows asked, 6 gone, change 6
+webkit today, 6 notches of 40px, 700ms apart: 4.6 rows asked, 6 gone, change 6

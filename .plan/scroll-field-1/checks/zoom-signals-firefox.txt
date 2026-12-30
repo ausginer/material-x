@@ -1,0 +1,33 @@
+# firefox 159.0
+
+## The height of a row, read in ways, times 5000, against the place where the row 5000 is drawn, zoom 0.50 to 3.00 in steps of 0.01
+offsetHeight | off by more than 5px at 0 of 251 | at most 0.06px, at 0.57, where it gives 52
+computed height | off by more than 5px at 200 of 251 | at most 64.00px, at 0.52, where it gives 51.9872
+computed line-height | off by more than 5px at 200 of 251 | at most 64.00px, at 0.52, where it gives 51.9872
+its box / currentCSSZoom | off by more than 5px at 200 of 251 | at most 64.02px, at 0.52, where it gives 51.987195087843496
+computed translate / its place | off by more than 5px at 0 of 251 | at most 0.06px, at 0.57, where it gives 52
+scrollHeight / places | off by more than 5px at 0 of 251 | at most 0.06px, at 0.57, where it gives 52
+
+## What a page is told when the zoom of an ancestor changes
+0 to 100 at 40 | 1 to 0.5 | scrollTop 2080, 4160 in the same task, 4160 later | currentCSSZoom 0.5 | ResizeObserver content-box, ResizeObserver device-pixel-content-box
+0 to 100 at 40 | 1 to 0.8 | scrollTop 2080, 2600 in the same task, 2600 later | currentCSSZoom 0.800000011920929 | ResizeObserver content-box, ResizeObserver device-pixel-content-box
+0 to 100 at 40 | 1 to 0.9 | scrollTop 2080, 2311.11669921875 in the same task, 2311.11669921875 later | currentCSSZoom 0.8999999761581421 | ResizeObserver content-box, ResizeObserver device-pixel-content-box
+0 to 100 at 40 | 1 to 1.1 | scrollTop 2080, 1890.9166259765625 in the same task, 1890.9166259765625 later | currentCSSZoom 1.100000023841858 | ResizeObserver content-box, ResizeObserver device-pixel-content-box
+0 to 100 at 40 | 1 to 1.5 | scrollTop 2080, 1386.6666259765625 in the same task, 1386.6666259765625 later | currentCSSZoom 1.5 | ResizeObserver content-box, ResizeObserver device-pixel-content-box
+0 to 100 at 40 | 1 to 2 | scrollTop 2080, 1040 in the same task, 1040 later | currentCSSZoom 2 | ResizeObserver content-box, ResizeObserver device-pixel-content-box
+0 to 59 at 40, loop | 1 to 0.5 | scrollTop 520000, 1039948 in the same task, 1039948 later | currentCSSZoom 0.5 | scroll event at 1039948, ResizeObserver device-pixel-content-box
+0 to 59 at 40, loop | 1 to 0.8 | scrollTop 520000, 650000 in the same task, 650000 later | currentCSSZoom 0.800000011920929 | ResizeObserver device-pixel-content-box
+0 to 59 at 40, loop | 1 to 0.9 | scrollTop 520000, 577777.8125 in the same task, 577777.8125 later | currentCSSZoom 0.8999999761581421 | ResizeObserver device-pixel-content-box
+0 to 59 at 40, loop | 1 to 1.1 | scrollTop 520000, 472727.28125 in the same task, 472727.28125 later | currentCSSZoom 1.100000023841858 | ResizeObserver device-pixel-content-box
+0 to 59 at 40, loop | 1 to 1.5 | scrollTop 520000, 346666.65625 in the same task, 346666.65625 later | currentCSSZoom 1.5 | ResizeObserver device-pixel-content-box
+0 to 59 at 40, loop | 1 to 2 | scrollTop 520000, 260000 in the same task, 260000 later | currentCSSZoom 2 | ResizeObserver device-pixel-content-box
+
+## A native range that the page disables in the first input of a drag
+value 53 | input 53, change 53 DISABLED
+
+## How far a wheel of 120px takes a plain scroll container
+neither | 120px, deltaY 120
+zoom:0.5 | 240px, deltaY 120
+zoom:2 | 60px, deltaY 120
+transform:scale(0.5);transform-origin:0 0 | 120px, deltaY 120
+transform:scale(2);transform-origin:0 0 | 120px, deltaY 120

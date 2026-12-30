@@ -1,0 +1,506 @@
+The field as it is, and with the trials of probes/recheck-repair.ts. TRIAL is in each heading. Read 2026-12-28 at 5df525ef3.
+
+## TRIAL= | two:
+# chromium 158.0.8127.18
+# two: zoom 0.5, 2 notches 300ms apart | plain
+  ends at row 44.62 x3
+# two: zoom 0.5, 2 notches 340ms apart | plain
+  ends at row 44.62 x3
+# two: zoom 0.5, 2 notches 380ms apart | plain
+  ends at row 44.62 x3
+# two: zoom 0.5, 2 notches 420ms apart | plain
+  ends at row 44.62 x3
+# two: zoom 0.5, 2 notches 460ms apart | plain
+  ends at row 44.62 x3
+# two: zoom 0.5, 2 notches 500ms apart | plain
+  ends at row 44.62 x3
+# two: zoom 0.5, 2 notches 300ms apart | field
+  ends 45 at row 45.00 x3 | back up to 0px
+  events input 41, input 42, input 43, input 44, input 45, change 45 x3
+# two: zoom 0.5, 2 notches 340ms apart | field
+  ends 45 at row 45.00 x3 | back up to 0px
+  events input 41, input 42, input 43, input 44, input 45, change 45 x3
+# two: zoom 0.5, 2 notches 380ms apart | field
+  ends 45 at row 45.00 x2, 48 at row 48.00 | back up to 0px
+  events input 41, input 42, input 43, input 44, input 45, change 45 x2, input 41, input 42, input 43, input 42, input 43, input 44, input 45, input 48, change 48
+# two: zoom 0.5, 2 notches 420ms apart | field
+  ends 48 at row 48.00 x3 | back up to 0px
+  events input 41, input 42, input 43, input 42, input 43, input 44, input 45, input 48, change 48 x3
+# two: zoom 0.5, 2 notches 460ms apart | field
+  ends 48 at row 48.00 x3 | back up to 0px
+  events input 41, input 42, input 43, input 44, input 45, input 48, change 48 x3
+# two: zoom 0.5, 2 notches 500ms apart | field
+  ends 48 at row 48.00 x3 | back up to 0px
+  events input 41, input 42, input 43, input 44, input 45, input 48, change 48 x3
+
+## TRIAL= | three:
+# chromium 158.0.8127.18
+# three: zoom:0.5, 3 notches 440ms apart | field
+  ends 53 at row 53.00 x3 | back up to 44px
+  events input 41, input 42, input 43, input 44, input 45, input 48, input 45, input 46, input 47, input 53, change 53 x3
+# three: no zoom, 3 notches 440ms apart | field
+  ends 49 at row 49.00 x3 | back up to 0px
+  events input 41, input 42, input 43, input 44, input 45, input 46, input 47, input 48, input 49, change 49 x3
+
+## TRIAL= | page zoom
+# chromium 158.0.8127.18
+# page zoom: by Control and =, at rest | plain
+  ends at row 5000.00 x3
+  devicePixelRatio 1 to 1.5
+# page zoom: by Control and =, 60ms after a notch | plain
+  ends at row 4547.55, at row 4401.85, at row 5000.00
+  devicePixelRatio 1 to 1.5
+# page zoom: by Control and =, 120ms after a notch | plain
+  ends at row 4547.55, at row 4401.85, at row 5000.00
+  devicePixelRatio 1 to 1.5
+# page zoom: by Control and =, 400ms after a notch | plain
+  ends at row 5002.31, at row 5002.09, at row 5000.00
+  devicePixelRatio 1 to 1.5
+# page zoom: by Control and =, at rest | field
+  ends 5000 at row 5000.00 x3 | back up to 0px
+  events  x3
+  devicePixelRatio 1 to 1.5
+# page zoom: by Control and =, 60ms after a notch | field
+  ends 4548 at row 4548.01, 4402 at row 4402.00, 5000 at row 5000.00 | back up to 31190px
+  events input 5001, input 4547, input 4548, change 4548, input 5001, input 4401, input 4402, change 4402, 
+  devicePixelRatio 1 to 1.5
+# page zoom: by Control and =, 120ms after a notch | field
+  ends 4548 at row 4548.01, 4402 at row 4402.00, 5000 at row 5000.00 | back up to 31202px
+  events input 5001, input 5002, input 4547, input 4548, change 4548, input 5001, input 5002, input 4402, change 4402, 
+  devicePixelRatio 1 to 1.5
+# page zoom: by Control and =, 400ms after a notch | field
+  ends 5003 at row 5003.01, 5003 at row 5003.00, 5000 at row 5000.00 | back up to 0px
+  events input 5001, input 5002, input 5003, change 5003 x2, 
+  devicePixelRatio 1 to 1.5
+
+## TRIAL= | write:
+# chromium 158.0.8127.18
+# write: 500 at 30ms after a notch, no zoom | field
+  ends 501 at row 501.00, 502 at row 502.00 x2 | back up to 14px
+  events input 501, input 502, input 501, change 501, input 501, input 502, change 502 x2
+# write: 500 at 60ms after a notch, no zoom | field
+  ends 502 at row 502.00 x3 | back up to 7px
+  events input 501, input 502, change 502 x2, input 41, input 501, input 502, change 502
+# write: 500 at 120ms after a notch, no zoom | field
+  ends 500 at row 500.00 x3 | back up to 7px
+  events input 41, input 42 x2, input 41, input 42, input 501, input 500, change 500
+
+## TRIAL= | each:
+# chromium 158.0.8127.18
+# each: the page writes another zoom in each input, 4 notches 60ms apart | field
+  ends 4466 at row 4466.00, 3579 at row 3579.00 x2 | back up to 66194px
+  events input 5001, input 4547, input 3715, input 4459, input 3186, input 4055, input 4461, input 4056, input 4057, input 3720, input 4465, input 4466, input 4060, input 4466, input 4060, input 4466, change 4466, input 5001, input 4547, input 4168, input 3848, input 3849, input 3575, input 5006, input 4552, input 4173, input 3853, input 3854, input 3579, change 3579 x2
+# each: the page writes another zoom in each input, 4 notches 100ms apart | field
+  ends 3852 at row 3852.00, 4173 at row 4173.00, 3259 at row 3259.00 | back up to 47507px
+  events input 5001, input 4547, input 4168, input 3848, input 3849, input 3574, input 3575, input 5006, input 4551, input 4552, input 4173, input 3852, input 4173, input 3852, input 4173, input 3852, input 4173, input 3852, input 4173, input 3852, input 4173, input 3852, input 4173, input 3852, change 3852, input 5001, input 4547, input 4168, input 3848, input 3849, input 3575, input 5005, input 5006, input 4551, input 4552, input 4173, input 3852, input 4173, input 3852, input 4173, input 3852, input 4173, input 3852, input 4173, input 3852, input 4173, input 3852, input 4173, change 4173, input 5001, input 4547, input 4168, input 3848, input 3849, input 3575, input 5005, input 5006, input 4551, input 4552, input 4173, input 3852, input 4173, input 3853, input 3854, input 3259, change 3259
+# each: the page writes another zoom in each input, 4 notches 250ms apart | field
+  ends 2862 at row 2862.00, 7949 at row 7949.00, 2202 at row 2202.00 | back up to 104917px
+  events input 5001, input 4547, input 4168, input 3848, input 3849, input 3575, input 4731, input 4301, input 4302, input 3944, input 3381, input 4303, input 3641, input 4303, input 3641, input 4303, input 3641, input 3642, input 3339, input 2862, input 3339, input 2862, input 3339, input 2862, input 3339, input 2862, change 2862, input 5001, input 4547, input 3714, input 3184, input 3185, input 4459, input 3185, input 4459, input 3185, input 4459, input 3185, input 4459, input 4460, input 6244, input 4460, input 6244, input 4460, input 6244, input 4460, input 6244, input 6245, input 8743, input 6726, input 7949, input 6246, input 7949, input 6246, input 7949, change 7949, input 5001, input 4547, input 3714, input 3184, input 3185, input 4459, input 3185, input 4459, input 3185, input 4459, input 3185, input 3186, input 2897, input 2367, input 2368, input 2186, input 2402, input 2202, change 2202
+
+## TRIAL= | lines:
+# chromium 158.0.8127.18
+# lines: deltaMode read first in a capture listener, one notch | field
+  ends 43 at row 43.00 x3 | back up to 0px
+  events deltaY 120 mode 0, input 41, input 42, input 43, change 43 x3
+
+## TRIAL= | lock:
+# chromium 158.0.8127.18
+# lock: one notch | field
+  ends 41 at row 41.00 x3 | back up to 0px
+  events input 41, LOCK, change 41 x3
+  the last run was 0px from its number at most
+# lock: 3 notches 40ms apart | field
+  ends 41 at row 41.00 x3 | back up to 0px
+  events input 41, LOCK, change 41 x3
+  the last run was 0px from its number at most
+# lock: ArrowDown | field
+  ends 41 at row 41.00 x3 | back up to 0px
+  events input 41, LOCK, change 41 x3
+  the last run was 0px from its number at most
+# lock: a finger that stays for 600ms | before its release: input 41, LOCK, change 41, at most 0px from its number | in the end: input 41, LOCK, change 41, 0
+
+## TRIAL= | correct:
+# chromium 158.0.8127.18
+# correct: the page writes the next even number in each input, 4 notches 60ms apart | field
+  ends 66 at row 66.00 x2, 68 at row 68.00 | back up to 6px
+  events input 41, input 43, input 45, input 47, input 49, input 51, input 53, input 55, input 57, input 59, input 61, input 63, input 65 x2, input 41, input 43, input 45, input 47, input 49, input 51, input 53, input 55, input 57, input 59, input 61, input 63, input 65, input 67
+# correct: the page writes the next even number in each input, 4 notches 100ms apart | field
+  ends 62 at row 62.00, 64 at row 64.00 x2 | back up to 7px
+  events input 41, input 43, input 45, input 47, input 49, input 51, input 53, input 55, input 57, input 59, input 61, input 41, input 43, input 45, input 47, input 49, input 51, input 53, input 55, input 57, input 59, input 61, input 63 x2
+# correct: the page writes the next even number in each input, 4 notches 250ms apart | field
+  ends 64 at row 64.00 x2, 58 at row 58.00 | back up to 7px
+  events input 41, input 43, input 45, input 47, input 49, input 51, input 53, input 55, input 57, input 59, input 61, input 63 x2, input 41, input 43, input 45, input 47, input 49, input 51, input 53, input 55, input 57
+
+## TRIAL= | key:
+# chromium 158.0.8127.18
+# key: the zoom becomes 1.5 60ms after a notch, and ArrowDown 20ms later | field
+  ends 5002 at row 5002.00 x3 | back up to 86671px
+  events input 5001, input 5002, change 5002, input 3335, input 5002, change 5002, input 5001, input 5002, change 5002, input 3334, input 3335, input 3347, input 3353, input 3361, input 3371, input 3383, input 3397, input 3415, input 3435, input 3460, input 3489, input 3524, input 3566, input 3616, input 3675, input 3742, input 3817, input 3896, input 3975, input 4050, input 4120, input 4183, input 4241, input 4293, input 4340, input 4383, input 4422, input 4458, input 4492, input 4523, input 4552, input 4578, input 4603, input 4627, input 4649, input 4669, input 4689, input 4707, input 4725, input 4741, input 4756, input 4771, input 4785, input 4798, input 4811, input 4822, input 4834, input 4844, input 4855, input 4864, input 4873, input 4882, input 4890, input 4898, input 4906, input 4913, input 4919, input 4926, input 4932, input 4937, input 4943, input 4948, input 4953, input 4957, input 4961, input 4965, input 4969, input 4973, input 4976, input 4979, input 4982, input 4984, input 4987, input 4989, input 4991, input 4993, input 4995, input 4996, input 4997, input 4998, input 4999, input 5000, input 5001, input 5002, change 5002 x2
+# key: the zoom becomes 1.5 60ms after a notch, and ArrowDown 80ms later | field
+  ends 3335 at row 3335.00, 3336 at row 3336.00 x2 | back up to 86671px
+  events input 3333, input 3334, input 3335, change 3335, input 5001, input 3334, input 3335, input 3336, change 3336 x2
+
+## TRIAL=hold,ratio,least | two:
+# chromium 158.0.8127.18
+# two: zoom 0.5, 2 notches 300ms apart | plain
+  ends at row 44.62 x3
+# two: zoom 0.5, 2 notches 340ms apart | plain
+  ends at row 44.62 x3
+# two: zoom 0.5, 2 notches 380ms apart | plain
+  ends at row 44.62 x3
+# two: zoom 0.5, 2 notches 420ms apart | plain
+  ends at row 44.62 x3
+# two: zoom 0.5, 2 notches 460ms apart | plain
+  ends at row 44.62 x3
+# two: zoom 0.5, 2 notches 500ms apart | plain
+  ends at row 44.62 x3
+# two: zoom 0.5, 2 notches 300ms apart | field
+  ends 45 at row 45.00 x3 | back up to 0px
+  events input 41, input 42, input 43, input 44, input 45, change 45 x3
+# two: zoom 0.5, 2 notches 340ms apart | field
+  ends 45 at row 45.00 x3 | back up to 0px
+  events input 41, input 42, input 43, input 44, input 45, change 45 x3
+# two: zoom 0.5, 2 notches 380ms apart | field
+  ends 46 at row 46.00, 45 at row 45.00 x2 | back up to 0px
+  events input 41, input 42, input 43, input 42, input 43, input 44, input 45, input 46, change 46, input 41, input 42, input 43, input 44, input 45, change 45 x2
+# two: zoom 0.5, 2 notches 420ms apart | field
+  ends 46 at row 46.00 x3 | back up to 0px
+  events input 41, input 42, input 43, input 42, input 43, input 44, input 45, input 46, change 46 x3
+# two: zoom 0.5, 2 notches 460ms apart | field
+  ends 46 at row 46.00 x3 | back up to 0px
+  events input 41, input 42, input 43, input 44, input 45, input 46, change 46 x3
+# two: zoom 0.5, 2 notches 500ms apart | field
+  ends 46 at row 46.00 x3 | back up to 0px
+  events input 41, input 42, input 43, input 44, input 45, input 46, change 46 x3
+
+## TRIAL=hold,ratio,least | three:
+# chromium 158.0.8127.18
+# three: zoom:0.5, 3 notches 440ms apart | field
+  ends 49 at row 49.00 x3 | back up to 0px
+  events input 41, input 42, input 43, input 44, input 45, input 46, input 45, input 46, input 47, input 49, change 49 x2, input 41, input 42, input 43, input 44, input 45, input 46, input 47, input 48, input 49, change 49
+# three: no zoom, 3 notches 440ms apart | field
+  ends 49 at row 49.00 x3 | back up to 0px
+  events input 41, input 42, input 43, input 44, input 45, input 46, input 47, input 48, input 49, change 49 x3
+
+## TRIAL=hold,ratio,least | page zoom
+# chromium 158.0.8127.18
+# page zoom: by Control and =, at rest | plain
+  ends at row 5000.00 x3
+  devicePixelRatio 1 to 1.5
+# page zoom: by Control and =, 60ms after a notch | plain
+  ends at row 4547.55, at row 4401.85, at row 5000.00
+  devicePixelRatio 1 to 1.5
+# page zoom: by Control and =, 120ms after a notch | plain
+  ends at row 4547.55, at row 4401.85, at row 5000.00
+  devicePixelRatio 1 to 1.5
+# page zoom: by Control and =, 400ms after a notch | plain
+  ends at row 5002.31, at row 5002.09, at row 5000.00
+  devicePixelRatio 1 to 1.5
+# page zoom: by Control and =, at rest | field
+  ends 5000 at row 5000.00 x3 | back up to 0px
+  events  x3
+  devicePixelRatio 1 to 1.5
+# page zoom: by Control and =, 60ms after a notch | field
+  ends 5001 at row 5001.00, 5000 at row 5000.02, 5000 at row 5000.00 | back up to 15px
+  events input 5001, change 5001,  x2
+  devicePixelRatio 1 to 1.5
+# page zoom: by Control and =, 120ms after a notch | field
+  ends 5002 at row 5002.01, 5002 at row 5002.00, 5000 at row 5000.00 | back up to 0px
+  events input 5001, input 5002, change 5002 x2, 
+  devicePixelRatio 1 to 1.5
+# page zoom: by Control and =, 400ms after a notch | field
+  ends 5003 at row 5003.01, 5003 at row 5003.00, 5000 at row 5000.00 | back up to 0px
+  events input 5001, input 5002, input 5003, change 5003 x2, 
+  devicePixelRatio 1 to 1.5
+
+## TRIAL=hold,ratio,least | write:
+# chromium 158.0.8127.18
+# write: 500 at 30ms after a notch, no zoom | field
+  ends 500 at row 500.00 x3 | back up to 0px
+  events  x3
+# write: 500 at 60ms after a notch, no zoom | field
+  ends 500 at row 500.00 x3 | back up to 0px
+  events  x2, input 41
+# write: 500 at 120ms after a notch, no zoom | field
+  ends 500 at row 500.00 x3 | back up to 0px
+  events input 41, input 42 x3
+
+## TRIAL=hold,ratio,least | each:
+# chromium 158.0.8127.18
+# each: the page writes another zoom in each input, 4 notches 60ms apart | field
+  ends 5003 at row 5003.02, 4549 at row 4549.01, 4549 at row 4549.00 | back up to 23603px
+  events input 5001, input 5002, input 5003, change 5003, input 5001, input 4547, input 4548, input 4549, change 4549 x2
+# each: the page writes another zoom in each input, 4 notches 100ms apart | field
+  ends 5004 at row 5004.01, 5004 at row 5004.00 x2 | back up to 0px
+  events input 5001, input 5002, input 5003, input 5004, change 5004 x3
+# each: the page writes another zoom in each input, 4 notches 250ms apart | field
+  ends 5004 at row 5004.01 x3 | back up to 0px
+  events input 5001, input 5002, input 5003, input 5004, change 5004 x3
+
+## TRIAL=hold,ratio,least | lines:
+# chromium 158.0.8127.18
+# lines: deltaMode read first in a capture listener, one notch | field
+  ends 43 at row 43.00 x3 | back up to 0px
+  events deltaY 120 mode 0, input 41, input 42, input 43, change 43 x3
+
+## TRIAL=hold,ratio,least | lock:
+# chromium 158.0.8127.18
+# lock: one notch | field
+  ends 41 at row 41.00 x3 | back up to 0px
+  events input 41, LOCK, change 41 x3
+  the last run was 0px from its number at most
+# lock: 3 notches 40ms apart | field
+  ends 41 at row 41.00 x3 | back up to 0px
+  events input 41, LOCK, change 41 x3
+  the last run was 0px from its number at most
+# lock: ArrowDown | field
+  ends 41 at row 41.00 x3 | back up to 0px
+  events input 41, LOCK, change 41 x3
+  the last run was 0px from its number at most
+# lock: a finger that stays for 600ms | before its release: input 41, LOCK, change 41, at most 0px from its number | in the end: input 41, LOCK, change 41, 0
+
+## TRIAL=kill,ratio,least | each:
+# chromium 158.0.8127.18
+# each: the page writes another zoom in each input, 4 notches 60ms apart | field
+  ends 3854 at row 3854.00, 3852 at row 3852.00, 4551 at row 4551.00 | back up to 30956px
+  events input 5001, input 4547, input 4169, input 3574, input 3575, input 3576, input 4552, input 4173, input 4174, input 3578, input 3854, input 3579, input 3854, change 3854, input 5001, input 4547, input 4169, input 3574, input 3575, input 5006, input 4551, input 4552, input 4173, input 3852, input 4173, input 3852, change 3852, input 5001, input 4547, input 4169, input 3574, input 3575, input 5006, input 4551, change 4551
+# each: the page writes another zoom in each input, 4 notches 100ms apart | field
+  ends 4301 at row 4301.00 x2, 3944 at row 3944.00 | back up to 23603px
+  events input 5001, input 4547, input 4168, input 3848, input 3849, input 3575, input 4730, input 4731, input 4301, change 4301 x2, input 5001, input 4547, input 4168, input 3848, input 3849, input 3575, input 4731, input 4301, input 4302, input 3944, change 3944
+# each: the page writes another zoom in each input, 4 notches 250ms apart | field
+  ends 3201 at row 3201.00, 4378 at row 4378.00, 8032 at row 8032.00 | back up to 66108px
+  events input 5001, input 4547, input 4168, input 3848, input 3849, input 3575, input 4731, input 4301, input 4302, input 3944, input 3381, input 3382, input 3101, input 3383, input 2863, input 2864, input 2660, input 3520, input 3521, input 3201, change 3201, input 5001, input 4547, input 4168, input 3848, input 3849, input 3574, input 3575, input 5005, input 5006, input 4551, input 5006, input 5007, input 4590, input 5092, input 4244, input 3638, input 3918, input 3919, input 3640, input 4816, input 4378, input 3705, input 4816, input 4378, change 4378, input 5001, input 4547, input 4168, input 3848, input 3849, input 3575, input 5005, input 5006, input 5007, input 4590, input 5508, input 4237, input 4590, input 5508, input 4237, input 4590, input 5508, input 5509, input 5116, input 6512, input 5970, input 7164, input 6311, input 8032, change 8032
+
+## TRIAL=hold,ratio,least | correct:
+# chromium 158.0.8127.18
+# correct: the page writes the next even number in each input, 4 notches 60ms apart | field
+  ends 46 at row 46.00 x2, 48 at row 48.00 | back up to 0px
+  events input 41, input 43, input 45 x2, input 41, input 43, input 45, input 47
+# correct: the page writes the next even number in each input, 4 notches 100ms apart | field
+  ends 48 at row 48.00 x3 | back up to 0px
+  events input 41, input 43, input 45, input 47 x3
+# correct: the page writes the next even number in each input, 4 notches 250ms apart | field
+  ends 48 at row 48.00 x3 | back up to 0px
+  events input 41, input 43, input 45, input 47 x3
+
+## TRIAL=strict,ratio,least,less | key:
+# chromium 158.0.8127.18
+# key: the zoom becomes 1.5 60ms after a notch, and ArrowDown 20ms later | field
+  ends 5001 at row 5001.00 x4, 5001 at row 5001.01 x2, 5002 at row 5002.01 x4 | back up to 18px
+  events input 5001, change 5001 x6, input 5001, input 5002, change 5002 x4
+# key: the zoom becomes 1.5 60ms after a notch, and ArrowDown 80ms later | field
+  ends 5002 at row 5002.01 x6, 5001 at row 5001.00 x3, 5001 at row 5001.01 | back up to 17px
+  events input 5001, input 5002, change 5002 x6, input 5001, change 5001 x4
+
+## TRIAL=strict,ratio,least,less | each:
+# chromium 158.0.8127.18
+# each: the page writes another zoom in each input, 4 notches 60ms apart | field
+  ends 5001 at row 5001.01 x3, 5001 at row 5001.00 x3 | back up to 0px
+  events input 5001, change 5001 x6
+# each: the page writes another zoom in each input, 4 notches 100ms apart | field
+  ends 5001 at row 5001.00 x5, 5001 at row 5001.01 | back up to 0px
+  events input 5001, change 5001 x6
+# each: the page writes another zoom in each input, 4 notches 250ms apart | field
+  ends 5002 at row 5002.00 x6 | back up to 1px
+  events input 5001, change 5001, input 5002, change 5002 x6
+
+## TRIAL=strict,ratio,least,less | during:
+# chromium 158.0.8127.18
+# during: the zoom becomes 0.8 30ms after a notch | plain
+  ends at row 6252.88 x4
+# during: the zoom becomes 1.5 30ms after a notch | plain
+  ends at row 3334.87 x4
+# during: the zoom becomes 0.8 60ms after a notch | plain
+  ends at row 6252.88 x4
+# during: the zoom becomes 1.5 60ms after a notch | plain
+  ends at row 3334.87 x4
+# during: the zoom becomes 0.8 120ms after a notch | plain
+  ends at row 6252.88 x4
+# during: the zoom becomes 1.5 120ms after a notch | plain
+  ends at row 3334.87 x4
+# during: the zoom becomes 0.8 200ms after a notch | plain
+  ends at row 5002.31 x4
+# during: the zoom becomes 1.5 200ms after a notch | plain
+  ends at row 5002.31 x4
+# during: the zoom becomes 0.8 30ms after a notch | field
+  ends 5000 at row 5000.00 x4 | back up to 7px
+  events  x4
+# during: the zoom becomes 1.5 30ms after a notch | field
+  ends 5000 at row 5000.00 x4 | back up to 8px
+  events  x4
+# during: the zoom becomes 0.8 60ms after a notch | field
+  ends 5000 at row 5000.00 x4 | back up to 18px
+  events  x4
+# during: the zoom becomes 1.5 60ms after a notch | field
+  ends 5000 at row 5000.00 x3, 5001 at row 5001.01 | back up to 18px
+  events  x3, input 5001, change 5001
+# during: the zoom becomes 0.8 120ms after a notch | field
+  ends 5002 at row 5002.00 x4 | back up to 0px
+  events input 5001, input 5002, change 5002 x4
+# during: the zoom becomes 1.5 120ms after a notch | field
+  ends 5002 at row 5002.00 x4 | back up to 0px
+  events input 5001, input 5002, change 5002 x4
+# during: the zoom becomes 0.8 200ms after a notch | field
+  ends 5003 at row 5003.00 x4 | back up to 0px
+  events input 5001, input 5002, input 5003, change 5003 x4
+# during: the zoom becomes 1.5 200ms after a notch | field
+  ends 5003 at row 5003.00 x4 | back up to 0px
+  events input 5001, input 5002, input 5003, change 5003 x4
+# during: the zoom becomes 1.5 20ms after ArrowDown | field
+  ends 5001 at row 5001.00 x4 | back up to 0px
+  events input 5001, change 5001 x4
+# during: the zoom becomes 1.5 60ms after ArrowDown | field
+  ends 5001 at row 5001.00 x4 | back up to 0px
+  events input 5001, change 5001 x4
+# during: the zoom becomes 1.5 120ms after ArrowDown | field
+  ends 5001 at row 5001.00 x4 | back up to 0px
+  events input 5001, change 5001 x4
+# during: a transition to 1.5 of 400ms from 60ms after a notch | field
+  ends 5000 at row 5000.00 x4 | back up to 1px
+  events  x4
+# during: the page writes the zoom in the first input of a notch | field
+  ends 5001 at row 5001.00 x3, 5001 at row 5001.01 | back up to 0px
+  events input 5001, change 5001 x4
+
+## TRIAL=strict,ratio,least,less | page zoom
+# chromium 158.0.8127.18
+# page zoom: by Control and =, at rest | plain
+  ends at row 5000.00 x3
+  devicePixelRatio 1 to 1.5
+# page zoom: by Control and =, 60ms after a notch | plain
+  ends at row 4547.55, at row 4401.85, at row 5000.00
+  devicePixelRatio 1 to 1.5
+# page zoom: by Control and =, 120ms after a notch | plain
+  ends at row 4547.55, at row 4401.85, at row 5000.00
+  devicePixelRatio 1 to 1.5
+# page zoom: by Control and =, 400ms after a notch | plain
+  ends at row 5002.31, at row 5002.09, at row 5000.00
+  devicePixelRatio 1 to 1.5
+# page zoom: by Control and =, at rest | field
+  ends 5000 at row 5000.00 x3 | back up to 0px
+  events  x3
+  devicePixelRatio 1 to 1.5
+# page zoom: by Control and =, 60ms after a notch | field
+  ends 5000 at row 5000.02, 5000 at row 5000.00 x2 | back up to 16px
+  events  x3
+  devicePixelRatio 1 to 1.5
+# page zoom: by Control and =, 120ms after a notch | field
+  ends 5002 at row 5002.01, 5001 at row 5001.02, 5000 at row 5000.00 | back up to 22px
+  events input 5001, input 5002, change 5002, input 5001, change 5001, 
+  devicePixelRatio 1 to 1.5
+# page zoom: by Control and =, 400ms after a notch | field
+  ends 5003 at row 5003.01, 5003 at row 5003.00, 5000 at row 5000.00 | back up to 0px
+  events input 5001, input 5002, input 5003, change 5003 x2, 
+  devicePixelRatio 1 to 1.5
+
+## TRIAL=strict,ratio,least,less | wheel zoom
+# chromium 158.0.8127.18
+# wheel zoom: by Control and the wheel, at rest | plain
+  ends at row 5000.00 x3
+  devicePixelRatio at the end 1.5
+# wheel zoom: by Control and the wheel, 60ms after a notch | plain
+  ends at row 4547.55, at row 4401.85, at row 5000.00
+  devicePixelRatio at the end 1.5
+# wheel zoom: by Control and the wheel, 120ms after a notch | plain
+  ends at row 4547.55, at row 4401.85, at row 5000.00
+  devicePixelRatio at the end 1.5
+# wheel zoom: by Control and the wheel, at rest | field
+  ends 5000 at row 5000.00 x3 | back up to 0px
+  events  x3
+  devicePixelRatio at the end 1.5
+# wheel zoom: by Control and the wheel, 60ms after a notch | field
+  ends 5000 at row 5000.02, 5001 at row 5001.02, 5000 at row 5000.00 | back up to 16px
+  events  x2, input 5001, change 5001
+  devicePixelRatio at the end 1.5
+# wheel zoom: by Control and the wheel, 120ms after a notch | field
+  ends 5002 at row 5002.01, 5001 at row 5001.02, 5000 at row 5000.00 | back up to 20px
+  events input 5001, input 5002, change 5002, input 5001, change 5001, 
+  devicePixelRatio at the end 1.5
+
+## TRIAL=strict,ratio,least,less | write:
+# chromium 158.0.8127.18
+# write: 500 at 30ms after a notch, no zoom | field
+  ends 500 at row 500.00 x5 | back up to 0px
+  events  x5
+# write: 500 at 60ms after a notch, no zoom | field
+  ends 500 at row 500.00 x5 | back up to 0px
+  events input 41 x3,  x2
+# write: 500 at 120ms after a notch, no zoom | field
+  ends 500 at row 500.00 x5 | back up to 0px
+  events input 41, input 42 x5
+
+## TRIAL=strict,ratio,least,less | correct:
+# chromium 158.0.8127.18
+# correct: the page writes the next even number in each input, 4 notches 60ms apart | field
+  ends 46 at row 46.00 x2, 48 at row 48.00 | back up to 0px
+  events input 41, input 43, input 45 x2, input 41, input 43, input 45, input 47
+# correct: the page writes the next even number in each input, 4 notches 100ms apart | field
+  ends 48 at row 48.00 x3 | back up to 0px
+  events input 41, input 43, input 45, input 47 x3
+# correct: the page writes the next even number in each input, 4 notches 250ms apart | field
+  ends 48 at row 48.00 x3 | back up to 0px
+  events input 41, input 43, input 45, input 47 x3
+
+## TRIAL=strict,ratio,least,less | lock:
+# chromium 158.0.8127.18
+# lock: one notch | field
+  ends 41 at row 41.00 x3 | back up to 0px
+  events input 41, LOCK, change 41 x3
+  the last run was 0px from its number at most
+# lock: 3 notches 40ms apart | field
+  ends 41 at row 41.00 x3 | back up to 0px
+  events input 41, LOCK, change 41 x3
+  the last run was 0px from its number at most
+# lock: ArrowDown | field
+  ends 41 at row 41.00 x3 | back up to 0px
+  events input 41, LOCK, change 41 x3
+  the last run was 0px from its number at most
+# lock: a finger that stays for 600ms | before its release: input 41, LOCK, change 41, at most 0px from its number | in the end: input 41, LOCK, change 41, 0
+
+## TRIAL=strict,ratio,least,less | rest:
+# chromium 158.0.8127.18
+# rest: the zoom becomes 1.01, 0 to 10000 | field
+  ends 5000 at row 5000.00 x3 | back up to 0px
+  events  x3
+# rest: the zoom becomes 0.6, 0 to 10000 | field
+  ends 5000 at row 5000.00 x3 | back up to 0px
+  events  x3
+# rest: the zoom becomes 1.5, 0 to 10000 | field
+  ends 5000 at row 5000.00 x3 | back up to 0px
+  events  x3
+# rest: a transition of 400ms to 1.5, 0 to 10000 | field
+  ends 5000 at row 5000.00 x3 | back up to 1px
+  events  x3
+# rest: a transition of 3s to 1.1, 0 to 10000 | field
+  ends 5000 at row 5000.00 x3 | back up to 1px
+  events  x3
+# rest: a zoom of 1.5 and ArrowDown in one task, 0 to 10000 | field
+  ends 5001 at row 5001.00 x3 | back up to 0px
+  events input 5001, change 5001 x3
+# rest: the zoom becomes 1.01, loop | field
+  ends 40 at row 10000.00 x3 | back up to 0px
+  events  x3
+# rest: the zoom becomes 0.6, loop | field
+  ends 40 at row 10000.00 x3 | back up to 0px
+  events  x3
+# rest: the zoom becomes 1.5, loop | field
+  ends 40 at row 10000.00 x3 | back up to 0px
+  events  x3
+# rest: a transition of 400ms to 1.5, loop | field
+  ends 40 at row 10000.00 x3 | back up to 1px
+  events  x3
+# rest: a transition of 3s to 1.1, loop | field
+  ends 40 at row 10000.00 x3 | back up to 1px
+  events  x3
+# rest: a zoom of 1.5 and ArrowDown in one task, loop | field
+  ends 41 at row 10000.00 x3 | back up to 0px
+  events input 41, change 41 x3
+
+## TRIAL=strict,ratio,least,less | three:
+# chromium 158.0.8127.18
+# three: zoom:0.5, 3 notches 440ms apart | field
+  ends 49 at row 49.00 x5 | back up to 4px
+  events input 41, input 42, input 43, input 42, input 43, input 44, input 45, input 46, input 45, input 46, input 47, input 48, input 49, change 49, input 41, input 42, input 43, input 44, input 45, input 46, input 47, input 48, input 49, change 49, input 41, input 42, input 43, input 44, input 45, input 46, input 45, input 46, input 47, input 49, change 49 x2, input 41, input 42, input 43, input 42, input 43, input 44, input 45, input 46, input 45, input 46, input 47, input 49, change 49
+# three: no zoom, 3 notches 440ms apart | field
+  ends 49 at row 49.00 x5 | back up to 0px
+  events input 41, input 42, input 43, input 44, input 45, input 46, input 47, input 48, input 49, change 49 x5

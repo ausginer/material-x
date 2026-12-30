@@ -1,0 +1,50 @@
+# firefox-finger.ts on production, 2026-12-28
+
+## one fling | from 72 | value 31, at row 2.00 (31)
+0 touchstart 84.0 72
+20-20 1 scrolls 81.5/71 -> 81.5/71 gap 0
+31 touchend 81.5 71
+44-3369 167 scrolls 76.2/68 -> 1.7/31 gap 51
+3397 scrollend 1.7 31
+3397 SCROLLTO 2.00 smooth at 1.7
+3421-3848 27 scrolls 1.7/31 -> 2.0/31 gap 23
+3866 scrollend 2.0 31
+4049 change 31
+## one fling, the page busy for 700ms | from 72 | value 30, at row 0.00 (30)
+0 touchstart 84.0 72
+19-19 1 scrolls 81.1/70.5 -> 81.1/70.5 gap 0
+27 touchend 81.1 70.5
+40-317 14 scrolls 78.2/69 -> 41.2/50.5 gap 36
+321 busy 700
+1029-1563 32 scrolls 7.3/33.5 -> 0.0/30 gap 34
+1764 change 30
+2010 scrollend 0.0 30
+## two flings, 300ms apart | from 72 | value 30, at row 0.00 (30)
+0 touchstart 84.0 72
+42-42 1 scrolls 80.3/70 -> 80.3/70 gap 0
+49 touchend 80.3 70
+59-381 14 scrolls 75.8/68 -> 41.2/50.5 gap 42
+381 scrollend 41.2 50.5
+395-594 10 scrolls 37.0/48.5 -> 0.0/30 gap 38
+788 change 30
+1374 scrollend 0.0 30
+## two flings, 700ms apart | from 72 | value 30, at row 0.00 (30)
+0 touchstart 84.0 72
+18-39 2 scrolls 81.5/71 -> 80.3/70 gap 21
+44 touchend 80.3 70
+62-734 35 scrolls 76.1/68 -> 33.7/47 gap 48
+748 scrollend 33.7 47
+766-877 7 scrolls 30.0/45 -> 0.0/30 gap 39
+1076 change 30
+1698 scrollend 0.0 30
+## three flings, 150ms apart | from 72 | value 30, at row 0.00 (30)
+0 touchstart 84.0 72
+16-16 1 scrolls 81.5/71 -> 81.5/71 gap 0
+25 touchend 81.5 71
+37-208 10 scrolls 79.0/69.5 -> 59.4/59.5 gap 28
+208 scrollend 59.4 59.5
+227-363 8 scrolls 52.4/56 -> 22.6/41.5 gap 27
+400 scrollend 10.4 41.5
+406-445 3 scrolls 10.4/35 -> 0.0/30 gap 29
+641 change 30
+1334 scrollend 0.0 30

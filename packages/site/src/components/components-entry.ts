@@ -34,6 +34,7 @@ import '@ydinjs/material-x/menu/menu-item.js';
 import '@ydinjs/material-x/progress-indicator/circular-progress-indicator.js';
 import '@ydinjs/material-x/progress-indicator/linear-progress-indicator.js';
 import '@ydinjs/material-x/radio/radio.js';
+import '@ydinjs/material-x/scroll-field/scroll-field.js';
 import '@ydinjs/material-x/select/option.js';
 import '@ydinjs/material-x/select/select.js';
 import '@ydinjs/material-x/side-sheet/side-sheet.js';

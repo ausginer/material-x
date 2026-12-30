@@ -1,0 +1,239 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import LinkTo from '@storybook/addon-links/react';
+import { ApiTables } from '../../../../.storybook/docs/ApiTables.tsx';
+import {
+  BREAKING_CHANGES_NOTE,
+  EARLY_STAGE_STATUS,
+  THEME_TOGGLE_LABEL,
+} from '../../../../.storybook/docs/DocCopy.ts';
+import { Source } from '../../../../.storybook/docs/Source.tsx';
+import { SummaryOrWarning } from '../../../../.storybook/docs/SummaryOrWarning.tsx';
+import { ThemeToggleLink } from '../../../../.storybook/docs/ThemeToggleLink.tsx';
+import { getDeclarationByTag } from '../../../../.storybook/docs/cem.ts';
+import * as Stories from './scroll-field.stories';
+import '../button/link-button.ts';
+
+export const TAG = 'mx-scroll-field';
+
+export const declaration = getDeclarationByTag(TAG);
+export const summary = declaration?.summary?.trim();
+
+export const importSnippet =
+  "import '@ydinjs/material-x/scroll-field/scroll-field.js';";
+export const usageSnippet = `<span id="weight">Weight in kilograms</span>
+<mx-scroll-field
+  aria-labelledby="weight"
+  name="weight"
+  min="30"
+  max="200"
+  step="0.5"
+  value="72"
+></mx-scroll-field>`;
+export const modeSnippet = `button.addEventListener('click', () => {
+  field.mode = field.mode === 'input' ? 'scroll' : 'input';
+  field.focus();
+});`;
+export const unitSnippet = `function describe() {
+  field.ariaValueText = \`\${field.value} kilograms\`;
+}
+
+field.addEventListener('input', describe);
+describe();`;
+export const errorSnippet = `<mx-scroll-field
+  mode="input"
+  error
+  aria-label="Weight in kilograms"
+  aria-describedby="weight-error"
+></mx-scroll-field>
+<p id="weight-error">The scale carries up to 150 kilograms.</p>`;
+export const enterKeySnippet = `<mx-scroll-field
+  mode="input"
+  enterkeyhint="done"
+  aria-label="Minutes"
+  max="59"
+></mx-scroll-field>`;
+
+<Meta of={Stories} />
+
+# Scroll field
+
+## Summary
+
+<SummaryOrWarning summary={summary} tag={TAG} />
+
+## When to use
+
+- Use for one number from a list with even steps, such as a weight, a duration or a temperature.
+- Use where people know the number roughly and look at the ones beside it.
+
+## When not to use
+
+- For a value whose effect is seen or heard at once, such as volume, which a slider takes better.
+- For a number that people always type, such as a postal code or an amount of money, which a text field takes better.
+- For a time of day, which a time picker takes better.
+- For a choice between words, which a select or a button group presents better.
+
+## Quick start
+
+### Import
+
+<Source code={importSnippet} language="ts" />
+
+### Basic usage
+
+<Source code={usageSnippet} language="html" />
+
+## Variants
+
+### Scrolled or typed
+
+The number is scrolled by default. With `mode="input"` it is typed. The field has no button for the change, so give people one beside it. Two lines change the mode and keep the focus in the field:
+
+<Source code={modeSnippet} language="ts" />
+
+<Canvas of={Stories.Weight} />
+
+People can also type without your button: `Enter` or `Space` opens a typing in a scrolled field. That typing never writes `mode`.
+
+### Several fields
+
+Each field needs a name of its own. One button can change the mode of all of them.
+
+<Canvas of={Stories.TwoFields} />
+
+### Repeating lists
+
+With `loop`, the first number follows the last one. `mindigits` draws a number with leading zeros, such as 07. The value stays 7.
+
+<Canvas of={Stories.Timer} />
+
+### Long lists
+
+A list can have any number of values. Choose a `step` that keeps it short enough to scroll through, because one notch of a mouse wheel goes 2 or 3 numbers. `Page Up` and `Page Down` go a tenth of the list.
+
+<Canvas of={Stories.LongList} />
+
+### Width and height
+
+The width follows the longest number of the list, so it doesn't change with the value. Set `inline-size` for another width, and `block-size` for a higher field, which shows more numbers. A height that cuts the outermost numbers shows that the list goes on. The field is at least 120 px high.
+
+<Canvas of={Stories.PageSize} />
+
+### Decimals
+
+Every number has as many decimals as the list needs, so 2.0 stands between 1.9 and 2.1. The decimal separator is the one of the nearest `lang`, and of the browser's language without one. A point and a comma both type it. The form always submits a point.
+
+<Canvas of={Stories.German} />
+
+## States
+
+<Canvas of={Stories.Disabled} />
+
+Use the live example below to inspect interaction states:
+
+- turn the wheel, drag or press a number above or below
+- move focus with `Tab` / `Shift+Tab` to inspect keyboard focus
+- use the arrow keys, `Page Up`, `Page Down`, `Home` and `End`
+
+<LinkTo kind="Selection/Scroll field" story="Playground">
+  Playground
+</LinkTo>
+
+## Value and events
+
+- **The value is the user's.** The field changes it by itself, and `value` reads the current number. Set `value` at any time. Setting it fires no event.
+- **There is always a value.** Without `value`, it is the first number of the list. A number that the list doesn't have becomes the nearest one.
+- **The `value` attribute** is the initial value. The field follows it until the user or a script changes the number, and takes it again on a form reset.
+- **`value`, `min`, `max` and `step`** give the same result in any order.
+- **`input`** fires at each change of the number, and **`change`** once the movement has come to rest. Both are plain events: read `value` from the element.
+- **A field that is disabled during a movement** stays on its number and still fires `change` for it, so a page that locks its form at the first `input` gets both events.
+- **After a navigation** back that the browser doesn't serve from its back/forward cache, the field has back the number that the user or a script gave it, and fires no event. It isn't restored when the browser hands the field another element's saved state. Firefox does so when the elements are defined after the page is parsed, depending on the order in which they are defined. The field then follows its `value` attribute.
+
+## Typing
+
+- The field takes no character that no number of its list can have there. In a list from 1 to 12, a 9 after a 1 does nothing.
+- While the text is only the start of a number, such as a 1 in a list from 10 to 20, the value stays. When the field loses the focus, it draws its value again.
+- `Enter` in `mode="input"` submits the form, as in a native text field. `Enter` in a typing that `Enter` or `Space` opened ends that typing and submits nothing.
+- `Escape` takes back a typing that `Enter` or `Space` opened, and leaves a dialog around the field open.
+
+## The Enter key of an on-screen keyboard
+
+`enterkeyhint` says what the Enter key of an on-screen keyboard shows while a number is typed, as on a native field: `enter`, `done`, `go`, `next`, `previous`, `search` or `send`. Each keyboard draws them in its own way, as a word or as an icon.
+
+<Source code={enterKeySnippet} language="html" />
+
+- **It changes how the key looks and not what it does.** Enter does the same in the field with the hint and without it.
+- **With any hint, Chrome for Android no longer moves to the next field by itself.** Without one, its Enter key can move the focus from field to field.
+- **`next` needs code of your own.** The key then shows _Next_ and still sends Enter. Move the focus yourself in a `keydown` listener, and prevent the key's default so that Enter does nothing else.
+
+## Validation
+
+- `setCustomValidity(message)` makes the element invalid. It has no native validators, because the user can't choose a number outside the list.
+- Set `error` rather than `aria-invalid` on the host. It matches `:state(error)` and announces the control as invalid. The typed field draws the error colors, and the scrolled one draws nothing.
+- The field draws no message. Write it beside the field, and name it in `aria-describedby`:
+
+<Source code={errorSnippet} language="html" />
+
+<Canvas of={Stories.Error} />
+
+- A scroll field always has a value, so `required` has no meaning for it.
+
+## Accessibility
+
+- **Role:** A scrolled field is one slider, and a typed one is one text field. It is one tab stop in both modes. The numbers above and below are hidden from assistive technology.
+- **Name:** Use a `<label>`, `aria-labelledby` or `aria-label`. If several are present, the order is a host `aria-labelledby`, a host `aria-label`, a `<label>`.
+- **`aria-label` on the host** also names the host's own accessible node, so some assistive technology may meet the name twice.
+- **A unit:** Put it in the name, such as _Weight in kilograms_. Or give the announced value yourself in `aria-valuetext`, and write it again at each `input`:
+
+<Source code={unitSnippet} language="ts" />
+
+- **Keyboard:** `ArrowDown` and `ArrowRight` go to the next number, and `ArrowUp` and `ArrowLeft` to the previous one, in both text directions. In a list that increases, the number below is the higher one, so `ArrowUp` lowers the value, unlike in a native range. `Page Up`, `Page Down`, `Home` and `End` follow the same order.
+- **Press target:** A press on the number above or below chooses it. The target reaches past the field's block edges, so that each of the two is 48 px high.
+- **Reduced motion:** With `prefers-reduced-motion`, the field goes to its number at once.
+
+## Known limits
+
+- A wheel or a finger that starts on the field moves its value and not the page.
+- One notch of a mouse wheel goes 2 or 3 numbers, by the browser. The arrow keys, a press and a typing reach each one.
+- Notches that come after the field has begun to go to its number are each rounded up, so a slow series goes farther than the wheel asks for. Each can fire a `change`.
+- When the wheel turns back while the field goes to its number, the browser can first go on with the rest of that way. The field then rests where the wheel asked.
+- After a fling or small steps of a trackpad, the field can stop and then go up to half a number's height to its number.
+- A press on the typed field selects the whole number. Move the caret with the arrow keys.
+- The digits are 0 to 9 in every language.
+- The field reads the `lang` of an ancestor when it connects, and doesn't follow a later change of it. A `lang` that isn't a valid language tag throws an error.
+- A list has even steps. Values such as 100, 200, 400 and 800 don't fit it.
+- A capture listener above the field also gets the `input` of the native control inside, before the value changes. Listen on the field.
+
+## Content guidelines
+
+- Keep the label short, and put the unit in it.
+- Label each of several fields, and not only the group.
+
+## Anatomy
+
+- `impl` CSS part: the native control that takes the focus, which is a transparent range or the text field.
+
+## Theming
+
+- Uses CSS custom properties for the colors of the container, the numbers, the outline and the error.
+- The container is as light as Material's lowest surface, so put the field on a surface that is darker, or that has another color.
+- Works with the global Storybook light/dark theme toggle. <ThemeToggleLink>{THEME_TOGGLE_LABEL}</ThemeToggleLink>
+
+## API reference
+
+<ApiTables tag={TAG} />
+
+## Material 3 reference and deltas
+
+- Material 3 overview: [https://m3.material.io/components/scroll-fields/overview](https://m3.material.io/components/scroll-fields/overview)
+- Material 3 guidelines: [https://m3.material.io/components/scroll-fields/guidelines](https://m3.material.io/components/scroll-fields/guidelines)
+- Deltas:
+  - The field chooses numbers. A list of words isn't available.
+  - The field is 120 px high by default, which is Material's least height, and not 200 px.
+  - The error's colors come from Material's color roles, because Material 3 gives the scroll field no error.
+  - API metadata in this page is generated from the local CEM output.
+
+## Changelog / stability
+
+- {EARLY_STAGE_STATUS}
+- {BREAKING_CHANGES_NOTE}

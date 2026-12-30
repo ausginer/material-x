@@ -1,0 +1,63 @@
+# probes/pairs.ts, holding after a write, with other times between the write and the act: the "await wait(20)" of that state is the time.
+
+## A notch, in Firefox
+
+### 0 ms after the write
+# firefox 159.0
+KNOWN LIMIT holding, after a write x notch | value 503 x3; 505 x7 | middle 503 x3; 505 x7 | ACT 500, input 501, input 502, input 503, input 504, input 505, change 505 x7; ACT 500, input 501, input 502, input 503, change 503 x3
+# marked: 0
+### 60 ms after the write
+# firefox 159.0
+KNOWN LIMIT holding, after a write x notch | value 504 x10 | middle 504 x10 | ACT 500, input 501, input 502, input 503, input 504, change 504 x10
+# marked: 0
+### 120 ms after the write
+# firefox 159.0
+right holding, after a write x notch | value 503 x10 | middle 503 x10 | ACT 500, input 501, input 502, input 503, change 503 x10
+# marked: 0
+### 180 ms after the write
+# firefox 159.0
+right holding, after a write x notch | value 503 x10 | middle 503 x10 | ACT 500, input 501, input 502, input 503, change 503 x10
+# marked: 0
+
+## A small step, before the known limit was marked in the probe
+
+### firefox, 0 ms after the write
+# firefox 159.0
+WRONG holding, after a write x small step | value 502 x10 | middle 502 x10 | ACT 500, input 501, input 502, change 502 x10 | not 500 to 501 x10
+# marked: 1
+### firefox, 20 ms after the write
+# firefox 159.0
+WRONG holding, after a write x small step | value 501; 502 x9 | middle 501; 502 x9 | ACT 500, input 501, input 502, change 502 x9; ACT 500, input 501, change 501 | not 500 to 501 x9
+# marked: 1
+### firefox, 60 ms after the write
+# firefox 159.0
+right holding, after a write x small step | value 501 x10 | middle 501 x10 | ACT 500, input 501, change 501 x10
+# marked: 0
+### firefox, 120 ms after the write
+# firefox 159.0
+right holding, after a write x small step | value 501 x10 | middle 501 x10 | ACT 500, input 501, change 501 x10
+# marked: 0
+### firefox, 180 ms after the write
+# firefox 159.0
+right holding, after a write x small step | value 501 x10 | middle 501 x10 | ACT 500, input 501, change 501 x10
+# marked: 0
+### chromium, 0 ms after the write
+# chromium 158.0.8127.18
+WRONG holding, after a write x small step | value 501 x6; 502 x4 | middle 501 x6; 502 x4 | ACT 500, input 501, change 501 x6; ACT 500, input 501, input 502, change 502 x4 | not 500 to 501 x4
+# marked: 1
+### chromium, 20 ms after the write
+# chromium 158.0.8127.18
+right holding, after a write x small step | value 501 x10 | middle 501 x10 | ACT 500, input 501, change 501 x10
+# marked: 0
+### chromium, 60 ms after the write
+# chromium 158.0.8127.18
+right holding, after a write x small step | value 501 x10 | middle 501 x10 | ACT 500, input 501, change 501 x10
+# marked: 0
+### chromium, 120 ms after the write
+# chromium 158.0.8127.18
+right holding, after a write x small step | value 501 x10 | middle 501 x10 | ACT 500, input 501, change 501 x10
+# marked: 0
+### chromium, 180 ms after the write
+# chromium 158.0.8127.18
+right holding, after a write x small step | value 501 x10 | middle 501 x10 | ACT 500, input 501, change 501 x10
+# marked: 0

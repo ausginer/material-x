@@ -48,6 +48,34 @@ export function findCutPreviews(page: Page, list: string): Promise<string[]> {
   return page.evaluate((selector) => {
     const found: string[] = [];
 
+    const hasEmptyBox = ({
+      backgroundColor,
+      backgroundImage,
+      borderStyle,
+      boxShadow,
+    }: CSSStyleDeclaration) =>
+      backgroundColor === 'rgba(0, 0, 0, 0)' &&
+      backgroundImage === 'none' &&
+      borderStyle === 'none' &&
+      boxShadow === 'none';
+
+    /**
+     * Whether `element` and its pseudo-elements paint nothing, such as a press
+     * target.
+     */
+    const isUnpainted = (element: Element) =>
+      element.localName === 'div' &&
+      element.childNodes.length === 0 &&
+      hasEmptyBox(getComputedStyle(element)) &&
+      ['::before', '::after'].every((pseudo) => {
+        const style = getComputedStyle(element, pseudo);
+
+        return (
+          style.content === 'none' ||
+          (style.content === '""' && hasEmptyBox(style))
+        );
+      });
+
     /** The boxes of the preview in `area` that aren't whole. */
     const check = (
       name: string,
@@ -64,6 +92,10 @@ export function findCutPreviews(page: Page, list: string): Promise<string[]> {
           display !== 'contents' &&
           !element.checkVisibility({ visibilityProperty: true })
         ) {
+          continue;
+        }
+
+        if (isUnpainted(element)) {
           continue;
         }
 
@@ -87,6 +119,11 @@ export function findCutPreviews(page: Page, list: string): Promise<string[]> {
           element.matches('mx-icon, svg, mx-carousel') ||
           clipPath !== 'none'
         ) {
+          continue;
+        }
+
+        // A container that the user scrolls shows a part of its content.
+        if (overflowY === 'scroll') {
           continue;
         }
 
