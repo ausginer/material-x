@@ -1816,25 +1816,76 @@ describe('mx-fab-menu motion', () => {
     expect(Math.max(...readings)).toBeLessThan(2);
   });
 
+  /** Where both sizes of the button have the pointer. */
+  const pointOn = ({ menu }: FABMenuParts): readonly [number, number] => {
+    const { right, top } = menu.getBoundingClientRect();
+
+    return [right - 20, top + 20];
+  };
+
+  const levelOf = ({ fab }: FABMenuParts) =>
+    Number(getComputedStyle(fab).getPropertyValue('--_level'));
+
+  const levelMotionOf = ({ fab }: FABMenuParts) =>
+    fab
+      .getAnimations()
+      .find(
+        (animation) =>
+          (animation as CSSTransition).transitionProperty === '--_level',
+      );
+
+  it('should move the elevation from the pressed one when the release of a held press opens it (#1305)', async () => {
+    onTestFinished(hoverAway);
+    const parts = await render(LARGE);
+    await commands.pointerMove(...pointOn(parts), 1);
+    await settle(parts);
+    await commands.pointerPress(...pointOn(parts));
+    // Ends the motion that the press started.
+    await settle(parts);
+    const pressed = levelOf(parts);
+    const released = new Promise<readonly number[]>((resolve) => {
+      // It runs after the FAB menu's own listener. A read before that one would
+      // start the motion itself.
+      parts.menu.addEventListener('click', () => {
+        const motion = levelMotionOf(parts);
+        motion?.pause();
+        resolve(
+          motion
+            ? [0, Number(motion.effect!.getComputedTiming().endTime)].map(
+                (time) => {
+                  motion.currentTime = time;
+                  return levelOf(parts);
+                },
+              )
+            : [],
+        );
+      });
+    });
+    await commands.pointerRelease();
+
+    expect({
+      pressed,
+      motion: await released,
+      open: isOpen(parts),
+    }).toEqual({ pressed: 6, motion: [6, 8], open: true });
+  });
+
   describe.each([
     ['opening', true],
     ['closing', false],
   ] as const)('while the elevation moves, on %s', (_, isOpening) => {
-    /** Where both sizes of the button have the pointer. */
-    const pointOn = ({ menu }: FABMenuParts): readonly [number, number] => {
-      const { right, top } = menu.getBoundingClientRect();
-
-      return [right - 20, top + 20];
-    };
-
-    const levelOf = ({ fab }: FABMenuParts) =>
-      Number(getComputedStyle(fab).getPropertyValue('--_level'));
-
-    /** Each motion of the button waits at its start for the others. */
+    /**
+     * Each motion of the button waits at its start for the others. It is stopped
+     * in the event that starts it, because the browser reports a motion's start
+     * with a frame, and a late frame comes after the motion's end. The listeners
+     * are on the host, so they run after the FAB menu's own `click` listener.
+     */
     const holdStarts = (parts: FABMenuParts) => {
-      parts.fab.addEventListener('transitionrun', () => {
-        stopAt(parts, 0);
-      });
+      for (const type of ['pointerdown', 'click', 'pointerleave']) {
+        parts.menu.addEventListener(type, () => {
+          stopAt(parts, 0);
+        });
+      }
     };
 
     const ORDERS: ReadonlyArray<
@@ -1893,16 +1944,10 @@ describe('mx-fab-menu motion', () => {
         const before = readFrame(parts);
         await act(parts);
         await vi.waitFor(() => {
-          expect([
-            isOpen(parts),
-            parts.fab
-              .getAnimations()
-              .some(
-                (animation) =>
-                  (animation as CSSTransition).transitionProperty ===
-                  '--_level',
-              ),
-          ]).toEqual([isOpening, true]);
+          expect([isOpen(parts), !!levelMotionOf(parts)]).toEqual([
+            isOpening,
+            true,
+          ]);
         });
         const frames = readFrames(parts, () => ({
           ...readFrame(parts),
