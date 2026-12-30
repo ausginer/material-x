@@ -65,9 +65,6 @@ addEventListener('pageshow', ({ persisted }) => {
   }
 });
 
-const seed = computed(() =>
-  SEEDS.find(({ id }) => id === selection.value.seed)!,
-);
 const variant = computed(() =>
   VARIANTS.find(({ id }) => id === selection.value.variant)!,
 );
@@ -82,6 +79,8 @@ export function bindControls(root: HTMLElement): void {
   const radios = seeds.querySelectorAll('input');
   const group = root.querySelector('mx-connected-button-group')!;
   const text = root.querySelector('.selection')!;
+  // Only a package's page has this line.
+  const source = root.querySelector('.seed-source');
 
   // WebKit doesn't match `:focus-visible` on a radio that an arrow key focuses,
   // so the group notes that an arrow key moved the focus, until the next press
@@ -105,17 +104,22 @@ export function bindControls(root: HTMLElement): void {
 
   effect(() => {
     for (const radio of radios) {
-      radio.checked = radio.value === seed.value.id;
+      radio.checked = radio.value === selection.value.seed;
     }
 
     if (group.value !== variant.value.id) {
       group.value = variant.value.id;
     }
 
-    const shown = `${seed.value.hex} · ${variant.value.label}`;
+    const { dataset } = seeds.querySelector<HTMLInputElement>('input:checked')!;
+    const shown = `${dataset['color']} · ${variant.value.label}`;
 
     if (text.textContent !== shown) {
       text.textContent = shown;
+    }
+
+    if (source) {
+      source.textContent = dataset['source']!;
     }
   });
 

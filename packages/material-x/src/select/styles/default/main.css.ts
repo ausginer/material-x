@@ -1,6 +1,9 @@
 import cssDisabled from '../../../core/styles/field/disabled.styles.css';
 import cssField from '../../../core/styles/field/field.styles.css';
-import { renderTextFieldStylesInOrder } from '../../../core/styles/field/utils.ts';
+import {
+  renderRaisedLabel,
+  renderTextFieldStylesInOrder,
+} from '../../../core/styles/field/utils.ts';
 import css from './main.styles.css';
 import {
   defaultDisabledTokens,
@@ -15,8 +18,13 @@ const tokens = renderTextFieldStylesInOrder([
 
 const disabled = defaultDisabledTokens.value.render();
 
-const styles: string = [tokens, cssField, css, disabled, cssDisabled].join(
-  '\n\n',
-);
+const styles: string = [
+  tokens,
+  cssField,
+  renderRaisedLabel(':host(:state(populated))'),
+  css,
+  disabled,
+  cssDisabled,
+].join('\n\n');
 
 export default styles;

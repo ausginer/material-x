@@ -1,0 +1,71 @@
+The recheck's runs at 4852842dc, 2026-12-29 and 30, on project-colors.node.test.ts (probes/recheck-mutations.mjs.txt).
+Each mutation is an edit, a build of the project pages, and a run in each engine. The times are UTC.
+The limit of a test was the usual 30s without a mutation, and 120s with one. "-t" limited a mutated run to B-1 or B-6.
+"anon" is the container's memory in MB at the start. Other sessions loaded the machine throughout.
+
+23:51:15 unmutated chromium exit 0 (190s, anon 10315): 0 of 47 failed; slowest 11.0s should not draw the swatches of core over one another at any turn | 10.8s should not draw the swatches of material-x over one another at any turn | 10.7s should not draw the swatches of drag over one another at any turn
+23:55:38 unmutated firefox exit 0 (209s, anon 9395): 0 of 47 failed; slowest 18.9s should not draw the swatches of drag over one another at any turn | 17.2s should not draw the swatches of core over one another at any turn | 13.1s should not draw the swatches of box-quad over one another at any turn
+23:58:47 unmutated webkit exit 0 (189s, anon 9014): 0 of 47 failed; slowest 28.0s should not draw the swatches of box-quad over one another at any turn | 26.7s should not draw the swatches of material-x over one another at any turn | 24.6s should not draw the swatches of core over one another at any turn
+23:59:40 schemes-from-the-picked-seed chromium exit 1 (53s, anon 8814): 1 of 3 failed; slowest 1.2s should generate each project's schemes from the decision's color | 0.0s should give each project the decision's color from each seed | 0.0s should leave Material X's twelve schemes as they were
+    FAILED should generate each project's schemes from the decision's color :: AssertionError: expected { …(48) } to deeply equal { …(48) }
+23:59:54 schemes-from-the-picked-seed firefox exit 1 (13s, anon 9461): 1 of 3 failed; slowest 3.3s should generate each project's schemes from the decision's color | 0.0s should give each project the decision's color from each seed | 0.0s should leave Material X's twelve schemes as they were
+    FAILED should generate each project's schemes from the decision's color :: AssertionError: expected { …(48) } to deeply equal { …(48) }
+00:00:03 schemes-from-the-picked-seed webkit exit 1 (9s, anon 8274): 1 of 3 failed; slowest 1.9s should generate each project's schemes from the decision's color | 0.0s should give each project the decision's color from each seed | 0.0s should leave Material X's twelve schemes as they were
+    FAILED should generate each project's schemes from the decision's color :: AssertionError: expected { …(48) } to deeply equal { …(48) }
+00:01:43 paint-of-the-picked-seed chromium exit 1 (99s, anon 7633): 3 of 15 failed; slowest 9.9s should not draw the swatches of material-x over one another at any turn | 8.8s should not draw the swatches of drag over one another at any turn | 8.8s should not draw the swatches of box-quad over one another at any turn
+    FAILED should paint each swatch of box-quad in the project's color :: AssertionError: expected { green: 'rgb(99, 160, 2)', …(3) } to deeply equal { green: 'rgb(0, 149, 240)', …(3) }
+    FAILED should paint each swatch of drag in the project's color :: AssertionError: expected { green: 'rgb(99, 160, 2)', …(3) } to deeply equal { green: 'rgb(212, 99, 213)', …(3) }
+    FAILED should paint each swatch of core in the project's color :: AssertionError: expected { green: 'rgb(99, 160, 2)', …(3) } to deeply equal { green: 'rgb(227, 112, 0)', …(3) }
+00:03:07 paint-of-the-picked-seed firefox exit 1 (83s, anon 8730): 3 of 15 failed; slowest 13.4s should not draw the swatches of material-x over one another at any turn | 10.1s should not draw the swatches of drag over one another at any turn | 9.8s should not draw the swatches of core over one another at any turn
+    FAILED should paint each swatch of box-quad in the project's color :: AssertionError: expected { green: 'rgb(99, 160, 2)', …(3) } to deeply equal { green: 'rgb(0, 149, 240)', …(3) }
+    FAILED should paint each swatch of drag in the project's color :: AssertionError: expected { green: 'rgb(99, 160, 2)', …(3) } to deeply equal { green: 'rgb(212, 99, 213)', …(3) }
+    FAILED should paint each swatch of core in the project's color :: AssertionError: expected { green: 'rgb(99, 160, 2)', …(3) } to deeply equal { green: 'rgb(227, 112, 0)', …(3) }
+00:05:03 paint-of-the-picked-seed webkit exit 1 (115s, anon 9853): 3 of 15 failed; slowest 22.9s should not draw the swatches of material-x over one another at any turn | 21.0s should not draw the swatches of box-quad over one another at any turn | 20.1s should not draw the swatches of core over one another at any turn
+    FAILED should paint each swatch of box-quad in the project's color :: AssertionError: expected { green: 'rgb(99, 160, 2)', …(3) } to deeply equal { green: 'rgb(0, 149, 240)', …(3) }
+    FAILED should paint each swatch of drag in the project's color :: AssertionError: expected { green: 'rgb(99, 160, 2)', …(3) } to deeply equal { green: 'rgb(212, 99, 213)', …(3) }
+    FAILED should paint each swatch of core in the project's color :: AssertionError: expected { green: 'rgb(99, 160, 2)', …(3) } to deeply equal { green: 'rgb(227, 112, 0)', …(3) }
+00:06:21 shape-of-material-x chromium exit 1 (78s, anon 10018): 3 of 15 failed; slowest 7.1s should not draw the swatches of drag over one another at any turn | 6.4s should not draw the swatches of core over one another at any turn | 6.1s should not draw the swatches of box-quad over one another at any turn
+    FAILED should draw the swatches of box-quad in the project's shape :: AssertionError: expected false to be true // Object.is equality
+    FAILED should draw the swatches of drag in the project's shape :: AssertionError: expected false to be true // Object.is equality
+    FAILED should draw the swatches of core in the project's shape :: AssertionError: expected false to be true // Object.is equality
+00:07:43 shape-of-material-x firefox exit 1 (81s, anon 9244): 3 of 15 failed; slowest 13.6s should not draw the swatches of material-x over one another at any turn | 9.5s should not draw the swatches of core over one another at any turn | 9.1s should not draw the swatches of drag over one another at any turn
+    FAILED should draw the swatches of box-quad in the project's shape :: AssertionError: expected false to be true // Object.is equality
+    FAILED should draw the swatches of drag in the project's shape :: AssertionError: expected false to be true // Object.is equality
+    FAILED should draw the swatches of core in the project's shape :: AssertionError: expected false to be true // Object.is equality
+00:11:23 shape-of-material-x webkit exit 1 (114s, anon 10886): 3 of 15 failed; slowest 21.8s should not draw the swatches of box-quad over one another at any turn | 20.8s should not draw the swatches of core over one another at any turn | 19.7s should not draw the swatches of material-x over one another at any turn
+    FAILED should draw the swatches of box-quad in the project's shape :: AssertionError: expected false to be true // Object.is equality
+    FAILED should draw the swatches of drag in the project's shape :: AssertionError: expected false to be true // Object.is equality
+    FAILED should draw the swatches of core in the project's shape :: AssertionError: expected false to be true // Object.is equality
+00:12:57 drag-44px chromium exit 1 (83s, anon 10861): 1 of 15 failed; slowest 8.3s should not draw the swatches of drag over one another at any turn | 7.5s should not draw the swatches of core over one another at any turn | 7.3s should not draw the swatches of box-quad over one another at any turn
+    FAILED should not draw the swatches of drag over one another at any turn :: AssertionError: expected [ 3 ] to have a length of 4 but got 1
+00:16:04 drag-44px firefox exit 1 (102s, anon 10515): 1 of 15 failed; slowest 16.5s should not draw the swatches of material-x over one another at any turn | 11.2s should not draw the swatches of box-quad over one another at any turn | 10.8s should not draw the swatches of drag over one another at any turn
+    FAILED should not draw the swatches of drag over one another at any turn :: AssertionError: expected [ 3 ] to have a length of 4 but got 1
+00:18:17 drag-44px webkit exit 1 (133s, anon 10815): 1 of 15 failed; slowest 23.4s should not draw the swatches of drag over one another at any turn | 23.4s should not draw the swatches of material-x over one another at any turn | 22.2s should not draw the swatches of box-quad over one another at any turn
+    FAILED should not draw the swatches of drag over one another at any turn :: AssertionError: expected [ 3 ] to have a length of 4 but got 1
+00:20:17 no-shapes-loaded chromium exit 0 (109s, anon 10253): 0 of 15 failed; slowest 10.7s should not draw the swatches of material-x over one another at any turn | 9.1s should not draw the swatches of core over one another at any turn | 8.5s should not draw the swatches of box-quad over one another at any turn
+00:23:11 no-shapes-loaded firefox exit 0 (141s, anon 10841): 0 of 15 failed; slowest 23.9s should not draw the swatches of material-x over one another at any turn | 20.5s should not draw the swatches of box-quad over one another at any turn | 19.1s should not draw the swatches of drag over one another at any turn
+00:25:25 no-shapes-loaded webkit exit 0 (134s, anon 10450): 0 of 15 failed; slowest 26.2s should not draw the swatches of drag over one another at any turn | 25.8s should not draw the swatches of box-quad over one another at any turn | 23.7s should not draw the swatches of core over one another at any turn
+00:27:32 no-shapes-at-all chromium exit 1 (115s, anon 10761): 4 of 15 failed; slowest 10.1s should not draw the swatches of core over one another at any turn | 9.8s should not draw the swatches of drag over one another at any turn | 9.6s should not draw the swatches of box-quad over one another at any turn
+    FAILED should not draw the swatches of material-x over one another at any turn :: AssertionError: expected [ +0 ] to have a length of 4 but got 1
+    FAILED should not draw the swatches of box-quad over one another at any turn :: AssertionError: expected [ 1 ] to have a length of 4 but got 1
+    FAILED should not draw the swatches of drag over one another at any turn :: AssertionError: expected [ 1 ] to have a length of 4 but got 1
+    FAILED should not draw the swatches of core over one another at any turn :: AssertionError: expected [ +0 ] to have a length of 4 but got 1
+00:29:26 no-shapes-at-all firefox exit 1 (113s, anon 8987): 4 of 15 failed; slowest 17.0s should not draw the swatches of material-x over one another at any turn | 11.0s should not draw the swatches of drag over one another at any turn | 10.7s should not draw the swatches of box-quad over one another at any turn
+    FAILED should not draw the swatches of material-x over one another at any turn :: AssertionError: expected [ +0 ] to have a length of 4 but got 1
+    FAILED should not draw the swatches of box-quad over one another at any turn :: AssertionError: expected [ 1 ] to have a length of 4 but got 1
+    FAILED should not draw the swatches of drag over one another at any turn :: AssertionError: expected [ 1 ] to have a length of 4 but got 1
+    FAILED should not draw the swatches of core over one another at any turn :: AssertionError: expected [ +0 ] to have a length of 4 but got 1
+00:32:50 no-shapes-at-all webkit exit 1 (203s, anon 8238): 4 of 15 failed; slowest 39.9s should not draw the swatches of core over one another at any turn | 39.1s should not draw the swatches of material-x over one another at any turn | 30.7s should not draw the swatches of drag over one another at any turn
+    FAILED should not draw the swatches of material-x over one another at any turn :: AssertionError: expected [ +0 ] to have a length of 4 but got 1
+    FAILED should not draw the swatches of box-quad over one another at any turn :: AssertionError: expected [ 1 ] to have a length of 4 but got 1
+    FAILED should not draw the swatches of drag over one another at any turn :: AssertionError: expected [ 1 ] to have a length of 4 but got 1
+    FAILED should not draw the swatches of core over one another at any turn :: AssertionError: expected [ +0 ] to have a length of 4 but got 1
+
+# What draws the shapes with "no-shapes-loaded" (Chromium, the picker open on each project's page)
+All four --md-shape-* properties are set by one style sheet of the page itself, from the imports of
+tests/fixture/project-page.astro, and each project's swatches are drawn in its own shape.
+
+# CI, run 52638297879 at 4852842dc, a full run, with the usual limit
+site-chromium  project-colors 47 of 47, slowest row 3.3s; the site 1230 passed
+site-firefox   project-colors 47 of 47, slowest row 4.4s; the site 1172 passed, 18 skipped
+site-webkit    project-colors 47 of 47, slowest row 5.8s; the site 1152 passed, 34 skipped

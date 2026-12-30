@@ -24,7 +24,7 @@ import {
 } from '../src/snapshot/page.ts';
 import { serializePages, UNDEFINED_RULE } from '../src/snapshot/snapshot.ts';
 import { serveSite, type SiteServer } from './support/serve.ts';
-import { DIST, launchBrowser } from './support/site.ts';
+import { DIST, isRedirect, launchBrowser } from './support/site.ts';
 import {
   BUILDS,
   FIXTURE_BASE,
@@ -38,7 +38,7 @@ type Node5 = DefaultTreeAdapterMap['node'];
 type Template5 = DefaultTreeAdapterMap['template'];
 
 const ROOT = resolve(import.meta.dirname, '..');
-const SITE_BASE = '/material-x/';
+const SITE_BASE = '/';
 const PASS = resolve(BUILDS, 'pass');
 const PASS_ASTRO = resolve(BUILDS, 'pass-astro');
 const FAIL = resolve(BUILDS, 'fail');
@@ -63,7 +63,9 @@ const SITE_PARSE_OPTIONS = { timeout: 120_000 };
 
 async function listPages(dir: string): Promise<string[]> {
   const entries = await readdir(dir, { recursive: true });
-  return entries.filter((entry) => entry.endsWith('.html')).sort();
+  return entries
+    .filter((entry) => entry.endsWith('.html') && !isRedirect(entry))
+    .sort();
 }
 
 async function readPages(dir: string): Promise<Map<string, string>> {
@@ -402,7 +404,7 @@ function lightElementsOf(html: string): Element5[] {
 }
 
 describe('PL-7: the serialization', () => {
-  for (const path of ['', 'components/']) {
+  for (const path of ['material-x/', 'material-x/components/']) {
     describe(`/${path}`, () => {
       // A constant binding, which the rows below read.
       const read: {

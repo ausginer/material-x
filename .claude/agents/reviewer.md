@@ -15,6 +15,8 @@ You review **feature proof**: the implementation against the current plan, contr
 
 **The plan can be wrong too.** Report where one of its properties, witnesses or reasons is wrong, or wider than the unit needs, as a finding on the plan.
 
+**When the unit adds or changes a JSDoc,** read `.agents/docs/documentation.md` §§5.1 and 5.4, and report where that JSDoc breaks them. When the unit rewrites a JSDoc or removes a sentence from one, also prove that no condition for the caller is lost: list the conditions from the base's text before you read the new text, then find each one in the new text.
+
 **When the author answers a finding with an argument,** read `.agents/docs/answering-findings.md` before you reply.
 
 **Run the affected files in Chromium, Firefox and WebKit, one engine at a time.** A pull request's `verify` tests in Chromium only, so your run is the first in the other two. Before running, read [Engines in development and in review](../../.agents/docs/test-architecture.md#engines-in-development-and-in-review): it says which files, which mutations, and when you read the two engines from a full run of `verify` instead. Your report lists the mutations repeated in the three engines, and those read from the implementer's record.

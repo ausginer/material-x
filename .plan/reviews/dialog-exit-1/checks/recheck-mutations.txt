@@ -1,0 +1,75 @@
+The mutations of the recheck of #1259 at 8cac70fc2. Each made alone in the worktree and restored.
+Columns: failed / passed / skipped rows of the files that ran. The rows that fail are the same in the three engines.
+
+all: the hook takes every animation in the layer, in its three places, as at 1b26a3781
+  files: tests/core/utils/useDialogLayer.browser.test.ts tests/dialog/dialog-motion.browser.test.ts
+  chromium: 10 / 86 / 0
+  firefox: 10 / 86 / 0
+  webkit: 10 / 82 / 4
+    dialog/dialog-motion.browser.test.ts › mx-dialog exit, basic layout (#944) should have a box during the fade, and none after it, with an endless animation of the page on its part
+    dialog/dialog-motion.browser.test.ts › mx-dialog exit, full-screen layout (#944) should have a box during the fade, and none after it, with an endless animation of the page on its part
+    core/utils/useDialogLayer.browser.test.ts › useDialogLayer: an animation of the page on the dialog a closing modal dialog should have a box until its own motion ends, and none after it, with an endless animation
+    core/utils/useDialogLayer.browser.test.ts › useDialogLayer: an animation of the page on the dialog a closing modal dialog should have a box until its own motion ends, and none after it, with a longer animation
+    core/utils/useDialogLayer.browser.test.ts › useDialogLayer: an animation of the page on the dialog a closing standard dialog should have a box until its own motion ends, and none after it, with an endless animation
+    core/utils/useDialogLayer.browser.test.ts › useDialogLayer: an animation of the page on the dialog a closing standard dialog should have a box until its own motion ends, and none after it, with a longer animation
+    core/utils/useDialogLayer.browser.test.ts › useDialogLayer: an animation of the page on the dialog should open a standard dialog with initial and an endless animation
+    core/utils/useDialogLayer.browser.test.ts › useDialogLayer: an in-page dialog a change to the modal dialog should stay open and draw no motion with an endless animation of the page
+    core/utils/useDialogLayer.browser.test.ts › useDialogLayer: an in-page dialog a change to the standard dialog should stay open and draw no motion with an endless animation of the page
+    core/utils/useDialogLayer.browser.test.ts › useDialogLayer: an in-page dialog should stay open, and give no error, when the page moves it with an endless animation of the page
+
+infinite: the hook leaves out only animations that never end
+  files: tests/core/utils/useDialogLayer.browser.test.ts tests/dialog/dialog-motion.browser.test.ts
+  chromium: 2 / 94 / 0
+  firefox: 2 / 94 / 0
+  webkit: 2 / 90 / 4
+    core/utils/useDialogLayer.browser.test.ts › useDialogLayer: an animation of the page on the dialog a closing modal dialog should have a box until its own motion ends, and none after it, with a longer animation
+    core/utils/useDialogLayer.browser.test.ts › useDialogLayer: an animation of the page on the dialog a closing standard dialog should have a box until its own motion ends, and none after it, with a longer animation
+
+wait: the wait for the end of the closing alone takes every animation
+  files: tests/core/utils/useDialogLayer.browser.test.ts tests/dialog/dialog-motion.browser.test.ts
+  chromium: 6 / 90 / 0
+  firefox: 6 / 90 / 0
+  webkit: 6 / 86 / 4
+    dialog/dialog-motion.browser.test.ts › mx-dialog exit, basic layout (#944) should have a box during the fade, and none after it, with an endless animation of the page on its part
+    dialog/dialog-motion.browser.test.ts › mx-dialog exit, full-screen layout (#944) should have a box during the fade, and none after it, with an endless animation of the page on its part
+    core/utils/useDialogLayer.browser.test.ts › useDialogLayer: an animation of the page on the dialog a closing modal dialog should have a box until its own motion ends, and none after it, with an endless animation
+    core/utils/useDialogLayer.browser.test.ts › useDialogLayer: an animation of the page on the dialog a closing modal dialog should have a box until its own motion ends, and none after it, with a longer animation
+    core/utils/useDialogLayer.browser.test.ts › useDialogLayer: an animation of the page on the dialog a closing standard dialog should have a box until its own motion ends, and none after it, with an endless animation
+    core/utils/useDialogLayer.browser.test.ts › useDialogLayer: an animation of the page on the dialog a closing standard dialog should have a box until its own motion ends, and none after it, with a longer animation
+
+finish: the calls that end the motion alone take every animation
+  files: tests/core/utils/useDialogLayer.browser.test.ts tests/dialog/dialog-motion.browser.test.ts
+  chromium: 4 / 92 / 0
+  firefox: 4 / 92 / 0
+  webkit: 4 / 88 / 4
+    core/utils/useDialogLayer.browser.test.ts › useDialogLayer: an animation of the page on the dialog should open a standard dialog with initial and an endless animation
+    core/utils/useDialogLayer.browser.test.ts › useDialogLayer: an in-page dialog a change to the modal dialog should stay open and draw no motion with an endless animation of the page
+    core/utils/useDialogLayer.browser.test.ts › useDialogLayer: an in-page dialog a change to the standard dialog should stay open and draw no motion with an endless animation of the page
+    core/utils/useDialogLayer.browser.test.ts › useDialogLayer: an in-page dialog should stay open, and give no error, when the page moves it with an endless animation of the page
+
+write: the write before the layer is shown again alone takes every animation
+  files: tests/core/utils/useDialogLayer.browser.test.ts tests/dialog/dialog-motion.browser.test.ts
+  chromium: 0 / 96 / 0
+  firefox: 0 / 96 / 0
+  webkit: 0 / 92 / 4
+
+inline: max-inline-size on .host[open] alone
+  files: tests/dialog/dialog-motion.browser.test.ts
+  chromium: 1 / 19 / 0
+  firefox: 1 / 19 / 0
+  webkit: 1 / 19 / 0
+    dialog/dialog-motion.browser.test.ts › mx-dialog exit at its size limits, basic layout (#944) should keep its box during the fade
+
+block: max-block-size on .host[open] alone
+  files: tests/dialog/dialog-motion.browser.test.ts
+  chromium: 1 / 19 / 0
+  firefox: 1 / 19 / 0
+  webkit: 1 / 19 / 0
+    dialog/dialog-motion.browser.test.ts › mx-dialog exit at its size limits, basic layout (#944) should keep its box during the fade
+
+both: both size limits on .host[open] alone
+  files: tests/dialog/dialog-motion.browser.test.ts
+  chromium: 1 / 19 / 0
+  firefox: 1 / 19 / 0
+  webkit: 1 / 19 / 0
+    dialog/dialog-motion.browser.test.ts › mx-dialog exit at its size limits, basic layout (#944) should keep its box during the fade

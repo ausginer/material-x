@@ -104,7 +104,7 @@ async function open(
 
   await page.addInitScript(recordFirstBackground);
   await page.addInitScript(recordSchemeAtBody);
-  await page.goto(`${server.url}components/`);
+  await page.goto(`${server.url}material-x/components/`);
   await page.waitForFunction(
     () => window.firstBackground && window.schemeAtBody !== undefined,
   );
@@ -210,7 +210,7 @@ describe('G7: the button', () => {
           },
         });
       });
-      await page.goto(`${server.url}components/`);
+      await page.goto(`${server.url}material-x/components/`);
       await waitForChrome(page);
       await pressSchemeButton(page);
       await expect(readBackground(page)).resolves.toBe(DARK);
@@ -270,7 +270,9 @@ async function readAroundScripts(
       await scripts.promise;
       await route.continue();
     });
-    await page.goto(`${server.url}components/`, { waitUntil: 'commit' });
+    await page.goto(`${server.url}material-x/components/`, {
+      waitUntil: 'commit',
+    });
     await page.waitForFunction(() => document.readyState === 'interactive');
     await expect(
       page.evaluate(() => customElements.get('mx-icon-button')),

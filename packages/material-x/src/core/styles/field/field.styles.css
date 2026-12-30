@@ -293,7 +293,11 @@ slot:has-slotted {
 
 /* =======================
  * Prefix, suffix, label
- * ======================= */
+ * =======================
+ *
+ * These rules draw a field at rest. `renderRaisedLabel()` in `utils.ts` writes
+ * the ones of a field that has the focus or shows a value.
+ */
 
 .prefix,
 .suffix {
@@ -380,45 +384,6 @@ slot:has-slotted {
  * logical keyword. */
 :host(:dir(rtl)) .label :has-slotted {
   transform-origin: bottom right;
-}
-
-:host(:state(populated)),
-:host(:focus-within) {
-  .prefix,
-  .suffix {
-    transform: scaleY(1);
-    visibility: visible;
-  }
-
-  /*
-   * The label scales from its bottom edge, so its line box ends at its resting
-   * bottom plus the translation, and is its resting line height scaled. The
-   * translation centres that box in the band of the populated line height,
-   * which starts at the filled padding (#162):
-   *
-   *   padding + (populated line height + scale × line height) / 2
-   *     − (margin + line height)
-   */
-  .label :has-slotted {
-    translate: 0
-      calc(
-        var(--_filled-padding-block-start) +
-          (
-            var(--_label-text-populated-line-height) +
-              var(--_label-text-populated-scale) *
-              var(--_label-text-line-height)
-          ) /
-          2 - var(--_label-margin-block) - var(--_label-text-line-height)
-      );
-    scale: var(--_label-text-populated-scale);
-
-    /*
-    TODO: restore after https://bugzilla.mozilla.org/show_bug.cgi?id=1827404
-    is closed.
-
-    scale: calc(var(--_label-text-populated-size) / var(--_label-text-size));
-    */
-  }
 }
 
 /* =======================

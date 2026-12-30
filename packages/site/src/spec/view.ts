@@ -25,7 +25,7 @@ async function fetchText(address: string): Promise<string> {
 export function setUpView(document: Document): void {
   const group = document.querySelector<Choice>('.spec-view');
 
-  // `/spec/` itself has no toolbar.
+  // `/material-x/spec/` itself has no toolbar.
   if (!group) {
     return;
   }

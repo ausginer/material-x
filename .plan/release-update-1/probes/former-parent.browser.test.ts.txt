@@ -1,0 +1,75 @@
+import '../src/tabs/tab.ts';
+import '../src/tabs/tabs.ts';
+import '../src/tabs/tab-panel.ts';
+import '../src/button/button.ts';
+import '../src/button-group/connected-button-group.ts';
+import '../src/chip/chip-set.ts';
+import '../src/chip/input-chip.ts';
+import '../src/select/select.ts';
+import '../src/select/option.ts';
+import { afterEach, it } from 'vitest';
+import { nextFrame } from './browser.ts';
+
+afterEach(() => { document.body.replaceChildren(); });
+const say = (name: string, value: unknown) => { throw new Error('PROBE ' + name + ' ' + JSON.stringify(value)); };
+const html = (s: string) => { document.body.innerHTML = s; return document.body; };
+const indicator = (tab: Element) => tab.shadowRoot!.querySelector<HTMLElement>('.indicator, [part~="indicator"]')!;
+const motion = (tab: Element) => indicator(tab).getAnimations().flatMap((a) => (a.effect as KeyframeEffect).getKeyframes().map((k) => String(k.transform)));
+const tabs = (id: string, items: string) => '<mx-tabs id="' + id + '" style="width:400px">' + items + '</mx-tabs>';
+
+for (const how of ['taken', 'removed'] as const) {
+  for (const next of ['a kept tab', 'an added tab'] as const) {
+    it('tabs ' + how + ' ' + next, async () => {
+      html(tabs('a', '<mx-tab id="x" selected>Xxxx</mx-tab><mx-tab id="z">Z</mx-tab><mx-tab>W</mx-tab>') + tabs('b', '<mx-tab>P</mx-tab><mx-tab>Q</mx-tab><mx-tab>R</mx-tab>'));
+      for (let i = 0; i < 5; i++) await nextFrame();
+      const x = document.querySelector('#x')!;
+      const a = document.querySelector('#a')!;
+      if (how === 'taken') document.querySelector('#b')!.append(x); else x.remove();
+      let z = document.querySelector('#z')!;
+      if (next === 'an added tab') { z = document.createElement('mx-tab'); z.textContent = 'New'; a.append(z); }
+      (z as HTMLElement & { selected: boolean }).selected = true;
+      say('tabs, X ' + how + ', then ' + next + ' selected: indicator keyframes', motion(z));
+    });
+  }
+}
+
+const ends = (g: Element) => [...g.children].map((m) => m.id + ':' + ['group-first', 'group-last'].filter((s) => m.matches(':state(' + s + ')')).map((s) => s.slice(6)).join('+'));
+for (const members of [['x'], ['x', 'w'], ['w', 'x'], ['h', 'x'], ['v', 'w', 'x']]) {
+  it('group ' + members.join(), async () => {
+    html('<mx-connected-button-group id="a">' + members.map((m) => '<mx-button id="' + m + '"' + (m === 'h' ? ' hidden' : '') + '>' + m + '</mx-button>').join('') + '</mx-connected-button-group><mx-connected-button-group id="b"><mx-button id="p">p</mx-button></mx-connected-button-group>');
+    await nextFrame(); await nextFrame();
+    const a = document.querySelector('#a')!, b = document.querySelector('#b')!;
+    b.append(document.querySelector('#x')!);
+    const y = document.createElement('mx-button'); y.id = 'y'; y.textContent = 'y';
+    a.append(y);
+    const task = [ends(a), ends(b)];
+    let inFrame: unknown;
+    await new Promise<void>((r) => { requestAnimationFrame(() => { inFrame = [ends(a), ends(b)]; r(); }); });
+    say('group [' + members + '] X to B, Y to A', { task, inFrame });
+  });
+}
+
+for (const focusMoved of [false, true]) {
+  it('chips ' + focusMoved, async () => {
+    html('<mx-chip-set id="a"><mx-input-chip id="u">u</mx-input-chip><mx-input-chip id="x">x</mx-input-chip><mx-input-chip id="w">w</mx-input-chip></mx-chip-set><mx-chip-set id="b"><mx-input-chip id="p">p</mx-input-chip></mx-chip-set>');
+    await nextFrame(); await nextFrame();
+    const x = document.querySelector<HTMLElement>('#x')!;
+    const calls: number[] = [];
+    x.focus();
+    x.addEventListener('remove', () => { document.querySelector('#b')!.append(x); if (focusMoved) x.focus(); calls.push(1); });
+    x.dispatchEvent(new Event('remove', { bubbles: true, cancelable: true }));
+    await nextFrame(); await nextFrame();
+    say('chips, remove moves X to B, page focuses X: ' + focusMoved, { calls: calls.length, active: document.activeElement?.id });
+  });
+}
+
+it('select', async () => {
+  html('<mx-select id="a" value="1"><mx-option id="x" value="1">One</mx-option></mx-select><mx-select id="b"><mx-option value="2">Two</mx-option></mx-select>');
+  await nextFrame(); await nextFrame();
+  const a = document.querySelector('#a')!;
+  document.querySelector('#b')!.append(document.querySelector('#x')!);
+  const y = document.createElement('mx-option'); y.setAttribute('value', '1'); y.textContent = 'Uno';
+  a.append(y);
+  await nextFrame();
+  say('select, X to B, Y with the same value to A', a.shadowRoot!.querySelector('.input')!.textContent);
+});

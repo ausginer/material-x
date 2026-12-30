@@ -1,0 +1,72 @@
+Readings of type-change.browser.test.ts for #1294, at 5858d02b5, on 2026-12-30, in the
+development container. The engines are Playwright's.
+
+Each line is one sequence of type and value, on an mx-text-field and on a native input. form is
+what FormData gives for the field, and events counts the input and change events.
+
+chromium | markup: value, type=number | mx-text-field: value="" form="abc" populated=true events=0 | input: value="" form="" events=0
+chromium | markup: type=number, value | mx-text-field: value="" form="" populated=false events=0 | input: value="" form="" events=0
+chromium | value attribute, then type=number | mx-text-field: value="" form="abc" populated=true events=0 | input: value="" form="" events=0
+chromium | value attribute, then type=email | mx-text-field: value="a@b.c" form=" a@b.c " populated=true events=0 | input: value="a@b.c" form="a@b.c" events=0
+chromium | value attribute, then type=url | mx-text-field: value="https://a.b" form=" https://a.b " populated=true events=0 | input: value="https://a.b" form="https://a.b" events=0
+chromium | script value, then type=number | mx-text-field: value="" form="abc" populated=true events=0 | input: value="" form="" events=0
+chromium | type=number, then script value | mx-text-field: value="" form="" populated=false events=0 | input: value="" form="" events=0
+chromium | typed, then type=number | mx-text-field: value="" form="abc" populated=true events=3 | input: value="" form="" events=3
+chromium | typed, then type=email | mx-text-field: value="a@b.c" form=" a@b.c " populated=true events=7 | input: value="a@b.c" form="a@b.c" events=7
+chromium | typed 12e in a number, then type removed | mx-text-field: value="" form="" populated=false events=3 | input: value="" form="" events=3
+chromium | value=abc type=number, then type removed | mx-text-field: value="" form="abc" populated=true events=0 | input: value="" form="" events=0
+chromium | value=abc type=number, then value=5 | mx-text-field: value="5" form="5" populated=true events=0 | input: value="5" form="5" events=0
+chromium | value=abc type=number, then reset | mx-text-field: value="" form="" populated=false events=0 | input: value="" form="" events=0
+chromium | value=5, then type=number | mx-text-field: value="5" form="5" populated=true events=0 | input: value="5" form="5" events=0
+chromium | value=5, then type=number, then value=6 | mx-text-field: value="6" form="6" populated=true events=0 | input: value="6" form="6" events=0
+
+firefox | markup: value, type=number | mx-text-field: value="" form="abc" populated=true events=0 | input: value="" form="" events=0
+firefox | markup: type=number, value | mx-text-field: value="" form="" populated=false events=0 | input: value="" form="" events=0
+firefox | value attribute, then type=number | mx-text-field: value="" form="abc" populated=true events=0 | input: value="" form="" events=0
+firefox | value attribute, then type=email | mx-text-field: value="a@b.c" form=" a@b.c " populated=true events=0 | input: value="a@b.c" form="a@b.c" events=0
+firefox | value attribute, then type=url | mx-text-field: value="https://a.b" form=" https://a.b " populated=true events=0 | input: value="https://a.b" form="https://a.b" events=0
+firefox | script value, then type=number | mx-text-field: value="" form="abc" populated=true events=0 | input: value="" form="" events=0
+firefox | type=number, then script value | mx-text-field: value="" form="" populated=false events=0 | input: value="" form="" events=0
+firefox | typed, then type=number | mx-text-field: value="" form="abc" populated=true events=3 | input: value="" form="" events=3
+firefox | typed, then type=email | mx-text-field: value="a@b.c" form=" a@b.c " populated=true events=7 | input: value="a@b.c" form="a@b.c" events=7
+firefox | typed 12e in a number, then type removed | mx-text-field: value="" form="" populated=false events=3 | input: value="" form="" events=3
+firefox | value=abc type=number, then type removed | mx-text-field: value="" form="abc" populated=true events=0 | input: value="abc" form="abc" events=0
+firefox | value=abc type=number, then value=5 | mx-text-field: value="5" form="5" populated=true events=0 | input: value="5" form="5" events=0
+firefox | value=abc type=number, then reset | mx-text-field: value="" form="" populated=false events=0 | input: value="" form="" events=0
+firefox | value=5, then type=number | mx-text-field: value="5" form="5" populated=true events=0 | input: value="5" form="5" events=0
+firefox | value=5, then type=number, then value=6 | mx-text-field: value="6" form="6" populated=true events=0 | input: value="6" form="6" events=0
+
+webkit | markup: value, type=number | mx-text-field: value="" form="abc" populated=true events=0 | input: value="" form="" events=0
+webkit | markup: type=number, value | mx-text-field: value="" form="" populated=false events=0 | input: value="" form="" events=0
+webkit | value attribute, then type=number | mx-text-field: value="" form="abc" populated=true events=0 | input: value="" form="" events=0
+webkit | value attribute, then type=email | mx-text-field: value="a@b.c" form=" a@b.c " populated=true events=0 | input: value="a@b.c" form="a@b.c" events=0
+webkit | value attribute, then type=url | mx-text-field: value="https://a.b" form=" https://a.b " populated=true events=0 | input: value="https://a.b" form="https://a.b" events=0
+webkit | script value, then type=number | mx-text-field: value="" form="abc" populated=true events=0 | input: value="" form="" events=0
+webkit | type=number, then script value | mx-text-field: value="" form="" populated=false events=0 | input: value="" form="" events=0
+webkit | typed, then type=number | mx-text-field: value="" form="abc" populated=true events=3 | input: value="" form="" events=3
+webkit | typed, then type=email | mx-text-field: value="a@b.c" form=" a@b.c " populated=true events=7 | input: value="a@b.c" form="a@b.c" events=7
+webkit | typed 12e in a number, then type removed | mx-text-field: value="" form="" populated=false events=3 | input: value="" form="" events=3
+webkit | value=abc type=number, then type removed | mx-text-field: value="" form="abc" populated=true events=0 | input: value="abc" form="abc" events=0
+webkit | value=abc type=number, then value=5 | mx-text-field: value="5" form="5" populated=true events=0 | input: value="5" form="5" events=0
+webkit | value=abc type=number, then reset | mx-text-field: value="" form="" populated=false events=0 | input: value="" form="" events=0
+webkit | value=5, then type=number | mx-text-field: value="5" form="5" populated=true events=0 | input: value="5" form="5" events=0
+webkit | value=5, then type=number, then value=6 | mx-text-field: value="6" form="6" populated=true events=0 | input: value="6" form="6" events=0
+
+== Mutation, in Chromium, reverted: after the change of type, text-field.ts also writes
+   this.value = this.value
+
+chromium | markup: value, type=number | mx-text-field: value="" form="" populated=false events=0 | input: value="" form="" events=0
+chromium | markup: type=number, value | mx-text-field: value="" form="" populated=false events=0 | input: value="" form="" events=0
+chromium | value attribute, then type=number | mx-text-field: value="" form="" populated=false events=0 | input: value="" form="" events=0
+chromium | value attribute, then type=email | mx-text-field: value="a@b.c" form="a@b.c" populated=true events=0 | input: value="a@b.c" form="a@b.c" events=0
+chromium | value attribute, then type=url | mx-text-field: value="https://a.b" form="https://a.b" populated=true events=0 | input: value="https://a.b" form="https://a.b" events=0
+chromium | script value, then type=number | mx-text-field: value="" form="" populated=false events=0 | input: value="" form="" events=0
+chromium | type=number, then script value | mx-text-field: value="" form="" populated=false events=0 | input: value="" form="" events=0
+chromium | typed, then type=number | mx-text-field: value="" form="" populated=false events=3 | input: value="" form="" events=3
+chromium | typed, then type=email | mx-text-field: value="a@b.c" form="a@b.c" populated=true events=7 | input: value="a@b.c" form="a@b.c" events=7
+chromium | typed 12e in a number, then type removed | mx-text-field: value="" form="" populated=false events=3 | input: value="" form="" events=3
+chromium | value=abc type=number, then type removed | mx-text-field: value="" form="" populated=false events=0 | input: value="" form="" events=0
+chromium | value=abc type=number, then value=5 | mx-text-field: value="" form="" populated=false events=0 | input: value="5" form="5" events=0
+chromium | value=abc type=number, then reset | mx-text-field: value="" form="" populated=false events=0 | input: value="" form="" events=0
+chromium | value=5, then type=number | mx-text-field: value="5" form="5" populated=true events=0 | input: value="5" form="5" events=0
+chromium | value=5, then type=number, then value=6 | mx-text-field: value="5" form="5" populated=true events=0 | input: value="6" form="6" events=0

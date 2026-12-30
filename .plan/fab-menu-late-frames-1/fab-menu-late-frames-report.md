@@ -5,7 +5,7 @@ The implementer's report for #1280, from `2f02638e9`, on `material-x/fab-menu-la
 ## Outcome
 
 - **The waits of the eleven rows have a limit of 10 s,** as `whenWaveEnds` has. They are in `packages/material-x/tests/fab-menu/fab-menu.browser.test.ts` and share one function, `waitForState`. No file of `src/` changes.
-- **A fifth wait keeps the default limit of 1 s,** as #1280 r4's property 3 says. It is in the eight rows _should have no step in the size and shape of a … button when …_, and waits until the FAB menu is open or closed and the button's elevation moves. With the pause, three of its rows failed, in two of eleven runs. A longer limit doesn't repair them, because in such a failure the motion that they wait for never comes. `d58ed8344` gave this wait 10 s, and that is taken back.
+- **A fifth wait keeps the default limit of 1 s,** as #1280 r4's property 3 says. It is in the eight rows _should have no step in the size and shape of a … button when …_, and waits until the FAB menu is open or closed and the button's elevation moves. With the pause and the limit of 1 s, three of its rows failed, in two of eleven runs. A longer limit doesn't repair them: in each of the two causes that [_Limits_](#limits) names, the state that they wait for, the FAB menu open and the elevation moving, never comes. `d58ed8344` gave this wait 10 s, and that is taken back.
 
 ## Witnesses
 
@@ -19,15 +19,17 @@ The runs are in [checks/witnesses.txt](checks/witnesses.txt).
 | The whole file, without a pause or a mutation | 214 pass | 214 pass | 214 pass |
 
 - **Before the repair, nine of the eleven failed in one run** and two passed: _showModal() in an item's click under reduced motion_ and _should end when it closes before a frame has drawn it_. Both failed in each of two more runs. The pause starts a little after the wait does, so a closing can probably end before it.
-- **Property 1's pause** is made by the architect's [script](probes/withhold-frames.mjs.txt) with [this change of the rows](probes/withhold-in-repaired-rows.patch.txt). The script stops WebKit's UI process only.
+- **Property 1's pause** is made by the architect's [script](probes/withhold-frames.mjs.txt) with [this change of the rows](probes/withhold-in-repaired-rows.patch.txt). The change applies at `d58ed8344`, as does the one with the pause [before the last input](probes/withhold-before-the-last-input.patch.txt), and not after the fifth wait got its old limit back. The script stops WebKit's UI process only.
 
 ## Limits
 
 - **The fifth wait's rows can still fail in WebKit, and this unit doesn't repair them.** The feature proof [found two causes](../reviews/fab-menu-late-frames-1/feature-proof-claude.md), both on opening, and each has its issue:
-  - **#1305, a defect of the FAB menu:** when the release comes after the press's own motion has ended, WebKit starts no motion of the elevation. The architect's readings are in [checks/held-press.txt](checks/held-press.txt).
-  - **#1306, a defect of the rows:** they stop the motion at its `transitionrun`. When that event comes late, the motion has already ended, and nothing is left to stop.
+  - **#1305, a defect of the FAB menu:** when the release comes after the press's own motion has ended, WebKit starts no motion of the elevation, so there is none to wait for. The architect's readings are in [checks/held-press.txt](checks/held-press.txt).
+  - **#1306, a defect of the rows:** they stop the motion at its `transitionrun`. When that event comes late, the motion has come and already ended before the wait begins, and nothing is left to stop.
 
   That the three failures above had these causes is concluded from their readings. The button's events weren't read in them.
+
+- **The 27 runs with the pause and the limit of 10 s are no evidence for that limit,** although none of them failed. They are parts 5 and 6 of [checks/witnesses.txt](checks/witnesses.txt): 15 with the pause at the wait, and 12 with the pause [before the last input](probes/withhold-before-the-last-input.patch.txt). In the 21 of them that measured the wait, none took more than 27 ms, so the limit of 1 s would have passed there too. The other six didn't measure it. In the feature proof, rows failed at the limit of 10 s as well, 18 times.
 
 - **Some runs in [checks/witnesses.txt](checks/witnesses.txt) are of code with 10 s for the fifth wait.** The file calls it the committed code, and it is that of `d58ed8344`. The code without that limit is the file's "V1". The table's runs of the whole file are of `d58ed8344` too. With the default limit back, the whole file passed in Chromium, 214 of 214, and wasn't run in WebKit and Firefox.
 - **Property 2 doesn't apply to the fifth wait's rows.** Their wait ends while the motion runs, and they don't read whether the layer is hidden.

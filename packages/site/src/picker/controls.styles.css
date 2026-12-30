@@ -75,15 +75,16 @@
  * The line around the shape: the scheme's `outline` is at least 3:1 with the
  * bar and the popover, and some of the seeds aren't (#1071). It is on the
  * label, because the shape's clip would cut it off, and the state layer would
- * darken it. The copy is scaled to 47px and not sized, because the line would
- * be uneven: Chromium and Firefox round the position of a centered 47px box,
- * which is half a pixel off, and Firefox rounds an inset of half a pixel.
+ * darken it. The copy is scaled to 3px more than the shape and not sized,
+ * because the line would be uneven: Chromium and Firefox round the position of
+ * a centered box of an odd size, which is half a pixel off, and Firefox rounds
+ * an inset of half a pixel.
  */
 .swatch::before {
   content: '';
   grid-area: 1 / 1;
   background-color: var(--md-sys-color-outline);
-  scale: calc(47 / 44);
+  scale: calc((var(--swatch-size) + 3) / var(--swatch-size));
 }
 
 .swatch .shape {
@@ -92,8 +93,8 @@
 }
 
 /*
- * The shape has nine equal lobes, so a turn by a multiple of 40deg keeps the
- * form of its outline, and a selected swatch turns by one lobe. The outline
+ * The shape is the project's, and a turn by a multiple of `--swatch-turn` keeps
+ * the form of its outline. A selected swatch turns by one of them. The outline
  * moves by a fraction of a pixel, because the shape's center isn't exactly the
  * box's. The turn isn't zero at rest, because Chromium draws a box with a
  * transform from a whole pixel, and one without from where it is. The shape and
@@ -101,15 +102,15 @@
  */
 .swatch .shape,
 .swatch::before {
-  inline-size: 44px;
-  block-size: 44px;
-  clip-path: var(--md-shape-cookie-9-sided);
-  rotate: 40deg;
+  inline-size: calc(var(--swatch-size) * 1px);
+  block-size: calc(var(--swatch-size) * 1px);
+  clip-path: var(--swatch-shape);
+  rotate: var(--swatch-turn);
 }
 
 .swatch :checked + .shape,
 .swatch:has(:checked)::before {
-  rotate: 80deg;
+  rotate: calc(var(--swatch-turn) * 2);
 }
 
 /*
@@ -166,4 +167,9 @@
   color: var(--md-sys-color-on-surface-variant);
   font-family: var(--site-code-font);
   font-size: var(--md-sys-typescale-body-medium-size);
+}
+
+/* The second line of one text, so the grid's gap doesn't separate them. */
+.seed-source {
+  margin-block-start: -12px;
 }

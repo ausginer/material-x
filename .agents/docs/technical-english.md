@@ -25,7 +25,7 @@ Do not add wrappers, allocations or abstraction layers solely to make an explana
 
 ## Keep the comments a reader needs
 
-[CONTRIBUTING.md](../../CONTRIBUTING.md#comments-and-jsdoc) owns what a comment contains, and [the documentation model](documentation.md#5-source-comments) owns the distinction between published JSDoc and internal comments. State a rule where the reader needs it, without repeating the same argument at every call site.
+[CONTRIBUTING.md](../../CONTRIBUTING.md#comments-and-jsdoc) owns what a comment contains, and [the documentation model](documentation.md#5-source-comments) owns the distinction between published JSDoc and internal comments, and how a JSDoc is built. State a rule where the reader needs it, without repeating the same argument at every call site.
 
 Compare a rewrite with both the original meaning and the current code. Preserve negation, conditions, order and certainty: “may” does not mean “always”, and examples do not establish a complete list. Report a false or disputed claim for the appropriate fix; simpler English must not make it look proven.
 
