@@ -18,9 +18,9 @@ export type JSDocGrowth = Readonly<{
   path: string;
   /** The declaration, or its member after a dot, as `Dialog.showModal`. */
   name: string;
-  /** The words at the merge base, without the code of examples. */
+  /** The words at the merge base, without the code of examples. No JSDoc is 0. */
   before: number;
-  /** The words at the head, without the code of examples. */
+  /** The words at the head, without the code of examples. No JSDoc is 0. */
   after: number;
   /** How many times in a row the JSDoc had grown on `main` before the branch. */
   growths: number;
@@ -28,7 +28,10 @@ export type JSDocGrowth = Readonly<{
   start: number;
 }>;
 
-/** The text of each JSDoc in one version of a source, by its declaration. */
+/**
+ * The JSDoc's text of each exported declaration and member in one version of a
+ * source. It is empty for one that has no JSDoc.
+ */
 type Docs = ReadonlyMap<string, string>;
 
 const MAIN = 'origin/main';
@@ -73,29 +76,42 @@ function isMember(node: ts.Node): node is ts.NamedDeclaration {
 }
 
 function getMemberName(member: ts.NamedDeclaration): string | undefined {
-  return ts.isConstructorDeclaration(member)
-    ? 'constructor'
-    : member.name?.getText();
+  if (ts.isConstructorDeclaration(member)) {
+    return 'constructor';
+  }
+
+  // A call, construct or index signature has no name, so its kind stands for it.
+  return (
+    member.name?.getText() ??
+    (ts.isTypeElement(member) ? ts.SyntaxKind[member.kind] : undefined)
+  );
 }
 
-/** The names that the source exports in a list, as `export { name }`. */
-function readExportList(source: ts.SourceFile): ReadonlySet<string> {
+/**
+ * The names that the source exports apart from their declarations, as
+ * `export { name }` or `export default name`.
+ */
+function readExportedNames(source: ts.SourceFile): ReadonlySet<string> {
   return new Set(
-    source.statements
-      .filter(ts.isExportDeclaration)
-      .flatMap(({ exportClause }) =>
-        exportClause && ts.isNamedExports(exportClause)
-          ? exportClause.elements.map(({ name, propertyName }) =>
-              (propertyName ?? name).getText(),
-            )
-          : [],
-      ),
+    source.statements.flatMap((statement) => {
+      if (ts.isExportAssignment(statement)) {
+        return [statement.expression.getText()];
+      }
+
+      return ts.isExportDeclaration(statement) &&
+        statement.exportClause &&
+        ts.isNamedExports(statement.exportClause)
+        ? statement.exportClause.elements.map(({ name, propertyName }) =>
+            (propertyName ?? name).getText(),
+          )
+        : [];
+    }),
   );
 }
 
 function readDocs(path: string, code: string): Docs {
   const source = ts.createSourceFile(path, code, ts.ScriptTarget.Latest, true);
-  const exportList = readExportList(source);
+  const exportedNames = readExportedNames(source);
   const docs = new Map<string, string>();
 
   const read = (name: string, node: ts.Node): void => {
@@ -104,15 +120,15 @@ function readDocs(path: string, code: string): Docs {
       .getJSDocCommentsAndTags(node)
       .findLast((part) => ts.isJSDoc(part) && part.parent === node);
 
-    if (doc) {
-      // The overloads of a function, and a getter with its setter, are one
-      // declaration with several JSDocs. A line's asterisk and its indentation
-      // aren't text, so a JSDoc that only moved or wraps elsewhere is the same.
-      docs.set(
-        name,
-        [docs.get(name) ?? '', ...doc.getText().split(/[\s*]+/u)].join(' '),
-      );
-    }
+    // The overloads of a function, and a getter with its setter, are one
+    // declaration with several JSDocs. A line's asterisk and its indentation
+    // aren't text, so a JSDoc that only moved or wraps elsewhere is the same.
+    docs.set(
+      name,
+      [docs.get(name) ?? '', ...(doc?.getText().split(/[\s*]+/u) ?? [])].join(
+        ' ',
+      ),
+    );
   };
 
   const readMembers = (owner: string, node: ts.Node): void => {
@@ -141,15 +157,16 @@ function readDocs(path: string, code: string): Docs {
       ? statement.declarationList.declarations
       : [statement as ts.DeclarationStatement];
     const isExported =
-      ts.canHaveModifiers(statement) &&
-      ts
-        .getModifiers(statement)
-        ?.some(({ kind }) => kind === ts.SyntaxKind.ExportKeyword);
+      ts.isExportAssignment(statement) ||
+      (ts.canHaveModifiers(statement) &&
+        ts
+          .getModifiers(statement)
+          ?.some(({ kind }) => kind === ts.SyntaxKind.ExportKeyword));
 
     for (const declaration of declarations) {
       const name = declaration.name?.getText() ?? 'default';
 
-      if (isExported || exportList.has(name)) {
+      if (isExported || exportedNames.has(name)) {
         read(name, statement);
         readMembers(name, declaration);
       }
@@ -167,7 +184,11 @@ async function readDocsAt(
   return readDocs(path, await git(root, 'show', `${commit}:${path}`));
 }
 
-/** Each path that `to` has and `from` has too, with its path in `from`. */
+/**
+ * The path in `to` of each file of `packages/` that was changed or renamed
+ * between `from` and `to`, with its path in `from`. A file that is the same in
+ * both, or that only one of them has, isn't in the map.
+ */
 async function readChangedPaths(
   root: string,
   from: string,
@@ -245,7 +266,8 @@ function readRow(
     const doc = docs.get(name);
     const older = history[index + 1]?.get(name);
 
-    if (doc === undefined || older === undefined) {
+    // A JSDoc that is new at a commit starts there, and didn't grow from 0 words.
+    if (!doc || !older) {
       break;
     }
 
@@ -309,8 +331,9 @@ async function readSourceGrowth({
 }
 
 /**
- * The JSDoc of each exported declaration and member that both the merge base
- * and the head have, and that differs between them, the longest row first.
+ * Each exported declaration and member that both the merge base and the head
+ * have and whose JSDoc differs between them, the longest row first. A JSDoc that
+ * the branch adds to one or removes from one is such a difference.
  */
 export async function readJSDocGrowth(
   root: string,

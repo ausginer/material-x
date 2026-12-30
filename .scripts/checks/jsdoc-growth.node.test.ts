@@ -133,6 +133,86 @@ describe('readJSDocGrowth', () => {
     ]);
   });
 
+  it('should report a JSDoc that the branch adds to a declaration of main', async () => {
+    await commitToMain(spring(10), 'export class Spring {}\n');
+    await commit(spring(30));
+
+    expect(await readJSDocGrowth(root)).toMatchObject([
+      { name: 'Spring', before: 0, after: 30, growths: 0, start: 0 },
+    ]);
+  });
+
+  it('should report a JSDoc that the branch removes from a declaration that stays', async () => {
+    await commitToMain(spring(10), spring(30));
+    await commit('export class Spring {}\n');
+
+    expect(await readJSDocGrowth(root)).toMatchObject([
+      { name: 'Spring', before: 30, after: 0, growths: 1, start: 10 },
+    ]);
+  });
+
+  it('should start the row at the commit of main that added the JSDoc', async () => {
+    await commitToMain('export class Spring {}\n', spring(10), spring(20));
+    await commit(spring(30));
+
+    expect(await readJSDocGrowth(root)).toMatchObject([
+      { growths: 1, start: 10 },
+    ]);
+  });
+
+  it.each([
+    ['a list', 'export { Spring as Motion };'],
+    ['a default export of its name', 'export default Spring;'],
+  ])(
+    'should report a declaration that %s exports',
+    async (_form, exportStatement) => {
+      const source = (count: number): string =>
+        `/** ${words(count)} */\nclass Spring {}\n${exportStatement}\n`;
+
+      await commitToMain(source(10));
+      await commit(source(20));
+
+      expect(await readJSDocGrowth(root)).toMatchObject([
+        { name: 'Spring', before: 10, after: 20 },
+      ]);
+    },
+  );
+
+  it('should report a value that a default export declares in place, and its member', async () => {
+    const source = (count: number): string =>
+      `/** ${words(count)} */\nexport default {\n  /** ${words(count)} */\n  size: 1,\n};\n`;
+
+    await commitToMain(source(10));
+    await commit(source(20));
+
+    expect(await readJSDocGrowth(root)).toMatchObject([
+      { name: 'default', before: 10, after: 20 },
+      { name: 'default.size', before: 10, after: 20 },
+    ]);
+  });
+
+  it('should report a call signature, which has no name', async () => {
+    const source = (count: number): string =>
+      `export interface Solve {\n  /** ${words(count)} */\n  (value: number): void;\n}\n`;
+
+    await commitToMain(source(10));
+    await commit(source(20));
+
+    expect(await readJSDocGrowth(root)).toMatchObject([
+      { name: 'Solve.CallSignature', before: 10, after: 20 },
+    ]);
+  });
+
+  it('should not report what a function declares inside its body', async () => {
+    const source = (count: number): string =>
+      `export function solve(): unknown {\n  return {\n    /** ${words(count)} */\n    size: 1,\n  };\n}\n`;
+
+    await commitToMain(source(10));
+    await commit(source(20));
+
+    expect(await readJSDocGrowth(root)).toEqual([]);
+  });
+
   it('should report a member of a class under its own name', async () => {
     const member = (count: number): string =>
       `/** ${words(9)} */\nexport class Spring {\n  /** ${words(count)} */\n  to(): void {}\n}\n`;
@@ -187,6 +267,51 @@ describe('readJSDocGrowth', () => {
 
     expect(await readJSDocGrowth(root)).toMatchObject([
       { path: moved, before: 30, after: 40, growths: 2, start: 10 },
+    ]);
+  });
+
+  it('should follow a file that a lower branch renames', async () => {
+    const renamed = 'packages/a/src/motion.ts';
+    // git takes a file for a renamed one by the lines that stay.
+    const body = `export const values = [\n${'  1,\n'.repeat(40)}];\n`;
+
+    await commitToMain(spring(10) + body, spring(20) + body);
+    await rename(join(root, PATH), join(root, renamed));
+    await commit(spring(20) + body, renamed);
+    await git('switch', '-q', '-c', 'upper');
+    await commit(spring(30) + body, renamed);
+
+    expect(await readJSDocGrowth(root, 'branch')).toMatchObject([
+      { path: renamed, before: 20, after: 30, growths: 1, start: 10 },
+    ]);
+  });
+
+  it('should count a merge into main as one change, and not the commits that it brings', async () => {
+    await commit(spring(10));
+    await git('switch', '-q', '-c', 'side');
+    await commit(spring(20));
+    await commit(spring(30));
+    await git('switch', '-q', 'main');
+    await git('merge', '-q', '--no-ff', '-m', 'merge', 'side');
+    await git('update-ref', 'refs/remotes/origin/main', 'HEAD');
+    await git('switch', '-q', '-c', 'branch');
+    await commit(spring(40));
+
+    expect(await readJSDocGrowth(root)).toMatchObject([
+      { before: 30, after: 40, growths: 1, start: 10 },
+    ]);
+  });
+
+  it('should start the row again where main deleted the file', async () => {
+    await commit(spring(10));
+    await commit(spring(20));
+    await git('rm', '-q', PATH);
+    await git('commit', '-q', '-m', 'delete');
+    await commitToMain(spring(30), spring(40));
+    await commit(spring(50));
+
+    expect(await readJSDocGrowth(root)).toMatchObject([
+      { growths: 1, start: 30 },
     ]);
   });
 
