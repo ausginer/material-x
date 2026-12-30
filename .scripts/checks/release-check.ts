@@ -586,7 +586,7 @@ function escapeRegExp(text: string): string {
 
 /**
  * The relative specifiers that a module imports or re-exports, a declaration's
- * `import('./module.js')` types and dynamic imports of a literal included.
+ * `import('./module.js')` types and dynamic imports of a constant path included.
  */
 async function relativeImports(path: string, code: string): Promise<string[]> {
   // As in `checkSideEffects`, only a step after the install imports rolldown.
@@ -604,12 +604,20 @@ async function relativeImports(path: string, code: string): Promise<string[]> {
   const add = ({
     source,
   }: Readonly<{ source: ESTree.Expression | null }>): void => {
-    if (
-      source?.type === 'Literal' &&
-      typeof source.value === 'string' &&
-      /^\.\.?(?:\/|$)/u.test(source.value)
+    let specifier: unknown;
+
+    if (source?.type === 'Literal') {
+      specifier = source.value;
+    } else if (
+      // A minified build writes a dynamic import's path as a template literal.
+      source?.type === 'TemplateLiteral' &&
+      source.expressions.length === 0
     ) {
-      specifiers.add(source.value);
+      specifier = source.quasis[0]?.value.cooked;
+    }
+
+    if (typeof specifier === 'string' && /^\.\.?(?:\/|$)/u.test(specifier)) {
+      specifiers.add(specifier);
     }
   };
 

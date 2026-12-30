@@ -512,6 +512,11 @@ describe('checkPack', () => {
       ['a star re-export', 'index.js', 'export * from "./a.js";\n'],
       ['a dynamic import', 'index.js', 'await import("./a.js");\n'],
       [
+        'a dynamic import in a template literal',
+        'index.js',
+        'await import(`./a.js`);\n',
+      ],
+      [
         'an import type',
         'index.d.ts',
         'export declare const a: import("./a.js").A;\n',
@@ -520,6 +525,14 @@ describe('checkPack', () => {
       expect(checks(await importProblems({ [path]: code }))).toEqual([
         'pack-imports',
       ]);
+    });
+
+    it('should accept a dynamic import of a computed path', async () => {
+      expect(
+        await importProblems({
+          'index.js': `export const load = (name) => import(\`./shared/\${name}.js\`);\n`,
+        }),
+      ).toEqual([]);
     });
 
     it("should throw for a file that doesn't parse", async () => {
