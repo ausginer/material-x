@@ -1,0 +1,108 @@
+The recheck at 18f17c2d5, 2026-12-30, slot c. One browser run at a time in this session. Each test run started at an anon under 11,000 MB;
+the two short probes (the screenshots and the loading animation) ran without that check.
+packages/site/node_modules/.astro/data-store.json was deleted before the first build, and each build of the site and of the fixture copy ran with --force.
+
+The affected files, unmutated, on one build: spec-rendering, spec-page, spec-files, descriptions, fonts, search.
+  Chromium: 220 passed (220)
+  Firefox:  218 passed, 2 skipped (220)
+  WebKit:   217 passed, 3 skipped (220)
+
+The mutations, with the 9 rows of spec-rendering on the black box, the light surface, the video's request, the referrer
+policy, the media's attributes and the image at another address. "none" is the head.
+
+## none chromium 9 passed of 9 failed 0 (anon 9021)
+## none firefox 9 passed of 9 failed 0 (anon 9933)
+## none webkit 9 passed of 9 failed 0 (anon 9874)
+   77s
+   built spec pages against the head: identical
+## noNoteVisitor chromium 8 passed of 9 failed 1 (anon 9146)
+   - should draw an image without a size at another address as its alt text, with no picture (repo:RD-282)
+## noNoteVisitor firefox 8 passed of 9 failed 1 (anon 8973)
+   - should draw an image without a size at another address as its alt text, with no picture (repo:RD-282)
+## noNoteVisitor webkit 8 passed of 9 failed 1 (anon 10081)
+   - should draw an image without a size at another address as its alt text, with no picture (repo:RD-282)
+   215s
+## videoLight chromium 7 passed of 9 failed 2 (anon 8216)
+   - should draw a black box with the browser’s controls for a video that the reader hasn’t played, in the light scheme
+   - should draw a black box with the browser’s controls for a video that the reader hasn’t played, in the dark scheme
+## videoLight firefox 7 passed of 9 failed 2 (anon 8324)
+   - should draw a black box with the browser’s controls for a video that the reader hasn’t played, in the light scheme
+   - should draw a black box with the browser’s controls for a video that the reader hasn’t played, in the dark scheme
+## videoLight webkit 7 passed of 9 failed 2 (anon 8084)
+   - should draw a black box with the browser’s controls for a video that the reader hasn’t played, in the light scheme
+   - should draw a black box with the browser’s controls for a video that the reader hasn’t played, in the dark scheme
+   180s
+## videoNoBackground chromium 7 passed of 9 failed 2 (anon 9986)
+   - should draw a black box with the browser’s controls for a video that the reader hasn’t played, in the light scheme
+   - should draw a black box with the browser’s controls for a video that the reader hasn’t played, in the dark scheme
+## videoNoBackground firefox 7 passed of 9 failed 2 (anon 9077)
+   - should draw a black box with the browser’s controls for a video that the reader hasn’t played, in the light scheme
+   - should draw a black box with the browser’s controls for a video that the reader hasn’t played, in the dark scheme
+## videoNoBackground webkit 7 passed of 9 failed 2 (anon 8710)
+   - should draw a black box with the browser’s controls for a video that the reader hasn’t played, in the light scheme
+   - should draw a black box with the browser’s controls for a video that the reader hasn’t played, in the dark scheme
+   172s
+## darkBox chromium 7 passed of 9 failed 2 (anon 7696)
+   - should draw a black box with the browser’s controls for a video that the reader hasn’t played, in the light scheme
+   - should draw a black box with the browser’s controls for a video that the reader hasn’t played, in the dark scheme
+## darkBox firefox 9 passed of 9 failed 0 (anon 7491)
+## darkBox webkit 9 passed of 9 failed 0 (anon 8026)
+   165s
+## noControls chromium 6 passed of 9 failed 3 (anon 8219)
+   - should draw each image and video of the copy in its place, at its cell’s width and its file’s ratio, with its attributes
+   - should draw a black box with the browser’s controls for a video that the reader hasn’t played, in the light scheme
+   - should draw a black box with the browser’s controls for a video that the reader hasn’t played, in the dark scheme
+## noControls firefox 6 passed of 9 failed 3 (anon 8592)
+   - should draw each image and video of the copy in its place, at its cell’s width and its file’s ratio, with its attributes
+   - should draw a black box with the browser’s controls for a video that the reader hasn’t played, in the light scheme
+   - should draw a black box with the browser’s controls for a video that the reader hasn’t played, in the dark scheme
+## noControls webkit 6 passed of 9 failed 3 (anon 9904)
+   - should draw each image and video of the copy in its place, at its cell’s width and its file’s ratio, with its attributes
+   - should draw a black box with the browser’s controls for a video that the reader hasn’t played, in the light scheme
+   - should draw a black box with the browser’s controls for a video that the reader hasn’t played, in the dark scheme
+   161s
+## imageBlack chromium 7 passed of 9 failed 2 (anon 8174)
+   - should draw each image on a light surface, with its alt text at 4.5:1 or more, in the light scheme (#1079)
+   - should draw each image on a light surface, with its alt text at 4.5:1 or more, in the dark scheme (#1079)
+## imageBlack firefox 7 passed of 9 failed 2 (anon 9097)
+   - should draw each image on a light surface, with its alt text at 4.5:1 or more, in the light scheme (#1079)
+   - should draw each image on a light surface, with its alt text at 4.5:1 or more, in the dark scheme (#1079)
+## imageBlack webkit 7 passed of 9 failed 2 (anon 9189)
+   - should draw each image on a light surface, with its alt text at 4.5:1 or more, in the light scheme (#1079)
+   - should draw each image on a light surface, with its alt text at 4.5:1 or more, in the dark scheme (#1079)
+   195s
+## noPreload chromium 7 passed of 9 failed 2 (anon 6615)
+   - should draw each image and video of the copy in its place, at its cell’s width and its file’s ratio, with its attributes
+   - should request nothing from a video before the reader plays it, and then with no referrer
+## noPreload firefox 5 passed of 9 failed 4 (anon 9745)
+   - should draw each image and video of the copy in its place, at its cell’s width and its file’s ratio, with its attributes
+   - should draw a black box with the browser’s controls for a video that the reader hasn’t played, in the light scheme
+   - should draw a black box with the browser’s controls for a video that the reader hasn’t played, in the dark scheme
+   - should request nothing from a video before the reader plays it, and then with no referrer
+## noPreload webkit 7 passed of 9 failed 2 (anon 7297)
+   - should draw each image and video of the copy in its place, at its cell’s width and its file’s ratio, with its attributes
+   - should request nothing from a video before the reader plays it, and then with no referrer
+   197s
+## noReferrer chromium 7 passed of 9 failed 2 (anon 8688)
+   - should give each spec page the referrer policy no-referrer
+   - should request nothing from a video before the reader plays it, and then with no referrer
+## noReferrer firefox 7 passed of 9 failed 2 (anon 8739)
+   - should give each spec page the referrer policy no-referrer
+   - should request nothing from a video before the reader plays it, and then with no referrer
+## noReferrer webkit 7 passed of 9 failed 2 (anon 7240)
+   - should give each spec page the referrer policy no-referrer
+   - should request nothing from a video before the reader plays it, and then with no referrer
+   186s
+
+Chromium's loading animation in the first video of components/cards, not played, at 1,440 x 1,000, four pages in turn:
+light  0 light pixels in the middle in 14 readings from 1.1 to 12.5 s
+dark   339 at 1.15 s, 2 at 1.55 s, 0 in 12 readings from 1.9 to 12.3 s
+light  0 in 14 readings from 0.9 to 12.4 s
+dark   56 at 1.6 s, 0 in 13 readings from 2.1 to 13.8 s
+Each time: networkState 1, readyState 0, preload "none", and 0 requests for a video.
+
+The fixture page with three more images at a javascript: or data: address, each with the copy's note:
+  with a size, in a paragraph:      <p>p1</p>
+  with a size, in a row's cell:     <p>p3</p>
+  without a size, in a tight list:  <li>p2 — size not given, ...</li>
+Every image of m3-spec/pages is at an https: address, and each starts its own line.

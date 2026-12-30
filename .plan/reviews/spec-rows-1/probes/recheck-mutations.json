@@ -1,0 +1,34 @@
+{
+  "noNoteVisitor": [
+    "src/spec/markdown.ts",
+    "            for (const part of note) {\n              ctx.removeNode(part);\n            }\n",
+    "            String(note);\n"
+  ],
+  "videoLight": [
+    "src/styles/spec.styles.css",
+    "    background-color: #000;",
+    "    background-color: #fff;"
+  ],
+  "videoNoBackground": [
+    "src/styles/spec.styles.css",
+    "  .spec-media video {\n    background-color: #000;\n  }\n",
+    ""
+  ],
+  "darkBox": [
+    "src/styles/spec.styles.css",
+    "  .spec-media video::-webkit-media-controls {\n    background-color: transparent;\n  }\n",
+    ""
+  ],
+  "noControls": ["src/spec/markdown.ts", "        controls: true,\n", ""],
+  "imageBlack": [
+    "src/styles/spec.styles.css",
+    "    background-color: #fff;",
+    "    background-color: #000;"
+  ],
+  "noPreload": ["src/spec/markdown.ts", "        preload: 'none',\n", ""],
+  "noReferrer": [
+    "src/pages/material-x/spec/[...address].astro",
+    "  <meta slot=\"head\" name=\"referrer\" content=\"no-referrer\" />\n",
+    ""
+  ]
+}
