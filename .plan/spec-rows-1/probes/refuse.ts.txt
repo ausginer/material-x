@@ -1,0 +1,10 @@
+
+import { convertPage } from '/workspaces/worktrees/c/.scripts/m3-spec/convert.ts';
+const content = (type) => ({ title: 'Easing and duration', slug: 'x', updatedTimestamp: '2026-12-01T00:00:00Z',
+  sections: [{ name: 'Applying easing & duration', isVisible: true, contentBlocks: [{ isHidden: false, contentChunks: [
+    { contentChunkType: type, flex: 1, updatedTimestamp: '2026-12-01T00:00:00Z' },
+    { contentChunkType: 'TEXT', htmlValue: '<p>Text</p>', flex: 2, updatedTimestamp: '2026-12-01T00:00:00Z' } ] }] }] });
+for (const [address, type] of [['styles/motion/easing-and-duration', ''], ['styles/motion/easing-and-duration', 'EMPTY'], ['styles/shape', '']]) {
+  try { const r = convertPage({ address, content: content(type), release: 'r', pulled: '2026-12-30' }, new Map()); console.log(address, JSON.stringify(type), '->', r.kind); }
+  catch (e) { console.log(address, JSON.stringify(type), '-> refuses:', String(e.message ?? e).slice(0, 160)); }
+}

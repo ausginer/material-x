@@ -1,0 +1,16 @@
+
+import { createRequire } from 'node:module';
+const require = createRequire('/workspaces/worktrees/c/packages/site/package.json');
+const pw = require('playwright');
+const urls = ["https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwumleea-GM3-Components-Cards-Guidelines-1-v01.mp4?alt=media","https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwummhcq-GM3-Components-Cards-Guidelines-2-v01.mp4?alt=media","https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwumodmh-GM3-Components-Cards-Guidelines-3-v01.mp4?alt=media"];
+for (const n of ['chromium','firefox','webkit']) { const b = await pw[n].launch(); const c = await b.newContext(); const p = await c.newPage();
+  let bytes = 0, reqs = 0; const sizes = [];
+  const cdp = n==='chromium' ? await c.newCDPSession(p) : null;
+  if (cdp) { await cdp.send('Network.enable'); cdp.on('Network.loadingFinished', e => { bytes += e.encodedDataLength; }); }
+  p.on('request', r => { if (r.url().includes('firebasestorage')) reqs++; });
+  p.on('requestfinished', async r => { if (!r.url().includes('firebasestorage')) return; const s = await r.sizes().catch(()=>null); if (s) sizes.push(s.responseBodySize + s.responseHeadersSize); });
+  await p.setContent('<meta name="referrer" content="no-referrer">' + urls.map(u => '<video preload="metadata" width="676" height="437" src="'+u+'#t=0.001"></video>').join(''));
+  await p.waitForTimeout(6000);
+  const st = await p.evaluate(() => [...document.querySelectorAll('video')].map(v => [v.readyState, v.videoWidth, v.duration && Math.round(v.duration)]));
+  console.log(n, 'requests', reqs, 'bodies', JSON.stringify(sizes), 'cdp bytes', bytes, 'state', JSON.stringify(st));
+  await b.close(); }
