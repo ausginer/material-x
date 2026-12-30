@@ -1,0 +1,201 @@
+Each reading is a file and a page of its own, at 97d4fb1eb, 2026-12-28. Playwright's engines, one at a time.
+The probes are ../../reviews/tabs-indicator-1/probes/recheck-first-in-page.browser.test.ts.txt and, in ../../tabs-indicator-1/probes/,
+recheck-ruling-first-selection, recheck-ruling-prerendered and recheck-ruling-first-position. They fail on purpose: the message has the reading.
+
+== webkit, 372 pages, 372 readings
+6 x link-tabs | container without display, then shown and drawn | starts at added
+6 x link-tabs | created after | scrollable from the start | a former tab | first frame | later: shown
+6 x link-tabs | created after | scrollable from the start | no former tab | first frame | later: shown
+6 x link-tabs | created after | scrollable with the append | a former tab | first frame | later: shown
+6 x link-tabs | created after | scrollable with the append | no former tab | first frame | later: shown
+6 x link-tabs | created before | scrollable from the start | a former tab | first frame (no indicator box, 46px wide) | later: shown
+6 x link-tabs | created before | scrollable from the start | no former tab | first frame (no indicator box, 46px wide) | later: shown
+6 x link-tabs | created before | scrollable with the append | a former tab | first frame (no indicator box, 46px wide) | later: shown
+6 x link-tabs | created before | scrollable with the append | no former tab | first frame (no indicator box, 46px wide) | later: shown
+6 x link-tabs | declarative root | after two frames | starts at first
+6 x link-tabs | declarative root | in a microtask | starts at first
+6 x link-tabs | declarative root | in the next frame callback | starts at first
+6 x link-tabs | declarative root | in the same task | starts at first
+6 x link-tabs | drawn, then deselected for two frames | starts at added
+6 x link-tabs | hidden, then shown and drawn | starts at added
+6 x link-tabs | hidden: deselect, append hidden | starts at first
+6 x link-tabs | late: deselect, two frames, append, drawn | starts at added
+6 x link-tabs | new container, undrawn: microtask | no motion
+6 x link-tabs | new container, undrawn: next frame callback | no motion
+6 x link-tabs | new container: drawn | starts at first
+6 x link-tabs | none selected, the first and then the third in one task | no motion
+6 x link-tabs | r3 drawn: append, deselect a frame later | starts at added
+6 x link-tabs | r3 drawn: deselect, append | starts at added
+6 x link-tabs | r3 drawn: deselect, append, back to the first | starts at added
+6 x link-tabs | r3 undrawn: append, deselect, one task | starts at first
+6 x link-tabs | r3 undrawn: deselect, append, next frame callback | starts at first
+6 x link-tabs | r3 undrawn: deselect, append, one task | starts at first
+6 x link-tabs | r3 undrawn: deselect, prepend, one task | starts at first
+6 x link-tabs | removed first, undrawn: microtask | no motion
+6 x link-tabs | removed first, undrawn: next frame callback | no motion
+6 x link-tabs | removed first, undrawn: one task | no motion
+6 x tabs | container without display, then shown and drawn | starts at added
+6 x tabs | created after | scrollable from the start | a former tab | first frame | later: shown
+6 x tabs | created after | scrollable from the start | no former tab | first frame | later: shown
+6 x tabs | created after | scrollable with the append | a former tab | first frame | later: shown
+6 x tabs | created after | scrollable with the append | no former tab | first frame | later: shown
+6 x tabs | created before | scrollable from the start | a former tab | first frame (no indicator box, 59px wide) | later: shown
+6 x tabs | created before | scrollable from the start | no former tab | first frame (no indicator box, 59px wide) | later: shown
+6 x tabs | created before | scrollable with the append | a former tab | first frame (no indicator box, 59px wide) | later: shown
+6 x tabs | created before | scrollable with the append | no former tab | first frame (no indicator box, 59px wide) | later: shown
+6 x tabs | declarative root | after two frames | starts at first
+6 x tabs | declarative root | in a microtask | starts at first
+6 x tabs | declarative root | in the next frame callback | starts at first
+6 x tabs | declarative root | in the same task | starts at first
+6 x tabs | drawn, then deselected for two frames | starts at added
+6 x tabs | hidden, then shown and drawn | starts at added
+6 x tabs | hidden: deselect, append hidden | starts at first
+6 x tabs | late: deselect, two frames, append, drawn | starts at added
+6 x tabs | new container, undrawn: microtask | no motion
+6 x tabs | new container, undrawn: next frame callback | no motion
+6 x tabs | new container: drawn | starts at first
+6 x tabs | none selected, the first and then the third in one task | no motion
+6 x tabs | r3 drawn: append, deselect a frame later | starts at added
+6 x tabs | r3 drawn: deselect, append | starts at added
+6 x tabs | r3 drawn: deselect, append, back to the first | starts at added
+6 x tabs | r3 undrawn: append, deselect, one task | starts at first
+6 x tabs | r3 undrawn: deselect, append, next frame callback | starts at first
+6 x tabs | r3 undrawn: deselect, append, one task | starts at first
+6 x tabs | r3 undrawn: deselect, prepend, one task | starts at first
+6 x tabs | removed first, undrawn: microtask | no motion
+6 x tabs | removed first, undrawn: next frame callback | no motion
+6 x tabs | removed first, undrawn: one task | no motion
+
+== chromium, 62 pages, 62 readings
+1 x link-tabs | container without display, then shown and drawn | starts at added
+1 x link-tabs | created after | scrollable from the start | a former tab | first frame | later: shown
+1 x link-tabs | created after | scrollable from the start | no former tab | first frame | later: shown
+1 x link-tabs | created after | scrollable with the append | a former tab | first frame | later: shown
+1 x link-tabs | created after | scrollable with the append | no former tab | first frame | later: shown
+1 x link-tabs | created before | scrollable from the start | a former tab | first frame | later: shown
+1 x link-tabs | created before | scrollable from the start | no former tab | first frame | later: shown
+1 x link-tabs | created before | scrollable with the append | a former tab | first frame | later: shown
+1 x link-tabs | created before | scrollable with the append | no former tab | first frame | later: shown
+1 x link-tabs | declarative root | after two frames | starts at first
+1 x link-tabs | declarative root | in a microtask | starts at first
+1 x link-tabs | declarative root | in the next frame callback | starts at first
+1 x link-tabs | declarative root | in the same task | starts at first
+1 x link-tabs | drawn, then deselected for two frames | starts at added
+1 x link-tabs | hidden, then shown and drawn | starts at added
+1 x link-tabs | hidden: deselect, append hidden | starts at first
+1 x link-tabs | late: deselect, two frames, append, drawn | starts at added
+1 x link-tabs | new container, undrawn: microtask | no motion
+1 x link-tabs | new container, undrawn: next frame callback | no motion
+1 x link-tabs | new container: drawn | starts at first
+1 x link-tabs | none selected, the first and then the third in one task | no motion
+1 x link-tabs | r3 drawn: append, deselect a frame later | starts at added
+1 x link-tabs | r3 drawn: deselect, append | starts at added
+1 x link-tabs | r3 drawn: deselect, append, back to the first | starts at added
+1 x link-tabs | r3 undrawn: append, deselect, one task | starts at first
+1 x link-tabs | r3 undrawn: deselect, append, next frame callback | starts at first
+1 x link-tabs | r3 undrawn: deselect, append, one task | starts at first
+1 x link-tabs | r3 undrawn: deselect, prepend, one task | starts at first
+1 x link-tabs | removed first, undrawn: microtask | no motion
+1 x link-tabs | removed first, undrawn: next frame callback | no motion
+1 x link-tabs | removed first, undrawn: one task | no motion
+1 x tabs | container without display, then shown and drawn | starts at added
+1 x tabs | created after | scrollable from the start | a former tab | first frame | later: shown
+1 x tabs | created after | scrollable from the start | no former tab | first frame | later: shown
+1 x tabs | created after | scrollable with the append | a former tab | first frame | later: shown
+1 x tabs | created after | scrollable with the append | no former tab | first frame | later: shown
+1 x tabs | created before | scrollable from the start | a former tab | first frame | later: shown
+1 x tabs | created before | scrollable from the start | no former tab | first frame | later: shown
+1 x tabs | created before | scrollable with the append | a former tab | first frame | later: shown
+1 x tabs | created before | scrollable with the append | no former tab | first frame | later: shown
+1 x tabs | declarative root | after two frames | starts at first
+1 x tabs | declarative root | in a microtask | starts at first
+1 x tabs | declarative root | in the next frame callback | starts at first
+1 x tabs | declarative root | in the same task | starts at first
+1 x tabs | drawn, then deselected for two frames | starts at added
+1 x tabs | hidden, then shown and drawn | starts at added
+1 x tabs | hidden: deselect, append hidden | starts at first
+1 x tabs | late: deselect, two frames, append, drawn | starts at added
+1 x tabs | new container, undrawn: microtask | no motion
+1 x tabs | new container, undrawn: next frame callback | no motion
+1 x tabs | new container: drawn | starts at first
+1 x tabs | none selected, the first and then the third in one task | no motion
+1 x tabs | r3 drawn: append, deselect a frame later | starts at added
+1 x tabs | r3 drawn: deselect, append | starts at added
+1 x tabs | r3 drawn: deselect, append, back to the first | starts at added
+1 x tabs | r3 undrawn: append, deselect, one task | starts at first
+1 x tabs | r3 undrawn: deselect, append, next frame callback | starts at first
+1 x tabs | r3 undrawn: deselect, append, one task | starts at first
+1 x tabs | r3 undrawn: deselect, prepend, one task | starts at first
+1 x tabs | removed first, undrawn: microtask | no motion
+1 x tabs | removed first, undrawn: next frame callback | no motion
+1 x tabs | removed first, undrawn: one task | no motion
+
+== firefox, 62 pages, 62 readings
+1 x link-tabs | container without display, then shown and drawn | starts at added
+1 x link-tabs | created after | scrollable from the start | a former tab | first frame | later: shown
+1 x link-tabs | created after | scrollable from the start | no former tab | first frame | later: shown
+1 x link-tabs | created after | scrollable with the append | a former tab | first frame | later: shown
+1 x link-tabs | created after | scrollable with the append | no former tab | first frame | later: shown
+1 x link-tabs | created before | scrollable from the start | a former tab | first frame | later: shown
+1 x link-tabs | created before | scrollable from the start | no former tab | first frame | later: shown
+1 x link-tabs | created before | scrollable with the append | a former tab | first frame | later: shown
+1 x link-tabs | created before | scrollable with the append | no former tab | first frame | later: shown
+1 x link-tabs | declarative root | after two frames | starts at first
+1 x link-tabs | declarative root | in a microtask | starts at first
+1 x link-tabs | declarative root | in the next frame callback | starts at first
+1 x link-tabs | declarative root | in the same task | starts at first
+1 x link-tabs | drawn, then deselected for two frames | starts at added
+1 x link-tabs | hidden, then shown and drawn | starts at added
+1 x link-tabs | hidden: deselect, append hidden | starts at first
+1 x link-tabs | late: deselect, two frames, append, drawn | starts at added
+1 x link-tabs | new container, undrawn: microtask | no motion
+1 x link-tabs | new container, undrawn: next frame callback | no motion
+1 x link-tabs | new container: drawn | starts at first
+1 x link-tabs | none selected, the first and then the third in one task | no motion
+1 x link-tabs | r3 drawn: append, deselect a frame later | starts at added
+1 x link-tabs | r3 drawn: deselect, append | starts at added
+1 x link-tabs | r3 drawn: deselect, append, back to the first | starts at added
+1 x link-tabs | r3 undrawn: append, deselect, one task | starts at first
+1 x link-tabs | r3 undrawn: deselect, append, next frame callback | starts at first
+1 x link-tabs | r3 undrawn: deselect, append, one task | starts at first
+1 x link-tabs | r3 undrawn: deselect, prepend, one task | starts at first
+1 x link-tabs | removed first, undrawn: microtask | no motion
+1 x link-tabs | removed first, undrawn: next frame callback | no motion
+1 x link-tabs | removed first, undrawn: one task | no motion
+1 x tabs | container without display, then shown and drawn | starts at added
+1 x tabs | created after | scrollable from the start | a former tab | first frame | later: shown
+1 x tabs | created after | scrollable from the start | no former tab | first frame | later: shown
+1 x tabs | created after | scrollable with the append | a former tab | first frame | later: shown
+1 x tabs | created after | scrollable with the append | no former tab | first frame | later: shown
+1 x tabs | created before | scrollable from the start | a former tab | first frame | later: shown
+1 x tabs | created before | scrollable from the start | no former tab | first frame | later: shown
+1 x tabs | created before | scrollable with the append | a former tab | first frame | later: shown
+1 x tabs | created before | scrollable with the append | no former tab | first frame | later: shown
+1 x tabs | declarative root | after two frames | starts at first
+1 x tabs | declarative root | in a microtask | starts at first
+1 x tabs | declarative root | in the next frame callback | starts at first
+1 x tabs | declarative root | in the same task | starts at first
+1 x tabs | drawn, then deselected for two frames | starts at added
+1 x tabs | hidden, then shown and drawn | starts at added
+1 x tabs | hidden: deselect, append hidden | starts at first
+1 x tabs | late: deselect, two frames, append, drawn | starts at added
+1 x tabs | new container, undrawn: microtask | no motion
+1 x tabs | new container, undrawn: next frame callback | no motion
+1 x tabs | new container: drawn | starts at first
+1 x tabs | none selected, the first and then the third in one task | no motion
+1 x tabs | r3 drawn: append, deselect a frame later | starts at added
+1 x tabs | r3 drawn: deselect, append | starts at added
+1 x tabs | r3 drawn: deselect, append, back to the first | starts at added
+1 x tabs | r3 undrawn: append, deselect, one task | starts at first
+1 x tabs | r3 undrawn: deselect, append, next frame callback | starts at first
+1 x tabs | r3 undrawn: deselect, append, one task | starts at first
+1 x tabs | r3 undrawn: deselect, prepend, one task | starts at first
+1 x tabs | removed first, undrawn: microtask | no motion
+1 x tabs | removed first, undrawn: next frame callback | no motion
+1 x tabs | removed first, undrawn: one task | no motion
+
+== webkit, probes/select-appended.browser.test.ts.txt, 48 pages, at 2c4676569 with the uncommitted changes that 97d4fb1eb has but one
+12 x link-tabs | frame callback | with its sheet at the selection | later: shown
+12 x link-tabs | task | with its sheet at the selection | later: shown
+12 x tabs | frame callback | with its sheet at the selection | later: shown
+12 x tabs | task | with its sheet at the selection | later: shown

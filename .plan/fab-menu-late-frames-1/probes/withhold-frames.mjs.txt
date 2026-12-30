@@ -1,0 +1,81 @@
+/*
+ * Runs vitest in WebKit and withholds frames from the page when a test asks.
+ *
+ *     node withhold-frames.mjs <worktree> <vitest arguments>
+ *
+ * A test asks with `commands.writeFile('zz-withhold-<ms>-<any number>', '')`,
+ * which writes to packages/material-x/. This script then stops WebKit's UI
+ * process (Playwright's `MiniBrowser`) for <ms>. That process gives the page its
+ * frames, and the page's own process runs on, so its timers still run. It stops
+ * only a process that descends from the vitest that it started.
+ */
+import { execFileSync, spawn } from 'node:child_process';
+import { readdirSync, rmSync } from 'node:fs';
+import { join } from 'node:path';
+import { setTimeout as wait } from 'node:timers/promises';
+
+const [, , worktree, ...args] = process.argv;
+const directory = join(worktree, 'packages/material-x');
+const vitest = spawn('aube', ['exec', '--', 'vitest', 'run', ...args], {
+  cwd: worktree,
+  env: { ...process.env, MX_TEST_ENGINES: 'webkit' },
+  stdio: 'inherit',
+});
+let hasEnded = false;
+
+vitest.on('exit', (code) => {
+  hasEnded = true;
+  process.exitCode = code ?? 1;
+});
+
+function findUIProcesses() {
+  const rows = execFileSync('ps', ['-eo', 'pid=,ppid=,comm='])
+    .toString()
+    .trim()
+    .split('\n')
+    .map((line) => line.trim().split(/\s+/));
+  const own = new Set([String(vitest.pid)]);
+
+  for (let size = 0; size < own.size; ) {
+    size = own.size;
+
+    for (const [pid, parent] of rows) {
+      if (own.has(parent)) {
+        own.add(pid);
+      }
+    }
+  }
+
+  return rows
+    .filter(([pid, , name]) => own.has(pid) && name === 'MiniBrowser')
+    .map(([pid]) => Number(pid));
+}
+
+while (!hasEnded) {
+  await wait(8);
+
+  for (const name of readdirSync(directory)) {
+    const ms = Number(/^zz-withhold-(\d+)-\d+$/.exec(name)?.[1]);
+
+    if (Number.isNaN(ms)) {
+      continue;
+    }
+
+    rmSync(join(directory, name));
+    const processes = findUIProcesses();
+
+    if (processes.length === 0) {
+      throw new Error('found no UI process of WebKit');
+    }
+
+    for (const pid of processes) {
+      process.kill(pid, 'SIGSTOP');
+    }
+
+    await wait(ms);
+
+    for (const pid of processes) {
+      process.kill(pid, 'SIGCONT');
+    }
+  }
+}

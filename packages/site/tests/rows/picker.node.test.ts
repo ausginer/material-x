@@ -122,7 +122,7 @@ type OpenOptions = Readonly<{
 }>;
 
 async function open({
-  path = 'components/',
+  path = 'material-x/components/',
   context = {},
   entry,
   hasStorage = true,
@@ -300,7 +300,7 @@ describe('PK1: the schemes', () => {
 
   it('should derive the version from the schemes', async () => {
     const { roles, schemes } = data;
-    const html = await readBuiltFile('components/index.html');
+    const html = await readBuiltFile('material-x/components/index.html');
 
     expect(data.version).toBe(
       createHash('sha256')
@@ -347,8 +347,9 @@ describe('PK2: nothing before use', () => {
     expect(found).toEqual([]);
   });
 
-  // `/components/` shares the picker's elements, and `/roadmap/` doesn't.
-  it.each(['components/', 'roadmap/'])(
+  // `/material-x/components/` shares the picker's elements, and `/roadmap/`
+  // doesn't.
+  it.each(['material-x/components/', 'roadmap/'])(
     "should request neither the picker's script nor the schemes on /%s before a press",
     async (path) => {
       const start = server.requests.length;
@@ -372,7 +373,7 @@ describe('PK2: nothing before use', () => {
     },
   );
 
-  // `/components/` defines these elements for its own controls.
+  // `/material-x/components/` defines these elements for its own controls.
   it("should leave the picker's elements undefined before a press on a page that draws none", async () => {
     await withPage(await open({ path: 'roadmap/' }), async (page) => {
       await waitForEarlyLoads(page);
@@ -992,7 +993,7 @@ describe('PK7: theme before paint', () => {
       );
       await page.addInitScript(recordFirstBackground);
       await page.addInitScript(recordSurfaceAtBody, PICKED_THEME_ID);
-      await page.goto(`${server.url}components/`);
+      await page.goto(`${server.url}material-x/components/`);
       await page.waitForFunction(
         () => window.firstBackground && window.surfaceAtBody !== undefined,
       );
@@ -1308,7 +1309,7 @@ async function readPaletteBoxes(
   const after = await open({ context: { viewport } });
 
   try {
-    await before.goto(`${server.url}components/`);
+    await before.goto(`${server.url}material-x/components/`);
     await waitForFonts(before);
 
     return await Promise.all([readPaletteBox(before), readPaletteBox(after)]);
@@ -1374,7 +1375,7 @@ function isPickerFile(path: string): boolean {
 
 describe("PK12: Home's bar", () => {
   it("should have the popover's controls", async () => {
-    await withPage(await open({ path: '' }), async (page) => {
+    await withPage(await open({ path: 'material-x/' }), async (page) => {
       await openPicker(page);
 
       const [bar, popover] = await Promise.all(
@@ -1399,7 +1400,7 @@ describe("PK12: Home's bar", () => {
   });
 
   it("should show a change in the bar in the popover and in the page's colors", async () => {
-    await withPage(await open({ path: '' }), async (page) => {
+    await withPage(await open({ path: 'material-x/' }), async (page) => {
       await page.locator(`${BAR} input[value="coral"]`).click();
       await page.locator(`${BAR} mx-switch-button[value="vibrant"]`).click();
       await page.locator(`${BAR} mx-switch`).click();
@@ -1422,7 +1423,7 @@ describe("PK12: Home's bar", () => {
   });
 
   it('should show a change in the popover in the bar', async () => {
-    await withPage(await open({ path: '' }), async (page) => {
+    await withPage(await open({ path: 'material-x/' }), async (page) => {
       await openPicker(page);
       await chooseSeed(page, 'violet');
       await chooseVariant(page, 'expressive');
@@ -1719,7 +1720,7 @@ describe("PK12: Home's bar", () => {
         seed === STARTING_SEED ? null : entryOf(seed, STARTING_VARIANT);
 
       await recordFrames(page);
-      await page.goto(server.url);
+      await page.goto(`${server.url}material-x/`);
       await waitForChrome(page);
       await blue.click();
       await expect.poll(() => readEntry(page)).toBe(blueEntry);
@@ -1727,7 +1728,7 @@ describe("PK12: Home's bar", () => {
       const elsewhere =
         way === 'a step back' ? page : await page.context().newPage();
 
-      await elsewhere.goto(`${server.url}components/`);
+      await elsewhere.goto(`${server.url}material-x/components/`);
       await waitForChrome(elsewhere);
       await openPicker(elsewhere);
       await chooseSeed(elsewhere, seed);
@@ -1820,7 +1821,7 @@ describe("PK12: Home's bar", () => {
           await page.waitForFunction(() => window.__frames!.length > 0);
           await route.fallback();
         });
-        await page.goto(held.url, { waitUntil: 'commit' });
+        await page.goto(`${held.url}material-x/`, { waitUntil: 'commit' });
         await page.waitForFunction(() => document.querySelector('main'));
         await expect(page.locator(BAR).count()).resolves.toBe(0);
 
@@ -1918,7 +1919,7 @@ describe("PK12: Home's bar", () => {
   }
 
   it('should draw the check on the selected swatch alone', async () => {
-    await withPage(await open({ path: '' }), async (page) => {
+    await withPage(await open({ path: 'material-x/' }), async (page) => {
       const whites = await Promise.all(
         (await page.locator(`${BAR} .swatch`).all()).map(async (swatch) => {
           // The center, where the check is and the shape has one color.
@@ -1953,7 +1954,7 @@ describe('HM9: the recolor bar loads nothing before its first pick', () => {
     const readRequests = () =>
       server.requests.slice(start).filter(isPickerFile).length;
 
-    await withPage(await open({ path: '' }), async (page) => {
+    await withPage(await open({ path: 'material-x/' }), async (page) => {
       await waitForEarlyLoads(page);
       expect(readRequests()).toBe(0);
 
@@ -1987,7 +1988,7 @@ describe('HM9: the recolor bar loads nothing before its first pick', () => {
     const start = server.requests.length;
 
     await withPage(
-      await open({ path: '', entry: entryOf('violet', 'vibrant') }),
+      await open({ path: 'material-x/', entry: entryOf('violet', 'vibrant') }),
       async (page) => {
         await waitForEarlyLoads(page);
 
@@ -2008,7 +2009,7 @@ describe.skipIf(ENGINE === 'webkit')(
     /** Home with forced colors on, and with the popover open. */
     const openForced = async (colorScheme: Mode): Promise<Page> => {
       const page = await open({
-        path: '',
+        path: 'material-x/',
         context: { colorScheme, forcedColors: 'active' },
       });
 
@@ -2038,31 +2039,36 @@ describe.skipIf(ENGINE === 'webkit')(
       it(`should draw each seed's color around its check in the ${colorScheme} scheme`, async () => {
         const context = { colorScheme, forcedColors: 'active' } as const;
 
-        await withPage(await open({ path: '', context }), async (page) => {
-          const swatches = await page.locator(`${BAR} .swatch`).all();
+        await withPage(
+          await open({ path: 'material-x/', context }),
+          async (page) => {
+            const swatches = await page.locator(`${BAR} .swatch`).all();
 
-          for (const [index, swatch] of swatches.entries()) {
-            // A point in the check's box that the check leaves empty.
-            // oxlint-disable-next-line no-await-in-loop -- one swatch at a time
-            const { x, y } = (await swatch.boundingBox())!;
-            const { data: pixel } = PNG.sync.read(
+            for (const [index, swatch] of swatches.entries()) {
+              // A point in the check's box that the check leaves empty.
               // oxlint-disable-next-line no-await-in-loop -- one swatch at a time
-              await page.screenshot({
-                clip: { x: x + 14, y: y + 14, width: 1, height: 1 },
-              }),
-            );
+              const { x, y } = (await swatch.boundingBox())!;
+              const { data: pixel } = PNG.sync.read(
+                // oxlint-disable-next-line no-await-in-loop -- one swatch at a time
+                await page.screenshot({
+                  clip: { x: x + 14, y: y + 14, width: 1, height: 1 },
+                }),
+              );
 
-            expect(`rgb(${[...pixel.subarray(0, 3)].join(', ')})`).toBe(
-              toRGB(SEEDS[index]!.hex),
-            );
-          }
+              expect(`rgb(${[...pixel.subarray(0, 3)].join(', ')})`).toBe(
+                toRGB(SEEDS[index]!.hex),
+              );
+            }
 
-          // A screenshot can turn the emulation off.
-          await expect(
-            page.evaluate(() => matchMedia('(forced-colors: active)').matches),
-          ).resolves.toBe(true);
-          expect(swatches).toHaveLength(SEEDS.length);
-        });
+            // A screenshot can turn the emulation off.
+            await expect(
+              page.evaluate(
+                () => matchMedia('(forced-colors: active)').matches,
+              ),
+            ).resolves.toBe(true);
+            expect(swatches).toHaveLength(SEEDS.length);
+          },
+        );
       });
 
       for (const [name, root] of [
@@ -2187,42 +2193,45 @@ describe('#1057: the tick of the chosen swatch in each state', () => {
         it(`should be at 3:1 or more with what is drawn under it, and each state should draw its layer, in ${name} in the ${colorScheme} scheme with forced colors ${forcedColors}`, async () => {
           const context = { colorScheme, forcedColors } as const;
 
-          await withPage(await open({ path: '', context }), async (page) => {
-            if (root === '#picker') {
-              await openPicker(page);
-              await waitForMotion(page);
-            }
+          await withPage(
+            await open({ path: 'material-x/', context }),
+            async (page) => {
+              if (root === '#picker') {
+                await openPicker(page);
+                await waitForMotion(page);
+              }
 
-            const faint: string[] = [];
-            const unlayered: string[] = [];
+              const faint: string[] = [];
+              const unlayered: string[] = [];
 
-            for (const { id } of SEEDS) {
-              const swatch = page.locator(`${root} .swatch`, {
-                has: page.locator(`input[value="${id}"]`),
-              });
-              // oxlint-disable-next-line no-await-in-loop -- one seed at a time
-              const ticks = await readStates(page, swatch);
+              for (const { id } of SEEDS) {
+                const swatch = page.locator(`${root} .swatch`, {
+                  has: page.locator(`input[value="${id}"]`),
+                });
+                // oxlint-disable-next-line no-await-in-loop -- one seed at a time
+                const ticks = await readStates(page, swatch);
 
-              for (const [state, { under, ratio }] of Object.entries(ticks)) {
-                if (ratio < 3) {
-                  faint.push(`${id}, ${state}: ${ratio.toFixed(2)}`);
-                }
+                for (const [state, { under, ratio }] of Object.entries(ticks)) {
+                  if (ratio < 3) {
+                    faint.push(`${id}, ${state}: ${ratio.toFixed(2)}`);
+                  }
 
-                if (state !== 'rest' && under === ticks.rest.under) {
-                  unlayered.push(`${id}, ${state}`);
+                  if (state !== 'rest' && under === ticks.rest.under) {
+                    unlayered.push(`${id}, ${state}`);
+                  }
                 }
               }
-            }
 
-            expect(faint).toEqual([]);
-            expect(unlayered).toEqual([]);
-            // A screenshot can turn the emulation off.
-            await expect(
-              page.evaluate(
-                () => matchMedia('(forced-colors: active)').matches,
-              ),
-            ).resolves.toBe(forcedColors === 'active');
-          });
+              expect(faint).toEqual([]);
+              expect(unlayered).toEqual([]);
+              // A screenshot can turn the emulation off.
+              await expect(
+                page.evaluate(
+                  () => matchMedia('(forced-colors: active)').matches,
+                ),
+              ).resolves.toBe(forcedColors === 'active');
+            },
+          );
           // Sixteen screenshots, which take up to 21 s in WebKit on a busy machine.
         }, 60_000);
       }
@@ -2293,70 +2302,77 @@ describe('#1261: the line and the gap of each swatch', () => {
       it(`should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in ${name} in the ${colorScheme} scheme`, async () => {
         const context = { colorScheme, deviceScaleFactor: SWATCH_SCALE };
 
-        await withPage(await open({ path: '', context }), async (page) => {
-          if (root === '#picker') {
-            await openPicker(page);
-          }
+        await withPage(
+          await open({ path: 'material-x/', context }),
+          async (page) => {
+            if (root === '#picker') {
+              await openPicker(page);
+            }
 
-          const wrong: string[] = [];
+            const wrong: string[] = [];
 
-          for (const [index, { id, hex }] of SEEDS.entries()) {
-            const other = SEEDS[(index + 1) % SEEDS.length]!;
-            const chosenSwatch = swatchOf(page, root, id);
-            const radio = chosenSwatch.locator('input');
+            for (const [index, { id, hex }] of SEEDS.entries()) {
+              const other = SEEDS[(index + 1) % SEEDS.length]!;
+              const chosenSwatch = swatchOf(page, root, id);
+              const radio = chosenSwatch.locator('input');
 
-            /* oxlint-disable no-await-in-loop -- one seed at a time */
-            await radio.click();
-            await radio.blur();
-            const pointerStates = await readPointerStates(
-              page,
-              root,
-              chosenSwatch,
-            );
+              /* oxlint-disable no-await-in-loop -- one seed at a time */
+              await radio.click();
+              await radio.blur();
+              const pointerStates = await readPointerStates(
+                page,
+                root,
+                chosenSwatch,
+              );
 
-            await focusWithKeys(page, radio);
-            const chosen = {
-              ...pointerStates,
-              focus: await readStill(page, root, chosenSwatch),
-            };
+              await focusWithKeys(page, radio);
+              const chosen = {
+                ...pointerStates,
+                focus: await readStill(page, root, chosenSwatch),
+              };
 
-            await radio.blur();
-            const unchosen = await readPointerStates(
-              page,
-              root,
-              swatchOf(page, root, other.id),
-            );
-            const chosenLine = await readLineColor(page, hex, colorScheme);
-            const unchosenLine = await readLineColor(
-              page,
-              other.hex,
-              colorScheme,
-            );
-            /* oxlint-enable no-await-in-loop */
-            // The panel has the color of the chosen seed's theme.
-            const panel = expectedColors(
-              schemeOf(id, STARTING_VARIANT),
-              colorScheme,
-            )['surface-container-high']!;
+              await radio.blur();
+              const unchosen = await readPointerStates(
+                page,
+                root,
+                swatchOf(page, root, other.id),
+              );
+              const chosenLine = await readLineColor(page, hex, colorScheme);
+              const unchosenLine = await readLineColor(
+                page,
+                other.hex,
+                colorScheme,
+              );
+              /* oxlint-enable no-await-in-loop */
+              // The panel has the color of the chosen seed's theme.
+              const panel = expectedColors(
+                schemeOf(id, STARTING_VARIANT),
+                colorScheme,
+              )['surface-container-high']!;
 
-            for (const [swatch, line, states] of [
-              [`${id}, chosen`, chosenLine, chosen],
-              [`${other.id}, not chosen beside ${id}`, unchosenLine, unchosen],
-            ] as const) {
-              for (const [state, drawn] of Object.entries(states)) {
-                if (
-                  !isWholeSwatch(drawn, panel, line) ||
-                  // The state's layer shows that the swatch is in the state.
-                  (state !== 'rest' && drawn.middle === states.rest.middle)
-                ) {
-                  wrong.push(`${swatch}, ${state}: ${JSON.stringify(drawn)}`);
+              for (const [swatch, line, states] of [
+                [`${id}, chosen`, chosenLine, chosen],
+                [
+                  `${other.id}, not chosen beside ${id}`,
+                  unchosenLine,
+                  unchosen,
+                ],
+              ] as const) {
+                for (const [state, drawn] of Object.entries(states)) {
+                  if (
+                    !isWholeSwatch(drawn, panel, line) ||
+                    // The state's layer shows that the swatch is in the state.
+                    (state !== 'rest' && drawn.middle === states.rest.middle)
+                  ) {
+                    wrong.push(`${swatch}, ${state}: ${JSON.stringify(drawn)}`);
+                  }
                 }
               }
             }
-          }
 
-          expect(wrong).toEqual([]);
-        });
+            expect(wrong).toEqual([]);
+          },
+        );
         // 28 screenshots.
       }, 120_000);
     }
@@ -2364,7 +2380,7 @@ describe('#1261: the line and the gap of each swatch', () => {
 
   for (const [name, root] of PLACES) {
     it(`should keep the boxes of the swatches of ${name} at 48px and 56px apart`, async () => {
-      await withPage(await open({ path: '' }), async (page) => {
+      await withPage(await open({ path: 'material-x/' }), async (page) => {
         if (root === '#picker') {
           await openPicker(page);
         }

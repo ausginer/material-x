@@ -1,0 +1,65 @@
+# Readings of the recheck of #1270, 2026-12-30, at ef6474eab. Condensed from the runs' output.
+# The rows and probes ran in a scratch clone on the output that verify's job docs built at this head. Slot e was only read.
+# Load 37 to 49 on 12 cores. One browser run at a time, each started below 11000 of anon.
+
+## CI at ef6474eab
+verify on the pull request, Chromium: 52804109487, success. docs-smoke is in it.
+The full run that this recheck started by hand: 52804373433, success.
+  site-chromium  30 files passed; 1259 tests passed
+  site-firefox   26 files passed, 1 skipped; 1201 tests passed, 18 skipped
+  site-webkit    26 files passed, 1 skipped; 1181 tests passed, 34 skipped
+  move.node.test.ts: 24 tests passed in each
+  docs           446 of 446 pages passed
+
+## The merge (git show --remerge-diff ef6474eab)
+Conflicts: astro.config.ts, picker.node.test.ts. Both sides are kept, with the new address in the row.
+One more line by hand: the comment of the recipe projects has /projects/drag/.
+git diff --stat of main's five commits, and of the merge against dfa2b035c: the same files and counts, except [name].astro at its new path.
+
+## The built output, before the change and after (runs 52640490926 and 52804109487)
+115 redirects at e72094053, 0 differ in a byte. 120 now: the five are added.
+Outside _astro, pagefind and storybook, no other file was added or removed.
+probes/scan-links.mjs: 40216 addresses read on 279 pages, 0 to a redirect, 0 dead.
+Each of the 120 has one address in its script, its link and its refresh, the same one as canonical, and a file there that is no redirect.
+Sitemap: 117 addresses, no redirect. Old sitemap: 117, each with a file.
+
+## Real pages (probes/copy-addresses.ts)
+chromium 61 checks, 0 failures; firefox 61, 0; webkit 61, 0.
+The five with ?a=b&c=%20d#x-y and Back (Storybook without them), without the last slash and Back, and with scripts disabled.
+/material-x/storybook/?path=/docs/actions-button-icon--docs shows "Icon Button".
+Every tenth old address with a query and a fragment, and Back.
+404: /material-x/ with llms.txt, theme.css, storybook/iframe.html, api/core/modules.html, never-existed/.
+
+## Mutations of the built redirects (probes/mutate-recheck.mjs): A-1 to A-5, A-8, A-9, PB1, PB2, 33 tests
+In chromium, firefox and webkit, with the same rows failing in each.
+The five left out, and api/core/ left out below, ran in an earlier form of the script, which deleted the files:
+  none                                         0
+  the five left out                           16: A-8 six times, A-9 ten times
+  one run, a mutation at each address          6, all A-8:
+    roadmap/ query dropped; api/ fragment dropped; api/box-quad/ an entry added with pushState;
+    api/core/ location.assign after the load event; storybook/ leads to iframe.html (twice)
+  one run, a mutation at each address          5:
+    roadmap/ no refresh: A-9; api/ no link: A-9; api/box-quad/ no canonical address: A-9;
+    api/core/ in the sitemap: PB2, A-5
+  storybook/ in the search index               1: A-5
+In chromium:
+  api/core/ left out                           3: A-8, A-9 twice
+  cards leads to another page: A-1; buttons without the fragment: A-2; app-bars without the link: A-3;
+    badges without the canonical address: A-5; the root ignores path: PB1 three times
+  buttons with pushState: A-2; without the refresh: A-3; in the sitemap: PB2, A-5
+
+## A-10, Chromium: docs-smoke with links added to /roadmap/, on a .docs cut to that page and one entry of Storybook
+With the rule, reported as "only the redirect of an old address leads to its page":
+  /material-x/roadmap/ , /material-x/api , /material-x/api/core/index.html ,
+  https://ydinjs.ausginer.com/material-x/api/box-quad/ , /material-x/storybook/?path=/docs/actions-button-icon--docs
+Reported as ".docs holds no file for it": /material-x/api/core/never.html
+Not reported: /material-x/components/buttons/ , /api/
+With the rule without the five: only /material-x/api/core/never.html is reported.
+The two Storybook pages of the cut output also fail, in both, because its index lacks the entry's stories.
+
+## The live site (curl)
+17:38 and 18:25 UTC: its sitemap equals tests/fixture/old-sitemap.xml, 117 addresses. main's last deployment is of cef71505a (52663172019).
+At 18:25 main had one commit more, ac92fce62 (#1284), which changes no file of the site.
+
+## Rows of open pull requests with an old path
+#1286 (08b75af5a) opens ${server.url}spec/... three times, #1275 (782fceaea) twice. #1178 has components/date-pickers/. #1302 has none.

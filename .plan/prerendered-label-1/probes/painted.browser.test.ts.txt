@@ -1,0 +1,45 @@
+/**
+ * A hash of each field's image, so that two trees' drawings can be compared in
+ * one engine. A page's background on the control's part shows whether the
+ * container is still painted under the control.
+ */
+import { expect, it } from 'vitest';
+import { page, server } from 'vitest/browser';
+import '../../src/text-field/text-field.ts';
+import '../../src/text-field/multiline-text-field.ts';
+import '../../src/select/select.ts';
+import '../../src/select/option.ts';
+
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+const INNER = '<span slot=label>Label</span><span slot=prefix>$</span><span slot=suffix>kg</span><span slot=support>Support</span>';
+
+for (const tag of ['mx-text-field', 'mx-multiline-text-field', 'mx-select'])
+  it(tag, async () => {
+    const sheet = document.createElement('style');
+    sheet.textContent = '.part::part(field){background:rgb(255 200 0)} .out::part(field){background:rgb(0 200 255 / 0.5);outline:6px solid rgb(0 128 0)}';
+    document.head.append(sheet);
+    for (const variant of ['', 'outlined'])
+      for (const state of ['', 'error', 'disabled'])
+        for (const value of ['', 'Ann'])
+          for (const css of ['', 'part', 'out'])
+            for (const dir of ['ltr', 'rtl']) {
+              if (css && (state || dir === 'rtl')) continue;
+              const box = document.createElement('div');
+              box.style.cssText = 'padding:20px;inline-size:340px;background:white';
+              box.dir = dir;
+              box.dataset['testid'] = 'box';
+              const option = tag === 'mx-select' ? '<mx-option value=Ann>Ann</mx-option>' : '';
+              box.innerHTML = '<' + tag + ' style="inline-size:300px" class="' + css + '" ' + variant + ' ' + state + (value ? ' value=' + value : '') + '>' + INNER + option + '</' + tag + '>';
+              document.body.append(box);
+              await wait(400);
+              const shot: unknown = await page.getByTestId('box').screenshot({ save: false });
+              const image = typeof shot === 'string' ? shot : (shot as { base64: string }).base64;
+              // A PNG, whose first bytes are these in base64, and not a blank one.
+              if (!image?.startsWith('iVBORw0KGgo') || image.length < 1000) throw new Error('no image: ' + String(image).slice(0, 40));
+              const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(image)));
+              console.log('@@' + JSON.stringify({ engine: server.browser, kind: 'painted', name: [tag, variant || 'filled', state || 'plain', value || 'empty', css || 'no part', dir].join(', '), value: [...digest.slice(0, 6)].map((n) => n.toString(16).padStart(2, '0')).join('') + ' ' + image.length }));
+              box.remove();
+            }
+    sheet.remove();
+    expect(1).toBe(1);
+  }, 180000);

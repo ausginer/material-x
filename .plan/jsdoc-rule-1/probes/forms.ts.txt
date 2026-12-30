@@ -1,0 +1,43 @@
+/**
+ * A: moves a property.
+ *
+ * ```ts
+ * const spring = new Fenced(el);
+ * spring.to(1);
+ * ```
+ *
+ * - The property is a number.
+ */
+export class Fenced {
+  /** @param el - The element. */
+  constructor(el: string) {}
+  to(n: number): void {}
+}
+/**
+ * B: moves a property.
+ *
+ * @example
+ * const spring = new Tagged(el);
+ *
+ * - The property is a number.
+ */
+export class Tagged {
+  constructor(el: string) {}
+}
+/**
+ * C: moves a property.
+ *
+ * ```css
+ * @property --grow {
+ *   syntax: '<number>';
+ * }
+ * ```
+ *
+ * - After the fence.
+ */
+export class AtRule {
+  constructor(el: string) {}
+}
+new Fenced('');
+new Tagged('');
+new AtRule('');

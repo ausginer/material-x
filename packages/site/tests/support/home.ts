@@ -23,7 +23,10 @@ export const ROADMAP_DIST: string = resolve(FIXTURE_BUILDS, 'roadmap');
 export const EMPTY_ROADMAP_DIST: string = resolve(FIXTURE_BUILDS, 'spec-copy');
 
 /** The two pages, by their paths under the base. */
-export const CONTENT_PAGES = ['', 'get-started/'] as const;
+export const CONTENT_PAGES = [
+  'material-x/',
+  'material-x/get-started/',
+] as const;
 
 export async function readPage(
   path: string,
