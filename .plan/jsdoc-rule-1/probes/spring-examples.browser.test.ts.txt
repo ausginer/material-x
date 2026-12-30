@@ -47,28 +47,30 @@ spring.animation!.currentTime = 0;
 expect(Math.abs(read(button, '--press') - middle)).toBeLessThan(0.001);
 });
 
-it('should start every spring of the second example after its callback', () => {
-// --- the second example, word for word
-function press(spring: Spring, onPress: () => void): void {
-  startTogether(() => {
-    spring.to(1);
-    onPress();
-  });
-}
-// ---
-const own = createSpring();
-const neighbors = [createSpring(), createSpring()];
+it('should start every spring of the second example after its callback', async () => {
+const pressed = createSpring();
+const left = createSpring();
+const right = createSpring();
+const springs = [pressed, left, right];
 const inside: unknown[] = [];
-press(own, () => {
-  for (const neighbor of neighbors) {
-    neighbor.to(1);
-  }
-  inside.push(own.animation, ...neighbors.map((neighbor) => neighbor.animation));
+// Reads each spring inside the callback, after its last call.
+right.to = (...args) => {
+  Spring.prototype.to.apply(right, args);
+  inside.push(...springs.map((spring) => spring.animation));
+};
+// --- the second example, word for word
+startTogether(() => {
+  pressed.to(1);
+  left.to(-0.5);
+  right.to(-0.5);
 });
+// ---
 expect(inside).toEqual([undefined, undefined, undefined]);
-for (const spring of [own, ...neighbors]) {
+for (const spring of springs) {
   expect(spring.animation).toBeInstanceOf(Animation);
 }
+await Promise.all(springs.map((spring) => spring.animation!.finished));
+expect(springs.map((spring) => read((spring.animation!.effect as KeyframeEffect).target!, '--probe'))).toEqual([1, -0.5, -0.5]);
 });
 
 it('should not cover a call after an await of an async callback', async () => {

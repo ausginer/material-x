@@ -9,14 +9,14 @@ Each quotation is from the new JSDoc. A script compared each one with the file, 
 |  | Now at | The text, or why it went |
 | --- | --- | --- |
 | C1 | `Spring` | "The spring to the new target starts from the value's current position and velocity, so the motion doesn't jump." |
-| C2 | `to`, `set` | "holds the value at `target` after the motion" And: "The element's own style of the property doesn't show, during the motion or after it, unless it is `!important`." And: "The element's own style of the property doesn't show while the value is held, unless it is `!important`." |
+| C2 | `to`, `set` | "holds the value at `target` after the motion" And: "The element's own style of the property doesn't show, during the motion or after it, or while {@link Spring.set} holds a value, unless it is `!important`." `set` links to it: "{@link Spring.to} says when the element's own style of the property shows" |
 | C3 | `animation` | "The next spring starts from the value and the velocity at its `currentTime`, so pausing or seeking it moves that start." |
 | C4 | — | It went, as the plan says: nobody does anything differently for it, and `repo:RD-232` has it. |
 | C5 | `animation` | "Each call replaces it, so read it after the call." |
-| C6 | `animation` | "The next call cancels it, which rejects its `finished` unless that has already resolved. `finished` never resolves during the call that made the `Animation`, so it can reject after {@link Spring.set} too, which has no motion. While the `Animation` is paused, `finished` doesn't resolve, even at the end of the motion." |
+| C6 | `animation` | "The next call cancels it, and its `finished` then rejects unless it has already resolved. Handle the rejection when you await `finished`. While the `Animation` is paused, `finished` doesn't resolve, even at the end of the motion." |
 | C7 | — | It went, as the plan says: nobody does anything differently for it, and `repo:RD-106` point 5 has it. |
-| C8 | `to`, `set` | "The value is above every animation of the property made before the call." |
-| C9 | `to`, `set` | "An animation of the property made after the call covers the value until the next call of `to` or {@link Spring.set}." And: "An animation of the property made after the call covers the value until the next call of {@link Spring.to} or `set`." |
+| C8 | `to`, `set` | "The value is above every animation of the property made before the latest call of `to` or `set`." `set` links to it: "and which animation of the property is on top" |
+| C9 | `to`, `set` | "An animation of the property made after that call covers the value until the next call of either." `set` links to it, as in C8. |
 | C10 | `startTogether` | "An animation that `callback` itself makes of a spring's property, such as with `element.animate()`, is below the spring's" |
 | C11 | `@param property` | "The property's CSS name, such as `--press` or `opacity`." |
 | C12 | `Spring` | "The property accepts every value that the spring passes through, overshoot included." |
@@ -40,7 +40,7 @@ Each quotation is from the new JSDoc. A script compared each one with the file, 
 | C30 | `startTogether` | "The springs start before `startTogether` returns, with the values, the velocities and the order that the calls have one after another." |
 | C31 | `startTogether`, `animation` | "Until `callback` returns, each property keeps the value that it had before, and {@link Spring.animation} is still the replaced one." And: "In {@link startTogether}, it is replaced only when the callback has returned." |
 | C32 | `startTogether` | "So the first call of a `Spring` doesn't see a value that another `Spring` gets in the same `callback`." |
-| C33 | `startTogether` | "`callback` doesn't change the style between two calls of `to`. A change makes the browser compute the style again." |
+| C33 | `@param callback` | "`callback` doesn't change the style between two calls of `to`. A change makes the browser compute the style again." |
 | C34 | `startTogether` | "even when `callback` makes it after the call. To have it above, make it after `startTogether`." |
 | C35 | `startTogether` | "A `startTogether` in `callback` joins this one, which starts all the springs. When the inner one returns, none has started." |
 | C36 | `startTogether` | "When `callback` throws, the springs that it moved still start, and `startTogether` throws the error." |
@@ -49,9 +49,9 @@ Each quotation is from the new JSDoc. A script compared each one with the file, 
 
 | The new text | What shows it |
 | --- | --- |
-| In `startTogether`, a call after an `await` isn't covered, and its spring starts by itself (property 3) | The third row of the examples' probe |
+| In `startTogether`, a call after an `await` isn't covered, and its spring starts by itself (property 3). It is at `@param callback` | The third row of the examples' probe |
 | The element's own style doesn't show, unless it is `!important` | The fifth row |
-| `finished` rejects only when it hasn't resolved, which can also be after `set` and at the end of a paused motion. The old text had no condition | The fourth row, and the [probe of `finished`](probes/spring-finished.browser.test.ts.txt) |
+| `finished` rejects only when it hasn't resolved, and it doesn't resolve while the `Animation` is paused, even at the end of the motion. The old text had no condition | The fourth row, and the [probe of `finished`](probes/spring-finished.browser.test.ts.txt) |
 | To start from another `Spring`'s value, `set` it before `to` | The sixth row, and `repo:RD-233` |
 | To have an animation above the spring's, make it after `startTogether` | The seventh row |
 | When an inner `startTogether` returns, none of the springs has started | The row _should start the springs of an inner startTogether with the outer one_ of `spring.browser.test.ts` |
@@ -66,8 +66,16 @@ Each quotation is from the new JSDoc. A script compared each one with the file, 
 
 ## The repair of `reviewer-1`
 
-[`reviewer-1`](../reviews/jsdoc-rule-1/feature-proof-claude.md) is accepted. On 2026-12-28 the JSDoc of `animation` changed as C6 says, and nothing else in `spring.ts`. What decides is whether `finished` has resolved, and the text now says so, with `set` and a paused `Animation` named.
+[`reviewer-1`](../reviews/jsdoc-rule-1/feature-proof-claude.md) is accepted. On 2026-12-28 the JSDoc of `animation` changed, and nothing else in `spring.ts`. What decides is whether `finished` has resolved, and the text then said so, with `set` and a paused `Animation` named. The owner's list has since taken out the case of `set`.
 
 - **The [probe](probes/spring-finished.browser.test.ts.txt)** reads `finished` when the next call, `to` or `set`, comes in each of 13 states. Its 27 rows pass in Chromium, with `spring.browser.test.ts` ([output](checks/spring-finished.txt)).
-- **One reading is narrower than the review's table.** After `set`, `finished` resolves in a microtask in Chromium. So it rejects when the next call comes before the code yields, and not in the whole task: after an `await` in the same task, it has resolved. The text says only that `finished` doesn't resolve during the call, which holds either way.
+- **One reading is narrower than the review's table.** After `set`, `finished` resolves in a microtask in Chromium. So it rejects when the next call comes before the code yields, and not in the whole task: after an `await` in the same task, it has resolved. The text then said only that `finished` doesn't resolve during the call, which holds either way.
 - **Properties 5 and 6** were read again on the new text, and their outputs are the ones linked above.
+
+## The owner's list
+
+On 2026-12-30 the JSDoc of `animation`, `to`, `set` and `startTogether` changed as [the list](jsdoc-rule-plan.md#the-owners-list) says, and nothing else in `spring.ts`. The tables above have the new sentences.
+
+- **Witness 3:** the probe's row of the second example has the new one, copied by a script. No spring has an `Animation` inside the callback, each has one after it, and the three settle at 1, -0.5 and -0.5. The 7 rows pass in Chromium.
+- **Witnesses 4 and 5** ran again, with the results that _The witnesses_ gives. The hover shows the text of `@param callback` whole. The program is also the same as at `0687e3a42`, before these changes.
+- **The probe of `finished`** didn't run again, as the plan says.

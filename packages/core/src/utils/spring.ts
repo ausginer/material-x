@@ -334,11 +334,10 @@ export class Spring {
    *
    * - Each call replaces it, so read it after the call. In
    *   {@link startTogether}, it is replaced only when the callback has returned.
-   * - The next call cancels it, which rejects its `finished` unless that has
-   *   already resolved. `finished` never resolves during the call that made the
-   *   `Animation`, so it can reject after {@link Spring.set} too, which has no
-   *   motion. While the `Animation` is paused, `finished` doesn't resolve, even
-   *   at the end of the motion.
+   * - The next call cancels it, and its `finished` then rejects unless it has
+   *   already resolved. Handle the rejection when you await `finished`. While
+   *   the `Animation` is paused, `finished` doesn't resolve, even at the end of
+   *   the motion.
    * - The next spring starts from the value and the velocity at its
    *   `currentTime`, so pausing or seeking it moves that start.
    */
@@ -352,10 +351,11 @@ export class Spring {
    * conditions for the element and the property.
    *
    * - The element's own style of the property doesn't show, during the motion or
-   *   after it, unless it is `!important`.
-   * - The value is above every animation of the property made before the call. An
-   *   animation of the property made after the call covers the value until the
-   *   next call of `to` or {@link Spring.set}.
+   *   after it, or while {@link Spring.set} holds a value, unless it is
+   *   `!important`.
+   * - The value is above every animation of the property made before the latest
+   *   call of `to` or `set`. An animation of the property made after that call
+   *   covers the value until the next call of either.
    * - The stiffness and the damping are read from the element at each call, so a
    *   change of them takes effect at the next call.
    * - That read makes the browser compute the style again when something changed
@@ -409,13 +409,9 @@ export class Spring {
 
   /**
    * Moves the value to `value` at once and holds it there, with no velocity. Use
-   * it to place the value without a motion.
-   *
-   * - The element's own style of the property doesn't show while the value is
-   *   held, unless it is `!important`.
-   * - The value is above every animation of the property made before the call. An
-   *   animation of the property made after the call covers the value until the
-   *   next call of {@link Spring.to} or `set`.
+   * it to place the value without a motion. {@link Spring.to} says when the
+   * element's own style of the property shows, and which animation of the
+   * property is on top.
    *
    * @param value - The value to hold.
    */
@@ -489,29 +485,21 @@ export class Spring {
  * after them, so the browser computes the style at most once for all the springs
  * that move in `callback`.
  *
- * In this example, a press moves the button's own spring, and `onPress` moves
- * the springs of the buttons beside it:
+ * In this example, a pressed button gets wider, and the buttons on its left and
+ * right make room for it. Each button's width follows the value of its spring:
  *
  * ```ts
- * function press(spring: Spring, onPress: () => void): void {
- *   startTogether(() => {
- *     spring.to(1);
- *     onPress();
- *   });
- * }
+ * startTogether(() => {
+ *   pressed.to(1);
+ *   left.to(-0.5);
+ *   right.to(-0.5);
+ * });
  * ```
  *
  * It calls `callback` once, at once, and covers every `to` and `set` of every
  * `Spring` until `callback` returns, also in the functions that `callback`
  * calls. The springs start before `startTogether` returns, with the values, the
  * velocities and the order that the calls have one after another.
- *
- * The caller makes sure that:
- *
- * - `callback` moves the springs synchronously. A call of `to` or `set` after
- *   an `await` isn't covered, and its spring starts by itself.
- * - `callback` doesn't change the style between two calls of `to`. A change
- *   makes the browser compute the style again.
  *
  * What differs from calls one after another:
  *
@@ -528,7 +516,10 @@ export class Spring {
  * - When `callback` throws, the springs that it moved still start, and
  *   `startTogether` throws the error.
  *
- * @param callback - Moves the springs.
+ * @param callback - Moves the springs synchronously. A call of `to` or `set`
+ *   after an `await` isn't covered, and its spring starts by itself. `callback`
+ *   doesn't change the style between two calls of `to`. A change makes the
+ *   browser compute the style again.
  */
 export function startTogether(callback: () => void): void {
   if (waiting) {
