@@ -76,6 +76,8 @@ Each reply is saved beside this plan. If the first or the second fails, the word
 
 ## Unit 2
 
+The [readings](checks/unit-2.md) have its witnesses, its mutations and the time that the checks take.
+
 ### The examples
 
 **The approach:** a script in `.scripts/checks/` with a recipe of its own, which the root `typecheck` runs after the packages' checks. Those build what the modules import. Without the builds, an import has no type and a wrong example can pass. The script gives TypeScript's API one virtual module for each block, beside the block's source, which imports that source's exports. A `js` block is in a second program without the strict settings. It is a script of a page and imports nothing, so the module's default export is in scope only for the types on the fence's line. The [probe](probes/examples.mjs.txt) does this for all packages in 3 to 5 seconds. An error names the source file and the line of the example.
