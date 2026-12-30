@@ -8,7 +8,7 @@ This is a copy. The official page wins wherever this copy differs. Official page
 - Expanded: <https://m3.material.io/foundations/layout/breakpoints/expanded>
 - Large & extra-large: <https://m3.material.io/foundations/layout/breakpoints/large-extra-large>
 
-Material Design 3 content by Google LLC, from the official pages above, under CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>). Modified: converted to Markdown, without the site's chrome, images and baseline content, and with token values from tproc's store at its release ⟨2026-12-01_23-50-07⟩. This project isn't affiliated with, sponsored by or endorsed by Google. Page release 2026-12-01_23-50-07, pulled on 2026-12-03.
+Material Design 3 content by Google LLC, from the official pages above, under CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>). Modified: converted to Markdown, without the site's chrome, images and baseline content, and with token values from tproc's store at its release ⟨2026-12-01_23-50-07⟩. This project isn't affiliated with, sponsored by or endorsed by Google. Page release 2026-12-17_12-20-16, pulled on 2026-12-30.
 
 Breakpoints ensure layouts work across a wide range of devices
 
@@ -66,11 +66,11 @@ On Android, compact, medium, and expanded breakpoints are also available for [he
 
 ### Designing across breakpoints
 
-![An email app shown at 3 breakpoints: compact, medium, and expanded.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmwl5m0hh-03-a%20-%20USE%20AS%20STATIC%20ASSET.png?alt=media>) — 4096×2176, `just m3-spec-images foundations/layout/breakpoints` → `.m3-spec-cache/images/foundations/layout/breakpoints/overview-3.png`
+Video: An email app shown at 3 breakpoints: compact, medium, and expanded. — 2704×1792, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmxng2dgy-GM3_Applaying%20Layout_Expanded_07_IA_v01%20(1).mp4?alt=media>
 
 Products should automatically adapt to any breakpoint
 
-![2 screens at large and extra-large breakpoints.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmwl5q9pk-04-a.png?alt=media>) — 4096×2184, `just m3-spec-images foundations/layout/breakpoints` → `.m3-spec-cache/images/foundations/layout/breakpoints/overview-4.png`
+Video: 2 screens at large and extra-large breakpoints. — 4080×2176, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmxng82ex-GM3%20-%20Layout%20-%20Breaking%20Point%202%20-%20IA%20-%20v01%20%20(1).mp4?alt=media>
 
 A product’s layout should adjust to fit each breakpoint. For example, a large window can have two panes, while an extra-large window can have three.
 
@@ -97,13 +97,13 @@ For example:
 - On mobile, the navigation rail is collapsed by default
 - On an expanded device, the navigation rail can be open by default, revealing more actions and features
 
-![Email app layouts in compact and expanded windows.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmp3zwt8a-05.png?alt=media>) — 2704×1324, `just m3-spec-images foundations/layout/breakpoints` → `.m3-spec-cache/images/foundations/layout/breakpoints/overview-5.png`
+![Email app layouts in compact and expanded windows.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmp3zwt8a-05.png?alt=media>) — 2704×1324, `just m3-spec-images foundations/layout/breakpoints` → `.m3-spec-cache/images/foundations/layout/breakpoints/overview-3.png`
 
 A product’s navigation rail can be revealed in an expanded layout
 
 The same can be applied to [panes](scaffold.md#panes). Larger layouts can simultaneously display an inbox pane and a pane containing a selected conversation. Additional space doesn’t just mean making the same thing bigger.
 
-![Messaging app layouts in compact and expanded windows.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmp3zxlki-06.png?alt=media>) — 2704×1324, `just m3-spec-images foundations/layout/breakpoints` → `.m3-spec-cache/images/foundations/layout/breakpoints/overview-6.png`
+![Messaging app layouts in compact and expanded windows.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmp3zxlki-06.png?alt=media>) — 2704×1324, `just m3-spec-images foundations/layout/breakpoints` → `.m3-spec-cache/images/foundations/layout/breakpoints/overview-4.png`
 
 An expanded layout for a messaging app reveals a second pane with the selected conversation
 
@@ -115,7 +115,7 @@ When dividing a screen into layout panes, consider the breakpoint:
 - Expanded and large breakpoints: Two panes are recommended
 - Extra-large breakpoints: Consider using three panes
 
-![A compact and medium window have a single pane. A larger window has 2 panes.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmp3zyjaf-07.png?alt=media>) — 2704×2384, `just m3-spec-images foundations/layout/breakpoints` → `.m3-spec-cache/images/foundations/layout/breakpoints/overview-7.png`
+![A compact and medium window have a single pane. A larger window has 2 panes.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmp3zyjaf-07.png?alt=media>) — 2704×2384, `just m3-spec-images foundations/layout/breakpoints` → `.m3-spec-cache/images/foundations/layout/breakpoints/overview-5.png`
 
 Compact and medium breakpoints should use a single pane, while larger breakpoints can use two
 
@@ -123,11 +123,11 @@ At medium breakpoints, two panes are useful when they contain low-density conten
 
 Don’t use two panes in medium layouts with high information density, as it can reduce usability.
 
-![Medium window with 2 panes with low-density content: an email setting menu and a list of setting switches.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmwl650ga-08.png?alt=media>) — 2704×2300, `just m3-spec-images foundations/layout/breakpoints` → `.m3-spec-cache/images/foundations/layout/breakpoints/overview-8.png`
+![Medium window with 2 panes with low-density content: an email setting menu and a list of setting switches.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmwl650ga-08.png?alt=media>) — 2704×2300, `just m3-spec-images foundations/layout/breakpoints` → `.m3-spec-cache/images/foundations/layout/breakpoints/overview-6.png`
 
 A settings view with low-density content and quick actions is a good use of two panes in a medium layout
 
-![Video app in a medium window has 1 pane in portrait layout and 2 in landscape.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmwl67fop-09.png?alt=media>) — 4096×2184, `just m3-spec-images foundations/layout/breakpoints` → `.m3-spec-cache/images/foundations/layout/breakpoints/overview-9.png`
+![Video app in a medium window has 1 pane in portrait layout and 2 in landscape.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmwl67fop-09.png?alt=media>) — 4096×2184, `just m3-spec-images foundations/layout/breakpoints` → `.m3-spec-cache/images/foundations/layout/breakpoints/overview-7.png`
 
 Rotating a device often changes the breakpoint. A layout can have two panes in landscape orientation, and one pane in portrait.
 
@@ -138,7 +138,7 @@ Single-pane layouts can focus attention on one action or view, creating a distra
 - Video calls
 - Creative applications
 
-![Video app in a single-pane landscape layout at an expanded breakpoint.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmp401fhs-10.png?alt=media>) — 2704×1924, `just m3-spec-images foundations/layout/breakpoints` → `.m3-spec-cache/images/foundations/layout/breakpoints/overview-10.png`
+![Video app in a single-pane landscape layout at an expanded breakpoint.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmp401fhs-10.png?alt=media>) — 2704×1924, `just m3-spec-images foundations/layout/breakpoints` → `.m3-spec-cache/images/foundations/layout/breakpoints/overview-8.png`
 
 Consider using an immersive single-pane layout for video calls
 
@@ -157,7 +157,7 @@ Resizing can highlight imagery and improve text readability. This type of adapta
 
 Across all breakpoints, adjust margins and type styles to keep text between 40–60 characters per line.
 
-![2 cards in compact and medium layouts. The image and text are rearranged and resized to be more legible in the medium layout.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmp402bv2-11.png?alt=media>) — 2704×1200, `just m3-spec-images foundations/layout/breakpoints` → `.m3-spec-cache/images/foundations/layout/breakpoints/overview-11.png`
+![2 cards in compact and medium layouts. The image and text are rearranged and resized to be more legible in the medium layout.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmp402bv2-11.png?alt=media>) — 2704×1200, `just m3-spec-images foundations/layout/breakpoints` → `.m3-spec-cache/images/foundations/layout/breakpoints/overview-9.png`
 
 A small card in a compact layout can be resized larger in a medium or expanded layout
 
@@ -175,13 +175,13 @@ Consider:
 
 Internal elements can be anchored to the left, right, or center as a parent container scales. Internal elements can also maintain fixed positions, such as a floating action button (FAB) in a navigation rail.
 
-![Comparison of compact and medium breakpoints with tabs anchored to the middle of each layout.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmp40fx5f-12.png?alt=media>) — 2704×1200, `just m3-spec-images foundations/layout/breakpoints` → `.m3-spec-cache/images/foundations/layout/breakpoints/overview-12.png`
+![Comparison of compact and medium breakpoints with tabs anchored to the middle of each layout.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmp40fx5f-12.png?alt=media>) — 2704×1200, `just m3-spec-images foundations/layout/breakpoints` → `.m3-spec-cache/images/foundations/layout/breakpoints/overview-10.png`
 
 Tabs can remain anchored to the middle of a layout at both compact and medium breakpoints
 
 In the case of a button, the icon and text label within the button container can remain anchored to each other, staying centered as the button container scales horizontally.
 
-![Label text remains the same size and centered as button size increases.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmp40h750-13.png?alt=media>) — 1352×600, `just m3-spec-images foundations/layout/breakpoints` → `.m3-spec-cache/images/foundations/layout/breakpoints/overview-13.png`
+![Label text remains the same size and centered as button size increases.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmp40h750-13.png?alt=media>) — 1352×600, `just m3-spec-images foundations/layout/breakpoints` → `.m3-spec-cache/images/foundations/layout/breakpoints/overview-11.png`
 
 Button icons and label text can remain anchored to each other no matter the width
 
@@ -191,7 +191,7 @@ As a layout changes across breakpoints, components with similar functions can al
 
 For example, a bottom navigation bar in a compact layout can be swapped with a navigation rail in a medium layout.
 
-![A compact layout’s navigation bar becomes a navigation rail in an expanded layout.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmp40iha0-14.png?alt=media>) — 2704×1200, `just m3-spec-images foundations/layout/breakpoints` → `.m3-spec-cache/images/foundations/layout/breakpoints/overview-14.png`
+![A compact layout’s navigation bar becomes a navigation rail in an expanded layout.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmp40iha0-14.png?alt=media>) — 2704×1200, `just m3-spec-images foundations/layout/breakpoints` → `.m3-spec-cache/images/foundations/layout/breakpoints/overview-12.png`
 
 **Do**
 
@@ -206,13 +206,13 @@ Use caution when swapping components. Make sure:
 
 Don’t swap a button for a chip. Be careful when changing between list items and cards.
 
-![A compact layout’s navigation rail expands in an extra-large layout.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmp40ja5v-15.png?alt=media>) — 2704×1200, `just m3-spec-images foundations/layout/breakpoints` → `.m3-spec-cache/images/foundations/layout/breakpoints/overview-15.png`
+![A compact layout’s navigation rail expands in an extra-large layout.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmp40ja5v-15.png?alt=media>) — 2704×1200, `just m3-spec-images foundations/layout/breakpoints` → `.m3-spec-cache/images/foundations/layout/breakpoints/overview-13.png`
 
 **Do**
 
 A collapsed navigation rail in medium or expanded layouts can become an expanded navigation rail in large or extra-large layouts
 
-![A button is swapped out for a menu in a food delivery app.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmp4067x5-16.png?alt=media>) — 2048×1000, `just m3-spec-images foundations/layout/breakpoints` → `.m3-spec-cache/images/foundations/layout/breakpoints/overview-16.png`
+![A button is swapped out for a menu in a food delivery app.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmp4067x5-16.png?alt=media>) — 2048×1000, `just m3-spec-images foundations/layout/breakpoints` → `.m3-spec-cache/images/foundations/layout/breakpoints/overview-14.png`
 
 **Don't**
 
@@ -377,7 +377,7 @@ Medium breakpoint ergonomic regions:
 
 Layouts for expanded [breakpoints](breakpoints.md) are for **screen widths from 840dp to 1199dp.**
 
-![Supporting pane layout of a video app. The large, primary pane has the video, title, and actions. The secondary pane has queued videos.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmp41hvbo-01.png?alt=media>) — 4096×1848, `just m3-spec-images foundations/layout/breakpoints` → `.m3-spec-cache/images/foundations/layout/breakpoints/expanded-1.png`
+![Supporting pane layout of a video app. The large, primary pane has the video, title, and actions. The secondary pane has queued videos.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmxngl37q-01.png?alt=media>) — 4096×1848, `just m3-spec-images foundations/layout/breakpoints` → `.m3-spec-cache/images/foundations/layout/breakpoints/expanded-1.png`
 
 Two-pane layouts are often best for expanded breakpoints
 
@@ -404,15 +404,15 @@ A two-pane layout is often best for expanded breakpoints. However, a single-pane
 
 At an expanded breakpoint, reserve single-pane layouts for information-dense content
 
-When using a [fixed-and-flexible](scaffold.md#panes) layout, the fixed pane should have a width of 360dp by default.
+When using a [fixed-and-flexible](https://carbon.corp.google.com/m3/pages/scaffold/panes#92371c3b-587d-4c6f-8105-05b69dcec81a) layout, the fixed pane should have a width of 360dp by default.
 
-Video: A 2-pane layout at an expanded breakpoint. The fixed pane starts at 360dp, then expands to a single-pane layout. — 2704×1200, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmp41knzh-GM3_Applaying%20Layout_Understanding_Part_10_IA_v01.mp4?alt=media>
+Video: A 2-pane layout at an expanded breakpoint. The fixed pane starts at 360dp, then expands to a single-pane layout. — 2704×1200, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmxngqmjk-GM3%20-%20Applaying%20Layout%20-%20Undestanding%20Part%2010%20-%20v02%20(1).mp4?alt=media>
 
 In a fixed-and-flexible layout, the fixed pane is 360dp by default
 
 A [split-pane layout](scaffold.md#panes) uses two flexible panes and visually centers the spacer by default.
 
-Video: A nav rail and a pane fill 50% of the window. A second pane fills the remaining 50%. — 2704×796, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmp41lyj0-ly7433ph-GM3-Styles-Foundations-Layout-ApplyingLayout-2-v01.mp4?alt=media>
+Video: A nav rail and a pane fill 50% of the window. A second pane fills the remaining 50%. — 2704×796, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmxngtcqo-ly7433ph-GM3-Styles-Foundations-Layout-ApplyingLayout-2-v01%20(1).mp4?alt=media>
 
 The navigation and first pane are 50% of the window width to keep the spacer visually centered
 
@@ -436,7 +436,7 @@ An expanded layout will need to transition dynamically to a compact or medium la
 - Multi-window mode is initiated
 - A free-form window is resized
 
-Video: Email app moves from 2-pane expanded layout to medium to 1-pane small layout. — 2704×1792, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmp41ofdd-GM3_Applaying%20Layout_Expanded_07_IA_v01.mp4?alt=media>
+Video: Email app moves from 2-pane expanded layout to medium to 1-pane small layout. — 2704×1792, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmxngwyz6-GM3_Applaying%20Layout_Expanded_07_IA_v01%20(2).mp4?alt=media>
 
 Consider how an expanded layout should change at medium and compact breakpoints
 
@@ -447,7 +447,7 @@ These breakpoints are most useful for creating web experiences tailored to lapto
 - Layouts for large [breakpoints](breakpoints.md) are for screen widths **from 1200dp to 1599dp**
 - Layouts for extra-large breakpoints are for screen widths of **1600dp and larger**
 
-![Large window with a video app in 2 pane layout.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmp41v09e-01.png?alt=media>) — 4096×2184, `just m3-spec-images foundations/layout/breakpoints` → `.m3-spec-cache/images/foundations/layout/breakpoints/large-extra-large-1.png`
+![Large window with a video app in 2 pane layout.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmxngmb61-01.png?alt=media>) — 4096×2184, `just m3-spec-images foundations/layout/breakpoints` → `.m3-spec-cache/images/foundations/layout/breakpoints/large-extra-large-1.png`
 
 A two-pane layout is recommended for large and extra-large breakpoints
 

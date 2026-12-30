@@ -7,7 +7,7 @@ This is a copy. The official page wins wherever this copy differs. Official page
 - Guidelines: <https://m3.material.io/components/buttons/guidelines>
 - Accessibility: <https://m3.material.io/components/buttons/accessibility>
 
-Material Design 3 content by Google LLC, from the official pages above, under CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>). Modified: converted to Markdown, without the site's chrome, images and baseline content, and with token values from tproc's store at its release ⟨2026-12-01_23-50-07⟩. This project isn't affiliated with, sponsored by or endorsed by Google. Page release 2026-12-01_23-50-07, pulled on 2026-12-03.
+Material Design 3 content by Google LLC, from the official pages above, under CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>). Modified: converted to Markdown, without the site's chrome, images and baseline content, and with token values from tproc's store at its release ⟨2026-12-01_23-50-07⟩. This project isn't affiliated with, sponsored by or endorsed by Google. Page release 2026-12-17_12-20-16, pulled on 2026-12-30.
 
 Left out of this copy:
 
@@ -28,7 +28,7 @@ Left out of this copy:
 
 1. Elevated button
 2. Filled button
-3. Filled tonal button
+3. Tonal button
 4. Outlined button
 5. Text button
 
@@ -751,7 +751,7 @@ A: Default button; B: Toggle (unselected); C: Toggle (selected) for five button 
 
 1. Elevated button
 2. Filled button
-3. Filled tonal button
+3. Tonal button
 4. Outlined button
 5. Text button
 
@@ -928,7 +928,7 @@ Filled buttons can be responsive to the layout grid and help emphasize main acti
 
 The **tonal** button style is useful in contexts where a lower-priority button requires slightly more emphasis than an outline would give, such as **Next** in an onboarding flow. Tonal buttons use the secondary color mapping.
 
-![Shopping app with 2 tonal-style filled buttons.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmm0gmxc-30.png?alt=media>) — 1352×600, `just m3-spec-images components/buttons` → `.m3-spec-cache/images/components/buttons/guidelines-28.png`
+![Shopping app with 2 tonal buttons.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmm0gmxc-30.png?alt=media>) — 1352×600, `just m3-spec-images components/buttons` → `.m3-spec-cache/images/components/buttons/guidelines-28.png`
 
 The tonal style has less emphasis than filled or emphasis
 

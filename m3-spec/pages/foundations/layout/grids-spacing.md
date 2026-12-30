@@ -7,7 +7,7 @@ This is a copy. The official page wins wherever this copy differs. Official page
 - Spacing: <https://m3.material.io/foundations/layout/grids-spacing/spacing>
 - Density: <https://m3.material.io/foundations/layout/grids-spacing/density>
 
-Material Design 3 content by Google LLC, from the official pages above, under CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>). Modified: converted to Markdown, without the site's chrome, images and baseline content, and with token values from tproc's store at its release ⟨2026-12-01_23-50-07⟩. This project isn't affiliated with, sponsored by or endorsed by Google. Page release 2026-11-19_06-20-01, pulled on 2026-12-02.
+Material Design 3 content by Google LLC, from the official pages above, under CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>). Modified: converted to Markdown, without the site's chrome, images and baseline content, and with token values from tproc's store at its release ⟨2026-12-01_23-50-07⟩. This project isn't affiliated with, sponsored by or endorsed by Google. Page release 2026-12-17_12-20-16, pulled on 2026-12-30.
 
 Grids and spacing organize content and actions for any layout
 
@@ -124,7 +124,7 @@ Bar and safety rulers align to the edges of a screen’s usable space, providing
 
 The title ruler creates consistency for the screen’s title, aligning the text, icons, and other components in an app bar.
 
-![1 mobile and 1 desktop UI showing title rulers.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmp574ab3-11-key02%20-%20TO%20PUBLISH.png?alt=media>) — 1352×600, `just m3-spec-images foundations/layout/grids-spacing` → `.m3-spec-cache/images/foundations/layout/grids-spacing/grids-9.png`
+Video: 1 mobile and 1 desktop UI showing title rulers. — 1352×600, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmxnidymt-Gm3%20-%20Layout%20-%20Grid%20%26%20Spacing%2011%20-%20IA%20-v01.mp4?alt=media>
 
 The title ruler aligns with the title in an app bar
 
@@ -135,7 +135,7 @@ Use content rulers to align and anchor key content, such as headlines and [carou
 - First content ruler: Emphasizes major blocks like hero images, headlines, or primary components
 - Secondary rulers: Determine where supplementary text or actions begin
 
-![1 mobile and 1 desktop UI showing content rulers.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmp575wo3-12-key02%20-%20TO%20PUBLISH.png?alt=media>) — 1352×600, `just m3-spec-images foundations/layout/grids-spacing` → `.m3-spec-cache/images/foundations/layout/grids-spacing/grids-10.png`
+Video: 1 mobile and 1 desktop UI showing content rulers. — 1352×600, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmxnifjnf-Gm3%20-%20Layout%20-%20Grid%20%26%20Spacing%2012%20-%20IA%20-v02.mp4?alt=media>
 
 Content rulers offer flexible alignment options to help create a consistent layout across a product
 
@@ -155,7 +155,7 @@ Margin rulers can adjust to create more or less negative space
 
 Rulers can also be used to create more immersive experiences. For example, a photo grid can take the full width of the screen, while components like [search](../../components/search.md#overview) use wider margins.
 
-![Mobile UI for a photo app showing a full-width image grid and a search bar with wide margins.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmp579mwo-15.png?alt=media>) — 1352×800, `just m3-spec-images foundations/layout/grids-spacing` → `.m3-spec-cache/images/foundations/layout/grids-spacing/grids-11.png`
+![Mobile UI for a photo app showing a full-width image grid and a search bar with wide margins.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmp579mwo-15.png?alt=media>) — 1352×800, `just m3-spec-images foundations/layout/grids-spacing` → `.m3-spec-cache/images/foundations/layout/grids-spacing/grids-9.png`
 
 Rulers allow components and media to use different margin widths
 
@@ -352,7 +352,7 @@ To ensure density settings can be easily reverted, settings interactions must us
 
 Don't scale layouts below 48x48dp by default.
 
-Video: A density menu with large, medium, and small options to customize the screen layout of a table on desktop. — 2048×1038, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm7fb8wiw-GM3_Expressive_Density_12a_IA_v03.mp4?alt=media>
+Video: A density menu with large, medium, and small options to customize the screen layout of a table on desktop. — 2048×1038, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmxnic7lk-Gm3%20-%20Layout%20-%20Density%20-%20IA%20-v02.mp4?alt=media>
 
 People can opt in to dense layouts in settings
 

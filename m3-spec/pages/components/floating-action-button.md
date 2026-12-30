@@ -7,7 +7,7 @@ This is a copy. The official page wins wherever this copy differs. Official page
 - Guidelines: <https://m3.material.io/components/floating-action-button/guidelines>
 - Accessibility: <https://m3.material.io/components/floating-action-button/accessibility>
 
-Material Design 3 content by Google LLC, from the official pages above, under CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>). Modified: converted to Markdown, without the site's chrome, images and baseline content, and with token values from tproc's store at its release ⟨2026-12-01_23-50-07⟩. This project isn't affiliated with, sponsored by or endorsed by Google. Page release 2026-12-01_23-50-07, pulled on 2026-12-03.
+Material Design 3 content by Google LLC, from the official pages above, under CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>). Modified: converted to Markdown, without the site's chrome, images and baseline content, and with token values from tproc's store at its release ⟨2026-12-01_23-50-07⟩. This project isn't affiliated with, sponsored by or endorsed by Google. Page release 2026-12-17_12-20-16, pulled on 2026-12-30.
 
 Left out of this copy:
 
@@ -330,7 +330,7 @@ Large FAB padding measurements
 
 ## Guidelines
 
-![3 screens with various FAB sizes.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmkapod2e-01.png?alt=media>) — 2048×600, `just m3-spec-images components/floating-action-button` → `.m3-spec-cache/images/components/floating-action-button/guidelines-1.png`
+![3 screens with various FAB sizes.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmx6oa0a3-01.png?alt=media>) — 2048×600, `just m3-spec-images components/floating-action-button` → `.m3-spec-cache/images/components/floating-action-button/guidelines-1.png`
 
 FABs have multiple sizes that scale with the breakpoint
 
@@ -339,7 +339,7 @@ FABs have multiple sizes that scale with the breakpoint
 Use a FAB for the most important action on a screen; it appears in front of all other content.  
 The FAB can be aligned left, center, or right. It can be positioned above the navigation bar, or nested within it.
 
-![A Compose FAB is positioned above a nav bar on a mobile email inbox.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmkapp0w4-02.png?alt=media>) — 1352×600, `just m3-spec-images components/floating-action-button` → `.m3-spec-cache/images/components/floating-action-button/guidelines-2.png`
+![A Compose FAB is positioned above a nav bar on a mobile email inbox.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmx6oa5x4-02.png?alt=media>) — 1352×600, `just m3-spec-images components/floating-action-button` → `.m3-spec-cache/images/components/floating-action-button/guidelines-2.png`
 
 FABs can use dynamic color
 
@@ -489,7 +489,7 @@ FABs can morph to launch related actions. When a screen changes its layout, the 
 **Reappearance**  
 The FAB should only reappear if it's relevant to the new screen. It should reappear in the same position, if possible.
 
-Video: FAB appearing from the bottom of the screen, moving to a position above the navigation bar. — 1352×714, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0e6834q-FAB-A.mp4?alt=media>
+Video: FAB appearing from the bottom of the screen, moving to a position above the navigation bar. — 1352×714, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmx6p42wm-GM3%20-%20Button%20FAB%20-%20Guidelines-%2019%20-%20V02.mp4?alt=media>
 
 FAB animating on screen
 
@@ -499,7 +499,7 @@ The FAB can expand and adapt to any shape using a container transform transition
 The FAB can also transition into a FAB menu.  
 [More on FAB menus](fab-menu.md)
 
-Video: Compose FAB expands to container size, opening a draft email screen. — 1352×1338, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm1l6g0wn-FAB-B-1.mp4?alt=media>
+Video: Compose FAB expands to container size, opening a draft email screen. — 1352×1338, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmx6pifj3-GM3%20-%20Button%20FAB%20-%20Guidelines-%2020%20-%20V02.mp4?alt=media>
 
 FABs can expand and adapt to any shape
 
@@ -508,7 +508,7 @@ FABs can expand and adapt to any shape
 FABs remain in place on scroll.  
 Extended FABs can collapse into a FAB on scroll and expand on reaching the bottom of the view.
 
-Video: Extended FAB collapsed into a FAB when scrolling on the page. — 1352×820, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm1l6g857-FAB-C_1.mp4?alt=media>
+Video: Extended FAB collapsed into a FAB when scrolling on the page. — 1352×820, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmx6p5bok-GM3%20-%20Button%20FAB%20-%20Guidelines-%2021%20-%20V02.mp4?alt=media>
 
 FABs stay in place above a scrolling background
 
@@ -516,7 +516,7 @@ FABs stay in place above a scrolling background
 
 When tabs are present, the FAB should briefly disappear, then reappear when the new content moves into place. This shows that the FAB is not connected to any particular tab.
 
-Video: FAB blinks away and reappears with new screen content. — 1352×656, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmd8w19ca-GM3_Expressive_FAB_Guidelines_FAB-D_v02.mp4?alt=media>
+Video: FAB blinks away and reappears with new screen content. — 1352×656, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmx6p5ui9-GM3%20-%20Button%20FAB%20-%20Guidelines-%2022%20-%20V02.mp4?alt=media>
 
 **Do**
 
@@ -524,7 +524,7 @@ The FAB should disappear and reappear when switching pages
 
 Don't animate the FAB with body content.
 
-Video: FAB moves horizontally when scrolling between tabs. — 1352×656, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmd8w1k06-GM3_Expressive_FAB_Guidelines_FAB-E_v02.mp4?alt=media>
+Video: FAB moves horizontally when scrolling between tabs. — 1352×656, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmx6p6ltp-GM3%20-%20Button%20FAB%20-%20Guidelines-%2023%20-%20V02.mp4?alt=media>
 
 **Don't**
 

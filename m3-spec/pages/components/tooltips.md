@@ -7,7 +7,7 @@ This is a copy. The official page wins wherever this copy differs. Official page
 - Guidelines: <https://m3.material.io/components/tooltips/guidelines>
 - Accessibility: <https://m3.material.io/components/tooltips/accessibility>
 
-Material Design 3 content by Google LLC, from the official pages above, under CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>). Modified: converted to Markdown, without the site's chrome, images and baseline content, and with token values from tproc's store at its release ⟨2026-12-01_23-50-07⟩. This project isn't affiliated with, sponsored by or endorsed by Google. Page release 2026-11-19_06-20-01, pulled on 2026-12-02.
+Material Design 3 content by Google LLC, from the official pages above, under CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>). Modified: converted to Markdown, without the site's chrome, images and baseline content, and with token values from tproc's store at its release ⟨2026-12-01_23-50-07⟩. This project isn't affiliated with, sponsored by or endorsed by Google. Page release 2026-12-17_12-20-16, pulled on 2026-12-30.
 
 ## Overview
 
@@ -31,11 +31,11 @@ The status of this component on each platform is on the official page: <https://
 - **Color**: New color mappings and compatibility with [dynamic color](../styles/color/dynamic.md#choosing-a-source)
 - **Shape**: Rich tooltips have more rounded corners
 
-![GM2 rich tooltip.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmjh9u4lo-02.png?alt=media>) — 1004×600, `just m3-spec-images components/tooltips` → `.m3-spec-cache/images/components/tooltips/overview-2.png`
+![M2 rich tooltip.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmjh9u4lo-02.png?alt=media>) — 1004×600, `just m3-spec-images components/tooltips` → `.m3-spec-cache/images/components/tooltips/overview-2.png`
 
 M2: Rich tooltips have slightly rounded corners
 
-![GM3 rich tooltip.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fme6q4dmm-03.png?alt=media>) — 1004×600, `just m3-spec-images components/tooltips` → `.m3-spec-cache/images/components/tooltips/overview-3.png`
+![M3 rich tooltip.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fme6q4dmm-03.png?alt=media>) — 1004×600, `just m3-spec-images components/tooltips` → `.m3-spec-cache/images/components/tooltips/overview-3.png`
 
 M3: Rich tooltips have more rounded corners and support dynamic color
 
@@ -134,7 +134,7 @@ Plain tooltip padding and size measurements
 
 | Attribute | Value |
 | --- | --- |
-| Container height | 24dp |
+| Container height | 24dp min |
 | Padding | 8dp |
 
 ### Rich tooltip
@@ -169,7 +169,7 @@ Rich tooltip padding and size measurements
 | --- | --- |
 | Top padding | 12dp |
 | Bottom padding | 8dp |
-| Left and right padding | 16dp |
+| Leading and trailing padding | 16dp |
 
 #### Rich tooltip configurations
 
@@ -255,7 +255,7 @@ Avoid wrapping text to multiple lines or including many pieces of information
 
 #### Rich tooltip
 
-![4 elements of a rich tooltip.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmk6kierd-10.png?alt=media>) — 2048×636, `just m3-spec-images components/tooltips` → `.m3-spec-cache/images/components/tooltips/guidelines-10.png`
+![4 elements of a rich tooltip.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmx850yfa-10.png?alt=media>) — 2048×636, `just m3-spec-images components/tooltips` → `.m3-spec-cache/images/components/tooltips/guidelines-10.png`
 
 1. Subhead (optional)
 2. Container
@@ -331,7 +331,7 @@ Both plain and rich tooltips disappear 1.5 seconds after navigating away from th
 
 Triggering a new tooltip immediately closes any other open tooltip.
 
-Video: Hovering and moving from a button with a plain tooltip. — 1352×600, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwj9io0m-GM3-Components-ToolTips-Guidelines-1-v01.mp4?alt=media>
+Video: Hovering and moving from a button with a plain tooltip. — 1352×600, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmx854eqx-GM3%20-%20Tooltips%20-%20v1.mp4?alt=media>
 
 Tooltips disappear after a 1.5 second delay when no other element is hovered
 
@@ -373,7 +373,7 @@ People should be able to do the following using assistive technology:
 
 Plain and rich tooltips without required actions should remain on screen long enough for people to receive the information without disrupting their existing flow or task.
 
-Video: A cursor hovers over an icon that identifies it as a star, which remains after moving away. — 1352×600, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm1i00uln-lwj9io0m-GM3-Components-ToolTips-Guidelines-1-v01.mp4?alt=media>
+Video: A cursor hovers over an icon that identifies it as a star, which remains after moving away. — 1352×600, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmx859hvx-GM3%20-%20Tooltips%20-%20v1%20(1).mp4?alt=media>
 
 **Do**
 
@@ -401,7 +401,7 @@ Avoid trapping screen reader and keyboard focus on rich tooltips.
 
 People should be able to move linearly through the rest of the page.
 
-![Different elements of a rich tooltip are given a focus order, moving from parent element to inline link to text button.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmjha0vdq-04.png?alt=media>) — 1352×700, `just m3-spec-images components/tooltips` → `.m3-spec-cache/images/components/tooltips/accessibility-3.png`
+![Different elements of a rich tooltip are given a focus order, moving from parent element to inline link to text button.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmjhffpvg-04.png?alt=media>) — 1352×700, `just m3-spec-images components/tooltips` → `.m3-spec-cache/images/components/tooltips/accessibility-3.png`
 
 1. Parent element
 2. Inline link
