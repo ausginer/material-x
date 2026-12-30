@@ -36,8 +36,8 @@ import {
   textOf,
 } from '../support/spec.ts';
 
-const ORIGIN = 'https://ausginer.github.io';
-const BASE = '/material-x/';
+const ORIGIN = 'https://ydinjs.ausginer.com';
+const BASE = '/';
 
 /** Each page's built document, read once. */
 const documents = new Map(
@@ -228,7 +228,7 @@ describe('SP3: the copy’s text is data', () => {
   });
 
   it('should draw a link or an image only at an http or https address', () => {
-    const page = new URL(`${BASE}spec/components/fixture/`, ORIGIN);
+    const page = new URL(`${BASE}material-x/spec/components/fixture/`, ORIGIN);
     const addressed = findAll(
       fixture,
       (element) =>
@@ -267,10 +267,23 @@ describe('SP3: the copy’s text is data', () => {
     }).toEqual({ text: true, others: [], link: 1, image: 1 });
   });
 
+  it('should draw an image without a size at another address as its alt text, with no picture (repo:RD-282)', () => {
+    expect({
+      paragraphs: findAll(
+        fixture,
+        (element) => element.tagName === 'p' && textOf(element) === 'ten',
+      ).length,
+      pictures: findAll(
+        fixture,
+        ({ tagName }) => tagName === 'picture' || tagName === 'source',
+      ).length,
+    }).toEqual({ paragraphs: 1, pictures: 0 });
+  });
+
   it('should leave out the copy’s comments', async () => {
     const html = await import('node:fs/promises').then(({ readFile }) =>
       readFile(
-        resolve(FIXTURE_DIST, 'spec/components/fixture/index.html'),
+        resolve(FIXTURE_DIST, 'material-x/spec/components/fixture/index.html'),
         'utf8',
       ),
     );
@@ -297,7 +310,7 @@ describe('SP4: links', () => {
     let count = 0;
 
     for (const [address, document] of documents) {
-      const page = new URL(`${BASE}spec/${address}/`, ORIGIN);
+      const page = new URL(`${BASE}material-x/spec/${address}/`, ORIGIN);
 
       for (const link of findAll(
         articleOf(document),
@@ -311,7 +324,10 @@ describe('SP4: links', () => {
         }
 
         count += 1;
-        const path = target.pathname.slice(`${BASE}spec/`.length, -1);
+        const path = target.pathname.slice(
+          `${BASE}material-x/spec/`.length,
+          -1,
+        );
         const fragment = decodeURIComponent(target.hash.slice(1));
 
         if (
@@ -337,7 +353,7 @@ describe('SP4: links', () => {
         [...text.matchAll(MARKDOWN_LINK)].map(async ({ groups }) => {
           const target = new URL(
             groups!['path']!,
-            new URL(`${BASE}spec/${address}.md`, ORIGIN),
+            new URL(`${BASE}material-x/spec/${address}.md`, ORIGIN),
           );
           const file = resolve(
             DIST,
@@ -1362,7 +1378,7 @@ describe("#1079: a table's first column", () => {
   /** The spec page of `address` at `width`, with its fonts loaded. */
   async function openSpec(address: string, width: number): Promise<Page> {
     const page = await openPage(browser, { viewport: { width, height: 900 } });
-    await page.goto(`${server.url}spec/${address}/`);
+    await page.goto(`${server.url}material-x/spec/${address}/`);
     await waitForFonts(page);
 
     return page;

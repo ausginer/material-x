@@ -42,15 +42,23 @@ export type SectionPage = Readonly<{
 /** The page of each destination, the rail's FAB's, and `/api/`. */
 export const SECTION_PAGES: readonly SectionPage[] = [
   {
-    path: '',
+    path: 'material-x/',
     title: 'Material X',
     heading: 'Material 3 Expressive, as web components.',
     section: 'home',
   },
-  { path: 'components/', title: 'Components', section: 'components' },
-  { path: 'spec/', title: 'Spec', section: 'spec' },
+  {
+    path: 'material-x/components/',
+    title: 'Components',
+    section: 'components',
+  },
+  { path: 'material-x/spec/', title: 'Spec', section: 'spec' },
   { path: 'roadmap/', title: 'Roadmap', section: 'roadmap' },
-  { path: 'get-started/', title: 'Get started', section: 'get-started' },
+  {
+    path: 'material-x/get-started/',
+    title: 'Get started',
+    section: 'get-started',
+  },
   { path: 'api/', title: 'API reference', section: 'api' },
 ];
 
@@ -205,12 +213,28 @@ export async function openPicker(page: Page): Promise<void> {
   );
 }
 
+/**
+ * Whether a build's file is the redirect of an old address, or of `/`
+ * (`repo:RD-276`), and not a page of the site. No page of Material X takes the
+ * paths `roadmap`, `api` and `storybook`.
+ */
+export function isRedirect(path: string): boolean {
+  return /^(?:index\.html$|(?:components|spec|get-started|material-x\/(?:roadmap|api|storybook))\/)/u.test(
+    path,
+  );
+}
+
 /** Every page that the build writes, by its path under the output. */
 export async function listPages(): Promise<string[]> {
   const entries = await readdir(DIST, { recursive: true });
 
   return entries
-    .filter((entry) => entry.endsWith('.html') && !entry.startsWith('pagefind'))
+    .filter(
+      (entry) =>
+        entry.endsWith('.html') &&
+        !entry.startsWith('pagefind') &&
+        !isRedirect(entry),
+    )
     .sort();
 }
 

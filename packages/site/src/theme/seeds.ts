@@ -37,7 +37,14 @@ export const STARTING_VARIANT = 'tonal-spot';
 /** The `localStorage` key of the picked theme. */
 export const THEME_KEY = 'mx-site-theme';
 
-/** The key of a scheme in the generated schemes. */
-export function schemeKey(seed: string, variant: string): string {
-  return `${seed}/${variant}`;
+/** The id of the style element that holds the picked theme's colors. */
+export const PICKED_THEME_ID = 'picked-theme';
+
+/** The key of a project's scheme in the generated schemes. */
+export function schemeKey(
+  project: string,
+  seed: string,
+  variant: string,
+): string {
+  return `${project}/${seed}/${variant}`;
 }

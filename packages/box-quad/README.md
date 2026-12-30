@@ -118,7 +118,7 @@ The floor stays for the whole 1.x line. A higher floor comes only with a new maj
 
 ## API reference
 
-<https://ausginer.github.io/material-x/api/box-quad/>
+<https://ydinjs.ausginer.com/api/box-quad/>
 
 ## License
 

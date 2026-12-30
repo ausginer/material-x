@@ -26,6 +26,8 @@ export type CarouselOptions = Readonly<{
   height?: number;
   largeMaxWidth?: number;
   dir?: 'ltr' | 'rtl';
+  /** The CSS `zoom` of an element around the carousel. */
+  zoom?: number;
 }>;
 
 export type CarouselFixture = Readonly<{
@@ -65,6 +67,7 @@ export async function createCarousel({
   height = 200,
   largeMaxWidth,
   dir,
+  zoom,
 }: CarouselOptions = {}): Promise<CarouselFixture> {
   const carousel = document.createElement('mx-carousel');
   carousel.setAttribute('aria-label', 'Places');
@@ -84,7 +87,16 @@ export async function createCarousel({
 
   const items = tags.map((tag, index) => createItem(tag, `Place ${index + 1}`));
   carousel.append(...items);
-  document.body.append(carousel);
+
+  if (zoom === undefined) {
+    document.body.append(carousel);
+  } else {
+    const frame = document.createElement('div');
+    frame.style.zoom = String(zoom);
+    frame.append(carousel);
+    document.body.append(frame);
+  }
+
   await arranged();
 
   return { carousel, items };

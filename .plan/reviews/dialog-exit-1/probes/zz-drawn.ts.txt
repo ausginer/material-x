@@ -1,0 +1,6 @@
+import { capture } from '../browser.ts';
+/** The color drawn at the center of the window. */
+export async function drawn(_: HTMLElement): Promise<number[]> {
+  const m = document.createElement('div'); m.style.cssText = 'position:fixed;inset:0;margin:auto;width:20px;height:20px;pointer-events:none'; document.body.append(m);
+  const { data, width, height } = await capture(m); m.remove(); const i = (Math.floor(height / 2) * width + Math.floor(width / 2)) * 4; return [...data.subarray(i, i + 3)];
+}

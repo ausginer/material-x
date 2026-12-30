@@ -1,0 +1,107 @@
+import { internals } from '@ydinjs/core/element.js';
+import { it } from 'vitest';
+import { server, userEvent } from 'vitest/browser';
+import '../src/select/select.ts';
+import '../src/select/option.ts';
+import { nextFrame, nextPaint, slotChanged } from './browser.ts';
+import { createWrapper } from './wrapper.fixtures.ts';
+import { createTab, indicatorOf } from './tabs/tabs.fixtures.ts';
+
+const say = (name: string, value: unknown) => { const e = new Error('PROBE ' + server.browser + ' ' + name + ' ' + JSON.stringify(value)); e.stack = e.message; throw e; };
+const motions = (item: HTMLElement) => indicatorOf(item).getAnimations().flatMap((a) => (a.effect as KeyframeEffect).getKeyframes().map((k) => String(k.transform)));
+const sel = (item: HTMLElement, on = true) => { item.toggleAttribute('selected', on); };
+const bars = async (kind: 'tabs' | 'link-tabs', second = false) => {
+  const c = (slot: string) => '<mx-' + kind + ' style="inline-size: 800px">' + slot + '</mx-' + kind + '>';
+  const { wrapper, root } = createWrapper(c('<slot></slot>') + c('<slot name="other"></slot>'));
+  const items = ['One', 'Two', 'Three'].map((l) => createTab(kind, l));
+  sel(items[0]!);
+  const others = second ? ['P', 'Q'].map((l) => { const t = createTab(kind, l); t.slot = 'other'; return t; }) : [];
+  if (second) sel(others[0]!);
+  wrapper.append(...items, ...others);
+  await nextPaint(); await nextPaint();
+  return { wrapper, root, items, others };
+};
+
+for (const kind of ['tabs', 'link-tabs'] as const) {
+  it('T ' + kind, async () => {
+    const out: Record<string, unknown> = {};
+    {
+      const { items } = await bars(kind);
+      sel(items[0]!, false); sel(items[2]!);
+      out['control, both stay'] = motions(items[2]!);
+    }
+    for (const second of [false, true]) {
+      const { items } = await bars(kind, second);
+      sel(items[0]!, false);
+      items[2]!.slot = 'other';
+      sel(items[2]!);
+      out['selected tab itself left by slot, second bar ' + (second ? 'has a selected tab' : 'is empty')] = motions(items[2]!);
+      await nextFrame();
+      out['the same, a frame later ' + second] = motions(items[2]!);
+    }
+    for (const how of ['slot', 'div', 'remove'] as const) {
+      const { items } = await bars(kind);
+      sel(items[0]!, false); sel(items[1]!);
+      await nextFrame();
+      const running = motions(items[1]!).length;
+      sel(items[1]!, false); sel(items[2]!);
+      if (how === 'slot') items[2]!.slot = 'other';
+      else if (how === 'div') { const d = document.createElement('div'); document.body.append(d); d.append(items[2]!); }
+      else items[2]!.remove();
+      sel(items[1]!);
+      const now = motions(items[1]!).length;
+      await nextFrame();
+      out['running motion, former tab left by ' + how] = { running, now, later: motions(items[1]!).length };
+    }
+    {
+      const { items } = await bars(kind);
+      items[0]!.slot = 'other'; items[0]!.slot = '';
+      sel(items[0]!, false); sel(items[2]!);
+      out['former left by slot and came back'] = motions(items[2]!);
+    }
+    say('T ' + kind, out);
+  });
+}
+
+const rng = (seed: number) => () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
+
+it('S sequences', async () => {
+  const bad: unknown[] = []; let ends = { active: 0, none: 0 };
+  for (let n = 0; n < 60; n++) {
+    const r = rng(n + 1);
+    document.body.innerHTML = '<mx-select id="a" value="x"><mx-option id="x" value="x">Xx</mx-option><mx-option value="y">Yy</mx-option></mx-select><mx-select id="b"><mx-option value="p">P</mx-option></mx-select><mx-select id="c"></mx-select><div id="d"></div>';
+    await nextFrame();
+    const g = (s: string) => document.querySelector<HTMLElement>(s)!;
+    const a = g('#a'), x = g('#x');
+    a.focus(); await userEvent.keyboard('{ArrowDown}');
+    const ops: string[] = [];
+    const steps = 1 + Math.floor(r() * 5);
+    for (let i = 0; i < steps; i++) {
+      const where = ['#a', '#b', '#c', '#d', '#a', 'slot'][Math.floor(r() * 6)]!;
+      const first = r() < 0.5;
+      if (where === 'slot') { x.slot = x.slot ? '' : 'label'; ops.push('slot=' + x.slot); }
+      else { if (first) g(where).prepend(x); else g(where).append(x); ops.push(where + (first ? ' first' : ' last')); }
+    }
+    await slotChanged(); await nextFrame();
+    const state = [...document.querySelectorAll('mx-option')].filter((o) => o.matches(':state(active)'));
+    const d = internals(a as never).ariaActiveDescendantElement as Element | null;
+    if (state.length > 1 || (state[0] ?? null) !== (d ?? null)) bad.push({ ops, state: state.map((o) => o.id), d: d?.id ?? null, open: a.matches(':state(open)') });
+    if (d) ends.active++; else ends.none++;
+  }
+  say('S sequences', { bad, ends });
+});
+
+it('S after the return', async () => {
+  document.body.innerHTML = '<mx-select id="a" value="x"><mx-option id="x" value="x">Xx</mx-option><mx-option id="y" value="y">Yy</mx-option></mx-select><mx-select id="b"></mx-select>';
+  await nextFrame();
+  const g = (s: string) => document.querySelector<HTMLElement>(s)!;
+  const read = () => [[...document.querySelectorAll('mx-option')].filter((o) => o.matches(':state(active)')).map((o) => o.id), (internals(g('#a') as never).ariaActiveDescendantElement as Element | null)?.id ?? null];
+  g('#a').focus(); await userEvent.keyboard('{ArrowDown}');
+  g('#b').append(g('#x')); g('#a').prepend(g('#x'));
+  await nextFrame();
+  const back = read();
+  await userEvent.keyboard('{ArrowDown}'); const moved = read();
+  await userEvent.keyboard('{ArrowUp}'); const up = read();
+  await userEvent.keyboard('{Escape}'); await nextFrame(); const closed = read();
+  say('S after the return', { back, moved, up, closed });
+});

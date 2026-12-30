@@ -3,7 +3,7 @@ import { createServer, type Server } from 'node:http';
 import { extname, join, normalize } from 'node:path';
 import { setTimeout } from 'node:timers/promises';
 
-const BASE = '/material-x/';
+const BASE = '/';
 
 const TYPES: Readonly<Record<string, string>> = {
   '.css': 'text/css',

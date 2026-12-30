@@ -52,7 +52,7 @@ const config: StorybookConfig = {
   },
   viteFinal(viteConfig, { configType }) {
     if (configType === 'PRODUCTION') {
-      viteConfig.base = '/material-x/storybook/';
+      viteConfig.base = '/storybook/';
     }
 
     // The Vite config is rooted in `packages/material-x`, but stories in other

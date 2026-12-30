@@ -1,0 +1,222 @@
+Readings for #819, on 2026-12-29 and 2026-12-30, in the development container.
+Base: main at 413bec902. Chromium 158.0.8127.18, Firefox 159.0, WebKit 27.2.
+
+The candidate is scratch code on that base, with the plan's design: the core
+writes an empty placeholder, the outline comes after the control with order: -1,
+and the text fields' sheets raise the label by .input:not(:placeholder-shown).
+
+== drawn.browser.test.ts, 310 readings in each engine
+
+- main: 20 of the 32 cases with real keys that change the text differ between
+  the field before the upgrade and the upgraded field, in each engine.
+- Candidate: no case differs, in each engine.
+- Candidate against main, the upgraded fields and the selects: 4 readings
+  differ, in each engine. They are the number field with the text 12e, filled
+  and outlined, ltr and rtl. The label goes up, the prefix and the suffix show,
+  and the outline's gap opens.
+
+An empty placeholder in the template instead: the minifier removes it, no
+control matches :placeholder-shown, and each empty field draws its label raised.
+@minify-html/node 0.18.1 gives <input id=f> for <input id="f" placeholder="">.
+
+== :placeholder-shown on an input and a textarea, in the three engines
+
+no placeholder: false. An empty one: true. One space: true.
+
+== painted.browser.test.ts, 96 images in each engine, 64 of them distinct
+
+- Candidate against main: no image differs, in each engine.
+- A candidate with order: 0, in Chromium: 16 images differ. They are filled text
+  fields, 8 of each element.
+
+== order.browser.test.ts, the color at the centre of an empty filled field whose
+   control has the page's background rgb(255 200 0)
+
+@@{"engine":"chromium","kind":"order","name":"mx-text-field, order -1","value":"255 200 0 255"}
+@@{"engine":"chromium","kind":"order","name":"mx-text-field, order 0","value":"226 227 216 255"}
+@@{"engine":"chromium","kind":"order","name":"mx-multiline-text-field, order -1","value":"255 200 0 255"}
+@@{"engine":"chromium","kind":"order","name":"mx-multiline-text-field, order 0","value":"226 227 216 255"}
+@@{"engine":"firefox","kind":"order","name":"mx-text-field, order -1","value":"255 200 0 255"}
+@@{"engine":"firefox","kind":"order","name":"mx-text-field, order 0","value":"226 227 216 255"}
+@@{"engine":"firefox","kind":"order","name":"mx-multiline-text-field, order -1","value":"255 200 0 255"}
+@@{"engine":"firefox","kind":"order","name":"mx-multiline-text-field, order 0","value":"226 227 216 255"}
+@@{"engine":"webkit","kind":"order","name":"mx-text-field, order -1","value":"255 200 0 255"}
+@@{"engine":"webkit","kind":"order","name":"mx-text-field, order 0","value":"226 227 216 255"}
+@@{"engine":"webkit","kind":"order","name":"mx-multiline-text-field, order -1","value":"255 200 0 255"}
+@@{"engine":"webkit","kind":"order","name":"mx-multiline-text-field, order 0","value":"226 227 216 255"}
+
+== The existing tests on the candidate
+
+Chromium: text-field, select, forced-colors, private-properties, entered-value,
+form-state-restore, first-paint, reduced-motion, axe, custom-states-collected.
+Firefox and WebKit: text-field and select.
+
+- Chromium: 1967 passed, 2 failed. The hook of axe.browser.test.ts, which loads
+  each entry, reached its limit of 30 s twice, with the machine's load average
+  over 40, so its 178 rows were skipped. With --hookTimeout=240000 they pass.
+- Firefox: 1452 passed, 2 failed. WebKit: 1448 passed, 2 failed.
+- The two failures are one row, for the two elements, in each engine:
+  "should hold the notched outline's three sections where the template includes
+  them", which reads the root's first element.
+- With order: 0, text-field and forced-colors in Chromium: the same two rows
+  fail and no other, so no row reads the order of the painting.
+
+== blank-placeholder.ts (WebKit's inspector gives no description)
+
+chromium  input, no label, none                      name "", description ""
+chromium  input, no label, empty                     name "", description ""
+chromium  input, no label, a space                   name "", description ""
+chromium  input, label, none                         name "Weight", description ""
+chromium  input, label, empty                        name "Weight", description ""
+chromium  input, label, a space                      name "Weight", description ""
+chromium  input, aria-label, none                    name "Weight", description ""
+chromium  input, aria-label, empty                   name "Weight", description ""
+chromium  input, aria-label, a space                 name "Weight", description ""
+chromium  input, label and support, none             name "Weight", description "In kilograms"
+chromium  input, label and support, empty            name "Weight", description "In kilograms"
+chromium  input, label and support, a space          name "Weight", description "In kilograms"
+chromium  input, support, no label, none             name "", description "In kilograms"
+chromium  input, support, no label, empty            name "", description "In kilograms"
+chromium  input, support, no label, a space          name "", description "In kilograms"
+chromium  textarea, no label, none                   name "", description ""
+chromium  textarea, no label, empty                  name "", description ""
+chromium  textarea, no label, a space                name "", description ""
+chromium  textarea, label, none                      name "Weight", description ""
+chromium  textarea, label, empty                     name "Weight", description ""
+chromium  textarea, label, a space                   name "Weight", description ""
+chromium  textarea, aria-label, none                 name "Weight", description ""
+chromium  textarea, aria-label, empty                name "Weight", description ""
+chromium  textarea, aria-label, a space              name "Weight", description ""
+chromium  textarea, label and support, none          name "Weight", description "In kilograms"
+chromium  textarea, label and support, empty         name "Weight", description "In kilograms"
+chromium  textarea, label and support, a space       name "Weight", description "In kilograms"
+chromium  textarea, support, no label, none          name "", description "In kilograms"
+chromium  textarea, support, no label, empty         name "", description "In kilograms"
+chromium  textarea, support, no label, a space       name "", description "In kilograms"
+firefox   input, no label, none                      name null, description ""
+firefox   input, no label, empty                     name null, description ""
+firefox   input, no label, a space                   name " ", description ""
+firefox   input, label, none                         name "Weight", description ""
+firefox   input, label, empty                        name "Weight", description ""
+firefox   input, label, a space                      name "Weight", description "", attribute placeholder " "
+firefox   input, aria-label, none                    name "Weight", description ""
+firefox   input, aria-label, empty                   name "Weight", description ""
+firefox   input, aria-label, a space                 name "Weight", description "", attribute placeholder " "
+firefox   input, label and support, none             name "Weight", description "In kilograms"
+firefox   input, label and support, empty            name "Weight", description "In kilograms"
+firefox   input, label and support, a space          name "Weight", description "In kilograms", attribute placeholder " "
+firefox   input, support, no label, none             name null, description "In kilograms"
+firefox   input, support, no label, empty            name null, description "In kilograms"
+firefox   input, support, no label, a space          name " ", description "In kilograms"
+firefox   textarea, no label, none                   name null, description ""
+firefox   textarea, no label, empty                  name null, description ""
+firefox   textarea, no label, a space                name " ", description ""
+firefox   textarea, label, none                      name "Weight", description ""
+firefox   textarea, label, empty                     name "Weight", description ""
+firefox   textarea, label, a space                   name "Weight", description "", attribute placeholder " "
+firefox   textarea, aria-label, none                 name "Weight", description ""
+firefox   textarea, aria-label, empty                name "Weight", description ""
+firefox   textarea, aria-label, a space              name "Weight", description "", attribute placeholder " "
+firefox   textarea, label and support, none          name "Weight", description "In kilograms"
+firefox   textarea, label and support, empty         name "Weight", description "In kilograms"
+firefox   textarea, label and support, a space       name "Weight", description "In kilograms", attribute placeholder " "
+firefox   textarea, support, no label, none          name null, description "In kilograms"
+firefox   textarea, support, no label, empty         name null, description "In kilograms"
+firefox   textarea, support, no label, a space       name " ", description "In kilograms"
+webkit    input, no label, none                      name ""
+webkit    input, no label, empty                     name ""
+webkit    input, no label, a space                   name " "
+webkit    input, label, none                         name "Weight"
+webkit    input, label, empty                        name "Weight"
+webkit    input, label, a space                      name "Weight"
+webkit    input, aria-label, none                    name "Weight"
+webkit    input, aria-label, empty                   name "Weight"
+webkit    input, aria-label, a space                 name "Weight"
+webkit    input, label and support, none             name "Weight"
+webkit    input, label and support, empty            name "Weight"
+webkit    input, label and support, a space          name "Weight"
+webkit    input, support, no label, none             name "In kilograms"
+webkit    input, support, no label, empty            name "In kilograms"
+webkit    input, support, no label, a space          name "In kilograms"
+webkit    textarea, no label, none                   name ""
+webkit    textarea, no label, empty                  name ""
+webkit    textarea, no label, a space                name " "
+webkit    textarea, label, none                      name "Weight"
+webkit    textarea, label, empty                     name "Weight"
+webkit    textarea, label, a space                   name "Weight"
+webkit    textarea, aria-label, none                 name "Weight"
+webkit    textarea, aria-label, empty                name "Weight"
+webkit    textarea, aria-label, a space              name "Weight"
+webkit    textarea, label and support, none          name "Weight"
+webkit    textarea, label and support, empty         name "Weight"
+webkit    textarea, label and support, a space       name "Weight"
+webkit    textarea, support, no label, none          name "In kilograms"
+webkit    textarea, support, no label, empty         name "In kilograms"
+webkit    textarea, support, no label, a space       name "In kilograms"
+
+== placeholder-room.ts: width x height x scrollHeight of an empty control in a
+   max-content box, and in one 300px wide
+
+chromium  input     no placeholder                     1 x 24 x 24  |  300 x 24 x 24
+chromium  input     the space alone                    4.95 x 24 x 24  |  300 x 24 x 24
+chromium  input     font-size: 0                       1 x 24 x 24  |  300 x 24 x 24
+chromium  input     font-size: 0; line-height: 0       1 x 24 x 24  |  300 x 24 x 24
+chromium  input     letter-spacing: -1em               1 x 24 x 24  |  300 x 24 x 24
+chromium  input     word-spacing: -1em                 1 x 24 x 24  |  300 x 24 x 24
+chromium  input     white-space: normal                1 x 24 x 24  |  300 x 24 x 24
+chromium  input     white-space-collapse: collapse     1 x 24 x 24  |  300 x 24 x 24
+chromium  input     position: absolute                 1 x 24 x 24  |  300 x 24 x 24
+chromium  input     inline-size: 0; overflow: hidden   1 x 24 x 24  |  300 x 24 x 24
+chromium  textarea  no placeholder                     1 x 24 x 24  |  300 x 24 x 24
+chromium  textarea  the space alone                    4.95 x 24 x 24  |  300 x 24 x 24
+chromium  textarea  font-size: 0                       1 x 24 x 24  |  300 x 24 x 24
+chromium  textarea  font-size: 0; line-height: 0       1 x 24 x 24  |  300 x 24 x 24
+chromium  textarea  letter-spacing: -1em               1 x 24 x 24  |  300 x 24 x 24
+chromium  textarea  word-spacing: -1em                 1 x 24 x 24  |  300 x 24 x 24
+chromium  textarea  white-space: normal                1 x 24 x 24  |  300 x 24 x 24
+chromium  textarea  white-space-collapse: collapse     1 x 24 x 24  |  300 x 24 x 24
+chromium  textarea  position: absolute                 1 x 24 x 24  |  300 x 24 x 24
+chromium  textarea  inline-size: 0; overflow: hidden   1 x 24 x 24  |  300 x 24 x 24
+chromium 158.0.8127.18
+firefox   input     no placeholder                     0 x 24 x 24  |  300 x 24 x 24
+firefox   input     the space alone                    5.3 x 24 x 24  |  300 x 24 x 24
+firefox   input     font-size: 0                       0.5 x 29.5 x 30  |  300 x 29.5 x 30
+firefox   input     font-size: 0; line-height: 0       0.5 x 29.5 x 30  |  300 x 29.5 x 30
+firefox   input     letter-spacing: -1em               0 x 24 x 24  |  300 x 24 x 24
+firefox   input     word-spacing: -1em                 0 x 24 x 24  |  300 x 24 x 24
+firefox   input     white-space: normal                0 x 24 x 24  |  300 x 24 x 24
+firefox   input     white-space-collapse: collapse     0 x 24 x 24  |  300 x 24 x 24
+firefox   input     position: absolute                 5.3 x 24 x 24  |  300 x 24 x 24
+firefox   input     inline-size: 0; overflow: hidden   5.3 x 24 x 24  |  300 x 24 x 24
+firefox   textarea  no placeholder                     0 x 24 x 24  |  300 x 24 x 24
+firefox   textarea  the space alone                    5.3 x 24 x 24  |  300 x 24 x 24
+firefox   textarea  font-size: 0                       0.5 x 29.5 x 30  |  300 x 29.5 x 30
+firefox   textarea  font-size: 0; line-height: 0       0.5 x 29.5 x 30  |  300 x 29.5 x 30
+firefox   textarea  letter-spacing: -1em               0 x 24 x 24  |  300 x 24 x 24
+firefox   textarea  word-spacing: -1em                 0 x 24 x 24  |  300 x 24 x 24
+firefox   textarea  white-space: normal                0 x 24 x 24  |  300 x 24 x 24
+firefox   textarea  white-space-collapse: collapse     0 x 24 x 24  |  300 x 24 x 24
+firefox   textarea  position: absolute                 5.3 x 24 x 24  |  300 x 24 x 24
+firefox   textarea  inline-size: 0; overflow: hidden   5.3 x 24 x 24  |  300 x 24 x 24
+firefox 159.0
+webkit    input     no placeholder                     1 x 24 x 24  |  300 x 24 x 24
+webkit    input     the space alone                    5.3 x 24 x 24  |  300 x 24 x 24
+webkit    input     font-size: 0                       1 x 24 x 24  |  300 x 24 x 24
+webkit    input     font-size: 0; line-height: 0       1 x 24 x 24  |  300 x 24 x 24
+webkit    input     letter-spacing: -1em               1 x 24 x 24  |  300 x 24 x 24
+webkit    input     word-spacing: -1em                 1 x 24 x 24  |  300 x 24 x 24
+webkit    input     white-space: normal                1 x 24 x 24  |  300 x 24 x 24
+webkit    input     white-space-collapse: collapse     1 x 24 x 24  |  300 x 24 x 24
+webkit    input     position: absolute                 5.3 x 24 x 24  |  300 x 24 x 24
+webkit    input     inline-size: 0; overflow: hidden   1 x 24 x 24  |  300 x 24 x 24
+webkit    textarea  no placeholder                     1 x 24 x 24  |  300 x 24 x 24
+webkit    textarea  the space alone                    5.3 x 24 x 24  |  300 x 24 x 24
+webkit    textarea  font-size: 0                       1 x 24 x 24  |  300 x 24 x 24
+webkit    textarea  font-size: 0; line-height: 0       1 x 24 x 24  |  300 x 24 x 24
+webkit    textarea  letter-spacing: -1em               1 x 24 x 24  |  300 x 24 x 24
+webkit    textarea  word-spacing: -1em                 1 x 24 x 24  |  300 x 24 x 24
+webkit    textarea  white-space: normal                1 x 24 x 24  |  300 x 24 x 24
+webkit    textarea  white-space-collapse: collapse     1 x 24 x 24  |  300 x 24 x 24
+webkit    textarea  position: absolute                 5.3 x 24 x 24  |  300 x 24 x 24
+webkit    textarea  inline-size: 0; overflow: hidden   1 x 24 x 24  |  300 x 24 x 24
+webkit 27.2

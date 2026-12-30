@@ -19,6 +19,8 @@ Text <script>window.fixtureScript = true</script> and <img src=x onerror="window
 
 Addresses: [one](javascript:alert(1)), [two](JAVASCRIPT:alert(1)), [three](java&#9;script:alert(1)), [four](vbscript:x), [five](data:text/html;base64,PGI+eDwvYj4=), ![six](javascript:alert(2)), ![seven](data:image/svg+xml;base64,PHN2Zy8+), [eight](https://example.com/) and ![nine](https://example.com/nine.png).
 
+![ten](<javascript:alert(3)>) — size not given, `just m3-spec-images components/fixture` → `.m3-spec-cache/images/components/fixture/overview-1.png`
+
 <!-- m3-spec:row -->
 
 <!-- m3-spec:cell {"share":1} -->

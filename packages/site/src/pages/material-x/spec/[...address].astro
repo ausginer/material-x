@@ -1,0 +1,183 @@
+---
+/**
+ * `/material-x/spec/<address>/`: each page of the spec copy, rendered at build
+ * time (`repo:RD-162` properties 3 to 8). The tree, the breadcrumbs, the
+ * toolbar, the stamps and the side column lie outside what Pagefind indexes,
+ * which is the article alone.
+ */
+import type { GetStaticPaths } from 'astro';
+// Astro's virtual module, which only Astro's build resolves.
+// eslint-disable-next-line import-x/no-unresolved
+import { getEntry, render } from 'astro:content';
+import { STATUS_TITLES } from '../../../components/labels.ts';
+import { componentPath, hasPage } from '../../../components/pages.ts';
+import { readComponentStates } from '../../../components/status.ts';
+import Page from '../../../layouts/Page.astro';
+import { url } from '../../../site.ts';
+import AgentsCard from '../../../spec/AgentsCard.astro';
+import {
+  GROUP_TITLES,
+  highlightedPath,
+  markdownPath,
+  pagePath,
+  readSpecCopy,
+  releaseDay,
+  type SpecPage,
+} from '../../../spec/copy.ts';
+import { describePage } from '../../../spec/description.ts';
+import SpecTree from '../../../spec/SpecTree.astro';
+import '../../../styles/code.styles.css';
+import '../../../styles/spec.styles.css';
+
+export const getStaticPaths: GetStaticPaths = async () =>
+  (await readSpecCopy()).pages.map((page) => ({
+    params: { address: page.address },
+    props: { page },
+  }));
+
+type Props = { page: SpecPage };
+
+const { page } = Astro.props;
+const { storeRelease } = await readSpecCopy();
+const entry = await getEntry('spec', page.address);
+
+if (!entry) {
+  throw new Error(`The spec copy has no entry for ${page.address}`);
+}
+
+const { Content } = await render(entry);
+const markdown = url(markdownPath(page.address));
+const fileName = `${page.address.split('/').at(-1)}.md`;
+const hasTokens = page.tokenTables > 0;
+// The page's component, for its category and Material X's status
+// (`repo:RD-172` property 13).
+const component = (await readComponentStates()).find(
+  ({ address }) => address === page.address,
+);
+---
+
+<Page
+  title={page.title}
+  description={describePage(page)}
+  isSectionInTitle
+  section="spec"
+  indexMain={false}
+  mainClass="spec-page"
+>
+  <link slot="head" rel="alternate" type="text/markdown" href={markdown} />
+  {/* A `<video>` has no referrer policy of its own, so the page gives one to
+  the requests for its videos (`repo:RD-283` property 6). */}
+  <meta slot="head" name="referrer" content="no-referrer" />
+  <SpecTree slot="lead" current={page.address} />
+  <nav slot="lead" class="breadcrumbs" aria-label="Breadcrumbs">
+    <ol>
+      <li>
+        <a href={url('material-x/spec/')}>Spec</a>
+      </li>
+      {page.address !== page.group && (
+        <li>
+          <a href={url(pagePath(page.group))}>{GROUP_TITLES[page.group]}</a>
+        </li>
+      )}
+      <li>
+        <a href={url(pagePath(page.address))} aria-current="page">
+          {page.title}
+        </a>
+      </li>
+    </ol>
+  </nav>
+  <mx-docked-toolbar slot="lead" class="spec-toolbar" aria-label="Page tools">
+    <mx-connected-button-group
+      class="spec-view"
+      aria-label="View"
+      value="rendered"
+    >
+      <mx-switch-button value="rendered" checked="">
+        <mx-icon slot="icon">article</mx-icon>
+        Rendered
+      </mx-switch-button>
+      <mx-switch-button value="markdown">
+        <mx-icon slot="icon">code</mx-icon>
+        Markdown
+      </mx-switch-button>
+    </mx-connected-button-group>
+    <mx-button class="copy-markdown" color="filled">
+      <mx-icon slot="icon" class="copy-icon">
+        content_copy
+      </mx-icon>
+      <mx-icon slot="icon" class="copied-icon">
+        check
+      </mx-icon>
+      Copy as Markdown
+    </mx-button>
+    <mx-link-icon-button
+      class="download"
+      href={markdown}
+      download={fileName}
+      aria-label={`Download ${fileName}`}
+    >
+      <mx-icon>download</mx-icon>
+    </mx-link-icon-button>
+    <mx-link-button href={page.tabs[0]?.url}>
+      <mx-icon slot="icon">open_in_new</mx-icon>
+      Original
+    </mx-link-button>
+  </mx-docked-toolbar>
+  <mx-snackbar slot="lead" class="copy-status"></mx-snackbar>
+  <ul slot="lead" class="stamps" aria-label="Page details">
+    {component && <li class="stamp-group">{component.category}</li>}
+    <li>Spec page release {releaseDay(page.release)}</li>
+    {hasTokens && <li>Token store release {releaseDay(storeRelease)}</li>}
+  </ul>
+  <div class="spec-body" data-pagefind-body>
+    <article class="spec-article">
+      <Content />
+    </article>
+    <pre
+      class="spec-markdown"
+      data-highlighted={url(highlightedPath(page.address))}
+      hidden
+    ><code /></pre>
+  </div>
+  <aside class="spec-side" aria-label="About this page">
+    <AgentsCard />
+    <dl class="spec-facts">
+      <div>
+        <dt>Spec page release</dt>
+        <dd>{page.release}</dd>
+      </div>
+      {hasTokens && (
+        <div>
+          <dt>Token store release</dt>
+          <dd>{storeRelease}</dd>
+        </div>
+      )}
+      {component && (
+        <div class="fact-status">
+          <dt>Material X</dt>
+          <dd>
+            {hasPage(component) ? (
+              <a href={url(componentPath(component.address))}>
+                {STATUS_TITLES[component.status]}
+              </a>
+            ) : (
+              STATUS_TITLES[component.status]
+            )}
+          </dd>
+        </div>
+      )}
+      <div>
+        <dt>Tabs</dt>
+        <dd>{page.tabs.length}</dd>
+      </div>
+      <div>
+        <dt>Token tables</dt>
+        <dd>{page.tokenTables}</dd>
+      </div>
+    </dl>
+  </aside>
+</Page>
+
+<script>
+  import '../../../spec/spec-entry.ts';
+</script>

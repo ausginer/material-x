@@ -1,0 +1,269 @@
+Read 2026-12-29 by the reviewer at 338f10d58, one engine at a time, with two workers.
+
+## The 29 affected files, unmutated, without the visual rows
+FULL chromium exit 0 220s anon 10773 | Test Files  29 passed (29) ; Tests  1563 passed (1563)
+FULL firefox exit 0 437s anon 10701 | Test Files  28 passed | 1 skipped (29) ; Tests  1354 passed | 209 skipped (1563)
+FULL webkit exit 0 332s anon 10371 | Test Files  28 passed | 1 skipped (29) ; Tests  1335 passed | 228 skipped (1563)
+
+tests/aria-own-value.browser.test.ts
+tests/axe.browser.test.ts
+tests/carousel/carousel-focus.browser.test.ts
+tests/carousel/carousel-layout.browser.test.ts
+tests/carousel/carousel-press.browser.test.ts
+tests/carousel/carousel-rearrangement.browser.test.ts
+tests/carousel/carousel-styles.browser.test.ts
+tests/carousel/carousel.spec.browser.test.ts
+tests/core/animations/ripple-wiring.browser.test.ts
+tests/core/elevation.spec.browser.test.ts
+tests/core/hover-layer.spec.browser.test.ts
+tests/core/utils/useARIAReferences.browser.test.ts
+tests/default-keywords.browser.test.ts
+tests/forwarded-children.browser.test.ts
+tests/parent-child-sequences.browser.test.ts
+tests/parent-child.browser.test.ts
+tests/private-properties.browser.test.ts
+tests/progress-indicator/circular-progress-indicator-a11y.browser.test.ts
+tests/progress-indicator/circular-progress-indicator.browser.test.ts
+tests/progress-indicator/circular-progress-indicator.spec.browser.test.ts
+tests/progress-indicator/linear-progress-indicator-a11y.browser.test.ts
+tests/progress-indicator/linear-progress-indicator.browser.test.ts
+tests/progress-indicator/linear-progress-indicator.spec.browser.test.ts
+tests/progress-indicator/progress-indicator-upgrade.browser.test.ts
+tests/reduced-motion-document.browser.test.ts
+tests/reduced-motion.browser.test.ts
+tests/roving-children.browser.test.ts
+tests/slotted-content.browser.test.ts
+tests/traits-baseline.browser.test.ts
+
+## Mutations. The first twelve run the rows of linear-progress-indicator.browser.test.ts or carousel-layout.browser.test.ts whose name matches "1236|scroll of the box|own height|width of its own|surface|wave|right to left|label"
+MUT P1 indicator width without the division | chromium exit 0 25s | Test Files  1 passed (1) ; Tests  40 passed | 21 skipped (61)
+MUT P1 indicator width without the division | firefox exit 0 31s | Test Files  1 passed (1) ; Tests  40 passed | 21 skipped (61)
+MUT P1 indicator width without the division | webkit exit 1 21s | Test Files  1 failed (1) ; Tests  9 failed | 31 passed | 21 skipped (61)
+   × should draw its lines, track and stop indicator at their places at zoom 1, at zoom 1.25
+   × should draw its lines, track and stop indicator at their places at zoom 1, at zoom 0.8
+   × should draw its lines, track and stop indicator at their places at zoom 1, at zoom 1.25
+   × should draw its lines, track and stop indicator at their places at zoom 1, at zoom 0.8
+   × should draw its lines, track and stop indicator at their places at zoom 1, at zoom 1.25
+   × should draw its lines, track and stop indicator at their places at zoom 1, at zoom 0.8
+   × should draw its lines, track and stop indicator at their places at zoom 1, at zoom 1.25
+   × should draw its lines, track and stop indicator at their places at zoom 1, at zoom 0.8
+   × should draw each line and its caps at their height at zoom 1, at zoom 1.25
+MUT P2 label without the division | chromium exit 0 26s | Test Files  1 passed (1) ; Tests  18 passed | 94 skipped (112)
+MUT P2 label without the division | firefox exit 0 36s | Test Files  1 passed (1) ; Tests  18 passed | 94 skipped (112)
+MUT P2 label without the division | webkit exit 1 57s | Test Files  1 failed (1) ; Tests  6 failed | 12 passed | 94 skipped (112)
+   × should have the opacity that they have at zoom 1, at zoom 1.25
+   × should have the opacity that they have at zoom 1, at zoom 0.8
+   × should have the opacity that they have at zoom 1, at zoom 1.25
+   × should have the opacity that they have at zoom 1, at zoom 0.8
+   × should have the opacity that they have at zoom 1, at zoom 1.25
+   × should have the opacity that they have at zoom 1, at zoom 0.8
+MUT P4 indicator ruler 1000px high | chromium exit 1 44s | Test Files  1 failed (1) ; Tests  3 failed | 37 passed | 21 skipped (61)
+   × should add nothing to the scroll of the box that it fills
+   × should take only its own height in a block of two columns, with a value
+   × should take only its own height in a block of two columns, without a value
+MUT P4 indicator ruler 1000px high | firefox exit 1 66s | Test Files  1 failed (1) ; Tests  3 failed | 37 passed | 21 skipped (61)
+   × should add nothing to the scroll of the box that it fills
+   × should take only its own height in a block of two columns, with a value
+   × should take only its own height in a block of two columns, without a value
+MUT P4 indicator ruler 1000px high | webkit exit 1 45s | Test Files  1 failed (1) ; Tests  3 failed | 37 passed | 21 skipped (61)
+   × should add nothing to the scroll of the box that it fills
+   × should take only its own height in a block of two columns, with a value
+   × should take only its own height in a block of two columns, without a value
+MUT P5 a size container 1000px high around the label, inside .host | chromium exit 1 30s | Test Files  1 failed (1) ; Tests  2 failed | 16 passed | 94 skipped (112)
+   × should be the page’s container’s for a container unit
+   × should be the page’s container’s for a `@container` rule
+MUT P5 a size container 1000px high around the label, inside .host | firefox exit 1 45s | Test Files  1 failed (1) ; Tests  2 failed | 16 passed | 94 skipped (112)
+   × should be the page’s container’s for a container unit
+   × should be the page’s container’s for a `@container` rule
+MUT P5 a size container 1000px high around the label, inside .host | webkit exit 1 37s | Test Files  1 failed (1) ; Tests  2 failed | 16 passed | 94 skipped (112)
+   × should be the page’s container’s for a container unit
+   × should be the page’s container’s for a `@container` rule
+MUT host of the indicator is no container (the added row) | chromium exit 1 26s | Test Files  1 failed (1) ; Tests  1 failed | 39 passed | 21 skipped (61)
+   × should give no width of its own to a box that is as wide as its content
+MUT host of the indicator is no container (the added row) | firefox exit 1 42s | Test Files  1 failed (1) ; Tests  1 failed | 39 passed | 21 skipped (61)
+   × should give no width of its own to a box that is as wide as its content
+MUT host of the indicator is no container (the added row) | webkit exit 1 34s | Test Files  1 failed (1) ; Tests  1 failed | 39 passed | 21 skipped (61)
+   × should give no width of its own to a box that is as wide as its content
+MUT indicator ruler positioned | chromium exit 1 29s | Test Files  1 failed (1) ; Tests  12 failed | 28 passed | 21 skipped (61)
+   × should draw the clamped progress for a max of 2
+   × should draw the clamped progress for a max of 200
+   × should draw the clamped progress for a value over max
+   × should draw the clamped progress for a value under 0
+   × should add nothing to the scroll of the box that it fills
+   × should draw a 40px wave of 3px at 0.5
+   × should draw the same wave after 1000 ms
+   × should have moved the wave by 10px after 250 ms
+   × should draw a 20px wave while indeterminate
+   × should grow the wave on standard when the progress passes 0.1
+   × should not move the wave between 0 and 250 ms
+   × should draw the line from the inline end
+MUT indicator ruler positioned | firefox exit 1 53s | Test Files  1 failed (1) ; Tests  18 failed | 22 passed | 21 skipped (61)
+   × should draw the clamped progress for a max of 2
+   × should draw the clamped progress for a max of 200
+   × should draw the clamped progress for a value over max
+   × should draw the clamped progress for a value under 0
+   × should add nothing to the scroll of the box that it fills
+   × should draw a 40px wave of 3px at 0.5
+   × should draw the same wave after 1000 ms
+   × should have moved the wave by 10px after 250 ms
+   × should draw a 20px wave while indeterminate
+   × should grow the wave on standard when the progress passes 0.1
+   × should flatten the wave on emphasized accelerate when the progress passes 0.95
+   × should not move the wave between 0 and 250 ms
+   × should draw the line from the inline end
+   × should draw its lines, track and stop indicator at their places at zoom 1, at zoom 1.25
+   × should draw its lines, track and stop indicator at their places at zoom 1, at zoom 0.8
+   × should draw its lines, track and stop indicator at their places at zoom 1, at zoom 1.25
+   × should draw its lines, track and stop indicator at their places at zoom 1, at zoom 0.8
+   × should draw each line and its caps at their height at zoom 1, at zoom 0.8
+MUT indicator ruler positioned | webkit exit 1 32s | Test Files  1 failed (1) ; Tests  12 failed | 28 passed | 21 skipped (61)
+   × should draw the clamped progress for a max of 2
+   × should draw the clamped progress for a max of 200
+   × should draw the clamped progress for a value over max
+   × should draw the clamped progress for a value under 0
+   × should add nothing to the scroll of the box that it fills
+   × should draw a 40px wave of 3px at 0.5
+   × should draw the same wave after 1000 ms
+   × should have moved the wave by 10px after 250 ms
+   × should draw a 20px wave while indeterminate
+   × should grow the wave on standard when the progress passes 0.1
+   × should not move the wave between 0 and 250 ms
+   × should draw the line from the inline end
+MUT item ruler positioned | chromium exit 0 28s | Test Files  1 passed (1) ; Tests  18 passed | 94 skipped (112)
+MUT item ruler positioned | firefox exit 0 34s | Test Files  1 passed (1) ; Tests  18 passed | 94 skipped (112)
+MUT item ruler positioned | webkit exit 0 23s | Test Files  1 passed (1) ; Tests  18 passed | 94 skipped (112)
+MUT indicator error not registered | chromium exit 1 16s | Test Files  1 failed (1) ; Tests  9 failed | 31 passed | 21 skipped (61)
+   × should draw the clamped progress for a max of 2
+   × should draw the clamped progress for a max of 200
+   × should draw the clamped progress for a value over max
+   × should draw the clamped progress for a value under 0
+   × should add nothing to the scroll of the box that it fills
+   × should draw the line from the inline end
+   × should draw its lines, track and stop indicator at their places at zoom 1, at zoom 0.8
+   × should draw its lines, track and stop indicator at their places at zoom 1, at zoom 1.25
+   × should draw its lines, track and stop indicator at their places at zoom 1, at zoom 0.8
+MUT indicator error not registered | firefox exit 1 33s | Test Files  1 failed (1) ; Tests  10 failed | 30 passed | 21 skipped (61)
+   × should draw the clamped progress for a max of 2
+   × should draw the clamped progress for a max of 200
+   × should draw the clamped progress for a value over max
+   × should draw the clamped progress for a value under 0
+   × should add nothing to the scroll of the box that it fills
+   × should draw the line from the inline end
+   × should draw its lines, track and stop indicator at their places at zoom 1, at zoom 0.8
+   × should draw its lines, track and stop indicator at their places at zoom 1, at zoom 1.25
+   × should draw its lines, track and stop indicator at their places at zoom 1, at zoom 0.8
+   × should draw each line and its caps at their height at zoom 1, at zoom 0.8
+MUT indicator error not registered | webkit exit 1 22s | Test Files  1 failed (1) ; Tests  9 failed | 31 passed | 21 skipped (61)
+   × should draw the clamped progress for a max of 2
+   × should draw the clamped progress for a max of 200
+   × should draw the clamped progress for a value over max
+   × should draw the clamped progress for a value under 0
+   × should add nothing to the scroll of the box that it fills
+   × should draw the line from the inline end
+   × should draw its lines, track and stop indicator at their places at zoom 1, at zoom 0.8
+   × should draw its lines, track and stop indicator at their places at zoom 1, at zoom 1.25
+   × should draw its lines, track and stop indicator at their places at zoom 1, at zoom 0.8
+MUT item error not registered | chromium exit 1 23s | Test Files  1 failed (1) ; Tests  10 failed | 8 passed | 94 skipped (112)
+   × should keep the large items of multi-browse the widest, with their labels, and never show fewer in a wider carousel
+   × should keep the large items of hero the widest, with their labels, and never show fewer in a wider carousel
+   × should keep the large items of center-aligned-hero the widest, with their labels, and never show fewer in a wider carousel
+   × should have the opacity that they have at zoom 1, at zoom 1.25
+   × should have the opacity that they have at zoom 1, at zoom 0.8
+   × should have the opacity that they have at zoom 1, at zoom 1.25
+   × should have the opacity that they have at zoom 1, at zoom 0.8
+   × should have the opacity that they have at zoom 1, at zoom 1.25
+   × should have the opacity that they have at zoom 1, at zoom 0.8
+   × should show the label at the large and the medium width, and not at the small one
+MUT item error not registered | firefox exit 1 34s | Test Files  1 failed (1) ; Tests  10 failed | 8 passed | 94 skipped (112)
+   × should keep the large items of multi-browse the widest, with their labels, and never show fewer in a wider carousel
+   × should keep the large items of hero the widest, with their labels, and never show fewer in a wider carousel
+   × should keep the large items of center-aligned-hero the widest, with their labels, and never show fewer in a wider carousel
+   × should have the opacity that they have at zoom 1, at zoom 1.25
+   × should have the opacity that they have at zoom 1, at zoom 0.8
+   × should have the opacity that they have at zoom 1, at zoom 1.25
+   × should have the opacity that they have at zoom 1, at zoom 0.8
+   × should have the opacity that they have at zoom 1, at zoom 1.25
+   × should have the opacity that they have at zoom 1, at zoom 0.8
+   × should show the label at the large and the medium width, and not at the small one
+MUT item error not registered | webkit exit 1 21s | Test Files  1 failed (1) ; Tests  10 failed | 8 passed | 94 skipped (112)
+   × should keep the large items of multi-browse the widest, with their labels, and never show fewer in a wider carousel
+   × should keep the large items of hero the widest, with their labels, and never show fewer in a wider carousel
+   × should keep the large items of center-aligned-hero the widest, with their labels, and never show fewer in a wider carousel
+   × should have the opacity that they have at zoom 1, at zoom 1.25
+   × should have the opacity that they have at zoom 1, at zoom 0.8
+   × should have the opacity that they have at zoom 1, at zoom 1.25
+   × should have the opacity that they have at zoom 1, at zoom 0.8
+   × should have the opacity that they have at zoom 1, at zoom 1.25
+   × should have the opacity that they have at zoom 1, at zoom 0.8
+   × should show the label at the large and the medium width, and not at the small one
+MUT indicator ruler 4px wide | chromium exit 0 19s | Test Files  1 passed (1) ; Tests  40 passed | 21 skipped (61)
+MUT indicator ruler 4px wide | firefox exit 0 18s | Test Files  1 passed (1) ; Tests  40 passed | 21 skipped (61)
+MUT indicator ruler 4px wide | webkit exit 0 31s | Test Files  1 passed (1) ; Tests  40 passed | 21 skipped (61)
+MUT item ruler 4px wide | chromium exit 0 24s | Test Files  1 passed (1) ; Tests  18 passed | 94 skipped (112)
+MUT item ruler 4px wide | firefox exit 0 29s | Test Files  1 passed (1) ; Tests  18 passed | 94 skipped (112)
+MUT item ruler 4px wide | webkit exit 0 24s | Test Files  1 passed (1) ; Tests  18 passed | 94 skipped (112)
+MUT wavy stop indicator by 100cqw | chromium exit 0 20s | Test Files  1 passed (1) ; Tests  40 passed | 21 skipped (61)
+MUT wavy stop indicator by 100cqw | firefox exit 0 32s | Test Files  1 passed (1) ; Tests  40 passed | 21 skipped (61)
+MUT wavy stop indicator by 100cqw | webkit exit 0 28s | Test Files  1 passed (1) ; Tests  40 passed | 21 skipped (61)
+
+## Whole files: linear-progress-indicator.browser and .spec for the first, carousel-layout, carousel.spec and carousel-styles for the second
+MUT the clips of the track and of a line by a percentage | chromium exit 0 37s | Test Files  2 passed (2) ; Tests  89 passed (89)
+MUT the clips of the track and of a line by a percentage | firefox exit 0 81s | Test Files  2 passed (2) ; Tests  89 passed (89)
+MUT the clips of the track and of a line by a percentage | webkit exit 0 55s | Test Files  2 passed (2) ; Tests  87 passed | 2 skipped (89)
+MUT item ruler positioned, unfiltered | chromium exit 1 145s | Test Files  3 failed (3) ; Tests  24 failed | 136 passed (160)
+   × should be at most four when the pressed and focused item is removed
+   × should be one in the pointerup of an item between two others
+   × should bring an item into view by focus(), from stop 0 to item 7 (C12)
+   × should bring an item into view by focus(), from stop 9 to item 2 (C12)
+   × should draw uncontained items at the page’s widths, 8px apart, 16px from both ends
+   × should draw one full-screen item at a time, 16px apart
+   × should draw the hovered state layer and elevation
+   × should draw the hovered state layer and elevation
+   × should be drawn whole beside the first item
+   × should be drawn whole beside the last item
+   × should paint the edge of mx-carousel-item, enabled in multi-browse, in CanvasText over its picture (C40)
+   × should paint the edge of mx-carousel-button-item, enabled in multi-browse, in CanvasText over its picture (C40)
+   × should paint the edge of mx-carousel-link-item, enabled in multi-browse, in CanvasText over its picture (C40)
+   × should paint the edge of mx-carousel-button-item, disabled in multi-browse, in GrayText over its picture (C40)
+   × should paint the edge of mx-carousel-link-item, disabled in multi-browse, in GrayText over its picture (C40)
+   × should paint the edge of mx-carousel-item, enabled in full-screen, in CanvasText over its picture (C40)
+   × should paint the edge of mx-carousel-button-item, enabled in full-screen, in CanvasText over its picture (C40)
+   × should paint the edge of mx-carousel-link-item, enabled in full-screen, in CanvasText over its picture (C40)
+   × should paint the edge of mx-carousel-button-item, disabled in full-screen, in GrayText over its picture (C40)
+   × should paint the edge of mx-carousel-link-item, disabled in full-screen, in GrayText over its picture (C40)
+   × should paint the label of mx-carousel-button-item in GrayText, disabled before it is drawn (C39)
+   × should paint the label of mx-carousel-button-item in GrayText, disabled after it is drawn (C39)
+   × should paint the label of mx-carousel-link-item in GrayText, disabled before it is drawn (C39)
+   × should paint the label of mx-carousel-link-item in GrayText, disabled after it is drawn (C39)
+MUT item ruler positioned, unfiltered | firefox exit 1 171s | Test Files  2 failed | 1 passed (3) ; Tests  22 failed | 119 passed | 19 skipped (160)
+   × should bring an item into view by focus(), from stop 0 to item 7 (C12)
+   × should bring an item into view by focus(), from stop 9 to item 2 (C12)
+   × should draw uncontained items at the page’s widths, 8px apart, 16px from both ends
+   × should draw one full-screen item at a time, 16px apart
+   × should draw the hovered state layer and elevation
+   × should draw the hovered state layer and elevation
+   × should be drawn whole beside the first item
+   × should be drawn whole beside the last item
+   × should paint the edge of mx-carousel-item, enabled in multi-browse, in CanvasText over its picture (C40)
+   × should paint the edge of mx-carousel-button-item, enabled in multi-browse, in CanvasText over its picture (C40)
+   × should paint the edge of mx-carousel-link-item, enabled in multi-browse, in CanvasText over its picture (C40)
+   × should paint the edge of mx-carousel-button-item, disabled in multi-browse, in GrayText over its picture (C40)
+   × should paint the edge of mx-carousel-link-item, disabled in multi-browse, in GrayText over its picture (C40)
+   × should paint the edge of mx-carousel-item, enabled in full-screen, in CanvasText over its picture (C40)
+   × should paint the edge of mx-carousel-button-item, enabled in full-screen, in CanvasText over its picture (C40)
+   × should paint the edge of mx-carousel-link-item, enabled in full-screen, in CanvasText over its picture (C40)
+   × should paint the edge of mx-carousel-button-item, disabled in full-screen, in GrayText over its picture (C40)
+   × should paint the edge of mx-carousel-link-item, disabled in full-screen, in GrayText over its picture (C40)
+   × should paint the label of mx-carousel-button-item in GrayText, disabled before it is drawn (C39)
+   × should paint the label of mx-carousel-button-item in GrayText, disabled after it is drawn (C39)
+   × should paint the label of mx-carousel-link-item in GrayText, disabled before it is drawn (C39)
+   × should paint the label of mx-carousel-link-item in GrayText, disabled after it is drawn (C39)
+MUT item ruler positioned, unfiltered | webkit exit 1 131s | Test Files  2 failed | 1 passed (3) ; Tests  8 failed | 119 passed | 33 skipped (160)
+   × should bring an item into view by focus(), from stop 0 to item 7 (C12)
+   × should bring an item into view by focus(), from stop 9 to item 2 (C12)
+   × should draw uncontained items at the page’s widths, 8px apart, 16px from both ends
+   × should draw one full-screen item at a time, 16px apart
+   × should draw the hovered state layer and elevation
+   × should draw the hovered state layer and elevation
+   × should be drawn whole beside the first item
+   × should be drawn whole beside the last item

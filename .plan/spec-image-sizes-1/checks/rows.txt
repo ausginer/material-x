@@ -36,3 +36,30 @@ The heights before are Mx Architect Explainer's, read on the published site the 
 
 Typecheck (packages/site, just typecheck): passes. Lint (just lint on the three files): passes; ESLint ignores the CSS
 file. Legacy scan (modern-web-guidance 1.0.5 from the main worktree, which this worktree's node_modules lacks): 0 findings.
+
+Read 2026-12-30 by the implementer, on repo/spec-image-sizes-1 at be996189d with the work of "The work that is left" in the plan,
+in this container, one engine at a time, each started while the container's anonymous memory was under 11,000 MB.
+Files: spec-rendering, spec-page, spec-files, highlight and descriptions in packages/site/tests/rows. The last two read the fixture copy.
+
+Chromium, just test in packages/site, the data store removed first:   5 files, 188 passed
+Firefox, on the builds of the Chromium run:                           5 files, 187 passed, 1 skipped
+WebKit, on the builds of the Chromium run:                            5 files, 187 passed, 1 skipped
+
+Mutations of src/spec/markdown.ts, each once, in Chromium, -t 'SP3|SP6'. The data store was removed before each build.
+
+- The image's visitor left out (the fixture copy rebuilt): "should draw an image without a size at another address as its alt text,
+  with no picture" fails, with a <picture> and a <source> on the page, and so does "should draw a link or an image only at an http
+  or https address".
+- No density 1 (the site rebuilt): "should draw each image of the copy in its place, with its attributes" fails on
+  components/fab-menu and foundations/content-design/global-writing, and "should draw an image with a size at its file's size
+  divided by its density" draws the 328px file at 164px.
+- Density 1 within 4px of a cell (the site rebuilt): "… with its attributes" fails on foundations/customization and
+  foundations/writing.
+- The last two runs read the fixture copy that the first mutation built, so its two rows failed in them too.
+- Clean rebuild of both after the mutations, the whole of spec-rendering: 25 passed.
+
+The order of the visitors, read with a Satteri 0.11.7 script: the paragraph's visitor runs before its image's, and still sees the
+<img>. For an image at another address, the image's visitor then replaces the image, and the <picture> around it goes too.
+
+Typecheck of packages/site passes, and so does lint on the two changed .ts files. Legacy scan (modern-web-guidance from the main
+worktree): 0 findings.

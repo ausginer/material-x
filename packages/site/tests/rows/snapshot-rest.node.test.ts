@@ -85,9 +85,9 @@ describe('CR1: rest with an infinite CSS animation', () => {
   }
 
   for (const path of [
-    'components/',
-    'components/loading-indicator/',
-    'components/progress-indicators/',
+    'material-x/components/',
+    'material-x/components/loading-indicator/',
+    'material-x/components/progress-indicators/',
   ]) {
     it(`should report rest on /${path} before the bound, while its indicators run`, async () => {
       const { runningAnimations, took, endless } = await readPageRest(path);
@@ -396,15 +396,15 @@ describe("CR4: the upgrade doesn't restart the animation", () => {
 
   for (const [path, selector] of [
     [
-      'components/loading-indicator/',
+      'material-x/components/loading-indicator/',
       '.playground-instance mx-loading-indicator',
     ],
     [
-      'components/progress-indicators/',
+      'material-x/components/progress-indicators/',
       '.playground-instance mx-circular-progress-indicator',
     ],
     [
-      'components/progress-indicators/',
+      'material-x/components/progress-indicators/',
       '.playground-instance mx-linear-progress-indicator',
     ],
   ] as const) {
