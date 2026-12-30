@@ -47,7 +47,11 @@ const VARIANTS = [
     </section>
     <section>
       {VARIANTS.map(({ outlined, value }) => (
-        <mx-multiline-text-field class="field" outlined={outlined} value={value}>
+        <mx-multiline-text-field
+          class="field"
+          outlined={outlined}
+          value={value}
+        >
           <span slot="label">Weight</span>
           <span slot="prefix">~</span>
           <span slot="suffix">kg</span>
