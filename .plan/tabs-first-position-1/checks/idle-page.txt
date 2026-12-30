@@ -1,0 +1,38 @@
+The bar's first position in a page that asks for no frame, 2026-12-29. WebKit of Playwright, headless, in the runner's iframe.
+In a task of its own, the page selects a tab of a drawn, scrollable bar of 20 tabs, leaves it and appends a selected one. Nothing asks for a frame in the next 300ms.
+"idle" is read then, and "asked" after the probe has asked for two frames. In brackets, the reports of the container's observers.
+probes/idle-page.browser.test.ts.txt, 120 readings in one page for each source, mx-link-tabs.
+
+# 1. The source of 8d888edb6: the bar doesn't move before its first frame
+{
+ "idle: bar at 1093, cut off by 0/0 [bar 400 (box 400), indicator 37 (box 37)] | asked: bar at 1093, cut off by 0/0 []": 94,
+ "idle: bar at 0, cut off by 0/1093 [bar 400 (box 400), indicator 0 (box 0)] | asked: bar at 1093, cut off by 0/0 [indicator 37 (box 37)]": 26
+}
+
+# 2. The source of 6262be76c
+{
+ "idle: bar at 1093, cut off by 0/0 [bar 400 (box 400), indicator 37 (box 37)] | asked: bar at 1093, cut off by 0/0 []": 76,
+ "idle: bar at 345, cut off by 0/748 [bar 400 (box 400), indicator 0 (box 0)] | asked: bar at 1093, cut off by 0/0 [indicator 37 (box 37)]": 44
+}
+
+# 3. A trial on 8d888edb6, not committed: the observer of the indicator asks for one frame, requestAnimationFrame(() => {}), when the indicator has no box
+{
+ "idle: bar at 1093, cut off by 0/0 [bar 400 (box 400), indicator 0 (box 0), indicator 37 (box 37)] | asked: bar at 1093, cut off by 0/0 []": 48,
+ "idle: bar at 1093, cut off by 0/0 [bar 400 (box 400), indicator 37 (box 37)] | asked: bar at 1093, cut off by 0/0 []": 71,
+ "idle: bar at 0, cut off by 0/1093 [bar 400 (box 400), indicator 0 (box 0)] | asked: bar at 1093, cut off by 0/0 [indicator 37 (box 37)]": 1
+}
+
+# 4. The same steps without the log of the observers, 250 readings for each source
+8d888edb6 {
+ "idle: bar at 1093, cut off by 0/0 | asked: bar at 1093, cut off by 0/0": 58,
+ "idle: bar at 0, cut off by 0/1093 | asked: bar at 1093, cut off by 0/0": 192
+}
+f22b69630 {
+ "idle: bar at 345, cut off by 0/748 | asked: bar at 345, cut off by 0/748": 250
+}
+
+# 5. Without the step that selects a tab and leaves it, 200 readings for each element, 500ms without a frame
+8d888edb6, mx-tabs {"idle: bar at 1093, cut off by 0/0 | asked: bar at 1093, cut off by 0/0":200}
+8d888edb6, mx-link-tabs {"idle: bar at 1093, cut off by 0/0 | asked: bar at 1093, cut off by 0/0":200}
+f22b69630, mx-tabs {"idle: bar at 1093, cut off by 0/0 | asked: bar at 1093, cut off by 0/0":200}
+f22b69630, mx-link-tabs {"idle: bar at 1093, cut off by 0/0 | asked: bar at 1093, cut off by 0/0":200}

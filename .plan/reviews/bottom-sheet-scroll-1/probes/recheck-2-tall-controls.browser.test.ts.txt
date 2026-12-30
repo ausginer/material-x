@@ -1,0 +1,56 @@
+/**
+ * Probe of the second recheck of #1244: a control that takes text and is taller than the view, below a real heading,
+ * and a sheet that opens again after its content was scrolled. Nothing is patched, so run it with the source at
+ * d186eee72, and again with focusDialog.ts, bottom-sheet.ts and side-sheet.ts of 2fff6f9a6, the base.
+ *
+ * Copy it to packages/material-x/tests/bottom-sheet/zz-tall.browser.test.ts. Every case "fails" with its reading of
+ * three openings. Run it in packages/material-x, once for each engine:
+ *
+ * MX_TEST_ENGINES=webkit aube exec vitest run -c vitest.config.ts --reporter=json tests/bottom-sheet/zz-tall.browser.test.ts
+ *
+ * "content" is the content's place in the task of the opening, and then each change of it with its frame.
+ */
+import { afterEach, it } from 'vitest';
+import { page } from 'vitest/browser';
+import '../../src/bottom-sheet/bottom-sheet.ts';
+import '../../src/side-sheet/side-sheet.ts';
+import '../../src/text-field/multiline-text-field.ts';
+import '../../src/button/button.ts';
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+const frame = () => new Promise((r) => requestAnimationFrame(r));
+afterEach(() => { document.body.replaceChildren(); window.scrollTo(0, 0); });
+const say = (s: string) => { const e = new Error(s); e.stack = s; throw e; };
+const innermost = () => { let a = document.activeElement!; while (a.shadowRoot?.activeElement) a = a.shadowRoot.activeElement; return a; };
+const H2 = '<h2 id="t">Title</h2>';
+const gap = (px: number) => '<div style="height:' + px + 'px">text</div>';
+const LINES = Array.from({ length: 40 }, (_, k) => 'line ' + k).join('\n');
+const C: Record<string, { html: string; again?: number }> = {
+  '<h2>, an empty <textarea> of 700px': { html: H2 + '<textarea id="x" style="block-size:700px"></textarea>' },
+  '<h2>, a <textarea> of 700px with a text': { html: H2 + '<textarea id="x" style="block-size:700px">abc</textarea>' },
+  '<h2>, a <textarea autofocus> of 700px': { html: H2 + '<textarea id="x" autofocus style="block-size:700px">abc</textarea>' },
+  '<h2>, a contenteditable of 700px': { html: H2 + '<div id="x" contenteditable style="block-size:700px">text</div>' },
+  '<h2>, an mx-multiline-text-field with 40 lines': { html: H2 + '<mx-multiline-text-field id="x" value="' + LINES + '"></mx-multiline-text-field>' },
+  '<h2>, a <textarea> of 250px': { html: H2 + '<textarea id="x" style="block-size:250px"></textarea>' + gap(900) },
+  '<h2>, a <textarea> of 120px, in view': { html: H2 + '<textarea id="x" style="block-size:120px"></textarea>' + gap(900) },
+  'again, not scrolled, <h2>, an mx-button': { html: H2 + '<mx-button id="x">Accept</mx-button>' + gap(1800), again: 0 },
+  'again, scrolled by 700px, <h2>, an mx-button': { html: H2 + '<mx-button id="x">Accept</mx-button>' + gap(1800), again: 700 },
+  'again, scrolled by 700px, <h2>, a <button>': { html: H2 + '<button id="x">Accept</button>' + gap(1800), again: 700 },
+  'again, scrolled by 700px, <h2>, an <input>': { html: H2 + '<input id="x">' + gap(1800), again: 700 },
+};
+async function read(tag: string, c: (typeof C)[string]) {
+  await page.viewport(1000, 600);
+  document.body.style.margin = '0';
+  document.body.innerHTML = '<div style="inline-size:3000px;block-size:3000px"></div><' + tag + '>' + c.html + '</' + tag + '>';
+  await wait(60);
+  const h = document.querySelector(tag) as any; const x = h.querySelector('#x') as any; const v = h.shadowRoot.querySelector('.content') as HTMLElement;
+  if (c.again !== undefined) { h.showModal(); await wait(700); v.scrollTop = c.again; await wait(100); h.close(); await wait(700); }
+  window.scrollTo(0, 0); await wait(60);
+  h.showModal();
+  let last = v.scrollTop; const moves = [Math.round(last) + ''];
+  for (let k = 1; k <= 60; k += 1) { await frame(); if (v.scrollTop !== last) { last = v.scrollTop; moves.push(Math.round(last) + ' at frame ' + k); } }
+  await wait(300);
+  const r = v.getBoundingClientRect(); const i = innermost(); const b = i.getBoundingClientRect(); const t = h.querySelector('#t')!.getBoundingClientRect();
+  const shown = Math.max(0, Math.round(Math.min(t.bottom, r.bottom) - Math.max(t.top, r.top)));
+  return 'page ' + Math.round(scrollX) + ',' + Math.round(scrollY) + ', focus ' + (document.activeElement === x) + ' on ' + i.localName + ' at ' + Math.round(b.top - r.top) + '..' + Math.round(b.bottom - r.top) + ' of ' + Math.round(r.height) + ', content ' + moves.join(', ') + ', title ' + shown + ' of ' + Math.round(t.height);
+}
+for (const [k, c] of Object.entries(C)) for (const tag of ['mx-bottom-sheet', 'mx-side-sheet']) it(tag + ' | ' + k, async () => { const o: string[] = []; for (let q = 0; q < 3; q += 1) o.push(await read(tag, c)); say([...new Set(o)].map((l) => '    ' + o.filter((m) => m === l).length + 'x ' + l).join('\n')); }, 60000);

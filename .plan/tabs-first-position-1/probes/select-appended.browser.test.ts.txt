@@ -1,0 +1,20 @@
+import { expect, it } from 'vitest';
+import { nextFrame, nextPaint } from '../browser.ts';
+import { createTab, createTabs, cutOf, indicatorOf, select } from './tabs.fixtures.ts';
+
+// A drawn, scrollable bar with a first position. The page appends an unselected
+// tab that it created before the container, and selects it at once. It fails on
+// purpose: the message has the reading.
+it('reads the bar', async () => {
+  const added = createTab('%KIND%', 'Added');
+  const { tabs, items } = await createTabs({ kind: '%KIND%', labels: Array.from({ length: 20 }, (_, i) => 'Tab ' + i), width: 400, layout: 'scrollable', selected: 0 });
+  await nextPaint();
+  if ('%WHEN%' === 'task') await new Promise((resolve) => { setTimeout(resolve); });
+  items[19]!.after(added);
+  select([...items, added], added);
+  const styled = indicatorOf(added).getBoundingClientRect().width > 0;
+  await nextPaint();
+  await nextPaint();
+  const [left, right] = cutOf(tabs, added);
+  expect.fail('READING %KIND% | %WHEN% | ' + (styled ? 'with its sheet' : 'without its sheet') + ' at the selection | later: ' + (left + right > 0 ? 'cut off by ' + (left + right) + 'px' : 'shown') + ' ENDR');
+});

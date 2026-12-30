@@ -1,0 +1,165 @@
+/**
+ * Probe of the architect's third ruling on #1244: a sheet that places the control as the browser's own scroll does.
+ *
+ * Copy it to packages/material-x/tests/bottom-sheet/zz-middle.browser.test.ts, at 51f101812, whose source is that of
+ * d186eee72. Every case "fails" with its reading. Run it in packages/material-x, once for each engine:
+ *
+ * MX_TEST_ENGINES=webkit aube exec vitest run -c vitest.config.ts --reporter=json tests/bottom-sheet/zz-middle.browser.test.ts
+ *
+ * "base" is the browser's own focus(). "rule" replaces the head's scrolls, in the task of
+ * the opening: it scrolls to the control by the least amount, and when the control was wholly out of view and the content
+ * had to move, to the middle of the view. A control larger than the view goes to the nearest edge when it is out of view,
+ * and stays when a part of it is in view. The first line of a case says whether the rule shows less
+ * of the title, or of what stands right above the control, than the base does.
+ *
+ * "upright" is the same rule, and measures the heights alone. It is read in the cases named "sideways", with -t sideways.
+ *
+ * It has the cases of the second recheck's recheck-2-title probe, those of control-in-view, and new ones.
+ */
+import { afterEach, it } from 'vitest';
+import { page } from 'vitest/browser';
+import '../../src/bottom-sheet/bottom-sheet.ts';
+import '../../src/side-sheet/side-sheet.ts';
+import '../../src/text-field/text-field.ts';
+import '../../src/text-field/multiline-text-field.ts';
+import '../../src/search/search-bar.ts';
+import '../../src/button/button.ts';
+import '../../src/checkbox/checkbox.ts';
+import '../../src/switch/switch.ts';
+import '../../src/slider/slider.ts';
+import '../../src/radio/radio.ts';
+import '../../src/chip/filter-chip.ts';
+import '../../src/list/list.ts';
+import '../../src/list/list-button-item.ts';
+import '../../src/select/select.ts';
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+afterEach(() => { document.body.replaceChildren(); document.documentElement.removeAttribute('dir'); window.scrollTo(0, 0); });
+const say = (s: string) => { const e = new Error(s); e.stack = s; throw e; };
+let way = 'head';
+const scroll = Element.prototype.scrollIntoView;
+Element.prototype.scrollIntoView = function (o: any) { if (way === 'head' || !o?.inline) scroll.call(this, o); };
+function rule(view: HTMLElement) {
+  const c = innermost().getBoundingClientRect(); const v = view.getBoundingClientRect();
+  const fits = c.height <= v.height && c.width <= v.width;
+  const part = c.bottom > v.top && c.top < v.bottom && c.right > v.left && c.left < v.right;
+  if (part && !fits) return;
+  const { scrollTop, scrollLeft } = view;
+  scroll.call(innermost(), { block: 'nearest', inline: 'nearest' });
+  if (part || !fits || (view.scrollTop === scrollTop && view.scrollLeft === scrollLeft)) return;
+  scroll.call(innermost(), { block: 'center', inline: 'nearest' });
+}
+// The same rule, which measures the heights alone.
+function upright(view: HTMLElement) {
+  const c = innermost().getBoundingClientRect(); const v = view.getBoundingClientRect();
+  const fits = c.height <= v.height; const part = c.bottom > v.top && c.top < v.bottom;
+  if (part && !fits) return;
+  const { scrollTop } = view;
+  scroll.call(innermost(), { block: 'nearest', inline: 'nearest' });
+  if (part || !fits || view.scrollTop === scrollTop) return;
+  scroll.call(innermost(), { block: 'center', inline: 'nearest' });
+}
+const focus = HTMLElement.prototype.focus;
+HTMLElement.prototype.focus = function (o: any) { focus.call(this, way === 'base' ? undefined : o); };
+const innermost = () => { let a = document.activeElement!; while (a.shadowRoot?.activeElement) a = a.shadowRoot.activeElement; return a; };
+let n = 0;
+function el(html: string, css = 'display:block') {
+  const name = 'zz-k' + (n += 1);
+  customElements.define(name, class extends HTMLElement { constructor() { super(); this.attachShadow({ mode: 'open', delegatesFocus: true }).innerHTML = '<style>:host{' + css + '}</style>' + html; } });
+  return '<' + name + ' id="x"></' + name + '>';
+}
+const gap = (px: number) => '<div style="height:' + px + 'px">text</div>';
+const H2 = '<h2 id="t">Title</h2>';
+const title = (px: number) => '<h2 id="t" style="margin:0;block-size:' + px + 'px">Title</h2>';
+const B = '<button style="block-size:30px;margin:0;display:block">Accept</button>';
+const X = B.replace('<button', '<button id="x"');
+type Case = { html: (s: number) => string; back?: (s: number) => number; dir?: string; w?: number };
+// The view of the bottom sheet is 300px, and of the side sheet 600px. "s" is 1 and 2. The side sheet's content has 24px above it.
+const C: Record<string, Case> = {
+  // A sheet that opens again after its content was scrolled.
+  'again, scrolled by 60px, a title of 100px and the control below it, in view': { html: () => title(100) + X + gap(1200), back: () => 60 },
+  'again, scrolled by 60px, a tall element with the control at its top, in view': { html: () => title(100) + el(B + gap(1200)), back: () => 60 },
+  'again, scrolled by 700px, a title of 100px and a <button> below it, out of view': { html: () => title(100) + X + gap(1800), back: () => 700 },
+  'again, scrolled by 700px, a title of 100px and an mx-button below it, out of view': { html: () => title(100) + '<mx-button id="x">Accept</mx-button>' + gap(1800), back: () => 700 },
+  'again, scrolled by 700px, a real <h2> and an mx-text-field below it, out of view': { html: () => H2 + '<mx-text-field id="x"></mx-text-field>' + gap(1800), back: () => 700 },
+  'again, scrolled by 700px, a tall element with the control at its top, out of view': { html: () => title(100) + el(B + gap(1800)), back: () => 700 },
+  'again, scrolled by 700px, the control at 750px, in view': { html: () => title(100) + gap(650) + '<h3 id="u" style="margin:0">Part</h3>' + X + gap(1800), back: () => 700 },
+  // A control that is cut off by the edge, in an element that fits.
+  'the control in view by 0px, in an element that fits': { html: (s) => title(100) + el(gap(300 * s - 130 - (s - 1) * 24) + B + gap(60)) },
+  'the control cut off by 0.4px, in an element that fits': { html: (s) => title(100) + el(gap(300 * s - 129.6 - (s - 1) * 24) + B + gap(60)) },
+  'the control cut off by 1px, in an element that fits': { html: (s) => title(100) + el(gap(300 * s - 129 - (s - 1) * 24) + B + gap(60)) },
+  'the control cut off by 15px, in an element that fits': { html: (s) => title(100) + el(gap(300 * s - 115 - (s - 1) * 24) + B + gap(60)) },
+  'an mx-text-field whose input is cut off by 4px': { html: (s) => title(300 * s - 36 - (s - 1) * 24) + '<mx-text-field id="x"></mx-text-field>' + gap(900) },
+  // A control in view with a margin for scrolling.
+  'the control in view, with a scroll-margin of 80px below it': { html: (s) => title(100) + gap(300 * s - 190 - (s - 1) * 24) + X.replace('style="', 'style="scroll-margin-block:80px;') + gap(900) },
+  // Right to left.
+  'right to left, a tall element with the control at its top': { html: () => title(100) + el(B + gap(1200)), dir: 'rtl' },
+  'right to left, an element wider than the view, the control at its start': { html: () => title(100) + el(B + gap(50), 'display:block;margin-inline-start:40px;width:1300px'), dir: 'rtl' },
+  'right to left, a far mx-text-field': { html: () => title(100) + gap(1200) + '<mx-text-field id="x"></mx-text-field>' + gap(900), dir: 'rtl' },
+  // A scroller of the element's own, in view.
+  'an element that fits and is in view, the control far down in its scroller': { html: () => title(100) + el(gap(900) + B, 'display:block;overflow:auto;height:150px') + gap(900) },
+  'an element that reaches below the view, the control far down in its scroller, still in view': { html: (s) => title(100) + el('<div style="overflow:auto;height:120px">' + gap(900) + B + '</div>' + gap(300 * s - 60)) },
+  // A narrow window.
+  'a window of 400px, a real <h2>, a tall element with an mx-button at its top': { html: () => H2 + el('<mx-button>Accept</mx-button>' + gap(1200)), w: 400 },
+  // Cases of control-in-view, and new ones.
+  'title, element that fits, its lower part below the view, <button> at its end': { html: (s) => title(100) + el(gap(230 * s) + B) + gap(1200) },
+  'title, tall, mx-button just below the view': { html: (s) => title(150) + el(gap(200 + (s - 1) * 250) + '<mx-button>Accept</mx-button>' + gap(1200)) },
+  'title, a <button> 10px below the view': { html: (s) => title(100) + gap(210 * s) + X + gap(1200) },
+  'title, text that takes focus, 1200px': { html: () => title(100) + '<div id="x" tabindex="0" style="height:1200px">Terms</div>' },
+  'far text that takes focus, 1200px': { html: () => title(100) + gap(1200) + '<div id="x" tabindex="0" style="height:1200px">Terms</div>' },
+  'again, scrolled by 2000px, text that takes focus, 1200px, out of view': { html: () => title(100) + '<div id="x" tabindex="0" style="height:1200px">Terms</div>' + gap(1800), back: () => 2000 },
+  'far <input value> with a selection': { html: () => title(100) + gap(1200) + '<h3 id="u" style="margin:0">Part</h3><input id="x" value="abcdef">' + gap(1200) },
+  'far mx-text-field with a selection': { html: () => title(100) + gap(1200) + '<h3 id="u" style="margin:0">Part</h3><mx-text-field id="x" value="abcdef"></mx-text-field>' + gap(1200) },
+  'far mx-button under a part heading': { html: () => title(100) + gap(1200) + '<h3 id="u" style="margin:0">Part</h3><mx-button id="x">Accept</mx-button>' + gap(1200) },
+  'far mx-search-bar': { html: () => title(100) + gap(1200) + '<mx-search-bar id="x">Search</mx-search-bar>' + gap(1200) },
+  'far mx-multiline-text-field with a supporting text': { html: () => title(100) + gap(1200) + '<mx-multiline-text-field id="x"><span slot="supporting-text">Help</span></mx-multiline-text-field>' + gap(1200) },
+  'an mx-button as the last element, far below': { html: () => title(100) + gap(1200) + '<mx-button id="x">Accept</mx-button>' },
+  'tall, mx-text-field at 900px': { html: () => title(100) + el(gap(900) + '<mx-text-field value="abcdef"></mx-text-field>' + gap(300)) },
+  'element that fits with a scroller of its own, <button> far down in it, partly below the view': { html: (s) => title(100) + el(gap(900) + B, 'display:block;overflow:auto;height:' + 250 * s + 'px') },
+  'element wider than the view, <button> at its start': { html: () => title(100) + el(B + gap(50), 'display:block;margin-inline-start:40px;width:1300px') },
+  // Read apart, with -t sideways.
+  'sideways, a <button> beyond the side of the view': { html: () => title(100) + X.replace('style="', 'style="margin-inline-start:2000px;') + gap(1200) },
+  'sideways, a <button> beyond the side of the view and far below it': { html: () => title(100) + gap(1200) + X.replace('style="', 'style="margin-inline-start:2000px;') + gap(1200) },
+  'sideways, a <button> wider than the view, 40px from its edge': { html: () => title(100) + X.replace('style="', 'style="margin-inline-start:40px;inline-size:1300px;') + gap(1200) },
+  'sideways, a <button> wider than the view, far below it': { html: () => title(100) + gap(1200) + X.replace('style="', 'style="margin-inline-start:40px;inline-size:1300px;') + gap(1200) },
+  'sideways, a wide element with a <button> beyond the side of the view': { html: () => title(100) + el('<div style="padding-inline-start:2000px">' + B + '</div>' + gap(50), 'display:block;width:3000px') + gap(1200) },
+  'sideways, right to left, a <button> beyond the side of the view and far below it': { html: () => title(100) + gap(1200) + X.replace('style="', 'style="margin-inline-start:2000px;') + gap(1200), dir: 'rtl' },
+  'again, scrolled by 700px, a real <h2> and an <input value> with a selection, out of view': { html: () => H2 + '<input id="x" value="abcdef">' + gap(1800), back: () => 700 },
+  // Slots outside the scroller, of mx-side-sheet alone.
+  'an action, with a long text': { html: () => title(100) + gap(1200) + '<button id="x" slot="actions" autofocus>Save</button>' },
+  'a close button, with a long text': { html: () => title(100) + gap(1200) + '<button id="x" slot="close">Close</button>' },
+};
+const PACKAGE = {
+  'mx-text-field': '<mx-text-field id="x"></mx-text-field>', 'mx-multiline-text-field': '<mx-multiline-text-field id="x"></mx-multiline-text-field>',
+  'mx-search-bar': '<mx-search-bar id="x">Search</mx-search-bar>', 'mx-button': '<mx-button id="x">Accept</mx-button>', 'mx-checkbox': '<mx-checkbox id="x"></mx-checkbox>',
+  'mx-switch': '<mx-switch id="x"></mx-switch>', 'mx-slider': '<mx-slider id="x"></mx-slider>', 'mx-radio': '<mx-radio id="x"></mx-radio>', 'mx-filter-chip': '<mx-filter-chip id="x">Filter</mx-filter-chip>',
+  'mx-list': '<mx-list><mx-list-button-item id="x">Item</mx-list-button-item></mx-list>', 'mx-list-button-item': '<mx-list-button-item id="x">Item</mx-list-button-item>', 'mx-select': '<mx-select id="x"></mx-select>',
+  'textarea of 700px': '<textarea id="x" style="block-size:700px"></textarea>', 'contenteditable of 700px': '<div id="x" contenteditable style="block-size:700px">text</div>',
+};
+for (const [k, h] of Object.entries(PACKAGE)) C['a real <h2>, then ' + k] = { html: () => H2 + h + gap(1200) };
+async function read(tag: string, s: number, c: Case) {
+  await page.viewport(c.w ?? 1000, 600);
+  document.documentElement.dir = c.dir ?? 'ltr';
+  document.body.style.margin = '0';
+  document.body.innerHTML = '<div style="inline-size:3000px;block-size:3000px"></div><' + tag + '>' + c.html(s) + '</' + tag + '>';
+  await wait(60);
+  const h = document.querySelector(tag) as any; const x = h.querySelector('#x') as any; const v = h.shadowRoot.querySelector('.content') as HTMLElement;
+  const s1 = (x?.shadowRoot?.querySelector('input') ?? x) as any; if (x?.getAttribute('value')) s1?.setSelectionRange?.(1, 3);
+  window.scrollTo(0, 0);
+  if (c.back) { h.showModal(); await wait(700); v.scrollTop = c.back(s); await wait(100); h.close(); await wait(700); window.scrollTo(0, 0); }
+  await wait(60);
+  h.showModal(); if (way === 'rule' && document.activeElement === x) rule(v); if (way === 'upright' && document.activeElement === x) upright(v); await wait(1000);
+  const r = v.getBoundingClientRect(); const i = innermost(); const b = i.getBoundingClientRect(); const t = h.querySelector('#t')!.getBoundingClientRect(); const u = h.querySelector('#u')?.getBoundingClientRect();
+  const shown = (q: DOMRect) => Math.max(0, Math.round((Math.min(q.bottom, r.bottom) - Math.max(q.top, r.top)) * 10) / 10);
+  return { page: Math.round(scrollX) + ',' + Math.round(scrollY), focus: document.activeElement === x, on: i.localName, top: b.top - r.top, bottom: b.bottom - r.top, view: r.height, at: v.scrollTop, side: v.scrollLeft, title: shown(t), tall: t.height, part: u ? shown(u) : 0, whole: b.top >= r.top - 0.05 && b.bottom <= r.bottom + 0.05 };
+}
+const f = (q: number) => Math.round(q * 10) / 10;
+for (const [k, c] of Object.entries(C)) for (const [tag, s] of [['mx-bottom-sheet', 1], ['mx-side-sheet', 2]] as const) {
+  if (tag === 'mx-bottom-sheet' && k.includes('with a long text')) continue;
+  it(tag + ' | ' + k, async () => {
+    const o: Record<string, any> = {};
+    for (way of k.startsWith('sideways') ? ['base', 'head', 'rule', 'upright'] : ['base', 'rule']) o[way] = await read(tag, s, c);
+    way = 'head';
+    const flag = o.rule.title < o.base.title - 0.5 || o.rule.part < o.base.part - 0.5 ? 'LESS THAN THE BASE' : 'as much as the base, or more';
+    say('  ' + flag + '\n' + Object.entries(o).map(([w, q]) => '    ' + w + ': page ' + q.page + ', focus ' + q.focus + ' on ' + q.on + ' at ' + f(q.top) + '..' + f(q.bottom) + ' of ' + f(q.view) + (q.whole ? ' in view' : ' NOT WHOLLY IN VIEW') + ', content ' + f(q.side) + ',' + f(q.at) + ', title ' + q.title + ' of ' + f(q.tall) + (q.part ? ', part ' + q.part : '')).join('\n'));
+  }, 60000);
+}

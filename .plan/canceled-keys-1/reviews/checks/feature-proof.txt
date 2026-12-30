@@ -1,0 +1,295 @@
+Feature proof of #1310 r1, #1311 r1, #1312 r1 and #1313 r2 (pull request #1317), 2026-12-30, at d6d3c7089.
+In Playwright's Chromium, Firefox and WebKit, in a detached copy of the head with its packages built.
+
+#### the affected files, unmutated
+35 files of packages/material-x/tests: every .browser.test.ts and .spec.browser.test.ts, but no visual one, whose path has "press", or that is in checkbox/, radio/, switch/, snackbar/ or select/, or that is core/elements/CheckableCore*.
+chromium: 1960 passed, 0 failed, 16 skipped
+firefox: 1894 passed, 0 failed, 82 skipped
+webkit: 1889 passed, 0 failed, 87 skipped
+The 25 new rows pass in each engine.
+The Firefox run of these files overlapped with the WebKit run and with WebKit's first run of the reviewer's probe, by a mistake of the reviewer. Every other run was alone among this review's runs. Other sessions' runs shared the machine.
+
+#### the mutations
+Run on the seven changed test files and tests/button-group/button-group-press-styles.browser.test.ts, with -t '(#131[0-3]|in the keydown of Space)'.
+Each mutant changes several sources. Unmutated, 26 rows pass in Chromium.
+A: no defaultPrevented condition in useSelectKeyboard, in the keydown listener of useCheckableBehavior and in the snackbar's listener; the task of usePress ends nothing.
+B: a canceled keyup clicks in useCheckableBehavior; no clearTimeout in usePress.
+C: a canceled keyup doesn't end the hold in useCheckableBehavior; usePress reads defaultPrevented in its own listener, with no task.
+D: useCheckableBehavior reads the cancellation for Space alone; usePress starts the press in the task.
+
+A, chromium: 21 failed; firefox: 21 failed; webkit: 21 failed. The rows that fail in Chromium:
+  press.browser.test.ts :: repo:RD-156 property 3: keys should be at rest while Space is held after a listener in the bubbling phase canceled its keydown (#1313)
+  press.browser.test.ts :: repo:RD-156 property 3: keys should be at rest while Space is held after a listener in the capture phase canceled its keydown (#1313)
+  list-item-press.browser.test.ts :: repo:RD-164 property 3: keys should keep mx-list-button-item at rest while Space is held after a listener in the bubbling phase canceled its keydown (#1313)
+  list-item-press.browser.test.ts :: repo:RD-164 property 3: keys should keep mx-list-button-item at rest while Space is held after a listener in the capture phase canceled its keydown (#1313)
+  select.browser.test.ts :: mx-select at a canceled key (#1310) should stay closed on {Enter}
+  select.browser.test.ts :: mx-select at a canceled key (#1310) should stay closed on  
+  select.browser.test.ts :: mx-select at a canceled key (#1310) should stay closed on {ArrowDown}
+  select.browser.test.ts :: mx-select at a canceled key (#1310) should stay closed on c
+  select.browser.test.ts :: mx-select at a canceled key (#1310) should stay open with the same option active and choose nothing on {Enter}
+  select.browser.test.ts :: mx-select at a canceled key (#1310) should stay open with the same option active and choose nothing on  
+  select.browser.test.ts :: mx-select at a canceled key (#1310) should stay open with the same option active and choose nothing on {ArrowDown}
+  select.browser.test.ts :: mx-select at a canceled key (#1310) should stay open with the same option active and choose nothing on d
+  select.browser.test.ts :: mx-select at a canceled key (#1310) should stay open with the same option active and choose nothing on {Tab}
+  select.browser.test.ts :: mx-select at a canceled key (#1310) should leave a canceled character out of the typed text
+  snackbar.browser.test.ts :: mx-snackbar closing (S10) should stay open, fire no close and keep focus on an Escape that a listener on its action cancels (#1312)
+  snackbar.browser.test.ts :: mx-snackbar closing (S10) should stay open, fire no close and keep focus on an Escape that a listener on it in the capture phase cancels (#1312)
+  switch-press.browser.test.ts :: repo:RD-165 property 3: keys should not press while Space is held after its keydown was canceled (#1311)
+  switch.browser.test.ts :: mx-switch activation should fire nothing on an Enter whose keydown is canceled (#1311)
+  CheckableCore.browser.test.ts :: mx-checkbox at a canceled Space (#1311) should fire nothing when its keydown is canceled, and match :state(pressed) while it is held: false
+  CheckableCore.browser.test.ts :: mx-radio at a canceled Space (#1311) should fire nothing when its keydown is canceled, and match :state(pressed) while it is held: false
+  CheckableCore.browser.test.ts :: mx-switch at a canceled Space (#1311) should fire nothing when its keydown is canceled, and match :state(pressed) while it is held: false
+
+B, chromium: 4 failed; firefox: 4 failed; webkit: 4 failed. The rows that fail in Chromium:
+  press.browser.test.ts :: repo:RD-156 property 3: keys should press by a Space that follows a canceled one in the same task (#1313)
+  CheckableCore.browser.test.ts :: mx-checkbox at a canceled Space (#1311) should fire nothing when its keyup is canceled, and match :state(pressed) while it is held: true
+  CheckableCore.browser.test.ts :: mx-radio at a canceled Space (#1311) should fire nothing when its keyup is canceled, and match :state(pressed) while it is held: true
+  CheckableCore.browser.test.ts :: mx-switch at a canceled Space (#1311) should fire nothing when its keyup is canceled, and match :state(pressed) while it is held: true
+
+C, chromium: 5 failed; firefox: 5 failed; webkit: 5 failed. The rows that fail in Chromium:
+  press.browser.test.ts :: repo:RD-156 property 3: keys should be at rest while Space is held after a listener in the bubbling phase canceled its keydown (#1313)
+  list-item-press.browser.test.ts :: repo:RD-164 property 3: keys should keep mx-list-button-item at rest while Space is held after a listener in the bubbling phase canceled its keydown (#1313)
+  CheckableCore.browser.test.ts :: mx-checkbox at a canceled Space (#1311) should fire nothing when its keyup is canceled, and match :state(pressed) while it is held: true
+  CheckableCore.browser.test.ts :: mx-radio at a canceled Space (#1311) should fire nothing when its keyup is canceled, and match :state(pressed) while it is held: true
+  CheckableCore.browser.test.ts :: mx-switch at a canceled Space (#1311) should fire nothing when its keyup is canceled, and match :state(pressed) while it is held: true
+
+D, chromium: 2 failed; firefox: 1 failed; webkit: 1 failed. The rows that fail in Chromium:
+  button-group-press-styles.browser.test.ts :: #1030: the middle button of three in mx-button-group should update the style once in the keydown of Space that presses it
+  switch.browser.test.ts :: mx-switch activation should fire nothing on an Enter whose keydown is canceled (#1311)
+
+In A, B and C the same rows fail in Firefox and WebKit. In D, the button group's row runs in Chromium alone, and the other row fails in each engine.
+
+#### the architect's probe (../../probes/canceled-keys.browser.test.ts.txt) on the finished code
+210 cases in each engine, 630 in all. 618 of them are in groups A to G of ../../checks/readings.txt.
+Against the readings of the trial: 617 the same. The other is mx-carousel-button-item in WebKit with the listener on the control: the press value is 0, and was 0.002795.
+Against the readings from before the repair: 162 differ, none of them a case in which nothing is canceled or a native control.
+Group H, mx-dialog at Escape: the same as the readings in each engine.
+
+#### ../probes/feature-proof.browser.test.ts.txt
+Group 5 is Chromium's alone, because it sends the keys through the DevTools protocol.
+chromium|1 snackbar in dialog, Escape canceled: none|{"snackbar":false,"dialog":true,"focus":"other"}
+chromium|1 snackbar in dialog, Escape canceled: action|{"snackbar":true,"dialog":true,"focus":"act"}
+chromium|1 snackbar in dialog, Escape canceled: snackbar capture|{"snackbar":true,"dialog":true,"focus":"act"}
+chromium|1 snackbar in dialog, Escape canceled: document capture|{"snackbar":true,"dialog":true,"focus":"act"}
+chromium|1 snackbar in mx-dialog, Escape canceled: none|{"snackbar":false,"dialog":true,"focus":"other"}
+chromium|1 snackbar in mx-dialog, Escape canceled: action|{"snackbar":true,"dialog":true,"focus":"act"}
+chromium|1 snackbar in mx-dialog, Escape canceled: snackbar capture|{"snackbar":true,"dialog":true,"focus":"act"}
+chromium|1 snackbar in mx-dialog, Escape canceled: document capture|{"snackbar":true,"dialog":true,"focus":"act"}
+chromium|2 mx-icon-button, Space held, canceled: none|{"held":1,"peak":1.093,"clicks":1,"before":[],"during":[]}
+chromium|2 mx-icon-button, Space held, canceled: bubbling|{"held":0,"peak":0,"clicks":0,"before":[],"during":[]}
+chromium|2 mx-icon-button, Space held, canceled: capture|{"held":0,"peak":0,"clicks":0,"before":[],"during":[]}
+chromium|2 mx-switch-button, Space held, canceled: none|{"held":1,"peak":1.093,"clicks":1,"before":[],"during":[]}
+chromium|2 mx-switch-button, Space held, canceled: bubbling|{"held":0,"peak":0,"clicks":0,"before":[],"during":[]}
+chromium|2 mx-switch-button, Space held, canceled: capture|{"held":0,"peak":0,"clicks":0,"before":[],"during":[]}
+chromium|2 mx-split-button, Space held, canceled: none|{"held":1,"peak":1.093,"clicks":1,"before":[],"during":[]}
+chromium|2 mx-split-button, Space held, canceled: bubbling|{"held":0,"peak":0,"clicks":0,"before":[],"during":[]}
+chromium|2 mx-split-button, Space held, canceled: capture|{"held":0,"peak":0,"clicks":0,"before":[],"during":[]}
+chromium|2 mx-carousel-button-item, Space held, canceled: none|{"held":1,"peak":1.093,"clicks":1,"before":[],"during":[]}
+chromium|2 mx-carousel-button-item, Space held, canceled: bubbling|{"held":0,"peak":0,"clicks":0,"before":[],"during":[]}
+chromium|2 mx-carousel-button-item, Space held, canceled: capture|{"held":0,"peak":0,"clicks":0,"before":[],"during":[]}
+chromium|2 mx-button in a group, Space held, canceled: none|{"held":1,"peak":1.093,"clicks":1,"before":[57.3,58.8,68.6],"during":[54.8,63.6,66.2]}
+chromium|2 mx-button in a group, Space held, canceled: bubbling|{"held":0,"peak":0,"clicks":0,"before":[57.3,58.8,68.6],"during":[57.3,58.8,68.6]}
+chromium|2 mx-button in a group, Space held, canceled: capture|{"held":0,"peak":0,"clicks":0,"before":[57.3,58.8,68.6],"during":[57.3,58.8,68.6]}
+chromium|3 pointer holds, canceled Space|{"held":1,"afterKeyup":1,"afterRelease":0}
+chromium|4 select closed, {PageDown}, canceled: false|{"open":false,"active":null,"changes":0,"focus":"s"}
+chromium|4 select closed, {PageDown}, canceled: true|{"open":false,"active":null,"changes":0,"focus":"s"}
+chromium|4 select open, {PageDown}, canceled: false|{"open":true,"active":"Date","changes":0,"focus":"s"}
+chromium|4 select open, {PageDown}, canceled: true|{"open":true,"active":"Banana","changes":0,"focus":"s"}
+chromium|4 select closed, {PageUp}, canceled: false|{"open":false,"active":null,"changes":0,"focus":"s"}
+chromium|4 select closed, {PageUp}, canceled: true|{"open":false,"active":null,"changes":0,"focus":"s"}
+chromium|4 select open, {PageUp}, canceled: false|{"open":true,"active":"Apple","changes":0,"focus":"s"}
+chromium|4 select open, {PageUp}, canceled: true|{"open":true,"active":"Banana","changes":0,"focus":"s"}
+chromium|4 select closed, {Alt>}{ArrowDown}{/Alt}, canceled: false|{"open":true,"active":"Banana","changes":0,"focus":"s"}
+chromium|4 select closed, {Alt>}{ArrowDown}{/Alt}, canceled: true|{"open":false,"active":null,"changes":0,"focus":"s"}
+chromium|4 select open, {Alt>}{ArrowDown}{/Alt}, canceled: false|{"open":true,"active":"Banana","changes":0,"focus":"s"}
+chromium|4 select open, {Alt>}{ArrowDown}{/Alt}, canceled: true|{"open":true,"active":"Banana","changes":0,"focus":"s"}
+chromium|4 select closed, {Alt>}{ArrowUp}{/Alt}, canceled: false|{"open":false,"active":null,"changes":0,"focus":"s"}
+chromium|4 select closed, {Alt>}{ArrowUp}{/Alt}, canceled: true|{"open":false,"active":null,"changes":0,"focus":"s"}
+chromium|4 select open, {Alt>}{ArrowUp}{/Alt}, canceled: false|{"open":false,"active":null,"changes":0,"focus":"s"}
+chromium|4 select open, {Alt>}{ArrowUp}{/Alt}, canceled: true|{"open":true,"active":"Banana","changes":0,"focus":"s"}
+chromium|4 select closed, {Home}, canceled: false|{"open":true,"active":"Apple","changes":0,"focus":"s"}
+chromium|4 select closed, {Home}, canceled: true|{"open":false,"active":null,"changes":0,"focus":"s"}
+chromium|4 select open, {Home}, canceled: false|{"open":true,"active":"Apple","changes":0,"focus":"s"}
+chromium|4 select open, {Home}, canceled: true|{"open":true,"active":"Banana","changes":0,"focus":"s"}
+chromium|4 select closed, {Shift>}{Tab}{/Shift}, canceled: false|{"open":false,"active":null,"changes":0,"focus":""}
+chromium|4 select closed, {Shift>}{Tab}{/Shift}, canceled: true|{"open":false,"active":null,"changes":0,"focus":"s"}
+chromium|4 select open, {Shift>}{Tab}{/Shift}, canceled: false|{"open":false,"active":null,"changes":0,"focus":""}
+chromium|4 select open, {Shift>}{Tab}{/Shift}, canceled: true|{"open":true,"active":"Banana","changes":0,"focus":"s"}
+chromium|4 select closed, {Escape}, canceled: false|{"open":false,"active":null,"changes":0,"focus":"s"}
+chromium|4 select closed, {Escape}, canceled: true|{"open":false,"active":null,"changes":0,"focus":"s"}
+chromium|4 select open, {Escape}, canceled: false|{"open":false,"active":null,"changes":0,"focus":"s"}
+chromium|4 select open, {Escape}, canceled: true|{"open":true,"active":"Banana","changes":0,"focus":"s"}
+chromium|5 busy, run 1|{"log":"down@512 d up d task","held":1}
+chromium|5 busy, run 2|{"log":"down@8 d up d task","held":1}
+chromium|5 busy, run 3|{"log":"down@6 d up d task","held":1}
+chromium|6 switch, Space canceled: none|{"rest":0,"held":1,"state":true,"after":0,"stateAfter":false,"seen":"click,input,change"}
+chromium|6 switch, Space canceled: keydown|{"rest":0,"held":0,"state":false,"after":0,"stateAfter":false,"seen":""}
+chromium|6 switch, Space canceled: keyup|{"rest":0,"held":1,"state":true,"after":0,"stateAfter":false,"seen":""}
+firefox|1 snackbar in dialog, Escape canceled: none|{"snackbar":false,"dialog":true,"focus":"other"}
+firefox|1 snackbar in dialog, Escape canceled: action|{"snackbar":true,"dialog":true,"focus":"act"}
+firefox|1 snackbar in dialog, Escape canceled: snackbar capture|{"snackbar":true,"dialog":true,"focus":"act"}
+firefox|1 snackbar in dialog, Escape canceled: document capture|{"snackbar":true,"dialog":true,"focus":"act"}
+firefox|1 snackbar in mx-dialog, Escape canceled: none|{"snackbar":false,"dialog":true,"focus":"other"}
+firefox|1 snackbar in mx-dialog, Escape canceled: action|{"snackbar":true,"dialog":true,"focus":"act"}
+firefox|1 snackbar in mx-dialog, Escape canceled: snackbar capture|{"snackbar":true,"dialog":true,"focus":"act"}
+firefox|1 snackbar in mx-dialog, Escape canceled: document capture|{"snackbar":true,"dialog":true,"focus":"act"}
+firefox|2 mx-icon-button, Space held, canceled: none|{"held":1,"peak":1.093,"clicks":1,"before":[],"during":[]}
+firefox|2 mx-icon-button, Space held, canceled: bubbling|{"held":0,"peak":0,"clicks":0,"before":[],"during":[]}
+firefox|2 mx-icon-button, Space held, canceled: capture|{"held":0,"peak":0,"clicks":0,"before":[],"during":[]}
+firefox|2 mx-switch-button, Space held, canceled: none|{"held":1,"peak":1.093,"clicks":1,"before":[],"during":[]}
+firefox|2 mx-switch-button, Space held, canceled: bubbling|{"held":0,"peak":0,"clicks":0,"before":[],"during":[]}
+firefox|2 mx-switch-button, Space held, canceled: capture|{"held":0,"peak":0,"clicks":0,"before":[],"during":[]}
+firefox|2 mx-split-button, Space held, canceled: none|{"held":1,"peak":1.093,"clicks":1,"before":[],"during":[]}
+firefox|2 mx-split-button, Space held, canceled: bubbling|{"held":0,"peak":0,"clicks":0,"before":[],"during":[]}
+firefox|2 mx-split-button, Space held, canceled: capture|{"held":0,"peak":0,"clicks":0,"before":[],"during":[]}
+firefox|2 mx-carousel-button-item, Space held, canceled: none|{"held":1,"peak":1.093,"clicks":1,"before":[],"during":[]}
+firefox|2 mx-carousel-button-item, Space held, canceled: bubbling|{"held":0,"peak":0,"clicks":0,"before":[],"during":[]}
+firefox|2 mx-carousel-button-item, Space held, canceled: capture|{"held":0,"peak":0,"clicks":0,"before":[],"during":[]}
+firefox|2 mx-button in a group, Space held, canceled: none|{"held":1,"peak":1.093,"clicks":1,"before":[57.3,58.8,68.6],"during":[54.9,63.6,66.2]}
+firefox|2 mx-button in a group, Space held, canceled: bubbling|{"held":0,"peak":0,"clicks":0,"before":[57.3,58.8,68.6],"during":[57.3,58.8,68.6]}
+firefox|2 mx-button in a group, Space held, canceled: capture|{"held":0,"peak":0,"clicks":0,"before":[57.3,58.8,68.6],"during":[57.3,58.8,68.6]}
+firefox|3 pointer holds, canceled Space|{"held":1,"afterKeyup":1,"afterRelease":0}
+firefox|4 select closed, {PageDown}, canceled: false|{"open":false,"active":null,"changes":0,"focus":"s"}
+firefox|4 select closed, {PageDown}, canceled: true|{"open":false,"active":null,"changes":0,"focus":"s"}
+firefox|4 select open, {PageDown}, canceled: false|{"open":true,"active":"Date","changes":0,"focus":"s"}
+firefox|4 select open, {PageDown}, canceled: true|{"open":true,"active":"Banana","changes":0,"focus":"s"}
+firefox|4 select closed, {PageUp}, canceled: false|{"open":false,"active":null,"changes":0,"focus":"s"}
+firefox|4 select closed, {PageUp}, canceled: true|{"open":false,"active":null,"changes":0,"focus":"s"}
+firefox|4 select open, {PageUp}, canceled: false|{"open":true,"active":"Apple","changes":0,"focus":"s"}
+firefox|4 select open, {PageUp}, canceled: true|{"open":true,"active":"Banana","changes":0,"focus":"s"}
+firefox|4 select closed, {Alt>}{ArrowDown}{/Alt}, canceled: false|{"open":true,"active":"Banana","changes":0,"focus":"s"}
+firefox|4 select closed, {Alt>}{ArrowDown}{/Alt}, canceled: true|{"open":false,"active":null,"changes":0,"focus":"s"}
+firefox|4 select open, {Alt>}{ArrowDown}{/Alt}, canceled: false|{"open":true,"active":"Banana","changes":0,"focus":"s"}
+firefox|4 select open, {Alt>}{ArrowDown}{/Alt}, canceled: true|{"open":true,"active":"Banana","changes":0,"focus":"s"}
+firefox|4 select closed, {Alt>}{ArrowUp}{/Alt}, canceled: false|{"open":false,"active":null,"changes":0,"focus":"s"}
+firefox|4 select closed, {Alt>}{ArrowUp}{/Alt}, canceled: true|{"open":false,"active":null,"changes":0,"focus":"s"}
+firefox|4 select open, {Alt>}{ArrowUp}{/Alt}, canceled: false|{"open":false,"active":null,"changes":0,"focus":"s"}
+firefox|4 select open, {Alt>}{ArrowUp}{/Alt}, canceled: true|{"open":true,"active":"Banana","changes":0,"focus":"s"}
+firefox|4 select closed, {Home}, canceled: false|{"open":true,"active":"Apple","changes":0,"focus":"s"}
+firefox|4 select closed, {Home}, canceled: true|{"open":false,"active":null,"changes":0,"focus":"s"}
+firefox|4 select open, {Home}, canceled: false|{"open":true,"active":"Apple","changes":0,"focus":"s"}
+firefox|4 select open, {Home}, canceled: true|{"open":true,"active":"Banana","changes":0,"focus":"s"}
+firefox|4 select closed, {Shift>}{Tab}{/Shift}, canceled: false|{"open":false,"active":null,"changes":0,"focus":""}
+firefox|4 select closed, {Shift>}{Tab}{/Shift}, canceled: true|{"open":false,"active":null,"changes":0,"focus":"s"}
+firefox|4 select open, {Shift>}{Tab}{/Shift}, canceled: false|{"open":false,"active":null,"changes":0,"focus":""}
+firefox|4 select open, {Shift>}{Tab}{/Shift}, canceled: true|{"open":true,"active":"Banana","changes":0,"focus":"s"}
+firefox|4 select closed, {Escape}, canceled: false|{"open":false,"active":null,"changes":0,"focus":"s"}
+firefox|4 select closed, {Escape}, canceled: true|{"open":false,"active":null,"changes":0,"focus":"s"}
+firefox|4 select open, {Escape}, canceled: false|{"open":false,"active":null,"changes":0,"focus":"s"}
+firefox|4 select open, {Escape}, canceled: true|{"open":true,"active":"Banana","changes":0,"focus":"s"}
+firefox|6 switch, Space canceled: none|{"rest":0,"held":1,"state":true,"after":0,"stateAfter":false,"seen":"click,input,change"}
+firefox|6 switch, Space canceled: keydown|{"rest":0,"held":0,"state":false,"after":0,"stateAfter":false,"seen":""}
+firefox|6 switch, Space canceled: keyup|{"rest":0,"held":1,"state":true,"after":0,"stateAfter":false,"seen":""}
+webkit|1 snackbar in dialog, Escape canceled: none|{"snackbar":false,"dialog":true,"focus":"other"}
+webkit|1 snackbar in dialog, Escape canceled: action|{"snackbar":true,"dialog":true,"focus":"act"}
+webkit|1 snackbar in dialog, Escape canceled: snackbar capture|{"snackbar":true,"dialog":true,"focus":"act"}
+webkit|1 snackbar in dialog, Escape canceled: document capture|{"snackbar":true,"dialog":true,"focus":"act"}
+webkit|1 snackbar in mx-dialog, Escape canceled: none|{"snackbar":false,"dialog":true,"focus":"other"}
+webkit|1 snackbar in mx-dialog, Escape canceled: action|{"snackbar":true,"dialog":true,"focus":"act"}
+webkit|1 snackbar in mx-dialog, Escape canceled: snackbar capture|{"snackbar":true,"dialog":true,"focus":"act"}
+webkit|1 snackbar in mx-dialog, Escape canceled: document capture|{"snackbar":true,"dialog":true,"focus":"act"}
+webkit|2 mx-icon-button, Space held, canceled: none|{"held":1,"peak":1.091,"clicks":1,"before":[],"during":[]}
+webkit|2 mx-icon-button, Space held, canceled: bubbling|{"held":0,"peak":0,"clicks":0,"before":[],"during":[]}
+webkit|2 mx-icon-button, Space held, canceled: capture|{"held":0,"peak":0,"clicks":0,"before":[],"during":[]}
+webkit|2 mx-switch-button, Space held, canceled: none|{"held":1,"peak":1.094,"clicks":1,"before":[],"during":[]}
+webkit|2 mx-switch-button, Space held, canceled: bubbling|{"held":0,"peak":0,"clicks":0,"before":[],"during":[]}
+webkit|2 mx-switch-button, Space held, canceled: capture|{"held":0,"peak":0,"clicks":0,"before":[],"during":[]}
+webkit|2 mx-split-button, Space held, canceled: none|{"held":1,"peak":1.093,"clicks":1,"before":[],"during":[]}
+webkit|2 mx-split-button, Space held, canceled: bubbling|{"held":0,"peak":0,"clicks":0,"before":[],"during":[]}
+webkit|2 mx-split-button, Space held, canceled: capture|{"held":0,"peak":0,"clicks":0,"before":[],"during":[]}
+webkit|2 mx-carousel-button-item, Space held, canceled: none|{"held":1,"peak":1.089,"clicks":1,"before":[],"during":[]}
+webkit|2 mx-carousel-button-item, Space held, canceled: bubbling|{"held":0,"peak":0,"clicks":0,"before":[],"during":[]}
+webkit|2 mx-carousel-button-item, Space held, canceled: capture|{"held":0,"peak":0,"clicks":0,"before":[],"during":[]}
+webkit|2 mx-button in a group, Space held, canceled: none|{"held":1,"peak":1.094,"clicks":1,"before":[57.3,58.8,68.6],"during":[54.8,63.6,66.2]}
+webkit|2 mx-button in a group, Space held, canceled: bubbling|{"held":0,"peak":0,"clicks":0,"before":[57.3,58.8,68.6],"during":[57.3,58.8,68.6]}
+webkit|2 mx-button in a group, Space held, canceled: capture|{"held":0,"peak":0,"clicks":0,"before":[57.3,58.8,68.6],"during":[57.3,58.8,68.6]}
+webkit|3 pointer holds, canceled Space|{"held":1,"afterKeyup":1,"afterRelease":0}
+webkit|4 select closed, {PageDown}, canceled: false|{"open":false,"active":null,"changes":0,"focus":"s"}
+webkit|4 select closed, {PageDown}, canceled: true|{"open":false,"active":null,"changes":0,"focus":"s"}
+webkit|4 select open, {PageDown}, canceled: false|{"open":true,"active":"Date","changes":0,"focus":"s"}
+webkit|4 select open, {PageDown}, canceled: true|{"open":true,"active":"Banana","changes":0,"focus":"s"}
+webkit|4 select closed, {PageUp}, canceled: false|{"open":false,"active":null,"changes":0,"focus":"s"}
+webkit|4 select closed, {PageUp}, canceled: true|{"open":false,"active":null,"changes":0,"focus":"s"}
+webkit|4 select open, {PageUp}, canceled: false|{"open":true,"active":"Apple","changes":0,"focus":"s"}
+webkit|4 select open, {PageUp}, canceled: true|{"open":true,"active":"Banana","changes":0,"focus":"s"}
+webkit|4 select closed, {Alt>}{ArrowDown}{/Alt}, canceled: false|{"open":true,"active":"Banana","changes":0,"focus":"s"}
+webkit|4 select closed, {Alt>}{ArrowDown}{/Alt}, canceled: true|{"open":false,"active":null,"changes":0,"focus":"s"}
+webkit|4 select open, {Alt>}{ArrowDown}{/Alt}, canceled: false|{"open":true,"active":"Banana","changes":0,"focus":"s"}
+webkit|4 select open, {Alt>}{ArrowDown}{/Alt}, canceled: true|{"open":true,"active":"Banana","changes":0,"focus":"s"}
+webkit|4 select closed, {Alt>}{ArrowUp}{/Alt}, canceled: false|{"open":false,"active":null,"changes":0,"focus":"s"}
+webkit|4 select closed, {Alt>}{ArrowUp}{/Alt}, canceled: true|{"open":false,"active":null,"changes":0,"focus":"s"}
+webkit|4 select open, {Alt>}{ArrowUp}{/Alt}, canceled: false|{"open":false,"active":null,"changes":0,"focus":"s"}
+webkit|4 select open, {Alt>}{ArrowUp}{/Alt}, canceled: true|{"open":true,"active":"Banana","changes":0,"focus":"s"}
+webkit|4 select closed, {Home}, canceled: false|{"open":true,"active":"Apple","changes":0,"focus":"s"}
+webkit|4 select closed, {Home}, canceled: true|{"open":false,"active":null,"changes":0,"focus":"s"}
+webkit|4 select open, {Home}, canceled: false|{"open":true,"active":"Apple","changes":0,"focus":"s"}
+webkit|4 select open, {Home}, canceled: true|{"open":true,"active":"Banana","changes":0,"focus":"s"}
+webkit|4 select closed, {Shift>}{Tab}{/Shift}, canceled: false|{"open":false,"active":null,"changes":0,"focus":""}
+webkit|4 select closed, {Shift>}{Tab}{/Shift}, canceled: true|{"open":false,"active":null,"changes":0,"focus":"s"}
+webkit|4 select open, {Shift>}{Tab}{/Shift}, canceled: false|{"open":false,"active":null,"changes":0,"focus":""}
+webkit|4 select open, {Shift>}{Tab}{/Shift}, canceled: true|{"open":true,"active":"Banana","changes":0,"focus":"s"}
+webkit|4 select closed, {Escape}, canceled: false|{"open":false,"active":null,"changes":0,"focus":"s"}
+webkit|4 select closed, {Escape}, canceled: true|{"open":false,"active":null,"changes":0,"focus":"s"}
+webkit|4 select open, {Escape}, canceled: false|{"open":false,"active":null,"changes":0,"focus":"s"}
+webkit|4 select open, {Escape}, canceled: true|{"open":true,"active":"Banana","changes":0,"focus":"s"}
+webkit|6 switch, Space canceled: none|{"rest":0,"held":1,"state":true,"after":0,"stateAfter":false,"seen":"click,input,change"}
+webkit|6 switch, Space canceled: keydown|{"rest":0,"held":0,"state":false,"after":0,"stateAfter":false,"seen":""}
+webkit|6 switch, Space canceled: keyup|{"rest":0,"held":1,"state":true,"after":0,"stateAfter":false,"seen":""}
+
+Group 5 with mutation B, in Chromium:
+chromium|5 busy, run 1|{"log":"down@516 d up d task","held":0}
+chromium|5 busy, run 2|{"log":"down@6 d up d task","held":0}
+chromium|5 busy, run 3|{"log":"down@4 d up d task","held":0}
+
+#### ../probes/held-repeats.browser.test.ts.txt
+A held Space whose first keydown alone is canceled, beside one that nothing cancels and one whose every keydown is canceled. "press" is the press value while the key is held, and "clicks" is read after the release.
+chromium|native checkbox, canceled: nothing|{"downs":"first,repeat,repeat","active":true,"press":0,"state":"","clicks":1}
+chromium|native checkbox, canceled: the first keydown|{"downs":"first-canceled,repeat,repeat","active":true,"press":0,"state":"","clicks":1}
+chromium|native checkbox, canceled: each keydown|{"downs":"first-canceled,repeat-canceled,repeat-canceled","active":false,"press":0,"state":"","clicks":0}
+chromium|mx-checkbox, canceled: nothing|{"downs":"first,repeat,repeat","active":false,"press":0,"state":true,"clicks":1}
+chromium|mx-checkbox, canceled: the first keydown|{"downs":"first-canceled,repeat,repeat","active":false,"press":0,"state":true,"clicks":1}
+chromium|mx-checkbox, canceled: each keydown|{"downs":"first-canceled,repeat-canceled,repeat-canceled","active":false,"press":0,"state":false,"clicks":0}
+chromium|mx-switch, canceled: nothing|{"downs":"first,repeat,repeat","active":false,"press":1,"state":true,"clicks":1}
+chromium|mx-switch, canceled: the first keydown|{"downs":"first-canceled,repeat,repeat","active":false,"press":1,"state":true,"clicks":1}
+chromium|mx-switch, canceled: each keydown|{"downs":"first-canceled,repeat-canceled,repeat-canceled","active":false,"press":0,"state":false,"clicks":0}
+chromium|native button, canceled: nothing|{"downs":"first,repeat,repeat","active":true,"press":0,"state":"","clicks":1}
+chromium|native button, canceled: the first keydown|{"downs":"first-canceled,repeat,repeat","active":true,"press":0,"state":"","clicks":1}
+chromium|native button, canceled: each keydown|{"downs":"first-canceled,repeat-canceled,repeat-canceled","active":false,"press":0,"state":"","clicks":0}
+chromium|mx-button, canceled: nothing|{"downs":"first,repeat,repeat","active":true,"press":1,"state":false,"clicks":1}
+chromium|mx-button, canceled: the first keydown|{"downs":"first-canceled,repeat,repeat","active":true,"press":0,"state":false,"clicks":1}
+chromium|mx-button, canceled: each keydown|{"downs":"first-canceled,repeat-canceled,repeat-canceled","active":false,"press":0,"state":false,"clicks":0}
+firefox|native checkbox, canceled: nothing|{"downs":"first,repeat,repeat","active":true,"press":0,"state":"","clicks":1}
+firefox|native checkbox, canceled: the first keydown|{"downs":"first-canceled,repeat,repeat","active":true,"press":0,"state":"","clicks":1}
+firefox|native checkbox, canceled: each keydown|{"downs":"first-canceled,repeat-canceled,repeat-canceled","active":false,"press":0,"state":"","clicks":0}
+firefox|mx-checkbox, canceled: nothing|{"downs":"first,repeat,repeat","active":false,"press":0,"state":true,"clicks":1}
+firefox|mx-checkbox, canceled: the first keydown|{"downs":"first-canceled,repeat,repeat","active":false,"press":0,"state":true,"clicks":1}
+firefox|mx-checkbox, canceled: each keydown|{"downs":"first-canceled,repeat-canceled,repeat-canceled","active":false,"press":0,"state":false,"clicks":0}
+firefox|mx-switch, canceled: nothing|{"downs":"first,repeat,repeat","active":false,"press":1,"state":true,"clicks":1}
+firefox|mx-switch, canceled: the first keydown|{"downs":"first-canceled,repeat,repeat","active":false,"press":1,"state":true,"clicks":1}
+firefox|mx-switch, canceled: each keydown|{"downs":"first-canceled,repeat-canceled,repeat-canceled","active":false,"press":0,"state":false,"clicks":0}
+firefox|native button, canceled: nothing|{"downs":"first,repeat,repeat","active":false,"press":0,"state":"","clicks":1}
+firefox|native button, canceled: the first keydown|{"downs":"first-canceled,repeat,repeat","active":false,"press":0,"state":"","clicks":1}
+firefox|native button, canceled: each keydown|{"downs":"first-canceled,repeat-canceled,repeat-canceled","active":false,"press":0,"state":"","clicks":0}
+firefox|mx-button, canceled: nothing|{"downs":"first,repeat,repeat","active":false,"press":1,"state":false,"clicks":1}
+firefox|mx-button, canceled: the first keydown|{"downs":"first-canceled,repeat,repeat","active":false,"press":0,"state":false,"clicks":1}
+firefox|mx-button, canceled: each keydown|{"downs":"first-canceled,repeat-canceled,repeat-canceled","active":false,"press":0,"state":false,"clicks":0}
+webkit|native checkbox, canceled: nothing|{"downs":"first,repeat,repeat","active":true,"press":0,"state":"","clicks":1}
+webkit|native checkbox, canceled: the first keydown|{"downs":"first-canceled,repeat,repeat","active":true,"press":0,"state":"","clicks":1}
+webkit|native checkbox, canceled: each keydown|{"downs":"first-canceled,repeat-canceled,repeat-canceled","active":false,"press":0,"state":"","clicks":0}
+webkit|mx-checkbox, canceled: nothing|{"downs":"first,repeat,repeat","active":false,"press":0,"state":true,"clicks":1}
+webkit|mx-checkbox, canceled: the first keydown|{"downs":"first-canceled,repeat,repeat","active":false,"press":0,"state":true,"clicks":1}
+webkit|mx-checkbox, canceled: each keydown|{"downs":"first-canceled,repeat-canceled,repeat-canceled","active":false,"press":0,"state":false,"clicks":0}
+webkit|mx-switch, canceled: nothing|{"downs":"first,repeat,repeat","active":false,"press":1,"state":true,"clicks":1}
+webkit|mx-switch, canceled: the first keydown|{"downs":"first-canceled,repeat,repeat","active":false,"press":1,"state":true,"clicks":1}
+webkit|mx-switch, canceled: each keydown|{"downs":"first-canceled,repeat-canceled,repeat-canceled","active":false,"press":0,"state":false,"clicks":0}
+webkit|native button, canceled: nothing|{"downs":"first,repeat,repeat","active":true,"press":0,"state":"","clicks":1}
+webkit|native button, canceled: the first keydown|{"downs":"first-canceled,repeat,repeat","active":true,"press":0,"state":"","clicks":1}
+webkit|native button, canceled: each keydown|{"downs":"first-canceled,repeat-canceled,repeat-canceled","active":false,"press":0,"state":"","clicks":0}
+webkit|mx-button, canceled: nothing|{"downs":"first,repeat,repeat","active":true,"press":1,"state":false,"clicks":1}
+webkit|mx-button, canceled: the first keydown|{"downs":"first-canceled,repeat,repeat","active":true,"press":0,"state":false,"clicks":1}
+webkit|mx-button, canceled: each keydown|{"downs":"first-canceled,repeat-canceled,repeat-canceled","active":false,"press":0,"state":false,"clicks":0}
+
+mx-button with the press.ts of ac92fce62, from before the unit, in Chromium:
+chromium|mx-button, canceled: nothing|{"downs":"first,repeat,repeat","active":true,"press":1,"state":false,"clicks":1}
+chromium|mx-button, canceled: the first keydown|{"downs":"first-canceled,repeat,repeat","active":true,"press":1,"state":false,"clicks":1}
+chromium|mx-button, canceled: each keydown|{"downs":"first-canceled,repeat-canceled,repeat-canceled","active":false,"press":1,"state":false,"clicks":0}

@@ -1,0 +1,110 @@
+import { expect, it } from 'vitest';
+import { server, userEvent } from 'vitest/browser';
+import '../../src/text-field/text-field.ts';
+import { control, openFrame, serializePrerendered, type FrameWindow } from '../support/frame-page.ts';
+
+type Field = HTMLInputElement;
+const type = async (field: Field, text: string) => {
+  await userEvent.click(field);
+  await userEvent.keyboard(text);
+};
+const read = (field: HTMLElement, form: HTMLFormElement) => {
+  const f = field as Field;
+  return `value=${JSON.stringify(f.value)} form=${JSON.stringify(new FormData(form).get('f'))}` +
+    (f.localName === 'input' ? '' : ` populated=${f.matches(':state(populated)')}`);
+};
+
+// Each case runs on an mx-text-field and on a native input, in a form of its own.
+const CASES: ReadonlyArray<readonly [name: string, attributes: string, act: (field: Field) => unknown]> = [
+  ['markup: value, type=number', 'value=abc type=number', () => {}],
+  ['markup: type=number, value', 'type=number value=abc', () => {}],
+  ['value attribute, then type=number', 'value=abc', (f) => f.setAttribute('type', 'number')],
+  ['value attribute, then type=email', 'value=" a@b.c "', (f) => f.setAttribute('type', 'email')],
+  ['value attribute, then type=url', 'value=" https://a.b "', (f) => f.setAttribute('type', 'url')],
+  ['script value, then type property=number', '', (f) => { f.value = 'abc'; f.type = 'number'; }],
+  ['type=number, then script value', '', (f) => { f.type = 'number'; f.value = 'abc'; }],
+  ['typed, then type=number', '', async (f) => { await type(f, 'abc'); f.type = 'number'; }],
+  ['typed, then type=email', '', async (f) => { await type(f, ' a@b.c '); f.type = 'email'; }],
+  ['typed, then type=email, then blur', '', async (f) => { await type(f, ' a@b.c '); f.type = 'email'; f.blur(); }],
+  ['typed 12e in a number, then type removed', 'type=number', async (f) => { await type(f, '12e'); f.removeAttribute('type'); }],
+  ['value=abc type=number, then type removed', 'value=abc type=number', (f) => f.removeAttribute('type')],
+  ['script value abc, type=number, then type removed', '', (f) => { f.value = 'abc'; f.setAttribute('type', 'number'); f.removeAttribute('type'); }],
+  ['typed, type=email, then type removed', '', async (f) => { await type(f, ' a@b.c '); f.setAttribute('type', 'email'); f.removeAttribute('type'); }],
+  ['value=" a@b.c " type=url, then type removed', 'value=" a@b.c " type=url', (f) => f.removeAttribute('type')],
+  ['no value, type=number, then type removed', 'type=number', (f) => f.removeAttribute('type')],
+  ['undocumented: value=abc type=range, then type removed', 'value=abc type=range', (f) => f.removeAttribute('type')],
+  ['undocumented: type=checkbox, then type removed', 'type=checkbox', (f) => f.removeAttribute('type')],
+  ['value=abc type=number, then type=text', 'value=abc type=number', (f) => f.setAttribute('type', 'text')],
+  ['value=abc type=number, then value=5', 'value=abc type=number', (f) => f.setAttribute('value', '5')],
+  ['value=abc type=number, then reset', 'value=abc type=number', (f) => f.form!.reset()],
+  ['typed, type=number, then reset', 'value=5', async (f) => { await type(f, 'x'); f.setAttribute('type', 'number'); f.form!.reset(); }],
+  ['value=5, then type=number', 'value=5', (f) => f.setAttribute('type', 'number')],
+  ['value=5, then type=number, then value=6', 'value=5', (f) => { f.setAttribute('type', 'number'); f.setAttribute('value', '6'); }],
+  ['disabled value=abc, then type=number, then enabled', 'value=abc disabled', (f) => { f.setAttribute('type', 'number'); f.removeAttribute('disabled'); }],
+];
+
+it('sequences', async () => {
+  const lines: string[] = [];
+  for (const [name, attributes, act] of CASES) {
+    const out: string[] = [];
+    for (const tag of ['mx-text-field', 'input']) {
+      const form = document.createElement('form');
+      form.innerHTML = `<${tag} name=f ${attributes}></${tag}>`;
+      document.body.append(form);
+      const field = form.firstElementChild as Field;
+      const events: string[] = [];
+      field.addEventListener('input', () => events.push('i'));
+      field.addEventListener('change', () => events.push('c'));
+      await act(field);
+      out.push(`${tag}: ${read(field, form)} events=${events.join('')}`);
+      form.remove();
+    }
+    lines.push(`@@${server.browser} | ${name} | ${out.join(' | ')}`);
+  }
+  console.log(lines.join('\n'));
+  expect(lines).toHaveLength(CASES.length);
+});
+
+it('a form that is really submitted', async () => {
+  const lines: string[] = [];
+  for (const attributes of ['value=abc type=number', 'value=" a@b.c " type=email']) {
+    const out: string[] = [];
+    for (const tag of ['mx-text-field', 'input']) {
+      const frame = document.createElement('iframe');
+      frame.name = `probe-${tag}`;
+      document.body.append(frame);
+      const form = document.createElement('form');
+      form.noValidate = true;
+      form.target = frame.name;
+      form.action = '/zz-probe-target';
+      form.innerHTML = `<${tag} name=f ${attributes}></${tag}>`;
+      document.body.append(form);
+      form.requestSubmit();
+      await expect.poll(() => frame.contentWindow!.location.search, { timeout: 5000 }).not.toBe('');
+      out.push(`${tag}: ${frame.contentWindow!.location.search}`);
+      form.remove();
+      frame.remove();
+    }
+    lines.push(`@@${server.browser} | submitted ${attributes} | ${out.join(' | ')}`);
+  }
+  console.log(lines.join('\n'));
+});
+
+it('typed before the upgrade, in a prerendered field with a type', async () => {
+  const { frame } = await openFrame({
+    markup: serializePrerendered('mx-text-field', 'name=f type=email'),
+    modules: [new URL('../../src/text-field/text-field.ts', import.meta.url).href],
+    isHeld: true,
+  });
+  const page = frame.contentDocument!;
+  const field = page.querySelector<HTMLElement>('[name=f]')!;
+  const input = control(field);
+  const before = input.getAttribute('type');
+  input.focus();
+  await userEvent.keyboard(' a@b.c ');
+  const w = frame.contentWindow as FrameWindow;
+  w.events.length = 0;
+  w.release();
+  await expect.poll(() => field.matches(':defined')).toBe(true);
+  console.log(`@@${server.browser} | prerendered type=${before}, typed, upgraded | ${read(field, page.querySelector('form')!)} events=${w.events.length}`);
+});

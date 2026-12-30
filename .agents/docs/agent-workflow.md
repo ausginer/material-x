@@ -15,6 +15,7 @@ The owner coordinates material-x through a local coordinator, which is a Claude 
 | `cleanup` | Machinery not justified by current responsibilities or coding rules |
 | `consolidator` | A release sweep's independent passes, evidence validation, synthesis and routing |
 | `baselines` | Inspection of a unit's proposed baselines, launched by its review |
+| `comments` | Reading of the comments and the JSDoc that a unit changes, launched by its review |
 | `Explore` | Bounded read-only discovery when a targeted search is insufficient |
 
 Reviewers find and document; they do not fix or decide. Only the architect creates, amends, supersedes or renumbers architectural decisions. Other roles may report one as expired, contradicted or unimplemented. The coordinator does not absorb any of these roles' authority.
@@ -175,7 +176,7 @@ There is no challenger role definition. `cl --init challenger` creates an archit
 
 ## Unit acceptance and release sweeps
 
-**A unit is accepted by its feature proof,** with its rechecks and the inspection of its baselines proposal that the `reviewer` launches. No review round runs for a unit (`repo:RD-118`). Important checkpoints may use an independent model instead of the Claude reviewer when explicitly selected.
+**A unit is accepted by its feature proof,** with its rechecks and the two passes that the `reviewer` launches: `baselines` inspects its baselines proposal, and `comments` reads the comments that it changes. No review round runs for a unit (`repo:RD-118`). Important checkpoints may use an independent model instead of the Claude reviewer when explicitly selected.
 
 **A sweep runs `integrity` and `cleanup`** over a package, or over the repository, at a named commit. It is rooted at `consolidator`, whose [role definition](../../.claude/agents/consolidator.md) owns dispatch, pass isolation, evidence validation and routing. A sweep accepts no unit. It runs at two points only:
 

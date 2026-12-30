@@ -1,0 +1,64 @@
+Readings of 2026-12-30 of the repair by repo:RD-273 as amended a fourth time, on b831f4209 with the change of the commit that
+adds this file. Playwright's engines, one at a time, each run started while the container's anon memory was under 11000.
+Other sessions ran on the same machine. Each mutation was reverted. "Skipped" counts the rows that a filter or a condition
+leaves out.
+
+# The behavior files of mx-bottom-sheet, mx-side-sheet and mx-dialog, unmutated
+chromium: 3 files, passed 288 failed 0 skipped 0
+firefox: 3 files, passed 275 failed 0 skipped 13
+webkit: 3 files, passed 269 failed 0 skipped 19
+
+# A wider set of behavior files, in Chromium: tests/bottom-sheet, tests/side-sheet, tests/dialog, tests/search,
+# tests/core/utils, and tests/forwarded-slots, reduced-motion, closing-place, slotted-content and axe
+chromium: 22 files, passed 1674 failed 0 skipped 3
+
+# The mutations, on the rows of the three behavior files whose names have 1230, RD-271 or RD-273
+
+## M0. The source at f113d3580
+chromium: 3 files, passed 10 failed 1 skipped 277
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should scroll a long text to its caret, as the browser does (#1230)
+firefox: 3 files, passed 10 failed 1 skipped 277
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should scroll a long text to its caret, as the browser does (#1230)
+
+## M1. The browser's own focus() in both sheets
+chromium: 3 files, passed 11 failed 0 skipped 277
+firefox: 3 files, passed 11 failed 0 skipped 277
+webkit: 3 files, passed 7 failed 3 skipped 278
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should keep the page where it is when a field with a selection gets the focus in a modal sheet (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should keep the page where it is when a field with a selection gets the focus in a standard sheet (#1230)
+  FAIL mx-side-sheet modal opening on a page that scrolls (repo:RD-273) should keep the page where it is when a field with a selection gets the focus (#1230)
+
+## M2. preventScroll in every browser, in both sheets
+chromium: 3 files, passed 8 failed 3 skipped 277
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box into the content’s view, and keep the page where it is (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should scroll a long text to its caret, as the browser does (#1230)
+  FAIL mx-side-sheet modal opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box into the content’s view, and keep the page where it is (#1230)
+firefox: 3 files, passed 8 failed 3 skipped 277
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box into the content’s view, and keep the page where it is (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should scroll a long text to its caret, as the browser does (#1230)
+  FAIL mx-side-sheet modal opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box into the content’s view, and keep the page where it is (#1230)
+
+## M3. mx-dialog focuses as the sheets do
+chromium: 3 files, passed 11 failed 0 skipped 277
+firefox: 3 files, passed 11 failed 0 skipped 277
+webkit: 3 files, passed 9 failed 1 skipped 278
+  FAIL mx-dialog initial focus (D12) should scroll a long text to its caret, as the browser does (repo:RD-273, #1230)
+
+## M4. mx-dialog focuses with preventScroll whatever the browser is
+chromium: 3 files, passed 10 failed 1 skipped 277
+  FAIL mx-dialog initial focus (D12) should scroll a long text to its caret, as the browser does (repo:RD-273, #1230)
+firefox: 3 files, passed 10 failed 1 skipped 277
+  FAIL mx-dialog initial focus (D12) should scroll a long text to its caret, as the browser does (repo:RD-273, #1230)
+webkit: 3 files, passed 9 failed 1 skipped 278
+  FAIL mx-dialog initial focus (D12) should scroll a long text to its caret, as the browser does (repo:RD-273, #1230)
+
+# probes/webkit-alone, in WebKit, one opening for each way
+"head" is this source, and "alone" the same with any scroll of the sheet's own taken out, which it no longer has.
+81 cases. The page moved in none of them, with "head" or with "alone".
+"head" and "alone" read the same in 79 cases, and differ by 1px or 2px in the place of the control in 2:
+  mx-bottom-sheet | a <textarea> with a selection, far below: at 96..202 and 97..203 of 300
+  mx-bottom-sheet | busy, a far <input value> with a selection: at 134..161 and 136..163 of 300
+Against the "alone" that webkit-alone.txt has, "head" reads the same in 73 cases, and differs by 1px or 2px in 8.
+"head" shows less than "base" in 2 cases:
+  mx-bottom-sheet | a contenteditable of 700px far below
+  mx-side-sheet | a contenteditable of 700px far below

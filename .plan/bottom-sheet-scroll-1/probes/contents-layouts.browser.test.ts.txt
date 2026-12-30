@@ -1,0 +1,62 @@
+/**
+ * Probe of #1230: which contents and layouts scroll the page. "PS" is a focus() with preventScroll.
+ *
+ * Copy it to packages/material-x/tests/bottom-sheet/zz-probe.browser.test.ts. Every case "fails" with its
+ * reading. Run it in packages/material-x, once for each engine:
+ *
+ * MX_TEST_ENGINES=webkit aube exec vitest run -c vitest.config.ts --reporter=json tests/bottom-sheet/zz-probe.browser.test.ts
+ */
+import { afterEach, it } from 'vitest';
+import { page } from 'vitest/browser';
+import '../../src/bottom-sheet/bottom-sheet.ts';
+import '../../src/text-field/text-field.ts';
+afterEach(() => { document.body.replaceChildren(); document.body.removeAttribute('style'); window.scrollTo(0, 0); });
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+const frame = () => new Promise((r) => requestAnimationFrame(r));
+
+const LAYOUT=(html:string,tag='mx-bottom-sheet')=>'<button id="o" style="position:fixed;top:0;left:0">Open</button><div style="display:flex;align-items:flex-start"><main style="flex:1"><div style="block-size:3000px"></div></main><div style="position:sticky;top:0;block-size:100vh;display:flex"><'+tag+'>'+html+'</'+tag+'></div></div>';
+const orig=Element.prototype.attachShadow; Element.prototype.attachShadow=function(i){const r=orig.call(this,i); (this as any).__root=r; return r;};
+const css=(h:any,t:string)=>{const s=new CSSStyleSheet(); s.replaceSync(t); h.__root.adoptedStyleSheets=[...h.__root.adoptedStyleSheets,s];};
+const say=(s:string)=>{const e=new Error(s); e.stack=s; throw e;};
+
+import '../../src/dialog/dialog.ts';
+import '../../src/side-sheet/side-sheet.ts';
+import '../../src/text-field/multiline-text-field.ts';
+import { userEvent } from 'vitest/browser';
+const sel=(a:number,b:number)=>(h:any)=>{h.querySelector('#x').setSelectionRange(a,b);};
+const C: Record<string,[string,(h:any)=>void]> = {
+ 'input empty':['<input id="x">',()=>{}],
+ 'input value untouched':['<input id="x" value="abcdef">',()=>{}],
+ 'input value set by script':['<input id="x">',(h)=>{h.querySelector('#x').value='abcdef';}],
+ 'input caret 2,2':['<input id="x" value="abcdef">',sel(2,2)],
+ 'input caret 0,0':['<input id="x" value="abcdef">',sel(0,0)],
+ 'input sel 1,3':['<input id="x" value="abcdef">',sel(1,3)],
+ 'input select()':['<input id="x" value="abcdef">',(h)=>{h.querySelector('#x').select();}],
+ 'textarea untouched':['<textarea id="x">abcdef</textarea>',()=>{}],
+ 'textarea caret':['<textarea id="x">abcdef</textarea>',sel(2,2)],
+ 'textarea sel':['<textarea id="x">abcdef</textarea>',sel(1,3)],
+ 'mx-text-field sel':['<mx-text-field id="x" value="abcdef"></mx-text-field>',sel(1,3)],
+ 'mx-text-field untouched':['<mx-text-field id="x" value="abcdef"></mx-text-field>',()=>{}],
+ 'mx-multiline sel':['<mx-multiline-text-field id="x" value="abcdef"></mx-multiline-text-field>',sel(1,3)],
+ 'contenteditable':['<div contenteditable id="x">abcdef</div>',()=>{}],
+ 'button':['<button id="x">B</button>',()=>{}],
+};
+const run=async(h:any,m:string)=>{ const b=Math.round(scrollY); h[m](); let max=b; for(let i=0;i<45;i++){await frame(); max=Math.max(max,Math.round(scrollY));} return b+'->'+Math.round(scrollY)+(max>scrollY?' max '+max:'')+' '+(document.activeElement?.id||document.activeElement?.localName);};
+const setup=async(html:string,tag='mx-bottom-sheet')=>{ await page.viewport(1000,600); document.body.style.margin='0'; document.body.innerHTML=html; await wait(50); return document.querySelector(tag) as any; };
+
+for(const [k,[html,prep]] of Object.entries(C)) for(const ps of [false,true]) it((ps?'PS ':'')+k, async()=>{ const out=[];
+ for(const m of ['show','showModal']) { const h=await setup(LAYOUT(html)); try{prep(h);}catch(e){out.push('prep '+e);} 
+  if(ps){const x=h.querySelector('#x'); const f=x.focus; x.focus=()=>f.call(x,{preventScroll:true});}
+  (document.querySelector('#o') as HTMLElement).focus(); await wait(50); out.push(m+' '+await run(h,m)); h.close(); await wait(400);
+  (document.querySelector('#o') as HTMLElement).focus({preventScroll:true}); scrollTo(0,500); await wait(50); out.push('again@500 '+await run(h,m)); }
+ say(out.join(' ; ')); });
+it('person: double click in the open sheet, then close and reopen', async()=>{ const h=await setup(LAYOUT(C['input caret 0,0']![0])); h.showModal(); await wait(600); await userEvent.dblClick(h.querySelector('#x')); const x=h.querySelector('#x'); const s=[x.selectionStart,x.selectionEnd]; h.close(); await wait(500); scrollTo(0,0); await wait(50); say(s+' '+await run(h,'showModal')+' '+[x.selectionStart,x.selectionEnd]); });
+const L: Record<string,string> = {
+ 'body child before':'<button id="o">O</button><mx-bottom-sheet>§</mx-bottom-sheet><div style="height:3000px"></div>',
+ 'body child after':'<button id="o">O</button><div style="height:3000px"></div><mx-bottom-sheet>§</mx-bottom-sheet>',
+ 'relative in the middle':'<button id="o">O</button><div style="height:1000px"></div><div style="position:relative"><mx-bottom-sheet>§</mx-bottom-sheet></div><div style="height:2000px"></div>',
+ 'in a scroller':'<button id="o">O</button><div id="s" style="height:400px;overflow:auto"><mx-bottom-sheet>§</mx-bottom-sheet><div style="height:3000px"></div></div><div style="height:3000px"></div>',
+ 'page with no scroll':'<button id="o">O</button><mx-bottom-sheet>§</mx-bottom-sheet>',
+};
+for(const [k,l] of Object.entries(L)) for(const m of ['show','showModal']) it('layout '+k+' '+m, async()=>{ const h=await setup(l.replace('§',C['input sel 1,3']![0])); sel(1,3)(h); (document.querySelector('#o') as HTMLElement).focus(); await wait(50); say(await run(h,m)+' scroller '+document.querySelector('#s')?.scrollTop); });
+for(const [k,t,a] of [['dialog','mx-dialog',''],['dialog full','mx-dialog','layout="full-screen"'],['side','mx-side-sheet','']] as const) for (const w of [1000,400]) it(k+' '+w, async()=>{ const h=await setup(LAYOUT('<div></div>'+C['input sel 1,3']![0],t).replace('<'+t,'<'+t+' '+a),t); await page.viewport(w,600); sel(1,3)(h); (document.querySelector('#o') as HTMLElement).focus(); await wait(50); say(await run(h,'showModal')); });

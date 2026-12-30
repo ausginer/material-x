@@ -840,6 +840,57 @@ describe('mx-select keyboard while open', () => {
   });
 });
 
+/** Cancels each `keydown` before it reaches the select, as a page does. */
+function cancelKeys(select: Select, options?: AddEventListenerOptions): void {
+  select.addEventListener('keydown', (event) => event.preventDefault(), {
+    ...options,
+    capture: true,
+  });
+}
+
+describe('mx-select at a canceled key (#1310)', () => {
+  it.each(['{Enter}', ' ', '{ArrowDown}', 'c'])(
+    'should stay closed on %s',
+    async (key) => {
+      const select = createSelect({ value: 'Banana' });
+      cancelKeys(select);
+
+      await focusAndOpen(select, key);
+
+      expect(isOpen(select)).toBe(false);
+    },
+  );
+
+  it.each(['{Enter}', ' ', '{ArrowDown}', 'd', TAB])(
+    'should stay open with the same option active and choose nothing on %s',
+    async (key) => {
+      const select = createSelect({ value: 'Banana' });
+      const events = recordChoices();
+      await focusAndOpen(select);
+      await userEvent.keyboard('{ArrowDown}');
+      cancelKeys(select);
+
+      await userEvent.keyboard(key);
+
+      expect([isOpen(select), activeOf(select), events]).toEqual([
+        true,
+        optionNamed(select, 'Cherry'),
+        [],
+      ]);
+    },
+  );
+
+  it('should leave a canceled character out of the typed text', async () => {
+    const select = createSelect({ value: 'Apple' });
+    await focusAndOpen(select);
+    cancelKeys(select, { once: true });
+
+    await userEvent.keyboard('cd');
+
+    expect(activeOf(select)).toBe(optionNamed(select, 'Date'));
+  });
+});
+
 describe('mx-select typeahead', () => {
   it('should make the option that a string names active', async () => {
     const select = createSelect({

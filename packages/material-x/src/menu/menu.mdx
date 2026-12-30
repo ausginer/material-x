@@ -54,7 +54,22 @@ button.addEventListener('click', () => {
 });`;
 export const clickSnippet = `menu.addEventListener('click', (event) => {
   const item = event.target.closest('mx-menu-item');
-  // Act on the item. Call event.preventDefault() to keep the menu open.
+  // Act on the item. The menu is closed by now, unless the item has keepopen.
+});`;
+export const keepOpenSnippet = `<mx-menu id="view" aria-label="View">
+  <mx-menu-item keepopen>Zoom in</mx-menu-item>
+  <mx-menu-item keepopen>Zoom out</mx-menu-item>
+  <mx-menu-item>Full screen</mx-menu-item>
+</mx-menu>`;
+export const dialogSnippet = `// An item without keepopen: the menu is closed, and focus is on its button.
+renameItem.addEventListener('click', () => {
+  renameDialog.showModal();
+});
+
+// An item with keepopen: close the menu first, unless it has popover="manual".
+detailsItem.addEventListener('click', () => {
+  menu.hidePopover();
+  detailsDialog.showModal();
 });`;
 
 <Meta of={Stories} />
@@ -95,11 +110,13 @@ The menu is a popover. A `<button>` with `popovertarget`, or with `commandfor` a
 
 **A menu that is removed from the document while it is open,** alone or with an element around it, closes and fires neither event. A move is such a removal. A move by `moveBefore()` can close the menu in that way too, or leave it open.
 
-**In WebKit, Safari's engine, a dialog that opens over the menu closes it,** and neither event fires.
+**In WebKit, Safari's engine, a dialog that opens over a menu with the default `popover="auto"` closes it,** and neither event fires.
 
-**In WebKit, an element that goes fullscreen while the menu is open closes it,** and neither event fires.
+**In WebKit, an element that goes fullscreen while such a menu is open closes it,** and neither event fires.
 
-In the other browsers, a dialog and fullscreen close the menu too, and both events fire. A page that keeps the menu's state elsewhere, such as in the `aria-expanded` of its own button, reads `menu.matches(':popover-open')` once it has opened the dialog or the element has gone fullscreen.
+In the other browsers, a dialog and fullscreen close such a menu too, and both events fire. A page that keeps the menu's state elsewhere, such as in the `aria-expanded` of its own button, reads `menu.matches(':popover-open')` once it has opened the dialog or the element has gone fullscreen.
+
+A menu with `popover="manual"` stays open in every browser when a dialog opens over it and when an element goes fullscreen. A page that wants it closed calls `hidePopover()`.
 
 A second press on that `<button>` closes the menu. A press elsewhere, `Escape`, and `Tab` that moves focus out of the menu close it too. Focus that a script moves out of the menu leaves it open. A press elsewhere and `Escape` don't close a menu with `popover="manual"`.
 
@@ -133,9 +150,27 @@ Each button with a menu has its own anchor name, or the page puts `anchor-scope`
 
 ## Activation
 
-Pressing an item, or `Enter` or `Space` on it, fires `click` at the item. When the `click` reaches the menu, the menu closes. Cancel the `click` to keep the menu open. A listener that stops the `click` before it reaches the menu keeps the menu open too, so close it with `hidePopover()` if the page needs that. A disabled item fires nothing.
+Pressing an item, or `Enter` or `Space` on it, fires `click` at the item, and closes the menu before the page's listeners on the item and on the menu run. A disabled item fires nothing.
 
 <Source code={clickSnippet} language="js" />
+
+### Keep the menu open
+
+`keepopen` on an item keeps the menu open at that item's `click`, with focus on the item. Every other way to close the menu still works. Canceling or stopping the `click` in a listener on the item or on the menu doesn't keep the menu open, and `keepopen` that such a listener sets comes too late for that `click`.
+
+<Source code={keepOpenSnippet} language="html" />
+
+### Dialogs, removed items and the item's place
+
+When an item's `click` listener opens a dialog, focus is already on the element that had it when the menu opened, and returns there when the dialog closes:
+
+<Source code={dialogSnippet} language="js" />
+
+- **A dialog that opens in another way while focus is in the menu,** or in the `click` listener of an item with `keepopen`, closes a menu with the default `popover="auto"`, and focus is lost after the dialog. Call `hidePopover()` on the menu first. A menu with `popover="manual"` stays open, and its item has focus again after the dialog, so it needs no `hidePopover()`.
+- **A capturing listener above the menu,** such as on the document, runs before the menu closes. When it opens a dialog or removes the item, focus is lost. Do that in a listener on the item or on the menu.
+- **An item may have no box in its `click` listener,** because the menu is closed, and `getBoundingClientRect()` then gives an empty rectangle. To place something at the item, measure it earlier, or use the menu's button.
+- **An item with `keepopen` that its listener removes** leaves focus on nothing. Focus the next item.
+- **A `keydown` listener that calls an item's `click()`** cancels the key with `preventDefault()`. The menu closes in that listener, and the key then acts at the element that has focus. For example, `Backspace` deletes text in the field that had focus when the menu opened. With `keepopen` on the item, the menu stays open, and `Enter` or `Space` that isn't canceled activates the item a second time. Add the listener to the item: one on the menu runs after `Enter` or `Space` has activated the item, so its `click()` is a second one.
 
 ## Supporting text
 
@@ -154,8 +189,8 @@ Omit `color` for the standard style. `color="vibrant"` draws the vibrant one.
 - **Role:** The menu is a `menu` and each item a `menuitem`. A `role` that you write on the menu stands. A disabled item is announced as disabled.
 - **Name:** Name the menu with `aria-label` or `aria-labelledby`.
 - **Separator:** An `mx-divider` with `role="separator"` between items is announced as a separator.
-- **Keyboard:** Opening focuses the first item. `ArrowDown` and `ArrowUp` move to the next and the previous item, and wrap. `Home` and `End` move to the first and the last. A typed character moves to the next item whose label starts with the typed text. `Enter` and `Space` activate the focused item. `Escape` closes the menu and returns focus to the element that had it. `Tab` closes it and moves focus on.
-- **Focus:** A disabled item takes focus, so that a screen reader finds it. The menu itself and its items have no tab stop.
+- **Keyboard:** Opening focuses the first item. `ArrowDown` and `ArrowUp` move to the next and the previous item, and wrap. `Home` and `End` move to the first and the last. A typed character moves to the next item whose label starts with the typed text. `Enter` and `Space` activate the focused item. `Escape` closes the menu. `Tab` closes it and moves focus on.
+- **Focus:** When the menu closes with focus in it, by `Escape`, `hidePopover()` or an item's `click`, focus returns to the element that had it when the menu opened. A disabled item takes focus, so that a screen reader finds it. The menu itself and its items have no tab stop.
 
 ## Anatomy
 

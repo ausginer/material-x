@@ -1,0 +1,273 @@
+Runs of 2026-12-29 at d186eee72, one engine at a time. Each run started while the container's anon memory was under 11 GB.
+Each mutation was reverted. Other sessions ran on the same machine.
+
+# The three behavior files, unmutated
+chromium: 3 files, passed 291 failed 0 skipped 0
+firefox: 3 files, passed 277 failed 1 skipped 13
+  FAIL mx-dialog moved or removed while open, full-screen layout (#1045) should fire one close and return the focus when the page closes it before the removal
+webkit: 3 files, passed 273 failed 0 skipped 18
+
+# The rows whose names have 1230, RD-271 or RD-273, unmutated. "Skipped" counts the rows that the filter leaves out
+chromium: 3 files, passed 15 failed 0 skipped 276
+firefox: 3 files, passed 15 failed 0 skipped 276
+webkit: 3 files, passed 15 failed 0 skipped 276
+
+# The mutations, on those rows. M0 to M13 are the implementer’s, with their numbers. M14 and M15 are the review’s
+
+## M0: the source of 4ccf864ba
+chromium: 3 files, passed 11 failed 4 skipped 276
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should keep the content where it is when the control is in view at the top of a taller element with an open shadow tree (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should keep the content where it is when the control is in view at the top of a taller element with a closed shadow tree (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should keep the content where it is when the control is in view at the top of an element that fits and reaches below the view (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box in a tall element of the page to the lower edge of the content’s view (#1230)
+firefox: 3 files, passed 11 failed 4 skipped 276
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should keep the content where it is when the control is in view at the top of a taller element with an open shadow tree (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should keep the content where it is when the control is in view at the top of a taller element with a closed shadow tree (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should keep the content where it is when the control is in view at the top of an element that fits and reaches below the view (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box in a tall element of the page to the lower edge of the content’s view (#1230)
+webkit: 3 files, passed 11 failed 4 skipped 276
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should keep the content where it is when the control is in view at the top of a taller element with an open shadow tree (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should keep the content where it is when the control is in view at the top of a taller element with a closed shadow tree (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should keep the content where it is when the control is in view at the top of an element that fits and reaches below the view (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box in a tall element of the page to the lower edge of the content’s view (#1230)
+
+## M1: the browser’s own focus() in both sheets
+chromium: 3 files, passed 12 failed 3 skipped 276
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the lower edge of the content’s view, and keep the page where it is (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box in a tall element of the page to the lower edge of the content’s view (#1230)
+  FAIL mx-side-sheet modal opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the lower edge of the content’s view, and keep the page where it is (#1230)
+firefox: 3 files, passed 12 failed 3 skipped 276
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the lower edge of the content’s view, and keep the page where it is (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box in a tall element of the page to the lower edge of the content’s view (#1230)
+  FAIL mx-side-sheet modal opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the lower edge of the content’s view, and keep the page where it is (#1230)
+webkit: 3 files, passed 8 failed 7 skipped 276
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should keep the page where it is when a field with a selection gets the focus in a modal sheet (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should keep the page where it is when a field with a selection gets the focus in a standard sheet (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the lower edge of the content’s view, and keep the page where it is (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box in a tall element of the page to the lower edge of the content’s view (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the whole box of a text field far below into the content’s view (#1230)
+  FAIL mx-side-sheet modal opening on a page that scrolls (repo:RD-273) should keep the page where it is when a field with a selection gets the focus (#1230)
+  FAIL mx-side-sheet modal opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the lower edge of the content’s view, and keep the page where it is (#1230)
+
+## M2: preventScroll, and no scrollIntoView()
+chromium: 3 files, passed 11 failed 4 skipped 276
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the lower edge of the content’s view, and keep the page where it is (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box in a tall element of the page to the lower edge of the content’s view (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the whole box of a text field far below into the content’s view (#1230)
+  FAIL mx-side-sheet modal opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the lower edge of the content’s view, and keep the page where it is (#1230)
+firefox: 3 files, passed 11 failed 4 skipped 276
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the lower edge of the content’s view, and keep the page where it is (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box in a tall element of the page to the lower edge of the content’s view (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the whole box of a text field far below into the content’s view (#1230)
+  FAIL mx-side-sheet modal opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the lower edge of the content’s view, and keep the page where it is (#1230)
+webkit: 3 files, passed 11 failed 4 skipped 276
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the lower edge of the content’s view, and keep the page where it is (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box in a tall element of the page to the lower edge of the content’s view (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the whole box of a text field far below into the content’s view (#1230)
+  FAIL mx-side-sheet modal opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the lower edge of the content’s view, and keep the page where it is (#1230)
+
+## M3: mx-dialog focuses as the sheets do
+chromium: 3 files, passed 14 failed 1 skipped 276
+  FAIL mx-dialog initial focus (D12) should scroll a long text to its caret, as the browser does (repo:RD-273, #1230)
+firefox: 3 files, passed 14 failed 1 skipped 276
+  FAIL mx-dialog initial focus (D12) should scroll a long text to its caret, as the browser does (repo:RD-273, #1230)
+webkit: 3 files, passed 14 failed 1 skipped 276
+  FAIL mx-dialog initial focus (D12) should scroll a long text to its caret, as the browser does (repo:RD-273, #1230)
+
+## M4: the standard side sheet focuses as the modal one does
+chromium: 3 files, passed 15 failed 0 skipped 276
+firefox: 3 files, passed 14 failed 1 skipped 276
+  FAIL mx-side-sheet scroll position at an opening (repo:RD-271) should bring an action with autofocus below the window’s edge into view
+webkit: 3 files, passed 15 failed 0 skipped 276
+
+## M5: scrollIntoView() on the slotted element alone
+chromium: 3 files, passed 9 failed 6 skipped 276
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the lower edge of the content’s view, and keep the page where it is (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should keep the content where it is when the control is in view at the top of a taller element with an open shadow tree (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should keep the content where it is when the control is in view at the top of a taller element with a closed shadow tree (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should keep the content where it is when the control is in view at the top of an element that fits and reaches below the view (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box in a tall element of the page to the lower edge of the content’s view (#1230)
+  FAIL mx-side-sheet modal opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the lower edge of the content’s view, and keep the page where it is (#1230)
+firefox: 3 files, passed 9 failed 6 skipped 276
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the lower edge of the content’s view, and keep the page where it is (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should keep the content where it is when the control is in view at the top of a taller element with an open shadow tree (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should keep the content where it is when the control is in view at the top of a taller element with a closed shadow tree (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should keep the content where it is when the control is in view at the top of an element that fits and reaches below the view (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box in a tall element of the page to the lower edge of the content’s view (#1230)
+  FAIL mx-side-sheet modal opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the lower edge of the content’s view, and keep the page where it is (#1230)
+webkit: 3 files, passed 9 failed 6 skipped 276
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the lower edge of the content’s view, and keep the page where it is (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should keep the content where it is when the control is in view at the top of a taller element with an open shadow tree (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should keep the content where it is when the control is in view at the top of a taller element with a closed shadow tree (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should keep the content where it is when the control is in view at the top of an element that fits and reaches below the view (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box in a tall element of the page to the lower edge of the content’s view (#1230)
+  FAIL mx-side-sheet modal opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the lower edge of the content’s view, and keep the page where it is (#1230)
+
+## M6: scrollIntoView() on the control alone, when it is out of view
+chromium: 3 files, passed 14 failed 1 skipped 276
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the whole box of a text field far below into the content’s view (#1230)
+firefox: 3 files, passed 14 failed 1 skipped 276
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the whole box of a text field far below into the content’s view (#1230)
+webkit: 3 files, passed 14 failed 1 skipped 276
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the whole box of a text field far below into the content’s view (#1230)
+
+## M7: the same scrolls with block: center
+chromium: 3 files, passed 12 failed 3 skipped 276
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the lower edge of the content’s view, and keep the page where it is (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box in a tall element of the page to the lower edge of the content’s view (#1230)
+  FAIL mx-side-sheet modal opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the lower edge of the content’s view, and keep the page where it is (#1230)
+firefox: 3 files, passed 12 failed 3 skipped 276
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the lower edge of the content’s view, and keep the page where it is (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box in a tall element of the page to the lower edge of the content’s view (#1230)
+  FAIL mx-side-sheet modal opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the lower edge of the content’s view, and keep the page where it is (#1230)
+webkit: 3 files, passed 12 failed 3 skipped 276
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the lower edge of the content’s view, and keep the page where it is (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box in a tall element of the page to the lower edge of the content’s view (#1230)
+  FAIL mx-side-sheet modal opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the lower edge of the content’s view, and keep the page where it is (#1230)
+
+## M8: the same scrolls, and then the control to the middle
+chromium: 3 files, passed 12 failed 3 skipped 276
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the lower edge of the content’s view, and keep the page where it is (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box in a tall element of the page to the lower edge of the content’s view (#1230)
+  FAIL mx-side-sheet modal opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the lower edge of the content’s view, and keep the page where it is (#1230)
+firefox: 3 files, passed 12 failed 3 skipped 276
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the lower edge of the content’s view, and keep the page where it is (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box in a tall element of the page to the lower edge of the content’s view (#1230)
+  FAIL mx-side-sheet modal opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the lower edge of the content’s view, and keep the page where it is (#1230)
+webkit: 3 files, passed 12 failed 3 skipped 276
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the lower edge of the content’s view, and keep the page where it is (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box in a tall element of the page to the lower edge of the content’s view (#1230)
+  FAIL mx-side-sheet modal opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the lower edge of the content’s view, and keep the page where it is (#1230)
+
+## M9: the browser’s own focus(), and then the same scrolls
+chromium: 3 files, passed 12 failed 3 skipped 276
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the lower edge of the content’s view, and keep the page where it is (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box in a tall element of the page to the lower edge of the content’s view (#1230)
+  FAIL mx-side-sheet modal opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the lower edge of the content’s view, and keep the page where it is (#1230)
+firefox: 3 files, passed 12 failed 3 skipped 276
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the lower edge of the content’s view, and keep the page where it is (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box in a tall element of the page to the lower edge of the content’s view (#1230)
+  FAIL mx-side-sheet modal opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the lower edge of the content’s view, and keep the page where it is (#1230)
+webkit: 3 files, passed 12 failed 3 skipped 276
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should keep the page where it is when a field with a selection gets the focus in a modal sheet (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should keep the page where it is when a field with a selection gets the focus in a standard sheet (#1230)
+  FAIL mx-side-sheet modal opening on a page that scrolls (repo:RD-273) should keep the page where it is when a field with a selection gets the focus (#1230)
+
+## M10: no scroll below the first open tree
+chromium: 3 files, passed 14 failed 1 skipped 276
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box in a tall element of the page to the lower edge of the content’s view (#1230)
+firefox: 3 files, passed 14 failed 1 skipped 276
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box in a tall element of the page to the lower edge of the content’s view (#1230)
+webkit: 3 files, passed 14 failed 1 skipped 276
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box in a tall element of the page to the lower edge of the content’s view (#1230)
+
+## M11: a scroll to each element that fits, also when the control is in view
+chromium: 3 files, passed 14 failed 1 skipped 276
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should keep the content where it is when the control is in view at the top of an element that fits and reaches below the view (#1230)
+firefox: 3 files, passed 14 failed 1 skipped 276
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should keep the content where it is when the control is in view at the top of an element that fits and reaches below the view (#1230)
+webkit: 3 files, passed 14 failed 1 skipped 276
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should keep the content where it is when the control is in view at the top of an element that fits and reaches below the view (#1230)
+
+## M12: a scroll also to a control larger than the view that is partly in it
+chromium: 3 files, passed 14 failed 1 skipped 276
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should keep the content where it is when the control is in view at the top of a taller element with a closed shadow tree (#1230)
+firefox: 3 files, passed 14 failed 1 skipped 276
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should keep the content where it is when the control is in view at the top of a taller element with a closed shadow tree (#1230)
+webkit: 3 files, passed 14 failed 1 skipped 276
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should keep the content where it is when the control is in view at the top of a taller element with a closed shadow tree (#1230)
+
+## M13: a scroll also to an element that doesn’t fit, when the control is out of view
+chromium: 3 files, passed 14 failed 1 skipped 276
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box in a tall element of the page to the lower edge of the content’s view (#1230)
+firefox: 3 files, passed 14 failed 1 skipped 276
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box in a tall element of the page to the lower edge of the content’s view (#1230)
+webkit: 3 files, passed 14 failed 1 skipped 276
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box in a tall element of the page to the lower edge of the content’s view (#1230)
+
+## M14: the review’s: the sideways place isn’t read when the sheet asks whether the content moved
+chromium: 3 files, passed 15 failed 0 skipped 276
+firefox: 3 files, passed 15 failed 0 skipped 276
+webkit: 3 files, passed 15 failed 0 skipped 276
+
+## M15: the review’s: an element fits by its height alone
+chromium: 3 files, passed 15 failed 0 skipped 276
+firefox: 3 files, passed 15 failed 0 skipped 276
+webkit: 3 files, passed 15 failed 0 skipped 276
+
+# The rows of a control in view, with a real <h2> in place of the block of 100px
+
+## H:none, a real <h2> in place of the block of 100px
+chromium: 3 files, passed 15 failed 0 skipped 276
+firefox: 3 files, passed 15 failed 0 skipped 276
+webkit: 3 files, passed 15 failed 0 skipped 276
+
+## H:M0: the source of 4ccf864ba, a real <h2> in place of the block of 100px
+chromium: 3 files, passed 11 failed 4 skipped 276
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should keep the content where it is when the control is in view at the top of a taller element with an open shadow tree (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should keep the content where it is when the control is in view at the top of a taller element with a closed shadow tree (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should keep the content where it is when the control is in view at the top of an element that fits and reaches below the view (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box in a tall element of the page to the lower edge of the content’s view (#1230)
+firefox: 3 files, passed 11 failed 4 skipped 276
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should keep the content where it is when the control is in view at the top of a taller element with an open shadow tree (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should keep the content where it is when the control is in view at the top of a taller element with a closed shadow tree (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should keep the content where it is when the control is in view at the top of an element that fits and reaches below the view (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box in a tall element of the page to the lower edge of the content’s view (#1230)
+webkit: 3 files, passed 11 failed 4 skipped 276
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should keep the content where it is when the control is in view at the top of a taller element with an open shadow tree (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should keep the content where it is when the control is in view at the top of a taller element with a closed shadow tree (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should keep the content where it is when the control is in view at the top of an element that fits and reaches below the view (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box in a tall element of the page to the lower edge of the content’s view (#1230)
+
+## H:M5: scrollIntoView() on the slotted element alone, a real <h2> in place of the block of 100px
+chromium: 3 files, passed 9 failed 6 skipped 276
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the lower edge of the content’s view, and keep the page where it is (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should keep the content where it is when the control is in view at the top of a taller element with an open shadow tree (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should keep the content where it is when the control is in view at the top of a taller element with a closed shadow tree (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should keep the content where it is when the control is in view at the top of an element that fits and reaches below the view (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box in a tall element of the page to the lower edge of the content’s view (#1230)
+  FAIL mx-side-sheet modal opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the lower edge of the content’s view, and keep the page where it is (#1230)
+firefox: 3 files, passed 9 failed 6 skipped 276
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the lower edge of the content’s view, and keep the page where it is (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should keep the content where it is when the control is in view at the top of a taller element with an open shadow tree (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should keep the content where it is when the control is in view at the top of a taller element with a closed shadow tree (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should keep the content where it is when the control is in view at the top of an element that fits and reaches below the view (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box in a tall element of the page to the lower edge of the content’s view (#1230)
+  FAIL mx-side-sheet modal opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the lower edge of the content’s view, and keep the page where it is (#1230)
+webkit: 3 files, passed 9 failed 6 skipped 276
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the lower edge of the content’s view, and keep the page where it is (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should keep the content where it is when the control is in view at the top of a taller element with an open shadow tree (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should keep the content where it is when the control is in view at the top of a taller element with a closed shadow tree (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should keep the content where it is when the control is in view at the top of an element that fits and reaches below the view (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box in a tall element of the page to the lower edge of the content’s view (#1230)
+  FAIL mx-side-sheet modal opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the lower edge of the content’s view, and keep the page where it is (#1230)
+
+## H:M11: a scroll to each element that fits, also when the control is in view, a real <h2> in place of the block of 100px
+chromium: 3 files, passed 14 failed 1 skipped 276
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should keep the content where it is when the control is in view at the top of an element that fits and reaches below the view (#1230)
+firefox: 3 files, passed 14 failed 1 skipped 276
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should keep the content where it is when the control is in view at the top of an element that fits and reaches below the view (#1230)
+webkit: 3 files, passed 14 failed 1 skipped 276
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should keep the content where it is when the control is in view at the top of an element that fits and reaches below the view (#1230)
+
+## H:M12: a scroll also to a control larger than the view that is partly in it, a real <h2> in place of the block of 100px
+chromium: 3 files, passed 14 failed 1 skipped 276
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should keep the content where it is when the control is in view at the top of a taller element with a closed shadow tree (#1230)
+firefox: 3 files, passed 14 failed 1 skipped 276
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should keep the content where it is when the control is in view at the top of a taller element with a closed shadow tree (#1230)
+webkit: 3 files, passed 14 failed 1 skipped 276
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should keep the content where it is when the control is in view at the top of a taller element with a closed shadow tree (#1230)
+
+# Firefox again, because one row of mx-dialog failed in the first run
+## The three files at the head, repeat 1
+firefox: 3 files, passed 278 failed 0 skipped 13
+## dialog.browser.test.ts with the base’s source, repeat 1
+firefox: 1 files, passed 95 failed 0 skipped 4
+## The three files at the head, repeat 2
+firefox: 3 files, passed 278 failed 0 skipped 13
+## dialog.browser.test.ts with the base’s source, repeat 2
+firefox: 1 files, passed 95 failed 0 skipped 4
+## The three files at the head, repeat 3
+firefox: 3 files, passed 278 failed 0 skipped 13
+## dialog.browser.test.ts with the base’s source, repeat 3
+firefox: 1 files, passed 95 failed 0 skipped 4

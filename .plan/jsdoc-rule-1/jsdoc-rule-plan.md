@@ -1,6 +1,6 @@
 # How a JSDoc is built, and the trial on `spring.ts`
 
-**Status: the rule is written. The trial is written and reviewed, the owner likes it, and [his list](#the-owners-list) is what is left of it.** Written by the architect on 2026-12-26 for [#1168](https://github.com/ausginer/material-x/issues/1168), on `repo/jsdoc-rule-1`, from `main` at `b0bb76cc5`. [`repo:RD-260`](../decisions/RD-260.md) has the decision, and [`documentation.md` §5.4](../../.agents/docs/documentation.md#54-how-a-jsdoc-is-built) has the rule. Amended on 2026-12-30 for the owner's answers. No question is open.
+**Status: the rule is written. The trial is written and reviewed, the owner likes it, and [his list](#the-owners-list) is what is left of it.** Written by the architect on 2026-12-26 for [#1168](https://github.com/ausginer/material-x/issues/1168), on `repo/jsdoc-rule-1`, from `main` at `b0bb76cc5`. [`repo:RD-260`](../decisions/RD-260.md) has the decision, and [`documentation.md` §5.4](../../.agents/docs/documentation.md#54-how-a-jsdoc-is-built) has the rule. Amended on 2026-12-30 for the owner's answers, and corrected the same day on his word on the first change: the sentence on a paused `Animation` stays. Before, the first change dropped it with the case of `set`. No question is open.
 
 This plan is for the second unit, the trial. The rule's own unit needed nothing more than the owner's word on the trial, which he gave on 2026-12-30.
 
@@ -8,17 +8,20 @@ This plan is for the second unit, the trial. The rule's own unit needed nothing 
 
 The owner read the trial at `470a1a884` on `core/spring-jsdoc-1` and likes the new JSDoc, with the changes below, which Mx Architect Explainer relayed on 2026-12-30. The implementer makes them on that branch. Where the list and the rest of this plan differ, the list wins.
 
-1. **`animation`, the item on `finished`: say what the caller does.** The item says in one sentence after another when `finished` rejects, and in none what the caller does about it. Two sentences are enough: the next call cancels the animation, and its `finished` rejects unless it has already resolved, so a caller who awaits it handles the rejection. The variants, after `set` and while paused, go: the condition is true of both, and the caller does the same in each.
+1. **`animation`, the item on `finished`: say what the caller does, and not each case of the rejection.** The item says in one sentence after another when `finished` rejects, and in none what the caller does about it. Two sentences on the rejection are enough: the next call cancels the animation, and its `finished` rejects unless it has already resolved, so a caller who awaits it handles the rejection.
+   - **The case of `set` goes:** _"`finished` never resolves during the call that made the `Animation`, so it can reject after {@link Spring.set} too, which has no motion."_ The condition is true of it, and the caller does the same in it.
+   - **The sentence on a paused `Animation` stays, word for word,** after those two: _"While the `Animation` is paused, `finished` doesn't resolve, even at the end of the motion."_ It isn't a case of the rejection. It says when the promise doesn't settle at all, so a caller who pauses the `Animation` and awaits `finished` does something different: he plays it again first, or the await doesn't end. §5.4 gives such a case a sentence of its own.
 2. **`to` and `set` say two things twice, almost word for word:** the element's own style doesn't show, and which animation is on top. Both stay in `to`, and `set` links to it. An editor shows `set`'s JSDoc alone, so it still says by itself what `set` does, and which facts the link leads to. What `to` says of the two is then true of a value that `set` holds as well.
 3. **The example of `startTogether` shows several springs that are moved directly in the callback,** such as `pressed.to(1); left.to(-0.5); right.to(-0.5);`. It replaces the sketch with a press that calls a callback, which the owner had liked before.
+4. **`startTogether`'s two conditions on `callback` go to `@param callback`.** This one isn't from the owner: it is the trial read against the rule as merged. §5.4 says that a condition on one parameter is in its `@param`, and both are conditions on `callback`: it moves the springs synchronously, and it doesn't change the style between two calls of `to`. Their words stay, and the list _The caller makes sure that_ goes, because nothing else is in it. An editor shows the text of a `@param` while the caller writes that argument. The review read property 1 as met, and the rule's text on this hasn't changed since.
 
 **Someone does await a spring's `finished`.** The review of the trial says that nothing in the packages does. That was right at its revision. Since #1181, `packages/material-x/src/carousel/createRearrangement.ts` on `main` awaits it for two springs and handles the rejection. So the first change describes what a real caller does.
 
 **What the changes owe:**
 
-- The rows C2, C6, C8 and C9 of the implementer's list, `spring-trial.md` on that branch, have the new sentences.
-- Witness 3 for the new second example, and witnesses 4 and 5 for the file, run again. The probe of `finished` doesn't: its rows already show the one condition that stays, in each variant.
-- The reviewer rechecks `animation`, `to`, `set` and `startTogether` alone. A variant that the first change drops isn't a lost condition, as long as the sentence that stays is true of it.
+- The rows C2, C6, C8 and C9 of the implementer's list, `spring-trial.md` on that branch, have the new sentences. C33, and the row of property 3 under _What the old text didn't say_, name `@param callback`.
+- Witness 3 for the new second example, and witnesses 4 and 5 for the file, run again. Witness 4 also shows the text of `@param callback` whole. The probe of `finished` doesn't run again: its rows already show the one condition that stays, in each case, and that the `finished` of an `Animation` paused at its end hasn't resolved.
+- The reviewer rechecks `animation`, `to`, `set` and `startTogether` alone. The case that the first change drops isn't a lost condition, as long as the sentence that stays is true of it. The sentence on a paused `Animation` is there unchanged.
 
 ## The trial
 

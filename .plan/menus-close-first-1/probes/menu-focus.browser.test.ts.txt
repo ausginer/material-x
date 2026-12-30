@@ -1,0 +1,154 @@
+import { it } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import '../src/button/button.ts'; import '../src/dialog/dialog.ts'; import '../src/menu/menu.ts'; import '../src/menu/menu-item.ts'; import '../src/button/split-button.ts'; import '../src/tooltip/tooltip.ts'; import '../src/fab-menu/fab-menu.ts'; import '../src/icon/icon.ts';
+import { nextFrame } from './browser.ts';
+const wait = async (ms: number) => await new Promise((r) => { setTimeout(r, ms); });
+const setZ = (n: number) => { (globalThis as any).zz = n; };
+const errors: string[] = []; addEventListener('error', (e) => { errors.push(e.message); e.preventDefault(); });
+const out = (z: number, n: string, v: object) => console.log('PROBE ' + server.browser + ' ' + ['MAIN', 'NEW ', 'RELT'][z] + ' ' + n + ' | ' + JSON.stringify({ ...v, ...(errors.length ? { errors: errors.splice(0) } : {}) }));
+const name = (e: any) => e ? e.localName.replace('mx-test-body', '') + (e.id ? '#' + e.id : '') : null;
+const deepEl = () => { let e: any = document.activeElement; while (e?.shadowRoot?.activeElement) e = e.shadowRoot.activeElement; return e; };
+const deep = () => { let e: any = document.activeElement; let s = name(e); while (e?.shadowRoot?.activeElement) { e = e.shadowRoot.activeElement; s += '>' + name(e); } return s; };
+const at = () => deep() + (deepEl()?.matches(':focus-visible') && deepEl() !== document.body ? ' ring' : '');
+const lim = async (p: Promise<void>) => { let done = false; await Promise.race([p.catch((e) => { errors.push('ACT ' + String(e).slice(0, 80)); }).then(() => { done = true; }), wait(6000).then(() => { if (!done) errors.push('ACT timed out'); })]); };
+const press = async (e: Element) => await userEvent.click(e, { timeout: 1500 } as any);
+const define = (n: string, html: string) => customElements.define(n, class extends HTMLElement { constructor() { super(); this.attachShadow({ mode: 'open' }).innerHTML = html; } });
+const ITEMS = '<mx-menu-item id="a">One</mx-menu-item><mx-menu-item id="a2">Two</mx-menu-item>';
+define('p-fwd', '<mx-menu id="m"><slot></slot></mx-menu>');
+define('p-in', '<button id="b">b</button><mx-menu id="m"><slot></slot></mx-menu>');
+define('p-fall', '<button id="b">b</button><mx-menu id="m"><slot>' + ITEMS + '</slot></mx-menu>');
+define('p-all', '<button id="b">b</button><mx-menu id="m">' + ITEMS + '</mx-menu>');
+define('p-split', '<mx-split-button id="s">Save</mx-split-button><mx-menu id="m"><slot></slot></mx-menu>');
+define('p-splitall', '<mx-split-button id="s">Save</mx-split-button><mx-menu id="m">' + ITEMS + '</mx-menu>');
+define('p-fab', '<div style="position:fixed;bottom:0;right:0"><mx-fab-menu id="m" aria-label="A"><mx-icon slot="icon">add</mx-icon><slot></slot></mx-fab-menu></div>');
+const REST = '<button id="after" style="position:fixed;bottom:0;left:0">after</button><input id="field" style="position:fixed;bottom:0;left:200px"><dialog id="d"><button id="in">in</button></dialog><mx-menu id="m2"><mx-menu-item id="n1">N</mx-menu-item></mx-menu>';
+const WRAPS: Record<string, string> = {
+  plain: '<button id="b">b</button><mx-menu id="m">' + ITEMS + '</mx-menu>',
+  'passed on, button outside': '<button id="b">b</button><p-fwd id="f">' + ITEMS + '</p-fwd>',
+  'passed on, button inside': '<p-in id="f">' + ITEMS + '</p-in>',
+  'fallback content': '<p-fall id="f"></p-fall>',
+  'all in a shadow tree': '<p-all id="f"></p-all>',
+  'mx-button, passed on': '<mx-button id="b">b</mx-button><p-fwd id="f">' + ITEMS + '</p-fwd>',
+  'split button, passed on': '<p-split id="f">' + ITEMS + '</p-split>',
+  'split button, written by the page': '<mx-split-button id="s">Save</mx-split-button><mx-menu id="m">' + ITEMS + '</mx-menu>',
+  'split button, all in a shadow tree': '<p-splitall id="f"></p-splitall>',
+  'tooltip around the button': '<mx-tooltip id="t"><button id="b">b</button><span slot="supporting-text">T</span></mx-tooltip><mx-menu id="m">' + ITEMS + '</mx-menu>',
+  'tooltip around the button, passed on': '<mx-tooltip id="t"><button id="b">b</button><span slot="supporting-text">T</span></mx-tooltip><p-fwd id="f">' + ITEMS + '</p-fwd>',
+};
+type Ctx = { menu: any; item: any; item2: any; opener: any; q: (s: string) => any; log: string[] };
+const setup = async (html: string): Promise<Ctx> => {
+  document.body.innerHTML = html + REST; await nextFrame(); await nextFrame();
+  const f: any = document.querySelector('#f'); const q = (s: string) => document.querySelector(s) ?? f?.shadowRoot?.querySelector(s);
+  const split = q('#s'); const opener = split ? [...split.shadowRoot.querySelectorAll('button, mx-button, mx-icon-button')].at(-1) : q('#b');
+  return { menu: q('#m'), item: q('#a'), item2: q('#a2'), opener, q, log: [] };
+};
+const show = async (c: Ctx) => { c.opener.focus(); c.menu.showPopover(); await wait(150); };
+const enter = async (e: any) => { e.focus(); await userEvent.keyboard('{Enter}'); };
+const WAYS: Record<string, (c: Ctx) => Promise<void>> = { Enter: async (c) => await enter(c.item), press: async (c) => await press(c.item) };
+const read = (c: Ctx) => ({ at: at(), open: c.menu.matches(':popover-open'), itemFocused: [c.item, c.item2].some((i) => i?.matches?.(':focus')) });
+it('closes', async () => {
+  for (const [w, html] of Object.entries(WRAPS)) for (const z of w.startsWith('split') ? [0, 1, 2] : [0, 1]) {
+    const CLOSES: Record<string, (c: Ctx) => Promise<void>> = {
+      Escape: async () => await userEvent.keyboard('{Escape}'),
+      'Escape after a press opened it': async (c) => { c.menu.hidePopover(); await wait(100); c.q('#after').focus(); c.opener.addEventListener('click', () => c.menu.showPopover(), { once: true }); await press(c.opener); await wait(150); await userEvent.keyboard('{Escape}'); },
+      hidePopover: async (c) => c.menu.hidePopover(),
+      ...WAYS,
+      'Enter, showModal, then closed': async (c) => { c.item.addEventListener('click', () => { c.log.push(at()); c.q('#d').showModal(); }); await enter(c.item); await wait(200); c.q('#d').close(); },
+      'press, showModal, then closed': async (c) => { c.item.addEventListener('click', () => { c.log.push(at()); c.q('#d').showModal(); }); await press(c.item); await wait(200); c.q('#d').close(); },
+      'press outside on a button': async (c) => await press(c.q('#after')),
+      Tab: async () => await userEvent.keyboard('{Tab}'),
+      'script focuses #after, hidePopover': async (c) => { c.q('#after').focus(); c.menu.hidePopover(); },
+      'opener disabled, Escape': async (c) => { c.opener.disabled = true; await userEvent.keyboard('{Escape}'); },
+      'opener removed, Escape': async (c) => { c.opener.remove(); await userEvent.keyboard('{Escape}'); },
+    };
+    for (const [n, act] of Object.entries(CLOSES)) { setZ(z); const c = await setup(html); c.opener.focus(); const from0 = deep(); await show(c); const seen: string[] = []; for (const t of ['focusin']) document.addEventListener(t, () => seen.push(deep()!)); let inAtToggle: boolean | undefined; c.menu.addEventListener('toggle', (e: any) => { if (e.newState === 'closed') inAtToggle = c.menu.matches(':focus-within'); }); await lim(act(c)); await wait(250);
+      const tip = c.q('#t'); out(z, 'C ' + w + ', ' + n, { ok: deep() === from0, ...read(c), log: c.log, inAtToggle, moves: seen.length, ...(tip ? { tip: tip.shadowRoot.querySelector('[popover]').matches(':popover-open') } : {}) }); }
+  }
+}, 900000);
+it('clicks', async () => {
+  const CASES: Record<string, (c: Ctx, way: (c: Ctx) => Promise<void>) => Promise<void>> = {
+    'keep-open': async (c, way) => { c.item.setAttribute('keep-open', ''); await way(c); },
+    'keep-open, twice': async (c, way) => { c.item.setAttribute('keep-open', ''); await way(c); await way(c); },
+    'keep-open, item removed': async (c, way) => { c.item.setAttribute('keep-open', ''); c.item.addEventListener('click', () => c.item.remove()); await way(c); },
+    'keep-open, showModal then closed': async (c, way) => { c.item.setAttribute('keep-open', ''); c.item.addEventListener('click', () => c.q('#d').showModal()); await way(c); await wait(150); c.q('#d').close(); },
+    'keep-open, listener calls hidePopover then showModal, closed': async (c, way) => { c.item.setAttribute('keep-open', ''); c.item.addEventListener('click', () => { c.menu.hidePopover(); c.q('#d').showModal(); }); await way(c); await wait(150); c.q('#d').close(); },
+    'keep-open, manual, showModal then closed': async (c, way) => { c.menu.hidePopover(); c.menu.popover = 'manual'; await show(c); c.item.setAttribute('keep-open', ''); c.item.addEventListener('click', () => c.q('#d').showModal()); await way(c); await wait(150); c.q('#d').close(); },
+    'keep-open set by a capture listener on the document': async (c, way) => { document.addEventListener('click', () => c.item.setAttribute('keep-open', ''), { capture: true, once: true }); await way(c); },
+    'keep-open set by the item listener': async (c, way) => { c.item.addEventListener('click', () => c.item.setAttribute('keep-open', '')); await way(c); },
+    'keep-open, then Escape': async (c, way) => { c.item.setAttribute('keep-open', ''); await way(c); await userEvent.keyboard('{Escape}'); },
+    'canceled': async (c, way) => { c.item.addEventListener('click', (e: Event) => e.preventDefault()); await way(c); },
+    'stopped at the item': async (c, way) => { c.item.addEventListener('click', (e: Event) => e.stopPropagation()); await way(c); },
+    'stopped in capture on the document': async (c, way) => { document.addEventListener('click', (e) => e.stopPropagation(), { capture: true, once: true }); await way(c); },
+    'item removed': async (c, way) => { c.item.addEventListener('click', () => c.item.remove()); await way(c); },
+    'item replaced in a microtask': async (c, way) => { c.item.addEventListener('click', () => queueMicrotask(() => c.item.replaceWith(document.createElement('mx-menu-item')))); await way(c); },
+    'item removed in capture on the document': async (c, way) => { document.addEventListener('click', () => c.item.remove(), { capture: true, once: true }); await way(c); },
+    'disabled item': async (c, way) => { c.item.disabled = true; await way(c); },
+    'listener focuses the field': async (c, way) => { c.item.addEventListener('click', () => c.q('#field').focus()); await way(c); },
+    'item.click() by a script, focus on #after': async (c) => { c.q('#after').focus(); c.item.click(); },
+    'mousedown canceled, field outside has focus': async (c) => { c.menu.hidePopover(); c.menu.popover = 'manual'; c.q('#field').focus(); c.menu.showPopover(); await wait(100); c.q('#field').focus(); c.item.addEventListener('mousedown', (e: Event) => e.preventDefault()); await press(c.item); },
+    'mousedown canceled, field in the menu has focus': async (c) => { const i = document.createElement('input'); i.id = 'mf'; c.item.after(i); i.focus(); c.item.addEventListener('mousedown', (e: Event) => e.preventDefault()); await press(c.item); },
+    'page focuses item 2 after showPopover, Escape': async (c) => { c.menu.hidePopover(); c.opener.focus(); c.menu.showPopover(); c.item2.focus(); await wait(150); await userEvent.keyboard('{Escape}'); },
+    'reopened by a script with nothing focused, Escape': async (c) => { c.menu.hidePopover(); await wait(50); (document.activeElement as any)?.blur(); deepEl()?.blur?.(); c.menu.showPopover(); await wait(150); await userEvent.keyboard('{Escape}'); },
+    'item opens the second menu, Escape there': async (c, way) => { c.item.addEventListener('click', () => c.q('#m2').showPopover()); await way(c); await wait(200); await userEvent.keyboard('{Escape}'); },
+    'keydown listener of the page clicks the item at Enter': async (c) => { c.item.addEventListener('keydown', (e: KeyboardEvent) => { if (e.key === 'Enter') { e.stopPropagation(); c.item.click(); } }); await enter(c.item); },
+    'moveBefore while open': async (c) => { const box = document.createElement('div'); document.body.append(box); const root: any = c.menu.getRootNode(); if (root !== document) root.append(box); (box as any).moveBefore?.(c.menu, null); },
+    'removed while open': async (c) => c.menu.remove(),
+    'fullscreen by a script, no click': async () => { await document.documentElement.requestFullscreen().catch(() => {}); await wait(400); await document.exitFullscreen().catch(() => {}); await wait(200); },
+    'showModal by a script, no click, then closed': async (c) => { c.q('#d').showModal(); await wait(150); c.q('#d').close(); },
+  };
+  for (const w of ['plain', 'passed on, button inside']) for (const [n, act] of Object.entries(CASES)) for (const [wn, way] of Object.entries(WAYS)) for (const z of [0, 1]) {
+    if (wn === 'press' && act.length < 2) continue;
+    setZ(z); const c = await setup(WRAPS[w]!); let clicks = 0, item = 0; c.opener.addEventListener('click', () => clicks++); c.item.addEventListener('click', () => { item++; c.log.push(at() + ' rect ' + c.item.getBoundingClientRect().width); });
+    await show(c); await lim(act(c, way)); await wait(250); out(z, 'K ' + w + ', ' + n + ', ' + wn, { ...read(c), itemClicks: item, openerClicks: clicks, log: c.log });
+  }
+}, 900000);
+it('held', async () => {
+  for (const key of ['Enter', ' ']) for (const z of [0, 1]) for (const keep of [false, true]) { setZ(z);
+    const c = await setup('<button id="b" popovertarget="m">b</button><mx-menu id="m">' + ITEMS + '</mx-menu>'); let i = 0, o = 0, t = 0; c.item.toggleAttribute('keep-open', keep); c.item.addEventListener('click', () => i++); c.opener.addEventListener('click', () => o++); c.menu.addEventListener('toggle', () => t++);
+    await show(c); t = 0; c.item.focus();
+    await (commands as any).timedKeys([['down', key, 400], ...Array.from({ length: 15 }, () => ['down', key, 33]), ['up', key, 100]]); await wait(200);
+    out(z, 'H key "' + key + '" held 0.9 s on an item, popovertarget button' + (keep ? ', keep-open' : ''), { itemClicks: i, openerClicks: o, toggles: t, ...read(c) });
+  }
+}, 300000);
+it('held on the button', async () => {
+  for (const key of ['Enter', ' ']) for (const z of [0, 1]) { setZ(z);
+    const c = await setup('<button id="b" popovertarget="m">b</button><mx-menu id="m">' + ITEMS + '</mx-menu>'); let i = 0, o = 0, t = 0; c.item.addEventListener('click', () => i++); c.opener.addEventListener('click', () => o++); c.menu.addEventListener('toggle', () => t++);
+    c.opener.focus(); await (commands as any).timedKeys([['down', key, 400], ...Array.from({ length: 15 }, () => ['down', key, 33]), ['up', key, 100]]); await wait(200);
+    out(z, 'H key "' + key + '" held 0.9 s on the closed menu\'s popovertarget button', { itemClicks: i, openerClicks: o, toggles: t, ...read(c) });
+  }
+}, 300000);
+it('fab', async () => {
+  const FI = '<mx-fab-menu-item id="a">One</mx-fab-menu-item><mx-fab-menu-item id="a2">Two</mx-fab-menu-item>';
+  const HT: Record<string, string> = { written: '<div style="position:fixed;bottom:0;right:0"><mx-fab-menu id="m" aria-label="A"><mx-icon slot="icon">add</mx-icon>' + FI + '</mx-fab-menu></div>', 'passed on': '<p-fab id="f">' + FI + '</p-fab>' };
+  const slow = (ms: number) => { const t = performance.now(); while (performance.now() - t < ms); };
+  const T = async (c: any, keys: any[]) => { c.item.focus(); await (commands as any).timedKeys(keys); };
+  const CASES: Record<string, (c: any, way: any) => Promise<void>> = {
+    'nothing': async (c, way) => await way(c),
+    'keep-open': async (c, way) => { c.item.setAttribute('keep-open', ''); await way(c); },
+    'keep-open, showModal then closed': async (c, way) => { c.item.setAttribute('keep-open', ''); c.item.addEventListener('click', () => c.q('#d').showModal()); await way(c); await wait(200); c.q('#d').close(); },
+    'keep-open, item removed': async (c, way) => { c.item.setAttribute('keep-open', ''); c.item.addEventListener('click', () => c.item.remove()); await way(c); },
+    'canceled': async (c, way) => { c.item.addEventListener('click', (e: Event) => e.preventDefault()); await way(c); },
+    'showModal then closed': async (c, way) => { c.item.addEventListener('click', () => c.q('#d').showModal()); await way(c); await wait(200); c.q('#d').close(); },
+    'item removed': async (c, way) => { c.item.addEventListener('click', () => c.item.remove()); await way(c); },
+    'item replaced in a microtask': async (c, way) => { c.item.addEventListener('click', () => queueMicrotask(() => c.item.replaceWith(document.createElement('mx-fab-menu-item')))); await way(c); },
+    'item removed in capture on the document': async (c, way) => { document.addEventListener('click', () => c.item.remove(), { capture: true, once: true }); await way(c); },
+    'listener focuses the field': async (c, way) => { c.item.addEventListener('click', () => c.q('#field').focus()); await way(c); },
+    'mousedown canceled, field outside has focus': async (c) => { c.q('#field').focus(); c.item.addEventListener('mousedown', (e: Event) => e.preventDefault()); await press(c.item); },
+    'Enter held 0.9 s': async (c) => await T(c, [['down', 'Enter', 400], ...Array.from({ length: 15 }, () => ['down', 'Enter', 33]), ['up', 'Enter', 100]]),
+    'Enter held 0.9 s, listener of 50 ms': async (c) => { c.item.addEventListener('click', () => slow(50)); await T(c, [['down', 'Enter', 400], ...Array.from({ length: 15 }, () => ['down', 'Enter', 33]), ['up', 'Enter', 100]]); },
+    'Space held 0.9 s': async (c) => await T(c, [['down', ' ', 400], ...Array.from({ length: 15 }, () => ['down', ' ', 33]), ['up', ' ', 100]]),
+    'keydown listener clicks the item at Enter': async (c) => { c.item.addEventListener('keydown', (e: KeyboardEvent) => { if (e.key === 'Enter' && !e.repeat) c.item.click(); }); await enter(c.item); },
+    'keydown listener clicks the item at Enter and cancels the key': async (c) => { c.item.addEventListener('keydown', (e: KeyboardEvent) => { if (e.key === 'Enter' && !e.repeat) { e.preventDefault(); c.item.click(); } }); await enter(c.item); },
+    'keydown listener clicks the item at Space': async (c) => { c.item.addEventListener('keydown', (e: KeyboardEvent) => { if (e.key === ' ' && !e.repeat) c.item.click(); }); c.item.focus(); await userEvent.keyboard(' '); },
+    'keydown listener clicks the item at x': async (c) => { c.item.addEventListener('keydown', (e: KeyboardEvent) => { if (e.key === 'x') c.item.click(); }); c.item.focus(); await userEvent.keyboard('x'); },
+  };
+  for (const [w, html] of Object.entries(HT)) for (const [n, act] of Object.entries(CASES)) for (const [wn, way] of Object.entries(WAYS)) for (const z of [0, 1]) {
+    if (wn === 'press' && act.length < 2) continue;
+    setZ(z); document.body.innerHTML = html + REST; await nextFrame(); await nextFrame(); const f: any = document.querySelector('#f'); const q = (s: string): any => document.querySelector(s) ?? f?.shadowRoot?.querySelector(s);
+    const c: any = { q, menu: q('#m'), item: q('#a') }; const root = c.menu.shadowRoot; await press(root.querySelector('.fab')); await wait(500); let fab = 0, item = 0; const log: string[] = []; root.querySelector('.fab').addEventListener('click', () => fab++); c.item.addEventListener('click', () => { item++; log.push(at()); });
+    await lim(act(c, way)); await wait(500); out(z, 'F ' + w + ', ' + n + ', ' + wn, { at: at(), open: root.querySelector('.popover').matches(':popover-open'), fabClicks: fab, itemClicks: item, log });
+  }
+}, 900000);
+it('hint and manual', async () => {
+  for (const v of ['auto', 'manual', 'hint']) { setZ(1); const c = await setup(WRAPS['plain']!); c.menu.setAttribute('popover', v); await show(c); const ev: string[] = []; for (const t of ['beforetoggle', 'toggle']) c.menu.addEventListener(t, () => ev.push(t)); c.q('#d').showModal(); await wait(150); const open = c.menu.matches(':popover-open'); c.q('#d').close(); await wait(100); out(1, 'P dialog over popover=' + v, { reads: c.menu.popover, open, events: ev, at: at() }); }
+}, 60000);

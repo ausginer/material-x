@@ -48,7 +48,9 @@ export type Press = Readonly<{
  *   cancels during the delay presses nothing;
  * - `Space` held on `target`, when it's a `<button>`, from a `keydown` that
  *   isn't a repeat to its `keyup`, or until `target` loses focus; or as the
- *   caller reports it through `key`.
+ *   caller reports it through `key`. The press of a `keydown` that a listener
+ *   cancels ends in a task after its dispatch, because the browser doesn't
+ *   press the button then.
  *
  * No press starts while `isDisabled` returns `true`. The caller ends the press
  * when the control is disabled. A press ends at once when the host disconnects,
@@ -202,9 +204,20 @@ export function usePress(
   });
 
   if (target instanceof HTMLButtonElement) {
-    target.addEventListener('keydown', ({ key: name, repeat }) => {
-      if (name === ' ' && !repeat) {
+    let cancelTimer: ReturnType<typeof setTimeout> | undefined;
+
+    // A listener that cancels the key may run after this one, so the press
+    // starts here and reads `defaultPrevented` in a task after the dispatch.
+    target.addEventListener('keydown', (event) => {
+      if (event.key === ' ' && !event.repeat) {
         key(true);
+        // An earlier key's task, if it hasn't run yet, would end this press.
+        clearTimeout(cancelTimer);
+        cancelTimer = setTimeout(() => {
+          if (event.defaultPrevented) {
+            stop('key');
+          }
+        });
       }
     });
     target.addEventListener('keyup', ({ key: name }) => {

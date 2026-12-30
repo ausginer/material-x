@@ -1,0 +1,38 @@
+The architect's readings for #1313, 2026-12-30: real Space keys that wait behind a busy main thread, the first one canceled by the page.
+Probe: ../probes/queued-keys.mjs.txt, run with Node as queued-keys.mjs. It uses a native button and a copy of the logic of usePress, with and without the clearing of the earlier task, in Playwright's Chromium, Firefox and WebKit.
+"keeps the earlier task" is the logic of ../probes/trial.patch.txt, and "clears the earlier task" that of 4e9d68c24. "task1" is the task of the canceled key.
+The order of the tasks varies between runs in Firefox and WebKit. In WebKit, task1 ran before the second keydown in each run.
+
+#### run 1
+chromium | busy before the keys | keeps the earlier task | down1 up down2 task1 task2 | second Space held: false
+chromium | busy before the keys | clears the earlier task | down1 up down2 task2 | second Space held: true
+chromium | busy in the first keydown | keeps the earlier task | down1 up down2 task1 task2 | second Space held: false
+chromium | busy in the first keydown | clears the earlier task | down1 up down2 task2 | second Space held: true
+firefox | busy before the keys | keeps the earlier task | down1 up down2 task1 task2 | second Space held: false
+firefox | busy before the keys | clears the earlier task | down1 up down2 task2 | second Space held: true
+firefox | busy in the first keydown | keeps the earlier task | down1 up down2 task1 task2 | second Space held: false
+firefox | busy in the first keydown | clears the earlier task | down1 task1 up down2 task2 | second Space held: true
+webkit | busy before the keys | keeps the earlier task | down1 task1 up down2 task2 | second Space held: true
+webkit | busy before the keys | clears the earlier task | down1 task1 up down2 task2 | second Space held: true
+webkit | busy in the first keydown | keeps the earlier task | down1 up task1 down2 task2 | second Space held: true
+webkit | busy in the first keydown | clears the earlier task | down1 up task1 down2 task2 | second Space held: true
+
+#### run 2
+chromium | busy before the keys | keeps the earlier task | down1 up down2 task1 task2 | second Space held: false
+chromium | busy before the keys | clears the earlier task | down1 up down2 task2 | second Space held: true
+chromium | busy in the first keydown | keeps the earlier task | down1 up down2 task1 task2 | second Space held: false
+chromium | busy in the first keydown | clears the earlier task | down1 up down2 task2 | second Space held: true
+firefox | busy before the keys | keeps the earlier task | down1 up down2 task1 task2 | second Space held: false
+firefox | busy before the keys | clears the earlier task | down1 up down2 task2 | second Space held: true
+firefox | busy in the first keydown | keeps the earlier task | down1 up down2 task1 task2 | second Space held: false
+firefox | busy in the first keydown | clears the earlier task | down1 up down2 task2 | second Space held: true
+webkit | busy before the keys | keeps the earlier task | down1 task1 up down2 task2 | second Space held: true
+webkit | busy before the keys | clears the earlier task | down1 up task1 down2 task2 | second Space held: true
+webkit | busy in the first keydown | keeps the earlier task | down1 up task1 down2 task2 | second Space held: true
+webkit | busy in the first keydown | clears the earlier task | down1 task1 up down2 task2 | second Space held: true
+
+#### the unit's rows at 4e9d68c24
+tests/button/press.browser.test.ts, tests/list/list-item-press.browser.test.ts and tests/button-group/button-group-press-styles.browser.test.ts, one engine at a time:
+chromium: 76 passed
+firefox: 73 passed, 3 skipped (the whole of button-group-press-styles, which runs in Chromium alone)
+webkit: 73 passed, 3 skipped (the same file)

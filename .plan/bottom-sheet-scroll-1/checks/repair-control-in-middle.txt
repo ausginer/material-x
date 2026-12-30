@@ -1,0 +1,553 @@
+Readings of 2026-12-29 and 2026-12-30 of the repair by repo:RD-273 as amended a third time, on f0d8ce002 with the change of
+the commit that adds this file. Playwright's engines, one at a time. Each mutation was reverted.
+
+# The behavior files of mx-bottom-sheet, mx-side-sheet and mx-dialog, unmutated
+chromium: passed 293 failed 0 skipped 0
+
+# The files of the rows that Chromium can't show, unmutated
+# mx-bottom-sheet and mx-side-sheet
+webkit: passed 183 failed 0 skipped 11
+# mx-side-sheet
+firefox: passed 91 failed 0 skipped 6
+
+# A wider set, in Chromium: tests/bottom-sheet, tests/side-sheet, tests/dialog, tests/search, tests/core/utils, and
+# tests/forwarded-slots, reduced-motion, closing-place, slotted-content and axe
+chromium: passed 1977 failed 0 skipped 4, 28 files
+
+# The mutations, on the rows of the three behavior files whose names have 1230, RD-271 or RD-273. "Skipped" counts the
+# rows that the filter leaves out. Mutation 1 in WebKit ran on the files of the two sheets, and mutation 4 in Firefox on
+# the side sheet's alone.
+
+## Mutation 0. The source at d186eee72
+chromium: passed 12 failed 5 skipped 276
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the middle of the content’s view, and keep the page where it is (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box in a tall element of the page to the middle of the content’s view (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should show the heading above the first control when a sheet whose content was scrolled opens again (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring a control that the lower edge of the content’s view cuts off to that edge (#1230)
+  FAIL mx-side-sheet modal opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the middle of the content’s view, and keep the page where it is (#1230)
+
+## Mutation 0b. The source at 4ccf864ba
+chromium: passed 9 failed 8 skipped 276
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the middle of the content’s view, and keep the page where it is (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should keep the content where it is when the control is in view at the top of a taller element with an open shadow tree (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should keep the content where it is when the control is in view at the top of a taller element with a closed shadow tree (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should keep the content where it is when the control is in view at the top of an element that fits and reaches below the view (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box in a tall element of the page to the middle of the content’s view (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should show the heading above the first control when a sheet whose content was scrolled opens again (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring a control that the lower edge of the content’s view cuts off to that edge (#1230)
+  FAIL mx-side-sheet modal opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the middle of the content’s view, and keep the page where it is (#1230)
+
+## Mutation 1. The browser’s own focus() in both sheets
+chromium: passed 17 failed 0 skipped 276
+webkit: passed 13 failed 3 skipped 178
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should keep the page where it is when a field with a selection gets the focus in a modal sheet (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should keep the page where it is when a field with a selection gets the focus in a standard sheet (#1230)
+  FAIL mx-side-sheet modal opening on a page that scrolls (repo:RD-273) should keep the page where it is when a field with a selection gets the focus (#1230)
+
+## Mutation 2. preventScroll, and no scrollIntoView()
+chromium: passed 12 failed 5 skipped 276
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the middle of the content’s view, and keep the page where it is (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box in a tall element of the page to the middle of the content’s view (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should show the heading above the first control when a sheet whose content was scrolled opens again (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring a control that the lower edge of the content’s view cuts off to that edge (#1230)
+  FAIL mx-side-sheet modal opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the middle of the content’s view, and keep the page where it is (#1230)
+
+## Mutation 3. mx-dialog focuses as the sheets do
+chromium: passed 16 failed 1 skipped 276
+  FAIL mx-dialog initial focus (D12) should scroll a long text to its caret, as the browser does (repo:RD-273, #1230)
+
+## Mutation 4. The standard side sheet focuses as the modal one does
+chromium: passed 17 failed 0 skipped 276
+firefox: passed 5 failed 1 skipped 91
+  FAIL mx-side-sheet scroll position at an opening (repo:RD-271) should bring an action with autofocus below the window’s edge into view
+
+## Mutation 5. scrollIntoView() on the slotted element alone, whatever its size and wherever the control is
+chromium: passed 9 failed 8 skipped 276
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the middle of the content’s view, and keep the page where it is (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should keep the content where it is when the control is in view at the top of a taller element with an open shadow tree (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should keep the content where it is when the control is in view at the top of a taller element with a closed shadow tree (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should keep the content where it is when the control is in view at the top of an element that fits and reaches below the view (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box in a tall element of the page to the middle of the content’s view (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should show the heading above the first control when a sheet whose content was scrolled opens again (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring a control that the lower edge of the content’s view cuts off to that edge (#1230)
+  FAIL mx-side-sheet modal opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the middle of the content’s view, and keep the page where it is (#1230)
+
+## Mutation 6. The least scroll to the control alone
+chromium: passed 13 failed 4 skipped 276
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the middle of the content’s view, and keep the page where it is (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box in a tall element of the page to the middle of the content’s view (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should show the heading above the first control when a sheet whose content was scrolled opens again (#1230)
+  FAIL mx-side-sheet modal opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the middle of the content’s view, and keep the page where it is (#1230)
+
+## Mutation 7. A scroll to the slotted element when it fits, also when the control is in view
+chromium: passed 14 failed 3 skipped 276
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should keep the content where it is when the control is in view at the top of an element that fits and reaches below the view (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should show the heading above the first control when a sheet whose content was scrolled opens again (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring a control that the lower edge of the content’s view cuts off to that edge (#1230)
+
+## Mutation 8. A scroll also to a control taller than the view that is partly in it
+chromium: passed 16 failed 1 skipped 276
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should keep the content where it is when the control is in view at the top of a taller element with a closed shadow tree (#1230)
+
+## Mutation 9. No scroll below the first open shadow tree
+chromium: passed 16 failed 1 skipped 276
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box in a tall element of the page to the middle of the content’s view (#1230)
+
+## Mutation 10. A control that the edge cuts off goes to the middle
+chromium: passed 16 failed 1 skipped 276
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring a control that the lower edge of the content’s view cuts off to that edge (#1230)
+
+## Mutation 11. The middle for each control that was out of view, without asking whether the content had to move
+chromium: passed 16 failed 1 skipped 276
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should keep the content where it is when only the element’s own scroller hides the control (#1230)
+
+# probes/control-in-middle, in Chromium, with this source as "head" in every case, and the probe's own rule as "upright".
+# 112 cases. The two read the same in each. The page is at 0,0 in each, and no case shows less of the heading than the base.
+mx-bottom-sheet | again, scrolled by 60px, a title of 100px and the control below it, in view
+  base: page 0,0, focus true on button at 40..70 of 300 in view, content 0,60, title 40 of 100
+  head: page 0,0, focus true on button at 40..70 of 300 in view, content 0,60, title 40 of 100
+  upright: page 0,0, focus true on button at 40..70 of 300 in view, content 0,60, title 40 of 100
+mx-side-sheet | again, scrolled by 60px, a title of 100px and the control below it, in view
+  base: page 0,0, focus true on button at 64..94 of 600 in view, content 0,60, title 64 of 100
+  head: page 0,0, focus true on button at 64..94 of 600 in view, content 0,60, title 64 of 100
+  upright: page 0,0, focus true on button at 64..94 of 600 in view, content 0,60, title 64 of 100
+mx-bottom-sheet | again, scrolled by 60px, a tall element with the control at its top, in view
+  base: page 0,0, focus true on button at 40..70 of 300 in view, content 0,60, title 40 of 100
+  head: page 0,0, focus true on button at 40..70 of 300 in view, content 0,60, title 40 of 100
+  upright: page 0,0, focus true on button at 40..70 of 300 in view, content 0,60, title 40 of 100
+mx-side-sheet | again, scrolled by 60px, a tall element with the control at its top, in view
+  base: page 0,0, focus true on button at 64..94 of 600 in view, content 0,60, title 64 of 100
+  head: page 0,0, focus true on button at 64..94 of 600 in view, content 0,60, title 64 of 100
+  upright: page 0,0, focus true on button at 64..94 of 600 in view, content 0,60, title 64 of 100
+mx-bottom-sheet | again, scrolled by 700px, a title of 100px and a <button> below it, out of view
+  base: page 0,0, focus true on button at 100..130 of 300 in view, content 0,0, title 100 of 100
+  head: page 0,0, focus true on button at 100..130 of 300 in view, content 0,0, title 100 of 100
+  upright: page 0,0, focus true on button at 100..130 of 300 in view, content 0,0, title 100 of 100
+mx-side-sheet | again, scrolled by 700px, a title of 100px and a <button> below it, out of view
+  base: page 0,0, focus true on button at 124..154 of 600 in view, content 0,0, title 100 of 100
+  head: page 0,0, focus true on button at 124..154 of 600 in view, content 0,0, title 100 of 100
+  upright: page 0,0, focus true on button at 124..154 of 600 in view, content 0,0, title 100 of 100
+mx-bottom-sheet | again, scrolled by 700px, a title of 100px and an mx-button below it, out of view
+  base: page 0,0, focus true on button at 100..140 of 300 in view, content 0,0, title 100 of 100
+  head: page 0,0, focus true on button at 100..140 of 300 in view, content 0,0, title 100 of 100
+  upright: page 0,0, focus true on button at 100..140 of 300 in view, content 0,0, title 100 of 100
+mx-side-sheet | again, scrolled by 700px, a title of 100px and an mx-button below it, out of view
+  base: page 0,0, focus true on button at 124..164 of 600 in view, content 0,0, title 100 of 100
+  head: page 0,0, focus true on button at 124..164 of 600 in view, content 0,0, title 100 of 100
+  upright: page 0,0, focus true on button at 124..164 of 600 in view, content 0,0, title 100 of 100
+mx-bottom-sheet | again, scrolled by 700px, a real <h2> and an mx-text-field below it, out of view
+  base: page 0,0, focus true on input at 83.8..107.8 of 300 in view, content 0,0, title 28 of 28
+  head: page 0,0, focus true on input at 83.8..107.8 of 300 in view, content 0,0, title 28 of 28
+  upright: page 0,0, focus true on input at 83.8..107.8 of 300 in view, content 0,0, title 28 of 28
+mx-side-sheet | again, scrolled by 700px, a real <h2> and an mx-text-field below it, out of view
+  base: page 0,0, focus true on input at 107.8..131.8 of 600 in view, content 0,0, title 28 of 28
+  head: page 0,0, focus true on input at 107.8..131.8 of 600 in view, content 0,0, title 28 of 28
+  upright: page 0,0, focus true on input at 107.8..131.8 of 600 in view, content 0,0, title 28 of 28
+mx-bottom-sheet | again, scrolled by 700px, a tall element with the control at its top, out of view
+  base: page 0,0, focus true on button at 100..130 of 300 in view, content 0,0, title 100 of 100
+  head: page 0,0, focus true on button at 100..130 of 300 in view, content 0,0, title 100 of 100
+  upright: page 0,0, focus true on button at 100..130 of 300 in view, content 0,0, title 100 of 100
+mx-side-sheet | again, scrolled by 700px, a tall element with the control at its top, out of view
+  base: page 0,0, focus true on button at 124..154 of 600 in view, content 0,0, title 100 of 100
+  head: page 0,0, focus true on button at 124..154 of 600 in view, content 0,0, title 100 of 100
+  upright: page 0,0, focus true on button at 124..154 of 600 in view, content 0,0, title 100 of 100
+mx-bottom-sheet | again, scrolled by 700px, the control at 750px, in view
+  base: page 0,0, focus true on button at 72..102 of 300 in view, content 0,700, title 0 of 100, part 22
+  head: page 0,0, focus true on button at 72..102 of 300 in view, content 0,700, title 0 of 100, part 22
+  upright: page 0,0, focus true on button at 72..102 of 300 in view, content 0,700, title 0 of 100, part 22
+mx-side-sheet | again, scrolled by 700px, the control at 750px, in view
+  base: page 0,0, focus true on button at 96..126 of 600 in view, content 0,700, title 0 of 100, part 22
+  head: page 0,0, focus true on button at 96..126 of 600 in view, content 0,700, title 0 of 100, part 22
+  upright: page 0,0, focus true on button at 96..126 of 600 in view, content 0,700, title 0 of 100, part 22
+mx-bottom-sheet | the control in view by 0px, in an element that fits
+  base: page 0,0, focus true on button at 270..300 of 300 in view, content 0,0, title 100 of 100
+  head: page 0,0, focus true on button at 270..300 of 300 in view, content 0,0, title 100 of 100
+  upright: page 0,0, focus true on button at 270..300 of 300 in view, content 0,0, title 100 of 100
+mx-side-sheet | the control in view by 0px, in an element that fits
+  base: page 0,0, focus true on button at 570..600 of 600 in view, content 0,0, title 100 of 100
+  head: page 0,0, focus true on button at 570..600 of 600 in view, content 0,0, title 100 of 100
+  upright: page 0,0, focus true on button at 570..600 of 600 in view, content 0,0, title 100 of 100
+mx-bottom-sheet | the control cut off by 0.4px, in an element that fits
+  base: page 0,0, focus true on button at 270.4..300.4 of 300 NOT WHOLLY IN VIEW, content 0,0, title 100 of 100
+  head: page 0,0, focus true on button at 270.4..300.4 of 300 NOT WHOLLY IN VIEW, content 0,0, title 100 of 100
+  upright: page 0,0, focus true on button at 270.4..300.4 of 300 NOT WHOLLY IN VIEW, content 0,0, title 100 of 100
+mx-side-sheet | the control cut off by 0.4px, in an element that fits
+  base: page 0,0, focus true on button at 570.4..600.4 of 600 NOT WHOLLY IN VIEW, content 0,0, title 100 of 100
+  head: page 0,0, focus true on button at 570.4..600.4 of 600 NOT WHOLLY IN VIEW, content 0,0, title 100 of 100
+  upright: page 0,0, focus true on button at 570.4..600.4 of 600 NOT WHOLLY IN VIEW, content 0,0, title 100 of 100
+mx-bottom-sheet | the control cut off by 1px, in an element that fits
+  base: page 0,0, focus true on button at 270..300 of 300 in view, content 0,1, title 99 of 100
+  head: page 0,0, focus true on button at 270..300 of 300 in view, content 0,1, title 99 of 100
+  upright: page 0,0, focus true on button at 270..300 of 300 in view, content 0,1, title 99 of 100
+mx-side-sheet | the control cut off by 1px, in an element that fits
+  base: page 0,0, focus true on button at 570..600 of 600 in view, content 0,1, title 100 of 100
+  head: page 0,0, focus true on button at 570..600 of 600 in view, content 0,1, title 100 of 100
+  upright: page 0,0, focus true on button at 570..600 of 600 in view, content 0,1, title 100 of 100
+mx-bottom-sheet | the control cut off by 15px, in an element that fits
+  base: page 0,0, focus true on button at 270..300 of 300 in view, content 0,15, title 85 of 100
+  head: page 0,0, focus true on button at 270..300 of 300 in view, content 0,15, title 85 of 100
+  upright: page 0,0, focus true on button at 270..300 of 300 in view, content 0,15, title 85 of 100
+mx-side-sheet | the control cut off by 15px, in an element that fits
+  base: page 0,0, focus true on button at 570..600 of 600 in view, content 0,15, title 100 of 100
+  head: page 0,0, focus true on button at 570..600 of 600 in view, content 0,15, title 100 of 100
+  upright: page 0,0, focus true on button at 570..600 of 600 in view, content 0,15, title 100 of 100
+mx-bottom-sheet | an mx-text-field whose input is cut off by 4px
+  base: page 0,0, focus true on input at 276..300 of 300 in view, content 0,4, title 260 of 264
+  head: page 0,0, focus true on input at 276..300 of 300 in view, content 0,4, title 260 of 264
+  upright: page 0,0, focus true on input at 276..300 of 300 in view, content 0,4, title 260 of 264
+mx-side-sheet | an mx-text-field whose input is cut off by 4px
+  base: page 0,0, focus true on input at 576..600 of 600 in view, content 0,4, title 540 of 540
+  head: page 0,0, focus true on input at 576..600 of 600 in view, content 0,4, title 540 of 540
+  upright: page 0,0, focus true on input at 576..600 of 600 in view, content 0,4, title 540 of 540
+mx-bottom-sheet | the control in view, with a scroll-margin of 80px below it
+  base: page 0,0, focus true on button at 190..220 of 300 in view, content 0,20, title 80 of 100
+  head: page 0,0, focus true on button at 190..220 of 300 in view, content 0,20, title 80 of 100
+  upright: page 0,0, focus true on button at 190..220 of 300 in view, content 0,20, title 80 of 100
+mx-side-sheet | the control in view, with a scroll-margin of 80px below it
+  base: page 0,0, focus true on button at 490..520 of 600 in view, content 0,20, title 100 of 100
+  head: page 0,0, focus true on button at 490..520 of 600 in view, content 0,20, title 100 of 100
+  upright: page 0,0, focus true on button at 490..520 of 600 in view, content 0,20, title 100 of 100
+mx-bottom-sheet | right to left, a tall element with the control at its top
+  base: page 0,0, focus true on button at 100..130 of 300 in view, content 0,0, title 100 of 100
+  head: page 0,0, focus true on button at 100..130 of 300 in view, content 0,0, title 100 of 100
+  upright: page 0,0, focus true on button at 100..130 of 300 in view, content 0,0, title 100 of 100
+mx-side-sheet | right to left, a tall element with the control at its top
+  base: page 0,0, focus true on button at 124..154 of 600 in view, content 0,0, title 100 of 100
+  head: page 0,0, focus true on button at 124..154 of 600 in view, content 0,0, title 100 of 100
+  upright: page 0,0, focus true on button at 124..154 of 600 in view, content 0,0, title 100 of 100
+mx-bottom-sheet | right to left, an element wider than the view, the control at its start
+  base: page 0,0, focus true on button at 100..130 of 180 in view, content 0,0, title 100 of 100
+  head: page 0,0, focus true on button at 100..130 of 180 in view, content 0,0, title 100 of 100
+  upright: page 0,0, focus true on button at 100..130 of 180 in view, content 0,0, title 100 of 100
+mx-side-sheet | right to left, an element wider than the view, the control at its start
+  base: page 0,0, focus true on button at 124..154 of 600 in view, content 0,0, title 100 of 100
+  head: page 0,0, focus true on button at 124..154 of 600 in view, content 0,0, title 100 of 100
+  upright: page 0,0, focus true on button at 124..154 of 600 in view, content 0,0, title 100 of 100
+mx-bottom-sheet | right to left, a far mx-text-field
+  base: page 0,0, focus true on input at 138..162 of 300 in view, content 0,1178, title 0 of 100
+  head: page 0,0, focus true on input at 138..162 of 300 in view, content 0,1178, title 0 of 100
+  upright: page 0,0, focus true on input at 138..162 of 300 in view, content 0,1178, title 0 of 100
+mx-side-sheet | right to left, a far mx-text-field
+  base: page 0,0, focus true on input at 288..312 of 600 in view, content 0,1052, title 0 of 100
+  head: page 0,0, focus true on input at 288..312 of 600 in view, content 0,1052, title 0 of 100
+  upright: page 0,0, focus true on input at 288..312 of 600 in view, content 0,1052, title 0 of 100
+mx-bottom-sheet | an element that fits and is in view, the control far down in its scroller
+  base: page 0,0, focus true on button at 220..250 of 300 in view, content 0,0, title 100 of 100
+  head: page 0,0, focus true on button at 220..250 of 300 in view, content 0,0, title 100 of 100
+  upright: page 0,0, focus true on button at 220..250 of 300 in view, content 0,0, title 100 of 100
+mx-side-sheet | an element that fits and is in view, the control far down in its scroller
+  base: page 0,0, focus true on button at 244..274 of 600 in view, content 0,0, title 100 of 100
+  head: page 0,0, focus true on button at 244..274 of 600 in view, content 0,0, title 100 of 100
+  upright: page 0,0, focus true on button at 244..274 of 600 in view, content 0,0, title 100 of 100
+mx-bottom-sheet | an element that reaches below the view, the control far down in its scroller, still in view
+  base: page 0,0, focus true on div at 100..220 of 300 in view, content 0,0, title 100 of 100
+  head: page 0,0, focus true on div at 100..220 of 300 in view, content 0,0, title 100 of 100
+  upright: page 0,0, focus true on div at 100..220 of 300 in view, content 0,0, title 100 of 100
+mx-side-sheet | an element that reaches below the view, the control far down in its scroller, still in view
+  base: page 0,0, focus true on div at 124..244 of 600 in view, content 0,0, title 100 of 100
+  head: page 0,0, focus true on div at 124..244 of 600 in view, content 0,0, title 100 of 100
+  upright: page 0,0, focus true on div at 124..244 of 600 in view, content 0,0, title 100 of 100
+mx-bottom-sheet | a window of 400px, a real <h2>, a tall element with an mx-button at its top
+  base: page 0,0, focus true on button at 67.8..107.8 of 300 in view, content 0,0, title 28 of 28
+  head: page 0,0, focus true on button at 67.8..107.8 of 300 in view, content 0,0, title 28 of 28
+  upright: page 0,0, focus true on button at 67.8..107.8 of 300 in view, content 0,0, title 28 of 28
+mx-side-sheet | a window of 400px, a real <h2>, a tall element with an mx-button at its top
+  base: page 0,0, focus true on button at 91.8..131.8 of 600 in view, content 0,0, title 28 of 28
+  head: page 0,0, focus true on button at 91.8..131.8 of 600 in view, content 0,0, title 28 of 28
+  upright: page 0,0, focus true on button at 91.8..131.8 of 600 in view, content 0,0, title 28 of 28
+mx-bottom-sheet | title, element that fits, its lower part below the view, <button> at its end
+  base: page 0,0, focus true on button at 135..165 of 300 in view, content 0,195, title 0 of 100
+  head: page 0,0, focus true on button at 135..165 of 300 in view, content 0,195, title 0 of 100
+  upright: page 0,0, focus true on button at 135..165 of 300 in view, content 0,195, title 0 of 100
+mx-side-sheet | title, element that fits, its lower part below the view, <button> at its end
+  base: page 0,0, focus true on button at 570..600 of 600 in view, content 0,14, title 100 of 100
+  head: page 0,0, focus true on button at 570..600 of 600 in view, content 0,14, title 100 of 100
+  upright: page 0,0, focus true on button at 570..600 of 600 in view, content 0,14, title 100 of 100
+mx-bottom-sheet | title, tall, mx-button just below the view
+  base: page 0,0, focus true on button at 130..170 of 300 in view, content 0,220, title 0 of 150
+  head: page 0,0, focus true on button at 130..170 of 300 in view, content 0,220, title 0 of 150
+  upright: page 0,0, focus true on button at 130..170 of 300 in view, content 0,220, title 0 of 150
+mx-side-sheet | title, tall, mx-button just below the view
+  base: page 0,0, focus true on button at 280..320 of 600 in view, content 0,344, title 0 of 150
+  head: page 0,0, focus true on button at 280..320 of 600 in view, content 0,344, title 0 of 150
+  upright: page 0,0, focus true on button at 280..320 of 600 in view, content 0,344, title 0 of 150
+mx-bottom-sheet | title, a <button> 10px below the view
+  base: page 0,0, focus true on button at 135..165 of 300 in view, content 0,175, title 0 of 100
+  head: page 0,0, focus true on button at 135..165 of 300 in view, content 0,175, title 0 of 100
+  upright: page 0,0, focus true on button at 135..165 of 300 in view, content 0,175, title 0 of 100
+mx-side-sheet | title, a <button> 10px below the view
+  base: page 0,0, focus true on button at 544..574 of 600 in view, content 0,0, title 100 of 100
+  head: page 0,0, focus true on button at 544..574 of 600 in view, content 0,0, title 100 of 100
+  upright: page 0,0, focus true on button at 544..574 of 600 in view, content 0,0, title 100 of 100
+mx-bottom-sheet | title, text that takes focus, 1200px
+  base: page 0,0, focus true on div at 0..1200 of 300 NOT WHOLLY IN VIEW, content 0,100, title 0 of 100
+  head: page 0,0, focus true on div at 100..1300 of 300 NOT WHOLLY IN VIEW, content 0,0, title 100 of 100
+  upright: page 0,0, focus true on div at 100..1300 of 300 NOT WHOLLY IN VIEW, content 0,0, title 100 of 100
+mx-side-sheet | title, text that takes focus, 1200px
+  base: page 0,0, focus true on div at 0..1200 of 600 NOT WHOLLY IN VIEW, content 0,124, title 0 of 100
+  head: page 0,0, focus true on div at 124..1324 of 600 NOT WHOLLY IN VIEW, content 0,0, title 100 of 100
+  upright: page 0,0, focus true on div at 124..1324 of 600 NOT WHOLLY IN VIEW, content 0,0, title 100 of 100
+mx-bottom-sheet | far text that takes focus, 1200px
+  base: page 0,0, focus true on div at -450..750 of 300 NOT WHOLLY IN VIEW, content 0,1750, title 0 of 100
+  head: page 0,0, focus true on div at 0..1200 of 300 NOT WHOLLY IN VIEW, content 0,1300, title 0 of 100
+  upright: page 0,0, focus true on div at 0..1200 of 300 NOT WHOLLY IN VIEW, content 0,1300, title 0 of 100
+mx-side-sheet | far text that takes focus, 1200px
+  base: page 0,0, focus true on div at -300..900 of 600 NOT WHOLLY IN VIEW, content 0,1624, title 0 of 100
+  head: page 0,0, focus true on div at 0..1200 of 600 NOT WHOLLY IN VIEW, content 0,1324, title 0 of 100
+  upright: page 0,0, focus true on div at 0..1200 of 600 NOT WHOLLY IN VIEW, content 0,1324, title 0 of 100
+mx-bottom-sheet | again, scrolled by 2000px, text that takes focus, 1200px, out of view
+  base: page 0,0, focus true on div at -450..750 of 300 NOT WHOLLY IN VIEW, content 0,550, title 0 of 100
+  head: page 0,0, focus true on div at -900..300 of 300 NOT WHOLLY IN VIEW, content 0,1000, title 0 of 100
+  upright: page 0,0, focus true on div at -900..300 of 300 NOT WHOLLY IN VIEW, content 0,1000, title 0 of 100
+mx-side-sheet | again, scrolled by 2000px, text that takes focus, 1200px, out of view
+  base: page 0,0, focus true on div at -300..900 of 600 NOT WHOLLY IN VIEW, content 0,424, title 0 of 100
+  head: page 0,0, focus true on div at -600..600 of 600 NOT WHOLLY IN VIEW, content 0,724, title 0 of 100
+  upright: page 0,0, focus true on div at -600..600 of 600 NOT WHOLLY IN VIEW, content 0,724, title 0 of 100
+mx-bottom-sheet | far <input value> with a selection
+  base: page 0,0, focus true on input at 139..160 of 300 in view, content 0,1183, title 0 of 100, part 22
+  head: page 0,0, focus true on input at 139..160 of 300 in view, content 0,1183, title 0 of 100, part 22
+  upright: page 0,0, focus true on input at 139..160 of 300 in view, content 0,1183, title 0 of 100, part 22
+mx-side-sheet | far <input value> with a selection
+  base: page 0,0, focus true on input at 289..310 of 600 in view, content 0,1057, title 0 of 100, part 22
+  head: page 0,0, focus true on input at 289..310 of 600 in view, content 0,1057, title 0 of 100, part 22
+  upright: page 0,0, focus true on input at 289..310 of 600 in view, content 0,1057, title 0 of 100, part 22
+mx-bottom-sheet | far mx-text-field with a selection
+  base: page 0,0, focus true on input at 138..162 of 300 in view, content 0,1200, title 0 of 100, part 22
+  head: page 0,0, focus true on input at 138..162 of 300 in view, content 0,1200, title 0 of 100, part 22
+  upright: page 0,0, focus true on input at 138..162 of 300 in view, content 0,1200, title 0 of 100, part 22
+mx-side-sheet | far mx-text-field with a selection
+  base: page 0,0, focus true on input at 288..312 of 600 in view, content 0,1074, title 0 of 100, part 22
+  head: page 0,0, focus true on input at 288..312 of 600 in view, content 0,1074, title 0 of 100, part 22
+  upright: page 0,0, focus true on input at 288..312 of 600 in view, content 0,1074, title 0 of 100, part 22
+mx-bottom-sheet | far mx-button under a part heading
+  base: page 0,0, focus true on button at 130..170 of 300 in view, content 0,1192, title 0 of 100, part 22
+  head: page 0,0, focus true on button at 130..170 of 300 in view, content 0,1192, title 0 of 100, part 22
+  upright: page 0,0, focus true on button at 130..170 of 300 in view, content 0,1192, title 0 of 100, part 22
+mx-side-sheet | far mx-button under a part heading
+  base: page 0,0, focus true on button at 280..320 of 600 in view, content 0,1066, title 0 of 100, part 22
+  head: page 0,0, focus true on button at 280..320 of 600 in view, content 0,1066, title 0 of 100, part 22
+  upright: page 0,0, focus true on button at 280..320 of 600 in view, content 0,1066, title 0 of 100, part 22
+mx-bottom-sheet | far mx-search-bar
+  base: page 0,0, focus true on button at 122..178 of 300 in view, content 0,1178, title 0 of 100
+  head: page 0,0, focus true on button at 122..178 of 300 in view, content 0,1178, title 0 of 100
+  upright: page 0,0, focus true on button at 122..178 of 300 in view, content 0,1178, title 0 of 100
+mx-side-sheet | far mx-search-bar
+  base: page 0,0, focus true on button at 272..328 of 600 in view, content 0,1052, title 0 of 100
+  head: page 0,0, focus true on button at 272..328 of 600 in view, content 0,1052, title 0 of 100
+  upright: page 0,0, focus true on button at 272..328 of 600 in view, content 0,1052, title 0 of 100
+mx-bottom-sheet | far mx-multiline-text-field with a supporting text
+  base: page 0,0, focus true on textarea at 138..162 of 300 in view, content 0,1178, title 0 of 100
+  head: page 0,0, focus true on textarea at 138..162 of 300 in view, content 0,1178, title 0 of 100
+  upright: page 0,0, focus true on textarea at 138..162 of 300 in view, content 0,1178, title 0 of 100
+mx-side-sheet | far mx-multiline-text-field with a supporting text
+  base: page 0,0, focus true on textarea at 288..312 of 600 in view, content 0,1052, title 0 of 100
+  head: page 0,0, focus true on textarea at 288..312 of 600 in view, content 0,1052, title 0 of 100
+  upright: page 0,0, focus true on textarea at 288..312 of 600 in view, content 0,1052, title 0 of 100
+mx-bottom-sheet | an mx-button as the last element, far below
+  base: page 0,0, focus true on button at 256..296 of 300 in view, content 0,1044, title 0 of 100
+  head: page 0,0, focus true on button at 256..296 of 300 in view, content 0,1044, title 0 of 100
+  upright: page 0,0, focus true on button at 256..296 of 300 in view, content 0,1044, title 0 of 100
+mx-side-sheet | an mx-button as the last element, far below
+  base: page 0,0, focus true on button at 556..596 of 600 in view, content 0,768, title 0 of 100
+  head: page 0,0, focus true on button at 556..596 of 600 in view, content 0,768, title 0 of 100
+  upright: page 0,0, focus true on button at 556..596 of 600 in view, content 0,768, title 0 of 100
+mx-bottom-sheet | tall, mx-text-field at 900px
+  base: page 0,0, focus true on input at 138..162 of 300 in view, content 0,878, title 0 of 100
+  head: page 0,0, focus true on input at 138..162 of 300 in view, content 0,878, title 0 of 100
+  upright: page 0,0, focus true on input at 138..162 of 300 in view, content 0,878, title 0 of 100
+mx-side-sheet | tall, mx-text-field at 900px
+  base: page 0,0, focus true on input at 288..312 of 600 in view, content 0,752, title 0 of 100
+  head: page 0,0, focus true on input at 288..312 of 600 in view, content 0,752, title 0 of 100
+  upright: page 0,0, focus true on input at 288..312 of 600 in view, content 0,752, title 0 of 100
+mx-bottom-sheet | element that fits with a scroller of its own, <button> far down in it, partly below the view
+  base: page 0,0, focus true on button at 270..300 of 300 in view, content 0,50, title 50 of 100
+  head: page 0,0, focus true on button at 270..300 of 300 in view, content 0,50, title 50 of 100
+  upright: page 0,0, focus true on button at 270..300 of 300 in view, content 0,50, title 50 of 100
+mx-side-sheet | element that fits with a scroller of its own, <button> far down in it, partly below the view
+  base: page 0,0, focus true on button at 570..600 of 600 in view, content 0,24, title 100 of 100
+  head: page 0,0, focus true on button at 570..600 of 600 in view, content 0,24, title 100 of 100
+  upright: page 0,0, focus true on button at 570..600 of 600 in view, content 0,24, title 100 of 100
+mx-bottom-sheet | element wider than the view, <button> at its start
+  base: page 0,0, focus true on button at 100..130 of 180 in view, content 0,0, title 100 of 100
+  head: page 0,0, focus true on button at 100..130 of 180 in view, content 0,0, title 100 of 100
+  upright: page 0,0, focus true on button at 100..130 of 180 in view, content 0,0, title 100 of 100
+mx-side-sheet | element wider than the view, <button> at its start
+  base: page 0,0, focus true on button at 124..154 of 600 in view, content 0,0, title 100 of 100
+  head: page 0,0, focus true on button at 124..154 of 600 in view, content 0,0, title 100 of 100
+  upright: page 0,0, focus true on button at 124..154 of 600 in view, content 0,0, title 100 of 100
+mx-bottom-sheet | sideways, a <button> beyond the side of the view
+  base: page 0,0, focus true on button at 100..130 of 300 in view, content 0,0, title 100 of 100
+  head: page 0,0, focus true on button at 100..130 of 300 in view, content 0,0, title 100 of 100
+  upright: page 0,0, focus true on button at 100..130 of 300 in view, content 0,0, title 100 of 100
+mx-side-sheet | sideways, a <button> beyond the side of the view
+  base: page 0,0, focus true on button at 124..154 of 600 in view, content 0,0, title 100 of 100
+  head: page 0,0, focus true on button at 124..154 of 600 in view, content 0,0, title 100 of 100
+  upright: page 0,0, focus true on button at 124..154 of 600 in view, content 0,0, title 100 of 100
+mx-bottom-sheet | sideways, a <button> beyond the side of the view and far below it
+  base: page 0,0, focus true on button at 135..165 of 300 in view, content 0,1165, title 0 of 100
+  head: page 0,0, focus true on button at 135..165 of 300 in view, content 0,1165, title 0 of 100
+  upright: page 0,0, focus true on button at 135..165 of 300 in view, content 0,1165, title 0 of 100
+mx-side-sheet | sideways, a <button> beyond the side of the view and far below it
+  base: page 0,0, focus true on button at 285..315 of 600 in view, content 0,1039, title 0 of 100
+  head: page 0,0, focus true on button at 285..315 of 600 in view, content 0,1039, title 0 of 100
+  upright: page 0,0, focus true on button at 285..315 of 600 in view, content 0,1039, title 0 of 100
+mx-bottom-sheet | sideways, a <button> wider than the view, 40px from its edge
+  base: page 0,0, focus true on button at 100..130 of 300 in view, content 0,0, title 100 of 100
+  head: page 0,0, focus true on button at 100..130 of 300 in view, content 0,0, title 100 of 100
+  upright: page 0,0, focus true on button at 100..130 of 300 in view, content 0,0, title 100 of 100
+mx-side-sheet | sideways, a <button> wider than the view, 40px from its edge
+  base: page 0,0, focus true on button at 124..154 of 600 in view, content 0,0, title 100 of 100
+  head: page 0,0, focus true on button at 124..154 of 600 in view, content 24,0, title 100 of 100
+  upright: page 0,0, focus true on button at 124..154 of 600 in view, content 24,0, title 100 of 100
+mx-bottom-sheet | sideways, a <button> wider than the view, far below it
+  base: page 0,0, focus true on button at 135..165 of 300 in view, content 0,1165, title 0 of 100
+  head: page 0,0, focus true on button at 135..165 of 300 in view, content 0,1165, title 0 of 100
+  upright: page 0,0, focus true on button at 135..165 of 300 in view, content 0,1165, title 0 of 100
+mx-side-sheet | sideways, a <button> wider than the view, far below it
+  base: page 0,0, focus true on button at 285..315 of 600 in view, content 0,1039, title 0 of 100
+  head: page 0,0, focus true on button at 285..315 of 600 in view, content 24,1039, title 0 of 100
+  upright: page 0,0, focus true on button at 285..315 of 600 in view, content 24,1039, title 0 of 100
+mx-bottom-sheet | sideways, a wide element with a <button> beyond the side of the view
+  base: page 0,0, focus true on button at 100..130 of 300 in view, content 1708,0, title 100 of 100
+  head: page 0,0, focus true on button at 100..130 of 300 in view, content 1417,0, title 100 of 100
+  upright: page 0,0, focus true on button at 100..130 of 300 in view, content 1417,0, title 100 of 100
+mx-side-sheet | sideways, a wide element with a <button> beyond the side of the view
+  base: page 0,0, focus true on button at 124..154 of 600 in view, content 1924,0, title 100 of 100
+  head: page 0,0, focus true on button at 124..154 of 600 in view, content 1825,0, title 100 of 100
+  upright: page 0,0, focus true on button at 124..154 of 600 in view, content 1825,0, title 100 of 100
+mx-bottom-sheet | sideways, right to left, a <button> beyond the side of the view and far below it
+  base: page 0,0, focus true on button at 135..165 of 300 in view, content 0,1165, title 0 of 100
+  head: page 0,0, focus true on button at 135..165 of 300 in view, content 0,1165, title 0 of 100
+  upright: page 0,0, focus true on button at 135..165 of 300 in view, content 0,1165, title 0 of 100
+mx-side-sheet | sideways, right to left, a <button> beyond the side of the view and far below it
+  base: page 0,0, focus true on button at 285..315 of 600 in view, content 0,1039, title 0 of 100
+  head: page 0,0, focus true on button at 285..315 of 600 in view, content 0,1039, title 0 of 100
+  upright: page 0,0, focus true on button at 285..315 of 600 in view, content 0,1039, title 0 of 100
+mx-bottom-sheet | again, scrolled by 700px, a real <h2> and an <input value> with a selection, out of view
+  base: page 0,0, focus true on input at 67.8..88.8 of 300 in view, content 0,0, title 28 of 28
+  head: page 0,0, focus true on input at 67.8..88.8 of 300 in view, content 0,0, title 28 of 28
+  upright: page 0,0, focus true on input at 67.8..88.8 of 300 in view, content 0,0, title 28 of 28
+mx-side-sheet | again, scrolled by 700px, a real <h2> and an <input value> with a selection, out of view
+  base: page 0,0, focus true on input at 91.8..112.8 of 600 in view, content 0,0, title 28 of 28
+  head: page 0,0, focus true on input at 91.8..112.8 of 600 in view, content 0,0, title 28 of 28
+  upright: page 0,0, focus true on input at 91.8..112.8 of 600 in view, content 0,0, title 28 of 28
+mx-side-sheet | an action, with a long text
+  base: page 0,0, focus true on button at 549.5..570.5 of 528 NOT WHOLLY IN VIEW, content 0,0, title 100 of 100
+  head: page 0,0, focus true on button at 549.5..570.5 of 528 NOT WHOLLY IN VIEW, content 0,0, title 100 of 100
+  upright: page 0,0, focus true on button at 549.5..570.5 of 528 NOT WHOLLY IN VIEW, content 0,0, title 100 of 100
+mx-side-sheet | a close button, with a long text
+  base: page 0,0, focus true on button at -46.5..-25.5 of 528 NOT WHOLLY IN VIEW, content 0,0, title 100 of 100
+  head: page 0,0, focus true on button at -46.5..-25.5 of 528 NOT WHOLLY IN VIEW, content 0,0, title 100 of 100
+  upright: page 0,0, focus true on button at -46.5..-25.5 of 528 NOT WHOLLY IN VIEW, content 0,0, title 100 of 100
+mx-bottom-sheet | a real <h2>, then mx-text-field
+  base: page 0,0, focus true on input at 83.8..107.8 of 300 in view, content 0,0, title 28 of 28
+  head: page 0,0, focus true on input at 83.8..107.8 of 300 in view, content 0,0, title 28 of 28
+  upright: page 0,0, focus true on input at 83.8..107.8 of 300 in view, content 0,0, title 28 of 28
+mx-side-sheet | a real <h2>, then mx-text-field
+  base: page 0,0, focus true on input at 107.8..131.8 of 600 in view, content 0,0, title 28 of 28
+  head: page 0,0, focus true on input at 107.8..131.8 of 600 in view, content 0,0, title 28 of 28
+  upright: page 0,0, focus true on input at 107.8..131.8 of 600 in view, content 0,0, title 28 of 28
+mx-bottom-sheet | a real <h2>, then mx-multiline-text-field
+  base: page 0,0, focus true on textarea at 83.8..107.8 of 300 in view, content 0,0, title 28 of 28
+  head: page 0,0, focus true on textarea at 83.8..107.8 of 300 in view, content 0,0, title 28 of 28
+  upright: page 0,0, focus true on textarea at 83.8..107.8 of 300 in view, content 0,0, title 28 of 28
+mx-side-sheet | a real <h2>, then mx-multiline-text-field
+  base: page 0,0, focus true on textarea at 107.8..131.8 of 600 in view, content 0,0, title 28 of 28
+  head: page 0,0, focus true on textarea at 107.8..131.8 of 600 in view, content 0,0, title 28 of 28
+  upright: page 0,0, focus true on textarea at 107.8..131.8 of 600 in view, content 0,0, title 28 of 28
+mx-bottom-sheet | a real <h2>, then mx-search-bar
+  base: page 0,0, focus true on button at 67.8..123.8 of 300 in view, content 0,0, title 28 of 28
+  head: page 0,0, focus true on button at 67.8..123.8 of 300 in view, content 0,0, title 28 of 28
+  upright: page 0,0, focus true on button at 67.8..123.8 of 300 in view, content 0,0, title 28 of 28
+mx-side-sheet | a real <h2>, then mx-search-bar
+  base: page 0,0, focus true on button at 91.8..147.8 of 600 in view, content 0,0, title 28 of 28
+  head: page 0,0, focus true on button at 91.8..147.8 of 600 in view, content 0,0, title 28 of 28
+  upright: page 0,0, focus true on button at 91.8..147.8 of 600 in view, content 0,0, title 28 of 28
+mx-bottom-sheet | a real <h2>, then mx-button
+  base: page 0,0, focus true on button at 67.8..107.8 of 300 in view, content 0,0, title 28 of 28
+  head: page 0,0, focus true on button at 67.8..107.8 of 300 in view, content 0,0, title 28 of 28
+  upright: page 0,0, focus true on button at 67.8..107.8 of 300 in view, content 0,0, title 28 of 28
+mx-side-sheet | a real <h2>, then mx-button
+  base: page 0,0, focus true on button at 91.8..131.8 of 600 in view, content 0,0, title 28 of 28
+  head: page 0,0, focus true on button at 91.8..131.8 of 600 in view, content 0,0, title 28 of 28
+  upright: page 0,0, focus true on button at 91.8..131.8 of 600 in view, content 0,0, title 28 of 28
+mx-bottom-sheet | a real <h2>, then mx-checkbox
+  base: page 0,0, focus true on mx-checkbox at 67.8..107.8 of 300 in view, content 0,0, title 28 of 28
+  head: page 0,0, focus true on mx-checkbox at 67.8..107.8 of 300 in view, content 0,0, title 28 of 28
+  upright: page 0,0, focus true on mx-checkbox at 67.8..107.8 of 300 in view, content 0,0, title 28 of 28
+mx-side-sheet | a real <h2>, then mx-checkbox
+  base: page 0,0, focus true on mx-checkbox at 91.8..131.8 of 600 in view, content 0,0, title 28 of 28
+  head: page 0,0, focus true on mx-checkbox at 91.8..131.8 of 600 in view, content 0,0, title 28 of 28
+  upright: page 0,0, focus true on mx-checkbox at 91.8..131.8 of 600 in view, content 0,0, title 28 of 28
+mx-bottom-sheet | a real <h2>, then mx-switch
+  base: page 0,0, focus true on mx-switch at 67.8..99.8 of 300 in view, content 0,0, title 28 of 28
+  head: page 0,0, focus true on mx-switch at 67.8..99.8 of 300 in view, content 0,0, title 28 of 28
+  upright: page 0,0, focus true on mx-switch at 67.8..99.8 of 300 in view, content 0,0, title 28 of 28
+mx-side-sheet | a real <h2>, then mx-switch
+  base: page 0,0, focus true on mx-switch at 91.8..123.8 of 600 in view, content 0,0, title 28 of 28
+  head: page 0,0, focus true on mx-switch at 91.8..123.8 of 600 in view, content 0,0, title 28 of 28
+  upright: page 0,0, focus true on mx-switch at 91.8..123.8 of 600 in view, content 0,0, title 28 of 28
+mx-bottom-sheet | a real <h2>, then mx-slider
+  base: page 0,0, focus true on input at 65.8..113.8 of 300 in view, content 0,0, title 28 of 28
+  head: page 0,0, focus true on input at 65.8..113.8 of 300 in view, content 0,0, title 28 of 28
+  upright: page 0,0, focus true on input at 65.8..113.8 of 300 in view, content 0,0, title 28 of 28
+mx-side-sheet | a real <h2>, then mx-slider
+  base: page 0,0, focus true on input at 89.8..137.8 of 600 in view, content 0,0, title 28 of 28
+  head: page 0,0, focus true on input at 89.8..137.8 of 600 in view, content 0,0, title 28 of 28
+  upright: page 0,0, focus true on input at 89.8..137.8 of 600 in view, content 0,0, title 28 of 28
+mx-bottom-sheet | a real <h2>, then mx-radio
+  base: page 0,0, focus true on mx-radio at 67.8..107.8 of 300 in view, content 0,0, title 28 of 28
+  head: page 0,0, focus true on mx-radio at 67.8..107.8 of 300 in view, content 0,0, title 28 of 28
+  upright: page 0,0, focus true on mx-radio at 67.8..107.8 of 300 in view, content 0,0, title 28 of 28
+mx-side-sheet | a real <h2>, then mx-radio
+  base: page 0,0, focus true on mx-radio at 91.8..131.8 of 600 in view, content 0,0, title 28 of 28
+  head: page 0,0, focus true on mx-radio at 91.8..131.8 of 600 in view, content 0,0, title 28 of 28
+  upright: page 0,0, focus true on mx-radio at 91.8..131.8 of 600 in view, content 0,0, title 28 of 28
+mx-bottom-sheet | a real <h2>, then mx-filter-chip
+  base: page 0,0, focus true on button at 67.8..99.8 of 300 in view, content 0,0, title 28 of 28
+  head: page 0,0, focus true on button at 67.8..99.8 of 300 in view, content 0,0, title 28 of 28
+  upright: page 0,0, focus true on button at 67.8..99.8 of 300 in view, content 0,0, title 28 of 28
+mx-side-sheet | a real <h2>, then mx-filter-chip
+  base: page 0,0, focus true on button at 91.8..123.8 of 600 in view, content 0,0, title 28 of 28
+  head: page 0,0, focus true on button at 91.8..123.8 of 600 in view, content 0,0, title 28 of 28
+  upright: page 0,0, focus true on button at 91.8..123.8 of 600 in view, content 0,0, title 28 of 28
+mx-bottom-sheet | a real <h2>, then mx-list
+  base: page 0,0, focus false on dialog at 0..300 of 300 in view, content 0,0, title 28 of 28
+  head: page 0,0, focus false on dialog at 0..300 of 300 in view, content 0,0, title 28 of 28
+  upright: page 0,0, focus false on dialog at 0..300 of 300 in view, content 0,0, title 28 of 28
+mx-side-sheet | a real <h2>, then mx-list
+  base: page 0,0, focus false on dialog at 0..600 of 600 in view, content 0,0, title 28 of 28
+  head: page 0,0, focus false on dialog at 0..600 of 600 in view, content 0,0, title 28 of 28
+  upright: page 0,0, focus false on dialog at 0..600 of 600 in view, content 0,0, title 28 of 28
+mx-bottom-sheet | a real <h2>, then mx-list-button-item
+  base: page 0,0, focus true on button at 67.8..123.8 of 300 in view, content 0,0, title 28 of 28
+  head: page 0,0, focus true on button at 67.8..123.8 of 300 in view, content 0,0, title 28 of 28
+  upright: page 0,0, focus true on button at 67.8..123.8 of 300 in view, content 0,0, title 28 of 28
+mx-side-sheet | a real <h2>, then mx-list-button-item
+  base: page 0,0, focus true on button at 91.8..147.8 of 600 in view, content 0,0, title 28 of 28
+  head: page 0,0, focus true on button at 91.8..147.8 of 600 in view, content 0,0, title 28 of 28
+  upright: page 0,0, focus true on button at 91.8..147.8 of 600 in view, content 0,0, title 28 of 28
+mx-bottom-sheet | a real <h2>, then mx-select
+  base: page 0,0, focus true on mx-select at 67.8..123.8 of 300 in view, content 0,0, title 28 of 28
+  head: page 0,0, focus true on mx-select at 67.8..123.8 of 300 in view, content 0,0, title 28 of 28
+  upright: page 0,0, focus true on mx-select at 67.8..123.8 of 300 in view, content 0,0, title 28 of 28
+mx-side-sheet | a real <h2>, then mx-select
+  base: page 0,0, focus true on mx-select at 91.8..147.8 of 600 in view, content 0,0, title 28 of 28
+  head: page 0,0, focus true on mx-select at 91.8..147.8 of 600 in view, content 0,0, title 28 of 28
+  upright: page 0,0, focus true on mx-select at 91.8..147.8 of 600 in view, content 0,0, title 28 of 28
+mx-bottom-sheet | a real <h2>, then textarea of 700px
+  base: page 0,0, focus true on textarea at 67.8..773.8 of 300 NOT WHOLLY IN VIEW, content 0,0, title 28 of 28
+  head: page 0,0, focus true on textarea at 67.8..773.8 of 300 NOT WHOLLY IN VIEW, content 0,0, title 28 of 28
+  upright: page 0,0, focus true on textarea at 67.8..773.8 of 300 NOT WHOLLY IN VIEW, content 0,0, title 28 of 28
+mx-side-sheet | a real <h2>, then textarea of 700px
+  base: page 0,0, focus true on textarea at 91.8..797.8 of 600 NOT WHOLLY IN VIEW, content 0,0, title 28 of 28
+  head: page 0,0, focus true on textarea at 91.8..797.8 of 600 NOT WHOLLY IN VIEW, content 0,0, title 28 of 28
+  upright: page 0,0, focus true on textarea at 91.8..797.8 of 600 NOT WHOLLY IN VIEW, content 0,0, title 28 of 28
+mx-bottom-sheet | a real <h2>, then contenteditable of 700px
+  base: page 0,0, focus true on div at 67.8..767.8 of 300 NOT WHOLLY IN VIEW, content 0,0, title 28 of 28
+  head: page 0,0, focus true on div at 67.8..767.8 of 300 NOT WHOLLY IN VIEW, content 0,0, title 28 of 28
+  upright: page 0,0, focus true on div at 67.8..767.8 of 300 NOT WHOLLY IN VIEW, content 0,0, title 28 of 28
+mx-side-sheet | a real <h2>, then contenteditable of 700px
+  base: page 0,0, focus true on div at 91.8..791.8 of 600 NOT WHOLLY IN VIEW, content 0,0, title 28 of 28
+  head: page 0,0, focus true on div at 91.8..791.8 of 600 NOT WHOLLY IN VIEW, content 0,0, title 28 of 28
+  upright: page 0,0, focus true on div at 91.8..791.8 of 600 NOT WHOLLY IN VIEW, content 0,0, title 28 of 28
