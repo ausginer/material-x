@@ -1,0 +1,81 @@
+What an editor and TypeDoc show for a JSDoc, by its form.
+Read 2026-12-26 by the architect, with TypeScript 6.0.3 and TypeDoc 0.28.20, at b0bb76cc5.
+
+The probe asks TypeScript's language service for the hover on `new X(`, as an editor does.
+`forms.ts` is read in the file itself and then through an import, `constructors.ts` through an import,
+`at-signs.ts` in the file itself,
+and the last reading is packages/core/src/utils/spring.ts through an import.
+DOC is the text that is shown, and TAGS are the tags below it.
+
+- Fenced and Tagged, in the file itself: a fenced block keeps the text after it. An @example tag takes it in.
+- AtRule, Indented and Inline: an `@` in the code ends the text there. TypeDoc doesn't have this fault.
+- Fenced, NoCtorDoc and CtorSentence, through an import: a constructor's own JSDoc replaces the class's,
+  even with tags alone.
+- Spring: `new Spring(` shows no text at all, only the parameters.
+
+=== The editor
+
+typescript 6.0.3
+--- hover on new Fenced
+constructor Fenced(el: string): Fenced
+DOC: "A: moves a property.\n\n```ts\nconst spring = new Fenced(el);\nspring.to(1);\n```\n\n- The property is a number."
+TAGS: [["param","el - The element."]]
+--- hover on new Tagged
+constructor Tagged(el: string): Tagged
+DOC: "B: moves a property."
+TAGS: [["example","const spring = new Tagged(el);\n\n- The property is a number."]]
+--- hover on new AtRule
+constructor AtRule(el: string): AtRule
+DOC: "C: moves a property.\n\n```css"
+TAGS: [["property","--grow {\nsyntax: '<number>';\n}\n```\n\n- After the fence."]]
+typescript 6.0.3
+--- hover on new Fenced
+(alias) new Fenced(el: string): Fenced
+import Fenced
+DOC: ""
+TAGS: [["param","el - The element."]]
+--- hover on new Tagged
+(alias) new Tagged(el: string): Tagged
+import Tagged
+DOC: "B: moves a property."
+TAGS: [["example","const spring = new Tagged(el);\n\n- The property is a number."]]
+--- hover on new AtRule
+(alias) new AtRule(el: string): AtRule
+import AtRule
+DOC: "C: moves a property.\n\n```css"
+TAGS: [["property","--grow {\nsyntax: '<number>';\n}\n```\n\n- After the fence."]]
+typescript 6.0.3
+--- hover on new Indented
+constructor Indented(el: string): Indented
+DOC: "D: indented.\n\n```ts\nclass A {"
+TAGS: [["bind","b() {}\n}\n```\n\n- After."]]
+--- hover on new Inline
+constructor Inline(el: string): Inline
+DOC: "E: inside a line.\n\n```ts\nclass A {"
+TAGS: [["bind","b() {} }\n```\n\n- After."]]
+typescript 6.0.3
+--- hover on new NoCtorDoc
+(alias) new NoCtorDoc(el: string): NoCtorDoc
+import NoCtorDoc
+DOC: "Class doc."
+TAGS: []
+--- hover on new CtorSentence
+(alias) new CtorSentence(el: string): CtorSentence
+import CtorSentence
+DOC: "Ctor sentence."
+TAGS: [["param","el - x"]]
+typescript 6.0.3
+--- hover on new Spring
+(alias) new Spring(element: Element, property: string, stiffness: string, damping: string): Spring
+import Spring
+DOC: ""
+TAGS: [["param","element - The element whose property moves."],["param","property - The property's CSS name, such as `--press` or\n`opacity`."],["param","stiffness - The name of the custom property that holds the\nspring's stiffness, a finite number greater than 0."],["param","damping - The name of the custom property that holds the spring's\ndamping ratio, a finite number greater than 0."]]
+
+=== TypeDoc, on forms.ts
+
+[warning] The --name option was not specified, and no package.json was found. Defaulting project name to "Documentation"
+[info] json generated at ./out.json
+[warning] Found 0 errors and 1 warnings
+AtRule {"summary":[{"kind":"text","text":"C: moves a property.\n\n"},{"kind":"code","text":"```css\n@property --grow {\n  syntax: '<number>';\n}\n```"},{"kind":"text","text":"\n\n- After the fence."}]}
+Fenced {"summary":[{"kind":"text","text":"A: moves a property.\n\n"},{"kind":"code","text":"```ts\nconst spring = new Fenced(el);\nspring.to(1);\n```"},{"kind":"text","text":"\n\n- The property is a number."}]}
+Tagged {"summary":[{"kind":"text","text":"B: moves a property."}],"blockTags":[{"tag":"@example","content":[{"kind":"code","text":"```ts\nconst spring = new Tagged(el);\n\n- The property is a number.\n```"}]}]}
