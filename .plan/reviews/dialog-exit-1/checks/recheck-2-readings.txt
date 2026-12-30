@@ -1,0 +1,82 @@
+The second recheck of #1259, at c984155c1: readings. Every run is of tests/dialog/dialog-motion.browser.test.ts, or of a scratch copy of it beside it, with --maxWorkers=1. passed / failed / skipped.
+"old" is the file at 090bdb4ae and "new" the file at c984155c1. Other sessions ran tests meanwhile, with a load average of about 30.
+
+== The file, unmutated: 20 / 0 / 0 in chromium, firefox and webkit
+
+== A slow return: the two forms of the wait, as a diff to the file
+-- slow (rows "should draw the fading ..."; the whole file ran)
+301a302
+>       await new Promise((r) => { setTimeout(r, 1000); });
+-- held (Escape stays pressed for 1 s; run with -t on)
+244c244
+<   ['Escape', async () => await userEvent.keyboard('{Escape}')],
+---
+>   ['Escape', async () => { await userEvent.keyboard('{Escape>}'); await new Promise((r) => { setTimeout(r, 1000); }); await userEvent.keyboard('{/Escape}'); }],
+Rows that fail, the same in chromium, firefox and webkit:
+  slow, old: 7, all of the seven cases       slow, new: 0
+  held, old: 2, Escape in both layouts       held, new: 0
+
+== When each row pauses the fade
+122a123
+>   console.log('PROBE ' + JSON.stringify([expect.getState().currentTestName, dialog.dialog.open, animations(dialog).map((a) => [a.transitionProperty, a.currentTime, a.playState])]));
+Each of the 16 pauses of the file (7 by pauseExitOnClose, 9 by pauseExit) finds the transitions of "opacity" at currentTime 0, in chromium, firefox and webkit.
+
+== Mutations, each made alone and restored. Rows that fail of 20, and of the seven cases
+both: chromium 18 (7), firefox 18 (7), webkit 18 (7)
+dialogOnly: chromium 10 (7), firefox 10 (7), webkit 10 (7)
+scrimOnly: chromium 11 (7), firefox 11 (7), webkit 11 (7)
+hiddenAtClose: chromium 16 (7), firefox 16 (7), webkit 16 (7)
+hiddenNextFrame: chromium 8 (3), firefox 8 (3), webkit 6 (1)
+hiddenNextFrame with the old file: chromium 8 (3), firefox 8 (3), webkit 6 (1). The same rows as with the new file: true
+  both: no exit transition of the dialog and of the scrim. dialogOnly, scrimOnly: of one of them.
+  hiddenAtClose: in the hook's observer, after "dialog.inert = true;":  if (isShown()) layer.hidePopover();
+  hiddenNextFrame: at the same place:  requestAnimationFrame(() => { if (!dialog.open && isShown()) layer.hidePopover(); });
+Rows that fail with hiddenNextFrame, new file:
+chromium
+    mx-dialog exit, basic layout (#944) should draw the fading dialog at its place, above the page, and then nothing, on Escape
+    mx-dialog exit, basic layout (#944) should draw the fading dialog at its place, above the page, and then nothing, on a click outside with closedby="any"
+    mx-dialog exit, basic layout (#944) should have closed, fired close and returned focus before the fade ends, and leave each press and the focus to the page
+    mx-dialog exit, basic layout (#944) should have a box during the fade, and none after it, with an endless animation of the page on its part
+    mx-dialog exit, full-screen layout (#944) should draw the fading dialog at its place, above the page, and then nothing, on Escape
+    mx-dialog exit, full-screen layout (#944) should have closed, fired close and returned focus before the fade ends, and leave each press and the focus to the page
+    mx-dialog exit, full-screen layout (#944) should have a box during the fade, and none after it, with an endless animation of the page on its part
+    mx-dialog exit cut short (#944) should open again from what is drawn, over what was opened over it, on showModal() during the fade
+firefox
+    mx-dialog exit, basic layout (#944) should draw the fading dialog at its place, above the page, and then nothing, on Escape
+    mx-dialog exit, basic layout (#944) should draw the fading dialog at its place, above the page, and then nothing, on a click outside with closedby="any"
+    mx-dialog exit, basic layout (#944) should have closed, fired close and returned focus before the fade ends, and leave each press and the focus to the page
+    mx-dialog exit, basic layout (#944) should have a box during the fade, and none after it, with an endless animation of the page on its part
+    mx-dialog exit, full-screen layout (#944) should draw the fading dialog at its place, above the page, and then nothing, on Escape
+    mx-dialog exit, full-screen layout (#944) should have closed, fired close and returned focus before the fade ends, and leave each press and the focus to the page
+    mx-dialog exit, full-screen layout (#944) should have a box during the fade, and none after it, with an endless animation of the page on its part
+    mx-dialog exit cut short (#944) should open again from what is drawn, over what was opened over it, on showModal() during the fade
+webkit
+    mx-dialog exit, basic layout (#944) should have closed, fired close and returned focus before the fade ends, and leave each press and the focus to the page
+    mx-dialog exit, basic layout (#944) should have a box during the fade, and none after it, with an endless animation of the page on its part
+    mx-dialog exit, full-screen layout (#944) should draw the fading dialog at its place, above the page, and then nothing, on Escape
+    mx-dialog exit, full-screen layout (#944) should have closed, fired close and returned focus before the fade ends, and leave each press and the focus to the page
+    mx-dialog exit, full-screen layout (#944) should have a box during the fade, and none after it, with an endless animation of the page on its part
+    mx-dialog exit cut short (#944) should open again from what is drawn, over what was opened over it, on showModal() during the fade
+
+== proof-5: the expected color before and after the capture, in chromium
+311c311,315
+<       expect(await drawnAt(cover)).toEqual(fadedOverCover(dialog));
+---
+>       const before = fadedOverCover(dialog);
+>       const drawn = await drawnAt(cover);
+>       const after = fadedOverCover(dialog);
+>       console.log('ORDER ' + JSON.stringify({ way: _way, name, drawn, before: before.map((x: any) => Math.round(x.sample)), after: after.map((x: any) => Math.round(x.sample)), box: hasBox(dialog) }));
+>       expect(drawn).toEqual(after);
+-- with hiddenNextFrame. The cases that aren't listed failed before this line
+ORDER {"way":"close()","name":"basic","drawn":[255,0,0],"before":[227,87,83],"after":[255,0,0],"box":false}
+ORDER {"way":"requestClose()","name":"basic","drawn":[255,0,0],"before":[227,87,83],"after":[255,0,0],"box":false}
+ORDER {"way":"close()","name":"full-screen","drawn":[255,0,0],"before":[253,93,89],"after":[255,0,0],"box":false}
+ORDER {"way":"requestClose()","name":"full-screen","drawn":[255,0,0],"before":[253,93,89],"after":[255,0,0],"box":false}
+-- unmutated
+ORDER {"way":"close()","name":"basic","drawn":[228,87,83],"before":[227,87,83],"after":[227,87,83],"box":true}
+ORDER {"way":"requestClose()","name":"basic","drawn":[228,87,83],"before":[227,87,83],"after":[227,87,83],"box":true}
+ORDER {"way":"Escape","name":"basic","drawn":[228,87,83],"before":[227,87,83],"after":[227,87,83],"box":true}
+ORDER {"way":"a click outside with closedby=\"any\"","name":"basic","drawn":[228,87,83],"before":[227,87,83],"after":[227,87,83],"box":true}
+ORDER {"way":"close()","name":"full-screen","drawn":[253,93,89],"before":[253,93,89],"after":[253,93,89],"box":true}
+ORDER {"way":"requestClose()","name":"full-screen","drawn":[253,93,89],"before":[253,93,89],"after":[253,93,89],"box":true}
+ORDER {"way":"Escape","name":"full-screen","drawn":[253,93,89],"before":[253,93,89],"after":[253,93,89],"box":true}
