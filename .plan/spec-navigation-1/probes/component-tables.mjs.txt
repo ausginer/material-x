@@ -1,0 +1,29 @@
+/** Whether each token's name in the component pages' tables begins with the set's name above the table and a dot, and what the table lies on. Run with the site's address and the root of an installed checkout. */
+import { createRequire } from 'node:module';
+const [base, root] = process.argv.slice(2);
+const { chromium } = createRequire(root + '/package.json')('playwright');
+const browser = await chromium.launch();
+const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+await page.goto(base + '/material-x/components/', { waitUntil: 'domcontentloaded' });
+const paths = await page.evaluate(() => {
+  const found = new Set();
+  const walk = (tree) => { for (const e of tree.querySelectorAll('*')) { if (e.shadowRoot) walk(e.shadowRoot); const href = e.getAttribute('href'); if (/^\/material-x\/components\/[^/]+\/$/.test(href ?? '')) found.add(href); } };
+  walk(document);
+  return [...found];
+});
+let tables = 0, names = 0;
+const off = [], surfaces = {};
+for (const path of paths) {
+  await page.goto(base + path, { waitUntil: 'domcontentloaded' });
+  for (const { set, tokens, surface } of await page.evaluate(() => [...document.querySelectorAll('.token-set')].map((part) => {
+    let e = part.querySelector('table');
+    while (getComputedStyle(e).backgroundColor === 'rgba(0, 0, 0, 0)') e = e.parentElement;
+    return { set: part.querySelector('h3 code').textContent, tokens: [...part.querySelectorAll('tbody tr')].map((row) => row.cells[0].textContent.trim()), surface: e.localName };
+  }))) {
+    tables++; names += tokens.length; surfaces[surface] = (surfaces[surface] ?? 0) + 1;
+    off.push(...tokens.filter((token) => !token.startsWith(set + '.')));
+  }
+}
+console.log(paths.length, 'pages,', tables, 'tables,', names, 'names; the first background under a table:', JSON.stringify(surfaces));
+console.log('names that do not begin with the set above the table and a dot:', off.length);
+await browser.close();

@@ -19,7 +19,7 @@
 
 ## One unit
 
-**The navigation and the token names are one unit, with one pull request.** They wait for the same pull requests, change the same style sheet, and the owner looks at the same pages once. The token names are small: one transform and its styles. A unit of their own would cost a second proof and a second wait, and save nothing. They are two decisions, because either can later change without the other. The token names come first in the work, so they can leave as a pull request of their own if the navigation is held up.
+**The navigation and the token names are one unit, with one pull request.** They wait for the same pull requests, change the same style sheet, and the owner looks at the same pages once. The token names are small: one transform and its styles. A unit of their own would cost a second proof and a second wait, and save nothing. They are two decisions, because either can later change without the other. #1325, the color of a link in the spec pages' facts, goes with the unit, because it is a small change of the same style sheet and depends on neither decision. The token names come first in the work, so they can leave as a pull request of their own if the navigation is held up.
 
 ## Witnesses
 
@@ -75,8 +75,20 @@ The form of the code is the implementer's.
 4. The sections, the filter and the mark (witnesses 4 to 8).
 5. The previous and the next page (witnesses 9 and 10).
 6. The button to the top, with its icon (witnesses 11 to 13).
-7. The two decisions' status sentences, once the pull request has its number.
+7. The color of the link in the facts, as #1325 requires. Its body has the property and the witness, and the pull request closes it with #1322.
+8. The two decisions' status sentences, once the pull request has its number. `RD-289` property 5 stays unimplemented.
 
-## Question for the owner
+## After this unit: the component pages
 
-- **Q1. Should the token tables on the component pages also have the quieter first part?** They show the same names, under the same sets, in their section _Tokens_. The brief names the spec pages alone, so this unit leaves them. The architect recommends yes, as a small change after this unit, so that a name looks the same on both pages. Nothing waits for the answer.
+#1324 implements `RD-289` property 5, on its own branch, once this unit has merged. It needs no plan of its own. The quiet part's color should have one definition for both kinds of page, and not a second copy.
+
+| Property | Witness | Mutation that fails it |
+| --- | --- | --- |
+| `RD-289` property 5 | For each built component page with token tables: in each table's first column, the quiet part is the name of the set in the heading above and a dot, and it is nowhere else. In both schemes, its color is that of the quiet part on the Buttons spec page | The names in the column _Value_ marked too. `on-surface-variant` as the color |
+| `RD-289` property 3 | Each name's text is the store's, and its copy button copies it whole | The set's part left out of the text |
+
+The rows of #851 on these tables, which fit from 600px and break a name only after a dot or a hyphen, stand as they are.
+
+## Question for the owner, answered
+
+- **Q1. Should the token tables on the component pages also have the quieter first part?** They show the same names, under the same sets, in their section _Tokens_. The brief names the spec pages alone, so this unit leaves them. The architect recommends yes, as a small change after this unit, so that a name looks the same on both pages. **Answered 2026-12-30: yes, as recommended,** relayed by the coordinator. It is `RD-289` property 5, and #1324 implements it.
