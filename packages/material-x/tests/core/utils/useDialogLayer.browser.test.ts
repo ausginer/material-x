@@ -23,7 +23,7 @@ const HEIGHT = 200;
 
 const template = document.createElement('template');
 template.innerHTML =
-  '<div class="layer" popover="manual"><dialog class="host" closedby="any"><slot></slot></dialog></div>';
+  '<div class="layer" popover="manual"><dialog class="host" part="impl" closedby="any"><slot></slot></dialog></div>';
 
 const styles = new CSSStyleSheet();
 styles.replaceSync(`
@@ -121,7 +121,11 @@ afterEach(() => {
   document.body.replaceChildren();
 });
 
-const animations = () => host.layer.getAnimations({ subtree: true });
+/** The running transitions of the layer, without the page's animations. */
+const animations = () =>
+  host.layer
+    .getAnimations({ subtree: true })
+    .filter((animation) => animation instanceof CSSTransition);
 const isShown = () => host.layer.matches(':popover-open');
 const hasBox = () => host.dialog.getClientRects().length > 0;
 /** How far below its open place the dialog is drawn, from 0 to 1. */
@@ -166,6 +170,16 @@ async function drawn(): Promise<string> {
   );
 
   return `rgb(${red} ${green} ${blue})`;
+}
+
+/** Gives the dialog's part an animation of the page. */
+function animatePart(timing: string): void {
+  const style = document.createElement('style');
+  style.textContent = `
+    @keyframes page-pulse { to { opacity: 0.5; } }
+    ::part(impl) { animation: page-pulse ${timing}; }
+  `;
+  document.body.append(style);
 }
 
 const DIALOG = 'rgb(0 0 255)';
@@ -286,6 +300,41 @@ describe('useDialogLayer: a closing', () => {
     host.style.display = '';
 
     expect([hasBox(), host.dialog.inert]).toEqual([false, false]);
+  });
+});
+
+describe('useDialogLayer: an animation of the page on the dialog', () => {
+  describe.each(VARIANTS)('a closing %s dialog', (_variant, modal) => {
+    it.each([
+      ['an endless', '1s infinite'],
+      ['a longer', '60s'],
+    ])(
+      'should have a box until its own motion ends, and none after it, with %s animation',
+      async (_kind, timing) => {
+        animatePart(timing);
+        await open(modal);
+        host.dialog.close();
+        await closingAt(SLIDE / 4);
+        await nextFrame();
+        const during = [isShown(), hasBox()];
+        finish();
+
+        expect(during).toEqual([true, true]);
+        await expect.poll(isShown).toBe(false);
+        expect([hasBox(), host.dialog.inert]).toEqual([false, false]);
+      },
+    );
+  });
+
+  it('should open a standard dialog with initial and an endless animation', () => {
+    animatePart('1s infinite');
+    host.open(false, true);
+
+    expect([host.dialog.open, animations().length, drawnAt()]).toEqual([
+      true,
+      0,
+      0,
+    ]);
   });
 });
 
@@ -903,6 +952,18 @@ describe('useDialogLayer: an in-page dialog', () => {
       ]).toEqual([inner, 2, 'kept', WIDTH, []]);
     });
 
+    it('should stay open and draw no motion with an endless animation of the page', async () => {
+      animatePart('1s infinite');
+      await open(!modal);
+      host.open(modal);
+
+      expect([
+        host.dialog.open,
+        host.dialog.matches(':modal'),
+        animations().length,
+      ]).toEqual([true, modal, 0]);
+    });
+
     it('should return focus to the opener and fire one close at a later close, in the same task too', async () => {
       await open(!modal);
       inner.focus();
@@ -982,6 +1043,29 @@ describe('useDialogLayer: an in-page dialog', () => {
       expect([state, width(), events]).toEqual([[true, WIDTH, 0], WIDTH, []]);
     },
   );
+
+  it('should stay open, and give no error, when the page moves it with an endless animation of the page', async () => {
+    const errors: string[] = [];
+    const record = (event: ErrorEvent) => {
+      event.preventDefault();
+      errors.push(event.message);
+    };
+    const place = document.createElement('div');
+    place.style.cssText = row.style.cssText;
+    document.body.append(place);
+    animatePart('1s infinite');
+    await open(false);
+    window.addEventListener('error', record);
+    place.append(host);
+    window.removeEventListener('error', record);
+
+    expect([errors, host.dialog.open, width(), animations().length]).toEqual([
+      [],
+      true,
+      WIDTH,
+      0,
+    ]);
+  });
 
   it('should close the modal dialog when it leaves the document', async () => {
     await open(true);

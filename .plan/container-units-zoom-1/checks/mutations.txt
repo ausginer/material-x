@@ -1,0 +1,139 @@
+The mutations of the form of repo:RD-274, 2026-12-29, in Chromium and WebKit, each with the rows that fail. The rows are the ones of linear-progress-indicator.browser.test.ts or carousel-layout.browser.test.ts whose name matches "1236|scroll of the box|own height|width of its own|surface|wave|right to left|label". A name that several rows share stands once, so the count can be greater.
+
+## the indicator’s width without the division
+chromium: Tests  40 passed | 21 skipped (61)
+webkit: Tests  9 failed | 31 passed | 21 skipped (61)
+    × should draw its lines, track and stop indicator at their places at zoom 1, at zoom 1.25
+    × should draw its lines, track and stop indicator at their places at zoom 1, at zoom 0.8
+    × should draw each line and its caps at their height at zoom 1, at zoom 1.25
+## the gap by 100cqw
+chromium: Tests  40 passed | 21 skipped (61)
+webkit: Tests  8 failed | 32 passed | 21 skipped (61)
+    × should draw its lines, track and stop indicator at their places at zoom 1, at zoom 1.25
+    × should draw its lines, track and stop indicator at their places at zoom 1, at zoom 0.8
+## the ends of the lines by 100cqw
+chromium: Tests  40 passed | 21 skipped (61)
+webkit: Tests  8 failed | 32 passed | 21 skipped (61)
+    × should draw its lines, track and stop indicator at their places at zoom 1, at zoom 1.25
+    × should draw its lines, track and stop indicator at their places at zoom 1, at zoom 0.8
+## the pieces of the track by 100cqw
+chromium: Tests  40 passed | 21 skipped (61)
+webkit: Tests  8 failed | 32 passed | 21 skipped (61)
+    × should draw its lines, track and stop indicator at their places at zoom 1, at zoom 1.25
+    × should draw its lines, track and stop indicator at their places at zoom 1, at zoom 0.8
+## the clip of a line by 100cqw
+chromium: Tests  40 passed | 21 skipped (61)
+webkit: Tests  9 failed | 31 passed | 21 skipped (61)
+    × should draw its lines, track and stop indicator at their places at zoom 1, at zoom 1.25
+    × should draw its lines, track and stop indicator at their places at zoom 1, at zoom 0.8
+    × should draw each line and its caps at their height at zoom 1, at zoom 1.25
+## the wavy stop indicator by 100cqw
+chromium: Tests  40 passed | 21 skipped (61)
+webkit: Tests  40 passed | 21 skipped (61)
+## a ruler 1000px high, in the indicator
+chromium: Tests  3 failed | 37 passed | 21 skipped (61)
+    × should add nothing to the scroll of the box that it fills
+    × should take only its own height in a block of two columns, with a value
+    × should take only its own height in a block of two columns, without a value
+webkit: Tests  3 failed | 37 passed | 21 skipped (61)
+    × should add nothing to the scroll of the box that it fills
+    × should take only its own height in a block of two columns, with a value
+    × should take only its own height in a block of two columns, without a value
+## a positioned ruler, in the indicator
+chromium: Tests  12 failed | 28 passed | 21 skipped (61)
+    × should draw the clamped progress for a max of 2
+    × should draw the clamped progress for a max of 200
+    × should draw the clamped progress for a value over max
+    × should draw the clamped progress for a value under 0
+    × should add nothing to the scroll of the box that it fills
+    × should draw a 40px wave of 3px at 0.5
+    × should draw the same wave after 1000 ms
+    × should have moved the wave by 10px after 250 ms
+    × should draw a 20px wave while indeterminate
+    × should grow the wave on standard when the progress passes 0.1
+    × should not move the wave between 0 and 250 ms
+    × should draw the line from the inline end
+webkit: Tests  12 failed | 28 passed | 21 skipped (61)
+    × should draw the clamped progress for a max of 2
+    × should draw the clamped progress for a max of 200
+    × should draw the clamped progress for a value over max
+    × should draw the clamped progress for a value under 0
+    × should add nothing to the scroll of the box that it fills
+    × should draw a 40px wave of 3px at 0.5
+    × should draw the same wave after 1000 ms
+    × should have moved the wave by 10px after 250 ms
+    × should draw a 20px wave while indeterminate
+    × should grow the wave on standard when the progress passes 0.1
+    × should not move the wave between 0 and 250 ms
+    × should draw the line from the inline end
+## a ruler 4px wide, in the indicator
+chromium: Tests  40 passed | 21 skipped (61)
+webkit: Tests  40 passed | 21 skipped (61)
+## the host of the indicator is no container
+chromium: Tests  1 failed | 39 passed | 21 skipped (61)
+    × should give no width of its own to a box that is as wide as its content
+webkit: Tests  1 failed | 39 passed | 21 skipped (61)
+    × should give no width of its own to a box that is as wide as its content
+## the indicator’s error not registered
+chromium: Tests  9 failed | 31 passed | 21 skipped (61)
+    × should draw the clamped progress for a max of 2
+    × should draw the clamped progress for a max of 200
+    × should draw the clamped progress for a value over max
+    × should draw the clamped progress for a value under 0
+    × should add nothing to the scroll of the box that it fills
+    × should draw the line from the inline end
+    × should draw its lines, track and stop indicator at their places at zoom 1, at zoom 0.8
+    × should draw its lines, track and stop indicator at their places at zoom 1, at zoom 1.25
+webkit: Tests  9 failed | 31 passed | 21 skipped (61)
+    × should draw the clamped progress for a max of 2
+    × should draw the clamped progress for a max of 200
+    × should draw the clamped progress for a value over max
+    × should draw the clamped progress for a value under 0
+    × should add nothing to the scroll of the box that it fills
+    × should draw the line from the inline end
+    × should draw its lines, track and stop indicator at their places at zoom 1, at zoom 0.8
+    × should draw its lines, track and stop indicator at their places at zoom 1, at zoom 1.25
+## the label without the division
+chromium: Tests  18 passed | 94 skipped (112)
+webkit: Tests  6 failed | 12 passed | 94 skipped (112)
+    × should have the opacity that they have at zoom 1, at zoom 1.25
+    × should have the opacity that they have at zoom 1, at zoom 0.8
+## the carousel’s error not registered
+chromium: Tests  10 failed | 8 passed | 94 skipped (112)
+    × should keep the large items of multi-browse the widest, with their labels, and never show fewer in a wider carousel
+    × should keep the large items of hero the widest, with their labels, and never show fewer in a wider carousel
+    × should keep the large items of center-aligned-hero the widest, with their labels, and never show fewer in a wider carousel
+    × should have the opacity that they have at zoom 1, at zoom 1.25
+    × should have the opacity that they have at zoom 1, at zoom 0.8
+    × should show the label at the large and the medium width, and not at the small one
+webkit: Tests  10 failed | 8 passed | 94 skipped (112)
+    × should keep the large items of multi-browse the widest, with their labels, and never show fewer in a wider carousel
+    × should keep the large items of hero the widest, with their labels, and never show fewer in a wider carousel
+    × should keep the large items of center-aligned-hero the widest, with their labels, and never show fewer in a wider carousel
+    × should have the opacity that they have at zoom 1, at zoom 1.25
+    × should have the opacity that they have at zoom 1, at zoom 0.8
+    × should show the label at the large and the medium width, and not at the small one
+## a ruler 4px wide, in the item
+chromium: Tests  18 passed | 94 skipped (112)
+webkit: Tests  18 passed | 94 skipped (112)
+## a container of both axes, 1000px high, around the label inside .host
+chromium: Tests  2 failed | 16 passed | 94 skipped (112)
+    × should be the page’s container’s for a container unit
+    × should be the page’s container’s for a `@container` rule
+webkit: Tests  2 failed | 16 passed | 94 skipped (112)
+    × should be the page’s container’s for a container unit
+    × should be the page’s container’s for a `@container` rule
+## the indicator’s ruler without its margin, 2026-12-29, all three engines, the rows whose name matches "layout"
+chromium: Tests  2 failed | 4 passed | 57 skipped (63)
+    × should have nothing to scroll as a scroll container, ltr
+    × should have nothing to scroll as a scroll container, rtl
+firefox: Tests  2 failed | 4 passed | 57 skipped (63)
+    × should have nothing to scroll as a scroll container, ltr
+    × should have nothing to scroll as a scroll container, rtl
+webkit: Tests  2 failed | 4 passed | 57 skipped (63)
+    × should have nothing to scroll as a scroll container, ltr
+    × should have nothing to scroll as a scroll container, rtl
+## the ruler’s margin as margin-left, in place of the start margin, the same rows
+chromium: Tests  6 passed | 57 skipped (63)
+firefox: Tests  6 passed | 57 skipped (63)
+webkit: Tests  6 passed | 57 skipped (63)

@@ -18,6 +18,7 @@ import {
 import { absoluteURL } from '../spec/addresses.ts';
 import ThemeControls from '../picker/ThemeControls.astro';
 import { PICTURE } from '../preview/picture.ts';
+import { PROJECTS, type Project } from '../projects/projects.ts';
 import {
   MARK_DOT_RADIUS,
   MARK_SQUARES,
@@ -26,8 +27,9 @@ import {
 } from './logo.ts';
 import { applyStoredScheme, SCHEME_KEY } from '../theme/apply-stored-scheme.ts';
 import { applyStoredTheme } from '../theme/apply-stored-theme.ts';
+import { renderColors } from '../theme/render-colors.ts';
 import { SCHEMES_DATA } from '../theme/schemes.ts';
-import { THEME_KEY } from '../theme/seeds.ts';
+import { PICKED_THEME_ID, THEME_KEY } from '../theme/seeds.ts';
 import '../styles/chrome.styles.css';
 
 type Props = {
@@ -50,6 +52,11 @@ type Props = {
    */
   section?: Section;
   /**
+   * The project that the page is about, whose colors it has. A page without one
+   * has Material X's.
+   */
+  project?: Project;
+  /**
    * Whether `<main>` is what Pagefind indexes. A page that indexes a part of
    * its main puts `data-pagefind-body` on that part, and the section's filter
    * stays on `<main>`.
@@ -64,6 +71,7 @@ const {
   description,
   isSectionInTitle = false,
   section,
+  project,
   indexMain = true,
   mainClass,
 } = Astro.props;
@@ -93,7 +101,7 @@ const TEXT_FONTS_ID = 'text-fonts';
 const FOOTER_ID = 'site-footer';
 const headScript = [
   `(${applyStoredScheme.toString()})(${JSON.stringify(SCHEME_KEY)})`,
-  `(${applyStoredTheme.toString()})(${[THEME_KEY, SCHEMES_DATA.version, SCHEMES_DATA.roles.join()].map((value) => JSON.stringify(value)).join()})`,
+  `(${applyStoredTheme.toString()})(${[THEME_KEY, PICKED_THEME_ID, SCHEMES_DATA.version, PROJECTS.map(({ id }) => id), SCHEMES_DATA.roles].map((value) => JSON.stringify(value)).join()},${renderColors.toString()})`,
   `(${waitForTextFonts.toString()})(${JSON.stringify(TEXT_FONTS_ID)},${JSON.stringify(AWAITED_FONTS)})`,
 ].join(';');
 const githubLabel =
@@ -101,7 +109,7 @@ const githubLabel =
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-project={project?.id}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -131,6 +139,8 @@ const githubLabel =
     for those. */}
     <style is:inline id={TEXT_FONTS_ID} set:html={TEXT_FONT_RULES}></style>
     <style is:inline set:html={ICON_FONT_RULES}></style>
+    {/* The head's script and the picker write the picked theme's colors here. */}
+    <style is:inline id={PICKED_THEME_ID}></style>
     <script is:inline set:html={headScript} />
     <link rel="stylesheet" href={url('theme.css')} />
     <slot name="head" />
@@ -313,7 +323,7 @@ const githubLabel =
       aria-label="Recolor this page"
     >
       <template>
-        <ThemeControls />
+        <ThemeControls project={project} />
       </template>
     </div>
     <mx-search-view placeholder="Search the site" layout="docked">

@@ -47,6 +47,10 @@ const sections = [
 ];
 const specPage = url(pagePath(page.address));
 const specMarkdown = url(markdownPath(page.address));
+/** The id of the style element that holds the tabs until the script has run. */
+const TABS_HOLD_ID = 'tabs-hold';
+/** The id of the style element that shows one section. */
+const SHOWN_SECTION_ID = 'shown-section';
 /** The subject's current value of an attribute, or the absence. */
 const valueOf = (attribute: string) =>
   subject.attributes.find(([name]) => name === attribute)?.[1] ?? null;
@@ -159,6 +163,7 @@ const valueOf = (attribute: string) =>
     </mx-card>
     <style
       is:inline
+      id={TABS_HOLD_ID}
       set:html="@media screen and (scripting:enabled){.section-bar{opacity:0}}"
     />
     <mx-link-tabs class="section-bar" layout="scrollable" aria-label="Sections">
@@ -172,10 +177,14 @@ const valueOf = (attribute: string) =>
         </mx-link-tab>
       ))}
     </mx-link-tabs>
-    <style is:inline set:html={`#${sections[0]!.id}{display:block}`} />
+    <style
+      is:inline
+      id={SHOWN_SECTION_ID}
+      set:html={`#${sections[0]!.id}{display:block}`}
+    />
     <script
       is:inline
-      set:html={`(${setUpSectionBar.toString()})(${JSON.stringify(MARKER)})`}
+      set:html={`(${setUpSectionBar.toString()})(${[MARKER, TABS_HOLD_ID, SHOWN_SECTION_ID].map((value) => JSON.stringify(value)).join()})`}
     />
     <section
       id="playground"

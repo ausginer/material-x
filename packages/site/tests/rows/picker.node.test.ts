@@ -13,9 +13,11 @@ import type { Browser, BrowserContextOptions, Locator, Page } from 'playwright';
 import { PNG } from 'pngjs';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import theme from '../../material-theme.json' with { type: 'json' };
+import { MATERIAL_X, PROJECTS } from '../../src/projects/projects.ts';
 import { SCHEME_KEY } from '../../src/theme/apply-stored-scheme.ts';
 import type { ColorPair, Schemes } from '../../src/theme/schemes.ts';
 import {
+  PICKED_THEME_ID,
   schemeKey,
   SEEDS,
   STARTING_SEED,
@@ -40,6 +42,7 @@ import {
   waitForFonts,
 } from '../support/site.ts';
 import { readAnimations } from '../support/snapshot.ts';
+import { stringifyEntry } from '../support/theme.ts';
 
 let browser: Browser;
 let server: SiteServer;
@@ -85,7 +88,7 @@ function expectedColors(
 }
 
 function schemeOf(seed: string, variant: string): readonly ColorPair[] {
-  return data.schemes[schemeKey(seed, variant)]!;
+  return data.schemes[schemeKey(MATERIAL_X.id, seed, variant)]!;
 }
 
 /** The export's roles under `mode`, as `rgb()`, by role. */
@@ -100,16 +103,7 @@ function exportColors(mode: Mode): Record<string, string> {
 
 /** A stored entry, as the picker writes it. */
 function entryOf(seed: string, variant: string): string {
-  const pairs = schemeOf(seed, variant);
-
-  return JSON.stringify({
-    version: data.version,
-    seed,
-    variant,
-    colors: Object.fromEntries(
-      data.roles.map((role, index) => [role, pairs[index]]),
-    ),
-  });
+  return stringifyEntry(data, seed, variant);
 }
 
 type OpenOptions = Readonly<{
@@ -187,12 +181,11 @@ function readColors(page: Page): Promise<Record<string, string>> {
   }, data.roles);
 }
 
-/** The `--md-sys-color-` properties that the root's style sets. */
-function readRootRoles(page: Page): Promise<string[]> {
-  return page.evaluate(() =>
-    [...document.documentElement.style].filter((name) =>
-      name.startsWith('--md-sys-color-'),
-    ),
+/** The style sheet of the picked theme. */
+function readPickedCSS(page: Page): Promise<string> {
+  return page.evaluate(
+    (id) => document.getElementById(id)!.textContent,
+    PICKED_THEME_ID,
   );
 }
 
@@ -261,10 +254,12 @@ async function withPage(
 }
 
 describe('PK1: the schemes', () => {
-  it('should have a scheme for each seed and variant', () => {
+  it('should have a scheme for each project, seed and variant', () => {
     expect(Object.keys(data.schemes).sort()).toEqual(
-      SEEDS.flatMap((seed) =>
-        VARIANTS.map((variant) => schemeKey(seed.id, variant.id)),
+      PROJECTS.flatMap((project) =>
+        SEEDS.flatMap((seed) =>
+          VARIANTS.map((variant) => schemeKey(project.id, seed.id, variant.id)),
+        ),
       ).sort(),
     );
   });
@@ -917,7 +912,7 @@ describe('PK6: reset', () => {
         await chooseVariant(page, STARTING_VARIANT);
 
         await expect(readEntry(page)).resolves.toBeNull();
-        await expect(readRootRoles(page)).resolves.toEqual([]);
+        await expect(readPickedCSS(page)).resolves.toBe('');
         await expect(readColors(page)).resolves.toEqual(exportColors('light'));
       },
     );
@@ -928,7 +923,7 @@ declare global {
   interface Window {
     /** The body's background at the first frame that has a body. */
     firstBackground?: string;
-    /** The root's `--md-sys-color-surface` when the body is inserted. */
+    /** The picked theme's `surface` on the root when the body is inserted. */
     surfaceAtBody?: string;
   }
 }
@@ -952,15 +947,19 @@ function recordFirstBackground(): void {
 }
 
 /**
- * Records the root's own `--md-sys-color-surface` once the parser has
- * inserted the body, before the scripts that wait for the end of parsing.
+ * Records the `surface` of the picked theme's rule for the root once the parser
+ * has inserted the body, before the scripts that wait for the end of parsing.
  */
-function recordSurfaceAtBody(): void {
+function recordSurfaceAtBody(styleId: string): void {
   const observer = new MutationObserver(() => {
     if (document.querySelector('body')) {
-      window.surfaceAtBody = document.documentElement.style.getPropertyValue(
-        '--md-sys-color-surface',
-      );
+      const { sheet } = document.getElementById(styleId) as HTMLStyleElement;
+      const [rule] = sheet!.cssRules;
+
+      window.surfaceAtBody =
+        (rule as CSSStyleRule | undefined)?.style.getPropertyValue(
+          '--md-sys-color-surface',
+        ) ?? '';
       observer.disconnect();
     }
   });
@@ -986,7 +985,7 @@ describe('PK7: theme before paint', () => {
         [THEME_KEY, entryOf('blue', 'vibrant')] as const,
       );
       await page.addInitScript(recordFirstBackground);
-      await page.addInitScript(recordSurfaceAtBody);
+      await page.addInitScript(recordSurfaceAtBody, PICKED_THEME_ID);
       await page.goto(`${server.url}material-x/components/`);
       await page.waitForFunction(
         () => window.firstBackground && window.surfaceAtBody !== undefined,
@@ -996,13 +995,31 @@ describe('PK7: theme before paint', () => {
         toRGB(dark),
       );
       await expect(page.evaluate(() => window.surfaceAtBody)).resolves.toBe(
-        `light-dark(${light}, ${dark})`,
+        `light-dark(${light},${dark})`,
       );
     });
   });
 });
 
 type StoredEntry = Readonly<{ colors: Readonly<Record<string, unknown>> }>;
+
+/** Gives `change` the entry with the colors of Material X alone. */
+function changeMaterialX(
+  text: string,
+  change: (entry: StoredEntry) => object,
+): string {
+  const { colors, ...entry } = JSON.parse(text) as StoredEntry;
+  const { [MATERIAL_X.id]: own, ...others } = colors;
+  const changed = change({
+    ...entry,
+    colors: own as StoredEntry['colors'],
+  }) as StoredEntry;
+
+  return JSON.stringify({
+    ...changed,
+    colors: { [MATERIAL_X.id]: changed.colors, ...others },
+  });
+}
 
 /** Each change that makes the head's script refuse an entry, by its name. */
 const BAD_ENTRIES: Readonly<Record<string, (entry: StoredEntry) => object>> = {
@@ -1046,12 +1063,10 @@ const BAD_ENTRIES: Readonly<Record<string, (entry: StoredEntry) => object>> = {
 describe('PK8: the entry is checked', () => {
   for (const [name, change] of Object.entries(BAD_ENTRIES)) {
     it(`should refuse and remove an entry with ${name}`, async () => {
-      const entry = JSON.stringify(
-        change(JSON.parse(entryOf('blue', 'vibrant')) as StoredEntry),
-      );
+      const entry = changeMaterialX(entryOf('blue', 'vibrant'), change);
 
       await withPage(await open({ entry }), async (page) => {
-        await expect(readRootRoles(page)).resolves.toEqual([]);
+        await expect(readPickedCSS(page)).resolves.toBe('');
         await expect(readEntry(page)).resolves.toBeNull();
         await expect(readColors(page)).resolves.toEqual(exportColors('light'));
       });

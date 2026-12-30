@@ -1,0 +1,41 @@
+Read 2026-12-28 at f9bd44c25 ("head") against f22b69630 ("base"), on bundles of each build. A page's own size container of 500 x 300 around a carousel, and what a label's content gets from it. Probe ../probes/page-container.mjs.txt.
+
+chromium base {"font10cqh":"30px","heightQuery":"block","inlineQuery":"none","orientation":"block","cqmin10":"13.5938px","cqmax10":"30px","item":136}
+chromium head {"font10cqh":"100px","heightQuery":"none","inlineQuery":"none","orientation":"none","cqmin10":"13.5938px","cqmax10":"100px","item":136}
+aria - text: T T T T T T
+firefox base {"font10cqh":"30px","heightQuery":"block","inlineQuery":"none","orientation":"block","cqmin10":"13.6px","cqmax10":"30px","item":136}
+firefox head {"font10cqh":"100px","heightQuery":"none","inlineQuery":"none","orientation":"none","cqmin10":"13.6px","cqmax10":"100px","item":136}
+webkit base {"font10cqh":"30px","heightQuery":"block","inlineQuery":"block","orientation":"block","cqmin10":"13.59375px","cqmax10":"30px","item":136}
+webkit head {"font10cqh":"100px","heightQuery":"block","inlineQuery":"block","orientation":"block","cqmin10":"13.59375px","cqmax10":"100px","item":136}
+
+The page's @container rule on the width, with a page's inline-size container around the carousel, and the width of two indicators in a grid of "auto 1fr" (../probes/nested-container.mjs.txt):
+
+chromium base ["136,none","136,none","96,none","56,none","56,none"]
+   grid auto 1fr 0,1000
+chromium head ["136,none","136,none","96,none","56,none","56,none"]
+   grid auto 1fr 0,1000
+firefox base ["136,none","136,none","96,none","56,none","56,none"]
+   grid auto 1fr 0,1000
+firefox head ["136,none","136,none","96,none","56,none","56,none"]
+   grid auto 1fr 0,1000
+webkit base ["136,block","136,block","96,block","56,block","56,block"]
+   grid auto 1fr 1000,1000
+webkit head ["136,block","136,block","96,block","56,block","56,block"]
+   grid auto 1fr 0,1000
+plain webkit rgb(255, 0, 0)
+dark focus: distinct pictures 1 1 same true
+
+The same rule on a plain page without a component: a container of 100px in a shadow tree in a page's container of 480px; red is right (../probes/plain-container.mjs.txt):
+
+chromium slotted itself page container true rgb(255, 0, 0)
+chromium slotted itself page container false rgb(255, 0, 0)
+chromium child of slotted page container true rgb(255, 0, 0)
+chromium child of slotted page container false rgb(255, 0, 0)
+firefox slotted itself page container true rgb(255, 0, 0)
+firefox slotted itself page container false rgb(255, 0, 0)
+firefox child of slotted page container true rgb(255, 0, 0)
+firefox child of slotted page container false rgb(255, 0, 0)
+webkit slotted itself page container true rgb(255, 0, 0)
+webkit slotted itself page container false rgb(255, 0, 0)
+webkit child of slotted page container true rgb(0, 255, 0)
+webkit child of slotted page container false rgb(255, 0, 0)
