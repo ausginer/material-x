@@ -74,4 +74,4 @@ cd /workspaces/worktrees/f/packages/site
 aube exec just projects
 ```
 
-It builds the site with a page of each project, in about two minutes, and serves it until it is stopped. Home, with the bar, is at `/` under the address that it prints, and the projects are at `projects/material-x/`, `projects/box-quad/`, `projects/drag/` and `projects/core/`, where the palette icon opens the popover. #1270 changes the start of these addresses and not the recipe.
+It builds the site with a page of each project, in about two minutes, and serves it. It needs material-x's build, which slot `f` has. Home, with the bar, is at `http://localhost:4321/material-x/`. The palette icon opens the popover on `http://localhost:4321/material-x/projects/drag/`, whose links lead to the other three projects. #1270 changes the start of these addresses.
