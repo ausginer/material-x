@@ -1,0 +1,38 @@
+The runs at 77c59e4b2, the merge of origin/main at 91d28e383 with the repair of #1280, 2026-12-30, in the development container.
+
+== tests/fab-menu/fab-menu.browser.test.ts, the whole file, no pause and no mutation
+chromium: Test Files 1 passed (1) / Tests 218 passed (218)
+webkit:   Test Files 1 passed (1) / Tests 218 passed (218)
+firefox:  Test Files 1 passed (1) / Tests 218 passed (218)
+
+== The two rows of this unit in "mx-fab-menu and a dialog", in WebKit
+WebKit's UI process is stopped for 1.5 s from the start of each wait in waitForState, by
+.plan/fab-menu-late-frames-1/probes/withhold-frames.mjs.txt. "New limit" is the committed MOTION_WAIT, 10 s.
+"Old limit" is MOTION_WAIT at 1 s. The four runs are in their order.
+
+== new limit, webkit, exit 0
+ ✓ mx-fab-menu and a dialog > should have focus on its FAB by focus() at the close event of a dialog that the listener of an item with keepopen opens 4379ms
+ ✓ mx-fab-menu and a dialog > should have focus on its FAB by focus() at the close event of a dialog that a script opens 2900ms
+ Test Files  1 passed (1)
+      Tests  2 passed | 216 skipped (218)
+== old limit, webkit, exit 1
+ × mx-fab-menu and a dialog > should have focus on its FAB by focus() at the close event of a dialog that the listener of an item with keepopen opens 5182ms
+ × mx-fab-menu and a dialog > should have focus on its FAB by focus() at the close event of a dialog that a script opens 2325ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected { open: false, state: false, …(5) } to deeply equal { open: false, state: false, …(5) }
+AssertionError: expected { open: false, state: false, …(5) } to deeply equal { open: false, state: false, …(5) }
+ Test Files  1 failed (1)
+      Tests  2 failed | 216 skipped (218)
+== new limit, webkit, exit 0
+ ✓ mx-fab-menu and a dialog > should have focus on its FAB by focus() at the close event of a dialog that the listener of an item with keepopen opens 4076ms
+ ✓ mx-fab-menu and a dialog > should have focus on its FAB by focus() at the close event of a dialog that a script opens 2339ms
+ Test Files  1 passed (1)
+      Tests  2 passed | 216 skipped (218)
+== old limit, webkit, exit 1
+ × mx-fab-menu and a dialog > should have focus on its FAB by focus() at the close event of a dialog that the listener of an item with keepopen opens 2860ms
+ × mx-fab-menu and a dialog > should have focus on its FAB by focus() at the close event of a dialog that a script opens 2210ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected { open: false, state: false, …(5) } to deeply equal { open: false, state: false, …(5) }
+AssertionError: expected { open: false, state: true, …(5) } to deeply equal { open: false, state: false, …(5) }
+ Test Files  1 failed (1)
+      Tests  2 failed | 216 skipped (218)

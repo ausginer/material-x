@@ -85,7 +85,7 @@ Written on 2026-12-30, from `a6382b99c`, for [what the feature proof left](menus
 - **proof-1, text:** `menu.mdx`, `fab-menu.mdx` and the JSDoc of both menus say that a `keydown` listener that calls an item's `click()` cancels the key, why, and what goes wrong otherwise. A probe in Chromium, which isn't kept, read the example of the FAB menu: `Enter` opens it again, and it stays closed when the listener cancels the key. The architect's [readings](checks/after-the-close.txt) have the one of `mx-menu`.
 - **proof-3, text:** the sentences on a dialog in `menu.mdx` and in the JSDoc of `mx-menu` speak of the default `popover="auto"`, and say what a menu with `popover="manual"` does. The comment in the page's code example says it too.
 - **proof-4:** a row for `mx-fab-menu` with a script's `click()`.
-- **Open:** item 5 of the plan's list, which waits for the repair of #1280.
+- **Item 5 of the plan's list** waited for the repair of #1280, and is done [below](#after-the-repair-of-1280).
 
 **New rows,** and the mutations that fail them ([output](checks/after-the-proof.txt)):
 
@@ -106,7 +106,7 @@ Written on 2026-12-30, from `a76499afb`, for [what the recheck left](menus-close
 
 - **recheck-1, `RD-280` property 9:** `useMenuKeyboard.ts` leaves a key alone that is canceled when it reaches the menu, as it leaves one with a modifier.
 - **Text, the fifth limit of property 7:** `menu.mdx`, `fab-menu.mdx` and the JSDoc of both menus say that with `keepopen` the menu stays open, and that `Enter` or `Space` that isn't canceled activates the item a second time. Those of `mx-menu` also say that the listener is on the item, and why.
-- **Open:** item 5 of [the earlier list](menus-close-first-plan.md#what-the-feature-proof-left), which waits for the repair of #1280.
+- **Item 5 of [the earlier list](menus-close-first-plan.md#what-the-feature-proof-left)** waited for the repair of #1280, and is done [below](#after-the-repair-of-1280).
 
 **New rows,** in `menu-closing.browser.test.ts`, and the mutations that fail them ([output](checks/after-the-recheck.txt)):
 
@@ -119,3 +119,14 @@ Written on 2026-12-30, from `a76499afb`, for [what the recheck left](menus-close
 **Runs:** `menu-closing.browser.test.ts` passes in the three engines, 39 rows in each. The menu and select tests pass in Chromium: 767 passed, 5 skipped. Typecheck, lint and format pass, and the legacy scan finds nothing.
 
 **Not run:** the other menu and select tests in Firefox and WebKit, and the FAB menu's tests, because only its text changed. The new text on the FAB menu, and the reason why the listener is on the item, rest on the architect's [readings](checks/canceled-key.txt).
+
+## After the repair of #1280
+
+Written on 2026-12-30, from `77c59e4b2`, which merges `main` with the repair of #1280 (`91d28e383`). This closes item 5 of [what the feature proof left](menus-close-first-plan.md#what-the-feature-proof-left).
+
+- **The two rows have the limit of 10 s:** _should have focus on its FAB by focus() at the close event of a dialog that … opens_, for an item with `keepopen` and for a script. They wait with `expectClosed`, which #1280's repair gives that limit through `waitForState`. So the merge alone was enough, and no line of the test file changes beside it.
+- **The limit is what they need** ([output](checks/after-1280.txt)). In WebKit, with no frame for 1.5 s from the start of each wait, both rows pass in two of two runs, and both fail in two of two runs with the limit of 1 s.
+
+**Runs:** the FAB menu's behavior file passes in Chromium, WebKit and Firefox, 218 of 218 in each. That includes the row with a script's `click()`, which the implementer hadn't run in Firefox and WebKit. Typecheck passes.
+
+**Not run:** the pause in Chromium and Firefox, because the script stops WebKit's process only, and the other tests after the merge, which are `verify`'s.
