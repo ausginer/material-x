@@ -898,7 +898,7 @@ describe('Rows, images, videos and labels in the browser (repo:RD-283)', () => {
           body: files.get(route.request().url())!,
         }),
     );
-    await page.goto(`${server.url}spec/${address}/`);
+    await page.goto(`${server.url}material-x/spec/${address}/`);
     await waitForFonts(page);
 
     return page;
@@ -1220,7 +1220,7 @@ describe('Rows, images, videos and labels in the browser (repo:RD-283)', () => {
         });
       },
     );
-    await page.goto(`${server.url}spec/${address}/`);
+    await page.goto(`${server.url}material-x/spec/${address}/`);
 
     const boxes = await page.evaluate(
       async (sources) =>
@@ -1264,7 +1264,7 @@ describe('Rows, images, videos and labels in the browser (repo:RD-283)', () => {
         await route.fulfill({ status: 404, body: '' });
       },
     );
-    await page.goto(`${server.url}spec/${videoPage!.address}/`);
+    await page.goto(`${server.url}material-x/spec/${videoPage!.address}/`);
     await waitForFonts(page);
     const player = page
       .locator(`.spec-article video[src="${video!.src}"]`)

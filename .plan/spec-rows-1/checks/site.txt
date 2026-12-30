@@ -106,3 +106,10 @@ the row for the light scheme and the row for the dark one:
 - preload left out: the request before the video plays, in each engine, and the
   black box, both schemes, in Firefox
 - no referrer policy on the page: the request's referrer, in each engine
+
+After the merge of the base at 0f936a645, with #1270, the same file on one build:
+  Chromium 51 of 51, Firefox 51 of 51, WebKit 51 of 51.
+The new row is the base's "should draw an image without a size at another
+address as its alt text, with no picture". On the merge alone it failed in
+Chromium, because the copy's note stayed after the alt text. The paragraph's
+visitor in src/spec/markdown.ts now drops that note.

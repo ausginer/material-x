@@ -178,17 +178,23 @@ function sizeIn(
   };
 }
 
+/** The file's size in the copy's note after an image, if `block` is both. */
+function imageFileOf({
+  children: [image, note],
+}: Element): RegExpExecArray['groups'] {
+  return isElement(image, 'img') && note?.type === 'text'
+    ? IMAGE_NOTE.exec(note.value)?.groups
+    : undefined;
+}
+
 /** The image or the video of the copy's paragraph for one, or `null`. */
 function drawMedia(
   block: Element,
   content: string,
   width: number,
 ): Element | null {
-  const [image, note] = block.children;
-  const imageFile =
-    isElement(image, 'img') && note?.type === 'text'
-      ? IMAGE_NOTE.exec(note.value)?.groups
-      : undefined;
+  const [image] = block.children;
+  const imageFile = imageFileOf(block);
 
   if (isElement(image, 'img') && imageFile) {
     return element('p', { className: ['spec-media'] }, [
@@ -381,6 +387,24 @@ function drawCopy(address: string, page: URL): HastPluginDefinition {
         visit(node, ctx) {
           if (!isWebAddress(node.properties.src, page)) {
             ctx.replaceNode(node, text(node.properties.alt ?? ''));
+          }
+        },
+      },
+      {
+        // An image at another address is its alt text alone, so the copy's note
+        // after it goes. This visitor runs before the image's.
+        filter: ['p'],
+        visit(node, ctx) {
+          const [image, ...note] = node.children;
+
+          if (
+            isElement(image, 'img') &&
+            imageFileOf(node) &&
+            !isWebAddress(image.properties.src, page)
+          ) {
+            for (const part of note) {
+              ctx.removeNode(part);
+            }
           }
         },
       },
