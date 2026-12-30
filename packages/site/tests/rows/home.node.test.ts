@@ -1229,7 +1229,7 @@ describe("#1278: the recolor bar's lines", () => {
   // buttons' sizes.
   for (const width of WIDTHS) {
     beforeAll(async () => {
-      const page = await open('', width);
+      const page = await open('material-x/', width);
 
       try {
         await page.waitForFunction(
