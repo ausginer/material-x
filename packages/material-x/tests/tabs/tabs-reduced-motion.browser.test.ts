@@ -20,6 +20,7 @@ import { focusFirst } from '../focus-indicator.ts';
 import { createWrapper } from '../wrapper.fixtures.ts';
 import {
   barOf,
+  createSlottedBars,
   createTab,
   createTabs,
   implOf,
@@ -586,6 +587,67 @@ describe('mx-tabs indicator motion', () => {
         animationsOf(items[2]!),
         indicatorOf(items[2]!).getBoundingClientRect().width,
       ]).toEqual([true, [], rest]);
+    },
+  );
+
+  describe.each(['tabs', 'link-tabs'] as const)(
+    'mx-%s whose tabs a page’s own element passes on (#1281)',
+    (kind) => {
+      it('should draw the indicator in place when the slot attribute moves a tab to an empty container and the page selects it in one task', async () => {
+        const { items } = await createSlottedBars({ kind });
+
+        items[0]!.toggleAttribute('selected', false);
+        items[2]!.slot = 'other';
+        items[2]!.toggleAttribute('selected', true);
+
+        expect(animationsOf(items[2]!)).toEqual([]);
+      });
+
+      it('should move the indicator from the second container’s drawn tab when the slot attribute moves a tab there and the page selects it in one task', async () => {
+        const { items, others } = await createSlottedBars({
+          kind,
+          others: ['Papa', 'Quebec', 'Romeo'],
+        });
+
+        items[0]!.toggleAttribute('selected', false);
+        others[0]!.toggleAttribute('selected', false);
+        items[2]!.slot = 'other';
+        items[2]!.toggleAttribute('selected', true);
+        holdMotion(items[2]!, 0);
+
+        // The moved tab has narrowed the others, and the motion starts where
+        // the drawn one is now.
+        expect(indicatorOf(items[2]!).getBoundingClientRect().left).toBeCloseTo(
+          indicatorOf(others[0]!).getBoundingClientRect().left,
+          0,
+        );
+      });
+
+      it('should draw the indicator in place when the page selects a tab and its slot attribute then moves it to another container in one task', async () => {
+        const { items } = await createSlottedBars({ kind });
+
+        select(items, items[2]!);
+        items[2]!.slot = 'other';
+        await slotChanged();
+
+        expect([
+          animationsOf(items[2]!),
+          getComputedStyle(indicatorOf(items[2]!)).transform,
+        ]).toEqual([[], 'none']);
+      });
+
+      it('should move the indicator from the first tab when the page selects the third', async () => {
+        const { items } = await createSlottedBars({ kind });
+        const from = indicatorOf(items[0]!).getBoundingClientRect().left;
+
+        select(items, items[2]!);
+        holdMotion(items[2]!, 0);
+
+        expect(indicatorOf(items[2]!).getBoundingClientRect().left).toBeCloseTo(
+          from,
+          0,
+        );
+      });
     },
   );
 

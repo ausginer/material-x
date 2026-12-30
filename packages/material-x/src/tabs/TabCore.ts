@@ -17,6 +17,7 @@ import {
   type ChildValueHandlers,
   useChildContext,
 } from '../core/utils/useChildContext.ts';
+import { CHILD_CONNECTED } from '../core/utils/useConnectionAnnouncement.ts';
 import { useCore } from '../core/utils/useCore.ts';
 import tabStyles from './styles/tab/main.css.ts' with { type: 'css' };
 import type { TabContext, TabValues } from './utils.ts';
@@ -129,5 +130,18 @@ export function useTabBehavior(
       notify();
     }),
     hidden: notify,
+    slot() {
+      // The motion is the former container's. Only a selected tab shows one, and
+      // the read computes the style, so no other tab pays for it.
+      if (host.selected) {
+        for (const animation of indicator.getAnimations()) {
+          animation.cancel();
+        }
+      }
+
+      // The container that has the tab now holds it before the page's next
+      // change of it, such as its selection. The `slotchange` comes later.
+      host.dispatchEvent(new Event(CHILD_CONNECTED));
+    },
   });
 }

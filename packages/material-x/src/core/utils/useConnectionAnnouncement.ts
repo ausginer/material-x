@@ -2,8 +2,9 @@ import { useConnected } from '@ydinjs/core/controllers/useConnected.js';
 import type { ControlledElement } from '@ydinjs/core/element.js';
 
 /**
- * The type of the event by which a child announces its connection. It isn't
- * one of the package's public events.
+ * The type of the event by which a child announces its connection, or that its
+ * `slot` attribute put it in another slot. It isn't one of the package's public
+ * events.
  *
  * @internal
  */

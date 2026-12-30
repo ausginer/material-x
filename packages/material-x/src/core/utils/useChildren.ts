@@ -59,7 +59,9 @@ export type Children<
  * without a disconnection of its own.
  *
  * A child that upgrades or connects after the read fires no `slotchange`, so
- * every child announces its connections with `useConnectionAnnouncement`. The
+ * every child announces its connections with `useConnectionAnnouncement`. A
+ * child can also announce that its `slot` attribute moved it, as a tab does,
+ * so that it joins its new parent before the `slotchange` of the move. The
  * parent reads only the announcing element and its position after the last
  * child. When it isn't a child yet and follows the last child, with the same
  * parent and the same `slot` attribute, as each child of an insertion in order
