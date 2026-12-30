@@ -1,0 +1,75 @@
+// The elevation that is drawn when a short press on a closing FAB menu is released.
+// It ran as a file of packages/material-x/tests/fab-menu/, at 713f0327e. This is the form of the second run. The first
+// had busy 0 and 60, delays of 0, 15, 30, 60 and 100 with 4 openings each, and no list of events.
+import { it } from 'vitest';
+import { commands } from 'vitest/browser';
+import { nextFrame } from '../browser.ts';
+import { hoverAway } from '../tooltip/tooltip.fixtures.ts';
+import { CORNER, markup, open, partsOf, settle } from './fab-menu.fixtures.ts';
+
+const sleep = async (ms: number) => await new Promise((resolve) => { setTimeout(resolve, ms); });
+
+// 'read' reads the level in each frame after the press's transitionrun. 'count' reads no style before the click.
+const CASES = (['read', 'count'] as const).flatMap((arm) => [0].flatMap((busy) => [50, 70, 90, 110, 130, 150].flatMap((delay) => Array.from({ length: 18 }, (_, i) => i).map((n) => [arm, busy, delay, n] as const))));
+
+it.each(CASES)('%s, busy %s, delay %s, %s', async (arm, busy, delay, n) => {
+  await hoverAway();
+  document.body.innerHTML = markup(`size="large" style="${CORNER}"`);
+  await nextFrame();
+  const parts = partsOf(document.querySelector('mx-fab-menu')!);
+  const { menu, fab, layer } = parts;
+  const { right, top } = menu.getBoundingClientRect();
+  await open(parts);
+  await commands.pointerMove(right - 20, top + 20, 1);
+  await sleep(50);
+  await settle(parts);
+  await sleep(100);
+  const level = () => Number(getComputedStyle(fab).getPropertyValue('--_level')).toFixed(3);
+  const now = () => Number(document.timeline.currentTime);
+  const before: string[] = [];
+  const after: string[] = [];
+  let run = NaN;
+  let runCount = 0;
+  let released = false;
+  let atRelease = '';
+  let result = '';
+  const running = new Promise<void>((resolve) => {
+    fab.addEventListener('transitionrun', ({ propertyName }) => {
+      if (propertyName !== '--_level' || released) return;
+      runCount++;
+      if (runCount > 1) return;
+      run = now();
+      const tick = () => {
+        if (released) return;
+        before.push(`+${(now() - run).toFixed(0)}${arm === 'read' ? '=' + level() : ''}`);
+        const until = performance.now() + busy;
+        while (performance.now() < until);
+        requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+      resolve();
+    });
+  });
+  let ended = false;
+  fab.addEventListener('transitionend', ({ propertyName }) => { if (propertyName === '--_level' && !released) ended = true; });
+  addEventListener('pointerup', () => { released = true; atRelease = `+${(now() - run).toFixed(0)}`; }, { capture: true, once: true });
+  let shown = false;
+  addEventListener('click', () => { shown = layer.matches(':popover-open'); }, { capture: true, once: true });
+  const events: string[] = [];
+  const t0 = performance.now();
+  for (const type of ['pointerdown', 'transitionrun', 'transitionstart', 'transitionend', 'transitioncancel', 'pointerup', 'click']) fab.addEventListener(type, (event) => { if (event instanceof TransitionEvent && event.propertyName !== '--_level') return; events.push(type + '@' + (performance.now() - t0).toFixed(0)); });
+  fab.click();
+  addEventListener('click', () => {
+    const start = level();
+    const motion = (fab.getAnimations() as CSSTransition[]).find((a) => a.transitionProperty === '--_level');
+    result = `level in the click ${start} | its transition ${motion ? motion.effect!.getComputedTiming().duration + ' ms' : 'none'}`;
+    void (async () => { for (let i = 0; i < 4; i++) { await nextFrame(); after.push(level()); } })();
+  }, { once: true });
+  await commands.pointerPress(right - 20, top + 20);
+  await Promise.race([running, sleep(1000)]);
+  await sleep(delay);
+  await commands.pointerRelease();
+  await sleep(400);
+  console.log(`PROBE ${arm} | busy ${busy} | delay ${delay} | #${n} | layer shown ${shown} | ended ${ended} | frames from transitionrun: ${before.join(' ')} | release ${atRelease} | ${result} | after: ${after.join(' ')} | ${events.join(' ')}`);
+  await hoverAway();
+});
