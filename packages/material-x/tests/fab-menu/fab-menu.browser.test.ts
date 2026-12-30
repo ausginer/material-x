@@ -1872,7 +1872,7 @@ describe('mx-fab-menu motion', () => {
                   '--_level',
               ),
           ]).toEqual([isOpening, true]);
-        }, MOTION_WAIT);
+        });
         const frames = readFrames(parts, () => ({
           ...readFrame(parts),
           level: levelOf(parts),

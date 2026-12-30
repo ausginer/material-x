@@ -1,11 +1,11 @@
 # The FAB menu's rows when the browser draws no frame for a while
 
-The implementer's report for #1280 r2, from `2f02638e9`, on `material-x/fab-menu-late-frames-1`. The architect's readings of the fault are in [checks/late-frames.txt](checks/late-frames.txt).
+The implementer's report for #1280, from `2f02638e9`, on `material-x/fab-menu-late-frames-1`. The runs are of r2, and the fifth wait is corrected for r4. The architect's readings of the fault are in [checks/late-frames.txt](checks/late-frames.txt).
 
 ## Outcome
 
 - **The waits of the eleven rows have a limit of 10 s,** as `whenWaveEnds` has. They are in `packages/material-x/tests/fab-menu/fab-menu.browser.test.ts` and share one function, `waitForState`. No file of `src/` changes.
-- **A fifth wait has the same limit,** which the issue doesn't list. It is in the eight rows _should have no step in the size and shape of a … button when …_, and waits until the FAB menu is open or closed and the button's elevation moves. With the pause and the old limit, three of its rows failed, in two of eleven runs. The readings in the logs show the FAB menu open and no motion of the elevation. Property 1 covers a wait for the open or the closed state, so the wait is in the repair.
+- **A fifth wait keeps the default limit of 1 s,** as #1280 r4's property 3 says. It is in the eight rows _should have no step in the size and shape of a … button when …_, and waits until the FAB menu is open or closed and the button's elevation moves. With the pause, three of its rows failed, in two of eleven runs. A longer limit doesn't repair them, because in such a failure the motion that they wait for never comes. `d58ed8344` gave this wait 10 s, and that is taken back.
 
 ## Witnesses
 
@@ -23,7 +23,13 @@ The runs are in [checks/witnesses.txt](checks/witnesses.txt).
 
 ## Limits
 
-- **The fifth wait's repair has no witness.** With the limit of 10 s, its rows passed in 15 runs with the pause at the wait, and in 12 with the pause [before the last input](probes/withhold-before-the-last-input.patch.txt). But in the 21 of these runs that measured the wait, none took more than 27 ms. So no run shows a wait that the old limit fails and the new one passes, and the cause of the three failures isn't established. If the elevation's motion never starts in such a run, a longer limit doesn't help.
+- **The fifth wait's rows can still fail in WebKit, and this unit doesn't repair them.** The feature proof [found two causes](../reviews/fab-menu-late-frames-1/feature-proof-claude.md), both on opening, and each has its issue:
+  - **#1305, a defect of the FAB menu:** when the release comes after the press's own motion has ended, WebKit starts no motion of the elevation. The architect's readings are in [checks/held-press.txt](checks/held-press.txt).
+  - **#1306, a defect of the rows:** they stop the motion at its `transitionrun`. When that event comes late, the motion has already ended, and nothing is left to stop.
+
+  That the three failures above had these causes is concluded from their readings. The button's events weren't read in them.
+
+- **Some runs in [checks/witnesses.txt](checks/witnesses.txt) are of code with 10 s for the fifth wait.** The file calls it the committed code, and it is that of `d58ed8344`. The code without that limit is the file's "V1". The table's runs of the whole file are of `d58ed8344` too. With the default limit back, the whole file passed in Chromium, 214 of 214, and wasn't run in WebKit and Firefox.
 - **Property 2 doesn't apply to the fifth wait's rows.** Their wait ends while the motion runs, and they don't read whether the layer is hidden.
 - **One early run failed and isn't explained.** It had the eleven rows repaired and the fifth wait not, and its output was cut before it named the row. The later runs of that code failed only in the fifth wait's rows.
 - **Not changed:** _should move the elevation when the pointer leaves the open button_ has a limit of 1 s of its own, by `setTimeout`. It passed in three runs with the pause after the pointer had left. It doesn't wait for the open or the closed state.
