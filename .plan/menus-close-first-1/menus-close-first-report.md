@@ -16,7 +16,7 @@ Written on 2026-12-29, on `material-x/menus-close-first-1`, for #1170 r10, #1225
 
 - **A FAB menu whose page stops each repeat of a held <kbd>Space</kbd>** ([readings](checks/held-space.txt), [probe](probes/held-space.browser.test.ts.txt)): `RD-196` property 7.2's second limit stands as it is written, in the three engines. When the page also clicks the item at the first `keydown`, the release presses the FAB once. The FAB menu has closed by then, so that press opens it again. Without that `click` the FAB gets none.
 - **Not read:** Safari itself, a screen reader, a closed shadow root.
-- **From the code, not run:** a closing `mx-menu` is drawn until its exit ends. When the element that opened it can't take the focus any more, the item can keep the focus for that time, as on `main`. The row for property 5.4 reads after the exit.
+- **From the code, not run:** a closing `mx-menu` is drawn until its exit ends. When the element that opened it can't take the focus any more, the item can keep the focus for that time, as on `main`. The row for property 5.4 reads after the exit. The feature proof read it since: the time is shorter, and [the next change](#after-the-feature-proof) lets no key activate the item in it.
 
 ## The rows that went or changed
 
@@ -76,3 +76,26 @@ Written on 2026-12-29, on `material-x/menus-close-first-1`, for #1170 r10, #1225
 | A closed `mx-menu` keeps its box | The disabled opener, and the second opening with nothing focused |
 
 **Two of the unit's rows were wrong at first.** Their capturing listener on the document was there before the menu opened, and heard the `click` that opens it. They passed on `main`'s source, which showed it. They are repaired, and fail there now.
+
+## After the feature proof
+
+Written on 2026-12-30, from `a6382b99c`, for [what the feature proof left](menus-close-first-plan.md#what-the-feature-proof-left), with #1225 at revision 4.
+
+- **proof-2, `RD-280` property 5.4 as amended:** `useMenuKeyboard.ts` calls an item's `click()` only while the menu is open. It still cancels the key of a closed menu, so the key does nothing at the button that has the focus again.
+- **proof-1, text:** `menu.mdx`, `fab-menu.mdx` and the JSDoc of both menus say that a `keydown` listener that calls an item's `click()` cancels the key, why, and what goes wrong otherwise. A probe in Chromium, which isn't kept, read the example of the FAB menu: `Enter` opens it again, and it stays closed when the listener cancels the key. The architect's [readings](checks/after-the-close.txt) have the one of `mx-menu`.
+- **proof-3, text:** the sentences on a dialog in `menu.mdx` and in the JSDoc of `mx-menu` speak of the default `popover="auto"`, and say what a menu with `popover="manual"` does. The comment in the page's code example says it too.
+- **proof-4:** a row for `mx-fab-menu` with a script's `click()`.
+- **Open:** item 5 of the plan's list, which waits for the repair of #1280.
+
+**New rows,** and the mutations that fail them ([output](checks/after-the-proof.txt)):
+
+| Row | Mutation | Engine |
+| --- | --- | --- |
+| `mx-menu`: one `click`, and the menu stays closed, by Enter and by Space when a `keydown` listener on the item clicks it (2) | No check that the menu is open | Chromium, WebKit |
+| The same, for Enter | A closed menu leaves the key | Chromium |
+| `mx-menu`: one `click` by a held Enter, with a button that is disabled by then | No check that the menu is open | WebKit alone. The row passes in Chromium with the mutation |
+| `mx-fab-menu`: closed, with focus on the FAB, when the listener of an item runs at a script's `click()` | The close in a microtask | Chromium |
+
+**Runs:** the menu and select tests, the FAB menu's behavior file and axe pass in Chromium: 1159 passed. `menu-closing.browser.test.ts` passes in WebKit too, because the held Enter shows its fault only there. Typecheck, lint and format pass. The legacy scan names the same three `click` listeners of tests as before.
+
+**Not run:** Firefox, for these rows, and the FAB menu's new row in WebKit.
