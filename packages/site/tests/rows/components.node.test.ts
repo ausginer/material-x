@@ -2902,15 +2902,15 @@ describe('#956: a component page that the _Components_ page leaves out', () => {
     expect(tiles[at]).toMatchObject({
       status: 'Available',
       tag: 'mx-scroll-field',
-      href: `${BASE}components/scroll-fields/`,
+      href: `${BASE}material-x/components/scroll-fields/`,
     });
     expect(
       ['previous', 'next'].map((name) =>
         attribute(byClass(document, name)[0]!, 'href'),
       ),
     ).toEqual([
-      `${BASE}components/radio-button/`,
-      `${BASE}components/sliders/`,
+      `${BASE}material-x/components/radio-button/`,
+      `${BASE}material-x/components/sliders/`,
     ]);
     expect(readHeader(document).links['storybook-link']).toBe(
       `${BASE}storybook/?path=/docs/selection-scroll-field--docs`,
@@ -4030,10 +4030,13 @@ describe('CS1: the status fact', () => {
   it("should say available on Scroll fields' spec page and link its component page, and give All buttons' no fact (#956)", async () => {
     await expect(readFact(SCROLL_FIELDS)).resolves.toEqual([
       'Available',
-      `${BASE}components/scroll-fields/`,
+      `${BASE}material-x/components/scroll-fields/`,
     ]);
     expect(
-      byClass(await readPage('spec/components/all-buttons'), 'fact-status'),
+      byClass(
+        await readPage('material-x/spec/components/all-buttons'),
+        'fact-status',
+      ),
     ).toEqual([]);
   });
 
@@ -4176,9 +4179,9 @@ describe('CG1: no jump, no flash, no runtime', () => {
 
   // The comparison above passes on a field that is empty in both states.
   for (const [path, fields] of [
-    ['components/', ['scroll: "40" at 0']],
+    ['material-x/components/', ['scroll: "40" at 0']],
     [
-      `${SCROLL_FIELDS}/`,
+      `${SCROLL_FIELDS_PATH}/`,
       ['scroll: "40" at 0', 'scroll: "40" at 0', 'input: 40'],
     ],
   ] as const) {
