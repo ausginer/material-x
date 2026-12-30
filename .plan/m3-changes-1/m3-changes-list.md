@@ -4,6 +4,8 @@
 
 Sizes are _small_, _medium_ and _large_, as on the work queue. They are estimates. `@ydinjs/material-x` isn't released yet, so a break costs its users nothing today.
 
+**The owner answered yes to all four [questions](#questions-for-the-owner) on 2026-12-30,** relayed by the coordinator. The recommendations of points 1 to 6 are adopted. The text below stays as he read it.
+
 ## In short
 
 | # | Change | What a user sees | Breaks the API | Size | Recommendation |
@@ -143,7 +145,7 @@ The project's token store is from 2026-12-01. Material's release of 2026-12-17 a
 
 ## Questions for the owner
 
-1. **Do the text fields take Material's new look, with its lighter edges at rest?** I recommend yes, with 12px corners and the focus ring.
-2. **Does the select change together with them, before Material publishes tokens for it?** I recommend yes.
-3. **Are the assist and the suggestion chip removed before the first release?** I recommend yes.
-4. **Do the filter and input chips, the bottom sheet's handle and the tabs follow Material as in points 3, 5 and 6?** I recommend yes.
+1. **Do the text fields take Material's new look, with its lighter edges at rest?** I recommend yes, with 12px corners and the focus ring. **Answered 2026-12-30: yes.** [#1300](https://github.com/ausginer/material-x/issues/1300) does it.
+2. **Does the select change together with them, before Material publishes tokens for it?** I recommend yes. **Answered 2026-12-30: yes.** #1300 does it, in the same unit.
+3. **Are the assist and the suggestion chip removed before the first release?** I recommend yes. **Answered 2026-12-30: yes.** [`repo:RD-287`](../decisions/RD-287.md) decides it, and [#1299](https://github.com/ausginer/material-x/issues/1299) does it.
+4. **Do the filter and input chips, the bottom sheet's handle and the tabs follow Material as in points 3, 5 and 6?** I recommend yes. **Answered 2026-12-30: yes.** The chips are `RD-287` and #1299, and the sheet's handle and the tabs are [#1301](https://github.com/ausginer/material-x/issues/1301).
