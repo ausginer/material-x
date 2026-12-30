@@ -53,13 +53,17 @@ const HOLD = Number(process.env['NEXT_ID_TEST_HOLD_MS'] ?? 0);
 
 type GitResult = Readonly<{ code: number; stdout: string; stderr: string }>;
 
-/** Runs `git` in this worktree, and resolves with its status and output. */
+/**
+ * Runs `git` in this worktree, and resolves with its status and output. The
+ * status is -1 when `git` didn't start or a signal stopped it. The output has no
+ * limit, because it grows with the number of branches.
+ */
 const git = async (args: readonly string[]): Promise<GitResult> =>
   await new Promise((done) => {
     execFile(
       'git',
       [...args],
-      { cwd: REPOSITORY, maxBuffer: 64 * 1024 * 1024 },
+      { cwd: REPOSITORY, maxBuffer: Infinity },
       (error, stdout, stderr) => {
         done({
           code:
@@ -67,7 +71,7 @@ const git = async (args: readonly string[]): Promise<GitResult> =>
               ? 0
               : typeof error.code === 'number'
                 ? error.code
-                : 1,
+                : -1,
           stdout,
           stderr,
         });
@@ -155,7 +159,7 @@ async function onRefs(
     ...pathspecs,
   ]);
 
-  if (code > 1) {
+  if (code !== 0 && code !== 1) {
     exit(1, `git grep failed, so nothing is reserved\n${stderr}`);
   }
 
@@ -270,12 +274,13 @@ if (HOLD > 0) {
   await delay(HOLD);
 }
 
-const highest = Math.max(
-  0,
+// Every branch repeats the family's numbers, so there are too many for the
+// arguments of one `Math.max` call.
+const highest = [
   ...refs,
   ...worktrees,
   ...inLedger(ledger, family!, scopeName!),
-);
+].reduce((left, right) => Math.max(left, right), 0);
 const address = `${scopeName!}:${family!}-${highest + 1}`;
 
 await appendFile(

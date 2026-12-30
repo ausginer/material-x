@@ -249,6 +249,56 @@ describe('next-id.sh', () => {
     expect(out).toBe('repo:RD-12\n');
   });
 
+  it('should hand out the next number of a family with 200,000 numbers (#1282)', async () => {
+    const { main } = await createFixture();
+    await git(main, ['switch', '-q', '-c', 'many']);
+    await commit(
+      main,
+      {
+        '.plan/00-index.md': Array.from(
+          { length: 200_000 },
+          (_, index) => `#### RD-${index + 1}\n`,
+        ).join(''),
+      },
+      'many',
+    );
+    await git(main, ['switch', '-q', 'main']);
+
+    const { out, err } = await run(main, ['repo:RD']);
+
+    expect({ out, err }).toEqual({ out: 'repo:RD-200001\n', err: '' });
+  }, 20_000);
+
+  it('should read the last branch when the headings of all branches exceed 64 MiB (#1282)', async () => {
+    const { main } = await createFixture();
+    await git(main, ['switch', '-q', '-c', 'long']);
+    await commit(
+      main,
+      { '.plan/decisions/RD-1.md': `#### RD-1 — ${'x'.repeat(2 ** 20)}\n` },
+      'long',
+    );
+    await git(main, [
+      'push',
+      '-q',
+      '.',
+      ...Array.from(
+        { length: 70 },
+        (_, index) => `HEAD:refs/heads/long-${index}`,
+      ),
+    ]);
+    await git(main, ['switch', '-q', '-c', 'z-last', 'main']);
+    await commit(
+      main,
+      { '.plan/decisions/RD-15.md': '#### RD-15 — Last\n' },
+      'RD-15',
+    );
+    await git(main, ['switch', '-q', 'main']);
+
+    const { out } = await run(main, ['repo:RD']);
+
+    expect(out).toBe('repo:RD-16\n');
+  }, 20_000);
+
   it('should read a number that is only in the ledger', async () => {
     const { main } = await createFixture();
     const common = (
@@ -388,6 +438,26 @@ describe('next-id.sh', () => {
     const { code, out } = await run(main, ['repo:RD']);
 
     expect({ code, out }).toEqual({ code: 0, out: 'repo:RD-2\n' });
+  });
+
+  it('should reserve nothing when git is stopped while it reads the branches (#1282)', async () => {
+    const { base, main } = await createFixture();
+    const bin = join(base, 'bin');
+    await mkdir(bin);
+    await writeFile(
+      join(bin, 'git'),
+      `#!/bin/sh\nif [ "$1" = grep ]; then kill -KILL $$; fi\nPATH='${process.env['PATH']!}' exec git "$@"\n`,
+      { mode: 0o755 },
+    );
+
+    const { code, out, err } = await run(main, ['repo:RD'], {
+      PATH: `${bin}:${process.env['PATH']!}`,
+    });
+
+    expect(code).toBe(1);
+    expect(out).toBe('');
+    expect(err).toContain('git grep failed, so nothing is reserved');
+    expect(await ledger(main)).toBe('');
   });
 
   describe('refusals', () => {
