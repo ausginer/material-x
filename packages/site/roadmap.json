@@ -73,13 +73,6 @@
     "icon": "tune"
   },
   {
-    "issue": 685,
-    "title": "Link chips",
-    "summary": "Assist and suggestion chips that are links.",
-    "page": "components/chips",
-    "icon": "link"
-  },
-  {
     "issue": 418,
     "title": "A select drawn as a text field",
     "summary": "A select that looks like a text field, with an optional filter.",
@@ -122,7 +115,7 @@
   {
     "issue": 681,
     "title": "Chips",
-    "summary": "Assist, filter, input and suggestion chips, and a set to hold them.",
+    "summary": "Filter and input chips, and a set to hold them.",
     "page": "components/chips",
     "icon": "label"
   },

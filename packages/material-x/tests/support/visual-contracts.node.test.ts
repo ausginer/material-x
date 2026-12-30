@@ -293,67 +293,59 @@ describe('resolveTokenContract', () => {
     });
   });
 
-  it.each(['assist-chip', 'suggestion-chip', 'filter-chip', 'input-chip'])(
-    "should resolve the %s's corners at rest",
+  it.each(['filter-chip', 'input-chip'])(
+    "should resolve the %s's corners at rest and pressed",
     async (contract) => {
       const result = await resolveTokenContract({
         contract,
         state: 'default',
-        tokens: ['container.shape'],
+        tokens: ['container.shape', 'container.shape.pressed'],
       });
 
-      expect(result.values['container.shape']).toBe('8px');
-    },
-  );
-
-  it("should resolve the flat chip's elevation", async () => {
-    const result = await resolveTokenContract({
-      contract: 'assist-chip',
-      state: 'default',
-      tokens: ['container.elevation'],
-    });
-
-    expect(result.values['container.elevation']).toBe('0');
-  });
-
-  it.each(
-    [
-      'assist-chip.elevated',
-      'suggestion-chip.elevated',
-      'filter-chip.elevated',
-    ].flatMap((contract) =>
-      [
-        ['default', '1'],
-        ['hovered', '3'],
-        ['focused', '1'],
-        ['pressed', '1'],
-        ['disabled', '0'],
-      ].flatMap(([state, level]) => [
-        [contract, state!, level!],
-        [contract, `selected.${state!}`, level!],
-      ]),
-    ),
-  )(
-    "should resolve the %s's elevated elevation in the %s state",
-    async (contract, state, level) => {
-      const result = await resolveTokenContract({
-        contract,
-        state,
-        tokens: ['elevated.container.elevation'],
+      expect(result.values).toEqual({
+        'container.shape': '12px',
+        'container.shape.pressed': '8px',
       });
-
-      expect(result.values['elevated.container.elevation']).toBe(level);
     },
   );
 
   it.each([
-    'assist-chip.elevated',
-    'suggestion-chip.elevated',
-    'filter-chip.elevated',
-  ])("should leave the flat chip's tokens out of the %s", async (contract) => {
+    ...[
+      ['default', '0'],
+      ['hovered', '1'],
+      ['pressed', '0'],
+      ['disabled', '0'],
+    ].flatMap(([state, level]) => [
+      ['filter-chip', state!, level!],
+      ['filter-chip', `selected.${state!}`, level!],
+      ['input-chip', state!, level!],
+    ]),
+    ...[
+      ['default', '1'],
+      ['hovered', '3'],
+      ['pressed', '1'],
+      ['disabled', '0'],
+    ].flatMap(([state, level]) => [
+      ['filter-chip.elevated', state!, level!],
+      ['filter-chip.elevated', `selected.${state!}`, level!],
+    ]),
+  ])(
+    "should resolve the %s's elevation in the %s state",
+    async (contract, state, level) => {
+      const result = await resolveTokenContract({
+        contract,
+        state,
+        tokens: ['container.elevation'],
+      });
+
+      expect(result.values['container.elevation']).toBe(level);
+    },
+  );
+
+  it("should leave the flat chip's tokens out of the filter-chip.elevated", async () => {
     await expect(
       resolveTokenContract({
-        contract,
+        contract: 'filter-chip.elevated',
         state: 'default',
         tokens: ['label-text.color'],
       }),

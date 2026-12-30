@@ -9,7 +9,7 @@ import '../../src/button/split-button.ts';
 import '../../src/button/switch-button.ts';
 import '../../src/button/switch-icon-button.ts';
 import '../../src/card/card.ts';
-import '../../src/chip/assist-chip.ts';
+import '../../src/chip/filter-chip.ts';
 import '../../src/chip/input-chip.ts';
 import '../../src/checkbox/checkbox.ts';
 import '../../src/fab/fab.ts';
@@ -341,8 +341,8 @@ describe.skipIf(server.browser === 'webkit')(
         ['mx-button', '', 'icon'],
         ['mx-button', 'disabled', 'icon'],
         ['mx-switch-button', 'checked', 'icon'],
-        ['mx-assist-chip', '', 'icon'],
-        ['mx-assist-chip', 'disabled', 'icon'],
+        ['mx-filter-chip', '', 'icon'],
+        ['mx-filter-chip', 'disabled', 'icon'],
         ['mx-input-chip', '', 'icon'],
       ])(
         'should paint it in %s %s in the color of an mx-icon there',

@@ -1,8 +1,9 @@
 /**
  * `repo:RD-164` properties 5, 8 and 10, over the built package: the names that
- * the list's, the shared press's and the FAB's (#1177) runtime modules register
- * are those that the sheets use, after the build renames them; no name is registered by two
- * modules; and the public surface has no press timing.
+ * the list's, the shared press's, the FAB's (#1177) and the chips'
+ * (`repo:RD-287`) runtime modules register are those that the sheets use, after
+ * the build renames them; no name is registered by two modules; and the public
+ * surface has no press timing.
  */
 import { glob, readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
@@ -49,6 +50,11 @@ describe('repo:RD-164 properties 5 and 8: the registered names', () => {
       'src/fab/unfold.runtime.ts',
       'fab/unfold.runtime.js',
       ['fab/styles/extended/main.css.js'],
+    ],
+    [
+      'src/chip/press.runtime.ts',
+      'chip/press.runtime.js',
+      ['chip/styles/filter/main.css.js', 'chip/styles/input/main.css.js'],
     ],
   ])(
     'should register in %s the names that the built sheets use',

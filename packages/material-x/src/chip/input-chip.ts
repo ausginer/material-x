@@ -25,8 +25,12 @@ import type {
 } from '@ydinjs/core/traits/disableable.js';
 import { toggleState } from '@ydinjs/core/utils/DOM.js';
 import type { EmptyObject } from 'type-fest';
+import { usePress } from '../core/animations/press/press.ts';
 import { useRipple } from '../core/animations/ripple/ripple.ts';
 import { useHasSlottedPolyfill } from '../core/polyfills/has-slotted.ts';
+import elevationStyles from '../core/styles/elevation/elevation.css.ts' with { type: 'css' };
+import '../core/styles/elevation/elevation.runtime.ts';
+import hostBoxStyles from '../core/styles/elevation/host-box.css.ts' with { type: 'css' };
 import pressTargetStyles from '../core/styles/press-target/press-target.css.ts' with { type: 'css' };
 import {
   type FocusForwarding,
@@ -38,6 +42,7 @@ import { useButtonARIA } from './hooks/useButtonARIA.ts';
 import { useChipActions } from './hooks/useChipActions.ts';
 import { useTabStops } from './hooks/useTabStops.ts';
 import inputChipTemplate from './input-chip.tpl.html' with { type: 'html' };
+import './press.runtime.ts';
 import inputStyles from './styles/input/main.css.ts' with { type: 'css' };
 
 @trait
@@ -77,6 +82,9 @@ const InputChipConstructor: Composed<
  * The arrow keys move between the two buttons, mirrored in right-to-left
  * text.
  *
+ * A press on the primary button moves the chip's corners. A press on the
+ * remove button doesn't, and a remove-only chip's corners never move.
+ *
  * An `aria-label` or `aria-labelledby` on the chip names the primary button.
  * An `aria-describedby` on it, or the text of a tooltip around it, describes
  * the primary button, or the remove button with `removeonly`.
@@ -113,7 +121,7 @@ export default class InputChip extends InputChipConstructor {
       this,
       [inputChipTemplate],
       {},
-      [pressTargetStyles, inputStyles],
+      [elevationStyles, hostBoxStyles, pressTargetStyles, inputStyles],
       { delegatesFocus: true },
     );
     const primary = root.querySelector<HTMLButtonElement>('.primary')!;
@@ -126,12 +134,17 @@ export default class InputChip extends InputChipConstructor {
     useFocusForwarding(this, primary);
     useRipple(this, root.querySelector<HTMLElement>('.ripple')!, this, primary);
     useHasSlottedPolyfill(this, root.querySelectorAll('slot[name]'));
+    const press = usePress(this, this, primary, () => this.disabled);
 
     useAttributes(this, {
       disabled: via(Bool, (_, disabled) => {
         toggleState(innards, 'disabled', disabled);
         primary.disabled = disabled;
         remove.disabled = disabled;
+
+        if (disabled) {
+          press.end();
+        }
       }),
       removelabel: transfer(remove, 'aria-label'),
       removeonly: via(Bool, (_, removeOnly) => {

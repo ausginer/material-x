@@ -6,13 +6,12 @@
 import { internals } from '@ydinjs/core/element.js';
 import { afterEach, describe, expect, it } from 'vitest';
 import { commands, server, userEvent } from 'vitest/browser';
-import '../../src/chip/assist-chip.ts';
+import '../../src/button/button.ts';
 import '../../src/chip/chip-set.ts';
 import type ChipSet from '../../src/chip/chip-set.ts';
 import '../../src/chip/filter-chip.ts';
 import type FilterChip from '../../src/chip/filter-chip.ts';
 import '../../src/chip/input-chip.ts';
-import '../../src/chip/suggestion-chip.ts';
 import '../../src/dialog/dialog.ts';
 import { clickCentre, nextFrame, slotChanged } from '../browser.ts';
 import { SHIFT_TAB, TAB } from '../focus-indicator.ts';
@@ -79,32 +78,32 @@ async function focusAfter(keys: readonly string[]): Promise<Element[]> {
 
 /**
  * The fixture of `repo:RD-154`'s keyboard rows: a filter chip, an input chip,
- * a disabled assist chip and a suggestion chip.
+ * a disabled filter chip and a last filter chip.
  */
 const KEYBOARD_CHIPS = `
   <mx-filter-chip>Filter</mx-filter-chip>
   <mx-input-chip removelabel="Remove Input">Input</mx-input-chip>
-  <mx-assist-chip disabled>Assist</mx-assist-chip>
-  <mx-suggestion-chip>Suggestion</mx-suggestion-chip>
+  <mx-filter-chip disabled>Disabled</mx-filter-chip>
+  <mx-filter-chip>Last</mx-filter-chip>
 `;
 
 async function createKeyboardSet(attributes = '') {
   const set = await createSet(KEYBOARD_CHIPS, attributes);
-  const [filter, input, , suggestion] = [...set.children] as HTMLElement[];
+  const [filter, input, , last] = [...set.children] as HTMLElement[];
 
   return {
     set,
     filter: buttonOf(filter!),
     primary: buttonOf(input!),
     remove: removeButtonOf(input!),
-    suggestion: buttonOf(suggestion!),
-    chips: { filter: filter!, input: input!, suggestion: suggestion! },
+    last: buttonOf(last!),
+    chips: { filter: filter!, input: input!, last: last! },
   };
 }
 
 describe('mx-chip-set role and the page', () => {
   it('should have the role toolbar through its internals', async () => {
-    const set = await createSet('<mx-assist-chip>Assist</mx-assist-chip>');
+    const set = await createSet('<mx-filter-chip>Filter</mx-filter-chip>');
 
     expect([internals(set).role, set.getAttribute('role')]).toEqual([
       'toolbar',
@@ -113,7 +112,7 @@ describe('mx-chip-set role and the page', () => {
   });
 
   it("should keep the page's aria-label on its host", async () => {
-    const set = await createSet('<mx-assist-chip>Assist</mx-assist-chip>');
+    const set = await createSet('<mx-filter-chip>Filter</mx-filter-chip>');
 
     expect(set.ariaLabel).toBe('Chips');
   });
@@ -122,7 +121,7 @@ describe('mx-chip-set role and the page', () => {
     const set = await createSet(
       Array.from(
         { length: 6 },
-        (_, index) => `<mx-assist-chip>Chip ${index}</mx-assist-chip>`,
+        (_, index) => `<mx-filter-chip>Chip ${index}</mx-filter-chip>`,
       ).join(''),
       'style="inline-size: 200px; flex-wrap: nowrap; overflow-x: auto"',
     );
@@ -156,7 +155,7 @@ describe('mx-chip-set keyboard', () => {
   ])(
     "should move forward through the chips' actions and wrap in %s with %s",
     async (dir, key) => {
-      const { filter, primary, remove, suggestion } = await createKeyboardSet(
+      const { filter, primary, remove, last } = await createKeyboardSet(
         `dir="${dir}"`,
       );
 
@@ -165,7 +164,7 @@ describe('mx-chip-set keyboard', () => {
       expect(await focusAfter(Array(4).fill(`{${key}}`))).toEqual([
         primary,
         remove,
-        suggestion,
+        last,
         filter,
       ]);
     },
@@ -177,14 +176,14 @@ describe('mx-chip-set keyboard', () => {
   ])(
     "should move backward through the chips' actions and wrap in %s with %s, landing on the input chip's remove button",
     async (dir, key) => {
-      const { filter, primary, remove, suggestion } = await createKeyboardSet(
+      const { filter, primary, remove, last } = await createKeyboardSet(
         `dir="${dir}"`,
       );
 
       filter.focus();
 
       expect(await focusAfter(Array(4).fill(`{${key}}`))).toEqual([
-        suggestion,
+        last,
         remove,
         primary,
         filter,
@@ -195,12 +194,12 @@ describe('mx-chip-set keyboard', () => {
   // The set reads the direction of an arrow before the roving controller moves
   // focus, so the first arrow of a new direction already lands by it.
   it('should enter an input chip at its remove button by the first ArrowLeft after an ArrowRight', async () => {
-    const { remove, suggestion } = await createKeyboardSet();
+    const { remove, last } = await createKeyboardSet();
 
     remove.focus();
 
     expect(await focusAfter(['{ArrowRight}', '{ArrowLeft}'])).toEqual([
-      suggestion,
+      last,
       remove,
     ]);
   });
@@ -229,11 +228,11 @@ describe('mx-chip-set keyboard', () => {
   });
 
   it('should move to the last and the first chip with End and Home', async () => {
-    const { filter, primary, suggestion } = await createKeyboardSet();
+    const { filter, primary, last } = await createKeyboardSet();
 
     primary.focus();
 
-    expect(await focusAfter(['{End}', '{Home}'])).toEqual([suggestion, filter]);
+    expect(await focusAfter(['{End}', '{Home}'])).toEqual([last, filter]);
   });
 
   it.each(['ArrowUp', 'ArrowDown'])(
@@ -248,7 +247,7 @@ describe('mx-chip-set keyboard', () => {
   );
 
   it.each([
-    ['the suggestion chip', ['{End}'], 'suggestion'],
+    ['the last chip', ['{End}'], 'last'],
     [
       "the input chip's remove button",
       ['{ArrowRight}', '{ArrowRight}'],
@@ -256,7 +255,7 @@ describe('mx-chip-set keyboard', () => {
     ],
   ] as const)(
     'should enter at the chip that had focus last by Shift+Tab: %s',
-    async (_, keys, last) => {
+    async (_, keys, to) => {
       const fixture = await createKeyboardSet();
 
       fixture.filter.focus();
@@ -265,7 +264,7 @@ describe('mx-chip-set keyboard', () => {
       const left = focused();
       await userEvent.keyboard(`{Shift>}${TAB}{/Shift}`);
 
-      expect([left, focused()]).toEqual([pageButton('after'), fixture[last]]);
+      expect([left, focused()]).toEqual([pageButton('after'), fixture[to]]);
     },
   );
 
@@ -281,12 +280,52 @@ describe('mx-chip-set keyboard', () => {
 
   it('should skip a chip with hidden', async () => {
     const { filter, remove, chips } = await createKeyboardSet();
-    chips.suggestion.hidden = true;
+    chips.last.hidden = true;
     await nextFrame();
 
     remove.focus();
 
     expect(await focusAfter(['{ArrowRight}'])).toEqual([filter]);
+  });
+});
+
+describe('mx-chip-set with a button', () => {
+  // A button is no item of the set (`repo:RD-287` property 2).
+  async function createWithButton() {
+    const set = await createSet(`
+      <mx-filter-chip>First</mx-filter-chip>
+      <mx-button size="xsmall" shape="square" color="outlined">Button</mx-button>
+      <mx-filter-chip>Last</mx-filter-chip>
+    `);
+    const [first, button, last] = [...set.children] as HTMLElement[];
+
+    return {
+      first: buttonOf(first!),
+      button: buttonOf(button!),
+      last: buttonOf(last!),
+    };
+  }
+
+  it('should pass the button by with the arrow keys', async () => {
+    const { first, last } = await createWithButton();
+
+    first.focus();
+
+    expect(
+      await focusAfter(['{ArrowRight}', '{ArrowRight}', '{ArrowLeft}']),
+    ).toEqual([last, first, last]);
+  });
+
+  it('should reach the button by Tab as a stop of its own', async () => {
+    const { first, button } = await createWithButton();
+
+    pageButton('before').focus();
+
+    expect(await focusAfter([TAB, TAB, TAB])).toEqual([
+      first,
+      button,
+      pageButton('after'),
+    ]);
   });
 });
 

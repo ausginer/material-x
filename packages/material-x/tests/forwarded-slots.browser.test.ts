@@ -6,10 +6,8 @@
 import { internals } from '@ydinjs/core/element.js';
 import { describe, expect, it } from 'vitest';
 import { commands, server } from 'vitest/browser';
-import '../src/chip/assist-chip.ts';
 import '../src/chip/filter-chip.ts';
 import '../src/chip/input-chip.ts';
-import '../src/chip/suggestion-chip.ts';
 import '../src/dialog/dialog.ts';
 import '../src/list/list-button-item.ts';
 import '../src/list/list-item.ts';
@@ -56,7 +54,6 @@ const ITEM_SLOTS = [
 
 /** Each element that marks its slots, with the slots that it marks. */
 const MARKED = [
-  ['mx-assist-chip', ['icon']],
   ['mx-dialog', ['actions', 'close', DEFAULT, 'headline', 'icon']],
   ['mx-filter-chip', ['icon']],
   ['mx-input-chip', ['avatar', 'icon']],
@@ -74,7 +71,6 @@ const MARKED = [
   ['mx-select', [DEFAULT, 'label', 'lead', 'support']],
   ['mx-side-sheet', ['actions', 'back', 'close', DEFAULT, 'headline']],
   ['mx-snackbar', ['action', 'close', DEFAULT]],
-  ['mx-suggestion-chip', ['icon']],
   ['mx-switch', ['selected-icon', 'unselected-icon']],
   ['mx-tab', ['badge', DEFAULT, 'icon']],
   ['mx-text-field', FIELD_SLOTS],

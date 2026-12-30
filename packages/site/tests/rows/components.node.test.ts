@@ -3433,6 +3433,11 @@ const secondRadio: InstancePress = {
 const CHECKED = '<mx-checkbox tabindex="0" checked>';
 const UNCHECKED = '<mx-checkbox tabindex="0">';
 
+const FILTER_CHIP = `<mx-filter-chip>
+    <mx-icon`;
+const SELECTED_FILTER_CHIP = `<mx-filter-chip selected>
+    <mx-icon`;
+
 const INSTANCE_PRESSES: Readonly<Record<string, readonly InstancePress[]>> = {
   checkbox: [
     { press: pressOn('mx-checkbox'), changes: [[CHECKED, UNCHECKED]] },
@@ -3442,6 +3447,24 @@ const INSTANCE_PRESSES: Readonly<Record<string, readonly InstancePress[]>> = {
       changes: [[CHECKED, '<mx-checkbox tabindex="0" checked indeterminate>']],
     },
     { press: pressOn('mx-checkbox'), changes: [[CHECKED, UNCHECKED]] },
+  ],
+  chips: [
+    {
+      press: pressOn('mx-filter-chip'),
+      changes: [[FILTER_CHIP, SELECTED_FILTER_CHIP]],
+    },
+    { press: pressOn('mx-filter-chip'), changes: [] },
+    {
+      press: pressControl('selected'),
+      changes: [[FILTER_CHIP, SELECTED_FILTER_CHIP]],
+    },
+    {
+      press: pressOn('mx-filter-chip', 1),
+      changes: [
+        [FILTER_CHIP, SELECTED_FILTER_CHIP],
+        ['<mx-filter-chip>Places', '<mx-filter-chip selected>Places'],
+      ],
+    },
   ],
   switch: [
     {
@@ -3578,6 +3601,44 @@ describe("CC14: the instance's state", () => {
       }
     });
   }
+
+  it('should select a filter chip in the pressed variant instance alone', async () => {
+    const page = await openComponents(1280, { path: 'components/chips/' });
+    const readSelected = () =>
+      page.evaluate(() =>
+        [
+          ...document.querySelectorAll(
+            '.playground-instance, .variant-instance',
+          ),
+        ].map((instance) =>
+          [...instance.querySelectorAll('mx-filter-chip')].map((chip) =>
+            chip.hasAttribute('selected'),
+          ),
+        ),
+      );
+
+    try {
+      const before = await readSelected();
+      expect(before.length).toBeGreaterThan(2);
+
+      await page.locator('.section-bar mx-link-tab[href="#variants"]').click();
+      await page
+        .locator('.variant-instance')
+        .nth(1)
+        .locator('mx-filter-chip')
+        .nth(1)
+        .click();
+      await expect(readSelected()).resolves.toEqual(
+        before.map((chips, instance) =>
+          chips.map((selected, at) =>
+            instance === 2 && at === 1 ? !selected : selected,
+          ),
+        ),
+      );
+    } finally {
+      await page.context().close();
+    }
+  });
 
   it("should show the pressed tab's panel, and select in the pressed variant instance alone", async () => {
     const page = await openComponents(1280, { path: 'components/tabs/' });

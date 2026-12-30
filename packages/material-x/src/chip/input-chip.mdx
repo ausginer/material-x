@@ -57,8 +57,7 @@ export const removeOnlySnippet = `<mx-chip-set aria-label="Tags">
 
 ## When not to use
 
-- An action. Use `mx-assist-chip`, or `mx-button` for a final or main action: chips aren't buttons.
-- A suggestion that the product generates. Use `mx-suggestion-chip`.
+- An action, or a suggestion that the product generates. Use a button, for example `<mx-button size="xsmall" shape="square" color="outlined">`, with `color="elevated"` on an image or a dynamic background. For a link, use `mx-link-button` with the same attributes. Material's advice is buttons for the primary choices of a page, and chips for secondary ones.
 - Turning a filter on and off. Use `mx-filter-chip`.
 
 ## Quick start
@@ -139,9 +138,11 @@ Use the live example below to inspect interaction states:
 
 The chip's host is its box and draws its container, around both buttons.
 
+The chip's corners are 12 px, or half of its height with an avatar. A press on the primary button moves them to 8 px, and they move back when it ends. A press by `Space` moves them too, and one by `Enter` doesn't. A press on the remove button doesn't move them, so a remove-only chip's corners never move. With the reduced-motion setting, the corners change at once.
+
 ## Theming
 
-- The chip draws Material's input chip tokens. An input chip is flat, and has no `elevated`.
+- The chip draws Material's tokens for chips, `md.comp.chips`. An input chip is flat, and has no `elevated`.
 - Works with the global Storybook light/dark theme toggle. <ThemeToggleLink>{THEME_TOGGLE_LABEL}</ThemeToggleLink>
 
 ## API reference
@@ -154,7 +155,7 @@ The chip's host is its box and draws its container, around both buttons.
 - Material 3 guidelines: [https://m3.material.io/components/chips/guidelines](https://m3.material.io/components/chips/guidelines)
 - Deltas:
   - The page removes the chip, and the page announces the removal.
-  - The chip's corners are 8 px in every state, as the page's figures draw them.
+  - Where Material's figures and tokens differ, the chip draws the tokens. No figure draws the shadow of a hovered chip.
   - No selected state, no editing, no dragged state, and no chips inside a text field.
 
 ## Changelog / stability
