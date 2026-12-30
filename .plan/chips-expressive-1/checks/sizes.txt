@@ -1,0 +1,28 @@
+size-limit in Brotli bytes, at c5ceda535 and with the source of this unit.
+Every entry whose reading changed is named: the names that the build shortens
+are shared, so other entries move by a few bytes.
+
+badge/badge                                1665   1653
+bottom-sheet/bottom-sheet                  6694   6701
+button/button                              8198   8179
+button/icon-button                         8527   8536
+button/link-button                         8163   8129
+button/link-icon-button                    8642   8633
+button/switch-button                       8718   8723
+button/switch-icon-button                  9206   9273
+button/split-button                       12027  12019
+button-group/button-group                  4558   4581
+button-group/connected-button-group        5951   5953
+card/link-card                             4161   4155
+card/button-card                           4064   4066
+carousel/carousel                          7395   7386
+carousel/carousel-item                     3462   3467
+carousel/carousel-button-item              6229   6230
+carousel/carousel-link-item                6466   6463
+checkbox/checkbox                          5663   5678
+chip/assist-chip                           4952   gone
+chip/chip-set                              4291   2879
+chip/filter-chip                           5494   7117
+chip/input-chip                            6037   7473
+chip/suggestion-chip                       4967   gone
+complete                                  68332  68038
