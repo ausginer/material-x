@@ -174,7 +174,7 @@ export default {
         fails: [
           {
             file: EXAMPLES,
-            row: "should report a js block's name without a type",
+            row: 'should report the name without a type',
           },
         ],
       },
