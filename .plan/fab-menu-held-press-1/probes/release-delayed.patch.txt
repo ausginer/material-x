@@ -2,8 +2,7 @@ diff --git a/packages/material-x/tests/fab-menu/fab-menu.browser.test.ts b/packa
 index 235f0435d..461761c30 100644
 --- a/packages/material-x/tests/fab-menu/fab-menu.browser.test.ts
 +++ b/packages/material-x/tests/fab-menu/fab-menu.browser.test.ts
-@@ -146,6 +146,12 @@ const WAYS: ReadonlyArray<
-   ],
+@@ -147,4 +147,10 @@ const WAYS: ReadonlyArray<
  ];
 
 +let requests = 0;
@@ -14,25 +13,19 @@ index 235f0435d..461761c30 100644
 +
  afterEach(() => {
    document.documentElement.removeAttribute('dir');
- });
-@@ -1874,6 +1880,7 @@ describe('mx-fab-menu motion', () => {
-           // the release starts another one with the motion of the size.
+@@ -1875,4 +1881,5 @@ describe('mx-fab-menu motion', () => {
            await expect.poll(() => levelOf(parts)).toBeLessThan(7);
            holdStarts(parts);
 +          await lastInput();
            await commands.pointerRelease();
          },
-       ],
-@@ -1886,6 +1893,7 @@ describe('mx-fab-menu motion', () => {
-           holdStarts(parts);
+@@ -1887,4 +1894,5 @@ describe('mx-fab-menu motion', () => {
            await commands.pointerPress(...pointOn(parts));
            await commands.pointerRelease();
 +          await lastInput();
            await hoverAway();
          },
-       ],
-@@ -1893,13 +1901,14 @@ describe('mx-fab-menu motion', () => {
-
+@@ -1894,11 +1902,12 @@ describe('mx-fab-menu motion', () => {
      it.each(
        ORDERS.flatMap(([order, rest, act]) =>
 -        (['large', 'regular'] as const).map(
