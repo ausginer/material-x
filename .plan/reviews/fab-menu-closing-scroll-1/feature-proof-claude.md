@@ -124,3 +124,16 @@ The runs are in parts 12 to 17 of [checks/proof.txt](checks/proof.txt).
 - The other ways to close in Chromium and Firefox after the repair. Part 6 read them before it.
 - A full run of `verify` in Firefox and WebKit.
 - A quiet machine: the load was 16 to 38 on 12 cores.
+
+## Recheck after the merge of `main`
+
+By the reviewer, on the coordinator's task, 2026-12-30. **Read at** `44634c233`, against `main` at `3e21ccba5`. **Subject:** the merge `3adf650f2` and the repair of `reviewer-3`, `44634c233`, by _The closure_ in the [ruling](../../fab-menu-closing-scroll-1/feature-proof-ruling.md).
+
+**Verdict: the merge adds nothing to the unit, `reviewer-3` is repaired, and there is no new finding.**
+
+- **The diff.** `3e21ccba5..3adf650f2` equals `6811d5632..ea6e98463`, but for the closure's own section in the ruling, which `552acc0a1` added after `ea6e98463`. Against `6811d5632..552acc0a1`, only one index line and three hunk headers differ, all of `fab-menu.browser.test.ts`.
+- **The conflict.** The merge made again has one, on the comment in `useOpenPart.ts`, and its resolution is this unit's text.
+- **`reviewer-3`.** `44634c233` removes the two sentences and nothing else.
+- **The comments.** The `comments` agent read `3adf650f2..44634c233`, which changes `fab-menu.browser.test.ts` alone, and read that file not whole. No findings. Its growth report: _"No JSDoc of an exported declaration or its member changed."_
+- **`verify`** passes on `44634c233`, in [run 52861478040](https://github.com/ausginer/material-x/actions/runs/52861478040), where Firefox and WebKit are skipped.
+- **Not run:** any engine or mutation, as the ruling says. #1318 r3 isn't read, because the issue is still at revision 2.
