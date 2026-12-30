@@ -1,0 +1,5 @@
+The pictures at zoom 1, main's source at f22b69630 against the repaired source, 2026-12-28: every byte of each picture, the page's scroll size, and the opacity of each label. 144 states of mx-linear-progress-indicator: both directions, flat and wavy, seven values and five times without a value, at three widths and block offsets, two of them fractional. 30 of mx-carousel: both directions, three widths, five scroll positions, the three kinds of item. Probe ../probes/zoom-one.browser.test.ts.txt, run in packages/material-x/tests.
+
+chromium: 174 states, 0 changed
+firefox: 174 states, 0 changed
+webkit: 174 states, 0 changed

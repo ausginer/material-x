@@ -1,0 +1,13 @@
+
+import { readFileSync } from 'node:fs'; import { brotliCompressSync as b } from 'node:zlib';
+const css = readFileSync('/tmp/claude-1000/s/669940877913/scratchpad/dist-head/theme.css','utf8'), base = readFileSync('/tmp/claude-1000/s/669940877913/scratchpad/dist-base/theme.css','utf8');
+const same = ['error','on-error','error-container','on-error-container','shadow','scrim'];
+const strip = css.split('\n').map((l) => l.startsWith('[data-project') ? same.reduce((s, r) => s.replace(new RegExp('--md-sys-color-' + r + ':light-dark\\([^)]*\\);?'), ''), l) : l).join('\n');
+const one = css.split('\n').filter((l) => !l.startsWith('[data-project')).join('\n');
+const f = (n, s) => console.log(n, s.length, 'brotli', b(s).length);
+f('theme.css base', base); f('theme.css head', css); f('head, material-x alone', one); f('head, without the 6 equal roles in the 3 packages', strip);
+f('schemes.json base', readFileSync('/tmp/claude-1000/s/669940877913/scratchpad/dist-base/schemes.json','utf8')); f('schemes.json head', readFileSync('/tmp/claude-1000/s/669940877913/scratchpad/dist-head/schemes.json','utf8'));
+const d = JSON.parse(readFileSync('/tmp/claude-1000/s/669940877913/scratchpad/dist-head/schemes.json','utf8')); const e = JSON.stringify({ version: d.version, seed: 'blue', variant: 'vibrant', colors: Object.fromEntries(['material-x','box-quad','drag','core'].map((p) => [p, Object.fromEntries(d.roles.map((r, i) => [r, d.schemes[p + '/blue/vibrant'][i]]))])) }); console.log('entry characters', e.length);
+const html = readFileSync('/tmp/claude-1000/s/669940877913/scratchpad/dist-head/components/index.html','utf8'), hb = readFileSync('/tmp/claude-1000/s/669940877913/scratchpad/dist-base/components/index.html','utf8'); f('components head', html); f('components base', hb);
+const lines = (s) => new Map(s.split(/[;{}]/).map((x) => x.trim()).filter((x) => x.startsWith('--')).map((x) => x.split(/:\s*/).slice(0, 1).concat(x.replace(/^[^:]*:\s*/, '').replace(/,\s+/g, ','))));
+const A = lines(base), B = lines(one); console.log('material-x default declarations', A.size, B.size, 'different', [...A].filter(([k, v]) => B.get(k) !== v).length);

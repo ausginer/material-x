@@ -1,0 +1,12 @@
+import {pw,engines} from './lib.mjs';import fs from 'node:fs';import path from 'node:path';
+// The site's built pages with scripts off, so each element is the serialized form before its upgrade, under a zoom of <main>.
+const dist='<worktree>/packages/site/dist';const types={'.html':'text/html','.css':'text/css','.js':'text/javascript','.svg':'image/svg+xml','.woff2':'font/woff2'};
+for(const n of engines){const b=await pw[n].launch();const cx=await b.newContext({javaScriptEnabled:false,viewport:{width:1280,height:900}});const p=await cx.newPage();
+ await p.route('**/*',r=>{const u=new URL(r.request().url());let f=dist+u.pathname.replace(/^\/material-x/,'');if(f.endsWith('/'))f+='index.html';if(!fs.existsSync(f))return r.fulfill({status:404,body:''});return r.fulfill({body:fs.readFileSync(f),contentType:types[path.extname(f)]??'application/octet-stream'})});
+ for(const page of ['carousel','progress-indicators']){await p.goto('http://site.test/material-x/components/'+page+'/');
+  for(const z of [1,1.25,0.8]){console.log(n,page,z,await p.evaluate(z=>{const px=s=>s.replace(/-?[\d.]+px/g,q=>Math.round(parseFloat(q))+'');const out={upgraded:!!customElements.get('mx-carousel')||!!customElements.get('mx-linear-progress-indicator')};
+   const items=[...document.querySelectorAll('mx-carousel-item,mx-carousel-button-item,mx-carousel-link-item')];const pis=[...document.querySelectorAll('mx-linear-progress-indicator')];
+   for(const e of [...items.map(i=>i.closest('mx-carousel')),...pis]){e.parentElement.style.zoom=z}
+   out.labels=items.slice(0,8).map(e=>e.shadowRoot?(+getComputedStyle(e.shadowRoot.querySelector('.label')).opacity).toFixed(2):'none').join();
+   out.indicators=pis.slice(0,6).map(e=>e.shadowRoot?Math.round(e.getBoundingClientRect().width/z)+' '+px(getComputedStyle(e.shadowRoot.querySelector('svg')).clipPath):'none');return JSON.stringify(out)},z));}}
+ await b.close();}

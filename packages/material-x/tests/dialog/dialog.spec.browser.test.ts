@@ -409,10 +409,19 @@ describe.each(['ltr', 'rtl'] as const)('mx-dialog icon, %s (D3)', (dir) => {
 describe('mx-dialog scrim (D5)', () => {
   it('should draw the scrim', async () => {
     const scrim = await resolveMaterialToken(SCRIM);
-    const { dialog } = await openDialog();
+    const { layer } = await openDialog();
 
-    expect(paintedColor(dialog, 'background-color', '::backdrop')).toEqual(
+    expect(paintedColor(layer, 'background-color', '::backdrop')).toEqual(
       expectedColor(scrim, LITERALS.scrimOpacity.value),
+    );
+  });
+
+  it('should draw the scrim in the --md-sys-color-scrim set on the dialog', async () => {
+    const { host, layer } = await openDialog();
+    host.style.setProperty('--md-sys-color-scrim', 'rgb(10 20 30)');
+
+    expect(paintedColor(layer, 'background-color', '::backdrop')).toEqual(
+      expectedColor('rgb(10 20 30)', LITERALS.scrimOpacity.value),
     );
   });
 });
@@ -429,7 +438,7 @@ describe.each([
       ),
     ]);
     await page.viewport(width, height);
-    const { dialog } = await openDialog({ layout: 'full-screen' });
+    const { dialog, layer } = await openDialog({ layout: 'full-screen' });
     const style = getComputedStyle(dialog);
 
     expect([
@@ -440,7 +449,7 @@ describe.each([
       style.borderBottomRightRadius,
       style.borderBottomLeftRadius,
       style.boxShadow,
-      paintedColor(dialog, 'background-color', '::backdrop')[3],
+      paintedColor(layer, 'background-color', '::backdrop')[3],
     ]).toEqual([
       expect.objectContaining({ x: 0, y: 0, width, height }),
       resolveComputed('background-color', String(values['container.color'])),

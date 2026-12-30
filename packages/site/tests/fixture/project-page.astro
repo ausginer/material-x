@@ -1,0 +1,98 @@
+---
+/**
+ * The page of each project that `SITE_PROJECT_PAGE` adds to a build, at
+ * `/projects/<project>/` (`src/projects/fixture-page.ts`). It has the
+ * project's colors, and a part of each project with that project's (`repo:RD-277`
+ * property 2). The rows of the projects' colors read it, and the `projects`
+ * recipe serves it.
+ */
+import type { GetStaticPaths } from 'astro';
+import '@ydinjs/material-x/shape/circle.css';
+import '@ydinjs/material-x/shape/cookie-4-sided.css';
+import '@ydinjs/material-x/shape/cookie-9-sided.css';
+import '@ydinjs/material-x/shape/square.css';
+import Page from '../../src/layouts/Page.astro';
+import { PROJECTS, type Project } from '../../src/projects/projects.ts';
+import { url } from '../../src/site.ts';
+
+export const getStaticPaths: GetStaticPaths = () =>
+  PROJECTS.map((project) => ({
+    params: { project: project.id },
+    props: { project },
+  }));
+
+type Props = { project: Project };
+
+const { project } = Astro.props;
+/* The switch writes this `tabindex` itself, and the snapshot refuses a page
+ * whose script adds an attribute. */
+---
+
+<Page title={project.name} description={null} project={project}>
+  <nav aria-label="Projects" class="projects">
+    {PROJECTS.map(({ id, name }) => (
+      <a href={url(`projects/${id}/`)}>{name}</a>
+    ))}
+  </nav>
+  <p class="own">
+    <mx-button>Filled</mx-button>
+    <mx-button color="tonal">Tonal</mx-button>
+    <mx-switch checked tabindex="0" aria-label="Switch"></mx-switch>
+  </p>
+  <div class="parts">
+    {PROJECTS.map(({ id, name, shape }) => (
+      <section class="part" data-project={id} aria-label={name}>
+        <span
+          class="part-shape"
+          style={`clip-path: var(--md-shape-${shape})`}
+        ></span>
+        <h2>{name}</h2>
+        <mx-button>Filled</mx-button>
+        <mx-button color="tonal">Tonal</mx-button>
+        <mx-switch checked tabindex="0" aria-label="Switch"></mx-switch>
+      </section>
+    ))}
+  </div>
+</Page>
+
+<script>
+  import '@ydinjs/material-x/button/button.js';
+  import '@ydinjs/material-x/switch/switch.js';
+</script>
+
+<style>
+  .projects {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .projects a {
+    color: var(--md-sys-color-primary);
+  }
+
+  .own mx-button,
+  .part mx-button {
+    margin-inline-end: 8px;
+  }
+
+  .parts {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 16px;
+  }
+
+  .part {
+    padding: 24px;
+    border-radius: 24px;
+    color: var(--md-sys-color-on-surface);
+    background-color: var(--md-sys-color-surface-container);
+  }
+
+  .part-shape {
+    display: block;
+    inline-size: 48px;
+    block-size: 48px;
+    background-color: var(--md-sys-color-primary-container);
+  }
+</style>

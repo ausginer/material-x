@@ -1,0 +1,24 @@
+// <scratch>/head.js is an esbuild IIFE of the build of linear-progress-indicator at 8720a907b, and base.js is the same without `margin-inline-start:-64px;`,
+// which is the source at 338f10d58: no other declaration of packages/material-x/src differs. left, right and end have that margin on another side.
+// lib.mjs is ../lib.mjs.txt. For own-scroll.mjs, E names the engine.
+import {pw,doc,engines} from './lib.mjs';
+// The real element as a scroll container of its own, with the ruler's margin on each side, and what the box around it scrolls.
+for(const n of engines){const b=await pw[n].launch();
+ for(const v of ['base','head','left','right','end']){const p=await b.newPage({viewport:{width:700,height:500}});const out=new Map();
+  for(const outer of ['ltr','rtl'])for(const own of ['ltr','rtl'])for(const o of ['visible','auto','hidden','scroll'])for(const w of [0,10,30,63,64,100])for(const z of [1,1.25,.8])for(const a of ['value=.5','','wavy value=.5']){
+   await p.evaluate(()=>0);
+   const r=await (p.__ok?p:(await p.setContent(doc(v,'<div id=r></div>')),p.__ok=true,p)).evaluate(async([outer,own,o,w,z,a])=>{const R=document.querySelector('#r');
+    R.innerHTML='<div dir='+outer+' style="zoom:'+z+'"><div id=o style="overflow:auto;width:'+w+'px;height:20px"><mx-linear-progress-indicator dir='+own+' '+a+' style="width:'+w+'px;overflow:'+o+'"></mx-linear-progress-indicator></div><div id=c style="overflow:auto;width:'+w+'px;height:20px"><div style="height:4px"></div></div></div>';
+    const h=R.querySelector('mx-linear-progress-indicator'),O=R.querySelector('#o'),C=R.querySelector('#c');
+    const range=e=>{const s=[-999,999].map(x=>{e.scrollLeft=x;return Math.round(e.scrollLeft)});e.scrollLeft=0;const t=(e.scrollTop=99,e.scrollTop);e.scrollTop=0;return s.join('..')+(t?' top '+t:'')};
+    const q=e=>e.scrollWidth-e.clientWidth+','+(e.scrollHeight-e.clientHeight)+' range '+range(e);
+    const hr=h.getBoundingClientRect(),u=h.shadowRoot.querySelector('.ruler').getBoundingClientRect(),i=h.shadowRoot.querySelector('.indicator').getBoundingClientRect();
+    return {self:q(h),outer:q(O)===q(C)?'as control':q(O)+' control '+q(C),place:'dir '+getComputedStyle(h).direction+' ruler '+Math.round((u.left-hr.left)/z)+'..'+Math.round((u.right-hr.left)/z)+' of '+w,ind:Math.abs(i.left-hr.left)+Math.abs(i.width-hr.width)<.02?'fills':'off '+[i.left-hr.left,i.width-hr.width]}},[outer,own,o,w,z,a]);
+   if(w===30&&z===1&&a==='value=.5'&&outer==='ltr'&&(o==='auto'||o==='visible'))console.log(n,v,'host',own,o,JSON.stringify(r));
+   const bad=(o!=='visible'&&r.self!=='0,0 range 0..0'?'self scrolls':'')+(r.outer!=='as control'?' outer differs':'')+(r.ind!=='fills'?' drawing off':'')+(o==='visible'&&!r.self.startsWith('0,0')?' visible scrollWidth':'');
+   if(bad&&v==='head'&&z===1)console.log('   case',n,'outer',outer,'host',own,o,w+'px',a||'indeterminate',bad.trim(),JSON.stringify(r));const k='host '+own+': '+(bad||'nothing to scroll');out.set(k,(out.get(k)??0)+1);}
+  for(const [k,c] of [...out].sort())console.log(n,v,'  ',k,c,'cases');
+  // Tab
+  if(n!=='webkit'){for(const own of ['ltr','rtl']){await p.setContent(doc(v,'<mx-linear-progress-indicator id=i dir='+own+' value=.5 style="width:30px;overflow:auto"></mx-linear-progress-indicator><button id=b>b</button>'));await p.waitForTimeout(100);await p.keyboard.press('Tab');console.log(n,v,'host',own,'first Tab stop:',await p.evaluate(()=>document.activeElement.id||document.activeElement.localName));}}
+  await p.close();}
+ await b.close();}

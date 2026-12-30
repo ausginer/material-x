@@ -1,0 +1,145 @@
+/**
+ * What each text field and select draws, as numbers, so that two trees can be
+ * compared: the boxes of its parts, their visibility, the label's transforms
+ * and the gap's opening. Upgraded fields in every case, and the same fields
+ * before their definition, with real keys.
+ */
+import { expect, it } from 'vitest';
+import { server, userEvent } from 'vitest/browser';
+import '../../src/text-field/text-field.ts';
+import '../../src/text-field/multiline-text-field.ts';
+import '../../src/select/select.ts';
+import '../../src/select/option.ts';
+
+type Host = HTMLElement & { value: string };
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+const say = (kind: string, name: string, value: unknown) =>
+  console.log('@@' + JSON.stringify({ engine: server.browser, kind, name, value }));
+const control = (e: Element) => e.shadowRoot!.querySelector<HTMLInputElement>('.input')!;
+
+const SLOTS: Record<string, string> = {
+  none: '',
+  label: '<span slot=label>Label</span>',
+  all: '<span slot=label>Label</span><span slot=prefix>$</span><span slot=suffix>kg</span>',
+  texts: '<span slot=label>Label</span><span slot=support>Support</span>',
+};
+
+function mount(html: string, css: string): Host {
+  const box = document.createElement('div');
+  box.style.cssText = 'padding:20px;inline-size:600px';
+  (box as any).setHTMLUnsafe(html);
+  document.body.append(box);
+  const host = box.firstElementChild as Host;
+  host.style.cssText = css;
+  return host;
+}
+
+const round = (n: number) => Math.round(n * 4) / 4;
+
+function read(e: Host) {
+  const origin = e.getBoundingClientRect();
+  const box = (x: Element | null) => {
+    if (!x) return null;
+    const r = x.getBoundingClientRect();
+    return [r.left - origin.left, r.top - origin.top, r.width, r.height].map(round).join(' ');
+  };
+  const root = e.shadowRoot!;
+  const q = (s: string) => root.querySelector(s);
+  const style = (s: string, p: string, pseudo?: string) => { const x = q(s); return x ? getComputedStyle(x, pseudo).getPropertyValue(p) : null; };
+  return {
+    host: box(e),
+    label: box(q('.label slot')),
+    input: box(q('.input')),
+    prefix: box(q('.prefix')), prefixVisible: style('.prefix', 'visibility'),
+    suffix: box(q('.suffix')), suffixVisible: style('.suffix', 'visibility'),
+    outline: box(q('.notched-outline')),
+    gap: box(q('.notched-outline > :nth-child(2)')),
+    gapEdge: style('.notched-outline > :nth-child(2)', 'transform', '::before'),
+    translate: style('.label slot', 'translate'), scale: style('.label slot', 'scale'),
+    texts: box(q('.texts')),
+  };
+}
+
+const SIZES: Record<string, string> = { fixed: 'inline-size:300px', content: 'display:inline-grid;inline-size:max-content', min: 'display:inline-grid;inline-size:min-content' };
+
+for (const tag of ['mx-text-field', 'mx-multiline-text-field', 'mx-select']) {
+  it(tag + ' upgraded', async () => {
+    for (const outlined of ['', 'outlined'])
+      for (const [slots, inner] of Object.entries(SLOTS))
+        for (const [size, css] of Object.entries(SIZES))
+          for (const value of [null, 'Ann']) {
+            const v = value === null ? '' : ' value=' + value;
+            const options = tag === 'mx-select' ? '<mx-option value=Ann>Ann</mx-option>' : '';
+            const e = mount('<' + tag + ' ' + outlined + v + '>' + inner + options + '</' + tag + '>', css);
+            await wait(30);
+            await Promise.all(e.shadowRoot!.getAnimations().map((a) => a.finished.catch(() => null)));
+            say('upgraded', [tag, outlined || 'filled', slots, size, value ?? 'empty'].join(', '), read(e));
+            e.parentElement!.remove();
+          }
+    expect(1).toBe(1);
+  }, 120000);
+}
+
+it('types and conditions', async () => {
+  for (const type of ['text', 'password', 'tel', 'search', 'url', 'number', 'email'])
+    for (const cond of ['', 'readonly', 'disabled', 'error', 'required'])
+      for (const value of [null, '12']) {
+        const e = mount('<mx-text-field type=' + type + ' ' + cond + (value ? ' value=' + value : '') + '>' + SLOTS['all'] + '</mx-text-field>', SIZES['fixed']!);
+        await wait(20);
+        const r = read(e);
+        const c = control(e);
+        say('types', [type, cond || 'plain', value ?? 'empty'].join(', '), { label: r.label, prefix: r.prefixVisible, shown: c.matches(':placeholder-shown'), populated: e.matches(':state(populated)') });
+        e.parentElement!.remove();
+      }
+  expect(1).toBe(1);
+}, 120000);
+
+/** The markup of an upgraded element, under a name that no definition has. */
+async function serialize(tag: string, attrs: string, inner: string): Promise<string> {
+  const e = mount('<' + tag + ' ' + attrs + '>' + inner + '</' + tag + '>', SIZES['fixed']!);
+  await wait(60);
+  const known = ['populated', 'outlined', 'error', ...['lead', 'trail', 'prefix', 'suffix', 'label', 'support', 'counter'].map((x) => 'has-' + x)];
+  const states = known.filter((s) => e.matches(':state(' + s + ')')).join(' ');
+  const styles = e.shadowRoot!.adoptedStyleSheets
+    .map((s) => '<style>' + [...s.cssRules].map((r) => r.cssText).join('\n') + '</style>').join('')
+    .replaceAll(/:state\(([\w-]+)\)/gu, '[data-s~="$1"]');
+  const html = '<x-' + tag + ' ' + attrs + ' data-s="' + states + '"><template shadowrootmode=open shadowrootdelegatesfocus>' + styles + e.shadowRoot!.getHTML() + '</template>' + e.innerHTML + '</x-' + tag + '>';
+  e.parentElement!.remove();
+  return html;
+}
+
+const CLEAR = '{Control>}a{/Control}{Backspace}';
+const CASES: [string, string, string][] = [
+  ['typed', '', 'typed'],
+  ['untouched', '', ''],
+  ['untouched value', 'value=Ada', ''],
+  ['emptied value', 'value=Ada', CLEAR],
+  ['typed and emptied', '', 'ab{Backspace}{Backspace}'],
+];
+
+for (const tag of ['mx-text-field', 'mx-multiline-text-field'])
+  for (const outlined of ['', 'outlined '])
+    it(tag + ' ' + outlined + 'before the upgrade', async () => {
+      const cases = tag === 'mx-text-field' ? [...CASES, ['number 12e', 'type=number', '12e'], ['number 12', 'type=number', '12']] : CASES;
+      for (const dir of ['ltr', 'rtl'])
+        for (const [name, attrs, keys] of cases as [string, string, string][]) {
+          const all = outlined + attrs;
+          const markups = { before: await serialize(tag, all, SLOTS['all']!), upgraded: '<' + tag + ' ' + all + '>' + SLOTS['all'] + '</' + tag + '>' };
+          for (const [how, html] of Object.entries(markups)) {
+            const e = mount(html, SIZES['fixed']! + ';direction:' + dir);
+            e.setAttribute('dir', dir);
+            await wait(30);
+            const button = document.createElement('button');
+            document.body.append(button);
+            if (keys) { control(e).focus(); await userEvent.keyboard(keys); }
+            button.focus();
+            await wait(30);
+            await Promise.all(e.shadowRoot!.getAnimations().map((a) => a.finished.catch(() => null)));
+            await Promise.all(e.getAnimations({ subtree: true }).map((a) => a.finished.catch(() => null)));
+            say(how, [tag, outlined.trim() || 'filled', dir, name].join(', '), { ...read(e), text: control(e).value });
+            button.remove();
+            e.parentElement!.remove();
+          }
+        }
+      expect(1).toBe(1);
+    }, 120000);

@@ -66,7 +66,8 @@ export function useRemovedFocus(
   hasFocus: (chip: ControlledElement) => boolean,
 ): (current: readonly ControlledElement[]) => void {
   // The set's chips as it read them last. The set adds a chip that joins after
-  // the last one to the same array, so they are up to date between the reads.
+  // the last one to the same array, so they are up to date between the reads,
+  // until another set takes a chip: the next read then gives a new array.
   let chips: readonly ControlledElement[] = [];
   // The chips from before the first change of the page's script.
   let previous: readonly ControlledElement[] = [];

@@ -1,0 +1,172 @@
+Read 2026-12-28 by the architect, in Playwright's Chromium 158, Firefox 159 and WebKit 27.2, on bundles of each build: "base" is f22b69630, "head" is f9bd44c25, and "alt" and "ruler" are the form of ../probes/ruling-form.txt. The indicator is the same in "alt" and "ruler". The probes that aren't in ../probes are the reviewer's, in ../../reviews/container-units-zoom-1/probes, with the form in the head's place.
+
+## The columns (columns.mjs.txt)
+chromium base columns2 {"block":[600,98,600],"kids":["0,0,40","0,48,4","0,52,40","308,0,40","308,48,40"]}
+chromium base columns2_inavoid {"block":[600,104,600],"kids":["0,0,40","0,48,4","0,52,40","0,100,4","308,0,40","308,48,4","308,52,40","308,100,4"]}
+chromium base indet {"block":[600,98,600],"kids":["0,0,40","0,48,4","0,52,40","308,0,40","308,48,40"]}
+chromium base zoom125 {"block":[750,122.5,600],"kids":["0,0,50","0,60,5","0,65,50","385,0,50","385,60,50"]}
+chromium base car {"block":[600,168,600],"kids":["0,0,40","0,48,120","308,0,40","308,48,40","308,96,40"]}
+chromium alt columns2 {"block":[600,98,600],"kids":["0,0,40","0,48,4","0,52,40","308,0,40","308,48,40"]}
+chromium alt columns2_inavoid {"block":[600,104,600],"kids":["0,0,40","0,48,4","0,52,40","0,100,4","308,0,40","308,48,4","308,52,40","308,100,4"]}
+chromium alt indet {"block":[600,98,600],"kids":["0,0,40","0,48,4","0,52,40","308,0,40","308,48,40"]}
+chromium alt zoom125 {"block":[750,122.5,600],"kids":["0,0,50","0,60,5","0,65,50","385,0,50","385,60,50"]}
+chromium alt car {"block":[600,168,600],"kids":["0,0,40","0,48,120","308,0,40","308,48,40","308,96,40"]}
+firefox base columns2 {"block":[600,96,600],"kids":["0,0,40","0,48,4","0,52,40","308,0,40","308,48,40"]}
+firefox base columns2_inavoid {"block":[600,104,600],"kids":["0,0,40","0,48,4","0,52,40","0,100,4","308,0,40","308,48,4","308,52,40","308,100,4"]}
+firefox base indet {"block":[600,96,600],"kids":["0,0,40","0,48,4","0,52,40","308,0,40","308,48,40"]}
+firefox base zoom125 {"block":[750,120,600],"kids":["0,0,50","0,60,5","0,65,50","385,0,50","385,60,50"]}
+firefox base car {"block":[600,168,600],"kids":["0,0,40","0,48,120","308,0,40","308,48,40","308,96,40"]}
+firefox alt columns2 {"block":[600,96,600],"kids":["0,0,40","0,48,4","0,52,40","308,0,40","308,48,40"]}
+firefox alt columns2_inavoid {"block":[600,104,600],"kids":["0,0,40","0,48,4","0,52,40","0,100,4","308,0,40","308,48,4","308,52,40","308,100,4"]}
+firefox alt indet {"block":[600,96,600],"kids":["0,0,40","0,48,4","0,52,40","308,0,40","308,48,40"]}
+firefox alt zoom125 {"block":[750,120,600],"kids":["0,0,50","0,60,5","0,65,50","385,0,50","385,60,50"]}
+firefox alt car {"block":[600,168,600],"kids":["0,0,40","0,48,120","308,0,40","308,48,40","308,96,40"]}
+webkit base columns2 {"block":[600,98,600],"kids":["0,0,40","0,48,4","0,52,40","308,0,40","308,48,40"]}
+webkit base columns2_inavoid {"block":[600,104,600],"kids":["0,0,40","0,48,4","0,52,40","0,100,4","308,0,40","308,48,4","308,52,40","308,100,4"]}
+webkit base indet {"block":[600,98,600],"kids":["0,0,40","0,48,4","0,52,40","308,0,40","308,48,40"]}
+webkit base zoom125 {"block":[750,123,600],"kids":["0,0,50","0,60,5","0,65,50","385,0,50","385,60,50"]}
+webkit base car {"block":[600,156,600],"kids":["0,0,40","0,0,156","308,12,40","308,60,40","308,108,40"]}
+webkit alt columns2 {"block":[600,98,600],"kids":["0,0,40","0,48,4","0,52,40","308,0,40","308,48,40"]}
+webkit alt columns2_inavoid {"block":[600,104,600],"kids":["0,0,40","0,48,4","0,52,40","0,100,4","308,0,40","308,48,4","308,52,40","308,100,4"]}
+webkit alt indet {"block":[600,98,600],"kids":["0,0,40","0,48,4","0,52,40","308,0,40","308,48,40"]}
+webkit alt zoom125 {"block":[750,123,600],"kids":["0,0,50","0,60,5","0,65,50","385,0,50","385,60,50"]}
+webkit alt car {"block":[600,156,600],"kids":["0,0,40","0,0,156","308,12,40","308,60,40","308,108,40"]}
+
+## The scroll and the width around an indicator (ruling-extent.mjs.txt). The scrollers are 3, 30, 63, 64 and 200px wide, then one of max-content. The widths after them: max-content, a flex item, the two of a grid of "auto 1fr", and a button at zoom 0.67
+chromium base ltr in ltr {"scroll":["4/3 4/4","30/30 4/4","63/63 4/4","64/64 4/4","200/200 4/4","4/0 4/4"],"w":[3,30,63,64,200,0,0,0,900,0]}
+chromium base ltr in rtl {"scroll":["4/3 4/4","30/30 4/4","63/63 4/4","64/64 4/4","200/200 4/4","4/0 4/4"],"w":[3,30,63,64,200,0,0,0,900,0]}
+chromium base rtl in ltr {"scroll":["4/3 4/4","30/30 4/4","63/63 4/4","64/64 4/4","200/200 4/4","4/0 4/4"],"w":[3,30,63,64,200,0,0,0,900,0]}
+chromium base rtl in rtl {"scroll":["4/3 4/4","30/30 4/4","63/63 4/4","64/64 4/4","200/200 4/4","4/0 4/4"],"w":[3,30,63,64,200,0,0,0,900,0]}
+chromium head ltr in ltr {"scroll":["4/3 4/4","30/30 4/4","63/63 4/4","64/64 4/4","200/200 4/4","4/0 4/4"],"w":[3,30,63,64,200,0,0,0,900,0]}
+chromium head ltr in rtl {"scroll":["4/3 4/4","30/30 4/4","63/63 4/4","64/64 4/4","200/200 4/4","4/0 4/4"],"w":[3,30,63,64,200,0,0,0,900,0]}
+chromium head rtl in ltr {"scroll":["4/3 4/4","30/30 4/4","63/63 4/4","64/64 4/4","200/200 4/4","4/0 4/4"],"w":[3,30,63,64,200,0,0,0,900,0]}
+chromium head rtl in rtl {"scroll":["4/3 4/4","30/30 4/4","63/63 4/4","64/64 4/4","200/200 4/4","4/0 4/4"],"w":[3,30,63,64,200,0,0,0,900,0]}
+chromium alt ltr in ltr {"scroll":["4/3 4/4","30/30 4/4","63/63 4/4","64/64 4/4","200/200 4/4","4/0 4/4"],"w":[3,30,63,64,200,0,0,0,900,0]}
+chromium alt ltr in rtl {"scroll":["4/3 4/4","30/30 4/4","63/63 4/4","64/64 4/4","200/200 4/4","4/0 4/4"],"w":[3,30,63,64,200,0,0,0,900,0]}
+chromium alt rtl in ltr {"scroll":["4/3 4/4","30/30 4/4","63/63 4/4","64/64 4/4","200/200 4/4","4/0 4/4"],"w":[3,30,63,64,200,0,0,0,900,0]}
+chromium alt rtl in rtl {"scroll":["4/3 4/4","30/30 4/4","63/63 4/4","64/64 4/4","200/200 4/4","4/0 4/4"],"w":[3,30,63,64,200,0,0,0,900,0]}
+firefox base ltr in ltr {"scroll":["4/3 4/4","30/30 4/4","63/63 4/4","64/64 4/4","200/200 4/4","4/0 4/4"],"w":[3,30,63,64,200,0,0,0,900,0]}
+firefox base ltr in rtl {"scroll":["4/3 4/4","30/30 4/4","63/63 4/4","64/64 4/4","200/200 4/4","4/0 4/4"],"w":[3,30,63,64,200,0,0,0,900,0]}
+firefox base rtl in ltr {"scroll":["4/3 4/4","30/30 4/4","63/63 4/4","64/64 4/4","200/200 4/4","4/0 4/4"],"w":[3,30,63,64,200,0,0,0,900,0]}
+firefox base rtl in rtl {"scroll":["4/3 4/4","30/30 4/4","63/63 4/4","64/64 4/4","200/200 4/4","4/0 4/4"],"w":[3,30,63,64,200,0,0,0,900,0]}
+firefox head ltr in ltr {"scroll":["4/3 4/4","30/30 4/4","63/63 4/4","64/64 4/4","200/200 4/4","4/0 4/4"],"w":[3,30,63,64,200,0,0,0,900,0]}
+firefox head ltr in rtl {"scroll":["4/3 4/4","30/30 4/4","63/63 4/4","64/64 4/4","200/200 4/4","4/0 4/4"],"w":[3,30,63,64,200,0,0,0,900,0]}
+firefox head rtl in ltr {"scroll":["4/3 4/4","30/30 4/4","63/63 4/4","64/64 4/4","200/200 4/4","4/0 4/4"],"w":[3,30,63,64,200,0,0,0,900,0]}
+firefox head rtl in rtl {"scroll":["4/3 4/4","30/30 4/4","63/63 4/4","64/64 4/4","200/200 4/4","4/0 4/4"],"w":[3,30,63,64,200,0,0,0,900,0]}
+firefox alt ltr in ltr {"scroll":["4/3 4/4","30/30 4/4","63/63 4/4","64/64 4/4","200/200 4/4","4/0 4/4"],"w":[3,30,63,64,200,0,0,0,900,0]}
+firefox alt ltr in rtl {"scroll":["4/3 4/4","30/30 4/4","63/63 4/4","64/64 4/4","200/200 4/4","4/0 4/4"],"w":[3,30,63,64,200,0,0,0,900,0]}
+firefox alt rtl in ltr {"scroll":["4/3 4/4","30/30 4/4","63/63 4/4","64/64 4/4","200/200 4/4","4/0 4/4"],"w":[3,30,63,64,200,0,0,0,900,0]}
+firefox alt rtl in rtl {"scroll":["4/3 4/4","30/30 4/4","63/63 4/4","64/64 4/4","200/200 4/4","4/0 4/4"],"w":[3,30,63,64,200,0,0,0,900,0]}
+webkit base ltr in ltr {"scroll":["4/3 4/4","30/30 4/4","63/63 4/4","64/64 4/4","200/200 4/4","4/0 4/4"],"w":[3,30,63,64,200,0,0,900,900,0]}
+webkit base ltr in rtl {"scroll":["4/3 4/4","30/30 4/4","63/63 4/4","64/64 4/4","200/200 4/4","4/0 4/4"],"w":[3,30,63,64,200,0,0,0,900,0]}
+webkit base rtl in ltr {"scroll":["4/3 4/4","30/30 4/4","63/63 4/4","64/64 4/4","200/200 4/4","4/0 4/4"],"w":[3,30,63,64,200,0,0,900,900,0]}
+webkit base rtl in rtl {"scroll":["4/3 4/4","30/30 4/4","63/63 4/4","64/64 4/4","200/200 4/4","4/0 4/4"],"w":[3,30,63,64,200,0,0,0,900,0]}
+webkit head ltr in ltr {"scroll":["4/3 4/4","30/30 4/4","63/63 4/4","64/64 4/4","200/200 4/4","4/0 4/4"],"w":[3,30,63,64,200,0,0,0,900,0]}
+webkit head ltr in rtl {"scroll":["4/3 4/4","30/30 4/4","63/63 4/4","64/64 4/4","200/200 4/4","4/0 4/4"],"w":[3,30,63,64,200,0,0,0,900,0]}
+webkit head rtl in ltr {"scroll":["4/3 4/4","30/30 4/4","63/63 4/4","64/64 4/4","200/200 4/4","4/0 4/4"],"w":[3,30,63,64,200,0,0,0,900,0]}
+webkit head rtl in rtl {"scroll":["4/3 4/4","30/30 4/4","63/63 4/4","64/64 4/4","200/200 4/4","4/0 4/4"],"w":[3,30,63,64,200,0,0,0,900,0]}
+webkit alt ltr in ltr {"scroll":["4/3 4/4","30/30 4/4","63/63 4/4","64/64 4/4","200/200 4/4","4/0 4/4"],"w":[3,30,63,64,200,0,0,0,900,0]}
+webkit alt ltr in rtl {"scroll":["4/3 4/4","30/30 4/4","63/63 4/4","64/64 4/4","200/200 4/4","4/0 4/4"],"w":[3,30,63,64,200,0,0,0,900,0]}
+webkit alt rtl in ltr {"scroll":["4/3 4/4","30/30 4/4","63/63 4/4","64/64 4/4","200/200 4/4","4/0 4/4"],"w":[3,30,63,64,200,0,0,0,900,0]}
+webkit alt rtl in rtl {"scroll":["4/3 4/4","30/30 4/4","63/63 4/4","64/64 4/4","200/200 4/4","4/0 4/4"],"w":[3,30,63,64,200,0,0,0,900,0]}
+
+## The indicator under a zoom (zoom-indicator.mjs.txt). As in the reviewer's checks/zooms.txt, the cases named "BAD" are in Chromium's base too, and are to be read engine against engine
+chromium alt ltr value=0.5 BAD 3:1.00 | self1.5:120.00 | outer1.25self0.8:90.00
+chromium alt ltr value=0.5 wavy BAD 3:1.00 | self1.5:120.00 | outer1.25self0.8:90.00
+chromium alt ltr (none) BAD self1.5:120.00 | outer1.25self0.8:90.00
+chromium alt ltr value=0.97 wavy BAD 3:1.00 | self1.5:{"a":[[0,234.66666666666666],[236,240]],"t":[]} | outer1.25self0.8:90.00 | 0.5:{"a":[[0,350],[356,360]],"t":[]} | 0.3:{"a":[[0,350],[356.6666666666667,360]],"t":[]}
+chromium alt rtl value=0.5 BAD 3:1.00 | self1.5:120.00 | outer1.25self0.8:90.00
+chromium alt rtl value=0.5 wavy BAD 3:1.00 | self1.5:120.00 | outer1.25self0.8:90.00
+chromium alt rtl (none) BAD self1.5:119.00 | outer1.25self0.8:89.00
+chromium alt rtl value=0.97 wavy BAD 3:1.00 | self1.5:{"a":[[0,4],[5.333333333333333,240]],"t":[]} | outer1.25self0.8:90.00 | 0.5:{"a":[[0,4],[10,360]],"t":[]} | 0.3:{"a":[[0,3.3333333333333335],[10,360]],"t":[]}
+firefox alt ltr value=0.5 BAD 3:1.00 | nested1.25x1.6:1.00 | self1.5:120.00 | outer1.25self0.8:90.00
+firefox alt ltr value=0.5 wavy BAD 3:1.00 | nested1.25x1.6:1.00 | self1.5:120.00 | outer1.25self0.8:90.00
+firefox alt ltr (none) BAD self1.5:120.00 | outer1.25self0.8:90.00
+firefox alt ltr value=0.97 wavy BAD 3:1.00 | nested1.25x1.6:1.00 | self1.5:{"a":[[0,234.66666666666666],[236,240]],"t":[]} | outer1.25self0.8:90.00 | 0.5:{"a":[[0,352],[356,360]],"t":[]} | 0.3:{"a":[[0,350],[356.6666666666667,360]],"t":[]}
+firefox alt rtl value=0.5 BAD 3:1.00 | nested1.25x1.6:1.00 | self1.5:120.00 | outer1.25self0.8:90.00
+firefox alt rtl value=0.5 wavy BAD 3:1.00 | nested1.25x1.6:1.00 | self1.5:120.00 | outer1.25self0.8:90.00
+firefox alt rtl (none) BAD self1.5:119.00 | outer1.25self0.8:90.00
+firefox alt rtl value=0.97 wavy BAD 3:1.00 | nested1.25x1.6:1.00 | self1.5:{"a":[[0,4],[5.333333333333333,240]],"t":[]} | outer1.25self0.8:90.00 | 0.5:{"a":[[0,4],[8,360]],"t":[]} | 0.3:{"a":[[0,3.3333333333333335],[10,360]],"t":[]}
+webkit alt ltr value=0.5 BAD 3:1.00 | self1.5:120.00 | outer1.25self0.8:90.00
+webkit alt ltr value=0.5 wavy BAD 3:1.00 | self1.5:120.00 | outer1.25self0.8:90.00
+webkit alt ltr (none) BAD self1.5:120.00 | outer1.25self0.8:90.00
+webkit alt ltr value=0.97 wavy BAD 3:1.00 | self1.5:{"a":[[0,234.66666666666666],[236,240]],"t":[]} | outer1.25self0.8:90.00 | 0.5:{"a":[[0,350],[356,360]],"t":[]} | 0.3:{"a":[[0,350],[356.6666666666667,360]],"t":[]}
+webkit alt rtl value=0.5 BAD 3:1.00 | self1.5:120.00 | outer1.25self0.8:90.00
+webkit alt rtl value=0.5 wavy BAD 3:1.00 | self1.5:120.00 | outer1.25self0.8:90.00
+webkit alt rtl (none) BAD self1.5:119.00 | outer1.25self0.8:89.00
+webkit alt rtl value=0.97 wavy BAD 3:1.00 | self1.5:{"a":[[0,4],[5.333333333333333,240]],"t":[]} | outer1.25self0.8:90.00 | 0.5:{"a":[[0,4],[10,360]],"t":[]} | 0.3:{"a":[[0,3.3333333333333335],[10,360]],"t":[]}
+chromium base ltr value=0.5 BAD 3:1.00 | self1.5:120.00 | outer1.25self0.8:90.00
+chromium base ltr value=0.5 wavy BAD 3:1.00 | self1.5:120.00 | outer1.25self0.8:90.00
+chromium base ltr (none) BAD self1.5:120.00 | outer1.25self0.8:90.00
+chromium base ltr value=0.97 wavy BAD 3:1.00 | self1.5:{"a":[[0,234.66666666666666],[236,240]],"t":[]} | outer1.25self0.8:90.00 | 0.5:{"a":[[0,350],[356,360]],"t":[]} | 0.3:{"a":[[0,350],[356.6666666666667,360]],"t":[]}
+chromium base rtl value=0.5 BAD 3:1.00 | self1.5:120.00 | outer1.25self0.8:90.00
+chromium base rtl value=0.5 wavy BAD 3:1.00 | self1.5:120.00 | outer1.25self0.8:90.00
+chromium base rtl (none) BAD self1.5:119.00 | outer1.25self0.8:89.00
+chromium base rtl value=0.97 wavy BAD 3:1.00 | self1.5:{"a":[[0,4],[5.333333333333333,240]],"t":[]} | outer1.25self0.8:90.00 | 0.5:{"a":[[0,4],[10,360]],"t":[]} | 0.3:{"a":[[0,3.3333333333333335],[10,360]],"t":[]}
+
+## The labels' opacity under a zoom: the largest difference from zoom 1 (zoom-label.mjs.txt)
+chromium ruler ltr mx-carousel-item [1,1,0,0,1,1] 3:0.000  1.25:0.003  0.8:0.003  1.25x1.6:0.000  2x0.5:0.000  .3:0.005  self1:0.000  change:0.000
+chromium ruler ltr mx-carousel-link-item [1,1,0,0,1,1] 3:0.000  1.25:0.003  0.8:0.003  1.25x1.6:0.000  2x0.5:0.000  .3:0.005  self1:0.000  change:0.000
+chromium ruler rtl mx-carousel-item [1,1,0,0,1,1] 3:0.000  1.25:0.002  0.8:0.003  1.25x1.6:0.000  2x0.5:0.000  .3:0.005  self1:0.000  change:0.000
+chromium ruler rtl mx-carousel-link-item [1,1,0,0,1,1] 3:0.000  1.25:0.002  0.8:0.003  1.25x1.6:0.000  2x0.5:0.000  .3:0.005  self1:0.000  change:0.000
+firefox ruler ltr mx-carousel-item [1,1,0,0,1,1] 3:0.000  1.25:0.001  0.8:0.002  1.25x1.6:0.000  2x0.5:0.000  .3:0.001  self1:0.001  change:0.001
+firefox ruler ltr mx-carousel-link-item [1,1,0,0,1,1] 3:0.000  1.25:0.001  0.8:0.002  1.25x1.6:0.000  2x0.5:0.000  .3:0.001  self1:0.001  change:0.001
+firefox ruler rtl mx-carousel-item [1,1,0,0,1,1] 3:0.000  1.25:0.001  0.8:0.002  1.25x1.6:0.000  2x0.5:0.000  .3:0.001  self1:0.001  change:0.001
+firefox ruler rtl mx-carousel-link-item [1,1,0,0,1,1] 3:0.000  1.25:0.001  0.8:0.002  1.25x1.6:0.000  2x0.5:0.000  .3:0.001  self1:0.001  change:0.001
+webkit ruler ltr mx-carousel-item [1,1,0,0,1,1] 3:0.000  1.25:0.003  0.8:0.003  1.25x1.6:0.000  2x0.5:0.000  .3:0.005  self1:0.001  change:0.001
+webkit ruler ltr mx-carousel-link-item [1,1,0,0,1,1] 3:0.000  1.25:0.003  0.8:0.003  1.25x1.6:0.000  2x0.5:0.000  .3:0.005  self1:0.001  change:0.001
+webkit ruler rtl mx-carousel-item [1,1,0,0,1,1] 3:0.000  1.25:0.002  0.8:0.003  1.25x1.6:0.000  2x0.5:0.000  .3:0.005  self1:0.001  change:0.001
+webkit ruler rtl mx-carousel-link-item [1,1,0,0,1,1] 3:0.000  1.25:0.002  0.8:0.003  1.25x1.6:0.000  2x0.5:0.000  .3:0.005  self1:0.001  change:0.001
+
+## A label's content in a page's size container of 500 x 300 (page-container.mjs.txt)
+chromium base {"font10cqh":"30px","heightQuery":"block","inlineQuery":"none","orientation":"block","cqmin10":"13.5938px","cqmax10":"30px","item":136}
+chromium ruler {"font10cqh":"30px","heightQuery":"block","inlineQuery":"none","orientation":"block","cqmin10":"13.5938px","cqmax10":"30px","item":136}
+firefox base {"font10cqh":"30px","heightQuery":"block","inlineQuery":"none","orientation":"block","cqmin10":"13.6px","cqmax10":"30px","item":136}
+firefox ruler {"font10cqh":"30px","heightQuery":"block","inlineQuery":"none","orientation":"block","cqmin10":"13.6px","cqmax10":"30px","item":136}
+webkit base {"font10cqh":"30px","heightQuery":"block","inlineQuery":"block","orientation":"block","cqmin10":"13.59375px","cqmax10":"30px","item":136}
+webkit ruler {"font10cqh":"30px","heightQuery":"block","inlineQuery":"block","orientation":"block","cqmin10":"13.59375px","cqmax10":"30px","item":136}
+
+## The visual rows' carousels in Chromium with subpixel text, against the base (label-text.mjs.txt)
+default multi-browse 0 px, max 0 
+default multi-between 0 px, max 0 
+default hero 0 px, max 0 
+default hero-between 0 px, max 0 
+default center 0 px, max 0 
+default center-between 0 px, max 0 
+default uncontained 0 px, max 0 
+default rtl 0 px, max 0 
+
+## zoom: 1, screenshots and scroll sizes against the base, without the grid of "auto 1fr" (zoom-one.mjs.txt)
+chromium 576 states, 3 differ {}1 pi rtl 0 19097bb9c0[[200,30,200,200,30]] f2e1c1b480[[200,30,200,200,30]]
+{"colorScheme":"dark"}1 pi ltr 0 af8a90d05b[[200,30,200,200,30]] be92baaebb[[200,30,200,200,30]]
+{"colorScheme":"dark"}1 pi rtl 130 b9976cdc6f[[200,30,200,200,30]] af48e69b0c[[200,30,200,200,30]]
+firefox 576 states, 0 differ 
+webkit 576 states, 0 differ
+The same in Chromium with the base against a copy of itself:
+chromium 576 states, 2 differ {}1 uncontained,mx-carousel-button-item,rtl,focus 224359c88c[[1560,200,512,512,200]] 1f64fe1464[[1560,200,512,512,200]]
+{"reducedMotion":"reduce"}1 uncontained,mx-carousel-button-item,rtl,focus 1f64fe1464[[1560,200,512,512,200]] 224359c88c[[1560,200,512,512,200]]
+
+## Chromium's indicator, 6 runs of each: the base differs from itself in one run, and the form never does (ruling-indicator-noise.mjs.txt)
+light,ltr,130 {"base":["83c42167","83c42167","83c42167","83c42167","52db314f","83c42167"],"base2":["83c42167","83c42167","83c42167","83c42167","83c42167","83c42167"],"ruler":["83c42167","83c42167","83c42167","83c42167","83c42167","83c42167"]}
+dark,ltr,0 {"base":["57f22483","57f22483","57f22483","57f22483","0dce8984","57f22483"],"base2":["57f22483","57f22483","57f22483","57f22483","57f22483","57f22483"],"ruler":["57f22483","57f22483","57f22483","57f22483","57f22483","57f22483"]}
+dark,ltr,130 {"base":["83c42167","83c42167","83c42167","83c42167","52db314f","83c42167"],"base2":["83c42167","83c42167","83c42167","83c42167","83c42167","83c42167"],"ruler":["83c42167","83c42167","83c42167","83c42167","83c42167","83c42167"]}
+17 of 20 states: one picture in the 6 runs of each of base, base2 and ruler
+
+## zoom: 1, the boxes, the opacities and the pictures of carousels of 90 to 800px at the start, the middle and the end of the scroll, against the base (ruling-places.mjs.txt)
+chromium 180 states, 0 differ
+firefox 180 states, 0 differ
+webkit 180 states, 0 differ
+
+## A page's @container rule in a page's inline-size container of 480px (ruling-label-container.mjs.txt). "in" is an element inside the slotted one, "self" is the slotted element, "own" is inside a slotted element that is a container itself. Each item: its width, then the display
+chromium base page container: true 186:in=block,self=block,own=block | 122:in=none,self=none,own=none | 56:in=none,self=none,own=none | 56:in=none,self=none,own=none | 186:in=block,self=block,own=block
+chromium base page container: false 186:in=block,self=block,own=block | 122:in=none,self=none,own=none | 56:in=none,self=none,own=none | 56:in=none,self=none,own=none | 186:in=block,self=block,own=block
+chromium ruler page container: true 186:in=block,self=block,own=block | 122:in=none,self=none,own=none | 56:in=none,self=none,own=none | 56:in=none,self=none,own=none | 186:in=block,self=block,own=block
+chromium ruler page container: false 186:in=block,self=block,own=block | 122:in=none,self=none,own=none | 56:in=none,self=none,own=none | 56:in=none,self=none,own=none | 186:in=block,self=block,own=block
+firefox base page container: true 186:in=block,self=block,own=block | 122:in=none,self=none,own=none | 56:in=none,self=none,own=none | 56:in=none,self=none,own=none | 186:in=block,self=block,own=block
+firefox base page container: false 186:in=block,self=block,own=block | 122:in=none,self=none,own=none | 56:in=none,self=none,own=none | 56:in=none,self=none,own=none | 186:in=block,self=block,own=block
+firefox ruler page container: true 186:in=block,self=block,own=block | 122:in=none,self=none,own=none | 56:in=none,self=none,own=none | 56:in=none,self=none,own=none | 186:in=block,self=block,own=block
+firefox ruler page container: false 186:in=block,self=block,own=block | 122:in=none,self=none,own=none | 56:in=none,self=none,own=none | 56:in=none,self=none,own=none | 186:in=block,self=block,own=block
+webkit base page container: true 186:in=block,self=block,own=block | 122:in=block,self=none,own=none | 56:in=block,self=none,own=none | 56:in=block,self=none,own=none | 186:in=block,self=block,own=block
+webkit base page container: false 186:in=block,self=block,own=block | 122:in=none,self=none,own=none | 56:in=none,self=none,own=none | 56:in=none,self=none,own=none | 186:in=block,self=block,own=block
+webkit ruler page container: true 186:in=block,self=block,own=block | 122:in=block,self=none,own=none | 56:in=block,self=none,own=none | 56:in=block,self=none,own=none | 186:in=block,self=block,own=block
+webkit ruler page container: false 186:in=block,self=block,own=block | 122:in=none,self=none,own=none | 56:in=none,self=none,own=none | 56:in=none,self=none,own=none | 186:in=block,self=block,own=block

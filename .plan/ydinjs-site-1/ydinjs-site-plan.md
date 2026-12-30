@@ -127,17 +127,28 @@ Contract: `RD-277`. Nothing changes for a visitor until C gives a page to a pack
 
 | Row | What it shows | Witness |
 | --- | --- | --- |
-| B-1 | the 16 seeds are the decision's table, and Material X's twelve schemes are the present ones | an angle changed by 1° |
+| B-1 | the 16 seeds are the decision's table, the 48 schemes are generated from them, and Material X's twelve are the present ones | an angle changed by 1°; the schemes generated from the picked seed |
 | B-2 | on a package's page, a role that the page draws has the project's color in the first frame, with a stored pick and without one | the script applying Material X's roles |
 | B-3 | a material-x element in a part of another project has that project's color, in light and dark | the part's roles left out |
 | B-4 | a pick on drag's page recolors the page, is chosen on box-quad's page after navigation, and is stored once | a pick stored for one project |
 | B-5 | an entry that lacks a project, or has a color that isn't one, is removed whole | the check of one project skipped |
-| B-6 | the swatches' drawn shapes don't overlap at any turn, and each has its two colors in its name | the board's size and gap |
+| B-6 | the swatches' drawn shapes don't overlap at any turn, each is painted in the project's color and has the project's shape, and its name has its two colors | the board's size and gap; the picked seed's own color painted; Material X's shape on every swatch |
 | B-7 | a visitor who doesn't open the picker loads neither its script nor the schemes | an eager import |
+
+**A part's text has its project's colors too,** and units C, G and H owe it. The roles reach a part by inheritance, but a value that an ancestor has already computed from a role doesn't change with them:
+
+- **`color`:** text in a part that sets no `color` has the page's text color.
+- **A custom property that the root sets from a role:** `--syntax-comment-color` is one, so a comment in the code of core's card has the page's color.
+
+C draws the first parts. It gives every part its project's `on-surface` as the text color in one place, so that a part of a later unit has it without a rule of its own. A part, or an area in it, with a background that needs another text color sets that color itself. The text colors of two projects are close, so a look at the page doesn't show the fault, and the rows compare the computed colors.
+
+**What every page pays:** the default colors of the three packages are in `theme.css`, 0.8 kB more in Brotli. `RD-277` has the reason.
+
+**Dated 2026-12-29 by the architect, on `repo/ydinjs-colors-1`: the answers to the [feature proof](../reviews/ydinjs-colors-1/feature-proof-claude.md)'s findings on the plan.** Both are accepted. For colors-3, the paragraph on a part's text is new, C has the row C-13, and G-2 and H-1 read the text. For colors-4, `RD-277` names the cost of `theme.css`. B-1 and B-6 now also name the checks that the implementer added for colors-1 and colors-2. No property of `RD-277` changes, and the code of unit B owes nothing more.
 
 ### C: the chrome and the package pages (#1249)
 
-Contract: `RD-275` properties 1 to 7 and `RD-278` properties 1 to 5. `/drag/`, `/box-quad/` and `/core/` appear, and `/` still leads to `/material-x/`. The Overview has everything but the demos. The switcher's _All of ydinjs_ appears with G, because until then `/` isn't a page of its own. drag's README gets the headings that its Guide names.
+Contract: `RD-275` properties 1 to 7, `RD-278` properties 1 to 5, and `RD-277` property 2 for the switcher's rows and the search's chips, [their text too](#b-the-colors-1248). `/drag/`, `/box-quad/` and `/core/` appear, and `/` still leads to `/material-x/`. The Overview has everything but the demos. The switcher's _All of ydinjs_ appears with G, because until then `/` isn't a page of its own. drag's README gets the headings that its Guide names.
 
 | Row | What it shows | Witness |
 | --- | --- | --- |
@@ -153,6 +164,7 @@ Contract: `RD-275` properties 1 to 7 and `RD-278` properties 1 to 5. `/drag/`, `
 | C-10 | the Changelog shows box-quad's 1.0.0, and _No releases yet._ for a package without a file | the file's absence as an error |
 | C-11 | the status, size and number of dependencies are the ones of the package's files | a fixture package with other values |
 | C-12 | `/api/drag/` is built, listed on `/api/` and linked from drag's page, and `docs-smoke` loads it | drag left out of the build |
+| C-13 | on another project's page, a project's row in the switcher and its chip in the search have that project's colors, their text too | the parts' text color left out |
 
 **Stop and report** when a README can't be the Guide without a change to what it says, beyond its headings.
 
@@ -193,12 +205,12 @@ Contract: `RD-278` properties 6 and 7, and the architect's answer to E. Demo 07 
 
 ### G: the Home of ydinjs (#1252)
 
-Contract: `RD-275` properties 8 and 9. `/` becomes a page, and A-4's second half changes with it. A person who comes from the old site's first address now lands on ydinjs's Home, one press from Material X. The build owes repairs 1 and 2. The unit also draws the shared picture with the new heading.
+Contract: `RD-275` properties 8 and 9, and `RD-277` property 2 for the cards, [their text too](#b-the-colors-1248). `/` becomes a page, and A-4's second half changes with it. A person who comes from the old site's first address now lands on ydinjs's Home, one press from Material X. The build owes repairs 1 and 2. The unit also draws the shared picture with the new heading.
 
 | Row | What it shows | Witness |
 | --- | --- | --- |
 | G-1 | every figure and status on `/` is the build's | a fixture with other values |
-| G-2 | each card has its project's colors, in each scheme and after a pick | one card without its roles |
+| G-2 | each card has its project's colors, in each scheme and after a pick, and so have its text and the comments in core's code | one card without its roles; the parts' text color left out; the comments' color taken from the root |
 | G-3 | drag's box moves by pointer and stays inside; box-quad's corners follow the slider | the bounds removed |
 | G-4 | at 320, 360, 700 and 1280px no content is cut and no shape is behind text | the board's positions |
 | G-5 | with a fixture of three and of eight projects the cards fill their rows and nothing overflows | a grid of four fixed columns |
@@ -207,11 +219,11 @@ Contract: `RD-275` properties 8 and 9. `/` becomes a page, and A-4's second half
 
 ### H: the roadmap (#1253)
 
-Contract: `RD-279`.
+Contract: `RD-279`, and `RD-277` property 2 for an entry's project, [its text too](#b-the-colors-1248).
 
 | Row | What it shows | Witness |
 | --- | --- | --- |
-| H-1 | each card has its project's name and colors, and the build fails on an entry with an unknown project | such an entry |
+| H-1 | each card has its project's name and colors, the text in these colors too, and the build fails on an entry with an unknown project | such an entry; the parts' text color left out |
 | H-2 | the filter leaves one project's entries, says when a column is empty, and works by keyboard | the empty text left out |
 | H-3 | with scripts disabled every entry is shown | the entries drawn by a script |
 | H-4 | the card in the map's place has the build's count and leads to `/material-x/components/` | the count written by hand |

@@ -86,6 +86,9 @@ export const lightDismissSnippet = `<mx-dialog closedby="any">
 </mx-dialog>`;
 export const focusSnippet = `dialog.showModal();
 dialog.querySelector('mx-text-field').focus();`;
+export const scrimSnippet = `#confirm {
+  --md-sys-color-scrim: #1a237e;
+}`;
 export const longTextSnippet = `<mx-dialog>
   <h2 slot="headline">Terms of service</h2>
   <div tabindex="0"><!-- a long text --></div>
@@ -175,8 +178,17 @@ The dialog states no breakpoint. The page chooses the layout by its window size 
 - The browser can close the dialog on an Escape whatever the page does, such as after the page has prevented an earlier one. The `cancel` event's `cancelable` is then false. The page can prevent the `cancel` of `requestClose()` each time.
 - A file input in the dialog fires a `cancel` of its own when the user dismisses its picker. It bubbles to the dialog and closes nothing, so check that the event's `target` is the dialog.
 - Each time it closes, focus returns to the element that had it when the dialog opened, and the dialog fires `close`. `returnValue` is the value that `close()` or `requestClose()` was given, and `""` after Escape or a close without one.
+- The closed dialog then fades out. It takes no press and no focus meanwhile, and what was opened over it, such as a snackbar, stays over it.
 - A dialog that the page moves or removes while it is open, alone or with an element around it, closes and fires `close`. Focus may then not return to the element that had it, so a page that needs it back calls `close()` first. A dialog that `moveBefore()` moves stays open where the browser keeps it modal, as Chrome does.
 - A `<form method="dialog">` in the dialog doesn't close it. Its buttons call `close(value)`.
+
+### Limits
+
+- `showModal()` throws an `InvalidStateError` while another popover, such as a menu, is opening or closing, for example in that popover's `beforetoggle` listener. Call it from that popover's `toggle` listener instead.
+- **The scrim's color** is `--md-sys-color-scrim`. On the dialog, it changes the dialog's own scrim, and on the page, every scrim. `::part(impl)::backdrop` doesn't reach the scrim.
+
+<Source code={scrimSnippet} language="css" />
+
 - **Safari before 27.3:** Escape in an open menu or an open select in the dialog closes the dialog too.
 
 ### Unsaved changes

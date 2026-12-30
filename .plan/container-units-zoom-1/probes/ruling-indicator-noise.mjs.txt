@@ -1,0 +1,8 @@
+import {pw,doc} from './lib.mjs';import crypto from 'node:crypto';
+const h=b=>crypto.createHash('sha1').update(b).digest('hex').slice(0,8);
+const pi=(a,s='')=>'<mx-linear-progress-indicator '+a+' style="'+s+'"></mx-linear-progress-indicator>';
+const page=[pi('value=0.02'),pi('value=0.5'),pi('value=0.96 wavy'),pi('value=0.4 wavy','width:71.3%;margin-top:.4px'),pi(''),pi('wavy'),pi('value=.5','display:inline-block;width:90px'),pi('value=.7','width:3px'),pi('value=.5','position:absolute;bottom:0;left:0;right:0')].map(x=>'<div style="padding:4px">'+x+'</div>').join('');
+const b=await pw.chromium.launch();const R={};
+for(let r=0;r<6;r++)for(const v of ['base','base2','ruler'])for(const cs of ['light','dark']){const cx=await b.newContext({viewport:{width:900,height:600},colorScheme:cs});const p=await cx.newPage();for(const dir of ['ltr','rtl']){await p.setContent(doc(v,'<main dir='+dir+'>'+page+'</main>'));for(const t of [0,130,333,700,1200]){await p.evaluate(async t=>{for(const e of document.querySelectorAll('mx-linear-progress-indicator'))for(const a of e.shadowRoot.getAnimations()){a.pause();a.currentTime=t}await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))},t);const k=[cs,dir,t].join();((R[k]??={})[v]??=[]).push(h(await p.screenshot({animations:'allow'})));}}await cx.close();}
+let same=0;for(const k in R){const u=v=>[...new Set(R[k][v])].sort().join();const s=u('base')===u('ruler')&&!u('base').includes(',');if(s)same++;else console.log(k,JSON.stringify(R[k]));}
+console.log(same,'of',Object.keys(R).length,'states: one picture in the 6 runs of each of base, base2 and ruler');await b.close();
