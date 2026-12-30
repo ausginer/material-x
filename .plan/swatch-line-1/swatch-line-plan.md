@@ -49,3 +49,29 @@ Chromium, Firefox and WebKit agree to 0.05px. The line and the gap each have one
 | #1042, #1057 | their rows, unchanged | they pass |
 
 The states are read on Material X alone, because no rule of a state depends on the project.
+
+## Results
+
+The unit's source is `packages/site/src/picker/controls.styles.css`, with one comment in `src/projects/projects.ts`. The rows share a reader, `tests/support/swatch.ts`.
+
+- **The two files of rows pass in Chromium,** 148 rows, #1042's and #1057's among them, unchanged.
+- **Each mutation fails in the rows that the table names** ([`mutations.txt`](checks/mutations.txt)). Two pass where they change nothing: `square` and `cookie-4-sided` are the same after their turn of 90deg, so a gap without the turn is right there, and the popover is a stacking context of its own, so only Home's bar needs the label's.
+- **A canvas gives the line's color exactly as each of the three engines draws it** ([probe](probes/canvas.ts)): 32 of 32 colors in each. The rows take their expected color from it.
+
+| Built swatches, in Chromium |  |
+| --- | --- |
+| Each project's popover, light and dark, at rest and with an arrow key's focus | ![The swatches of the four projects](checks/swatches-popover.png) |
+| The same at one image pixel to a CSS pixel, at rest | ![The swatches at one image pixel to a CSS pixel](checks/swatches-one-pixel.png) |
+| Home's bar at 360, 700 and 1280px | ![Home's bar at three widths](checks/swatches-bar.png) |
+| Forced colors, Material X and `drag` | ![The swatches in forced colors](checks/swatches-forced.png) |
+
+**Not read:** the rows in Firefox and WebKit, which the review runs; the contrast of the drawn line at one image pixel to a CSS pixel, where its edge is mixed with the colors beside it; real Safari.
+
+## To look at the built pages
+
+```sh
+cd /workspaces/worktrees/f/packages/site
+aube exec just projects
+```
+
+It builds the site with a page of each project, in about two minutes, and serves it until it is stopped. Home, with the bar, is at `/` under the address that it prints, and the projects are at `projects/material-x/`, `projects/box-quad/`, `projects/drag/` and `projects/core/`, where the palette icon opens the popover. #1270 changes the start of these addresses and not the recipe.
