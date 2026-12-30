@@ -152,6 +152,21 @@ No file of the output has `ausginer.github.io` in it, so A-7 needs no exception.
 
 The site's build doesn't hold Storybook or the packages' sections, so A-8 may use a stand-in for them, as PB1 does. On the output of `docs-build` the implementer reads once that each of the five leads to a file that exists. `/material-x/storybook/?path=/docs/…` is among the addresses of A-8, because its query says which page it is.
 
+**Dated 2026-12-30 by the implementer: A-8 to A-10 are implemented by #1270.** A-8 and A-9 are in `move.node.test.ts`. For A-9, PB2 reads the sitemap and A-5's row reads the search. `docs-smoke` holds A-10. Its rule names the five and no address below them: a link to `/material-x/api/core/never.html` fails because `.docs` holds no file for it. Each witness was run in Chromium, A-8's and A-9's on the built site and A-10's on `.docs`, with `docs-smoke` cut to one page.
+
+| Row | Witness | What failed |
+| --- | --- | --- |
+| A-8 | `api/core/` left out, then `storybook/` | A-8 and A-9 at that address |
+| A-8 | the query dropped, or the fragment | A-8 at that address |
+| A-8 | an entry added with `history.pushState` | Back |
+| A-9 | no canonical address, or no link | the row of the link and the canonical address |
+| A-9 | no `<noscript>` refresh | the address with scripts disabled |
+| A-9 | a redirect in the sitemap | PB2, and A-5's search |
+| A-9 | a redirect in the search index | A-5's search |
+| A-10 | a link to `/material-x/roadmap/` on the roadmap, with the rule without the five | nothing: the link passes, as the row says. With the rule, `docs-smoke` fails and names the redirect |
+
+**Read once on the output of `docs-build`:** each of the five leads to a file that exists, and opens its page in Chromium. `/material-x/storybook/?path=/docs/actions-button-icon--docs` opens that page of Storybook. `docs-smoke` passed 446 of 446 pages.
+
 **`reviewer-2`: #1270 merges before a pull request that adds a page of the site, and the live sitemap is compared just before.**
 
 1. #1205 and #1178 aren't armed until #1270 has merged. No other pull request that adds a page of the site is in the merge queue before it.
