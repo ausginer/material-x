@@ -17,7 +17,7 @@ import {
   createSelectedInput,
   enlargePage,
   isAtEnd,
-  isInMiddle,
+  isInView,
   scrollSettled,
   stopsAtScroller,
   surroundWithText,
@@ -637,7 +637,7 @@ describe('mx-side-sheet modal opening on a page that scrolls (repo:RD-273)', () 
     ]);
   });
 
-  it('should bring the control of an element without a box to the middle of the content’s view, and keep the page where it is (#1230)', async () => {
+  it('should bring the control of an element without a box into the content’s view, and keep the page where it is (#1230)', async () => {
     const button = createHostWithoutBox();
     const sheet = await createSheet({
       close: false,
@@ -652,7 +652,7 @@ describe('mx-side-sheet modal opening on a page that scrolls (repo:RD-273)', () 
       window.scrollX,
       window.scrollY,
       document.activeElement,
-      isInMiddle(deepActiveElement()!, sheet.content),
+      isInView(deepActiveElement()!, sheet.content),
     ]).toEqual([0, 0, button, true]);
   });
 });

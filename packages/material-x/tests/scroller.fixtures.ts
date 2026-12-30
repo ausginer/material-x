@@ -60,6 +60,15 @@ export function createSelectedInput(): HTMLInputElement {
   return input;
 }
 
+/** A field with a text longer than its box, and with the caret at its end. */
+export function createLongField(): HTMLTextAreaElement {
+  const field = document.createElement('textarea');
+  field.value = 'A line of a long text.\n'.repeat(60);
+  field.setSelectionRange(field.value.length, field.value.length);
+
+  return field;
+}
+
 /** `element` between two long texts, far from both ends of a scroller. */
 export function surroundWithText(element: HTMLElement): readonly HTMLElement[] {
   return [createLongText(), element, createLongText()];
@@ -79,28 +88,6 @@ export function isInView(element: Element, scroller: Element): boolean {
   const view = scroller.getBoundingClientRect();
 
   return top >= view.top - 1 && bottom <= view.bottom + 1;
-}
-
-/**
- * Whether the lower edge of `element` is at the lower edge of the view of
- * `scroller`, but for rounding: where the shortest scroll puts an element from
- * below the view.
- */
-export function isAtLowerEdge(element: Element, scroller: Element): boolean {
-  return (
-    Math.abs(
-      element.getBoundingClientRect().bottom -
-        scroller.getBoundingClientRect().bottom,
-    ) <= 1
-  );
-}
-
-/** Whether `element` is in the middle of the view of `scroller`, but for rounding. */
-export function isInMiddle(element: Element, scroller: Element): boolean {
-  const { top, bottom } = element.getBoundingClientRect();
-  const view = scroller.getBoundingClientRect();
-
-  return Math.abs((top + bottom - view.top - view.bottom) / 2) <= 1;
 }
 
 /** Whether the browser makes a plain scroller of the page a Tab stop. */

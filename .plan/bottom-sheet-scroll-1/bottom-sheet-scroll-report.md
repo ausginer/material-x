@@ -147,7 +147,7 @@ The mutations, on the rows of the three behavior files that name #1230, `RD-271`
 
 ### After the second recheck
 
-The [second recheck](../reviews/bottom-sheet-scroll-1/recheck-2-claude.md) found that a sheet that opens again after its content was scrolled hid the heading above its first control, and that a control cut off by 1px moved the content by 61px. The [answers](recheck-2-answers.md) and `RD-273` as amended a third time put a control that is out of view in the middle, where the browsers put it. The contract is #1230, revision 5.
+The [second recheck](../reviews/bottom-sheet-scroll-1/recheck-2-claude.md) found that a sheet that opens again after its content was scrolled hid the heading above its first control, and that a control cut off by 1px moved the content by 61px. The [answers](recheck-2-answers.md) and `RD-273` as amended a third time put a control that is out of view in the middle, where the browsers put it. The contract is #1230, revision 5. This section describes `f113d3580`: the scroll, its rows and the documentation have changed since.
 
 - **The source:** `focusDialog` scrolls to the control alone, by the least amount. When the control was wholly above or below the view and that scroll moved the content, a second scroll puts it in the middle. A control that is taller than the view and partly in it moves nothing, and one that is wholly out of view gets the least scroll alone. Only the heights are measured. The loop over the elements around the control is gone.
 - **The rows:** the two rows of an `mx-button` far below and the row of the tall element read the middle of the view. Three rows of `mx-bottom-sheet` are new: a sheet that opens again, a control that the lower edge cuts off by 15px, and a control that only its element's own scroller hides. The row of the text field is gone. No fixture became unused.
@@ -177,3 +177,26 @@ The mutations, on the rows that name #1230, `RD-271` or `RD-273`. _Middle_ is th
 - **In Chromium, the architect's [probe](probes/control-in-middle.browser.test.ts.txt)** reads the same with this source as with its own rule, in its 112 cases. The page never scrolls, and no case shows less of the heading than the browser's own `focus()`.
 - **Unmutated,** the three behavior files pass in Chromium, the files of the two sheets in WebKit, and the side sheet's in Firefox. A wider set of 28 files passes in Chromium. The size rows were built and run without an error. The scan for legacy patterns finds nothing.
 - **Not read:** the new rows in Firefox, `mx-dialog`'s file in Firefox and WebKit, the mutations other than 1 and 4 outside Chromium, the probe with this source in Firefox and WebKit, a control in a closed tree with the documentation's listener, Safari itself, and the visual rows, which run in `verify`.
+
+### After the third recheck
+
+The [third recheck](../reviews/bottom-sheet-scroll-1/recheck-3-claude.md) found that an opening hid a heading above a large text area in Chromium, and above a control that the upper edge cuts off in Firefox. The [answers](recheck-3-answers.md) and `RD-273` as amended a fourth time leave the scroll of the content to the browser. The contract is #1230, revision 6. The branch has `main` at `cef71505a`, with #1259's change of the dialog hook.
+
+- **The source:** `focusDialog` has the parameter `slidesIn` again, in place of the content's scroller. With it, and when `navigator.vendor` is `Apple Computer, Inc.`, the focus gets `preventScroll`. Every other focus gets no option, as on `main`. The function that scrolled is gone, and so are the two sheets' fields for the scroller. A comment at the check says what WebKit does, why only these sheets need it, and when the check can go.
+- **The documentation:** the bullet and the snippet for a closed shadow tree are gone from both pages, so `side-sheet.mdx` is as on `main`. The bullet on a field that the page focuses itself stays.
+- **The rows:** seven. The three of a field with a selection and `mx-dialog`'s long text stay. The two of an `mx-button` far below read that its control is wholly in view. A long text in `mx-bottom-sheet` is new, in Chromium and Firefox. The rows of the sheet's own scroll are gone, with the fixtures that only they used.
+
+The mutations, on the rows that name #1230, `RD-271` or `RD-273`. _Page_ is the three rows of a field with a selection, _button_ the two of the `mx-button`, _text_ the long text in `mx-bottom-sheet`, and _dialog_ the one in `mx-dialog`. The failing rows are in the [readings](checks/repair-webkit-alone.txt).
+
+| Mutation | Chromium | Firefox | WebKit |
+| --- | --- | --- | --- |
+| 0. The source at `f113d3580` | Text | Text | Not run |
+| 1. The browser's own `focus()` in both sheets | None | None | Page |
+| 2. `preventScroll` in every browser, in both sheets | Button, text | Button, text | Not run |
+| 3. `mx-dialog` focuses as the sheets do | None | None | Dialog |
+| 4. `mx-dialog` focuses with `preventScroll` whatever the browser is | Dialog | Dialog | Dialog |
+
+- **Every mutation that #1230 names fails its rows in the engines that it names,** and mutations 1 and 3 show in WebKit alone, as it says. Mutation 2 changes nothing in WebKit, so it wasn't run there.
+- **The architect's [probe](probes/webkit-alone.browser.test.ts.txt)** in WebKit: the page never moves with this source, in its 81 cases. "Head" reads as "alone" does, but for 1px or 2px in the place of the control in two cases. It shows less than the base in two cases, both a `contenteditable` of 700px far below, which `RD-273` names as a cost.
+- **Unmutated,** the three behavior files pass in the three engines, and a wider set of 22 behavior files passes in Chromium. The size rows were built and run without an error. Both MDX pages compile with Storybook's loader. The scan for legacy patterns names two lines of `dialog.browser.test.ts` that this unit doesn't change.
+- **Not read:** Safari itself, the review's own probes with this source, the visual-contract rows, and the visual rows, which run in `verify`.

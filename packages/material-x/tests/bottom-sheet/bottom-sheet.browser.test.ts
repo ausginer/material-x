@@ -13,12 +13,11 @@ import { FRAME_CASES } from '../dialog-frame.fixtures.ts';
 import { SHIFT_TAB, TAB } from '../focus-indicator.ts';
 import {
   createHostWithoutBox,
+  createLongField,
   createLongText,
   createSelectedInput,
   enlargePage,
   isAtEnd,
-  isAtLowerEdge,
-  isInMiddle,
   isInView,
   scrollSettled,
   stopsAtScroller,
@@ -58,25 +57,6 @@ function createButton(label: string): HTMLButtonElement {
   button.textContent = label;
 
   return button;
-}
-
-/** An element of the page that passes its focus into its shadow tree. */
-class PageElement extends HTMLElement {
-  constructor(mode: ShadowRootMode, content: readonly HTMLElement[]) {
-    super();
-    this.style.display = 'block';
-    this.attachShadow({ mode, delegatesFocus: true }).append(...content);
-  }
-}
-
-customElements.define('test-page-element', PageElement);
-
-/** A block of the content, `blockSize` pixels tall, that takes no focus. */
-function createBlock(blockSize: number): HTMLElement {
-  const block = document.createElement('div');
-  block.style.blockSize = `${blockSize}px`;
-
-  return block;
 }
 
 /** Calls `action`, and gives the name of what it throws. */
@@ -792,7 +772,7 @@ describe('mx-bottom-sheet opening on a page that scrolls (repo:RD-273)', () => {
     },
   );
 
-  it('should bring the control of an element without a box to the middle of the content’s view, and keep the page where it is (#1230)', async () => {
+  it('should bring the control of an element without a box into the content’s view, and keep the page where it is (#1230)', async () => {
     const button = createHostWithoutBox();
     const sheet = await createSheet({ content: surroundWithText(button) });
     enlargePage();
@@ -804,121 +784,23 @@ describe('mx-bottom-sheet opening on a page that scrolls (repo:RD-273)', () => {
       window.scrollX,
       window.scrollY,
       document.activeElement,
-      isInMiddle(deepActiveElement()!, sheet.content),
+      isInView(deepActiveElement()!, sheet.content),
     ]).toEqual([0, 0, button, true]);
   });
 
-  // The content's view is 400px tall, and the first block stands for a heading.
-  it.each([
-    ['a taller element with an open shadow tree', 'open', 1200],
-    ['a taller element with a closed shadow tree', 'closed', 1200],
-    ['an element that fits and reaches below the view', 'open', 330],
-  ] as const)(
-    'should keep the content where it is when the control is in view at the top of %s (#1230)',
-    async (_element, mode, blockSize) => {
-      const control = createButton('Accept');
-      const element = new PageElement(mode, [control, createBlock(blockSize)]);
-      const sheet = await createSheet({
-        handle: false,
-        content: [createBlock(100), element],
-      });
+  // In WebKit, the scroll position inside a field isn't promised.
+  it.skipIf(server.browser === 'webkit')(
+    'should scroll a long text to its caret, as the browser does (#1230)',
+    async () => {
+      const field = createLongField();
+      const sheet = await createSheet({ content: [field] });
       sheet.host.showModal();
       await scrollSettled();
-      await finish(sheet);
 
-      expect([
-        control.matches(':focus'),
-        sheet.content.scrollTop,
-        isInView(element, sheet.content),
-      ]).toEqual([true, 0, false]);
+      expect(document.activeElement).toBe(field);
+      expect(field.scrollTop).toBeGreaterThan(0);
     },
   );
-
-  it('should bring the control of an element without a box in a tall element of the page to the middle of the content’s view (#1230)', async () => {
-    const button = createHostWithoutBox();
-    const element = new PageElement('open', [
-      createBlock(300),
-      button,
-      createBlock(1200),
-    ]);
-    const sheet = await createSheet({
-      handle: false,
-      content: [createBlock(150), element],
-    });
-    sheet.host.showModal();
-    await scrollSettled();
-    await finish(sheet);
-
-    expect([
-      button.matches(':focus'),
-      isInMiddle(deepActiveElement()!, sheet.content),
-    ]).toEqual([true, true]);
-  });
-
-  it('should show the heading above the first control when a sheet whose content was scrolled opens again (#1230)', async () => {
-    const button = createButton('Accept');
-    const sheet = await createSheet({
-      handle: false,
-      content: [createBlock(100), button, createLongText()],
-    });
-    await open(sheet, true);
-    sheet.content.scrollTop = 700;
-    sheet.host.close();
-    await finish(sheet);
-    sheet.host.showModal();
-    await scrollSettled();
-    await finish(sheet);
-
-    expect([document.activeElement, sheet.content.scrollTop]).toEqual([
-      button,
-      0,
-    ]);
-  });
-
-  // The view cuts off the lowest 15px of the control.
-  it('should bring a control that the lower edge of the content’s view cuts off to that edge (#1230)', async () => {
-    const control = createButton('Accept');
-    control.style.cssText = 'display: block; block-size: 30px;';
-    const element = new PageElement('open', [
-      createBlock(285),
-      control,
-      createBlock(60),
-    ]);
-    const sheet = await createSheet({
-      handle: false,
-      content: [createBlock(100), element],
-    });
-    sheet.host.showModal();
-    await scrollSettled();
-    await finish(sheet);
-
-    expect([
-      control.matches(':focus'),
-      isAtLowerEdge(control, sheet.content),
-    ]).toEqual([true, true]);
-  });
-
-  // Firefox focuses the element, which is a scroller, and not the control.
-  it('should keep the content where it is when only the element’s own scroller hides the control (#1230)', async () => {
-    const element = new PageElement('open', [
-      createBlock(900),
-      createButton('Accept'),
-    ]);
-    element.style.overflow = 'auto';
-    element.style.blockSize = '150px';
-    const sheet = await createSheet({
-      handle: false,
-      content: [createBlock(100), element, createBlock(900)],
-    });
-    sheet.host.showModal();
-    await scrollSettled();
-    await finish(sheet);
-
-    expect([document.activeElement, sheet.content.scrollTop]).toEqual([
-      element,
-      0,
-    ]);
-  });
 });
 
 describe('mx-bottom-sheet hidden (B13)', () => {

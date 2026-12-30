@@ -31,6 +31,7 @@ import {
   recordClosing,
 } from '../moved-dialog.fixtures.ts';
 import {
+  createLongField,
   createLongText,
   isAtEnd,
   scrollSettled,
@@ -254,9 +255,7 @@ describe('mx-dialog initial focus (D12)', () => {
   });
 
   it('should scroll a long text to its caret, as the browser does (repo:RD-273, #1230)', async () => {
-    const field = document.createElement('textarea');
-    field.value = 'A line of a long text.\n'.repeat(60);
-    field.setSelectionRange(field.value.length, field.value.length);
+    const field = createLongField();
     const dialog = await createDialog({ content: field, actions: [] });
     await open(dialog);
     await scrollSettled();
