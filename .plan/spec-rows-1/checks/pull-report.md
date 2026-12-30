@@ -6,9 +6,7 @@
 
 ## Pages added: 0
 
-
 ## Pages removed: 0
-
 
 ## Pages changed: 14
 
@@ -28,7 +26,6 @@
 - styles/color/static: Baseline, Custom brand
 
 ## Addresses that requested no content file: 0
-
 
 ## Pages left out: 4
 
@@ -143,7 +140,6 @@
 - styles/spacing: <https://m3.material.io/m3/pages/understanding-layout/parts-of-layout#667b32c0-56e2-4fc2-a618-4066c79a894e>
 
 ## Signals that no rule covers: 0
-
 
 ## Sets and tokens left out of generated tables: 47
 
