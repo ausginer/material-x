@@ -367,3 +367,375 @@ PROBE the label of the first item goes on to more lines | the unit | position 23
 PROBE the label of the first item goes on to more lines | the unit | position 150 to 150 of 304 | the last item's top edge 166 to 238
       Tests  12 passed (12)
 exit 0
+
+# The recheck of #1318 r2, 2026-12-30, at 34f00d551. The same machine, command and limit on memory. Other sessions ran at the same time.
+
+## 12. The three files of part 1, unmutated, and the FAB menu's rows of tests/reduced-motion.browser.test.ts, -t 'fab-menu|FAB menu'
+
+# whole, webkit, load 21.89 18.07 18.32, anon 8719 MB
+      Tests  298 passed | 4 skipped (302)
+exit 0
+
+# whole, firefox, load 31.69 24.73 20.85, anon 9607 MB
+      Tests  298 passed | 4 skipped (302)
+exit 0
+
+# whole, chromium, load 32.20 28.54 23.00, anon 8913 MB
+      Tests  302 passed (302)
+exit 0
+
+# reduced, webkit, load 35.17 24.88 20.81, anon 9353 MB
+      Tests  14 passed | 102 skipped (116)
+exit 0
+
+# reduced, firefox, load 34.01 28.63 22.91, anon 7919 MB
+      Tests  14 passed | 102 skipped (116)
+exit 0
+
+# reduced, chromium, load 29.96 29.62 24.23, anon 10155 MB
+      Tests  14 passed | 102 skipped (116)
+exit 0
+
+## 13. Mutations, -t 'scroll anchoring', in fab-menu.browser.test.ts
+
+### Without the declaration
+
+-    overflow-anchor: none;
+
+# mut-none, webkit, load 29.14 27.53 24.95, anon 8484 MB
+     × should be off in each frame of an opening (#1318) 758ms
+     × should be off in each frame of a closing (#1318) 732ms
+     × should be off in each frame of an opening during closing (#1318) 770ms
+      Tests  3 failed | 2 passed | 229 skipped (234)
+exit 1
+
+# mut-none, firefox, load 30.53 27.94 25.13, anon 8700 MB
+     × should be off in each frame of an opening (#1318) 524ms
+     × should be off in each frame of a closing (#1318) 634ms
+     × should be off in each frame of an opening during closing (#1318) 634ms
+      Tests  3 failed | 2 passed | 229 skipped (234)
+exit 1
+
+# mut-none, chromium, load 30.46 28.07 25.21, anon 7443 MB
+     × should be off in each frame of an opening (#1318) 402ms
+     × should be off in each frame of a closing (#1318) 228ms
+     × should be off in each frame of an opening during closing (#1318) 267ms
+      Tests  3 failed | 2 passed | 229 skipped (234)
+exit 1
+
+### With the declaration at all times, and no transition
+
+-    transition: overflow-anchor 0s linear
+-      calc(var(--_fab-menu-spatial-duration) + 150ms) allow-discrete;
++    overflow-anchor: none;
+-    overflow-anchor: none;
+
+# mut-always, webkit, load 27.78 27.57 25.08, anon 8088 MB
+     × should be on when an opening has ended (#1318) 432ms
+     × should be on when an opening during closing has ended (#1318) 558ms
+      Tests  2 failed | 3 passed | 229 skipped (234)
+exit 1
+
+# mut-always, firefox, load 26.82 27.36 25.06, anon 7366 MB
+     × should be on when an opening has ended (#1318) 595ms
+     × should be on when an opening during closing has ended (#1318) 1077ms
+      Tests  2 failed | 3 passed | 229 skipped (234)
+exit 1
+
+# mut-always, chromium, load 27.22 27.39 25.11, anon 8177 MB
+     × should be on when an opening has ended (#1318) 254ms
+     × should be on when an opening during closing has ended (#1318) 271ms
+      Tests  2 failed | 3 passed | 229 skipped (234)
+exit 1
+
+### Without the transition that holds the value in an opening
+
+-    transition: overflow-anchor 0s linear
+-      calc(var(--_fab-menu-spatial-duration) + 150ms) allow-discrete;
+
+# mut-no-hold, webkit, load 28.54 27.67 25.23, anon 9296 MB
+     × should be off in each frame of an opening (#1318) 516ms
+     × should be off in each frame of an opening during closing (#1318) 394ms
+      Tests  2 failed | 3 passed | 229 skipped (234)
+exit 1
+
+# mut-no-hold, firefox, load 30.07 28.01 25.36, anon 8510 MB
+     × should be off in each frame of an opening (#1318) 504ms
+     × should be off in each frame of an opening during closing (#1318) 174ms
+      Tests  2 failed | 3 passed | 229 skipped (234)
+exit 1
+
+# mut-no-hold, chromium, load 28.72 27.82 25.35, anon 8362 MB
+     × should be off in each frame of an opening (#1318) 389ms
+     × should be off in each frame of an opening during closing (#1318) 310ms
+      Tests  2 failed | 3 passed | 229 skipped (234)
+exit 1
+
+### With a hold of the duration alone, without the 150ms of the latest start
+
+-      calc(var(--_fab-menu-spatial-duration) + 150ms) allow-discrete;
++      calc(var(--_fab-menu-spatial-duration) + 0ms) allow-discrete;
+
+# mut-short-hold, webkit, load 27.12 27.50 25.27, anon 9304 MB
+     × should be off in each frame of an opening (#1318) 504ms
+     × should be off in each frame of an opening during closing (#1318) 326ms
+      Tests  2 failed | 3 passed | 229 skipped (234)
+exit 1
+
+# mut-short-hold, firefox, load 27.19 27.49 25.29, anon 8026 MB
+     × should be off in each frame of an opening (#1318) 1151ms
+     × should be off in each frame of an opening during closing (#1318) 307ms
+      Tests  2 failed | 3 passed | 229 skipped (234)
+exit 1
+
+# mut-short-hold, chromium, load 28.28 27.74 25.42, anon 9353 MB
+     × should be off in each frame of an opening (#1318) 950ms
+     × should be off in each frame of an opening during closing (#1318) 586ms
+      Tests  2 failed | 3 passed | 229 skipped (234)
+exit 1
+
+### useOpenPart.ts without the read of the FAB's style before the state 'open'
+
+-    getComputedStyle(fab).getPropertyValue('opacity');
+
+# mut-no-read, webkit, load 33.92 29.13 25.95, anon 10846 MB
+     × should be off in each frame of an opening (#1318) 623ms
+      Tests  1 failed | 4 passed | 229 skipped (234)
+exit 1
+
+# mut-no-read, firefox, load 31.61 28.87 25.92, anon 8721 MB
+      Tests  5 passed | 229 skipped (234)
+exit 0
+
+# mut-no-read, chromium, load 34.32 29.66 26.24, anon 8234 MB
+      Tests  5 passed | 229 skipped (234)
+exit 0
+
+## 14. ../../../fab-menu-closing-scroll-1/probes/unit-anchoring.browser.test.ts.txt, again. After a closing the value is auto because the closed list isn't drawn.
+
+# unit, webkit, load 27.60 29.02 24.20, anon 10408 MB
+PROBE value | opening | none from 131 ms, auto from 580 ms | an item last moved at 563 ms | position 232
+PROBE value | closing | none from 86 ms, auto from 434 ms | an item last moved at 549 ms | position 0
+PROBE value | opening again | none from 104 ms, auto from 571 ms | an item last moved at 550 ms | position 232
+PROBE change | an item is added before the first | from 232 | never off | the last item 84 to 144
+PROBE change | an item is added before the first | from 232 | the unit | the last item 84 to 144
+PROBE change | an item is added before the first | from 150 | never off | the last item 166 to 226
+PROBE change | an item is added before the first | from 150 | the unit | the last item 166 to 226
+PROBE change | the first item is removed | from 232 | never off | the last item 84 to 84
+PROBE change | the first item is removed | from 232 | the unit | the last item 84 to 84
+PROBE change | the first item is removed | from 150 | never off | the last item 166 to 106
+PROBE change | the first item is removed | from 150 | the unit | the last item 166 to 106
+PROBE change | the label of the first item goes on to more lines | from 232 | never off | the last item 84 to 84
+PROBE change | the label of the first item goes on to more lines | from 232 | the unit | the last item 84 to 84
+PROBE change | the label of the first item goes on to more lines | from 150 | never off | the last item 166 to 166
+PROBE change | the label of the first item goes on to more lines | from 150 | the unit | the last item 166 to 166
+PROBE closings | never off | from 232 | moved in 0 of 10, 69 frames | 
+PROBE closings | never off | from 116 | moved in 1 of 10, 73 frames | 116/124
+PROBE closings | the unit | from 232 | moved in 0 of 10, 44 frames | 
+PROBE closings | the unit | from 116 | moved in 0 of 10, 65 frames | 
+PROBE reduced | opening | auto from 60 ms | the first item at -216 | position 232
+PROBE reduced | closing | none from 40 ms | the first item at -178 | position 232
+PROBE reduced | opening again | auto from 46 ms | the first item at -216 | position 232
+      Tests  4 passed | 1 skipped (5)
+exit 0
+
+# unit, firefox, load 28.02 28.51 24.63, anon 8395 MB
+PROBE value | opening | none from 36 ms, auto from 558 ms | an item last moved at 541 ms | position 232
+PROBE value | closing | none from 21 ms, auto from 416 ms | an item last moved at 399 ms | position 0
+PROBE value | opening again | none from 20 ms, auto from 566 ms | an item last moved at 550 ms | position 232
+PROBE change | an item is added before the first | from 232 | never off | the last item 84 to 122
+PROBE change | an item is added before the first | from 232 | the unit | the last item 84 to 84
+PROBE change | an item is added before the first | from 150 | never off | the last item 166 to 166
+PROBE change | an item is added before the first | from 150 | the unit | the last item 166 to 166
+PROBE change | the first item is removed | from 232 | never off | the last item 84 to 122
+PROBE change | the first item is removed | from 232 | the unit | the last item 84 to 84
+PROBE change | the first item is removed | from 150 | never off | the last item 166 to 166
+PROBE change | the first item is removed | from 150 | the unit | the last item 166 to 166
+PROBE change | the label of the first item goes on to more lines | from 232 | never off | the last item 84 to 122
+PROBE change | the label of the first item goes on to more lines | from 232 | the unit | the last item 84 to 84
+PROBE change | the label of the first item goes on to more lines | from 150 | never off | the last item 166 to 166
+PROBE change | the label of the first item goes on to more lines | from 150 | the unit | the last item 166 to 166
+PROBE closings | never off | from 232 | moved in 0 of 10, 170 frames | 
+PROBE closings | never off | from 116 | moved in 0 of 10, 159 frames | 
+PROBE closings | the unit | from 232 | moved in 0 of 10, 164 frames | 
+PROBE closings | the unit | from 116 | moved in 0 of 10, 156 frames | 
+PROBE reduced | opening | auto from 19 ms | the first item at -216 | position 232
+PROBE reduced | closing | none from 17 ms | the first item at -178 | position 232
+PROBE reduced | opening again | auto from 21 ms | the first item at -216 | position 232
+      Tests  4 passed | 1 skipped (5)
+exit 0
+
+# unit, chromium, load 16.44 24.38 23.63, anon 7388 MB
+PROBE value | opening | none from 17 ms, auto from 566 ms | an item last moved at 550 ms | position 232
+PROBE value | closing | none from 21 ms, auto from 432 ms | an item last moved at 416 ms | position 0
+PROBE value | opening again | none from 24 ms, auto from 583 ms | an item last moved at 567 ms | position 232
+PROBE change | an item is added before the first | from 232 | never off | the last item 84 to 144
+PROBE change | an item is added before the first | from 232 | the unit | the last item 84 to 144
+PROBE change | an item is added before the first | from 150 | never off | the last item 166 to 226
+PROBE change | an item is added before the first | from 150 | the unit | the last item 166 to 226
+PROBE change | the first item is removed | from 232 | never off | the last item 84 to 84
+PROBE change | the first item is removed | from 232 | the unit | the last item 84 to 84
+PROBE change | the first item is removed | from 150 | never off | the last item 166 to 106
+PROBE change | the first item is removed | from 150 | the unit | the last item 166 to 106
+PROBE change | the label of the first item goes on to more lines | from 232 | never off | the last item 84 to 156
+PROBE change | the label of the first item goes on to more lines | from 232 | the unit | the last item 84 to 156
+PROBE change | the label of the first item goes on to more lines | from 150 | never off | the last item 166 to 238
+PROBE change | the label of the first item goes on to more lines | from 150 | the unit | the last item 166 to 238
+PROBE closings | never off | from 232 | moved in 0 of 10, 180 frames | 
+PROBE closings | never off | from 116 | moved in 0 of 10, 174 frames | 
+PROBE closings | the unit | from 232 | moved in 0 of 10, 181 frames | 
+PROBE closings | the unit | from 116 | moved in 0 of 10, 181 frames | 
+PROBE reduced | opening | auto from 20 ms | the first item at -216 | position 232
+PROBE reduced | closing | none from 17 ms | the first item at -178 | position 232
+PROBE reduced | opening again | auto from 21 ms | the first item at -216 | position 232
+      Tests  4 passed | 1 skipped (5)
+exit 0
+
+# openings, webkit, load 23.40 23.42 23.32, anon 9846 MB
+PROBE openings | never off | opening while closed | not at 232: 2 of 40 | 231 231
+PROBE openings | the unit | opening while closed | not at 232: 0 of 40 | 
+PROBE openings | never off | opening while closing | not at 232: 4 of 40 | 231 231 230 231
+PROBE openings | the unit | opening while closing | not at 232: 0 of 40 | 
+      Tests  1 passed | 4 skipped (5)
+exit 0
+
+
+## 15. ../probes/items-change.browser.test.ts.txt, again. It reads three frames after the change, so an added or removed item can still be moving in WebKit.
+
+# items, webkit, load 27.87 29.18 24.17, anon 9432 MB
+PROBE an item is added before the first | overflow-anchor: auto | position 232 to 232 of 292 | the last item's top edge 84 to 167
+PROBE an item is added before the first | overflow-anchor: auto | position 150 to 150 of 292 | the last item's top edge 166 to 251
+PROBE an item is added before the first | the unit | position 232 to 232 of 292 | the last item's top edge 84 to 171
+PROBE an item is added before the first | the unit | position 150 to 150 of 292 | the last item's top edge 166 to 251
+PROBE the first item is removed | overflow-anchor: auto | position 232 to 172 of 172 | the last item's top edge 84 to 110
+PROBE the first item is removed | overflow-anchor: auto | position 150 to 150 of 172 | the last item's top edge 166 to 125
+PROBE the first item is removed | the unit | position 232 to 172 of 172 | the last item's top edge 84 to 105
+PROBE the first item is removed | the unit | position 150 to 150 of 172 | the last item's top edge 166 to 112
+PROBE the label of the first item goes on to more lines | overflow-anchor: auto | position 232 to 304 of 304 | the last item's top edge 84 to 84
+PROBE the label of the first item goes on to more lines | overflow-anchor: auto | position 150 to 222 of 304 | the last item's top edge 166 to 166
+PROBE the label of the first item goes on to more lines | the unit | position 232 to 304 of 304 | the last item's top edge 84 to 84
+PROBE the label of the first item goes on to more lines | the unit | position 150 to 222 of 304 | the last item's top edge 166 to 166
+      Tests  12 passed (12)
+exit 0
+
+# items, firefox, load 29.70 28.88 24.66, anon 8807 MB
+PROBE an item is added before the first | overflow-anchor: auto | position 232 to 254 of 292 | the last item's top edge 84 to 122
+PROBE an item is added before the first | overflow-anchor: auto | position 150 to 210 of 292 | the last item's top edge 166 to 166
+PROBE an item is added before the first | the unit | position 232 to 292 of 292 | the last item's top edge 84 to 84
+PROBE an item is added before the first | the unit | position 150 to 210 of 292 | the last item's top edge 166 to 166
+PROBE the first item is removed | overflow-anchor: auto | position 232 to 134 of 172 | the last item's top edge 84 to 122
+PROBE the first item is removed | overflow-anchor: auto | position 150 to 90 of 172 | the last item's top edge 166 to 166
+PROBE the first item is removed | the unit | position 232 to 172 of 172 | the last item's top edge 84 to 84
+PROBE the first item is removed | the unit | position 150 to 90 of 172 | the last item's top edge 166 to 166
+PROBE the label of the first item goes on to more lines | overflow-anchor: auto | position 232 to 266 of 304 | the last item's top edge 84 to 122
+PROBE the label of the first item goes on to more lines | overflow-anchor: auto | position 150 to 222 of 304 | the last item's top edge 166 to 166
+PROBE the label of the first item goes on to more lines | the unit | position 232 to 304 of 304 | the last item's top edge 84 to 84
+PROBE the label of the first item goes on to more lines | the unit | position 150 to 222 of 304 | the last item's top edge 166 to 166
+      Tests  12 passed (12)
+exit 0
+
+# items, chromium, load 18.71 25.08 23.85, anon 7699 MB
+PROBE an item is added before the first | overflow-anchor: auto | position 232 to 232 of 292 | the last item's top edge 84 to 144
+PROBE an item is added before the first | overflow-anchor: auto | position 150 to 150 of 292 | the last item's top edge 166 to 226
+PROBE an item is added before the first | the unit | position 232 to 232 of 292 | the last item's top edge 84 to 144
+PROBE an item is added before the first | the unit | position 150 to 150 of 292 | the last item's top edge 166 to 226
+PROBE the first item is removed | overflow-anchor: auto | position 232 to 172 of 172 | the last item's top edge 84 to 84
+PROBE the first item is removed | overflow-anchor: auto | position 150 to 150 of 172 | the last item's top edge 166 to 106
+PROBE the first item is removed | the unit | position 232 to 172 of 172 | the last item's top edge 84 to 84
+PROBE the first item is removed | the unit | position 150 to 150 of 172 | the last item's top edge 166 to 106
+PROBE the label of the first item goes on to more lines | overflow-anchor: auto | position 232 to 232 of 304 | the last item's top edge 84 to 156
+PROBE the label of the first item goes on to more lines | overflow-anchor: auto | position 150 to 150 of 304 | the last item's top edge 166 to 238
+PROBE the label of the first item goes on to more lines | the unit | position 232 to 232 of 304 | the last item's top edge 84 to 156
+PROBE the label of the first item goes on to more lines | the unit | position 150 to 150 of 304 | the last item's top edge 166 to 238
+      Tests  12 passed (12)
+exit 0
+
+## 16. ../probes/other-closings.browser.test.ts.txt, again
+
+# other-closings, webkit, load 18.75 22.66 23.08, anon 9317 MB
+PROBE a press on the FAB | from 232 in 0,244,0,400 | 6 frames | 232 in 0,244,0,400 | closed true
+PROBE a press on the FAB | from 116 in 0,244,0,400 | 10 frames | 116 in 0,244,0,400 | closed true
+PROBE a press on an item | from 232 in 0,244,0,400 | 7 frames | 232 in 0,244,0,400 | closed true
+PROBE a press on an item | from 116 in 0,244,0,400 | 6 frames | 116 in 0,244,0,400 | closed true
+PROBE a press outside | from 232 in 0,244,0,400 | 6 frames | 232 in 0,244,0,400 | closed true
+PROBE a press outside | from 116 in 0,244,0,400 | 8 frames | 116 in 0,244,0,400 | closed true
+PROBE Shift+Tab from the FAB | from 232 in 0,244,0,400 | 5 frames | 232 in 0,244,0,400 | closed true
+PROBE Shift+Tab from the FAB | from 116 in 0,244,0,400 | 4 frames | 116 in 0,244,0,400 | closed true
+PROBE Escape with focus in an item | from 232 in 0,244,0,400 | 6 frames | 232 in 0,244,0,400 | closed true
+PROBE Escape with focus in an item | from 116 in 0,244,0,400 | 7 frames | 116 in 0,244,0,400 | closed true
+PROBE a dialog that opens | from 232 in 0,244,0,400 | 7 frames | 232 in 0,244,0,400 | closed true
+PROBE a dialog that opens | from 116 in 0,244,0,400 | 4 frames | 116 in 0,244,0,400 | closed true
+PROBE the size medium | from 216 in 0,244,0,400 | 5 frames | 216 in 0,244,0,400 | closed true
+PROBE the size medium | from 108 in 0,244,0,400 | 7 frames | 108 in 0,244,0,400 | closed true
+PROBE a zoom of 1.5 | from 319 in 0,236,0,400 | 7 frames | 319 in 0,236,0,400 | closed true
+PROBE a zoom of 1.5 | from 160 in 0,236,0,400 | 4 frames | 160 in 0,236,0,400 | closed true
+PROBE reduced motion | from 232 in 0,244,0,400 | 13 frames | 232 in 0,244,0,400 | closed true
+PROBE reduced motion | from 116 in 0,244,0,400 | 16 frames | 116 in 0,244,0,400 | closed true
+PROBE rtl, at the left | from 232 in 0,244,0,400 | 7 frames | 232 in 0,244,0,400 | closed true
+PROBE rtl, at the left | from 116 in 0,244,0,400 | 5 frames | 116 in 0,244,0,400 | closed true
+PROBE a FAB in the middle of the window | from 276 in 0,200,0,266 | 6 frames | 276 in 0,200,0,266 | closed true
+PROBE a FAB in the middle of the window | from 138 in 0,200,0,266 | 7 frames | 138 in 0,200,0,266 | closed true
+      Tests  22 passed (22)
+exit 0
+
+## 17. ../probes/motions-and-values.browser.test.ts.txt. In the first runs its third case went over the test's time limit of 15 s, a fault of the probe that is repaired, so its readings are from a second run of that case, and those of the first runs are left out. The failed test in each first run is that one.
+
+# extra, webkit, load 27.15 28.24 24.25, anon 8556 MB
+PROBE closing during an opening | after 0 ms | values none | positions 232
+PROBE closing during an opening | after 100 ms | values none | positions 232
+PROBE closing during an opening | after 300 ms | values none | positions 232
+PROBE closing during an opening | after 450 ms | values none | positions 232
+PROBE items | 1 | an item last moved at 374 ms | auto from 574 ms
+PROBE items | 2 | an item last moved at 435 ms | auto from 574 ms
+PROBE items | 6 | an item last moved at 558 ms | auto from 571 ms
+   × reduced motion 15755ms
+      Tests  1 failed | 2 passed (3)
+exit 1
+
+# extra, firefox, load 20.97 26.41 24.17, anon 8028 MB
+PROBE closing during an opening | after 0 ms | values none | positions 232
+PROBE closing during an opening | after 100 ms | values none | positions 232
+PROBE closing during an opening | after 300 ms | values none | positions 232
+PROBE closing during an opening | after 450 ms | values none | positions 232
+PROBE items | 1 | an item last moved at 397 ms | auto from 566 ms
+PROBE items | 2 | an item last moved at 434 ms | auto from 567 ms
+PROBE items | 6 | an item last moved at 552 ms | auto from 567 ms
+   × reduced motion 15419ms
+      Tests  1 failed | 2 passed (3)
+exit 1
+
+# extra, chromium, load 17.61 23.13 23.25, anon 7349 MB
+PROBE closing during an opening | after 0 ms | values none | positions 232
+PROBE closing during an opening | after 100 ms | values none | positions 232
+PROBE closing during an opening | after 300 ms | values none | positions 232
+PROBE closing during an opening | after 450 ms | values none | positions 232
+PROBE items | 1 | an item last moved at 416 ms | auto from 582 ms
+PROBE items | 2 | an item last moved at 449 ms | auto from 583 ms
+PROBE items | 6 | an item last moved at 580 ms | auto from 597 ms
+   × reduced motion 15345ms
+      Tests  1 failed | 2 passed (3)
+exit 1
+
+# reduced-extra, webkit, load 30.90 24.01 23.40, anon 7558 MB
+PROBE reduced openings | while closed | not at 232: 0 of 20 | 
+PROBE reduced openings | while closing | not at 232: 0 of 20 | 
+PROBE reduced closings | from 232 | moved in 0 of 10, 65 frames | values none
+PROBE reduced closings | from 116 | moved in 0 of 10, 74 frames | values none
+      Tests  1 passed | 2 skipped (3)
+exit 0
+
+# reduced-extra, firefox, load 37.98 27.45 24.63, anon 6580 MB
+PROBE reduced openings | while closed | not at 232: 0 of 20 | 
+PROBE reduced openings | while closing | not at 232: 0 of 20 | 
+PROBE reduced closings | from 232 | moved in 0 of 10, 168 frames | values none
+PROBE reduced closings | from 116 | moved in 0 of 10, 161 frames | values none
+      Tests  1 passed | 2 skipped (3)
+exit 0
+
+# reduced-extra, chromium, load 32.32 27.73 24.88, anon 8016 MB
+PROBE reduced openings | while closed | not at 232: 0 of 20 | 
+PROBE reduced openings | while closing | not at 232: 0 of 20 | 
+PROBE reduced closings | from 232 | moved in 0 of 10, 178 frames | values none
+PROBE reduced closings | from 116 | moved in 0 of 10, 177 frames | values none
+      Tests  1 passed | 2 skipped (3)
+exit 0

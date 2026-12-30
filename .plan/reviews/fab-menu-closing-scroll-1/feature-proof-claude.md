@@ -74,3 +74,53 @@ The runs are in [checks/proof.txt](checks/proof.txt), by its part numbers.
 - WebKit's source. That the layout without the anchor is the cause stays an inference, as the report says. The readings here agree with it.
 - A full run of `verify` in Firefox and WebKit.
 - A quiet machine. The load was 15 to 54 on 12 cores, and the counts of the lost openings depend on it.
+
+## Recheck of the repair for the motion alone
+
+By the reviewer, on the coordinator's task, 2026-12-30. **Read at** `34f00d551`, against `8fb37c922`. **Subject:** the repair `1e3b00919` and its records, by the [ruling](../../fab-menu-closing-scroll-1/feature-proof-ruling.md). **Contract:** #1318 r2. The merge of #1316 isn't read.
+
+**Verdict: properties 3 and 4 of #1318 r2 hold in Chromium, Firefox and WebKit, and `reviewer-1` and `reviewer-2` are repaired.** One new finding, `reviewer-3`, is tier C and doesn't hold the unit. `verify` passes on this head, in [run 52842469333](https://github.com/ausginer/material-x/actions/runs/52842469333), where Firefox and WebKit are skipped.
+
+The runs are in parts 12 to 17 of [checks/proof.txt](checks/proof.txt).
+
+| Reading | Chromium | Firefox | WebKit |
+| --- | --- | --- | --- |
+| The three affected files, unmutated (12) | 302 pass | 298 pass, 4 skipped | 298 pass, 4 skipped |
+| The FAB menu's rows on reduced motion, in `reduced-motion.browser.test.ts` (12) | 14 pass | 14 pass | 14 pass |
+| The 5 new rows without the declaration (13) | 3 fail | 3 fail | 3 fail |
+| With the declaration at all times (13) | 2 fail | 2 fail | 2 fail |
+| Without the transition that holds the value (13) | 2 fail | 2 fail | 2 fail |
+| With a hold that ends 150ms too early (13) | 2 fail | 2 fail | 2 fail |
+| Without the style's read before the state `open` (13) | 5 pass | 5 pass | 1 fails |
+
+- **The implementer's claim on the read is right.** Without it, the row on an opening from a closed FAB menu fails in WebKit alone. The new comment beside the read names WebKit, so the difference between the engines isn't a finding.
+- **The position, in WebKit** (14). With the unit's styles, 0 of 80 openings don't end at the items' end, and 0 of 20 closings change the position. With scroll anchoring always on, it is 6 of 80 and 1 of 20 in the same runs.
+- **Changed items at rest** (14, 15). When the label of the first item goes on to more lines, the last item stays in Firefox and WebKit, with the items at their end and between their ends. In Chromium it moves by 72px, with and without the unit's styles, as the ruling says.
+- **The other ways to close, in WebKit** (16). The 22 closings of part 6 keep the position and the list's edges in each frame read.
+- **A closing that starts during an opening** (17) has `none` in each frame read and keeps the position, in the three engines. No row or earlier probe read it.
+- **The time of the hold** (17). With six items the value is `auto` 13 to 17 ms after the last item has stopped. With one item it is 166 to 200 ms, by frames, where the styles give 150ms. Property 4 allows 0.2 s.
+- **Reduced motion** (14, 17), in the three engines. An opening has `auto` from the first frame read, and a closing has `none`. The first item is at one place in all frames of each, so the items take their place at once and don't move after it. All 40 openings end at the items' end, and none of 20 closings changes the position, in each engine. That settles what the ruling and #1318 r2 name as not read.
+- **The minified styles** keep the transition and `allow-discrete`, read by Lightning CSS on the two declarations alone.
+- **The comments.** The `comments` agent read `useOpenPart.ts`, `main.styles.css` and `fab-menu.browser.test.ts`, the last one not whole. Its growth report: _"No JSDoc of an exported declaration or its member changed."_ It found no lost condition, and one point, which is `reviewer-3`.
+- **Baselines:** no proposal is owed. The repair changes no value that is drawn at rest.
+
+### reviewer-3
+
+**Tier C. Two one-line JSDocs in the test file repeat the names of their helpers.**
+
+- **Current behavior.** In `fab-menu.browser.test.ts`, _"Starts a closing of an open FAB menu."_ is on `startClosing` (line 1485), and _"Starts an opening while the closing is still drawn."_ is on `startOpeningDuringClosing` (line 1493). The third helper, `startOpening`, has none.
+- **Why it is a problem.** `CONTRIBUTING.md`, _Comments and JSDoc_, asks to remove code narration. A reader does nothing differently because of either sentence.
+- **Required property.** A comment on a helper says something that its name and its short body don't.
+- **Its weight.** It can go with the next change of the file, and needs no recheck.
+
+### Mutations of the recheck
+
+- **Repeated in the three engines:** each row of the table. The two that the ruling asks for are the first two, and the implementer's other two are repeated because they turn on transitions and on the top layer. The hold that ends too early is the reviewer's own.
+- **Not repeated:** the fallbacks and the scroll to the end, which the repair doesn't change. Parts 2 to 5 stand for them.
+
+### Not run in the recheck
+
+- Safari itself, and touch.
+- The other ways to close in Chromium and Firefox after the repair. Part 6 read them before it.
+- A full run of `verify` in Firefox and WebKit.
+- A quiet machine: the load was 16 to 38 on 12 cores.
