@@ -1,0 +1,126 @@
+import { expect, it } from 'vitest';
+import { server, userEvent } from 'vitest/browser';
+import '../../src/menu/menu.ts';
+import '../../src/menu/menu-item.ts';
+import { clickCentre } from '../browser.ts';
+import { CORNER, isOpen, open, partsOf } from '../fab-menu/fab-menu.fixtures.ts';
+import { deepActiveElement, frameAndTask } from '../tooltip/tooltip.fixtures.ts';
+
+const out = (n: string, v: unknown) => console.log('PROBE|' + server.browser + '|' + n + '|' + JSON.stringify(v));
+const wait = async () => { await frameAndTask(); await frameAndTask(); await new Promise((r) => setTimeout(r, 60)); };
+
+type Kind = 'mx-menu' | 'mx-fab-menu';
+type Built = { kind: Kind; list: HTMLElement; item: HTMLElement; other: HTMLElement; target: HTMLElement; outer: HTMLElement };
+const TAG = { 'mx-menu': 'mx-menu-item', 'mx-fab-menu': 'mx-fab-menu-item' } as const;
+
+// Page elements that hold the list in their shadow tree and pass their children on.
+let n = 0;
+function pass(mode: ShadowRootMode, inner: (slot: HTMLSlotElement) => HTMLElement): HTMLElement {
+  const name = 'zz-pass-' + n++;
+  customElements.define(name, class extends HTMLElement {
+    constructor() { super(); const slot = document.createElement('slot'); this.attachShadow({ mode }).append(inner(slot)); }
+  });
+  return document.createElement(name);
+}
+function newList(kind: Kind): HTMLElement {
+  const list = document.createElement(kind);
+  list.setAttribute('aria-label', 'Actions');
+  if (kind === 'mx-fab-menu') list.style.cssText = CORNER;
+  return list;
+}
+const PLACES: Record<string, (kind: Kind, items: HTMLElement[]) => { list: HTMLElement; outer: HTMLElement }> = {
+  direct: (k, i) => { const list = newList(k); list.append(...i); return { list, outer: list }; },
+  forwarded: (k, i) => { const list = newList(k); const outer = pass('open', (s) => { list.append(s); return list; }); outer.append(...i); return { list, outer }; },
+  'forwarded, closed root': (k, i) => { const list = newList(k); const outer = pass('closed', (s) => { list.append(s); return list; }); outer.append(...i); return { list, outer }; },
+  'forwarded twice': (k, i) => { const list = newList(k);
+    const outer = pass('open', (s) => { const mid = pass('closed', (s2) => { list.append(s2); return list; }); mid.append(s); return mid; });
+    outer.append(...i); return { list, outer }; },
+  fallback: (k, i) => { const list = newList(k); const outer = pass('open', (s) => { s.append(...i); list.append(s); return list; }); return { list, outer }; },
+};
+async function build(kind: Kind, place: string, content: string): Promise<Built> {
+  document.body.innerHTML = '';
+  const items = ['One', 'Two', 'Three'].map((t) => { const i = document.createElement(TAG[kind]); i.textContent = t; return i; });
+  const item = items[1]!;
+  let target: HTMLElement = item;
+  if (content === 'span') { item.textContent = ''; target = document.createElement('span'); target.textContent = 'Nested'; item.append(target); }
+  if (content === 'shadow') { item.textContent = ''; target = pass('open', () => { const b = document.createElement('b'); b.textContent = 'Deep'; return b; }); item.append(target); }
+  const { list, outer } = PLACES[place]!(kind, items);
+  document.body.append(outer);
+  await wait();
+  if (kind === 'mx-menu') list.showPopover(); else await open(partsOf(list as never, items));
+  await wait(); await wait();
+  return { kind, list, item, other: items[2]!, target, outer };
+}
+async function activate(b: Built, by: string) {
+  if (by === 'mouse') { if (b.target === b.item && b.kind === 'mx-fab-menu') await clickCentre(b.item.shadowRoot!.querySelector('button')!); else await userEvent.click(b.target); }
+  else if (by === 'script') b.item.click();
+  else { b.item.focus(); await userEvent.keyboard('{Enter}'); }
+  await wait();
+}
+const opened = (b: Built) => (b.kind === 'mx-menu' ? b.list.matches(':popover-open') : isOpen(partsOf(b.list as never, [])));
+function focus(b: Built) {
+  // A closed root hides the FAB from deepActiveElement, so the list's own root is read.
+  if (b.kind === 'mx-fab-menu' && b.list.shadowRoot!.querySelector('mx-fab')!.shadowRoot!.activeElement) return 'FAB';
+  return (deepActiveElement() as HTMLElement | null)?.localName;
+}
+const ACTS: Record<string, [boolean, (b: Built) => void]> = {
+  'removes nothing': [false, () => {}],
+  'removes': [false, (b) => b.item.addEventListener('click', () => b.item.remove())],
+  'removes, listener on the content': [false, (b) => b.target.addEventListener('click', () => b.item.remove())],
+  'removes, replaced in a microtask': [false, (b) => b.item.addEventListener('click', () => queueMicrotask(() => b.item.replaceWith(document.createElement(b.item.localName))))],
+  'removes all items': [false, (b) => b.item.addEventListener('click', () => { b.other.remove(); b.item.parentNode!.replaceChildren(); })],
+  'removes, capture listener on the document': [false, (b) => document.addEventListener('click', () => b.item.remove(), { capture: true, once: true })],
+  'removes, and clicks another item whose click is canceled': [false, (b) => { b.other.addEventListener('click', (e) => e.preventDefault()); b.item.addEventListener('click', () => { b.item.remove(); b.other.click(); }); }],
+  'cancels, then removes': [true, (b) => b.item.addEventListener('click', (e) => { e.preventDefault(); b.item.remove(); })],
+  'removes, then cancels': [true, (b) => b.item.addEventListener('click', (e) => { b.item.remove(); e.preventDefault(); })],
+  'removes, canceled on the document': [true, (b) => { b.item.addEventListener('click', () => b.item.remove()); document.addEventListener('click', (e) => e.preventDefault(), { once: true }); }],
+  'removes, canceled on the page element': [true, (b) => { b.item.addEventListener('click', () => b.item.remove()); b.outer.addEventListener('click', (e) => e.preventDefault()); }],
+  'stops and removes': [true, (b) => b.item.addEventListener('click', (e) => { e.stopPropagation(); b.item.remove(); })],
+  'removes, stopped by a later listener': [true, (b) => { b.item.addEventListener('click', () => b.item.remove()); b.item.addEventListener('click', (e) => e.stopImmediatePropagation()); }],
+  'removes, stopped in capture on the document': [true, (b) => document.addEventListener('click', (e) => { e.stopPropagation(); b.item.remove(); }, { capture: true, once: true })],
+};
+for (const kind of ['mx-menu', 'mx-fab-menu'] as const)
+  for (const place of Object.keys(PLACES))
+    for (const content of ['text', 'span', 'shadow'])
+      for (const [act, [stays, prepare]] of Object.entries(ACTS))
+        for (const by of content === 'text' ? ['mouse', 'Enter', 'script'] : ['mouse'])
+          it([kind, place, content, act, by].join(', '), async () => {
+            const b = await build(kind, place, content);
+            prepare(b);
+            await activate(b, by);
+            const read = { open: opened(b), focus: focus(b) };
+            out([kind, place, content, act, by].join(', '), read);
+            expect(read.open).toBe(stays);
+          });
+
+// Content that isn't the list's own item.
+for (const kind of ['mx-menu', 'mx-fab-menu'] as const)
+  for (const place of Object.keys(PLACES))
+    for (const removes of [false, true])
+      it(['foreign', kind, place, removes].join(', '), async () => {
+        document.body.innerHTML = '';
+        const own = document.createElement(TAG[kind]); own.textContent = 'Own';
+        const div = document.createElement('div'); const inner = document.createElement(TAG[kind]); inner.textContent = 'Inner'; div.append(inner);
+        const { list, outer } = PLACES[place]!(kind, [own, div]);
+        document.body.append(outer); await wait();
+        if (kind === 'mx-menu') list.showPopover(); else await open(partsOf(list as never, [own]));
+        await wait(); await wait();
+        if (removes) inner.addEventListener('click', () => inner.remove());
+        inner.click(); await wait();
+        const o = kind === 'mx-menu' ? list.matches(':popover-open') : isOpen(partsOf(list as never, []));
+        out(['an item inside a div', kind, place, removes ? 'removes itself' : 'stays'].join(', '), { open: o });
+        expect(o).toBe(true);
+      });
+
+// #1247: what the text says of a dialog, by the value of popover.
+for (const value of ['default', 'manual', 'hint'])
+  it('dialog over popover=' + value, async () => {
+    document.body.innerHTML = '<mx-menu><mx-menu-item>One</mx-menu-item></mx-menu><dialog>D</dialog>';
+    const m = document.querySelector<HTMLElement>('mx-menu')!;
+    if (value !== 'default') m.setAttribute('popover', value);
+    await wait(); m.showPopover(); await wait();
+    const events: string[] = [];
+    for (const t of ['beforetoggle', 'toggle']) m.addEventListener(t, () => events.push(t));
+    document.querySelector('dialog')!.showModal(); await wait();
+    out('a dialog opens, popover=' + value, { popover: m.popover, open: m.matches(':popover-open'), events });
+  });
