@@ -1,8 +1,11 @@
 /*
  * Compares the picker's look in two builds of the site: Home's bar, and the
  * open popover on Home and on a page of each project, in both schemes, at rest
- * and after an arrow key. It prints each picture's hash and whether the two are
- * equal, byte for byte. With a directory it writes the first build's pictures.
+ * and after an arrow key. Chromium sometimes draws the edges of a text's glyphs
+ * otherwise, in either build, so each picture is taken three times, and the form
+ * that a build draws most is compared, byte for byte. It prints that form's hash
+ * in each build, and the other forms with their counts. With a directory it
+ * writes the first build's pictures.
  *
  * Both builds need the project pages, SITE_PROJECT_PAGE of the `projects` recipe.
  *
@@ -86,18 +89,37 @@ async function takePictures(browser: Browser, dist: string): Promise<Map<string,
 }
 
 const browser = await launch();
-const first = await takePictures(browser, resolve(before!));
-const second = await takePictures(browser, resolve(after!));
+const runs: Array<readonly [Map<string, Buffer>, Map<string, Buffer>]> = [];
+
+for (let run = 0; run < 3; run += 1) {
+  runs.push([
+    await takePictures(browser, resolve(before!)),
+    await takePictures(browser, resolve(after!)),
+  ]);
+}
+
 await browser.close();
 
 const hash = (picture: Buffer) => createHash('sha256').update(picture).digest('hex').slice(0, 12);
+/** A build's forms of a picture with their counts, the most frequent first. */
+const formsOf = (build: 0 | 1, name: string) => {
+  const counts = new Map<string, number>();
+  for (const run of runs) {
+    const form = hash(run[build].get(name)!);
+    counts.set(form, (counts.get(form) ?? 0) + 1);
+  }
+  return [...counts].sort((a, b) => b[1] - a[1]);
+};
+const [first] = runs[0]!;
 let different = 0;
 
 for (const [name, picture] of first) {
-  const other = second.get(name)!;
-  const isEqual = picture.equals(other);
+  const [old, now] = [formsOf(0, name), formsOf(1, name)];
+  const isEqual = old[0]![0] === now[0]![0];
+  const others = [old, now].flatMap((forms, build) =>
+    forms.slice(1).map(([form, count]) => `; ${build ? 'after' : 'before'} also ${form}, ${count} of 3`));
   different += isEqual ? 0 : 1;
-  console.log(`${isEqual ? 'equal' : 'DIFFERENT'}  ${hash(picture)}  ${hash(other)}  ${name}`);
+  console.log(`${isEqual ? 'equal' : 'DIFFERENT'}  ${old[0]![0]}  ${now[0]![0]}  ${name}${others.join('')}`);
   if (directory) await writeFile(resolve(directory, `${name.replaceAll(/\W+/gu, '-')}.png`), picture);
 }
 

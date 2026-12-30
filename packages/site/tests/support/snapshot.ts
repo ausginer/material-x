@@ -44,7 +44,11 @@ declare global {
   }
 }
 
-/** Holds every definition until `__release`, as an init script. */
+/**
+ * Holds every definition until `__release`, as an init script, but those of the
+ * site's own elements. The site's scripts use such an element right after the
+ * import that defines it, so none of them meets one that isn't upgraded.
+ */
 function holdDefinitions(): void {
   const held: Array<
     [string, CustomElementConstructor, ElementDefinitionOptions | undefined]
@@ -52,6 +56,11 @@ function holdDefinitions(): void {
   const define = customElements.define.bind(customElements);
 
   customElements.define = (name, constructor, options) => {
+    if (name.startsWith('site-')) {
+      define(name, constructor, options);
+      return;
+    }
+
     held.push([name, constructor, options]);
   };
 

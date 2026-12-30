@@ -1,0 +1,26 @@
+node .plan/site-own-elements-1/probes/look.ts chromium <before> <after>, the builds of html.txt
+equal  cbf7e6ac39a1  cbf7e6ac39a1  home, light, bar
+equal  f13af95d7f19  f13af95d7f19  home, light, bar after an arrow key
+equal  f6d7c9f8a9bb  f6d7c9f8a9bb  home, light, popover
+equal  1708165608b6  1708165608b6  home, light, popover after an arrow key; before also b5cf1ab548a3, 1 of 3
+equal  26e65d991021  26e65d991021  home, dark, bar
+equal  ce068668a349  ce068668a349  home, dark, bar after an arrow key
+equal  b3e4d6f925ef  b3e4d6f925ef  home, dark, popover
+equal  0838cde3d7e8  0838cde3d7e8  home, dark, popover after an arrow key; after also 303bb346a3e7, 1 of 3
+equal  5fa2fa6d1b0a  5fa2fa6d1b0a  material-x, light, popover
+equal  cfdedff9ae72  cfdedff9ae72  material-x, light, popover after an arrow key
+equal  d69d1987da31  d69d1987da31  material-x, dark, popover
+equal  948c668513c0  948c668513c0  material-x, dark, popover after an arrow key
+equal  f37a16abf4b0  f37a16abf4b0  box-quad, light, popover
+equal  8b487452822a  8b487452822a  box-quad, light, popover after an arrow key
+equal  19f9374a149f  19f9374a149f  box-quad, dark, popover
+equal  5a300e4a2441  5a300e4a2441  box-quad, dark, popover after an arrow key
+equal  dfb9e4dfca56  dfb9e4dfca56  drag, light, popover
+equal  a31e72d42a8d  a31e72d42a8d  drag, light, popover after an arrow key
+equal  9579bfe65a28  9579bfe65a28  drag, dark, popover
+equal  d393051c25f3  d393051c25f3  drag, dark, popover after an arrow key
+equal  18e374ce1003  18e374ce1003  core, light, popover
+equal  d3ed6ee44492  d3ed6ee44492  core, light, popover after an arrow key
+equal  b61396337b4d  b61396337b4d  core, dark, popover
+equal  00d9e2473bb4  00d9e2473bb4  core, dark, popover after an arrow key
+chromium: 24 pictures, 0 different

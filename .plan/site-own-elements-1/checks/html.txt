@@ -1,0 +1,8 @@
+node .plan/site-own-elements-1/probes/html.ts <before> <after>
+before: 5f87811cd, with the row of #1279 and its page, and the picker as #1302 has it. after: the element.
+242 pages
+123 pages, Home too: <div class="seeds" role="radiogroup" aria-label="Seed color">  ->  <site-seeds role="radiogroup" aria-label="Seed color">
+123 pages, Home too: </div>  ->  </site-seeds>
+122 pages, Home too: the hash of <script type="module" src="/_astro/Page.astro_astro_type_script_index_0_lang.#.js">
+1 pages, Home too: the hash of <link rel="stylesheet" href="/_astro/index.#.css">
+1 pages, Home too: the hash of <script type="module" src="/_astro/index.astro_astro_type_script_index_0_lang.#.js">
