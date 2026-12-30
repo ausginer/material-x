@@ -62,3 +62,18 @@ _What the workflow checks_, step 6, says that the tarball holds every module tha
 
 - **The implementer:** packed-files-1, on this branch.
 - **The coordinator:** a recheck owes only the new form and its row.
+
+## Recheck, 2026-12-30
+
+**Files were read at:** `eabf5806a`, the head of #1307. This recheck is by another reviewer session than the proof.
+
+**Verdict: packed-files-1 is repaired, and property 3 of #1303 holds.** There is no new finding. `verify` hadn't finished on this head when I read it.
+
+- **The new form is refused.** For a pack whose `index.js` is ``export const f = () => import(`./a.js`);`` and that holds no `a.js`, the check names the file and the missing module, as it does for a path in quotes. rolldown still writes this form with `minify` on.
+- **A computed path is still accepted,** which is right: #1303 doesn't cover it.
+- **Both new rows discriminate.** Without the reading of a template literal, only _should refuse a missing module of a dynamic import in a template literal_ fails. When a template literal with a placeholder is read too, only _should accept a dynamic import of a computed path_ fails. Unmutated, the file's 62 rows pass.
+- **No other form changed.** Every other line of `check-forms.mjs` reads as in the proof. The JSDoc of `relativeImports` says _"a constant path"_, which is what the code reads.
+
+**Scope:** the diff `49a72926d..eabf5806a` of `.scripts/`. The two manifests and the document are as the proof read them, so I didn't pack again. No browser runs these files. The head merges with `origin/main` at `2c1e243f7` without a conflict.
+
+The readings are in [`checks/recheck.txt`](checks/recheck.txt).
