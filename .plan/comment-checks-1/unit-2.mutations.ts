@@ -353,7 +353,7 @@ export default {
       ],
       expect: {
         fails: [
-          { file: DECLARATIONS, row: 'should accept "#111111" in the code' },
+          { file: DECLARATIONS, row: 'should accept "#111" in the code' },
         ],
       },
     },
@@ -612,7 +612,10 @@ export default {
       ],
       expect: {
         fails: [
-          { file: EXAMPLES, row: 'whose default export is a name' },
+          {
+            file: EXAMPLES,
+            row: "whose default export is a class that it doesn't export by name",
+          },
           {
             file: EXAMPLES,
             row: "whose default export is another module's default",

@@ -258,7 +258,7 @@ describe('checkJSDocExamples', () => {
 
   it.each([
     [
-      'a name',
+      "a class that it doesn't export by name",
       'class Spring { to(target: number): void {} }\nexport { Spring as default };',
     ],
     ['a name that it exports too', `${SPRING}export { Spring as default };`],

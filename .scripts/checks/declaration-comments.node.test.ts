@@ -56,7 +56,7 @@ describe('checkDeclarationComments', () => {
     ]);
   });
 
-  it.each(['"#111111"', "'#111111'", '`#111111`', "'/* RD-94 */'"])(
+  it.each(['"#111"', "'#111'", '`#111`', "'/* RD-94 */'"])(
     'should accept %s in the code',
     async (text) => {
       await writeDeclaration(`export type Color = ${text};\n`);
