@@ -1,0 +1,19 @@
+
+import {readFileSync,readdirSync} from 'node:fs';
+const root='/workspaces/worktrees/i/m3-spec/pages';
+const IMG=/^!\[(?<alt>(?:\\.|[^\]\\])*)\]\(<(?<src>[^>]+)>\) — (?:(?<w>\d+)×(?<h>\d+)|size not given),/gmu;
+const all=[];
+for(const f of readdirSync(root,{recursive:true})) if(f.endsWith('.md')){ for(const m of readFileSync(root+'/'+f,'utf8').matchAll(IMG)) all.push({p:f,src:m.groups.src,w:+m.groups.w||0,h:+m.groups.h||0}); }
+const sized=all.filter(i=>i.w), un=all.filter(i=>!i.w);
+console.log('images',all.length,'sized',sized.length,'unsized',un.length);
+const dens=(w,L)=>[2,4,8].find(d=>w/d<=L)??16;
+const c={};for(const i of sized)c[dens(i.w,1280)]=(c[dens(i.w,1280)]||0)+1;console.log('by density',c);
+const base=sized.map(i=>dens(i.w,1280)).join();
+let ok=[];for(let L=1000;L<=1400;L++) if(sized.map(i=>dens(i.w,L)).join()===base) ok.push(L);
+console.log('limits with same densities',ok[0],ok.at(-1),ok.length);
+for(const L of [1300,1301,1311]) console.log(L, sized.filter(i=>dens(i.w,L)!==dens(i.w,1280)).map(i=>i.w+' '+i.p+' '+dens(i.w,L)));
+console.log('weird src', all.filter(i=>/[\s,]/.test(i.src)).map(i=>i.src));
+console.log('narrowest', sized.filter(i=>i.w<656).map(i=>i.w+'x'+i.h+' '+i.p+' '+i.src.slice(-60)));
+const dup=new Map();for(const i of all){const k=i.p+i.src;dup.set(k,(dup.get(k)||0)+1)};console.log('dups on a page',[...dup].filter(([,n])=>n>1).length);
+console.log('gifs',all.filter(i=>/gif/i.test(i.src)).map(i=>i.w+' '+i.p));
+console.log('round ratio worst', sized.map(i=>{const d=dens(i.w,1280),x=Math.min(i.w/d,1024),W=Math.round(x),H=Math.round(x*i.h/i.w);return [Math.abs(W/H/(i.w/i.h)-1),i.w,i.h,W,H]}).sort((a,b)=>b[0]-a[0]).slice(0,3));
