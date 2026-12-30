@@ -241,7 +241,8 @@ describe('repo:RD-156 property 3: keys', () => {
       once: true,
     });
 
-    // Real keys can't be made to arrive before the first one's task.
+    // Dispatched events reach this case in each engine. Real keys reach it
+    // when the main thread is busy, but no reading in WebKit showed that.
     for (const type of ['keydown', 'keyup', 'keydown']) {
       implementationOf(host).dispatchEvent(
         new KeyboardEvent(type, {

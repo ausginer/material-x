@@ -49,9 +49,10 @@ export type CheckableCore = InstanceType<
  */
 export interface CheckableReports {
   /**
-   * Takes `true` when `Space` goes down on the host, and `false` when that
-   * hold ends: at its `keyup`, at the host's `blur` or when the control is
-   * disabled.
+   * Takes `true` when a hold of `Space` starts on the host, and `false` when
+   * that hold ends: at its `keyup`, canceled or not, at the host's `blur` or
+   * when the control is disabled. A `keydown` that is canceled when it reaches
+   * the host starts no hold.
    */
   readonly space?: (held: boolean) => void;
   /**
