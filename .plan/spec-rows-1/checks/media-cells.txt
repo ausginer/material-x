@@ -1,0 +1,75 @@
+Read 2026-12-30 by the architect, from the shapes of content-shapes.txt.
+For each image and video of a visible block: its cell's width at Material's widest content (1024px, gaps of 20px),
+share / sum of shares * 1044 - 20, so 1024 alone and 328, 502 or 676 in a row, against the width that repo:RD-282
+property 1 draws it at (the file's width / density 2, 4 or 8, at most 1024). "≈" is within 10%.
+
+  row IMAGE ≈ cell: 1599
+  alone IMAGE ≈ cell: 488
+  row VIDEO ≈ cell: 381
+  row IMAGE file > cell: 108
+  row VIDEO file > cell: 65
+  alone VIDEO ≈ cell: 55
+  row IMAGE file < cell: 32
+  row VIDEO file < cell: 6
+  alone VIDEO file < cell: 5
+  alone IMAGE file < cell: 3
+
+Without a size in the copy: 234 images (120 in a row), 28 videos (24 in a row).
+
+The ones that RD-282 draws wider than their cell (file width → cell), most frequent first:
+  image 1120→cell 328: 33
+  image 1312→cell 328: 18
+  image 1304→cell 328: 11
+  image 2048→cell 676: 8
+  image 1352→cell 502: 8
+  image 1352→cell 328: 5
+  image 1004→cell 328: 4
+  image 4056→cell 676: 4
+  image 2624→cell 328: 4
+  image 4096→cell 676: 4
+  image 3012→cell 676: 2
+  image 1540→cell 502: 2
+  image 2048→cell 328: 1
+  image 840→cell 328: 1
+  image 1600→cell 502: 1
+  image 1398→cell 502: 1
+  image 985→cell 328: 1
+  video 1004→cell 328: 28
+  video 2048→cell 676: 5
+  video 1312→cell 328: 5
+  video 1600→cell 502: 5
+  video 1352→cell 502: 4
+  video 1920→cell 502: 4
+  video 1748→cell 676: 2
+  video 4096→cell 676: 2
+  video 3284→cell 676: 2
+  video 1920→cell 676: 2
+  video 2892→cell 502: 1
+  video 2624→cell 328: 1
+  video 2048→cell 502: 1
+  video 3000→cell 502: 1
+  video 2560→cell 502: 1
+  video 2008→cell 502: 1
+
+The ones that RD-282 draws narrower than their cell:
+  row IMAGE 676→cell 676: 4
+  row IMAGE 1212→cell 676: 4
+  row IMAGE 670→cell 502: 1
+  row IMAGE 328→cell 328: 10
+  row IMAGE 1026→cell 676: 1
+  row IMAGE 1004→cell 676: 12
+  row VIDEO 1156→cell 676: 1
+  row VIDEO 1054→cell 676: 1
+  row VIDEO 656→cell 676: 2
+  row VIDEO 1004→cell 676: 2
+  alone IMAGE 1024→cell 1024: 1
+  alone IMAGE 1352→cell 1024: 1
+  alone IMAGE 2672→cell 1024: 1
+  alone VIDEO 1352→cell 1024: 2
+  alone VIDEO 2704→cell 1024: 2
+  alone VIDEO 2892→cell 1024: 1
+
+Two files with a size have fewer pixels than their cell: two videos of components/sliders, 656px wide in a cell of
+676px. Every other file has at least as many pixels as its cell.
+The 1120px files in thirds are the tiles of the three index pages, which Material draws at 395px in a layout of
+its own (../spec-image-sizes-1/checks/index-tiles.txt).

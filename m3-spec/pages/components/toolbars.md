@@ -7,7 +7,7 @@ This is a copy. The official page wins wherever this copy differs. Official page
 - Guidelines: <https://m3.material.io/components/toolbars/guidelines>
 - Accessibility: <https://m3.material.io/components/toolbars/accessibility>
 
-Material Design 3 content by Google LLC, from the official pages above, under CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>). Modified: converted to Markdown, without the site's chrome, images and baseline content, and with token values from tproc's store at its release ⟨2026-12-01_23-50-07⟩. This project isn't affiliated with, sponsored by or endorsed by Google. Page release 2026-11-19_06-20-01, pulled on 2026-12-02.
+Material Design 3 content by Google LLC, from the official pages above, under CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>). Modified: converted to Markdown, without the site's chrome, images and baseline content, and with token values from tproc's store at its release ⟨2026-12-01_23-50-07⟩. This project isn't affiliated with, sponsored by or endorsed by Google. Page release 2026-12-17_12-20-16, pulled on 2026-12-30.
 
 Left out of this copy:
 
@@ -35,6 +35,10 @@ The status of this component on each platform is on the official page: <https://
 
 The **bottom app bar** is no longer recommended and should be replaced with the **docked toolbar**, which functions similarly, but is shorter and has more flexibility. The **floating toolbar** was created for more versatility, greater amounts of actions, and more variety in where it's placed. [More on GM3 Expressive](https://m3.material.io/blog/building-with-m3-expressive)
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 Variants and naming:
 
 - Added **docked toolbar** to replace **bottom app bar**
@@ -47,10 +51,14 @@ Variants and naming:
   - Flexibility: Can hold many elements and components. Can be paired with FAB.
 - **Bottom app bar** is still available, but not recommended
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![2 examples of toolbar variants.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0aiswog-02.png?alt=media>) — 1352×600, `just m3-spec-images components/toolbars` → `.m3-spec-cache/images/components/toolbars/overview-2.png`
 
 1. Floating, vibrant color scheme and paired with FAB
 2. Docked with embedded primary action instead of FAB
+
+<!-- /m3-spec:row -->
 
 ### Differences from M2
 
@@ -58,13 +66,21 @@ Variants and naming:
 - Elevation: No shadow
 - Layout: Container height is taller and the FAB is now contained within the app bar container
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 ![M2 bottom app bar.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0e7liab-2.png?alt=media>) — 1004×600, `just m3-spec-images components/toolbars` → `.m3-spec-cache/images/components/toolbars/overview-3.png`
 
 M2: Bottom app bar had higher elevation of 8dp and didn't contain the FAB
 
+<!-- m3-spec:cell {"share":1} -->
+
 ![M3 bottom app bar.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0e7mh6v-3.png?alt=media>) — 1004×600, `just m3-spec-images components/toolbars` → `.m3-spec-cache/images/components/toolbars/overview-4.png`
 
 M3: Bottom app bar has new colors, a taller container, no elevation or shadow, and contains the FAB
+
+<!-- /m3-spec:row -->
 
 ## Specs
 
@@ -235,13 +251,21 @@ Left out of this table, deprecated: `md.comp.toolbar.floating.container.external
 
 #### Flexibility & slots
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 When configuring a toolbar, think of it as a container with several slots.
 
 Each slot can be a different element. The most common elements are [icon buttons](icon-buttons.md#specs), [buttons](buttons.md#specs), and [text fields](text-fields.md#overview).
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![A toolbar with 5 slots, conceptual spaces for UI elements, next to each other.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fma25cmf1-04-3P.png?alt=media>) — 1352×600, `just m3-spec-images components/toolbars` → `.m3-spec-cache/images/components/toolbars/specs-4.png`
 
 A toolbar is essentially a container with configurable slots
+
+<!-- /m3-spec:row -->
 
 ### Color
 
@@ -309,13 +333,21 @@ Toolbars can be used for a wide variety of use cases
 
 ### Usage
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 Use a toolbar to provide actions related to the current page.
 
 Toolbars can contain many actions and can scale to show more actions in larger windows.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![Vibrant toolbar at bottom of mobile screen.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0akotbi-02.png?alt=media>) — 1352×600, `just m3-spec-images components/toolbars` → `.m3-spec-cache/images/components/toolbars/guidelines-2.png`
 
 A toolbar provides actions related to the current page
+
+<!-- /m3-spec:row -->
 
 There are two variants of toolbars:
 
@@ -327,19 +359,35 @@ There are two variants of toolbars:
 
 The baseline **bottom app bar** is no longer recommended, but is still supported.
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 ![Docked toolbar example.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0akx0bq-03.png?alt=media>) — 1004×600, `just m3-spec-images components/toolbars` → `.m3-spec-cache/images/components/toolbars/guidelines-3.png`
 
 Docked toolbar shows global controls
+
+<!-- m3-spec:cell {"share":1} -->
 
 ![Floating toolbar example.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0akxxgm-04.png?alt=media>) — 1004×600, `just m3-spec-images components/toolbars` → `.m3-spec-cache/images/components/toolbars/guidelines-4.png`
 
 Floating toolbar show controls relevant to the current page
 
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 When actions don’t fit in a toolbar, add a [menu](menus.md#overview).
+
+<!-- m3-spec:cell {"share":2} -->
 
 ![Toolbar showing local navigation.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm2ytl4us-05.png?alt=media>) — 1352×720, `just m3-spec-images components/toolbars` → `.m3-spec-cache/images/components/toolbars/guidelines-5.png`
 
 Toolbar actions can open a menu
+
+<!-- /m3-spec:row -->
 
 There are two color configurations:
 
@@ -351,13 +399,21 @@ There are two color configurations:
 
 Consider using alternative color roles to create greater or lesser emphasis depending on the needs of the app. Experiment with different color roles to achieve different effects.
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 ![Toolbar with low-emphasis controls.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0al28lo-06.png?alt=media>) — 1004×600, `just m3-spec-images components/toolbars` → `.m3-spec-cache/images/components/toolbars/guidelines-6.png`
 
 Use the standard color scheme to draw focus to content outside the toolbar
 
+<!-- m3-spec:cell {"share":1} -->
+
 ![Toolbar with high-emphasis controls.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0al3avf-07.png?alt=media>) — 1004×600, `just m3-spec-images components/toolbars` → `.m3-spec-cache/images/components/toolbars/guidelines-7.png`
 
 Use the vibrant color scheme to emphasize controls or actions
+
+<!-- /m3-spec:row -->
 
 #### Toolbars & navigation bars
 
@@ -368,9 +424,15 @@ The toolbar and [navigation bar](navigation-bar.md#overview) are both placed at 
 1. Navigation bar on a primary page
 2. Toolbar on a secondary page with contextual actions
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 Floating toolbars can be used as tabs between related subsequent pages in the product hierarchy.
 
 This helps group similar pages together, and shows that the selection affects the body content underneath.
+
+<!-- m3-spec:cell {"share":2} -->
 
 ![Floating toolbar with secondary navigation labels.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0alklw0-09.png?alt=media>) — 1352×600, `just m3-spec-images components/toolbars` → `.m3-spec-cache/images/components/toolbars/guidelines-9.png`
 
@@ -378,14 +440,24 @@ This helps group similar pages together, and shows that the selection affects th
 
 Keep navigation distinct, and use a toolbar to display local navigation on a specific page
 
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 Consider the existing app hierarchy when using a toolbar for local navigation.  
 Avoid redundant or confusing navigation combinations in the same view.
+
+<!-- m3-spec:cell {"share":2} -->
 
 ![Floating toolbar with secondary navigation labels displaying above a bottom navigation bar.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0aln2r9-10.png?alt=media>) — 1352×600, `just m3-spec-images components/toolbars` → `.m3-spec-cache/images/components/toolbars/guidelines-10.png`
 
 **Don't**
 
 Don’t show a navigation bar and a toolbar with navigation controls at the same time
+
+<!-- /m3-spec:row -->
 
 ### Anatomy
 
@@ -394,10 +466,16 @@ Don’t show a navigation bar and a toolbar with navigation controls at the same
 1. Container
 2. Elements
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 #### Container
 
 The docked toolbar’s container spans the full width of the window.  
 Avoid applying rounded corners to the container. This can imply the container expands or changes upon interaction.
+
+<!-- m3-spec:cell {"share":1} -->
 
 ![Docked toolbar with square corners.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0als248-12.png?alt=media>) — 656×600, `just m3-spec-images components/toolbars` → `.m3-spec-cache/images/components/toolbars/guidelines-12.png`
 
@@ -405,15 +483,25 @@ Avoid applying rounded corners to the container. This can imply the container ex
 
 Use straight corners for docked toolbars
 
+<!-- m3-spec:cell {"share":1} -->
+
 ![Docked toolbar with rounded corners.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0alr7n0-13.png?alt=media>) — 656×600, `just m3-spec-images components/toolbars` → `.m3-spec-cache/images/components/toolbars/guidelines-13.png`
 
 **Don't**
 
 Avoid modifying the container shape
 
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 As long as there's a minimum of 16dp padding on the leading and trailing edge, arrange controls inside however you see fit. The 32dp padding between items is just the default.  
 All elements need a minimum 48x48dp target area to be accessible.  
 Be cautious of including too many controls as it can be overwhelming.
+
+<!-- m3-spec:cell {"share":2} -->
 
 ![Docked toolbar with too many controls.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0altzpa-22.png?alt=media>) — 1352×600, `just m3-spec-images components/toolbars` → `.m3-spec-cache/images/components/toolbars/guidelines-14.png`
 
@@ -421,7 +509,13 @@ Be cautious of including too many controls as it can be overwhelming.
 
 Don’t overwhelm people with too many controls
 
+<!-- /m3-spec:row -->
+
 The floating toolbar’s container should be fully visible on screen. If more actions are needed, use an overflow menu.
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 ![Floating toolbar with overflow menu icon.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0alvr9d-14.png?alt=media>) — 1004×600, `just m3-spec-images components/toolbars` → `.m3-spec-cache/images/components/toolbars/guidelines-15.png`
 
@@ -429,20 +523,36 @@ The floating toolbar’s container should be fully visible on screen. If more ac
 
 Choose the most essential actions to show on screen by default
 
+<!-- m3-spec:cell {"share":1} -->
+
 ![Floating toolbar that expands off edge of screen.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0alwqwe-15.png?alt=media>) — 1004×600, `just m3-spec-images components/toolbars` → `.m3-spec-cache/images/components/toolbars/guidelines-16.png`
 
 **Don't**
 
 Floating toolbars shouldn’t exceed the edge of the window or pane
 
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 ##### Elevation
 
 Floating toolbars have elevation by default.  
 If the content beneath the toolbar is visually distinct, elevation can be removed.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![Vibrant floating toolbar that's easy to see in front of a neutral text background.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm7xiazxd-17.png?alt=media>) — 1352×600, `just m3-spec-images components/toolbars` → `.m3-spec-cache/images/components/toolbars/guidelines-17.png`
 
 The elevation on floating toolbars can be removed if on a visually distinct background
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 #### Flexibility & slots
 
@@ -450,9 +560,17 @@ When configuring a toolbar, think of it as a container with several slots.
 These slots can be populated by [buttons](buttons.md#overview), [icon buttons](icon-buttons.md#overview), images, [text fields](text-fields.md#overview), or any kind of custom component.  
 Icon buttons provide an even hierarchy of controls. Mixing in a filled icon button can help add emphasis to a single action.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![5 toolbars with slots, and various combinations of buttons, icon buttons, filled icon buttons, and text fields.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0aly7tp-16.png?alt=media>) — 1352×916, `just m3-spec-images components/toolbars` → `.m3-spec-cache/images/components/toolbars/guidelines-18.png`
 
 Toolbars are made of slots that can contain many kinds of actions
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 Visually emphasizing a single action more than others is an effective way to create hierarchy and guide people to controls they use most often. Avoid emphasizing more than one action at a time.  
 Some common ways to add emphasis to toolbar actions include:
@@ -462,9 +580,17 @@ Some common ways to add emphasis to toolbar actions include:
 - Use wide and narrow icon buttons
 - Pair the toolbar with a [FAB](floating-action-button.md#overview)
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![2 floating toolbars, 1 with a filled action button and 1 paired with a FAB.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0am06ae-18.png?alt=media>) — 1352×600, `just m3-spec-images components/toolbars` → `.m3-spec-cache/images/components/toolbars/guidelines-19.png`
 
 Two different ways to create a high emphasis action in toolbars
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 ![Floating toolbar with primary action and FAB.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0am2tq8-19.png?alt=media>) — 1004×600, `just m3-spec-images components/toolbars` → `.m3-spec-cache/images/components/toolbars/guidelines-20.png`
 
@@ -472,15 +598,25 @@ Two different ways to create a high emphasis action in toolbars
 
 Don’t emphasize multiple buttons with bold, primary colors, such as a button and FAB together. Emphasize one action at a time.
 
+<!-- m3-spec:cell {"share":1} -->
+
 ![Floating toolbar with different control designs.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0am3wil-20.png?alt=media>) — 1004×600, `just m3-spec-images components/toolbars` → `.m3-spec-cache/images/components/toolbars/guidelines-21.png`
 
 **Don't**
 
 Avoid mixing too many different controls in the same toolbar. A consistent control design keeps things clear.
 
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 Avoid using square icon buttons in floating toolbars. Their square shape conflicts with the fully-rounded shape of the floating toolbar container.
 
 Square buttons can be used in the docked toolbar.
+
+<!-- m3-spec:cell {"share":2} -->
 
 ![A floating toolbar, which is rounded, with squared icon buttons inside.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm7xigk3q-22.png?alt=media>) — 1352×600, `just m3-spec-images components/toolbars` → `.m3-spec-cache/images/components/toolbars/guidelines-22.png`
 
@@ -488,44 +624,84 @@ Square buttons can be used in the docked toolbar.
 
 Don’t use square filled icon buttons in floating toolbars
 
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 #### Floating toolbar with FAB
 
 A [FAB](floating-action-button.md#overview) can be placed next to a floating toolbar to present one high-priority action alongside a unified set of toolbar actions.
 
 Use a FAB for the highest-priority action in the view, or to complement the controls.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![3 toolbars paired with FABs.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0am631l-21.png?alt=media>) — 1352×600, `just m3-spec-images components/toolbars` → `.m3-spec-cache/images/components/toolbars/guidelines-23.png`
 
 Floating toolbars can be paired with FABs
 
+<!-- /m3-spec:row -->
+
 ### Position & orientation
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 Only place docked toolbars at the bottom of the window.
 
 If using other bottom-aligned elements, such as a navigation bar, don't use a docked toolbar.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![Docked toolbar on mobile.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0ama5z3-22.png?alt=media>) — 1352×600, `just m3-spec-images components/toolbars` → `.m3-spec-cache/images/components/toolbars/guidelines-24.png`
 
 Docked toolbars are always at the bottom of the window
 
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 Floating toolbars can be horizontal or vertical.  
 Horizontal toolbars should have a minimum 16dp margin from the edge of the window.
+
+<!-- m3-spec:cell {"share":2} -->
 
 ![Floating toolbar on mobile.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0amca2n-23.png?alt=media>) — 1352×600, `just m3-spec-images components/toolbars` → `.m3-spec-cache/images/components/toolbars/guidelines-25.png`
 
 Horizontal floating toolbars should be at least 16dp from the edge of the window
 
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 In larger breakpoints, floating toolbars can be vertical and placed on either side of the screen.
 
 Vertical toolbars should have a minimum 24dp margin.
+
+<!-- m3-spec:cell {"share":2} -->
 
 ![Vertical floating toolbar with 24dp margin.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm7ximrxw-26.png?alt=media>) — 1352×680, `just m3-spec-images components/toolbars` → `.m3-spec-cache/images/components/toolbars/guidelines-26.png`
 
 Maintain at least a 24dp margin for vertical toolbars
 
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 To keep vertical toolbars compact, don’t use wide icon buttons.
 
 Use narrow or default icon buttons instead.
+
+<!-- m3-spec:cell {"share":2} -->
 
 ![Toolbar showing local navigation.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0amgeqc-24.png?alt=media>) — 1352×680, `just m3-spec-images components/toolbars` → `.m3-spec-cache/images/components/toolbars/guidelines-27.png`
 
@@ -533,19 +709,33 @@ Use narrow or default icon buttons instead.
 
 Using wide buttons with vertical toolbars can unnecessarily widen toolbar containers and hide other UI elements
 
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 Vertical toolbars should be positioned opposite the [navigation rail](navigation-rail.md#overview) to balance out the screen and keep actions easy to access.
 
 When showing a navigation rail and vertical floating toolbar at once, use the centered configuration of the navigation rail.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![Large screen UI showing both a navigation rail and vertical floating toolbar.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0amkwhr-TBD.png?alt=media>) — 1352×1194, `just m3-spec-images components/toolbars` → `.m3-spec-cache/images/components/toolbars/guidelines-28.png`
 
 When a nav rail is visible, the floating toolbar should be vertical on the opposite edge of the window
+
+<!-- /m3-spec:row -->
 
 ### Adaptive design
 
 Adaptive design allows an interface to respond or change based on context, such as the user, device, and usage. [More on adaptive design](../foundations/layout/layout-overview.md#adaptive-design)
 
 #### Resizing
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 ##### Docked
 
@@ -558,9 +748,13 @@ In [medium breakpoints](../foundations/layout/breakpoints.md#medium) and larger,
 - Centering all elements
 - Customizing to center a key action, and aligning other elements to the edges
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![Docked toolbar with evenly spaced elements.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fma2vff01-29.png?alt=media>) — 1353×601, `just m3-spec-images components/toolbars` → `.m3-spec-cache/images/components/toolbars/guidelines-29.png`
 
 Docked toolbar items should be evenly spaced in compact windows
+
+<!-- /m3-spec:row -->
 
 ![Docked toolbar with centered elements.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fma6y2uq6-30.png?alt=media>) — size not given, `just m3-spec-images components/toolbars` → `.m3-spec-cache/images/components/toolbars/guidelines-30.png`
 
@@ -576,6 +770,10 @@ On web and large screens, the docked toolbar can be rounded. Dividers can be use
 
 On web and other large screens, docked toolbars can be rounded and placed in different parts of the page
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 ##### Floating
 
 The container should only be as big as needed to hold the items inside before reaching the 16dp margin.
@@ -584,26 +782,38 @@ If there’s not enough space for all items, put them in an overflow menu in the
 
 The floating toolbar width can also be capped to keep it smaller and hide more elements.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![Floating toolbar in compact window with excess padding.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fma1lkstz-32.png?alt=media>) — 1353×600, `just m3-spec-images components/toolbars` → `.m3-spec-cache/images/components/toolbars/guidelines-33.png`
 
 **Don't**
 
 Don’t add extra space to a toolbar beyond its necessary items
 
+<!-- /m3-spec:row -->
+
 ![Floating toolbar in expanded window class.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fma1lm7ro-33%20(1).png?alt=media>) — 2049×600, `just m3-spec-images components/toolbars` → `.m3-spec-cache/images/components/toolbars/guidelines-34.png`
 
 At larger screen sizes, the container can display more controls before hitting the 16dp margin
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 Vertical toolbars aren’t recommended for compact windows.  
 They take up a significant area of the screen and may feel visually overwhelming, especially on screens with complex layouts.
 
 Only use them when the screen is simple or when the toolbar has a few controls.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![Vertical toolbar in a compact window.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm7xmqa2l-34.png?alt=media>) — 1352×600, `just m3-spec-images components/toolbars` → `.m3-spec-cache/images/components/toolbars/guidelines-35.png`
 
 **Caution**
 
 Vertical toolbars can cover important content in compact windows
+
+<!-- /m3-spec:row -->
 
 #### Presentation
 
@@ -613,8 +823,14 @@ In larger breakpoints, floating toolbars can be aligned to opposite edges of the
 
 Multiple toolbars with different stylistic treatments can create hierarchy and distinguish different kinds of actions
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 Don’t use multiple toolbars in compact windows. There typically isn’t enough room on screen.  
 Instead, use one toolbar for all actions.
+
+<!-- m3-spec:cell {"share":2} -->
 
 ![Multiple toolbars in a compact window.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm7xmw01r-36.png?alt=media>) — 1352×600, `just m3-spec-images components/toolbars` → `.m3-spec-cache/images/components/toolbars/guidelines-37.png`
 
@@ -622,53 +838,103 @@ Instead, use one toolbar for all actions.
 
 Avoid using multiple toolbars in smaller windows
 
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 Actions at the trailing edge of the toolbar can collapse into an overflow menu at smaller breakpoints, and become visible again at larger sizes.
+
+<!-- m3-spec:cell {"share":2} -->
 
 Video: App bar resizing to wider view. — 1352×600, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fma1lvic4-GM3_Adaptive_ToolBar_Guidelines_37_IA_V01.mp4?alt=media>
 
 Actions at the trailing edge collapse into an overflow menu
 
+<!-- /m3-spec:row -->
+
 #### Right-to-left languages
 
 In right-to-left (RTL) languages, mirror individual items that need it, like icons and text direction. If the order of actions is important, flip the order of the actions as well.
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 ![Next button is on trailing edge for a LTR language.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm7xmygdb-37.png?alt=media>) — 1004×600, `just m3-spec-images components/toolbars` → `.m3-spec-cache/images/components/toolbars/guidelines-38.png`
 
 In LTR languages, the **Next** button is intentionally placed on the trailing (right) edge
 
+<!-- m3-spec:cell {"share":1} -->
+
 ![Next button is now on the trailing edge, at left, for RTL language.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm7xmz6n4-38.png?alt=media>) — 1002×600, `just m3-spec-images components/toolbars` → `.m3-spec-cache/images/components/toolbars/guidelines-39.png`
 
 In RTL languages, reverse the order so **Next** remains on the trailing edge when flipped, now on the left. Text is not translated to illustrate mirroring.
 
+<!-- /m3-spec:row -->
+
 ### Behavior
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 #### Scrolling
 
 Docked toolbars can either remain on the screen during scroll, or animate offscreen.
 
+<!-- m3-spec:cell {"share":2} -->
+
 Video: Docked toolbar animating off screen. — 1352×600, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm6kw6oe9-Toolbar%20GUidelines%2031a%20-%20RENDER%202x.mp4?alt=media>
 
 Docked toolbars can animate offscreen
 
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 Floating toolbars can remain on the screen, animate offscreen, or collapse into a single, high-emphasis action on scroll.
+
+<!-- m3-spec:cell {"share":2} -->
 
 Video: Floating toolbar animating off screen. — 1352×600, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm6kwfvv5-Toolbar%20Guidelines%2032a%20-%20RENDER.mp4?alt=media>
 
 Floating toolbars can animate off screen
 
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 On Jetpack Compose, the floating toolbar can collapse to a FAB or key action on scroll.
+
+<!-- m3-spec:cell {"share":2} -->
 
 Video: Floating toolbar with several actions animating on scroll to hide all actions except the center one. — 1352×600, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm6kwpm0p-Toolbar%20Guidelines%2033a-%20RENDER%202x.mp4?alt=media>
 
 Floating toolbars can be customized to do other actions on scroll, like collapse into a single action
 
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 Don't collapse actions and scroll at the same time.
+
+<!-- m3-spec:cell {"share":2} -->
 
 Video: A toolbar collapsing to one action, and moving off screen when the page is scrolled. — 1352×600, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm9ipmok3-GM3_Expressive_Toolbar_Guidelines_42_IA_v05.mp4?alt=media>
 
 **Don't**
 
 Toolbars shouldn't both collapse and transition off page
+
+<!-- /m3-spec:row -->
 
 ## Accessibility
 
@@ -685,22 +951,42 @@ People should be able to the following with assistive technology:
 
 The toolbar has no interactions by default. All interactions are with the elements placed inside.
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 **Touch**
 
 - When tapping on an icon button in the toolbar, a touch ripple appears, indicating interaction feedback.
 
+<!-- m3-spec:cell {"share":2} -->
+
 Video: An animation of the user tapping on an action item and the ripple effect being shown. — 1352×600, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fma798ukw-GM3_Toolbar_Accessibility_1_IA_v02.mp4?alt=media>
 
 Touch: Tap
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 **Cursor**
 
 - When hovered, the hover state provides a visual cue to the user that the element is interactive.
 - When clicked (in both active and inactive states), a ripple appears, showing the user feedback.
 
+<!-- m3-spec:cell {"share":2} -->
+
 Video: A mouse hovering over a button in the top app bar, then clicking. — 1352×600, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fma7996zt-GM3_Toolbar_Accessibility_2_IA_v02.mp4?alt=media>
 
 Cursor: Hover, Click
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 #### Initial focus
 
@@ -708,13 +994,19 @@ Focus lands on the first interactive element.
 
 Use **Tab** to navigate through all other actions.
 
+<!-- m3-spec:cell {"share":1} -->
+
 ![Navigating the top app bar using arrow or tab on a keyboard.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0anu1gy-3.png?alt=media>) — 656×600, `just m3-spec-images components/toolbars` → `.m3-spec-cache/images/components/toolbars/accessibility-1.png`
 
 Use **Tab** to navigate through interactive elements
 
+<!-- m3-spec:cell {"share":1} -->
+
 ![Activating actions in the top app bar using space or enter on a keyboard.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0anv4t7-4.png?alt=media>) — 656×600, `just m3-spec-images components/toolbars` → `.m3-spec-cache/images/components/toolbars/accessibility-2.png`
 
 Use **Space** or **Enter** to activate actions
+
+<!-- /m3-spec:row -->
 
 ### Keyboard navigation
 
@@ -722,6 +1014,10 @@ Use **Space** or **Enter** to activate actions
 | --- | --- |
 | Tab or Arrows | Navigate between interactive elements |
 | Space or Enter | Activate the focused element |
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 #### Labeling elements
 
@@ -731,6 +1027,10 @@ On mobile, it can be a generic container.
 
 All actions inside the toolbar should follow their respective accessibility guidelines.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![A toolbar on web, with a “toolbar” role label.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0anynmv-5.png?alt=media>) — 1352×600, `just m3-spec-images components/toolbars` → `.m3-spec-cache/images/components/toolbars/accessibility-3.png`
 
 On web, use the **toolbar** role
+
+<!-- /m3-spec:row -->

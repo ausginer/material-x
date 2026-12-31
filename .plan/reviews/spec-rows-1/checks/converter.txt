@@ -1,0 +1,20 @@
+The converter, 2026-12-30, by the reviewer, on the content files of release 2026-12-17_12-20-16, downloaded again from
+https://m3.material.io/_dsm/content/m3/<release>/<contentFile> for the manifest's 83 pages. The base's releases answer 404.
+
+1. probes/reconvert.ts.txt converts the 83 files and fills the token values, then compares the whole directory with a commit's:
+   - the base's converter (cfb31a731) against 9ea1ff4ea, the pull without marks: 79 pages, identical. It refuses
+     styles/motion/easing-and-duration, for the chunk without a type, which the copy leaves out.
+   - the branch's converter (08b75af5a) against 08b75af5a: 79 pages and 4 left out, identical.
+2. probes/unmarked.mjs.txt of the unit, run again: 82 files, 0 differ without their marks.
+3. probes/complete.mjs.txt reads the 83 files with a parser of its own and looks for each text, image, video and row in the
+   copy, outside the parts under a heading with "baseline" on a component page:
+   16,641 texts, 2,736 images and videos, 1,660 rows with their shares and each cell's content.
+   No image, video or row is missing. 24 texts aren't found as written:
+   - 13 are cells of a variant table's M3 column or of its rows marked Not recommended;
+   - 9 are the icon names "star" and "warning" of notes, which the converter writes as a note;
+   - 2 are one paragraph of styles/typography, which is in the copy: the probe can't read its link's address.
+4. The converter's mutations, each caught by convert.node.test.ts (50 rows): every share 1; a mark around a block of one
+   chunk; the cut applied to the marks; a ruling read after the chunks; an emptied row kept; the opening note read from the
+   first item; a mark on the line after another item.
+
+RD-283's R1 and R4 and R3's two narrow videos, counted again from the same files: the same numbers.

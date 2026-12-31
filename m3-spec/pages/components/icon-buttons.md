@@ -7,7 +7,7 @@ This is a copy. The official page wins wherever this copy differs. Official page
 - Guidelines: <https://m3.material.io/components/icon-buttons/guidelines>
 - Accessibility: <https://m3.material.io/components/icon-buttons/accessibility>
 
-Material Design 3 content by Google LLC, from the official pages above, under CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>). Modified: converted to Markdown, without the site's chrome, images and baseline content, and with token values from tproc's store at its release ⟨2026-12-01_23-50-07⟩. This project isn't affiliated with, sponsored by or endorsed by Google. Page release 2026-11-19_06-20-01, pulled on 2026-12-02.
+Material Design 3 content by Google LLC, from the official pages above, under CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>). Modified: converted to Markdown, without the site's chrome, images and baseline content, and with token values from tproc's store at its release ⟨2026-12-01_23-50-07⟩. This project isn't affiliated with, sponsored by or endorsed by Google. Page release 2026-12-17_12-20-16, pulled on 2026-12-30.
 
 Left out of this copy:
 
@@ -37,6 +37,10 @@ The status of this component on each platform is on the official page: <https://
 
 Icon buttons now have a wider variety of shapes and sizes, changing shape when selected. When placed in [button groups](button-groups.md#overview), icon buttons interact with each other when pressed. [More on M3 Expressive](https://m3.material.io/blog/building-with-m3-expressive)
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 Variants and naming:
 
 - Default and toggle (selection)
@@ -62,21 +66,33 @@ Widths:
 - Default
 - Wide
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![Icon buttons can vary in size, shape, and width.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0by3xdg-2.png?alt=media>) — 1352×778, `just m3-spec-images components/icon-buttons` → `.m3-spec-cache/images/components/icon-buttons/overview-2.png`
 
 1. Five sizes
 2. Two shapes
 3. Three widths
 
+<!-- /m3-spec:row -->
+
 ### Differences from M2
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 - **Color:** New color mappings and compatibility with dynamic color
 - **Variants and naming:** Icon buttons were called toggle buttons. There are now two variants of icon buttons: default and toggle.
+
+<!-- m3-spec:cell {"share":2} -->
 
 ![Icon buttons were known as toggle buttons in M2.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0by5hfz-3.png?alt=media>) — 1352×600, `just m3-spec-images components/icon-buttons` → `.m3-spec-cache/images/components/icon-buttons/overview-3.png`
 
 1. Default icon buttons
 2. Toggle icon buttons
+
+<!-- /m3-spec:row -->
 
 ## Specs
 
@@ -501,12 +517,18 @@ A: Unselected. B: Selected
 
 ### Shape morph
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 #### Pressed state
 
 While pressed, icon buttons can morph to become more square.
 
 Both round and square icon buttons should have the same pressed shape radius.  
 The corner radius value differs for each button size. [See full icon button corner measurements](icon-buttons.md#specs)
+
+<!-- m3-spec:cell {"share":2} -->
 
 ![Shape changes for round and square icon buttons in 3 states.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmal45bxj-15.png?alt=media>) — size not given, `just m3-spec-images components/icon-buttons` → `.m3-spec-cache/images/components/icon-buttons/specs-13.png`
 
@@ -516,10 +538,18 @@ A. Round, B. Square
 2. Hovered
 3. Pressed
 
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 #### When selected
 
 In addition to changing shape when pressed, toggle icon buttons also change the resting shape from round (unselected) to square (selected) by default.  
 If the resting shape is square, the selected shape should be round.
+
+<!-- m3-spec:cell {"share":2} -->
 
 ![Shape changes for round and square toggle icon buttons in 3 states.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmafeboyy-16.png?alt=media>) — size not given, `just m3-spec-images components/icon-buttons` → `.m3-spec-cache/images/components/icon-buttons/specs-14.png`
 
@@ -529,6 +559,8 @@ A. Round, B. Square
 2. Hovered
 3. Pressed
 4. Selected
+
+<!-- /m3-spec:row -->
 
 ### Measurements
 
@@ -541,9 +573,15 @@ A. Extra small B. Small C. Medium D. Large E. Extra large
 3. Narrow width size
 4. Wide width size
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 #### Target sizes
 
 Extra small and small icon buttons must have a target size of 48x48dp or larger to be accessible.
+
+<!-- m3-spec:cell {"share":2} -->
 
 ![Diagram of target sizes.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmacosw5f-18.png?alt=media>) — size not given, `just m3-spec-images components/icon-buttons` → `.m3-spec-cache/images/components/icon-buttons/specs-16.png`
 
@@ -552,6 +590,8 @@ A. Extra small icon button size B. Small icon button size
 1. Narrow width
 2. Default width
 3. Wide width
+
+<!-- /m3-spec:row -->
 
 #### Button corner radius
 
@@ -573,6 +613,10 @@ Icon buttons can be a wide variety of sizes, shapes, and colors. When placed in 
 
 ### Usage
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 Use icon buttons to display common actions. There are two variants: **default** and **toggle**.
 
 - Default icon buttons can open other elements, such as a [menu](menus.md#overview) or [search](search.md#overview).
@@ -582,9 +626,17 @@ Icon buttons can be placed directly on the background or in most container compo
 
 Multiple icon buttons can be placed in a standard button group to add interaction and motion between the buttons when pressed. [More about standard button groups](button-groups.md#overview)
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![Icon buttons in a toolbar.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0c0dz7i-2.png?alt=media>) — 1352×600, `just m3-spec-images components/icon-buttons` → `.m3-spec-cache/images/components/icon-buttons/guidelines-1.png`
 
 Icon buttons can be used within other components, such as in a toolbar or card
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 #### Color
 
@@ -597,12 +649,22 @@ There are four icon button color styles, in order of emphasis:
 
 For the highest emphasis, use the filled style. For the lowest emphasis, use standard.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![Diagram of default and toggle icon buttons in 4 color styles.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmal4e7zr-3.png?alt=media>) — size not given, `just m3-spec-images components/icon-buttons` → `.m3-spec-cache/images/components/icon-buttons/guidelines-2.png`
 
 The default (left) and toggle (right) icon buttons are available in all four color styles
 
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 Use a filled, tonal, or outlined icon button when the button needs more visual separation from the background.  
 Choose the right style and emphasis for the situation.
+
+<!-- m3-spec:cell {"share":1} -->
 
 ![‘Heart” icon on a background about a cooking show.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0c0hfou-4.png?alt=media>) — 656×600, `just m3-spec-images components/icon-buttons` → `.m3-spec-cache/images/components/icon-buttons/guidelines-3.png`
 
@@ -610,32 +672,64 @@ Choose the right style and emphasis for the situation.
 
 Use icons with a background to make them easy to see on any surface
 
+<!-- m3-spec:cell {"share":1} -->
+
 ![Text button and icon button in an app together.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0c0ir4x-5.png?alt=media>) — 656×600, `just m3-spec-images components/icon-buttons` → `.m3-spec-cache/images/components/icon-buttons/guidelines-4.png`
 
 **Do**
 
 When mixing button variants, use color styles to make the primary action clear
 
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 Use the **filled** style for visual impact and key actions that require high emphasis.  
 Avoid overusing the filled style on a screen. Use them sparingly.
+
+<!-- m3-spec:cell {"share":2} -->
 
 Video: Cards that swipe to reveal buttons with actions. — 1352×850, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm34mf3vo-icon-buttons-B_1.mp4?alt=media>
 
 Use filled icon buttons for high emphasis actions, such as downloading or deleting
 
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 Use the **tonal** style as a middle ground between filled and outlined icon buttons. It’s useful for secondary actions paired with a high emphasis action.  
 For example, use the tonal style for actions like **Raise hand** in a video meeting. When selected, its visual emphasis is greater than the outlined menu button, but less than the filled **End call** button.
+
+<!-- m3-spec:cell {"share":2} -->
 
 ![Icons found on the bottom of a telephone screen, including a “hang up” icon with a bright red tone.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0c0lz0p-7.png?alt=media>) — 1352×600, `just m3-spec-images components/icon-buttons` → `.m3-spec-cache/images/components/icon-buttons/guidelines-5.png`
 
 Leverage the different color styles to establish emphasis and direct people to important actions
 
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 Use the **outlined** style for medium-emphasis buttons. It’s useful when the button isn’t the main focus of the interaction, such as browsing through sets of cards.  
 Use the **standard** style for low-emphasis buttons, or when placing buttons on a colorful surface.
+
+<!-- m3-spec:cell {"share":2} -->
 
 ![Left and right arrow outlined icon buttons indicating that more cards are available to browse.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm5xjqza2-8.png?alt=media>) — 1352×600, `just m3-spec-images components/icon-buttons` → `.m3-spec-cache/images/components/icon-buttons/guidelines-6.png`
 
 Outlined buttons indicate that more content is available without grabbing attention
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 #### Size & width
 
@@ -655,17 +749,29 @@ And three widths:
 
 Use size and width to provide emphasis and visual hierarchy in a page with multiple buttons. The main action should be the most visually prominent, whether through color or size, like starting and stopping a timer or playing and pausing a song.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![Variety of buttons in a timer app.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm5xk0kj1-10.png?alt=media>) — 1352×800, `just m3-spec-images components/icon-buttons` → `.m3-spec-cache/images/components/icon-buttons/guidelines-7.png`
 
 Use different button colors and sizes to provide visual hierarchy and emphasize primary actions
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 Not all icon buttons will need to emphasize a primary and secondary action.
 
 When buttons have a similar importance, they should be the same size.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![Uniform button sizes in a calculator app.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmacq65s8-11.png?alt=media>) — 1352×800, `just m3-spec-images components/icon-buttons` → `.m3-spec-cache/images/components/icon-buttons/guidelines-8.png`
 
 When everything should have the same emphasis, use icon buttons that are the same size
+
+<!-- /m3-spec:row -->
 
 ### Anatomy
 
@@ -674,6 +780,10 @@ When everything should have the same emphasis, use icon buttons that are the sam
 1. Icon
 2. Container
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 #### Icon
 
 Icons visually communicate the button’s action. Their meaning should be clear and unambiguous. [Browse popular icons](https://fonts.google.com/icons)  
@@ -681,9 +791,17 @@ Default icon buttons should use filled icons.
 
 Toggle buttons should use an outlined icon when unselected, and a filled version of the icon when selected.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![“Heart” icon in a restaurant app.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0c0tpl2-12.png?alt=media>) — 1352×800, `just m3-spec-images components/icon-buttons` → `.m3-spec-cache/images/components/icon-buttons/guidelines-10.png`
 
 Ensure the meaning of the icon is clear, such as a heart indicating Favorite
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 ##### Icon accessibility requirements
 
@@ -691,19 +809,35 @@ For selected toggle buttons, if a filled version of an icon doesn’t exist, inc
 
 This is to ensure that selection is communicated through at least two properties, rather than just color. This requirement doesn't apply to default non-toggle buttons.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![Selected, semi-bold icon in a text editing app.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmal4l31k-14.png?alt=media>) — size not given, `just m3-spec-images components/icon-buttons` → `.m3-spec-cache/images/components/icon-buttons/guidelines-11.png`
 
 Icons without a fill should be semibolded when selected
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 #### Container
 
 The container provides increased contrast and hierarchy in places that need more visual separation from the background or other elements.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![Container separating a video call preview with actions you can take.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0c0wdzg-13.png?alt=media>) — 1352×600, `just m3-spec-images components/icon-buttons` → `.m3-spec-cache/images/components/icon-buttons/guidelines-12.png`
 
 The container provides visual separation from the background image
 
+<!-- /m3-spec:row -->
+
 ### Placement
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 Icon buttons are commonly used in other components, such as [app bars](app-bars.md#overview) and [cards](cards.md#overview).
 
@@ -711,27 +845,51 @@ These buttons should be used for common, easily understandable actions.
 
 Only use a few icon buttons at once.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![App bar with icon buttons.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0c0xugp-14.png?alt=media>) — 1352×800, `just m3-spec-images components/icon-buttons` → `.m3-spec-cache/images/components/icon-buttons/guidelines-13.png`
 
 App bars often contain icon buttons
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 In dense layouts, group popular actions by placing many icon buttons next to each other in components like a [toolbar](toolbars.md#overview) or [button group](button-groups.md#overview).
 
 These components draw attention or add interaction between buttons.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![Toolbar with icon buttons and FAB.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0c0z5xa-15.png?alt=media>) — 1352×800, `just m3-spec-images components/icon-buttons` → `.m3-spec-cache/images/components/icon-buttons/guidelines-14.png`
 
 A toolbar is a collection of icon buttons and other components
 
+<!-- /m3-spec:row -->
+
 ### Behavior
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 #### Hover
 
 On hover, the icon button displays a tooltip describing its action, rather than the name of the icon itself.
 
+<!-- m3-spec:cell {"share":2} -->
+
 Video: The text Add to favorites appears as a tooltip when the curser is placed on a heart shaped icon. — size not given, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm8q92iv1-Gm3_Expressive_Icon_buttons_guidelines_18_IA_v02.mp4?alt=media>
 
 The tooltip label text should be clear and concise
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 #### Selection
 
@@ -739,11 +897,15 @@ Toggle icon buttons allow a single choice to be selected or deselected, such as 
 When placed in a [button group](button-groups.md#overview), icon buttons change shape to help the selected button stand out.  
 [More on button groups](button-groups.md#overview)
 
+<!-- m3-spec:cell {"share":1} -->
+
 Video: A star-shaped toggle icon button to add or remove a song from favorites. — 656×600, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm34mfwtu-icon-buttons-D-2.mp4?alt=media>
 
 **Do**
 
 Use toggle icon buttons when the icon can be selected
+
+<!-- m3-spec:cell {"share":1} -->
 
 Video: A toggle icon button to open an overflow menu. — 656×600, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm34mg1cq-icon-buttons-E-2.mp4?alt=media>
 
@@ -751,13 +913,23 @@ Video: A toggle icon button to open an overflow menu. — 656×600, <https://fir
 
 Don’t use toggle icon buttons for actions that don’t have a selected state, such as an icon button for an overflow menu
 
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 The icon should become filled to represent selection.
 
 If a filled version of the icon doesn't exist, use semibold weight instead.
 
+<!-- m3-spec:cell {"share":2} -->
+
 Video: An outlined-style bookmark icon in an unselected state changing to a filled-style selected state. — 1352×800, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0dz2qbs-icon-button-F.mp4?alt=media>
 
 When making a selection, such as bookmarking or saving a video, the icon transitions from outlined (unselected) to filled (selected)
+
+<!-- /m3-spec:row -->
 
 ## Accessibility
 
@@ -771,7 +943,13 @@ People should be able to do the following using assistive technology:
 
 ### Interaction & style
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 Ensure the icon has contrast of at least 3:1 with the surface or background.
+
+<!-- m3-spec:cell {"share":1} -->
 
 ![Icon button with correct contrast ratio.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmal4w7e9-1_Do.png?alt=media>) — size not given, `just m3-spec-images components/icon-buttons` → `.m3-spec-cache/images/components/icon-buttons/accessibility-1.png`
 
@@ -779,11 +957,15 @@ Ensure the icon has contrast of at least 3:1 with the surface or background.
 
 Icon buttons should have a 3:1 contrast ratio with the surface or background
 
+<!-- m3-spec:cell {"share":1} -->
+
 ![Icon button with insufficient contrast ratio.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmal4w3mg-2_Don't.png?alt=media>) — size not given, `just m3-spec-images components/icon-buttons` → `.m3-spec-cache/images/components/icon-buttons/accessibility-2.png`
 
 **Don't**
 
 Avoid using colors with contrast below 3:1
+
+<!-- /m3-spec:row -->
 
 ### Keyboard navigation
 
@@ -794,20 +976,36 @@ Avoid using colors with contrast below 3:1
 
 ### Labeling elements
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 The accessibility label for icon buttons describes the action the button is executing, such as **Add to favorites**, **Bookmark**, or **Send message**.
+
+<!-- m3-spec:cell {"share":2} -->
 
 ![Icon button label and role.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmal4xuoj-3.png?alt=media>) — size not given, `just m3-spec-images components/icon-buttons` → `.m3-spec-cache/images/components/icon-buttons/accessibility-3.png`
 
 The icon button label describes the action, such as Add to favorites for the heart icon
 
+<!-- /m3-spec:row -->
+
 ### Layout & density
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 Groups of similar components can be nested together inside a component, or they can stand alone.  
 The target size of each icon button should be at least 48dp, even when nested.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![Icon buttons with 48dp target sizes.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0c1h7ba-4.png?alt=media>) — 1352×600, `just m3-spec-images components/icon-buttons` → `.m3-spec-cache/images/components/icon-buttons/accessibility-4.png`
 
 Icon buttons can be used within other components, such as an app bar
+
+<!-- /m3-spec:row -->
 
 #### Avoid applying density by default
 
@@ -817,8 +1015,16 @@ Provide density options that allow people to choose a higher density, such as se
 
 ### Hover
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 On web, icon buttons should display a tooltip with an accessibility label.
+
+<!-- m3-spec:cell {"share":2} -->
 
 ![“Heart” icon with "Add to favorites" tooltip on hover.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0c1j2b9-5.png?alt=media>) — 1352×600, `just m3-spec-images components/icon-buttons` → `.m3-spec-cache/images/components/icon-buttons/accessibility-5.png`
 
 The tooltip label text should be clear and concise
+
+<!-- /m3-spec:row -->

@@ -5,7 +5,7 @@ This is a copy. The official page wins wherever this copy differs. Official page
 - User needs: <https://m3.material.io/foundations/building-for-all/user-needs>
 - Co-design: <https://m3.material.io/foundations/building-for-all/co-design>
 
-Material Design 3 content by Google LLC, from the official pages above, under CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>). Modified: converted to Markdown, without the site's chrome, images and baseline content, and with token values from tproc's store at its release ⟨2026-12-01_23-50-07⟩. This project isn't affiliated with, sponsored by or endorsed by Google. Page release 2026-11-19_06-20-01, pulled on 2026-12-02.
+Material Design 3 content by Google LLC, from the official pages above, under CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>). Modified: converted to Markdown, without the site's chrome, images and baseline content, and with token values from tproc's store at its release ⟨2026-12-01_23-50-07⟩. This project isn't affiliated with, sponsored by or endorsed by Google. Page release 2026-12-17_12-20-16, pulled on 2026-12-30.
 
 Building for everyone with everyone
 
@@ -23,11 +23,21 @@ Considering people’s attributes and environments can help:
 - Discover insights into who to collaborate with to gather different perspectives
 - Expand product benefits to more people
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 ![](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlauzok1-2.png?alt=media>) — 670×377, `just m3-spec-images foundations/building-for-all` → `.m3-spec-cache/images/foundations/building-for-all/user-needs-2.png`
+
+<!-- m3-spec:cell {"share":1} -->
 
 ![](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlav017r-3.png?alt=media>) — 664×373, `just m3-spec-images foundations/building-for-all` → `.m3-spec-cache/images/foundations/building-for-all/user-needs-3.png`
 
+<!-- m3-spec:cell {"share":1} -->
+
 ![](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlav0fx6-4.png?alt=media>) — 670×377, `just m3-spec-images foundations/building-for-all` → `.m3-spec-cache/images/foundations/building-for-all/user-needs-4.png`
+
+<!-- /m3-spec:row -->
 
 Keep this evolving list in mind when you conduct research and design, comprehensive testing, and marketing:
 

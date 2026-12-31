@@ -1,0 +1,21 @@
+
+import { createRequire } from 'node:module';
+import { writeFileSync } from 'node:fs';
+const require = createRequire('/workspaces/worktrees/c/packages/site/package.json');
+const { chromium } = require('playwright');
+const b = await chromium.launch();
+const out = {};
+const c = await b.newContext({viewport:{width:1440,height:1000}}); const p = await c.newPage();
+await p.goto('https://m3.material.io/components/buttons/guidelines',{waitUntil:'domcontentloaded',timeout:60000}); await p.waitForTimeout(5000);
+let last=-1; for (let i=0;i<300;i++){ await p.mouse.move(900,500); await p.mouse.wheel(0,900); await p.waitForTimeout(150); const y=await p.evaluate(()=>scrollY); if(y===last&&i>5) break; last=y; }
+await p.waitForTimeout(1500);
+const find = (cls) => p.evaluate((cls) => { const all=[]; const walk=n=>{for(const e of n.querySelectorAll('*')){all.push(e); if(e.shadowRoot) walk(e.shadowRoot);}}; walk(document);
+  const labs = all.filter(e=>e.classList?.contains('caption-label'));
+  const e = labs.find(l=>l.classList.contains(cls)); if(!e) return null; e.scrollIntoView({block:'center'});
+  const s=getComputedStyle(e); const r=e.getBoundingClientRect(); const fig=e.closest('figure'); const img=fig?.querySelector('img,video'); const ir=img?.getBoundingClientRect();
+  const icon=e.querySelector('.google-symbols'); const is=icon&&getComputedStyle(icon);
+  return {count: labs.filter(l=>l.classList.contains(cls)).length, color:s.color, bg:s.backgroundColor, font:s.fontSize+' '+s.fontWeight+' '+s.fontFamily.slice(0,40), pad:s.padding, radius:s.borderRadius, display:s.display, w:Math.round(r.width), h:Math.round(r.height), imgW: ir&&Math.round(ir.width), gapToImg: ir&&Math.round(r.top-ir.bottom), iconSize: is?.fontSize, classes:[...new Set(labs.map(l=>l.className))]};
+}, cls);
+for (const cls of ['do','dont','caution']) { out[cls] = await find(cls); await p.waitForTimeout(1500); if (out[cls]) await p.screenshot({path:'/tmp/claude-1000/s/491421640216/scratchpad/probe/m-'+cls+'.png'}); }
+await b.close();
+writeFileSync('/tmp/claude-1000/s/491421640216/scratchpad/probe/labels2.json', JSON.stringify(out, null, 1));

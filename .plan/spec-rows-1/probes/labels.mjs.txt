@@ -1,0 +1,28 @@
+
+import { createRequire } from 'node:module';
+import { writeFileSync } from 'node:fs';
+const require = createRequire('/workspaces/worktrees/c/packages/site/package.json');
+const { chromium } = require('playwright');
+const b = await chromium.launch();
+const out = {};
+for (const scheme of ['light','dark']) {
+  const c = await b.newContext({viewport:{width:1440,height:1000}, colorScheme: scheme}); const p = await c.newPage();
+  await p.goto('https://m3.material.io/components/buttons/guidelines',{waitUntil:'domcontentloaded',timeout:60000}); await p.waitForTimeout(5000);
+  let last=-1; for (let i=0;i<300;i++){ await p.mouse.move(900,500); await p.mouse.wheel(0,900); await p.waitForTimeout(150); const y=await p.evaluate(()=>scrollY); if(y===last&&i>5) break; last=y; }
+  await p.waitForTimeout(2000);
+  out[scheme] = await p.evaluate(() => {
+    const hits=[]; const walk=n=>{ const tw=document.createTreeWalker(n, NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT); let x; while((x=tw.nextNode())){ if(x.nodeType===1&&x.shadowRoot) walk(x.shadowRoot); if(x.nodeType===3&&/^\s*(Do|Don.t|Caution)\s*$/.test(x.data)) hits.push(x.parentElement);} }; walk(document);
+    return hits.slice(0,6).map(e=>{ const chain=[]; let a=e; for(let i=0;i<4&&a;i++){ const s=getComputedStyle(a); chain.push({tag:a.tagName, cls:String(a.className).slice(0,80), color:s.color, bg:s.backgroundColor, bt:s.borderTopWidth+' '+s.borderTopStyle+' '+s.borderTopColor, before:getComputedStyle(a,'::before').content, html:a.outerHTML.slice(0,400)}); a=a.parentElement; } const r=e.getBoundingClientRect(); return {text:e.textContent.trim(), y:Math.round(r.top+scrollY), chain}; });
+  });
+  const y = out[scheme].find(l=>/Don/.test(l.text))?.y;
+  if (y) { await p.evaluate(yy=>scrollTo(0,yy-500),y); await p.waitForTimeout(2000); await p.screenshot({path:'/tmp/claude-1000/s/491421640216/scratchpad/probe/m-label-'+scheme+'.png'}); }
+  await c.close();
+}
+// the site's article widths
+const site = {};
+const c = await b.newContext({viewport:{width:1440,height:1000}}); const p = await c.newPage();
+await p.goto('https://ydinjs.ausginer.com/material-x/spec/components/cards/'); await p.waitForTimeout(1500);
+for (const w of [360,412,600,700,768,840,900,1024,1200,1280,1440,1600,1920,2560]) { await p.setViewportSize({width:w,height:1000}); await p.waitForTimeout(400); site[w]=await p.evaluate(()=>Math.round(document.querySelector('.spec-article').getBoundingClientRect().width)); }
+out.site = site;
+await b.close();
+writeFileSync('/tmp/claude-1000/s/491421640216/scratchpad/probe/labels.json', JSON.stringify(out, null, 1));

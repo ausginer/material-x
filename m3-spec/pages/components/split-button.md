@@ -7,7 +7,7 @@ This is a copy. The official page wins wherever this copy differs. Official page
 - Guidelines: <https://m3.material.io/components/split-button/guidelines>
 - Accessibility: <https://m3.material.io/components/split-button/accessibility>
 
-Material Design 3 content by Google LLC, from the official pages above, under CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>). Modified: converted to Markdown, without the site's chrome, images and baseline content, and with token values from tproc's store at its release ⟨2026-12-01_23-50-07⟩. This project isn't affiliated with, sponsored by or endorsed by Google. Page release 2026-11-19_06-20-01, pulled on 2026-12-02.
+Material Design 3 content by Google LLC, from the official pages above, under CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>). Modified: converted to Markdown, without the site's chrome, images and baseline content, and with token values from tproc's store at its release ⟨2026-12-01_23-50-07⟩. This project isn't affiliated with, sponsored by or endorsed by Google. Page release 2026-12-17_12-20-16, pulled on 2026-12-30.
 
 Left out of this copy:
 
@@ -33,6 +33,10 @@ The status of this component on each platform is on the official page: <https://
 
 The split button has a separate menu button that spins and changes shape when activated. It can be used alongside other buttons of the same size. [More on M3 Expressive](https://m3.material.io/blog/building-with-m3-expressive)
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 New component added to catalog.  
 Sizes:
 
@@ -49,9 +53,13 @@ Color styles:
 - Tonal
 - Outlined
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![5 sizes of split buttons.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0dmjd8r-2.png?alt=media>) — 1352×600, `just m3-spec-images components/split-button` → `.m3-spec-cache/images/components/split-button/overview-1.png`
 
 Split buttons have the same five recommended sizes as label and icon buttons
+
+<!-- /m3-spec:row -->
 
 ## Specs
 
@@ -180,7 +188,13 @@ Token values from tproc's store at release 2026-12-01_23-50-07, in the rendered 
 3. Label text
 4. Trailing button
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 The leading button in split buttons can have an icon, label text, or both. The trailing button should always have a menu icon.
+
+<!-- m3-spec:cell {"share":2} -->
 
 ![3 customizations of the leading button in the split button.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fma3o6fum-4-3P.png?alt=media>) — 1352×600, `just m3-spec-images components/split-button` → `.m3-spec-cache/images/components/split-button/specs-4.png`
 
@@ -188,13 +202,21 @@ The leading button in split buttons can have an icon, label text, or both. The t
 2. Label
 3. Icon
 
+<!-- /m3-spec:row -->
+
 ### Color
 
 Color values are implemented through [design tokens](../foundations/design-tokens.md#overview). For designers, this means working with color values that correspond with tokens; in implementation, a color value will be a token that references a value.
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 Split buttons use the same color schemes as standard [buttons](buttons.md#overview). However, unlike toggle buttons, the split button color doesn’t change when selected—only a state layer is applied.
 
 Split buttons use the same colors and state layers as buttons, shown in the following token module. [Go to buttons](buttons.md#overview) for more details.
+
+<!-- m3-spec:cell {"share":2} -->
 
 ![4 color roles of the split button when unselected and selected in light and dark theme.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fma3oa90h-5-3P.png?alt=media>) — 1352×2164, `just m3-spec-images components/split-button` → `.m3-spec-cache/images/components/split-button/specs-5.png`
 
@@ -204,6 +226,8 @@ A: Unselected, B: Selected trailing icon
 2. Filled
 3. Tonal
 4. Outlined
+
+<!-- /m3-spec:row -->
 
 <!-- m3-spec:tokens {"type":"TOKEN_TABLE","componentId":"624e8f2da4007fc8","sets":["Button - Color - Elevated","Button - Color - Filled","Button - Color - Tonal","Button - Color - Outlined"]} -->
 Token values from tproc's store at release 2026-12-01_23-50-07, in the rendered context.
@@ -500,11 +524,23 @@ Split buttons come in many sizes and colors
 
 ### Usage
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 Split buttons are used to add a [menu](menus.md#overview) of actions alongside a main action. This reduces visual complexity by hiding extra options. Split buttons work well alone or alongside [common buttons](buttons.md#overview) and [icon buttons](icon-buttons.md#overview).
+
+<!-- m3-spec:cell {"share":2} -->
 
 ![A split button applied a filter of “Canada” to a list of activities. Three narrow buttons are next to it to share, favorite, and bookmark.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmaei547w-2-alt.png?alt=media>) — size not given, `just m3-spec-images components/split-button` → `.m3-spec-cache/images/components/split-button/guidelines-2.png`
 
 Split buttons on their own can grab attention
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 Split buttons have five recommended sizes. These sizes match the sizes offered on buttons and icon buttons:
 
@@ -516,23 +552,49 @@ Split buttons have five recommended sizes. These sizes match the sizes offered o
 
 Scale up the split button in large breakpoints, or to create more emphasis in smaller windows.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![A large split button in a compact window draws attention to buying an enamel mug in an online store.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0dosrjf-3.png?alt=media>) — 1352×600, `just m3-spec-images components/split-button` → `.m3-spec-cache/images/components/split-button/guidelines-3.png`
 
 Using large split buttons on small screens can add extra emphasis for hero moments
 
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 Split buttons can be used alongside other buttons and button groups.
+
+<!-- m3-spec:cell {"share":2} -->
 
 ![A vibrant split button for starting a car drive is next to 2 muted icon buttons for bookmarking and sharing the trip.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmaehs3k3-4_ALT.png?alt=media>) — size not given, `just m3-spec-images components/split-button` → `.m3-spec-cache/images/components/split-button/guidelines-4.png`
 
 Split buttons work harmoniously with regular buttons
 
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 Split buttons can be of different sizes from other buttons on the page, especially since they take up more space.
+
+<!-- m3-spec:cell {"share":2} -->
 
 ![A media player has a split button for changing the speed quickly, or opening a menu of options.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmaehumyk-5-alt.png?alt=media>) — size not given, `just m3-spec-images components/split-button` → `.m3-spec-cache/images/components/split-button/guidelines-5.png`
 
 The most prominent controls can be larger while secondary controls in a split button can be smaller
 
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 The split button typically opens a [menu](menus.md#overview), but can be customized to open other components like [cards](cards.md#overview).
+
+<!-- m3-spec:cell {"share":1} -->
 
 ![A split button opens a menu with a vibrant color scheme.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm4il1tni-6-alt.png?alt=media>) — 656×600, `just m3-spec-images components/split-button` → `.m3-spec-cache/images/components/split-button/guidelines-6.png`
 
@@ -540,11 +602,15 @@ The split button typically opens a [menu](menus.md#overview), but can be customi
 
 Open a menu from a split button
 
+<!-- m3-spec:cell {"share":1} -->
+
 ![A split button opens a menu with an irregular shape highlighting the selected item.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm4il1xwy-7-alt.png?alt=media>) — 656×600, `just m3-spec-images components/split-button` → `.m3-spec-cache/images/components/split-button/guidelines-7.png`
 
 **Don't**
 
 Avoid modifying the menu in unusual ways
+
+<!-- /m3-spec:row -->
 
 ### Anatomy
 
@@ -555,8 +621,14 @@ Avoid modifying the menu in unusual ways
 3. Label text
 4. Trailing button
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 The leading button should be brief, just one or two words, with an icon that best matches the action.  
 The trailing button should always have the expand and collapse icon since it rotates when selected. Avoid modifying the icon.
+
+<!-- m3-spec:cell {"share":2} -->
 
 ![A split button for starting driving directions has a label “32 minutes away” and a refresh icon instead of a menu icon.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0dxuxjz-9.png?alt=media>) — 1352×600, `just m3-spec-images components/split-button` → `.m3-spec-cache/images/components/split-button/guidelines-9.png`
 
@@ -564,39 +636,79 @@ The trailing button should always have the expand and collapse icon since it rot
 
 Avoid using very long labels or changing the trailing icon
 
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 In right-to-left languages, the component layout is mirrored.
+
+<!-- m3-spec:cell {"share":2} -->
 
 ![The split button elements are reversed in a right-to-left language.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmtsg1tzf-10.png?alt=media>) — 1352×600, `just m3-spec-images components/split-button` → `.m3-spec-cache/images/components/split-button/guidelines-10.png`
 
 Split buttons mirror the order of elements in right-to-left languages
 
+<!-- /m3-spec:row -->
+
 ### Behavior
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 The split button uses the standard motion scheme (not the expressive motion scheme) when rotating the menu button.
 
 The menu button rotates inwards 180° when opened and closed.
 
+<!-- m3-spec:cell {"share":2} -->
+
 Video: The trailing menu button spins 180° to point up, and applies a 10% state layer when selected. — 1352×600, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm4ilqjvz-Split-Button-B.mp4?alt=media>
 
 Selecting the menu button rotates the icon inwards and applies shape morph
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 #### Menu placement
 
 When using the split button with a [menu](menus.md#overview), align the menu with the trailing button when possible.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![A split button with an open menu. The leading edge of the menu is aligned to the leading edge of the menu button.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm4il8isz-12.png?alt=media>) — 1352×600, `just m3-spec-images components/split-button` → `.m3-spec-cache/images/components/split-button/guidelines-11.png`
 
 Align the menu with the trailing button
 
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 If there’s not enough room, align the menu to one of the sides of the button.
+
+<!-- m3-spec:cell {"share":2} -->
 
 ![A split button with an open menu. The trailing edge of the menu is aligned to the trailing edge of the menu button.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm4ilatqh-13.png?alt=media>) — 1352×600, `just m3-spec-images components/split-button` → `.m3-spec-cache/images/components/split-button/guidelines-12.png`
 
 If not possible, align the menu to the side of the leading or trailing button
 
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 Depending on breakpoint, scroll position, and other factors, the menu may need to appear elsewhere around the button. Always try to align it with one of the edges of the button.
 
 The menu should be 4dp from the split button.
+
+<!-- m3-spec:cell {"share":2} -->
 
 ![6 other ways the menu can align to the split button.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm4iz4b9v-14.png?alt=media>) — 2704×2108, `just m3-spec-images components/split-button` → `.m3-spec-cache/images/components/split-button/guidelines-13.png`
 
@@ -606,6 +718,8 @@ The menu should be 4dp from the split button.
 4. Top left-aligned
 5. Bottom right-aligned
 6. Bottom left-aligned
+
+<!-- /m3-spec:row -->
 
 ## Accessibility
 
@@ -619,7 +733,13 @@ People should be able to do the following using assistive technology:
 
 ### Interaction & style
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 Each button in the split button needs a minimum target area of 48x48dp. Extra small and small split buttons are shorter than 48dp, so the target areas around them need to be at least 48dp tall.
+
+<!-- m3-spec:cell {"share":2} -->
 
 ![Diagram showing extra small and small split buttons with visible 48x48dp target areas.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0dpv69h-1.png?alt=media>) — 1352×600, `just m3-spec-images components/split-button` → `.m3-spec-cache/images/components/split-button/accessibility-1.png`
 
@@ -628,14 +748,24 @@ Target areas should be at least 48x48dp
 1. Extra small
 2. Small
 
+<!-- /m3-spec:row -->
+
 ### Initial focus
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 Focus should land on the leading button then move to the trailing button. This can depend on the operating system’s settings.
+
+<!-- m3-spec:cell {"share":2} -->
 
 ![Focus on the leading button and trailing button for both LTR and RTL languages.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmtsg0v46-02.png?alt=media>) — 1352×800, `just m3-spec-images components/split-button` → `.m3-spec-cache/images/components/split-button/accessibility-2.png`
 
 1. Left to right
 2. Right to left
+
+<!-- /m3-spec:row -->
 
 ### Keyboard navigation
 
@@ -646,16 +776,32 @@ Focus should land on the leading button then move to the trailing button. This c
 
 ### Labeling elements
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 The accessibility label for the leading button is the same as buttons.
+
+<!-- m3-spec:cell {"share":2} -->
 
 ![“Watch later” is both the button label text and the accessibility label.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0dq2sfs-3.png?alt=media>) — 1352×600, `just m3-spec-images components/split-button` → `.m3-spec-cache/images/components/split-button/accessibility-3.png`
 
 Leading buttons should have the same labels as common buttons
 
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 The trailing icon button should have an extra state or similar label indicating that the menu is expanded or collapsed.  
 Label the button to clearly indicate that there are more options. The label of the secondary button should indicate that it provides additional choices related to the action of the main button. For instance, if the main button says "Watch later," the secondary button should be something like "More watch options."  
 Label the opened menu according to the [menu accessibility guidance](menus.md#accessibility).
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![Collapsed state indicated for the trailing button.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0dq40tg-4.png?alt=media>) — 1352×600, `just m3-spec-images components/split-button` → `.m3-spec-cache/images/components/split-button/accessibility-4.png`
 
 Trailing buttons should communicate the state of the menu and that more options are available
+
+<!-- /m3-spec:row -->

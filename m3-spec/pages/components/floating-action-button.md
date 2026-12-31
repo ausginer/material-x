@@ -7,7 +7,7 @@ This is a copy. The official page wins wherever this copy differs. Official page
 - Guidelines: <https://m3.material.io/components/floating-action-button/guidelines>
 - Accessibility: <https://m3.material.io/components/floating-action-button/accessibility>
 
-Material Design 3 content by Google LLC, from the official pages above, under CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>). Modified: converted to Markdown, without the site's chrome, images and baseline content, and with token values from tproc's store at its release ⟨2026-12-01_23-50-07⟩. This project isn't affiliated with, sponsored by or endorsed by Google. Page release 2026-12-01_23-50-07, pulled on 2026-12-03.
+Material Design 3 content by Google LLC, from the official pages above, under CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>). Modified: converted to Markdown, without the site's chrome, images and baseline content, and with token values from tproc's store at its release ⟨2026-12-01_23-50-07⟩. This project isn't affiliated with, sponsored by or endorsed by Google. Page release 2026-12-17_12-20-16, pulled on 2026-12-30.
 
 Left out of this copy:
 
@@ -39,6 +39,10 @@ The status of this component on each platform is on the official page: <https://
 
 The FAB has new sizes to match the extended FAB and more color options. The small FAB is no longer recommended. [More on M3 Expressive](https://m3.material.io/blog/building-with-m3-expressive)
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 Variants and naming:
 
 - Added **medium** FAB size
@@ -59,19 +63,31 @@ Color:
   - The values haven't changed
 - Surface color FABs are no longer recommended
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![4 FABs showing the colors available after the expressive update.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmkc68z96-02.png?alt=media>) — 1352×600, `just m3-spec-images components/floating-action-button` → `.m3-spec-cache/images/components/floating-action-button/overview-2.png`
 
 FABs have updated colors and sizes
 
+<!-- /m3-spec:row -->
+
 ### Differences from M2
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 ![M2 circular FAB with a plus icon.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmkc69mae-03-3P.png?alt=media>) — 1004×600, `just m3-spec-images components/floating-action-button` → `.m3-spec-cache/images/components/floating-action-button/overview-3.png`
 
 M2: FABs are circles and always have a drop shadow
 
+<!-- m3-spec:cell {"share":1} -->
+
 ![M3 rounded corner square FAB with an artist’s palette icon.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmkc6a5yd-04.png?alt=media>) — 1004×600, `just m3-spec-images components/floating-action-button` → `.m3-spec-cache/images/components/floating-action-button/overview-4.png`
 
 M3: FABs have a boxier shape, can use dynamic color, and include a new large FAB variation
+
+<!-- /m3-spec:row -->
 
 ## Specs
 
@@ -300,48 +316,84 @@ When using a non-default color mapping for FABs, make sure the state layer color
 
 #### FAB
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 ![FAB size measurements.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmkc6fz4n-07-3P.png?alt=media>) — 1004×600, `just m3-spec-images components/floating-action-button` → `.m3-spec-cache/images/components/floating-action-button/specs-5.png`
 
 FAB size measurements
+
+<!-- m3-spec:cell {"share":1} -->
 
 ![FAB padding measurements.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmkc6gdhg-08-3P.png?alt=media>) — 1004×600, `just m3-spec-images components/floating-action-button` → `.m3-spec-cache/images/components/floating-action-button/specs-6.png`
 
 FAB padding measurements
 
+<!-- /m3-spec:row -->
+
 #### Medium FAB
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 ![Medium FAB size measurements.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmkc6gu0p-09-3P.png?alt=media>) — 1004×600, `just m3-spec-images components/floating-action-button` → `.m3-spec-cache/images/components/floating-action-button/specs-7.png`
 
 Medium FAB size measurements
 
+<!-- m3-spec:cell {"share":1} -->
+
 ![Medium FAB padding measurements.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmkc6ha1z-10-3P.png?alt=media>) — 1004×600, `just m3-spec-images components/floating-action-button` → `.m3-spec-cache/images/components/floating-action-button/specs-8.png`
 
 Medium FAB padding measurements
 
+<!-- /m3-spec:row -->
+
 #### Large FAB
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 ![Large FAB size measurements.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmkc6hrgc-11-3P.png?alt=media>) — 1004×600, `just m3-spec-images components/floating-action-button` → `.m3-spec-cache/images/components/floating-action-button/specs-9.png`
 
 Large FAB size measurements
 
+<!-- m3-spec:cell {"share":1} -->
+
 ![Large FAB padding measurements.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmkc6i508-12-3P.png?alt=media>) — 1004×600, `just m3-spec-images components/floating-action-button` → `.m3-spec-cache/images/components/floating-action-button/specs-10.png`
 
 Large FAB padding measurements
 
+<!-- /m3-spec:row -->
+
 ## Guidelines
 
-![3 screens with various FAB sizes.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmkapod2e-01.png?alt=media>) — 2048×600, `just m3-spec-images components/floating-action-button` → `.m3-spec-cache/images/components/floating-action-button/guidelines-1.png`
+![3 screens with various FAB sizes.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmx6oa0a3-01.png?alt=media>) — 2048×600, `just m3-spec-images components/floating-action-button` → `.m3-spec-cache/images/components/floating-action-button/guidelines-1.png`
 
 FABs have multiple sizes that scale with the breakpoint
 
 ### Usage
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 Use a FAB for the most important action on a screen; it appears in front of all other content.  
 The FAB can be aligned left, center, or right. It can be positioned above the navigation bar, or nested within it.
 
-![A Compose FAB is positioned above a nav bar on a mobile email inbox.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmkapp0w4-02.png?alt=media>) — 1352×600, `just m3-spec-images components/floating-action-button` → `.m3-spec-cache/images/components/floating-action-button/guidelines-2.png`
+<!-- m3-spec:cell {"share":2} -->
+
+![A Compose FAB is positioned above a nav bar on a mobile email inbox.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmx6oa5x4-02.png?alt=media>) — 1352×600, `just m3-spec-images components/floating-action-button` → `.m3-spec-cache/images/components/floating-action-button/guidelines-2.png`
 
 FABs can use dynamic color
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 There are three FAB sizes:
 
@@ -352,23 +404,41 @@ There are three FAB sizes:
 Choose the FAB size based on the visual hierarchy of your layout.  
 Note: The small FAB is no longer recommended.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![3 FAB sizes.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmkappjdx-03.png?alt=media>) — 1352×600, `just m3-spec-images components/floating-action-button` → `.m3-spec-cache/images/components/floating-action-button/guidelines-3.png`
 
 1. FAB
 2. Medium FAB
 3. Large FAB
 
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 The FAB is the smallest size, and is best used in [compact windows](../foundations/layout/breakpoints.md#compact) where other actions may be present on screen.  
 The medium FAB is recommended for most situations, and works best in compact and [medium windows](../foundations/layout/breakpoints.md#medium). Use it for important actions without taking up too much space.  
 A large FAB is useful in any breakpoint when the layout calls for a clear and prominent primary action, but is best suited for [expanded](../foundations/layout/breakpoints.md#expanded) and larger breakpoints, where its size helps draw attention.
+
+<!-- m3-spec:cell {"share":1} -->
 
 ![A medium FAB over an email app UI.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmkapq84r-04.png?alt=media>) — 656×600, `just m3-spec-images components/floating-action-button` → `.m3-spec-cache/images/components/floating-action-button/guidelines-4.png`
 
 Use a medium FAB in most breakpoints
 
+<!-- m3-spec:cell {"share":1} -->
+
 ![A large FAB over an email app UI.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmkapqn1b-05.png?alt=media>) — 656×600, `just m3-spec-images components/floating-action-button` → `.m3-spec-cache/images/components/floating-action-button/guidelines-5.png`
 
 Use a large FAB when the primary action needs to be prominent
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 ![A photo feed with no FAB.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmkapr8x3-06-do.png?alt=media>) — 1004×1988, `just m3-spec-images components/floating-action-button` → `.m3-spec-cache/images/components/floating-action-button/guidelines-6.png`
 
@@ -376,25 +446,43 @@ Use a large FAB when the primary action needs to be prominent
 
 FABs are not needed on every screen, such as when images represent primary actions
 
+<!-- m3-spec:cell {"share":1} -->
+
 ![A screen with 3 FABs makes it hard to tell what the primary action should be.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmkaps2z9-07-don't.png?alt=media>) — 1004×1988, `just m3-spec-images components/floating-action-button` → `.m3-spec-cache/images/components/floating-action-button/guidelines-7.png`
 
 **Don't**
 
 Don't display multiple FABs on a single screen
 
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 A FAB can transform into an [extended FAB](extended-fab.md#overview) on larger screens, or it can transition into a FAB menu when selected. Use a FAB menu when there are many kinds of actions relevant to the FAB.
 
 [More on FAB menus](fab-menu.md)
+
+<!-- m3-spec:cell {"share":1} -->
 
 ![A extended FAB saying “Share” with a less popular share icon.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmkc6tcz8-08.png?alt=media>) — 656×656, `just m3-spec-images components/floating-action-button` → `.m3-spec-cache/images/components/floating-action-button/guidelines-8.png`
 
 Use the extended FAB when label text is necessary
 
+<!-- m3-spec:cell {"share":1} -->
+
 ![A FAB menu showing 3 actions related to sharing.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmkc6uyqo-09.png?alt=media>) — 656×656, `just m3-spec-images components/floating-action-button` → `.m3-spec-cache/images/components/floating-action-button/guidelines-9.png`
 
 Use the FAB menu when there are many kinds of actions relevant to the FAB
 
+<!-- /m3-spec:row -->
+
 ### Actions
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 A FAB can trigger an action on the current screen, or it can perform an action that creates a new screen.  
 A FAB promotes an important, constructive action such as:
@@ -404,11 +492,19 @@ A FAB promotes an important, constructive action such as:
 - Share
 - Start a process
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![FABS for 12 common actions including, create, edit, and navigate.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmkaptzjv-10.png?alt=media>) — 1352×600, `just m3-spec-images components/floating-action-button` → `.m3-spec-cache/images/components/floating-action-button/guidelines-10.png`
 
 **Do**
 
 Use FABs for primary, positive actions
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 Avoid using a FAB for minor or destructive actions, such as:
 
@@ -417,11 +513,15 @@ Avoid using a FAB for minor or destructive actions, such as:
 - Limited tasks like cutting text
 - Controls better suited to a toolbar, like to adjust volume or font color
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![FABs for 18 minor or destructive actions, such as cut, trash, and volume.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmkapug9u-11.png?alt=media>) — 1352×680, `just m3-spec-images components/floating-action-button` → `.m3-spec-cache/images/components/floating-action-button/guidelines-11.png`
 
 **Don't**
 
 Don’t use FABs for minor, overflow, unclear, or destructive actions
+
+<!-- /m3-spec:row -->
 
 ### Anatomy
 
@@ -430,19 +530,33 @@ Don’t use FABs for minor, overflow, unclear, or destructive actions
 1. Container
 2. Icon
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 #### Container
 
 The FAB is typically displayed in a square container. The container shouldn’t be covered by other elements, such as badges.  
 The container must have sufficient color contrast with the surface it’s placed on.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![A bright colored FAB has high contrast with the background.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmkaq0msf-13.png?alt=media>) — 1352×600, `just m3-spec-images components/floating-action-button` → `.m3-spec-cache/images/components/floating-action-button/guidelines-13.png`
 
 A FAB container color needs to stand out from its background
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 #### Icon
 
 An icon in a FAB should be clear and understandable. When hovering over a FAB on web products, FABs should display a tooltip with an accompanying icon text label. Use a filled icon instead of an outlined icon.  
 A FAB shouldn't contain notifications or actions found elsewhere on a screen.
+
+<!-- m3-spec:cell {"share":1} -->
 
 ![4 FABs each with a simple icon.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmkaq1779-14.png?alt=media>) — 656×656, `just m3-spec-images components/floating-action-button` → `.m3-spec-cache/images/components/floating-action-button/guidelines-14.png`
 
@@ -450,21 +564,37 @@ A FAB shouldn't contain notifications or actions found elsewhere on a screen.
 
 Use clear and simple icons such as add, message, or edit
 
+<!-- m3-spec:cell {"share":1} -->
+
 ![4 FABs each with an ambiguous icon.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmkaq1wxv-15.png?alt=media>) — 656×656, `just m3-spec-images components/floating-action-button` → `.m3-spec-cache/images/components/floating-action-button/guidelines-15.png`
 
 **Don't**
 
 Don’t use confusing or open-ended icons to symbolize less common actions
 
+<!-- /m3-spec:row -->
+
 ### Adaptive design
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 In [compact](../foundations/layout/breakpoints.md#compact) and [medium breakpoints](../foundations/layout/breakpoints.md#medium), the best place for the FAB is typically the lower right corner of a screen, since it’s easy to reach and is less likely to cover important content.  
 In [expanded breakpoints](../foundations/layout/breakpoints.md#expanded), consider placing the FAB in the upper left corner, like in the [navigation rail](navigation-rail.md#overview). This positions it as one of the first interactive elements people see when they land on the page.  
 Adjust the size of the FAB based on the context. Use a medium FAB for mobile layouts, and large FAB for tablets and large screens.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![Large screen layout showing FAB in upper left region of the screen, below navigation rail icon.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmkaq2b6m-16.png?alt=media>) — 1352×872, `just m3-spec-images components/floating-action-button` → `.m3-spec-cache/images/components/floating-action-button/guidelines-16.png`
 
 For large screens, place the FAB in the upper left corner
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 ![A screen layout with several interactive elements. A single FAB is in the navigation rail.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmkaq2qmb-17.png?alt=media>) — 1004×872, `just m3-spec-images components/floating-action-button` → `.m3-spec-cache/images/components/floating-action-button/guidelines-17.png`
 
@@ -472,13 +602,21 @@ For large screens, place the FAB in the upper left corner
 
 A FAB can be used within a navigation component, such as a navigation rail
 
+<!-- m3-spec:cell {"share":1} -->
+
 ![A busy screen layout with 8 cards, each with their own FAB.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmkaq35yc-18.png?alt=media>) — 1004×872, `just m3-spec-images components/floating-action-button` → `.m3-spec-cache/images/components/floating-action-button/guidelines-18.png`
 
 **Don't**
 
 Individual components, such as cards, shouldn’t have their own FAB
 
+<!-- /m3-spec:row -->
+
 ### Behaviors
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 #### Appearing
 
@@ -489,9 +627,17 @@ FABs can morph to launch related actions. When a screen changes its layout, the 
 **Reappearance**  
 The FAB should only reappear if it's relevant to the new screen. It should reappear in the same position, if possible.
 
-Video: FAB appearing from the bottom of the screen, moving to a position above the navigation bar. — 1352×714, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0e6834q-FAB-A.mp4?alt=media>
+<!-- m3-spec:cell {"share":2} -->
+
+Video: FAB appearing from the bottom of the screen, moving to a position above the navigation bar. — 1352×714, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmx6p42wm-GM3%20-%20Button%20FAB%20-%20Guidelines-%2019%20-%20V02.mp4?alt=media>
 
 FAB animating on screen
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 #### Expanding
 
@@ -499,36 +645,64 @@ The FAB can expand and adapt to any shape using a container transform transition
 The FAB can also transition into a FAB menu.  
 [More on FAB menus](fab-menu.md)
 
-Video: Compose FAB expands to container size, opening a draft email screen. — 1352×1338, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm1l6g0wn-FAB-B-1.mp4?alt=media>
+<!-- m3-spec:cell {"share":2} -->
+
+Video: Compose FAB expands to container size, opening a draft email screen. — 1352×1338, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmx6pifj3-GM3%20-%20Button%20FAB%20-%20Guidelines-%2020%20-%20V02.mp4?alt=media>
 
 FABs can expand and adapt to any shape
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 #### Scrolling
 
 FABs remain in place on scroll.  
 Extended FABs can collapse into a FAB on scroll and expand on reaching the bottom of the view.
 
-Video: Extended FAB collapsed into a FAB when scrolling on the page. — 1352×820, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm1l6g857-FAB-C_1.mp4?alt=media>
+<!-- m3-spec:cell {"share":2} -->
+
+Video: Extended FAB collapsed into a FAB when scrolling on the page. — 1352×820, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmx6p5bok-GM3%20-%20Button%20FAB%20-%20Guidelines-%2021%20-%20V02.mp4?alt=media>
 
 FABs stay in place above a scrolling background
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 #### Moving across tabs
 
 When tabs are present, the FAB should briefly disappear, then reappear when the new content moves into place. This shows that the FAB is not connected to any particular tab.
 
-Video: FAB blinks away and reappears with new screen content. — 1352×656, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmd8w19ca-GM3_Expressive_FAB_Guidelines_FAB-D_v02.mp4?alt=media>
+<!-- m3-spec:cell {"share":2} -->
+
+Video: FAB blinks away and reappears with new screen content. — 1352×656, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmx6p5ui9-GM3%20-%20Button%20FAB%20-%20Guidelines-%2022%20-%20V02.mp4?alt=media>
 
 **Do**
 
 The FAB should disappear and reappear when switching pages
 
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 Don't animate the FAB with body content.
 
-Video: FAB moves horizontally when scrolling between tabs. — 1352×656, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmd8w1k06-GM3_Expressive_FAB_Guidelines_FAB-E_v02.mp4?alt=media>
+<!-- m3-spec:cell {"share":2} -->
+
+Video: FAB moves horizontally when scrolling between tabs. — 1352×656, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmx6p6ltp-GM3%20-%20Button%20FAB%20-%20Guidelines-%2023%20-%20V02.mp4?alt=media>
 
 **Don't**
 
 Don’t keep the FAB on screen when switching pages
+
+<!-- /m3-spec:row -->
 
 ## Accessibility
 
@@ -542,9 +716,15 @@ People should be able to do the following using assistive technology:
 
 ### Interaction & style
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 Don't disable the FAB. If the action represented in the FAB is unavailable, the FAB shouldn't appear.
 
 Ensure the icon has a minimum 3:1 contrast ratio with the container.
+
+<!-- m3-spec:cell {"share":1} -->
 
 ![FAB with highly contrasting bright container and dark icon.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmalo050e-1.png?alt=media>) — 656×600, `just m3-spec-images components/floating-action-button` → `.m3-spec-cache/images/components/floating-action-button/accessibility-1.png`
 
@@ -552,37 +732,65 @@ Ensure the icon has a minimum 3:1 contrast ratio with the container.
 
 FAB icons are above the 3:1 contrast ratio
 
+<!-- m3-spec:cell {"share":1} -->
+
 ![FAB with low-contrasting dark container and dark icon.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmalo08ew-2.png?alt=media>) — 656×600, `just m3-spec-images components/floating-action-button` → `.m3-spec-cache/images/components/floating-action-button/accessibility-2.png`
 
 **Don't**
 
 Avoid using colors with a contrast below 3:1
 
+<!-- /m3-spec:row -->
+
 ### Focus
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 Ensure the FAB is prioritized in the overall focus order to create an efficient experience for people who navigate UIs with assistive tech.  
 On mobile, the focus order may start with the [app bar](app-bars.md#overview), move to the [navigation bar](navigation-bar.md#overview), and then skip past any other content on the page to land on the FAB.  
 Consider displaying a tooltip when the FAB is focused. This is supported on web.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![A focused FAB with a tooltip saying “Compose” appearing below it.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmkaqbeez-03.png?alt=media>) — 1352×600, `just m3-spec-images components/floating-action-button` → `.m3-spec-cache/images/components/floating-action-button/accessibility-3.png`
 
 Tooltips surface the FAB’s label when focused
 
+<!-- /m3-spec:row -->
+
 ### Layout & position
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 To make it easier for users of screen readers to reach a primary action such as a FAB on [expanded breakpoints](../foundations/layout/breakpoints.md#expanded), consider placing the FAB in the upper left region.  
 However, it’s critical to test placement options with users to see if the upper left region is the best position in all browser windows. For [compact](../foundations/layout/breakpoints.md#compact) and [medium breakpoints](../foundations/layout/breakpoints.md#medium), the best place for the FAB is the lower right corner of a screen.
+
+<!-- m3-spec:cell {"share":1} -->
 
 ![FAB in the lower right region of a small screen.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmkaqbxv8-04.png?alt=media>) — 656×600, `just m3-spec-images components/floating-action-button` → `.m3-spec-cache/images/components/floating-action-button/accessibility-4.png`
 
 In compact windows, place the FAB in the bottom trailing edge
 
+<!-- m3-spec:cell {"share":1} -->
+
 ![FAB in the upper left region of a large screen.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmkaqcdup-05.png?alt=media>) — 656×600, `just m3-spec-images components/floating-action-button` → `.m3-spec-cache/images/components/floating-action-button/accessibility-5.png`
 
 In expanded windows, place the FAB in the navigation rail
 
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 To ensure accessibility for keyboard users on the web, avoid positioning the FAB in a way that completely obscures the focus indicator of an actionable element.  
 It’s okay to partially cover the desired element, as long as the focus indicators are still visible.
+
+<!-- m3-spec:cell {"share":1} -->
 
 ![FAB in the lower right region doesn’t obscure the focus indicator of an actionable icon.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmkaqcwm1-06.png?alt=media>) — 1312×1200, `just m3-spec-images components/floating-action-button` → `.m3-spec-cache/images/components/floating-action-button/accessibility-6.png`
 
@@ -590,11 +798,15 @@ It’s okay to partially cover the desired element, as long as the focus indicat
 
 The FAB can partially cover an actionable element, as long as the focus indicator is still clearly visible
 
+<!-- m3-spec:cell {"share":1} -->
+
 ![FAB in the lower right region obscures an actionable icon and its focus indicator.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmkbecw5o-07.png?alt=media>) — 1312×1200, `just m3-spec-images components/floating-action-button` → `.m3-spec-cache/images/components/floating-action-button/accessibility-7.png`
 
 **Don't**
 
 Don’t completely obscure an actionable element and its focus indicator
+
+<!-- /m3-spec:row -->
 
 ### Keyboard navigation
 
@@ -605,8 +817,16 @@ Don’t completely obscure an actionable element and its focus indicator
 
 ### Labeling elements
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 The accessibility label should describe the action that the button is performing, such as **Compose a new message**.
+
+<!-- m3-spec:cell {"share":2} -->
 
 ![Accessibility label and accessibility role of a FAB.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmkaqdy3m-08.png?alt=media>) — 1352×600, `just m3-spec-images components/floating-action-button` → `.m3-spec-cache/images/components/floating-action-button/accessibility-8.png`
 
 The accessibility label of the FAB with a pencil icon describes the action of composing a new message
+
+<!-- /m3-spec:row -->

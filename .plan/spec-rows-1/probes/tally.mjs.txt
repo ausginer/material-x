@@ -1,0 +1,31 @@
+
+import { createRequire } from 'node:module';
+import { readFileSync, writeFileSync } from 'node:fs';
+const require = createRequire('/workspaces/worktrees/c/packages/site/package.json');
+const { chromium } = require('playwright');
+const man = JSON.parse(readFileSync('/workspaces/worktrees/c/m3-spec/manifest.json','utf8'));
+const CONTENT = /\/_dsm\/content\/m3\/([^/]+)\/([^/]+\.json)$/;
+const b = await chromium.launch();
+const out = [];
+for (const p of man.pages) {
+  if (!p.tabs?.length) continue;
+  const c = await b.newContext({acceptDownloads:false}); const page = await c.newPage();
+  await page.route('**/*', r => ['image','media','font','stylesheet'].includes(r.request().resourceType()) ? r.abort() : r.continue());
+  const resp = page.waitForResponse(x => CONTENT.test(new URL(x.url()).pathname), {timeout:60000});
+  try { await page.goto(p.tabs[0].url); const r = await resp; const m = CONTENT.exec(new URL(r.url()).pathname);
+    const j = await r.json();
+    // keep only shapes, never text
+    const keysOf = o => Object.keys(o);
+    const sections = (j.sections??[]).map(s => ({ name: s.name, visible: s.isVisible !== false, keys: keysOf(s),
+      blocks: (s.contentBlocks??[]).map(k => ({ hidden: k.isHidden===true, squeezed: k.isSqueezed, keys: keysOf(k), title: typeof k.title,
+        chunks: (k.contentChunks??[]).map(x => ({ t: x.contentChunkType, flex: x.flex, keys: keysOf(x),
+          w: x.imageWidth ?? x.videoWidth, h: x.imageHeight ?? x.videoHeight, mod: x.captionModifier, custom: !!x.captionModifierCustomName,
+          hasImageUrl: !!x.imageUrl, hasVideoUrl: !!x.videoUrl, autoplay: x.autoplayVideo, border: x.showBorderAroundMedia, solid: x.useSolidBackgroundOnMedia,
+          hasFooter: !!x.footer, heading: /<h[1-6]/.test(x.htmlValue??''), htmlLen: (x.htmlValue??'').length, module: x.libraryModuleType })) })) }));
+    out.push({ address: p.address, release: m[1], manifestRelease: p.release, pageKeys: keysOf(j), updated: j.updatedTimestamp, prevUpdated: p.updatedTimestamp, sections });
+    console.log(p.address, m[1]);
+  } catch (e) { console.log('fail', p.address, String(e).slice(0,100)); out.push({address:p.address, error:String(e).slice(0,200)}); }
+  await c.close();
+}
+await b.close();
+writeFileSync('/tmp/claude-1000/s/491421640216/scratchpad/probe/shapes.json', JSON.stringify(out));

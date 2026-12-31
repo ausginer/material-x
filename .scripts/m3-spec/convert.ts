@@ -85,6 +85,7 @@ const FIELDS = {
       'libraryModuleType',
       'resourceName',
       'moduleConfigurationOverrides',
+      'flex',
       'snippetCode',
       'snippetLanguage',
       'updatedTimestamp',
@@ -99,7 +100,6 @@ const FIELDS = {
       'showBorderAroundMedia',
       'useSolidBackgroundOnMedia',
       'isControl',
-      'flex',
       'crbHeight',
       'autoplayVideo',
       'snippetLineNumbers',
@@ -270,7 +270,18 @@ export type TokenModule = Readonly<{
   sets?: readonly string[];
 }>;
 
+/**
+ * A row of the site is a block of two or more chunks, and each chunk is a cell
+ * of it. The row's items lie flat between `row` and `row-end`, each cell's
+ * after its `cell`.
+ */
+type Mark =
+  | Readonly<{ kind: 'row' }>
+  | Readonly<{ kind: 'cell'; share: number }>
+  | Readonly<{ kind: 'row-end' }>;
+
 type Item =
+  | Mark
   | Readonly<{ kind: 'block'; block: Block; anchor?: string }>
   | Readonly<{
       kind: 'media';
@@ -426,9 +437,38 @@ function scan(address: string, text: string): void {
   }
 }
 
-/** The callout that opens a tab, if its first item is one. */
+function isMark(item: Item): item is Mark {
+  return item.kind === 'row' || item.kind === 'cell' || item.kind === 'row-end';
+}
+
+/** The part of a row's width that a chunk's cell takes. */
+function cellShare(page: string, chunk: Raw): number {
+  const flex = number(chunk, 'flex');
+  if (flex !== 1 && flex !== 2) {
+    refuse(page, `the share ${JSON.stringify(chunk['flex'])} of a row's cell`);
+  }
+  return flex;
+}
+
+/** The items without each row that has nothing but its marks. */
+function dropEmptyRows(items: readonly Item[]): Item[] {
+  const kept: Item[] = [];
+  let start = 0;
+  for (const item of items) {
+    if (item.kind === 'row') {
+      start = kept.length;
+    }
+    kept.push(item);
+    if (item.kind === 'row-end' && kept.slice(start).every(isMark)) {
+      kept.length = start;
+    }
+  }
+  return kept;
+}
+
+/** The callout that opens a tab, if its first item with content is one. */
 function openingCallout(tab: ParsedTab): Callout | undefined {
-  const [first] = tab.items;
+  const first = tab.items.find((item) => !isMark(item));
   return first?.kind === 'block' && first.block.kind === 'callout'
     ? first.block
     : undefined;
@@ -438,7 +478,10 @@ function isComponentPage(address: string): boolean {
   return address.startsWith('components/');
 }
 
-/** Leaves out each baseline heading's part of a component page's tab. */
+/**
+ * Leaves out each baseline heading's part of a component page's tab. A part
+ * can start in one row and end in another, so the rows' marks stay.
+ */
 function leaveOutBaselineParts(
   address: string,
   tab: ParsedTab,
@@ -448,6 +491,10 @@ function leaveOutBaselineParts(
   const kept: Item[] = [];
   let cut: number | undefined;
   for (const item of tab.items) {
+    if (isMark(item)) {
+      kept.push(item);
+      continue;
+    }
     const heading =
       item.kind === 'block' && item.block.kind === 'heading'
         ? item.block
@@ -534,11 +581,28 @@ export function moduleMarker(module: TokenModule): string {
 
 export const MODULE_END = '<!-- /m3-spec:tokens -->';
 
+function renderMark(mark: Mark): string {
+  switch (mark.kind) {
+    case 'row':
+      return '<!-- m3-spec:row -->';
+    case 'cell':
+      return `<!-- m3-spec:cell ${JSON.stringify({ share: mark.share })} -->`;
+    case 'row-end':
+    default:
+      return '<!-- /m3-spec:row -->';
+  }
+}
+
 function renderItems(address: string, tab: ParsedTab, tabUrl: string): string {
   const out: string[] = [];
   let images = 0;
   for (const item of tab.items) {
     switch (item.kind) {
+      case 'row':
+      case 'cell':
+      case 'row-end':
+        out.push(renderMark(item));
+        break;
       case 'block':
         out.push(renderBlock(item.block));
         break;
@@ -650,6 +714,9 @@ export function convertPage(source: PageSource, site: SiteMap): Conversion {
       }),
   };
 
+  // A page that a ruling leaves out gives the copy its record only, so its
+  // blocks aren't read and refuse nothing.
+  const ruling = LEFT_OUT_PAGES.find((entry) => entry.address === address);
   const tabs: ParsedTab[] = [];
   const noteHtml: Array<string | undefined> = [];
   for (const rawSection of array(address, raw, 'sections')) {
@@ -662,21 +729,33 @@ export function convertPage(source: PageSource, site: SiteMap): Conversion {
     const name = plainText(address, string(section, 'name') ?? '');
     const items: Item[] = [];
     let firstHtml: string | undefined;
-    for (const rawBlock of array(address, section, 'contentBlocks')) {
+    const blocks = ruling ? [] : array(address, section, 'contentBlocks');
+    for (const rawBlock of blocks) {
       const block = record(address, rawBlock, 'a block');
       checkFields(address, block, FIELDS.block, 'block');
       if (block['isHidden'] === true) {
         hidden.blocks += 1;
       }
       const anchor = string(block, 'pageContentBlockCanonId');
-      for (const rawChunk of array(address, block, 'contentChunks')) {
+      const chunks = array(address, block, 'contentChunks');
+      const isRow = block['isHidden'] !== true && chunks.length > 1;
+      if (isRow) {
+        items.push({ kind: 'row' });
+      }
+      for (const rawChunk of chunks) {
         const chunk = record(address, rawChunk, 'a chunk');
         if (block['isHidden'] === true) {
           checkFields(address, chunk, FIELDS.chunk, 'chunk');
           continue;
         }
         firstHtml ??= string(chunk, 'htmlValue');
+        if (isRow) {
+          items.push({ kind: 'cell', share: cellShare(address, chunk) });
+        }
         parseChunk(address, chunk, context, anchor, items);
+      }
+      if (isRow) {
+        items.push({ kind: 'row-end' });
       }
     }
     tabs.push({ name, slug: tabSlug(name), items });
@@ -700,7 +779,6 @@ export function convertPage(source: PageSource, site: SiteMap): Conversion {
     latestChunk: latestChunk(raw),
   };
 
-  const ruling = LEFT_OUT_PAGES.find((entry) => entry.address === address);
   if (ruling) {
     return {
       ...common,
@@ -734,25 +812,25 @@ export function convertPage(source: PageSource, site: SiteMap): Conversion {
   const parts: string[] = [];
   for (const [i, tab] of tabs.entries()) {
     const tabUrl = common.tabs[i]!.url;
-    const items = leaveOutBaselineParts(address, tab, tabUrl, leftOut).map(
-      (item): Item => {
-        if (item.kind !== 'block' || item.block.kind !== 'table') {
-          return item;
-        }
-        const table = expressiveTable(item.block);
-        if (!table) {
-          return item;
-        }
-        const dropped = item.block.rows.length - table.rows.length;
-        leftOut.push({
-          what: `the M3 column of a variant table${dropped > 0 ? `, and the ${dropped} ${dropped === 1 ? 'row' : 'rows'} marked Not recommended` : ''}`,
-          signal: 'an M3 and an M3 Expressive column',
-          tab: tab.name,
-          url: item.anchor ? `${tabUrl}#${item.anchor}` : tabUrl,
-        });
-        return { ...item, block: table };
-      },
-    );
+    const items = dropEmptyRows(
+      leaveOutBaselineParts(address, tab, tabUrl, leftOut),
+    ).map((item): Item => {
+      if (item.kind !== 'block' || item.block.kind !== 'table') {
+        return item;
+      }
+      const table = expressiveTable(item.block);
+      if (!table) {
+        return item;
+      }
+      const dropped = item.block.rows.length - table.rows.length;
+      leftOut.push({
+        what: `the M3 column of a variant table${dropped > 0 ? `, and the ${dropped} ${dropped === 1 ? 'row' : 'rows'} marked Not recommended` : ''}`,
+        signal: 'an M3 and an M3 Expressive column',
+        tab: tab.name,
+        url: item.anchor ? `${tabUrl}#${item.anchor}` : tabUrl,
+      });
+      return { ...item, block: table };
+    });
     for (const item of items) {
       if (item.kind !== 'block') {
         continue;

@@ -1,0 +1,71 @@
+
+import { readFile } from 'node:fs/promises';
+const [S, ref] = process.argv.slice(2);
+const SEP = '§§§';
+const man = JSON.parse(await readFile(ref + '/manifest.json', 'utf8'));
+const ent = { amp:'&', lt:'<', gt:'>', quot:'"', nbsp:' ', apos:"'", '#39':"'" };
+const dec = (s) => s.replace(/&(#x?[\da-f]+|\w+);/giu, (m, e) => ent[e] ?? (e[0] === '#' ? String.fromCodePoint(e[1] === 'x' ? parseInt(e.slice(2), 16) : +e.slice(1)) : m));
+const norm = (s) => s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
+const mdnorm = (s) => norm(dec(s.replace(/ ⟨store [^⟩]*⟩/gu, '').replace(/\]\(<?[^)>]*>?\)/gu, ']').replace(/<https?:[^>]*>/gu,'').replace(/<br>/gu,'')));
+const frags = (html) => dec(html.replace(/<(?:br|\/?(?:p|li|ul|ol|h\d|td|th|tr|table|tbody|thead|div|blockquote|pre))\b[^>]*>/giu, SEP).replace(/<[^>]+>/gu, '')).split(SEP).map(norm).filter((x) => x.length > 0);
+const bare = (h) => dec(h.replace(/<[^>]+>/gu, ''));
+let totals = { frag: 0, media: 0, rows: 0, missing: 0 };
+const kinds = {};
+for (const p of man.pages) {
+  if (p.leftOut) continue;
+  const c = JSON.parse(await readFile(S + '/content/new/' + p.address.replaceAll('/', '__') + '.json', 'utf8'));
+  const md = await readFile(ref + '/pages/' + p.address + '.md', 'utf8');
+  const plain = mdnorm(md.replace(/^<!--.*-->$/gmu, ''));
+  const mdRows = [...md.matchAll(/^<!-- m3-spec:row -->$([\s\S]*?)^<!-- \/m3-spec:row -->$/gmu)].map((m) => { const parts = m[1].split(/^<!-- m3-spec:cell \{"share":(\d)\} -->$/mu); const cells = []; for (let i = 1; i < parts.length; i += 2) cells.push([+parts[i], parts[i + 1]]); return cells; });
+  let ri = 0;
+  const miss = [];
+  for (const s of c.sections) {
+    if (s.isVisible === false) continue;
+    let cut;
+    for (const b of s.contentBlocks ?? []) {
+      if (b.isHidden) continue;
+      const chunks = b.contentChunks ?? [];
+      let any = false;
+      const cells = [];
+      for (const k of chunks) {
+        const pieces = [];
+        for (const part of (k.htmlValue ?? '').split(/(?=<h\d)/iu)) {
+          const h = /^<h(\d)[^>]*>([\s\S]*?)<\/h\d>/iu.exec(part);
+          if (h && norm(bare(h[2]))) {
+            const lv = +h[1];
+            if (cut !== undefined && lv <= cut) cut = undefined;
+            if (cut === undefined && p.address.startsWith('components/') && /\bbaseline\b/iu.test(bare(h[2]))) cut = lv;
+          }
+          if (cut === undefined) pieces.push(...frags(part));
+        }
+        const media = [];
+        if (cut === undefined) {
+          if (k.footer) pieces.push(...frags(k.footer));
+          const u = k.contentChunkType === 'IMAGE' ? k.imageUrl : k.contentChunkType === 'VIDEO' ? k.videoUrl : null;
+          if (u) { media.push(u); if (k.altText) pieces.push(norm(dec(k.altText))); }
+          if (k.captionModifier) { const n = k.captionModifier + (k.captionModifierCustomName ? ':' + k.captionModifierCustomName : ''); kinds[n] = (kinds[n] ?? 0) + 1; }
+        }
+        for (const f of pieces) { totals.frag++; if (!plain.includes(f)) miss.push([k.contentChunkType, f.slice(0, 110)]); }
+        for (const u of media) { totals.media++; if (!md.includes(u) && !md.includes(new URL(u).href)) miss.push(['MEDIA', u]); }
+        const has = pieces.length + media.length > 0 || (cut === undefined && k.contentChunkType === 'RESOURCE');
+        any ||= has;
+        cells.push({ flex: k.flex, pieces, media, has });
+      }
+      if (chunks.length > 1 && any) {
+        totals.rows++;
+        const r = mdRows[ri++];
+        if (!r || r.map(([x]) => x).join() !== cells.map((x) => x.flex).join()) miss.push(['ROW', (ri - 1) + ' ' + (r && r.map(([x]) => x)) + ' vs ' + cells.map((x) => x.flex)]);
+        else r.forEach(([, text], i) => {
+          const t = mdnorm(text);
+          for (const f of cells[i].pieces) if (!t.includes(f)) miss.push(['CELL', i + ' ' + f.slice(0, 80)]);
+          for (const u of cells[i].media) if (!text.includes(u) && !text.includes(new URL(u).href)) miss.push(['CELLMEDIA', u]);
+          if (!cells[i].has && text.trim()) miss.push(['CELLNOTEMPTY', text.trim().slice(0, 60)]);
+        });
+      }
+    }
+  }
+  if (ri !== mdRows.length) miss.push(['ROWCOUNT', ri + ' content, ' + mdRows.length + ' copy']);
+  totals.missing += miss.length;
+  if (miss.length) console.log(p.address, miss.length, JSON.stringify(miss.slice(0, 8)));
+}
+console.log(JSON.stringify(totals), JSON.stringify(kinds));
