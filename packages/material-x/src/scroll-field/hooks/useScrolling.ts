@@ -364,7 +364,9 @@ export function useScrolling(
       hold = null;
     }
 
-    if (!hasPosition() || isTouched || followZoom()) {
+    // A finger that stays down doesn't hold the `change` of a disabled field
+    // back.
+    if (!hasPosition() || (isTouched && !scroller.inert) || followZoom()) {
       return;
     }
 
@@ -686,8 +688,6 @@ export function useScrolling(
       scroller.inert = isDisabled;
 
       if (hasPosition()) {
-        // A finger that stays down doesn't hold the `change` back.
-        isTouched = false;
         hold = isDisabled ? 'until-rest' : 'until-act';
         present();
       }

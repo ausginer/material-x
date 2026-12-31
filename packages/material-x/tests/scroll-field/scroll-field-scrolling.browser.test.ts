@@ -1109,6 +1109,90 @@ describe.runIf(hasTouch)('A finger and a number that the field holds', () => {
     });
   });
 
+  it('should stay under it while it rests after the page disables the field and enables it again, and give one change', async () => {
+    const field = await createField({ value: '40' });
+    const scroller = getScroller(field);
+    const log = recordEvents(field);
+    const enabled = new Promise<void>((resolve) => {
+      field.addEventListener('input', () => {
+        if (field.value === 42) {
+          field.disabled = true;
+          setTimeout(() => {
+            field.disabled = false;
+            resolve();
+          }, 50);
+        }
+      });
+    });
+
+    const finger = await touchDown(field);
+    await finger.go(-2 * ROW);
+    await enabled;
+    const rests: unknown[] = [];
+
+    for (const row of [43.4, 44.8]) {
+      // At most three rows, so that a field that doesn't follow fails below.
+      for (
+        let way = 0;
+        scroller.scrollTop < row * ROW && way < 3 * ROW;
+        way += 5
+      ) {
+        // oxlint-disable-next-line no-await-in-loop -- each point follows the last
+        await finger.go(-5);
+      }
+
+      const top = scroller.scrollTop;
+      // oxlint-disable-next-line no-await-in-loop -- each rest follows the last
+      await whenFree();
+      // oxlint-disable-next-line no-await-in-loop -- each rest follows the last
+      await whenFree();
+      rests.push({
+        isPast: top >= row * ROW,
+        moved: scroller.scrollTop - top,
+        changes: countChanges(log),
+      });
+    }
+
+    const nearest = Math.round(scroller.scrollTop / ROW);
+    await finger.lift();
+
+    expect({
+      rests,
+      value: field.value,
+      middle: readMiddle(field).text,
+      changes: countChanges(log),
+      last: log.at(-1),
+    }).toStrictEqual({
+      rests: [
+        { isPast: true, moved: 0, changes: 0 },
+        { isPast: true, moved: 0, changes: 0 },
+      ],
+      value: nearest,
+      middle: String(nearest),
+      changes: 1,
+      last: `change ${nearest}`,
+    });
+  });
+
+  it('should go to its number after a finger that left while the field was disabled', async () => {
+    const field = await createField({ value: '40' });
+    const finger = await touchDown(field);
+    await finger.go(-1.5 * ROW);
+    field.disabled = true;
+    await finger.lift();
+    field.disabled = false;
+    await whenFree();
+    const log = recordEvents(field);
+
+    getScroller(field).scrollTo({ top: 44.3 * ROW, behavior: 'instant' });
+    await whenRested(field);
+
+    expect({ middle: readMiddle(field), log }).toStrictEqual({
+      middle: { text: '44', offset: 0, fontSize: 57 },
+      log: ['input 44', 'change 44'],
+    });
+  });
+
   it('should follow a finger that comes down after a change of the zoom', async () => {
     const box = createBox('');
     const field = await createField({ value: '40' }, box);
