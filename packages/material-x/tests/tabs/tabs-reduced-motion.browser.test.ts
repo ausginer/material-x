@@ -966,6 +966,63 @@ describe.each(['ltr', 'rtl'] as const)(
   },
 );
 
+/** A page's style on the bar or on its host, in forced colors. */
+type ForcedPage = Readonly<{
+  name: string;
+  css: string;
+  /** The bar's background there, by default the variant's container color. */
+  background?: string;
+  layout?: 'scrollable';
+  /** Whether the style takes the tabs out of forced colors. */
+  isUnforced?: boolean;
+}>;
+
+const FORCED_PAGES: readonly ForcedPage[] = [
+  { name: 'no style', css: '', background: 'Canvas' },
+  {
+    name: 'a background on the part',
+    css: 'mx-tabs::part(bar) { background: red; }',
+    background: 'Canvas',
+  },
+  {
+    name: 'a transparent background on the part',
+    css: 'mx-tabs::part(bar) { background: transparent; }',
+    background: 'Canvas',
+  },
+  {
+    name: 'a system color on the part',
+    css: 'mx-tabs::part(bar) { background-color: Highlight; }',
+    background: 'Highlight',
+  },
+  {
+    name: 'no border on the part',
+    css: 'mx-tabs::part(bar) { border-block-end: 0; }',
+    background: 'Canvas',
+  },
+  {
+    name: 'the part out of forced colors',
+    css: 'mx-tabs::part(bar) { forced-color-adjust: none; background-color: red; }',
+    background: 'red',
+    isUnforced: true,
+  },
+  {
+    name: 'a transparent container on a system color',
+    css: 'mx-tabs { --md-tabs-container-color: transparent; background-color: Highlight; }',
+    background: 'Highlight',
+  },
+  {
+    name: 'the host out of forced colors',
+    css: 'mx-tabs { forced-color-adjust: none; }',
+    isUnforced: true,
+  },
+  {
+    name: 'a scrollable bar and its padding',
+    css: 'mx-tabs::part(bar) { padding-inline-start: 52px; }',
+    background: 'Canvas',
+    layout: 'scrollable',
+  },
+];
+
 describe.skipIf(server.browser === 'webkit')(
   'mx-tabs forced colors',
   { tags: ['playwright'] },
@@ -1002,34 +1059,78 @@ describe.skipIf(server.browser === 'webkit')(
       );
     });
 
-    it('should draw the selected indicator and the divider in CanvasText, whatever the page sets on the bar', async () => {
-      const sheet = document.createElement('style');
-      sheet.textContent =
-        'mx-tabs::part(bar) { background-color: red; background-image: none; }';
-      document.head.append(sheet);
-      onTestFinished(() => sheet.remove());
+    it('should draw the selected indicator in CanvasText', async () => {
       await commands.emulateForcedColors(true);
-      const { tabs, items } = await createTabs({ selected: 1, width: 400 });
-      const bar = barOf(tabs);
-      const image = await capture(bar);
-      const at = (x: number, y: number) => {
-        const index = (y * image.width + x) * 4;
-        return [...image.data.slice(index, index + 3)];
-      };
-      const color = (name: string) =>
-        srgb(resolveComputed('color', name)).slice(0, 3);
-      const last = bar.getBoundingClientRect().height - 1;
+      const { items } = await createTabs({ selected: 1 });
 
-      expect({
-        indicator: getComputedStyle(indicatorOf(items[1]!)).backgroundColor,
-        divider: [at(1, last), at(398, last)],
-        above: at(1, last - 1),
-      }).toEqual({
-        indicator: resolveComputed('color', 'CanvasText'),
-        divider: [color('CanvasText'), color('CanvasText')],
-        above: color('Canvas'),
-      });
+      expect(getComputedStyle(indicatorOf(items[1]!)).backgroundColor).toBe(
+        resolveComputed('background-color', 'CanvasText'),
+      );
     });
+
+    it.each(FORCED_PAGES)(
+      "should keep the bar's background and draw the divider across the bar, with $name (repo:RD-291)",
+      async ({ css, background, layout, isUnforced = false }) => {
+        const sheet = document.createElement('style');
+        sheet.textContent = css;
+        document.head.append(sheet);
+        onTestFinished(() => sheet.remove());
+        const { tabs, items } = await createTabs({
+          layout,
+          // Its indicator is at neither end of the bar, at any scroll position.
+          selected: 3,
+          width: 300,
+          labels: [
+            'First destination',
+            'Second destination',
+            'Third destination',
+            'Fourth destination',
+          ],
+        });
+        const bar = barOf(tabs);
+        const label = implOf(items[0]!).querySelector('.label')!;
+        const ownBackground = getComputedStyle(bar).backgroundColor;
+        const ownLabel = getComputedStyle(label).color;
+        await commands.emulateForcedColors(true);
+        const { height, width } = bar.getBoundingClientRect();
+        const colorAt = (image: ImageData, x: number, y: number) => {
+          const index = (y * image.width + x) * 4;
+          return [...image.data.slice(index, index + 3)];
+        };
+        // A system color can be translucent, so the row reads it as painted.
+        const swatch = document.createElement('div');
+        swatch.style.cssText = `forced-color-adjust: none; block-size: 8px; background-color: ${background ?? ownBackground}`;
+        document.body.append(swatch);
+        const above = colorAt(await capture(swatch), 1, 1);
+        const line = srgb(resolveComputed('color', 'CanvasText')).slice(0, 3);
+        const ends = [
+          [above, above],
+          [line, line],
+        ];
+        // The container and not the bar: `capture` contains the paint of what
+        // it takes, which would place and clip the divider's box by itself.
+        const read = async (scrollLeft: number) => {
+          bar.scrollLeft = scrollLeft;
+          const image = await capture(tabs);
+
+          return [height - 2, height - 1].map((y) =>
+            [1, width - 2].map((x) => colorAt(image, x, y)),
+          );
+        };
+
+        expect({
+          height,
+          start: await read(0),
+          end: await read(bar.scrollWidth),
+          label: getComputedStyle(label).color,
+        }).toEqual({
+          height: 48,
+          start: ends,
+          end: ends,
+          label: isUnforced ? ownLabel : resolveComputed('color', 'CanvasText'),
+        });
+      },
+    );
 
     it.each([
       ['a primary tab', {}],

@@ -115,6 +115,17 @@ The existing rows that state 22px, a 48px button box, a tab at the whole contain
 - **The comment in the bar's sheet** says what holds: no sentence says that the page's style on the part changes nothing in forced colors.
 - **The images.** The repair should change none of #1331's 14. Its two forced-colors images, `tabs-placement-forced-colors` and `link-tabs-section-bar-forced-colors`, have no style on the part `bar`, so their bar is `Canvas`, its line `CanvasText` on its last pixel across its whole width, and its tabs forced, as now. If one differs, the implementer finds why before it is recorded again.
 
+### Result of the repair after the recheck
+
+**Implemented on this branch,** on `138890210`. The approach held. The [output](checks/after-recheck.txt) has the rows, the witnesses and the images' hashes.
+
+- **The form.** In forced colors the line is the bar's `::after`, on the bar's last pixel, with a border image in `CanvasText`. The bar gets `position: relative` there and nothing else, and its tabs need no rule of their own. The box alone has `forced-color-adjust: none`, because Firefox removes a border image's gradient in forced colors.
+- **A scrollable bar.** The box is as wide as the bar and scrolls with the tabs. Its image reaches 100000px past the box at each inline end, and the bar clips it. So the line reaches the bar's padding edges at every scroll position, and the bar has nothing more to scroll.
+- **T6** reads the last two pixels at both ends of the bar, at the start and at the end of its scroll. Each of its four witnesses fails it, in Chromium and Firefox. So do three other mutations: the image kept inside the box, the bar not positioned and, in Firefox, the box forced. A box that takes presses fails T4.
+- **Rows:** the five behavior and spec files of the tabs pass in the three engines, with the rows that the recheck selected among them. WebKit skips the forced-colors rows.
+- **Images:** the two forced-colors images are the same, byte for byte, with the sheet of `2ec18cd37` and with this one, both drawn on this machine. The sheet changes nothing outside forced colors, so #1331 stands.
+- **Not read:** the site's code card in forced colors with this sheet.
+
 ## Questions for the owner
 
 None.
