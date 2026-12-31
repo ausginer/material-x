@@ -108,3 +108,35 @@ Other sessions' test runs shared the machine during these runs and the mutations
 **None is read from the implementer's record alone.** The last two are mine, and the others agree with his record.
 
 **Images:** the unit changes no style and no image, and I found no baselines proposal on the pull request. The visual rows are CI's.
+
+## Recheck at `bd1d15944`
+
+By the reviewer, on the coordinator's task, 2026-12-31. **Verdict: accepted. proof-1 and proof-2 are closed, and there is no new finding.**
+
+- **Read at** `bd1d15944`, the head of #1352, against `0aaf5bd44`, with #1341 r2 and its Amendment 2, and #1340 r2. The repair changes one row, one paragraph of the JSDoc of `useOpenPart`, and the implementer's record. No line of code in `src` changes, so the cases and the other mutations above stand and weren't run again.
+- **proof-1 is closed.** The new paragraph is true of each key. I first pressed a key on a button of the page and held it for five more `keydown` events on the closed FAB. The FAB gets no `click`, and a new press gives one. Without the FAB's rule, <kbd>Enter</kbd> presses it 5 times, once for each repeat, and <kbd>Space</kbd> once, at the release. Each engine gives the same ([output](checks/recheck.txt), [probe](probes/recheck-fab.browser.test.ts.txt)).
+- **proof-2 is closed.** #1341 r2 asks for the witness, and the row has what it asks: the key is first pressed on another element, three more `keydown` events follow after the focus has moved, and the item gets no `click` and keeps the focus. With the rule for <kbd>Enter</kbd> alone at the items, the row for <kbd>Space</kbd> fails in each engine, while the FAB keeps the whole rule.
+- **No condition is lost in the JSDoc.** The old paragraph has three facts: a held <kbd>Enter</kbd> or <kbd>Space</kbd> presses the FAB at most once, the FAB menu would otherwise open and close in turn, and the key can be first pressed on an item whose `click` moved focus to the FAB. Each is in the new text, the second for <kbd>Enter</kbd> alone, which is the correction.
+
+**Runs,** local, one engine at a time. `tests/fab-menu/fab-menu.browser.test.ts`, the one test file that the repair changes, passes unmutated in Chromium, Firefox and WebKit, all 244 rows in each.
+
+**Mutations repeated in the three engines,** in `fab-menu-item.ts` alone, on the 14 rows of #1341 and #1224. The same rows fail in each engine, and they agree with the implementer's record. None is read from that record alone.
+
+| The item's rule | Rows that fail |
+| --- | --- |
+| For <kbd>Enter</kbd> alone | 1: <kbd>Space</kbd> first pressed on another element |
+| Without the `keydown` listener | 1: the same |
+| For <kbd>Space</kbd> alone | 3, each for <kbd>Enter</kbd> |
+| None | 4: those three and the one for <kbd>Space</kbd> |
+
+**The agent `comments`** read `useOpenPart.ts` and `cancelKeyRepeats.ts` whole, and parts of `fab-menu-item.ts`, `fab-menu.ts` and `fab-menu.browser.test.ts`. The growth report, against `0aaf5bd44`:
+
+```
+packages/material-x/src/fab-menu/hooks/useOpenPart.ts | useOpenPart | 140 -> 163 words (+23) | growths in a row on main before it: 1, from 102 words
+```
+
+**It had one finding, which I don't report:** that the last sentence gives a result for each key, although the maintainer does the same for both, and that the reason for <kbd>Space</kbd> belongs in `cancelKeyRepeats.ts`. The sentence is the reason why the FAB has the rule, and not an edge case that the caller handles. The two results differ, and one sentence for both keys was the fault of proof-1. The JSDoc of `cancelKeyRepeats` is true as it is, and rows at the FAB and at an item fail when <kbd>Space</kbd> is taken out of it.
+
+**`verify`** on `bd1d15944` is pending, in [run 52892713963](https://github.com/ausginer/material-x/actions/runs/52892713963): its job `chromium` was still running when this record was written, and every other job that ran had passed. Nothing is accepted for merging until it passes. The run has no Firefox or WebKit job, so those two engines are read from the local runs.
+
+**Not covered:** the same as above. The unit still changes no style and no image.
