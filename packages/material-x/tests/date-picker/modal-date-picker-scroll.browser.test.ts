@@ -4,7 +4,7 @@
  * and the months in a calendar of any width or that the page hid, DP-37, DP-62
  * to DP-67 and DP-69 of `.plan/date-pickers-1/date-pickers-plan.md`.
  */
-import { afterEach, describe, expect, it, onTestFinished } from 'vitest';
+import { afterEach, describe, expect, it, onTestFinished, vi } from 'vitest';
 import { commands, server, userEvent } from 'vitest/browser';
 import { nextFrame } from '../browser.ts';
 import {
@@ -100,66 +100,34 @@ async function hide(
   host.style.display = '';
 }
 
-/** How long the months stand still before the picker sends them on, in milliseconds. */
-const STILL_TIME = 200;
-
-type TurnBack = Readonly<{
-  picker: Picker;
-  /** The time from the last scroll event before the wheel's to the wheel's, in milliseconds. */
-  time: number;
-}>;
-
-/** Runs `turn`, a turn of the wheel, on a new picker during the scroll of _next_. */
-async function turnDuringNext(
-  dir: string,
-  turn: (picker: Picker) => Promise<void>,
-): Promise<TurnBack> {
-  const picker = await openPicker({ attributes: { ...VALUE, dir } });
-  const scroller = part(picker, '.months');
-  let last = NaN;
-  // The capture phase comes before the picker's own listeners, so the time here
-  // is never shorter than the picker's.
-  scroller.addEventListener(
-    'scroll',
-    () => {
-      last = performance.now();
-    },
-    { capture: true },
-  );
-  const heard = new Promise<number>((resolve) => {
-    scroller.addEventListener(
-      'wheel',
-      () => {
-        resolve(performance.now() - last);
-      },
-      { capture: true, once: true, passive: true },
-    );
-  });
-  await startNext(picker);
-  await turn(picker);
-
-  return { picker, time: await heard };
-}
-
 /**
  * Expects the months to stay with a `turn` of the wheel that turns them back
  * during the scroll of _next_.
+ *
+ * The picker sends months that have stood still for 200ms on to a month. On a
+ * busy machine, 200ms can pass without a scroll event before the page hears of
+ * the wheel, or before the wheel has moved the months. The picker then takes
+ * the wheel back (#1293). So its time of standing still doesn't run until the
+ * header names a month that the wheel turned back to.
  */
 async function expectTurnedBack(
   dir: string,
   turn: (picker: Picker) => Promise<void>,
 ): Promise<void> {
-  let { picker, time } = await turnDuringNext(dir, turn);
-
-  // On a busy machine, the page can hear of the wheel only after the picker has
-  // sent the months on to the button's month, which is a known limit.
-  for (let attempt = 0; attempt < 9 && time >= STILL_TIME; attempt += 1) {
-    picker.host.remove();
-    // oxlint-disable-next-line no-await-in-loop -- one dialog after another
-    ({ picker, time } = await turnDuringNext(dir, turn));
-  }
-
-  expect(time).toBeLessThan(STILL_TIME);
+  const picker = await openPicker({ attributes: { ...VALUE, dir } });
+  // Not Vitest's fake timers, which go on while it sends the wheel.
+  const timers = vi.spyOn(window, 'setTimeout').mockImplementation(vi.fn());
+  onTestFinished(() => {
+    timers.mockRestore();
+  });
+  await startNext(picker);
+  await turn(picker);
+  await expect
+    .poll(() => monthName(picker), { timeout: 5000 })
+    .not.toBe(SEPTEMBER);
+  timers.mockRestore();
+  // It starts the time, also when the months have already come to a stop.
+  part(picker, '.months').dispatchEvent(new Event('scroll'));
   await expectEnd(
     picker,
     ['July 2025', AUGUST],

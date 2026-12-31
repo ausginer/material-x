@@ -1,0 +1,22 @@
+import { it, onTestFinished, vi } from 'vitest';
+import { monthName, monthsInView, offsetOfMonth, openPicker, part, startNext, turnAcross, watchMonths } from './modal-date-picker.fixtures.ts';
+for (const dir of ['ltr', 'rtl']) for (let n = 0; n < 25; n += 1) it('trace ' + dir + ' ' + n, { timeout: 60000 }, async ({ task }) => {
+  if (false) { vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] }); onTestFinished(() => { vi.useRealTimers(); }); }
+  const picker = await openPicker({ attributes: { value: '2025-08-17', dir } });
+  const scroller = part(picker, '.months');
+  const log: unknown[] = []; const t0 = performance.now();
+  const add = (what: string, stamp?: number) => { log.push(Math.round(performance.now() - t0) + (stamp === undefined ? '' : '(' + Math.round(stamp - t0) + ')') + ' ' + what + ' @' + (Math.abs(scroller.scrollLeft) - 542520).toFixed(1) + ' ' + monthName(picker).slice(0, 3) + (scroller.classList.contains('free') ? ' free' : '')); };
+  const own = scroller.scrollTo.bind(scroller);
+  (scroller as any).scrollTo = (o: any) => { add('scrollTo ' + (Math.abs(o.left) - 542520) + ' ' + o.behavior); own(o); };
+  let last = t0; let time = NaN;
+  scroller.addEventListener('scroll', () => { last = performance.now(); }, { capture: true });
+  const heard = new Promise<void>((resolve) => { scroller.addEventListener('wheel', (e) => { time = performance.now() - last; add('wheel ' + Math.round(e.deltaX), e.timeStamp); if (false) vi.useRealTimers(); resolve(); }, { capture: true, once: true, passive: true }); });
+  for (const type of ['scroll', 'scrollend']) scroller.addEventListener(type, (e) => { add(type, e.timeStamp); });
+  add('press'); await startNext(picker); add('send wheel'); await turnAcross(picker, dir, -0.9); add('wheel sent'); await heard;
+  let seen: unknown[] = []; let error = '';
+  try { seen = [...await watchMonths(picker)]; } catch (e) { error = String(e); }
+  add('end');
+  const name = monthName(picker); const view = monthsInView(picker); const off = offsetOfMonth(picker);
+  const good = ['July 2025', 'August 2025'].includes(name) && view.length === 1 && view[0] === name && Math.abs(off) < 0.1 && seen.every((m) => ['July 2025', 'August 2025', 'September 2025'].includes(m as string));
+  (task.meta as any).probe = { dir, n, time: Math.round(time), good, name, view, off, seen, error, log: good ? log.slice(0, 40) : log };
+});

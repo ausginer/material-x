@@ -2,7 +2,7 @@
 
 By the implementer, on the coordinator's task for #936, by unit 1 of the [plan](date-pickers-plan.md#work), against [`repo:RD-217`](../decisions/RD-217.md) and [`repo:RD-218`](../decisions/RD-218.md). The element, its rows with their witnesses, its documentation and the site's page are here. The field and the range dialog are units 2 and 3.
 
-**Status: implemented** by #1178, and [repaired](#the-repair-after-the-feature-proof) after its [feature proof](../reviews/date-pickers-1/feature-proof-claude.md). After the [second feature proof](../reviews/date-pickers-1/feature-proof-2-claude.md), the [months stand at fixed places](#the-months-at-fixed-places). After the [third](../reviews/date-pickers-1/feature-proof-3-claude.md), [one rule ends every scroll](#one-end-for-every-scroll), with [one known limit in WebKit](#a-picker-that-webkit-moves-at-rest). After the [fourth](../reviews/date-pickers-1/feature-proof-4-claude.md), the owner kept the swipe. The repair stopped once by its rule, at [a direction that changes and changes back](#a-direction-that-changes-and-changes-back), and is now [done](#the-repair-that-keeps-the-swipe). Three rows then [stopped depending on a busy machine](#the-rows-on-a-busy-machine). Two ways in which a busy machine undoes a turn of the wheel are known limits now (#1293), and [their rows repeat such a try](#the-rows-that-repeat-a-try).
+**Status: implemented** by #1178, and [repaired](#the-repair-after-the-feature-proof) after its [feature proof](../reviews/date-pickers-1/feature-proof-claude.md). After the [second feature proof](../reviews/date-pickers-1/feature-proof-2-claude.md), the [months stand at fixed places](#the-months-at-fixed-places). After the [third](../reviews/date-pickers-1/feature-proof-3-claude.md), [one rule ends every scroll](#one-end-for-every-scroll), with [one known limit in WebKit](#a-picker-that-webkit-moves-at-rest). After the [fourth](../reviews/date-pickers-1/feature-proof-4-claude.md), the owner kept the swipe. The repair stopped once by its rule, at [a direction that changes and changes back](#a-direction-that-changes-and-changes-back), and is now [done](#the-repair-that-keeps-the-swipe). Three rows then [stopped depending on a busy machine](#the-rows-on-a-busy-machine). Two ways in which a busy machine undoes a turn of the wheel are known limits now (#1293), and DP-15's row [repeats such a try](#the-rows-that-repeat-a-try). DP-64's rows [hold the picker's timer](#the-row-of-a-wheel-that-turns-the-months-back) instead.
 
 ## What there is
 
@@ -363,7 +363,7 @@ By the implementer, 2026-12-30, by the architect's [list](date-pickers-plan.md#t
 
 ## The rows that repeat a try
 
-By the implementer, 2026-12-30, by the architect's [final list](date-pickers-plan.md#what-the-implementer-owes) at `bf5182212`, all in Chromium. **Only rows changed, and no code of the picker.** The [readings](checks/repair-15-rows.txt) have each try.
+By the implementer, 2026-12-30, by the architect's [final list](date-pickers-plan.md#what-the-implementer-owes) at `bf5182212`, all in Chromium. **Only rows changed, and no code of the picker.** The [readings](checks/repair-15-rows.txt) have each try. _(Dated 2026-12-31: DP-64's three rows don't repeat a try any more, by [the next section](#the-row-of-a-wheel-that-turns-the-months-back). DP-15's does.)_
 
 **The merge:** `main` at `cef71505a` came in with no conflict (`815f6fb43`), and nothing in the picker needed a change for it.
 
@@ -388,9 +388,34 @@ By the implementer, 2026-12-30, by the architect's [final list](date-pickers-pla
 
 **The images:** I expect none to change by the merge. Of what it brings, the picker uses only `useDialogLayer`, which now waits for less at a closing, and the visual rows draw open dialogs. I didn't record them.
 
+## The row of a wheel that turns the months back
+
+By the implementer, 2026-12-31, on proof-27 of the [fifth feature proof](../reviews/date-pickers-1/feature-proof-5-claude.md), at `631dd338a`. **Only DP-64's rows changed, and no code of the picker.** The [readings](checks/repair-16-wheel-back.txt) have each number, and the [probe](probes/repair-16/turned-back.browser.test.ts.txt) records a try.
+
+**The row can fail in two ways on a busy machine.** Both come from the 200ms that the picker waits for a scroll event before it sends the months on.
+
+- **The row ran out of tries.** It repeated a try in which the page heard of the wheel 200ms or more after the last scroll event, up to nine times. In WebKit, 51 of 80 tries were so late at a load of 9 to 59, and none of 80 at 6 to 9. At a load of 56 to 91, 3 of 10 rows failed after ten late tries. Their stack names the same place as the second failure of proof-27, the row's own check of the time.
+- **The picker takes back a wheel that the page has heard of.** After the wheel's event, 200ms pass without a scroll event, or with only the first one. The months are still nearest to September, so the picker ends there. In 90 traced tries in WebKit, 5 ended so. In 4 of them it sent the months on from 17 to 154px before September, and in one it took the wheel's late move for a jump at rest. The end is a month, in its place, with its name.
+
+**What isn't shown:** that the second way is the first failure of proof-27. Its stack starts as that of a failure at the months' end does, and its output has no more. In the 5 tries, the wheel was late too, so the old row would have repeated them.
+
+**What changed:** the three rows, with the one with Shift, repeat no try. The picker's timer doesn't start until the header names a month that the wheel turned back to, and from then on the picker runs as usual. So the rows still show that a wheel takes over the button's scroll. They don't show what the picker does with a wheel that is late, which #1293 has. This replaces the repeat that the plan's [list](date-pickers-plan.md#what-the-implementer-owes) asks for. Vitest's fake timers can't do it, because Vitest moves them on while it sends a wheel.
+
+| The rows now | Load | Result |
+| --- | --- | --- |
+| WebKit, both directions | 19 to 65 | 60 of 60 pass |
+| WebKit, both directions, before a last change of the spy's return value | 35 to 51 | 80 of 80 pass |
+| Chromium, the three rows, in 20 runs | 22 to 102 | 20 of 20 runs pass |
+| Chromium, the whole scroll file, once | 68 at the start | 99 of 99 pass |
+
+**The witnesses:** a wheel that keeps the button's month, and no wheel that takes over, each fail the three rows in Chromium and both in WebKit. No wheel with Shift that takes over fails the row with Shift alone.
+
+The typecheck of material-x and the lint of the file pass, and the legacy scan has no finding.
+
 ## Not checked
 
-- DP-64's and DP-15's rows that repeat a try, in Firefox and WebKit.
+- DP-64's rows as amended on 2026-12-31, in Firefox.
+- DP-15's row that repeats a try, in Firefox and WebKit.
 - The rows as amended on 2026-12-30 in Firefox and WebKit. The finger's rows run in Chromium alone, and DP-72's new try runs in all three.
 
 - A screen reader, a page in React, and a phone. The owner tried prototype P2 on his phone, and not this code.
