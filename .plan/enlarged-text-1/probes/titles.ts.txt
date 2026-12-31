@@ -1,0 +1,20 @@
+// Which words of the titles are divided, at the font size of today and at 32px?
+// Run in packages/site after a build of the site, from a copy of this file there: node titles.ts, with trial.css beside it
+
+import { readFile } from 'node:fs/promises';
+import { serveSite } from './tests/support/serve.ts';
+import { DIST, launchBrowser, openPage, waitForFonts } from './tests/support/site.ts';
+const css = await readFile('trial.css', 'utf8');
+const server = await serveSite(DIST); const browser = await launchBrowser();
+for (const [w, z] of [[240,100],[320,100],[320,130],[320,150],[320,175],[320,200],[360,200],[390,200]]) for (const size of [0, 32]) {
+  const out: string[] = [];
+  for (const p of ['material-x/components/navigation-bar/','material-x/components/progress-indicators/','material-x/components/','roadmap/','api/']) {
+    const page = await openPage(browser, { viewport: { width: w!, height: 800 }, ...(z === 100 ? {} : { isMobile: true, hasTouch: true }) });
+    await page.goto(server.url + p); await waitForFonts(page);
+    await page.addStyleTag({ content: css + (size ? 'main h1{font-size:32px !important;line-height:40px !important}' : '') + (z === 100 ? '' : 'html{text-size-adjust:' + z + '% !important}') }); await page.waitForTimeout(250);
+    out.push(await page.evaluate(() => { const h = document.querySelector('h1')!; const bad: string[] = []; const t = document.createTreeWalker(h, 4); while (t.nextNode()) { const n = t.currentNode as Text; for (const m of n.data.matchAll(/\S+/g)) { const r = document.createRange(); r.setStart(n, m.index); r.setEnd(n, m.index + m[0].length); if (new Set([...r.getClientRects()].map((b) => Math.round(b.top))).size > 1) bad.push(m[0]); } } return bad.join('+') || 'whole'; }));
+    await page.context().close();
+  }
+  console.log(w + 'px', z + '%', size || 'as today', out.join(' | '));
+}
+await browser.close(); await server.close();

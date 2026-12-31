@@ -1,0 +1,96 @@
+Build: main at 0909d162b with #1286, #1302 and #1314 merged. 2026-12-31.
+
+The 118 pages at 240px and 280px, text at its own size, Chromium: too wide at 240px 115 pages, by up to 58px; at 280px 83 pages, by up to 18px.
+
+The seven pages at 240px, text at its own size
+chromium /material-x/ 100% 240px over 29 h1 152.625 36px
+    past 29px mx-connected-button-group
+    past 29px span.press-target@mx-switch-button
+    past 29px div.ripple@mx-switch-button
+    past 27px span "available"
+    past 14px span.shape
+    past 12px input
+chromium /material-x/components/ 100% 240px over 45 h1 52 45px
+    past 45px h1 "Components"
+chromium /material-x/components/navigation-bar/ 100% 240px over 58 h1 128 57px
+    past 58px h1 "Navigation bar"
+    past 33px th "Import"
+    past 33px th "Size · Brotli"
+    past 33px code.component-import "import '@ydinjs/" x2
+    past 33px td.component-size "2.0 kB"
+    past 33px td.component-size "4.8 kB"
+chromium /material-x/components/buttons/ 100% 240px over 33 h1 64 57px
+    past 33px th "Size · Brotli"
+    past 33px td.component-size "8.2 kB" x2
+    past 33px td.component-size "8.7 kB"
+    past 33px dt "Spec page"
+    past 33px a.spec-link "/material-x/spec/components/butt"
+    past 33px div.component-links
+chromium /material-x/spec/components/buttons/ 100% 240px over 49 h1 40 32px
+    past 49px mx-connected-button-group.spec-view
+    past 49px span.press-target@mx-switch-button
+    past 49px div.ripple@mx-switch-button
+    past 3px dd "2026-12-17_12-20-16"
+    past 3px dd "2026-12-01_23-50-07"
+    past 3px a "Available"
+chromium /material-x/get-started/ 100% 240px over 28 h1 38.15625 36px
+    past 28px p "Until 0.1, build it from the rep"
+chromium /roadmap/ 100% 240px over 35 h1 64 57px
+    past 35px span "available"
+    past 30px h1 "Roadmap"
+
+The seven pages at 320px, every text at 200%
+chromium /material-x/ 100% 320px over 0 h1 152.625 36px
+chromium /material-x/ 200% 320px over 167 h1 381.5625 72px
+    past 132px span.home-accent "as web components."
+    past 127px div.seeds
+    past 127px mx-connected-button-group
+    past 127px span.press-target@mx-switch-button
+    past 127px div.ripple@mx-switch-button
+    past 73px span "Material 3 Expressive,"
+    cut  code 224/155 32/32
+    cut  code 298/155 32/32
+    cut  code 194/155 32/32
+    cut  code 253/155 32/32
+chromium /material-x/components/ 100% 320px over 0 h1 52 45px
+chromium /material-x/components/ 200% 320px over 234 h1 104 90px
+    past 234px h1 "Components"
+    past 22px h2#category-communication "Communication"
+    cut  div.tile-preview 256/256 180/136
+    cut  div.tile-preview 256/256 224/136
+    cut  div.tile-preview 256/256 272/136
+    cut  div.tile-preview 256/256 157/136
+    cut  div.tile-preview 256/256 154/136
+    cut  div.tile-preview 256/256 176/136
+    cut  div.tile-preview 256/256 151/136
+chromium /material-x/components/navigation-bar/ 100% 320px over 0 h1 128 57px
+chromium /material-x/components/navigation-bar/ 200% 320px over 264 h1 256 114px
+    past 264px h1 "Navigation bar"
+    past 160px th "Size · Brotli"
+    past 160px td.component-size "2.0 kB"
+    past 160px td.component-size "4.8 kB"
+    past 160px dt "Spec page"
+    past 160px a.spec-link "/material-x/spec/components/navi"
+chromium /material-x/components/buttons/ 100% 320px over 0 h1 64 57px
+chromium /material-x/components/buttons/ 200% 320px over 118 h1 128 114px
+    past 118px code "md.comp.button.filled"
+    past 118px code "md.comp.button.medium"
+    past 115px a.spec-link "/material-x/spec/components/butt"
+    past 115px th "Size · Brotli"
+    past 115px td.component-size "8.2 kB" x2
+    past 115px td.component-size "8.7 kB"
+chromium /material-x/spec/components/buttons/ 100% 320px over 0 h1 40 32px
+chromium /material-x/spec/components/buttons/ 200% 320px over 105 h1 80 64px
+    past 105px dd "2026-12-17_12-20-16"
+    past 105px dd "2026-12-01_23-50-07"
+    past 105px a "Available"
+    past 105px dd "4"
+    past 105px dd "10"
+    past 95px mx-connected-button-group.spec-view
+chromium /material-x/get-started/ 100% 320px over 0 h1 38.15625 36px
+chromium /material-x/get-started/ 200% 320px over 184 h1 152.625 72px
+    past 184px p "Until 0.1, build it from the rep"
+chromium /roadmap/ 100% 320px over 0 h1 64 57px
+chromium /roadmap/ 200% 320px over 204 h1 128 114px
+    past 204px h1 "Roadmap"
+    past 37px strong.coverage-available "32/34"

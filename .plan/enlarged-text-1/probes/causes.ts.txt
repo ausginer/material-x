@@ -1,0 +1,23 @@
+// Without one of the trial rules, which page is wider than its window?
+// Run in packages/site after a build of the site, from a copy of this file there: CSS=trial.css PAGES=material-x/,roadmap/ node causes.ts
+
+// The trial's rules without one of them: which page is then wider than its window? "narrow": 240px, the text at its own size. "text": 320px, every text at 200% (text-size-adjust, Chromium's emulation of a phone).
+import { readFile } from 'node:fs/promises';
+import { serveSite } from './tests/support/serve.ts';
+import { DIST, ENGINE, launchBrowser, openPage, waitForFonts } from './tests/support/site.ts';
+const rules = (await readFile(process.env['CSS']!, 'utf8')).split('\n').filter(Boolean);
+const server = await serveSite(DIST); const browser = await launchBrowser();
+const hook = (on) => { for (const w of document.querySelectorAll('wbr.t')) w.remove(); if (on) for (const s of document.querySelectorAll('.coverage-counts strong')) { const mk = () => { const w = document.createElement('wbr'); w.className = 't'; return w; }; s.after(mk()); const t = s.firstChild; const i = t.data.indexOf('/'); if (i > 0) { const r = document.createRange(); r.setStart(t, i + 1); r.insertNode(mk()); } } };
+const hits: Record<string, string[]> = {};
+for (const path of process.env['PAGES']!.split(',')) for (const [mode, width, opts, extra] of [['narrow', 240, {}, ''], ['text', 320, { isMobile: true, hasTouch: true }, 'html{text-size-adjust:200% !important}']] as const) {
+  if (mode === 'text' && ENGINE !== 'chromium') continue;
+  const page = await openPage(browser, { viewport: { width, height: 800 }, ...opts });
+  await page.goto(server.url + path); await waitForFonts(page); await page.waitForTimeout(500);
+  const over = (css: string, on: boolean) => page.evaluate(([c, h, o]) => { let s = document.querySelector('#t'); if (!s) { s = document.createElement('style'); s.id = 't'; document.head.append(s); } s.textContent = c + '.component-section{display:block !important}'; (0, eval)('(' + h + ')')(o); return new Promise<number>((r) => requestAnimationFrame(() => requestAnimationFrame(() => r(document.documentElement.scrollWidth - document.documentElement.clientWidth)))); }, [css + extra, hook.toString(), on] as const);
+  const as = await over('', false), whole = await over(rules.join('\n'), true);
+  console.log(ENGINE, mode, '/' + path, 'as built', as, 'with the rules', whole);
+  for (const [i, rule] of [...rules, '<wbr> in the count'].entries()) { const o = await over(rules.filter((_, j) => j !== i).join('\n'), i !== rules.length); if (o > whole) (hits[rule] ??= []).push(mode + ' /' + path + ' ' + o); }
+  await page.context().close();
+}
+for (const r of [...rules, '<wbr> in the count']) console.log('WITHOUT', r.slice(0, 110), '\n      ', hits[r]?.join('; ') ?? 'none');
+await browser.close(); await server.close();

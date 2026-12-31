@@ -1,0 +1,35 @@
+Build: main at 0909d162b with #1286, #1302 and #1314 merged. 2026-12-31.
+Chromium. Boxes and lines of text with the text at its own size, with the trial against without it.
+
+All pages at 320px: 113 of the 118 were read before the run's time limit. No line of text differs. 32 component pages have the five boxes of the kind below, and the other 81 have none. An earlier run of all 118 with one rule fewer had the two Navigation titles divided, and no other line.
+
+The seven pages, API reference and the 404 page
+chromium /material-x/ 320:same 360:same 412:same 599:same 600:same 840:same 1200:same 1440:same
+chromium /material-x/components/ 320:same 360:same 412:same 599:same 600:same 840:same 1200:same 1440:same
+chromium /material-x/components/navigation-bar/ 320:8 differ 
+     div.content1/main.component-page0/h13 24.00 250.00 272.00 128.00
+  -> 24.00 250.00 276.00 128.00 
+     div.component-body4/mx-card.component-header2/div.table-scroll0 48.00 490.00 224.86 331.00
+  -> 48.00 490.00 225.00 331.00 
+     dl.component-facts1/div1/dt0 48.00 893.00 224.86 24.00
+  -> 48.00 893.00 225.00 24.00 
+     div1/dd1/a.spec-link0 48.00 917.00 224.86 72.00
+  -> 48.00 917.00 225.00 72.00 
+     div.component-body4/mx-card.component-header2/div.component-links2 48.00 1033.00 224.86 145.00
+  -> 48.00 1033.00 225.00 145.00 360:same 412:same 599:same 600:same 840:same 1200:same 1440:same
+chromium /material-x/components/buttons/ 320:8 differ 
+     div.content1/main.component-page0/h13 24.00 226.00 272.00 64.00
+  -> 24.00 226.00 276.00 64.00 
+     div.component-body4/mx-card.component-header2/div.table-scroll0 48.00 402.00 224.86 448.00
+  -> 48.00 402.00 225.00 448.00 
+     dl.component-facts1/div1/dt0 48.00 922.00 224.86 24.00
+  -> 48.00 922.00 225.00 24.00 
+     div1/dd1/a.spec-link0 48.00 946.00 224.86 48.00
+  -> 48.00 946.00 225.00 48.00 
+     div.component-body4/mx-card.component-header2/div.component-links2 48.00 1038.00 224.86 145.00
+  -> 48.00 1038.00 225.00 145.00 360:same 412:same 599:same 600:same 840:same 1200:same 1440:same
+chromium /material-x/spec/components/buttons/ 320:same 360:same 412:same 599:same 600:same 840:same 1200:same 1440:same
+chromium /material-x/get-started/ 320:same 360:same 412:same 599:same 600:same 840:same 1200:same 1440:same
+chromium /roadmap/ 320:same 360:same 412:same 599:same 600:same 840:same 1200:same 1440:same
+chromium /api/ 320:same 360:same 412:same 599:same 600:same 840:same 1200:same 1440:same
+chromium /404.html 320:same 360:same 412:same 599:same 600:same 840:same 1200:same 1440:same

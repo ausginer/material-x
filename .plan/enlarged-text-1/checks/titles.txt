@@ -1,0 +1,19 @@
+Build: main at 0909d162b with #1286, #1302 and #1314 merged. 2026-12-31.
+Chromium. The words that are divided in the titles of Navigation bar, Progress indicators, Components, Roadmap and API reference, by window, text size and font size of the title, with the trial.
+
+240px 100% as today Navigation | Progress+indicators | Components | Roadmap | reference
+240px 100% 32 whole | whole | whole | whole | whole
+320px 100% as today whole | whole | whole | whole | whole
+320px 100% 32 whole | whole | whole | whole | whole
+320px 130% as today Navigation | Progress+indicators | Components | Roadmap | whole
+320px 130% 32 whole | whole | whole | whole | whole
+320px 150% as today Navigation | Progress+indicators | Components | Roadmap | reference
+320px 150% 32 whole | whole | Components | whole | whole
+320px 175% as today Navigation | Progress+indicators | Components | Roadmap | reference
+320px 175% 32 whole | whole | Components | whole | whole
+320px 200% as today Navigation | Progress+indicators | Components | Roadmap | reference
+320px 200% 32 Navigation | indicators | Components | Roadmap | reference
+360px 200% as today Navigation | Progress+indicators | Components | Roadmap | reference
+360px 200% 32 Navigation | whole | Components | whole | whole
+390px 200% as today Navigation | Progress+indicators | Components | Roadmap | reference
+390px 200% 32 whole | whole | Components | whole | whole
