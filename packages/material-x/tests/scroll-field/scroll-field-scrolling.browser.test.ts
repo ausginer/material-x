@@ -431,34 +431,40 @@ describe('One element for a number', () => {
 
 describe('The way of a scroll', () => {
   it.runIf(hasTouch)(
-    'should go as far with a fling as a scroll container without snapping',
+    'should go on to the nearest number from where a long fling ends',
     async () => {
       document.body.style.paddingBlockStart = '300px';
       onTestFinished(() => {
         document.body.style.paddingBlockStart = '';
       });
-      const plain = document.createElement('div');
-      plain.style.cssText =
-        'inline-size: 120px; block-size: 120px; overflow: hidden scroll; overscroll-behavior: contain;';
-      const content = document.createElement('div');
-      content.style.blockSize = `${2000 * ROW}px`;
-      plain.append(content);
-      document.body.append(plain);
-      onTestFinished(() => plain.remove());
       const field = await createField({ max: '2000', value: '1000' });
       const log = recordEvents(field);
+      const scroller = getScroller(field);
+      const scrollTo = scroller.scrollTo.bind(scroller);
+      // Where the browser's scrolling ended. Chromium doesn't repeat a fling
+      // exactly, so another fling can't tell it. The field scrolls smoothly from
+      // there, unless the fling ends on a number.
+      let end: number | undefined;
+      vi.spyOn(scroller, 'scrollTo').mockImplementation(
+        (options?: ScrollToOptions | number) => {
+          if (typeof options === 'object') {
+            if (options.behavior === 'smooth') {
+              end = scroller.scrollTop;
+            }
 
-      const [x, y] = centreOf(plain);
-      await commands.swipe([x, y], [x, y - 200], 30);
-      // A finger anywhere stops a fling.
-      await whenStill(plain);
+            scrollTo(options);
+          }
+        },
+      );
+
       await swipe(field, -200, 30);
       await whenRested(field);
 
-      const rows = plain.scrollTop / ROW;
-      // Farther than the rows that are drawn at its start.
-      expect(rows).toBeGreaterThan(30);
-      expect(field.value).toBe(1000 + Math.round(rows));
+      const place = (end ?? scroller.scrollTop) / ROW;
+      // Farther than the rows that are drawn at its start. A fling that the
+      // browser snaps goes less than 10.
+      expect(place).toBeGreaterThan(1030);
+      expect(field.value).toBe(Math.round(place));
       expect(readMiddle(field).offset).toBe(0);
       expect(countChanges(log)).toBe(1);
     },
