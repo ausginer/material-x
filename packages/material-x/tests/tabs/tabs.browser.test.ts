@@ -11,6 +11,7 @@ import {
   addBadge,
   barOf,
   createPanel,
+  createSlottedBars,
   createTab,
   createTabs,
   cutOf,
@@ -26,6 +27,7 @@ import {
   openPrerenderedTabs,
   pressDivider,
   select,
+  type SlottedBars,
   type TabsFixture,
   type TabsOptions,
 } from './tabs.fixtures.ts';
@@ -328,6 +330,59 @@ describe.each(['tabs', 'link-tabs'] as const)(
       await nextFrame();
 
       expect(bar.scrollLeft).toBeGreaterThan(0);
+    });
+
+    /**
+     * Two bars, or a bar and a plain element, that a page's own element gives
+     * its tabs to by their `slot`. The user has scrolled the first bar to 60px.
+     */
+    const createScrolledBars = async (isSecondPlain = false) => {
+      const fixture = await createSlottedBars({
+        kind,
+        labels: Array.from({ length: 20 }, (_, index) => `Tab ${index}`),
+        others: Array.from({ length: 10 }, (_, index) => `Other ${index}`),
+        layout: 'scrollable',
+        width: 400,
+        isSecondPlain,
+      });
+      barOf(fixture.first).scrollLeft = 60;
+      await nextPaint();
+
+      return fixture;
+    };
+
+    /** Selects the second tab of the first bar in the task that moves it. */
+    const moveAndSelect = ({ items, others }: SlottedBars) => {
+      items[0]!.toggleAttribute('selected', false);
+      others[0]!.toggleAttribute('selected', false);
+      items[1]!.slot = 'other';
+      items[1]!.toggleAttribute('selected', true);
+    };
+
+    it('should show the tab in the second bar, and leave the first where the user scrolled it, when the slot attribute moves the tab there and the page selects it in one task (#1281)', async () => {
+      const fixture = await createScrolledBars();
+      const { first, second, items } = fixture;
+
+      moveAndSelect(fixture);
+      await nextPaint();
+
+      expect({
+        first: barOf(first).scrollLeft,
+        hasScrolled: barOf(second).scrollLeft > 0,
+        cut: cutOf(second, items[1]!),
+      }).toEqual({ first: 60, hasScrolled: true, cut: [0, 0] });
+    });
+
+    it('should stay where the user scrolled it when the slot attribute moves a tab out of every bar and the page selects it in one task (#1281)', async () => {
+      const fixture = await createScrolledBars(true);
+      // The tab's new place is out of the bar's view along the inline axis, and
+      // the bar would scroll towards it.
+      fixture.second.style.marginInlineStart = '600px';
+
+      moveAndSelect(fixture);
+      await nextPaint();
+
+      expect(barOf(fixture.first).scrollLeft).toBe(60);
     });
   },
 );

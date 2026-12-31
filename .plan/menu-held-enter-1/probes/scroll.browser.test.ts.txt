@@ -1,0 +1,14 @@
+import { it } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import '../src/menu/menu.ts';
+import { frameAndTask } from './menu/menu-opener.ts';
+const wait = async (ms: number) => await new Promise((r) => { setTimeout(r, ms); });
+it('scroll', { tags: ['playwright'] }, async () => {
+  document.body.innerHTML = '<button id="b" popovertarget="m">b</button><mx-menu id="m"><mx-menu-item id="a" keepopen>One</mx-menu-item></mx-menu><div style="height:3000px"></div>';
+  const b = document.querySelector<HTMLElement>('#b')!; b.focus(); await userEvent.keyboard('{Enter}'); await wait(400);
+  const pd: boolean[] = []; addEventListener('keydown', (e) => pd.push(e.defaultPrevented));
+  const ys: number[] = [];
+  for (let i = 0; i < 4; i++) { await commands.keyPress('Space'); await frameAndTask(); ys.push(scrollY); }
+  await commands.keyRelease('Space'); await wait(600); ys.push(scrollY);
+  console.log('PROBE ' + server.browser + ' ' + JSON.stringify({ at: document.activeElement?.id, pd, ys, h: document.documentElement.scrollHeight, inner: innerHeight }));
+});

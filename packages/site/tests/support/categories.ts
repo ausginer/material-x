@@ -51,6 +51,7 @@ export const CATEGORIES: ReadonlyArray<
       'Date pickers',
       'Menus',
       'Radio button',
+      'Scroll fields',
       'Sliders',
       'Switch',
       'Time pickers',

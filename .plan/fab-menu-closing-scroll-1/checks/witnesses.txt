@@ -1,0 +1,185 @@
+The implementer's runs for #1318, 2026-12-30, in the development container, from f27467c38.
+Each is one run from packages/material-x:
+MX_TEST_ENGINES=<engine> aube exec -- vitest run -c vitest.config.ts --silent=false --project 'browser*' tests/fab-menu/<file>
+A probe is copied to packages/material-x/tests/fab-menu/ for its run. The position 0 is the items' start.
+
+## 1. The new rows, -t '#1318', WebKit
+
+Without the repair: Tests  14 failed | 215 skipped (229)
+  Each of the 14 fails with the items at their start: the position 0 in every frame of the closing, and a last item whose bottom edge is below the button's top edge after an opening.
+With the fallback for bottom alone: Tests  2 failed | 12 passed | 215 skipped (229)
+  The two rows with labels on several lines fail, at 356 of 540.
+
+## 2. The whole of fab-menu.browser.test.ts, with the repair
+
+WebKit: Tests  229 passed (229)
+Chromium, with fab-menu-a11y.browser.test.ts and fab-menu.spec.browser.test.ts (--project spec): Tests  297 passed (297)
+
+## 3. ../probes/anchor-fallback.browser.test.ts.txt, WebKit
+
+PROBE corner, 400 by 260 | without the repair | open 232 (244 of 476) | close 0 0 0 | click 232 | reopen 0 0 0 | end 0
+PROBE corner, 400 by 260 | no anchor for bottom | open 232 (244 of 476) | close 232 232 232 | click 232 | reopen 232 232 232 | end 232
+PROBE corner, 400 by 260 | max-height 100% | open 232 (244 of 476) | close 216 216 216 | click 232 | reopen 216 216 216 | end 216
+PROBE corner, 400 by 260 | bottom 0px | open 232 (244 of 476) | close 216 216 216 | click 232 | reopen 216 216 216 | end 216
+PROBE corner, 400 by 260 | bottom 100% | open 232 (244 of 476) | close 232 232 232 | click 232 | reopen 232 232 232 | end 232
+PROBE corner, 400 by 260 | the unit | open 232 (244 of 476) | close 232 232 232 | click 232 | reopen 232 232 232 | end 232
+PROBE long labels, 200px from the right | without the repair | open 340 (384 of 724) | close 0 0 0 | click 340 | reopen 0 0 0 | end 0
+PROBE long labels, 200px from the right | no anchor for bottom | open 340 (384 of 724) | close 196 196 196 | click 340 | reopen 196 196 196 | end 196
+PROBE long labels, 200px from the right | max-height 100% | open 340 (384 of 724) | close 180 180 180 | click 340 | reopen 180 180 180 | end 180
+PROBE long labels, 200px from the right | bottom 0px | open 340 (384 of 724) | close 180 180 180 | click 340 | reopen 180 180 180 | end 180
+PROBE long labels, 200px from the right | bottom 100% | open 340 (384 of 724) | close 340 340 340 | click 340 | reopen 340 340 340 | end 340
+PROBE long labels, 200px from the right | the unit | open 340 (384 of 724) | close 340 340 340 | click 340 | reopen 340 340 340 | end 340
+PROBE long labels, 600px from the right | without the repair | open 540 (184 of 724) | close 0 0 0 | click 540 | reopen 0 0 0 | end 0
+PROBE long labels, 600px from the right | no anchor for bottom | open 540 (184 of 724) | close 252 252 252 | click 540 | reopen 252 252 252 | end 252
+PROBE long labels, 600px from the right | max-height 100% | open 540 (184 of 724) | close 236 236 236 | click 540 | reopen 236 236 236 | end 236
+PROBE long labels, 600px from the right | bottom 0px | open 540 (184 of 724) | close 236 236 236 | click 540 | reopen 236 236 236 | end 236
+PROBE long labels, 600px from the right | bottom 100% | open 540 (184 of 724) | close 356 356 356 | click 540 | reopen 356 356 356 | end 356
+PROBE long labels, 600px from the right | the unit | open 540 (184 of 724) | close 540 540 540 | click 540 | reopen 540 540 540 | end 540
+PROBE long labels, 600px from the left, rtl | without the repair | open 540 (184 of 724) | close 0 0 0 | click 540 | reopen 0 0 0 | end 0
+PROBE long labels, 600px from the left, rtl | no anchor for bottom | open 540 (184 of 724) | close 252 252 252 | click 540 | reopen 252 252 252 | end 252
+PROBE long labels, 600px from the left, rtl | max-height 100% | open 540 (184 of 724) | close 236 236 236 | click 540 | reopen 236 236 236 | end 236
+PROBE long labels, 600px from the left, rtl | bottom 0px | open 540 (184 of 724) | close 236 236 236 | click 540 | reopen 236 236 236 | end 236
+PROBE long labels, 600px from the left, rtl | bottom 100% | open 540 (184 of 724) | close 356 356 356 | click 540 | reopen 356 356 356 | end 356
+PROBE long labels, 600px from the left, rtl | the unit | open 540 (184 of 724) | close 540 540 540 | click 540 | reopen 540 540 540 | end 540
+PROBE an opening with a read of the box between the popovers | without the repair | 232 0 0 0
+PROBE an opening with a read of the box between the popovers | the unit | 232 232 232 232
+PROBE plain page, a close | bottom: anchor(bottom) | 300 0 0 0 0
+PROBE plain page, a close | bottom: 16px | 300 300 300 300 300
+      Tests  28 passed (28)
+
+## 4. ../probes/scroll-anchoring.browser.test.ts.txt, WebKit
+
+PROBE overflow-anchor: auto | opening while closed | not at 232: 8 of 40 | 231 231 231 231 230 231 231 231
+PROBE overflow-anchor: auto | opening while closing | not at 232: 6 of 40 | 207 231 202 214 231 205
+PROBE the unit | opening while closed | not at 232: 0 of 40 | 
+PROBE the unit | opening while closing | not at 232: 0 of 40 | 
+      Tests  1 passed (1)
+
+## 5. The architect's ../probes/closing-scroll.browser.test.ts.txt, WebKit, with the fallbacks and without overflow-anchor
+
+The opening 200 ms into the closing ends at 216. That is the loss of part 4.
+
+PROBE close end | 1ms s=232 first=-216 last=84 op=1.00 | 67ms s=232 first=-200 last=84 op=1.00 | 120ms s=232 first=-186 last=84 op=1.00 | 179ms s=232 first=-179 last=87 op=0.59 | 229ms s=232 first=-177 last=104 op=0.04 | 277ms s=232 first=-177 last=115 op=0.00 | 322ms s=232 first=-177 last=120 op=0.00
+PROBE close middle | 3ms s=100 first=-84 last=216 op=1.00 | 78ms s=100 first=-65 last=216 op=1.00 | 153ms s=100 first=-49 last=216 op=1.00 | 219ms s=100 first=-45 last=233 op=0.07 | 264ms s=100 first=-45 last=244 op=0.01 | 344ms s=100 first=-45 last=254 op=0.00 | 402ms s=100 first=-46 last=255 op=0.00
+PROBE close top | 1ms s=0 first=16 last=316 op=1.00 | 42ms s=0 first=24 last=316 op=1.00 | 68ms s=0 first=32 last=316 op=1.00 | 94ms s=0 first=40 last=316 op=1.00 | 151ms s=0 first=50 last=316 op=1.00 | 203ms s=0 first=54 last=325 op=0.24 | 245ms s=0 first=55 last=340 op=0.02
+PROBE close Escape | 3ms s=232 first=-216 last=84 op=1.00 | 65ms s=232 first=-216 last=84 op=1.00 | 75ms s=232 first=-210 last=84 op=1.00 | 117ms s=232 first=-197 last=84 op=1.00 | 172ms s=232 first=-184 last=84 op=1.00
+PROBE close given back | 21ms s=232 first=-216 last=84 op=1.00 | 80ms s=232 first=-196 last=84 op=1.00 | 147ms s=232 first=-182 last=84 op=1.00 | 201ms s=232 first=-178 last=95 op=0.18 | 290ms s=232 first=-177 last=117 op=0.00 | 357ms s=232 first=-177 last=122 op=0.00
+PROBE reopen after 0 ms, layer shown true | 50ms s=232 first=-194 last=84 op=1.00 | 82ms s=232 first=-194 last=84 op=1.00 | 191ms s=232 first=-194 last=84 op=1.00 | 289ms s=232 first=-199 last=84 op=1.00 | 472ms s=232 first=-216 last=84 op=1.00 | end 533ms s=232 first=-216 last=84 op=1.00
+PROBE reopen after 60 ms, layer shown true | 93ms s=232 first=-177 last=104 op=0.04 | 115ms s=232 first=-177 last=104 op=0.04 | 191ms s=232 first=-177 last=85 op=0.99 | 248ms s=232 first=-177 last=84 op=1.00 | 339ms s=232 first=-200 last=84 op=1.00 | end 378ms s=232 first=-216 last=84 op=1.00
+PROBE reopen after 200 ms, layer shown true | 61ms s=232 first=-177 last=112 op=0.01 | 72ms s=232 first=-177 last=94 op=0.94 | 123ms s=218 first=-163 last=100 op=1.00 | 210ms s=218 first=-174 last=98 op=1.00 | 290ms s=216 first=-194 last=100 op=1.00 | end 391ms s=216 first=-200 last=100 op=1.00
+PROBE reopen after 450 ms, layer shown false | 45ms s=232 first=-178 last=123 op=0.00 | 73ms s=232 first=-178 last=105 op=0.95 | 142ms s=232 first=-178 last=89 op=1.00 | 214ms s=232 first=-189 last=84 op=1.00 | 245ms s=232 first=-202 last=84 op=1.00 | end 286ms s=232 first=-216 last=84 op=1.00
+PROBE reopen given again | 26ms s=232 first=-200 last=84 op=1.00 | 47ms s=232 first=-200 last=84 op=1.00 | 67ms s=232 first=-200 last=84 op=1.00 | 84ms s=232 first=-200 last=84 op=1.00 | 124ms s=232 first=-200 last=84 op=1.00 | 161ms s=232 first=-201 last=84 op=1.00 | end 200ms s=232 first=-216 last=84 op=1.00
+PROBE A close, set in the click | 151ms s=232 first=-181 last=84 op=1.00 | 225ms s=232 first=-177 last=103 op=0.05 | 290ms s=232 first=-177 last=117 op=0.00 | 326ms s=232 first=-177 last=121 op=0.00 | 408ms s=232 first=-178 last=123 op=0.00 | 472ms s=0 first=0 last=0 op=0.00
+PROBE B close, 1st and 2nd frame | 72ms s=232 first=-198 last=84 op=1.00 | 120ms s=232 first=-186 last=84 op=1.00 | 175ms s=232 first=-179 last=86 op=0.65 | 257ms s=232 first=-177 last=111 op=0.01 | 341ms s=232 first=-177 last=122 op=0.00 | 401ms s=232 first=-178 last=123 op=0.00
+PROBE C close, scroll listener | 84ms s=232 first=-194 last=84 op=1.00 | 134ms s=232 first=-184 last=84 op=1.00 | 258ms s=232 first=-177 last=112 op=0.01 | 337ms s=232 first=-177 last=121 op=0.00 | 394ms s=232 first=-178 last=123 op=0.00 | 428ms s=0 first=0 last=0 op=0.00
+PROBE D close, frame after a layout | 88ms s=232 first=-193 last=84 op=1.00 | 170ms s=232 first=-180 last=84 op=0.97 | 233ms s=232 first=-177 last=106 op=0.03 | 297ms s=232 first=-177 last=118 op=0.00 | 365ms s=232 first=-177 last=123 op=0.00 | 406ms s=232 first=-178 last=123 op=0.00
+PROBE E close, without inert | 136ms s=232 first=-183 last=84 op=1.00 | 192ms s=232 first=-178 last=93 op=0.24 | 269ms s=232 first=-177 last=114 op=0.00 | 323ms s=232 first=-177 last=120 op=0.00 | 372ms s=232 first=-177 last=123 op=0.00 | 431ms s=0 first=0 last=0 op=0.00
+PROBE F plain click | open, hidden, frames, set again (-1), frames, shown and set (-2), frames: 300 300 300 300 300 -1 300 300 300 -2 300 300 300 300
+PROBE F plain timer | open, hidden, frames, set again (-1), frames, shown and set (-2), frames: 300 300 300 300 300 -1 300 300 300 -2 300 300 300 300
+      Tests  17 passed (17)
+
+# The runs for #1318 r2, properties 3 and 4, 2026-12-30, from 8fb37c922, with the repair for the motion alone
+
+## 6. The new rows on overflow-anchor, -t 'scroll anchoring'
+
+With the repair: Chromium, WebKit and Firefox: Tests  5 passed | 229 skipped (234), in each
+
+Mutations of main.styles.css, with the same result in Chromium and in WebKit:
+Without the declaration: Tests  3 failed | 2 passed. The three rows on the motions fail: 'auto' in each frame.
+With the declaration at all times, and no transition: Tests  2 failed | 3 passed. The two rows on the rest fail: 'none'.
+With the declaration, and without the transition that holds it in an opening: Tests  2 failed | 3 passed. The rows on the two openings fail: 'auto' in each frame.
+
+Mutation of useOpenPart.ts, without the read of the FAB's style before the state 'open':
+WebKit: Tests  1 failed | 4 passed. The row on an opening from a closed FAB menu fails: 'auto' in each frame.
+Chromium and Firefox: Tests  5 passed, in each.
+
+## 7. The whole of fab-menu.browser.test.ts, with the repair
+
+Chromium: Tests  234 passed (234)
+WebKit: Tests  234 passed (234)
+
+## 8. ../probes/unit-anchoring.browser.test.ts.txt
+
+'never off' has 'overflow-anchor: auto !important', and 'the unit' has the unit's own styles.
+
+# webkit, value|changes|closings
+PROBE value | opening | none from 46 ms, auto from 575 ms | an item last moved at 559 ms | position 232
+PROBE value | closing | none from 47 ms, auto from 416 ms | an item last moved at 558 ms | position 0
+PROBE value | opening again | none from 64 ms, auto from 573 ms | an item last moved at 556 ms | position 232
+PROBE change | an item is added before the first | from 232 | never off | the last item 84 to 144
+PROBE change | an item is added before the first | from 232 | the unit | the last item 84 to 144
+PROBE change | an item is added before the first | from 150 | never off | the last item 166 to 226
+PROBE change | an item is added before the first | from 150 | the unit | the last item 166 to 226
+PROBE change | the first item is removed | from 232 | never off | the last item 84 to 84
+PROBE change | the first item is removed | from 232 | the unit | the last item 84 to 84
+PROBE change | the first item is removed | from 150 | never off | the last item 166 to 106
+PROBE change | the first item is removed | from 150 | the unit | the last item 166 to 106
+PROBE change | the label of the first item goes on to more lines | from 232 | never off | the last item 84 to 84
+PROBE change | the label of the first item goes on to more lines | from 232 | the unit | the last item 84 to 84
+PROBE change | the label of the first item goes on to more lines | from 150 | never off | the last item 166 to 166
+PROBE change | the label of the first item goes on to more lines | from 150 | the unit | the last item 166 to 166
+PROBE closings | never off | from 232 | moved in 0 of 10, 50 frames | 
+PROBE closings | never off | from 116 | moved in 3 of 10, 73 frames | 116/117/125 116/126/131 116/117/125
+PROBE closings | the unit | from 232 | moved in 0 of 10, 71 frames | 
+PROBE closings | the unit | from 116 | moved in 0 of 10, 41 frames | 
+PROBE reduced | opening | auto from 74 ms | the first item at -216 | position 232
+PROBE reduced | closing | none from 81 ms | the first item at -178 | position 232
+PROBE reduced | opening again | auto from 70 ms | the first item at -216 | position 232
+      Tests  4 passed | 1 skipped (5)
+
+# firefox, value|changes|closings
+PROBE value | opening | none from 51 ms, auto from 569 ms | an item last moved at 551 ms | position 232
+PROBE value | closing | none from 29 ms, auto from 419 ms | an item last moved at 407 ms | position 0
+PROBE value | opening again | none from 30 ms, auto from 563 ms | an item last moved at 546 ms | position 232
+PROBE change | an item is added before the first | from 232 | never off | the last item 84 to 122
+PROBE change | an item is added before the first | from 232 | the unit | the last item 84 to 84
+PROBE change | an item is added before the first | from 150 | never off | the last item 166 to 166
+PROBE change | an item is added before the first | from 150 | the unit | the last item 166 to 166
+PROBE change | the first item is removed | from 232 | never off | the last item 84 to 122
+PROBE change | the first item is removed | from 232 | the unit | the last item 84 to 84
+PROBE change | the first item is removed | from 150 | never off | the last item 166 to 166
+PROBE change | the first item is removed | from 150 | the unit | the last item 166 to 166
+PROBE change | the label of the first item goes on to more lines | from 232 | never off | the last item 84 to 122
+PROBE change | the label of the first item goes on to more lines | from 232 | the unit | the last item 84 to 84
+PROBE change | the label of the first item goes on to more lines | from 150 | never off | the last item 166 to 166
+PROBE change | the label of the first item goes on to more lines | from 150 | the unit | the last item 166 to 166
+PROBE closings | never off | from 232 | moved in 0 of 10, 160 frames | 
+PROBE closings | never off | from 116 | moved in 0 of 10, 153 frames | 
+PROBE closings | the unit | from 232 | moved in 0 of 10, 159 frames | 
+PROBE closings | the unit | from 116 | moved in 0 of 10, 167 frames | 
+PROBE reduced | opening | auto from 27 ms | the first item at -216 | position 232
+PROBE reduced | closing | none from 23 ms | the first item at -178 | position 232
+PROBE reduced | opening again | auto from 20 ms | the first item at -216 | position 232
+      Tests  4 passed | 1 skipped (5)
+
+# chromium, value|changes|closings
+PROBE value | opening | none from 61 ms, auto from 628 ms | an item last moved at 611 ms | position 232
+PROBE value | closing | none from 30 ms, auto from 432 ms | an item last moved at 416 ms | position 0
+PROBE value | opening again | none from 29 ms, auto from 591 ms | an item last moved at 566 ms | position 232
+PROBE change | an item is added before the first | from 232 | never off | the last item 84 to 144
+PROBE change | an item is added before the first | from 232 | the unit | the last item 84 to 144
+PROBE change | an item is added before the first | from 150 | never off | the last item 166 to 226
+PROBE change | an item is added before the first | from 150 | the unit | the last item 166 to 226
+PROBE change | the first item is removed | from 232 | never off | the last item 84 to 84
+PROBE change | the first item is removed | from 232 | the unit | the last item 84 to 84
+PROBE change | the first item is removed | from 150 | never off | the last item 166 to 106
+PROBE change | the first item is removed | from 150 | the unit | the last item 166 to 106
+PROBE change | the label of the first item goes on to more lines | from 232 | never off | the last item 84 to 156
+PROBE change | the label of the first item goes on to more lines | from 232 | the unit | the last item 84 to 156
+PROBE change | the label of the first item goes on to more lines | from 150 | never off | the last item 166 to 238
+PROBE change | the label of the first item goes on to more lines | from 150 | the unit | the last item 166 to 238
+PROBE closings | never off | from 232 | moved in 0 of 10, 179 frames | 
+PROBE closings | never off | from 116 | moved in 0 of 10, 177 frames | 
+PROBE closings | the unit | from 232 | moved in 0 of 10, 174 frames | 
+PROBE closings | the unit | from 116 | moved in 0 of 10, 172 frames | 
+PROBE reduced | opening | auto from 17 ms | the first item at -216 | position 232
+PROBE reduced | closing | none from 17 ms | the first item at -178 | position 232
+PROBE reduced | opening again | auto from 16 ms | the first item at -216 | position 232
+      Tests  4 passed | 1 skipped (5)
+
+# webkit, openings
+PROBE openings | never off | opening while closed | not at 232: 0 of 40 | 
+PROBE openings | the unit | opening while closed | not at 232: 0 of 40 | 
+PROBE openings | never off | opening while closing | not at 232: 2 of 40 | 230 230
+PROBE openings | the unit | opening while closing | not at 232: 0 of 40 | 
+      Tests  1 passed | 4 skipped (5)

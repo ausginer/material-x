@@ -1,0 +1,2 @@
+# firefox 159.0, headed
+a write of 500, and a notch at once | 20 runs | values 503 x20 | another number or place drawn 0 | longest pause 240ms, over 100ms in 6 (at row 500 x6) | back up to 0px | changes 1 x20

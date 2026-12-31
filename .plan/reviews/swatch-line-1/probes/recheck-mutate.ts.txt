@@ -1,0 +1,72 @@
+/*
+ * Runs the swatches' rows in one engine with one mutation of the built picker's
+ * style at a time. It runs in a copy of the tree, never in the slot.
+ *
+ * node review/mutate.ts <engine> [name of a mutation...]
+ */
+import { spawnSync } from 'node:child_process';
+import { readdir, readFile, writeFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
+
+const site = resolve(import.meta.dirname, '../packages/site');
+const [engine, ...only] = process.argv.slice(2);
+const START = '.swatch{isolation:isolate';
+const END = '.seed-source{margin-block-start:-12px}';
+const LINE = 'color-mix(in oklab, var(--seed) 90%, light-dark(#000,#fff))';
+const replace = (from: string, to: string) => (css: string) => {
+  if (!css.includes(from)) throw new Error('not in the style: ' + from);
+  return css.replace(from, () => to);
+};
+const add = (rule: string) => replace(END, END + rule);
+const size = (pseudo: string, less: number) =>
+  add(`.swatch ${pseudo}{scale:calc((var(--swatch-size) - ${less})/var(--swatch-size))}`.replace('.swatch :', '.swatch:'));
+const MUTATIONS: Record<string, (css: string) => string> = {
+  none: (css) => css,
+  // The author's, repeated.
+  "the swatch's own color in the line": replace(LINE, 'var(--seed)'),
+  'black in both schemes': replace('light-dark(#000,#fff)', '#000'),
+  'the state layer over the line': add('.swatch:hover:before,.swatch:active:before,.swatch:has(:focus-visible):before,.keyed .swatch:has(:focus):before{background-image:linear-gradient(#0002,#0002)}'),
+  'no gap': add('.swatch:after{display:none}'),
+  'the line 3px larger than the shape': add('.swatch:before{scale:calc((var(--swatch-size) + 3)/var(--swatch-size))}'),
+  "the gap without the shape's turn": add('.swatch:after{rotate:0deg!important}'),
+  'the gap sized and not scaled': add('.swatch:after{scale:none;inline-size:calc((var(--swatch-size) - 3)*1px);block-size:calc((var(--swatch-size) - 3)*1px)}'),
+  'no stacking context': replace('.swatch{isolation:isolate;', '.swatch{'),
+  // The reviewer's.
+  'a gap of 1px: the middle 5px smaller': size('.shape', 5),
+  'a gap of 3px: the middle 9px smaller': size('.shape', 9),
+  'a line of 1px and a gap of 2.5px': size(':after', 2),
+  'a line of 2px and a gap of 1.5px': size(':after', 4),
+  'the middle in the color of the line': replace('background-color:var(--seed)', 'background-color:' + LINE),
+  'the line and the gap keep their colors in forced colors': add('.swatch:before,.swatch:after{forced-color-adjust:none}'),
+  'forced: the line keeps its color': add('.swatch:before{forced-color-adjust:none}'),
+  'forced: the gap keeps its color': add('.swatch:after{forced-color-adjust:none}'),
+  'forced: the gap in Highlight': add('@media (forced-colors:active){.swatch:after{background-color:Highlight}}'),
+  "forced: the line in the seed's color": add('@media (forced-colors:active){.swatch:before{forced-color-adjust:none;background-color:var(--seed)}}'),
+  "forced: the gap in the seed's color": add('@media (forced-colors:active){.swatch:after{forced-color-adjust:none;background-color:var(--seed)}}'),
+  'the focus ring over the line': add('.swatch:has(:focus-visible),.keyed .swatch:has(:focus){outline-offset:-3px}'),
+  'the gap turns without a transition': add('.swatch:after{transition:none!important}'),
+};
+const files: string[] = [];
+for (const folder of ['dist/_astro', 'tests/fixture/dist/projects/_astro'])
+  for (const name of await readdir(resolve(site, folder))) {
+    const path = resolve(site, folder, name);
+    if (/\.(?:js|css)$/u.test(name) && (await readFile(path, 'utf8')).includes(START)) files.push(path);
+  }
+if (files.length !== 4) throw new Error(files.length + ' files have the style');
+const originals = await Promise.all(files.map((path) => readFile(path, 'utf8')));
+const restore = () => Promise.all(files.map((path, i) => writeFile(path, originals[i]!)));
+for (const signal of ['SIGTERM', 'SIGINT'] as const) process.on(signal, () => void restore().then(() => process.exit(1)));
+try {
+  for (const [name, mutate] of Object.entries(MUTATIONS)) {
+    if (only.length && !only.includes(name)) continue;
+    await Promise.all(files.map((path, i) => writeFile(path, mutate(originals[i]!))));
+    const report = resolve(import.meta.dirname, 'report.json');
+    const { stdout, stderr } = spawnSync('aube', ['exec', '--', 'vitest', 'run', '-c', resolve(import.meta.dirname, 'nobuild.config.ts'), '--root', site, '--reporter', 'json', '--outputFile', report, '-t', name.includes('forced') ? '#1042|#1057' : name.includes('focus ring') ? '#1261|PK10' : '#1261|B-6: the swatches.*(draw the line|in the project|have a line)', 'tests/rows/picker.node.test.ts', 'tests/rows/project-colors.node.test.ts'], { cwd: site, encoding: 'utf8', env: { ...process.env, MX_TEST_ENGINES: engine } });
+    let rows: any[];
+    try { rows = JSON.parse(await readFile(report, 'utf8')).testResults.flatMap((f: any) => f.assertionResults); } catch { console.log('## ' + name + '\nNO REPORT ' + (stdout + stderr).slice(-1500)); continue; }
+    await writeFile(report, '');
+    const failed = rows.filter((r) => r.status === 'failed');
+    console.log(`## ${name} (${engine})\n${rows.filter((r) => r.status === 'passed').length} pass, ${failed.length} fail`);
+    for (const r of failed) console.log('  - ' + r.fullName + '\n      ' + String(r.failureMessages?.[0] ?? '').split('\n')[0]!.slice(0, 300));
+  }
+} finally { await restore(); }

@@ -4,7 +4,6 @@ import {
   type ControlledElementConstructor,
 } from '@ydinjs/core/element.js';
 import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
-import type { EmptyObject } from 'type-fest';
 import { useRipple } from '../core/animations/ripple/ripple.ts';
 import elevationStyles from '../core/styles/elevation/elevation.css.ts' with { type: 'css' };
 import '../core/styles/elevation/elevation.runtime.ts';
@@ -13,6 +12,7 @@ import {
   type FocusForwarding,
   useFocusForwarding,
 } from '../core/traits/focus-forwarding.ts';
+import type { KeepOpen, KeepOpenProps } from '../core/traits/keep-open.ts';
 import {
   useARIAReferences,
   withoutReferences,
@@ -21,7 +21,7 @@ import { useCore } from '../core/utils/useCore.ts';
 import template from './fab-menu-item.tpl.html' with { type: 'html' };
 import itemStyles from './styles/item/main.css.ts' with { type: 'css' };
 
-export type FABMenuItemProperties = EmptyObject;
+export type FABMenuItemProperties = KeepOpenProps;
 export type FABMenuItemEvents = Readonly<{
   click: HTMLElementEventMap['click'];
 }>;
@@ -29,20 +29,24 @@ export type FABMenuItemCSSProperties = Record<never, never>;
 
 const FABMenuItemConstructor: Composed<
   ControlledElementConstructor,
-  [typeof FocusForwarding]
+  [typeof FocusForwarding, typeof KeepOpen]
 > = compose(ControlledElement);
 
 /**
  * An item is a child of an `mx-fab-menu`, which gives it its colors and its
  * place. It is a button, and its label names it.
  *
- * **Activation.** A press, `Enter` and `Space` fire `click` at the item. When
- * the `click` reaches the FAB menu, the FAB menu closes, unless a listener
- * canceled it. Activation changes no state of the item.
+ * **Activation.** A press, `Enter` and `Space` fire `click` at the item. The FAB
+ * menu closes before the page's listeners on the item run, unless the item has
+ * `keepopen`. Activation changes no state of the item.
  *
  * @tag mx-fab-menu-item
  *
  * @summary An action of an `mx-fab-menu`.
+ *
+ * @attr {boolean} keepopen - Keeps the FAB menu open at the item's `click`. The
+ *   FAB menu reads it before the page's listeners on the item run, so set it
+ *   before the `click`. Every other way to close the FAB menu still works.
  *
  * @slot - The label.
  * @slot icon - The leading icon.
@@ -53,8 +57,8 @@ const FABMenuItemConstructor: Composed<
  * element itself never does.
  *
  * @event click - Fired at the item when the user activates it. It bubbles, is
- *   composed and is cancelable. Canceling it keeps the FAB menu open, and so
- *   does stopping it before it reaches the FAB menu.
+ *   composed and is cancelable. The FAB menu is closed by then, unless the item
+ *   has `keepopen`. Canceling or stopping it doesn't keep the FAB menu open.
  */
 export default class FABMenuItem extends FABMenuItemConstructor {
   constructor() {

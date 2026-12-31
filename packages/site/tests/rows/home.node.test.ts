@@ -2,7 +2,8 @@
  * The rows of Home and Get started, HM1 to HM8, HM10, HM11, GS1, SR1 and SR2
  * (`repo:RD-173`, `.plan/site-home-1/site-home-plan.md`), and of Home's shape
  * row, HM12 and HM13 (`repo:RD-237`,
- * `.plan/site-shape-row-1/site-shape-row-plan.md`). The code card's are in
+ * `.plan/site-shape-row-1/site-shape-row-plan.md`), and of the recolor bar's
+ * lines (#1278). The code card's are in
  * `code-card.node.test.ts`, HM9 in `picker.node.test.ts` and SR3 in
  * `search.node.test.ts`.
  */
@@ -1156,6 +1157,137 @@ describe('HM12: the shape row fits', () => {
     expect(still!.drawn).toHaveLength(6);
     expect(still).toEqual(scripted);
   });
+});
+
+/** The recolor bar's parts, in the page's order. */
+const BAR_PARTS = [
+  ['label', '.recolor-label'],
+  ['seeds', '.recolor .seeds'],
+  ['variants', '.recolor mx-connected-button-group'],
+  ['dark', '.recolor .dark'],
+  ['text', '.recolor .selection'],
+] as const;
+
+type BarPart = Readonly<{
+  name: string;
+  left: number;
+  right: number;
+  middle: number;
+}>;
+
+type BarLines = Readonly<{
+  /** The edges of the bar's content. */
+  start: number;
+  end: number;
+  /** Each line's parts, from the top and from the left, as they are drawn. */
+  lines: ReadonlyArray<readonly BarPart[]>;
+}>;
+
+/** Reads which parts of the recolor bar share a line, by their middles. */
+function readBarLines(page: Page): Promise<BarLines> {
+  return page.locator('.recolor').evaluate((bar, parts) => {
+    const { left: barLeft, right: barRight } = bar.getBoundingClientRect();
+    const { paddingLeft, paddingRight } = getComputedStyle(bar);
+    const lines: BarPart[][] = [];
+
+    for (const part of parts
+      .map(([name, selector]) => {
+        const { left, right, top, bottom } = document
+          .querySelector(selector)!
+          .getBoundingClientRect();
+
+        return { name, left, right, middle: (top + bottom) / 2 };
+      })
+      .sort((a, b) => a.middle - b.middle)) {
+      const line = lines.at(-1);
+
+      if (line && part.middle - line[0]!.middle < 8) {
+        line.push(part);
+      } else {
+        lines.push([part]);
+      }
+    }
+
+    return {
+      start: barLeft + parseFloat(paddingLeft),
+      end: barRight - parseFloat(paddingRight),
+      lines: lines.map((line) => line.sort((a, b) => a.left - b.left)),
+    };
+  }, BAR_PARTS);
+}
+
+describe("#1278: the recolor bar's lines", () => {
+  const NAMES = BAR_PARTS.map(([name]) => name);
+  /** The space between two parts of a line. */
+  const GAP = 24;
+  const WIDTHS = [
+    320, 480, 500, 599, 600, 610, 730, 850, 970, 1160, 1199, 1200, 1280,
+  ];
+  const bars = new Map<number, BarLines>();
+
+  // A page for each width, because a resize can start a transition of the
+  // buttons' sizes.
+  for (const width of WIDTHS) {
+    beforeAll(async () => {
+      const page = await open('material-x/', width);
+
+      try {
+        await page.waitForFunction(
+          () => !document.querySelector('.recolor :not(:defined)'),
+        );
+        bars.set(width, await readBarLines(page));
+      } finally {
+        await page.context().close();
+      }
+    });
+  }
+
+  for (const width of [320, 480, 500, 599, 610, 730, 850, 970, 1160]) {
+    it(`should have the label alone on the first line, and the controls in order in lines from the start edge, at ${width}px`, () => {
+      const { start, lines } = bars.get(width)!;
+
+      expect(lines[0]!.map(({ name }) => name)).toEqual(['label']);
+      expect(lines.flat().map(({ name }) => name)).toEqual(NAMES);
+
+      for (const [first] of lines) {
+        expect(Math.abs(first!.left - start), first!.name).toBeLessThan(1);
+      }
+    });
+  }
+
+  for (const width of [600, 730, 970, 1160]) {
+    it(`should have the color's text at the start of a line or directly after the switch at ${width}px`, () => {
+      const { start, lines } = bars.get(width)!;
+      const line = lines.find((parts) =>
+        parts.some(({ name }) => name === 'text'),
+      )!;
+      const text = line.at(-1)!;
+      const before = line.at(-2);
+
+      expect(text.name).toBe('text');
+      expect(before?.name ?? 'dark').toBe('dark');
+      expect(
+        Math.abs(text.left - (before ? before.right + GAP : start)),
+      ).toBeLessThan(1);
+    });
+  }
+
+  it('should never have more lines in a wider window', () => {
+    const counts = WIDTHS.map((width) => bars.get(width)!.lines.length);
+
+    expect(counts).toEqual(counts.toSorted((a, b) => b - a));
+  });
+
+  for (const width of [1200, 1280]) {
+    it(`should be on one line, with the color's text at the end edge, at ${width}px`, () => {
+      const { end, lines } = bars.get(width)!;
+
+      expect(lines.map((line) => line.map(({ name }) => name))).toEqual([
+        NAMES,
+      ]);
+      expect(Math.abs(lines[0]!.at(-1)!.right - end)).toBeLessThan(1);
+    });
+  }
 });
 
 describe("HM13: the shape row's colors", () => {

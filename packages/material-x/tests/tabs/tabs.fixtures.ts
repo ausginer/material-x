@@ -17,6 +17,7 @@ import {
 } from '../browser.ts';
 import { focusFirst } from '../focus-indicator.ts';
 import { type FrameWindow, openFrame } from '../support/frame-page.ts';
+import { createWrapper } from '../wrapper.fixtures.ts';
 
 export type TabsKind = 'tabs' | 'link-tabs';
 
@@ -213,6 +214,62 @@ export const DIVIDER_OPTIONS: readonly TabsOptions[] = (
 ).flatMap((variant) =>
   ([undefined, 'scrollable'] as const).map((layout) => ({ variant, layout })),
 );
+
+/** What {@link createSlottedBars} returns. */
+export type SlottedBars = Readonly<{
+  /** The container of the wrapper's default slot, and its tabs. */
+  first: HTMLElement;
+  items: readonly HTMLElement[];
+  /** What has the wrapper's slot `other`, and its tabs. */
+  second: HTMLElement;
+  others: readonly HTMLElement[];
+}>;
+
+/**
+ * A page's own element with two containers in its shadow tree, each with a slot
+ * of the element, so a tab's `slot` attribute says which one has it. The first
+ * tab of each is selected, and a frame has drawn it. With `isSecondPlain`, a
+ * `<div>` has the slot `other` in place of a container.
+ */
+export async function createSlottedBars({
+  kind = 'tabs',
+  labels = LABELS,
+  others: otherLabels = [],
+  layout,
+  width = 800,
+  isSecondPlain = false,
+}: Pick<TabsOptions, 'kind' | 'labels' | 'layout' | 'width'> &
+  Readonly<{
+    others?: readonly string[];
+    isSecondPlain?: boolean;
+  }> = {}): Promise<SlottedBars> {
+  const container = (tag: string, slot: string) =>
+    `<${tag} ${layout ? `layout="${layout}"` : ''} style="inline-size: ${width}px">${slot}</${tag}>`;
+  const { wrapper, root } = createWrapper(
+    container(`mx-${kind}`, '<slot></slot>') +
+      container(
+        isSecondPlain ? 'div' : `mx-${kind}`,
+        '<slot name="other"></slot>',
+      ),
+  );
+  const items = labels.map((label) => createTab(kind, label));
+  const others = otherLabels.map((label) => {
+    const item = createTab(kind, label);
+    item.slot = 'other';
+    return item;
+  });
+  const drawn = [items, others].flatMap((tabs) => tabs.slice(0, 1));
+
+  for (const item of drawn) {
+    item.toggleAttribute('selected', true);
+  }
+
+  wrapper.append(...others, ...items);
+  await Promise.all(drawn.map((item) => indicatorDrawn(item)));
+  const [first, second] = root.querySelectorAll<HTMLElement>(':host > *');
+
+  return { first: first!, items, second: second!, others };
+}
 
 /** What {@link openPrerenderedTabs} returns. */
 export type PrerenderedTabs = Omit<TabsFixture, 'panels'> &

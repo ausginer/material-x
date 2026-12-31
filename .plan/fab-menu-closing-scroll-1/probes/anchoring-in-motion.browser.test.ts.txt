@@ -1,0 +1,110 @@
+// #1318, reviewer-1: scroll anchoring off for the motion alone, compared with off always (the unit) and never off.
+// Run it as packages/material-x/tests/fab-menu/<name>.browser.test.ts, in each engine. The openings take about four minutes.
+import { it } from 'vitest';
+import { nextFrame } from '../browser.ts';
+import { CORNER, SIX_LABELS, markup, open, render, setWindow, type FABMenuParts } from './fab-menu.fixtures.ts';
+
+const AT = ':host(:state(open)) .layer:popover-open .items';
+const CASES: Record<string, string> = {
+  'never off': '.items{overflow-anchor:auto !important}',
+  'the unit': '',
+  'off for the motion': AT + '{overflow-anchor:auto;animation:opening calc(var(--_fab-menu-spatial-duration) + 150ms)}@keyframes opening{from,to{overflow-anchor:none}}',
+};
+const LARGE = markup('size="large" style="' + CORNER + '"', SIX_LABELS);
+const add = (parts: FABMenuParts, css: string) => {
+  const root = parts.menu.shadowRoot!;
+  const sheet = new CSSStyleSheet();
+  sheet.replaceSync(css);
+  root.adoptedStyleSheets = [...root.adoptedStyleSheets, sheet];
+};
+const wait = async (ms: number, each: () => void) => {
+  const end = performance.now() + ms;
+  while (performance.now() < end) { await nextFrame(); each(); }
+};
+const lastTop = (parts: FABMenuParts) => Math.round(parts.buttons.at(-1)!.getBoundingClientRect().top);
+
+it('the value in each frame', async () => {
+  await setWindow(400, 260);
+  const parts = await render(LARGE);
+  add(parts, CASES['off for the motion']!);
+  for (const what of ['opening', 'closing', 'opening again']) {
+    const runs: string[] = [];
+    const start = performance.now();
+    parts.fab.click();
+    let lastMoving = 0;
+    await wait(900, () => {
+      const at = Math.round(performance.now() - start);
+      if (parts.buttons.some((b) => b.getAnimations().some((a) => /scale|translate/.test((a as CSSTransition).transitionProperty)))) lastMoving = at;
+      const value = getComputedStyle(parts.list).overflowAnchor;
+      if (!runs.at(-1)?.startsWith(value)) runs.push(value + ' from ' + at + ' ms');
+    });
+    console.log('PROBE value | ' + what + ' | ' + runs.join(', ') + ' | an item last moved at ' + lastMoving + ' ms | position ' + Math.round(parts.list.scrollTop));
+  }
+});
+
+const CHANGES: Record<string, (parts: FABMenuParts) => void> = {
+  'an item is added before the first': ({ menu, items }) => { const item = document.createElement('mx-fab-menu-item'); item.textContent = 'Added'; menu.insertBefore(item, items[0]!); },
+  'the first item is removed': ({ items }) => { items[0]!.remove(); },
+  'the label of the first item goes on to more lines': ({ items }) => { items[0]!.textContent = 'A label of many words that goes on to more lines '.repeat(3); },
+};
+it('changes at rest', async () => {
+  await setWindow(400, 260);
+  for (const [what, change] of Object.entries(CHANGES)) for (const from of [232, 150]) for (const [name, css] of Object.entries(CASES)) {
+    const parts = await render(LARGE);
+    add(parts, css);
+    await open(parts);
+    parts.list.scrollTop = from;
+    await wait(700, () => {});
+    const before = lastTop(parts);
+    change(parts);
+    await wait(700, () => {});
+    console.log('PROBE change | ' + what + ' | from ' + from + ' | ' + name + ' | the last item ' + before + ' to ' + lastTop(parts));
+  }
+}, 200000);
+
+it('closings', async () => {
+  await setWindow(400, 260);
+  for (const [name, css] of Object.entries(CASES)) for (const from of [232, 116]) {
+    const lost: string[] = [];
+    let frames = 0;
+    for (let round = 0; round < 10; round++) {
+      const parts = await render(LARGE);
+      add(parts, css);
+      await open(parts);
+      parts.list.scrollTop = from;
+      await wait(100, () => {});
+      parts.fab.click();
+      const seen = new Set<number>();
+      await wait(600, () => { if (getComputedStyle(parts.list).visibility === 'visible' && parts.layer.matches(':popover-open')) { frames++; seen.add(parts.list.scrollTop); } });
+      if ([...seen].some((at) => at !== from)) lost.push([...seen].join('/'));
+    }
+    console.log('PROBE closings | ' + name + ' | from ' + from + ' | moved in ' + lost.length + ' of 10, ' + frames + ' frames | ' + lost.join(' '));
+  }
+}, 200000);
+
+it('openings', async () => {
+  await setWindow(400, 260);
+  const ends: Record<string, number[]> = {};
+  for (let round = 0; round < 40; round++) for (const from of ['closed', 'closing']) for (const [name, css] of Object.entries(CASES)) {
+    const parts = await render(LARGE);
+    add(parts, css);
+    if (from === 'closing') {
+      await open(parts);
+      parts.fab.click();
+      await nextFrame();
+      await new Promise((r) => setTimeout(r, 200 + (round % 6) * 15));
+    }
+    parts.fab.click();
+    // The reads make the loss more frequent.
+    await wait(750, () => {
+      parts.popover.getBoundingClientRect();
+      void parts.list.scrollTop;
+      void getComputedStyle(parts.buttons.at(-1)!).opacity;
+    });
+    (ends[name + ' | opening while ' + from] ??= []).push(Math.round(parts.list.scrollTop));
+  }
+  for (const [name, all] of Object.entries(ends)) {
+    const lost = all.filter((end) => end !== 232);
+    console.log('PROBE openings | ' + name + ' | not at 232: ' + lost.length + ' of ' + all.length + ' | ' + lost.join(' '));
+  }
+}, 580000);

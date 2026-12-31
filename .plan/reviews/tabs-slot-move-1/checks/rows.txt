@@ -1,0 +1,24 @@
+== chromium, the tabs' three behavior files
+Test Files  3 passed (3)
+Tests  211 passed (211)
+
+== firefox, the tabs' three behavior files
+Test Files  3 passed (3)
+Tests  204 passed | 7 skipped (211)
+
+== webkit, the tabs' three behavior files
+Test Files  3 passed (3)
+Tests  199 passed | 12 skipped (211)
+
+== chromium, the related files
+Test Files  13 passed (13)
+Tests  952 passed (952)
+
+== firefox, the related files
+Test Files  13 passed (13)
+Tests  939 passed | 13 skipped (952)
+
+== webkit, the related files
+Test Files  13 passed (13)
+Tests  935 passed | 17 skipped (952)
+

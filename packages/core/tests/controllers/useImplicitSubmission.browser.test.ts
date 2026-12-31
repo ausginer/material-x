@@ -184,6 +184,17 @@ describe('useImplicitSubmission', () => {
     expect(submitters).toStrictEqual([]);
   });
 
+  it('should submit without a submit button beside a host of the hook whose target is hidden', async () => {
+    const field = createField();
+    const other = createField();
+    other.shadowRoot!.querySelector('input')!.hidden = true;
+    const { submitters } = createForm(field, other);
+
+    await press(field);
+
+    expect(submitters).toStrictEqual([null]);
+  });
+
   it('should submit without a submit button beside a form-associated element of the type text that is neither an input nor a host of the hook', async () => {
     const field = createField();
     const other = host<FormHost>(() => {}, FormHost);

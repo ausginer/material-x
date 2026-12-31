@@ -1,0 +1,133 @@
+# A finger and a page's write in Chromium, at 20ec0fcae, 2026-12-29. The trials are those of probes/finger-trial.ts.
+# The finger is a dispatched touch and the wheel a real X server's. 12 cores with a load of 40 to 65 from other sessions.
+# After each title's bar: what is due. Then the value that the field ends on, and the events.
+
+## probes/finger-after-write.ts, 5 runs a case: without a trial, then with each
+# trial: none
+# chromium 158.0.8127.18
+a notch glides, a finger comes down after 40ms, the page writes 500, the finger rests | 500, no input | 500 [after the write: 0 input, no change] x5
+the same, and the finger goes on by 3 rows | 503 | 500 [after the write: 0 input, no change] x5
+a finger rests on the field, the page writes 500, the finger lifts | 500, no input | 500 [after the write: 0 input, no change] x5
+a finger drags by 2 rows, the page writes 500, the finger lifts at once | 500, no input | 500 [after the write: 0 input, no change] x5
+a finger flings, the page writes 500 60ms after it left | 500, no input | 500 [after the write: 0 input, no change] x5
+a finger drags by 1 row, the page writes 500, the finger goes on and flings | past 500 | 500 [after the write: 0 input, no change] x5
+a finger flings x the next even number in each input | what the page wrote last | 42 [1 input, no change] x5
+a finger flings x 42 or below | 42 | 42 [3 input, no change] x5
+a finger flings x another max in each input | as without a page | 41 [1 input, no change] x5
+a finger flings, no page | the browser | 43 [3 input, change 43] x5
+a finger drags by 5 rows, the page changes the CSS zoom at 42 | 42 | 42 [2 input, change 42] x5
+a finger drags by 5 rows, the page disables the field at 42 | 42, one change | 42 [2 input, change 42] x5
+
+# trial: finger
+# chromium 158.0.8127.18
+a notch glides, a finger comes down after 40ms, the page writes 500, the finger rests | 500, no input | 500 [after the write: 0 input, no change] x2; 501 [after the write: 1 input, change 501] x2; 502 [after the write: 2 input, change 502] x1
+the same, and the finger goes on by 3 rows | 503 | 504 [after the write: 4 input, change 504] x1; 503 [after the write: 3 input, change 503] x4
+a finger rests on the field, the page writes 500, the finger lifts | 500, no input | 500 [after the write: 0 input, no change] x5
+a finger drags by 2 rows, the page writes 500, the finger lifts at once | 500, no input | 500 [after the write: 0 input, no change] x5
+a finger flings, the page writes 500 60ms after it left | 500, no input | 500 [after the write: 0 input, no change] x5
+a finger drags by 1 row, the page writes 500, the finger goes on and flings | past 500 | 503 [after the write: 3 input, change 503] x5
+a finger flings x the next even number in each input | what the page wrote last | 48 [4 input, no change] x4; 50 [5 input, no change] x1
+a finger flings x 42 or below | 42 | 42 [3 input, no change] x5
+a finger flings x another max in each input | as without a page | 44 [4 input, no change] x3; 45 [5 input, no change] x2
+a finger flings, no page | the browser | 43 [3 input, change 43] x5
+a finger drags by 5 rows, the page changes the CSS zoom at 42 | 42 | 42 [2 input, change 42] x5
+a finger drags by 5 rows, the page disables the field at 42 | 42, one change | 42 [2 input, change 42] x5
+
+# trial: move
+# chromium 158.0.8127.18
+a notch glides, a finger comes down after 40ms, the page writes 500, the finger rests | 500, no input | 500 [after the write: 0 input, no change] x5
+the same, and the finger goes on by 3 rows | 503 | 503 [after the write: 3 input, change 503] x5
+a finger rests on the field, the page writes 500, the finger lifts | 500, no input | 500 [after the write: 0 input, no change] x5
+a finger drags by 2 rows, the page writes 500, the finger lifts at once | 500, no input | 500 [after the write: 0 input, no change] x5
+a finger flings, the page writes 500 60ms after it left | 500, no input | 500 [after the write: 0 input, no change] x5
+a finger drags by 1 row, the page writes 500, the finger goes on and flings | past 500 | 503 [after the write: 3 input, change 503] x5
+a finger flings x the next even number in each input | what the page wrote last | 48 [4 input, no change] x3; 46 [3 input, no change] x2
+a finger flings x 42 or below | 42 | 42 [3 input, no change] x5
+a finger flings x another max in each input | as without a page | 43 [3 input, no change] x3; 44 [4 input, no change] x2
+a finger flings, no page | the browser | 43 [3 input, change 43] x5
+a finger drags by 5 rows, the page changes the CSS zoom at 42 | 42 | 42 [2 input, change 42] x5
+a finger drags by 5 rows, the page disables the field at 42 | 42, one change | 42 [2 input, change 42] x5
+
+# trial: offset
+# chromium 158.0.8127.18
+a notch glides, a finger comes down after 40ms, the page writes 500, the finger rests | 500, no input | 500 [after the write: 0 input, no change] x5
+the same, and the finger goes on by 3 rows | 503 | 503 [after the write: 3 input, change 503] x5
+a finger rests on the field, the page writes 500, the finger lifts | 500, no input | 500 [after the write: 0 input, no change] x5
+a finger drags by 2 rows, the page writes 500, the finger lifts at once | 500, no input | 500 [after the write: 0 input, no change] x5
+a finger flings, the page writes 500 60ms after it left | 500, no input | 500 [after the write: 0 input, no change] x5
+a finger drags by 1 row, the page writes 500, the finger goes on and flings | past 500 | 503 [after the write: 3 input, change 503] x5
+a finger flings x the next even number in each input | what the page wrote last | 46 [3 input, no change] x5
+a finger flings x 42 or below | 42 | 42 [3 input, no change] x5
+a finger flings x another max in each input | as without a page | 43 [3 input, no change] x5
+a finger flings, no page | the browser | 43 [3 input, change 43] x5
+a finger drags by 5 rows, the page changes the CSS zoom at 42 | 42 | 42 [2 input, change 42] x5
+a finger drags by 5 rows, the page disables the field at 42 | 42, one change | 42 [2 input, change 42] x5
+
+## The reviewer's recheck-2.ts, "corrected: a finger", with the trial "move" ("before" and "head" are in ../../reviews/scroll-field-1/checks/recheck-2-chromium.txt)
+# trial: move
+# chromium 158.0.8127.18
+corrected: a finger drags by 5 rows x a page that does nothing | 45 [input 41, input 42, input 43, input 44, input 45, change 45] x3
+corrected: a finger drags by 5 rows and back by 8 x a page that does nothing | 37 [input 41, input 42, input 43, input 44, input 45, input 44, input 43, input 42, input 41, input 40, input 39, input 38, input 37, change 37] x3
+corrected: a finger drags by 5 rows, rests for 400ms and goes on by 3 x a page that does nothing | 48 [input 41, input 42, input 43, input 44, input 45, input 46, input 47, input 48, change 48] x3
+corrected: a finger drags by 5 rows x a page that writes the next even number in each input | 54 [input 41, input 43, input 45, input 47, input 49, input 51, input 53] x3
+corrected: a finger drags by 5 rows and back by 8 x a page that writes the next even number in each input | 54 [input 41, input 43, input 45, input 47, input 49, input 51, input 53, input 53, input 53, input 53, input 53, input 53, input 53, input 53, input 53, input 53, input 53, input 53, input 53] x3
+corrected: a finger drags by 5 rows, rests for 400ms and goes on by 3 x a page that writes the next even number in each input | 64 [input 41, input 43, input 45, input 47, input 49, input 51, input 53, input 55, input 57, input 59, input 61, input 63] x2; 66 [input 41, input 43, input 45, input 47, input 49, input 51, input 53, input 55, input 57, input 59, input 61, input 63, input 65]
+corrected: a finger drags by 5 rows x a page that keeps the value at 42 or below | 42 [input 41, input 42, input 43, input 43, input 43, input 43] x3
+corrected: a finger drags by 5 rows and back by 8 x a page that keeps the value at 42 or below | 34 [input 41, input 42, input 43, input 43, input 43, input 43, input 41, input 40, input 39, input 38, input 37, input 36, input 35, input 34, change 34] x3
+corrected: a finger drags by 5 rows, rests for 400ms and goes on by 3 x a page that keeps the value at 42 or below | 42 [input 41, input 42, input 43, input 43, input 43, input 43, input 43, input 43, input 43, input 43, input 43] x3
+corrected: a finger drags by 5 rows x a page that skips 43 | 46 [input 41, input 42, input 43, input 45, input 46, change 46] x3
+corrected: a finger drags by 5 rows and back by 8 x a page that skips 43 | 44 [input 41, input 42, input 43, input 45, input 46, input 45, input 44, input 43, input 43, input 43, input 43, input 43, input 43, input 43, input 43, input 43, input 43]; 44 [input 41, input 42, input 43, input 45, input 46, input 45, input 44, input 43, input 43, input 43, input 43, input 43, input 43, input 43, input 43, input 43] x2
+corrected: a finger drags by 5 rows, rests for 400ms and goes on by 3 x a page that skips 43 | 49 [input 41, input 42, input 43, input 45, input 46, input 47, input 48, input 49, change 49] x3
+corrected: a finger drags by 5 rows x a page that sets the max to 45 at 42 | 45 [input 41, input 42, input 43, input 44, input 45, change 45] x3
+corrected: a finger drags by 5 rows and back by 8 x a page that sets the max to 45 at 42 | 37 [input 41, input 42, input 43, input 44, input 45, input 44, input 43, input 42, input 41, input 40, input 39, input 38, input 37, change 37] x3
+corrected: a finger drags by 5 rows, rests for 400ms and goes on by 3 x a page that sets the max to 45 at 42 | 45 [input 41, input 42, input 43, input 44, input 45, change 45] x3
+corrected: a finger drags by 5 rows x a page that sets the same max again in each input | 45 [input 41, input 42, input 43, input 44, input 45, change 45] x3
+corrected: a finger drags by 5 rows and back by 8 x a page that sets the same max again in each input | 37 [input 41, input 42, input 43, input 44, input 45, input 44, input 43, input 42, input 41, input 40, input 39, input 38, input 37, change 37] x3
+corrected: a finger drags by 5 rows, rests for 400ms and goes on by 3 x a page that sets the same max again in each input | 48 [input 41, input 42, input 43, input 44, input 45, input 46, input 47, input 48, change 48] x3
+corrected: a finger drags by 5 rows x a page that sets another max in each input | 47 [input 41, input 42, input 43, input 44, input 45, input 46, input 47] x3
+corrected: a finger drags by 5 rows and back by 8 x a page that sets another max in each input | 35 [input 41, input 42, input 43, input 44, input 45, input 46, input 47, input 46, input 45, input 44, input 43, input 42, input 41, input 40, input 39, input 38, input 37, input 36, input 35] x3
+corrected: a finger drags by 5 rows, rests for 400ms and goes on by 3 x a page that sets another max in each input | 52 [input 41, input 42, input 43, input 44, input 45, input 46, input 47, input 48, input 49, input 50, input 51, input 52] x2; 53 [input 41, input 42, input 43, input 44, input 45, input 46, input 47, input 48, input 49, input 50, input 51, input 52, input 53]
+corrected: a finger drags by 5 rows x a page that writes the value back 60ms later | 45 [input 41, input 42, input 43, input 44, input 45, change 45] x3
+corrected: a finger drags by 5 rows and back by 8 x a page that writes the value back 60ms later | 37 [input 41, input 42, input 43, input 44, input 45, input 44, input 43, input 42, input 41, input 40, input 39, input 38, input 37, change 37] x3
+corrected: a finger drags by 5 rows, rests for 400ms and goes on by 3 x a page that writes the value back 60ms later | 48 [input 41, input 42, input 43, input 44, input 45, input 46, input 47, input 48, change 48] x3
+
+## The same with the trial "finger"
+# trial: finger
+# chromium 158.0.8127.18
+corrected: a finger drags by 5 rows x a page that does nothing | 45 [input 41, input 42, input 43, input 44, input 45, change 45] x3
+corrected: a finger drags by 5 rows and back by 8 x a page that does nothing | 37 [input 41, input 42, input 43, input 44, input 45, input 44, input 43, input 42, input 41, input 40, input 39, input 38, input 37, change 37] x3
+corrected: a finger drags by 5 rows, rests for 400ms and goes on by 3 x a page that does nothing | 48 [input 41, input 42, input 43, input 44, input 45, input 46, input 47, input 48, change 48] x3
+corrected: a finger drags by 5 rows x a page that writes the next even number in each input | 56 [input 41, input 43, input 45, input 47, input 49, input 51, input 53, input 55] x3
+corrected: a finger drags by 5 rows and back by 8 x a page that writes the next even number in each input | 56 [input 41, input 43, input 45, input 47, input 49, input 51, input 53, input 55, input 55, input 55, input 55, input 55, input 55, input 55, input 55, input 55, input 55, input 55, input 55, input 55, input 55] x3
+corrected: a finger drags by 5 rows, rests for 400ms and goes on by 3 x a page that writes the next even number in each input | 66 [input 41, input 43, input 45, input 47, input 49, input 51, input 53, input 55, input 57, input 59, input 61, input 63, input 65] x3
+corrected: a finger drags by 5 rows x a page that keeps the value at 42 or below | 42 [input 41, input 42, input 43, input 43, input 43, input 43] x3
+corrected: a finger drags by 5 rows and back by 8 x a page that keeps the value at 42 or below | 34 [input 41, input 42, input 43, input 43, input 43, input 43, input 41, input 40, input 39, input 38, input 37, input 36, input 35, input 34, change 34] x3
+corrected: a finger drags by 5 rows, rests for 400ms and goes on by 3 x a page that keeps the value at 42 or below | 42 [input 41, input 42, input 43, input 43, input 43, input 43, input 43, input 43, input 43, input 43, input 43, input 43] x3
+corrected: a finger drags by 5 rows x a page that skips 43 | 46 [input 41, input 42, input 43, input 45, input 46, change 46] x3
+corrected: a finger drags by 5 rows and back by 8 x a page that skips 43 | 44 [input 41, input 42, input 43, input 45, input 46, input 45, input 44, input 43, input 43, input 43, input 43, input 43, input 43, input 43, input 43, input 43, input 43] x3
+corrected: a finger drags by 5 rows, rests for 400ms and goes on by 3 x a page that skips 43 | 49 [input 41, input 42, input 43, input 45, input 46, input 47, input 48, input 49, change 49] x3
+corrected: a finger drags by 5 rows x a page that sets the max to 45 at 42 | 45 [input 41, input 42, input 43, input 44, input 45, change 45] x3
+corrected: a finger drags by 5 rows and back by 8 x a page that sets the max to 45 at 42 | 37 [input 41, input 42, input 43, input 44, input 45, input 44, input 43, input 42, input 41, input 40, input 39, input 38, input 37, change 37] x3
+corrected: a finger drags by 5 rows, rests for 400ms and goes on by 3 x a page that sets the max to 45 at 42 | 45 [input 41, input 42, input 43, input 44, input 45, change 45] x3
+corrected: a finger drags by 5 rows x a page that sets the same max again in each input | 45 [input 41, input 42, input 43, input 44, input 45, change 45] x3
+corrected: a finger drags by 5 rows and back by 8 x a page that sets the same max again in each input | 37 [input 41, input 42, input 43, input 44, input 45, input 44, input 43, input 42, input 41, input 40, input 39, input 38, input 37, change 37] x3
+corrected: a finger drags by 5 rows, rests for 400ms and goes on by 3 x a page that sets the same max again in each input | 48 [input 41, input 42, input 43, input 44, input 45, input 46, input 47, input 48, change 48] x3
+corrected: a finger drags by 5 rows x a page that sets another max in each input | 48 [input 41, input 42, input 43, input 44, input 45, input 46, input 47, input 48] x3
+corrected: a finger drags by 5 rows and back by 8 x a page that sets another max in each input | 35 [input 41, input 42, input 43, input 44, input 45, input 46, input 47, input 48, input 47, input 46, input 45, input 44, input 43, input 42, input 41, input 40, input 39, input 38, input 37, input 36, input 35] x3
+corrected: a finger drags by 5 rows, rests for 400ms and goes on by 3 x a page that sets another max in each input | 53 [input 41, input 42, input 43, input 44, input 45, input 46, input 47, input 48, input 49, input 50, input 51, input 52, input 53] x3
+corrected: a finger drags by 5 rows x a page that writes the value back 60ms later | 45 [input 41, input 42, input 43, input 44, input 45, change 45] x3
+corrected: a finger drags by 5 rows and back by 8 x a page that writes the value back 60ms later | 37 [input 41, input 42, input 43, input 44, input 45, input 44, input 43, input 42, input 41, input 40, input 39, input 38, input 37, change 37] x3
+corrected: a finger drags by 5 rows, rests for 400ms and goes on by 3 x a page that writes the value back 60ms later | 48 [input 41, input 42, input 43, input 44, input 45, input 46, input 47, input 48, change 48] x3
+
+## probes/pairs.ts, the pairs with a finger, with the trial "move"
+# trial: move
+# chromium 158.0.8127.18
+right at rest x finger | value 41 x3 | middle 41 x3 | ACT 40, input 41, change 41 x3
+right glide x finger | value 41; 44 x2 | middle 41; 44 x2 | ACT 40, input 41, input 42, input 43, input 44, change 44 x2; ACT 40, input 41, change 41
+right 200ms, between two numbers x finger | value 41; 42 x2 | middle 41; 42 x2 | ACT 40, input 41, change 41; ACT 40, input 41, input 42, change 42 x2
+right 200ms, on a number x finger | value 42 x3 | middle 42 x3 | input 41, change 41, ACT 41, input 42, change 42 x3
+right own way, after a step x finger | value 42 x3 | middle 42 x3 | input 41, ACT 41, input 42, change 42 x3
+right own way, after a key x finger | value 42 x2; 44 | middle 42 x2; 44 | input 41, change 41, ACT 41, input 42, input 43, input 44, change 44; input 41, change 41, ACT 41, input 42, change 42 x2
+right holding, after a write x finger | value 501 x2; 502 | middle 501 x2; 502 | input 41, ACT 500, input 501, change 501; ACT 500, input 501, change 501; ACT 500, input 501, input 502, change 502
+right holding, after a zoom x finger | value 41 x3 | middle 41 x3 | ACT 40, input 41, change 41 x3
+# marked: 0

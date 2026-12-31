@@ -1,0 +1,10 @@
+
+import {createRequire} from 'node:module'; import {createServer} from 'node:http'; import {readFileSync,existsSync,statSync} from 'node:fs';
+const {chromium}=createRequire('/workspaces/worktrees/i/packages/site/package.json')('playwright');
+const D='/workspaces/worktrees/i/packages/site/dist', T={html:'text/html',js:'text/javascript',css:'text/css',svg:'image/svg+xml',json:'application/json'};
+const srv=createServer((q,r)=>{let p=D+decodeURIComponent(new URL(q.url,'http://x').pathname).replace(/^\/material-x/,''); if(existsSync(p)&&statSync(p).isDirectory())p+='/index.html'; if(!existsSync(p)){r.writeHead(404);return r.end();} r.writeHead(200,{'content-type':T[p.split('.').pop()]||'application/octet-stream'}); r.end(readFileSync(p));}).listen(0,'127.0.0.1'); await new Promise(r=>srv.on('listening',r));
+const b=await chromium.launch({channel:'chromium'}); const p=await (await b.newContext({viewport:{width:1440,height:1000}})).newPage();
+await p.goto('http://127.0.0.1:'+srv.address().port+'/material-x/spec/foundations/content-design/global-writing/');
+await p.evaluate(()=>{for(const i of document.images)i.loading='eager'}); await p.waitForTimeout(6000);
+console.log(JSON.stringify(await p.evaluate(()=>[...document.querySelectorAll('.spec-article img')].map(i=>i.naturalWidth+'x'+i.naturalHeight+'→'+Math.round(i.getBoundingClientRect().width)+'x'+Math.round(i.getBoundingClientRect().height)))));
+await p.evaluate(()=>document.querySelectorAll('.spec-article img')[1].scrollIntoView({block:'center'})); await p.waitForTimeout(500); await p.screenshot({path:'/tmp/claude-1000/s/946812049425/scratchpad/site-gw.png'}); await b.close(); srv.close();

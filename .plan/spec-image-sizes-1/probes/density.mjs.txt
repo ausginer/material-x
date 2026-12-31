@@ -1,0 +1,31 @@
+
+import { createRequire } from 'node:module';
+import { deflateSync, crc32 } from 'node:zlib';
+const require = createRequire('/workspaces/worktrees/i/packages/site/package.json');
+const pw = require('playwright');
+function png(w, h) {
+  const chunk = (type, data) => { const len = Buffer.alloc(4); len.writeUInt32BE(data.length); const td = Buffer.concat([Buffer.from(type), data]); const c = Buffer.alloc(4); c.writeUInt32BE(crc32(td)>>>0); return Buffer.concat([len, td, c]); };
+  const ihdr = Buffer.alloc(13); ihdr.writeUInt32BE(w,0); ihdr.writeUInt32BE(h,4); ihdr[8]=8; ihdr[9]=0;
+  const raw = Buffer.alloc((w+1)*h);
+  return Buffer.concat([Buffer.from([137,80,78,71,13,10,26,10]), chunk('IHDR', ihdr), chunk('IDAT', deflateSync(raw)), chunk('IEND', Buffer.alloc(0))]);
+}
+const body = png(1352, 600);
+const html = `<!doctype html><body style="margin:0;width:2000px">
+<img id="a" src="https://img.test/a.png" srcset="https://img.test/a.png 2x" alt="a" loading="lazy" referrerpolicy="no-referrer">
+<img id="b" srcset="https://img.test/b.png 2x" alt="b" loading="lazy" referrerpolicy="no-referrer">
+<picture><source srcset="https://img.test/c.png 2x"><img id="c" src="https://img.test/c.png" alt="c" loading="lazy" referrerpolicy="no-referrer"></picture>
+<img id="d" src="https://img.test/d.png" alt="d">
+</body>`;
+for (const name of ['chromium','firefox','webkit']) {
+  for (const dpr of [1, 2]) {
+    const b = await pw[name].launch();
+    const c = await b.newContext({viewport:{width:2000,height:1200}, deviceScaleFactor: dpr});
+    const p = await c.newPage();
+    await p.route('https://img.test/**', r => r.fulfill({status:200, contentType:'image/png', body}));
+    await p.route('https://page.test/', r => r.fulfill({status:200, contentType:'text/html', body: html}));
+    await p.goto('https://page.test/'); await p.waitForTimeout(1500);
+    const m = await p.evaluate(()=>['a','b','c','d'].map(id=>{const i=document.getElementById(id); const r=i.getBoundingClientRect(); return id+':'+Math.round(r.width)+'x'+Math.round(r.height)+' nat '+i.naturalWidth+' cur '+(i.currentSrc||'').slice(-5);}).join(' | '));
+    console.log(name, 'dpr', dpr, m);
+    await b.close();
+  }
+}

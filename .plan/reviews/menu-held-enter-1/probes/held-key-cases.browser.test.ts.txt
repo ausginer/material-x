@@ -1,0 +1,76 @@
+import { it, onTestFinished } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import '../src/button/button.ts';
+import '../src/button/split-button.ts';
+import '../src/menu/menu.ts';
+import { nextFrame } from './browser.ts';
+import { addMenuListeners, frameAndTask } from './menu/menu-opener.ts';
+import { createWrapper } from './wrapper.fixtures.ts';
+import { deepActiveElement } from './tooltip/tooltip.fixtures.ts';
+
+const N = 6;
+const hold = async (key: string) => {
+  for (let i = 0; i < N; i++) { await commands.keyPress(key as any); await frameAndTask(); }
+  await commands.keyRelease(key as any); await frameAndTask(); await frameAndTask();
+};
+const out = (n: string, v: unknown) => console.log('PROBE ' + server.browser + ' | ' + n + ' | ' + JSON.stringify(v));
+const settle = async () => { await nextFrame(); await nextFrame(); await frameAndTask(); };
+const ITEMS = '<mx-menu-item id="a">One</mx-menu-item><mx-menu-item id="b">Two</mx-menu-item>';
+const KEEP = ITEMS.replace('id="a"', 'id="a" keepopen');
+const log = (el: EventTarget) => { const c: string[] = []; el.addEventListener('click', (e) => c.push((e.target as Element).id || (e.target as Element).tagName)); return c; };
+const open = (m: any) => m.matches(':popover-open');
+const $ = (s: string): any => document.querySelector(s);
+
+it('held', { tags: ['playwright'], timeout: 120_000 }, async () => {
+  onTestFinished(() => { document.body.innerHTML = ''; });
+  for (const key of ['Enter', 'Space']) {
+    // 1. the page opens the menu from its own keydown listener.
+    document.body.innerHTML = '<div id="t" tabindex="0">t</div><mx-menu id="m">' + ITEMS + '</mx-menu>';
+    await settle();
+    let m = $('#m'); let c = log(m);
+    $('#t').addEventListener('keydown', () => m.showPopover());
+    $('#t').focus(); await hold(key);
+    out(key + ' page keydown opens', { clicks: c, open: open(m), focus: (deepActiveElement() as any)?.id });
+
+    // 2. a second press after a hold, keepopen.
+    document.body.innerHTML = '<button id="o" popovertarget="m">o</button><mx-menu id="m">' + KEEP + '</mx-menu>';
+    await settle(); m = $('#m'); c = log(m); m.showPopover(); await settle();
+    await hold(key); const first = c.length; await hold(key);
+    out(key + ' two holds keepopen', { first, total: c.length, open: open(m) });
+
+    // 3. the item removes itself at its click and focuses the next one.
+    document.body.innerHTML = '<button id="o" popovertarget="m">o</button><mx-menu id="m">' + KEEP + '</mx-menu>';
+    await settle(); m = $('#m'); c = log(m); m.showPopover(); await settle();
+    $('#a').addEventListener('click', () => { $('#b').focus(); $('#a').remove(); });
+    await hold(key);
+    out(key + ' item removes itself', { clicks: c, open: open(m), focus: (deepActiveElement() as any)?.id });
+
+    // 4. passed on items.
+    document.body.innerHTML = '';
+    const w = createWrapper('<button id="o" popovertarget="m">o</button><mx-menu id="m"><slot></slot></mx-menu>', KEEP);
+    await settle(); const wm: any = w.find('mx-menu'); c = log(wm); wm.showPopover(); await settle();
+    await hold(key);
+    out(key + ' passed on keepopen', { clicks: c, open: open(wm) });
+
+    // 5. mx-button with documented listeners, held on the button and on the item.
+    document.body.innerHTML = '<mx-button id="o">o</mx-button><mx-menu id="m">' + ITEMS + '</mx-menu>';
+    await settle(); m = $('#m'); c = log(m); addMenuListeners($('#o'), m, 'click'); $('#o').focus();
+    await hold(key);
+    out(key + ' mx-button held on button', { clicks: c, open: open(m) });
+    if (!open(m)) { m.showPopover(); await settle(); }
+    $('#b').focus(); await hold(key);
+    out(key + ' mx-button held on item', { clicks: c, open: open(m) });
+
+    // 6. a disabled item, with room to scroll.
+    document.body.innerHTML = '<button id="o" popovertarget="m">o</button><mx-menu id="m">' + ITEMS.replace('id="a"', 'id="a" disabled') + '</mx-menu><div style="height:3000px"></div>';
+    await settle(); m = $('#m'); c = log(m); m.showPopover(); await settle(); const before = scrollY;
+    await hold(key); await new Promise((r) => { setTimeout(r, 400); });
+    out(key + ' disabled item', { clicks: c, open: open(m), before, y: scrollY });
+    scrollTo(0, 0);
+  }
+  // 7. arrows still repeat.
+  document.body.innerHTML = '<button id="o" popovertarget="m">o</button><mx-menu id="m">' + ITEMS + '<mx-menu-item id="c">C</mx-menu-item></mx-menu>';
+  await settle(); $('#m').showPopover(); await settle();
+  await commands.keyPress('ArrowDown'); await commands.keyPress('ArrowDown'); await commands.keyRelease('ArrowDown'); await frameAndTask();
+  out('ArrowDown twice held', { focus: (deepActiveElement() as any)?.id });
+});

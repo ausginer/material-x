@@ -1,0 +1,580 @@
+# recheck-traces.ts with one part of the repairs taken out: VARIANT=<name>, and "none" is the field as it is.
+=== firefox VARIANT=none rest:
+# firefox 159.0
+# rest: the zoom becomes 1.01, 0 to 10000 | field
+  ends 5000 at row 5000.00 x2 | back up to 0px
+  events  x2
+# rest: the zoom becomes 0.6, 0 to 10000 | field
+  ends 5000 at row 5000.00 x2 | back up to 173333px
+  events  x2
+# rest: the zoom becomes 1.5, 0 to 10000 | field
+  ends 5000 at row 5000.00 x2 | back up to 0px
+  events  x2
+# rest: a transition of 400ms to 1.5, 0 to 10000 | field
+  ends 5000 at row 5000.00 x2 | back up to 3401px
+  events  x2
+# rest: a transition of 3s to 1.1, 0 to 10000 | field
+  ends 5000 at row 5000.00 x2 | back up to 451px
+  events  x2
+# rest: a zoom of 1.5 and ArrowDown in one task, 0 to 10000 | field
+  ends 5001 at row 5001.00 x2 | back up to 0px
+  events input 5001, change 5001 x2
+# rest: the zoom becomes 1.01, loop | field
+  ends 40 at row 10000.00 x2 | back up to 5149px
+  events  x2
+# rest: the zoom becomes 0.6, loop | field
+  ends 40 at row 10000.00 x2 | back up to 346667px
+  events  x2
+# rest: the zoom becomes 1.5, loop | field
+  ends 40 at row 10000.00 x2 | back up to 173333px
+  events  x2
+# rest: a transition of 400ms to 1.5, loop | field
+  ends 40 at row 10000.00 x2 | back up to 6812px
+  events  x2
+# rest: a transition of 3s to 1.1, loop | field
+  ends 40 at row 10000.00 x2 | back up to 901px
+  events  x2
+# rest: a zoom of 1.5 and ArrowDown in one task, loop | field
+  ends 41 at row 10001.00 x2 | back up to 0px
+  events input 41, change 41 x2
+=== firefox VARIANT=observer rest:
+# firefox 159.0
+# rest: the zoom becomes 1.01, 0 to 10000 | field
+  ends 5000 at row 5000.00 x2 | back up to 0px
+  events  x2
+# rest: the zoom becomes 0.6, 0 to 10000 | field
+  ends 5000 at row 5000.00 x2 | back up to 173333px
+  events  x2
+# rest: the zoom becomes 1.5, 0 to 10000 | field
+  ends 5000 at row 5000.00 x2 | back up to 0px
+  events  x2
+# rest: a transition of 400ms to 1.5, 0 to 10000 | field
+  ends 5000 at row 5000.00 x2 | back up to 7616px
+  events  x2
+# rest: a transition of 3s to 1.1, 0 to 10000 | field
+  ends 5000 at row 5000.00 x2 | back up to 445px
+  events  x2
+# rest: a zoom of 1.5 and ArrowDown in one task, 0 to 10000 | field
+  ends 5001 at row 5001.00 x2 | back up to 0px
+  events input 5001, change 5001 x2
+# rest: the zoom becomes 1.01, loop | field
+  ends 40 at row 9900.99 x2 | back up to 0px
+  events  x2
+# rest: the zoom becomes 0.6, loop | field
+  ends 40 at row 16666.67 x2 | back up to 0px
+  events  x2
+# rest: the zoom becomes 1.5, loop | field
+  ends 40 at row 6666.67 x2 | back up to 0px
+  events  x2
+# rest: a transition of 400ms to 1.5, loop | field
+  ends 40 at row 10000.00 x2 | back up to 19363px
+  events  x2
+# rest: a transition of 3s to 1.1, loop | field
+  ends 40 at row 10000.00 x2 | back up to 8359px
+  events  x2
+# rest: a zoom of 1.5 and ArrowDown in one task, loop | field
+  ends 41 at row 10001.00 x2 | back up to 0px
+  events input 41, change 41 x2
+=== firefox VARIANT=frame rest:
+# firefox 159.0
+# rest: the zoom becomes 1.01, 0 to 10000 | field
+  ends 5000 at row 5000.00 x2 | back up to 2574px
+  events  x2
+# rest: the zoom becomes 0.6, 0 to 10000 | field
+  ends 5000 at row 5000.00 x2 | back up to 173333px
+  events  x2
+# rest: the zoom becomes 1.5, 0 to 10000 | field
+  ends 5000 at row 5000.00 x2 | back up to 86667px
+  events  x2
+# rest: a transition of 400ms to 1.5, 0 to 10000 | field
+  ends 5000 at row 5000.00 x2 | back up to 4996px
+  events  x2
+# rest: a transition of 3s to 1.1, 0 to 10000 | field
+  ends 5000 at row 5000.00 x2 | back up to 1126px
+  events  x2
+# rest: a zoom of 1.5 and ArrowDown in one task, 0 to 10000 | field
+  ends 5001 at row 5001.00 x2 | back up to 0px
+  events input 5001, change 5001 x2
+# rest: the zoom becomes 1.01, loop | field
+  ends 40 at row 10000.00 x2 | back up to 0px
+  events  x2
+# rest: the zoom becomes 0.6, loop | field
+  ends 40 at row 10000.00 x2 | back up to 346667px
+  events  x2
+# rest: the zoom becomes 1.5, loop | field
+  ends 40 at row 10000.00 x2 | back up to 0px
+  events  x2
+# rest: a transition of 400ms to 1.5, loop | field
+  ends 40 at row 10000.00 x2 | back up to 6794px
+  events  x2
+# rest: a transition of 3s to 1.1, loop | field
+  ends 40 at row 10000.00 x2 | back up to 2242px
+  events  x2
+# rest: a zoom of 1.5 and ArrowDown in one task, loop | field
+  ends 41 at row 10001.00 x2 | back up to 0px
+  events input 41, change 41 x2
+=== firefox VARIANT=scroll rest:
+# firefox 159.0
+# rest: the zoom becomes 1.01, 0 to 10000 | field
+  ends 5000 at row 5000.00 x2 | back up to 0px
+  events  x2
+# rest: the zoom becomes 0.6, 0 to 10000 | field
+  ends 5000 at row 5000.00 x2 | back up to 173333px
+  events  x2
+# rest: the zoom becomes 1.5, 0 to 10000 | field
+  ends 5000 at row 5000.00 x2 | back up to 0px
+  events  x2
+# rest: a transition of 400ms to 1.5, 0 to 10000 | field
+  ends 5019 at row 5019.00, 5018 at row 5018.00 | back up to 0px
+  events input 5019, change 5019, input 5018, change 5018
+# rest: a transition of 3s to 1.1, 0 to 10000 | field
+  ends 5011 at row 5011.00, 5003 at row 5003.00 | back up to 0px
+  events input 5011, change 5011, input 5003, change 5003
+# rest: a zoom of 1.5 and ArrowDown in one task, 0 to 10000 | field
+  ends 5001 at row 5001.00 x2 | back up to 0px
+  events input 5001, change 5001 x2
+# rest: the zoom becomes 1.01, loop | field
+  ends 40 at row 10000.00 x2 | back up to 0px
+  events  x2
+# rest: the zoom becomes 0.6, loop | field
+  ends 40 at row 10000.00 x2 | back up to 346667px
+  events  x2
+# rest: the zoom becomes 1.5, loop | field
+  ends 40 at row 10000.00 x2 | back up to 0px
+  events  x2
+# rest: a transition of 400ms to 1.5, loop | field
+  ends 20 at row 10000.00, 17 at row 10000.00 | back up to 0px
+  events input 20, change 20, input 17, change 17
+# rest: a transition of 3s to 1.1, loop | field
+  ends 2 at row 10000.00, 46 at row 10000.00 | back up to 0px
+  events input 2, change 2, input 46, change 46
+# rest: a zoom of 1.5 and ArrowDown in one task, loop | field
+  ends 41 at row 10001.00 x2 | back up to 0px
+  events input 41, change 41 x2
+=== firefox VARIANT=current rest:
+# firefox 159.0
+# rest: the zoom becomes 1.01, 0 to 10000 | field
+  ends 5000 at row 5000.00 x2 | back up to 0px
+  events  x2
+# rest: the zoom becomes 0.6, 0 to 10000 | field
+  ends 5000 at row 5000.00 x2 | back up to 173333px
+  events  x2
+# rest: the zoom becomes 1.5, 0 to 10000 | field
+  ends 5000 at row 5000.00 x2 | back up to 0px
+  events  x2
+# rest: a transition of 400ms to 1.5, 0 to 10000 | field
+  ends 5000 at row 5000.00 x2 | back up to 3397px
+  events  x2
+# rest: a transition of 3s to 1.1, 0 to 10000 | field
+  ends 5000 at row 5000.00 x2 | back up to 459px
+  events  x2
+# rest: a zoom of 1.5 and ArrowDown in one task, 0 to 10000 | field
+  ends 3334 at row 3334.00 x2 | back up to 298px
+  events input 3334, change 3334 x2
+# rest: the zoom becomes 1.01, loop | field
+  ends 40 at row 10000.00 x2 | back up to 0px
+  events  x2
+# rest: the zoom becomes 0.6, loop | field
+  ends 40 at row 10000.00 x2 | back up to 346667px
+  events  x2
+# rest: the zoom becomes 1.5, loop | field
+  ends 40 at row 10000.00 x2 | back up to 0px
+  events  x2
+# rest: a transition of 400ms to 1.5, loop | field
+  ends 40 at row 10000.00 x2 | back up to 6820px
+  events  x2
+# rest: a transition of 3s to 1.1, loop | field
+  ends 40 at row 10000.00 x2 | back up to 844px
+  events  x2
+# rest: a zoom of 1.5 and ArrowDown in one task, loop | field
+  ends 8 at row 9970.00 x2 | back up to 294px
+  events input 8, change 8 x2
+=== firefox VARIANT=none during:
+# firefox 159.0
+# during: the zoom becomes 0.8 30ms after a notch | plain
+  ends at row 6253.03 x2
+# during: the zoom becomes 1.5 30ms after a notch | plain
+  ends at row 3334.95 x2
+# during: the zoom becomes 0.8 60ms after a notch | plain
+  ends at row 6253.03 x2
+# during: the zoom becomes 1.5 60ms after a notch | plain
+  ends at row 3334.95 x2
+# during: the zoom becomes 0.8 120ms after a notch | plain
+  ends at row 6253.03 x2
+# during: the zoom becomes 1.5 120ms after a notch | plain
+  ends at row 3334.95 x2
+# during: the zoom becomes 0.8 200ms after a notch | plain
+  ends at row 6253.03 x2
+# during: the zoom becomes 1.5 200ms after a notch | plain
+  ends at row 3334.95 x2
+# during: the zoom becomes 0.8 30ms after a notch | field
+  ends 5003 at row 5003.00 x2 | back up to 1px
+  events input 5001, input 5002, input 5003, change 5003 x2
+# during: the zoom becomes 1.5 30ms after a notch | field
+  ends 5000 at row 5000.00 x2 | back up to 7px
+  events  x2
+# during: the zoom becomes 0.8 60ms after a notch | field
+  ends 5003 at row 5003.00, 5002 at row 5002.00 | back up to 64970px
+  events input 5001, input 5002, input 5003, change 5003, input 5001, input 5002, change 5002
+# during: the zoom becomes 1.5 60ms after a notch | field
+  ends 5002 at row 5002.00 x2 | back up to 86677px
+  events input 5001, input 5002, change 5002 x2
+# during: the zoom becomes 0.8 120ms after a notch | field
+  ends 5002 at row 5002.00, 5001 at row 5001.00 | back up to 13px
+  events input 5001, input 5002, change 5002, input 5001, change 5001
+# during: the zoom becomes 1.5 120ms after a notch | field
+  ends 5001 at row 5001.00 x2 | back up to 15px
+  events input 5001, change 5001 x2
+# during: the zoom becomes 0.8 200ms after a notch | field
+  ends 5002 at row 5002.00, 5003 at row 5003.00 | back up to 65001px
+  events input 5001, input 5002, change 5002, input 5001, input 5002, input 5003, change 5003
+# during: the zoom becomes 1.5 200ms after a notch | field
+  ends 5002 at row 5002.00, 5003 at row 5003.00 | back up to 19px
+  events input 5001, input 5002, change 5002, input 5001, input 5002, input 5003, change 5003
+# during: the zoom becomes 1.5 20ms after ArrowDown | field
+  ends 5001 at row 5001.00 x2 | back up to 86667px
+  events input 5001, change 5001 x2
+# during: the zoom becomes 1.5 60ms after ArrowDown | field
+  ends 5001 at row 5001.00 x2 | back up to 0px
+  events input 5001, change 5001 x2
+# during: the zoom becomes 1.5 120ms after ArrowDown | field
+  ends 5001 at row 5001.00 x2 | back up to 86676px
+  events input 5001, change 5001 x2
+# during: a transition to 1.5 of 400ms from 60ms after a notch | field
+  ends 5000 at row 5000.00 x2 | back up to 3399px
+  events  x2
+# during: the page writes the zoom in the first input of a notch | field
+  ends 5002 at row 5002.00, 5001 at row 5001.00 | back up to 86665px
+  events input 5001, input 5002, change 5002, input 5001, change 5001
+=== firefox VARIANT=scroll during:
+# firefox 159.0
+# during: the zoom becomes 0.8 30ms after a notch | plain
+  ends at row 6253.03 x2
+# during: the zoom becomes 1.5 30ms after a notch | plain
+  ends at row 3334.95 x2
+# during: the zoom becomes 0.8 60ms after a notch | plain
+  ends at row 6253.03 x2
+# during: the zoom becomes 1.5 60ms after a notch | plain
+  ends at row 3334.95 x2
+# during: the zoom becomes 0.8 120ms after a notch | plain
+  ends at row 6253.03 x2
+# during: the zoom becomes 1.5 120ms after a notch | plain
+  ends at row 3334.95 x2
+# during: the zoom becomes 0.8 200ms after a notch | plain
+  ends at row 6253.03 x2
+# during: the zoom becomes 1.5 200ms after a notch | plain
+  ends at row 3334.95 x2
+# during: the zoom becomes 0.8 30ms after a notch | field
+  ends 6253 at row 6253.00 x2 | back up to 8px
+  events input 6250, input 6251, input 6252, input 6253, change 6253 x2
+# during: the zoom becomes 1.5 30ms after a notch | field
+  ends 5002 at row 5002.00, 3333 at row 3333.00 | back up to 86669px
+  events input 5001, input 5002, change 5002, input 3333, change 3333
+# during: the zoom becomes 0.8 60ms after a notch | field
+  ends 6253 at row 6253.00, 5003 at row 5003.00 | back up to 64971px
+  events input 5001, input 6251, input 6252, input 6253, change 6253, input 5001, input 5002, input 5003, change 5003
+# during: the zoom becomes 1.5 60ms after a notch | field
+  ends 3334 at row 3334.00, 3335 at row 3335.00 | back up to 86667px
+  events input 5001, input 3334, change 3334, input 3334, input 3335, change 3335
+# during: the zoom becomes 0.8 120ms after a notch | field
+  ends 6253 at row 6253.00 x2 | back up to 23px
+  events input 5001, input 5002, input 6252, input 6253, change 6253, input 5001, input 6252, input 6253, change 6253
+# during: the zoom becomes 1.5 120ms after a notch | field
+  ends 3335 at row 3335.00, 5003 at row 5003.00 | back up to 86693px
+  events input 5001, input 3334, input 3335, change 3335, input 5001, input 5002, input 5003, change 5003
+# during: the zoom becomes 0.8 200ms after a notch | field
+  ends 6253 at row 6253.00 x2 | back up to 3px
+  events input 5001, input 5002, input 5003, input 6253, change 6253 x2
+# during: the zoom becomes 1.5 200ms after a notch | field
+  ends 3335 at row 3335.00, 3335 at row 3335.01 | back up to 86704px
+  events input 5001, input 5002, input 3335, change 3335 x2
+# during: the zoom becomes 1.5 20ms after ArrowDown | field
+  ends 3333 at row 3333.00, 5001 at row 5001.00 | back up to 86667px
+  events input 5001, change 5001, input 3333, change 3333, input 5001, change 5001
+# during: the zoom becomes 1.5 60ms after ArrowDown | field
+  ends 3334 at row 3334.00, 3333 at row 3333.00 | back up to 86666px
+  events input 5001, change 5001, input 3334, change 3334, input 5001, change 5001, input 3333, change 3333
+# during: the zoom becomes 1.5 120ms after ArrowDown | field
+  ends 3334 at row 3334.00 x2 | back up to 86672px
+  events input 5001, change 5001, input 3334, change 3334 x2
+# during: a transition to 1.5 of 400ms from 60ms after a notch | field
+  ends 5000 at row 5000.00 x2 | back up to 3402px
+  events  x2
+# during: the page writes the zoom in the first input of a notch | field
+  ends 5001 at row 5001.00 x2 | back up to 86665px
+  events input 5001, change 5001 x2
+=== firefox VARIANT=frame during:
+# firefox 159.0
+# during: the zoom becomes 0.8 30ms after a notch | plain
+  ends at row 6253.03 x2
+# during: the zoom becomes 1.5 30ms after a notch | plain
+  ends at row 3334.95 x2
+# during: the zoom becomes 0.8 60ms after a notch | plain
+  ends at row 6253.03 x2
+# during: the zoom becomes 1.5 60ms after a notch | plain
+  ends at row 3334.95 x2
+# during: the zoom becomes 0.8 120ms after a notch | plain
+  ends at row 6253.03 x2
+# during: the zoom becomes 1.5 120ms after a notch | plain
+  ends at row 3334.95 x2
+# during: the zoom becomes 0.8 200ms after a notch | plain
+  ends at row 6253.03 x2
+# during: the zoom becomes 1.5 200ms after a notch | plain
+  ends at row 3334.95 x2
+# during: the zoom becomes 0.8 30ms after a notch | field
+  ends 5003 at row 5003.00 x2 | back up to 4px
+  events input 5001, input 5002, input 5003, change 5003 x2
+# during: the zoom becomes 1.5 30ms after a notch | field
+  ends 5000 at row 5000.00, 5002 at row 5002.00 | back up to 86669px
+  events , input 5001, input 5002, change 5002
+# during: the zoom becomes 0.8 60ms after a notch | field
+  ends 5002 at row 5002.00 x2 | back up to 18px
+  events input 5001, input 5002, change 5002 x2
+# during: the zoom becomes 1.5 60ms after a notch | field
+  ends 5000 at row 5000.00, 5001 at row 5001.00 | back up to 21px
+  events , input 5001, change 5001
+# during: the zoom becomes 0.8 120ms after a notch | field
+  ends 5002 at row 5002.00 x2 | back up to 15px
+  events input 5001, input 5002, change 5002 x2
+# during: the zoom becomes 1.5 120ms after a notch | field
+  ends 5002 at row 5002.00, 5001 at row 5001.00 | back up to 14px
+  events input 5001, input 5002, change 5002, input 5001, change 5001
+# during: the zoom becomes 0.8 200ms after a notch | field
+  ends 5003 at row 5003.00 x2 | back up to 0px
+  events input 5001, input 5002, input 5003, change 5003 x2
+# during: the zoom becomes 1.5 200ms after a notch | field
+  ends 5002 at row 5002.00 x2 | back up to 17px
+  events input 5001, input 5002, change 5002 x2
+# during: the zoom becomes 1.5 20ms after ArrowDown | field
+  ends 5001 at row 5001.00 x2 | back up to 0px
+  events input 5001, change 5001 x2
+# during: the zoom becomes 1.5 60ms after ArrowDown | field
+  ends 5001 at row 5001.00 x2 | back up to 0px
+  events input 5001, change 5001 x2
+# during: the zoom becomes 1.5 120ms after ArrowDown | field
+  ends 5001 at row 5001.00 x2 | back up to 86676px
+  events input 5001, change 5001 x2
+# during: a transition to 1.5 of 400ms from 60ms after a notch | field
+  ends 5000 at row 5000.00 x2 | back up to 3400px
+  events  x2
+# during: the page writes the zoom in the first input of a notch | field
+  ends 5001 at row 5001.00 x2 | back up to 86652px
+  events input 5001, change 5001 x2
+=== chromium VARIANT=none lock:
+# chromium 158.0.8127.18
+# lock: one notch | field
+  ends 41 at row 41.00 x3 | back up to 0px
+  events input 41, LOCK, change 41 x3
+  the last run was 0px from its number at most
+# lock: 3 notches 40ms apart | field
+  ends 41 at row 41.00 x3 | back up to 0px
+  events input 41, LOCK, change 41 x3
+  the last run was 0px from its number at most
+# lock: ArrowDown | field
+  ends 41 at row 41.00 x3 | back up to 0px
+  events input 41, LOCK, change 41 x3
+  the last run was 0px from its number at most
+# lock: a finger that stays for 600ms | before its release: input 41, LOCK, change 41, at most 0px from its number | in the end: input 41, LOCK, change 41, 0
+=== chromium VARIANT=guard lock:
+# chromium 158.0.8127.18
+# lock: one notch | field
+  ends 43 at row 43.00 x3 | back up to 8px
+  events input 41, LOCK, input 42, input 43, change 43 x3
+  the last run was 104px from its number at most
+# lock: 3 notches 40ms apart | field
+  ends 45 at row 45.00 x3 | back up to 1px
+  events input 41, LOCK, input 42, input 43, input 44, input 45, change 45 x3
+  the last run was 209px from its number at most
+# lock: ArrowDown | field
+  ends 41 at row 41.00 x3 | back up to 0px
+  events input 41, LOCK, change 41 x3
+  the last run was 0px from its number at most
+# lock: a finger that stays for 600ms | before its release: input 41, LOCK, change 41, at most 0px from its number | in the end: input 41, LOCK, change 41, 0
+=== chromium VARIANT=back lock:
+# chromium 158.0.8127.18
+# lock: one notch | field
+  ends 41 at row 41.00 x3 | back up to 91px
+  events input 41, LOCK, change 41 x3
+  the last run was 91px from its number at most
+# lock: 3 notches 40ms apart | field
+  ends 41 at row 45.06, 41 at row 45.04, 45 at row 45.00 | back up to 11px
+  events input 41, LOCK, change 41 x2, input 41, LOCK, change 41, input 45, change 45
+  the last run was 209px from its number at most
+# lock: ArrowDown | field
+  ends 41 at row 41.00 x3 | back up to 0px
+  events input 41, LOCK, change 41 x3
+  the last run was 0px from its number at most
+# lock: a finger that stays for 600ms | before its release: input 41, LOCK, change 41, at most 0px from its number | in the end: input 41, LOCK, change 41, 0
+=== chromium VARIANT=end lock:
+# chromium 158.0.8127.18
+# lock: one notch | field
+  ends 41 at row 41.00 x3 | back up to 0px
+  events input 41, LOCK, change 41 x3
+  the last run was 0px from its number at most
+# lock: 3 notches 40ms apart | field
+  ends 41 at row 41.00 x3 | back up to 0px
+  events input 41, LOCK, change 41 x3
+  the last run was 0px from its number at most
+# lock: ArrowDown | field
+  ends 41 at row 41.00 x3 | back up to 0px
+  events input 41, LOCK, change 41 x3
+  the last run was 0px from its number at most
+# lock: a finger that stays for 600ms | before its release: input 41, LOCK, change 41, at most 0px from its number | in the end: input 41, LOCK, change 41, 0
+=== firefox VARIANT=none lock:
+# firefox 159.0
+# lock: one notch | field
+  ends 41 at row 41.00 x3 | back up to 0px
+  events input 41, LOCK, change 41 x3
+  the last run was 0px from its number at most
+# lock: 3 notches 40ms apart | field
+  ends 41 at row 41.00 x3 | back up to 0px
+  events input 41, LOCK, change 41 x3
+  the last run was 0px from its number at most
+# lock: ArrowDown | field
+  ends 41 at row 41.00 x3 | back up to 0px
+  events input 41, LOCK, change 41 x3
+  the last run was 0px from its number at most
+=== firefox VARIANT=guard lock:
+# firefox 159.0
+# lock: one notch | field
+  ends 41 at row 41.00 x3 | back up to 0px
+  events input 41, LOCK, change 41 x3
+  the last run was 0px from its number at most
+# lock: 3 notches 40ms apart | field
+  ends 41 at row 41.00 x3 | back up to 0px
+  events input 41, LOCK, change 41 x3
+  the last run was 0px from its number at most
+# lock: ArrowDown | field
+  ends 41 at row 41.00 x3 | back up to 0px
+  events input 41, LOCK, change 41 x3
+  the last run was 0px from its number at most
+=== firefox VARIANT=back lock:
+# firefox 159.0
+# lock: one notch | field
+  ends 41 at row 41.00 x3 | back up to 0px
+  events input 41, LOCK, change 41 x3
+  the last run was 0px from its number at most
+# lock: 3 notches 40ms apart | field
+  ends 41 at row 41.00 x3 | back up to 0px
+  events input 41, LOCK, change 41 x3
+  the last run was 0px from its number at most
+# lock: ArrowDown | field
+  ends 41 at row 41.00 x3 | back up to 0px
+  events input 41, LOCK, change 41 x3
+  the last run was 0px from its number at most
+=== firefox VARIANT=end lock:
+# firefox 159.0
+# lock: one notch | field
+  ends 41 at row 41.00 x3 | back up to 0px
+  events input 41, LOCK, change 41 x3
+  the last run was 0px from its number at most
+# lock: 3 notches 40ms apart | field
+  ends 41 at row 41.00 x3 | back up to 0px
+  events input 41, LOCK, change 41 x3
+  the last run was 0px from its number at most
+# lock: ArrowDown | field
+  ends 41 at row 41.00 x3 | back up to 0px
+  events input 41, LOCK, change 41 x3
+  the last run was 0px from its number at most
+=== webkit VARIANT=none lock:
+# webkit 27.2
+# lock: one notch | field
+  ends 41 at row 41.00 x3 | back up to 0px
+  events input 41, LOCK, change 41 x3
+  the last run was 0px from its number at most
+# lock: 3 notches 40ms apart | field
+  ends 41 at row 41.00 x3 | back up to 0px
+  events input 41, LOCK, change 41 x3
+  the last run was 0px from its number at most
+# lock: ArrowDown | field
+  ends 41 at row 41.00 x3 | back up to 0px
+  events input 41, LOCK, change 41 x3
+  the last run was 0px from its number at most
+=== webkit VARIANT=guard lock:
+# webkit 27.2
+# lock: one notch | field
+  ends 41 at row 41.00 x3 | back up to 0px
+  events input 41, LOCK, change 41 x3
+  the last run was 0px from its number at most
+# lock: 3 notches 40ms apart | field
+  ends 41 at row 41.00 x3 | back up to 0px
+  events input 41, LOCK, change 41 x3
+  the last run was 0px from its number at most
+# lock: ArrowDown | field
+  ends 41 at row 41.00 x3 | back up to 0px
+  events input 41, LOCK, change 41 x3
+  the last run was 0px from its number at most
+=== webkit VARIANT=back lock:
+# webkit 27.2
+# lock: one notch | field
+  ends 41 at row 41.00 x3 | back up to 0px
+  events input 41, LOCK, change 41 x3
+  the last run was 0px from its number at most
+# lock: 3 notches 40ms apart | field
+  ends 41 at row 41.00 x3 | back up to 0px
+  events input 41, LOCK, change 41 x3
+  the last run was 0px from its number at most
+# lock: ArrowDown | field
+  ends 41 at row 41.00 x3 | back up to 0px
+  events input 41, LOCK, change 41 x3
+  the last run was 0px from its number at most
+=== webkit VARIANT=end lock:
+# webkit 27.2
+# lock: one notch | field
+  ends 41 at row 41.00 x3 | back up to 0px
+  events input 41, LOCK, change 41 x3
+  the last run was 0px from its number at most
+# lock: 3 notches 40ms apart | field
+  ends 41 at row 41.00 x3 | back up to 0px
+  events input 41, LOCK, change 41 x3
+  the last run was 0px from its number at most
+# lock: ArrowDown | field
+  ends 41 at row 41.00 x3 | back up to 0px
+  events input 41, LOCK, change 41 x3
+  the last run was 0px from its number at most
+=== chromium VARIANT=none lock: finger
+# chromium 158.0.8127.18
+# lock: a finger that stays for 600ms | before its release: input 41, LOCK, change 41, at most 0px from its number | in the end: input 41, LOCK, change 41, 0
+=== chromium VARIANT=touched lock: finger
+# chromium 158.0.8127.18
+# lock: a finger that stays for 600ms | before its release: input 41, LOCK, at most 0px from its number | in the end: input 41, LOCK, change 41, 0
+=== chromium VARIANT=undivided three:
+# chromium 158.0.8127.18
+# three: zoom:0.5, 3 notches 440ms apart | field
+  ends 49 at row 49.00 x5 | back up to 0px
+  events input 41, input 42, input 43, input 44, input 45, input 46, input 47, input 48, input 49, change 49 x5
+# three: no zoom, 3 notches 440ms apart | field
+  ends 49 at row 49.00 x5 | back up to 0px
+  events input 41, input 42, input 43, input 44, input 45, input 46, input 47, input 48, input 49, change 49 x5
+=== chromium VARIANT=undivided two:
+# chromium 158.0.8127.18
+# two: zoom 0.5, 2 notches 300ms apart | plain
+  ends at row 44.62 x3
+# two: zoom 0.5, 2 notches 340ms apart | plain
+  ends at row 44.62 x3
+# two: zoom 0.5, 2 notches 380ms apart | plain
+  ends at row 44.62 x3
+# two: zoom 0.5, 2 notches 420ms apart | plain
+  ends at row 44.62 x3
+# two: zoom 0.5, 2 notches 460ms apart | plain
+  ends at row 44.62 x3
+# two: zoom 0.5, 2 notches 500ms apart | plain
+  ends at row 44.62 x3
+# two: zoom 0.5, 2 notches 300ms apart | field
+  ends 46 at row 46.00 x3 | back up to 0px
+  events input 41, input 42, input 43, input 44, input 45, input 46, change 46 x3
+# two: zoom 0.5, 2 notches 340ms apart | field
+  ends 46 at row 46.00 x3 | back up to 0px
+  events input 41, input 42, input 43, input 44, input 45, input 46, change 46 x3
+# two: zoom 0.5, 2 notches 380ms apart | field
+  ends 46 at row 46.00 x3 | back up to 0px
+  events input 41, input 42, input 43, input 44, input 45, input 46, change 46 x3
+# two: zoom 0.5, 2 notches 420ms apart | field
+  ends 46 at row 46.00 x3 | back up to 0px
+  events input 41, input 42, input 43, input 44, input 45, input 46, change 46 x3
+# two: zoom 0.5, 2 notches 460ms apart | field
+  ends 46 at row 46.00 x3 | back up to 0px
+  events input 41, input 42, input 43, input 44, input 45, input 46, change 46 x3
+# two: zoom 0.5, 2 notches 500ms apart | field
+  ends 46 at row 46.00 x3 | back up to 0px
+  events input 41, input 42, input 43, change 43, input 44, input 45, input 46, change 46 x3

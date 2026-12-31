@@ -53,9 +53,11 @@ const SnackbarConstructor: Composed<
  *
  * `show()` opens the snackbar, and doesn't move focus. `close()`, Escape on an
  * element in the snackbar and the end of `timeout` close it, and it fires
- * `close`. The page's action and close button call `close()` from their
- * `click`. When the snackbar closes with focus in it, focus returns to the
- * element that had it before it entered the snackbar.
+ * `close`. A page keeps it open at an Escape by canceling the `keydown` in a
+ * listener on that element, or in a capture listener on the snackbar or above
+ * it. The page's action and close button call `close()` from their `click`.
+ * When the snackbar closes with focus in it, focus returns to the element that
+ * had it before it entered the snackbar.
  *
  * Show one snackbar at a time: change the message of the one that is open, or
  * show the next one at the previous one's `close`. Inside an open modal
@@ -105,7 +107,7 @@ export default class Snackbar extends SnackbarConstructor {
 
     // A modal dialog that holds the snackbar stays open.
     this.#popover.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape') {
+      if (event.key === 'Escape' && !event.defaultPrevented) {
         event.preventDefault();
         this.close();
       }

@@ -16,9 +16,13 @@
  * - The copy's head opens the article, with its left-out parts in a closed
  *   disclosure, and each tab's section links the tab's official page beside
  *   its heading, not inside it, so that the heading keeps its slug.
- * - An image is an `<img>` at the copy's address, with its alt text, its size
- *   where the copy gives one, lazy loading and no referrer. The copy's note
- *   after it, its size and the repository's image tool, isn't drawn.
+ * - An image is an `<img>` at the copy's address, with its alt text, lazy
+ *   loading and no referrer, at the size that Material draws it at its widest
+ *   (`repo:RD-282`). Where the copy gives the file's size, that size divided
+ *   by the file's density is the image's `width` and `height`. Where it
+ *   doesn't, a `<picture>` gives the browser the density 2, so the image is
+ *   drawn at half its file's size once it loads. The copy's note after it, its
+ *   size and the repository's image tool, isn't drawn.
  * - A table scrolls on its own, and each token row has a copy button.
  */
 import { resolve, sep } from 'node:path';
@@ -94,6 +98,36 @@ const rewriteCopy = defineMdastPlugin({
 
 /** The copy's note after an image: its size, or that the copy gives none. */
 const IMAGE_NOTE = /^\s*—\s*(?:(?<width>\d+)×(?<height>\d+)|size not given),/u;
+
+/** Material's content at its widest, and the widest that an image is drawn. */
+const CONTENT_WIDTH = 1024;
+
+/** Material's cells there: a third, a half, two thirds and the whole of it. */
+const CELL_WIDTHS: readonly number[] = [328, 502, 676, CONTENT_WIDTH];
+
+/**
+ * The widest that a file is drawn at a density of 2 or more. Most of
+ * Material's files are twice their cell, and a few four or eight times: the
+ * copy's files at twice are up to 2,106px wide, and those at four times from
+ * 2,624px.
+ */
+const DENSITY_LIMIT = 1280;
+
+/** The size that Material draws a file of `width` by `height` at its widest. */
+function drawnSize(width: number, height: number): [number, number] {
+  // A file exactly as wide as a cell is at density 1. Material draws one that
+  // is a few pixels off at half, so there is no tolerance.
+  const density = CELL_WIDTHS.includes(width)
+    ? 1
+    : width > DENSITY_LIMIT * 4
+      ? 8
+      : width > DENSITY_LIMIT * 2
+        ? 4
+        : 2;
+  const drawn = Math.min(width / density, CONTENT_WIDTH);
+
+  return [Math.round(drawn), Math.round((drawn * height) / width)];
+}
 
 const LEFT_OUT = 'Left out of this copy:';
 
@@ -171,7 +205,7 @@ function drawCopy(address: string, page: URL): HastPluginDefinition {
               ? IMAGE_NOTE.exec(note.value)
               : null;
 
-          if (!image || !size) {
+          if (!isElement(image, 'img') || !size) {
             return;
           }
 
@@ -179,8 +213,28 @@ function drawCopy(address: string, page: URL): HastPluginDefinition {
           ctx.setProperty(image, 'referrerPolicy', 'no-referrer');
 
           if (size.groups?.['width']) {
-            ctx.setProperty(image, 'width', Number(size.groups['width']));
-            ctx.setProperty(image, 'height', Number(size.groups['height']));
+            const [width, height] = drawnSize(
+              Number(size.groups['width']),
+              Number(size.groups['height']),
+            );
+            ctx.setProperty(image, 'width', width);
+            ctx.setProperty(image, 'height', height);
+          } else {
+            // `srcset` on the image itself would lose its density to `src`,
+            // which the browser takes as the file at 1x on a screen of ratio 1.
+            // An image at another address gets no `<picture>`: the image's
+            // visitor runs after this one, and its alt text replaces both.
+            ctx.replaceNode(
+              image,
+              element('picture', {}, [
+                element(
+                  'source',
+                  { srcSet: `${String(image.properties.src)} 2x` },
+                  [],
+                ),
+                image,
+              ]),
+            );
           }
 
           ctx.setProperty(node, 'className', ['spec-image']);

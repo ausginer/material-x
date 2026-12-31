@@ -21,6 +21,7 @@ import {
   THEME_KEY,
   VARIANTS,
 } from '../../src/theme/seeds.ts';
+import { contrast } from '../support/contrast.ts';
 import { serveSite, type SiteServer } from '../support/serve.ts';
 import {
   launchBrowser,
@@ -29,6 +30,13 @@ import {
   pressSchemeButton,
   waitForChrome,
 } from '../support/site.ts';
+import {
+  isWholeSwatch,
+  readLineColor,
+  readSwatch,
+  SWATCH_SCALE,
+  type DrawnSwatch,
+} from '../support/swatch.ts';
 import { PROJECTS_DIST, stringifyEntry } from '../support/theme.ts';
 
 /** The decision's table: each seed's color in each project. */
@@ -127,16 +135,21 @@ declare global {
   }
 }
 
-type OpenOptions = Readonly<{ entry?: string; colorScheme?: Mode }>;
+type OpenOptions = Readonly<{
+  entry?: string;
+  colorScheme?: Mode;
+  deviceScaleFactor?: number;
+}>;
 
 /** Opens a project's page. `entry` is stored once, before its scripts run. */
 async function open(
   project: string,
-  { entry, colorScheme = 'light' }: OpenOptions = {},
+  { entry, colorScheme = 'light', deviceScaleFactor = 1 }: OpenOptions = {},
 ): Promise<Page> {
   const page = await openPage(browser, {
     viewport: { width: 1280, height: 800 },
     colorScheme,
+    deviceScaleFactor,
   });
 
   if (entry !== undefined) {
@@ -484,7 +497,7 @@ describe('B-6: the swatches', () => {
                 Object.assign(document.createElement('style'), { id }),
               );
 
-            style.textContent = `#picker .swatch .shape, #picker .swatch::before {
+            style.textContent = `#picker .swatch .shape, #picker .swatch::before, #picker .swatch::after {
               rotate: ${angle}deg !important;
               transition: none !important;
             }`;
@@ -559,12 +572,98 @@ describe('B-6: the swatches', () => {
 
         // The swatches already have the shape, so setting it changes no pixel.
         await page.addStyleTag({
-          content: `#picker .swatch .shape, #picker .swatch::before {
+          content: `#picker .swatch .shape, #picker .swatch::before, #picker .swatch::after {
             clip-path: var(--md-shape-${SHAPES[id]!}) !important;
           }`,
         });
 
         expect(drawn.equals(await seeds.screenshot())).toBe(true);
+      });
+    });
+  }
+
+  for (const { id } of PROJECTS) {
+    for (const colorScheme of ['light', 'dark'] as const) {
+      it(`should draw the line and the gap of each swatch of ${id} inside the shape in the ${colorScheme} scheme`, async () => {
+        const options = { colorScheme, deviceScaleFactor: SWATCH_SCALE };
+
+        await withPage(open(id, options), async (page) => {
+          await openStillPicker(page);
+
+          const panel = colorOf(id, 'surface-container-high', colorScheme);
+          const readAll = async (): Promise<readonly DrawnSwatch[]> => {
+            const drawn: DrawnSwatch[] = [];
+
+            for (const swatch of await page.locator('#picker .swatch').all()) {
+              // oxlint-disable-next-line no-await-in-loop -- one swatch at a time
+              drawn.push(await readSwatch(page, swatch));
+            }
+
+            return drawn;
+          };
+          const swatches = await readAll();
+          const lines = await Promise.all(
+            SEEDS.map((seed) =>
+              readLineColor(page, TABLE[id]![seed.id]!, colorScheme),
+            ),
+          );
+
+          expect(swatches).toHaveLength(SEEDS.length);
+          expect(
+            swatches.filter(
+              (drawn, index) => !isWholeSwatch(drawn, panel, lines[index]!),
+            ),
+          ).toEqual([]);
+
+          // The middle at the shape's whole size covers the line and the gap.
+          await page.addStyleTag({
+            content: '#picker .swatch .shape { scale: 1 !important }',
+          });
+
+          const wholes = await readAll();
+
+          for (const [index, { reach }] of swatches.entries()) {
+            for (const [side, length] of reach.entries()) {
+              expect(
+                Math.abs(length - wholes[index]!.reach[side]!),
+              ).toBeLessThanOrEqual(0.25);
+            }
+          }
+        });
+      });
+    }
+
+    it(`should have a line at 3:1 or more with the panel in each scheme of ${id}`, async () => {
+      await withPage(open(id), async (page) => {
+        const faint: string[] = [];
+
+        for (const mode of ['light', 'dark'] as const) {
+          for (const seed of SEEDS) {
+            // oxlint-disable-next-line no-await-in-loop -- one seed at a time
+            const line = await readLineColor(page, TABLE[id]![seed.id]!, mode);
+
+            for (const variant of VARIANTS) {
+              const ratio = contrast(
+                line,
+                colorOf(
+                  id,
+                  'surface-container-high',
+                  mode,
+                  seed.id,
+                  variant.id,
+                ),
+              );
+
+              if (ratio < 3) {
+                faint.push(
+                  `${mode}, ${seed.id}, ${variant.id}: ${ratio.toFixed(2)}`,
+                );
+              }
+            }
+          }
+        }
+
+        expect(faint).toEqual([]);
       });
     });
   }

@@ -1,0 +1,44 @@
+chromium version: 158.0.8127.18
+chromium FAILS R1, a wheel of 100px: rests on 73.0, whose sizes are 45 46 49 51 54 56 57 58 57 45 46 49 51 54 56 57 58 57; the most that a chosen number shrank is 13px
+chromium R6, a wheel of 100px: 1 input, 0 of them without another number, 1 change, off the middle by 0px
+chromium FAILS R1, ArrowDown: rests on 72.5, whose sizes are 45 46 49 51 54 56 57 58 57 45 46 49 51 54 56 57 58 57; the most that a chosen number shrank is 13px
+chromium R6, ArrowDown: 1 input, 0 of them without another number, 1 change, off the middle by 0px
+chromium FAILS R1, a press below: rests on 72.5, whose sizes are 45 46 49 51 54 56 57 58 57 45 46 49 51 54 56 57 58 57; the most that a chosen number shrank is 13px
+chromium R6, a press below: 1 input, 0 of them without another number, 1 change, off the middle by 0px
+chromium FAILS R1, a wheel past the 30th row: rests on 95.0, whose sizes are 45 46 49 51 54 56 57 58 57 45 46 49 51 54 56 57 58 57; the most that a chosen number shrank is 13px
+chromium R6, a wheel past the 30th row: 20 input, 0 of them without another number, 1 change, off the middle by 0px
+chromium FAILS R1, End, past the 30th row: rests on 200.0, whose sizes are 45 46 49 51 54 56 57 58 57 45 46 49 51 54 56 57 58 57; the most that a chosen number shrank is 13px
+chromium R6, End, past the 30th row: 1 input, 0 of them without another number, 1 change, off the middle by 0px
+chromium R1, a page's write: rests on 150.0, whose sizes are 57; the most that a chosen number shrank is 0px
+chromium R6, a page's write: 0 input, 0 of them without another number, 0 change, off the middle by nothingpx
+chromium FAILS R1, a page's write in a movement: rests on 150.0, whose sizes are 51 52 55 57 58 57; the most that a chosen number shrank is 1px
+chromium R6, a page's write in a movement: 1 input, 0 of them without another number, 0 change, off the middle by nothingpx
+chromium FAILS R1, a fling: rests on 74.0, whose sizes are 45 46 49 51 54 56 57 58 57 45 46 49 51 54 56 57 58 57; the most that a chosen number shrank is 13px
+chromium R6, a fling: 4 input, 0 of them without another number, 1 change, off the middle by 0px
+chromium version: 158.0.8127.18
+chromium R3, a fling at 8000px/s with the processor 1 times slower: 69 drawn frames, 0 with an empty middle
+chromium R3, a fling at 8000px/s with the processor 6 times slower: 52 drawn frames, 0 with an empty middle
+chromium R3, a fling at 8000px/s with the processor 1 times slower, the control, whose numbers are hidden: 2 drawn frames, 2 with an empty middle
+chromium version: 158.0.8127.18
+chromium R4, 40 notches of 120px, 16ms apart: 92.3 rows asked, 92 gone; 40 input, 0 of them without another number, 1 change, off the middle by 0px
+chromium R4, 40 notches of 120px, 65ms apart: 92.3 rows asked, 89 gone; 41 input, 0 of them without another number, 1 change, off the middle by 0px
+chromium R4, 20 notches of 120px, 165ms apart: 46.2 rows asked, 38 gone; 21 input, 0 of them without another number, 1 change, off the middle by 0px
+chromium R4, 12 notches of 120px, 315ms apart: 27.7 rows asked, 24 gone; 12 input, 0 of them without another number, 1 change, off the middle by 0px
+chromium R4, 12 notches of 120px, 500ms apart: 27.7 rows asked, 24 gone; 12 input, 0 of them without another number, 12 change, off the middle by 0 0 0 0 0 0 0 0 0 0 0 0px
+chromium R4, 70 notches of 3px, 16ms apart: 4.0 rows asked, 4 gone; 4 input, 0 of them without another number, 1 change, off the middle by 0px
+chromium FAILS R4, 104 notches of 2px, 60ms apart: 4.0 rows asked, 0 gone; 0 input, 0 of them without another number, 0 change, off the middle by nothingpx
+chromium FAILS R4, 26 notches of 8px, 120ms apart: 4.0 rows asked, 0 gone; 0 input, 0 of them without another number, 0 change, off the middle by nothingpx
+chromium R4, 12 notches of 20px, 250ms apart: 4.6 rows asked, 0 gone; 0 input, 0 of them without another number, 0 change, off the middle by nothingpx
+chromium FAILS R4, 6 notches of 20px, 700ms apart: 2.3 rows asked, 0 gone; 0 input, 0 of them without another number, 0 change, off the middle by nothingpx
+chromium R4, 6 notches of 40px, 700ms apart: 4.6 rows asked, 6 gone; 6 input, 0 of them without another number, 6 change, off the middle by 0 0 0 0 0 0px
+chromium FAILS R4, 6 notches of -20px, 700ms apart: -2.3 rows asked, 0 gone; 0 input, 0 of them without another number, 0 change, off the middle by nothingpx
+chromium version: 158.0.8127.18
+chromium R5, a finger that rests 700ms: from 1635.0px to 1635.0px in 41 frames, off the middle by -23px, 0 change
+chromium R5, a finger that rests 700ms, after it left: 72.5, 0 input, 0 of them without another number, 1 change, off the middle by 0px
+chromium FAILS R5, a finger that stops a fling: from 1819.0px to 1560.0px in 42 frames, off the middle by 0px, 1 change
+chromium R5, a finger that stops a fling, after it left: 75.5, 1 input, 0 of them without another number, 1 change, off the middle by 0px
+chromium FAILS R5, a finger that stops a key's way: from 2358.0px to 3120.0px in 42 frames, off the middle by 0px, 0 change
+chromium R5, a finger that stops a key's way, after it left: 93.0
+chromium version: 158.0.8127.18
+chromium R6, reduced motion, a wheel of 70px: rests on 72.5, the last step is one frame of -1.0px; 1 input, 0 of them without another number, 1 change, off the middle by 0px
+chromium R6, reduced motion, a fling: rests on 74.0, the last step is one frame of 1.0px; 4 input, 0 of them without another number, 1 change, off the middle by 0px

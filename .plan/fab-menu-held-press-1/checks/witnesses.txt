@@ -1,0 +1,157 @@
+The implementer's runs for #1305 r0 and #1306 r0, 2026-12-30, in the development container, with other sessions' browsers running.
+The load was 54 on 12 cores at the end. "Old rows" is the test file of 17d0a7bf4. "New rows" is this unit's. "Repair" is this unit's useOpenPart.ts.
+From packages/material-x: MX_TEST_ENGINES=<engine> aube exec -- vitest run -c vitest.config.ts --silent=false --project 'browser*' tests/fab-menu/fab-menu.browser.test.ts [-t <title>]
+The errors of a run are listed once each.
+
+## 1. #1305 property 1, the new row, 20 times in a run
+witness x20
+      Tests  20 passed | 214 skipped (234)
+
+
+witness x20 chromium
+      Tests  20 passed | 214 skipped (234)
+
+
+witness x20, no repair
+      Tests  20 failed | 214 skipped (234)
+   × should move the elevation from the pressed one when the release of a held press opens it (#1305) 0 2263ms
+   × should move the elevation from the pressed one when the release of a held press opens it (#1305) 1 1258ms
+   × should move the elevation from the pressed one when the release of a held press opens it (#1305) 2 791ms
+   × should move the elevation from the pressed one when the release of a held press opens it (#1305) 3 479ms
+   × should move the elevation from the pressed one when the release of a held press opens it (#1305) 4 669ms
+   × should move the elevation from the pressed one when the release of a held press opens it (#1305) 5 1269ms
+   × should move the elevation from the pressed one when the release of a held press opens it (#1305) 6 978ms
+   × should move the elevation from the pressed one when the release of a held press opens it (#1305) 7 1264ms
+   × should move the elevation from the pressed one when the release of a held press opens it (#1305) 8 577ms
+   × should move the elevation from the pressed one when the release of a held press opens it (#1305) 9 577ms
+   × should move the elevation from the pressed one when the release of a held press opens it (#1305) 10 1026ms
+   × should move the elevation from the pressed one when the release of a held press opens it (#1305) 11 1065ms
+   × should move the elevation from the pressed one when the release of a held press opens it (#1305) 12 1265ms
+   × should move the elevation from the pressed one when the release of a held press opens it (#1305) 13 899ms
+   × should move the elevation from the pressed one when the release of a held press opens it (#1305) 14 747ms
+   × should move the elevation from the pressed one when the release of a held press opens it (#1305) 15 926ms
+   × should move the elevation from the pressed one when the release of a held press opens it (#1305) 16 715ms
+   × should move the elevation from the pressed one when the release of a held press opens it (#1305) 17 608ms
+   × should move the elevation from the pressed one when the release of a held press opens it (#1305) 18 505ms
+   × should move the elevation from the pressed one when the release of a held press opens it (#1305) 19 663ms
+   AssertionError: expected { pressed: 6, motion: [], open: true } to deeply equal { pressed: 6, motion: [ 6, 8 ], …(1) }
+
+## 2. #1305 property 2, WebKit, new rows on opening, with the release (or the pointer's leaving) delayed by 0, 300, 400, 600 and 800 ms
+(../probes/release-delayed.patch.txt)
+### With the repair
+      Tests  20 passed | 227 skipped (247)
+### Without it. The titles don't name the delay. 8 is the number of the rows of "the pointer arrives and the press follows" with 300 to 800 ms
+       × should have no step in the size and shape of a large button when the pointer arrives and the press follows 2238ms
+       × should have no step in the size and shape of a regular button when the pointer arrives and the press follows 1828ms
+       × should have no step in the size and shape of a large button when the pointer arrives and the press follows 2169ms
+       × should have no step in the size and shape of a regular button when the pointer arrives and the press follows 2073ms
+       × should have no step in the size and shape of a large button when the pointer arrives and the press follows 2090ms
+       × should have no step in the size and shape of a regular button when the pointer arrives and the press follows 1949ms
+       × should have no step in the size and shape of a large button when the pointer arrives and the press follows 2375ms
+       × should have no step in the size and shape of a regular button when the pointer arrives and the press follows 2574ms
+AssertionError: expected [ true, false ] to deeply equal [ true, true ]
+      Tests  8 failed | 12 passed | 227 skipped (247)
+
+## 3. #1305 property 3: the rows of the scrolling are in the runs of the whole file, part 6
+
+## 4. #1306 property 1, WebKit, all with the repair of #1305
+### No frame for 1.5 s from 0, 15, 30, 45, 60, 80, 100 and 130 ms before the last input (../probes/frames-withheld.patch.txt)
+withheld, new rows
+      Tests  64 passed | 207 skipped (271)
+
+
+withheld, old rows
+      Tests  3 failed | 61 passed | 206 skipped (270)
+   × should have no step in the size and shape of a large button when the pointer leaves after the press 4186ms
+   × should have no step in the size and shape of a regular button when the pointer leaves after the press 3403ms
+   × should have no step in the size and shape of a regular button when the pointer leaves after the press 4185ms
+   AssertionError: expected [ true, false ] to deeply equal [ true, true ]
+   AssertionError: expected [ false, false ] to deeply equal [ false, true ]
+
+### Each transitionrun that reaches the button is 1.5 s late, and the wait starts after it (../probes/events-late.patch.txt)
+late events, old rows
+      Tests  8 failed | 206 skipped (214)
+   × should have no step in the size and shape of a large button when the pointer arrives and the press follows 3784ms
+   × should have no step in the size and shape of a regular button when the pointer arrives and the press follows 2946ms
+   × should have no step in the size and shape of a large button when the pointer leaves after the press 3129ms
+   × should have no step in the size and shape of a regular button when the pointer leaves after the press 3136ms
+   × should have no step in the size and shape of a large button when the pointer arrives and the press follows 3790ms
+   × should have no step in the size and shape of a regular button when the pointer arrives and the press follows 3649ms
+   × should have no step in the size and shape of a large button when the pointer leaves after the press 3507ms
+   × should have no step in the size and shape of a regular button when the pointer leaves after the press 3536ms
+   AssertionError: expected [ true, false ] to deeply equal [ true, true ]
+   AssertionError: expected [ false, false ] to deeply equal [ false, true ]
+
+late events, new rows
+      Tests  8 passed | 207 skipped (215)
+
+
+Control, the wait late and the events on time:
+late wait alone, old rows
+      Tests  8 passed | 206 skipped (214)
+
+
+## 5. #1306 property 2: the size as padding and the corners as border-radius (../probes/size-as-padding.patch.txt)
+mutation 1177 webkit
+      Tests  8 failed | 207 skipped (215)
+   × should have no step in the size and shape of a large button when the pointer arrives and the press follows 696ms
+   × should have no step in the size and shape of a regular button when the pointer arrives and the press follows 357ms
+   × should have no step in the size and shape of a large button when the pointer leaves after the press 420ms
+   × should have no step in the size and shape of a regular button when the pointer leaves after the press 308ms
+   × should have no step in the size and shape of a large button when the pointer arrives and the press follows 453ms
+   × should have no step in the size and shape of a regular button when the pointer arrives and the press follows 585ms
+   × should have no step in the size and shape of a large button when the pointer leaves after the press 659ms
+   × should have no step in the size and shape of a regular button when the pointer leaves after the press 587ms
+   AssertionError: expected { size: false, radius: true, …(2) } to deeply equal { size: true, radius: true, …(2) }
+   AssertionError: expected { size: true, radius: false, …(2) } to deeply equal { size: true, radius: true, …(2) }
+
+mutation 1177 chromium
+      Tests  8 passed | 207 skipped (215)
+
+
+## 6. The committed code
+eight rows 1
+      Tests  8 passed | 207 skipped (215)
+
+
+eight rows 2
+      Tests  8 passed | 207 skipped (215)
+
+
+eight rows 3
+      Tests  8 passed | 207 skipped (215)
+
+
+final file webkit
+      Tests  215 passed (215)
+
+
+final file chromium
+      Tests  215 passed (215)
+
+
+## 7. Not this unit's: an opening during closing, with six items in a window 260px high (../probes/reopen-during-closing.browser.test.ts.txt)
+### Chromium
+PROBE from top closing held true | layer shown true | scroll before 0, after the click 232, at the end 232 of 232
+PROBE from top closing held false | layer shown true | scroll before 0, after the click 232, at the end 232 of 232
+PROBE from end closing held true | layer shown true | scroll before 232, after the click 232, at the end 232 of 232
+PROBE from end closing held false | layer shown true | scroll before 232, after the click 232, at the end 232 of 232
+      Tests  4 passed (4)
+### Firefox
+PROBE from top closing held true | layer shown true | scroll before 0, after the click 232, at the end 232 of 232
+PROBE from top closing held false | layer shown true | scroll before 0, after the click 232, at the end 232 of 232
+PROBE from end closing held true | layer shown true | scroll before 232, after the click 232, at the end 232 of 232
+PROBE from end closing held false | layer shown true | scroll before 232, after the click 232, at the end 232 of 232
+      Tests  4 passed (4)
+### WebKit
+PROBE from top closing held true | layer shown true | scroll before 0, after the click 232, at the end 0 of 232
+PROBE from top closing held false | layer shown true | scroll before 0, after the click 232, at the end 0 of 232
+PROBE from end closing held true | layer shown true | scroll before 0, after the click 232, at the end 0 of 232
+PROBE from end closing held false | layer shown true | scroll before 0, after the click 232, at the end 0 of 232
+      Tests  4 passed (4)
+### WebKit, without this unit's change
+PROBE from top closing held true | layer shown true | scroll before 0, after the click 232, at the end 0 of 232
+PROBE from top closing held false | layer shown true | scroll before 0, after the click 232, at the end 0 of 232
+PROBE from end closing held true | layer shown true | scroll before 0, after the click 232, at the end 0 of 232
+PROBE from end closing held false | layer shown true | scroll before 0, after the click 232, at the end 0 of 232
+      Tests  4 passed (4)

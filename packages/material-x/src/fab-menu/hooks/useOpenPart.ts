@@ -147,14 +147,17 @@ export function useOpenPart(
 
     // An opening during closing finds the layer shown.
     if (!isLayerShown()) {
+      // In WebKit, an element whose ancestor enters the top layer has no earlier
+      // style. The release of a press raises the FAB, and this read starts that
+      // motion while the FAB still has the style of the press.
+      getComputedStyle(fab).getPropertyValue('opacity');
       layer.showPopover();
     }
 
     popover.showPopover();
-    // In WebKit, an element whose ancestor enters the top layer has no earlier
-    // style. The read gives it the closed FAB's, which the opening starts from.
-    // It comes after both popovers, because WebKit drops the scroll position of
-    // a list that enters the top layer after a read.
+    // This read gives the FAB in the top layer the closed one's style, which the
+    // opening starts from. In WebKit, the list has its closing style only by it,
+    // and the opening holds that style's `overflow-anchor`.
     getComputedStyle(fab).getPropertyValue('opacity');
     reflectOpen(true);
     // A scroll position can outlive the close.

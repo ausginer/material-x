@@ -1,0 +1,21 @@
+      Tests  19 failed | 1403 passed | 7 skipped (1429)
+ FAIL  |browser (chromium)| tests/fab-menu/fab-menu.browser.test.ts:388 > mx-fab-menu closing > should stay open with focus on the item when the item's click is canceled by a listener on the document
+ FAIL  |browser (chromium)| tests/fab-menu/fab-menu.browser.test.ts:388 > mx-fab-menu closing > should stay open with focus on the item when the item's click is stopped at the item
+ FAIL  |browser (chromium)| tests/fab-menu/fab-menu.browser.test.ts:455 > mx-fab-menu closing > should stay open by a repeat of the key before the tasks of an item's click that is canceled by a listener on the document
+ FAIL  |browser (chromium)| tests/fab-menu/fab-menu.browser.test.ts:455 > mx-fab-menu closing > should stay open by a repeat of the key before the tasks of an item's click that is stopped at the item
+ FAIL  |browser (chromium)| tests/fab-menu/fab-menu.browser.test.ts:472 > mx-fab-menu closing > should stay open with focus on the item when a keydown listener of the page clicks it at Enter and its click is canceled
+ FAIL  |browser (chromium)| tests/fab-menu/fab-menu.browser.test.ts:508 > mx-fab-menu closing > should close by Enter at the FAB after the tasks of an item's canceled click
+ FAIL  |browser (chromium)| tests/fab-menu/fab-menu.browser.test.ts:508 > mx-fab-menu closing > should close by Space at the FAB after the tasks of an item's canceled click
+ FAIL  |browser (chromium)| tests/fab-menu/fab-menu.browser.test.ts:555 > mx-fab-menu closing > should keep focus on the FAB by Tab before the tasks of an item's canceled click
+ FAIL  |browser (chromium)| tests/fab-menu/fab-menu.browser.test.ts:658 > mx-fab-menu closing > should stay open by a held Enter after an item's click whose listener cancels it and hides it (#1224)
+ FAIL  |browser (chromium)| tests/fab-menu/fab-menu.browser.test.ts:658 > mx-fab-menu closing > should stay open by a held Enter after an item's click whose listener cancels it and makes it inert (#1224)
+ FAIL  |browser (chromium)| tests/fab-menu/fab-menu.browser.test.ts:658 > mx-fab-menu closing > should stay open by a held Enter after an item's click whose listener cancels it and removes it (#1224)
+ FAIL  |browser (chromium)| tests/fab-menu/fab-menu.browser.test.ts:658 > mx-fab-menu closing > should stay open by a held Enter after an item's click whose listener cancels it and removes it in a task (#1224)
+ FAIL  |browser (chromium)| tests/fab-menu/fab-menu.browser.test.ts:674 > mx-fab-menu closing > should stay open by a held Enter when focus leaves the FAB and comes back after the click of a removed item (#1224)
+ FAIL  |browser (chromium)| tests/fab-menu/fab-menu.browser.test.ts:692 > mx-fab-menu closing > should stay open by a held Enter after the click of a removed item, and close by a new press of Enter, when the page stops each keydown (#1224)
+ FAIL  |browser (chromium)| tests/fab-menu/fab-menu.browser.test.ts:692 > mx-fab-menu closing > should stay open by a held Enter after the click of a removed item, and close by a new press of Space, when the page stops each keydown (#1224)
+ FAIL  |browser (chromium)| tests/fab-menu/fab-menu.browser.test.ts:717 > mx-fab-menu closing > should stay open by a held Space whose keydown a listener of the page turns into a removed item's click (#1224)
+ FAIL  |browser (chromium)| tests/fab-menu/fab-menu.browser.test.ts:792 > mx-fab-menu closing > should leave focus where a listener on the item puts it, while it stays open
+ FAIL  |browser (chromium)| tests/menu/menu.browser.test.ts:357 > mx-menu activation and closing > should stay open when a listener cancels the click
+ FAIL  |browser (chromium)| tests/menu/menu.browser.test.ts:372 > mx-menu activation and closing > should stay open when a listener on the item stops the click
+ Test Files  2 failed | 19 passed (21)

@@ -1,0 +1,12 @@
+# "Many quick keys > should follow a turn back in the middle of its way" in Firefox, without a mutation, 2026-12-29
+# 20 ArrowDown and 12 ArrowUp from 40, so 48 and 64 events are due. The machine has 12 cores and had a load of 40 to 57 from other sessions.
+
+## useScrolling.ts of 52271849e and of 0bb5762b1 in turn, that describe alone (what differs from 48 and 64, or nothing)
+before: +   "events": 72, | +   "events": 65, +   "value": 49, | +   "events": 65, +   "value": 50, | right | +   "events": 65, +   "value": 52, | right | right | right | right | +   "events": 65, +   "value": 51, | right
+head:   +   "events": 65, +   "value": 49, | right | +   "events": 65, +   "value": 50, | right | right | +   "events": 65, +   "value": 50, | right | +   "events": 65, +   "value": 49, | +   "events": 65, +   "value": 51, | +   "events": 65, +   "value": 49, | +   "events": 65, +   "value": 49,
+
+## 0bb5762b1, before that: the row alone, 6 runs
+right | 49, 65 events | 50, 66 events | 50, 65 events | 49, 65 events | right
+
+## 0bb5762b1: the whole file, 3 runs
+right | right | 52, 66 events

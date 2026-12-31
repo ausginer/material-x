@@ -1,0 +1,3 @@
+# chromium 158.0.8127.18, headed, one notch of a real wheel each
+without Shift | {"field":43,"log":["input 41","input 42","input 43","change 43"],"plainContainer":2200,"wheels":[[0,120,false],[0,120,false]]} (the container begins at 2080)
+with Shift | {"field":43,"log":["input 43","change 43"],"plainContainer":2080,"wheels":[[0,120,true],[0,120,true],[0,120,true],[0,120,true]]} (the container begins at 2080)

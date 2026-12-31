@@ -1,0 +1,55 @@
+# probes/proof-repair.ts, a real X server's wheel, series of notches. The four runs of a set were made at the same time, so under the same load.
+
+## The final trial beside the field as it is
+chromium, trial    | 20 notches 165ms apart | 60 runs | values 87 x53, 88 x7 | not in the middle 0 | longest pause 255ms, over 100ms in 4 | back up to 0px | events 50 ending change 87 x7, 48 ending change 87 x44, 57 ending change 88, 54 ending change 88, 55 ending change 88, 52 ending change 88 x3, 52 ending change 87 x2, 49 ending change 88
+chromium, as it is | 20 notches 165ms apart | 60 runs | values 87 x52, 88 x8 | not in the middle 0 | longest pause 252ms, over 100ms in 6 | back up to 0px | events 48 ending change 87 x44, 51 ending change 88 x2, 52 ending change 87 x3, 54 ending change 88, 52 ending change 88 x3, 50 ending change 87 x5, 56 ending change 88, 55 ending change 88
+firefox, trial     | 20 notches 165ms apart | 60 runs | values 89 x55, 90 x5 | not in the middle 0 | longest pause 247ms, over 100ms in 10 | back up to 0px | events 49 ending change 89, 50 ending change 89 x48, 52 ending change 89 x4, 48 ending change 89 x2, 51 ending change 90 x4, 52 ending change 90
+firefox, as it is  | 20 notches 165ms apart | 60 runs | values 89 x52, 90 x8 | not in the middle 0 | longest pause 263ms, over 100ms in 14 | back up to 0px | events 52 ending change 90 x2, 50 ending change 89 x47, 51 ending change 90 x6, 48 ending change 89 x5
+
+## A first form of the trial, which went on from the browser's place after every notch, beside the field as it is
+chromium, trial    | 20 notches 165ms apart | 60 runs | values 87 x58, 88 x2 | not in the middle 0 | longest pause 253ms, over 100ms in 7 | back up to 0px | events 56 ending change 87 x2, 54 ending change 87 x2, 52 ending change 87 x4, 51 ending change 87 x2, 48 ending change 87 x38, 55 ending change 87 x2, 49 ending change 87, 50 ending change 88, 58 ending change 87, 50 ending change 87 x5, 53 ending change 87, 57 ending change 88
+chromium, as it is | 20 notches 165ms apart | 60 runs | values 87 x51, 88 x9 | not in the middle 0 | longest pause 251ms, over 100ms in 7 | back up to 0px | events 55 ending change 88, 53 ending change 88 x2, 51 ending change 88, 52 ending change 87 x5, 48 ending change 87 x39, 56 ending change 88 x2, 52 ending change 88, 51 ending change 87, 58 ending change 88, 50 ending change 87 x6, 50 ending change 88
+firefox, trial     | 20 notches 165ms apart | 60 runs | values 87 x9, 89 x48, 90 x3 | not in the middle 0 | longest pause 265ms, over 100ms in 11 | back up to 0px | events 44 ending change 90, 50 ending change 89 x46, 48 ending change 87 x4, 52 ending change 90 x2, 52 ending change 87 x2, 50 ending change 87 x3, 49 ending change 89, 52 ending change 89
+firefox, as it is  | 20 notches 165ms apart | 60 runs | values 89 x54, 90 x6 | not in the middle 0 | longest pause 253ms, over 100ms in 7 | back up to 0px | events 50 ending change 89 x49, 51 ending change 90 x4, 52 ending change 90 x2, 52 ending change 89 x2, 48 ending change 89 x3
+
+## Two notches, the final trial
+chromium | two notches 250ms apart | 20 runs | values 46 x20 | not in the middle 0 | longest pause 63ms, over 100ms in 0 | back up to 0px | events 9 ending change 46 x2, 7 ending change 46 x18
+chromium | two notches 440ms apart | 20 runs | values 46 x20 | not in the middle 0 | longest pause 184ms, over 100ms in 20 | back up to 0px | events 7 ending change 46 x20
+firefox | two notches 250ms apart | 20 runs | values 46 x20 | not in the middle 0 | longest pause 79ms, over 100ms in 0 | back up to 0px | events 9 ending change 46 x10, 7 ending change 46 x10
+firefox | two notches 440ms apart | 20 runs | values 46 x20 | not in the middle 0 | longest pause 76ms, over 100ms in 0 | back up to 0px | events 7 ending change 46 x20
+
+## One notch under a zoom and a transform with PLAYWRIGHT_WHEEL=1, the field as it is
+# chromium 158.0.8127.18, as-it-is
+one notch, neither | 3 runs | values 43 x3 | not in the middle 0 | longest pause 247ms, over 100ms in 3 | back up to 0px | events input 42, input 43, change 43 x3
+one notch, zoom:0.5 | 3 runs | values 47 x3 | not in the middle 0 | longest pause 249ms, over 100ms in 3 | back up to 0px | events input 45, input 47, change 47 x3
+one notch, zoom:0.8 | 3 runs | values 46 x3 | not in the middle 0 | longest pause 251ms, over 100ms in 3 | back up to 0px | events input 43, input 46, change 46 x3
+one notch, zoom:1.5 | 3 runs | values 43 x3 | not in the middle 0 | longest pause 32ms, over 100ms in 0 | back up to 0px | events input 42, input 43, change 43 x3
+one notch, zoom:2 | 3 runs | values 43 x3 | not in the middle 0 | longest pause 249ms, over 100ms in 3 | back up to 0px | events input 41, input 43, change 43 x3
+one notch, transform:scale(0.5);transform-origin:0 0 | 3 runs | values 43 x3 | not in the middle 0 | longest pause 250ms, over 100ms in 3 | back up to 0px | events input 42, input 43, change 43 x3
+one notch, transform:scale(2);transform-origin:0 0 | 3 runs | values 43 x3 | not in the middle 0 | longest pause 249ms, over 100ms in 3 | back up to 0px | events input 42, input 43, change 43 x3
+# firefox 159.0, as-it-is
+one notch, neither | 3 runs | values 43 x3 | not in the middle 0 | longest pause 248ms, over 100ms in 3 | back up to 0px | events input 42, input 43, change 43 x3
+one notch, zoom:0.5 | 3 runs | values 45 x3 | not in the middle 0 | longest pause 248ms, over 100ms in 3 | back up to 0px | events input 45, change 45 x3
+one notch, zoom:0.8 | 3 runs | values 43 x3 | not in the middle 0 | longest pause 248ms, over 100ms in 3 | back up to 0px | events input 43, change 43 x3
+one notch, zoom:1.5 | 3 runs | values 43 x3 | not in the middle 0 | longest pause 247ms, over 100ms in 3 | back up to 0px | events input 42, input 43, change 43 x3
+one notch, zoom:2 | 3 runs | values 43 x3 | not in the middle 0 | longest pause 247ms, over 100ms in 3 | back up to 0px | events input 41, input 43, change 43 x3
+one notch, transform:scale(0.5);transform-origin:0 0 | 3 runs | values 43 x3 | not in the middle 0 | longest pause 247ms, over 100ms in 3 | back up to 0px | events input 42, input 43, change 43 x3
+one notch, transform:scale(2);transform-origin:0 0 | 3 runs | values 43 x3 | not in the middle 0 | longest pause 249ms, over 100ms in 3 | back up to 0px | events input 42, input 43, change 43 x3
+
+## The same, the final trial
+# chromium 158.0.8127.18, trial
+one notch, neither | 3 runs | values 43 x3 | not in the middle 0 | longest pause 248ms, over 100ms in 3 | back up to 0px | events input 42, input 43, change 43 x3
+one notch, zoom:0.5 | 3 runs | values 45 x3 | not in the middle 0 | longest pause 247ms, over 100ms in 3 | back up to 0px | events input 45, change 45 x3
+one notch, zoom:0.8 | 3 runs | values 43 x3 | not in the middle 0 | longest pause 249ms, over 100ms in 3 | back up to 0px | events input 43, change 43 x3
+one notch, zoom:1.5 | 3 runs | values 42 x3 | not in the middle 0 | longest pause 251ms, over 100ms in 3 | back up to 0px | events input 42, change 42 x3
+one notch, zoom:2 | 3 runs | values 42 x3 | not in the middle 0 | longest pause 247ms, over 100ms in 3 | back up to 0px | events input 41, input 42, change 42 x3
+one notch, transform:scale(0.5);transform-origin:0 0 | 3 runs | values 43 x3 | not in the middle 0 | longest pause 247ms, over 100ms in 3 | back up to 0px | events input 42, input 43, change 43 x3
+one notch, transform:scale(2);transform-origin:0 0 | 3 runs | values 43 x3 | not in the middle 0 | longest pause 249ms, over 100ms in 3 | back up to 0px | events input 42, input 43, change 43 x3
+# firefox 159.0, trial
+one notch, neither | 3 runs | values 43 x3 | not in the middle 0 | longest pause 248ms, over 100ms in 3 | back up to 0px | events input 42, input 43, change 43 x3
+one notch, zoom:0.5 | 3 runs | values 45 x3 | not in the middle 0 | longest pause 248ms, over 100ms in 3 | back up to 0px | events input 45, change 45 x3
+one notch, zoom:0.8 | 3 runs | values 43 x3 | not in the middle 0 | longest pause 248ms, over 100ms in 3 | back up to 0px | events input 43, change 43 x3
+one notch, zoom:1.5 | 3 runs | values 42 x3 | not in the middle 0 | longest pause 249ms, over 100ms in 3 | back up to 0px | events input 42, change 42 x3
+one notch, zoom:2 | 3 runs | values 42 x3 | not in the middle 0 | longest pause 248ms, over 100ms in 3 | back up to 0px | events input 41, input 42, change 42 x3
+one notch, transform:scale(0.5);transform-origin:0 0 | 3 runs | values 43 x3 | not in the middle 0 | longest pause 249ms, over 100ms in 3 | back up to 0px | events input 42, input 43, change 43 x3
+one notch, transform:scale(2);transform-origin:0 0 | 3 runs | values 43 x3 | not in the middle 0 | longest pause 255ms, over 100ms in 3 | back up to 0px | events input 42, input 43, change 43 x3
