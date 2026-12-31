@@ -75,7 +75,7 @@ gh workflow run release.yml --ref main -f tag=@ydinjs/<name>@<version>
 
 3. **The build:** `aube ci`, then the package and its dependencies through nx.
 4. **The size:** the package's `size` script, if it has one. A row over its ceiling fails the release.
-5. **The pack:** `aube pack`, with no lifecycle scripts.
+5. **The pack:** `npm pack --ignore-scripts`, so no lifecycle script runs (`repo:RD-100` property 2).
 6. **The tarball:**
    - it holds `package.json`, `README.md`, `LICENSE` and `CHANGELOG.md`;
    - every other file matches an entry of the manifest's `files`;

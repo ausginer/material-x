@@ -70,6 +70,7 @@ Note: `[Docs]` tag is for those requirements that cannot be fixed and considered
 ### Missing requirements
 
 - **An `aria-label` on the host also names the host's own node,** so some assistive technology may meet the name twice ([#148](https://github.com/ausginer/material-x/issues/148)). It is so for every component of the package that copies the attribute to an element of its shadow tree, `mx-tabs` included. `[Docs]`
+- **A page that colors the content of an `mx-link-button` does it inside `@media (forced-colors: none)`.** Otherwise Chromium's forced colors draw that content of a disabled link button as plain text, and not in `GrayText` ([`repo:RD-267`](../../.plan/decisions/RD-267.md)). `[Docs]`
 
 ## Button Group
 
@@ -101,6 +102,25 @@ Note: `[Docs]` tag is for those requirements that cannot be fixed and considered
 - A link card without `href` has no link role and is no tab stop, as an `<a>` without `href`. `[Docs]`
 - Whether an `mx-card` that scrolls its content is a tab stop is the browser's choice: it is in Firefox, in Chromium only when Tab reaches nothing inside it, and not in WebKit. With `tabindex="0"`, a role and a name, it is a named tab stop in each. `[Docs]`
 
+## Carousel
+
+### Fulfilled requirements
+
+- `mx-carousel` has the `list` role and each item the `listitem` role, through their internals. `mx-carousel-button-item` renders a native `<button>` and `mx-carousel-link-item` a native `<a>` as `.host`, named by the item's content and label, also when the label has faded in a small item (`src/carousel/carousel.ts`, `src/carousel/CarouselItemCore.ts`, [`repo:RD-222`](../../.plan/decisions/RD-222.md); `tests/carousel/carousel-focus.browser.test.ts`).
+- The items that take focus are one tab stop. `ArrowLeft` and `ArrowRight` move between them, mirrored in right-to-left text, and stop at the ends, and `Home` and `End` reach the first and the last. In `full-screen`, `ArrowUp` and `ArrowDown` move instead. A plain, disabled or hidden item is skipped (`src/carousel/hooks/useItemFocus.ts`).
+- The item that the keyboard focuses is brought to the large width. A press moves nothing.
+- With no item that takes focus, the carousel is the tab stop, by a default `tabindex` that the page's own replaces, and the browser's keys scroll it.
+- Under reduced motion, every item keeps the large width, and a change of the items or a press moves nothing (`tests/carousel/carousel-layout.browser.test.ts`, `tests/carousel/carousel-press.browser.test.ts`).
+- In forced colors, each item has an edge, in `GrayText` when it is disabled (`src/carousel/styles/item/main.styles.css`; `tests/carousel/carousel.spec.browser.test.ts`).
+
+### Missing requirements
+
+- **The page names the carousel,** with `aria-label` or `aria-labelledby`. `[Docs]`
+- **The page gives buttons for the previous and the next item,** for a visitor who can't scroll the carousel. `[Docs]`
+- **A page that removes the focused item moves the focus first.** The carousel moves it nowhere. `[Docs]`
+- In Firefox, the carousel is a tab stop before its items, as every scroll container is there. `[Docs]`
+- **A page that colors the content of an `mx-carousel-link-item` does it inside `@media (forced-colors: none)`.** Otherwise Chromium's forced colors draw that content of a disabled item as plain text, and not in `GrayText` ([`repo:RD-267`](../../.plan/decisions/RD-267.md)). `[Docs]`
+
 ## Checkbox
 
 ### Fulfilled requirements
@@ -123,7 +143,7 @@ Note: `[Docs]` tag is for those requirements that cannot be fixed and considered
 - `mx-filter-chip` is a toggle button: `aria-pressed` follows `selected`. It is controlled: activation fires `click`, then `input`, then `change`, and changes no state. Its checkmark isn't exposed (`src/chip/filter-chip.ts`).
 - `mx-input-chip` has two native `<button>`s: the primary button, named by the label, and the remove button, named by `removelabel`. Each draws its own focus indicator. A press on the remove button, or `Backspace` or `Delete` on either button, fires `remove`. With `removeonly`, the remove button is the only one that is exposed and takes focus (`src/chip/input-chip.ts`, `src/chip/input-chip.tpl.html`).
 - `mx-chip-set` has the `toolbar` role through its internals and is one tab stop. `ArrowLeft` and `ArrowRight` move through its chips' buttons, mirrored in right-to-left text, and wrap, and `Home` and `End` reach the first and the last chip. A disabled or hidden chip is skipped. Moving focus selects nothing (`src/chip/chip-set.ts`; `tests/chip/chip-set.browser.test.ts`).
-- When the page answers `remove` by removing the chip that has focus, the set focuses the next chip, or the previous one after the last.
+- When the page answers `remove` by removing the chip that has focus, the set focuses the next chip that can take focus, or the previous one after the last (`src/chip/hooks/useRemovedFocus.ts`).
 - `disabled` sets the native `disabled` of the chip's buttons.
 - A name or a description that the page gives a chip, by `aria-label`, `aria-labelledby` or `aria-describedby` or by the two element properties, reaches the chip's button, as in the Button section. So does the text of a tooltip around it. In an input chip, that is the primary button, and the remove button has none of them. With `removeonly`, the description is the remove button's, and `removelabel` alone names it (`src/chip/ChipCore.ts`, `src/chip/hooks/useButtonARIA.ts`, `src/core/utils/useARIAReferences.ts`; `tests/core/utils/useARIAReferences.browser.test.ts`, `tests/chip/chip.browser.test.ts`).
 
@@ -150,7 +170,7 @@ Note: `[Docs]` tag is for those requirements that cannot be fixed and considered
 - **`aria-labelledby` and `aria-describedby` on the host don't reach the dialog** (`repo:RD-151` property 12). `[Docs]`
 - **The initial focus doesn't look inside a slotted element,** not for `autofocus` either. The page focuses a field of a slotted form itself, after `showModal()`. `[Docs]`
 - **A long text in which nothing takes focus needs `tabindex="0"`,** which the page sets. Tab doesn't stop at a scroller in Safari's engine, so the keyboard doesn't reach the text there without it. `[Docs]`
-- **A dialog that the page moves or removes while it is open closes, and focus may not return to the element that had it.** A page that needs the focus back calls `close()` first. A dialog that `moveBefore()` moves stays open where the browser keeps it modal, as Chrome does (`src/core/utils/useCloseOnRemoval.ts`). `[Docs]`
+- **A dialog that the page moves or removes while it is open closes, and focus may not return to the element that had it.** A page that needs the focus back calls `close()` first. A dialog that `moveBefore()` moves stays open where the browser keeps it modal, as Chrome does (`src/core/utils/useDialogLayer.ts`). `[Docs]`
 - **The browser can close the dialog on an Escape whose `cancel` the page can't prevent.** `[Docs]`
 - Before Safari 27.3, Escape in an open menu or select closes the dialog around it too, and a click on the scrim doesn't close a dialog with `closedby="any"` ([#787](https://github.com/ausginer/material-x/issues/787)). `[Docs]`
 - axe reports an alert dialog as unnamed, because it doesn't read the headline through the slot. Chromium's own tree has the name (`tests/axe.browser.test.ts`).
@@ -181,6 +201,22 @@ Note: `[Docs]` tag is for those requirements that cannot be fixed and considered
 ### Missing requirements
 
 - **A FAB with nothing in its default slot needs an `aria-label`.** Without it, only an `aria-labelledby` on the host, or an icon that has a name, such as an `mx-icon` with `role="img"` and `aria-label`, names the FAB. `[Docs]`
+
+## FAB menu
+
+### Fulfilled requirements
+
+- The FAB is one button, which turns into the close button while the FAB menu is open. Its `aria-expanded` says whether it is. It takes the host's `aria-label`, `aria-labelledby` and `aria-describedby`, and a tooltip's text (`src/fab-menu/fab-menu.ts`, `src/fab-menu/fab-menu.tpl.html`, [`repo:RD-196`](../../.plan/decisions/RD-196.md); `tests/fab-menu/fab-menu-a11y.browser.test.ts`).
+- Each `mx-fab-menu-item` renders a native `<button>` as `.host`, named by its label (`src/fab-menu/fab-menu-item.ts`).
+- Opening keeps focus on the FAB. `Tab` then goes through the items from the top, and an item that takes focus from the keyboard is scrolled clear of the button. No arrow key moves focus (`src/fab-menu/hooks/useRevealedFocus.ts`; `tests/fab-menu/fab-menu.browser.test.ts`).
+- A press on the FAB, `Escape`, a press outside, `Tab` out of the FAB menu and an item's activation close it. An item with `keepopen` leaves it open. Focus that was in an item returns to the FAB at once, and no closing item takes focus or is in the accessibility tree. The FAB menu closes before the page's listeners on the item run, so focus returns to the FAB after a modal dialog that such a listener opens ([`repo:RD-280`](../../.plan/decisions/RD-280.md)).
+- Under `prefers-reduced-motion: reduce`, the opening and the closing fade and move nothing.
+- In forced colors, each item has an edge (`src/fab-menu/styles/item/main.styles.css`; `tests/fab-menu/fab-menu.visual.browser.test.ts`).
+
+### Missing requirements
+
+- **The page names the FAB menu,** with `aria-label` or `aria-labelledby`. `[Docs]`
+- **A page that opens a dialog in another way while focus is in an item,** or in the `click` listener of an item with `keepopen`, calls `focus()` on the FAB menu at the dialog's `close` event. Otherwise focus is lost after the dialog (`repo:RD-280` property 7). `[Docs]`
 
 ## Icon
 
@@ -265,12 +301,13 @@ Note: `[Docs]` tag is for those requirements that cannot be fixed and considered
 
 - `mx-menu` has the `menu` role and each `mx-menu-item` the `menuitem` role, through their internals, and a `role` that the page sets on the menu stands. An item is named by all its text: its label, then its supporting text and its `trail` text, such as a shortcut. A disabled item is `aria-disabled` and still takes focus, so that a screen reader finds it (`src/menu/menu.ts`, `src/menu/menu-item.ts`, [`repo:RD-91`](../../.plan/decisions/RD-91.md); `tests/menu/menu-a11y.browser.test.ts`).
 - Opening focuses the first item. `ArrowDown` and `ArrowUp` move through the items and wrap, `Home` and `End` reach the first and the last, and a typed character moves to the next item whose label starts with the typed text. `Enter` and `Space` activate the focused item (`tests/menu/menu.browser.test.ts`).
-- The menu closes on an activation, unless the page prevents it, and on `Escape`, and focus returns to the element that had it. `Tab` moves focus on and closes the menu once focus leaves it ([`repo:RD-188`](../../.plan/decisions/RD-188.md)).
+- The menu closes on an activation, unless the item has `keepopen`, and on `Escape`, and focus returns to the element that had it. On an activation, both happen before the page's listeners on the item run, so focus returns to that element after a modal dialog that such a listener opens too ([`repo:RD-280`](../../.plan/decisions/RD-280.md); `tests/menu/menu-closing.browser.test.ts`). `Tab` moves focus on and closes the menu once focus leaves it ([`repo:RD-188`](../../.plan/decisions/RD-188.md)).
 - In forced colors, the menu's surface has an edge, and a disabled item is drawn in `GrayText`.
 
 ### Missing requirements
 
 - **The page names the menu,** with `aria-label` or `aria-labelledby`. `[Docs]`
+- **A page that opens a dialog in another way while focus is in the menu,** or in the `click` listener of an item with `keepopen`, calls `hidePopover()` on the menu first. Otherwise focus is lost after the dialog, except with `popover="manual"`, where the menu stays open (`repo:RD-280` property 7). `[Docs]`
 - Before Safari 27.3, Escape in a menu inside an open dialog closes the dialog too ([#787](https://github.com/ausginer/material-x/issues/787)). `[Docs]`
 
 ## Navigation
@@ -330,6 +367,28 @@ Reviewed 2026-11-06, with the production package. Tests: `packages/drag/tests/fo
 
 These three gaps share one root cause and one intended fix: a grouping component (`mx-radio-group`) owning the wrapper role, accessible name, roving tabindex, and single-selection logic. `src/radio/spec-consistency.md` records this as a deliberate deferral, not a defect in `mx-radio` itself. Until it exists, the obligation sits with the host application and is documented in `src/radio/radio.mdx`.
 
+## Scroll Field
+
+### Fulfilled requirements
+
+- `mx-scroll-field` has one accessible control in each mode: a native `<input type="range">` while its number is scrolled, and a native `<input>` for text while it is typed. The other one is `hidden`. The control is the focus target and the one tab stop, and the scroll container with the numbers is `aria-hidden` (`src/scroll-field/scroll-field.tpl.html`, `src/scroll-field/hooks/useTyping.ts`, [`repo:RD-225`](../../.plan/decisions/RD-225.md)).
+- The range reports its own value and bounds. Its keys are the field's own, because the number below is the higher one: `ArrowDown` and `ArrowRight` go to the next number in both text directions, and `Enter` or `Space` opens a typing (`src/scroll-field/range.ts`). An assistive technology's adjustment of the range fires `input` and `change`.
+- The name comes from the first of these that is present: the host's `aria-labelledby`, the host's `aria-label`, a `<label>`. The host's `aria-describedby` describes the control. Both controls take them (`src/scroll-field/scroll-field.ts`).
+- The host's other `aria-*` attributes are mirrored to both controls by `useARIA`, except `aria-valuenow`, `aria-valuemin` and `aria-valuemax`. `aria-valuetext` goes to the range alone.
+- `error` gives both controls `aria-invalid="true"`. In forced colors, a typed field with an error has a dashed edge.
+- `disabled`, the host's own or a `<fieldset>`'s, sets both controls' native `disabled`, and the scroll container is `inert`.
+- Escape takes back a typing that a key opened, and leaves a dialog around the field open.
+- A press on the number above or below has a target 48px high, which reaches outside the field.
+- With `prefers-reduced-motion`, the field goes to its number and draws its size at once.
+- `tests/scroll-field` reads the names, the keys, the tab stop, the events, the typing and Chromium's own tree through CDP. `tests/axe.browser.test.ts` runs axe on both modes.
+
+### Missing requirements
+
+- **An `aria-label` or an `aria-labelledby` on the host also names the host's own node,** as in the slider ([#148](https://github.com/ausginer/material-x/issues/148)). A `<label>` doesn't. `[Docs]`
+- A unit is the page's, in the name or in `aria-valuetext`, which the page writes again at each `input`. `[Docs]`
+- `error` draws nothing while the number is scrolled, and the field draws no message. The page writes it. `[Docs]`
+- The field wasn't read with a screen reader.
+
 ## Search
 
 ### Fulfilled requirements
@@ -362,6 +421,28 @@ These three gaps share one root cause and one intended fix: a grouping component
 - **The listbox has no name,** because Chromium reads a listbox's name as part of the combobox's value while the menu is open (`repo:RD-72` property 6). `[Docs]`
 - `required` doesn't block submission, because validation is the page's, through `setCustomValidity`. `[Docs]`
 - Before Safari 27.3, Escape in an open select inside an open dialog closes the dialog too ([#787](https://github.com/ausginer/material-x/issues/787)). `[Docs]`
+
+## Side Sheet
+
+### Fulfilled requirements
+
+- `mx-side-sheet` renders a native `<dialog>`, whose role is `dialog` in both variants. The slotted headline names it, and an `aria-label` on the host names it instead. The modal sheet makes the page outside it inert, and the standard sheet leaves the page interactive (`src/side-sheet/side-sheet.ts`, [`repo:RD-221`](../../.plan/decisions/RD-221.md); `tests/side-sheet/side-sheet.browser.test.ts`).
+- Opening focuses the first slotted element with `autofocus`, else the first slotted element that takes focus, else the dialog. `show({ initial: true })`, for a sheet that is open from the page's load, moves no focus. At the close, and not at the end of the motion, focus returns to the element that had it when the sheet opened. When a standard sheet closes with focus outside it, focus stays there.
+- A change of an open sheet between the two variants keeps focus in the sheet, and a person who types in a text field goes on typing, with the caret and the selection. When the element can't take focus again, the dialog has it, and no control does. Focus that was on the page moves to the modal sheet's dialog (`src/core/utils/useDialogLayer.ts`; `tests/side-sheet/side-sheet-change.browser.test.ts`).
+- From the close on, nothing in the sheet is in the accessibility tree or takes focus, also while the sheet is still drawn.
+- Under reduced motion, the opening and the closing take no time, and the scrim's fade keeps its time.
+- In forced colors, the modal sheet and a detached one have an edge, which gives way to the browser's focus ring while the dialog has the keyboard's focus (`src/side-sheet/styles/main.styles.css`; `tests/side-sheet/side-sheet.spec.browser.test.ts`).
+
+### Missing requirements
+
+- **The page gives the sheet its close button,** with a name, and closes the sheet at its press. `[Docs]`
+- **A sheet without a headline needs an `aria-label`** on the host. `aria-labelledby` and `aria-describedby` on the host don't reach the dialog. `[Docs]`
+- **The initial focus doesn't look inside a slotted element,** not for `autofocus` either. The page focuses a field of a slotted form itself, after it opens the sheet. `[Docs]`
+- **When a sheet that was open from the load closes with focus in it, the page moves the focus itself,** because nothing had it before the sheet opened. `[Docs]`
+- **A long text in which nothing takes focus needs `tabindex="0"`,** which the page sets. Tab doesn't stop at a scroller in Safari's engine, so the keyboard doesn't reach the text there without it. `[Docs]`
+- **A page that moves or removes an open modal sheet closes it first,** so that focus returns. `[Docs]`
+- **The browser can close the modal sheet on an Escape whose `cancel` the page can't prevent.** `[Docs]`
+- Before Safari 27.3, Escape in an open menu or select closes the modal sheet around it too, and a click on the scrim doesn't close the sheet ([#787](https://github.com/ausginer/material-x/issues/787)). `[Docs]`
 
 ## Slider
 
@@ -443,6 +524,7 @@ These three gaps share one root cause and one intended fix: a grouping component
 
 - **The page names the set,** and gives a tab that shows only an icon an `aria-label`. `[Docs]`
 - **A panel without a focusable element is no tab stop** unless the page gives it `tabindex="0"`. `[Docs]`
+- **In WebKit, a tab in the shadow tree of a page's own element doesn't name a panel that the page passes on.** The element's author gives the panel an `aria-label` (`repo:RD-126` property 12). `[Docs]`
 - An `aria-label` on `mx-tabs` or on a tab also names the host's own node. A tab's is between the tab list and the tab, which axe reports ([#148](https://github.com/ausginer/material-x/issues/148); `tests/axe.browser.test.ts`).
 
 ## Text Field
@@ -494,6 +576,9 @@ These three gaps share one root cause and one intended fix: a grouping component
 - **A tooltip around a split button also shows on focus of the trailing button,** where its text isn't read (`repo:RD-223`). `[Docs]`
 - **A page's own anchor of `display: contents` doesn't show the tooltip on focus,** only on hover and a long press (`repo:RD-155` property 12). `[Docs]`
 - **In WebKit, an empty `aria-describedby` written over the tooltip's text changes nothing.** An empty list in `ariaDescribedByElements` takes the text off the anchor in every engine (`repo:RD-155` property 12). `[Docs]`
+- **A tooltip's text in the shadow tree of a page's own element doesn't describe an anchor that the page passes on into it,** because an element can't refer to one of a shadow tree that it isn't in. The element's author passes the text on from the page too, or writes an `aria-description` on the anchor (`repo:RD-155` property 12). `[Docs]`
+- **A tooltip's text that is in no element doesn't describe an anchor that the page passes on together with it,** because an anchor can refer to an element and not to a text. The page puts the text into an element, such as a `<span>` (`repo:RD-155` property 12). `[Docs]`
+- **An action of a rich tooltip that opens a dialog calls `close()` on the tooltip first.** Otherwise focus is lost after the dialog (`repo:RD-280` property 8). `[Docs]`
 - **A rich tooltip's actions aren't part of the description.** They are reached by Tab. `[Docs]`
 - In an engine without `popover="hint"`, such as Safari before 27.3, Escape and a press outside don't close a transient tooltip, and two can be open together (`repo:RD-155` property 12). `[Docs]`
 
