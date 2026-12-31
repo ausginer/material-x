@@ -57,6 +57,8 @@ Convert `accessibility.md` requirements into browser tests where the browser exp
 
 `tests/support/browser-setup.ts` is the shared setup (cleanup via `document.body.replaceChildren()`, fixed light scheme, canonical background/font, disabled animations/transitions). Tests MUST NOT depend on network, current time, random IDs, system fonts, or machine-specific data. Use deterministic fixture content. Reuse the setup rather than re-establishing environment per test.
 
+A visual row whose drawing follows a scroll timeline, such as the carousel's, takes its screenshot with `screenshotOptions: { animations: 'allow' }`. Playwright cancels such an animation by default, and the image then shows the element without it.
+
 ## Coverage: equivalence classes, not Cartesian product
 
 Cover every public variant at default size/state; every size on one representative variant; every shape/structural mode; presence/absence of optional content (icons, labels, support text, slots); enabled/disabled; selected/mixed/open/invalid as applicable; one real hover + focus-visible + pressed path per distinct token mapping; context-derived effective states; public CSS-variable overrides; and layout boundaries (long/min content, overflow, RTL) when behavior differs. Use `describe.each` for a coherent matrix; do not merge unrelated assertions to save setup time.
