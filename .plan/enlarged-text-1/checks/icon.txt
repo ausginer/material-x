@@ -1,0 +1,81 @@
+# mx-icon with every text enlarged, read 2026-12-31 in Chromium with the emulation of a phone, 412px wide.
+# probes/icon.ts.txt, on the built Components page, with material-x at 7fbba234d. The site's own styles were being
+# edited in the slot at the time. They have no rule for these elements.
+# "glyph" is the width of the icon's text as it is laid out, and CUT says that it is wider than the icon's box.
+# "the icon keeps its size" is text-size-adjust: none on mx-icon. "the box grows" is inline-size: auto on it.
+
+PAGE material-x/components/ defines in a line of text, button, icon button, FAB, extended FAB, list item, text field, navigation bar, tabs, chip
+
+[as built, text at 100%]
+  in a line of text: box 16x16, glyph 16 wide, whole, p 380x24
+  button: box 20x20, glyph 20 wide, whole, mx-button 91x40
+  icon button: box 24x24, glyph 24 wide, whole, mx-icon-button 40x40
+  FAB: box 24x24, glyph 24 wide, whole, mx-fab 56x56
+  extended FAB: box 24x24, glyph 24 wide, whole, mx-fab 99x56
+  list item: box 20x20, glyph 20 wide, whole, mx-list-item 380x56
+  text field: box 24x24, glyph 24 wide, whole, mx-text-field 380x56
+  navigation bar: box 24x24, glyph 24 wide, whole, mx-navigation-item 190x64
+  tabs: box 24x24, glyph 24 wide, whole, mx-tab 190x64
+  chip: box 18x18, glyph 18 wide, whole, mx-filter-chip 81x32
+
+[as built, text at 200%]
+  in a line of text: box 16x16, glyph 32 wide, CUT, p 380x48
+  button: box 20x20, glyph 40 wide, CUT, mx-button 121x40
+  icon button: box 24x24, glyph 48 wide, CUT, mx-icon-button 40x40
+  FAB: box 24x24, glyph 48 wide, CUT, mx-fab 56x56
+  extended FAB: box 24x24, glyph 48 wide, CUT, mx-fab 134x80
+  list item: box 20x20, glyph 40 wide, CUT, mx-list-item 380x68
+  text field: box 24x24, glyph 48 wide, CUT, mx-text-field 380x80
+  navigation bar: box 24x24, glyph 48 wide, CUT, mx-navigation-item 190x80
+  tabs: box 24x24, glyph 48 wide, CUT, mx-tab 190x70
+  chip: box 18x18, glyph 36 wide, CUT, mx-filter-chip 111x32
+
+[the icon keeps its size, text at 100%]
+  in a line of text: box 16x16, glyph 16 wide, whole, p 380x24
+  button: box 20x20, glyph 20 wide, whole, mx-button 91x40
+  icon button: box 24x24, glyph 24 wide, whole, mx-icon-button 40x40
+  FAB: box 24x24, glyph 24 wide, whole, mx-fab 56x56
+  extended FAB: box 24x24, glyph 24 wide, whole, mx-fab 99x56
+  list item: box 20x20, glyph 20 wide, whole, mx-list-item 380x56
+  text field: box 24x24, glyph 24 wide, whole, mx-text-field 380x56
+  navigation bar: box 24x24, glyph 24 wide, whole, mx-navigation-item 190x64
+  tabs: box 24x24, glyph 24 wide, whole, mx-tab 190x64
+  chip: box 18x18, glyph 18 wide, whole, mx-filter-chip 81x32
+
+[the icon keeps its size, text at 200%]
+  in a line of text: box 16x16, glyph 16 wide, whole, p 380x48
+  button: box 20x20, glyph 20 wide, whole, mx-button 121x40
+  icon button: box 24x24, glyph 24 wide, whole, mx-icon-button 40x40
+  FAB: box 24x24, glyph 24 wide, whole, mx-fab 56x56
+  extended FAB: box 24x24, glyph 24 wide, whole, mx-fab 134x80
+  list item: box 20x20, glyph 20 wide, whole, mx-list-item 380x68
+  text field: box 24x24, glyph 24 wide, whole, mx-text-field 380x80
+  navigation bar: box 24x24, glyph 24 wide, whole, mx-navigation-item 190x80
+  tabs: box 24x24, glyph 24 wide, whole, mx-tab 190x70
+  chip: box 18x18, glyph 18 wide, whole, mx-filter-chip 111x32
+
+[the box grows, text at 100%]
+  in a line of text: box 16x16, glyph 16 wide, whole, p 380x24
+  button: box 20x20, glyph 20 wide, whole, mx-button 91x40
+  icon button: box 24x24, glyph 24 wide, whole, mx-icon-button 40x40
+  FAB: box 24x24, glyph 24 wide, whole, mx-fab 56x56
+  extended FAB: box 24x24, glyph 24 wide, whole, mx-fab 99x56
+  list item: box 20x20, glyph 20 wide, whole, mx-list-item 380x56
+  text field: box 24x24, glyph 24 wide, whole, mx-text-field 380x56
+  navigation bar: box 24x24, glyph 24 wide, whole, mx-navigation-item 190x64
+  tabs: box 24x24, glyph 24 wide, whole, mx-tab 190x64
+  chip: box 18x18, glyph 18 wide, whole, mx-filter-chip 81x32
+
+[the box grows, text at 200%]
+  in a line of text: box 32x32, glyph 32 wide, whole, p 380x48
+  button: box 40x40, glyph 40 wide, whole, mx-button 141x40
+  icon button: box 48x48, glyph 48 wide, whole, mx-icon-button 64x40, past it by 4
+  FAB: box 48x48, glyph 48 wide, whole, mx-fab 80x80
+  extended FAB: box 24x24, glyph 48 wide, CUT, mx-fab 134x80
+  list item: box 40x40, glyph 40 wide, whole, mx-list-item 380x68
+  text field: box 48x48, glyph 48 wide, whole, mx-text-field 380x80
+  navigation bar: box 24x24, glyph 48 wide, CUT, mx-navigation-item 190x80
+  tabs: box 48x48, glyph 48 wide, whole, mx-tab 190x94
+  chip: box 18x18, glyph 36 wide, CUT, mx-filter-chip 111x32
+
+not defined on any page: none

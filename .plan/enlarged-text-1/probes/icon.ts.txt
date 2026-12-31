@@ -1,0 +1,70 @@
+// With every text enlarged, does mx-icon cut its icon, and what do its box and its parents do with a repair?
+// Run in packages/site after a build of the site, from a copy of this file there: SHOTS=<directory> node icon.ts
+import { serveSite } from './tests/support/serve.ts';
+import { DIST, launchBrowser, openPage, waitForFonts } from './tests/support/site.ts';
+
+const I = (slot = '', name = 'favorite') => `<mx-icon${slot ? ` slot="${slot}"` : ''}>${name}</mx-icon>`;
+const FIXTURES: Record<string, readonly [tag: string, html: string]> = {
+  'in a line of text': ['mx-icon', `<p style="margin:0">Save ${I()} now</p>`],
+  'button': ['mx-button', `<mx-button>${I('icon')}Save</mx-button>`],
+  'icon button': ['mx-icon-button', `<mx-icon-button aria-label="Save">${I()}</mx-icon-button>`],
+  'FAB': ['mx-fab', `<mx-fab aria-label="Save">${I('icon')}</mx-fab>`],
+  'extended FAB': ['mx-fab', `<mx-fab extended="open">${I('icon')}Save</mx-fab>`],
+  'list item': ['mx-list-item', `<mx-list><mx-list-item>${I('lead')}Save${I('trail')}</mx-list-item></mx-list>`],
+  'text field': ['mx-text-field', `<mx-text-field value="Text"><span slot="label">Name</span>${I('lead')}${I('trail')}</mx-text-field>`],
+  'navigation bar': ['mx-navigation-item', `<mx-navigation-bar><mx-navigation-item value="a">${I('icon')}Home</mx-navigation-item><mx-navigation-item value="b">${I('icon')}Inbox</mx-navigation-item></mx-navigation-bar>`],
+  'tabs': ['mx-tab', `<mx-tabs><mx-tab selected>${I('icon')}One</mx-tab><mx-tab>${I('icon')}Two</mx-tab></mx-tabs>`],
+  'chip': ['mx-filter-chip', `<mx-filter-chip>${I('icon')}Save</mx-filter-chip>`],
+};
+const WAYS: Record<string, string> = {
+  'as built': '',
+  'the icon keeps its size': 'mx-icon{-webkit-text-size-adjust:none;text-size-adjust:none}',
+  'the box grows': 'mx-icon{inline-size:auto}',
+};
+const PAGES = (process.env['PAGES'] ?? 'material-x/components/').split(',');
+const server = await serveSite(DIST);
+const browser = await launchBrowser();
+const left = new Set(Object.keys(FIXTURES));
+
+for (const path of PAGES) {
+  const page = await openPage(browser, { viewport: { width: 412, height: 900 }, isMobile: true, hasTouch: true });
+  const answer = await page.goto(server.url + path);
+  if (!answer?.ok()) { console.log('no page', path); continue; }
+  await waitForFonts(page);
+  await page.waitForTimeout(500);
+  const names = await page.evaluate(([list]) => list.filter(([, [tag]]) => customElements.get(tag)).map(([name]) => name), [Object.entries(FIXTURES)] as const);
+  const here = names.filter((name) => left.has(name));
+  console.log('PAGE', path, 'defines', names.join(', ') || 'none');
+  if (!here.length) { await page.context().close(); continue; }
+  for (const name of here) left.delete(name);
+  await page.evaluate((list) => {
+    const style = document.createElement('style'); style.id = 'probe'; document.head.append(style);
+    const root = document.createElement('div'); root.id = 'probe-root';
+    root.style.cssText = 'position:absolute;inset:0 0 auto 0;z-index:99999;background:#fff;color:#000;padding:16px;font:16px/24px Roboto,sans-serif';
+    for (const [name, html] of list) { const box = document.createElement('div'); box.dataset.name = name; box.style.marginBlockEnd = '16px'; box.innerHTML = html; root.append(box); }
+    document.body.append(root); scrollTo(0, 0);
+  }, here.map((name) => [name, FIXTURES[name]![1]] as const));
+  for (const [way, css] of Object.entries(WAYS)) for (const size of [100, 200]) {
+    await page.evaluate(([c, s]) => { document.querySelector('#probe')!.textContent = `html{-webkit-text-size-adjust:${s}% !important;text-size-adjust:${s}% !important}${c}`; }, [css, size] as const);
+    await page.waitForTimeout(300);
+    const rows = await page.evaluate(() => [...document.querySelectorAll<HTMLElement>('#probe-root > div')].map((box) => {
+      const r = (e: Element) => { const b = e.getBoundingClientRect(); return `${b.width.toFixed(0)}x${b.height.toFixed(0)}`; };
+      const icon = box.querySelector('mx-icon')!;
+      const parent = icon.parentElement!;
+      const g = document.createRange(); g.selectNodeContents(icon); const t = g.getBoundingClientRect();
+      const b = icon.getBoundingClientRect();
+      // A host with `display: contents` has no box, and its slot's parent draws the component.
+      const box2 = parent.getBoundingClientRect().width ? parent : icon.assignedSlot!.parentElement!; const p = box2.getBoundingClientRect();
+      const out = Math.max(p.top - b.top, b.bottom - p.bottom, p.left - b.left, b.right - p.right);
+      const l = document.createRange(); const text = [...parent.childNodes].find((n) => n.nodeType === 3 && n.textContent!.trim());
+      let over = ''; if (text) { l.selectNodeContents(text); const c = l.getBoundingClientRect(); const x = Math.min(b.right, c.right) - Math.max(b.left, c.left), y = Math.min(b.bottom, c.bottom) - Math.max(b.top, c.top); if (x > 0.5 && y > 0.5) over = `, over the label by ${x.toFixed(0)}x${y.toFixed(0)}`; }
+      return `${box.dataset.name}: box ${r(icon)}, glyph ${t.width.toFixed(0)} wide, ${t.width > b.width + 0.5 ? 'CUT' : 'whole'}, ${parent.localName} ${r(box2)}${out > 0.5 ? `, past it by ${out.toFixed(0)}` : ''}${over}`;
+    }));
+    console.log(`\n[${way}, text at ${size}%]\n  ` + rows.join('\n  '));
+    if (process.env['SHOTS']) await page.locator('#probe-root').screenshot({ path: `${process.env['SHOTS']}/${path.replaceAll('/', '_')}${way.replaceAll(' ', '-')}-${size}.png` });
+  }
+  await page.context().close();
+}
+console.log('\nnot defined on any page:', [...left].join(', ') || 'none');
+await browser.close();
+await server.close();
