@@ -1,6 +1,6 @@
 # The spec pages' navigation and token names — implementation report
 
-By the implementer on 2026-12-30, on the coordinator's task for #1322 and #1325 r1, by the [plan](spec-navigation-plan.md), under [`repo:RD-288`](../decisions/RD-288.md) and [`repo:RD-289`](../decisions/RD-289.md) properties 1 to 4. The input is `2300d004c` with `repo/spec-rows-1` at `67e7f983c` merged.
+By the implementer on 2026-12-30, on the coordinator's task for #1322 and #1325 r1, by the [plan](spec-navigation-plan.md), under [`repo:RD-288`](../decisions/RD-288.md) and [`repo:RD-289`](../decisions/RD-289.md) properties 1 to 4. The pull request is #1343. The input is `2300d004c` with `repo/spec-rows-1` at `67e7f983c` merged.
 
 **Status: implemented.** `RD-289` property 5 is #1324's and isn't here. The feature proof and the owner's look at the pages follow.
 
