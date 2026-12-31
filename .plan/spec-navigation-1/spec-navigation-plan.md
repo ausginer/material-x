@@ -2,6 +2,8 @@
 
 **Written 2026-12-30 by the architect, on `repo/spec-navigation-1`,** from `repo/spec-rows-1` at `5d4b3e77d` (#1286), for [#1322](https://github.com/ausginer/material-x/issues/1322). The input is Mx Architect Explainer's brief of that day, with the properties that the owner agreed to and pictures of two trials. The decisions are [`repo:RD-288`](../decisions/RD-288.md), the navigation, and [`repo:RD-289`](../decisions/RD-289.md), the token names. An implementer takes the plan.
 
+**Amended 2026-12-31 by the architect, before merge,** on reviewer-1 to reviewer-3 of the [feature proof](../reviews/spec-navigation-1/feature-proof-claude.md), with `RD-288`'s amendment of that day. The [rulings](#rulings-on-the-feature-proof) give the reasons, what the changed text said, and the work that is left.
+
 ## What a reader sees
 
 - **From 840px, the list of pages stays beside the article,** on the spec pages and the component pages. It scrolls on its own under the filter field, and opens at the current page.
@@ -14,7 +16,7 @@
 **What differs from the pictures that the owner saw:**
 
 - The button to the top is a round, light icon button with a shadow, and not a square one in the accent color. Material keeps that look for a screen's main action (`RD-288`).
-- While the footer is in view, the list moves up by about its height, up to 121px, and the filter field goes partly under the top bar.
+- While the footer is in view, the list moves up by about its height, up to 121px, and the filter field is hidden whole under the top bar, with the top of the list.
 - The quiet part of a name is a little darker than in the trial, which was under 4.5:1 in the light theme.
 
 ## One unit
@@ -36,14 +38,14 @@ The rows are in `packages/site/tests/rows/`: `spec-page.node.test.ts` for the na
 | 7 | `RD-288` property 4 | On _Buttons_, _Divider_ and _Checkbox_ at 390×844, 1440×900 and 1920×1080: a press on each section's link marks that section alone. A jump from the page's top to its end and back marks the last one, then none. After a scroll by the wheel, the mark is the last heading in or above the upper quarter. The address and the list's place don't change with the mark | The observer's root starting at the window: the jump to the end marks none. The rule for the page's end removed: _Divider_ at 1920×1080 marks _Guidelines_ for _Accessibility_ |
 | 8 | `RD-288` properties 4 and 7 | No built page has a marked section, and the check that no script changes a page at rest passes on each | The first section marked when the page loads |
 | 9 | `RD-288` property 5, node | For each built page: the two cards are the tree's neighbors of the page, across groups, with _All pages_ at each end, in a landmark whose name isn't the tree's; they stand between the article and the side column, outside what the search indexes | The order kept inside one group: the last page of _Components_ fails |
-| 10 | `RD-288` property 5, browser | At 599, 1024, 1440 and 1920px, on a long page and on the shortest one: the cards start one fixed distance under the article, and at 1920px the side column doesn't move them | The grid's last flexible row left on the article: on a page shorter than its side column, the cards move down |
-| 11 | `RD-288` property 6 | At 390×844 and at 800×900, on a spec page: no button at the top; after a scroll past the _Pages_ disclosure, the button is shown inside the window, above the navigation bar. A press by mouse and by Enter puts the page at its top, the next Tab reaches _Pages_, and Back returns to the place before. At 840px and wider, and on a component page, there is none | The button always shown. A script's scroll in place of the link: Back leaves the page |
+| 10 | `RD-288` property 5, browser | At 599, 1024, 1440 and 1920px, on a long page and on one whose article is cut to its first block, which then ends above the side column's end at 1920px: the cards start one fixed distance under the article, and at 1920px the side column doesn't move them | The grid's last flexible row left on the article: on the cut page, the cards move down |
+| 11 | `RD-288` property 6 | At 390×844 and at 800×900, on a spec page: no button at the top; after a scroll past the _Pages_ disclosure, the button is shown inside the window, above the navigation bar. A press by mouse and by Enter puts the page at its top, the next Tab reaches _Pages_, and Back returns to the place before. Two presses in a row from two places, by mouse and by Enter, on a page opened with no fragment and on one opened at the button's own address: the first Back returns to the second place, and the next Back to the first. At 840px and wider, and on a component page, there is none | The button always shown. A script's scroll in place of the link: Back leaves the page. The link alone: after the second press, Back leads to the first place, or leaves the page. A step with the same address added before the link's own: Back stays at the top in Chromium |
 | 12 | `RD-288` property 6, what it covers | At 320, 390 and 800px, scrolled to the page's end: the button's box meets no link or control. With a message of a copied token open, the two boxes don't meet | The page's end without its room. The snackbar's place as it is now |
 | 13 | `RD-288` property 6, no scripts | With scripts disabled, the button is shown and its link leads to the top; the sections and the cards are links | The button hidden by the HTML alone |
 | 14 | `RD-289` property 1, node | For each built page: each paragraph of the Markdown that names left-out tokens is one closed disclosure, whose summary has their count, in the singular for one, and whose list has the same names in the same order; no such paragraph is left in the article | The plural for one token. The paragraphs with one token left out |
 | 15 | `RD-289` property 1, browser | On _Sliders_, with the list open: two columns at 1440px and one at 390px, no item divided between two columns, and no item wider than the article | One column at each width |
 | 16 | `RD-289` property 2 | For each built page: in each token table's first column and each list, the quiet part is the name of the set that the Markdown writes above the table, and a dot, and it is nowhere else. In both schemes of each theme that the picker offers, its contrast with the surface is 4.5:1 or more and less than the rest of the name's | `outline` as the color. The longest shared part in place of the set: _FAB menu_ fails |
-| 17 | `RD-289` property 3 | Each name's text in the page is the Markdown's; a selection of a cell copies it whole; the site's search finds a page by the full name of a token in a table and of one in a list | A space or a `<wbr>` written as text between the two parts |
+| 17 | `RD-289` property 3 | Each name's text in the page is the Markdown's; a selection of a cell copies it whole; the site's search finds a page by the full name of a token in a table and of one in a list | A space or a `<wbr>` written as text between the two parts: the text and the copied cell fail. The search doesn't, because Pagefind divides a name into its words, so the search has no mutation here |
 | 18 | `RD-289` property 4 | The rows that compare each `.md` file with the copy and the manifest's checksums stand as they are | — |
 
 The rows of today that read the tree's `li`, the columns and the grid's rows (_SP10_, _SP11_) change where the new parts require it, and the implementer's note names each.
@@ -56,6 +58,7 @@ The rows of today that read the tree's `li`, the columns and the grid's rows (_S
 - **The mark.** One observer over the tabs' headings, whose root reaches far above the window, and one for the page's end ([probe](probes/section-rule.ts.txt)). For the end, count the footer when most of it is in view: a whole one was never counted in Chromium at three window sizes.
 - **The cards.** The component pages have them, with their styles in `components.styles.css`, which a spec page doesn't load. The two kinds of page should share one part rather than hold two copies.
 - **The button.** Its place on the page is known to the browser through the same kind of observer, on the _Pages_ disclosure. The HTML has it hidden, because the build writes the page at its top. The `scripting` media feature shows it without scripts.
+- **Back after each press.** The step that the reader leaves must not have the button's address when the link is followed ([probe](probes/second-press.ts.txt)). The probe's third form does this at the press, and the link stays a link.
 - **The icon.** `arrow_upward` joins the icon font through `just fonts` in `packages/site`, which reads Google Fonts. The font is a binary file, so when another branch changes it too, run the recipe again after the merge.
 - **The token names.** The site's hast plugin finds the set in the paragraph above a table, and the left-out tokens in the paragraph after it.
 
@@ -92,3 +95,43 @@ The rows of #851 on these tables, which fit from 600px and break a name only aft
 ## Question for the owner, answered
 
 - **Q1. Should the token tables on the component pages also have the quieter first part?** They show the same names, under the same sets, in their section _Tokens_. The brief names the spec pages alone, so this unit leaves them. The architect recommends yes, as a small change after this unit, so that a name looks the same on both pages. **Answered 2026-12-30: yes, as recommended,** relayed by the coordinator. It is `RD-289` property 5, and #1324 implements it.
+
+## Rulings on the feature proof
+
+The [feature proof](../reviews/spec-navigation-1/feature-proof-claude.md) read `3a951cbec`. These rulings are the plan's architect's answers of 2026-12-31, at `3c3d032f7`, which adds records alone.
+
+### reviewer-1: Back after a second press on the button to the top
+
+**Accepted, tier A: the property stands, and the code changes.** The finding is true in the three engines, and the case is wider than it says. On a page opened at the button's own address, for example from a copied link, Back leaves the page after the first press ([second-press](checks/second-press.txt)). `RD-288` property 6 now says that Back holds for each press, and why.
+
+- **Why the property isn't narrowed:** a second press on a long page is ordinary use, and Back then loses the reader's place, or the page. The repair is small, because the button's script already exists and the link stays a link.
+- **What is given up:** with scripts disabled, a press adds no step when the page already has the button's address. The button still leads to the top.
+- **A form that doesn't work:** adding a step with the same address before the link's own. It is right in every case read in Firefox alone.
+- **The links of the sections stay as they are.** Two presses on the same one in a row add one step, as in any page.
+
+### reviewer-2: the filter field at the page's end
+
+**Accepted, tier C: the records change, and not the page.** The field is hidden whole under the top app bar in the four windows read, and so are the top 17 to 49px of the list. `RD-288` _The cost_ and [_What a reader sees_](#what-a-reader-sees) say so. The plan said _"the filter field goes partly under the top bar"_. The owner has the pages in front of him, and this corrects what the records told him.
+
+### reviewer-3: witnesses 10 and 17
+
+**Accepted, tier C: the plan takes the witnesses that the rows have.** No row changes.
+
+- **Witness 10** said _"on a long page and on the shortest one"_, and its mutation _"on a page shorter than its side column"_. The copy has no such page, so the row cuts an article to its first block.
+- **Witness 17** gave one mutation, _"A space or a `<wbr>` written as text between the two parts"_, for its three checks. It fails the text and the copied cell. The check of the search stays, and shows that a page is found by a token's full name.
+
+### reviewer-4 and reviewer-5: two comments
+
+**Accepted, tier C,** for the implementer, as the review states them.
+
+### The work that is left
+
+For the implementer, on this branch, before the merge:
+
+1. **Back after each press** (`RD-288` property 6), and the comment on the button that says _"Back undoes it"_, where the code needs it.
+2. **Witness 11's new row,** with its two new mutations: the link alone, and a step with the same address added first. The second fails in Chromium. The rest of witness 11, and witness 13 without scripts, still pass.
+3. **The JSDoc of `type Box`** in `spec-page.node.test.ts` (reviewer-4): it is true of one box of four numbers.
+4. **The comment on `hidden`** in `[...address].astro` (reviewer-5): it gives the reason, that a page opens at its top, and a reader can't take it for the element's place.
+5. **The status sentence** of `RD-288`'s amendment, and the implementation report.
+
+A recheck then reads the change. Nothing that the owner sees on the pages changes.
