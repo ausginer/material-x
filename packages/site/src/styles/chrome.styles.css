@@ -162,6 +162,15 @@ mx-link-button {
   white-space: nowrap;
 }
 
+/*
+ * In these rows of links, a label wraps where it doesn't fit, and its button
+ * grows with it.
+ */
+:is(.home-buttons, .component-links) > mx-link-button::part(impl) {
+  max-block-size: none;
+  white-space: normal;
+}
+
 kbd {
   font-family: inherit;
   font-size: var(--md-sys-typescale-label-large-size);
@@ -203,6 +212,11 @@ main h1 {
   font-weight: var(--site-display-weight);
   line-height: var(--md-sys-typescale-display-large-line-height);
   letter-spacing: var(--site-display-tracking);
+}
+
+/* A word is divided only where it is wider than its line. */
+main :is(h1, h2, h3) {
+  overflow-wrap: break-word;
 }
 
 footer {
