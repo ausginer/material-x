@@ -1,0 +1,32 @@
+// The architect's probe: do real keys that wait behind a busy main thread run before the task that a canceled one's keydown has set?
+// Run: node queued-keys.mjs <a worktree with node_modules>. It asserts nothing.
+import { createRequire } from 'node:module';
+const pw = createRequire(process.argv[2] + '/package.json')('playwright');
+for (const name of ['chromium', 'firefox', 'webkit']) for (const busyIn of ['before the keys', 'in the first keydown']) for (const clears of [false, true]) {
+  const browser = await pw[name].launch();
+  const page = await browser.newPage();
+  await page.setContent('<button id="b">b</button>');
+  await page.evaluate(([inKey, clear]) => {
+    const b = document.querySelector('#b'); const log = (globalThis.seen = []); let held = false; let timer; let n = 0;
+    globalThis.busy = (ms) => { const end = performance.now() + ms; while (performance.now() < end); };
+    // As usePress does: the press starts in the keydown, and a task ends it when the key was canceled.
+    b.addEventListener('keydown', (e) => {
+      if (e.key !== ' ' || e.repeat) return;
+      const id = ++n; held = true; log.push('down' + id); if (clear) clearTimeout(timer);
+      timer = setTimeout(() => { log.push('task' + id); if (e.defaultPrevented) held = false; });
+    });
+    b.addEventListener('keyup', () => { log.push('up'); held = false; });
+    // The page cancels the first Space alone.
+    document.addEventListener('keydown', (e) => { if (n === 1) { e.preventDefault(); if (inKey) busy(500); } });
+    globalThis.isHeld = () => held; b.focus();
+  }, [busyIn !== 'before the keys', clears]);
+  const cdp = name === 'chromium' ? await page.context().newCDPSession(page) : null;
+  const key = (type) => cdp ? cdp.send('Input.dispatchKeyEvent', { type: type === 'down' ? 'keyDown' : 'keyUp', key: ' ', code: 'Space', windowsVirtualKeyCode: 32, text: type === 'down' ? ' ' : undefined }) : page.keyboard[type]('Space');
+  const block = busyIn === 'before the keys' ? page.evaluate(() => { setTimeout(() => busy(500)); }) : null;
+  await block;
+  // Sent together, without waiting for the page to take each one.
+  await Promise.all([key('down'), key('up'), key('down')]);
+  await page.waitForTimeout(900);
+  console.log([name, 'busy ' + busyIn, clears ? 'clears the earlier task' : 'keeps the earlier task', (await page.evaluate(() => seen.join(' '))), 'second Space held: ' + await page.evaluate(() => isHeld())].join(' | '));
+  await browser.close();
+}

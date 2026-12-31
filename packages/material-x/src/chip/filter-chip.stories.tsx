@@ -7,7 +7,7 @@ import './chip-set.ts';
 import './filter-chip.ts';
 
 const meta: Meta = {
-  title: 'Chip/Filter',
+  title: 'Selection/Chip/Filter',
   decorators: [
     (Component: () => JSX.Element): JSX.Element => (
       <div className={`${css['layout']} ${css['vertical']}`}>

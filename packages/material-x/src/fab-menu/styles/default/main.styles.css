@@ -1,0 +1,296 @@
+/*
+ * The host is a box as large as its closed FAB, and draws nothing of its own. A
+ * page places it where it would place the FAB.
+ *
+ * The FAB menu is open while the host has the state `open`, and closing while
+ * `.layer` is shown without it.
+ */
+:host {
+  --_place-width: var(--md-fab-container-width, var(--_fab-container-width));
+  --_place-height: var(--md-fab-container-height, var(--_fab-container-height));
+
+  display: inline-grid;
+  place-items: start;
+  vertical-align: top;
+}
+
+/*
+ * The place of the closed FAB. It keeps the host's box while the FAB is in the
+ * top layer, and the open part is anchored to it.
+ */
+:host::before {
+  content: '';
+  grid-area: 1 / 1;
+  inline-size: var(--_place-width);
+  block-size: var(--_place-height);
+  anchor-name: --place;
+}
+
+/*
+ * While the FAB menu is closed, the two popovers have no box, and the FAB is
+ * drawn in its place.
+ */
+.layer,
+.popover {
+  all: unset;
+  display: contents;
+}
+
+/*
+ * The part gives itself `mx-fab`'s two public properties, from which `mx-fab`
+ * computes its padding. The size and the corners are between the closed FAB's
+ * and the close button's, at the registered number, so they move with it.
+ */
+.fab::part(impl) {
+  --_fab-menu-button-open: 0;
+  --md-fab-container-width: calc(
+    var(--_place-width) +
+      (var(--_close-button-container-width) - var(--_place-width)) *
+      var(--_fab-menu-button-open)
+  );
+  --md-fab-container-height: calc(
+    var(--_place-height) +
+      (var(--_close-button-container-height) - var(--_place-height)) *
+      var(--_fab-menu-button-open)
+  );
+
+  grid-area: 1 / 1;
+  border-radius: calc(
+    var(--_fab-container-shape) +
+      (var(--_close-button-container-shape) - var(--_fab-container-shape)) *
+      var(--_fab-menu-button-open)
+  );
+}
+
+.items {
+  display: none;
+}
+
+.icon {
+  display: grid;
+}
+
+.glyph {
+  position: absolute;
+  inset: 0;
+  inline-size: var(--_close-button-icon-size);
+  block-size: var(--_close-button-icon-size);
+  margin: auto;
+  fill: currentColor;
+  opacity: 0;
+  rotate: -90deg;
+}
+
+/* What the FAB has as the close button. */
+:host(:state(open)) {
+  .fab::part(impl) {
+    --_fab-menu-button-open: 1;
+  }
+
+  .icon {
+    opacity: 0;
+    rotate: 90deg;
+  }
+
+  .glyph {
+    opacity: 1;
+    rotate: 0deg;
+  }
+}
+
+/* Draws nothing. The FAB and the items take the presses. */
+.layer:popover-open {
+  display: block;
+  position: fixed;
+  pointer-events: none;
+
+  /*
+   * From the window's top to the bottom edge of the FAB's place, and from 16px
+   * inside the window to its trailing edge. It has the insets only while it is
+   * drawn: in WebKit, a closed element whose styles have `anchor()` keeps the
+   * page from drawing anything until every image and font has loaded (#858).
+   * `position-area` would misplace it in Firefox where its direction isn't the
+   * page's.
+   *
+   * When the popover enters or leaves the top layer, WebKit lays it out once
+   * without its anchor, and then again with it. The fallbacks are for that
+   * layout alone: they leave the popover no height and no width. Without them,
+   * the items have more room there, and the list loses its scroll position
+   * (#1318).
+   */
+  .popover {
+    --_fab-menu-item-shown: 1;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    position: fixed;
+    position-anchor: --place;
+    /* An ancestor that clips the FAB's place doesn't hide the open part. */
+    position-visibility: always;
+    top: 0;
+    right: anchor(right, 100%);
+    bottom: anchor(bottom, 100%);
+    left: 16px;
+
+    &:dir(rtl) {
+      right: 16px;
+      left: anchor(left, 100%);
+    }
+
+    /* Its start tells the script of a close that WebKit fires no event for. */
+    &:not(:popover-open) {
+      animation: popover-closed 0s;
+    }
+  }
+
+  /*
+   * The FAB's top trailing corner stays in its place at every size that it has
+   * while it moves. It is above the items, and before them in the tree, so that
+   * `Tab` reaches it first. The list of transitions takes the place of
+   * `mx-fab`'s own, so it has the elevation too. It has no `padding` and no
+   * `border-radius`, which WebKit doesn't move while the elevation moves.
+   */
+  .fab::part(impl) {
+    position: absolute;
+    z-index: 1;
+    inset-block-start: calc(100% - var(--_place-height));
+    inset-inline-end: 0;
+    pointer-events: auto;
+    transition:
+      --_fab-menu-button-open var(--_fab-menu-spatial-duration)
+        var(--_fab-menu-spatial-easing),
+      background-color var(--_fab-menu-effects-duration)
+        var(--_fab-menu-effects-easing),
+      --_level var(--_fab-menu-effects-duration) var(--_fab-menu-effects-easing);
+  }
+
+  .icon,
+  .glyph {
+    transition:
+      rotate var(--_fab-menu-spatial-duration) var(--_fab-menu-spatial-easing),
+      opacity var(--_fab-menu-icon-duration) var(--_fab-menu-icon-easing),
+      color var(--_fab-menu-effects-duration) var(--_fab-menu-effects-easing);
+  }
+
+  /* `mx-fab` colors the page's icon itself, and not the slot. */
+  .icon::slotted(*) {
+    transition: color var(--_fab-menu-effects-duration)
+      var(--_fab-menu-effects-easing);
+  }
+
+  /*
+   * The scroll container ends with the FAB's place, so the items scroll behind
+   * the FAB, which is at that place's top. The padding keeps the last item above
+   * the FAB, and has room at the other edges for the items' shadows and focus
+   * indicators, which the container clips.
+   */
+  .items {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: var(--_fab-menu-item-between-space);
+    min-block-size: 0;
+    margin-inline: -16px;
+    padding: 16px;
+    padding-block-end: calc(
+      var(--_place-height) + var(--_close-button-between-space)
+    );
+    scroll-padding-block: 16px
+      calc(var(--_place-height) + var(--_close-button-between-space));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+    /*
+     * WebKit's scroll anchoring follows the items as the motion moves them, and
+     * changes the scroll position (#1318). So it is off while the FAB menu
+     * closes, and an opening keeps that value until its last item has stopped:
+     * 150ms is the latest start. At rest it is on, so that the items in view
+     * keep their place when the page changes one out of view.
+     */
+    transition: overflow-anchor 0s linear
+      calc(var(--_fab-menu-spatial-duration) + 150ms) allow-discrete;
+  }
+}
+
+@keyframes popover-closed {
+}
+
+:host(:not(:state(open))) .layer:popover-open {
+  .popover {
+    --_fab-menu-item-shown: 0;
+  }
+
+  /* Until the last of the items has faded: 150ms is the latest start. */
+  .items {
+    overflow-anchor: none;
+    visibility: hidden;
+    transition: visibility 0s linear
+      calc(var(--_fab-menu-effects-duration) + 150ms);
+  }
+}
+
+/*
+ * An item's place in the order in which the items move, which delays it. On
+ * opening, the item next to the FAB is the first, and on closing the last. An
+ * item without a place here is the last.
+ */
+:host(:state(open)) .items {
+  ::slotted(:nth-last-child(1 of mx-fab-menu-item)) {
+    --_fab-menu-item-order: 0;
+  }
+
+  ::slotted(:nth-last-child(2 of mx-fab-menu-item)) {
+    --_fab-menu-item-order: 1;
+  }
+
+  ::slotted(:nth-last-child(3 of mx-fab-menu-item)) {
+    --_fab-menu-item-order: 2;
+  }
+
+  ::slotted(:nth-last-child(4 of mx-fab-menu-item)) {
+    --_fab-menu-item-order: 3;
+  }
+
+  ::slotted(:nth-last-child(5 of mx-fab-menu-item)) {
+    --_fab-menu-item-order: 4;
+  }
+}
+
+:host(:not(:state(open))) .items {
+  ::slotted(:nth-child(1 of mx-fab-menu-item)) {
+    --_fab-menu-item-order: 0;
+  }
+
+  ::slotted(:nth-child(2 of mx-fab-menu-item)) {
+    --_fab-menu-item-order: 1;
+  }
+
+  ::slotted(:nth-child(3 of mx-fab-menu-item)) {
+    --_fab-menu-item-order: 2;
+  }
+
+  ::slotted(:nth-child(4 of mx-fab-menu-item)) {
+    --_fab-menu-item-order: 3;
+  }
+
+  ::slotted(:nth-child(5 of mx-fab-menu-item)) {
+    --_fab-menu-item-order: 4;
+  }
+}
+
+/* The FAB's part declares it for itself. An ancestor's value doesn't reach the
+ * host. */
+@layer {
+  :host {
+    --_fab-menu-button-open: initial;
+  }
+}
+
+/* Chromium keeps an `<svg>`'s inherited color as it is, so the close icon takes
+ * the text color of the FAB's button itself. */
+@media (forced-colors: active) {
+  .glyph {
+    fill: ButtonText;
+  }
+}

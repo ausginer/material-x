@@ -1,7 +1,3 @@
-export function identity<T>(value: T): T {
-  return value;
-}
-
 /**
  * Callback that may complete synchronously or return a real `Promise`.
  *

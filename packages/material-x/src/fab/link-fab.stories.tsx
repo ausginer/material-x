@@ -6,7 +6,7 @@ import type { FABColor, FABExtended, FABSize } from './fab-like.ts';
 import './link-fab.ts';
 
 const meta: Meta = {
-  title: 'FAB / Link',
+  title: 'Actions/FAB/Link',
   decorators: [
     (Component: () => JSX.Element): JSX.Element => (
       <div className={css['layout']}>

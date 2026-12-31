@@ -1,0 +1,20 @@
+import { afterEach, describe, expect, it, onTestFinished, vi } from 'vitest';
+import { userEvent } from 'vitest/browser';
+import { TAB } from '../focus-indicator.ts';
+import { deepActiveElement, frameAndTask } from '../tooltip/tooltip.fixtures.ts';
+import { isOpen, open, render } from './fab-menu.fixtures.ts';
+/* Which rows see each part of the rule on the keys at an item's click. In tests/fab-menu/. Not the unit's rows. */
+const has = (e: Element) => deepActiveElement() === e;
+const fake = () => vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+afterEach(() => { vi.useRealTimers(); });
+const setUp = async (canceled: boolean) => { const p = await render(); await open(p); if (canceled) p.items[1]!.addEventListener('click', (e) => e.preventDefault()); p.items[1]!.focus(); return p; };
+describe('zz', () => {
+  it('A Tab before the tasks', async () => { const p = await setUp(true); fake(); await userEvent.keyboard('{Enter}'); const f = has(p.fab); await userEvent.keyboard(TAB); expect([f, isOpen(p), has(p.fab)]).toEqual([true, true, true]); });
+  it('A2 Tab before the tasks, ordinary click', async () => { const p = await setUp(false); fake(); await userEvent.keyboard('{Enter}'); const f = has(p.fab); await userEvent.keyboard(TAB); expect([f, has(p.fab)]).toEqual([true, true]); });
+  it('B release of Space', async () => { const p = await setUp(true); p.items[1]!.addEventListener('keydown', (e) => { if (e.key === ' ') { e.stopPropagation(); p.items[1]!.click(); } }); fake(); await userEvent.keyboard('[Space>]'); const f = has(p.fab); await userEvent.keyboard('[/Space]'); expect([f, isOpen(p)]).toEqual([true, true]); });
+  it('B2 Space, held once more, released', async () => { const p = await setUp(true); fake(); await userEvent.keyboard('{Enter}'); const f = has(p.fab); await userEvent.keyboard('[Space]'); expect([f, isOpen(p)]).toEqual([true, true]); });
+  for (const key of ['{Enter}', '[Space]', TAB]) it('C between the tasks ' + key, async () => { const p = await setUp(true); fake(); await userEvent.keyboard('{Enter}'); vi.advanceTimersToNextTimer(); const f = has(p.fab); await userEvent.keyboard(key); expect([f, isOpen(p), has(p.fab)]).toEqual([true, true, true]); });
+  for (const key of ['{Enter}', '[Space]']) it('D canceled, after the tasks ' + key, async () => { const p = await setUp(true); await userEvent.keyboard('{Enter}'); await frameAndTask(); await frameAndTask(); const back = has(p.buttons[1]!); p.fab.focus(); await userEvent.keyboard(key); expect([back, isOpen(p)]).toEqual([true, false]); });
+  for (const key of ['{Enter}', '[Space]']) it('E closed by it, after the tasks ' + key, async () => { const p = await setUp(false); await userEvent.keyboard('{Enter}'); await frameAndTask(); await frameAndTask(); const closed = !isOpen(p) && has(p.fab); await userEvent.keyboard(key); expect([closed, isOpen(p)]).toEqual([true, true]); });
+  for (const repeats of [0, 1, 3]) it('B3 Space, ' + repeats + ' repeats, a stopping listener on the document', async () => { const p = await render(); await open(p); p.items[1]!.addEventListener('click', (e) => e.preventDefault()); const c = new AbortController(); onTestFinished(() => c.abort()); document.addEventListener('keydown', (e) => { if (e.key === ' ') { e.stopPropagation(); p.items[1]!.click(); } }, { capture: true, signal: c.signal }); p.items[1]!.focus(); vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] }); await userEvent.keyboard('[Space>]'); const f = has(p.fab); for (let i = 0; i < repeats; i++) await userEvent.keyboard('[Space>]'); await userEvent.keyboard('[/Space]'); expect([f, isOpen(p)]).toEqual([true, true]); });
+});

@@ -1,0 +1,248 @@
+# probes/recheck-2.ts in Chromium at 0bb5762b1, with a real X server's wheel and dispatched touches, 2026-12-29
+
+## `corrected`: head, then before the repairs (52271849e)
+## head
+# chromium 158.0.8127.18
+corrected: a finger drags by 5 rows x a page that does nothing | 45 [input 41, input 42, input 43, input 44, input 45, change 45] x3
+corrected: a finger drags by 5 rows and back by 8 x a page that does nothing | 37 [input 41, input 42, input 43, input 44, input 45, input 44, input 43, input 42, input 41, input 40, input 39, input 38, input 37, change 37] x3
+corrected: 5 notches 120ms apart x a page that does nothing | 52 [input 41, input 42, input 43, input 44, input 45, input 46, input 47, input 48, input 49, input 50, input 51, input 52, change 52] x3
+corrected: 20 small steps of 8px, 30ms apart x a page that does nothing | 43 [input 41, input 42, input 43, change 43] x3
+corrected: a finger drags by 5 rows x a page that writes the next even number in each input | 42 [input 41] x3
+corrected: a finger drags by 5 rows and back by 8 x a page that writes the next even number in each input | 42 [input 41] x3
+corrected: 5 notches 120ms apart x a page that writes the next even number in each input | 50 [input 41, input 43, input 45, input 47, input 49] x3
+corrected: 20 small steps of 8px, 30ms apart x a page that writes the next even number in each input | 50 [input 41, input 43, input 45, input 47, input 49] x3
+corrected: a finger drags by 5 rows x a page that keeps the value at 42 or below | 42 [input 41, input 42, input 43] x3
+corrected: a finger drags by 5 rows and back by 8 x a page that keeps the value at 42 or below | 42 [input 41, input 42, input 43] x3
+corrected: 5 notches 120ms apart x a page that keeps the value at 42 or below | 42 [input 41, input 42, input 43, input 43, input 43, input 43] x3
+corrected: 20 small steps of 8px, 30ms apart x a page that keeps the value at 42 or below | 42 [input 41, input 42, input 43, input 43] x3
+corrected: a finger drags by 5 rows x a page that skips 43 | 44 [input 41, input 42, input 43] x3
+corrected: a finger drags by 5 rows and back by 8 x a page that skips 43 | 44 [input 41, input 42, input 43] x3
+corrected: 5 notches 120ms apart x a page that skips 43 | 52 [input 41, input 42, input 43, input 45, input 46, input 47, input 48, input 49, input 50, input 51, input 52, change 52] x3
+corrected: 20 small steps of 8px, 30ms apart x a page that skips 43 | 45 [input 41, input 42, input 43, input 45, change 45] x3
+corrected: a finger drags by 5 rows x a page that sets the max to 45 at 42 | 42 [input 41, input 42] x3
+corrected: a finger drags by 5 rows and back by 8 x a page that sets the max to 45 at 42 | 42 [input 41, input 42] x3
+corrected: 5 notches 120ms apart x a page that sets the max to 45 at 42 | 45 [input 41, input 42, input 43, input 44, input 45, change 45] x3
+corrected: 20 small steps of 8px, 30ms apart x a page that sets the max to 45 at 42 | 44 [input 41, input 42, input 43, input 44, change 44] x3
+corrected: a finger drags by 5 rows x a page that writes the value back 60ms later | 45 [input 41, input 42, input 43, input 44, input 45, change 45] x3
+corrected: a finger drags by 5 rows and back by 8 x a page that writes the value back 60ms later | 37 [input 41, input 42, input 43, input 44, input 45, input 44, input 43, input 42, input 41, input 40, input 39, input 38, input 37, change 37] x3
+corrected: 5 notches 120ms apart x a page that writes the value back 60ms later | 47 [input 41, input 42, input 42, input 43, input 44, input 45, input 46, input 47]; 46 [input 41, input 42, input 43, input 44, input 45, input 46]; 45 [input 41, input 42, input 42, input 43, input 44, input 45]
+corrected: 20 small steps of 8px, 30ms apart x a page that writes the value back 60ms later | 43 [input 41, input 42, input 43, change 43] x3
+## before
+# chromium 158.0.8127.18
+corrected: a finger drags by 5 rows x a page that does nothing | 45 [input 41, input 42, input 43, input 44, input 45, change 45] x3
+corrected: a finger drags by 5 rows and back by 8 x a page that does nothing | 37 [input 41, input 42, input 43, input 44, input 45, input 44, input 43, input 42, input 41, input 40, input 39, input 38, input 37, change 37] x3
+corrected: 5 notches 120ms apart x a page that does nothing | 52 [input 41, input 42, input 43, input 44, input 45, input 46, input 47, input 48, input 49, input 50, input 51, input 52, change 52] x3
+corrected: 20 small steps of 8px, 30ms apart x a page that does nothing | 43 [input 41, input 42, input 43, change 43] x3
+corrected: a finger drags by 5 rows x a page that writes the next even number in each input | 56 [input 41, input 43, input 45, input 47, input 49, input 51, input 53, input 55] x3
+corrected: a finger drags by 5 rows and back by 8 x a page that writes the next even number in each input | 56 [input 41, input 43, input 45, input 47, input 49, input 51, input 53, input 55, input 55, input 55, input 55, input 55, input 55, input 55, input 55, input 55, input 55, input 55, input 55, input 55, input 55] x3
+corrected: 5 notches 120ms apart x a page that writes the next even number in each input | 72 [input 41, input 43, input 45, input 47, input 49, input 51, input 53, input 55, input 57, input 59, input 61, input 63, input 65, input 67, input 69, input 71] x2; 70 [input 41, input 43, input 45, input 47, input 49, input 51, input 53, input 55, input 57, input 59, input 61, input 63, input 65, input 67, input 69]
+corrected: 20 small steps of 8px, 30ms apart x a page that writes the next even number in each input | 50 [input 41, input 43, input 45, input 47, input 49] x3
+corrected: a finger drags by 5 rows x a page that keeps the value at 42 or below | 42 [input 41, input 42, input 43, input 43, input 43, input 43] x3
+corrected: a finger drags by 5 rows and back by 8 x a page that keeps the value at 42 or below | 34 [input 41, input 42, input 43, input 43, input 43, input 43, input 41, input 40, input 39, input 38, input 37, input 36, input 35, input 34, change 34] x3
+corrected: 5 notches 120ms apart x a page that keeps the value at 42 or below | 42 [input 41, input 42, input 43, input 43, input 43, input 43, input 43, input 43, input 43, input 43, input 43, input 43, input 43, input 43, input 43] x3
+corrected: 20 small steps of 8px, 30ms apart x a page that keeps the value at 42 or below | 42 [input 41, input 42, input 43, input 43] x3
+corrected: a finger drags by 5 rows x a page that skips 43 | 46 [input 41, input 42, input 43, input 45, input 46, change 46] x3
+corrected: a finger drags by 5 rows and back by 8 x a page that skips 43 | 44 [input 41, input 42, input 43, input 45, input 46, input 45, input 44, input 43, input 43, input 43, input 43, input 43, input 43, input 43, input 43, input 43, input 43] x3
+corrected: 5 notches 120ms apart x a page that skips 43 | 53 [input 41, input 42, input 43, input 45, input 46, input 47, input 48, input 49, input 50, input 51, input 52, input 53, change 53] x3
+corrected: 20 small steps of 8px, 30ms apart x a page that skips 43 | 45 [input 41, input 42, input 43, input 45, change 45] x3
+corrected: a finger drags by 5 rows x a page that sets the max to 45 at 42 | 45 [input 41, input 42, input 43, input 44, input 45, change 45] x3
+corrected: a finger drags by 5 rows and back by 8 x a page that sets the max to 45 at 42 | 37 [input 41, input 42, input 43, input 44, input 45, input 44, input 43, input 42, input 41, input 40, input 39, input 38, input 37, change 37] x3
+corrected: 5 notches 120ms apart x a page that sets the max to 45 at 42 | 45 [input 41, input 42, input 43, input 44, input 45, change 45] x3
+corrected: 20 small steps of 8px, 30ms apart x a page that sets the max to 45 at 42 | 44 [input 41, input 42, input 43, input 44, change 44] x3
+corrected: a finger drags by 5 rows x a page that writes the value back 60ms later | 45 [input 41, input 42, input 43, input 44, input 45, change 45] x3
+corrected: a finger drags by 5 rows and back by 8 x a page that writes the value back 60ms later | 37 [input 41, input 42, input 43, input 44, input 45, input 44, input 43, input 42, input 41, input 40, input 39, input 38, input 37, change 37] x3
+corrected: 5 notches 120ms apart x a page that writes the value back 60ms later | 49 [input 41, input 42, input 42, input 43, input 43, input 44, input 44, input 45, input 45, input 46, input 46, input 47, input 48, input 49, change 49]; 50 [input 41, input 42, input 42, input 43, input 41, input 43, input 41, input 45, input 46, input 47, input 47, input 48, input 48, input 49, input 50]; 49 [input 41, input 42, input 42, input 43, input 43, input 44, input 44, input 45, input 46, input 47, input 46, input 48, input 47, input 48, input 49, change 49]
+corrected: 20 small steps of 8px, 30ms apart x a page that writes the value back 60ms later | 43 [input 41, input 42, input 43, change 43] x3
+
+## one key, head
+# chromium 158.0.8127.18
+corrected: one key x a page that does nothing | 41 [input 41, change 41] x3
+corrected: one key x a page that writes the next even number in each input | 42 [input 41] x3
+corrected: one key x a page that keeps the value at 42 or below | 41 [input 41, change 41] x3
+corrected: one key x a page that skips 43 | 41 [input 41, change 41] x3
+corrected: one key x a page that sets the max to 45 at 42 | 41 [input 41, change 41] x3
+corrected: one key x a page that sets the same max again in each input | 41 [input 41, change 41] x3
+corrected: one key x a page that sets another max in each input | 41 [input 41] x3
+corrected: one key x a page that writes the value back 60ms later | 41 [input 41, change 41] x3
+
+## one key, before
+# chromium 158.0.8127.18
+corrected: one key x a page that does nothing | 41 [input 41, change 41] x3
+corrected: one key x a page that writes the next even number in each input | 42 [input 41] x3
+corrected: one key x a page that keeps the value at 42 or below | 41 [input 41, change 41] x3
+corrected: one key x a page that skips 43 | 41 [input 41, change 41] x3
+corrected: one key x a page that sets the max to 45 at 42 | 41 [input 41, change 41] x3
+corrected: one key x a page that sets the same max again in each input | 41 [input 41, change 41] x3
+corrected: one key x a page that sets another max in each input | 41 [input 41] x3
+corrected: one key x a page that writes the value back 60ms later | 41 [input 41, change 41] x3
+
+## a finger that rests, head
+# chromium 158.0.8127.18
+corrected: a finger drags by 5 rows, rests for 400ms and goes on by 3 x a page that does nothing | 48 [input 41, input 42, input 43, input 44, input 45, input 46, input 47, input 48, change 48] x3
+corrected: a finger drags by 5 rows, rests for 400ms and goes on by 3 x a page that writes the next even number in each input | 44 [input 41, input 43] x3
+corrected: a finger drags by 5 rows, rests for 400ms and goes on by 3 x a page that keeps the value at 42 or below | 42 [input 41, input 42, input 43, input 43] x3
+corrected: a finger drags by 5 rows, rests for 400ms and goes on by 3 x a page that skips 43 | 47 [input 41, input 42, input 43, input 45, input 46, input 47, change 47] x3
+corrected: a finger drags by 5 rows, rests for 400ms and goes on by 3 x a page that sets the max to 45 at 42 | 45 [input 41, input 42, input 43, input 44, input 45, change 45] x3
+corrected: a finger drags by 5 rows, rests for 400ms and goes on by 3 x a page that sets the same max again in each input | 48 [input 41, input 42, input 43, input 44, input 45, input 46, input 47, input 48, change 48] x3
+corrected: a finger drags by 5 rows, rests for 400ms and goes on by 3 x a page that sets another max in each input | 42 [input 41, input 42] x3
+corrected: a finger drags by 5 rows, rests for 400ms and goes on by 3 x a page that writes the value back 60ms later | 48 [input 41, input 42, input 43, input 44, input 45, input 46, input 47, input 48, change 48] x3
+
+## a finger that rests, before
+# chromium 158.0.8127.18
+corrected: a finger drags by 5 rows, rests for 400ms and goes on by 3 x a page that does nothing | 48 [input 41, input 42, input 43, input 44, input 45, input 46, input 47, input 48, change 48] x3
+corrected: a finger drags by 5 rows, rests for 400ms and goes on by 3 x a page that writes the next even number in each input | 66 [input 41, input 43, input 45, input 47, input 49, input 51, input 53, input 55, input 57, input 59, input 61, input 63, input 65] x3
+corrected: a finger drags by 5 rows, rests for 400ms and goes on by 3 x a page that keeps the value at 42 or below | 42 [input 41, input 42, input 43, input 43, input 43, input 43, input 43, input 43, input 43, input 43, input 43, input 43] x3
+corrected: a finger drags by 5 rows, rests for 400ms and goes on by 3 x a page that skips 43 | 49 [input 41, input 42, input 43, input 45, input 46, input 47, input 48, input 49, change 49] x3
+corrected: a finger drags by 5 rows, rests for 400ms and goes on by 3 x a page that sets the max to 45 at 42 | 45 [input 41, input 42, input 43, input 44, input 45, change 45] x3
+corrected: a finger drags by 5 rows, rests for 400ms and goes on by 3 x a page that sets the same max again in each input | 48 [input 41, input 42, input 43, input 44, input 45, input 46, input 47, input 48, change 48] x3
+corrected: a finger drags by 5 rows, rests for 400ms and goes on by 3 x a page that sets another max in each input | 53 [input 41, input 42, input 43, input 44, input 45, input 46, input 47, input 48, input 49, input 50, input 51, input 52, input 53] x3
+corrected: a finger drags by 5 rows, rests for 400ms and goes on by 3 x a page that writes the value back 60ms later | 48 [input 41, input 42, input 43, input 44, input 45, input 46, input 47, input 48, change 48] x3
+
+## the same max again, head
+# chromium 158.0.8127.18
+corrected: a finger drags by 5 rows x a page that sets the same max again in each input | 45 [input 41, input 42, input 43, input 44, input 45, change 45] x3
+corrected: a finger drags by 5 rows and back by 8 x a page that sets the same max again in each input | 37 [input 41, input 42, input 43, input 44, input 45, input 44, input 43, input 42, input 41, input 40, input 39, input 38, input 37, change 37] x3
+corrected: one key x a page that sets the same max again in each input | 41 [input 41, change 41] x3
+corrected: a finger drags by 5 rows, rests for 400ms and goes on by 3 x a page that sets the same max again in each input | 48 [input 41, input 42, input 43, input 44, input 45, input 46, input 47, input 48, change 48] x3
+corrected: 5 notches 120ms apart x a page that sets the same max again in each input | 52 [input 41, input 42, input 43, input 44, input 45, input 46, input 47, input 48, input 49, input 50, input 51, input 52, change 52] x3
+corrected: 20 small steps of 8px, 30ms apart x a page that sets the same max again in each input | 43 [input 41, input 42, input 43, change 43] x3
+
+## another max, head
+# chromium 158.0.8127.18
+corrected: a finger drags by 5 rows x a page that sets another max in each input | 41 [input 41] x3
+corrected: a finger drags by 5 rows and back by 8 x a page that sets another max in each input | 41 [input 41] x3
+corrected: one key x a page that sets another max in each input | 41 [input 41] x3
+corrected: a finger drags by 5 rows, rests for 400ms and goes on by 3 x a page that sets another max in each input | 42 [input 41, input 42] x3
+corrected: 5 notches 120ms apart x a page that sets another max in each input | 45 [input 41, input 42, input 43, input 44, input 45] x3
+corrected: 20 small steps of 8px, 30ms apart x a page that sets another max in each input | 45 [input 41, input 42, input 43, input 44, input 45] x3
+
+## another max, before
+# chromium 158.0.8127.18
+corrected: a finger drags by 5 rows x a page that sets another max in each input | 48 [input 41, input 42, input 43, input 44, input 45, input 46, input 47, input 48] x3
+corrected: a finger drags by 5 rows and back by 8 x a page that sets another max in each input | 35 [input 41, input 42, input 43, input 44, input 45, input 46, input 47, input 48, input 47, input 46, input 45, input 44, input 43, input 42, input 41, input 40, input 39, input 38, input 37, input 36, input 35] x3
+corrected: one key x a page that sets another max in each input | 41 [input 41] x3
+corrected: a finger drags by 5 rows, rests for 400ms and goes on by 3 x a page that sets another max in each input | 53 [input 41, input 42, input 43, input 44, input 45, input 46, input 47, input 48, input 49, input 50, input 51, input 52, input 53] x3
+corrected: 5 notches 120ms apart x a page that sets another max in each input | 55 [input 41, input 42, input 43, input 44, input 45, input 46, input 47, input 48, input 49, input 50, input 51, input 52, input 53, input 54, input 55] x2; 54 [input 41, input 42, input 43, input 44, input 45, input 46, input 47, input 48, input 49, input 50, input 51, input 52, input 53, input 54]
+corrected: 20 small steps of 8px, 30ms apart x a page that sets another max in each input | 45 [input 41, input 42, input 43, input 44, input 45] x3
+
+
+## `moment`, head
+# chromium 158.0.8127.18
+moment: a write | 40 of 40 right
+moment: a disabling | 40 of 40 right
+moment: a disabling that ends in the same task | 40 of 40 right
+moment: a disabling for 50ms | 40 of 40 right
+moment: a CSS zoom of 1.5 | 40 of 40 right
+moment: two CSS zooms 60ms apart | 40 of 40 right
+moment: a write and a CSS zoom at once | 40 of 40 right
+
+## a key or a press after a write, 3 notches, head, first run
+# chromium 158.0.8127.18
+after a write: a key 0ms later | 504 [input 501, change 501, input 502, input 503, input 504, change 504] x4; 503 [input 501, change 501, input 502, input 503, change 503]; 504 [input 501, change 501, input 502, input 503, input 501, input 504, change 504]
+after a write: a key 40ms later | 501 [input 501, change 501] x2; 501 [input 501, change 501, input 502, input 501, change 501] x4
+after a write: a key 80ms later | 501 [input 501, change 501] x6
+after a write: a key 120ms later | 501 [input 501, change 501] x6
+after a write: a press 0ms later | 504 [PRESSED 501, input 501, change 501, input 502, input 503, input 504, change 504] x5; 501 [PRESSED 501, input 501, change 501]
+after a write: a press 40ms later | 501 [PRESSED 501, input 501, change 501] x5; 501 [PRESSED 501, input 501, change 501, input 502, input 501, change 501]
+after a write: a press 80ms later | 501 [PRESSED 501, input 501, change 501] x6
+after a write: a press 120ms later | 501 [PRESSED 501, input 501, change 501] x6
+
+## the same, 0 to 30ms, second run
+# chromium 158.0.8127.18
+after a write: a key 0ms later | 501 [input 501, change 501] x4; 501 [input 501, change 501, input 500, input 502, input 501, change 501]; 501 [input 501, change 501, input 503, input 502, input 503, input 502, input 501, change 501]
+after a write: a key 10ms later | 501 [input 501, change 501] x3; 501 [input 501, change 501, input 502, input 501, change 501]; 501 [input 501, change 501, input 503, input 502, input 501, change 501] x2
+after a write: a key 20ms later | 501 [input 501, change 501] x6
+after a write: a key 30ms later | 501 [input 501, change 501] x6
+after a write: a press 0ms later | 501 [PRESSED 501, input 501, change 501] x6
+after a write: a press 10ms later | 501 [PRESSED 501, input 501, change 501] x4; 501 [PRESSED 501, input 501, change 501, input 502, input 501, change 501] x2
+after a write: a press 20ms later | 501 [PRESSED 501, input 501, change 501] x6
+after a write: a press 30ms later | 501 [PRESSED 501, input 501, change 501] x6
+
+## the same with 1 notch
+# chromium 158.0.8127.18
+after a write: a key 0ms later | 501 [input 501, change 501] x3; 501 [input 501, change 501, input 502, input 501, change 501] x3
+after a write: a key 10ms later | 501 [input 501, change 501] x4; 501 [input 501, change 501, input 502, input 501, input 502, input 501, change 501]; 502 [input 501, change 501, input 502, input 501, input 502, change 502]
+after a write: a key 20ms later | 501 [input 501, change 501] x6
+after a write: a key 30ms later | 501 [input 501, change 501, input 502, input 501, change 501]; 501 [input 501, change 501] x5
+after a write: a press 0ms later | 501 [PRESSED 501, input 501, change 501] x5; 501 [PRESSED 501, input 501, change 501, input 502, input 501, input 502, input 501, change 501]
+after a write: a press 10ms later | 501 [PRESSED 501, input 501, change 501] x5; 501 [PRESSED 501, input 501, change 501, input 502, input 501, change 501]
+after a write: a press 20ms later | 501 [PRESSED 501, input 501, change 501] x5; 502 [PRESSED 502, input 502, change 502]
+after a write: a press 30ms later | 501 [PRESSED 501, input 501, change 501] x6
+
+## the same, 0 to 30ms, before
+# chromium 158.0.8127.18
+after a write: a key 0ms later | 502 [input 501, input 502, change 502, input 503, input 504, input 502, change 502]; 503 [input 502, input 503, change 503]; 503 [input 501, input 502, input 503, change 503]; 506 [input 505, input 506, change 506]; 502 [input 501, input 502, change 502]; 502 [input 501, input 502, change 502, input 505, input 503, input 502, change 502]
+after a write: a key 10ms later | 504 [input 501, input 503, input 504, change 504] x2; 502 [input 501, input 502, change 502] x3; 504 [input 503, input 504, change 504]
+after a write: a key 20ms later | 503 [input 501, input 502, input 503, change 503, input 504, input 503, change 503]; 504 [input 501, input 503, input 504, change 504]; 505 [input 503, input 504, input 505, change 505]; 503 [input 501, input 502, input 503, change 503]; 504 [input 502, input 503, input 504, change 504] x2
+after a write: a key 30ms later | 505 [input 503, input 504, input 505, change 505]; 504 [input 501, input 503, input 504, change 504]; 503 [input 501, input 502, input 503, change 503]; 503 [input 502, input 503, change 503]; 502 [input 501, input 502, change 502]; 505 [input 502, input 503, input 504, input 505, change 505]
+after a write: a press 0ms later | 503 [input 501, input 502, PRESSED 503, input 503, change 503] x3; 504 [input 502, input 503, PRESSED 504, input 504, change 504]; 504 [input 501, input 503, PRESSED 504, input 504, change 504, input 505, input 504, change 504]; 504 [input 501, input 502, input 503, PRESSED 504, input 504, change 504]
+after a write: a press 10ms later | 505 [input 501, input 503, input 504, PRESSED 505, input 505, change 505] x2; 504 [input 501, input 502, input 503, PRESSED 504, input 504, change 504] x3; 503 [input 501, input 502, PRESSED 503, input 503, change 503]
+after a write: a press 20ms later | 504 [input 501, input 502, input 503, PRESSED 504, input 504, change 504] x2; 504 [input 501, input 503, PRESSED 504, input 504, change 504, input 505, input 504, change 504]; 506 [input 501, input 505, PRESSED 506, input 506, change 506]; 504 [input 501, input 502, PRESSED 504, input 504, change 504]; 503 [input 501, input 502, PRESSED 503, input 503, change 503]
+after a write: a press 30ms later | 505 [input 502, input 503, input 504, PRESSED 505, input 505, change 505]; 505 [input 501, input 502, input 503, input 504, PRESSED 505, input 505, change 505]; 506 [input 502, input 505, PRESSED 506, input 506, change 506]; 505 [input 502, input 504, PRESSED 505, input 505, change 505]; 505 [input 501, input 503, input 504, PRESSED 505, input 505, change 505]; 504 [input 501, input 502, input 503, PRESSED 504, input 504, change 504]
+
+## a key at 0ms, third run, head
+# chromium 158.0.8127.18
+after a write: a key 0ms later | 504 [input 501, change 501, input 502, input 503, input 504, change 504] x2; 504 [input 501, change 501, input 502, input 503, input 501, input 504, change 504]; 501 [input 501, change 501]; 503 [input 501, change 501, input 502, input 503, change 503]; 503 [input 501, change 501, input 502, input 503, input 501, input 503, change 503]
+
+## 20 runs each, head
+# chromium 158.0.8127.18
+after a write: a key 0ms later | 502 [input 502, change 502, input 503, input 504, input 502, change 502]; 501 [input 501, change 501, input 502, input 503, input 502, input 501, change 501]; 501 [input 501, change 501, input 502, input 501, change 501] x2; 504 [input 501, change 501, input 502, input 503, input 504, change 504] x3; 501 [input 501, change 501] x2; 503 [input 501, change 501, input 502, input 503, change 503] x7; 501 [input 501, change 501, input 503, input 504, input 502, input 503, input 501, change 501]; 501 [input 501, change 501, input 503, input 504, input 501, change 501]; 501 [input 501, change 501, input 502, input 503, input 501, change 501]; 504 [input 501, change 501, input 502, input 503, input 502, input 503, input 504, change 504]
+after a write: a key 15ms later | 503 [input 501, change 501, input 502, input 503, input 501, input 503, change 503]; 501 [input 501, change 501, input 503, input 504, input 501, change 501]; 503 [input 501, change 501, input 502, input 503, change 503] x5; 501 [input 501, change 501] x4; 501 [input 501, change 501, input 502, input 501, change 501] x5; 501 [input 501, change 501, input 502, input 501, input 502, input 501, change 501] x2; 501 [input 501, change 501, input 502, input 503, input 501, change 501] x2
+after a write: a press 0ms later | 501 [PRESSED 501, input 501, change 501, input 502, input 501, change 501] x6; 501 [PRESSED 501, input 501, change 501]; 504 [PRESSED 501, input 501, change 501, input 502, input 503, input 504, change 504] x6; 503 [PRESSED 501, input 501, change 501, input 502, input 503, change 503] x3; 501 [PRESSED 501, input 501, change 501, input 502, input 501, input 502, input 501, change 501]; 501 [PRESSED 501, input 501, change 501, input 502, input 503, input 501, change 501] x2; 501 [PRESSED 501, input 501, change 501, input 503, input 504, input 501, change 501]
+after a write: a press 15ms later | 501 [PRESSED 501, input 501, change 501, input 502, input 503, input 501, change 501]; 501 [PRESSED 501, input 501, change 501] x2; 503 [PRESSED 501, input 501, change 501, input 502, input 503, change 503] x12; 501 [PRESSED 501, input 501, change 501, input 502, input 501, change 501] x5
+
+## 20 runs each, before
+# chromium 158.0.8127.18
+after a write: a key 0ms later | 504 [input 501, input 502, change 502, input 503, input 504, change 504] x2; 505 [input 501, input 502, change 502, input 503, input 504, input 505, change 505] x5; 504 [input 501, change 501, input 502, input 503, input 504, change 504]; 502 [input 501, input 502, change 502, input 503, input 504, input 502, change 502] x3; 502 [input 501, input 502, change 502, input 503, input 504, input 505, input 502, change 502]; 505 [input 501, input 502, change 502, input 504, input 505, input 502, input 505, change 505]; 504 [input 501, input 502, change 502, input 503, input 504, input 502, input 504, change 504]; 505 [input 501, input 502, change 502, input 503, input 504, input 502, input 505, change 505]; 503 [input 501, input 503, change 503, input 504, input 503, change 503]; 502 [input 502, change 502, input 503, input 504, input 502, change 502]; 503 [input 501, input 502, input 503, change 503, input 504, input 505, input 503, change 503]; 505 [input 501, input 502, change 502, input 504, input 505, change 505]; 502 [input 501, input 502, change 502, input 503, input 501, input 504, input 502, change 502]
+after a write: a press 0ms later | 504 [input 501, input 503, PRESSED 504, input 504, change 504] x3; 504 [input 501, PRESSED 502, input 502, change 502, input 503, input 504, change 504] x3; 505 [input 501, input 502, input 503, input 504, PRESSED 505, input 505, change 505]; 503 [input 501, input 502, PRESSED 503, input 503, change 503]; 504 [input 501, input 502, input 503, PRESSED 504, input 504, change 504, input 505, input 504, change 504]; 504 [PRESSED 501, input 501, change 501, input 502, input 503, input 504, change 504] x2; 503 [input 501, input 502, PRESSED 503, input 503, change 503, input 504, input 503, change 503] x3; 502 [input 501, PRESSED 502, input 502, change 502, input 504, input 502, change 502]; 502 [input 501, PRESSED 502, input 502, change 502, input 503, input 504, input 502, change 502]; 505 [input 501, PRESSED 502, input 502, change 502, input 503, input 504, input 505, change 505]; 502 [input 501, PRESSED 502, input 502, change 502, input 503, input 502, input 504, input 502, change 502]; 505 [input 501, PRESSED 502, input 502, change 502, input 503, input 504, input 502, input 505, change 505]; 502 [input 501, PRESSED 502, input 502, change 502, input 503, input 504, input 505, input 502, change 502]
+
+## zooms, head
+# chromium 158.0.8127.18
+moment: a CSS zoom of 1.5 | 40 of 40 right
+moment: two CSS zooms 60ms apart | 40 of 40 right
+moment: a write and a CSS zoom at once | 40 of 40 right
+zoom 1.25: one | 42, back 0px, 1 change x5
+zoom 1.25: two 440ms apart | 44, back 0px, 1 change x5
+zoom 1.25: three 440ms apart | 46, back 0px, 1 change x5
+zoom 1.25: five 100ms apart | 50, back 0px, 1 change x5
+zoom 2: one | 42, back 0px, 1 change x5
+zoom 2: two 440ms apart | 44, back 0px, 1 change x5
+zoom 2: three 440ms apart | 46, back 4px, 1 change; 46, back 0px, 1 change x2; 46, back 47px, 1 change; 46, back 46px, 1 change
+zoom 2: five 100ms apart | 46, back 0px, 1 change x5
+zoom 2.5: one | 41, back 0px, 1 change x5
+zoom 2.5: two 440ms apart | 42, back 0px, 1 change x5
+zoom 2.5: three 440ms apart | 43, back 0px, 1 change x5
+zoom 2.5: five 100ms apart | 45, back 0px, 1 change x5
+zoom 3: one | 41, back 0px, 1 change x5
+zoom 3: two 440ms apart | 42, back 0px, 1 change x5
+zoom 3: three 440ms apart | 43, back 0px, 1 change x5
+zoom 3: five 100ms apart | 44, back 0px, 1 change x5
+
+## zooms, without the division of deltaY
+# chromium 158.0.8127.18
+moment: a CSS zoom of 1.5 | 40 of 40 right
+moment: two CSS zooms 60ms apart | 40 of 40 right
+moment: a write and a CSS zoom at once | 40 of 40 right
+zoom 1.25: one | 42, back 0px, 1 change x5
+zoom 1.25: two 440ms apart | 45, back 0px, 1 change x5
+zoom 1.25: three 440ms apart | 48, back 0px, 1 change x5
+zoom 1.25: five 100ms apart | 50, back 0px, 1 change x5
+zoom 2: one | 42, back 0px, 1 change x5
+zoom 2: two 440ms apart | 45, back 0px, 1 change x4; 45, back 6px, 1 change
+zoom 2: three 440ms apart | 48, back 0px, 1 change x5
+zoom 2: five 100ms apart | 46, back 0px, 1 change x5
+zoom 2.5: one | 41, back 0px, 1 change x5
+zoom 2.5: two 440ms apart | 44, back 0px, 1 change x5
+zoom 2.5: three 440ms apart | 47, back 0px, 1 change x5
+zoom 2.5: five 100ms apart | 45, back 0px, 1 change x5
+zoom 3: one | 41, back 0px, 1 change x5
+zoom 3: two 440ms apart | 44, back 0px, 1 change x5
+zoom 3: three 440ms apart | 47, back 0px, 1 change x5
+zoom 3: five 100ms apart | 44, back 0px, 1 change x5
+
+## three notches under zooms, before
+# chromium 158.0.8127.18
+zoom 1.25: three 440ms apart | 46, back 0px, 1 change x5
+zoom 2: three 440ms apart | 46, back 0px, 1 change x5
+zoom 2.5: three 440ms apart | 43, back 0px, 1 change x5
+zoom 3: three 440ms apart | 43, back 0px, 1 change x5

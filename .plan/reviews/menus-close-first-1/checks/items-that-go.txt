@@ -1,0 +1,358 @@
+Read at d00cd2021 on 2026-12-29 and 2026-12-30, in Playwright's engines. "main" is the same probe with origin/main's src/menu, src/fab-menu and useCloseOnItemClick.ts.
+Probe: items-that-go.browser.test.ts.txt, from stopped-proof-1257 with the new contract. 343 of 343 pass in Chromium, Firefox and WebKit.
+
+== Chromium
+mx-menu, direct, text, removes nothing, mouse  {"open":false,"focus":"opener"}
+mx-menu, direct, text, removes nothing, Enter  {"open":false,"focus":"opener"}
+mx-menu, direct, text, removes, mouse  {"open":false,"focus":"opener"}
+mx-menu, direct, text, removes, Enter  {"open":false,"focus":"opener"}
+mx-menu, direct, text, removes, listener on the content, mouse  {"open":false,"focus":"opener"}
+mx-menu, direct, text, removes, listener on the content, Enter  {"open":false,"focus":"opener"}
+mx-menu, direct, text, removes, replaced in a microtask, mouse  {"open":false,"focus":"opener"}
+mx-menu, direct, text, removes, replaced in a microtask, Enter  {"open":false,"focus":"opener"}
+mx-menu, direct, text, removes all items, mouse  {"open":false,"focus":"opener"}
+mx-menu, direct, text, removes all items, Enter  {"open":false,"focus":"opener"}
+mx-menu, direct, text, removes, capture listener on the document, mouse  {"open":false,"focus":"body"}
+mx-menu, direct, text, removes, capture listener on the document, Enter  {"open":false,"focus":"body"}
+mx-menu, direct, text, removes, and clicks another item whose click is canceled, mouse  {"open":false,"focus":"opener"}
+mx-menu, direct, text, removes, and clicks another item whose click is canceled, Enter  {"open":false,"focus":"opener"}
+mx-menu, direct, text, cancels, then removes, mouse  {"open":false,"focus":"opener"}
+mx-menu, direct, text, cancels, then removes, Enter  {"open":false,"focus":"opener"}
+mx-menu, direct, text, removes, then cancels, mouse  {"open":false,"focus":"opener"}
+mx-menu, direct, text, removes, then cancels, Enter  {"open":false,"focus":"opener"}
+mx-menu, direct, text, removes, canceled on the document, mouse  {"open":false,"focus":"opener"}
+mx-menu, direct, text, removes, canceled on the document, Enter  {"open":false,"focus":"opener"}
+mx-menu, direct, text, removes, canceled on the page element, mouse  {"open":false,"focus":"opener"}
+mx-menu, direct, text, removes, canceled on the page element, Enter  {"open":false,"focus":"opener"}
+mx-menu, direct, text, stops and removes, mouse  {"open":false,"focus":"opener"}
+mx-menu, direct, text, stops and removes, Enter  {"open":false,"focus":"opener"}
+mx-menu, direct, text, removes, stopped by a later listener, mouse  {"open":false,"focus":"opener"}
+mx-menu, direct, text, removes, stopped by a later listener, Enter  {"open":false,"focus":"opener"}
+mx-menu, direct, text, removes, stopped in capture on the document, mouse  {"open":true,"focus":"body"}
+mx-menu, direct, text, removes, stopped in capture on the document, Enter  {"open":true,"focus":"body"}
+mx-menu, direct, span, removes nothing, mouse  {"open":false,"focus":"opener"}
+mx-menu, direct, span, removes, mouse  {"open":false,"focus":"opener"}
+mx-menu, direct, shadow, removes nothing, mouse  {"open":false,"focus":"opener"}
+mx-menu, direct, shadow, removes, mouse  {"open":false,"focus":"opener"}
+mx-menu, forwarded, text, removes nothing, mouse  {"open":false,"focus":"opener"}
+mx-menu, forwarded, text, removes nothing, Enter  {"open":false,"focus":"opener"}
+mx-menu, forwarded, text, removes, mouse  {"open":false,"focus":"opener"}
+mx-menu, forwarded, text, removes, Enter  {"open":false,"focus":"opener"}
+mx-menu, forwarded, text, removes, listener on the content, mouse  {"open":false,"focus":"opener"}
+mx-menu, forwarded, text, removes, listener on the content, Enter  {"open":false,"focus":"opener"}
+mx-menu, forwarded, text, removes, replaced in a microtask, mouse  {"open":false,"focus":"opener"}
+mx-menu, forwarded, text, removes, replaced in a microtask, Enter  {"open":false,"focus":"opener"}
+mx-menu, forwarded, text, removes all items, mouse  {"open":false,"focus":"opener"}
+mx-menu, forwarded, text, removes all items, Enter  {"open":false,"focus":"opener"}
+mx-menu, forwarded, text, removes, capture listener on the document, mouse  {"open":false,"focus":"body"}
+mx-menu, forwarded, text, removes, capture listener on the document, Enter  {"open":false,"focus":"body"}
+mx-menu, forwarded, text, removes, and clicks another item whose click is canceled, mouse  {"open":false,"focus":"opener"}
+mx-menu, forwarded, text, removes, and clicks another item whose click is canceled, Enter  {"open":false,"focus":"opener"}
+mx-menu, forwarded, text, cancels, then removes, mouse  {"open":false,"focus":"opener"}
+mx-menu, forwarded, text, cancels, then removes, Enter  {"open":false,"focus":"opener"}
+mx-menu, forwarded, text, removes, then cancels, mouse  {"open":false,"focus":"opener"}
+mx-menu, forwarded, text, removes, then cancels, Enter  {"open":false,"focus":"opener"}
+mx-menu, forwarded, text, removes, canceled on the document, mouse  {"open":false,"focus":"opener"}
+mx-menu, forwarded, text, removes, canceled on the document, Enter  {"open":false,"focus":"opener"}
+mx-menu, forwarded, text, removes, canceled on the page element, mouse  {"open":false,"focus":"opener"}
+mx-menu, forwarded, text, removes, canceled on the page element, Enter  {"open":false,"focus":"opener"}
+mx-menu, forwarded, text, stops and removes, mouse  {"open":false,"focus":"opener"}
+mx-menu, forwarded, text, stops and removes, Enter  {"open":false,"focus":"opener"}
+mx-menu, forwarded, text, removes, stopped by a later listener, mouse  {"open":false,"focus":"opener"}
+mx-menu, forwarded, text, removes, stopped by a later listener, Enter  {"open":false,"focus":"opener"}
+mx-menu, forwarded, text, removes, stopped in capture on the document, mouse  {"open":true,"focus":"body"}
+mx-menu, forwarded, text, removes, stopped in capture on the document, Enter  {"open":true,"focus":"body"}
+mx-menu, forwarded, span, removes nothing, mouse  {"open":false,"focus":"opener"}
+mx-menu, forwarded, span, removes, mouse  {"open":false,"focus":"opener"}
+mx-menu, forwarded, shadow, removes nothing, mouse  {"open":false,"focus":"opener"}
+mx-menu, forwarded, shadow, removes, mouse  {"open":false,"focus":"opener"}
+mx-menu, forwarded, closed root, text, removes nothing, mouse  {"open":false,"focus":"opener"}
+mx-menu, forwarded, closed root, text, removes nothing, Enter  {"open":false,"focus":"opener"}
+mx-menu, forwarded, closed root, text, removes, mouse  {"open":false,"focus":"opener"}
+mx-menu, forwarded, closed root, text, removes, Enter  {"open":false,"focus":"opener"}
+mx-menu, forwarded, closed root, text, removes, listener on the content, mouse  {"open":false,"focus":"opener"}
+mx-menu, forwarded, closed root, text, removes, listener on the content, Enter  {"open":false,"focus":"opener"}
+mx-menu, forwarded, closed root, text, removes, replaced in a microtask, mouse  {"open":false,"focus":"opener"}
+mx-menu, forwarded, closed root, text, removes, replaced in a microtask, Enter  {"open":false,"focus":"opener"}
+mx-menu, forwarded, closed root, text, removes all items, mouse  {"open":false,"focus":"opener"}
+mx-menu, forwarded, closed root, text, removes all items, Enter  {"open":false,"focus":"opener"}
+mx-menu, forwarded, closed root, text, removes, capture listener on the document, mouse  {"open":false,"focus":"body"}
+mx-menu, forwarded, closed root, text, removes, capture listener on the document, Enter  {"open":false,"focus":"body"}
+mx-menu, forwarded, closed root, text, removes, and clicks another item whose click is canceled, mouse  {"open":false,"focus":"opener"}
+mx-menu, forwarded, closed root, text, removes, and clicks another item whose click is canceled, Enter  {"open":false,"focus":"opener"}
+mx-menu, forwarded, closed root, text, cancels, then removes, mouse  {"open":false,"focus":"opener"}
+mx-menu, forwarded, closed root, text, cancels, then removes, Enter  {"open":false,"focus":"opener"}
+mx-menu, forwarded, closed root, text, removes, then cancels, mouse  {"open":false,"focus":"opener"}
+mx-menu, forwarded, closed root, text, removes, then cancels, Enter  {"open":false,"focus":"opener"}
+mx-menu, forwarded, closed root, text, removes, canceled on the document, mouse  {"open":false,"focus":"opener"}
+mx-menu, forwarded, closed root, text, removes, canceled on the document, Enter  {"open":false,"focus":"opener"}
+mx-menu, forwarded, closed root, text, removes, canceled on the page element, mouse  {"open":false,"focus":"opener"}
+mx-menu, forwarded, closed root, text, removes, canceled on the page element, Enter  {"open":false,"focus":"opener"}
+mx-menu, forwarded, closed root, text, stops and removes, mouse  {"open":false,"focus":"opener"}
+mx-menu, forwarded, closed root, text, stops and removes, Enter  {"open":false,"focus":"opener"}
+mx-menu, forwarded, closed root, text, removes, stopped by a later listener, mouse  {"open":false,"focus":"opener"}
+mx-menu, forwarded, closed root, text, removes, stopped by a later listener, Enter  {"open":false,"focus":"opener"}
+mx-menu, forwarded, closed root, text, removes, stopped in capture on the document, mouse  {"open":true,"focus":"body"}
+mx-menu, forwarded, closed root, text, removes, stopped in capture on the document, Enter  {"open":true,"focus":"body"}
+mx-menu, forwarded, closed root, span, removes nothing, mouse  {"open":false,"focus":"opener"}
+mx-menu, forwarded, closed root, span, removes, mouse  {"open":false,"focus":"opener"}
+mx-menu, forwarded, closed root, shadow, removes nothing, mouse  {"open":false,"focus":"opener"}
+mx-menu, forwarded, closed root, shadow, removes, mouse  {"open":false,"focus":"opener"}
+mx-menu, forwarded twice, text, removes nothing, mouse  {"open":false,"focus":"opener"}
+mx-menu, forwarded twice, text, removes nothing, Enter  {"open":false,"focus":"opener"}
+mx-menu, forwarded twice, text, removes, mouse  {"open":false,"focus":"opener"}
+mx-menu, forwarded twice, text, removes, Enter  {"open":false,"focus":"opener"}
+mx-menu, forwarded twice, text, removes, listener on the content, mouse  {"open":false,"focus":"opener"}
+mx-menu, forwarded twice, text, removes, listener on the content, Enter  {"open":false,"focus":"opener"}
+mx-menu, forwarded twice, text, removes, replaced in a microtask, mouse  {"open":false,"focus":"opener"}
+mx-menu, forwarded twice, text, removes, replaced in a microtask, Enter  {"open":false,"focus":"opener"}
+mx-menu, forwarded twice, text, removes all items, mouse  {"open":false,"focus":"opener"}
+mx-menu, forwarded twice, text, removes all items, Enter  {"open":false,"focus":"opener"}
+mx-menu, forwarded twice, text, removes, capture listener on the document, mouse  {"open":false,"focus":"body"}
+mx-menu, forwarded twice, text, removes, capture listener on the document, Enter  {"open":false,"focus":"body"}
+mx-menu, forwarded twice, text, removes, and clicks another item whose click is canceled, mouse  {"open":false,"focus":"opener"}
+mx-menu, forwarded twice, text, removes, and clicks another item whose click is canceled, Enter  {"open":false,"focus":"opener"}
+mx-menu, forwarded twice, text, cancels, then removes, mouse  {"open":false,"focus":"opener"}
+mx-menu, forwarded twice, text, cancels, then removes, Enter  {"open":false,"focus":"opener"}
+mx-menu, forwarded twice, text, removes, then cancels, mouse  {"open":false,"focus":"opener"}
+mx-menu, forwarded twice, text, removes, then cancels, Enter  {"open":false,"focus":"opener"}
+mx-menu, forwarded twice, text, removes, canceled on the document, mouse  {"open":false,"focus":"opener"}
+mx-menu, forwarded twice, text, removes, canceled on the document, Enter  {"open":false,"focus":"opener"}
+mx-menu, forwarded twice, text, removes, canceled on the page element, mouse  {"open":false,"focus":"opener"}
+mx-menu, forwarded twice, text, removes, canceled on the page element, Enter  {"open":false,"focus":"opener"}
+mx-menu, forwarded twice, text, stops and removes, mouse  {"open":false,"focus":"opener"}
+mx-menu, forwarded twice, text, stops and removes, Enter  {"open":false,"focus":"opener"}
+mx-menu, forwarded twice, text, removes, stopped by a later listener, mouse  {"open":false,"focus":"opener"}
+mx-menu, forwarded twice, text, removes, stopped by a later listener, Enter  {"open":false,"focus":"opener"}
+mx-menu, forwarded twice, text, removes, stopped in capture on the document, mouse  {"open":true,"focus":"body"}
+mx-menu, forwarded twice, text, removes, stopped in capture on the document, Enter  {"open":true,"focus":"body"}
+mx-menu, forwarded twice, span, removes nothing, mouse  {"open":false,"focus":"opener"}
+mx-menu, forwarded twice, span, removes, mouse  {"open":false,"focus":"opener"}
+mx-menu, forwarded twice, shadow, removes nothing, mouse  {"open":false,"focus":"opener"}
+mx-menu, forwarded twice, shadow, removes, mouse  {"open":false,"focus":"opener"}
+mx-menu, fallback, text, removes nothing, mouse  {"open":false,"focus":"opener"}
+mx-menu, fallback, text, removes nothing, Enter  {"open":false,"focus":"opener"}
+mx-menu, fallback, text, removes, mouse  {"open":false,"focus":"opener"}
+mx-menu, fallback, text, removes, Enter  {"open":false,"focus":"opener"}
+mx-menu, fallback, text, removes, listener on the content, mouse  {"open":false,"focus":"opener"}
+mx-menu, fallback, text, removes, listener on the content, Enter  {"open":false,"focus":"opener"}
+mx-menu, fallback, text, removes, replaced in a microtask, mouse  {"open":false,"focus":"opener"}
+mx-menu, fallback, text, removes, replaced in a microtask, Enter  {"open":false,"focus":"opener"}
+mx-menu, fallback, text, removes all items, mouse  {"open":false,"focus":"opener"}
+mx-menu, fallback, text, removes all items, Enter  {"open":false,"focus":"opener"}
+mx-menu, fallback, text, removes, capture listener on the document, mouse  {"open":false,"focus":"body"}
+mx-menu, fallback, text, removes, capture listener on the document, Enter  {"open":false,"focus":"body"}
+mx-menu, fallback, text, removes, and clicks another item whose click is canceled, mouse  {"open":false,"focus":"opener"}
+mx-menu, fallback, text, removes, and clicks another item whose click is canceled, Enter  {"open":false,"focus":"opener"}
+mx-menu, fallback, text, cancels, then removes, mouse  {"open":false,"focus":"opener"}
+mx-menu, fallback, text, cancels, then removes, Enter  {"open":false,"focus":"opener"}
+mx-menu, fallback, text, removes, then cancels, mouse  {"open":false,"focus":"opener"}
+mx-menu, fallback, text, removes, then cancels, Enter  {"open":false,"focus":"opener"}
+mx-menu, fallback, text, removes, canceled on the document, mouse  {"open":false,"focus":"opener"}
+mx-menu, fallback, text, removes, canceled on the document, Enter  {"open":false,"focus":"opener"}
+mx-menu, fallback, text, removes, canceled on the page element, mouse  {"open":false,"focus":"opener"}
+mx-menu, fallback, text, removes, canceled on the page element, Enter  {"open":false,"focus":"opener"}
+mx-menu, fallback, text, stops and removes, mouse  {"open":false,"focus":"opener"}
+mx-menu, fallback, text, stops and removes, Enter  {"open":false,"focus":"opener"}
+mx-menu, fallback, text, removes, stopped by a later listener, mouse  {"open":false,"focus":"opener"}
+mx-menu, fallback, text, removes, stopped by a later listener, Enter  {"open":false,"focus":"opener"}
+mx-menu, fallback, text, removes, stopped in capture on the document, mouse  {"open":true,"focus":"body"}
+mx-menu, fallback, text, removes, stopped in capture on the document, Enter  {"open":true,"focus":"body"}
+mx-menu, fallback, span, removes nothing, mouse  {"open":false,"focus":"opener"}
+mx-menu, fallback, span, removes, mouse  {"open":false,"focus":"opener"}
+mx-menu, fallback, shadow, removes nothing, mouse  {"open":false,"focus":"opener"}
+mx-menu, fallback, shadow, removes, mouse  {"open":false,"focus":"opener"}
+mx-fab-menu, direct, text, removes nothing, mouse  {"open":false,"focus":"FAB"}
+mx-fab-menu, direct, text, removes nothing, Enter  {"open":false,"focus":"FAB"}
+mx-fab-menu, direct, text, removes, mouse  {"open":false,"focus":"FAB"}
+mx-fab-menu, direct, text, removes, Enter  {"open":false,"focus":"FAB"}
+mx-fab-menu, direct, text, removes, listener on the content, mouse  {"open":false,"focus":"FAB"}
+mx-fab-menu, direct, text, removes, listener on the content, Enter  {"open":false,"focus":"FAB"}
+mx-fab-menu, direct, text, removes, replaced in a microtask, mouse  {"open":false,"focus":"FAB"}
+mx-fab-menu, direct, text, removes, replaced in a microtask, Enter  {"open":false,"focus":"FAB"}
+mx-fab-menu, direct, text, removes all items, mouse  {"open":false,"focus":"FAB"}
+mx-fab-menu, direct, text, removes all items, Enter  {"open":false,"focus":"FAB"}
+mx-fab-menu, direct, text, removes, capture listener on the document, mouse  {"open":false,"focus":"body"}
+mx-fab-menu, direct, text, removes, capture listener on the document, Enter  {"open":false,"focus":"body"}
+mx-fab-menu, direct, text, removes, and clicks another item whose click is canceled, mouse  {"open":false,"focus":"FAB"}
+mx-fab-menu, direct, text, removes, and clicks another item whose click is canceled, Enter  {"open":false,"focus":"FAB"}
+mx-fab-menu, direct, text, cancels, then removes, mouse  {"open":false,"focus":"FAB"}
+mx-fab-menu, direct, text, cancels, then removes, Enter  {"open":false,"focus":"FAB"}
+mx-fab-menu, direct, text, removes, then cancels, mouse  {"open":false,"focus":"FAB"}
+mx-fab-menu, direct, text, removes, then cancels, Enter  {"open":false,"focus":"FAB"}
+mx-fab-menu, direct, text, removes, canceled on the document, mouse  {"open":false,"focus":"FAB"}
+mx-fab-menu, direct, text, removes, canceled on the document, Enter  {"open":false,"focus":"FAB"}
+mx-fab-menu, direct, text, removes, canceled on the page element, mouse  {"open":false,"focus":"FAB"}
+mx-fab-menu, direct, text, removes, canceled on the page element, Enter  {"open":false,"focus":"FAB"}
+mx-fab-menu, direct, text, stops and removes, mouse  {"open":false,"focus":"FAB"}
+mx-fab-menu, direct, text, stops and removes, Enter  {"open":false,"focus":"FAB"}
+mx-fab-menu, direct, text, removes, stopped by a later listener, mouse  {"open":false,"focus":"FAB"}
+mx-fab-menu, direct, text, removes, stopped by a later listener, Enter  {"open":false,"focus":"FAB"}
+mx-fab-menu, direct, text, removes, stopped in capture on the document, mouse  {"open":true,"focus":"body"}
+mx-fab-menu, direct, text, removes, stopped in capture on the document, Enter  {"open":true,"focus":"body"}
+mx-fab-menu, direct, span, removes nothing, mouse  {"open":false,"focus":"FAB"}
+mx-fab-menu, direct, span, removes, mouse  {"open":false,"focus":"FAB"}
+mx-fab-menu, direct, shadow, removes nothing, mouse  {"open":false,"focus":"FAB"}
+mx-fab-menu, direct, shadow, removes, mouse  {"open":false,"focus":"FAB"}
+mx-fab-menu, forwarded, text, removes nothing, mouse  {"open":false,"focus":"FAB"}
+mx-fab-menu, forwarded, text, removes nothing, Enter  {"open":false,"focus":"FAB"}
+mx-fab-menu, forwarded, text, removes, mouse  {"open":false,"focus":"FAB"}
+mx-fab-menu, forwarded, text, removes, Enter  {"open":false,"focus":"FAB"}
+mx-fab-menu, forwarded, text, removes, listener on the content, mouse  {"open":false,"focus":"FAB"}
+mx-fab-menu, forwarded, text, removes, listener on the content, Enter  {"open":false,"focus":"FAB"}
+mx-fab-menu, forwarded, text, removes, replaced in a microtask, mouse  {"open":false,"focus":"FAB"}
+mx-fab-menu, forwarded, text, removes, replaced in a microtask, Enter  {"open":false,"focus":"FAB"}
+mx-fab-menu, forwarded, text, removes all items, mouse  {"open":false,"focus":"FAB"}
+mx-fab-menu, forwarded, text, removes all items, Enter  {"open":false,"focus":"FAB"}
+mx-fab-menu, forwarded, text, removes, capture listener on the document, mouse  {"open":false,"focus":"body"}
+mx-fab-menu, forwarded, text, removes, capture listener on the document, Enter  {"open":false,"focus":"body"}
+mx-fab-menu, forwarded, text, removes, and clicks another item whose click is canceled, mouse  {"open":false,"focus":"FAB"}
+mx-fab-menu, forwarded, text, removes, and clicks another item whose click is canceled, Enter  {"open":false,"focus":"FAB"}
+mx-fab-menu, forwarded, text, cancels, then removes, mouse  {"open":false,"focus":"FAB"}
+mx-fab-menu, forwarded, text, cancels, then removes, Enter  {"open":false,"focus":"FAB"}
+mx-fab-menu, forwarded, text, removes, then cancels, mouse  {"open":false,"focus":"FAB"}
+mx-fab-menu, forwarded, text, removes, then cancels, Enter  {"open":false,"focus":"FAB"}
+mx-fab-menu, forwarded, text, removes, canceled on the document, mouse  {"open":false,"focus":"FAB"}
+mx-fab-menu, forwarded, text, removes, canceled on the document, Enter  {"open":false,"focus":"FAB"}
+mx-fab-menu, forwarded, text, removes, canceled on the page element, mouse  {"open":false,"focus":"FAB"}
+mx-fab-menu, forwarded, text, removes, canceled on the page element, Enter  {"open":false,"focus":"FAB"}
+mx-fab-menu, forwarded, text, stops and removes, mouse  {"open":false,"focus":"FAB"}
+mx-fab-menu, forwarded, text, stops and removes, Enter  {"open":false,"focus":"FAB"}
+mx-fab-menu, forwarded, text, removes, stopped by a later listener, mouse  {"open":false,"focus":"FAB"}
+mx-fab-menu, forwarded, text, removes, stopped by a later listener, Enter  {"open":false,"focus":"FAB"}
+mx-fab-menu, forwarded, text, removes, stopped in capture on the document, mouse  {"open":true,"focus":"body"}
+mx-fab-menu, forwarded, text, removes, stopped in capture on the document, Enter  {"open":true,"focus":"body"}
+mx-fab-menu, forwarded, span, removes nothing, mouse  {"open":false,"focus":"FAB"}
+mx-fab-menu, forwarded, span, removes, mouse  {"open":false,"focus":"FAB"}
+mx-fab-menu, forwarded, shadow, removes nothing, mouse  {"open":false,"focus":"FAB"}
+mx-fab-menu, forwarded, shadow, removes, mouse  {"open":false,"focus":"FAB"}
+mx-fab-menu, forwarded, closed root, text, removes nothing, mouse  {"open":false,"focus":"FAB"}
+mx-fab-menu, forwarded, closed root, text, removes nothing, Enter  {"open":false,"focus":"FAB"}
+mx-fab-menu, forwarded, closed root, text, removes, mouse  {"open":false,"focus":"FAB"}
+mx-fab-menu, forwarded, closed root, text, removes, Enter  {"open":false,"focus":"FAB"}
+mx-fab-menu, forwarded, closed root, text, removes, listener on the content, mouse  {"open":false,"focus":"FAB"}
+mx-fab-menu, forwarded, closed root, text, removes, listener on the content, Enter  {"open":false,"focus":"FAB"}
+mx-fab-menu, forwarded, closed root, text, removes, replaced in a microtask, mouse  {"open":false,"focus":"FAB"}
+mx-fab-menu, forwarded, closed root, text, removes, replaced in a microtask, Enter  {"open":false,"focus":"FAB"}
+mx-fab-menu, forwarded, closed root, text, removes all items, mouse  {"open":false,"focus":"FAB"}
+mx-fab-menu, forwarded, closed root, text, removes all items, Enter  {"open":false,"focus":"FAB"}
+mx-fab-menu, forwarded, closed root, text, removes, capture listener on the document, mouse  {"open":false,"focus":"body"}
+mx-fab-menu, forwarded, closed root, text, removes, capture listener on the document, Enter  {"open":false,"focus":"body"}
+mx-fab-menu, forwarded, closed root, text, removes, and clicks another item whose click is canceled, mouse  {"open":false,"focus":"FAB"}
+mx-fab-menu, forwarded, closed root, text, removes, and clicks another item whose click is canceled, Enter  {"open":false,"focus":"FAB"}
+mx-fab-menu, forwarded, closed root, text, cancels, then removes, mouse  {"open":false,"focus":"FAB"}
+mx-fab-menu, forwarded, closed root, text, cancels, then removes, Enter  {"open":false,"focus":"FAB"}
+mx-fab-menu, forwarded, closed root, text, removes, then cancels, mouse  {"open":false,"focus":"FAB"}
+mx-fab-menu, forwarded, closed root, text, removes, then cancels, Enter  {"open":false,"focus":"FAB"}
+mx-fab-menu, forwarded, closed root, text, removes, canceled on the document, mouse  {"open":false,"focus":"FAB"}
+mx-fab-menu, forwarded, closed root, text, removes, canceled on the document, Enter  {"open":false,"focus":"FAB"}
+mx-fab-menu, forwarded, closed root, text, removes, canceled on the page element, mouse  {"open":false,"focus":"FAB"}
+mx-fab-menu, forwarded, closed root, text, removes, canceled on the page element, Enter  {"open":false,"focus":"FAB"}
+mx-fab-menu, forwarded, closed root, text, stops and removes, mouse  {"open":false,"focus":"FAB"}
+mx-fab-menu, forwarded, closed root, text, stops and removes, Enter  {"open":false,"focus":"FAB"}
+mx-fab-menu, forwarded, closed root, text, removes, stopped by a later listener, mouse  {"open":false,"focus":"FAB"}
+mx-fab-menu, forwarded, closed root, text, removes, stopped by a later listener, Enter  {"open":false,"focus":"FAB"}
+mx-fab-menu, forwarded, closed root, text, removes, stopped in capture on the document, mouse  {"open":true,"focus":"body"}
+mx-fab-menu, forwarded, closed root, text, removes, stopped in capture on the document, Enter  {"open":true,"focus":"body"}
+mx-fab-menu, forwarded, closed root, span, removes nothing, mouse  {"open":false,"focus":"FAB"}
+mx-fab-menu, forwarded, closed root, span, removes, mouse  {"open":false,"focus":"FAB"}
+mx-fab-menu, forwarded, closed root, shadow, removes nothing, mouse  {"open":false,"focus":"FAB"}
+mx-fab-menu, forwarded, closed root, shadow, removes, mouse  {"open":false,"focus":"FAB"}
+mx-fab-menu, forwarded twice, text, removes nothing, mouse  {"open":false,"focus":"FAB"}
+mx-fab-menu, forwarded twice, text, removes nothing, Enter  {"open":false,"focus":"FAB"}
+mx-fab-menu, forwarded twice, text, removes, mouse  {"open":false,"focus":"FAB"}
+mx-fab-menu, forwarded twice, text, removes, Enter  {"open":false,"focus":"FAB"}
+mx-fab-menu, forwarded twice, text, removes, listener on the content, mouse  {"open":false,"focus":"FAB"}
+mx-fab-menu, forwarded twice, text, removes, listener on the content, Enter  {"open":false,"focus":"FAB"}
+mx-fab-menu, forwarded twice, text, removes, replaced in a microtask, mouse  {"open":false,"focus":"FAB"}
+mx-fab-menu, forwarded twice, text, removes, replaced in a microtask, Enter  {"open":false,"focus":"FAB"}
+mx-fab-menu, forwarded twice, text, removes all items, mouse  {"open":false,"focus":"FAB"}
+mx-fab-menu, forwarded twice, text, removes all items, Enter  {"open":false,"focus":"FAB"}
+mx-fab-menu, forwarded twice, text, removes, capture listener on the document, mouse  {"open":false,"focus":"body"}
+mx-fab-menu, forwarded twice, text, removes, capture listener on the document, Enter  {"open":false,"focus":"body"}
+mx-fab-menu, forwarded twice, text, removes, and clicks another item whose click is canceled, mouse  {"open":false,"focus":"FAB"}
+mx-fab-menu, forwarded twice, text, removes, and clicks another item whose click is canceled, Enter  {"open":false,"focus":"FAB"}
+mx-fab-menu, forwarded twice, text, cancels, then removes, mouse  {"open":false,"focus":"FAB"}
+mx-fab-menu, forwarded twice, text, cancels, then removes, Enter  {"open":false,"focus":"FAB"}
+mx-fab-menu, forwarded twice, text, removes, then cancels, mouse  {"open":false,"focus":"FAB"}
+mx-fab-menu, forwarded twice, text, removes, then cancels, Enter  {"open":false,"focus":"FAB"}
+mx-fab-menu, forwarded twice, text, removes, canceled on the document, mouse  {"open":false,"focus":"FAB"}
+mx-fab-menu, forwarded twice, text, removes, canceled on the document, Enter  {"open":false,"focus":"FAB"}
+mx-fab-menu, forwarded twice, text, removes, canceled on the page element, mouse  {"open":false,"focus":"FAB"}
+mx-fab-menu, forwarded twice, text, removes, canceled on the page element, Enter  {"open":false,"focus":"FAB"}
+mx-fab-menu, forwarded twice, text, stops and removes, mouse  {"open":false,"focus":"FAB"}
+mx-fab-menu, forwarded twice, text, stops and removes, Enter  {"open":false,"focus":"FAB"}
+mx-fab-menu, forwarded twice, text, removes, stopped by a later listener, mouse  {"open":false,"focus":"FAB"}
+mx-fab-menu, forwarded twice, text, removes, stopped by a later listener, Enter  {"open":false,"focus":"FAB"}
+mx-fab-menu, forwarded twice, text, removes, stopped in capture on the document, mouse  {"open":true,"focus":"body"}
+mx-fab-menu, forwarded twice, text, removes, stopped in capture on the document, Enter  {"open":true,"focus":"body"}
+mx-fab-menu, forwarded twice, span, removes nothing, mouse  {"open":false,"focus":"FAB"}
+mx-fab-menu, forwarded twice, span, removes, mouse  {"open":false,"focus":"FAB"}
+mx-fab-menu, forwarded twice, shadow, removes nothing, mouse  {"open":false,"focus":"FAB"}
+mx-fab-menu, forwarded twice, shadow, removes, mouse  {"open":false,"focus":"FAB"}
+mx-fab-menu, fallback, text, removes nothing, mouse  {"open":false,"focus":"FAB"}
+mx-fab-menu, fallback, text, removes nothing, Enter  {"open":false,"focus":"FAB"}
+mx-fab-menu, fallback, text, removes, mouse  {"open":false,"focus":"FAB"}
+mx-fab-menu, fallback, text, removes, Enter  {"open":false,"focus":"FAB"}
+mx-fab-menu, fallback, text, removes, listener on the content, mouse  {"open":false,"focus":"FAB"}
+mx-fab-menu, fallback, text, removes, listener on the content, Enter  {"open":false,"focus":"FAB"}
+mx-fab-menu, fallback, text, removes, replaced in a microtask, mouse  {"open":false,"focus":"FAB"}
+mx-fab-menu, fallback, text, removes, replaced in a microtask, Enter  {"open":false,"focus":"FAB"}
+mx-fab-menu, fallback, text, removes all items, mouse  {"open":false,"focus":"FAB"}
+mx-fab-menu, fallback, text, removes all items, Enter  {"open":false,"focus":"FAB"}
+mx-fab-menu, fallback, text, removes, capture listener on the document, mouse  {"open":false,"focus":"body"}
+mx-fab-menu, fallback, text, removes, capture listener on the document, Enter  {"open":false,"focus":"body"}
+mx-fab-menu, fallback, text, removes, and clicks another item whose click is canceled, mouse  {"open":false,"focus":"FAB"}
+mx-fab-menu, fallback, text, removes, and clicks another item whose click is canceled, Enter  {"open":false,"focus":"FAB"}
+mx-fab-menu, fallback, text, cancels, then removes, mouse  {"open":false,"focus":"FAB"}
+mx-fab-menu, fallback, text, cancels, then removes, Enter  {"open":false,"focus":"FAB"}
+mx-fab-menu, fallback, text, removes, then cancels, mouse  {"open":false,"focus":"FAB"}
+mx-fab-menu, fallback, text, removes, then cancels, Enter  {"open":false,"focus":"FAB"}
+mx-fab-menu, fallback, text, removes, canceled on the document, mouse  {"open":false,"focus":"FAB"}
+mx-fab-menu, fallback, text, removes, canceled on the document, Enter  {"open":false,"focus":"FAB"}
+mx-fab-menu, fallback, text, removes, canceled on the page element, mouse  {"open":false,"focus":"FAB"}
+mx-fab-menu, fallback, text, removes, canceled on the page element, Enter  {"open":false,"focus":"FAB"}
+mx-fab-menu, fallback, text, stops and removes, mouse  {"open":false,"focus":"FAB"}
+mx-fab-menu, fallback, text, stops and removes, Enter  {"open":false,"focus":"FAB"}
+mx-fab-menu, fallback, text, removes, stopped by a later listener, mouse  {"open":false,"focus":"FAB"}
+mx-fab-menu, fallback, text, removes, stopped by a later listener, Enter  {"open":false,"focus":"FAB"}
+mx-fab-menu, fallback, text, removes, stopped in capture on the document, mouse  {"open":true,"focus":"body"}
+mx-fab-menu, fallback, text, removes, stopped in capture on the document, Enter  {"open":true,"focus":"body"}
+mx-fab-menu, fallback, span, removes nothing, mouse  {"open":false,"focus":"FAB"}
+mx-fab-menu, fallback, span, removes, mouse  {"open":false,"focus":"FAB"}
+mx-fab-menu, fallback, shadow, removes nothing, mouse  {"open":false,"focus":"FAB"}
+mx-fab-menu, fallback, shadow, removes, mouse  {"open":false,"focus":"FAB"}
+an item inside a div, mx-menu, direct, stays  {"open":true}
+an item inside a div, mx-menu, direct, removes itself  {"open":true}
+an item inside a div, mx-menu, forwarded, stays  {"open":true}
+an item inside a div, mx-menu, forwarded, removes itself  {"open":true}
+an item inside a div, mx-menu, forwarded, closed root, stays  {"open":true}
+an item inside a div, mx-menu, forwarded, closed root, removes itself  {"open":true}
+an item inside a div, mx-menu, forwarded twice, stays  {"open":true}
+an item inside a div, mx-menu, forwarded twice, removes itself  {"open":true}
+an item inside a div, mx-menu, fallback, stays  {"open":true}
+an item inside a div, mx-menu, fallback, removes itself  {"open":true}
+an item inside a div, mx-fab-menu, direct, stays  {"open":true}
+an item inside a div, mx-fab-menu, direct, removes itself  {"open":true}
+an item inside a div, mx-fab-menu, forwarded, stays  {"open":true}
+an item inside a div, mx-fab-menu, forwarded, removes itself  {"open":true}
+an item inside a div, mx-fab-menu, forwarded, closed root, stays  {"open":true}
+an item inside a div, mx-fab-menu, forwarded, closed root, removes itself  {"open":true}
+an item inside a div, mx-fab-menu, forwarded twice, stays  {"open":true}
+an item inside a div, mx-fab-menu, forwarded twice, removes itself  {"open":true}
+an item inside a div, mx-fab-menu, fallback, stays  {"open":true}
+an item inside a div, mx-fab-menu, fallback, removes itself  {"open":true}
+a dialog opens, popover=default  {"popover":"auto","open":false,"events":["beforetoggle","toggle"]}
+a dialog opens, popover=manual  {"popover":"manual","open":true,"events":[]}
+a dialog opens, popover=hint  {"popover":"hint","open":false,"events":["beforetoggle","toggle"]}
+
+== Firefox differs in
+nothing
+
+== WebKit differs in
+a dialog opens, popover=default
+   {"popover":"auto","open":false,"events":["beforetoggle","toggle"]}
+   {"popover":"auto","open":false,"events":[]}
+a dialog opens, popover=hint
+   {"popover":"hint","open":false,"events":["beforetoggle","toggle"]}
+   {"popover":"hint","open":false,"events":[]}

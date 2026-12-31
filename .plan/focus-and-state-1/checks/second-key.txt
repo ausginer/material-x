@@ -1,0 +1,148 @@
+A key pressed right after a key that clicked an action, and two ways in which a key still reaches
+the anchor: readings by the architect, 2026-12-28, for #1170, #1203 and repo:RD-155
+
+In Playwright's Chromium, Firefox and WebKit on Linux. "head" is c0cf9ff5e, and "focusTest" is it
+with probes/second-key.patch.txt. Run from packages/material-x as tests/zz-arch.browser.test.ts:
+
+  MX_TEST_ENGINES=<engine> aube exec -- vitest run -c vitest.config.ts --silent=false \
+    --project 'browser*' tests/zz-arch.browser.test.ts
+
+E (probes/second-key.browser.test.ts.txt): Enter on a native button in the action slot, whose
+click moves focus to an <input> in that slot and keeps the page busy for the given time. The
+person types "xyz" meanwhile. "keys" is each keydown at the host: its key, its target and whether
+it was canceled. "value" is what the <input> has at the end. The three engines ran beside each
+other, on a machine that ran other suites.
+
+== head, chromium
+
+E one call, click busy 0 #0 | {"value":"xyz","keys":[["Enter","a",false],["x","i",false],["y","i",false],["z","i",false]]}
+E one call, click busy 0 #1 | {"value":"yz","keys":[["Enter","a",false],["x","i",true],["y","i",false],["z","i",false]]}
+E one call, click busy 0 #2 | {"value":"xyz","keys":[["Enter","a",false],["x","i",false],["y","i",false],["z","i",false]]}
+E one call, click busy 0 #3 | {"value":"xyz","keys":[["Enter","a",false],["x","i",false],["y","i",false],["z","i",false]]}
+E one call, click busy 400 #0 | {"value":"xyz","keys":[["Enter","a",false],["x","i",false],["y","i",false],["z","i",false]]}
+E one call, click busy 400 #1 | {"value":"xyz","keys":[["Enter","a",false],["x","i",false],["y","i",false],["z","i",false]]}
+E one call, click busy 400 #2 | {"value":"xyz","keys":[["Enter","a",false],["x","i",false],["y","i",false],["z","i",false]]}
+E one call, click busy 400 #3 | {"value":"xyz","keys":[["Enter","a",false],["x","i",false],["y","i",false],["z","i",false]]}
+E two calls, click busy 400 #0 | {"value":"yz","keys":[["Enter","a",false],["x","i",true],["y","i",false],["z","i",false]]}
+E two calls, click busy 400 #1 | {"value":"yz","keys":[["Enter","a",false],["x","i",true],["y","i",false],["z","i",false]]}
+E two calls, click busy 400 #2 | {"value":"yz","keys":[["Enter","a",false],["x","i",true],["y","i",false],["z","i",false]]}
+E two calls, click busy 400 #3 | {"value":"yz","keys":[["Enter","a",false],["x","i",true],["y","i",false],["z","i",false]]}
+
+== head, webkit
+
+E one call, click busy 0 #0 | {"value":"xyz","keys":[["Enter","a",false],["x","i",false],["y","i",false],["z","i",false]]}
+E one call, click busy 0 #1 | {"value":"xyz","keys":[["Enter","a",false],["x","i",false],["y","i",false],["z","i",false]]}
+E one call, click busy 0 #2 | {"value":"xyz","keys":[["Enter","a",false],["x","i",false],["y","i",false],["z","i",false]]}
+E one call, click busy 0 #3 | {"value":"xyz","keys":[["Enter","a",false],["x","i",false],["y","i",false],["z","i",false]]}
+E one call, click busy 400 #0 | {"value":"xyz","keys":[["Enter","a",false],["x","i",false],["y","i",false],["z","i",false]]}
+E one call, click busy 400 #1 | {"value":"xyz","keys":[["Enter","a",false],["x","i",false],["y","i",false],["z","i",false]]}
+E one call, click busy 400 #2 | {"value":"xyz","keys":[["Enter","a",false],["x","i",false],["y","i",false],["z","i",false]]}
+E one call, click busy 400 #3 | {"value":"xyz","keys":[["Enter","a",false],["x","i",false],["y","i",false],["z","i",false]]}
+E two calls, click busy 400 #0 | {"value":"yz","keys":[["Enter","a",false],["x","i",true],["y","i",false],["z","i",false]]}
+E two calls, click busy 400 #1 | {"value":"yz","keys":[["Enter","a",false],["x","i",true],["y","i",false],["z","i",false]]}
+E two calls, click busy 400 #2 | {"value":"yz","keys":[["Enter","a",false],["x","i",true],["y","i",false],["z","i",false]]}
+E two calls, click busy 400 #3 | {"value":"yz","keys":[["Enter","a",false],["x","i",true],["y","i",false],["z","i",false]]}
+
+== head, firefox
+
+E one call, click busy 0 #0 | {"value":"xyz","keys":[["Enter","a",false],["x","i",false],["y","i",false],["z","i",false]]}
+E one call, click busy 0 #1 | {"value":"xyz","keys":[["Enter","a",false],["x","i",false],["y","i",false],["z","i",false]]}
+E one call, click busy 0 #2 | {"value":"xyz","keys":[["Enter","a",false],["x","i",false],["y","i",false],["z","i",false]]}
+E one call, click busy 0 #3 | {"value":"xyz","keys":[["Enter","a",false],["x","i",false],["y","i",false],["z","i",false]]}
+E one call, click busy 400 #0 | {"value":"xyz","keys":[["Enter","a",false],["x","i",false],["y","i",false],["z","i",false]]}
+E one call, click busy 400 #1 | {"value":"xyz","keys":[["Enter","a",false],["x","i",false],["y","i",false],["z","i",false]]}
+E one call, click busy 400 #2 | {"value":"xyz","keys":[["Enter","a",false],["x","i",false],["y","i",false],["z","i",false]]}
+E one call, click busy 400 #3 | {"value":"xyz","keys":[["Enter","a",false],["x","i",false],["y","i",false],["z","i",false]]}
+E two calls, click busy 400 #0 | {"value":"yz","keys":[["Enter","a",false],["x","i",true],["y","i",false],["z","i",false]]}
+E two calls, click busy 400 #1 | {"value":"yz","keys":[["Enter","a",false],["x","i",true],["y","i",false],["z","i",false]]}
+E two calls, click busy 400 #2 | {"value":"yz","keys":[["Enter","a",false],["x","i",true],["y","i",false],["z","i",false]]}
+E two calls, click busy 400 #3 | {"value":"yz","keys":[["Enter","a",false],["x","i",true],["y","i",false],["z","i",false]]}
+
+== focusTest, chromium
+
+E one call, click busy 0 #0 | {"value":"xyz","keys":[["Enter","a",false],["x","i",false],["y","i",false],["z","i",false]]}
+E one call, click busy 0 #1 | {"value":"xyz","keys":[["Enter","a",false],["x","i",false],["y","i",false],["z","i",false]]}
+E one call, click busy 0 #2 | {"value":"xyz","keys":[["Enter","a",false],["x","i",false],["y","i",false],["z","i",false]]}
+E one call, click busy 0 #3 | {"value":"xyz","keys":[["Enter","a",false],["x","i",false],["y","i",false],["z","i",false]]}
+E one call, click busy 400 #0 | {"value":"xyz","keys":[["Enter","a",false],["x","i",false],["y","i",false],["z","i",false]]}
+E one call, click busy 400 #1 | {"value":"xyz","keys":[["Enter","a",false],["x","i",false],["y","i",false],["z","i",false]]}
+E one call, click busy 400 #2 | {"value":"xyz","keys":[["Enter","a",false],["x","i",false],["y","i",false],["z","i",false]]}
+E one call, click busy 400 #3 | {"value":"xyz","keys":[["Enter","a",false],["x","i",false],["y","i",false],["z","i",false]]}
+E two calls, click busy 400 #0 | {"value":"xyz","keys":[["Enter","a",false],["x","i",false],["y","i",false],["z","i",false]]}
+E two calls, click busy 400 #1 | {"value":"xyz","keys":[["Enter","a",false],["x","i",false],["y","i",false],["z","i",false]]}
+E two calls, click busy 400 #2 | {"value":"xyz","keys":[["Enter","a",false],["x","i",false],["y","i",false],["z","i",false]]}
+E two calls, click busy 400 #3 | {"value":"xyz","keys":[["Enter","a",false],["x","i",false],["y","i",false],["z","i",false]]}
+
+== focusTest, webkit
+
+E one call, click busy 0 #0 | {"value":"xyz","keys":[["Enter","a",false],["x","i",false],["y","i",false],["z","i",false]]}
+E one call, click busy 0 #1 | {"value":"xyz","keys":[["Enter","a",false],["x","i",false],["y","i",false],["z","i",false]]}
+E one call, click busy 0 #2 | {"value":"xyz","keys":[["Enter","a",false],["x","i",false],["y","i",false],["z","i",false]]}
+E one call, click busy 0 #3 | {"value":"xyz","keys":[["Enter","a",false],["x","i",false],["y","i",false],["z","i",false]]}
+E one call, click busy 400 #0 | {"value":"xyz","keys":[["Enter","a",false],["x","i",false],["y","i",false],["z","i",false]]}
+E one call, click busy 400 #1 | {"value":"xyz","keys":[["Enter","a",false],["x","i",false],["y","i",false],["z","i",false]]}
+E one call, click busy 400 #2 | {"value":"xyz","keys":[["Enter","a",false],["x","i",false],["y","i",false],["z","i",false]]}
+E one call, click busy 400 #3 | {"value":"xyz","keys":[["Enter","a",false],["x","i",false],["y","i",false],["z","i",false]]}
+E two calls, click busy 400 #0 | {"value":"xyz","keys":[["Enter","a",false],["x","i",false],["y","i",false],["z","i",false]]}
+E two calls, click busy 400 #1 | {"value":"xyz","keys":[["Enter","a",false],["x","i",false],["y","i",false],["z","i",false]]}
+E two calls, click busy 400 #2 | {"value":"xyz","keys":[["Enter","a",false],["x","i",false],["y","i",false],["z","i",false]]}
+E two calls, click busy 400 #3 | {"value":"xyz","keys":[["Enter","a",false],["x","i",false],["y","i",false],["z","i",false]]}
+
+== focusTest, firefox
+
+E one call, click busy 0 #0 | {"value":"xyz","keys":[["Enter","a",false],["x","i",false],["y","i",false],["z","i",false]]}
+E one call, click busy 0 #1 | {"value":"xyz","keys":[["Enter","a",false],["x","i",false],["y","i",false],["z","i",false]]}
+E one call, click busy 0 #2 | {"value":"xyz","keys":[["Enter","a",false],["x","i",false],["y","i",false],["z","i",false]]}
+E one call, click busy 0 #3 | {"value":"xyz","keys":[["Enter","a",false],["x","i",false],["y","i",false],["z","i",false]]}
+E one call, click busy 400 #0 | {"value":"xyz","keys":[["Enter","a",false],["x","i",false],["y","i",false],["z","i",false]]}
+E one call, click busy 400 #1 | {"value":"xyz","keys":[["Enter","a",false],["x","i",false],["y","i",false],["z","i",false]]}
+E one call, click busy 400 #2 | {"value":"xyz","keys":[["Enter","a",false],["x","i",false],["y","i",false],["z","i",false]]}
+E one call, click busy 400 #3 | {"value":"xyz","keys":[["Enter","a",false],["x","i",false],["y","i",false],["z","i",false]]}
+E two calls, click busy 400 #0 | {"value":"xyz","keys":[["Enter","a",false],["x","i",false],["y","i",false],["z","i",false]]}
+E two calls, click busy 400 #1 | {"value":"xyz","keys":[["Enter","a",false],["x","i",false],["y","i",false],["z","i",false]]}
+E two calls, click busy 400 #2 | {"value":"xyz","keys":[["Enter","a",false],["x","i",false],["y","i",false],["z","i",false]]}
+E two calls, click busy 400 #3 | {"value":"xyz","keys":[["Enter","a",false],["x","i",false],["y","i",false],["z","i",false]]}
+
+# The three ways of probes/key-other-ways.browser.test.ts.txt, Enter, a submit button as the anchor
+
+== head, chromium
+
+capture listener on the document | anchorClicks 0
+close() in keydown, no click | anchorClicks 1
+passive keydown listener | anchorClicks 1
+
+== head, webkit
+
+capture listener on the document | anchorClicks 0
+close() in keydown, no click | anchorClicks 1
+passive keydown listener | anchorClicks 1
+
+== head, firefox
+
+capture listener on the document | anchorClicks 0
+close() in keydown, no click | anchorClicks 1
+passive keydown listener | anchorClicks 1
+
+== focusTest, webkit
+
+capture listener on the document | anchorClicks 0
+close() in keydown, no click | anchorClicks 1
+passive keydown listener | anchorClicks 1
+
+== focusTest, chromium
+
+capture listener on the document | anchorClicks 0
+close() in keydown, no click | anchorClicks 1
+passive keydown listener | anchorClicks 1
+
+== focusTest, firefox
+
+capture listener on the document | anchorClicks 0
+close() in keydown, no click | anchorClicks 1
+passive keydown listener | anchorClicks 1
+
+# tests/tooltip with probes/second-key.patch.txt
+
+chromium: Tests  306 passed | 2 skipped (308)
+webkit: Tests  264 passed | 2 expected fail | 42 skipped (308)
+firefox: Tests  266 passed | 42 skipped (308)

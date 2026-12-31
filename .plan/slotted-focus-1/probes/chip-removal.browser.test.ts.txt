@@ -1,0 +1,40 @@
+/**
+ * Probe: where the focus is after a page's `remove` listener opens a dialog or a sheet and removes the chip.
+ * "in" is each `focusin` at the document, with the target's id, which is empty for the dialog or the sheet.
+ *
+ * Copy it to packages/material-x/tests/dialog/zz-probe.browser.test.ts. Every case "fails" with its
+ * reading. Run it in packages/material-x, once for each engine:
+ *
+ * MX_TEST_ENGINES=firefox aube exec vitest run -c vitest.config.ts --reporter=json tests/dialog/zz-probe.browser.test.ts
+ */
+import { afterEach, it } from 'vitest';
+import { userEvent } from 'vitest/browser';
+import '../../src/bottom-sheet/bottom-sheet.ts';
+import '../../src/chip/chip-set.ts';
+import '../../src/chip/input-chip.ts';
+import '../../src/dialog/dialog.ts';
+import '../../src/side-sheet/side-sheet.ts';
+const HOSTS = [['mx-dialog','showModal'],['mx-bottom-sheet','showModal'],['mx-bottom-sheet','show'],['mx-side-sheet','showModal'],['mx-side-sheet','show']] as const;
+afterEach(() => { document.body.replaceChildren(); });
+for (const order of ['open, remove', 'remove, open', 'open, await, remove']) for (const [tag, method] of HOSTS) {
+  it([order, tag, method].join(' | '), async () => {
+    const set = document.createElement('mx-chip-set') as any;
+    set.innerHTML = '<mx-input-chip id="c1" removelabel="Remove">1</mx-input-chip><mx-input-chip id="c2" removelabel="Remove">2</mx-input-chip><mx-input-chip id="c3" removelabel="Remove">3</mx-input-chip>';
+    const host = document.createElement(tag) as any; host.innerHTML = '<button id="b">B</button>';
+    document.body.append(set, host);
+    const log: string[] = [];
+    document.addEventListener('focusin', (e) => log.push('in ' + (e.target as any).id));
+    await new Promise((r) => setTimeout(r, 50));
+    let fired = false;
+    set.addEventListener('remove', async (e: any) => { fired = true;
+      if (order === 'remove, open') { e.target.remove(); host[method](); }
+      else { host[method](); if (order.includes('await')) await new Promise((r) => setTimeout(r, 60)); e.target.remove(); }
+    });
+    (set.querySelector('#c2') as any).focus();
+    log.length = 0;
+    await userEvent.keyboard('{Delete}');
+    await new Promise((r) => setTimeout(r, 200));
+    const a: any = document.activeElement;
+    const error = new Error('fired=' + fired + ' active=' + (a.id || a.localName) + ' [' + log.join(', ') + ']'); error.stack = error.message; throw error;
+  });
+}

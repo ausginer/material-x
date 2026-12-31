@@ -6,7 +6,7 @@ import './button.ts';
 import type { ButtonColor, ButtonShape, ButtonSize } from './ButtonCore.ts';
 
 const meta: Meta = {
-  title: 'Button/Regular',
+  title: 'Actions/Button/Regular',
   decorators: [
     (Component: () => JSX.Element): JSX.Element => (
       <div className={css['layout']}>

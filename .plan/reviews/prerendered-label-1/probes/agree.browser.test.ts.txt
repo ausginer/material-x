@@ -1,0 +1,44 @@
+import { expect, it } from 'vitest';
+import { server, userEvent } from 'vitest/browser';
+import '../../src/text-field/text-field.ts';
+import '../../src/text-field/multiline-text-field.ts';
+import { settleAnimations, nextPaint } from '../browser.ts';
+const ctl=(e: any)=>e.shadowRoot.querySelector('.input');
+const INNER='<span slot=label>Label</span><span slot=prefix>$</span><span slot=suffix>kg</span>';
+const C: [string,string,(e:any,f:any)=>any,string?][]=[
+ ['value then type number','value=abc type=number',()=>{}, 'x'],
+ ['type number then value','type=number value=abc',()=>{}, 'x'],
+ ['type set later on abc','value=abc',(e)=>{e.setAttribute('type','number')}, 'x'],
+ ['script value','',(e)=>{e.value='x'}],
+ ['script value emptied','value=a',(e)=>{e.value=''}],
+ ['script null','value=a',(e)=>{e.value=null}],
+ ['attr changed','',(e)=>{e.setAttribute('value','q')}],
+ ['attr removed','value=q',(e)=>{e.removeAttribute('value')}],
+ ['reset to empty','',(e,f)=>{e.value='z';f.reset()}],
+ ['reset to value','value=d',(e,f)=>{e.value='';f.reset()}],
+ ['spaces','',(e)=>{e.value='  '}],
+ ['newline','',(e)=>{e.value='\n'}],
+ ['readonly value','readonly value=a',()=>{}],
+ ['disabled value','disabled value=a',()=>{}],
+ ['disabled empty','disabled',()=>{}],
+ ['outlined later','value=a',(e)=>{e.outlined=true}],
+ ['12e then script empty','type=number',async(e)=>{await userEvent.click(ctl(e));await userEvent.keyboard('12e');ctl(e).blur();e.value=''}],
+ ['12e then reset','type=number',async(e,f)=>{await userEvent.click(ctl(e));await userEvent.keyboard('12e');ctl(e).blur();f.reset()}],
+ ['execCommand insert','',(e)=>{ctl(e).focus();document.execCommand('insertText',false,'hey');ctl(e).blur()}],
+ ['setRangeText','',(e)=>{ctl(e).setRangeText('hey')}],
+ ['clone','value=a',(e)=>{const c=e.cloneNode(true);e.replaceWith(c);return c}],
+];
+for(const tag of ['mx-text-field','mx-multiline-text-field']) for(const o of ['','outlined ']) it(tag+o,async()=>{
+ const out:string[]=[];
+ for(const [n,a,act] of C){
+  const f=document.createElement('form');f.innerHTML='<'+tag+' style="inline-size:300px" '+o+a+'>'+INNER+'</'+tag+'>';document.body.append(f);
+  let e:any=f.firstElementChild;e=(await act(e,f))??e;await nextPaint();await settleAnimations(e);await nextPaint();
+  const lab=e.querySelector('[slot=label]').getBoundingClientRect(),h=e.getBoundingClientRect();
+  const up=lab.top-h.top<14;const v=ctl(e).value;
+  const pre=getComputedStyle(e.shadowRoot.querySelector('.prefix')).visibility;
+  out.push([n,'value='+JSON.stringify(v),'populated='+e.matches(':state(populated)'),'up='+up,'prefix='+pre,(up===(v!=='')&&(pre==='visible')===up)?'agree':'DIFFER'].join(' | '));
+  f.remove();
+ }
+ console.log(out.map(l=>'@@'+server.browser+' '+tag+' '+o+'| '+l).join('\n'));
+ expect(1).toBe(1);
+},120000);

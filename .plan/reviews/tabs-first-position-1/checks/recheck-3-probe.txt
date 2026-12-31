@@ -1,0 +1,412 @@
+probes/recheck-3.browser.test.ts.txt at 2f3dd097c, 2026-12-30. A case marked READ has the behavior that the code has, not one that a contract states.
+
+# Part 1: on the joined code
+
+== chromium
+Test Files  1 passed (1)
+Tests  88 passed (88)
+
+== firefox
+Test Files  1 passed (1)
+Tests  88 passed (88)
+
+== webkit
+Test Files  1 passed (1)
+Tests  88 passed (88)
+
+# Part 2: the new row and the probe, with the tabs' source before the merge
+
+== chromium, main's tabs at cef71505a, the new row
+Test Files  1 passed (1)
+Tests  2 passed | 81 skipped (83)
+
+== chromium, main's tabs at cef71505a, the probe
+Test Files  1 failed (1)
+Tests  24 failed | 64 passed (88)
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:117 > mx-tabs > leaves by removal > during the own motion of the selected tab, after the slotchange: ends
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:117 > mx-tabs > leaves by append to the other bar > during the own motion of the selected tab, after the slotchange: ends
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:117 > mx-tabs > leaves by its slot attribute > during the own motion of the selected tab, after the slotchange: ends
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:117 > mx-tabs > leaves by its slot attribute, to a plain element > during the own motion of the selected tab, after the slotchange: ends
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:117 > mx-link-tabs > leaves by removal > during the own motion of the selected tab, after the slotchange: ends
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:117 > mx-link-tabs > leaves by append to the other bar > during the own motion of the selected tab, after the slotchange: ends
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:117 > mx-link-tabs > leaves by its slot attribute > during the own motion of the selected tab, after the slotchange: ends
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:117 > mx-link-tabs > leaves by its slot attribute, to a plain element > during the own motion of the selected tab, after the slotchange: ends
+AssertionError: expected [ 3.6672439575195312, …(21) ] to deeply equal []
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:142 > mx-tabs > leaves by removal > first position: selects a tab, which leaves, and appends a selected one, bar at 0
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:142 > mx-tabs > leaves by append to the other bar > first position: selects a tab, which leaves, and appends a selected one, bar at 0
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:142 > mx-tabs > leaves by its slot attribute > first position: selects a tab, which leaves, and appends a selected one, bar at 0
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:142 > mx-tabs > leaves by its slot attribute, to a plain element > first position: selects a tab, which leaves, and appends a selected one, bar at 0
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:142 > mx-link-tabs > leaves by removal > first position: selects a tab, which leaves, and appends a selected one, bar at 0
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:142 > mx-link-tabs > leaves by append to the other bar > first position: selects a tab, which leaves, and appends a selected one, bar at 0
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:142 > mx-link-tabs > leaves by its slot attribute > first position: selects a tab, which leaves, and appends a selected one, bar at 0
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:142 > mx-link-tabs > leaves by its slot attribute, to a plain element > first position: selects a tab, which leaves, and appends a selected one, bar at 0
+AssertionError: expected [ +0, 523 ] to deeply equal [ +0, +0 ]
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:142 > mx-tabs > leaves by removal > first position: selects a tab, which leaves, and appends a selected one, bar at 300
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:142 > mx-tabs > leaves by append to the other bar > first position: selects a tab, which leaves, and appends a selected one, bar at 300
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:142 > mx-tabs > leaves by its slot attribute > first position: selects a tab, which leaves, and appends a selected one, bar at 300
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:142 > mx-tabs > leaves by its slot attribute, to a plain element > first position: selects a tab, which leaves, and appends a selected one, bar at 300
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:142 > mx-link-tabs > leaves by removal > first position: selects a tab, which leaves, and appends a selected one, bar at 300
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:142 > mx-link-tabs > leaves by append to the other bar > first position: selects a tab, which leaves, and appends a selected one, bar at 300
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:142 > mx-link-tabs > leaves by its slot attribute > first position: selects a tab, which leaves, and appends a selected one, bar at 300
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:142 > mx-link-tabs > leaves by its slot attribute, to a plain element > first position: selects a tab, which leaves, and appends a selected one, bar at 300
+AssertionError: expected 495 to be 300 // Object.is equality
+
+== chromium, the branch's tabs at a205bbef8, the new row
+Test Files  1 passed (1)
+Tests  2 passed | 81 skipped (83)
+
+== chromium, the branch's tabs at a205bbef8, the probe
+Test Files  1 failed (1)
+Tests  14 failed | 74 passed (88)
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:63 > mx-tabs > leaves by append to the other bar > selection in the same task: none
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:63 > mx-tabs > leaves by its slot attribute > selection in the same task: none
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:63 > mx-tabs > leaves by its slot attribute, to a plain element > selection in the same task: none
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:63 > mx-link-tabs > leaves by append to the other bar > selection in the same task: none
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:63 > mx-link-tabs > leaves by its slot attribute > selection in the same task: none
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:63 > mx-link-tabs > leaves by its slot attribute, to a plain element > selection in the same task: none
+AssertionError: expected 'from elsewhere' to be 'none' // Object.is equality
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:117 > mx-tabs > leaves by append to the other bar > during the own motion of the selected tab, at once: ends
+AssertionError: expected [ -56.65625, -56.65625, …(20) ] to deeply equal []
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:117 > mx-tabs > leaves by its slot attribute > during the own motion of the selected tab, at once: ends
+AssertionError: expected [ -96.01618194580078, …(20) ] to deeply equal []
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:117 > mx-tabs > leaves by its slot attribute, to a plain element > during the own motion of the selected tab, at once: ends
+AssertionError: expected [ -107.32131958007812, …(21) ] to deeply equal []
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:168 > mx-tabs > upgrade, the marked tab moved to another container, and a selection in its task: none
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:168 > mx-link-tabs > upgrade, the marked tab moved to another container, and a selection in its task: none
+AssertionError: expected 'from elsewhere' to be 'none' // Object.is equality
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:117 > mx-link-tabs > leaves by append to the other bar > during the own motion of the selected tab, at once: ends
+AssertionError: expected [ Array(21) ] to deeply equal []
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:117 > mx-link-tabs > leaves by its slot attribute > during the own motion of the selected tab, at once: ends
+AssertionError: expected [ -96.03022766113281, …(20) ] to deeply equal []
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:117 > mx-link-tabs > leaves by its slot attribute, to a plain element > during the own motion of the selected tab, at once: ends
+AssertionError: expected [ 483.6806640625, …(20) ] to deeply equal []
+
+== firefox, main's tabs at cef71505a, the new row
+Test Files  1 passed (1)
+Tests  2 passed | 81 skipped (83)
+
+== firefox, main's tabs at cef71505a, the probe
+Test Files  1 failed (1)
+Tests  24 failed | 64 passed (88)
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:117 > mx-tabs > leaves by removal > during the own motion of the selected tab, after the slotchange: ends
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:117 > mx-tabs > leaves by its slot attribute > during the own motion of the selected tab, after the slotchange: ends
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:117 > mx-link-tabs > leaves by its slot attribute > during the own motion of the selected tab, after the slotchange: ends
+AssertionError: expected [ 3.6666717529296875, …(20) ] to deeply equal []
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:142 > mx-tabs > leaves by removal > first position: selects a tab, which leaves, and appends a selected one, bar at 0
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:142 > mx-tabs > leaves by append to the other bar > first position: selects a tab, which leaves, and appends a selected one, bar at 0
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:142 > mx-tabs > leaves by its slot attribute > first position: selects a tab, which leaves, and appends a selected one, bar at 0
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:142 > mx-tabs > leaves by its slot attribute, to a plain element > first position: selects a tab, which leaves, and appends a selected one, bar at 0
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:142 > mx-link-tabs > leaves by removal > first position: selects a tab, which leaves, and appends a selected one, bar at 0
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:142 > mx-link-tabs > leaves by append to the other bar > first position: selects a tab, which leaves, and appends a selected one, bar at 0
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:142 > mx-link-tabs > leaves by its slot attribute > first position: selects a tab, which leaves, and appends a selected one, bar at 0
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:142 > mx-link-tabs > leaves by its slot attribute, to a plain element > first position: selects a tab, which leaves, and appends a selected one, bar at 0
+AssertionError: expected [ +0, 522 ] to deeply equal [ +0, +0 ]
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:142 > mx-tabs > leaves by removal > first position: selects a tab, which leaves, and appends a selected one, bar at 300
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:142 > mx-tabs > leaves by append to the other bar > first position: selects a tab, which leaves, and appends a selected one, bar at 300
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:142 > mx-tabs > leaves by its slot attribute > first position: selects a tab, which leaves, and appends a selected one, bar at 300
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:142 > mx-tabs > leaves by its slot attribute, to a plain element > first position: selects a tab, which leaves, and appends a selected one, bar at 300
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:142 > mx-link-tabs > leaves by removal > first position: selects a tab, which leaves, and appends a selected one, bar at 300
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:142 > mx-link-tabs > leaves by append to the other bar > first position: selects a tab, which leaves, and appends a selected one, bar at 300
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:142 > mx-link-tabs > leaves by its slot attribute > first position: selects a tab, which leaves, and appends a selected one, bar at 300
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:142 > mx-link-tabs > leaves by its slot attribute, to a plain element > first position: selects a tab, which leaves, and appends a selected one, bar at 300
+AssertionError: expected 495 to be 300 // Object.is equality
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:117 > mx-tabs > leaves by append to the other bar > during the own motion of the selected tab, after the slotchange: ends
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:117 > mx-tabs > leaves by its slot attribute, to a plain element > during the own motion of the selected tab, after the slotchange: ends
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:117 > mx-link-tabs > leaves by removal > during the own motion of the selected tab, after the slotchange: ends
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:117 > mx-link-tabs > leaves by append to the other bar > during the own motion of the selected tab, after the slotchange: ends
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:117 > mx-link-tabs > leaves by its slot attribute, to a plain element > during the own motion of the selected tab, after the slotchange: ends
+AssertionError: expected [ 3.6666717529296875, …(21) ] to deeply equal []
+
+== firefox, the branch's tabs at a205bbef8, the new row
+Test Files  1 passed (1)
+Tests  2 passed | 81 skipped (83)
+
+== firefox, the branch's tabs at a205bbef8, the probe
+Test Files  1 failed (1)
+Tests  14 failed | 74 passed (88)
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:63 > mx-tabs > leaves by append to the other bar > selection in the same task: none
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:63 > mx-tabs > leaves by its slot attribute > selection in the same task: none
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:63 > mx-tabs > leaves by its slot attribute, to a plain element > selection in the same task: none
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:63 > mx-link-tabs > leaves by append to the other bar > selection in the same task: none
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:63 > mx-link-tabs > leaves by its slot attribute > selection in the same task: none
+AssertionError: expected 'from elsewhere' to be 'none' // Object.is equality
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:117 > mx-tabs > leaves by append to the other bar > during the own motion of the selected tab, at once: ends
+AssertionError: expected [ -56.649993896484375, …(16) ] to deeply equal []
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:117 > mx-tabs > leaves by its slot attribute > during the own motion of the selected tab, at once: ends
+AssertionError: expected [ -96.25, -87.09999084472656, …(19) ] to deeply equal []
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:117 > mx-tabs > leaves by its slot attribute, to a plain element > during the own motion of the selected tab, at once: ends
+AssertionError: expected [ -96.14999389648438, …(18) ] to deeply equal []
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:168 > mx-tabs > upgrade, the marked tab moved to another container, and a selection in its task: none
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:168 > mx-link-tabs > upgrade, the marked tab moved to another container, and a selection in its task: none
+AssertionError: expected 'from elsewhere' to be 'none' // Object.is equality
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:117 > mx-link-tabs > leaves by append to the other bar > during the own motion of the selected tab, at once: ends
+AssertionError: expected [ -56.649993896484375, …(20) ] to deeply equal []
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:117 > mx-link-tabs > leaves by its slot attribute > during the own motion of the selected tab, at once: ends
+AssertionError: expected [ -95.96665954589844, …(20) ] to deeply equal []
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:63 > mx-link-tabs > leaves by its slot attribute, to a plain element > selection in the same task: none
+AssertionError: expected 'from elsewhere' to be 'none' // Object.is equality
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:117 > mx-link-tabs > leaves by its slot attribute, to a plain element > during the own motion of the selected tab, at once: ends
+AssertionError: expected [ 483.6333312988281, …(20) ] to deeply equal []
+
+== webkit, main's tabs at cef71505a, the new row
+Test Files  1 passed (1)
+Tests  2 passed | 81 skipped (83)
+
+== webkit, main's tabs at cef71505a, the probe
+Test Files  1 failed (1)
+Tests  24 failed | 64 passed (88)
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:117 > mx-tabs > leaves by removal > during the own motion of the selected tab, after the slotchange: ends
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:117 > mx-tabs > leaves by append to the other bar > during the own motion of the selected tab, after the slotchange: ends
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:117 > mx-tabs > leaves by its slot attribute > during the own motion of the selected tab, after the slotchange: ends
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:117 > mx-tabs > leaves by its slot attribute, to a plain element > during the own motion of the selected tab, after the slotchange: ends
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:117 > mx-link-tabs > leaves by removal > during the own motion of the selected tab, after the slotchange: ends
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:117 > mx-link-tabs > leaves by append to the other bar > during the own motion of the selected tab, after the slotchange: ends
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:117 > mx-link-tabs > leaves by its slot attribute, to a plain element > during the own motion of the selected tab, after the slotchange: ends
+AssertionError: expected [ 3.6672439575195312, …(21) ] to deeply equal []
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:142 > mx-tabs > leaves by removal > first position: selects a tab, which leaves, and appends a selected one, bar at 0
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:142 > mx-tabs > leaves by append to the other bar > first position: selects a tab, which leaves, and appends a selected one, bar at 0
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:142 > mx-tabs > leaves by its slot attribute > first position: selects a tab, which leaves, and appends a selected one, bar at 0
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:142 > mx-tabs > leaves by its slot attribute, to a plain element > first position: selects a tab, which leaves, and appends a selected one, bar at 0
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:142 > mx-link-tabs > leaves by removal > first position: selects a tab, which leaves, and appends a selected one, bar at 0
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:142 > mx-link-tabs > leaves by append to the other bar > first position: selects a tab, which leaves, and appends a selected one, bar at 0
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:142 > mx-link-tabs > leaves by its slot attribute > first position: selects a tab, which leaves, and appends a selected one, bar at 0
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:142 > mx-link-tabs > leaves by its slot attribute, to a plain element > first position: selects a tab, which leaves, and appends a selected one, bar at 0
+AssertionError: expected [ +0, 523 ] to deeply equal [ +0, +0 ]
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:142 > mx-tabs > leaves by removal > first position: selects a tab, which leaves, and appends a selected one, bar at 300
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:142 > mx-tabs > leaves by append to the other bar > first position: selects a tab, which leaves, and appends a selected one, bar at 300
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:142 > mx-tabs > leaves by its slot attribute > first position: selects a tab, which leaves, and appends a selected one, bar at 300
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:142 > mx-tabs > leaves by its slot attribute, to a plain element > first position: selects a tab, which leaves, and appends a selected one, bar at 300
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:142 > mx-link-tabs > leaves by removal > first position: selects a tab, which leaves, and appends a selected one, bar at 300
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:142 > mx-link-tabs > leaves by append to the other bar > first position: selects a tab, which leaves, and appends a selected one, bar at 300
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:142 > mx-link-tabs > leaves by its slot attribute > first position: selects a tab, which leaves, and appends a selected one, bar at 300
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:142 > mx-link-tabs > leaves by its slot attribute, to a plain element > first position: selects a tab, which leaves, and appends a selected one, bar at 300
+AssertionError: expected 495 to be 300 // Object.is equality
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:117 > mx-link-tabs > leaves by its slot attribute > during the own motion of the selected tab, after the slotchange: ends
+AssertionError: expected [ 3.6672439575195312, …(20) ] to deeply equal []
+
+== webkit, the branch's tabs at a205bbef8, the new row
+Test Files  1 passed (1)
+Tests  2 passed | 81 skipped (83)
+
+== webkit, the branch's tabs at a205bbef8, the probe
+Test Files  1 failed (1)
+Tests  14 failed | 74 passed (88)
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:63 > mx-tabs > leaves by append to the other bar > selection in the same task: none
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:63 > mx-tabs > leaves by its slot attribute > selection in the same task: none
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:63 > mx-tabs > leaves by its slot attribute, to a plain element > selection in the same task: none
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:63 > mx-link-tabs > leaves by append to the other bar > selection in the same task: none
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:63 > mx-link-tabs > leaves by its slot attribute > selection in the same task: none
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:63 > mx-link-tabs > leaves by its slot attribute, to a plain element > selection in the same task: none
+AssertionError: expected 'from elsewhere' to be 'none' // Object.is equality
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:117 > mx-tabs > leaves by append to the other bar > during the own motion of the selected tab, at once: ends
+AssertionError: expected [ -56.65625, …(17) ] to deeply equal []
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:117 > mx-tabs > leaves by its slot attribute > during the own motion of the selected tab, at once: ends
+AssertionError: expected [ Array(17) ] to deeply equal []
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:117 > mx-tabs > leaves by its slot attribute, to a plain element > during the own motion of the selected tab, at once: ends
+AssertionError: expected [ -56.65625, …(18) ] to deeply equal []
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:168 > mx-tabs > upgrade, the marked tab moved to another container, and a selection in its task: none
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:168 > mx-link-tabs > upgrade, the marked tab moved to another container, and a selection in its task: none
+AssertionError: expected 'from elsewhere' to be 'none' // Object.is equality
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:117 > mx-link-tabs > leaves by append to the other bar > during the own motion of the selected tab, at once: ends
+AssertionError: expected [ -56.65625, …(19) ] to deeply equal []
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:117 > mx-link-tabs > leaves by its slot attribute > during the own motion of the selected tab, at once: ends
+AssertionError: expected [ -56.65625, -46.8405647277832, …(20) ] to deeply equal []
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:117 > mx-link-tabs > leaves by its slot attribute, to a plain element > during the own motion of the selected tab, at once: ends
+AssertionError: expected [ 523.03125, 276.2727355957031, …(19) ] to deeply equal []
+
+# Part 3: the probe with two mutations
+
+== chromium, the probe, a read keeps a drawn that has left the bar
+Test Files  1 failed (1)
+Tests  8 failed | 80 passed (88)
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:96 > mx-tabs > leaves by removal > comes back after a frame, unselected (the new row): none
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:96 > mx-tabs > leaves by append to the other bar > comes back after a frame, unselected (the new row): none
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:96 > mx-tabs > leaves by its slot attribute > comes back after a frame, unselected (the new row): none
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:96 > mx-tabs > leaves by its slot attribute, to a plain element > comes back after a frame, unselected (the new row): none
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:96 > mx-link-tabs > leaves by removal > comes back after a frame, unselected (the new row): none
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:96 > mx-link-tabs > leaves by append to the other bar > comes back after a frame, unselected (the new row): none
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:96 > mx-link-tabs > leaves by its slot attribute > comes back after a frame, unselected (the new row): none
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:96 > mx-link-tabs > leaves by its slot attribute, to a plain element > comes back after a frame, unselected (the new row): none
+AssertionError: expected 'from the line' to be 'none' // Object.is equality
+
+== chromium, the probe, mine: the slot is asked without its forwarded slots
+Test Files  1 failed (1)
+Tests  42 failed | 46 passed (88)
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:55 > mx-tabs > forwarded, nothing leaves: from the line
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:55 > mx-link-tabs > forwarded, nothing leaves: from the line
+AssertionError: expected 'none' to be 'from the line' // Object.is equality
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:78 > mx-tabs > leaves by removal > comes back in the same task, selected: from the line
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:78 > mx-tabs > leaves by append to the other bar > comes back in the same task, selected: from the line
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:78 > mx-tabs > leaves by its slot attribute > comes back in the same task, selected: from the line
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:78 > mx-tabs > leaves by its slot attribute, to a plain element > comes back in the same task, selected: from the line
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:78 > mx-link-tabs > leaves by removal > comes back in the same task, selected: from the line
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:78 > mx-link-tabs > leaves by append to the other bar > comes back in the same task, selected: from the line
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:78 > mx-link-tabs > leaves by its slot attribute > comes back in the same task, selected: from the line
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:78 > mx-link-tabs > leaves by its slot attribute, to a plain element > comes back in the same task, selected: from the line
+AssertionError: expected 'none' to be 'from the line' // Object.is equality
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:86 > mx-tabs > leaves by removal > comes back in the same task, unselected, and frames pass without a line: READ
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:86 > mx-tabs > leaves by append to the other bar > comes back in the same task, unselected, and frames pass without a line: READ
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:86 > mx-tabs > leaves by its slot attribute > comes back in the same task, unselected, and frames pass without a line: READ
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:86 > mx-tabs > leaves by its slot attribute, to a plain element > comes back in the same task, unselected, and frames pass without a line: READ
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:86 > mx-link-tabs > leaves by removal > comes back in the same task, unselected, and frames pass without a line: READ
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:86 > mx-link-tabs > leaves by append to the other bar > comes back in the same task, unselected, and frames pass without a line: READ
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:86 > mx-link-tabs > leaves by its slot attribute > comes back in the same task, unselected, and frames pass without a line: READ
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:86 > mx-link-tabs > leaves by its slot attribute, to a plain element > comes back in the same task, unselected, and frames pass without a line: READ
+AssertionError: expected 'none' to be 'from the line' // Object.is equality
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:107 > mx-tabs > leaves by removal > comes back after a frame, selected and drawn again: from the line
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:107 > mx-tabs > leaves by append to the other bar > comes back after a frame, selected and drawn again: from the line
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:107 > mx-tabs > leaves by its slot attribute > comes back after a frame, selected and drawn again: from the line
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:107 > mx-tabs > leaves by its slot attribute, to a plain element > comes back after a frame, selected and drawn again: from the line
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:107 > mx-link-tabs > leaves by removal > comes back after a frame, selected and drawn again: from the line
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:107 > mx-link-tabs > leaves by append to the other bar > comes back after a frame, selected and drawn again: from the line
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:107 > mx-link-tabs > leaves by its slot attribute > comes back after a frame, selected and drawn again: from the line
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:107 > mx-link-tabs > leaves by its slot attribute, to a plain element > comes back after a frame, selected and drawn again: from the line
+AssertionError: expected 'none' to be 'from the line' // Object.is equality
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:117 > mx-tabs > leaves by removal > during the own motion of the selected tab, at once: ends
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:117 > mx-tabs > leaves by removal > during the own motion of the selected tab, after the slotchange: ends
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:117 > mx-tabs > leaves by append to the other bar > during the own motion of the selected tab, at once: ends
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:117 > mx-tabs > leaves by append to the other bar > during the own motion of the selected tab, after the slotchange: ends
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:117 > mx-tabs > leaves by its slot attribute > during the own motion of the selected tab, at once: ends
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:117 > mx-tabs > leaves by its slot attribute > during the own motion of the selected tab, after the slotchange: ends
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:117 > mx-tabs > leaves by its slot attribute, to a plain element > during the own motion of the selected tab, at once: ends
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:117 > mx-tabs > leaves by its slot attribute, to a plain element > during the own motion of the selected tab, after the slotchange: ends
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:117 > mx-link-tabs > leaves by removal > during the own motion of the selected tab, at once: ends
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:117 > mx-link-tabs > leaves by removal > during the own motion of the selected tab, after the slotchange: ends
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:117 > mx-link-tabs > leaves by append to the other bar > during the own motion of the selected tab, at once: ends
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:117 > mx-link-tabs > leaves by append to the other bar > during the own motion of the selected tab, after the slotchange: ends
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:117 > mx-link-tabs > leaves by its slot attribute > during the own motion of the selected tab, at once: ends
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:117 > mx-link-tabs > leaves by its slot attribute > during the own motion of the selected tab, after the slotchange: ends
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:117 > mx-link-tabs > leaves by its slot attribute, to a plain element > during the own motion of the selected tab, at once: ends
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:117 > mx-link-tabs > leaves by its slot attribute, to a plain element > during the own motion of the selected tab, after the slotchange: ends
+TypeError: Cannot read properties of undefined (reading 'pause')
+
+== firefox, the probe, a read keeps a drawn that has left the bar
+Test Files  1 failed (1)
+Tests  8 failed | 80 passed (88)
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:96 > mx-tabs > leaves by removal > comes back after a frame, unselected (the new row): none
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:96 > mx-tabs > leaves by append to the other bar > comes back after a frame, unselected (the new row): none
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:96 > mx-tabs > leaves by its slot attribute > comes back after a frame, unselected (the new row): none
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:96 > mx-tabs > leaves by its slot attribute, to a plain element > comes back after a frame, unselected (the new row): none
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:96 > mx-link-tabs > leaves by removal > comes back after a frame, unselected (the new row): none
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:96 > mx-link-tabs > leaves by append to the other bar > comes back after a frame, unselected (the new row): none
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:96 > mx-link-tabs > leaves by its slot attribute > comes back after a frame, unselected (the new row): none
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:96 > mx-link-tabs > leaves by its slot attribute, to a plain element > comes back after a frame, unselected (the new row): none
+AssertionError: expected 'from the line' to be 'none' // Object.is equality
+
+== firefox, the probe, mine: the slot is asked without its forwarded slots
+Test Files  1 failed (1)
+Tests  42 failed | 46 passed (88)
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:55 > mx-tabs > forwarded, nothing leaves: from the line
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:55 > mx-link-tabs > forwarded, nothing leaves: from the line
+AssertionError: expected 'none' to be 'from the line' // Object.is equality
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:78 > mx-tabs > leaves by removal > comes back in the same task, selected: from the line
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:78 > mx-tabs > leaves by append to the other bar > comes back in the same task, selected: from the line
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:78 > mx-tabs > leaves by its slot attribute > comes back in the same task, selected: from the line
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:78 > mx-link-tabs > leaves by removal > comes back in the same task, selected: from the line
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:78 > mx-link-tabs > leaves by append to the other bar > comes back in the same task, selected: from the line
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:78 > mx-link-tabs > leaves by its slot attribute > comes back in the same task, selected: from the line
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:78 > mx-link-tabs > leaves by its slot attribute, to a plain element > comes back in the same task, selected: from the line
+AssertionError: expected 'none' to be 'from the line' // Object.is equality
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:86 > mx-tabs > leaves by removal > comes back in the same task, unselected, and frames pass without a line: READ
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:86 > mx-tabs > leaves by append to the other bar > comes back in the same task, unselected, and frames pass without a line: READ
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:86 > mx-tabs > leaves by its slot attribute > comes back in the same task, unselected, and frames pass without a line: READ
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:86 > mx-tabs > leaves by its slot attribute, to a plain element > comes back in the same task, unselected, and frames pass without a line: READ
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:86 > mx-link-tabs > leaves by removal > comes back in the same task, unselected, and frames pass without a line: READ
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:86 > mx-link-tabs > leaves by append to the other bar > comes back in the same task, unselected, and frames pass without a line: READ
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:86 > mx-link-tabs > leaves by its slot attribute > comes back in the same task, unselected, and frames pass without a line: READ
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:86 > mx-link-tabs > leaves by its slot attribute, to a plain element > comes back in the same task, unselected, and frames pass without a line: READ
+AssertionError: expected 'none' to be 'from the line' // Object.is equality
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:107 > mx-tabs > leaves by removal > comes back after a frame, selected and drawn again: from the line
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:107 > mx-tabs > leaves by append to the other bar > comes back after a frame, selected and drawn again: from the line
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:107 > mx-tabs > leaves by its slot attribute > comes back after a frame, selected and drawn again: from the line
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:107 > mx-tabs > leaves by its slot attribute, to a plain element > comes back after a frame, selected and drawn again: from the line
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:107 > mx-link-tabs > leaves by removal > comes back after a frame, selected and drawn again: from the line
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:107 > mx-link-tabs > leaves by append to the other bar > comes back after a frame, selected and drawn again: from the line
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:107 > mx-link-tabs > leaves by its slot attribute > comes back after a frame, selected and drawn again: from the line
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:107 > mx-link-tabs > leaves by its slot attribute, to a plain element > comes back after a frame, selected and drawn again: from the line
+AssertionError: expected 'none' to be 'from the line' // Object.is equality
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:117 > mx-tabs > leaves by removal > during the own motion of the selected tab, at once: ends
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:117 > mx-tabs > leaves by removal > during the own motion of the selected tab, after the slotchange: ends
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:117 > mx-tabs > leaves by append to the other bar > during the own motion of the selected tab, at once: ends
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:117 > mx-tabs > leaves by append to the other bar > during the own motion of the selected tab, after the slotchange: ends
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:117 > mx-tabs > leaves by its slot attribute > during the own motion of the selected tab, at once: ends
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:117 > mx-tabs > leaves by its slot attribute > during the own motion of the selected tab, after the slotchange: ends
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:117 > mx-tabs > leaves by its slot attribute, to a plain element > during the own motion of the selected tab, at once: ends
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:117 > mx-tabs > leaves by its slot attribute, to a plain element > during the own motion of the selected tab, after the slotchange: ends
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:117 > mx-link-tabs > leaves by removal > during the own motion of the selected tab, at once: ends
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:117 > mx-link-tabs > leaves by removal > during the own motion of the selected tab, after the slotchange: ends
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:117 > mx-link-tabs > leaves by append to the other bar > during the own motion of the selected tab, at once: ends
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:117 > mx-link-tabs > leaves by append to the other bar > during the own motion of the selected tab, after the slotchange: ends
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:117 > mx-link-tabs > leaves by its slot attribute > during the own motion of the selected tab, at once: ends
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:117 > mx-link-tabs > leaves by its slot attribute > during the own motion of the selected tab, after the slotchange: ends
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:117 > mx-link-tabs > leaves by its slot attribute, to a plain element > during the own motion of the selected tab, at once: ends
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:117 > mx-link-tabs > leaves by its slot attribute, to a plain element > during the own motion of the selected tab, after the slotchange: ends
+TypeError: can't access property "pause", motion is undefined
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:78 > mx-tabs > leaves by its slot attribute, to a plain element > comes back in the same task, selected: from the line
+AssertionError: expected 'none' to be 'from the line' // Object.is equality
+
+== webkit, the probe, a read keeps a drawn that has left the bar
+Test Files  1 failed (1)
+Tests  8 failed | 80 passed (88)
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:96 > mx-tabs > leaves by removal > comes back after a frame, unselected (the new row): none
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:96 > mx-tabs > leaves by append to the other bar > comes back after a frame, unselected (the new row): none
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:96 > mx-tabs > leaves by its slot attribute > comes back after a frame, unselected (the new row): none
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:96 > mx-tabs > leaves by its slot attribute, to a plain element > comes back after a frame, unselected (the new row): none
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:96 > mx-link-tabs > leaves by removal > comes back after a frame, unselected (the new row): none
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:96 > mx-link-tabs > leaves by append to the other bar > comes back after a frame, unselected (the new row): none
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:96 > mx-link-tabs > leaves by its slot attribute > comes back after a frame, unselected (the new row): none
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:96 > mx-link-tabs > leaves by its slot attribute, to a plain element > comes back after a frame, unselected (the new row): none
+AssertionError: expected 'from the line' to be 'none' // Object.is equality
+
+== webkit, the probe, mine: the slot is asked without its forwarded slots
+Test Files  1 failed (1)
+Tests  42 failed | 46 passed (88)
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:55 > mx-tabs > forwarded, nothing leaves: from the line
+AssertionError: expected 'none' to be 'from the line' // Object.is equality
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:78 > mx-tabs > leaves by removal > comes back in the same task, selected: from the line
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:78 > mx-tabs > leaves by append to the other bar > comes back in the same task, selected: from the line
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:78 > mx-tabs > leaves by its slot attribute > comes back in the same task, selected: from the line
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:78 > mx-tabs > leaves by its slot attribute, to a plain element > comes back in the same task, selected: from the line
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:78 > mx-link-tabs > leaves by removal > comes back in the same task, selected: from the line
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:78 > mx-link-tabs > leaves by append to the other bar > comes back in the same task, selected: from the line
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:78 > mx-link-tabs > leaves by its slot attribute > comes back in the same task, selected: from the line
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:78 > mx-link-tabs > leaves by its slot attribute, to a plain element > comes back in the same task, selected: from the line
+AssertionError: expected 'none' to be 'from the line' // Object.is equality
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:86 > mx-tabs > leaves by removal > comes back in the same task, unselected, and frames pass without a line: READ
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:86 > mx-tabs > leaves by append to the other bar > comes back in the same task, unselected, and frames pass without a line: READ
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:86 > mx-tabs > leaves by its slot attribute > comes back in the same task, unselected, and frames pass without a line: READ
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:86 > mx-tabs > leaves by its slot attribute, to a plain element > comes back in the same task, unselected, and frames pass without a line: READ
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:86 > mx-link-tabs > leaves by removal > comes back in the same task, unselected, and frames pass without a line: READ
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:86 > mx-link-tabs > leaves by append to the other bar > comes back in the same task, unselected, and frames pass without a line: READ
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:86 > mx-link-tabs > leaves by its slot attribute > comes back in the same task, unselected, and frames pass without a line: READ
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:86 > mx-link-tabs > leaves by its slot attribute, to a plain element > comes back in the same task, unselected, and frames pass without a line: READ
+AssertionError: expected 'none' to be 'from the line' // Object.is equality
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:107 > mx-tabs > leaves by removal > comes back after a frame, selected and drawn again: from the line
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:107 > mx-tabs > leaves by append to the other bar > comes back after a frame, selected and drawn again: from the line
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:107 > mx-tabs > leaves by its slot attribute > comes back after a frame, selected and drawn again: from the line
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:107 > mx-tabs > leaves by its slot attribute, to a plain element > comes back after a frame, selected and drawn again: from the line
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:107 > mx-link-tabs > leaves by removal > comes back after a frame, selected and drawn again: from the line
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:107 > mx-link-tabs > leaves by append to the other bar > comes back after a frame, selected and drawn again: from the line
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:107 > mx-link-tabs > leaves by its slot attribute > comes back after a frame, selected and drawn again: from the line
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:107 > mx-link-tabs > leaves by its slot attribute, to a plain element > comes back after a frame, selected and drawn again: from the line
+AssertionError: expected 'none' to be 'from the line' // Object.is equality
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:117 > mx-tabs > leaves by removal > during the own motion of the selected tab, at once: ends
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:117 > mx-tabs > leaves by removal > during the own motion of the selected tab, after the slotchange: ends
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:117 > mx-tabs > leaves by append to the other bar > during the own motion of the selected tab, at once: ends
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:117 > mx-tabs > leaves by append to the other bar > during the own motion of the selected tab, after the slotchange: ends
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:117 > mx-tabs > leaves by its slot attribute > during the own motion of the selected tab, at once: ends
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:117 > mx-tabs > leaves by its slot attribute > during the own motion of the selected tab, after the slotchange: ends
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:117 > mx-tabs > leaves by its slot attribute, to a plain element > during the own motion of the selected tab, at once: ends
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:117 > mx-tabs > leaves by its slot attribute, to a plain element > during the own motion of the selected tab, after the slotchange: ends
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:117 > mx-link-tabs > leaves by removal > during the own motion of the selected tab, at once: ends
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:117 > mx-link-tabs > leaves by removal > during the own motion of the selected tab, after the slotchange: ends
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:117 > mx-link-tabs > leaves by append to the other bar > during the own motion of the selected tab, at once: ends
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:117 > mx-link-tabs > leaves by append to the other bar > during the own motion of the selected tab, after the slotchange: ends
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:117 > mx-link-tabs > leaves by its slot attribute > during the own motion of the selected tab, at once: ends
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:117 > mx-link-tabs > leaves by its slot attribute > during the own motion of the selected tab, after the slotchange: ends
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:117 > mx-link-tabs > leaves by its slot attribute, to a plain element > during the own motion of the selected tab, at once: ends
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:117 > mx-link-tabs > leaves by its slot attribute, to a plain element > during the own motion of the selected tab, after the slotchange: ends
+TypeError: undefined is not an object (evaluating 'motion.pause')
+FAIL tests/tabs/recheck-3-probe.browser.test.ts:55 > mx-link-tabs > forwarded, nothing leaves: from the line
+AssertionError: expected 'none' to be 'from the line' // Object.is equality
+

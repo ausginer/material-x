@@ -1,0 +1,20 @@
+import { it } from 'vitest';
+import { server } from 'vitest/browser';
+import '../src/menu/menu.ts';
+import '../src/menu/menu-item.ts';
+import { clickCentre, nextFrame } from './browser.ts';
+const wait = async (ms: number) => await new Promise((r) => { setTimeout(r, ms); });
+const name = (e: any) => (e ? e.localName + (e.id ? '#' + e.id : '') : null);
+for (const cancelClick of [true, false]) for (const from of ['i1', 'inner', 'outer']) for (const cancelDown of [true, false])
+it([cancelClick, from, cancelDown].join(), async () => {
+  document.body.innerHTML = '<input id="outer"><button id="b">b</button><mx-menu id="m"><mx-menu-item id="i1">One</mx-menu-item><mx-menu-item id="i2">Two</mx-menu-item><input id="inner"></mx-menu>';
+  const q = (s: string) => document.querySelector<any>('#' + s)!;
+  await nextFrame(); q('b').focus(); q('m').showPopover({ source: q('b') }); await wait(400);
+  q(from).focus();
+  const log: string[] = [];
+  q(from).addEventListener('blur', () => log.push('blur')); 
+  if (cancelDown) q('i2').addEventListener('mousedown', (e: Event) => e.preventDefault());
+  let at; q('i2').addEventListener('click', (e: Event) => { at = name(document.activeElement); if (cancelClick) e.preventDefault(); });
+  await clickCentre(q('i2')); await wait(300);
+  console.log('PROBE ' + server.browser + ' cancelClick=' + cancelClick + ' focus=' + from + ' cancelDown=' + cancelDown + ' | ' + JSON.stringify({ at, act: name(document.activeElement), open: q('m').matches(':popover-open'), log }));
+});

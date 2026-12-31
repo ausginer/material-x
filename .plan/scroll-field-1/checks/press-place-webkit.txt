@@ -1,0 +1,11 @@
+# webkit 27.2
+neither | on 41: cell 41 | 8px below the field, 68 from its middle: own 68.0
+zoom:0.5 | on 41: cell 41 | 8px below the field, 68 from its middle: own -3.0
+zoom:0.8 | on 41: cell 42 | 8px below the field, 68 from its middle: own 39.0
+zoom:2 | on 41: cell 41 | 8px below the field, 68 from its middle: own 210.0
+transform:scale(0.5) | on 41: cell 41 | 8px below the field, 68 from its middle: own 68.0
+transform:scale(1.7) | on 41: cell 41 | 8px below the field, 68 from its middle: own 67.0
+transform:rotate(90deg) | on 41: cell 41 | 8px below the field, 68 from its middle: own 68.0
+transform:rotate(180deg) | on 41: cell 41 | 8px below the field, 68 from its middle: own 68.0
+transform:rotate(30deg) skewX(10deg) | on 41: cell 41 | 8px below the field, 68 from its middle: own 67.0
+zoom:0.5;transform:scale(3) rotate(200deg) | on 41: cell 41 | 8px below the field, 68 from its middle: own -3.0

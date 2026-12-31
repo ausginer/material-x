@@ -45,7 +45,8 @@ docs-build: _package-builds
 # Load the built docs in Chromium: every page of the site, every Storybook entry,
 # the manager, and every section that the site's page `api/` links. Fails on any
 # page error, on any link between them that leads nowhere (`repo:RD-235`), and on
-# a section without a link back to `api/` (`repo:RD-242`).
+# a section without a link back to `api/` (`repo:RD-242`). It fails first on
+# a file that has the site's old host in it (`repo:RD-276`).
 # Reads `.docs` and builds nothing: run `docs-build` first.
 docs-smoke:
     node .scripts/docs/docs-smoke.ts
@@ -227,6 +228,13 @@ lint-fix:
 # runs it. `.mwgrc` turns the package's telemetry off.
 legacy-scan +PATHS:
     modern-web-guidance legacy-scan {{ PATHS }}
+
+# Report how the JSDoc that a branch changes has grown (`repo:RD-286`): the words
+# before and after, and how many times in a row it had grown on `main`. The base
+# is `origin/main` by default. It judges nothing, and no other recipe and no
+# workflow runs it.
+jsdoc-growth *ARGS:
+    node .scripts/checks/jsdoc-growth.ts {{ ARGS }}
 
 # ---------------------------------------------------------------------------
 # Misc

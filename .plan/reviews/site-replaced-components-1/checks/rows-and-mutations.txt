@@ -1,0 +1,108 @@
+Readings of 2026-12-28 at 4515be749, one engine at a time. Other sessions' runs were on the machine (12 cores, load 5 to 14).
+
+# Unmutated: components, roadmap, search, home, spec-page, code-card, highlight, narrow-code and descriptions
+## chromium
+ Test Files  9 passed (9)
+      Tests  663 passed (663)
+## firefox
+ Test Files  9 passed (9)
+      Tests  659 passed | 4 skipped (663)
+## webkit
+ Test Files  9 passed (9)
+      Tests  651 passed | 12 skipped (663)
+
+# Mutations: components, roadmap and search, with the filter "RC1|RC2|RC3|RC4|RC5|CP1|CP4|RM5|should refuse|real entries"
+checks: checkAddresses and both checks of `replaces` made no-ops, in one run. No site build of its own.
+notext: the text not drawn, on a build with the mutation.
+cut: readCopy's components not filtered, with both lines of the categories and the icons, on a build with the mutation. The refusals of RC2 fail too, because the drawer is a component then.
+The fixtures' builds are those of the unmutated run.
+## checks, chromium
+Tests  6 failed | 39 passed | 265 skipped (310)
+× should refuse a mapping with an entry for it
+× should refuse an icon of an address that is no component (RC2)
+× should refuse categories with an entry for it
+× should refuse the navigation rail's entry with a text without the drawer's title (RC3)
+× should refuse the navigation rail's entry with no text (RC3)
+× should refuse the text in the entry of a component that replaces none (RC3)
+## checks, firefox
+Tests  6 failed | 39 passed | 265 skipped (310)
+× should refuse a mapping with an entry for it
+× should refuse an icon of an address that is no component (RC2)
+× should refuse categories with an entry for it
+× should refuse the navigation rail's entry with a text without the drawer's title (RC3)
+× should refuse the navigation rail's entry with no text (RC3)
+× should refuse the text in the entry of a component that replaces none (RC3)
+## checks, webkit
+Tests  6 failed | 39 passed | 265 skipped (310)
+× should refuse a mapping with an entry for it
+× should refuse an icon of an address that is no component (RC2)
+× should refuse categories with an entry for it
+× should refuse the navigation rail's entry with a text without the drawer's title (RC3)
+× should refuse the navigation rail's entry with no text (RC3)
+× should refuse the text in the entry of a component that replaces none (RC3)
+## notext, chromium
+Tests  4 failed | 41 passed | 265 skipped (310)
+× should follow the summary on /components/button-groups/, name Segmented buttons, and be indexed by Pagefind
+× should follow the summary on /components/navigation-rail/, name Navigation drawer, and be indexed by Pagefind
+× should list /material-x/components/button-groups/ for segmented buttons
+× should list /material-x/components/navigation-rail/ for navigation drawer
+## notext, firefox
+Tests  4 failed | 41 passed | 265 skipped (310)
+× should follow the summary on /components/button-groups/, name Segmented buttons, and be indexed by Pagefind
+× should follow the summary on /components/navigation-rail/, name Navigation drawer, and be indexed by Pagefind
+× should list /material-x/components/button-groups/ for segmented buttons
+× should list /material-x/components/navigation-rail/ for navigation drawer
+## notext, webkit
+Tests  4 failed | 41 passed | 265 skipped (310)
+× should follow the summary on /components/button-groups/, name Segmented buttons, and be indexed by Pagefind
+× should follow the summary on /components/navigation-rail/, name Navigation drawer, and be indexed by Pagefind
+× should list /material-x/components/button-groups/ for segmented buttons
+× should list /material-x/components/navigation-rail/ for navigation drawer
+## cut, chromium
+Tests  14 failed | 31 passed | 265 skipped (310)
+× should be no component of the site, which has the copy's 34 entries whose page it holds
+× should choose All on load, with each choice's count its tiles' count
+× should count the available components over 34, and those in progress
+× should draw a tile for each of the 34 components, with its glyph, name, status and first element
+× should draw each component of the fixture's page with the status that the site's mapping gives it
+× should draw each of the 34 components in its category's row, by title, with the categories in order
+× should draw the six categories in order, each with its count of available components and its components by title
+× should have no tile and no glyph on /components/
+× should have no tile and no glyph on /roadmap/
+× should have no tile and no glyph on Home
+× should refuse a mapping with an entry for it
+× should refuse an icon of an address that is no component (RC2)
+× should refuse categories with an entry for it
+× should show only the tiles of the chosen status and their categories, then every tile again
+## cut, firefox
+Tests  14 failed | 31 passed | 265 skipped (310)
+× should be no component of the site, which has the copy's 34 entries whose page it holds
+× should choose All on load, with each choice's count its tiles' count
+× should count the available components over 34, and those in progress
+× should draw a tile for each of the 34 components, with its glyph, name, status and first element
+× should draw each component of the fixture's page with the status that the site's mapping gives it
+× should draw each of the 34 components in its category's row, by title, with the categories in order
+× should draw the six categories in order, each with its count of available components and its components by title
+× should have no tile and no glyph on /components/
+× should have no tile and no glyph on /roadmap/
+× should have no tile and no glyph on Home
+× should refuse a mapping with an entry for it
+× should refuse an icon of an address that is no component (RC2)
+× should refuse categories with an entry for it
+× should show only the tiles of the chosen status and their categories, then every tile again
+## cut, webkit
+Tests  14 failed | 31 passed | 265 skipped (310)
+× should be no component of the site, which has the copy's 34 entries whose page it holds
+× should choose All on load, with each choice's count its tiles' count
+× should count the available components over 34, and those in progress
+× should draw a tile for each of the 34 components, with its glyph, name, status and first element
+× should draw each component of the fixture's page with the status that the site's mapping gives it
+× should draw each of the 34 components in its category's row, by title, with the categories in order
+× should draw the six categories in order, each with its count of available components and its components by title
+× should have no tile and no glyph on /components/
+× should have no tile and no glyph on /roadmap/
+× should have no tile and no glyph on Home
+× should refuse a mapping with an entry for it
+× should refuse an icon of an address that is no component (RC2)
+× should refuse categories with an entry for it
+× should show only the tiles of the chosen status and their categories, then every tile again

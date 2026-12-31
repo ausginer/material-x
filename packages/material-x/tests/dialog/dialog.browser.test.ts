@@ -12,7 +12,12 @@ import {
   type Mock,
 } from 'vitest';
 import { commands, server, userEvent } from 'vitest/browser';
-import { nextFrame, nextPaint } from '../browser.ts';
+import { nextFrame, nextPaint, settleAnimations } from '../browser.ts';
+import {
+  CONTROL_HOLDER_CASES,
+  createTextFieldCase,
+} from '../dialog-focus.fixtures.ts';
+import { createFrameCase, FRAME_CASES } from '../dialog-frame.fixtures.ts';
 import { SHIFT_TAB, TAB } from '../focus-indicator.ts';
 import {
   CLOSED,
@@ -26,8 +31,10 @@ import {
   recordClosing,
 } from '../moved-dialog.fixtures.ts';
 import {
+  createLongField,
   createLongText,
   isAtEnd,
+  scrollSettled,
   stopsAtScroller,
 } from '../scroller.fixtures.ts';
 import { findRole } from '../search/search.a11y.ts';
@@ -112,6 +119,55 @@ describe('mx-dialog opening (D11)', () => {
     ]);
   });
 
+  it('should throw in another popover’s beforetoggle and change nothing, and open in its toggle', async () => {
+    const dialog = await createDialog();
+    await open(dialog);
+    dialog.host.close('ok');
+    await settleAnimations(dialog.host);
+    const popover = document.createElement('div');
+    popover.popover = 'manual';
+    document.body.append(popover);
+    popover.showPopover();
+    // The popover's own opening fires its `toggle` first.
+    await new Promise((resolve) => {
+      popover.addEventListener('toggle', resolve, { once: true });
+    });
+    let refused: readonly unknown[] = [];
+    popover.addEventListener('beforetoggle', () => {
+      let thrown: unknown;
+
+      try {
+        dialog.host.showModal();
+      } catch (error) {
+        thrown = (error as DOMException).name;
+      }
+
+      refused = [
+        thrown,
+        dialog.host.open,
+        dialog.host.returnValue,
+        dialog.dialog.getClientRects().length,
+      ];
+    });
+    const toggled = new Promise<void>((resolve) => {
+      popover.addEventListener(
+        'toggle',
+        () => {
+          dialog.host.showModal();
+          resolve();
+        },
+        { once: true },
+      );
+    });
+    popover.hidePopover();
+    await toggled;
+
+    expect([refused, readDialog(dialog.dialog)]).toEqual([
+      ['InvalidStateError', false, 'ok', 0],
+      OPEN,
+    ]);
+  });
+
   it('should read open as false once closed', async () => {
     const dialog = await createDialog();
     await open(dialog);
@@ -167,6 +223,64 @@ describe('mx-dialog initial focus (D12)', () => {
     await open(dialog);
 
     expect(deepActiveElement()).toBe(dialog.dialog);
+  });
+
+  it.each(FRAME_CASES)(
+    'should focus %s, and no other slotted element',
+    async (_name, create) => {
+      const { content, target, others, loaded } = create();
+      const dialog = await createDialog({ content, actions: [] });
+      await loaded;
+      await open(dialog);
+
+      expect([document.activeElement, others]).toEqual([target, []]);
+    },
+  );
+
+  it.each(CONTROL_HOLDER_CASES)('should focus %s', async (_name, create) => {
+    const { content, target, loaded } = create();
+    const dialog = await createDialog({ content, actions: [] });
+    await loaded;
+    await open(dialog);
+
+    expect(deepActiveElement()).toBe(target ?? dialog.dialog);
+  });
+
+  it('should focus a text field with no blur event on it', async () => {
+    const { content, field, events } = createTextFieldCase();
+    const dialog = await createDialog({ content, actions: [] });
+    await open(dialog);
+
+    expect([document.activeElement, events]).toEqual([field, ['focus']]);
+  });
+
+  it('should scroll a long text to its caret, as the browser does (repo:RD-273, #1230)', async () => {
+    const field = createLongField();
+    const dialog = await createDialog({ content: field, actions: [] });
+    await open(dialog);
+    await scrollSettled();
+
+    expect(document.activeElement).toBe(field);
+    expect(field.scrollTop).toBeGreaterThan(0);
+  });
+
+  // The document sees the closed tree's host alone. One element is enough,
+  // because the sheets share `focusDialog`.
+  it('should focus a frame with autofocus in a closed shadow tree of the page', async () => {
+    const { content, target, others, loaded } = createFrameCase({
+      attributes: ['autofocus'],
+    });
+    const wrapper = document.createElement('div');
+    const root = wrapper.attachShadow({ mode: 'closed' });
+    const host = document.createElement('mx-dialog');
+    host.append(...content);
+    root.append(host);
+    document.body.append(wrapper);
+    await loaded;
+    host.showModal();
+    await nextFrame();
+
+    expect([root.activeElement, others]).toEqual([target, []]);
   });
 });
 
@@ -601,10 +715,10 @@ describe('mx-dialog over a dialog (D14)', () => {
         .map(async (animation) => await animation.finished),
     );
 
-    // The backdrop hit-tests as its dialog, retargeted to the host.
+    // The dialog's own backdrop hit-tests as the dialog, retargeted to the host.
     expect([
       document.elementFromPoint(4, 4),
-      Number(getComputedStyle(basic.dialog, '::backdrop').opacity),
+      Number(getComputedStyle(basic.layer, '::backdrop').opacity),
     ]).toEqual([basic.host, 1]);
   });
 

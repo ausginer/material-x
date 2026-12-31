@@ -77,7 +77,7 @@ The last three are older than the six most recent, so the page doesn't show them
 
 ## Rows
 
-A row runs against the built site served at `/material-x/` (`RD-139` property 11). A row that names a fixture builds the site with fixture entries and a fixture reading, through the variable of step 3, and the real copy and manifest. The fixture has an entry in each of the board's six statuses, seven closed as completed on seven dates, one closed as not planned, an entry that names an available component and is _In progress_, and entries that name components without elements in _Now_, _Next_ and _Later_.
+A row runs against the built site served at `/material-x/` (`RD-139` property 11). A row that names a fixture builds the site with fixture entries and a fixture reading, through the variable of step 3, and the real copy and manifest. The fixture has an entry in each of the board's six statuses, seven closed as completed on seven dates, one closed as not planned, an entry that names an available component and is _In progress_, and entries that name three more components in _Now_, _Next_ and _Later_. _(Amended 2026-12-28: the three were components without elements, and [RM5 no longer needs any](#rm5-without-a-component-that-has-no-elements).)_
 
 | Row | Property |
 | --- | --- |
@@ -85,7 +85,7 @@ A row runs against the built site served at `/material-x/` (`RD-139` property 11
 | RM2 | **Cards.** Each card has its entry's title and summary, and a link with the text `#N` to `https://github.com/ausginer/material-x/issues/N`. An entry that names a page has a link to `/spec/<address>/`, which exists in the build, and one that names none has no spec link. The fixture's shipped card for a component with elements names each of them |
 | RM3 | **The reading's date.** The page's paragraph gives the reading's date. A fixture with another date gives that date |
 | RM4 | **The build refuses a mismatch.** Each of these fails the build with a message that names its cause: an entry without a reading, a reading of an issue that no entry names, two entries with one issue, an entry that names an address outside the copy, and a mapping that names an element the manifest doesn't declare |
-| RM5 | **The components' status.** The map has each of the copy's 36 components under its group, in the page's order, the two outside the copy included. In the fixture, the available component with an entry in _Now_ is available; the components without elements are in progress, planned and not started for the entries in _Now_, _Next_ and _Later_; and the counts are the number available over 36 and the number in progress |
+| RM5 | **The components' status.** The map has each of the copy's 36 components under its group, in the page's order, the two outside the copy included. With the fixture's entries and a mapping of the row's own, which gives elements to one component, that component is available though its entry is in _Now_, and the three others are in progress, planned and not started for their entries in _Now_, _Next_ and _Later_. The page built from the fixture draws each component with the status that the site's own mapping gives it. The counts are the number available over 36 and the number in progress. _([Amended 2026-12-28](#rm5-without-a-component-that-has-no-elements).)_ _(Superseded in part by [`RD-272`](../decisions/RD-272.md) on 2026-12-28: the map has the 34 components whose page the copy holds, and neither of the two outside it, and the counts are over 34. Its plan's [rows](../site-replaced-components-1/site-replaced-components-plan.md#rows) say so.)_ |
 | RM6 | **Every element is classified.** Each tag that material-x's manifest declares is a component's or listed as no component of its own |
 | RM7 | **The map without colour.** Each glyph's component and status are text in the accessibility tree. Each pair of the four statuses differs in a computed property that isn't a colour |
 | RM8 | **Links before the script.** With scripts disabled, each issue and spec link is an `<a>` with its `href`, and _Open the map_ is a link to `/components/`, as `RD-143` property 1 says |
@@ -135,14 +135,69 @@ The `Work queue` board is private (R1). Its issues are public, but where each st
 
 Ruled on 2026-12-13 by the architect, on the coordinator's task, from the implementer's [report](site-roadmap-report.md) at `eb5895887`. Each point is within `RD-169` as it stands, so no decision changes.
 
-1. **Segmented buttons are available through `mx-connected-button-group`.** The mapping gives the element to both _Button groups_ and _Segmented buttons_, as it gives `mx-navigation-item` to the bar and the rail, and the map counts 28 of 36. The copy's index leaves Segmented buttons out because Material 3 Expressive no longer recommends them, and it names the connected button group instead, _"which has mostly the same functionality but with an updated visual design"_ (`m3-spec/index.md`). The button groups page says the same twice (`m3-spec/pages/components/button-groups.md`). Left without elements, the component would be _not started_ for good, as though material-x meant to build what Material replaced. The comment beside the mapping quotes the index's reason, as the comment on `components/menus` gives its own.
+1. _(Superseded by [`RD-272`](../decisions/RD-272.md) on 2026-12-28, on the owner's ruling: the copy's left-out entries aren't components of the site.)_ **Segmented buttons are available through `mx-connected-button-group`.** The mapping gives the element to both _Button groups_ and _Segmented buttons_, as it gives `mx-navigation-item` to the bar and the rail, and the map counts 28 of 36. The copy's index leaves Segmented buttons out because Material 3 Expressive no longer recommends them, and it names the connected button group instead, _"which has mostly the same functionality but with an updated visual design"_ (`m3-spec/index.md`). The button groups page says the same twice (`m3-spec/pages/components/button-groups.md`). Left without elements, the component would be _not started_ for good, as though material-x meant to build what Material replaced. The comment beside the mapping quotes the index's reason, as the comment on `components/menus` gives its own.
 2. **A material-x unit that adds an element classifies it, in its own pull request.** This is `RD-169` property 5 and its reason _"Every element is classified"_, as decided: `verify` runs the site's rows on every pull request, so the unit sees the failure before its merge, and a unit that removes or renames an element sees the build's refusal. Neither message names the file today. RM6's failure and `checkMapping`'s refusal each name `packages/site/src/components/elements.ts`, so that an implementer who hasn't read `RD-169` knows where to classify the element.
 3. **`mx-card` is defined by the site's entry.** `RD-169` property 1 gives the page no script of its own, and S1's G2 allows no script but the site's entries. The spec entry is for the spec pages. The cost is 393 B after gzip on each page that isn't a spec page, and nothing budgets the site's entry. S4's Home teaser reads the same entries and S3's Components page draws the components, so both are likely to draw cards too.
 4. **One icon font request, shared by every page, names the roadmap's icons.** A request for `/roadmap/` alone would be another URL, so the browser would load a second font there, and with `display=block` the chrome's icons would be blank on each visit until it loaded. With the shared request, every page's build reads the roadmap, but the build reads committed files and nothing from the network (`repo:RD-139` property 8). A roadmap that the build refuses fails the build anyway (`RD-169` property 3). The request names only the icons of the entries that the page shows, which keeps the font to the about 20 entries on the page as shipped entries pile up in `roadmap.json`. The cost of that: a refresh of the reading that changes which entries are shown changes the font's URL, and returning visitors load the font again. That is accepted, because a refresh is a pull request and a rare one.
 
 **What the implementation owes:** point 1's mapping and its comment, with the report's count and any row that reads the real count; point 2's two messages. Points 3 and 4 stand as built.
 
-**Ruled 2026-12-13 by the architect, on the coordinator's task, after point 1 was implemented at `c431e7bc4`:** point 1's reason holds for the Navigation drawer too, so the drawer is available through `mx-navigation-rail`. The copy's index leaves the drawer out because Material 3 Expressive no longer recommends it, and names instead _"an expanded navigation rail, which has mostly the same functionality of the navigation drawer and adapts better across breakpoints"_ (`m3-spec/index.md`). `mx-navigation-rail` draws the rail collapsed and expanded (`repo:RD-105`). The mapping gives the drawer the rail's two elements, `mx-navigation-rail` and `mx-navigation-item`, as it gives the rail, and the map counts 29 of 36 on the reading of 2026-12-13. The rail's modal expanded form isn't built (`repo:RD-110` property 6), but a component is available when material-x declares one of its elements (`RD-169` property 5), as Segmented buttons are without the baseline's look. Point 1 found this case and ruled on Segmented buttons alone; this ruling completes it. **What the implementation owes:** the drawer's line in the mapping, with a comment that quotes the index's reason, as Segmented buttons' does; the report's count; and any row that reads the real count.
+_(Superseded by [`RD-272`](../decisions/RD-272.md) on 2026-12-28, on the owner's ruling: the copy's left-out entries aren't components of the site.)_ **Ruled 2026-12-13 by the architect, on the coordinator's task, after point 1 was implemented at `c431e7bc4`:** point 1's reason holds for the Navigation drawer too, so the drawer is available through `mx-navigation-rail`. The copy's index leaves the drawer out because Material 3 Expressive no longer recommends it, and names instead _"an expanded navigation rail, which has mostly the same functionality of the navigation drawer and adapts better across breakpoints"_ (`m3-spec/index.md`). `mx-navigation-rail` draws the rail collapsed and expanded (`repo:RD-105`). The mapping gives the drawer the rail's two elements, `mx-navigation-rail` and `mx-navigation-item`, as it gives the rail, and the map counts 29 of 36 on the reading of 2026-12-13. The rail's modal expanded form isn't built (`repo:RD-110` property 6), but a component is available when material-x declares one of its elements (`RD-169` property 5), as Segmented buttons are without the baseline's look. Point 1 found this case and ruled on Segmented buttons alone; this ruling completes it. **What the implementation owes:** the drawer's line in the mapping, with a comment that quotes the index's reason, as Segmented buttons' does; the report's count; and any row that reads the real count.
+
+## RM5 without a component that has no elements
+
+**Ruled 2026-12-28 by the architect,** on the coordinator's task, on `repo/roadmap-row-1` from `main` at `6e7add69e`. It changes how RM5 reads `RD-169` property 5, and not the property. **Not built yet:** the first of #1157 and #1178 to merge builds it. **Implemented** by #1157.
+
+**The problem.** RM5 read the three statuses of a component without elements from the page built with the fixture. That build takes the fixture's entries, but the site's own mapping of components to elements. So each component that got elements broke the row, and its unit named another one. On `main` three components have none: the FAB menu, the date pickers and the time pickers. #1157 and #1178 leave one.
+
+**The row reads the rule and the page separately.**
+
+1. **The rule, with a mapping of the row's own.** The row gives `readStatuses` the fixture's entries, a mapping that gives Buttons one element and no other component any, and a set of declared elements that holds that one. Buttons is available, and the time pickers, the FAB menu and the date pickers are in progress, planned and not started. No unit that adds an element changes this.
+2. **The page, with the site's mapping.** In the map of the page built from the fixture, each of the 36 components has the status that `readStatuses` gives it with the fixture's entries, the site's mapping and material-x's manifest. The row names no component and no status.
+3. **The counts** are those of the map's glyphs, on the real page and on the fixture's, as today. The row no longer says that the fixture's count in progress is 1.
+
+**The fixture changes once.** Issue 2, in progress, names the time pickers, and issue 5, _Not urgent_, names the date pickers. Issue 3 stays the FAB menu. The time pickers are the last to get elements, so until then the fixture's page draws one component in progress while _Now_ holds two entries, and the counts can tell the two apart.
+
+**Read with a probe** on `main`, which called `readStatuses` with the changed fixture:
+
+| The site's mapping | Statuses by the row's mapping | In progress on the fixture's page |
+| --- | --- | --: |
+| `main` | as in 1 | 1 |
+| with #1157 | the same | 1 |
+| with #1178 | the same | 1 |
+| with both | the same | 1 |
+
+With the fixture as it is on `main`, the last column is 0 once #1178 is in. The probe built no page and ran no row.
+
+**Why this one.** `readStatuses` takes the mapping and the declared elements as parameters, and the rows of RM4 and CC1 already give it a mapping of their own. So the change is in the row and its fixture alone.
+
+**Rejected.**
+
+- **A build of the site with a fixture mapping,** through a variable as `SITE_COMPONENT_CATEGORIES` is. The build refuses a content entry of a component without a page, so the fixture would need its own set of content entries too, kept in step with the site's. It would add a variable to the site's code for one row.
+- **Fewer required statuses.** The row would lose one with each of the next units, and all three with the time pickers.
+- **Another component without elements.** After both merges only the time pickers are left, and the row needs three.
+
+**Witnesses,** in place of RM5's first one: _in progress_ before _available_, _planned_ left out, and _Next_ read as _Now_ each fail 1; a map that draws one status for every component fails 2; and a count of _Now_'s entries in place of the components in progress fails 3. The witness with the 34 components stays. _(Dated 2026-12-28: [`RD-272`](../decisions/RD-272.md) makes 34 the right number, and its plan's RC1 witness takes the place of that one.)_
+
+**Found after the ruling** _(2026-12-28)_: since the row on the page takes its texts from the site's own map, no row reads the texts of the statuses, which RM5 read before. A status with another status's text passes, and [#1231](https://github.com/ausginer/material-x/issues/1231) owes the row. _(Dated 2026-12-29: built on `repo/test-texts-1`, as a row on the legend, which has the four statuses. Its [report](../test-texts-1/test-texts-report.md) has the witnesses.)_
+
+### What each merge does
+
+**The first of #1157 and #1178 to merge builds the ruling, and the second takes it from `main`.** If the second had built it too, it takes `main`'s side of the row and of the fixture. A unit that adds an element no longer edits either.
+
+**#1157, when it merges `main`:**
+
+1. **The three conflicts.** In `forwarded-children.browser.test.ts` and `tests/support/visual-contracts.node.ts`, both sides stay, with the imports of one module joined and the names and the imports in the same order. In `roadmap.node.test.ts`, RM5 is as above and neither side stays.
+2. **The fixture's `roadmap.json`** merges without a conflict and then names the date pickers twice. Take `main`'s file and make the one change above.
+3. **The number of components with a page,** in CC1 of `components.node.test.ts`, is 32. Both sides say 31, so it merges without a conflict and is wrong. If #1178 is in first, it is 33.
+4. **The snapshot `traits-baseline.json`** lacks six lines, as the [recheck](https://github.com/ausginer/material-x/blob/c6ecbad7c706c931c0da91a37454adf186d39837/.plan/reviews/fab-menu-1/recheck-claude.md#the-next-merge) says and the merged file shows: `FABMenuLike` for the carousel's four elements, and `CarouselLike` for the FAB menu's two. Write it again with the row's own update, and read that the diff holds those lines and no other.
+5. **The witnesses above,** in Chromium, with the site's `roadmap`, `components` and `home` rows. The three engines are the recheck's.
+
+**#1178** has the same number in CC1: `main`'s plus one, which is 32 before #1157 and 33 after it. Its branch at `87db2e6f4` says 30 and doesn't change it.
+
+### For the time pickers' unit
+
+**RM5 holds when the time pickers get elements,** and at least three other places don't, because they name the time pickers as a component without a page: the fixture `home-components-fail.ts` with Home's row that reads its refusal; the row of `components.node.test.ts` that refuses a content entry without a page; and its row on the time pickers' spec page. After that unit every component of the copy has elements, so its plan decides what those rows read, and looks for others.
 
 ## Not read
 

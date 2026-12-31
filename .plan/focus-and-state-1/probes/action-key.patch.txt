@@ -1,0 +1,25 @@
+diff --git a/packages/material-x/src/tooltip/hooks/useActionClickFocus.ts b/packages/material-x/src/tooltip/hooks/useActionClickFocus.ts
+index 1deaea32b..39f43edec 100644
+--- a/packages/material-x/src/tooltip/hooks/useActionClickFocus.ts
++++ b/packages/material-x/src/tooltip/hooks/useActionClickFocus.ts
+@@ -23,6 +23,9 @@ export function useActionClickFocus(
+   // The `mousedown` of a press on an action, until its `click`. The page's
+   // listeners run after this one, so the `click` reads whether one canceled it.
+   let mousedown: MouseEvent | undefined;
++  let keydown: KeyboardEvent | undefined;
++
++  actionSlot.addEventListener('keydown', (event) => { keydown = event; }, { capture: true });
+ 
+   actionSlot.addEventListener('focusin', ({ target }) => {
+     // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+@@ -68,6 +71,10 @@ export function useActionClickFocus(
+         | HTMLElement
+         | undefined;
+ 
++      if (keydown?.eventPhase) {
++        keydown.preventDefault();
++      }
++
+       anchor?.focus({ preventScroll: true });
+ 
+       // A listener may open the dialog in a task of its own. The first task

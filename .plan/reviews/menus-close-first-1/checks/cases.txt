@@ -1,0 +1,655 @@
+Read at d00cd2021 on 2026-12-29 and 2026-12-30, in Playwright's engines. "main" is the same probe with origin/main's src/menu, src/fab-menu and useCloseOnItemClick.ts.
+Probe: cases.browser.test.ts.txt. "opener" is the button, or the FAB. A value is what the page found.
+
+== Chromium, the unit
+A menu,nothing,press  {"listener":[false,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+A menu,nothing,Enter  {"listener":[false,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+A menu,nothing,Space  {"listener":[false,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+A menu,nothing,script  {"listener":[false,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+A menu,disables,press  {"listener":[false,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+A menu,disables,Enter  {"listener":[false,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+A menu,disables,Space  {"listener":[false,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+A menu,disables,script  {"listener":[false,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+A menu,hides,press  {"listener":[false,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+A menu,hides,Enter  {"listener":[false,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+A menu,hides,Space  {"listener":[false,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+A menu,hides,script  {"listener":[false,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+A menu,removes,press  {"listener":[false,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+A menu,removes,Enter  {"listener":[false,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+A menu,removes,Space  {"listener":[false,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+A menu,removes,script  {"listener":[false,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+A menu,replaces,press  {"listener":[false,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+A menu,replaces,Enter  {"listener":[false,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+A menu,replaces,Space  {"listener":[false,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+A menu,replaces,script  {"listener":[false,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+A menu,empties the list,press  {"listener":[false,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+A menu,empties the list,Enter  {"listener":[false,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+A menu,empties the list,Space  {"listener":[false,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+A menu,empties the list,script  {"listener":[false,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+A fab,nothing,press  {"listener":[false,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+A fab,nothing,Enter  {"listener":[false,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+A fab,nothing,Space  {"listener":[false,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+A fab,nothing,script  {"listener":[false,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+A fab,disables,press  {"listener":[false,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+A fab,disables,Enter  {"listener":[false,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+A fab,disables,Space  {"listener":[false,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+A fab,disables,script  {"listener":[false,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+A fab,hides,press  {"listener":[false,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+A fab,hides,Enter  {"listener":[false,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+A fab,hides,Space  {"listener":[false,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+A fab,hides,script  {"listener":[false,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+A fab,removes,press  {"listener":[false,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+A fab,removes,Enter  {"listener":[false,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+A fab,removes,Space  {"listener":[false,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+A fab,removes,script  {"listener":[false,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+A fab,replaces,press  {"listener":[false,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+A fab,replaces,Enter  {"listener":[false,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+A fab,replaces,Space  {"listener":[false,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+A fab,replaces,script  {"listener":[false,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+A fab,empties the list,press  {"listener":[false,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+A fab,empties the list,Enter  {"listener":[false,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+A fab,empties the list,Space  {"listener":[false,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+A fab,empties the list,script  {"listener":[false,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+B menu,plain,nothing  {"first":[false,"opener","two"],"afterHeld":[false,"opener","two,opener,one,opener,one"]}
+B menu,plain,disables  {"first":[false,"opener","two"],"afterHeld":[false,"opener","two,opener,one,opener,one"]}
+B menu,plain,hides  {"first":[false,"opener","two"],"afterHeld":[false,"opener","two,opener,one,opener,one"]}
+B menu,plain,removes  {"first":[false,"opener","two"],"afterHeld":[false,"opener","two,opener,one,opener,one"]}
+B menu,plain,focuses opener  {"first":[false,"opener","two"],"afterHeld":[false,"opener","two,opener,one,opener,one"]}
+B menu,keepopen,nothing  {"first":[true,"two","two"],"afterHeld":[true,"two","two,two,two,two,two"]}
+B menu,keepopen,disables  {"first":[true,"two","two"],"afterHeld":[true,"two","two"]}
+B menu,keepopen,hides  {"first":[true,"two","two"],"afterHeld":[true,"nothing","two"]}
+B menu,keepopen,removes  {"first":[true,"nothing","two"],"afterHeld":[true,"nothing","two"]}
+B menu,keepopen,focuses opener  {"first":[true,"opener","two"],"afterHeld":[true,"one","two,opener,opener,one,opener"]}
+B fab,plain,nothing  {"first":[false,"opener","two"],"afterHeld":[false,"opener","two"]}
+B fab,plain,disables  {"first":[false,"opener","two"],"afterHeld":[false,"opener","two"]}
+B fab,plain,hides  {"first":[false,"opener","two"],"afterHeld":[false,"opener","two"]}
+B fab,plain,removes  {"first":[false,"opener","two"],"afterHeld":[false,"opener","two"]}
+B fab,plain,focuses opener  {"first":[false,"opener","two"],"afterHeld":[false,"opener","two"]}
+B fab,keepopen,nothing  {"first":[true,"two","two"],"afterHeld":[true,"two","two,two,two,two,two"]}
+B fab,keepopen,disables  {"first":[true,"two","two"],"afterHeld":[true,"two","two,two,two,two,two"]}
+B fab,keepopen,hides  {"first":[true,"nothing","two"],"afterHeld":[true,"nothing","two"]}
+B fab,keepopen,removes  {"first":[true,"nothing","two"],"afterHeld":[true,"nothing","two"]}
+B fab,keepopen,focuses opener  {"first":[true,"opener","two"],"afterHeld":[true,"opener","two"]}
+C button,"Backspace",item  {"value":"","submits":0,"focus":"opener","open":false,"clicks":"two"}
+C button,"Backspace",document capture  {"value":"","submits":0,"focus":"opener","open":false,"clicks":"two"}
+C button,"Delete",item  {"value":"","submits":0,"focus":"opener","open":false,"clicks":"two"}
+C button,"Delete",document capture  {"value":"","submits":0,"focus":"opener","open":false,"clicks":"two"}
+C button,"d",item  {"value":"","submits":0,"focus":"opener","open":false,"clicks":"two"}
+C button,"d",document capture  {"value":"","submits":0,"focus":"opener","open":false,"clicks":"two"}
+C button,"Enter",item  {"value":"","submits":0,"focus":"opener","open":false,"clicks":"two,two"}
+C button,"Enter",document capture  {"value":"","submits":0,"focus":"opener","open":false,"clicks":"two,two"}
+C button," ",item  {"value":"","submits":0,"focus":"opener","open":false,"clicks":"two,two"}
+C button," ",document capture  {"value":"","submits":0,"focus":"opener","open":false,"clicks":"two,two"}
+C field,"Backspace",item  {"value":"acd","checked":false,"submits":0,"focus":"opener","open":false,"clicks":"two"}
+C field,"Backspace",document capture  {"value":"acd","checked":false,"submits":0,"focus":"opener","open":false,"clicks":"two"}
+C field,"Delete",item  {"value":"abd","checked":false,"submits":0,"focus":"opener","open":false,"clicks":"two"}
+C field,"Delete",document capture  {"value":"abd","checked":false,"submits":0,"focus":"opener","open":false,"clicks":"two"}
+C field,"d",item  {"value":"abcd","checked":false,"submits":0,"focus":"opener","open":false,"clicks":"two"}
+C field,"d",document capture  {"value":"abcd","checked":false,"submits":0,"focus":"opener","open":false,"clicks":"two"}
+C field,"Enter",item  {"value":"abcd","checked":false,"submits":0,"focus":"opener","open":false,"clicks":"two,two"}
+C field,"Enter",document capture  {"value":"abcd","checked":false,"submits":0,"focus":"opener","open":false,"clicks":"two,two"}
+C field," ",item  {"value":"abcd","checked":false,"submits":0,"focus":"opener","open":false,"clicks":"two,two"}
+C field," ",document capture  {"value":"abcd","checked":false,"submits":0,"focus":"opener","open":false,"clicks":"two,two"}
+C textarea,"Backspace",item  {"value":"acd","submits":0,"focus":"opener","open":false,"clicks":"two"}
+C textarea,"Backspace",document capture  {"value":"acd","submits":0,"focus":"opener","open":false,"clicks":"two"}
+C textarea,"Delete",item  {"value":"abd","submits":0,"focus":"opener","open":false,"clicks":"two"}
+C textarea,"Delete",document capture  {"value":"abd","submits":0,"focus":"opener","open":false,"clicks":"two"}
+C textarea,"d",item  {"value":"abcd","submits":0,"focus":"opener","open":false,"clicks":"two"}
+C textarea,"d",document capture  {"value":"abcd","submits":0,"focus":"opener","open":false,"clicks":"two"}
+C textarea,"Enter",item  {"value":"abcd","submits":0,"focus":"opener","open":false,"clicks":"two,two"}
+C textarea,"Enter",document capture  {"value":"abcd","submits":0,"focus":"opener","open":false,"clicks":"two,two"}
+C textarea," ",item  {"value":"abcd","submits":0,"focus":"opener","open":false,"clicks":"two,two"}
+C textarea," ",document capture  {"value":"abcd","submits":0,"focus":"opener","open":false,"clicks":"two,two"}
+C checkbox,"Backspace",item  {"value":"on","checked":false,"submits":0,"focus":"opener","open":false,"clicks":"two"}
+C checkbox,"Backspace",document capture  {"value":"on","checked":false,"submits":0,"focus":"opener","open":false,"clicks":"two"}
+C checkbox,"Delete",item  {"value":"on","checked":false,"submits":0,"focus":"opener","open":false,"clicks":"two"}
+C checkbox,"Delete",document capture  {"value":"on","checked":false,"submits":0,"focus":"opener","open":false,"clicks":"two"}
+C checkbox,"d",item  {"value":"on","checked":false,"submits":0,"focus":"opener","open":false,"clicks":"two"}
+C checkbox,"d",document capture  {"value":"on","checked":false,"submits":0,"focus":"opener","open":false,"clicks":"two"}
+C checkbox,"Enter",item  {"value":"on","checked":false,"submits":0,"focus":"opener","open":false,"clicks":"two,two"}
+C checkbox,"Enter",document capture  {"value":"on","checked":false,"submits":0,"focus":"opener","open":false,"clicks":"two,two"}
+C checkbox," ",item  {"value":"on","checked":false,"submits":0,"focus":"opener","open":false,"clicks":"two,two"}
+C checkbox," ",document capture  {"value":"on","checked":false,"submits":0,"focus":"opener","open":false,"clicks":"two,two"}
+D normal,Enter  {"right":"opener","afterSecondEnter":"one","listenerFound":["opener closed"],"itemKeptFocusMs":0,"clicks":"two,opener","end":"one"}
+D normal,press  {"right":"opener","afterSecondEnter":"one","listenerFound":["opener closed"],"itemKeptFocusMs":0,"clicks":"two,opener","end":"one"}
+D normal,Escape  {"right":"opener","afterSecondEnter":"one","listenerFound":[],"itemKeptFocusMs":0,"clicks":"opener","end":"one"}
+D normal,hidePopover  {"right":"opener","afterSecondEnter":"one","listenerFound":[],"itemKeptFocusMs":0,"clicks":"opener","end":"one"}
+D nothing focused,Enter  {"right":"nothing","afterSecondEnter":"nothing","listenerFound":["two closed"],"itemKeptFocusMs":34,"clicks":"two","end":"nothing"}
+D nothing focused,press  {"right":"nothing","afterSecondEnter":"nothing","listenerFound":["two closed"],"itemKeptFocusMs":42,"clicks":"two","end":"nothing"}
+D nothing focused,Escape  {"right":"two","afterSecondEnter":"nothing","listenerFound":[],"itemKeptFocusMs":121,"clicks":"","end":"nothing"}
+D nothing focused,hidePopover  {"right":"two","afterSecondEnter":"nothing","listenerFound":["two closed"],"itemKeptFocusMs":85,"clicks":"two","end":"nothing"}
+D disabled,Enter  {"right":"nothing","afterSecondEnter":"nothing","listenerFound":["two closed"],"itemKeptFocusMs":31,"clicks":"two","end":"nothing"}
+D disabled,press  {"right":"nothing","afterSecondEnter":"nothing","listenerFound":["two closed"],"itemKeptFocusMs":57,"clicks":"two","end":"nothing"}
+D disabled,Escape  {"right":"nothing","afterSecondEnter":"nothing","listenerFound":[],"itemKeptFocusMs":74,"clicks":"","end":"nothing"}
+D disabled,hidePopover  {"right":"two","afterSecondEnter":"nothing","listenerFound":[],"itemKeptFocusMs":57,"clicks":"","end":"nothing"}
+D removed,Enter  {"right":"nothing","afterSecondEnter":"nothing","listenerFound":["two closed"],"itemKeptFocusMs":34,"clicks":"two","end":"nothing"}
+D removed,press  {"right":"nothing","afterSecondEnter":"nothing","listenerFound":["two closed"],"itemKeptFocusMs":52,"clicks":"two","end":"nothing"}
+D removed,Escape  {"right":"two","afterSecondEnter":"nothing","listenerFound":[],"itemKeptFocusMs":97,"clicks":"","end":"nothing"}
+D removed,hidePopover  {"right":"two","afterSecondEnter":"nothing","listenerFound":["two closed"],"itemKeptFocusMs":69,"clicks":"two","end":"nothing"}
+E menu,press  {"default":false,"reflects":"","off":false,"on":true,"once":[true,"two","two"],"twice":[true,"two","two,two"],"offAgain":[false,"opener","two,two,two"]}
+E menu,Enter  {"default":false,"reflects":"","off":false,"on":true,"once":[true,"two","two"],"twice":[true,"two","two,two"],"offAgain":[false,"opener","two,two,two"]}
+E menu,Space  {"default":false,"reflects":"","off":false,"on":true,"once":[true,"two","two"],"twice":[true,"two","two,two"],"offAgain":[false,"opener","two,two,two"]}
+E menu,script  {"default":false,"reflects":"","off":false,"on":true,"once":[true,"one","two"],"twice":[true,"one","two,two"],"offAgain":[false,"opener","two,two,two"]}
+E fab,press  {"default":false,"reflects":"","off":false,"on":true,"once":[true,"two","two"],"twice":[true,"two","two,two"],"offAgain":[false,"opener","two,two,two"]}
+E fab,Enter  {"default":false,"reflects":"","off":false,"on":true,"once":[true,"two","two"],"twice":[true,"two","two,two"],"offAgain":[false,"opener","two,two,two"]}
+E fab,Space  {"default":false,"reflects":"","off":false,"on":true,"once":[true,"two","two"],"twice":[true,"two","two,two"],"offAgain":[false,"opener","two,two,two"]}
+E fab,script  {"default":false,"reflects":"","off":false,"on":true,"once":[true,"opener","two"],"twice":[true,"opener","two,two"],"offAgain":[false,"opener","two,two,two"]}
+F menu,Escape  {"kept":true,"open":false,"focus":"opener"}
+F menu,Tab out  {"kept":true,"open":false,"focus":"opener"}
+F menu,press outside  {"kept":true,"open":false,"focus":"after"}
+F menu,opener press  {"kept":true,"open":false,"focus":"opener"}
+F menu,other item  {"kept":true,"open":false,"focus":"opener"}
+F fab,Escape  {"kept":true,"open":false,"focus":"opener"}
+F fab,Tab out  {"kept":true,"open":false,"focus":"nothing"}
+F fab,press outside  {"kept":true,"open":false,"focus":"after"}
+F fab,opener press  {"kept":true,"open":false,"focus":"opener"}
+F fab,other item  {"kept":true,"open":false,"focus":"opener"}
+G menu,plain  {"openDuring":[false,true],"open":false,"focus":"nothing"}
+G menu,hidePopover first  {"openDuring":[false,true],"open":false,"focus":"opener"}
+G menu,focus() at close  {"openDuring":[false,true],"open":false,"focus":"nothing"}
+G menu,manual  {"openDuring":[true,true],"open":true,"focus":"two"}
+G menu,script, no click  {"openDuring":[false,true],"open":false,"focus":"nothing"}
+G menu,script, no click, manual  {"openDuring":[true,true],"open":true,"focus":"two"}
+G menu,capture on document  {"openDuring":[false,true],"open":false,"focus":"nothing"}
+G menu,capture on document, removes  {"openDuring":[false,false],"open":false,"focus":"nothing"}
+G fab,plain  {"openDuring":[false,true],"open":false,"focus":"nothing"}
+G fab,focus() at close  {"openDuring":[false,true],"open":false,"focus":"opener"}
+G fab,script, no click  {"openDuring":[false,true],"open":false,"focus":"nothing"}
+G fab,capture on document  {"openDuring":[false,true],"open":false,"focus":"nothing"}
+G fab,capture on document, removes  {"openDuring":[false,false],"open":false,"focus":"nothing"}
+H menu,removes  {"after":[true,"nothing"],"afterEscape":[false,"nothing"]}
+H menu,removes and focuses next  {"after":[true,"three"],"afterEscape":[false,"opener"]}
+H menu,opens a popover  {"after":[false,"inpop"],"afterEscape":[false,"opener"]}
+H fab,removes  {"after":[true,"nothing"],"afterEscape":[false,"nothing"]}
+H fab,removes and focuses next  {"after":[true,"three"],"afterEscape":[false,"opener"]}
+H fab,opens a popover  {"after":[false,"inpop"],"afterEscape":[false,"opener"]}
+I closed menu  {"focusAfterItemFocus":"opener","boxes":0}
+I closed fab  {"focusAfterItemFocus":"opener","boxes":0}
+I scroll  {"before":90,"during":90}
+I popover menu,at once  {"inside":"inpop","after":"opener","open":false}
+I popover menu,frame  {"inside":"inpop","after":"opener","open":false}
+I popover menu,toggle  {"inside":"inpop","after":"opener","open":false}
+I popover menu,50ms  {"inside":"inpop","after":"opener","open":false}
+I popover menu,mx-menu  {"inside":"s1","after":"opener","open":false}
+I popover fab,at once  {"inside":"inpop","after":"opener","open":false}
+I popover fab,frame  {"inside":"inpop","after":"opener","open":false}
+I popover fab,toggle  {"inside":"inpop","after":"opener","open":false}
+I popover fab,50ms  {"inside":"inpop","after":"opener","open":false}
+I popover fab,mx-menu  {"inside":"s1","after":"opener","open":false}
+J press  {"trailing":true,"focus":"button"}
+J Enter  {"trailing":true,"focus":"button"}
+K menu,plain  {"a":[false,"opener",true],"err":"","nextEnterClicks":"opener"}
+K menu,keepopen  {"a":[false,"opener",true],"err":"","nextEnterClicks":"opener"}
+K fab,plain  {"a":[false,"opener",true],"err":"","nextEnterClicks":"opener"}
+K fab,keepopen  {"a":[false,"opener",true],"err":"","nextEnterClicks":"opener"}
+L native,Enter,no dialog  {"open":false,"focus":"opener","ring":true,"clicks":"two","dialogClicks":0}
+L native,Enter,dialog  {"open":false,"focus":"in","ring":true,"clicks":"two","dialogClicks":0,"afterDialog":"opener"}
+L native,Space,no dialog  {"open":false,"focus":"opener","ring":true,"clicks":"two","dialogClicks":0}
+L native,Space,dialog  {"open":false,"focus":"in","ring":true,"clicks":"two","dialogClicks":0,"afterDialog":"opener"}
+L native,press,no dialog  {"open":false,"focus":"opener","ring":false,"clicks":"two","dialogClicks":0}
+L native,press,dialog  {"open":false,"focus":"in","ring":false,"clicks":"two","dialogClicks":0,"afterDialog":"opener"}
+L mx-button,Enter,no dialog  {"open":false,"focus":"opener","ring":true,"clicks":"two","dialogClicks":0}
+L mx-button,Enter,dialog  {"open":false,"focus":"in","ring":true,"clicks":"two","dialogClicks":0,"afterDialog":"opener"}
+L mx-button,Space,no dialog  {"open":false,"focus":"opener","ring":true,"clicks":"two","dialogClicks":0}
+L mx-button,Space,dialog  {"open":false,"focus":"in","ring":true,"clicks":"two","dialogClicks":0,"afterDialog":"opener"}
+L mx-button,press,no dialog  {"open":false,"focus":"opener","ring":false,"clicks":"two","dialogClicks":0}
+L mx-button,press,dialog  {"open":false,"focus":"in","ring":false,"clicks":"two","dialogClicks":0,"afterDialog":"opener"}
+M menu,listener focuses a field  {"open":false,"focus":"field"}
+M menu,mousedown canceled, field outside  {"open":false,"focus":"field"}
+M menu,press on a field outside  {"open":false,"focus":"field"}
+M fab,listener focuses a field  {"open":false,"focus":"field"}
+M fab,mousedown canceled, field outside  {"open":false,"focus":"field"}
+M fab,press on a field outside  {"open":false,"focus":"field"}
+
+== Firefox, the unit: the lines that differ from Chromium (key, Chromium, Firefox)
+B menu,keepopen,hides
+   {"first":[true,"two","two"],"afterHeld":[true,"nothing","two"]}
+   {"first":[true,"nothing","two"],"afterHeld":[true,"nothing","two"]}
+D nothing focused,Enter
+   {"right":"nothing","afterSecondEnter":"nothing","listenerFound":["two closed"],"itemKeptFocusMs":34,"clicks":"two","end":"nothing"}
+   {"right":"nothing","afterSecondEnter":"nothing","listenerFound":["two closed"],"itemKeptFocusMs":51,"clicks":"two","end":"nothing"}
+D nothing focused,press
+   {"right":"nothing","afterSecondEnter":"nothing","listenerFound":["two closed"],"itemKeptFocusMs":42,"clicks":"two","end":"nothing"}
+   {"right":"nothing","afterSecondEnter":"nothing","listenerFound":["two closed"],"itemKeptFocusMs":45,"clicks":"two","end":"nothing"}
+D nothing focused,Escape
+   {"right":"two","afterSecondEnter":"nothing","listenerFound":[],"itemKeptFocusMs":121,"clicks":"","end":"nothing"}
+   {"right":"nothing","afterSecondEnter":"nothing","listenerFound":[],"itemKeptFocusMs":34,"clicks":"","end":"nothing"}
+D nothing focused,hidePopover
+   {"right":"two","afterSecondEnter":"nothing","listenerFound":["two closed"],"itemKeptFocusMs":85,"clicks":"two","end":"nothing"}
+   {"right":"two","afterSecondEnter":"nothing","listenerFound":[],"itemKeptFocusMs":47,"clicks":"","end":"nothing"}
+D disabled,Enter
+   {"right":"nothing","afterSecondEnter":"nothing","listenerFound":["two closed"],"itemKeptFocusMs":31,"clicks":"two","end":"nothing"}
+   {"right":"nothing","afterSecondEnter":"nothing","listenerFound":["two closed"],"itemKeptFocusMs":73,"clicks":"two","end":"nothing"}
+D disabled,press
+   {"right":"nothing","afterSecondEnter":"nothing","listenerFound":["two closed"],"itemKeptFocusMs":57,"clicks":"two","end":"nothing"}
+   {"right":"nothing","afterSecondEnter":"nothing","listenerFound":["two closed"],"itemKeptFocusMs":35,"clicks":"two","end":"nothing"}
+D disabled,Escape
+   {"right":"nothing","afterSecondEnter":"nothing","listenerFound":[],"itemKeptFocusMs":74,"clicks":"","end":"nothing"}
+   {"right":"nothing","afterSecondEnter":"nothing","listenerFound":[],"itemKeptFocusMs":48,"clicks":"","end":"nothing"}
+D disabled,hidePopover
+   {"right":"two","afterSecondEnter":"nothing","listenerFound":[],"itemKeptFocusMs":57,"clicks":"","end":"nothing"}
+   {"right":"two","afterSecondEnter":"nothing","listenerFound":[],"itemKeptFocusMs":43,"clicks":"","end":"nothing"}
+D removed,Enter
+   {"right":"nothing","afterSecondEnter":"nothing","listenerFound":["two closed"],"itemKeptFocusMs":34,"clicks":"two","end":"nothing"}
+   {"right":"nothing","afterSecondEnter":"nothing","listenerFound":["two closed"],"itemKeptFocusMs":46,"clicks":"two","end":"nothing"}
+D removed,press
+   {"right":"nothing","afterSecondEnter":"nothing","listenerFound":["two closed"],"itemKeptFocusMs":52,"clicks":"two","end":"nothing"}
+   {"right":"nothing","afterSecondEnter":"nothing","listenerFound":["two closed"],"itemKeptFocusMs":47,"clicks":"two","end":"nothing"}
+D removed,Escape
+   {"right":"two","afterSecondEnter":"nothing","listenerFound":[],"itemKeptFocusMs":97,"clicks":"","end":"nothing"}
+   {"right":"nothing","afterSecondEnter":"nothing","listenerFound":[],"itemKeptFocusMs":49,"clicks":"","end":"nothing"}
+D removed,hidePopover
+   {"right":"two","afterSecondEnter":"nothing","listenerFound":["two closed"],"itemKeptFocusMs":69,"clicks":"two","end":"nothing"}
+   {"right":"two","afterSecondEnter":"nothing","listenerFound":[],"itemKeptFocusMs":40,"clicks":"","end":"nothing"}
+
+== WebKit, the unit: the lines that differ from Chromium (key, Chromium, WebKit)
+B menu,keepopen,hides
+   {"first":[true,"two","two"],"afterHeld":[true,"nothing","two"]}
+   {"first":[true,"two","two"],"afterHeld":[true,"nothing","two,two"]}
+B fab,keepopen,hides
+   {"first":[true,"nothing","two"],"afterHeld":[true,"nothing","two"]}
+   {"first":[true,"two","two"],"afterHeld":[true,"nothing","two,two"]}
+D nothing focused,Enter
+   {"right":"nothing","afterSecondEnter":"nothing","listenerFound":["two closed"],"itemKeptFocusMs":34,"clicks":"two","end":"nothing"}
+   {"right":"two","afterSecondEnter":"nothing","listenerFound":["two closed","two closed"],"itemKeptFocusMs":60,"clicks":"two,two","end":"nothing"}
+D nothing focused,press
+   {"right":"nothing","afterSecondEnter":"nothing","listenerFound":["two closed"],"itemKeptFocusMs":42,"clicks":"two","end":"nothing"}
+   {"right":"nothing","afterSecondEnter":"nothing","listenerFound":["two closed"],"itemKeptFocusMs":18,"clicks":"two","end":"nothing"}
+D nothing focused,Escape
+   {"right":"two","afterSecondEnter":"nothing","listenerFound":[],"itemKeptFocusMs":121,"clicks":"","end":"nothing"}
+   {"right":"nothing","afterSecondEnter":"nothing","listenerFound":[],"itemKeptFocusMs":45,"clicks":"","end":"nothing"}
+D nothing focused,hidePopover
+   {"right":"two","afterSecondEnter":"nothing","listenerFound":["two closed"],"itemKeptFocusMs":85,"clicks":"two","end":"nothing"}
+   {"right":"two","afterSecondEnter":"two","listenerFound":["two closed"],"itemKeptFocusMs":59,"clicks":"two","end":"nothing"}
+D disabled,Enter
+   {"right":"nothing","afterSecondEnter":"nothing","listenerFound":["two closed"],"itemKeptFocusMs":31,"clicks":"two","end":"nothing"}
+   {"right":"two","afterSecondEnter":"two","listenerFound":["two closed","two closed"],"itemKeptFocusMs":44,"clicks":"two,two","end":"nothing"}
+D disabled,press
+   {"right":"nothing","afterSecondEnter":"nothing","listenerFound":["two closed"],"itemKeptFocusMs":57,"clicks":"two","end":"nothing"}
+   {"right":"nothing","afterSecondEnter":"nothing","listenerFound":["two closed"],"itemKeptFocusMs":24,"clicks":"two","end":"nothing"}
+D disabled,Escape
+   {"right":"nothing","afterSecondEnter":"nothing","listenerFound":[],"itemKeptFocusMs":74,"clicks":"","end":"nothing"}
+   {"right":"two","afterSecondEnter":"nothing","listenerFound":[],"itemKeptFocusMs":39,"clicks":"","end":"nothing"}
+D disabled,hidePopover
+   {"right":"two","afterSecondEnter":"nothing","listenerFound":[],"itemKeptFocusMs":57,"clicks":"","end":"nothing"}
+   {"right":"two","afterSecondEnter":"two","listenerFound":["two closed"],"itemKeptFocusMs":57,"clicks":"two","end":"nothing"}
+D removed,Enter
+   {"right":"nothing","afterSecondEnter":"nothing","listenerFound":["two closed"],"itemKeptFocusMs":34,"clicks":"two","end":"nothing"}
+   {"right":"two","afterSecondEnter":"two","listenerFound":["two closed","two closed"],"itemKeptFocusMs":37,"clicks":"two,two","end":"nothing"}
+D removed,press
+   {"right":"nothing","afterSecondEnter":"nothing","listenerFound":["two closed"],"itemKeptFocusMs":52,"clicks":"two","end":"nothing"}
+   {"right":"two","afterSecondEnter":"nothing","listenerFound":["two closed"],"itemKeptFocusMs":52,"clicks":"two","end":"nothing"}
+D removed,Escape
+   {"right":"two","afterSecondEnter":"nothing","listenerFound":[],"itemKeptFocusMs":97,"clicks":"","end":"nothing"}
+   {"right":"two","afterSecondEnter":"nothing","listenerFound":["two closed"],"itemKeptFocusMs":53,"clicks":"two","end":"nothing"}
+D removed,hidePopover
+   {"right":"two","afterSecondEnter":"nothing","listenerFound":["two closed"],"itemKeptFocusMs":69,"clicks":"two","end":"nothing"}
+   {"right":"two","afterSecondEnter":"nothing","listenerFound":["two closed"],"itemKeptFocusMs":42,"clicks":"two","end":"nothing"}
+K menu,keepopen
+   {"a":[false,"opener",true],"err":"","nextEnterClicks":"opener"}
+   {"a":[false,"nothing",true],"err":"","nextEnterClicks":""}
+L native,press,dialog
+   {"open":false,"focus":"in","ring":false,"clicks":"two","dialogClicks":0,"afterDialog":"opener"}
+   {"open":false,"focus":"in","ring":true,"clicks":"two","dialogClicks":0,"afterDialog":"opener"}
+L mx-button,press,dialog
+   {"open":false,"focus":"in","ring":false,"clicks":"two","dialogClicks":0,"afterDialog":"opener"}
+   {"open":false,"focus":"in","ring":true,"clicks":"two","dialogClicks":0,"afterDialog":"opener"}
+
+== Chromium, main: the lines that differ from the unit (key, unit, main)
+A menu,nothing,press
+   {"listener":[false,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+   {"listener":[true,"two"],"during":[true,"in"],"after":"nothing","open":false,"clicks":"two"}
+A menu,nothing,Enter
+   {"listener":[false,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+   {"listener":[true,"two"],"during":[true,"in"],"after":"nothing","open":false,"clicks":"two"}
+A menu,nothing,Space
+   {"listener":[false,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+   {"listener":[true,"two"],"during":[true,"in"],"after":"nothing","open":false,"clicks":"two"}
+A menu,nothing,script
+   {"listener":[false,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+   {"listener":[true,"one"],"during":[true,"in"],"after":"nothing","open":false,"clicks":"two"}
+A menu,disables,press
+   {"listener":[false,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+   {"listener":[true,"two"],"during":[true,"in"],"after":"nothing","open":false,"clicks":"two"}
+A menu,disables,Enter
+   {"listener":[false,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+   {"listener":[true,"two"],"during":[true,"in"],"after":"nothing","open":false,"clicks":"two"}
+A menu,disables,Space
+   {"listener":[false,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+   {"listener":[true,"two"],"during":[true,"in"],"after":"nothing","open":false,"clicks":"two"}
+A menu,disables,script
+   {"listener":[false,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+   {"listener":[true,"one"],"during":[true,"in"],"after":"nothing","open":false,"clicks":"two"}
+A menu,hides,press
+   {"listener":[false,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+   {"listener":[true,"two"],"during":[true,"in"],"after":"nothing","open":false,"clicks":"two"}
+A menu,hides,Enter
+   {"listener":[false,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+   {"listener":[true,"two"],"during":[true,"in"],"after":"nothing","open":false,"clicks":"two"}
+A menu,hides,Space
+   {"listener":[false,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+   {"listener":[true,"two"],"during":[true,"in"],"after":"nothing","open":false,"clicks":"two"}
+A menu,hides,script
+   {"listener":[false,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+   {"listener":[true,"one"],"during":[true,"in"],"after":"nothing","open":false,"clicks":"two"}
+A menu,removes,press
+   {"listener":[false,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+   {"listener":[true,"two"],"during":[true,"in"],"after":"nothing","open":false,"clicks":"two"}
+A menu,removes,Enter
+   {"listener":[false,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+   {"listener":[true,"two"],"during":[true,"in"],"after":"nothing","open":false,"clicks":"two"}
+A menu,removes,Space
+   {"listener":[false,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+   {"listener":[true,"two"],"during":[true,"in"],"after":"nothing","open":false,"clicks":"two"}
+A menu,removes,script
+   {"listener":[false,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+   {"listener":[true,"one"],"during":[true,"in"],"after":"nothing","open":false,"clicks":"two"}
+A menu,replaces,press
+   {"listener":[false,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+   {"listener":[true,"two"],"during":[true,"in"],"after":"nothing","open":false,"clicks":"two"}
+A menu,replaces,Enter
+   {"listener":[false,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+   {"listener":[true,"two"],"during":[true,"in"],"after":"nothing","open":false,"clicks":"two"}
+A menu,replaces,Space
+   {"listener":[false,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+   {"listener":[true,"two"],"during":[true,"in"],"after":"nothing","open":false,"clicks":"two"}
+A menu,replaces,script
+   {"listener":[false,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+   {"listener":[true,"one"],"during":[true,"in"],"after":"nothing","open":false,"clicks":"two"}
+A menu,empties the list,press
+   {"listener":[false,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+   {"listener":[true,"two"],"during":[true,"in"],"after":"nothing","open":false,"clicks":"two"}
+A menu,empties the list,Enter
+   {"listener":[false,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+   {"listener":[true,"two"],"during":[true,"in"],"after":"nothing","open":false,"clicks":"two"}
+A menu,empties the list,Space
+   {"listener":[false,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+   {"listener":[true,"two"],"during":[true,"in"],"after":"nothing","open":false,"clicks":"two"}
+A menu,empties the list,script
+   {"listener":[false,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+   {"listener":[true,"one"],"during":[true,"in"],"after":"nothing","open":false,"clicks":"two"}
+A fab,nothing,press
+   {"listener":[false,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+   {"listener":[true,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+A fab,nothing,Enter
+   {"listener":[false,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+   {"listener":[true,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+A fab,nothing,Space
+   {"listener":[false,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+   {"listener":[true,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+A fab,nothing,script
+   {"listener":[false,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+   {"listener":[true,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+A fab,disables,press
+   {"listener":[false,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+   {"listener":[true,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+A fab,disables,Enter
+   {"listener":[false,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+   {"listener":[true,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+A fab,disables,Space
+   {"listener":[false,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+   {"listener":[true,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+A fab,disables,script
+   {"listener":[false,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+   {"listener":[true,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+A fab,hides,press
+   {"listener":[false,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+   {"listener":[true,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+A fab,hides,Enter
+   {"listener":[false,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+   {"listener":[true,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+A fab,hides,Space
+   {"listener":[false,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+   {"listener":[true,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+A fab,hides,script
+   {"listener":[false,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+   {"listener":[true,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+A fab,removes,press
+   {"listener":[false,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+   {"listener":[true,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+A fab,removes,Enter
+   {"listener":[false,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+   {"listener":[true,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+A fab,removes,Space
+   {"listener":[false,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+   {"listener":[true,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+A fab,removes,script
+   {"listener":[false,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+   {"listener":[true,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+A fab,replaces,press
+   {"listener":[false,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+   {"listener":[true,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+A fab,replaces,Enter
+   {"listener":[false,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+   {"listener":[true,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+A fab,replaces,Space
+   {"listener":[false,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+   {"listener":[true,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+A fab,replaces,script
+   {"listener":[false,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+   {"listener":[true,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+A fab,empties the list,press
+   {"listener":[false,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+   {"listener":[true,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+A fab,empties the list,Enter
+   {"listener":[false,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+   {"listener":[true,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+A fab,empties the list,Space
+   {"listener":[false,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+   {"listener":[true,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+A fab,empties the list,script
+   {"listener":[false,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+   {"listener":[true,"opener"],"during":[true,"in"],"after":"opener","open":false,"clicks":"two"}
+B menu,plain,removes
+   {"first":[false,"opener","two"],"afterHeld":[false,"opener","two,opener,one,opener,one"]}
+   {"first":[true,"nothing","two"],"afterHeld":[true,"nothing","two"]}
+B menu,keepopen,nothing
+   {"first":[true,"two","two"],"afterHeld":[true,"two","two,two,two,two,two"]}
+   {"first":[false,"opener","two"],"afterHeld":[false,"opener","two,opener,one,opener,one"]}
+B menu,keepopen,disables
+   {"first":[true,"two","two"],"afterHeld":[true,"two","two"]}
+   {"first":[false,"opener","two"],"afterHeld":[false,"opener","two,opener,one,opener,one"]}
+B menu,keepopen,hides
+   {"first":[true,"two","two"],"afterHeld":[true,"nothing","two"]}
+   {"first":[false,"opener","two"],"afterHeld":[false,"opener","two,opener,one,opener,one"]}
+B menu,keepopen,focuses opener
+   {"first":[true,"opener","two"],"afterHeld":[true,"one","two,opener,opener,one,opener"]}
+   {"first":[false,"opener","two"],"afterHeld":[false,"opener","two,opener,one,opener,one"]}
+B fab,plain,removes
+   {"first":[false,"opener","two"],"afterHeld":[false,"opener","two"]}
+   {"first":[true,"opener","two"],"afterHeld":[true,"opener","two"]}
+B fab,keepopen,nothing
+   {"first":[true,"two","two"],"afterHeld":[true,"two","two,two,two,two,two"]}
+   {"first":[false,"opener","two"],"afterHeld":[false,"opener","two"]}
+B fab,keepopen,disables
+   {"first":[true,"two","two"],"afterHeld":[true,"two","two,two,two,two,two"]}
+   {"first":[false,"opener","two"],"afterHeld":[false,"opener","two"]}
+B fab,keepopen,hides
+   {"first":[true,"nothing","two"],"afterHeld":[true,"nothing","two"]}
+   {"first":[false,"opener","two"],"afterHeld":[false,"opener","two"]}
+B fab,keepopen,removes
+   {"first":[true,"nothing","two"],"afterHeld":[true,"nothing","two"]}
+   {"first":[true,"opener","two"],"afterHeld":[true,"opener","two"]}
+B fab,keepopen,focuses opener
+   {"first":[true,"opener","two"],"afterHeld":[true,"opener","two"]}
+   {"first":[false,"opener","two"],"afterHeld":[false,"opener","two"]}
+C field,"Backspace",item
+   {"value":"acd","checked":false,"submits":0,"focus":"opener","open":false,"clicks":"two"}
+   {"value":"abcd","checked":false,"submits":0,"focus":"opener","open":false,"clicks":"two"}
+C field,"Backspace",document capture
+   {"value":"acd","checked":false,"submits":0,"focus":"opener","open":false,"clicks":"two"}
+   {"value":"abcd","checked":false,"submits":0,"focus":"opener","open":false,"clicks":"two"}
+C field,"Delete",item
+   {"value":"abd","checked":false,"submits":0,"focus":"opener","open":false,"clicks":"two"}
+   {"value":"abcd","checked":false,"submits":0,"focus":"opener","open":false,"clicks":"two"}
+C field,"Delete",document capture
+   {"value":"abd","checked":false,"submits":0,"focus":"opener","open":false,"clicks":"two"}
+   {"value":"abcd","checked":false,"submits":0,"focus":"opener","open":false,"clicks":"two"}
+C textarea,"Backspace",item
+   {"value":"acd","submits":0,"focus":"opener","open":false,"clicks":"two"}
+   {"value":"abcd","submits":0,"focus":"opener","open":false,"clicks":"two"}
+C textarea,"Backspace",document capture
+   {"value":"acd","submits":0,"focus":"opener","open":false,"clicks":"two"}
+   {"value":"abcd","submits":0,"focus":"opener","open":false,"clicks":"two"}
+C textarea,"Delete",item
+   {"value":"abd","submits":0,"focus":"opener","open":false,"clicks":"two"}
+   {"value":"abcd","submits":0,"focus":"opener","open":false,"clicks":"two"}
+C textarea,"Delete",document capture
+   {"value":"abd","submits":0,"focus":"opener","open":false,"clicks":"two"}
+   {"value":"abcd","submits":0,"focus":"opener","open":false,"clicks":"two"}
+D normal,Enter
+   {"right":"opener","afterSecondEnter":"one","listenerFound":["opener closed"],"itemKeptFocusMs":0,"clicks":"two,opener","end":"one"}
+   {"right":"opener","afterSecondEnter":"one","listenerFound":["two open"],"itemKeptFocusMs":0,"clicks":"two,opener","end":"one"}
+D normal,press
+   {"right":"opener","afterSecondEnter":"one","listenerFound":["opener closed"],"itemKeptFocusMs":0,"clicks":"two,opener","end":"one"}
+   {"right":"opener","afterSecondEnter":"one","listenerFound":["two open"],"itemKeptFocusMs":0,"clicks":"two,opener","end":"one"}
+D nothing focused,Enter
+   {"right":"nothing","afterSecondEnter":"nothing","listenerFound":["two closed"],"itemKeptFocusMs":34,"clicks":"two","end":"nothing"}
+   {"right":"nothing","afterSecondEnter":"nothing","listenerFound":["two open"],"itemKeptFocusMs":79,"clicks":"two","end":"nothing"}
+D nothing focused,press
+   {"right":"nothing","afterSecondEnter":"nothing","listenerFound":["two closed"],"itemKeptFocusMs":42,"clicks":"two","end":"nothing"}
+   {"right":"two","afterSecondEnter":"nothing","listenerFound":["two open","two closed"],"itemKeptFocusMs":78,"clicks":"two,two","end":"nothing"}
+D nothing focused,Escape
+   {"right":"two","afterSecondEnter":"nothing","listenerFound":[],"itemKeptFocusMs":121,"clicks":"","end":"nothing"}
+   {"right":"two","afterSecondEnter":"nothing","listenerFound":[],"itemKeptFocusMs":111,"clicks":"","end":"nothing"}
+D nothing focused,hidePopover
+   {"right":"two","afterSecondEnter":"nothing","listenerFound":["two closed"],"itemKeptFocusMs":85,"clicks":"two","end":"nothing"}
+   {"right":"two","afterSecondEnter":"nothing","listenerFound":["two closed"],"itemKeptFocusMs":155,"clicks":"two","end":"nothing"}
+D disabled,Enter
+   {"right":"nothing","afterSecondEnter":"nothing","listenerFound":["two closed"],"itemKeptFocusMs":31,"clicks":"two","end":"nothing"}
+   {"right":"nothing","afterSecondEnter":"nothing","listenerFound":["two open"],"itemKeptFocusMs":64,"clicks":"two","end":"nothing"}
+D disabled,press
+   {"right":"nothing","afterSecondEnter":"nothing","listenerFound":["two closed"],"itemKeptFocusMs":57,"clicks":"two","end":"nothing"}
+   {"right":"nothing","afterSecondEnter":"nothing","listenerFound":["two open"],"itemKeptFocusMs":124,"clicks":"two","end":"nothing"}
+D disabled,Escape
+   {"right":"nothing","afterSecondEnter":"nothing","listenerFound":[],"itemKeptFocusMs":74,"clicks":"","end":"nothing"}
+   {"right":"nothing","afterSecondEnter":"nothing","listenerFound":[],"itemKeptFocusMs":89,"clicks":"","end":"nothing"}
+D disabled,hidePopover
+   {"right":"two","afterSecondEnter":"nothing","listenerFound":[],"itemKeptFocusMs":57,"clicks":"","end":"nothing"}
+   {"right":"two","afterSecondEnter":"nothing","listenerFound":["two closed"],"itemKeptFocusMs":92,"clicks":"two","end":"nothing"}
+D removed,Enter
+   {"right":"nothing","afterSecondEnter":"nothing","listenerFound":["two closed"],"itemKeptFocusMs":34,"clicks":"two","end":"nothing"}
+   {"right":"nothing","afterSecondEnter":"nothing","listenerFound":["two open"],"itemKeptFocusMs":159,"clicks":"two","end":"nothing"}
+D removed,press
+   {"right":"nothing","afterSecondEnter":"nothing","listenerFound":["two closed"],"itemKeptFocusMs":52,"clicks":"two","end":"nothing"}
+   {"right":"two","afterSecondEnter":"nothing","listenerFound":["two open"],"itemKeptFocusMs":80,"clicks":"two","end":"nothing"}
+D removed,Escape
+   {"right":"two","afterSecondEnter":"nothing","listenerFound":[],"itemKeptFocusMs":97,"clicks":"","end":"nothing"}
+   {"right":"two","afterSecondEnter":"nothing","listenerFound":[],"itemKeptFocusMs":137,"clicks":"","end":"nothing"}
+D removed,hidePopover
+   {"right":"two","afterSecondEnter":"nothing","listenerFound":["two closed"],"itemKeptFocusMs":69,"clicks":"two","end":"nothing"}
+   {"right":"two","afterSecondEnter":"nothing","listenerFound":["two closed"],"itemKeptFocusMs":94,"clicks":"two","end":"nothing"}
+E menu,press
+   {"default":false,"reflects":"","off":false,"on":true,"once":[true,"two","two"],"twice":[true,"two","two,two"],"offAgain":[false,"opener","two,two,two"]}
+   {"reflects":null,"off":true,"on":true,"once":[false,"opener","two"],"twice":[false,"nothing","two"],"offAgain":[false,"nothing","two"]}
+E menu,Enter
+   {"default":false,"reflects":"","off":false,"on":true,"once":[true,"two","two"],"twice":[true,"two","two,two"],"offAgain":[false,"opener","two,two,two"]}
+   {"reflects":null,"off":true,"on":true,"once":[false,"opener","two"],"twice":[true,"one","two,opener"],"offAgain":[false,"opener","two,opener,two"]}
+E menu,Space
+   {"default":false,"reflects":"","off":false,"on":true,"once":[true,"two","two"],"twice":[true,"two","two,two"],"offAgain":[false,"opener","two,two,two"]}
+   {"reflects":null,"off":true,"on":true,"once":[false,"opener","two"],"twice":[true,"one","two,opener"],"offAgain":[false,"opener","two,opener,two"]}
+E menu,script
+   {"default":false,"reflects":"","off":false,"on":true,"once":[true,"one","two"],"twice":[true,"one","two,two"],"offAgain":[false,"opener","two,two,two"]}
+   {"reflects":null,"off":true,"on":true,"once":[false,"opener","two"],"twice":[false,"opener","two,two"],"offAgain":[false,"opener","two,two,two"]}
+E fab,press
+   {"default":false,"reflects":"","off":false,"on":true,"once":[true,"two","two"],"twice":[true,"two","two,two"],"offAgain":[false,"opener","two,two,two"]}
+   {"reflects":null,"off":true,"on":true,"once":[false,"opener","two"],"twice":[false,"nothing","two"],"offAgain":[false,"nothing","two"]}
+E fab,Enter
+   {"default":false,"reflects":"","off":false,"on":true,"once":[true,"two","two"],"twice":[true,"two","two,two"],"offAgain":[false,"opener","two,two,two"]}
+   {"reflects":null,"off":true,"on":true,"once":[false,"opener","two"],"twice":[true,"opener","two,opener"],"offAgain":[false,"opener","two,opener,two"]}
+E fab,Space
+   {"default":false,"reflects":"","off":false,"on":true,"once":[true,"two","two"],"twice":[true,"two","two,two"],"offAgain":[false,"opener","two,two,two"]}
+   {"reflects":null,"off":true,"on":true,"once":[false,"opener","two"],"twice":[true,"opener","two,opener"],"offAgain":[false,"opener","two,opener,two"]}
+E fab,script
+   {"default":false,"reflects":"","off":false,"on":true,"once":[true,"opener","two"],"twice":[true,"opener","two,two"],"offAgain":[false,"opener","two,two,two"]}
+   {"reflects":null,"off":true,"on":true,"once":[false,"opener","two"],"twice":[false,"opener","two,two"],"offAgain":[false,"opener","two,two,two"]}
+F menu,Escape
+   {"kept":true,"open":false,"focus":"opener"}
+   {"kept":false,"open":false,"focus":"opener"}
+F menu,Tab out
+   {"kept":true,"open":false,"focus":"opener"}
+   {"kept":false,"open":false,"focus":"opener"}
+F menu,press outside
+   {"kept":true,"open":false,"focus":"after"}
+   {"kept":false,"open":false,"focus":"after"}
+F menu,opener press
+   {"kept":true,"open":false,"focus":"opener"}
+   {"kept":false,"open":true,"focus":"one"}
+F menu,other item
+   {"kept":true,"open":false,"focus":"opener"}
+   {"kept":false,"open":false,"focus":"nothing"}
+F fab,Escape
+   {"kept":true,"open":false,"focus":"opener"}
+   {"kept":false,"open":false,"focus":"opener"}
+F fab,Tab out
+   {"kept":true,"open":false,"focus":"nothing"}
+   {"kept":false,"open":false,"focus":"opener"}
+F fab,press outside
+   {"kept":true,"open":false,"focus":"after"}
+   {"kept":false,"open":false,"focus":"after"}
+F fab,opener press
+   {"kept":true,"open":false,"focus":"opener"}
+   {"kept":false,"open":true,"focus":"opener"}
+F fab,other item
+   {"kept":true,"open":false,"focus":"opener"}
+   {"kept":false,"open":false,"focus":"nothing"}
+G menu,manual
+   {"openDuring":[true,true],"open":true,"focus":"two"}
+   {"openDuring":[false,true],"open":false,"focus":"nothing"}
+G menu,capture on document, removes
+   {"openDuring":[false,false],"open":false,"focus":"nothing"}
+   {"openDuring":[true,false],"open":true,"focus":"nothing"}
+G fab,plain
+   {"openDuring":[false,true],"open":false,"focus":"nothing"}
+   {"openDuring":[false,true],"open":false,"focus":"opener"}
+G fab,capture on document, removes
+   {"openDuring":[false,false],"open":false,"focus":"nothing"}
+   {"openDuring":[true,false],"open":true,"focus":"nothing"}
+H menu,opens a popover
+   {"after":[false,"inpop"],"afterEscape":[false,"opener"]}
+   {"after":[false,"inpop"],"afterEscape":[false,"nothing"]}
+H fab,removes
+   {"after":[true,"nothing"],"afterEscape":[false,"nothing"]}
+   {"after":[true,"opener"],"afterEscape":[false,"opener"]}
+I popover menu,at once
+   {"inside":"inpop","after":"opener","open":false}
+   {"inside":"inpop","after":"nothing","open":false}
+I popover menu,frame
+   {"inside":"inpop","after":"opener","open":false}
+   {"inside":"inpop","after":"nothing","open":false}
+I popover menu,toggle
+   {"inside":"inpop","after":"opener","open":false}
+   {"inside":"inpop","after":"nothing","open":false}
+I popover menu,50ms
+   {"inside":"inpop","after":"opener","open":false}
+   {"inside":"inpop","after":"nothing","open":false}
+I popover menu,mx-menu
+   {"inside":"s1","after":"opener","open":false}
+   {"inside":"s1","after":"nothing","open":false}
+J press
+   {"trailing":true,"focus":"button"}
+   {"trailing":false,"focus":"nothing"}
+J Enter
+   {"trailing":true,"focus":"button"}
+   {"trailing":false,"focus":"nothing"}
+K menu,plain
+   {"a":[false,"opener",true],"err":"","nextEnterClicks":"opener"}
+   {"a":[false,"nothing",true],"err":"","nextEnterClicks":""}
+L native,Enter,dialog
+   {"open":false,"focus":"in","ring":true,"clicks":"two","dialogClicks":0,"afterDialog":"opener"}
+   {"open":false,"focus":"in","ring":true,"clicks":"two","dialogClicks":0,"afterDialog":"nothing"}
+L native,Space,dialog
+   {"open":false,"focus":"in","ring":true,"clicks":"two","dialogClicks":0,"afterDialog":"opener"}
+   {"open":false,"focus":"in","ring":true,"clicks":"two","dialogClicks":0,"afterDialog":"nothing"}
+L native,press,dialog
+   {"open":false,"focus":"in","ring":false,"clicks":"two","dialogClicks":0,"afterDialog":"opener"}
+   {"open":false,"focus":"in","ring":false,"clicks":"two","dialogClicks":0,"afterDialog":"nothing"}
+L mx-button,Enter,dialog
+   {"open":false,"focus":"in","ring":true,"clicks":"two","dialogClicks":0,"afterDialog":"opener"}
+   {"open":false,"focus":"in","ring":true,"clicks":"two","dialogClicks":0,"afterDialog":"nothing"}
+L mx-button,Space,dialog
+   {"open":false,"focus":"in","ring":true,"clicks":"two","dialogClicks":0,"afterDialog":"opener"}
+   {"open":false,"focus":"in","ring":true,"clicks":"two","dialogClicks":0,"afterDialog":"nothing"}
+L mx-button,press,dialog
+   {"open":false,"focus":"in","ring":false,"clicks":"two","dialogClicks":0,"afterDialog":"opener"}
+   {"open":false,"focus":"in","ring":false,"clicks":"two","dialogClicks":0,"afterDialog":"nothing"}

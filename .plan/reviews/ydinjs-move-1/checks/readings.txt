@@ -1,0 +1,52 @@
+# Readings of the feature proof of #1256, 2026-12-29, at 6a494f5ec. Condensed from the runs' output.
+# Other sessions used the machine. The engines ran one at a time.
+
+## The build and the check, from a clean .docs (just docs-build, then just docs-smoke)
+924 files in material-x/, 924 in the rest of .docs
+446 of 446 pages passed at http://mx-docs.test:34107/material-x/ in 157.7 s
+Both exit 0. No symbolic link in .docs. Its only hidden files are api/box-quad/.nojekyll and api/core/.nojekyll, on both sides.
+
+## CI's docs job (run 52578593729, on 6a494f5ec, success; verify success)
+924 files in material-x/, 924 in the rest of .docs
+446 of 446 pages passed at http://mx-docs.test:39273/material-x/ in 99.9 s
+The job took 4 min 27 s. Its limit is 10 min.
+
+## CI's artifact, which is what a deployment serves
+artifact.tar 170035200 bytes, 23145594 bytes as stored; main's (0788e76a6) 85022720 bytes, about 11.6 MB as stored
+922 files at the root, 922 in material-x/, no difference between the two. The upload leaves out the two .nojekyll files on each side.
+
+## Today's address: the artifact's root against main's artifact (0788e76a6, the last commit of main before the base with a docs job)
+The live Home (curl) has the bytes of main's artifact.
+main 922 files, head 922; none only in one
+identical 798; 123 differ only in a commit's id; 1 other: storybook/project.json, in generatedAt
+
+## The new domain, simulated (probes/new-domain.ts, on .docs unless named)
+Each path is opened at its old address, through the 301, and in the copy: 117 pages, 2 API sections, the manager, 17 Storybook entries.
+chromium                274 pages opened  0 failures
+chromium, CI's artifact 274 pages opened  0 failures
+firefox                 274 pages opened  0 failures
+webkit                  274 pages opened  0 failures
+In each engine:
+  /material-x/?path=/docs/actions-button-icon--docs at the old address -> /material-x/storybook/?path=/docs/actions-button-icon--docs
+  /material-x/never-existed/ at the old address -> 404, "Page not found"
+  a scheme stored on / holds on /material-x/, /components/buttons/ and /material-x/components/buttons/
+  the search from /: 88 results for "button"; Enter opens /material-x/spec/components/buttons/
+llms.txt: 79 addresses of the site, each with a file in .docs
+A first run in Firefox and WebKit reported messages on Google's fonts. The probe's empty answer for another host caused them, and the probe now gives a type and leaves out messages on fonts.gstatic.com.
+
+## Mutations of .docs, each alone, restored after it (checked by hash)
+docs-smoke, Chromium:
+  no material-x/                   exit 1, ENOENT ... scandir '.docs/material-x/'
+  an empty material-x/             exit 1, 924 files missing
+  index.html renamed in the copy   exit 1, missing: index.html, only there: home.html
+  a line added to its llms.txt     exit 1, different: llms.txt
+  a file added to the copy         exit 1, only there: extra.txt
+  three links on the roadmap's page, on both sides:
+    /material-x/material-x/roadmap/  reported, "it leads into the copy of the docs"
+    /material-x/material-x/          reported, the same
+    /material-x/material-x           NOT reported
+new-domain.ts with no material-x/, 6 paths: 69 failures in chromium, in firefox and in webkit
+
+## The artifact's life
+actions/upload-pages-artifact v5.0.0 (the pinned commit): retention-days, default "1". verify.yml sets none.
+main's artifact of 0788e76a6: created 2026-12-29T17:36:16Z, expires 2026-12-30T17:36:15Z.

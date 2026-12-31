@@ -1,0 +1,161 @@
+The carousel under a CSS zoom, read 2026-12-28 by probes/recheck-zoom.browser.test.ts.txt, one engine after another, in a copy of the tree.
+"rest" and "motion" are the greatest distance, in the carousel's own pixels, of a shown item's start or width from the same carousel at zoom 1.
+"free motion gap off 8" is the greatest one in any frame of a motion that runs by itself.
+
+ZOOM 1, BEFORE AND AFTER THE REPAIR (53a888569 and 56b1bd587): the greatest difference is 0 of 480 numbers in Chromium, 0 of 480 in Firefox
+and 0 of 490 in WebKit, in three layouts and both directions, at rest, between stops and in two motions.
+
+WebKit's 4.33 (hero, right to left, zoom 0.75) and 2.57 are the same before the repair. The likely cause, which wasn't read, is that
+its scroll position is rounded to a device pixel, 1.33px there, and that an item moves further than the scroll in that change.
+
+AFTER THE REPAIR, 56b1bd587
+PROBE chromium
+multi-browse ltr zoom 0.75 on the ancestor: rest 1.00, motion 1.19 (scrolled in it), free motion gap off 8 0.021 in 24 frames
+multi-browse ltr zoom 1.5 on the ancestor: rest 0.78, motion 0.91 (scrolled in it), free motion gap off 8 0.021 in 24 frames
+multi-browse ltr zoom 2 on the ancestor: rest 0.50, motion 0.01 (removed 40), free motion gap off 8 0.008 in 24 frames
+multi-browse ltr zoom 0.75 on the host: rest 1.00, motion 1.19 (scrolled in it), free motion gap off 8 0.021 in 24 frames
+multi-browse ltr zoom 1.5 on the host: rest 0.78, motion 0.91 (scrolled in it), free motion gap off 8 0.021 in 24 frames
+multi-browse ltr zoom 2 on the host: rest 0.50, motion 0.01 (removed 40), free motion gap off 8 0.008 in 24 frames
+multi-browse rtl zoom 0.75 on the ancestor: rest 0.71, motion 0.50 (scrolled in it), free motion gap off 8 0.021 in 24 frames
+multi-browse rtl zoom 1.5 on the ancestor: rest 1.18, motion 0.91 (scrolled in it), free motion gap off 8 0.021 in 22 frames
+multi-browse rtl zoom 2 on the ancestor: rest 0.50, motion 0.01 (removed 40), free motion gap off 8 0.008 in 21 frames
+multi-browse rtl zoom 0.75 on the host: rest 0.71, motion 0.50 (scrolled in it), free motion gap off 8 0.021 in 24 frames
+multi-browse rtl zoom 1.5 on the host: rest 1.18, motion 0.91 (scrolled in it), free motion gap off 8 0.021 in 24 frames
+multi-browse rtl zoom 2 on the host: rest 0.50, motion 0.01 (removed 40), free motion gap off 8 0.008 in 18 frames
+hero ltr zoom 0.75 on the ancestor: rest 1.00, motion 1.52 (scrolled in it), free motion gap off 8 0.021 in 21 frames
+hero ltr zoom 1.5 on the ancestor: rest 0.85, motion 1.45 (then narrower 0), free motion gap off 8 0.021 in 23 frames
+hero ltr zoom 2 on the ancestor: rest 0.01, motion 0.02 (scrolled in it), free motion gap off 8 0.008 in 24 frames
+hero ltr zoom 0.75 on the host: rest 1.00, motion 1.52 (scrolled in it), free motion gap off 8 0.021 in 24 frames
+hero ltr zoom 1.5 on the host: rest 0.85, motion 1.45 (then narrower 0), free motion gap off 8 0.021 in 24 frames
+hero ltr zoom 2 on the host: rest 0.01, motion 0.02 (scrolled in it), free motion gap off 8 0.008 in 24 frames
+hero rtl zoom 0.75 on the ancestor: rest 0.67, motion 0.81 (scrolled in it), free motion gap off 8 0.021 in 24 frames
+hero rtl zoom 1.5 on the ancestor: rest 0.85, motion 1.45 (then narrower 0), free motion gap off 8 0.021 in 23 frames
+hero rtl zoom 2 on the ancestor: rest 0.01, motion 0.02 (scrolled in it), free motion gap off 8 0.008 in 22 frames
+hero rtl zoom 0.75 on the host: rest 0.67, motion 0.81 (scrolled in it), free motion gap off 8 0.021 in 21 frames
+hero rtl zoom 1.5 on the host: rest 0.85, motion 1.45 (then narrower 0), free motion gap off 8 0.021 in 17 frames
+hero rtl zoom 2 on the host: rest 0.01, motion 0.02 (scrolled in it), free motion gap off 8 0.008 in 22 frames
+center-aligned-hero ltr zoom 0.75 on the ancestor: rest 1.44, motion 1.67 (scrolled in it), free motion gap off 8 0.042 in 23 frames
+center-aligned-hero ltr zoom 1.5 on the ancestor: rest 0.84, motion 0.99 (then narrower 0), free motion gap off 8 0.021 in 24 frames
+center-aligned-hero ltr zoom 2 on the ancestor: rest 0.01, motion 0.01 (removed 40), free motion gap off 8 0.016 in 23 frames
+center-aligned-hero ltr zoom 0.75 on the host: rest 1.44, motion 1.67 (scrolled in it), free motion gap off 8 0.042 in 24 frames
+center-aligned-hero ltr zoom 1.5 on the host: rest 0.84, motion 0.99 (then narrower 0), free motion gap off 8 0.021 in 24 frames
+center-aligned-hero ltr zoom 2 on the host: rest 0.01, motion 0.01 (removed 40), free motion gap off 8 0.016 in 21 frames
+center-aligned-hero rtl zoom 0.75 on the ancestor: rest 0.67, motion 1.01 (then narrower 0), free motion gap off 8 0.042 in 24 frames
+center-aligned-hero rtl zoom 1.5 on the ancestor: rest 0.77, motion 0.99 (then narrower 0), free motion gap off 8 0.021 in 24 frames
+center-aligned-hero rtl zoom 2 on the ancestor: rest 0.01, motion 0.01 (removed 40), free motion gap off 8 0.016 in 24 frames
+center-aligned-hero rtl zoom 0.75 on the host: rest 0.67, motion 1.01 (then narrower 0), free motion gap off 8 0.042 in 22 frames
+center-aligned-hero rtl zoom 1.5 on the host: rest 0.77, motion 0.99 (then narrower 0), free motion gap off 8 0.021 in 23 frames
+center-aligned-hero rtl zoom 2 on the host: rest 0.01, motion 0.01 (removed 40), free motion gap off 8 0.016 in 23 frames
+PROBE firefox
+multi-browse ltr zoom 0.75 on the ancestor: rest 0.78, motion 0.89 (scrolled in it), free motion gap off 8 0.022 in 23 frames
+multi-browse ltr zoom 1.5 on the ancestor: rest 0.77, motion 0.89 (scrolled in it), free motion gap off 8 0.011 in 24 frames
+multi-browse ltr zoom 2 on the ancestor: rest 0.00, motion 0.01 (removed 120), free motion gap off 8 0.008 in 22 frames
+multi-browse ltr zoom 0.75 on the host: rest 0.78, motion 0.89 (scrolled in it), free motion gap off 8 0.022 in 21 frames
+multi-browse ltr zoom 1.5 on the host: rest 0.77, motion 0.89 (scrolled in it), free motion gap off 8 0.011 in 24 frames
+multi-browse ltr zoom 2 on the host: rest 0.00, motion 0.01 (removed 120), free motion gap off 8 0.008 in 17 frames
+multi-browse rtl zoom 0.75 on the ancestor: rest 0.78, motion 0.89 (scrolled in it), free motion gap off 8 0.022 in 23 frames
+multi-browse rtl zoom 1.5 on the ancestor: rest 0.77, motion 0.89 (scrolled in it), free motion gap off 8 0.011 in 24 frames
+multi-browse rtl zoom 2 on the ancestor: rest 0.00, motion 0.01 (removed 250), free motion gap off 8 0.008 in 24 frames
+multi-browse rtl zoom 0.75 on the host: rest 0.78, motion 0.89 (scrolled in it), free motion gap off 8 0.022 in 23 frames
+multi-browse rtl zoom 1.5 on the host: rest 0.77, motion 0.89 (scrolled in it), free motion gap off 8 0.011 in 24 frames
+multi-browse rtl zoom 2 on the host: rest 0.00, motion 0.01 (removed 250), free motion gap off 8 0.008 in 24 frames
+hero ltr zoom 0.75 on the ancestor: rest 0.84, motion 1.47 (then narrower 0), free motion gap off 8 0.044 in 24 frames
+hero ltr zoom 1.5 on the ancestor: rest 0.86, motion 1.46 (then narrower 0), free motion gap off 8 0.011 in 24 frames
+hero ltr zoom 2 on the ancestor: rest 0.00, motion 0.01 (then narrower 40), free motion gap off 8 0.008 in 23 frames
+hero ltr zoom 0.75 on the host: rest 0.84, motion 1.47 (then narrower 0), free motion gap off 8 0.044 in 24 frames
+hero ltr zoom 1.5 on the host: rest 0.86, motion 1.46 (then narrower 0), free motion gap off 8 0.011 in 23 frames
+hero ltr zoom 2 on the host: rest 0.00, motion 0.01 (then narrower 40), free motion gap off 8 0.008 in 24 frames
+hero rtl zoom 0.75 on the ancestor: rest 0.84, motion 1.47 (then narrower 0), free motion gap off 8 0.044 in 21 frames
+hero rtl zoom 1.5 on the ancestor: rest 0.86, motion 1.46 (then narrower 0), free motion gap off 8 0.011 in 23 frames
+hero rtl zoom 2 on the ancestor: rest 0.00, motion 0.01 (removed 120), free motion gap off 8 0.008 in 23 frames
+hero rtl zoom 0.75 on the host: rest 0.84, motion 1.47 (then narrower 0), free motion gap off 8 0.044 in 23 frames
+hero rtl zoom 1.5 on the host: rest 0.86, motion 1.46 (then narrower 0), free motion gap off 8 0.011 in 24 frames
+hero rtl zoom 2 on the host: rest 0.00, motion 0.01 (removed 120), free motion gap off 8 0.008 in 23 frames
+center-aligned-hero ltr zoom 0.75 on the ancestor: rest 0.76, motion 0.96 (then narrower 0), free motion gap off 8 0.044 in 24 frames
+center-aligned-hero ltr zoom 1.5 on the ancestor: rest 0.77, motion 0.98 (then narrower 0), free motion gap off 8 0.011 in 24 frames
+center-aligned-hero ltr zoom 2 on the ancestor: rest 0.01, motion 0.02 (scrolled in it), free motion gap off 8 0.008 in 23 frames
+center-aligned-hero ltr zoom 0.75 on the host: rest 0.76, motion 0.96 (then narrower 0), free motion gap off 8 0.044 in 24 frames
+center-aligned-hero ltr zoom 1.5 on the host: rest 0.77, motion 0.98 (then narrower 0), free motion gap off 8 0.011 in 23 frames
+center-aligned-hero ltr zoom 2 on the host: rest 0.01, motion 0.02 (scrolled in it), free motion gap off 8 0.008 in 22 frames
+center-aligned-hero rtl zoom 0.75 on the ancestor: rest 0.76, motion 0.96 (then narrower 0), free motion gap off 8 0.044 in 22 frames
+center-aligned-hero rtl zoom 1.5 on the ancestor: rest 0.77, motion 0.98 (then narrower 0), free motion gap off 8 0.011 in 21 frames
+center-aligned-hero rtl zoom 2 on the ancestor: rest 0.01, motion 0.02 (scrolled in it), free motion gap off 8 0.008 in 23 frames
+center-aligned-hero rtl zoom 0.75 on the host: rest 0.76, motion 0.96 (then narrower 0), free motion gap off 8 0.044 in 20 frames
+center-aligned-hero rtl zoom 1.5 on the host: rest 0.77, motion 0.98 (then narrower 0), free motion gap off 8 0.011 in 23 frames
+center-aligned-hero rtl zoom 2 on the host: rest 0.01, motion 0.02 (scrolled in it), free motion gap off 8 0.008 in 23 frames
+PROBE webkit
+multi-browse ltr zoom 0.75 on the ancestor: rest 0.64, motion 0.50 (scrolled in it), free motion gap off 8 0.042 in 15 frames
+multi-browse ltr zoom 1.5 on the ancestor: rest 0.78, motion 0.91 (scrolled in it), free motion gap off 8 0.021 in 12 frames
+multi-browse ltr zoom 2 on the ancestor: rest 0.50, motion 0.02 (then narrower 0), free motion gap off 8 0.008 in 11 frames
+multi-browse ltr zoom 0.75 on the host: rest 0.64, motion 0.50 (scrolled in it), free motion gap off 8 0.042 in 21 frames
+multi-browse ltr zoom 1.5 on the host: rest 0.78, motion 0.91 (scrolled in it), free motion gap off 8 0.021 in 14 frames
+multi-browse ltr zoom 2 on the host: rest 0.50, motion 0.02 (then narrower 0), free motion gap off 8 0.008 in 14 frames
+multi-browse rtl zoom 0.75 on the ancestor: rest 1.02, motion 2.57 (then narrower 0), free motion gap off 8 0.042 in 20 frames
+multi-browse rtl zoom 1.5 on the ancestor: rest 0.68, motion 0.85 (scrolled in it), free motion gap off 8 0.021 in 11 frames
+multi-browse rtl zoom 2 on the ancestor: rest 0.50, motion 0.02 (then narrower 40), free motion gap off 8 0.016 in 11 frames
+multi-browse rtl zoom 0.75 on the host: rest 1.02, motion 2.57 (then narrower 0), free motion gap off 8 0.042 in 16 frames
+multi-browse rtl zoom 1.5 on the host: rest 0.68, motion 0.85 (scrolled in it), free motion gap off 8 0.021 in 11 frames
+multi-browse rtl zoom 2 on the host: rest 0.50, motion 0.02 (then narrower 40), free motion gap off 8 0.016 in 5 frames
+hero ltr zoom 0.75 on the ancestor: rest 0.81, motion 0.35 (removed 40), free motion gap off 8 0.021 in 11 frames
+hero ltr zoom 1.5 on the ancestor: rest 0.62, motion 0.68 (removed 250), free motion gap off 8 0.01 in 9 frames
+hero ltr zoom 2 on the ancestor: rest 0.01, motion 0.01 (removed 40), free motion gap off 8 0.008 in 19 frames
+hero ltr zoom 0.75 on the host: rest 0.81, motion 0.35 (removed 40), free motion gap off 8 0.021 in 17 frames
+hero ltr zoom 1.5 on the host: rest 0.62, motion 0.68 (removed 250), free motion gap off 8 0.01 in 9 frames
+hero ltr zoom 2 on the host: rest 0.01, motion 0.01 (removed 40), free motion gap off 8 0.008 in 8 frames
+hero rtl zoom 0.75 on the ancestor: rest 1.67, motion 4.33 (then narrower 0), free motion gap off 8 0.021 in 10 frames
+hero rtl zoom 1.5 on the ancestor: rest 0.72, motion 1.38 (scrolled in it), free motion gap off 8 0.01 in 7 frames
+hero rtl zoom 2 on the ancestor: rest 0.01, motion 0.02 (scrolled in it), free motion gap off 8 0.016 in 5 frames
+hero rtl zoom 0.75 on the host: rest 1.67, motion 4.33 (then narrower 0), free motion gap off 8 0.021 in 12 frames
+hero rtl zoom 1.5 on the host: rest 0.72, motion 1.38 (scrolled in it), free motion gap off 8 0.01 in 8 frames
+hero rtl zoom 2 on the host: rest 0.01, motion 0.02 (scrolled in it), free motion gap off 8 0.016 in 8 frames
+center-aligned-hero ltr zoom 0.75 on the ancestor: rest 0.77, motion 0.34 (removed 40), free motion gap off 8 0.042 in 16 frames
+center-aligned-hero ltr zoom 1.5 on the ancestor: rest 0.62, motion 0.68 (removed 0), free motion gap off 8 0.021 in 8 frames
+center-aligned-hero ltr zoom 2 on the ancestor: rest 0.01, motion 0.01 (removed 40), free motion gap off 8 0.008 in 10 frames
+center-aligned-hero ltr zoom 0.75 on the host: rest 0.77, motion 0.34 (removed 40), free motion gap off 8 0.042 in 17 frames
+center-aligned-hero ltr zoom 1.5 on the host: rest 0.62, motion 0.68 (removed 0), free motion gap off 8 0.021 in 16 frames
+center-aligned-hero ltr zoom 2 on the host: rest 0.01, motion 0.01 (removed 40), free motion gap off 8 0.008 in 16 frames
+center-aligned-hero rtl zoom 0.75 on the ancestor: rest 1.65, motion 1.67 (removed 0), free motion gap off 8 0.042 in 7 frames
+center-aligned-hero rtl zoom 1.5 on the ancestor: rest 0.66, motion 0.92 (scrolled in it), free motion gap off 8 0.021 in 5 frames
+center-aligned-hero rtl zoom 2 on the ancestor: rest 0.01, motion 0.02 (scrolled in it), free motion gap off 8 0.016 in 11 frames
+center-aligned-hero rtl zoom 0.75 on the host: rest 1.65, motion 1.67 (removed 0), free motion gap off 8 0.042 in 13 frames
+center-aligned-hero rtl zoom 1.5 on the host: rest 0.66, motion 0.92 (scrolled in it), free motion gap off 8 0.021 in 7 frames
+center-aligned-hero rtl zoom 2 on the host: rest 0.01, motion 0.02 (scrolled in it), free motion gap off 8 0.016 in 10 frames
+
+BEFORE THE REPAIR, 53a888569, Firefox alone. COUNTS names the readings with another number of shown items, which "motion" leaves out.
+PROBE firefox
+multi-browse ltr zoom 0.75 on the ancestor: rest 0.78, motion 80.41 (then narrower 0), free motion gap off 8 0.022 in 22 frames, COUNTS removed 0:2/3 then narrower 40:3/4
+multi-browse ltr zoom 1.5 on the ancestor: rest 0.77, motion 54.81 (removed 120), free motion gap off 8 0.011 in 20 frames, COUNTS removed 0:2/0 removed 40:3/1 then narrower 0:3/1 then narrower 40:3/1 scrolled in it:4/2
+multi-browse ltr zoom 2 on the ancestor: rest 0.00, motion 7.69 (removed 250), free motion gap off 8 0.008 in 22 frames, COUNTS removed 0:2/0 removed 40:3/0 removed 120:3/2 then narrower 0:3/0 then narrower 40:3/1 then narrower 120:4/3 scrolled in it:4/1
+multi-browse ltr zoom 0.75 on the host: rest 0.78, motion 80.41 (then narrower 0), free motion gap off 8 0.022 in 23 frames, COUNTS removed 0:2/3 then narrower 40:3/4
+multi-browse ltr zoom 1.5 on the host: rest 0.77, motion 54.81 (removed 120), free motion gap off 8 0.011 in 23 frames, COUNTS removed 0:2/0 removed 40:3/1 then narrower 0:3/1 then narrower 40:3/1 scrolled in it:4/2
+multi-browse ltr zoom 2 on the host: rest 0.00, motion 7.69 (removed 250), free motion gap off 8 0.008 in 23 frames, COUNTS removed 0:2/0 removed 40:3/0 removed 120:3/2 then narrower 0:3/0 then narrower 40:3/1 then narrower 120:4/3 scrolled in it:4/1
+multi-browse rtl zoom 0.75 on the ancestor: rest 0.78, motion 80.41 (then narrower 0), free motion gap off 8 0.022 in 23 frames, COUNTS removed 0:2/3 then narrower 40:3/4
+multi-browse rtl zoom 1.5 on the ancestor: rest 0.77, motion 54.81 (removed 120), free motion gap off 8 0.011 in 24 frames, COUNTS removed 0:2/0 removed 40:3/1 then narrower 0:3/1 then narrower 40:3/1 scrolled in it:4/2
+multi-browse rtl zoom 2 on the ancestor: rest 0.00, motion 7.69 (removed 250), free motion gap off 8 0.008 in 24 frames, COUNTS removed 0:2/0 removed 40:3/0 removed 120:3/2 then narrower 0:3/0 then narrower 40:3/1 then narrower 120:4/3 scrolled in it:4/1
+multi-browse rtl zoom 0.75 on the host: rest 0.78, motion 80.41 (then narrower 0), free motion gap off 8 0.022 in 23 frames, COUNTS removed 0:2/3 then narrower 40:3/4
+multi-browse rtl zoom 1.5 on the host: rest 0.77, motion 54.81 (removed 120), free motion gap off 8 0.011 in 24 frames, COUNTS removed 0:2/0 removed 40:3/1 then narrower 0:3/1 then narrower 40:3/1 scrolled in it:4/2
+multi-browse rtl zoom 2 on the host: rest 0.00, motion 7.69 (removed 250), free motion gap off 8 0.008 in 24 frames, COUNTS removed 0:2/0 removed 40:3/0 removed 120:3/2 then narrower 0:3/0 then narrower 40:3/1 then narrower 120:4/3 scrolled in it:4/1
+hero ltr zoom 0.75 on the ancestor: rest 0.84, motion 113.96 (removed 40), free motion gap off 8 0.044 in 23 frames, COUNTS removed 0:1/2 then narrower 0:2/3 then narrower 40:2/3 scrolled in it:3/4
+hero ltr zoom 1.5 on the ancestor: rest 0.86, motion 91.92 (removed 120), free motion gap off 8 0.011 in 23 frames, COUNTS removed 0:1/0 removed 40:2/0 then narrower 0:2/0 then narrower 40:2/1 then narrower 120:4/3 scrolled in it:3/1
+hero ltr zoom 2 on the ancestor: rest 0.00, motion 12.86 (removed 250), free motion gap off 8 0.017 in 24 frames, COUNTS removed 0:1/0 removed 40:2/0 removed 120:2/1 then narrower 0:2/1 then narrower 40:2/0 then narrower 120:4/2 scrolled in it:3/1
+hero ltr zoom 0.75 on the host: rest 0.84, motion 113.96 (removed 40), free motion gap off 8 0.044 in 23 frames, COUNTS removed 0:1/2 then narrower 0:2/3 then narrower 40:2/3 scrolled in it:3/4
+hero ltr zoom 1.5 on the host: rest 0.86, motion 91.92 (removed 120), free motion gap off 8 0.011 in 18 frames, COUNTS removed 0:1/0 removed 40:2/0 then narrower 0:2/0 then narrower 40:2/1 then narrower 120:4/3 scrolled in it:3/1
+hero ltr zoom 2 on the host: rest 0.00, motion 12.86 (removed 250), free motion gap off 8 0.008 in 23 frames, COUNTS removed 0:1/0 removed 40:2/0 removed 120:2/1 then narrower 0:2/1 then narrower 40:2/0 then narrower 120:4/2 scrolled in it:3/1
+hero rtl zoom 0.75 on the ancestor: rest 0.84, motion 113.96 (removed 40), free motion gap off 8 0.044 in 24 frames, COUNTS removed 0:1/2 then narrower 0:2/3 then narrower 40:2/3 scrolled in it:3/4
+hero rtl zoom 1.5 on the ancestor: rest 0.86, motion 91.92 (removed 120), free motion gap off 8 0.011 in 23 frames, COUNTS removed 0:1/0 removed 40:2/0 then narrower 0:2/0 then narrower 40:2/1 then narrower 120:4/3 scrolled in it:3/1
+hero rtl zoom 2 on the ancestor: rest 0.00, motion 12.86 (removed 250), free motion gap off 8 0.008 in 23 frames, COUNTS removed 0:1/0 removed 40:2/0 removed 120:2/1 then narrower 0:2/1 then narrower 40:2/0 then narrower 120:4/2 scrolled in it:3/1
+hero rtl zoom 0.75 on the host: rest 0.84, motion 113.96 (removed 40), free motion gap off 8 0.044 in 24 frames, COUNTS removed 0:1/2 then narrower 0:2/3 then narrower 40:2/3 scrolled in it:3/4
+hero rtl zoom 1.5 on the host: rest 0.86, motion 91.92 (removed 120), free motion gap off 8 0.011 in 23 frames, COUNTS removed 0:1/0 removed 40:2/0 then narrower 0:2/0 then narrower 40:2/1 then narrower 120:4/3 scrolled in it:3/1
+hero rtl zoom 2 on the host: rest 0.00, motion 12.86 (removed 250), free motion gap off 8 0.017 in 24 frames, COUNTS removed 0:1/0 removed 40:2/0 removed 120:2/1 then narrower 0:2/1 then narrower 40:2/0 then narrower 120:4/2 scrolled in it:3/1
+center-aligned-hero ltr zoom 0.75 on the ancestor: rest 0.76, motion 91.78 (then narrower 0), free motion gap off 8 0.044 in 22 frames, COUNTS removed 0:2/3 then narrower 40:3/4
+center-aligned-hero ltr zoom 1.5 on the ancestor: rest 0.77, motion 73.66 (removed 120), free motion gap off 8 0.011 in 22 frames, COUNTS removed 0:2/1 removed 40:3/1 then narrower 0:3/1 then narrower 40:3/2 scrolled in it:4/2
+center-aligned-hero ltr zoom 2 on the ancestor: rest 0.01, motion 10.32 (removed 250), free motion gap off 8 0.008 in 21 frames, COUNTS removed 0:2/1 removed 40:3/1 removed 120:3/2 then narrower 0:3/1 then narrower 40:3/1 then narrower 120:4/3 scrolled in it:4/2
+center-aligned-hero ltr zoom 0.75 on the host: rest 0.76, motion 91.78 (then narrower 0), free motion gap off 8 0.044 in 23 frames, COUNTS removed 0:2/3 then narrower 40:3/4
+center-aligned-hero ltr zoom 1.5 on the host: rest 0.77, motion 73.66 (removed 120), free motion gap off 8 0.011 in 23 frames, COUNTS removed 0:2/1 removed 40:3/1 then narrower 0:3/1 then narrower 40:3/2 scrolled in it:4/2
+center-aligned-hero ltr zoom 2 on the host: rest 0.01, motion 10.32 (removed 250), free motion gap off 8 0.008 in 23 frames, COUNTS removed 0:2/1 removed 40:3/1 removed 120:3/2 then narrower 0:3/1 then narrower 40:3/1 then narrower 120:4/3 scrolled in it:4/2
+center-aligned-hero rtl zoom 0.75 on the ancestor: rest 0.76, motion 91.78 (then narrower 0), free motion gap off 8 0.044 in 22 frames, COUNTS removed 0:2/3 then narrower 40:3/4
+center-aligned-hero rtl zoom 1.5 on the ancestor: rest 0.77, motion 73.66 (removed 120), free motion gap off 8 0.011 in 22 frames, COUNTS removed 0:2/1 removed 40:3/1 then narrower 0:3/1 then narrower 40:3/2 scrolled in it:4/2
+center-aligned-hero rtl zoom 2 on the ancestor: rest 0.01, motion 10.32 (removed 250), free motion gap off 8 0.008 in 24 frames, COUNTS removed 0:2/1 removed 40:3/1 removed 120:3/2 then narrower 0:3/1 then narrower 40:3/1 then narrower 120:4/3 scrolled in it:4/2
+center-aligned-hero rtl zoom 0.75 on the host: rest 0.76, motion 91.78 (then narrower 0), free motion gap off 8 0.044 in 23 frames, COUNTS removed 0:2/3 then narrower 40:3/4
+center-aligned-hero rtl zoom 1.5 on the host: rest 0.77, motion 73.66 (removed 120), free motion gap off 8 0.011 in 22 frames, COUNTS removed 0:2/1 removed 40:3/1 then narrower 0:3/1 then narrower 40:3/2 scrolled in it:4/2
+center-aligned-hero rtl zoom 2 on the host: rest 0.01, motion 10.32 (removed 250), free motion gap off 8 0.008 in 23 frames, COUNTS removed 0:2/1 removed 40:3/1 removed 120:3/2 then narrower 0:3/1 then narrower 40:3/1 then narrower 120:4/3 scrolled in it:4/2

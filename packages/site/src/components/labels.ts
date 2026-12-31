@@ -1,3 +1,4 @@
+import type { Category } from './categories.ts';
 import type { ComponentStatus } from './status.ts';
 
 /** A status as a label that leads a line, such as _In progress_. */
@@ -9,11 +10,11 @@ export const STATUS_TITLES: Readonly<Record<ComponentStatus, string>> = {
 };
 
 /**
- * The id of a group's heading on the Components page, such as
- * `group-loading-progress`.
+ * The id of a category's heading on the Components page, such as
+ * `category-text-input`.
  */
-export function groupId(group: string): string {
-  return `group-${group
+export function categoryId(category: Category): string {
+  return `category-${category
     .toLowerCase()
     .replaceAll(/[^a-z0-9]+/gu, '-')
     .replaceAll(/^-|-$/gu, '')}`;

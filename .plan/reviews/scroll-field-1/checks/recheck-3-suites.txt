@@ -1,0 +1,22 @@
+# The field's five files without the visual one, at a0fdd9d38, one engine at a time, 2026-12-30. Other sessions ran on the 12 cores.
+
+chromium: 315 passed. Load 23 after it.
+firefox: 299 passed, 14 skipped. Load 55 after it.
+webkit: 282 passed, 28 skipped, 1 failed. Load 56 after it.
+  × The events > should be one change for 40 notches 100ms apart, after the field has stood still
+    AssertionError: expected 178 to be greater than or equal to 195, at expect(changed - scrolled)
+
+# That row's file in WebKit with -t "one change for 40 notches", with useScrolling.ts of a0fdd9d38 and of 20ec0fcae in turn
+
+head: Tests  73 passed | 667 skipped (740) | load 6.00
+before: Tests  73 passed | 667 skipped (740) | load 7.61
+head: Tests  73 passed | 667 skipped (740) | load 7.65
+before: Tests  73 passed | 667 skipped (740) | load 6.87
+head: Tests  73 passed | 667 skipped (740) | load 8.54
+before: Tests  73 passed | 667 skipped (740) | load 7.54
+head: Tests  73 passed | 667 skipped (740) | load 7.82
+before: Tests  73 passed | 667 skipped (740) | load 6.72
+head: Tests  73 passed | 667 skipped (740) | load 6.82
+before: Tests  73 passed | 667 skipped (740) | load 6.30
+head: Tests  73 passed | 667 skipped (740) | load 6.21
+before: Tests  73 passed | 667 skipped (740) | load 6.18

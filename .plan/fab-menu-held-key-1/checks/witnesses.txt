@@ -1,0 +1,16 @@
+The witnesses of #1224, 2026-12-28, in Playwright's Chromium, Firefox and WebKit on Linux. Each change was made alone in
+packages/material-x/src/fab-menu/hooks/useItemClickFocus.ts and restored. The run was
+  vitest run --project '*browser*' tests/fab-menu/fab-menu.browser.test.ts -t "1224|removed item|held Space"
+with MX_TEST_ENGINES=chromium,firefox,webkit: 10 rows in each engine, 30 in all.
+
+Change                                               Failing rows, the same in the three engines
+the hook of f22b69630                                18 of 30: the six rows titled #1224 (Enter held with an item that is
+                                                     removed, hidden, inert, or removed in a task; Enter held with Shift;
+                                                     Space held). The two rows on a new press, the one on Tab and the
+                                                     older one on Space pass
+no listener for focusin                              3 of 30: the held Tab
+any new key ends the rule (newKeys.size === 0)       3 of 30: Enter held with Shift
+a new press isn't recorded (no newKeys.add)          6 of 30: a new press of Enter, and of Space
+no listener for keyup                                3 of 30: the older row on the release of a held Space
+
+Without a change, all 30 pass.

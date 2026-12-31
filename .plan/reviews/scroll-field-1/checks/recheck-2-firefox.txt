@@ -1,0 +1,156 @@
+# probes/recheck-2.ts in Firefox at 0bb5762b1, with a real X server's wheel, 2026-12-29
+
+## probes/recheck-2-firefox-finger.ts, a native finger: head, then before the repairs (52271849e)
+# firefox, a native finger, head
+corrected: a finger drags by 5 rows x a page that does nothing | 45 [FINGER, input 41, input 42, input 43, input 44, input 45, change 45] x3
+corrected: a finger drags by 5 rows and back by 8 x a page that does nothing | 37 [FINGER, input 41, input 42, input 43, input 44, input 45, input 44, input 43, input 42, input 41, input 40, input 39, input 38, input 37, change 37] x3
+corrected: a finger drags by 5 rows x a page that writes the next even number in each input | 42 [FINGER, input 41] x3
+corrected: a finger drags by 5 rows and back by 8 x a page that writes the next even number in each input | 42 [FINGER, input 41] x3
+corrected: a finger drags by 5 rows x a page that keeps the value at 42 or below | 42 [FINGER, input 41, input 42, input 43] x3
+corrected: a finger drags by 5 rows and back by 8 x a page that keeps the value at 42 or below | 42 [FINGER, input 41, input 42, input 43] x3
+corrected: a finger drags by 5 rows x a page that skips 43 | 44 [FINGER, input 41, input 42, input 43] x3
+corrected: a finger drags by 5 rows and back by 8 x a page that skips 43 | 44 [FINGER, input 41, input 42, input 43] x3
+corrected: a finger drags by 5 rows x a page that sets the max to 45 at 42 | 42 [FINGER, input 41, input 42] x3
+corrected: a finger drags by 5 rows and back by 8 x a page that sets the max to 45 at 42 | 42 [FINGER, input 41, input 42] x3
+corrected: a finger drags by 5 rows x a page that sets the same max again in each input | 45 [FINGER, input 41, input 42, input 43, input 44, input 45, change 45] x3
+corrected: a finger drags by 5 rows and back by 8 x a page that sets the same max again in each input | 37 [FINGER, input 41, input 42, input 43, input 44, input 45, input 44, input 43, input 42, input 41, input 40, input 39, input 38, input 37, change 37] x3
+corrected: a finger drags by 5 rows x a page that sets another max in each input | 41 [FINGER, input 41] x3
+corrected: a finger drags by 5 rows and back by 8 x a page that sets another max in each input | 41 [FINGER, input 41] x3
+corrected: a finger drags by 5 rows x a page that writes the value back 60ms later | 45 [FINGER, input 41, input 42, input 43, input 44, input 45, change 45] x3
+corrected: a finger drags by 5 rows and back by 8 x a page that writes the value back 60ms later | 37 [FINGER, input 41, input 42, input 43, input 44, input 45, input 44, input 43, input 42, input 41, input 40, input 39, input 38, input 37, change 37] x3
+# firefox, a native finger, before
+corrected: a finger drags by 5 rows x a page that does nothing | 45 [FINGER, input 41, input 42, input 43, input 44, input 45, change 45] x3
+corrected: a finger drags by 5 rows and back by 8 x a page that does nothing | 37 [FINGER, input 41, input 42, input 43, input 44, input 45, input 44, input 43, input 42, input 41, input 40, input 39, input 38, input 37, change 37] x3
+corrected: a finger drags by 5 rows x a page that writes the next even number in each input | 56 [FINGER, input 41, input 43, input 45, input 47, input 49, input 51, input 53, input 55] x2; 54 [FINGER, input 41, input 43, input 45, input 47, input 49, input 51, input 53] x1
+corrected: a finger drags by 5 rows and back by 8 x a page that writes the next even number in each input | 56 [FINGER, input 41, input 43, input 45, input 47, input 49, input 51, input 53, input 55, input 55, input 55, input 55, input 55, input 55, input 55, input 55, input 55, input 55, input 55, input 55, input 55] x2; 56 [FINGER, input 41, input 43, input 45, input 47, input 49, input 51, input 53, input 55, input 55, input 55, input 55, input 55, input 55, input 55, input 55, input 55, input 55, input 55, input 55, input 55, input 55] x1
+corrected: a finger drags by 5 rows x a page that keeps the value at 42 or below | 42 [FINGER, input 41, input 42, input 43, input 43, input 43, input 43] x2; 42 [FINGER, input 41, input 42, input 43, input 43, input 43, input 43, input 43] x1
+corrected: a finger drags by 5 rows and back by 8 x a page that keeps the value at 42 or below | 34 [FINGER, input 41, input 42, input 43, input 43, input 43, input 43, input 41, input 40, input 39, input 38, input 37, input 36, input 35, input 34, change 34] x2; 34 [FINGER, input 41, input 42, input 43, input 43, input 43, input 43, input 43, input 41, input 40, input 39, input 38, input 37, input 36, input 35, input 34, change 34] x1
+corrected: a finger drags by 5 rows x a page that skips 43 | 47 [FINGER, input 41, input 42, input 43, input 45, input 46, input 47, change 47] x1; 46 [FINGER, input 41, input 42, input 43, input 45, input 46, change 46] x2
+corrected: a finger drags by 5 rows and back by 8 x a page that skips 43 | 44 [FINGER, input 41, input 42, input 43, input 45, input 46, input 45, input 44, input 43, input 43, input 43, input 43, input 43, input 43, input 43, input 43] x1; 44 [FINGER, input 41, input 42, input 43, input 45, input 46, input 47, input 46, input 45, input 44, input 43, input 43, input 43, input 43, input 43, input 43, input 43, input 43, input 43] x1; 44 [FINGER, input 41, input 42, input 43, input 45, input 46, input 45, input 44, input 43, input 43, input 43, input 43, input 43, input 43, input 43, input 43, input 43] x1
+corrected: a finger drags by 5 rows x a page that sets the max to 45 at 42 | 45 [FINGER, input 41, input 42, input 43, input 44, input 45, change 45] x3
+corrected: a finger drags by 5 rows and back by 8 x a page that sets the max to 45 at 42 | 37 [FINGER, input 41, input 42, input 43, input 44, input 45, input 44, input 43, input 42, input 41, input 40, input 39, input 38, input 37, change 37] x3
+corrected: a finger drags by 5 rows x a page that sets the same max again in each input | 45 [FINGER, input 41, input 42, input 43, input 44, input 45, change 45] x3
+corrected: a finger drags by 5 rows and back by 8 x a page that sets the same max again in each input | 37 [FINGER, input 41, input 42, input 43, input 44, input 45, input 44, input 43, input 42, input 41, input 40, input 39, input 38, input 37, change 37] x3
+corrected: a finger drags by 5 rows x a page that sets another max in each input | 48 [FINGER, input 41, input 42, input 43, input 44, input 45, input 46, input 47, input 48] x3
+corrected: a finger drags by 5 rows and back by 8 x a page that sets another max in each input | 36 [FINGER, input 41, input 42, input 43, input 44, input 45, input 46, input 47, input 48, input 47, input 46, input 45, input 44, input 43, input 42, input 41, input 40, input 39, input 38, input 37, input 36] x2; 35 [FINGER, input 41, input 42, input 43, input 44, input 45, input 46, input 47, input 48, input 47, input 46, input 45, input 44, input 43, input 42, input 41, input 40, input 39, input 38, input 37, input 36, input 35] x1
+corrected: a finger drags by 5 rows x a page that writes the value back 60ms later | 45 [FINGER, input 41, input 42, input 43, input 44, input 45, change 45] x3
+corrected: a finger drags by 5 rows and back by 8 x a page that writes the value back 60ms later | 37 [FINGER, input 41, input 42, input 43, input 44, input 45, input 44, input 43, input 42, input 41, input 40, input 39, input 38, input 37, change 37] x3
+
+## `corrected`, head
+# firefox 159.0
+corrected: one key x a page that does nothing | 41 [input 41, change 41] x3
+corrected: 5 notches 120ms apart x a page that does nothing | 53 [input 41, input 42, input 43, input 44, input 45, input 46, input 47, input 48, input 49, input 50, input 51, input 52, input 53, change 53] x3
+corrected: 20 small steps of 8px, 30ms apart x a page that does nothing | 43 [input 41, input 42, input 43, change 43] x3
+corrected: one key x a page that writes the next even number in each input | 42 [input 41] x3
+corrected: 5 notches 120ms apart x a page that writes the next even number in each input | 50 [input 41, input 43, input 45, input 47, input 49] x3
+corrected: 20 small steps of 8px, 30ms apart x a page that writes the next even number in each input | 50 [input 41, input 43, input 45, input 47, input 49] x3
+corrected: one key x a page that keeps the value at 42 or below | 41 [input 41, change 41] x3
+corrected: 5 notches 120ms apart x a page that keeps the value at 42 or below | 42 [input 41, input 42, input 43, input 43, input 43, input 43] x3
+corrected: 20 small steps of 8px, 30ms apart x a page that keeps the value at 42 or below | 42 [input 41, input 42, input 43, input 43] x3
+corrected: one key x a page that skips 43 | 41 [input 41, change 41] x3
+corrected: 5 notches 120ms apart x a page that skips 43 | 53 [input 41, input 42, input 43, input 45, input 46, input 47, input 48, input 49, input 50, input 51, input 52, input 53, change 53] x3
+corrected: 20 small steps of 8px, 30ms apart x a page that skips 43 | 45 [input 41, input 42, input 43, input 45, change 45] x3
+corrected: one key x a page that sets the max to 45 at 42 | 41 [input 41, change 41] x3
+corrected: 5 notches 120ms apart x a page that sets the max to 45 at 42 | 45 [input 41, input 42, input 43, input 44, input 45, change 45] x3
+corrected: 20 small steps of 8px, 30ms apart x a page that sets the max to 45 at 42 | 44 [input 41, input 42, input 43, input 44, change 44] x3
+corrected: one key x a page that sets the same max again in each input | 41 [input 41, change 41] x3
+corrected: 5 notches 120ms apart x a page that sets the same max again in each input | 53 [input 41, input 42, input 43, input 44, input 45, input 46, input 47, input 48, input 49, input 50, input 51, input 52, input 53, change 53] x3
+corrected: 20 small steps of 8px, 30ms apart x a page that sets the same max again in each input | 43 [input 41, input 42, input 43, change 43] x3
+corrected: one key x a page that sets another max in each input | 41 [input 41] x3
+corrected: 5 notches 120ms apart x a page that sets another max in each input | 45 [input 41, input 42, input 43, input 44, input 45] x3
+corrected: 20 small steps of 8px, 30ms apart x a page that sets another max in each input | 45 [input 41, input 42, input 43, input 44, input 45] x3
+corrected: one key x a page that writes the value back 60ms later | 41 [input 41, change 41] x3
+corrected: 5 notches 120ms apart x a page that writes the value back 60ms later | 47 [input 41, input 42, input 43, input 44, input 45, input 46, input 47]; 48 [input 41, input 42, input 43, input 44, input 45, input 46, input 47, input 48]; 47 [input 41, input 42, input 43, input 44, input 44, input 45, input 46, input 47]
+corrected: 20 small steps of 8px, 30ms apart x a page that writes the value back 60ms later | 43 [input 41, input 42, input 43, change 43] x3
+
+## `corrected`, before
+# firefox 159.0
+corrected: one key x a page that does nothing | 41 [input 41, change 41] x3
+corrected: 5 notches 120ms apart x a page that does nothing | 53 [input 41, input 42, input 43, input 44, input 45, input 46, input 47, input 48, input 49, input 50, input 51, input 52, input 53, change 53] x3
+corrected: 20 small steps of 8px, 30ms apart x a page that does nothing | 43 [input 41, input 42, input 43, change 43] x3
+corrected: one key x a page that writes the next even number in each input | 42 [input 41] x3
+corrected: 5 notches 120ms apart x a page that writes the next even number in each input | 68 [input 41, input 43, input 45, input 47, input 49, input 51, input 53, input 55, input 57, input 59, input 61, input 63, input 65, input 67]; 76 [input 41, input 43, input 45, input 47, input 49, input 51, input 53, input 55, input 57, input 59, input 61, input 63, input 65, input 67, input 69, input 71, input 73, input 75]; 54 [input 41, input 43, input 45, input 47, input 49, input 51, input 53]
+corrected: 20 small steps of 8px, 30ms apart x a page that writes the next even number in each input | 50 [input 41, input 43, input 45, input 47, input 49] x3
+corrected: one key x a page that keeps the value at 42 or below | 41 [input 41, change 41] x3
+corrected: 5 notches 120ms apart x a page that keeps the value at 42 or below | 42 [input 41, input 42, input 43, input 43, input 43, input 43, input 43, input 43, input 43, input 43]; 42 [input 41, input 42, input 43, input 43, input 43, input 43, input 43, input 43, input 43, input 43, input 43, input 43, input 43, input 43, input 43] x2
+corrected: 20 small steps of 8px, 30ms apart x a page that keeps the value at 42 or below | 42 [input 41, input 42, input 43, input 43] x3
+corrected: one key x a page that skips 43 | 41 [input 41, change 41] x3
+corrected: 5 notches 120ms apart x a page that skips 43 | 54 [input 41, input 42, input 43, input 45, input 46, input 47, input 48, input 49, input 50, input 51, input 52, input 53, input 54, change 54] x3
+corrected: 20 small steps of 8px, 30ms apart x a page that skips 43 | 45 [input 41, input 42, input 43, input 45, change 45] x3
+corrected: one key x a page that sets the max to 45 at 42 | 41 [input 41, change 41] x3
+corrected: 5 notches 120ms apart x a page that sets the max to 45 at 42 | 45 [input 41, input 42, input 43, input 44, input 45, change 45] x3
+corrected: 20 small steps of 8px, 30ms apart x a page that sets the max to 45 at 42 | 44 [input 41, input 42, input 43, input 44, change 44] x3
+corrected: one key x a page that sets the same max again in each input | 41 [input 41, change 41] x3
+corrected: 5 notches 120ms apart x a page that sets the same max again in each input | 53 [input 41, input 42, input 43, input 44, input 45, input 46, input 47, input 48, input 49, input 50, input 51, input 52, input 53, change 53] x3
+corrected: 20 small steps of 8px, 30ms apart x a page that sets the same max again in each input | 43 [input 41, input 42, input 43, change 43] x3
+corrected: one key x a page that sets another max in each input | 41 [input 41] x3
+corrected: 5 notches 120ms apart x a page that sets another max in each input | 54 [input 41, input 42, input 43, input 44, input 45, input 46, input 47, input 48, input 49, input 50, input 51, input 52, input 53, input 54]; 53 [input 41, input 42, input 43, input 44, input 45, input 46, input 47, input 48, input 49, input 50, input 51, input 52, input 53]; 55 [input 41, input 42, input 43, input 44, input 45, input 46, input 47, input 48, input 49, input 50, input 51, input 52, input 53, input 54, input 55]
+corrected: 20 small steps of 8px, 30ms apart x a page that sets another max in each input | 45 [input 41, input 42, input 43, input 44, input 45] x3
+corrected: one key x a page that writes the value back 60ms later | 41 [input 41, change 41] x3
+corrected: 5 notches 120ms apart x a page that writes the value back 60ms later | 47 [input 41, input 42, input 42, input 43, input 43, input 44, input 44, input 45, input 45, input 46, input 46, input 47, input 47, change 47]; 48 [input 41, input 42, input 43, input 43, input 44, input 44, input 45, input 45, input 46, input 46, input 47, input 47, input 48, input 48, change 48]; 48 [input 41, input 42, input 43, input 43, input 44, input 44, input 45, input 46, input 46, input 47, input 47, input 48, input 48, change 48]
+corrected: 20 small steps of 8px, 30ms apart x a page that writes the value back 60ms later | 43 [input 41, input 42, input 43, change 43] x3
+
+## `moment`, head
+# firefox 159.0
+moment: a write | 40 of 40 right
+moment: a disabling | 40 of 40 right
+moment: a disabling that ends in the same task | 40 of 40 right
+moment: a disabling for 50ms | 40 of 40 right
+moment: a CSS zoom of 1.5 | 40 of 40 right
+moment: two CSS zooms 60ms apart | 40 of 40 right
+moment: a write and a CSS zoom at once | 40 of 40 right
+
+## a key or a press after a write, head
+# firefox 159.0
+after a write: a key 0ms later | 501 [input 501, change 501] x5; 501 [input 501, change 501, input 504, input 503, input 502, input 501, change 501]
+after a write: a key 40ms later | 501 [input 501, change 501] x6
+after a write: a key 80ms later | 501 [input 501, change 501] x6
+after a write: a key 120ms later | 501 [input 501, change 501] x6
+after a write: a press 0ms later | 501 [PRESSED 501, input 501, change 501] x6
+after a write: a press 40ms later | 501 [PRESSED 501, input 501, change 501] x6
+after a write: a press 80ms later | 501 [PRESSED 501, input 501, change 501] x6
+after a write: a press 120ms later | 501 [PRESSED 501, input 501, change 501] x6
+
+## zooms, head
+# firefox 159.0
+moment: a CSS zoom of 1.5 | 40 of 40 right
+moment: two CSS zooms 60ms apart | 40 of 40 right
+moment: a write and a CSS zoom at once | 40 of 40 right
+zoom 1.25: one | 43, back 0px, 1 change x5
+zoom 1.25: two 440ms apart | 45, back 0px, 1 change x2; 46, back 0px, 1 change x3
+zoom 1.25: three 440ms apart | 48, back 0px, 1 change x3; 49, back 0px, 1 change x2
+zoom 1.25: five 100ms apart | 52, back 0px, 1 change x5
+zoom 2: one | 43, back 0px, 1 change x5
+zoom 2: two 440ms apart | 46, back 0px, 1 change x3; 45, back 0px, 1 change x2
+zoom 2: three 440ms apart | 48, back 0px, 1 change x4; 48, back 17px, 1 change
+zoom 2: five 100ms apart | 52, back 0px, 1 change x5
+zoom 2.5: one | 43, back 0px, 1 change x5
+zoom 2.5: two 440ms apart | 46, back 0px, 1 change x4; 45, back 0px, 1 change
+zoom 2.5: three 440ms apart | 48, back 0px, 1 change x4; 48, back 4px, 1 change
+zoom 2.5: five 100ms apart | 52, back 0px, 1 change x5
+zoom 3: one | 43, back 0px, 1 change x5
+zoom 3: two 440ms apart | 46, back 0px, 1 change x3; 45, back 0px, 1 change; 45, back 23px, 1 change
+zoom 3: three 440ms apart | 48, back 0px, 1 change x4; 48, back 58px, 1 change
+zoom 3: five 100ms apart | 52, back 0px, 1 change x5
+
+## zooms, without the division of deltaY
+# firefox 159.0
+moment: a CSS zoom of 1.5 | 40 of 40 right
+moment: two CSS zooms 60ms apart | 40 of 40 right
+moment: a write and a CSS zoom at once | 40 of 40 right
+zoom 1.25: one | 43, back 0px, 1 change x5
+zoom 1.25: two 440ms apart | 46, back 0px, 1 change x5
+zoom 1.25: three 440ms apart | 49, back 0px, 1 change x5
+zoom 1.25: five 100ms apart | 52, back 0px, 1 change x5
+zoom 2: one | 43, back 0px, 1 change x5
+zoom 2: two 440ms apart | 48, back 0px, 1 change x5
+zoom 2: three 440ms apart | 53, back 0px, 1 change x5
+zoom 2: five 100ms apart | 52, back 0px, 1 change x5
+zoom 2.5: one | 43, back 0px, 1 change x5
+zoom 2.5: two 440ms apart | 49, back 0px, 1 change x5
+zoom 2.5: three 440ms apart | 55, back 0px, 1 change x2; 48, back 0px, 1 change x2; 51, back 0px, 1 change
+zoom 2.5: five 100ms apart | 52, back 0px, 1 change x5
+zoom 3: one | 43, back 0px, 1 change x5
+zoom 3: two 440ms apart | 51, back 0px, 1 change x3; 45, back 0px, 1 change x2
+zoom 3: three 440ms apart | 58, back 0px, 1 change x4; 53, back 0px, 1 change
+zoom 3: five 100ms apart | 52, back 0px, 1 change x5

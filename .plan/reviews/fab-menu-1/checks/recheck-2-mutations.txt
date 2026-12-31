@@ -1,0 +1,64 @@
+The mutations of the second recheck, 2026-12-28, at 153e5f9fa, on RM5 of the site's roadmap rows. The script is
+probes/recheck-2-mutations.mjs.txt.
+
+Each change was made alone in src/components/status.ts or src/roadmap/CoverageGlyphs.astro, and restored. After each, the site was built
+into dist and, with the roadmap's fixture, into tests/fixture/dist/roadmap, both with MX_SNAPSHOT=off. Then RM5's four rows ran in the
+projects of Chromium, Firefox and WebKit, so 12 is four rows in three engines, and "3x" is a row that fails in each. A temporary
+configuration left out the setup that builds the site.
+
+The author's six: progress-before-available, no-planned, next-as-now, one-status-drawn, now-entries-counted, only-34.
+The reviewer's three: labels-swapped (the texts "planned" and "not started" change places), label-progress-as-planned (the texts "in
+progress" and "planned" change places), one-component-wrong-on-page (the page draws the date pickers as planned).
+
+source
+  build: [null,null]
+  0 of 12 fail
+progress-before-available
+  rows on pages built from the source without the change:
+  6 of 12 fail
+    3x RM5: the components' status should give a component with elements available, and the others their entries' statuses :: AssertionError: expected { …(36) } to match object { …(4) }
+    3x RM5: the components' status should draw each component of the fixture's page with the status that the site's mapping gives it :: AssertionError: expected [ 'Button groups: available', …(35) ] to deeply equal [ 'Button groups: available', …(35) ]
+  build: ["components/bottom-sheets has no page, and packages/site/src/components/content/bottom-sheets.ts is its content entry: remove it","components/buttons has no page, and packages/site/src/components/content/buttons.ts is its content entry: remove it"]
+no-planned
+  build: [null,null]
+  3 of 12 fail
+    3x RM5: the components' status should give a component with elements available, and the others their entries' statuses :: AssertionError: expected { …(36) } to match object { …(4) }
+next-as-now
+  build: [null,null]
+  3 of 12 fail
+    3x RM5: the components' status should give a component with elements available, and the others their entries' statuses :: AssertionError: expected { …(36) } to match object { …(4) }
+one-status-drawn
+  build: [null,null]
+  6 of 12 fail
+    3x RM5: the components' status should draw each component of the fixture's page with the status that the site's mapping gives it :: AssertionError: expected [ 'Button groups: available', …(35) ] to deeply equal [ 'Button groups: available', …(35) ]
+    3x RM5: the components' status should count the available components over 36, and those in progress :: AssertionError: expected [ '34/36', '2' ] to deeply equal [ '36/36', '0' ]
+now-entries-counted
+  build: [null,null]
+  3 of 12 fail
+    3x RM5: the components' status should count the available components over 36, and those in progress :: AssertionError: expected [ '34/36', '5' ] to deeply equal [ '34/36', '2' ]
+only-34
+  build: [null,null]
+  9 of 12 fail
+    3x RM5: the components' status should draw each of the copy's 36 components in its category's row, by title, with the categories in order :: AssertionError: expected [ [ 'Actions', …(1) ], …(5) ] to deeply equal [ [ 'Actions', …(1) ], …(5) ]
+    3x RM5: the components' status should draw each component of the fixture's page with the status that the site's mapping gives it :: AssertionError: expected [ …(34) ] to have a length of 36 but got 34
+    3x RM5: the components' status should count the available components over 36, and those in progress :: AssertionError: expected [ '32/34', '2' ] to deeply equal [ '32/36', '2' ]
+labels-swapped
+  build: [null,null]
+  0 of 12 fail
+label-progress-as-planned
+  build: [null,null]
+  3 of 12 fail
+    3x RM5: the components' status should count the available components over 36, and those in progress :: AssertionError: expected [ '34/36', '2' ] to deeply equal [ '34/36', '0' ]
+one-component-wrong-on-page
+  build: [null,null]
+  6 of 12 fail
+    3x RM5: the components' status should draw each component of the fixture's page with the status that the site's mapping gives it :: AssertionError: expected [ 'Button groups: available', …(35) ] to deeply equal [ 'Button groups: available', …(35) ]
+    3x RM5: the components' status should count the available components over 36, and those in progress :: AssertionError: expected [ '34/36', '2' ] to deeply equal [ '34/36', '1' ]
+restored build: [null,null]
+git: clean
+
+labels-swapped again, with the site's own configuration and its whole setup, in Chromium, on the whole of tests/rows/roadmap.node.test.ts
+and tests/rows/home.node.test.ts, the two pages that draw the map:
+
+ Test Files  2 passed (2)
+      Tests  150 passed (150)

@@ -2,7 +2,8 @@
  * The rows of Home and Get started, HM1 to HM8, HM10, HM11, GS1, SR1 and SR2
  * (`repo:RD-173`, `.plan/site-home-1/site-home-plan.md`), and of Home's shape
  * row, HM12 and HM13 (`repo:RD-237`,
- * `.plan/site-shape-row-1/site-shape-row-plan.md`). The code card's are in
+ * `.plan/site-shape-row-1/site-shape-row-plan.md`), and of the recolor bar's
+ * lines (#1278). The code card's are in
  * `code-card.node.test.ts`, HM9 in `picker.node.test.ts` and SR3 in
  * `search.node.test.ts`.
  */
@@ -16,6 +17,7 @@ import type { Browser, Page } from 'playwright';
 import { parseSync } from 'vite';
 import { afterAll, beforeAll, describe, expect, inject, it } from 'vitest';
 import '../support/require-build.ts';
+import { PROJECTS } from '../../src/projects/projects.ts';
 import {
   placeOf,
   readEntries,
@@ -84,10 +86,10 @@ let browser: Browser;
 let server: SiteServer;
 
 const [home, getStarted, components, fixtureHome] = await Promise.all([
-  readPage(''),
-  readPage('get-started/'),
-  readPage('components/'),
-  readPage('', PACKAGES_DIST),
+  readPage('material-x/'),
+  readPage('material-x/get-started/'),
+  readPage('material-x/components/'),
+  readPage('material-x/', PACKAGES_DIST),
 ]);
 
 beforeAll(async () => {
@@ -157,7 +159,7 @@ describe("HM1: Home's sections", () => {
 
   for (const width of [599, 1280]) {
     it(`should have the sections in order at ${width}px`, async () => {
-      const page = await open('', width);
+      const page = await open('material-x/', width);
 
       try {
         const sections = await readSections(page);
@@ -197,7 +199,7 @@ describe("HM1: Home's sections", () => {
   });
 
   it("should have nothing that takes focus in the shape row's room", async () => {
-    const page = await open('', 1280);
+    const page = await open('material-x/', 1280);
 
     try {
       const focused = await page
@@ -219,7 +221,7 @@ describe("HM1: Home's sections", () => {
 
   for (const width of [840, 1280]) {
     it(`should give the heading two lines and put the code card beside the text at ${width}px`, async () => {
-      const page = await open('', width);
+      const page = await open('material-x/', width);
 
       try {
         const lines = await page.locator('main h1').evaluate((heading) => {
@@ -256,7 +258,7 @@ describe("HM1: Home's sections", () => {
   }
 
   it('should put the code card before the recolor bar at 599px', async () => {
-    const page = await open('', 599);
+    const page = await open('material-x/', 599);
 
     try {
       const sections = await readSections(page);
@@ -337,7 +339,7 @@ describe("HM1: Home's sections", () => {
         },
         [...FIRST_SCREEN, '.home-shapes'],
       );
-      await page.goto(arriving.url);
+      await page.goto(`${arriving.url}material-x/`);
       await page.waitForFunction(
         () => '.home-shapes' in window.__places!.at(-1)!,
       );
@@ -501,7 +503,7 @@ describe('HM2: the dependencies and the size', () => {
   });
 
   it("should chart the eight rows in order, with each bar's height in the ratio of its size", async () => {
-    const page = await open('', 1280);
+    const page = await open('material-x/', 1280);
 
     try {
       const bars = await page.locator('.size-chart > li').evaluateAll((items) =>
@@ -619,7 +621,7 @@ describe('HM6: the roadmap teaser', () => {
 
   it("should show the first three entries of each column, in `roadmap.json`'s order", async () => {
     const [page, entries, { issues }] = await Promise.all([
-      readPage('', ROADMAP_DIST),
+      readPage('material-x/', ROADMAP_DIST),
       readEntries(FIXTURE),
       readReading(FIXTURE),
     ]);
@@ -650,7 +652,9 @@ describe('HM6: the roadmap teaser', () => {
   });
 
   it('should say so in a column with no entry', async () => {
-    const columns = readColumns(await readPage('', EMPTY_ROADMAP_DIST));
+    const columns = readColumns(
+      await readPage('material-x/', EMPTY_ROADMAP_DIST),
+    );
 
     expect(
       columns.map((column) => [
@@ -664,7 +668,7 @@ describe('HM6: the roadmap teaser', () => {
     const [teaser] = byClass(home, 'home-teaser');
     const [link] = byTag(teaser!, 'mx-link-button');
 
-    expect(attribute(link!, 'href')).toBe('/material-x/roadmap/');
+    expect(attribute(link!, 'href')).toBe('/roadmap/');
   });
 });
 
@@ -688,7 +692,7 @@ describe('HM7: the spec excerpt', () => {
     )!;
     const head = plainText(byTag(byClass(home, 'spec-excerpt')[0]!, 'p')[0]!);
 
-    expect(head).toContain(`/spec/${ADDRESS}/`);
+    expect(head).toContain(`/material-x/spec/${ADDRESS}/`);
     expect(head).toContain(`Page release ${release.slice(0, 10)}`);
   });
 
@@ -718,7 +722,7 @@ describe('HM8: the tiles', () => {
     ).toEqual(['coverage', 'home-tiles', 'home-buttons']);
   });
 
-  it("should draw each component's tile of /components/", () => {
+  it("should draw each component's tile of /material-x/components/", () => {
     const read = (page: typeof home) =>
       new Map(
         readTiles(page).map(({ preview, ...tile }) => [
@@ -738,7 +742,7 @@ describe('HM8: the tiles', () => {
    */
   const openTiles = async (width: number): Promise<Page> => {
     const page = await openPage(browser, { viewport: { width, height: 900 } });
-    await page.goto(server.url);
+    await page.goto(`${server.url}material-x/`);
     await page.waitForFunction(
       () => !document.querySelector('.home-tiles :not(:defined)'),
     );
@@ -797,7 +801,7 @@ describe('HM8: the tiles', () => {
 
   it("should fail the build of a component that isn't available, naming it", () => {
     expect(inject('tilesFailOutput')).toContain(
-      "Home shows components/carousel, which isn't available",
+      "Home shows components/time-pickers, which isn't available",
     );
   });
 });
@@ -956,8 +960,8 @@ function readContrasts(page: Page, bands: string): Promise<TextContrast[]> {
 describe('HM11: contrast', () => {
   for (const colorScheme of ['light', 'dark'] as const) {
     for (const [path, bands, count] of [
-      ['', '.home-band', 3],
-      ['get-started/', '.get-started-banner', 1],
+      ['material-x/', '.home-band', 3],
+      ['material-x/get-started/', '.get-started-banner', 1],
     ] as const) {
       it(`should give each text of a band on /${path} 4.5:1 with its surface in the ${colorScheme} scheme`, async () => {
         const page = await open(path, 1280, { colorScheme });
@@ -974,7 +978,7 @@ describe('HM11: contrast', () => {
     }
 
     it(`should draw the Why band on another surface than the page's in the ${colorScheme} scheme`, async () => {
-      const page = await open('', 1280, { colorScheme });
+      const page = await open('material-x/', 1280, { colorScheme });
 
       try {
         const [band, body] = await page.evaluate(() =>
@@ -1076,7 +1080,7 @@ describe('HM12: the shape row fits', () => {
       let row: ShapeRow;
 
       beforeAll(async () => {
-        const page = await open('', width);
+        const page = await open('material-x/', width);
 
         try {
           row = await readShapeRow(page);
@@ -1140,7 +1144,7 @@ describe('HM12: the shape row fits', () => {
   it('should draw the same row at 1280px with scripts disabled', async () => {
     const [scripted, still] = await Promise.all(
       [true, false].map(async (javaScriptEnabled) => {
-        const page = await open('', 1280, { javaScriptEnabled });
+        const page = await open('material-x/', 1280, { javaScriptEnabled });
 
         try {
           return await readShapeRow(page);
@@ -1155,6 +1159,137 @@ describe('HM12: the shape row fits', () => {
   });
 });
 
+/** The recolor bar's parts, in the page's order. */
+const BAR_PARTS = [
+  ['label', '.recolor-label'],
+  ['seeds', '.recolor .seeds'],
+  ['variants', '.recolor mx-connected-button-group'],
+  ['dark', '.recolor .dark'],
+  ['text', '.recolor .selection'],
+] as const;
+
+type BarPart = Readonly<{
+  name: string;
+  left: number;
+  right: number;
+  middle: number;
+}>;
+
+type BarLines = Readonly<{
+  /** The edges of the bar's content. */
+  start: number;
+  end: number;
+  /** Each line's parts, from the top and from the left, as they are drawn. */
+  lines: ReadonlyArray<readonly BarPart[]>;
+}>;
+
+/** Reads which parts of the recolor bar share a line, by their middles. */
+function readBarLines(page: Page): Promise<BarLines> {
+  return page.locator('.recolor').evaluate((bar, parts) => {
+    const { left: barLeft, right: barRight } = bar.getBoundingClientRect();
+    const { paddingLeft, paddingRight } = getComputedStyle(bar);
+    const lines: BarPart[][] = [];
+
+    for (const part of parts
+      .map(([name, selector]) => {
+        const { left, right, top, bottom } = document
+          .querySelector(selector)!
+          .getBoundingClientRect();
+
+        return { name, left, right, middle: (top + bottom) / 2 };
+      })
+      .sort((a, b) => a.middle - b.middle)) {
+      const line = lines.at(-1);
+
+      if (line && part.middle - line[0]!.middle < 8) {
+        line.push(part);
+      } else {
+        lines.push([part]);
+      }
+    }
+
+    return {
+      start: barLeft + parseFloat(paddingLeft),
+      end: barRight - parseFloat(paddingRight),
+      lines: lines.map((line) => line.sort((a, b) => a.left - b.left)),
+    };
+  }, BAR_PARTS);
+}
+
+describe("#1278: the recolor bar's lines", () => {
+  const NAMES = BAR_PARTS.map(([name]) => name);
+  /** The space between two parts of a line. */
+  const GAP = 24;
+  const WIDTHS = [
+    320, 480, 500, 599, 600, 610, 730, 850, 970, 1160, 1199, 1200, 1280,
+  ];
+  const bars = new Map<number, BarLines>();
+
+  // A page for each width, because a resize can start a transition of the
+  // buttons' sizes.
+  for (const width of WIDTHS) {
+    beforeAll(async () => {
+      const page = await open('material-x/', width);
+
+      try {
+        await page.waitForFunction(
+          () => !document.querySelector('.recolor :not(:defined)'),
+        );
+        bars.set(width, await readBarLines(page));
+      } finally {
+        await page.context().close();
+      }
+    });
+  }
+
+  for (const width of [320, 480, 500, 599, 610, 730, 850, 970, 1160]) {
+    it(`should have the label alone on the first line, and the controls in order in lines from the start edge, at ${width}px`, () => {
+      const { start, lines } = bars.get(width)!;
+
+      expect(lines[0]!.map(({ name }) => name)).toEqual(['label']);
+      expect(lines.flat().map(({ name }) => name)).toEqual(NAMES);
+
+      for (const [first] of lines) {
+        expect(Math.abs(first!.left - start), first!.name).toBeLessThan(1);
+      }
+    });
+  }
+
+  for (const width of [600, 730, 970, 1160]) {
+    it(`should have the color's text at the start of a line or directly after the switch at ${width}px`, () => {
+      const { start, lines } = bars.get(width)!;
+      const line = lines.find((parts) =>
+        parts.some(({ name }) => name === 'text'),
+      )!;
+      const text = line.at(-1)!;
+      const before = line.at(-2);
+
+      expect(text.name).toBe('text');
+      expect(before?.name ?? 'dark').toBe('dark');
+      expect(
+        Math.abs(text.left - (before ? before.right + GAP : start)),
+      ).toBeLessThan(1);
+    });
+  }
+
+  it('should never have more lines in a wider window', () => {
+    const counts = WIDTHS.map((width) => bars.get(width)!.lines.length);
+
+    expect(counts).toEqual(counts.toSorted((a, b) => b - a));
+  });
+
+  for (const width of [1200, 1280]) {
+    it(`should be on one line, with the color's text at the end edge, at ${width}px`, () => {
+      const { end, lines } = bars.get(width)!;
+
+      expect(lines.map((line) => line.map(({ name }) => name))).toEqual([
+        NAMES,
+      ]);
+      expect(Math.abs(lines[0]!.at(-1)!.right - end)).toBeLessThan(1);
+    });
+  }
+});
+
 describe("HM13: the shape row's colors", () => {
   let schemes: Schemes;
 
@@ -1166,7 +1301,7 @@ describe("HM13: the shape row's colors", () => {
   const colorsOf = (seed: string, colorScheme: 'light' | 'dark') =>
     SHAPE_ROW.map(([, role]) => {
       const pair =
-        schemes.schemes[schemeKey(seed, STARTING_VARIANT)]![
+        schemes.schemes[schemeKey(PROJECTS[0]!.id, seed, STARTING_VARIANT)]![
           schemes.roles.indexOf(role)
         ]!;
       const channels = pair[colorScheme === 'light' ? 0 : 1]
@@ -1193,7 +1328,7 @@ describe("HM13: the shape row's colors", () => {
 
   for (const colorScheme of ['light', 'dark'] as const) {
     it(`should give each shape its role's color in the ${colorScheme} scheme`, async () => {
-      const page = await open('', 1280, { colorScheme });
+      const page = await open('material-x/', 1280, { colorScheme });
 
       try {
         await expect(readColors(page)).resolves.toEqual(
@@ -1205,7 +1340,7 @@ describe("HM13: the shape row's colors", () => {
     });
 
     it(`should give each shape the new scheme's color after a pick of Blue in the bar in the ${colorScheme} scheme`, async () => {
-      const page = await open('', 1280, { colorScheme });
+      const page = await open('material-x/', 1280, { colorScheme });
 
       try {
         await page.locator('.recolor input[value="blue"]').click();
@@ -1223,7 +1358,7 @@ describe("HM13: the shape row's colors", () => {
     it.skipIf(ENGINE === 'webkit')(
       `should keep the colors of the page's scheme in forced colors with the ${colorScheme} scheme emulated`,
       async () => {
-        const page = await open('', 1280, {
+        const page = await open('material-x/', 1280, {
           colorScheme,
           forcedColors: 'active',
         });
@@ -1258,7 +1393,7 @@ describe("HM13: the shape row's colors", () => {
         return /polygon\([^)]*\)/u.exec(css)![0];
       }),
     );
-    const page = await open('', 1280);
+    const page = await open('material-x/', 1280);
 
     try {
       const [drawn, expected] = await page.evaluate((polygons) => {
@@ -1336,8 +1471,8 @@ describe('GS1: Get started', () => {
     ).toEqual([
       ['Components', '/material-x/components/'],
       ['Spec', '/material-x/spec/'],
-      ['Storybook', '/material-x/storybook/'],
-      ['API', '/material-x/api/'],
+      ['Storybook', '/storybook/'],
+      ['API', '/api/'],
     ]);
   });
 
@@ -1394,7 +1529,7 @@ describe('SR1: links before the script', () => {
     links.toSorted((a, b) => a.join().localeCompare(b.join()));
 
   it("should have Home's links with scripts disabled", async () => {
-    const links = await readLinks('');
+    const links = await readLinks('material-x/');
     const issues = byTag(byClass(home, 'teaser-columns')[0]!, 'a').map(
       (link): [string, string] => [
         plainText(link),
@@ -1414,9 +1549,9 @@ describe('SR1: links before the script', () => {
         ]),
         ['Open the map', '/material-x/components/'],
         ['Browse the spec', '/material-x/spec/'],
-        ['llms.txt', '/material-x/llms.txt'],
+        ['llms.txt', '/llms.txt'],
         ...issues,
-        ['Full roadmap', '/material-x/roadmap/'],
+        ['Full roadmap', '/roadmap/'],
         ...['material-x', 'core', 'box-quad', 'drag'].map(
           (directory): [string, string] => [
             'Source',
@@ -1430,15 +1565,15 @@ describe('SR1: links before the script', () => {
   });
 
   it("should have Get started's links with scripts disabled", async () => {
-    const links = await readLinks('get-started/');
+    const links = await readLinks('material-x/get-started/');
 
     expect(new Set(links.map(([, href]) => href))).toEqual(
       new Set([
         REPOSITORY,
         '/material-x/components/',
         '/material-x/spec/',
-        '/material-x/storybook/',
-        '/material-x/api/',
+        '/storybook/',
+        '/api/',
       ]),
     );
   });

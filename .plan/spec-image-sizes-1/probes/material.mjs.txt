@@ -1,0 +1,24 @@
+
+import { createRequire } from 'node:module';
+import { readFileSync, writeFileSync } from 'node:fs';
+const require = createRequire('/workspaces/worktrees/i/packages/site/package.json');
+const { chromium } = require('playwright');
+const urls = JSON.parse(readFileSync('/tmp/claude-1000/s/542710306718/scratchpad/probe/urls.json','utf8'));
+const b = await chromium.launch();
+const out = [];
+for (const u of urls) {
+  const c = await b.newContext({viewport:{width:1440,height:1000}}); const p = await c.newPage();
+  try {
+    await p.goto(u.url, {waitUntil:'domcontentloaded', timeout:60000}); await p.waitForTimeout(5000);
+    let last = -1;
+    for (let i=0;i<200;i++){ await p.mouse.move(700,500); await p.mouse.wheel(0,800); await p.waitForTimeout(200);
+      const y = await p.evaluate(()=>scrollY); if (y===last && i>5) break; last=y; }
+    await p.waitForTimeout(2500);
+    const imgs = await p.evaluate(()=>[...document.images].filter(i=>i.naturalWidth>0).map(i=>({src:i.currentSrc||i.src, nat:i.naturalWidth, natH:i.naturalHeight, drawn:Math.round(i.getBoundingClientRect().width)})));
+    out.push({...u, imgs});
+    console.log(u.address, u.tab, imgs.length);
+  } catch (e) { console.log('fail', u.url, String(e).slice(0,120)); out.push({...u, error:String(e).slice(0,200)}); }
+  await c.close();
+}
+await b.close();
+writeFileSync('/tmp/claude-1000/s/542710306718/scratchpad/probe/material.json', JSON.stringify(out));

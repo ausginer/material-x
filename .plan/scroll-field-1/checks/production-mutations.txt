@@ -1,0 +1,83 @@
+# Mutations of the production field, 2026-12-28, Chromium. Each is one change of the source, with the rows that fail
+# of the suite that holds its property. The output lists at most 14 rows.
+
+## S18 hint transfer left out
+× should be the text field's in scroll, with its change and its removal
+× should be the text field's in input, with its change and its removal
+× should stay through a change of the mode
+
+## S3 placing at the first box removed
+Tests  37 failed | 6 passed (43)
+
+## S9 change from each scrollend
+× should be one change for 40 notches apart, after the field has stood still
+
+## S1 value by adding steps
+× should be the number that its text gives, with steps of 0.1
+× should submit a point in a language with a comma
+
+## S2 overscroll-behavior removed
+× should keep a scroll that reaches the end in the field
+× should not scroll the page at a wheel past the end
+
+## S7 Escape not prevented
+× should take back three typings and leave the dialog open, and then close it
+
+## S6 refusal by the number range alone
+× should be 0 after 00 in a list of 1 to 12, with the value 5
+× should be 5 after a- in a list of 1 to 12, with the value 5
+× should be 72 after 3 in a list of 50 to 250, with the value 72
+× should be 5 after 55 in a list of tens, with the value 70
+× should be 12 after 125 in a list of tens, with the value 70
+× should be 72. after 72.3 in a list of halves, with the value 72
+× should be -3 after -31 in a list of -30 to 50, with the value -3
+
+## S16 no departure from the own way
+× should follow a smooth scroll that comes during the field's own way
+× should follow a instant scroll that comes during the field's own way
+
+## S16 no own end without scrollend
+× should go on in both directions after a scroll that ends far from the middle of its places
+× should go 4 after 70 small steps of 3 pixels
+× should go 1 after 1 small steps of 3 pixels
+× should go -1 after 1 small steps of -3 pixels
+× should follow a smooth scroll that comes during the field's own way
+× should follow a instant scroll that comes during the field's own way
+× should wait before it goes to a number after a scroll that stops in one leap
+× should go the whole way of a notch that comes during the field's own way
+× should go on to 43 after 120 pixels, and never back
+× should go on to 37 after -120 pixels, and never back
+× should round 40 quick notches once
+× should leave a key that follows it one number to go
+
+## S17 a notch without a glide goes on at once
+× should go 4 after 26 small steps of 8 pixels
+× should round 40 quick notches once
+
+## S13/RD-143 no rule before the upgrade
+× should draw its number before its script as after it, with { value: '40' }
+× should draw its number before its script as after it, with { value: '40', loop: '' }
+× should draw its number before its script as after it, with { value: '15000', max: '1000000' }
+
+## S5 no scroll container inert
+× should submit nothing and take no key in a disabled fieldset
+
+## S16 a scroll that stops fast counts as run out
+× should wait before it goes to a number after a scroll that stops in one leap
+
+# After the repair of the last step, the same day. The first three are in useScrolling.ts, and the last is in core's
+# built useImplicitSubmission.js, which the package's rows load
+
+## S17 a scrollend counts at any distance from the place of the notch
+× should make no scroll of its own at a scrollend a row or more before the place that the notch asked for
+
+## S17 a glide with a large last step has no sign
+× should go on at once after a last step of 10 pixels to the place that the notch asked for
+
+## S17 a leap of a whole notch counts as a glide
+× should round 40 quick notches once
+× should go to the nearest number when a small step follows it
+× should not go on at once after two notches that the browser scrolls without a glide
+
+## S10 the old count of the hook's hosts
+× should submit 1 times from an mx-text-field beside a field in scroll

@@ -79,6 +79,21 @@ const RichTooltipConstructor: Composed<
  * The actions take focus after the anchor, and focus in them keeps the tooltip
  * open. When Escape or `close()` closes the tooltip with focus in it, the
  * tooltip focuses the anchor. A press outside leaves focus where it put it.
+ * When a `keydown` listener on an action closes the tooltip, the tooltip
+ * cancels that `keydown`, so the key doesn't also press the anchor or type in
+ * it.
+ *
+ * An action that opens a dialog calls `close()` on the tooltip first. The anchor
+ * then has focus when the dialog opens, and gets it back when the dialog closes.
+ * Otherwise focus is lost after the dialog, because the action is in a closed
+ * tooltip by then.
+ *
+ * ```js
+ * action.addEventListener('click', () => {
+ *   tooltip.close();
+ *   dialog.showModal();
+ * });
+ * ```
  *
  * The anchor's `ariaDescribedByElements` is the slotted subhead and text, so a
  * screen reader reads them with the anchor, while the tooltip is closed too.
@@ -106,9 +121,11 @@ const RichTooltipConstructor: Composed<
  * @csspart impl - The container. A page places it by its `position-area`,
  * `position-try-fallbacks` and `margin`.
  *
- * @event close - Fired each time the tooltip closes, with two exceptions: a
- * tooltip that is removed from the document while open, and one that shows
- * again before the `close` has fired, in the same task or in a later one.
+ * @event close - Fired each time the tooltip closes, with three exceptions: a
+ * tooltip that is removed from the document while open, one that shows again
+ * before the `close` has fired, in the same task or in a later one, and, in
+ * WebKit, one that a dialog closes and that is removed or moved before the
+ * browser's next frame.
  */
 export default class RichTooltip extends RichTooltipConstructor {
   readonly #control: TooltipControl;

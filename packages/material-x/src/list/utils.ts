@@ -15,11 +15,15 @@ export type SortableItem = Readonly<{
 
 /**
  * Applies the sortable semantics to the item's own elements, `host` and its
- * `control`, and returns what the item runs afterwards.
+ * `control`, and to its handle, which it finds in the item's `lead`, `trail`
+ * and `actions` slots. Returns what the item runs afterwards.
  */
 export type SortableItemWriter = (
   host: HTMLElement,
   control: HTMLElement,
+  lead: HTMLSlotElement,
+  trail: HTMLSlotElement,
+  actions: HTMLSlotElement,
 ) => SortableItem;
 
 /** What a sortable list gives its item. */

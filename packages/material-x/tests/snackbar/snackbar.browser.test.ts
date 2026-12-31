@@ -177,6 +177,32 @@ describe('mx-snackbar closing (S10)', () => {
     ]);
   });
 
+  it.each([
+    ['on its action', ({ action }: Snackbar) => action!, false],
+    ['on it in the capture phase', ({ host }: Snackbar) => host, true],
+  ] as const)(
+    'should stay open, fire no close and keep focus on an Escape that a listener %s cancels (#1312)',
+    async (_, targetOf, capture) => {
+      const snackbar = await createSnackbar();
+      const closes = countCloses(snackbar);
+      targetOf(snackbar).addEventListener(
+        'keydown',
+        (event) => event.preventDefault(),
+        { capture },
+      );
+      await open(snackbar);
+      snackbar.action!.focus();
+      await userEvent.keyboard('{Escape}');
+      await nextFrame();
+
+      expect([snackbar.host.open, closes.count, focusedHost()]).toEqual([
+        true,
+        0,
+        snackbar.action,
+      ]);
+    },
+  );
+
   it('should stay open on Escape with focus on a page element', async () => {
     const snackbar = await createSnackbar();
     await open(snackbar);
@@ -559,6 +585,54 @@ describe('mx-snackbar return of focus (S19)', () => {
     snackbar.host.close();
 
     expect(document.activeElement).toBe(snackbar.opener);
+  });
+
+  it('should focus the page’s button after the window lost focus and got it back', async () => {
+    const snackbar = await createSnackbar();
+    await open(snackbar);
+    snackbar.action!.focus();
+
+    // The events of the window, which the action keeps focus through.
+    for (const type of ['focusout', 'focusin']) {
+      snackbar.action!.dispatchEvent(
+        new FocusEvent(type, { bubbles: true, composed: true }),
+      );
+    }
+
+    snackbar.host.close();
+
+    expect(document.activeElement).toBe(snackbar.opener);
+  });
+
+  it('should focus the page’s button after the action lost focus to no element and got it back', async () => {
+    const snackbar = await createSnackbar();
+    await open(snackbar);
+    snackbar.action!.focus();
+    snackbar.action!.blur();
+    const between = focusedHost();
+    snackbar.action!.focus();
+    snackbar.host.close();
+
+    expect([between, document.activeElement]).toEqual([
+      document.body,
+      snackbar.opener,
+    ]);
+  });
+
+  it('should not focus the page’s button after focus came from no element to the close button', async () => {
+    const snackbar = await createSnackbar({ close: true });
+    await open(snackbar);
+    snackbar.action!.focus();
+    snackbar.action!.blur();
+    snackbar.close!.focus();
+    const entered = focusedHost();
+    snackbar.host.close();
+    await nextFrame();
+
+    expect([entered, document.activeElement]).toEqual([
+      snackbar.close,
+      document.body,
+    ]);
   });
 
   it('should leave focus where the platform puts it when the page’s button was removed', async () => {

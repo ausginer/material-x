@@ -1,0 +1,97 @@
+Runs of 2026-12-30 at fc747206d, one engine at a time. Each run started while the container's anon memory was under 11000.
+Each mutation was reverted. Other sessions ran on the same machine. "Skipped" counts the rows that a filter or a condition
+leaves out. M0 to M4 are the implementer's, by what they do. M5 to M8 are the review's.
+
+# The three behavior files, unmutated
+chromium: 3 files, passed 288 failed 0 skipped 0
+firefox: 3 files, passed 275 failed 0 skipped 13
+webkit: 3 files, passed 269 failed 0 skipped 19
+
+# The mutations, on the rows whose names have 1230, RD-271 or RD-273
+
+## chromium
+- M0: the source of focusDialog.ts, bottom-sheet.ts and side-sheet.ts at f113d3580
+chromium: 3 files, passed 10 failed 1 skipped 277
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should scroll a long text to its caret, as the browser does (#1230)
+- M1: the browser's own focus() in both sheets
+chromium: 3 files, passed 11 failed 0 skipped 277
+- M2: preventScroll in every browser, in both sheets
+chromium: 3 files, passed 8 failed 3 skipped 277
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box into the content’s view, and keep the page where it is (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should scroll a long text to its caret, as the browser does (#1230)
+  FAIL mx-side-sheet modal opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box into the content’s view, and keep the page where it is (#1230)
+- M3: mx-dialog focuses as the sheets do
+chromium: 3 files, passed 11 failed 0 skipped 277
+- M4: mx-dialog focuses with preventScroll whatever the browser is
+chromium: 3 files, passed 10 failed 1 skipped 277
+  FAIL mx-dialog initial focus (D12) should scroll a long text to its caret, as the browser does (repo:RD-273, #1230)
+- M5: the standard side sheet focuses as the modal one does
+chromium: 3 files, passed 11 failed 0 skipped 277
+- M6: the standard bottom sheet focuses without the option
+chromium: 3 files, passed 11 failed 0 skipped 277
+- M7: an element with autofocus is focused without the option
+chromium: 3 files, passed 11 failed 0 skipped 277
+- M8: an element without autofocus is focused without the option
+chromium: 3 files, passed 11 failed 0 skipped 277
+
+## firefox
+- M0: the source of focusDialog.ts, bottom-sheet.ts and side-sheet.ts at f113d3580
+firefox: 3 files, passed 10 failed 1 skipped 277
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should scroll a long text to its caret, as the browser does (#1230)
+- M1: the browser's own focus() in both sheets
+firefox: 3 files, passed 11 failed 0 skipped 277
+- M2: preventScroll in every browser, in both sheets
+firefox: 3 files, passed 8 failed 3 skipped 277
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box into the content’s view, and keep the page where it is (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should scroll a long text to its caret, as the browser does (#1230)
+  FAIL mx-side-sheet modal opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box into the content’s view, and keep the page where it is (#1230)
+- M3: mx-dialog focuses as the sheets do
+firefox: 3 files, passed 11 failed 0 skipped 277
+- M4: mx-dialog focuses with preventScroll whatever the browser is
+firefox: 3 files, passed 10 failed 1 skipped 277
+  FAIL mx-dialog initial focus (D12) should scroll a long text to its caret, as the browser does (repo:RD-273, #1230)
+- M5: the standard side sheet focuses as the modal one does
+firefox: 3 files, passed 11 failed 0 skipped 277
+- M6: the standard bottom sheet focuses without the option
+firefox: 3 files, passed 11 failed 0 skipped 277
+- M7: an element with autofocus is focused without the option
+firefox: 3 files, passed 11 failed 0 skipped 277
+- M8: an element without autofocus is focused without the option
+firefox: 3 files, passed 11 failed 0 skipped 277
+
+## webkit
+- M0: the source of focusDialog.ts, bottom-sheet.ts and side-sheet.ts at f113d3580
+webkit: 3 files, passed 10 failed 0 skipped 278
+- M1: the browser's own focus() in both sheets
+webkit: 3 files, passed 7 failed 3 skipped 278
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should keep the page where it is when a field with a selection gets the focus in a modal sheet (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should keep the page where it is when a field with a selection gets the focus in a standard sheet (#1230)
+  FAIL mx-side-sheet modal opening on a page that scrolls (repo:RD-273) should keep the page where it is when a field with a selection gets the focus (#1230)
+- M2: preventScroll in every browser, in both sheets
+webkit: 3 files, passed 10 failed 0 skipped 278
+- M3: mx-dialog focuses as the sheets do
+webkit: 3 files, passed 9 failed 1 skipped 278
+  FAIL mx-dialog initial focus (D12) should scroll a long text to its caret, as the browser does (repo:RD-273, #1230)
+- M4: mx-dialog focuses with preventScroll whatever the browser is
+webkit: 3 files, passed 9 failed 1 skipped 278
+  FAIL mx-dialog initial focus (D12) should scroll a long text to its caret, as the browser does (repo:RD-273, #1230)
+- M5: the standard side sheet focuses as the modal one does
+webkit: 3 files, passed 9 failed 1 skipped 278
+  FAIL mx-side-sheet scroll position at an opening (repo:RD-271) should bring an action with autofocus below the window’s edge into view
+- M6: the standard bottom sheet focuses without the option
+webkit: 3 files, passed 9 failed 1 skipped 278
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should keep the page where it is when a field with a selection gets the focus in a standard sheet (#1230)
+- M7: an element with autofocus is focused without the option
+webkit: 3 files, passed 10 failed 0 skipped 278
+- M8: an element without autofocus is focused without the option
+webkit: 3 files, passed 7 failed 3 skipped 278
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should keep the page where it is when a field with a selection gets the focus in a modal sheet (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should keep the page where it is when a field with a selection gets the focus in a standard sheet (#1230)
+  FAIL mx-side-sheet modal opening on a page that scrolls (repo:RD-273) should keep the page where it is when a field with a selection gets the focus (#1230)
+
+## M5 again, in WebKit, on the RD-271 rows of side-sheet.browser.test.ts
+M5, run 1: 1 files, passed 3 failed 1 skipped 93
+  FAIL mx-side-sheet scroll position at an opening (repo:RD-271) should bring an action with autofocus below the window’s edge into view
+M5, run 2: 1 files, passed 3 failed 1 skipped 93
+  FAIL mx-side-sheet scroll position at an opening (repo:RD-271) should bring an action with autofocus below the window’s edge into view
+unmutated: 1 files, passed 4 failed 0 skipped 93

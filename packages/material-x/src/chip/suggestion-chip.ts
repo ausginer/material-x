@@ -49,6 +49,7 @@ export default class SuggestionChip extends SuggestionChipConstructor {
     const root = useChipCore(this, chipTemplate, [suggestionStyles]);
     useChipBehavior(
       this,
+      root,
       root.querySelector<HTMLButtonElement>('.host')!,
       root.querySelector<HTMLElement>('.ripple')!,
       root.querySelector<HTMLSlotElement>('.icon')!,

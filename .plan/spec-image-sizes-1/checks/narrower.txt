@@ -1,0 +1,24 @@
+Read 2026-12-30 by the architect, on repo/spec-image-sizes-1 at cfb31a731, with probes/narrower.mjs.txt: the copy from m3-spec/pages,
+and Material's drawn widths from the run of material-sample.txt (Chromium at 1440x1000), each scaled from 944px to 1024px and
+taken as the cell within 6px of it. Images that Material draws below 280px, its 40px placeholders, are left out.
+
+The copy's files at a cell's own width (328, 502, 676 or 1024px): 15.
+  foundations/content-design/global-writing  ten of 328, three of 676, one of 1024
+  components/fab-menu                         one of 676
+Material draws each at that width at 1920px (the review's checks/narrow.txt). No other file of the copy is at one of these widths.
+
+Images that a rule draws narrower than Material's cell by more than 2px, in the sample:
+  RD-282 property 1 as decided 2026-12-29: 9
+    676→338 vs 676   components/fab-menu, Accessibility
+    1212→606 vs 676  components/lists, Accessibility (4)
+    5204→651 vs 676  foundations/desktop, Layout
+    2028→1014 vs 1024 foundations/layout/canonical-examples, Feed
+    1004→502 vs 676  foundations/layout/layout-overview, Adaptive design
+    2672→668 vs 1024 foundations/layout/scaffold, Overview
+  The same with density 1 at a cell's own width (as amended 2026-12-30): 8, the same less fab-menu's.
+The review's reading adds one outside the sample: 1026→513 vs 676, foundations/customization. Known after the amendment: 9 images on
+6 pages.
+
+Not read: Material's pages outside the sample's 55 tabs and the review's 6 pages. In the sample, 1 of about 300 images whose file is
+twice a common cell (656, 1004, 1352, 2048) is in a wider cell. At that rate, the copy's pages not read hold a few more, about five.
+The 985px file of styles/typography is not located on Material.

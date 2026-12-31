@@ -1,0 +1,131 @@
+Each mutation on the source at f9bd44c25, in each engine, 2026-12-28. The rows of linear-progress-indicator.browser.test.ts and carousel-layout.browser.test.ts whose name matches "1236|scroll of the box|surface|wave|right to left|label".
+
+width without the ratio, indicator | chromium | Tests  53 passed | 115 skipped (168) 
+width without the ratio, indicator | firefox | Tests  53 passed | 115 skipped (168) 
+width without the ratio, indicator | webkit | Tests 9 failed 
+   - in an element with a CSS zoom (#1236) > at 0.5 > should draw its lines, track and stop indicator at their places at zoom 1, at zoom 1.25
+   - in an element with a CSS zoom (#1236) > at 0.5 > should draw its lines, track and stop indicator at their places at zoom 1, at zoom 0.8
+   - in an element with a CSS zoom (#1236) > at 0.5, wavy > should draw its lines, track and stop indicator at their places at zoom 1, at zoom 1.25
+   - in an element with a CSS zoom (#1236) > at 0.5, wavy > should draw its lines, track and stop indicator at their places at zoom 1, at zoom 0.8
+   - in an element with a CSS zoom (#1236) > without a value > should draw its lines, track and stop indicator at their places at zoom 1, at zoom 1.25
+   - in an element with a CSS zoom (#1236) > without a value > should draw its lines, track and stop indicator at their places at zoom 1, at zoom 0.8
+   - in an element with a CSS zoom (#1236) > without a value, wavy > should draw its lines, track and stop indicator at their places at zoom 1, at zoom 1.25
+   - in an element with a CSS zoom (#1236) > without a value, wavy > should draw its lines, track and stop indicator at their places at zoom 1, at zoom 0.8
+   - in an element with a CSS zoom (#1236) > without a value, wavy > should draw each line and its caps at their height at zoom 1, at zoom 1.25
+label by 100cqi | chromium | Tests  53 passed | 115 skipped (168) 
+label by 100cqi | firefox | Tests  53 passed | 115 skipped (168) 
+label by 100cqi | webkit | Tests 6 failed 
+   - mx-carousel-item > should have the opacity that they have at zoom 1, at zoom 1.25
+   - mx-carousel-button-item > should have the opacity that they have at zoom 1, at zoom 1.25
+   - mx-carousel-link-item > should have the opacity that they have at zoom 1, at zoom 1.25
+   - mx-carousel-item > should have the opacity that they have at zoom 1, at zoom 0.8
+   - mx-carousel-button-item > should have the opacity that they have at zoom 1, at zoom 0.8
+   - mx-carousel-link-item > should have the opacity that they have at zoom 1, at zoom 0.8
+no clip | chromium | Tests 1 failed 
+   - layout > should add nothing to the scroll of the box that it fills
+no clip | firefox | Tests 1 failed 
+   - layout > should add nothing to the scroll of the box that it fills
+no clip | webkit | Tests 1 failed 
+   - layout > should add nothing to the scroll of the box that it fills
+measured height 4px, indicator | chromium | Tests  53 passed | 115 skipped (168) 
+measured height 4px, indicator | firefox | Tests  53 passed | 115 skipped (168) 
+measured height 4px, indicator | webkit | Tests  53 passed | 115 skipped (168) 
+wavy stop by 100cqw | chromium | Tests  53 passed | 115 skipped (168) 
+wavy stop by 100cqw | firefox | Tests  53 passed | 115 skipped (168) 
+wavy stop by 100cqw | webkit | Tests  53 passed | 115 skipped (168) 
+positioned ruler, indicator | chromium | Tests 22 failed 
+   - surface > should draw the clamped progress for a max of 2
+   - surface > should draw the clamped progress for a max of 200
+   - surface > should draw the clamped progress for a value over max
+   - surface > should draw the clamped progress for a value under 0
+   - wave > should draw a 40px wave of 3px at 0.5
+   - wave > should draw a flat line at 0.05
+   - wave > should draw a flat line at 0.97
+   - wave > should draw the same wave after 1000 ms
+   - wave > should have moved the wave by 10px after 250 ms
+   - wave > should draw a 20px wave while indeterminate
+   - amplitude's change > should grow the wave on standard when the progress passes 0.1
+   - amplitude's change > should flatten the wave on emphasized accelerate when the progress passes 0.95
+   - reduced motion > should not move the wave between 0 and 250 ms
+   - right to left > should draw the line from the inline end
+   - in an element with a CSS zoom (#1236) > at 0.5 > should draw its lines, track and stop indicator at their places at zoom 1, at zoom 1.25
+   - in an element with a CSS zoom (#1236) > at 0.5 > should draw its lines, track and stop indicator at their places at zoom 1, at zoom 0.8
+   - in an element with a CSS zoom (#1236) > at 0.5, wavy > should draw its lines, track and stop indicator at their places at zoom 1, at zoom 1.25
+   - in an element with a CSS zoom (#1236) > at 0.5, wavy > should draw its lines, track and stop indicator at their places at zoom 1, at zoom 0.8
+   - in an element with a CSS zoom (#1236) > without a value > should draw its lines, track and stop indicator at their places at zoom 1, at zoom 1.25
+   - in an element with a CSS zoom (#1236) > without a value > should draw its lines, track and stop indicator at their places at zoom 1, at zoom 0.8
+   - in an element with a CSS zoom (#1236) > without a value, wavy > should draw its lines, track and stop indicator at their places at zoom 1, at zoom 1.25
+   - in an element with a CSS zoom (#1236) > without a value, wavy > should draw its lines, track and stop indicator at their places at zoom 1, at zoom 0.8
+positioned ruler, indicator | firefox | Tests 22 failed 
+   - surface > should draw the clamped progress for a max of 2
+   - surface > should draw the clamped progress for a max of 200
+   - surface > should draw the clamped progress for a value over max
+   - surface > should draw the clamped progress for a value under 0
+   - wave > should draw a 40px wave of 3px at 0.5
+   - wave > should draw a flat line at 0.05
+   - wave > should draw a flat line at 0.97
+   - wave > should draw the same wave after 1000 ms
+   - wave > should have moved the wave by 10px after 250 ms
+   - wave > should draw a 20px wave while indeterminate
+   - amplitude's change > should grow the wave on standard when the progress passes 0.1
+   - amplitude's change > should flatten the wave on emphasized accelerate when the progress passes 0.95
+   - reduced motion > should not move the wave between 0 and 250 ms
+   - right to left > should draw the line from the inline end
+   - in an element with a CSS zoom (#1236) > at 0.5 > should draw its lines, track and stop indicator at their places at zoom 1, at zoom 1.25
+   - in an element with a CSS zoom (#1236) > at 0.5 > should draw its lines, track and stop indicator at their places at zoom 1, at zoom 0.8
+   - in an element with a CSS zoom (#1236) > at 0.5, wavy > should draw its lines, track and stop indicator at their places at zoom 1, at zoom 1.25
+   - in an element with a CSS zoom (#1236) > at 0.5, wavy > should draw its lines, track and stop indicator at their places at zoom 1, at zoom 0.8
+   - in an element with a CSS zoom (#1236) > without a value > should draw its lines, track and stop indicator at their places at zoom 1, at zoom 1.25
+   - in an element with a CSS zoom (#1236) > without a value > should draw its lines, track and stop indicator at their places at zoom 1, at zoom 0.8
+   - in an element with a CSS zoom (#1236) > without a value, wavy > should draw its lines, track and stop indicator at their places at zoom 1, at zoom 1.25
+   - in an element with a CSS zoom (#1236) > without a value, wavy > should draw its lines, track and stop indicator at their places at zoom 1, at zoom 0.8
+positioned ruler, indicator | webkit | Tests 22 failed 
+   - surface > should draw the clamped progress for a max of 2
+   - surface > should draw the clamped progress for a max of 200
+   - surface > should draw the clamped progress for a value over max
+   - surface > should draw the clamped progress for a value under 0
+   - wave > should draw a 40px wave of 3px at 0.5
+   - wave > should draw a flat line at 0.05
+   - wave > should draw a flat line at 0.97
+   - wave > should draw the same wave after 1000 ms
+   - wave > should have moved the wave by 10px after 250 ms
+   - wave > should draw a 20px wave while indeterminate
+   - amplitude's change > should grow the wave on standard when the progress passes 0.1
+   - amplitude's change > should flatten the wave on emphasized accelerate when the progress passes 0.95
+   - reduced motion > should not move the wave between 0 and 250 ms
+   - right to left > should draw the line from the inline end
+   - in an element with a CSS zoom (#1236) > at 0.5 > should draw its lines, track and stop indicator at their places at zoom 1, at zoom 1.25
+   - in an element with a CSS zoom (#1236) > at 0.5 > should draw its lines, track and stop indicator at their places at zoom 1, at zoom 0.8
+   - in an element with a CSS zoom (#1236) > at 0.5, wavy > should draw its lines, track and stop indicator at their places at zoom 1, at zoom 1.25
+   - in an element with a CSS zoom (#1236) > at 0.5, wavy > should draw its lines, track and stop indicator at their places at zoom 1, at zoom 0.8
+   - in an element with a CSS zoom (#1236) > without a value > should draw its lines, track and stop indicator at their places at zoom 1, at zoom 1.25
+   - in an element with a CSS zoom (#1236) > without a value > should draw its lines, track and stop indicator at their places at zoom 1, at zoom 0.8
+   - in an element with a CSS zoom (#1236) > without a value, wavy > should draw its lines, track and stop indicator at their places at zoom 1, at zoom 1.25
+   - in an element with a CSS zoom (#1236) > without a value, wavy > should draw its lines, track and stop indicator at their places at zoom 1, at zoom 0.8
+inline-size container, item | chromium | Tests 7 failed 
+   - mx-carousel-item > should have the opacity that they have at zoom 1, at zoom 1.25
+   - mx-carousel-item > should have the opacity that they have at zoom 1, at zoom 0.8
+   - mx-carousel-button-item > should have the opacity that they have at zoom 1, at zoom 1.25
+   - mx-carousel-button-item > should have the opacity that they have at zoom 1, at zoom 0.8
+   - mx-carousel-link-item > should have the opacity that they have at zoom 1, at zoom 1.25
+   - mx-carousel-link-item > should have the opacity that they have at zoom 1, at zoom 0.8
+   - should show the label at the large and the medium width, and not at the small one
+inline-size container, item | firefox | Tests 7 failed 
+   - mx-carousel-item > should have the opacity that they have at zoom 1, at zoom 1.25
+   - mx-carousel-item > should have the opacity that they have at zoom 1, at zoom 0.8
+   - mx-carousel-button-item > should have the opacity that they have at zoom 1, at zoom 1.25
+   - mx-carousel-button-item > should have the opacity that they have at zoom 1, at zoom 0.8
+   - mx-carousel-link-item > should have the opacity that they have at zoom 1, at zoom 1.25
+   - mx-carousel-link-item > should have the opacity that they have at zoom 1, at zoom 0.8
+   - should show the label at the large and the medium width, and not at the small one
+inline-size container, item | webkit | Tests 7 failed 
+   - mx-carousel-item > should have the opacity that they have at zoom 1, at zoom 1.25
+   - mx-carousel-item > should have the opacity that they have at zoom 1, at zoom 0.8
+   - mx-carousel-button-item > should have the opacity that they have at zoom 1, at zoom 1.25
+   - mx-carousel-button-item > should have the opacity that they have at zoom 1, at zoom 0.8
+   - mx-carousel-link-item > should have the opacity that they have at zoom 1, at zoom 1.25
+   - mx-carousel-link-item > should have the opacity that they have at zoom 1, at zoom 0.8
+   - should show the label at the large and the medium width, and not at the small one
+measured height 4px, item | chromium | Tests  53 passed | 115 skipped (168) 
+measured height 4px, item | firefox | Tests  53 passed | 115 skipped (168) 
+measured height 4px, item | webkit | Tests  53 passed | 115 skipped (168) 

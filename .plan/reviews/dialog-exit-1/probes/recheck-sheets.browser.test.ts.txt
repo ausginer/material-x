@@ -1,0 +1,78 @@
+/* Recheck probe of #1259 at 8cac70fc2: a page's animation on ::part(impl), on both sheets themselves. Logs readings. */
+import { describe, expect, it } from 'vitest';
+import { server, userEvent } from 'vitest/browser';
+import '../../src/dialog/dialog.ts';
+import '../../src/bottom-sheet/bottom-sheet.ts';
+import '../../src/side-sheet/side-sheet.ts';
+
+const wait = async (ms: number) => await new Promise((r) => { setTimeout(r, ms); });
+const frame = async () => await new Promise((r) => { requestAnimationFrame(r); });
+const report = (name: string, value: unknown) => { console.log('PROBE ' + server.browser + ' | ' + name + ' | ' + JSON.stringify(value)); expect(true).toBe(true); };
+const attempt = (f: () => void) => { try { f(); return 'ok'; } catch (error) { return (error as DOMException).name; } };
+type Any = HTMLElement & { showModal(): void; show(o?: object): void; close(): void; open: boolean };
+const KINDS: Record<string, string> = {
+  'none': '',
+  'endless opacity': '@keyframes zz { from { opacity: 1 } to { opacity: .9 } } .zz::part(impl) { animation: zz 300ms infinite alternate }',
+  'endless translate': '@keyframes zz { from { translate: 0 0 } to { translate: 2px 2px } } .zz::part(impl) { animation: zz 300ms infinite alternate }',
+  'finite 60s': '@keyframes zz { from { outline-color: blue } to { outline-color: red } } .zz::part(impl) { animation: zz 60s }',
+};
+const native = (e: Any) => e.shadowRoot!.querySelector('dialog')!;
+const layer = (e: Any) => e.shadowRoot!.querySelector<HTMLElement>('.layer')!;
+const hasBox = (e: Any) => native(e).getClientRects().length > 0;
+const own = (e: Any) => layer(e).getAnimations({ subtree: true }).filter((a) => 'transitionProperty' in a);
+const pages = (e: Any) => layer(e).getAnimations({ subtree: true }).filter((a) => 'animationName' in a);
+const setup = (kind: string, tag: string) => {
+  const s = document.createElement('style'); s.textContent = KINDS[kind]!; document.head.append(s);
+  const row = document.createElement('div'); row.style.cssText = 'display:flex;height:400px;width:800px';
+  const body = document.createElement('div'); body.style.cssText = 'flex:1;min-width:0'; body.innerHTML = '<button>opener</button>';
+  const e = document.createElement(tag) as Any; e.className = 'zz'; e.innerHTML = '<button>in</button>';
+  row.append(body, e); document.body.append(row);
+  const events: string[] = []; e.addEventListener('close', () => { events.push('close'); });
+  return { e, row, body, events, end() { row.remove(); s.remove(); } };
+};
+const open = (e: Any, modal: boolean) => { if (modal) e.showModal(); else e.show(); };
+async function closeAndRead(e: Any, by: () => unknown, limit = 2500) {
+  await by(); while (e.open) await frame();
+  const t = performance.now(); const transitions = own(e).length; let frames = 0;
+  while (hasBox(e) && performance.now() - t < limit) { frames++; await frame(); }
+  return { goneAfterMs: hasBox(e) ? 'never in ' + limit : Math.round(performance.now() - t), frames, transitions };
+}
+const SHEETS = ['mx-bottom-sheet', 'mx-side-sheet'].flatMap((tag) => [[tag, true], [tag, false]] as [string, boolean][]);
+
+describe.each(Object.keys(KINDS))('%s', (kind) => {
+  it.each(SHEETS)('close %s modal=%s', async (tag, modal) => {
+    const { e, body, events, end } = setup(kind, tag); await frame();
+    const free = body.getBoundingClientRect().width;
+    open(e, modal); await wait(700);
+    const first = await closeAndRead(e, () => { e.close(); });
+    await wait(50);
+    const after = { layerShown: layer(e).matches(':popover-open'), inPage: layer(e).classList.contains('in-page'), inert: native(e).inert, bodyWidthBack: body.getBoundingClientRect().width === free, events: events.length };
+    const reopen = attempt(() => { open(e, modal); }); await wait(700);
+    const second = modal ? await closeAndRead(e, async () => { await userEvent.keyboard('{Escape}'); }) : await closeAndRead(e, () => { e.close(); });
+    report(kind + ' | ' + tag + (modal ? ' modal' : ' standard') + ' | close', { first, after, reopen, second, by: modal ? 'Escape' : 'close()' }); end();
+  });
+
+  it.each(SHEETS)('reopened during the closing %s modal=%s', async (tag, modal) => {
+    const { e, end } = setup(kind, tag); await frame();
+    open(e, modal); await wait(700); e.close(); await wait(100);
+    const place = () => { const r = native(e).getBoundingClientRect(); return [Math.round(r.x), Math.round(r.y)]; };
+    const time = () => pages(e).map((a) => Math.round(Number(a.currentTime)));
+    const before = [place(), time()]; const call = attempt(() => { open(e, modal); }); const after = [place(), time()];
+    await wait(700); report(kind + ' | ' + tag + (modal ? ' modal' : ' standard') + ' | reopened', { before, call, after, open: e.open, box: hasBox(e), state: pages(e).map((a) => a.playState) }); end();
+  });
+
+  it('calls', async () => {
+    const out: Record<string, unknown> = {};
+    for (const tag of ['mx-bottom-sheet', 'mx-side-sheet']) {
+      const { e, end } = setup(kind, tag); await frame();
+      out[tag + ' initial'] = [attempt(() => { e.show({ initial: true }); }), e.open, own(e).length]; end();
+    }
+    const { e, row, end } = setup(kind, 'mx-side-sheet'); await frame(); e.show(); await wait(700);
+    out['to modal'] = [attempt(() => { e.showModal(); }), native(e).matches(':modal'), e.open, own(e).length]; await wait(50);
+    out['to standard'] = [attempt(() => { e.show(); }), native(e).matches(':modal'), e.open, own(e).length]; await wait(50);
+    const errors: string[] = []; const on = (event: ErrorEvent) => { errors.push(event.message); event.preventDefault(); };
+    addEventListener('error', on); const place = row.cloneNode(false) as HTMLElement; document.body.append(place); place.append(e);
+    out['moved'] = [errors.length, e.open, own(e).length]; await wait(50); removeEventListener('error', on);
+    place.remove(); end(); report(kind + ' | calls', out);
+  });
+});

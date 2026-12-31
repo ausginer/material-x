@@ -6,7 +6,7 @@ import './multiline-text-field.ts';
 import css from './text-field.story.module.css';
 
 const Meta: Meta = {
-  title: 'Text Field / Multiline',
+  title: 'Text input/Text field/Multiline',
   decorators: [
     (Component: () => JSX.Element): JSX.Element => (
       <div

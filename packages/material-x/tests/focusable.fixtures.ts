@@ -12,6 +12,8 @@ import '../src/button/switch-button.ts';
 import '../src/button/switch-icon-button.ts';
 import '../src/card/button-card.ts';
 import '../src/card/link-card.ts';
+import '../src/carousel/carousel-button-item.ts';
+import '../src/carousel/carousel-link-item.ts';
 import '../src/checkbox/checkbox.ts';
 import '../src/chip/assist-chip.ts';
 import '../src/chip/filter-chip.ts';
@@ -19,11 +21,13 @@ import '../src/chip/input-chip.ts';
 import '../src/chip/suggestion-chip.ts';
 import '../src/fab/fab.ts';
 import '../src/fab/link-fab.ts';
+import '../src/fab-menu/fab-menu.ts';
 import '../src/icon/icon.ts';
 import '../src/list/list-button-item.ts';
 import '../src/list/list-link-item.ts';
 import '../src/navigation/navigation-item.ts';
 import '../src/radio/radio.ts';
+import '../src/scroll-field/scroll-field.ts';
 import '../src/search/search-bar.ts';
 import '../src/select/option.ts';
 import '../src/select/select.ts';
@@ -102,12 +106,26 @@ export const PRESSABLE: readonly Focusable[] = [
     '<mx-link-fab href="#" aria-label="Add"><mx-icon>add</mx-icon></mx-link-fab>',
   ],
   [
+    'mx-fab-menu',
+    '<mx-fab-menu aria-label="Actions"><mx-icon slot="icon">add</mx-icon><mx-fab-menu-item>Edit</mx-fab-menu-item></mx-fab-menu>',
+  ],
+  ['mx-fab-menu-item', '<mx-fab-menu-item>Edit</mx-fab-menu-item>'],
+  [
     'mx-navigation-item',
     '<mx-navigation-item href="#"><mx-icon slot="icon">home</mx-icon>Home</mx-navigation-item>',
   ],
   ['mx-search-bar', '<mx-search-bar>Search</mx-search-bar>'],
   ['mx-button-card', '<mx-button-card>Label</mx-button-card>'],
   ['mx-link-card', '<mx-link-card href="#">Label</mx-link-card>'],
+  // An item takes its block size from its carousel's cell.
+  [
+    'mx-carousel-button-item',
+    '<mx-carousel-button-item style="block-size: 80px">Label</mx-carousel-button-item>',
+  ],
+  [
+    'mx-carousel-link-item',
+    '<mx-carousel-link-item href="#" style="block-size: 80px">Label</mx-carousel-link-item>',
+  ],
   ['mx-assist-chip', '<mx-assist-chip>Label</mx-assist-chip>'],
   ['mx-filter-chip', '<mx-filter-chip>Label</mx-filter-chip>'],
   ['mx-suggestion-chip', '<mx-suggestion-chip>Label</mx-suggestion-chip>'],
@@ -119,6 +137,10 @@ export const PRESSABLE: readonly Focusable[] = [
   [
     'mx-list-link-item',
     '<mx-list-link-item href="#">Label</mx-list-link-item>',
+  ],
+  [
+    'mx-scroll-field',
+    '<mx-scroll-field aria-label="Weight"></mx-scroll-field>',
   ],
   ['mx-slider', '<mx-slider aria-label="Volume"></mx-slider>'],
   ['mx-tab', '<mx-tab>Label</mx-tab>'],

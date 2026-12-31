@@ -1,0 +1,102 @@
+Where focus goes when the page draws the chips again: readings by the architect for repo:RD-154 property 10, 2026-12-28
+
+Read at 86aeb498a in Playwright's Chromium, Firefox and WebKit, which agree in every row. The probe is ../probes/chip-place.browser.test.ts.txt.
+The set has chips A, B, C and D. "handler A" is the removal of A in its remove handler, and "later A" 30 ms after it. "ok" is the chip that the
+property names, and a letter is the chip that got focus instead.
+
+  main    useRemovedFocus.ts and chip-set.ts as on main at a3782fd28
+  head    the files at 86aeb498a
+  trial   the place is counted: an earlier chip counts when it stays or left without a remove event. It is bounded by the chips that stay.
+          The set looks for the place again in a microtask, when more chips have joined and the chip that it gave focus to still has it.
+          The rows of chip-set.browser.test.ts pass with it too: 59 in Chromium, and 58 with one skipped in Firefox and WebKit. The code was undone.
+
+createElement handler A
+    main ok, head ok, trial ok
+createElement handler B
+    main ok, head A, trial ok
+createElement handler C
+    main ok, head A, trial ok
+createElement handler D
+    main ok, head A, trial ok
+createElement later A
+    main ok, head ok, trial ok
+createElement later B
+    main ok, head A, trial ok
+createElement later C
+    main ok, head A, trial ok
+createElement later D
+    main ok, head A, trial ok
+innerHTML handler A
+    main ok, head ok, trial ok
+innerHTML handler B
+    main A, head A, trial ok
+innerHTML handler C
+    main A, head A, trial ok
+innerHTML handler D
+    main A, head A, trial ok
+innerHTML later A
+    main ok, head ok, trial ok
+innerHTML later B
+    main A, head A, trial ok
+innerHTML later C
+    main A, head A, trial ok
+innerHTML later D
+    main A, head A, trial ok
+template handler A
+    main ok, head ok, trial ok
+template handler B
+    main A, head A, trial ok
+template handler C
+    main A, head A, trial ok
+template handler D
+    main A, head A, trial ok
+template later A
+    main ok, head ok, trial ok
+template later B
+    main A, head A, trial ok
+template later C
+    main A, head A, trial ok
+template later D
+    main A, head A, trial ok
+one append each handler A
+    main ok, head ok, trial ok
+one append each handler B
+    main A, head A, trial ok
+one append each handler C
+    main A, head A, trial ok
+one append each handler D
+    main A, head A, trial ok
+one append each later A
+    main ok, head ok, trial ok
+one append each later B
+    main A, head A, trial ok
+one append each later C
+    main A, head A, trial ok
+one append each later D
+    main A, head A, trial ok
+createElement two pending, one render
+    main D, head ok, trial ok
+innerHTML two pending, one render
+    main ok, head ok, trial ok
+template two pending, one render
+    main ok, head ok, trial ok
+one append each two pending, one render
+    main ok, head ok, trial ok
+createElement then the page focuses its own in the task
+    main ok, head ok, trial ok
+innerHTML then the page focuses its own in the task
+    main ok, head ok, trial ok
+template then the page focuses its own in the task
+    main ok, head ok, trial ok
+one append each then the page focuses its own in the task
+    main ok, head ok, trial ok
+A left without a remove event with B, C and D stay
+    main D, head ok, trial ok
+keeps D, and makes A and C again
+    main ok, head A, trial ok
+keeps the others, and a new chip comes at the end in the same task
+    main ok, head ok, trial ok
+makes all again with a new chip at the end
+    main ok, head A, trial ok
+keeps A
+    main ok, head B, trial ok

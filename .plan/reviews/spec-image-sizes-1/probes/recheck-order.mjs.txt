@@ -1,0 +1,15 @@
+
+import {createRequire} from 'node:module'; import {pathToFileURL} from 'node:url';
+const req=createRequire('/workspaces/worktrees/i/packages/site/package.json');
+const s=await import(pathToFileURL(req.resolve('satteri')).href);
+console.log(Object.keys(s).join());
+const el=(t,p,c)=>({type:'element',tagName:t,properties:p,children:c});
+for(const order of ['img,p','p,img']) for(const withImg of [true,false]){
+ const calls=[];
+ const v={img:{filter:['img'],visit(n,c){calls.push('img '+n.properties.src+' parent='+c.parent(n)?.tagName); if(withImg&&/^javascript/.test(n.properties.src)) c.replaceNode(n,{type:'text',value:n.properties.alt})}},
+ p:{filter:['p'],visit(n,c){const i=n.children[0]; calls.push('p first='+(i.tagName??i.type)); if(i.tagName!=='img')return; c.setProperty(i,'loading','lazy'); c.replaceNode(i,el('picture',{},[el('source',{srcSet:i.properties.src+' 2x'},[]),i])); for(const r of n.children.slice(1)) c.removeNode(r);}}};
+ const plugin=s.defineHastPlugin({name:'x',element:order.split(',').map(k=>v[k])});
+ const md='![ten](<javascript:alert(3)>) — note\n\n![ok](<https://e.com/a.png>) — note\n';
+ const f=s.markdownToHtml; const r=await f(md,{hastPlugins:[plugin]});
+ console.log('array',order,'img visitor acts',withImg,'\n ',calls.join(' | '),'\n ',JSON.stringify(r.html??r));
+}

@@ -1,0 +1,50 @@
+// What the button matches in each frame of a held press, on a closing FAB menu and on a closed one.
+// It ran as a file of packages/material-x/tests/fab-menu/, at 713f0327e.
+import { it } from 'vitest';
+import { commands } from 'vitest/browser';
+import { nextFrame } from '../browser.ts';
+import { hoverAway } from '../tooltip/tooltip.fixtures.ts';
+import { CORNER, markup, open, partsOf, settle } from './fab-menu.fixtures.ts';
+
+const sleep = async (ms: number) => await new Promise((resolve) => { setTimeout(resolve, ms); });
+
+const CASES = (['closing', 'closed'] as const).flatMap((what) => Array.from({ length: 40 }, (_, n) => [what, n] as const));
+
+it.each(CASES)('%s, %s', async (what, n) => {
+  await hoverAway();
+  document.body.innerHTML = markup(`size="large" style="${CORNER}"`);
+  await nextFrame();
+  const parts = partsOf(document.querySelector('mx-fab-menu')!);
+  const { menu, fab, layer } = parts;
+  const { right, top } = menu.getBoundingClientRect();
+  if (what === 'closing') await open(parts);
+  await commands.pointerMove(right - 20, top + 20, 1);
+  await sleep(50);
+  await settle(parts);
+  await sleep(100);
+  const t0 = performance.now();
+  const at = () => '@' + (performance.now() - t0).toFixed(0);
+  const events: string[] = [];
+  for (const type of ['pointerdown', 'pointermove', 'pointerout', 'pointerover', 'pointercancel', 'pointerup', 'transitionrun', 'transitioncancel']) fab.addEventListener(type, (event) => { if (event instanceof TransitionEvent && event.propertyName !== '--_level') return; events.push(type + at()); });
+  let done = false;
+  const frames: string[] = [];
+  const tick = () => {
+    if (done) return;
+    const style = getComputedStyle(fab);
+    frames.push(`${at()}:${fab.matches(':hover') ? 'h' : '-'}${fab.matches(':active') ? 'a' : '-'}${layer.matches(':popover-open') ? 'L' : '-'}${Number(style.getPropertyValue('--_level')).toFixed(2)}/${fab.getBoundingClientRect().width.toFixed(0)}`);
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+  if (what === 'closing') fab.click();
+  await commands.pointerPress(right - 20, top + 20);
+  await sleep(250);
+  const sent = at();
+  done = true;
+  await commands.pointerRelease();
+  await sleep(200);
+  const pressed = frames.slice(0);
+  const down = Number(events.find((e) => e.startsWith('pointerdown'))?.split('@')[1]);
+  const lost = pressed.filter((f) => Number(f.slice(1).split(':')[0]) > down && !f.includes(':ha')).length;
+  console.log(`PROBE ${what} | #${n} | frames without hover and active in the press: ${lost} | release sent ${sent} | ${events.join(' ')} | ${frames.join(' ')}`);
+  await hoverAway();
+});

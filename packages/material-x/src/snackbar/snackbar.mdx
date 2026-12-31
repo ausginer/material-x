@@ -160,7 +160,7 @@ An action wider than half the snackbar goes on its own line, below the text, at 
 
 ## Playground
 
-<LinkTo kind="Snackbar" story="Playground">
+<LinkTo kind="Communication/Snackbar" story="Playground">
   Playground
 </LinkTo>
 
@@ -229,7 +229,7 @@ While a modal dialog is open, the page outside it is inert, so a snackbar there 
 <Source code={shortcutSnippet} language="js" />
 
 - **Return of focus:** when the snackbar closes with focus in it, by `close()`, Escape or its `timeout`, focus returns to the element that had it before it entered the snackbar, if that element is still in the document.
-- **Keyboard:** Tab and Shift+Tab move between the action and the close button. Escape on either closes the snackbar.
+- **Keyboard:** Tab and Shift+Tab move between the action and the close button. Escape on either closes the snackbar. To keep it open, cancel the key's `keydown` with `preventDefault()` in a listener on the action or the close button, or in a capture listener on the snackbar or above it. A listener in the bubbling phase on the snackbar or above it runs after the snackbar has closed.
 
 ## Anatomy
 

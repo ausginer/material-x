@@ -18,12 +18,15 @@
     "button",
     "button-group",
     "card",
+    "carousel",
     "checkbox",
     "chip",
+    "core",
     "dialog",
     "custom-elements.json",
     "divider",
     "fab",
+    "fab-menu",
     "icon",
     "list",
     "loading-indicator",
@@ -33,9 +36,11 @@
     "progress-indicator",
     "radio",
     "react.d.ts",
+    "scroll-field",
     "search",
     "select",
     "shape",
+    "side-sheet",
     "slider",
     "snackbar",
     "switch",
@@ -103,6 +108,22 @@
       "types": "./card/button-card.d.ts",
       "default": "./card/button-card.js"
     },
+    "./carousel/carousel.js": {
+      "types": "./carousel/carousel.d.ts",
+      "default": "./carousel/carousel.js"
+    },
+    "./carousel/carousel-item.js": {
+      "types": "./carousel/carousel-item.d.ts",
+      "default": "./carousel/carousel-item.js"
+    },
+    "./carousel/carousel-button-item.js": {
+      "types": "./carousel/carousel-button-item.d.ts",
+      "default": "./carousel/carousel-button-item.js"
+    },
+    "./carousel/carousel-link-item.js": {
+      "types": "./carousel/carousel-link-item.d.ts",
+      "default": "./carousel/carousel-link-item.js"
+    },
     "./checkbox/checkbox.js": {
       "types": "./checkbox/checkbox.d.ts",
       "default": "./checkbox/checkbox.js"
@@ -142,6 +163,14 @@
     "./fab/link-fab.js": {
       "types": "./fab/link-fab.d.ts",
       "default": "./fab/link-fab.js"
+    },
+    "./fab-menu/fab-menu.js": {
+      "types": "./fab-menu/fab-menu.d.ts",
+      "default": "./fab-menu/fab-menu.js"
+    },
+    "./fab-menu/fab-menu-item.js": {
+      "types": "./fab-menu/fab-menu-item.d.ts",
+      "default": "./fab-menu/fab-menu-item.js"
     },
     "./icon/icon.js": {
       "types": "./icon/icon.d.ts",
@@ -203,6 +232,10 @@
       "types": "./radio/radio.d.ts",
       "default": "./radio/radio.js"
     },
+    "./scroll-field/scroll-field.js": {
+      "types": "./scroll-field/scroll-field.d.ts",
+      "default": "./scroll-field/scroll-field.js"
+    },
     "./search/search-bar.js": {
       "types": "./search/search-bar.d.ts",
       "default": "./search/search-bar.js"
@@ -218,6 +251,10 @@
     "./select/select.js": {
       "types": "./select/select.d.ts",
       "default": "./select/select.js"
+    },
+    "./side-sheet/side-sheet.js": {
+      "types": "./side-sheet/side-sheet.d.ts",
+      "default": "./side-sheet/side-sheet.js"
     },
     "./slider/slider.js": {
       "types": "./slider/slider.d.ts",

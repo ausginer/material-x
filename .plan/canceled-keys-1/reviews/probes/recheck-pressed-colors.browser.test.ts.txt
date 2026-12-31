@@ -1,0 +1,40 @@
+// Recheck probe for reviewer-1 (#1313): which computed styles of a control change while Space is held, and while a pointer holds it. It asserts nothing.
+import { it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import '../src/button/button.ts';
+import '../src/button/icon-button.ts';
+import '../src/carousel/carousel.ts';
+import '../src/carousel/carousel-button-item.ts';
+import '../src/list/list.ts';
+import '../src/list/list-button-item.ts';
+import { nextFrame } from './browser.ts';
+const task = async (ms = 0) => { await new Promise((r) => { setTimeout(r, ms); }); };
+const HTML: Record<string, string> = {
+  'mx-button': '<mx-button id="c">b</mx-button>',
+  'mx-button elevated': '<mx-button id="c" color="elevated">b</mx-button>',
+  'mx-button outlined': '<mx-button id="c" color="outlined">b</mx-button>',
+  'mx-button tonal': '<mx-button id="c" color="tonal">b</mx-button>',
+  'mx-button text': '<mx-button id="c" color="text">b</mx-button>',
+  'mx-icon-button': '<mx-icon-button id="c" aria-label="b">+</mx-icon-button>',
+  'mx-list-button-item': '<mx-list><mx-list-button-item id="c">b</mx-list-button-item></mx-list>',
+  'mx-carousel-button-item': '<mx-carousel style="height:200px"><mx-carousel-button-item id="c" aria-label="b"><div style="width:100px;height:100px"></div></mx-carousel-button-item></mx-carousel>',
+};
+const read = (c: any) => {
+  const out: Record<string, string> = {};
+  const els = [c, ...c.shadowRoot.querySelectorAll('*')];
+  els.forEach((e: Element, i) => { for (const p of [null, '::before', '::after']) { const s = getComputedStyle(e, p); for (const n of ['color', 'background-color', 'background-image', 'border-top-color', 'box-shadow', 'opacity', '--_state-layer-color', '--_state-layer-opacity', '--_container-elevation', '--_label-text-color', '--_label-color', '--_container-color', '--_outline-color', '--_icon-color']) out[i + e.localName + (e.className ? '.' + String(e.className) : '') + (p ?? '') + ' ' + n] = s.getPropertyValue(n); } });
+  return out;
+};
+const diff = (a: Record<string, string>, b: Record<string, string>) => Object.keys(b).filter((k) => a[k] !== b[k]).map((k) => k + ': ' + a[k] + ' -> ' + b[k]);
+for (const [name, html] of Object.entries(HTML)) for (const how of ['Space, nothing canceled', 'Space, the first keydown canceled', 'pointer']) it(name + how, { tags: ['playwright'], timeout: 20000 }, async () => {
+  document.body.innerHTML = html; await nextFrame(); await task(60);
+  const c: any = document.querySelector('#c'); const inner = c.shadowRoot.querySelector('.host') ?? c.shadowRoot.querySelector('button');
+  c.focus(); await task(500);
+  const b = inner.getBoundingClientRect(); const x = b.left + b.width / 2; const y = b.top + b.height / 2;
+  if (how.includes('first')) c.addEventListener('keydown', (e: KeyboardEvent) => { if (!e.repeat) e.preventDefault(); });
+  const rest = read(c);
+  if (how === 'pointer') await commands.pointerPress(x, y); else for (let i = 0; i < 6; i += 1) { await commands.keyPress('Space'); await task(30); }
+  await task(900); const held = read(c); const button = c.shadowRoot.querySelector('button');
+  console.log('PROBE|' + server.browser + '|' + name + '|' + how + '|' + JSON.stringify({ hostActive: c.matches(':active'), buttonActive: button?.matches(':active'), press: inner && getComputedStyle(inner).getPropertyValue('--_press'), changed: diff(rest, held) }));
+  if (how === 'pointer') await commands.pointerRelease(); else await commands.keyRelease('Space'); await task(60);
+});

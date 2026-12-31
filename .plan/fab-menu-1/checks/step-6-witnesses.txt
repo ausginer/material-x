@@ -1,0 +1,22 @@
+Step 6's witnesses, 2026-12-28, at 39111a538. Each change was made alone and restored, one after the other. They ran in
+Chromium, unless a line says otherwise. The files are tests/fab-menu/fab-menu.browser.test.ts (behavior),
+tests/fab-menu/fab-menu.spec.browser.test.ts (spec) and tests/forwarded-children.browser.test.ts (children).
+
+Change                                                      Rows that fail
+FM-T24  the keys at the FAB are never canceled              behavior, 5 of 7: a repeat and a second Enter, for a canceled
+                                                            and for a stopped click, and the keydown listener of the page.
+                                                            The two of Escape pass.
+FM-T24  Escape is canceled too                              behavior, 2 of 7: the two of Escape
+FM-T23  the items without those that a slot passes on       children, 2 of 4: the press on an item that a wrapper passes
+        (assignedElements() without flatten)                on, and on one of the fallback content
+FM-T23  the press by the FAB menu's ::slotted() rule        children, 1 of 4: the press on an item of the fallback content
+FM-T23  no default for an item's place in the order         children, 1 of 4: the fade of an item of the fallback content
+FM-T10  padding and border-radius in the transitions        WebKit: 8 of 8 rows "while the elevation moves"
+        in place of the registered number                   Chromium: 0 of 8
+FM-T10  no transition of the elevation                      behavior, 8 of 8 rows "while the elevation moves"
+FM-T21  no focused state layer of mx-fab                    behavior, 1: the state layer by the keyboard
+                                                            spec, 3: the close button's focused state layer, in each color
+FM-T21  the button takes no pointer during closing          behavior, 1: the state layer by a press
+#1176   mx-fab keeps the hovered elevation when pressed     spec, 3: the close button's pressed elevation, in each color
+
+A first series of these runs was thrown away, because two of them changed the source at the same time.

@@ -1,0 +1,9 @@
+Read 2026-12-29 in slot q, in Chromium: a trial merge of origin/material-x/tabs-first-position-1 at 2f711e512957424aae033cf67c9b5123f7c52c58 into 25ffc3106, aborted afterwards.
+Conflicts: packages/material-x/src/tabs/TabsCore.ts (the condition in change()) and packages/material-x/tests/tabs/tabs-reduced-motion.browser.test.ts (rows added at one place, both kept).
+Files: tests/tabs/tabs.browser, link-tabs.browser and tabs-reduced-motion.browser, 189 rows.
+
+R1, #1241's side of the source conflict alone: 2 fail
+  should start no motion when the page moves the selected tab to another mx-tabs and selects another tab in one 
+  should start no motion when the page moves the selected tab to another mx-link-tabs and selects another tab in
+R2a, #1241's side, and the motion gets no box when the container doesn't hold "drawn": 0 fail
+R2b, #1241's side, and no call when the container doesn't hold "drawn": 0 fail

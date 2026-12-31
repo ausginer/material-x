@@ -1,0 +1,56 @@
+import { it } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import '../src/chip/chip-set.ts';
+import '../src/chip/filter-chip.ts';
+import '../src/chip/input-chip.ts';
+import { nextFrame } from './browser.ts';
+// Where focus is after the page removes a focused input chip, and each focusin on the way.
+const chip = (id: string, s = '', tag = 'mx-input-chip') => '<' + tag + ' id="' + id + '" removelabel="R" ' + s + '>' + id + '</' + tag + '>';
+const SET = (inner: string) => '<mx-chip-set aria-label="N">' + inner + '</mx-chip-set>';
+const THREE = chip('a') + chip('b') + chip('c');
+type Case = { shadow?: string; mode?: ShadowRootMode; light?: string; html?: string; start?: string; prepare?: (find: (id: string) => HTMLElement) => void; answer?: (chip: HTMLElement, find: (id: string) => HTMLElement) => void; wait?: number };
+const out = (find: (id: string) => HTMLElement) => find('out').focus();
+const CASES: Record<string, Case> = {
+  'nothing special': {},
+  'a style hides the next': { html: SET(chip('a') + chip('b', 'style="display: none"') + chip('c')) },
+  'the next is disabled, then a filter chip': { html: SET(chip('a') + chip('b', 'disabled') + chip('c', '', 'mx-filter-chip')) },
+  'in a modal dialog': { html: '<dialog>' + SET(THREE) + '</dialog>', prepare: (f) => { (f('a').closest('dialog') as HTMLDialogElement).showModal(); f('a').focus(); } },
+  'in a wrapper, open': { shadow: SET('<slot></slot>'), mode: 'open', light: THREE },
+  'in a wrapper, closed': { shadow: SET('<slot></slot>'), mode: 'closed', light: THREE },
+  'the chips in the shadow tree of a wrapper, closed': { shadow: SET(THREE), mode: 'closed' },
+  'the page focuses a button, then removes the chip': { answer: (c, f) => { out(f); c.remove(); } },
+  'the page removes the chip, then focuses a button': { answer: (c, f) => { c.remove(); out(f); } },
+  'the page focuses a button beside the set in a closed wrapper, then removes the chip': { shadow: '<button id="near">n</button>' + SET(THREE), mode: 'closed', answer: (c, f) => { f('near').focus(); c.remove(); } },
+  'the page sets a timer for the removal, then focuses a button': { answer: (c, f) => { setTimeout(() => c.remove()); out(f); }, wait: 40 },
+  'the page focuses a button, and removes the chip 20 ms later': { answer: (c, f) => { out(f); setTimeout(() => c.remove(), 20); }, wait: 60 },
+  'the page focuses the last chip, then removes the chip': { answer: (c, f) => { f('c').focus(); c.remove(); } },
+  'the page blurs the chip, then removes it': { answer: (c) => { c.blur(); c.remove(); } },
+  'the page blurs the chip, and removes it 20 ms later': { answer: (c) => { c.blur(); setTimeout(() => c.remove(), 20); }, wait: 60 },
+  'the page removes the chip 20 ms later': { answer: (c) => { setTimeout(() => c.remove(), 20); }, wait: 60 },
+  'the next chip moves focus to a button in its focus listener': { prepare: (f) => f('b').addEventListener('focus', () => out(f)) },
+  'the next chip moves focus to a button in the same closed wrapper': { shadow: '<button id="near">n</button>' + SET(THREE), mode: 'closed', prepare: (f) => f('b').addEventListener('focus', () => f('near').focus()) },
+  'the set moves focus to a button at each focusin': { prepare: (f) => f('b').parentElement!.addEventListener('focusin', () => out(f)) },
+  'the next chip moves focus to the last one': { html: SET(THREE + chip('d')), prepare: (f) => f('b').addEventListener('focus', () => f('d').focus()) },
+  'the next chip blurs itself in its focus listener': { prepare: (f) => f('b').addEventListener('focus', () => f('b').blur()) },
+};
+it('focus', { timeout: 200000 }, async () => {
+  const lines: string[] = [];
+  for (const [name, c] of Object.entries(CASES)) {
+    document.body.innerHTML = '<button id="out">o</button><div id="place"></div>';
+    const place = document.getElementById('place')!;
+    let root: ParentNode = place;
+    if (c.shadow) { const shadow = place.attachShadow({ mode: c.mode! }); place.innerHTML = c.light ?? ''; shadow.innerHTML = c.shadow; root = shadow; } else place.innerHTML = c.html ?? SET(THREE);
+    const find = (id: string) => (root.querySelector('#' + id) ?? document.getElementById(id)) as HTMLElement;
+    const at = () => { let a = document.activeElement; if (a === place) a = (root as ShadowRoot).activeElement ?? a; return a === document.body ? 'body' : a ? a.id || a.localName : 'null'; };
+    await nextFrame(); await nextFrame();
+    const log: string[] = [];
+    const listen = (t: EventTarget) => { t.addEventListener('focusin', (e) => { const x = (e.target as Element).id; if (x !== 'place') log.push(x); }); t.addEventListener('remove', (e) => { const x = e.target as HTMLElement; if (x === place) return; (c.answer ?? ((y: HTMLElement) => y.remove()))(x, find); e.stopPropagation(); }); };
+    if (c.mode) listen(root as unknown as EventTarget); listen(document.body);
+    find('a').focus(); c.prepare?.(find); log.length = 0;
+    await userEvent.keyboard('{Delete}');
+    await new Promise((r) => setTimeout(r, c.wait ?? 0)); await nextFrame(); await nextFrame();
+    lines.push(name + ': ' + at() + ' | focusin ' + log.join(','));
+    document.body.replaceWith(document.createElement('body'));
+  }
+  await commands.writeFile('zz-out/focus-lost-' + server.browser + '.txt', lines.join('\n') + '\n');
+});

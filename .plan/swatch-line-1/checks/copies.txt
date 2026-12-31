@@ -1,0 +1,105 @@
+The probe probes/copies.ts, 2026-12-30, at 8 image pixels to a CSS pixel, on slot f's build of #1258
+with the copies' style added to the page. Widths and reach are in CSS pixels. "regions 4" is the panel
+outside, the line, the gap and the middle, each connected and each inside the one before it.
+
+chromium
+light material-x 0 chosen: regions 4, line 0.95-1.86 85,139,1, gap 1.59-2.10 232,233,222, panel 232,233,222, fill 99,160,2, reach 22.71
+light material-x 1: regions 4, line 1.15-1.58 39,92,222, gap 1.58-2.07 232,233,222, panel 232,233,222, fill 47,107,255, reach 22.71
+light material-x 2: regions 4, line 1.15-1.58 209,73,51, gap 1.58-2.07 232,233,222, panel 232,233,222, fill 240,85,60, reach 22.71
+light material-x 3: regions 4, line 1.15-1.58 119,66,222, gap 1.58-2.07 232,233,222, panel 232,233,222, fill 138,77,255, reach 22.71
+light box-quad 0 chosen: regions 4, line 1.50-1.78 0,129,209, gap 2.00-2.36 230,232,238, panel 230,232,238, fill 0,149,240, reach 23.38
+light box-quad 1: regions 4, line 1.46-1.78 182,61,27, gap 2.00-2.39 230,232,238, panel 230,232,238, fill 210,71,33, reach 23.38
+light box-quad 2: regions 4, line 1.46-1.78 0,139,53, gap 2.00-2.39 230,232,238, panel 230,232,238, fill 0,160,62, reach 23.38
+light box-quad 3: regions 4, line 1.46-1.78 152,85,0, gap 2.00-2.39 230,232,238, panel 230,232,238, fill 175,99,0, reach 23.38
+light drag 0 chosen: regions 4, line 1.07-1.86 184,85,185, gap 1.46-2.40 241,229,235, panel 241,229,235, fill 212,99,213, reach 24.08
+light drag 1: regions 4, line 1.07-1.86 103,107,0, gap 1.46-2.47 241,229,235, panel 241,229,235, fill 120,124,0, reach 24.08
+light drag 2: regions 4, line 1.07-1.86 0,129,166, gap 1.46-2.47 241,229,235, panel 241,229,235, fill 0,149,191, reach 24.08
+light drag 3: regions 4, line 1.07-1.86 20,117,0, gap 1.46-2.47 241,229,235, panel 241,229,235, fill 25,136,0, reach 24.08
+light core 0 chosen: regions 4, line 1.38-1.58 197,96,0, gap 1.88-2.03 246,229,220, panel 246,229,220, fill 227,112,0, reach 22.13
+light core 1: regions 4, line 1.38-1.55 0,115,111, gap 1.88-2.03 246,229,220, panel 246,229,220, fill 0,133,129, reach 22.13
+light core 2: regions 4, line 1.40-1.55 151,86,222, gap 1.88-2.03 246,229,220, panel 246,229,220, fill 174,100,255, reach 22.13
+light core 3: regions 4, line 1.38-1.55 0,110,134, gap 1.88-2.03 246,229,220, panel 246,229,220, fill 0,128,155, reach 22.13
+dark material-x 0 chosen: regions 4, line 0.90-1.86 114,170,53, gap 1.59-2.10 40,43,36, panel 40,43,36, fill 99,160,2, reach 22.71
+dark material-x 1: regions 4, line 1.15-1.58 67,124,255, gap 1.60-2.07 40,43,36, panel 40,43,36, fill 47,107,255, reach 22.71
+dark material-x 2: regions 4, line 1.15-1.58 244,105,82, gap 1.58-2.07 40,43,36, panel 40,43,36, fill 240,85,60, reach 22.71
+dark material-x 3: regions 4, line 1.15-1.58 148,100,255, gap 1.60-2.07 40,43,36, panel 40,43,36, fill 138,77,255, reach 22.71
+dark box-quad 0 chosen: regions 4, line 1.50-1.78 56,160,243, gap 2.00-2.39 39,42,47, panel 39,42,47, fill 0,149,240, reach 23.38
+dark box-quad 1: regions 4, line 1.46-1.78 217,93,61, gap 2.00-2.39 39,42,47, panel 39,42,47, fill 210,71,33, reach 23.38
+dark box-quad 2: regions 4, line 1.46-1.78 57,170,83, gap 2.00-2.39 39,42,47, panel 39,42,47, fill 0,160,62, reach 23.38
+dark box-quad 3: regions 4, line 1.46-1.78 184,115,47, gap 2.00-2.39 39,42,47, panel 39,42,47, fill 175,99,0, reach 23.38
+dark drag 0 chosen: regions 4, line 1.07-1.86 218,116,218, gap 1.46-2.40 46,40,45, panel 46,40,45, fill 212,99,213, reach 24.08
+dark drag 1: regions 4, line 1.07-1.86 132,137,47, gap 1.46-2.47 46,40,45, panel 46,40,45, fill 120,124,0, reach 24.08
+dark drag 2: regions 4, line 1.07-1.86 56,160,198, gap 1.46-2.47 46,40,45, panel 46,40,45, fill 0,149,191, reach 24.08
+dark drag 3: regions 4, line 1.03-1.85 59,148,46, gap 1.46-2.47 46,40,45, panel 46,40,45, fill 25,136,0, reach 24.07
+dark core 0 chosen: regions 4, line 1.38-1.58 232,128,53, gap 1.88-2.03 49,40,35, panel 49,40,35, fill 227,112,0, reach 22.13
+dark core 1: regions 4, line 1.38-1.55 52,145,141, gap 1.88-2.03 49,40,35, panel 49,40,35, fill 0,133,129, reach 22.12
+dark core 2: regions 4, line 1.38-1.55 182,118,255, gap 1.88-2.03 49,40,35, panel 49,40,35, fill 174,100,255, reach 22.13
+dark core 3: regions 4, line 1.38-1.55 51,140,165, gap 1.88-2.03 49,40,35, panel 49,40,35, fill 0,128,155, reach 22.12
+
+firefox
+light material-x 0 chosen: regions 4, line 0.90-1.86 85,139,1, gap 1.59-2.13 232,233,222, panel 232,233,222, fill 99,160,2, reach 22.73
+light material-x 1: regions 4, line 1.15-1.57 39,92,222, gap 1.60-2.07 232,233,222, panel 232,233,222, fill 47,107,255, reach 22.73
+light material-x 2: regions 4, line 1.15-1.57 209,73,51, gap 1.58-2.07 232,233,222, panel 232,233,222, fill 240,85,60, reach 22.73
+light material-x 3: regions 4, line 1.15-1.57 119,66,222, gap 1.58-2.07 232,233,222, panel 232,233,222, fill 138,77,255, reach 22.73
+light box-quad 0 chosen: regions 4, line 1.50-1.78 0,129,209, gap 2.00-2.39 230,232,238, panel 230,232,238, fill 0,149,240, reach 23.39
+light box-quad 1: regions 4, line 1.46-1.78 182,61,27, gap 2.00-2.39 230,232,238, panel 230,232,238, fill 210,71,33, reach 23.39
+light box-quad 2: regions 4, line 1.46-1.78 0,139,53, gap 2.00-2.39 230,232,238, panel 230,232,238, fill 0,160,62, reach 23.39
+light box-quad 3: regions 4, line 1.46-1.78 152,85,0, gap 2.00-2.39 230,232,238, panel 230,232,238, fill 175,99,0, reach 23.39
+light drag 0 chosen: regions 4, line 1.07-1.86 184,85,185, gap 1.43-2.40 241,229,235, panel 241,229,235, fill 212,99,213, reach 24.09
+light drag 1: regions 4, line 1.07-1.86 103,107,0, gap 1.46-2.40 241,229,235, panel 241,229,235, fill 120,124,0, reach 24.09
+light drag 2: regions 4, line 1.07-1.86 0,129,166, gap 1.46-2.40 241,229,235, panel 241,229,235, fill 0,149,191, reach 24.09
+light drag 3: regions 4, line 1.07-1.86 20,117,0, gap 1.46-2.40 241,229,235, panel 241,229,235, fill 25,136,0, reach 24.09
+light core 0 chosen: regions 4, line 1.38-1.63 197,96,0, gap 1.88-2.03 246,229,220, panel 246,229,220, fill 227,112,0, reach 22.14
+light core 1: regions 4, line 1.38-1.59 0,115,111, gap 1.88-2.03 246,229,220, panel 246,229,220, fill 0,133,129, reach 22.14
+light core 2: regions 4, line 1.38-1.59 151,86,222, gap 1.88-2.03 246,229,220, panel 246,229,220, fill 174,100,255, reach 22.14
+light core 3: regions 4, line 1.38-1.59 0,110,134, gap 1.88-2.03 246,229,220, panel 246,229,220, fill 0,128,155, reach 22.14
+dark material-x 0 chosen: regions 4, line 0.90-1.85 114,170,53, gap 1.59-2.13 40,43,36, panel 40,43,36, fill 99,160,2, reach 22.73
+dark material-x 1: regions 4, line 1.15-1.57 67,124,255, gap 1.60-2.07 40,43,36, panel 40,43,36, fill 47,107,255, reach 22.73
+dark material-x 2: regions 4, line 1.15-1.57 244,105,82, gap 1.60-2.07 40,43,36, panel 40,43,36, fill 240,85,60, reach 22.73
+dark material-x 3: regions 4, line 1.15-1.57 148,100,255, gap 1.60-2.07 40,43,36, panel 40,43,36, fill 138,77,255, reach 22.73
+dark box-quad 0 chosen: regions 4, line 1.50-1.78 56,160,243, gap 2.00-2.39 39,42,47, panel 39,42,47, fill 0,149,240, reach 23.39
+dark box-quad 1: regions 4, line 1.46-1.78 217,93,61, gap 2.00-2.39 39,42,47, panel 39,42,47, fill 210,71,33, reach 23.39
+dark box-quad 2: regions 4, line 1.46-1.78 57,170,83, gap 2.00-2.39 39,42,47, panel 39,42,47, fill 0,160,62, reach 23.39
+dark box-quad 3: regions 4, line 1.46-1.78 184,115,47, gap 2.00-2.39 39,42,47, panel 39,42,47, fill 175,99,0, reach 23.39
+dark drag 0 chosen: regions 4, line 1.07-1.86 218,116,218, gap 1.46-2.40 46,40,45, panel 46,40,45, fill 212,99,213, reach 24.09
+dark drag 1: regions 4, line 1.07-1.86 132,137,47, gap 1.46-2.40 46,40,45, panel 46,40,45, fill 120,124,0, reach 24.09
+dark drag 2: regions 4, line 1.07-1.86 56,160,198, gap 1.46-2.40 46,40,45, panel 46,40,45, fill 0,149,191, reach 24.09
+dark drag 3: regions 4, line 1.03-1.86 59,148,46, gap 1.46-2.47 46,40,45, panel 46,40,45, fill 25,136,0, reach 24.09
+dark core 0 chosen: regions 4, line 1.38-1.63 232,128,53, gap 1.88-2.03 49,40,35, panel 49,40,35, fill 227,112,0, reach 22.14
+dark core 1: regions 4, line 1.38-1.55 52,145,141, gap 1.88-2.03 49,40,35, panel 49,40,35, fill 0,133,129, reach 22.14
+dark core 2: regions 4, line 1.38-1.59 182,118,255, gap 1.88-2.03 49,40,35, panel 49,40,35, fill 174,100,255, reach 22.14
+dark core 3: regions 4, line 1.38-1.53 51,140,165, gap 1.88-2.03 49,40,35, panel 49,40,35, fill 0,128,155, reach 22.14
+
+webkit
+light material-x 0 chosen: regions 4, line 0.95-1.86 85,139,1, gap 1.59-2.10 232,233,222, panel 232,233,222, fill 99,160,2, reach 22.71
+light material-x 1: regions 4, line 1.15-1.58 39,92,222, gap 1.58-2.07 232,233,222, panel 232,233,222, fill 47,107,255, reach 22.71
+light material-x 2: regions 4, line 1.15-1.58 209,73,51, gap 1.58-2.07 232,233,222, panel 232,233,222, fill 240,85,60, reach 22.71
+light material-x 3: regions 4, line 1.15-1.58 119,66,222, gap 1.58-2.07 232,233,222, panel 232,233,222, fill 138,77,255, reach 22.71
+light box-quad 0 chosen: regions 4, line 1.50-1.78 0,129,209, gap 2.00-2.36 230,232,238, panel 230,232,238, fill 0,149,240, reach 23.38
+light box-quad 1: regions 4, line 1.46-1.78 182,61,27, gap 2.00-2.39 230,232,238, panel 230,232,238, fill 210,71,33, reach 23.38
+light box-quad 2: regions 4, line 1.46-1.78 0,139,53, gap 2.00-2.39 230,232,238, panel 230,232,238, fill 0,160,62, reach 23.38
+light box-quad 3: regions 4, line 1.46-1.78 152,85,0, gap 2.00-2.39 230,232,238, panel 230,232,238, fill 175,99,0, reach 23.38
+light drag 0 chosen: regions 4, line 1.07-1.86 184,85,185, gap 1.46-2.40 241,229,235, panel 241,229,235, fill 212,99,213, reach 24.08
+light drag 1: regions 4, line 1.07-1.86 103,107,0, gap 1.46-2.47 241,229,235, panel 241,229,235, fill 120,124,0, reach 24.08
+light drag 2: regions 4, line 1.07-1.86 0,129,166, gap 1.46-2.47 241,229,235, panel 241,229,235, fill 0,149,191, reach 24.08
+light drag 3: regions 4, line 1.07-1.86 20,117,0, gap 1.46-2.47 241,229,235, panel 241,229,235, fill 25,136,0, reach 24.08
+light core 0 chosen: regions 4, line 1.38-1.58 197,96,0, gap 1.88-2.03 246,229,220, panel 246,229,220, fill 227,112,0, reach 22.13
+light core 1: regions 4, line 1.38-1.55 0,115,111, gap 1.88-2.03 246,229,220, panel 246,229,220, fill 0,133,129, reach 22.13
+light core 2: regions 4, line 1.40-1.55 151,86,222, gap 1.88-2.03 246,229,220, panel 246,229,220, fill 174,100,255, reach 22.13
+light core 3: regions 4, line 1.38-1.55 0,110,134, gap 1.88-2.03 246,229,220, panel 246,229,220, fill 0,128,155, reach 22.13
+dark material-x 0 chosen: regions 4, line 0.90-1.85 114,170,53, gap 1.59-2.10 40,43,36, panel 40,43,36, fill 99,160,2, reach 22.71
+dark material-x 1: regions 4, line 1.15-1.58 67,124,255, gap 1.60-2.07 40,43,36, panel 40,43,36, fill 47,107,255, reach 22.71
+dark material-x 2: regions 4, line 1.15-1.58 244,105,82, gap 1.58-2.07 40,43,36, panel 40,43,36, fill 240,85,60, reach 22.71
+dark material-x 3: regions 4, line 1.15-1.58 148,100,255, gap 1.60-2.07 40,43,36, panel 40,43,36, fill 138,77,255, reach 22.71
+dark box-quad 0 chosen: regions 4, line 1.50-1.78 56,160,243, gap 2.00-2.39 39,42,47, panel 39,42,47, fill 0,149,240, reach 23.38
+dark box-quad 1: regions 4, line 1.46-1.78 217,93,61, gap 2.00-2.39 39,42,47, panel 39,42,47, fill 210,71,33, reach 23.38
+dark box-quad 2: regions 4, line 1.46-1.78 57,170,83, gap 2.00-2.39 39,42,47, panel 39,42,47, fill 0,160,62, reach 23.38
+dark box-quad 3: regions 4, line 1.46-1.78 184,115,47, gap 2.00-2.39 39,42,47, panel 39,42,47, fill 175,99,0, reach 23.38
+dark drag 0 chosen: regions 4, line 1.07-1.86 218,116,218, gap 1.46-2.40 46,40,45, panel 46,40,45, fill 212,99,213, reach 24.08
+dark drag 1: regions 4, line 1.07-1.86 132,137,47, gap 1.46-2.47 46,40,45, panel 46,40,45, fill 120,124,0, reach 24.08
+dark drag 2: regions 4, line 1.07-1.86 56,160,198, gap 1.46-2.47 46,40,45, panel 46,40,45, fill 0,149,191, reach 24.08
+dark drag 3: regions 4, line 1.03-1.85 59,148,46, gap 1.46-2.47 46,40,45, panel 46,40,45, fill 25,136,0, reach 24.07
+dark core 0 chosen: regions 4, line 1.38-1.58 232,128,53, gap 1.88-2.03 49,40,35, panel 49,40,35, fill 227,112,0, reach 22.13
+dark core 1: regions 4, line 1.38-1.55 52,145,141, gap 1.88-2.03 49,40,35, panel 49,40,35, fill 0,133,129, reach 22.12
+dark core 2: regions 4, line 1.38-1.55 182,118,255, gap 1.88-2.03 49,40,35, panel 49,40,35, fill 174,100,255, reach 22.13
+dark core 3: regions 4, line 1.38-1.55 51,140,165, gap 1.88-2.03 49,40,35, panel 49,40,35, fill 0,128,155, reach 22.12

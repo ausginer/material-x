@@ -1,0 +1,57 @@
+// The carousel under a CSS zoom on an ancestor, at rest and while its arrangement changes. Copy it into
+// packages/material-x/tests/carousel/ as a `.browser.test.ts` and run that file. The row throws its reading.
+// Each number is the greatest distance, in the carousel's own pixels, of an item's drawn start or width from
+// the same carousel without a zoom.
+import { it } from 'vitest';
+import { server } from 'vitest/browser';
+import { arranged, boxOf, type CarouselFixture, createCarousel, holdAt, scrollInline, springsOf } from './carousel.fixtures.ts';
+type Box = readonly [number, number];
+const CHANGES: Readonly<Record<string, (f: CarouselFixture) => void>> = {
+  hidden: ({ items }) => { items[5]!.hidden = true; },
+  removed: ({ items }) => { items[5]!.remove(); },
+  added: ({ items }) => { items[4]!.after(document.createElement('mx-carousel-item')); },
+  hero: ({ carousel }) => { carousel.layout = 'hero'; },
+  width: ({ carousel }) => { carousel.style.inlineSize = '600px'; },
+};
+async function read(zoom: number, change: (f: CarouselFixture) => void) {
+  const fixture = await createCarousel();
+  const { carousel, items } = fixture;
+  const wrapper = document.createElement('div');
+  wrapper.style.zoom = String(zoom);
+  carousel.before(wrapper);
+  wrapper.append(carousel);
+  await arranged();
+  const boxes = (): readonly Box[] => {
+    const outer = carousel.getBoundingClientRect();
+    const k = outer.width / carousel.offsetWidth;
+    return items.filter((i) => i.isConnected && !i.hidden).map((i) => {
+      const { left, width } = boxOf(i).getBoundingClientRect();
+      return [(left - outer.left) / k, width / k];
+    });
+  };
+  const out: Record<string, readonly Box[]> = { start: boxes() };
+  await scrollInline(carousel, 4 * 194);
+  out['stop 4'] = boxes();
+  change(fixture);
+  await arranged();
+  for (const ms of [0, 60, 160]) { await holdAt(carousel, ms); out[ms + 'ms'] = boxes(); }
+  for (const s of springsOf(carousel)) s.finish();
+  await arranged(); await arranged();
+  out['end'] = boxes();
+  const position = carousel.scrollLeft;
+  wrapper.remove();
+  return { out, position };
+}
+it('zoom', async () => {
+  const lines: string[] = [];
+  for (const [name, change] of Object.entries(CHANGES)) {
+    const plain = await read(1, change);
+    for (const zoom of [0.75, 1.5, 2]) {
+      const zoomed = await read(zoom, change);
+      lines.push(name + ' zoom ' + zoom + ': ' + Object.entries(plain.out).map(([at, boxes]) => at + ' ' +
+        Math.max(...boxes.flatMap((b, i) => b.map((n, j) => Math.abs(n - zoomed.out[at]![i]![j]!)))).toFixed(2)).join(', ') +
+        '; scroll ' + plain.position.toFixed(1) + ' and ' + zoomed.position.toFixed(1));
+    }
+  }
+  throw new Error('PROBE ' + server.browser + '\n' + lines.join('\n'));
+}, 180_000);

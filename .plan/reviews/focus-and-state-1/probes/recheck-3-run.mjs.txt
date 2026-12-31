@@ -1,0 +1,18 @@
+import { readFileSync, writeFileSync, existsSync, rmSync, copyFileSync } from 'node:fs';
+import { spawnSync, execFileSync } from 'node:child_process';
+const S='/tmp/claude-1000/s/672784613318/scratchpad', P='/workspaces/worktrees/l/packages/material-x/', out=S+'/out.txt';
+const log=(s)=>writeFileSync(out,s+'\n',{flag:'a'});
+const gate=()=>{for(;;){const m=JSON.parse(execFileSync('.scripts/coordinator.sh',['status','memory'],{cwd:P+'../..',encoding:'utf8'})).memory.anon;if(m<11000)return;log('  waits, anon '+m);spawnSync('sleep',['20']);}};
+const vt=(e,args)=>{gate();return spawnSync('aube',['exec','--','vitest','run','-c','vitest.config.ts',...args],{cwd:P,env:{...process.env,MX_TEST_ENGINES:e,NO_COLOR:'1'},encoding:'utf8',maxBuffer:1<<28});};
+const json=(e,args)=>{const j=S+'/r.json';if(existsSync(j))rmSync(j);const r=vt(e,['--project','browser*','--project','spec*','--reporter=json','--outputFile='+j,...args]);try{const d=JSON.parse(readFileSync(j,'utf8'));const t=d.testResults.flatMap(x=>x.assertionResults);const c=(s)=>t.filter(x=>x.status===s).length;const f=t.filter(x=>x.status==='failed');log(e+' exit '+r.status+': '+f.length+' failed, '+c('passed')+' passed, '+(t.length-f.length-c('passed'))+' other, files '+d.testResults.length+d.testResults.filter(x=>x.message).map(x=>'\n    FILE '+x.name.split('/').pop()+' '+x.message.slice(0,300)).join('')+f.map(x=>'\n    x '+x.fullName+'\n        '+(x.failureMessages[0]??'').split('\n')[0].slice(0,200)).join(''));}catch{log(e+' exit '+r.status+' NO RESULT '+String(r.stdout).slice(-1500)+String(r.stderr).slice(-800));}};
+const ALL=['chromium','firefox','webkit'];
+const mut=(name,f,x,y,file)=>{log('\n## '+name+': '+file);const o=readFileSync(P+f,'utf8');if(o.split(x).length!==2){log('NOT APPLIED');return;}try{writeFileSync(P+f,o.replace(x,()=>y));for(const e of ALL)json(e,[file]);}finally{writeFileSync(P+f,o);}};
+log('head '+execFileSync('git',['rev-parse','HEAD'],{cwd:P,encoding:'utf8'}));
+for(const e of ALL){log('\n== tests/menu tests/tooltip tests/select tests/fab-menu, '+e);json(e,['tests/menu','tests/tooltip','tests/select','tests/fab-menu']);}
+for(const e of ALL){log('\n== tooltip.browser and select.browser, '+e);json(e,['tests/tooltip/tooltip.browser.test.ts','tests/select/select.browser.test.ts']);}
+for(const e of ['chromium','firefox']){log('\n== tests/forced-colors, '+e);json(e,['tests/forced-colors']);}
+mut('no useUnreportedClose in the tooltips','src/tooltip/hooks/useTooltipBehavior.ts','  useUnreportedClose(host, popover, fireClose);\n','','tests/tooltip/tooltip.browser.test.ts');
+mut('no useUnreportedClose in the select','src/select/hooks/useListbox.ts','  useUnreportedClose(host, menu, () => {\n    reflectOpen(false);\n  });\n','','tests/select/select.browser.test.ts');
+const T=P+'tests/zz-recheck.browser.test.ts';copyFileSync(S+'/probe-split.browser.test.ts',T);
+try{for(const e of ALL){log('\n== probe, '+e);const r=vt(e,['--silent=false','--project','browser*','tests/zz-recheck.browser.test.ts']);const l=(r.stdout+r.stderr).split('\n');log(l.filter(x=>x.includes('PROBE ')).map(x=>x.replace(/^.*?PROBE \w+ /,'')).join('\n'));log('exit '+r.status+' '+l.filter(x=>/Error|Tests  |Unhandled/.test(x)).slice(0,20).join(' ; '));}}finally{rmSync(T);}
+log('DONE '+execFileSync('git',['status','--short'],{cwd:P,encoding:'utf8'}));

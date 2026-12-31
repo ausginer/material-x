@@ -3,12 +3,15 @@
  * links a page that they don't hold (`repo:RD-235` property 5). It reads
  * `.docs` as `just docs-build` leaves it and builds nothing.
  *
- * It serves `.docs` at the site's base path, then opens:
+ * It serves `.docs` at a host's root, then opens:
  *
  * - every page of the site that `sitemap.xml` lists, and `404.html`;
  * - Storybook's manager, at `storybook/`, and its `iframe.html` for every
  *   entry of its `index.json`;
  * - every section under `api/` that the site's page `api/` links.
+ *
+ * Before that, it fails on a file that has the site's address from before it had
+ * a domain of its own (`repo:RD-276` property 6).
  *
  * A Storybook entry passes when Storybook's preview reports it rendered, and
  * the manager when the preview it embeds reports that; every other page passes
@@ -16,12 +19,19 @@
  * request under the server's origin, render error that Storybook reports, or
  * timeout fails the run.
  *
- * Once a page has passed or failed, the check reads its links. A link to an
- * address under the base fails the run when `.docs` holds no file for it, when
- * it names an entry that Storybook's index doesn't have, or when only Home's
- * redirect of Storybook's old addresses would bring it to its page. A section of
- * the API reference also fails when its page has no link to `api/`, which only
- * the option `navigationLinks` of its `typedoc.json` gives it.
+ * Once a page has passed or failed, the check reads its links. A link to the
+ * host that serves the docs, or to the site's domain, fails the run:
+ *
+ * - when `.docs` holds no file for it;
+ * - when it names an entry that Storybook's index doesn't have;
+ * - when only a redirect of the site brings it to its page, from an old address
+ *   of the site or of Storybook;
+ * - when a page of Storybook links `/`, as a `LinkTo` without a `story` does
+ *   (`repo:RD-258` property 5).
+ *
+ * A section of the API reference also fails when its page has no link to
+ * `api/`, which only the option `navigationLinks` of its `typedoc.json` gives
+ * it.
  *
  * The result depends only on the build and the pinned browser: every request
  * outside the server's origin is answered by the check with an empty `200`
@@ -39,19 +49,29 @@
  * missing there. A browser treats loopback as secure, so the server stays on
  * `127.0.0.1` and Chromium resolves the reserved name `mx-docs.test` to it.
  */
-import { readFile, stat } from 'node:fs/promises';
+import { readdir, readFile, stat } from 'node:fs/promises';
 import {
   createServer,
   type IncomingMessage,
   type ServerResponse,
 } from 'node:http';
 import type { AddressInfo } from 'node:net';
-import { extname } from 'node:path';
+import { extname, join, relative } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { chromium, type Browser, type Page } from 'playwright';
 import { root } from '../shared/utils.ts';
 
 const docs = new URL('.docs/', root);
 const storybook = new URL('storybook/', docs);
+/** The host of the site before it had a domain of its own. */
+const OLD_HOST = 'ausginer.github.io';
+/**
+ * The site's old addresses, which are redirects (`repo:RD-276` properties 4
+ * and 8). The second part has the five under `material-x/` and no address below
+ * them, because those have no redirect.
+ */
+const OLD_PATHS =
+  /^(?:(?:components|spec|get-started)(?:\/|$)|material-x\/(?:roadmap|api(?:\/(?:box-quad|core))?|storybook)\/?(?:index\.html)?$)/u;
 const PAGE_TIMEOUT = 30_000;
 const CONCURRENCY = 4;
 
@@ -103,6 +123,30 @@ type Target = Readonly<{
 
 const started = performance.now();
 
+/** The path of each file of `.docs` that has the old host in it. */
+async function findOldHost(): Promise<string[]> {
+  const directory = fileURLToPath(docs);
+  const files = (
+    await readdir(directory, { recursive: true, withFileTypes: true })
+  ).filter((entry) => entry.isFile());
+  const found: string[] = [];
+  for (const { parentPath, name } of files) {
+    const path = join(parentPath, name);
+    // oxlint-disable-next-line no-await-in-loop -- holds one file at a time
+    if ((await readFile(path)).includes(OLD_HOST)) {
+      found.push(relative(directory, path));
+    }
+  }
+  return found;
+}
+
+const oldHostFiles = await findOldHost();
+if (oldHostFiles.length > 0) {
+  throw new Error(
+    `${oldHostFiles.length} files of .docs have ${OLD_HOST} in them:\n  ${oldHostFiles.slice(0, 20).join('\n  ')}`,
+  );
+}
+
 const sitemap = await readFile(new URL('sitemap.xml', docs), 'utf8');
 const addresses = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/gu)].map(
   ([, address]) => address!,
@@ -111,13 +155,7 @@ if (addresses.length === 0) {
   throw new Error('.docs/sitemap.xml lists no pages');
 }
 
-// Home's address, which every other page's starts with.
-const deployed = new URL(
-  addresses.reduce((home, address) =>
-    address.length < home.length ? address : home,
-  ),
-);
-const base = deployed.pathname;
+const { origin: deployed } = new URL(addresses[0]!);
 
 const index = JSON.parse(
   await readFile(new URL('index.json', storybook), 'utf8'),
@@ -137,8 +175,8 @@ const apiSections = [
   ...new Set(
     [...apiList.matchAll(/ href="([^"?#]+)"/gu)]
       .map(([, address]) => address!)
-      .filter((address) => address.startsWith(`${base}api/`))
-      .map((address) => address.slice(base.length)),
+      .filter((address) => address.startsWith('/api/'))
+      .map((address) => address.slice(1)),
   ),
 ].filter((path) => path !== 'api/');
 if (apiSections.length === 0) {
@@ -150,8 +188,8 @@ process.stdout.write(
 
 const targets: readonly Target[] = [
   ...addresses.map((address) => {
-    const path = address.slice(deployed.href.length);
-    return { name: path || 'Home', path, preview: false };
+    const path = new URL(address).pathname.slice(1);
+    return { name: path, path, preview: false };
   }),
   { name: '404.html', path: '404.html', preview: false },
   { name: 'storybook/', path: 'storybook/', preview: true },
@@ -169,7 +207,7 @@ const targets: readonly Target[] = [
 ];
 
 /**
- * The file that answers `path`, a percent-encoded path under the base, or
+ * The file that answers `path`, a percent-encoded path under the root, or
  * `null`. A directory answers with its `index.html`, as on GitHub Pages.
  */
 async function findFile(path: string): Promise<URL | null> {
@@ -190,9 +228,7 @@ async function serve(
   response: ServerResponse,
 ): Promise<void> {
   const { pathname } = new URL(request.url ?? '/', 'http://localhost');
-  const file = pathname.startsWith(base)
-    ? await findFile(pathname.slice(base.length))
-    : null;
+  const file = await findFile(pathname.slice(1));
   if (!file) {
     response.writeHead(404).end();
     return;
@@ -274,20 +310,31 @@ async function readLinks(): Promise<string[]> {
   return [...links];
 }
 
-/** Why a link doesn't lead to its page, or `null` when it does or leaves the base. */
-async function findLinkFailure(link: string): Promise<string | null> {
+/**
+ * Why a link of `page` doesn't lead to its page, or `null` when it does or
+ * leaves the site.
+ */
+async function findLinkFailure(
+  link: string,
+  page: Target,
+): Promise<string | null> {
   const { origin: target, pathname, searchParams } = new URL(link);
-  if (
-    (target !== origin && target !== deployed.origin) ||
-    !pathname.startsWith(base)
-  ) {
+  if (target !== origin && target !== deployed) {
     return null;
   }
 
-  const path = pathname.slice(base.length);
+  const path = pathname.slice(1);
   const entry = searchParams.get('path');
-  if (/^(?:index\.html)?$/u.test(path) && entry?.startsWith('/')) {
-    return "only Home's redirect leads to its page";
+  if (OLD_PATHS.test(path)) {
+    return 'only the redirect of an old address leads to its page';
+  }
+  if (/^(?:index\.html)?$/u.test(path)) {
+    if (entry?.startsWith('/')) {
+      return "only the root's redirect leads to its page";
+    }
+    if (page.preview) {
+      return "it leaves Storybook for the docs' root";
+    }
   }
   if (!(await findFile(path))) {
     return '.docs holds no file for it';
@@ -364,7 +411,7 @@ async function check(browser: Browser, target: Target): Promise<string[]> {
   }, PAGE_TIMEOUT);
 
   try {
-    await page.goto(`${origin}${base}${target.path}`, {
+    await page.goto(`${origin}/${target.path}`, {
       timeout: PAGE_TIMEOUT,
       waitUntil: 'load',
     });
@@ -399,13 +446,13 @@ async function check(browser: Browser, target: Target): Promise<string[]> {
     const links = await page.evaluate(readLinks);
     if (
       target.parent !== undefined &&
-      !links.includes(`${origin}${base}${target.parent}`)
+      !links.includes(`${origin}/${target.parent}`)
     ) {
-      observed.push(`no link to ${base}${target.parent}`);
+      observed.push(`no link to /${target.parent}`);
     }
     for (const link of links) {
       // oxlint-disable-next-line no-await-in-loop -- keeps the page's order
-      const failure = await findLinkFailure(link);
+      const failure = await findLinkFailure(link, target);
       if (failure !== null) {
         observed.push(`dead link: ${link} (${failure})`);
       }
@@ -446,7 +493,7 @@ try {
 
 const seconds = ((performance.now() - started) / 1000).toFixed(1);
 process.stdout.write(
-  `${targets.length - failed} of ${targets.length} pages passed at ${origin}${base} in ${seconds} s\n`,
+  `${targets.length - failed} of ${targets.length} pages passed at ${origin} in ${seconds} s\n`,
 );
 if (failed > 0) {
   process.exitCode = 1;

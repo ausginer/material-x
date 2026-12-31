@@ -1,0 +1,63 @@
+import { it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import '../src/button/button.ts';
+import '../src/menu/menu.ts';
+import '../src/menu/menu-item.ts';
+import '../src/text-field/text-field.ts';
+import '../src/tooltip/rich-tooltip.ts';
+import { nextFrame } from './browser.ts';
+const keys = (commands as any).timedKeys as (steps: Array<[string, string, number]>) => Promise<void>;
+const wait = async (ms: number) => await new Promise((r) => { setTimeout(r, ms); });
+const out = (n: string, v: unknown) => console.log('PROBE ' + server.browser + ' ' + n + ' | ' + JSON.stringify(v));
+const busyFor = (ms: number) => { const end = performance.now() + ms; while (performance.now() < end); };
+const held = (key: string): Array<[string, string, number]> => [['down', key, 500], ...Array.from({ length: 15 }, (): [string, string, number] => ['down', key, 33]), ['up', key, 0]];
+const once = (key: string, after = 0): Array<[string, string, number]> => [['down', key, 40], ['up', key, after]];
+const $ = (s: string): any => document.querySelector(s);
+const act = () => { const e = document.activeElement; return e ? e.localName + (e.id ? '#' + e.id : '') : null; };
+const ACTIONS: Record<string, string> = { div: '<div id="a" slot="action" role="button" tabindex="0">Go</div>', button: '<button type="button" id="a" slot="action">Go</button>', 'mx-button': '<mx-button type="button" id="a" slot="action">Go</mx-button>' };
+const ANCHORS: Record<string, string> = { submit: '<button id="b">b</button>', 'mx-button': '<mx-button type="submit" id="b">b</mx-button>', input: '<input id="b" value="abc">', textarea: '<textarea id="b">abc</textarea>', editable: '<div id="b" contenteditable="true" tabindex="0">abc</div>', 'mx-text-field': '<mx-text-field id="b" value="abc"><span slot="label">L</span></mx-text-field>' };
+const read = (e: any) => e.localName === 'div' ? e.innerHTML : e.value || undefined;
+let ends: AbortController | undefined;
+type O = { anchor: string; action?: string; key?: string; busy?: number; steps: Array<[string, string, number]>; click?: (a: any, b: any, t: any) => void; capture?: boolean; first?: boolean; wrap?: ShadowRootMode; nested?: boolean };
+async function run(name: string, o: O) {
+  ends?.abort(); ends = new AbortController(); const { signal } = ends;
+  const content = ANCHORS[o.anchor] + '<span slot="supporting-text">T</span>' + ACTIONS[o.action ?? 'button'];
+  const SL = '<slot></slot><slot name="supporting-text" slot="supporting-text"></slot><slot name="action" slot="action"></slot>';
+  document.body.innerHTML = '<form id="f">' + (o.wrap ? '<x-w id="w">' + content + '</x-w>' : '<mx-rich-tooltip id="t">' + content + '</mx-rich-tooltip>') + '</form><input id="out">';
+  let t = $('#t');
+  if (o.wrap) {
+    const r = $('#w').attachShadow({ mode: o.wrap });
+    if (o.nested) { r.innerHTML = '<x-v>' + SL + '</x-v>'; const v = r.querySelector('x-v')!.attachShadow({ mode: o.wrap }); v.innerHTML = '<mx-rich-tooltip>' + SL + '</mx-rich-tooltip>'; t = v.firstElementChild; }
+    else { r.innerHTML = '<mx-rich-tooltip>' + SL + '</mx-rich-tooltip>'; t = r.firstElementChild; }
+  }
+  await nextFrame(); await nextFrame();
+  const a = $('#a'), b = $('#b'); const n = { actions: 0, anchor: 0, submits: 0, seen: 0 };
+  $('#f').addEventListener('submit', (e: Event) => { e.preventDefault(); n.submits++; }); b.addEventListener('click', () => n.anchor++);
+  for (const k of ['keydown', 'keypress', 'keyup']) b.addEventListener(k, () => n.seen++);
+  let clicked = false;
+  a.addEventListener('click', () => { n.actions++; if (!o.first || !clicked) { clicked = true; o.click?.(a, b, t); } if (o.busy) busyFor(o.busy); });
+  if ((o.action ?? 'button') === 'div') { const go = (e: KeyboardEvent) => { if (e.key === (o.key ?? 'Enter') && e.composedPath().includes(a)) a.click(); }; (o.capture ? document : a).addEventListener('keydown', go, { signal, capture: !!o.capture }); }
+  t.show(); await wait(250);
+  if (o.anchor === 'input' || o.anchor === 'textarea') b.setSelectionRange(2, 2);
+  a.focus(); await keys(o.steps); await wait(250 + (o.busy ?? 0));
+  out(name + ' | action ' + (o.action ?? 'button') + ', anchor ' + o.anchor + ', busy ' + (o.busy ?? 0), { ...n, value: read(b), open: t.open, act: act() });
+}
+it('N1 the action disables, removes or hides itself', async () => {
+  const how: Array<[string, (a: any) => void]> = [['disabled', (a) => { a.disabled = true; }], ['removed', (a) => a.remove()], ['hidden', (a) => { a.hidden = true; a.style.display = 'none'; }]];
+  for (const [h, click] of how) for (const action of ['button', 'mx-button']) for (const busy of [0, 50]) { await run('N1 ' + h + ', Enter held', { anchor: 'submit', action, busy, click, steps: held('Enter') }); await run('N1 ' + h + ', Enter once', { anchor: 'submit', action, busy, click, steps: once('Enter') }); await run('N1 ' + h + ', Enter twice 300 ms apart', { anchor: 'submit', action, busy, click, steps: [...once('Enter', 260), ...once('Enter')] }); }
+}, 200000);
+it('N2 the key that clicks an own action edits', async () => {
+  for (const key of ['Backspace', 'Delete', 'ArrowLeft', 'Enter', ' ', 'a', 'Tab']) for (const anchor of ['input', 'textarea', 'editable', 'mx-text-field']) for (const capture of [false, true]) await run('N2 ' + (key === ' ' ? 'Space' : key) + (capture ? ', capture on document' : ''), { anchor, action: 'div', key, capture, steps: once(key) });
+}, 200000);
+it('N4 the click focuses the anchor itself', async () => {
+  const how: Array<[string, (a: any, b: any) => void]> = [['itself', (_, b) => b.focus()], ['in a task', (_, b) => { setTimeout(() => b.focus()); }]];
+  for (const [h, click] of how) for (const anchor of ['input', 'mx-text-field']) for (const busy of [0, 150]) await run('N4 ' + h + ', then x', { anchor, busy, click, steps: [...once('Enter', 30), ...once('x', 200), ...once('y')] });
+}, 100000);
+it('N5 in a wrapper', async () => {
+  for (const wrap of ['open', 'closed'] as const) for (const nested of [false, true]) for (const anchor of ['submit', 'mx-button', 'input', 'mx-text-field']) { const w = 'N5 ' + wrap + (nested ? ' nested' : '');
+    for (const action of ['button', 'div', 'mx-button']) await run(w + ', Enter held', { anchor, action, busy: 50, wrap, nested, steps: held('Enter') });
+    await run(w + ', Enter by a capture listener', { anchor, action: 'div', capture: true, wrap, nested, steps: once('Enter') });
+    await run(w + ', Enter, busy, Escape', { anchor, busy: 200, wrap, nested, steps: [...once('Enter'), ...once('Escape')] });
+    await run(w + ', Enter closes, then x', { anchor, busy: 200, wrap, nested, click: (_, __, t) => t.close(), steps: [...once('Enter', 30), ...once('x')] });
+  }
+}, 300000);

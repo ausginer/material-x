@@ -17,6 +17,7 @@ import {
   type ChildValueHandlers,
   useChildContext,
 } from '../core/utils/useChildContext.ts';
+import { CHILD_CONNECTED } from '../core/utils/useConnectionAnnouncement.ts';
 import { useCore } from '../core/utils/useCore.ts';
 import tabStyles from './styles/tab/main.css.ts' with { type: 'css' };
 import type { TabContext, TabValues } from './utils.ts';
@@ -83,17 +84,24 @@ export function useTabBehavior(
     {
       getBox: () => target.getBoundingClientRect(),
       getIndicatorBox: () => indicator.getBoundingClientRect(),
+      observeIndicator(observer) {
+        observer.observe(indicator);
+      },
       moveIndicatorFrom(from) {
         // Ends a motion that still runs, so that `to` is the indicator's own
-        // place and not one on its way there.
+        // place and not one on its way there. WebKit doesn't end it when one
+        // style update has both this and the selection, so the first read
+        // computes the style before it.
+        indicator.getBoundingClientRect();
         indicator.style.transition = 'none';
         const to = indicator.getBoundingClientRect();
 
-        // Without a box, the former tab, such as a removed one, has no place to
-        // move from. An indicator that isn't rendered, or is in a box that
-        // skips its content, such as a closed `<details>`, is drawn in its
-        // place next.
+        // Without a drawn tab in the bar there is no box, and a hidden one has
+        // none, so there is no place to move from. An indicator that isn't
+        // rendered, or is in a box that skips its content, such as a closed
+        // `<details>`, is drawn in its place next.
         if (
+          from &&
           from.width > 0 &&
           indicator.checkVisibility({ contentVisibilityAuto: true })
         ) {
@@ -122,5 +130,25 @@ export function useTabBehavior(
       notify();
     }),
     hidden: notify,
+    slot(old, value) {
+      // A tab without the attribute and one whose attribute is empty are in the
+      // same slot.
+      if (!old && !value) {
+        return;
+      }
+
+      // A motion starts at an offset from the tab's place, which another slot
+      // changes, also one of the same container. Only a selected tab shows one,
+      // and the read computes the style, so no other tab pays for it.
+      if (host.selected) {
+        for (const animation of indicator.getAnimations()) {
+          animation.cancel();
+        }
+      }
+
+      // The container that has the tab now holds it before the page's next
+      // change of it, such as its selection. The `slotchange` comes later.
+      host.dispatchEvent(new Event(CHILD_CONNECTED));
+    },
   });
 }

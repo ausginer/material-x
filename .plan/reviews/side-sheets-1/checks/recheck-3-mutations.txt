@@ -1,0 +1,196 @@
+# The third recheck's mutations at 3e362b8fd, each alone and restored. Files: side-sheet-change, side-sheet and useDialogLayer.
+
+## n1: focusDialog() called after a change, in place of the focus on the dialog
+chromium | Tests  5 failed | 184 passed (189)
+  mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should move focus to the sheet itself, where a Space presses nothing, when a closed shadow tree takes none
+  mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should move focus to the sheet itself, where a Space presses nothing, from the item of an auto popover, which closes
+  mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should move focus to the sheet itself, where a Space presses nothing, when a closed shadow tree takes none
+  mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should move focus to the sheet itself, where a Space presses nothing, from the item of an auto popover, which closes
+  mx-side-sheet change of variant (S8) > should move focus from the page to the modal sheet itself and to no control, and return it there at a close
+firefox | Tests  5 failed | 178 passed | 6 skipped (189)
+  mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should move focus to the sheet itself, where a Space presses nothing, when a closed shadow tree takes none
+  mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should move focus to the sheet itself, where a Space presses nothing, from the item of an auto popover, which closes
+  mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should move focus to the sheet itself, where a Space presses nothing, when a closed shadow tree takes none
+  mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should move focus to the sheet itself, where a Space presses nothing, from the item of an auto popover, which closes
+  mx-side-sheet change of variant (S8) > should move focus from the page to the modal sheet itself and to no control, and return it there at a close
+webkit | Tests  5 failed | 170 passed | 14 skipped (189)
+  mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should move focus to the sheet itself, where a Space presses nothing, when a closed shadow tree takes none
+  mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should move focus to the sheet itself, where a Space presses nothing, from the item of an auto popover, which closes
+  mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should move focus to the sheet itself, where a Space presses nothing, when a closed shadow tree takes none
+  mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should move focus to the sheet itself, where a Space presses nothing, from the item of an auto popover, which closes
+  mx-side-sheet change of variant (S8) > should move focus from the page to the modal sheet itself and to no control, and return it there at a close
+
+## n2: focus left where the native close put it when the element takes none
+chromium | Tests  4 failed | 185 passed (189)
+  mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should move focus to the sheet itself, where a Space presses nothing, when a closed shadow tree takes none
+  mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should move focus to the sheet itself, where a Space presses nothing, from the item of an auto popover, which closes
+  mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should move focus to the sheet itself, where a Space presses nothing, when a closed shadow tree takes none
+  mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should move focus to the sheet itself, where a Space presses nothing, from the item of an auto popover, which closes
+firefox | Tests  4 failed | 179 passed | 6 skipped (189)
+  mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should move focus to the sheet itself, where a Space presses nothing, when a closed shadow tree takes none
+  mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should move focus to the sheet itself, where a Space presses nothing, from the item of an auto popover, which closes
+  mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should move focus to the sheet itself, where a Space presses nothing, when a closed shadow tree takes none
+  mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should move focus to the sheet itself, where a Space presses nothing, from the item of an auto popover, which closes
+webkit | Tests  4 failed | 171 passed | 14 skipped (189)
+  mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should move focus to the sheet itself, where a Space presses nothing, when a closed shadow tree takes none
+  mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should move focus to the sheet itself, where a Space presses nothing, from the item of an auto popover, which closes
+  mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should move focus to the sheet itself, where a Space presses nothing, when a closed shadow tree takes none
+  mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should move focus to the sheet itself, where a Space presses nothing, from the item of an auto popover, which closes
+
+## n3: the page’s focus not moved at a change to modal
+chromium | Tests  1 failed | 188 passed (189)
+  mx-side-sheet change of variant (S8) > should move focus from the page to the modal sheet itself and to no control, and return it there at a close
+firefox | Tests  1 failed | 182 passed | 6 skipped (189)
+  mx-side-sheet change of variant (S8) > should move focus from the page to the modal sheet itself and to no control, and return it there at a close
+webkit | Tests  1 failed | 174 passed | 14 skipped (189)
+  mx-side-sheet change of variant (S8) > should move focus from the page to the modal sheet itself and to no control, and return it there at a close
+
+## n4: the dialog focused at each change
+chromium | Tests  39 failed | 150 passed (189)
+  mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep the caret and the selection of a field that a person types in, mx-text-field
+  mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep the caret and the selection of a field that a person types in, mx-multiline-text-field
+  mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep the caret and the selection of a field that a person types in, textarea
+  mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep the caret and the selection of a field that a person types in, input type="text"
+  mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep the caret and the selection of a field that a person types in, input type="search"
+  mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep the caret and the selection of a field that a person types in, input type="password"
+  mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep the caret and the selection of a field that a person types in, input type="email"
+  mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep the caret and the selection of a field that a person types in, input type="number"
+  mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep the caret and the selection of a field that a person types in, input type="tel"
+  mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep the caret and the selection of a field that a person types in, input type="url"
+  mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep the caret and the selection of a field that a person types in, mx-text-field
+  mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep the caret and the selection of a field that a person types in, mx-multiline-text-field
+  mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep the caret and the selection of a field that a person types in, textarea
+  mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep the caret and the selection of a field that a person types in, input type="text"
+  mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep the caret and the selection of a field that a person types in, input type="search"
+  mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep the caret and the selection of a field that a person types in, input type="password"
+  mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep the caret and the selection of a field that a person types in, input type="email"
+  mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep the caret and the selection of a field that a person types in, input type="number"
+  mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep the caret and the selection of a field that a person types in, input type="tel"
+  mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep the caret and the selection of a field that a person types in, input type="url"
+  mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep focus on the remove button of an input chip
+  mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep focus on the second field of test-fields, reached by Tab from its first
+  mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep focus on the second field of test-delegating-fields, reached by Tab from its first
+  mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep focus and the caret in a closed shadow tree around the sheet
+  mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep focus in a frame whose field a press focused
+  mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep focus on the scroller that Tab reached, where the browser stops at one
+  mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep focus on the scroller that Tab reached, where the browser stops at one
+  mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should focus no other element of the sheet meanwhile
+  mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep focus on the remove button of an input chip
+  mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep focus on the second field of test-fields, reached by Tab from its first
+  mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep focus on the second field of test-delegating-fields, reached by Tab from its first
+  mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep focus and the caret in a closed shadow tree around the sheet
+  mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep focus in a frame whose field a press focused
+  mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should focus no other element of the sheet meanwhile
+  mx-side-sheet change with the page’s dialog open over it (S8, S23) > should keep the caret when the page changes the sheet in the dialog’s close event
+  mx-side-sheet change of variant (S8) > to the modal sheet > should keep the focus, the caret, the scroll position and returnValue, fire nothing and move nothing
+  mx-side-sheet change of variant (S8) > to the standard sheet > should keep the focus, the caret, the scroll position and returnValue, fire nothing and move nothing
+  useDialogLayer: an in-page dialog > a change to the modal dialog > should keep the focus and the caret, draw no motion and fire nothing
+  useDialogLayer: an in-page dialog > a change to the standard dialog > should keep the focus and the caret, draw no motion and fire nothing
+firefox | Tests  39 failed | 144 passed | 6 skipped (189)
+  mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep the caret and the selection of a field that a person types in, mx-text-field
+  mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep the caret and the selection of a field that a person types in, mx-multiline-text-field
+  mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep the caret and the selection of a field that a person types in, textarea
+  mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep the caret and the selection of a field that a person types in, input type="text"
+  mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep the caret and the selection of a field that a person types in, input type="search"
+  mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep the caret and the selection of a field that a person types in, input type="password"
+  mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep the caret and the selection of a field that a person types in, input type="email"
+  mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep the caret and the selection of a field that a person types in, input type="number"
+  mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep the caret and the selection of a field that a person types in, input type="tel"
+  mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep the caret and the selection of a field that a person types in, input type="url"
+  mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep the caret and the selection of a field that a person types in, mx-text-field
+  mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep the caret and the selection of a field that a person types in, mx-multiline-text-field
+  mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep the caret and the selection of a field that a person types in, textarea
+  mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep the caret and the selection of a field that a person types in, input type="text"
+  mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep the caret and the selection of a field that a person types in, input type="search"
+  mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep the caret and the selection of a field that a person types in, input type="password"
+  mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep the caret and the selection of a field that a person types in, input type="email"
+  mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep the caret and the selection of a field that a person types in, input type="number"
+  mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep the caret and the selection of a field that a person types in, input type="tel"
+  mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep the caret and the selection of a field that a person types in, input type="url"
+  mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep focus on the remove button of an input chip
+  mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep focus on the second field of test-fields, reached by Tab from its first
+  mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep focus on the second field of test-delegating-fields, reached by Tab from its first
+  mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep focus and the caret in a closed shadow tree around the sheet
+  mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep focus in a frame whose field a press focused
+  mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep focus on the scroller that Tab reached, where the browser stops at one
+  mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep focus on the scroller that Tab reached, where the browser stops at one
+  mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should focus no other element of the sheet meanwhile
+  mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep focus on the remove button of an input chip
+  mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep focus on the second field of test-fields, reached by Tab from its first
+  mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep focus on the second field of test-delegating-fields, reached by Tab from its first
+  mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep focus and the caret in a closed shadow tree around the sheet
+  mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep focus in a frame whose field a press focused
+  mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should focus no other element of the sheet meanwhile
+  mx-side-sheet change with the page’s dialog open over it (S8, S23) > should keep the caret when the page changes the sheet in the dialog’s close event
+  mx-side-sheet change of variant (S8) > to the modal sheet > should keep the focus, the caret, the scroll position and returnValue, fire nothing and move nothing
+  mx-side-sheet change of variant (S8) > to the standard sheet > should keep the focus, the caret, the scroll position and returnValue, fire nothing and move nothing
+  useDialogLayer: an in-page dialog > a change to the modal dialog > should keep the focus and the caret, draw no motion and fire nothing
+  useDialogLayer: an in-page dialog > a change to the standard dialog > should keep the focus and the caret, draw no motion and fire nothing
+webkit | Tests  37 failed | 138 passed | 14 skipped (189)
+  mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep the caret and the selection of a field that a person types in, mx-text-field
+  mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep the caret and the selection of a field that a person types in, mx-multiline-text-field
+  mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep the caret and the selection of a field that a person types in, textarea
+  mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep the caret and the selection of a field that a person types in, input type="text"
+  mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep the caret and the selection of a field that a person types in, input type="search"
+  mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep the caret and the selection of a field that a person types in, input type="password"
+  mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep the caret and the selection of a field that a person types in, input type="email"
+  mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep the caret and the selection of a field that a person types in, input type="number"
+  mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep the caret and the selection of a field that a person types in, input type="tel"
+  mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep the caret and the selection of a field that a person types in, input type="url"
+  mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep the caret and the selection of a field that a person types in, mx-text-field
+  mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep the caret and the selection of a field that a person types in, mx-multiline-text-field
+  mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep the caret and the selection of a field that a person types in, textarea
+  mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep the caret and the selection of a field that a person types in, input type="text"
+  mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep the caret and the selection of a field that a person types in, input type="search"
+  mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep the caret and the selection of a field that a person types in, input type="password"
+  mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep the caret and the selection of a field that a person types in, input type="email"
+  mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep the caret and the selection of a field that a person types in, input type="number"
+  mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep the caret and the selection of a field that a person types in, input type="tel"
+  mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep the caret and the selection of a field that a person types in, input type="url"
+  mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep focus on the remove button of an input chip
+  mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep focus on the second field of test-fields, reached by Tab from its first
+  mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep focus on the second field of test-delegating-fields, reached by Tab from its first
+  mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep focus and the caret in a closed shadow tree around the sheet
+  mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep focus in a frame whose field a press focused
+  mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should focus no other element of the sheet meanwhile
+  mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep focus on the remove button of an input chip
+  mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep focus on the second field of test-fields, reached by Tab from its first
+  mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep focus on the second field of test-delegating-fields, reached by Tab from its first
+  mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep focus and the caret in a closed shadow tree around the sheet
+  mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep focus in a frame whose field a press focused
+  mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should focus no other element of the sheet meanwhile
+  mx-side-sheet change with the page’s dialog open over it (S8, S23) > should keep the caret when the page changes the sheet in the dialog’s close event
+  mx-side-sheet change of variant (S8) > to the modal sheet > should keep the focus, the caret, the scroll position and returnValue, fire nothing and move nothing
+  mx-side-sheet change of variant (S8) > to the standard sheet > should keep the focus, the caret, the scroll position and returnValue, fire nothing and move nothing
+  useDialogLayer: an in-page dialog > a change to the modal dialog > should keep the focus and the caret, draw no motion and fire nothing
+  useDialogLayer: an in-page dialog > a change to the standard dialog > should keep the focus and the caret, draw no motion and fire nothing
+
+## n5: initial ignored by the element
+chromium | Tests  1 failed | 188 passed (189)
+  mx-side-sheet initial (S11) > should leave focus where it is, and run no animation
+firefox | Tests  1 failed | 182 passed | 6 skipped (189)
+  mx-side-sheet initial (S11) > should leave focus where it is, and run no animation
+webkit | Tests  1 failed | 174 passed | 14 skipped (189)
+  mx-side-sheet initial (S11) > should leave focus where it is, and run no animation
+
+## n6: focusDialog() reads the assigned elements alone
+chromium | Tests  2 failed | 187 passed (189)
+  mx-side-sheet focus (S9) > a modal sheet > should focus the first element that a page’s own element passes on to it
+  mx-side-sheet focus (S9) > a standard sheet > should focus the first element that a page’s own element passes on to it
+firefox | Tests  2 failed | 181 passed | 6 skipped (189)
+  mx-side-sheet focus (S9) > a modal sheet > should focus the first element that a page’s own element passes on to it
+  mx-side-sheet focus (S9) > a standard sheet > should focus the first element that a page’s own element passes on to it
+webkit | Tests  2 failed | 173 passed | 14 skipped (189)
+  mx-side-sheet focus (S9) > a modal sheet > should focus the first element that a page’s own element passes on to it
+  mx-side-sheet focus (S9) > a standard sheet > should focus the first element that a page’s own element passes on to it
+
+## n7: the dialog not inert while it changes
+chromium | Tests  2 failed | 187 passed (189)
+  mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should focus no other element of the sheet meanwhile
+  mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should focus no other element of the sheet meanwhile
+firefox | Tests  2 failed | 181 passed | 6 skipped (189)
+  mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should focus no other element of the sheet meanwhile
+  mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should focus no other element of the sheet meanwhile
+webkit | Tests  2 failed | 173 passed | 14 skipped (189)
+  mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should focus no other element of the sheet meanwhile
+  mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should focus no other element of the sheet meanwhile

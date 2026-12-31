@@ -54,8 +54,12 @@ export function useSelection(
       active.set(null);
     }
 
+    // The active option can go to another select and return before this runs.
     for (const option of options.get()) {
-      options.giveTo(option, { selected: option === selected });
+      options.giveTo(option, {
+        selected: option === selected,
+        active: option === active.active,
+      });
     }
 
     field.textContent = selected ? getLabel(selected) : '';

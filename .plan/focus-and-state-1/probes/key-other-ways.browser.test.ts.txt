@@ -1,0 +1,15 @@
+import { it } from 'vitest';
+import { server, userEvent } from 'vitest/browser';
+import '../src/tooltip/rich-tooltip.ts';
+import { frameAndTask } from './tooltip/tooltip.fixtures.ts';
+for (const how of ['capture listener on the document', 'close() in keydown, no click', 'passive keydown listener']) it(how, async () => {
+  document.body.innerHTML = '<form><mx-rich-tooltip><button type="submit">b</button><span slot="supporting-text">T</span><div slot="action" role="button" tabindex="0">Go</div></mx-rich-tooltip></form>';
+  const t = document.querySelector('mx-rich-tooltip')! as any, a = t.querySelector('div')!, b = t.querySelector('button')!;
+  let n = 0; b.addEventListener('click', () => n++); document.querySelector('form')!.addEventListener('submit', (e) => e.preventDefault());
+  const c = new AbortController();
+  if (how.startsWith('capture')) document.addEventListener('keydown', () => a.click(), { capture: true, signal: c.signal });
+  else if (how.startsWith('close')) a.addEventListener('keydown', () => t.close());
+  else a.addEventListener('keydown', () => a.click(), { passive: true });
+  t.show(); await frameAndTask(); a.focus(); await userEvent.keyboard('{Enter}'); await frameAndTask(); await frameAndTask(); c.abort();
+  console.log('PROBE ' + server.browser + ' ' + how + ' | anchorClicks ' + n);
+});

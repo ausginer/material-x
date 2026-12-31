@@ -1,5 +1,8 @@
 import css from '../../../core/styles/field/outlined.styles.css';
-import { renderTextFieldStylesInOrder } from '../../../core/styles/field/utils.ts';
+import {
+  renderRaisedOutlinedLabel,
+  renderTextFieldStylesInOrder,
+} from '../../../core/styles/field/utils.ts';
 import {
   outlinedDisabledTokens,
   outlinedErrorTokens,
@@ -12,6 +15,12 @@ const tokens = renderTextFieldStylesInOrder([
   outlinedDisabledTokens,
 ]);
 
-const styles: string = [tokens, css].join('\n\n');
+const populated = ':host([outlined]:state(populated))';
+
+const styles: string = [
+  tokens,
+  css,
+  renderRaisedOutlinedLabel(populated, populated),
+].join('\n\n');
 
 export default styles;

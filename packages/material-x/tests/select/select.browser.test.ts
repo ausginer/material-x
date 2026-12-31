@@ -223,6 +223,42 @@ afterEach(async () => {
   window.scrollTo(0, 0);
 });
 
+describe('mx-select whose menu a dialog closes (#1169)', () => {
+  it.each([
+    ['showModal', 'at once', async () => {}],
+    ['showModal', 'after a frame', nextPaint],
+    ['show', 'at once', async () => {}],
+    ['show', 'after a frame', nextPaint],
+  ] as const)(
+    'should say that its menu is closed under and after a dialog of %s(), %s, and open on a press then',
+    async (method, _, wait) => {
+      const select = createSelect();
+      const dialog = document.createElement('dialog');
+      // Away from the field, which `show()` leaves open to a press.
+      dialog.style.cssText = 'inset: auto 0 0 auto; margin: 0';
+      dialog.innerHTML = '<button>OK</button>';
+      document.body.append(dialog);
+      await press(fieldOf(select));
+
+      expect(readMenuState(select)).toEqual(openStateOf(select));
+
+      await wait();
+      dialog[method]();
+
+      await expect.poll(() => readMenuState(select)).toEqual(CLOSED);
+
+      dialog.close();
+      await nextPaint();
+
+      expect(readMenuState(select)).toEqual(CLOSED);
+
+      await press(fieldOf(select));
+
+      expect(readMenuState(select)).toEqual(openStateOf(select));
+    },
+  );
+});
+
 describe('mx-select value', () => {
   it('should show the label of the option whose value it has', () => {
     const select = createSelect({ value: 'Banana' });
@@ -801,6 +837,57 @@ describe('mx-select keyboard while open', () => {
     await userEvent.keyboard('{Escape}');
 
     expect([isOpen(select), dialog.open]).toEqual([false, true]);
+  });
+});
+
+/** Cancels each `keydown` before it reaches the select, as a page does. */
+function cancelKeys(select: Select, options?: AddEventListenerOptions): void {
+  select.addEventListener('keydown', (event) => event.preventDefault(), {
+    ...options,
+    capture: true,
+  });
+}
+
+describe('mx-select at a canceled key (#1310)', () => {
+  it.each(['{Enter}', ' ', '{ArrowDown}', 'c'])(
+    'should stay closed on %s',
+    async (key) => {
+      const select = createSelect({ value: 'Banana' });
+      cancelKeys(select);
+
+      await focusAndOpen(select, key);
+
+      expect(isOpen(select)).toBe(false);
+    },
+  );
+
+  it.each(['{Enter}', ' ', '{ArrowDown}', 'd', TAB])(
+    'should stay open with the same option active and choose nothing on %s',
+    async (key) => {
+      const select = createSelect({ value: 'Banana' });
+      const events = recordChoices();
+      await focusAndOpen(select);
+      await userEvent.keyboard('{ArrowDown}');
+      cancelKeys(select);
+
+      await userEvent.keyboard(key);
+
+      expect([isOpen(select), activeOf(select), events]).toEqual([
+        true,
+        optionNamed(select, 'Cherry'),
+        [],
+      ]);
+    },
+  );
+
+  it('should leave a canceled character out of the typed text', async () => {
+    const select = createSelect({ value: 'Apple' });
+    await focusAndOpen(select);
+    cancelKeys(select, { once: true });
+
+    await userEvent.keyboard('cd');
+
+    expect(activeOf(select)).toBe(optionNamed(select, 'Date'));
   });
 });
 

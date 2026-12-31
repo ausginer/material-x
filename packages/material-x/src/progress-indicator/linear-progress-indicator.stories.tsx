@@ -4,7 +4,7 @@ import css from '../story.module.css';
 import './linear-progress-indicator.ts';
 
 const meta: Meta = {
-  title: 'Linear progress indicator',
+  title: 'Communication/Progress indicator/Linear',
   decorators: [
     (Component: () => JSX.Element): JSX.Element => (
       <div className={css['layout']}>

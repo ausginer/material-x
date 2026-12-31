@@ -1,0 +1,371 @@
+A closed tooltip or menu that keeps its content focusable, unseen, until the focus comes back from a dialog:
+readings by the architect, 2026-12-28, for #1170, #1203, repo:RD-155 and repo:RD-263
+
+In Playwright's Chromium (C), Firefox (F) and WebKit (W) on Linux, one engine at a time.
+  form   7773e6b64 with probes/kept-focus.patch.txt. No focus moves at a click, and no key is kept or stopped.
+  main   7773e6b64 without the call of useActionClickFocus in rich-tooltip.ts, and with useItemClickFocus moving no
+         focus, as on main
+  head   7773e6b64, from .plan/reviews/focus-and-state-1/checks/recheck-2-readings.txt
+Each change was made alone and restored. The configuration is
+.plan/reviews/focus-and-state-1/probes/recheck-config.ts.txt.
+
+# 1. After a dialog, the focus is on the tooltip's anchor (T) or on the element that opened the menu (M)
+(probes/kept-focus-dialog.browser.test.ts.txt)
+
+"when" is the time at which the click listener opens it: -1 in the listener itself, else in a task after that many ms.
+"popover" is a popover of the page that focuses a button in it. The cases differ in the key or the press, in Escape or
+close(), in the anchor (button, mx-button, mx-text-field), and for showModal in the action too: a button, a page's own
+div, mx-button, a button inside a div, and a link in the supporting-text slot. The numbers are cases with the focus
+there / cases, for C F W.
+
+T showModal when -1                form 20/20 20/20 20/20   main 0/20 0/20 0/20
+T showModal when 0                 form 20/20 20/20 20/20   main 0/20 0/20 0/20
+T showModal when 20                form 20/20 20/20 20/20   main 0/20 0/20 0/20
+T mx-dialog when -1                form 8/8 8/8 8/8   main 0/8 0/8 0/8
+T mx-dialog when 0                 form 8/8 8/8 8/8   main 0/8 0/8 0/8
+T mx-dialog when 20                form 8/8 8/8 8/8   main 0/8 0/8 0/8
+T popover when -1                  form 8/8 8/8 8/8   main 8/8 8/8 8/8
+T popover when 0                   form 8/8 8/8 8/8   main 8/8 8/8 8/8
+T popover when 20                  form 8/8 8/8 8/8   main 8/8 8/8 8/8
+M showModal when -1                form 6/6 6/6 6/6   main 0/6 0/6 0/6
+M showModal when -1 canceled       form 6/6 6/6 6/6   main 0/6 0/6 0/6
+M showModal when 0                 form 6/6 6/6 6/6   main 0/6 0/6 0/6
+M showModal when 0 canceled        form 6/6 6/6 6/6   main 0/6 0/6 0/6
+M showModal when 20                form 6/6 6/6 6/6   main 6/6 6/6 6/6
+M showModal when 20 canceled       form 6/6 6/6 6/6   main 0/6 0/6 0/6
+M mx-dialog when -1                form 6/6 6/6 6/6   main 0/6 0/6 0/6
+M mx-dialog when -1 canceled       form 6/6 6/6 6/6   main 0/6 0/6 0/6
+M mx-dialog when 0                 form 6/6 6/6 6/6   main 0/6 0/6 0/6
+M mx-dialog when 0 canceled        form 6/6 6/6 6/6   main 0/6 0/6 0/6
+M mx-dialog when 20                form 6/6 6/6 6/6   main 6/6 6/6 6/6
+M mx-dialog when 20 canceled       form 6/6 6/6 6/6   main 0/6 0/6 0/6
+M popover when -1                  form 6/6 6/6 6/6   main 0/6 0/6 0/6
+M popover when -1 canceled         form 6/6 6/6 6/6   main 0/6 0/6 0/6
+M popover when 0                   form 6/6 6/6 6/6   main 0/6 0/6 0/6
+M popover when 0 canceled          form 6/6 6/6 6/6   main 0/6 0/6 0/6
+M popover when 20                  form 6/6 6/6 6/6   main 6/6 6/6 6/6
+M popover when 20 canceled         form 6/6 6/6 6/6   main 0/6 0/6 0/6
+all                                form 216/216 216/216 216/216   main 42/216 42/216 42/216
+
+In each case of the form, the click listener found the focus on the action or the item.
+
+# 2. When the focus doesn't come back by itself (the same probe, X)
+
+"width" is the action's or the item's box after that, "during" while the dialog was open, "order" the stops of Tab from
+the first button, and "scroll" the size by which the page scrolls.
+
+form
+X tooltip, the dialog is removed
+  C: {"at":"body","during":27,"width":27,"order":["button#b","button#a","button#after","body"],"later":34,"scroll":[0,48]}
+  F: {"at":"body","during":22,"width":22,"order":["button#b","button#a","button#after","body"],"later":28,"scroll":[0,48]}
+  W: {"at":"body","during":28,"width":28,"order":["button#b","button#a","button#after","body"],"later":36,"scroll":[0,48]}
+X tooltip, the page focuses another element
+  C: {"at":"button#before","during":27,"width":34,"order":["button#b","button#a","button#after","body"],"later":34,"scroll":[0,48]}
+  F: {"at":"button#before","during":22,"width":28,"order":["button#b","button#a","button#after","button#after"],"later":28,"scroll":[0,48]}
+  W: {"at":"button#before","during":28,"width":35,"order":["button#b","button#a","button#after","body"],"later":35,"scroll":[0,48]}
+X tooltip, Escape on the popup, no dialog
+  C: {"at":"button#b","during":0,"width":0,"order":["button#b","button#a","button#after","body"],"later":34,"scroll":[0,48]}
+  F: {"at":"button#b","during":0,"width":0,"order":["button#b","button#a","button#after","body"],"later":28,"scroll":[0,48]}
+  W: {"at":"button#b","during":0,"width":0,"order":["button#b","button#a","button#after","body"],"later":36,"scroll":[0,48]}
+X tooltip, anchor removed
+  C: {"at":"body","during":27,"width":0,"order":["button#after","body","button#before","button#after"],"later":0,"scroll":[0,48]}
+  F: {"at":"body","during":22,"width":0,"order":["button#after","button#after","body","button#before"],"later":0,"scroll":[0,48]}
+  W: {"at":"body","during":28,"width":0,"order":["button#after","body","button#before","button#after"],"later":0,"scroll":[0,48]}
+X menu, the dialog is removed
+  C: {"at":"body","during":57,"width":57,"order":["button#b","button#after","button#before","button#b"],"later":57,"scroll":[0,48]}
+  F: {"at":"body","during":57,"width":57,"order":["button#b","button#after","button#after","body"],"later":57,"scroll":[0,48]}
+  W: {"at":"body","during":57,"width":57,"order":["button#b","button#after","body","button#before"],"later":57,"scroll":[0,48]}
+X menu, the page focuses another element
+  CW: {"at":"button#before","during":57,"width":0,"order":["button#b","button#after","body","button#before"],"later":0,"scroll":[0,48]}
+  F: {"at":"button#before","during":57,"width":0,"order":["button#b","button#after","button#after","body"],"later":0,"scroll":[0,48]}
+X menu, Escape on the popup, no dialog
+  CW: {"at":"button#b","during":0,"width":0,"order":["button#b","button#after","body","button#before"],"later":0,"scroll":[0,48]}
+  F: {"at":"button#b","during":0,"width":0,"order":["button#b","button#after","button#after","body"],"later":0,"scroll":[0,48]}
+X menu, anchor removed
+  CW: {"at":"body","during":57,"width":0,"order":["button#after","body","button#before","button#after"],"later":0,"scroll":[0,48]}
+  F: {"at":"body","during":57,"width":0,"order":["button#after","button#after","body","button#before"],"later":0,"scroll":[0,48]}
+
+main
+X tooltip, the dialog is removed
+  C: {"at":"body","during":0,"width":0,"order":["button#b","button#a","button#after","body"],"later":34,"scroll":[0,48]}
+  F: {"at":"body","during":0,"width":0,"order":["button#b","button#a","button#after","body"],"later":28,"scroll":[0,48]}
+  W: {"at":"body","during":0,"width":0,"order":["button#b","button#a","button#after","body"],"later":36,"scroll":[0,48]}
+X tooltip, the page focuses another element
+  C: {"at":"button#before","during":0,"width":0,"order":["button#b","button#a","button#after","body"],"later":34,"scroll":[0,48]}
+  F: {"at":"button#before","during":0,"width":0,"order":["button#b","button#a","button#after","button#after"],"later":28,"scroll":[0,48]}
+  W: {"at":"button#before","during":0,"width":0,"order":["button#b","button#a","button#after","body"],"later":36,"scroll":[0,48]}
+X tooltip, Escape on the popup, no dialog
+  C: {"at":"button#b","during":0,"width":0,"order":["button#b","button#a","button#after","body"],"later":34,"scroll":[0,48]}
+  F: {"at":"button#b","during":0,"width":0,"order":["button#b","button#a","button#after","body"],"later":28,"scroll":[0,48]}
+  W: {"at":"button#b","during":0,"width":0,"order":["button#b","button#a","button#after","body"],"later":36,"scroll":[0,48]}
+X tooltip, anchor removed
+  C: {"at":"body","during":0,"width":0,"order":["button#after","button#before","button#after","body"],"later":0,"scroll":[0,48]}
+  F: {"at":"body","during":0,"width":0,"order":["button#after","button#after","body","button#before"],"later":0,"scroll":[0,48]}
+  W: {"at":"body","during":0,"width":0,"order":["button#after","body","button#before","button#after"],"later":0,"scroll":[0,48]}
+X menu, the dialog is removed
+  CW: {"at":"body","during":0,"width":0,"order":["button#b","button#after","body","button#before"],"later":0,"scroll":[0,48]}
+  F: {"at":"body","during":0,"width":0,"order":["button#b","button#after","button#after","body"],"later":0,"scroll":[0,48]}
+X menu, the page focuses another element
+  CW: {"at":"button#before","during":0,"width":0,"order":["button#b","button#after","body","button#before"],"later":0,"scroll":[0,48]}
+  F: {"at":"button#before","during":0,"width":0,"order":["button#b","button#after","button#after","body"],"later":0,"scroll":[0,48]}
+X menu, Escape on the popup, no dialog
+  CW: {"at":"button#b","during":0,"width":0,"order":["button#b","button#after","body","button#before"],"later":0,"scroll":[0,48]}
+  F: {"at":"button#b","during":0,"width":0,"order":["button#b","button#after","button#after","body"],"later":0,"scroll":[0,48]}
+X menu, anchor removed
+  C: {"at":"body","during":0,"width":0,"order":["button#after","button#before","button#after","body"],"later":0,"scroll":[0,48]}
+  F: {"at":"body","during":0,"width":0,"order":["button#after","button#after","body","button#before"],"later":0,"scroll":[0,48]}
+  W: {"at":"body","during":0,"width":0,"order":["button#after","body","button#before","button#after"],"later":0,"scroll":[0,48]}
+
+# 3. The reviewer's cases of proof-6 to proof-8 (.plan/reviews/focus-and-state-1/probes/recheck-2-*.txt)
+
+form, tooltip: N1, no key, click or submit at the anchor: 36/36 36/36 36/36
+form, tooltip: N2, the text of the anchor stays and it isn't clicked: 56/56 56/56 56/56
+form, menu: P1 with the menu open, no key, click or submit at the opener: 54/54 54/54 54/54
+form, tooltip: N4, the action focuses the anchor. Where main loses the x, its task runs after the key.
+N4 itself, then x | action button, anchor input, busy 0
+  CFW: {"actions":1,"anchor":0,"submits":0,"seen":7,"value":"abxyc","open":true,"act":"input#b"}
+N4 itself, then x | action button, anchor input, busy 150
+  CFW: {"actions":1,"anchor":0,"submits":0,"seen":7,"value":"abxyc","open":true,"act":"input#b"}
+N4 itself, then x | action button, anchor mx-text-field, busy 0
+  C: {"actions":1,"anchor":0,"submits":0,"seen":7,"value":"xy","open":true,"act":"mx-text-field#b"}
+  FW: {"actions":1,"anchor":0,"submits":0,"seen":7,"value":"abcxy","open":true,"act":"mx-text-field#b"}
+N4 itself, then x | action button, anchor mx-text-field, busy 150
+  C: {"actions":1,"anchor":0,"submits":0,"seen":7,"value":"xy","open":true,"act":"mx-text-field#b"}
+  FW: {"actions":1,"anchor":0,"submits":0,"seen":7,"value":"abcxy","open":true,"act":"mx-text-field#b"}
+N4 in a task, then x | action button, anchor input, busy 0
+  CFW: {"actions":1,"anchor":0,"submits":0,"seen":7,"value":"abxyc","open":true,"act":"input#b"}
+N4 in a task, then x | action button, anchor input, busy 150
+  C: {"actions":1,"anchor":0,"submits":0,"seen":3,"value":"abyc","open":true,"act":"input#b"}
+  F: {"actions":1,"anchor":0,"submits":0,"seen":7,"value":"abxyc","open":true,"act":"input#b"}
+  W: {"actions":1,"anchor":0,"submits":0,"seen":4,"value":"abyc","open":true,"act":"input#b"}
+N4 in a task, then x | action button, anchor mx-text-field, busy 0
+  C: {"actions":1,"anchor":0,"submits":0,"seen":7,"value":"xy","open":true,"act":"mx-text-field#b"}
+  FW: {"actions":1,"anchor":0,"submits":0,"seen":7,"value":"abcxy","open":true,"act":"mx-text-field#b"}
+N4 in a task, then x | action button, anchor mx-text-field, busy 150
+  C: {"actions":1,"anchor":0,"submits":0,"seen":3,"value":"y","open":true,"act":"mx-text-field#b"}
+  F: {"actions":1,"anchor":0,"submits":0,"seen":7,"value":"abcxy","open":true,"act":"mx-text-field#b"}
+  W: {"actions":1,"anchor":0,"submits":0,"seen":6,"value":"abcxy","open":true,"act":"mx-text-field#b"}
+form, menu: P1 and P2, 64 cases for each engine: the same reading as on main in every one (64/64 64/64 64/64). In P2 the opener that the
+item's listener focuses keeps the focus. After a click that closes the menu, a held key acts at the opener, as on main:
+P1 Enter held, busy 50, stopped above the menu
+  CFW: {"items":1,"opener":15,"submits":15,"openerKeys":15,"open":false,"act":"button#b"}
+P1 Space held, busy 50, stopped above the menu
+  CFW: {"items":1,"opener":1,"submits":1,"openerKeys":15,"open":false,"act":"button#b"}
+P1 Enter held, busy 0, stopped above the menu
+  CFW: {"items":1,"opener":15,"submits":15,"openerKeys":15,"open":false,"act":"button#b"}
+P1 Enter held, busy 50, stopped above the menu, items passed on
+  CFW: {"items":1,"opener":0,"submits":0,"openerKeys":0,"open":false,"act":"body"}
+P1 Space held, busy 50, stopped above the menu, items passed on
+  CFW: {"items":1,"opener":0,"submits":0,"openerKeys":0,"open":false,"act":"body"}
+P1 Enter held, busy 0, stopped above the menu, items passed on
+  CFW: {"items":1,"opener":0,"submits":0,"openerKeys":0,"open":false,"act":"body"}
+P2 itself, by Enter
+  CFW: {"open":true,"act":"input#b"}
+P2 itself, by press
+  CFW: {"open":true,"act":"input#b"}
+P2 in a task, by Enter
+  CFW: {"open":true,"act":"input#b"}
+P2 in a task, by press
+  CFW: {"open":true,"act":"input#b"}
+
+# 4. Other cases (probes/kept-focus-cases.browser.test.ts.txt)
+
+form
+E1 a field of the menu has the focus, Escape
+  CFW: {"up":true,"act":"button#b"}
+E1 a field of the menu has the focus, close()
+  CFW: {"up":true,"act":"button#b"}
+E2 the same, canceled, no dialog
+  CFW: {"act":"input#f","open":true}
+E3 Enter held on the button that closes the dialog, plain button
+  CFW: {"opener":15,"submits":15,"closes":1,"act":"button#b"}
+E3 Enter held on the button that closes the dialog, tooltip
+  CFW: {"opener":15,"submits":15,"closes":1,"act":"button#b"}
+E3 Enter held on the button that closes the dialog, menu
+  CFW: {"opener":15,"submits":15,"closes":1,"act":"button#b"}
+E4 twice, and moved while the dialog is open the second time, tooltip
+  CFW: [[true,["block","0","none"],"button#b"],[true,["block","0","none"],"button#b"]]
+E4 twice, and moved while the dialog is open the second time, menu
+  CFW: [[true,["flex","0","none"],"button#b"],[true,["flex","0","none"],"button#b"]]
+E5 a press on an action that takes no focus, or on an item, tooltip persistent
+  CFW: {"act":"body"}
+E5 a press on an action that takes no focus, or on an item, tooltip 
+  CFW: {"act":"body"}
+E5 a press on an action that takes no focus, or on an item, menu persistent
+  CFW: {"act":"button#b"}
+E5 a press on an action that takes no focus, or on an item, menu 
+  CFW: {"act":"button#b"}
+
+main
+E1 a field of the menu has the focus, Escape
+  CFW: {"up":true,"act":"body"}
+E1 a field of the menu has the focus, close()
+  CFW: {"up":true,"act":"body"}
+E2 the same, canceled, no dialog
+  CFW: {"act":"input#f","open":true}
+E3 Enter held on the button that closes the dialog, plain button
+  CFW: {"opener":15,"submits":15,"closes":1,"act":"button#b"}
+E3 Enter held on the button that closes the dialog, tooltip
+  CFW: {"opener":0,"submits":0,"closes":1,"act":"body"}
+E3 Enter held on the button that closes the dialog, menu
+  CFW: {"opener":0,"submits":0,"closes":1,"act":"body"}
+E4 twice, and moved while the dialog is open the second time, tooltip
+  C: [[true,["block","0","auto"],"body"],[true,["block","0","auto"],"body"]]
+  FW: [[true,["none","0","auto"],"body"],[true,["none","0","auto"],"body"]]
+E4 twice, and moved while the dialog is open the second time, menu
+  C: [[true,["flex","0","auto"],"body"],[true,["flex","0","auto"],"body"]]
+  FW: [[true,["none","0","auto"],"body"],[true,["none","0","auto"],"body"]]
+E5 a press on an action that takes no focus, or on an item, tooltip persistent
+  CFW: {"act":"body"}
+E5 a press on an action that takes no focus, or on an item, tooltip 
+  CFW: {"act":"body"}
+E5 a press on an action that takes no focus, or on an item, menu persistent
+  CFW: {"act":"body"}
+E5 a press on an action that takes no focus, or on an item, menu 
+  CFW: {"act":"body"}
+
+# 5. A closed part holds no focus (probes/kept-focus-closed.browser.test.ts.txt)
+
+"clicksAfter" counts the clicks of the action or the item at an Enter after the close. The form differs from main only
+after a dialog. A first form, without the look at the focus at the menu's toggle, left it on the item of a closed menu
+when a page's own element passed the items on, and a held Enter clicked that item 15 more times. main loses the focus
+at Escape in such a menu, and the form leaves that as it is.
+
+form
+S menu, opener button, Escape
+  CFW: {"open":false,"act":"button#b","clicksAfter":0}
+S menu, opener button, Enter
+  CFW: {"open":false,"act":"button#b","clicksAfter":0}
+S menu, opener button, dialog
+  CFW: {"open":false,"act":"button#b","clicksAfter":0}
+S menu, opener button, outside
+  CFW: {"open":false,"act":"body","clicksAfter":0}
+S menu, opener disabled by then, Escape
+  CFW: {"open":false,"act":"body","clicksAfter":0}
+S menu, opener disabled by then, Enter
+  CFW: {"open":false,"act":"body","clicksAfter":0}
+S menu, opener disabled by then, dialog
+  CFW: {"open":false,"act":"body","clicksAfter":0}
+S menu, opener disabled by then, outside
+  CFW: {"open":false,"act":"body","clicksAfter":0}
+S menu, opener none, Escape
+  CFW: {"open":false,"act":"body","clicksAfter":0}
+S menu, opener none, Enter
+  CFW: {"open":false,"act":"body","clicksAfter":0}
+S menu, opener none, dialog
+  CFW: {"open":false,"act":"body","clicksAfter":0}
+S menu, opener none, outside
+  CFW: {"open":false,"act":"body","clicksAfter":0}
+S menu passed on, opener button, Escape
+  CFW: {"open":false,"act":"body","clicksAfter":0}
+S menu passed on, opener button, Enter
+  CFW: {"open":false,"act":"body","clicksAfter":0}
+S menu passed on, opener button, dialog
+  CFW: {"open":false,"act":"button#b","clicksAfter":0}
+S menu passed on, opener button, outside
+  CFW: {"open":false,"act":"body","clicksAfter":0}
+S menu passed on, opener disabled by then, Escape
+  CFW: {"open":false,"act":"body","clicksAfter":0}
+S menu passed on, opener disabled by then, Enter
+  CFW: {"open":false,"act":"body","clicksAfter":0}
+S menu passed on, opener disabled by then, dialog
+  CFW: {"open":false,"act":"body","clicksAfter":0}
+S menu passed on, opener disabled by then, outside
+  CFW: {"open":false,"act":"body","clicksAfter":0}
+S menu passed on, opener none, Escape
+  CFW: {"open":false,"act":"body","clicksAfter":0}
+S menu passed on, opener none, Enter
+  CFW: {"open":false,"act":"body","clicksAfter":0}
+S menu passed on, opener none, dialog
+  CFW: {"open":false,"act":"body","clicksAfter":0}
+S menu passed on, opener none, outside
+  CFW: {"open":false,"act":"body","clicksAfter":0}
+S tooltip , anchor butt, Escape
+  CFW: {"open":false,"act":"button#b","clicksAfter":0}
+S tooltip , anchor butt, close()
+  CFW: {"open":false,"act":"button#b","clicksAfter":0}
+S tooltip , anchor butt, dialog
+  CFW: {"open":true,"act":"button#b","clicksAfter":0}
+S tooltip persistent, anchor butt, Escape
+  CFW: {"open":false,"act":"button#b","clicksAfter":0}
+S tooltip persistent, anchor butt, close()
+  CFW: {"open":false,"act":"button#b","clicksAfter":0}
+S tooltip persistent, anchor butt, dialog
+  CFW: {"open":false,"act":"button#b","clicksAfter":0}
+S tooltip , anchor span, Escape
+  CFW: {"open":false,"act":"body","clicksAfter":0}
+S tooltip , anchor span, close()
+  CFW: {"open":false,"act":"body","clicksAfter":0}
+S tooltip , anchor span, dialog
+  CFW: {"open":false,"act":"body","clicksAfter":0}
+S tooltip persistent, anchor span, Escape
+  CFW: {"open":false,"act":"body","clicksAfter":0}
+S tooltip persistent, anchor span, close()
+  CFW: {"open":false,"act":"body","clicksAfter":0}
+S tooltip persistent, anchor span, dialog
+  CFW: {"open":false,"act":"body","clicksAfter":0}
+
+main, where it differs
+S menu, opener button, dialog
+  CFW: {"open":false,"act":"body","clicksAfter":0}
+S menu passed on, opener button, dialog
+  CFW: {"open":false,"act":"body","clicksAfter":0}
+S tooltip , anchor butt, dialog
+  CFW: {"open":false,"act":"body","clicksAfter":0}
+S tooltip persistent, anchor butt, dialog
+  CFW: {"open":false,"act":"body","clicksAfter":0}
+
+# 6. A dialog that a script opens with no click (probes/kept-focus-script.browser.test.ts.txt)
+
+form
+D tooltip, link in the subhead
+  CFW: {"openDuring":false,"act":"button#b"}
+D tooltip, action
+  CFW: {"openDuring":false,"act":"button#b"}
+D menu
+  CFW: {"openDuring":false,"act":"button#b"}
+D menu, popover=manual
+  CFW: {"openDuring":true,"act":"mx-menu-item#a"}
+D menu, cleared by close and opened with nothing focused
+  CFW: {"openDuring":false,"act":"body"}
+
+main
+D tooltip, link in the subhead
+  CFW: {"openDuring":false,"act":"body"}
+D tooltip, action
+  CFW: {"openDuring":false,"act":"body"}
+D menu
+  CFW: {"openDuring":false,"act":"body"}
+D menu, popover=manual
+  CFW: {"openDuring":true,"act":"mx-menu-item#a"}
+D menu, cleared by close and opened with nothing focused
+  CFW: {"openDuring":false,"act":"body"}
+
+# 7. The suites with the form (tests/tooltip, tests/menu, tests/select, tests/dialog, projects browser and spec)
+
+== keep, chromium suite
+Tests  15 failed | 1309 passed | 8 skipped (1332)
+== keep, firefox suite
+Tests  15 failed | 1211 passed | 11 expected fail | 95 skipped (1332)
+== keep, webkit suite
+Tests  15 failed | 1209 passed | 2 expected fail | 106 skipped (1332)
+
+The menu's part of the form got its last change after this run. With it, tests/menu and tests/select have the same two
+failing rows of the menu in the three engines, and parts 1 (the menu), 3 and 4 were read again with the same results.
+
+The 15 rows are the same in the three engines, and all are rows of #1170:
+  x should have focus on the action again when its click leaves the tooltip open
+  x should have focus on the anchor once a dialog has closed that a press on an action that takes no focus opened
+  x should have focus on a button inside an element in the action slot again when its click leaves the tooltip open
+  x should not click a submit button that is the anchor at Enter on a page's own action whose click closes the tooltip
+  x should not click a submit button that is the anchor at a repeat of the Enter on the action
+  x should not click a submit button that is the anchor at a second Enter right after the first on the action
+  x should not run the keydown listener of a page's own anchor at a repeat of the Enter that clicked the action
+  x should have focus on the item, with the menu open, after a click on which a listener called preventDefault()
+  x should have focus on the item, with the menu open, after a click on which a listener called stopPropagation()
+  x should have focus on the anchor in the click of its action by Enter
+  x should have focus on the anchor in the click of its action by a press, which gives it no focus
+  x should have focus on its action again after a press that gives it none
+  x should have focus on the anchor in the click of its action by Enter
+  x should have focus on the anchor in the click of its action by a press, which gives it no focus
+  x should have focus on its action again after a press that gives it none

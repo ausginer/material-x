@@ -1,0 +1,68 @@
+import { expect, it } from 'vitest';
+import { commands } from 'vitest/browser';
+import '../src/tooltip/tooltip.ts';
+import '../src/tooltip/rich-tooltip.ts';
+import '../src/text-field/text-field.ts';
+import { nextFrame } from './browser.ts';
+const out: string[] = [];
+let seed = 1;
+const rnd = (n: number) => { seed = (seed * 48271) % 2147483647; return seed % n; };
+const MARK = 'data-mx-described';
+const inTrees = (a: Element, e: Element) => { const t = e.getRootNode(); let r: Node = a.getRootNode(); for (;;) { if (r === t) return true; if (!(r instanceof ShadowRoot)) return false; r = r.host.getRootNode(); } };
+
+it('tooltip fuzz', { timeout: 550000 }, async () => {
+  let n = 0; let bad = 0;
+  for (let run = 0; run < 60; run += 1) {
+    seed = 77 + run * 911;
+    document.body.innerHTML = '';
+    const tag = run % 2 ? 'mx-rich-tooltip' : 'mx-tooltip';
+    // Two wrappers and a plain place, between which the tooltip moves.
+    const wrappers = [0, 1].map((k) => { const w = document.createElement('div'); w.attachShadow({ mode: 'open' }); w.id = 'w' + k; document.body.append(w); return w; });
+    const outer = document.createElement('div'); outer.attachShadow({ mode: 'open' }); document.body.append(outer);
+    outer.innerHTML = '<button id="obtn">o</button><span id="otext" slot="supporting-text">o</span>';
+    const mid = document.createElement('div'); mid.attachShadow({ mode: 'open' }); mid.innerHTML = '<slot></slot><slot name="supporting-text" slot="supporting-text"></slot><span slot="supporting-text">mid</span>';
+    outer.shadowRoot!.append(mid);
+    const loose = document.createElement('div');
+    const places: ParentNode[] = [wrappers[0]!.shadowRoot!, wrappers[1]!.shadowRoot!, mid.shadowRoot!, document.body, loose];
+    const tip = document.createElement(tag);
+    tip.innerHTML = '<slot></slot><slot name="supporting-text" slot="supporting-text"></slot>' + (run % 3 === 0 ? '<span slot="supporting-text">own</span>' : '');
+    places[run % 5]!.append(tip);
+    let id = 0;
+    const trace: string[] = [];
+    const anchorSlot = tip.shadowRoot!.querySelector('slot:not([name])') as HTMLSlotElement;
+    const textSlots = [...tip.shadowRoot!.querySelectorAll('slot[name="subhead"],slot[name="supporting-text"]')] as HTMLSlotElement[];
+    const all = () => { const r: Element[] = []; const walk = (root: ParentNode) => { for (const e of root.querySelectorAll('*')) { r.push(e); if (e.shadowRoot && !e.localName.startsWith('mx-')) walk(e.shadowRoot); } }; walk(document); walk(loose); return [...new Set(r)]; };
+    for (let step = 0; step < 16; step += 1) {
+      for (let k = 0, m = 1 + rnd(2); k < m; k += 1) {
+        const w = wrappers[rnd(2)]!;
+        const op = rnd(9);
+        trace.push(String(op));
+        if (op === 0) w.insertAdjacentHTML('beforeend', '<button id="b' + (id += 1) + '">b</button>');
+        else if (op === 1) w.insertAdjacentHTML('afterbegin', '<button id="b' + (id += 1) + '">b</button>');
+        else if (op === 2) w.insertAdjacentHTML('beforeend', '<span id="t' + (id += 1) + '" slot="supporting-text">t</span>');
+        else if (op === 3 && w.firstElementChild) w.firstElementChild.remove();
+        else if (op === 4 && w.lastElementChild) w.lastElementChild.remove();
+        else if (op === 5 || op === 6) places[rnd(5)]!.append(tip);
+        else if (op === 7) { const own = tip.querySelector('span'); if (own) own.remove(); else tip.insertAdjacentHTML('beforeend', '<span slot="supporting-text">own</span>'); }
+        else if (op === 8) { const own = tip.querySelector('button'); if (own) own.remove(); else tip.insertAdjacentHTML('afterbegin', '<button id="own">own</button>'); }
+      }
+      await nextFrame();
+      n += 1;
+      if (!tip.isConnected) continue;
+      const anchor = anchorSlot.assignedElements({ flatten: true })[0];
+      const text = textSlots.flatMap((s) => s.assignedElements({ flatten: true }));
+      const want = anchor ? text.filter((e) => inTrees(anchor, e)) : [];
+      const problems: string[] = [];
+      for (const e of all()) {
+        const list = e.ariaDescribedByElements;
+        const got = [list?.map((x) => x.id || x.textContent || x.localName).join(',') ?? 'null', e.getAttribute('aria-describedby'), e.hasAttribute(MARK)].join('/');
+        const w2 = e === anchor && want.length ? [want.map((x) => x.id || x.textContent || x.localName).join(','), '', true].join('/') : 'null//false';
+        if (got !== w2) problems.push(e.localName + '#' + e.id + ' got ' + got + ' want ' + w2);
+      }
+      if (problems.length) { bad += 1; if (bad < 12) out.push('BAD run ' + run + ' step ' + step + ' ops ' + trace.join('') + ': ' + problems.join(' ; ')); }
+    }
+  }
+  out.push('tooltip fuzz: ' + n + ' readings, ' + bad + ' wrong');
+  await commands.writeFile('zz-out/tip-NAME.txt', out.join('\n') + '\n');
+  expect(n).toBeGreaterThan(0);
+});

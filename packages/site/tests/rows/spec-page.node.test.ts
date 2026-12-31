@@ -2,7 +2,8 @@
  * A spec page's layout, tree, toolbar and search (`repo:RD-162` properties 3
  * to 8): rows SP7 to SP13, SP16 and SP17 of `.plan/site-spec-1/site-spec-plan.md`,
  * and TB1 to TB3 and TB5 of `.plan/site-spec-toolbar-1/site-spec-toolbar-plan.md`,
- * read from the built pages and in the engine of the project.
+ * read from the built pages and in the engine of the project. SP12 also holds
+ * CG4 of `.plan/site-categories-1/site-categories-plan.md` (`repo:RD-258`).
  */
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
@@ -10,6 +11,7 @@ import type { Browser, BrowserContext, Page } from 'playwright';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import fonts from '../../fonts/fonts.json' with { type: 'json' };
 import { readCopy } from '../../src/spec/copy.ts';
+import { CATEGORIES } from '../support/categories.ts';
 import '../support/require-build.ts';
 import { serveSite, type SiteServer } from '../support/serve.ts';
 import {
@@ -28,6 +30,7 @@ import {
   attribute,
   COPY,
   copyManifest,
+  type CopyPage,
   type Element,
   findAll,
   hasClass,
@@ -63,7 +66,9 @@ async function openSpec(
   });
   const { origin } = new URL(server.url);
   await refuse(page.context(), origin);
-  await page.goto(`${server.url}spec/${address}${address ? '/' : ''}`);
+  await page.goto(
+    `${server.url}material-x/spec/${address}${address ? '/' : ''}`,
+  );
 
   if (javaScriptEnabled) {
     await page.waitForFunction(() =>
@@ -225,7 +230,7 @@ describe('SP8: rendered or Markdown', () => {
       expect(
         server.requests
           .slice(before)
-          .filter((path) => path.startsWith(`spec/${RAIL}.`)),
+          .filter((path) => path.startsWith(`material-x/spec/${RAIL}.`)),
       ).toEqual([]);
     } finally {
       await page.context().close();
@@ -765,7 +770,9 @@ describe('SP10: the tree', () => {
         await released;
         await route.fallback();
       });
-      await page.goto(`${server.url}spec/${RAIL}/`, { waitUntil: 'commit' });
+      await page.goto(`${server.url}material-x/spec/${RAIL}/`, {
+        waitUntil: 'commit',
+      });
       await page.locator('.tree-filter input').evaluate((input) => {
         (input as HTMLInputElement).focus();
       });
@@ -882,7 +889,7 @@ describe('SP12: stamps and facts', () => {
     };
   }
 
-  it('should show navigation-rail’s group, its release and the store’s, and its facts', async () => {
+  it('should show navigation-rail’s category, its release and the store’s, and its facts', async () => {
     const rail = PAGES.find(({ address }) => address === RAIL)!;
     const tables = (
       await readFile(resolve(COPY, 'pages', `${RAIL}.md`), 'utf8')
@@ -905,6 +912,34 @@ describe('SP12: stamps and facts', () => {
     });
   });
 
+  it("should stamp each component's page with its category, and no other page", async () => {
+    const { components } = await readCopy(COPY);
+    // The _Components_ page can give a component another title than its page
+    // has, and the site takes that one.
+    const categoryOf = ({ address, title }: CopyPage) => {
+      const name =
+        components.find((each) => each.address === address)?.title ?? title;
+
+      return address.startsWith('components/')
+        ? CATEGORIES.find(([, titles]) => titles.includes(name))?.[0]
+        : undefined;
+    };
+    const read = PAGES.map(({ address }) => {
+      const [stamp] = findAll(documents.get(address)!, (element) =>
+        hasClass(element, 'stamp-group'),
+      );
+
+      return [address, stamp && textOf(stamp).trim()];
+    });
+
+    expect(read).toEqual(PAGES.map((page) => [page.address, categoryOf(page)]));
+    // The copy has the first in _All other components_, and doesn't list the
+    // other two, of which one is a component (`repo:RD-262`).
+    expect(read).toContainEqual(['components/app-bars', 'Navigation']);
+    expect(read).toContainEqual(['components/scroll-fields', 'Selection']);
+    expect(read).toContainEqual(['components/all-buttons', undefined]);
+  });
+
   it('should show no store release in the stamps of a page without token tables', () => {
     const glossary = PAGES.find(
       ({ address }) => address === 'foundations/glossary',
@@ -919,6 +954,10 @@ describe('SP12: stamps and facts', () => {
   // CS1 reads.
   it('should show the Material X fact on the components’ pages alone', async () => {
     const { components } = await readCopy(COPY);
+    const addresses = new Set([
+      ...components.map(({ address }) => address),
+      'components/scroll-fields',
+    ]);
 
     expect(
       PAGES.filter(({ address }) =>
@@ -926,14 +965,14 @@ describe('SP12: stamps and facts', () => {
       ).map(({ address }) => address),
     ).toEqual(
       PAGES.map(({ address }) => address).filter((address) =>
-        components.some((component) => component.address === address),
+        addresses.has(address),
       ),
     );
   });
 });
 
 describe('SP13: search', () => {
-  /** Searches the site from `/spec/`, and reads each result's page. */
+  /** Searches the site from `/material-x/spec/`, and reads each result's page. */
   async function search(word: string) {
     const page = await openSpec('', 1280);
 
@@ -950,8 +989,8 @@ describe('SP13: search', () => {
         )
         .toMatch(/result/u);
 
-      // The spec copy's pages among the results: `/spec/` itself says what
-      // the section holds.
+      // The spec copy's pages among the results: `/material-x/spec/` itself
+      // says what the section holds.
       return (
         await page.evaluate(() =>
           [
@@ -983,8 +1022,8 @@ describe('SP13: search', () => {
     try {
       // A string, because Vitest rewrites an `import()` in a function.
       return await page.evaluate<string | undefined>(`(async () => {
-        const pagefind = await import('/material-x/pagefind/pagefind.js');
-        await pagefind.options({ baseUrl: '/material-x/' });
+        const pagefind = await import('/pagefind/pagefind.js');
+        await pagefind.options({ baseUrl: '/' });
         const { results } = await pagefind.search(${JSON.stringify(word)});
         const data = await Promise.all(results.map((result) => result.data()));
 
@@ -1051,7 +1090,7 @@ describe('SP16 and TB5: no jump, no flash, no runtime', () => {
     };
   }
 
-  for (const path of [`spec/${RAIL}/`, 'spec/']) {
+  for (const path of [`material-x/spec/${RAIL}/`, 'material-x/spec/']) {
     for (const width of [599, 1280]) {
       for (const state of ['off', 'held'] as const) {
         it(
@@ -1122,7 +1161,7 @@ describe('SP17: a token table’s own scroll container', () => {
   });
 });
 
-describe('#849: the list on /spec/ begins under its introduction', () => {
+describe('#849: the list on /material-x/spec/ begins under its introduction', () => {
   type Boxes = Readonly<{
     /** From the title's top to the introduction's. */
     introduction: number;
@@ -1196,7 +1235,7 @@ describe('#849: the list on /spec/ begins under its introduction', () => {
   });
 
   for (const address of ['', RAIL]) {
-    it(`should put a space before llms.txt in the card, and draw its links in its text's color, on /spec/${address}`, async () => {
+    it(`should put a space before llms.txt in the card, and draw its links in its text's color, on /material-x/spec/${address}`, async () => {
       const page = await openSpec(address, 1600);
 
       try {
@@ -1348,7 +1387,7 @@ describe('#850: the message of a copy is in the window', () => {
 
     it(`should show the message of the last token of Buttons in the window, with the clipboard ${outcome}`, async () => {
       // The address shows the token tables (`repo:RD-190`).
-      const page = await open('components/buttons/#tokens', refused);
+      const page = await open('material-x/components/buttons/#tokens', refused);
 
       try {
         const last = await page
@@ -1375,7 +1414,7 @@ describe('#850: the message of a copy is in the window', () => {
     });
 
     it(`should show the message of a token of a spec page in the window, with the clipboard ${outcome}`, async () => {
-      const page = await open(`spec/${RAIL}/`, refused);
+      const page = await open(`material-x/spec/${RAIL}/`, refused);
 
       try {
         await expect(
@@ -1397,7 +1436,7 @@ describe('#850: the message of a copy is in the window', () => {
   }
 
   it('should show the check mark on Copy as Markdown, and close the message and bring the icon back by itself', async () => {
-    const page = await open(`spec/${RAIL}/`);
+    const page = await open(`material-x/spec/${RAIL}/`);
 
     try {
       await expect(press(page, '.copy-markdown')).resolves.toMatchObject({
@@ -1423,7 +1462,7 @@ describe('#850: the message of a copy is in the window', () => {
   });
 
   it('should show in the window that the Markdown couldn’t be loaded', async () => {
-    const page = await open(`spec/${RAIL}/`);
+    const page = await open(`material-x/spec/${RAIL}/`);
 
     try {
       await page.route('**/*.highlighted.txt', (route) => route.abort());
@@ -1464,7 +1503,7 @@ describe('#850: the message of a copy is in the window', () => {
   }
 
   it('should close the playground’s snackbar when a copy’s message opens on the Snackbars page, and the message when the playground’s opens', async () => {
-    const page = await open('components/snackbar/');
+    const page = await open('material-x/components/snackbar/');
 
     try {
       await page.locator('.playground-show').click();
@@ -1548,7 +1587,7 @@ describe('#850: the message of a copy is in the window', () => {
 
   for (const { what, button, message, fail } of FAILURES) {
     it(`should keep the message of ${what} open until its close button closes it, or a copy that works replaces it`, async () => {
-      const page = await open(`spec/${RAIL}/`);
+      const page = await open(`material-x/spec/${RAIL}/`);
 
       try {
         await fail(page);
@@ -1671,7 +1710,7 @@ describe('#838: a page no wider than its window', () => {
   }
 
   for (const [width, titleSize] of WIDTHS) {
-    it(`should end each word in its column, and break none of the title, on /spec/ with its notice open at ${width}px`, async () => {
+    it(`should end each word in its column, and break none of the title, on /material-x/spec/ with its notice open at ${width}px`, async () => {
       const page = await openSpec('', width);
 
       try {

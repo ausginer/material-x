@@ -1,0 +1,46 @@
+Read 2026-12-29 by the reviewer at 8720a907b ("head") against 338f10d58 ("base"), in Playwright's Chromium, Firefox and WebKit, one engine at a time. Other sessions worked on the machine.
+
+## The indicator at zoom 1, 96 states (../../probes/recheck-2/zoom-one-indicator.mjs.txt)
+chromium 96 states, 3 differ {"reducedMotion":"reduce"}1 pi rtl 0 eab150a386[[200,30,200,200,30]] 1febb35716[[200,30,200,200,30]]
+{"reducedMotion":"reduce"}1 pi rtl 130 c5cb37ce80[[200,30,200,200,30]] 23235737b4[[200,30,200,200,30]]
+{"forcedColors":"active"}1 pi rtl 130 4a6d41caca[[200,30,200,200,30]] f08243f924[[200,30,200,200,30]]
+firefox 96 states, 0 differ
+webkit 96 states, 0 differ
+## Chromium, 12 runs of each source, "base2" being the base again: each picture and how often it came. First the page of the implementer's noise.mjs.txt, then the page of the 96 states
+{},ltr,0 {"base":{"e2365b9e":7,"4e92b949":4,"6c4cf45e":1},"base2":{"4e92b949":4,"e2365b9e":8},"head":{"e2365b9e":7,"4e92b949":4,"6c4cf45e":1}}
+{},ltr,130 {"base":{"a3ebf0c9":7,"20e6b4b4":5},"base2":{"a3ebf0c9":10,"20e6b4b4":2},"head":{"a3ebf0c9":10,"20e6b4b4":2}}
+{},rtl,0 {"base":{"426e7bfd":12},"base2":{"426e7bfd":12},"head":{"426e7bfd":12}}
+{},rtl,130 {"base":{"218ec727":7,"9df37f28":5},"base2":{"218ec727":4,"9df37f28":8},"head":{"218ec727":10,"9df37f28":2}}
+{"reducedMotion":"reduce"},ltr,0 {"base":{"4e92b949":7,"e2365b9e":5},"base2":{"e2365b9e":6,"4e92b949":6},"head":{"e2365b9e":5,"4e92b949":7}}
+{"reducedMotion":"reduce"},ltr,130 {"base":{"ce5c70d4":9,"1a494ac4":3},"base2":{"ce5c70d4":9,"1a494ac4":3},"head":{"ce5c70d4":8,"1a494ac4":4}}
+{"reducedMotion":"reduce"},rtl,0 {"base":{"426e7bfd":12},"base2":{"426e7bfd":12},"head":{"426e7bfd":12}}
+{"reducedMotion":"reduce"},rtl,130 {"base":{"bd7e6779":5,"09937582":7},"base2":{"bd7e6779":5,"09937582":7},"head":{"bd7e6779":2,"09937582":10}}
+{"forcedColors":"active"},ltr,0 {"base":{"dfd5059f":5,"c14b3340":7},"base2":{"c14b3340":6,"dfd5059f":6},"head":{"c14b3340":9,"dfd5059f":3}}
+{"forcedColors":"active"},ltr,130 {"base":{"b1a9d88a":4,"08b18fd5":8},"base2":{"08b18fd5":8,"b1a9d88a":4},"head":{"08b18fd5":10,"b1a9d88a":2}}
+{"forcedColors":"active"},rtl,0 {"base":{"2dbb9938":12},"base2":{"2dbb9938":12},"head":{"2dbb9938":12}}
+{"forcedColors":"active"},rtl,130 {"base":{"2c076418":6,"c8e7a3a0":6},"base2":{"2c076418":10,"c8e7a3a0":2},"head":{"c8e7a3a0":5,"2c076418":7}}
+{"colorScheme":"dark"},ltr,0 {"base":{"6c4cf45e":1,"e2365b9e":6,"4e92b949":5},"base2":{"e2365b9e":8,"6c4cf45e":1,"4e92b949":3},"head":{"4e92b949":7,"e2365b9e":5}}
+{"colorScheme":"dark"},ltr,130 {"base":{"20e6b4b4":3,"a3ebf0c9":9},"base2":{"a3ebf0c9":9,"20e6b4b4":3},"head":{"20e6b4b4":6,"a3ebf0c9":6}}
+{"colorScheme":"dark"},rtl,0 {"base":{"426e7bfd":12},"base2":{"426e7bfd":12},"head":{"426e7bfd":11,"8a3129f9":1}}
+{"colorScheme":"dark"},rtl,130 {"base":{"218ec727":5,"9df37f28":7},"base2":{"218ec727":8,"9df37f28":4},"head":{"218ec727":6,"9df37f28":6}}
+{"reducedMotion":"reduce"},ltr,0 {"base":{"5863df32":10,"f90db7d8":2},"base2":{"5863df32":8,"f90db7d8":3,"6d699df4":1},"head":{"f90db7d8":3,"5863df32":8,"587ff8d4":1}}
+{"reducedMotion":"reduce"},ltr,130 {"base":{"c18946cb":12},"base2":{"c18946cb":9,"5283ec06":2,"a985ecda":1},"head":{"c18946cb":11,"a985ecda":1}}
+{"reducedMotion":"reduce"},rtl,0 {"base":{"eab150a3":6,"1febb357":6},"base2":{"1febb357":5,"eab150a3":7},"head":{"eab150a3":4,"1febb357":7,"fa50c060":1}}
+{"reducedMotion":"reduce"},rtl,130 {"base":{"23235737":8,"c5cb37ce":4},"base2":{"23235737":11,"c5cb37ce":1},"head":{"23235737":9,"c5cb37ce":1,"ef7cb14b":2}}
+{"forcedColors":"active"},ltr,0 {"base":{"80722079":2,"f11dc37e":8,"e9779ea3":2},"base2":{"80722079":1,"f11dc37e":11},"head":{"80722079":1,"f11dc37e":11}}
+{"forcedColors":"active"},ltr,130 {"base":{"e1b7e03b":9,"e9586cb4":2,"8768c00d":1},"base2":{"e1b7e03b":11,"8768c00d":1},"head":{"e1b7e03b":11,"8768c00d":1}}
+{"forcedColors":"active"},rtl,0 {"base":{"a5a972b4":6,"374ffd8f":6},"base2":{"a5a972b4":10,"374ffd8f":2},"head":{"374ffd8f":3,"a5a972b4":9}}
+{"forcedColors":"active"},rtl,130 {"base":{"4a6d41ca":7,"f08243f9":5},"base2":{"4a6d41ca":10,"f08243f9":1,"7d01de4f":1},"head":{"7d01de4f":1,"4a6d41ca":9,"f08243f9":2}}
+## Chromium, 40 runs of each, with reduced motion, and how far the pictures differ (../../probes/recheck-2/noise-narrow.mjs.txt)
+ltr0 {"base":{"5863df32":34,"f90db7d8":5,"1c79ba57":1},"head":{"5863df32":29,"1c79ba57":2,"f90db7d8":8,"6d699df4":1}}
+    5863df32 to f90db7d8 10 channel values differ, by at most 28
+    5863df32 to 1c79ba57 4 channel values differ, by at most 28
+    5863df32 to 6d699df4 12 channel values differ, by at most 49
+ltr130 {"base":{"c18946cb":37,"596da94d":2,"5283ec06":1},"head":{"c18946cb":36,"596da94d":2,"a985ecda":1,"5283ec06":1}}
+    c18946cb to 596da94d 4 channel values differ, by at most 28
+    c18946cb to a985ecda 2 channel values differ, by at most 28
+    c18946cb to 5283ec06 10 channel values differ, by at most 28
+rtl0 {"base":{"eab150a3":14,"1febb357":26},"head":{"eab150a3":11,"1febb357":29}}
+    eab150a3 to 1febb357 4 channel values differ, by at most 11
+rtl130 {"base":{"23235737":38,"c5cb37ce":2},"head":{"23235737":37,"c5cb37ce":3}}
+    23235737 to c5cb37ce 6 channel values differ, by at most 28

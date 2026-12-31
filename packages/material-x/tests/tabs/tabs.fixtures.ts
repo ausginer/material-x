@@ -9,11 +9,14 @@ import { type ControlledElement, internals } from '@ydinjs/core/element.js';
 import {
   capture,
   nextFrame,
+  nextPaint,
   settleAnimations,
   slotChanged,
   srgb,
 } from '../browser.ts';
 import { focusFirst } from '../focus-indicator.ts';
+import { type FrameWindow, openFrame } from '../support/frame-page.ts';
+import { createWrapper } from '../wrapper.fixtures.ts';
 
 export type TabsKind = 'tabs' | 'link-tabs';
 
@@ -31,6 +34,8 @@ export type TabsOptions = Readonly<{
   /** The container's inline size, in pixels. */
   width?: number;
   dir?: 'ltr' | 'rtl';
+  /** The element that gets the container, the body by default. */
+  parent?: Element;
   /** Gives each tab an `mx-icon` with this glyph. */
   icon?: string;
 }>;
@@ -47,6 +52,18 @@ export const LABELS: readonly string[] = [
   'Explore',
   'More',
 ];
+
+/** The modules that define each container and its tab. */
+const MODULES = {
+  tabs: [
+    new URL('../../src/tabs/tabs.ts', import.meta.url).href,
+    new URL('../../src/tabs/tab.ts', import.meta.url).href,
+  ],
+  'link-tabs': [
+    new URL('../../src/tabs/link-tabs.ts', import.meta.url).href,
+    new URL('../../src/tabs/link-tab.ts', import.meta.url).href,
+  ],
+} satisfies Record<TabsKind, readonly string[]>;
 
 /** An `mx-tab` or an `mx-link-tab` with `label`, and an icon of `icon`. */
 export function createTab(
@@ -101,6 +118,7 @@ export async function createTabs({
   layout,
   width,
   dir,
+  parent = document.body,
   icon,
 }: TabsOptions = {}): Promise<TabsFixture> {
   const tabs = document.createElement(`mx-${kind}`);
@@ -136,11 +154,151 @@ export async function createTabs({
       : [];
 
   tabs.append(...items, ...panels);
-  document.body.append(tabs);
+  parent.append(tabs);
   await slotChanged();
   await nextFrame();
 
   return { tabs, items, panels };
+}
+
+/** What {@link createSlottedBars} returns. */
+export type SlottedBars = Readonly<{
+  /** The container of the wrapper's default slot, and its tabs. */
+  first: HTMLElement;
+  items: readonly HTMLElement[];
+  /** What has the wrapper's slot `other`, and its tabs. */
+  second: HTMLElement;
+  others: readonly HTMLElement[];
+}>;
+
+/**
+ * A page's own element with two containers in its shadow tree, each with a slot
+ * of the element, so a tab's `slot` attribute says which one has it. The first
+ * tab of each is selected, and a frame has drawn it. With `isSecondPlain`, a
+ * `<div>` has the slot `other` in place of a container.
+ */
+export async function createSlottedBars({
+  kind = 'tabs',
+  labels = LABELS,
+  others: otherLabels = [],
+  layout,
+  width = 800,
+  isSecondPlain = false,
+}: Pick<TabsOptions, 'kind' | 'labels' | 'layout' | 'width'> &
+  Readonly<{
+    others?: readonly string[];
+    isSecondPlain?: boolean;
+  }> = {}): Promise<SlottedBars> {
+  const container = (tag: string, slot: string) =>
+    `<${tag} ${layout ? `layout="${layout}"` : ''} style="inline-size: ${width}px">${slot}</${tag}>`;
+  const { wrapper, root } = createWrapper(
+    container(`mx-${kind}`, '<slot></slot>') +
+      container(
+        isSecondPlain ? 'div' : `mx-${kind}`,
+        '<slot name="other"></slot>',
+      ),
+  );
+  const items = labels.map((label) => createTab(kind, label));
+  const others = otherLabels.map((label) => {
+    const item = createTab(kind, label);
+    item.slot = 'other';
+    return item;
+  });
+  const drawn = [items, others].flatMap((tabs) => tabs.slice(0, 1));
+
+  for (const item of drawn) {
+    item.toggleAttribute('selected', true);
+  }
+
+  wrapper.append(...others, ...items);
+  await Promise.all(drawn.map((item) => indicatorDrawn(item)));
+  const [first, second] = root.querySelectorAll<HTMLElement>(':host > *');
+
+  return { first: first!, items, second: second!, others };
+}
+
+/** What {@link openPrerenderedTabs} returns. */
+export type PrerenderedTabs = Omit<TabsFixture, 'panels'> &
+  Readonly<{
+    /** Defines the container and its tabs, which upgrades them in this task. */
+    upgrade: () => void;
+  }>;
+
+/**
+ * A container without panels in a page of its own, with the declarative roots
+ * of a prerendered page and not upgraded yet. The roots have no style sheets.
+ */
+export async function openPrerenderedTabs({
+  kind = 'tabs',
+  ...options
+}: TabsOptions): Promise<PrerenderedTabs> {
+  const { tabs, items } = await createTabs({ kind, ...options, panels: 0 });
+  const box = document.createElement('div');
+  tabs.replaceWith(box);
+  box.append(tabs);
+  const markup = box.getHTML({
+    shadowRoots: [tabs, ...items].map((element) => element.shadowRoot!),
+  });
+  box.remove();
+  const { frame } = await openFrame({
+    markup,
+    modules: MODULES[kind],
+    isHeld: true,
+  });
+  await nextPaint();
+  const page = frame.contentDocument!;
+
+  return {
+    tabs: page.querySelector<HTMLElement>(tabs.localName)!,
+    items: [...page.querySelectorAll<HTMLElement>(items[0]!.localName)],
+    upgrade: () => {
+      // The frame's window has what its module script adds to it.
+      (frame.contentWindow as FrameWindow).release();
+    },
+  };
+}
+
+/** A task that isn't a frame's callback, so the next frame is a new one. */
+export async function nextTask(): Promise<void> {
+  await new Promise((resolve) => {
+    setTimeout(resolve);
+  });
+}
+
+/**
+ * Resolves in the first frame that draws the indicator of `item`, from the call
+ * on, before that frame is drawn and after the container's observers have run.
+ * WebKit can draw a tab that joined without its sheet in its first frame, and
+ * so without an indicator, and a row that reads this frame doesn't depend on it.
+ * WebKit can then draw no other frame until something asks for one (#1234), so
+ * the call asks for each frame until the indicator is there.
+ */
+export async function indicatorLaidOut(item: HTMLElement): Promise<void> {
+  // The container observes an item that has just joined once it has read its
+  // slot, and Firefox and WebKit run the observers in the order in which each
+  // began to observe, not in that of their creation.
+  await slotChanged();
+  await new Promise<void>((resolve) => {
+    let frame = 0;
+    const askForFrame = () => {
+      frame = requestAnimationFrame(askForFrame);
+    };
+    const observer = new ResizeObserver(([entry]) => {
+      if (entry!.contentRect.width > 0) {
+        observer.disconnect();
+        cancelAnimationFrame(frame);
+        resolve();
+      }
+    });
+    observer.observe(indicatorOf(item));
+    askForFrame();
+  });
+}
+
+/** Resolves in the frame after the one of {@link indicatorLaidOut}. */
+export async function indicatorDrawn(item: HTMLElement): Promise<void> {
+  await indicatorLaidOut(item);
+  await nextFrame();
 }
 
 /** A tab's native element: its button or its anchor. */
@@ -156,6 +314,24 @@ export function indicatorOf(item: HTMLElement): HTMLElement {
 /** A container's part `bar`. */
 export function barOf(tabs: HTMLElement): HTMLElement {
   return tabs.shadowRoot!.querySelector<HTMLElement>('[part="bar"]')!;
+}
+
+/**
+ * How much of `item` its container's bar cuts off, in whole pixels, at the left
+ * and at the right. Chromium and WebKit end a scroll at a whole pixel, so the
+ * last item can lose a fraction of one.
+ */
+export function cutOf(
+  tabs: HTMLElement,
+  item: HTMLElement,
+): readonly [left: number, right: number] {
+  const view = barOf(tabs).getBoundingClientRect();
+  const { left, right } = implOf(item).getBoundingClientRect();
+
+  return [
+    Math.floor(Math.max(0, view.left - left)),
+    Math.floor(Math.max(0, right - view.right)),
+  ];
 }
 
 /** Selects `item` and deselects every other tab of its container, as a page. */

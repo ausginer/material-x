@@ -4,7 +4,7 @@ import css from '../story.module.css';
 import './icon.ts';
 
 const meta: Meta = {
-  title: 'Icon',
+  title: 'Styles/Icon',
   decorators: [
     (Component: () => JSX.Element): JSX.Element => (
       <div className={css['layout']}>

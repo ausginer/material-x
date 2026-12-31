@@ -1,0 +1,68 @@
+import { expect, it } from 'vitest';
+import { Spring } from '../../src/utils/spring.ts';
+
+CSS.registerProperty({ name: '--rp', syntax: '<number>', inherits: false, initialValue: '0' });
+const make = () => {
+  const e = document.createElement('div');
+  e.style.cssText = '--k: 800; --z: 1; width: 10px; height: 10px;';
+  document.body.append(e);
+  return { read: () => parseFloat(getComputedStyle(e).getPropertyValue('--rp')), spring: new Spring(e, '--rp', '--k', '--z') };
+};
+const state = async (p: Promise<unknown>, ms = 100) =>
+  await Promise.race([p.then(() => 'resolved', () => 'rejected'), new Promise((r) => { setTimeout(() => { r('pending'); }, ms); })]);
+const end = (a: Animation) => Number(a.effect!.getComputedTiming().endTime);
+
+it('P1 paused in the middle: play() goes on from there, and finished resolves', async () => {
+  const { spring, read } = make();
+  spring.to(1);
+  const a = spring.animation!;
+  await a.ready;
+  a.pause();
+  a.currentTime = end(a) / 2;
+  const at = read();
+  expect(await state(a.finished)).toBe('pending');
+  a.play();
+  expect(read()).toBeGreaterThanOrEqual(at - 0.001);
+  expect(await state(a.finished, 2000)).toBe('resolved');
+  expect(read()).toBe(1);
+});
+
+it('P2 paused at the end: play() starts the motion again, and finished resolves', async () => {
+  const { spring, read } = make();
+  spring.to(1);
+  const a = spring.animation!;
+  await a.ready;
+  a.pause();
+  a.currentTime = end(a);
+  expect(read()).toBe(1);
+  expect(await state(a.finished)).toBe('pending');
+  a.play();
+  expect(read()).toBeLessThan(0.5);
+  expect(await state(a.finished, 2000)).toBe('resolved');
+  expect(read()).toBe(1);
+});
+
+it('P3 paused after it finished: play() starts the motion again, and finished resolves', async () => {
+  const { spring, read } = make();
+  spring.to(1);
+  const a = spring.animation!;
+  await a.finished;
+  a.pause();
+  expect(await state(a.finished)).toBe('pending');
+  a.play();
+  expect(read()).toBeLessThan(0.5);
+  expect(await state(a.finished, 2000)).toBe('resolved');
+  expect(read()).toBe(1);
+});
+
+it('P4 the Animation of set, paused: play() keeps the value, and finished resolves', async () => {
+  const { spring, read } = make();
+  spring.set(3);
+  const a = spring.animation!;
+  a.pause();
+  expect(await state(a.finished)).toBe('pending');
+  a.play();
+  expect(read()).toBe(3);
+  expect(await state(a.finished, 2000)).toBe('resolved');
+  expect(read()).toBe(3);
+});

@@ -1,0 +1,18 @@
+/* Repeats PK12's row of the frames in WebKit, with the unit's style and with the one before it, in a copy of the tree. */
+import { spawnSync } from 'node:child_process';
+import { readdir, readFile, writeFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
+const site = resolve(import.meta.dirname, '../packages/site');
+const START = '.swatch{isolation:isolate';
+const END = '.seed-source{margin-block-start:-12px}';
+const OLD = '.swatch{isolation:auto}.swatch:before{z-index:auto;background-color:var(--md-sys-color-outline);scale:calc((var(--swatch-size) + 3)/var(--swatch-size))}.swatch:after{content:none}.swatch .shape{scale:none}';
+const files: string[] = [];
+for (const name of await readdir(resolve(site, 'dist/_astro'))) { const path = resolve(site, 'dist/_astro', name); if ((await readFile(path, 'utf8')).includes(START)) files.push(path); }
+const originals = await Promise.all(files.map((f) => readFile(f, 'utf8')));
+try {
+  for (let round = 0; round < Number(process.argv[2]); round++) for (const style of ['unit', 'before']) {
+    await Promise.all(files.map((f, i) => writeFile(f, style === 'unit' ? originals[i]! : originals[i]!.replace(END, () => END + OLD))));
+    const { stdout } = spawnSync('aube', ['exec', '--', 'vitest', 'run', '-c', resolve(import.meta.dirname, 'nobuild.config.ts'), '--root', site, '-t', 'while the page arrives in parts', 'tests/rows/picker.node.test.ts'], { cwd: site, encoding: 'utf8', env: { ...process.env, MX_TEST_ENGINES: 'webkit' } });
+    console.log(round, style, stdout.match(/Tests .*/)?.[0], stdout.match(/AssertionError.*/)?.[0] ?? '');
+  }
+} finally { await Promise.all(files.map((f, i) => writeFile(f, originals[i]!))); }

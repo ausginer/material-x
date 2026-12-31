@@ -1,0 +1,37 @@
+
+import { it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import { cases, q } from './zz-fp-common.ts';
+import { changeAt, drawingOf, mountZoomed as mountRaw, pressAt } from './zoom.fixtures.ts';
+const mountZoomed=async(h:string,z:number)=>{await commands.pointerMove(1200,700,1);return mountRaw(h,z);};
+it('probe',{timeout:900000},async()=>{
+ const diffs:string[]=[]; let states=0, values=0;
+ const steps:[string,(f:HTMLElement,c:(typeof cases)[number])=>Promise<void>][]=[
+  ['rest',async()=>{}],
+  ['press 50',(f,c)=>pressAt(f,q(f,c.press),50)],
+  ['press 139',(f,c)=>pressAt(f,q(f,c.press),139)],
+  ['change 100',async(f,c)=>{ if(c.change) await changeAt(f,()=>c.change!(f),100); }],
+  ['press 80 change 100',async(f,c)=>{ await pressAt(f,q(f,c.press),80); if(c.change) await changeAt(f,()=>c.change!(f),100); }],
+ ];
+ const read=async(c:(typeof cases)[number],step:(typeof steps)[number][1],place:string,z:number,dir:string)=>{
+  const own=place==='element';
+  const f=await mountZoomed('<div dir="'+dir+'" style="width:max-content">'+c.html(own?'zoom:'+z:'',own?200*z:200)+'</div>',own?1:z);
+  await step(f,c);
+  if(own) f.style.setProperty('zoom','1');
+  const d=drawingOf(f) as Record<string,number|string>;
+  if(own) for(const k of Object.keys(d)) if(/ (width|height)$/.test(k)&&!k.includes('::')) d[k]=(d[k] as number)/z;
+  await commands.pointerRelease(); f.remove();
+  return d;
+ };
+ for(const dir of ['ltr','rtl']) for(const c of cases) for(const [sn,step] of steps){
+  const one=await read(c,step,'ancestor',1,dir);
+  for(const z of dir==='ltr'?[0.75,1.5,2]:[1.5]) for(const place of ['ancestor','element']){
+   const d=await read(c,step,place,z,dir); states++;
+   for(const [k,v] of Object.entries(one)){ values++; const o=d[k];
+    const same=typeof v==='number'&&typeof o==='number'?Math.abs(v-o)<0.06:v===o;
+    if(!same) diffs.push([dir,c.name,sn,place,z,k,v,o].join(' | '));
+   }
+  }
+ }
+ await commands.writeFile('./zz-out/zoom-'+server.browser+'.json',JSON.stringify({states,values,diffs}));
+});

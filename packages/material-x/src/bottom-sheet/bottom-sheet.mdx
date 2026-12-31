@@ -85,6 +85,9 @@ export const scrimSnippet = `#places {
 }`;
 export const focusSnippet = `sheet.showModal();
 sheet.querySelector('mx-list-button-item').focus();`;
+export const fieldSnippet = `sheet.showModal();
+field.focus({ preventScroll: true });
+field.scrollIntoView({ block: 'nearest' });`;
 export const longTextSnippet = `<mx-bottom-sheet aria-label="Terms of use">
   <div tabindex="0"><!-- a long text --></div>
 </mx-bottom-sheet>`;
@@ -160,7 +163,7 @@ A standard sheet leaves the page interactive. The page closes it.
 
 ## Playground
 
-<LinkTo kind="Bottom sheet" story="Playground">
+<LinkTo kind="Containment/Bottom sheet" story="Playground">
   Playground
 </LinkTo>
 
@@ -232,6 +235,10 @@ The sheet is as wide as the window, up to 640px, and centered. In a wider window
 
 <Source code={focusSnippet} language="js" />
 
+- Safari scrolls the page to the text that is selected in a field that the page focuses this way, and it selects the whole of an untouched `<input>` with a `value`. Focus such a field without the browser's scroll, and then bring it into view:
+
+<Source code={fieldSnippet} language="js" />
+
 - A close request fires `cancel`, which the page may prevent to keep the sheet open, and then closes the sheet. `requestClose(value)` is one, on either variant. `close(value)` closes the sheet at once, without `cancel`.
 - A file input in the sheet fires a `cancel` of its own when the user dismisses its picker. It bubbles to the sheet and closes nothing, so check that the event's `target` is the sheet.
 - Each time the sheet closes, focus returns to the element that had it when the sheet opened, and the sheet fires `close`. `returnValue` is the value that `close()` or `requestClose()` was given, and `""` otherwise.
@@ -258,7 +265,7 @@ The page prevents `cancel` while its form has edits, and asks in a dialog over t
 
 ## In a wide window
 
-Material uses bottom sheets in compact and medium windows, and suggests a side sheet with the same content in an expanded one. The package has no side sheet yet.
+Material uses bottom sheets in compact and medium windows, and suggests a <LinkTo kind="Containment/Side sheet" story="Playground">side sheet</LinkTo> with the same content in an expanded one.
 
 ## Accessibility
 

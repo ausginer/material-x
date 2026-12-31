@@ -1,0 +1,158 @@
+/* The reviewer's probe for the recheck of #1210, 2026-12-28. It asserts nothing, and each row fails with its reading: a line with
+ * PROBE gives the element that has focus at the end. It runs in packages/material-x/tests/chip/. */
+import { afterEach, it } from 'vitest';
+import { userEvent } from 'vitest/browser';
+import '../../src/chip/chip-set.ts';
+import '../../src/chip/input-chip.ts';
+import '../../src/dialog/dialog.ts';
+import { nextFrame, slotChanged } from '../browser.ts';
+
+const chipsOf = (...l: string[]) => l.map((x) => '<mx-input-chip id="' + x + '" removelabel="Remove ' + x + '">' + x + '</mx-input-chip>').join('');
+let root: HTMLElement;
+let stop = new AbortController();
+afterEach(() => { root.remove(); stop.abort(); stop = new AbortController(); });
+const by = (id: string): any => document.getElementById(id);
+const name = (): string => {
+  const e: any = document.activeElement;
+  const inner = e?.shadowRoot?.activeElement;
+  return (e?.id || e?.localName || String(e)) + (inner ? '/' + (inner.part || inner.id) : '');
+};
+const wait = async (ms: number) => { await new Promise((r) => setTimeout(r, ms)); await slotChanged(); await nextFrame(); };
+async function create(...l: string[]): Promise<any> {
+  root = document.createElement('div');
+  root.innerHTML = '<button id="before">b</button><mx-chip-set id="set" aria-label="Chips">' + chipsOf(...l) + '</mx-chip-set><button id="after">a</button>';
+  document.body.append(root);
+  await slotChanged(); await nextFrame();
+  return by('set');
+}
+const probe = (title: string, run: () => Promise<string>) => it(title, async () => {
+  const reading = new Error();
+  reading.stack = 'PROBE | ' + title + ' | ' + (await run());
+  throw reading;
+});
+const press = (k: string) => userEvent.keyboard(k);
+const make = (x: string) => { const c: any = document.createElement('mx-input-chip'); c.id = x; c.setAttribute('removelabel', 'Remove ' + x); c.textContent = x; return c; };
+const draws: Record<string, (set: any, l: string[]) => void> = {
+  'createElement()': (set, l) => set.replaceChildren(...l.map(make)),
+  'innerHTML': (set, l) => { set.innerHTML = chipsOf(...l); },
+};
+const silence = (...types: string[]) => { for (const t of types) window.addEventListener(t, (e) => e.stopImmediatePropagation(), { capture: true, signal: stop.signal }); };
+
+for (const [how, draw] of Object.entries(draws)) {
+  probe('P1 Delete on A, the page keeps A (the person cancels); Delete on B, the page draws A C D by ' + how + '; C expected', async () => {
+    const set = await create('A', 'B', 'C', 'D');
+    by('A').focus(); await press('{Delete}'); await wait(30);
+    by('B').focus(); await press('{Delete}'); draw(set, ['A', 'C', 'D']); await wait(50);
+    return name();
+  });
+  probe('P2 Delete on A and B, both pending; the page answers B first and draws A C D by ' + how + ', then draws C D; C expected, then C', async () => {
+    const set = await create('A', 'B', 'C', 'D');
+    by('A').focus(); await press('{Delete}'); by('B').focus(); await press('{Delete}');
+    draw(set, ['A', 'C', 'D']); await wait(50); const first = name();
+    draw(set, ['C', 'D']); await wait(50);
+    return first + ', then ' + name();
+  });
+  probe('P3 A and B cancelled, Delete on D the last; the page draws A B C by ' + how + '; C expected', async () => {
+    const set = await create('A', 'B', 'C', 'D');
+    for (const x of ['A', 'B']) { by(x).focus(); await press('{Delete}'); }
+    by('D').focus(); await press('{Delete}'); draw(set, ['A', 'B', 'C']); await wait(50);
+    return name();
+  });
+  probe('P4 A and B cancelled with a real dialog, C confirmed in it, the page draws A B D by ' + how + '; D expected', async () => {
+    const set = await create('A', 'B', 'C', 'D');
+    const d: any = document.createElement('dialog'); d.innerHTML = '<button id="ok">ok</button>'; root.append(d);
+    let target: any; set.addEventListener('remove', (e: any) => { target = e.target; d.showModal(); });
+    by('ok').addEventListener('click', () => { d.close(); draw(set, [...set.children].map((c: any) => c.id).filter((x: string) => x !== target.id)); });
+    for (const x of ['A', 'B']) { by(x).focus(); await press('{Delete}'); await press('{Escape}'); await wait(20); }
+    const back = name();
+    by('C').focus(); await press('{Delete}'); await press('{Enter}'); await wait(50);
+    return 'after the cancels ' + back + ', left ' + [...set.children].map((c: any) => c.id).join('') + ', end ' + name();
+  });
+  probe('P5 Delete on B, the handler removes B and the page draws A C D by ' + how + ' in a microtask; C expected', async () => {
+    const set = await create('A', 'B', 'C', 'D');
+    set.addEventListener('remove', (e: any) => { e.target.remove(); queueMicrotask(() => draw(set, ['A', 'C', 'D'])); });
+    by('B').focus(); await press('{Delete}'); await wait(50);
+    return name();
+  });
+  probe('P6 Delete on B, the page draws A C D by ' + how + ' in a microtask of the handler; C expected', async () => {
+    const set = await create('A', 'B', 'C', 'D');
+    set.addEventListener('remove', () => { queueMicrotask(() => draw(set, ['A', 'C', 'D'])); });
+    by('B').focus(); await press('{Delete}'); await wait(50);
+    return name();
+  });
+  probe('P7 Delete on B, the page draws X A C D by ' + how + ' with one more chip at the start', async () => {
+    const set = await create('A', 'B', 'C', 'D');
+    by('B').focus(); await press('{Delete}'); draw(set, ['X', 'A', 'C', 'D']); await wait(50);
+    return name();
+  });
+}
+for (const tag of ['dialog', 'mx-dialog']) for (const away of [false, true])
+  probe('W1 Delete on B opens a ' + tag + '; the page closes it and removes B in one task' + (away ? ', with no focus event as while another window has focus' : '') + '; C expected', async () => {
+    const set = await create('A', 'B', 'C', 'D');
+    const d: any = document.createElement(tag); d.innerHTML = '<button id="ok">ok</button>'; root.append(d); await nextFrame();
+    set.addEventListener('remove', () => d.showModal());
+    const b = by('B'); b.focus(); await press('{Delete}'); await wait(50);
+    if (away) silence('focus', 'focusin', 'focusout', 'blur');
+    d.close(); const closed = name(); b.remove(); await wait(50);
+    return 'after close() ' + closed + ', end ' + name();
+  });
+for (const later of [false, true]) probe('W2 Delete on B, #after gets focus, then the page calls B.focus() with no focus event, removal ' + (later ? 'later' : 'in the same task') + '; C expected', async () => {
+  await create('A', 'B', 'C', 'D');
+  const b = by('B'); b.focus(); await press('{Delete}'); by('after').focus(); await wait(50);
+  silence('focus', 'focusin', 'focusout', 'blur');
+  b.focus(); if (later) await wait(50); const before = name(); b.remove(); await wait(50);
+  return 'before ' + before + ', end ' + name();
+});
+probe('F1 Delete on B, blur() on B, the removal in the next message task, before a 0 ms timer; body expected', async () => {
+  await create('A', 'B', 'C'); const b = by('B');
+  b.focus(); await press('{Delete}');
+  const m = new MessageChannel(); const done = new Promise((r) => { m.port1.onmessage = () => { b.remove(); r(0); }; });
+  b.shadowRoot.activeElement.blur(); m.port2.postMessage(0); await done; await wait(50);
+  return name();
+});
+probe('F2 the handler removes B, awaits, and focuses #after; #after expected', async () => {
+  const set = await create('A', 'B', 'C');
+  set.addEventListener('remove', async (e: any) => { e.target.remove(); await null; by('after').focus(); });
+  by('B').focus(); await press('{Delete}'); await wait(50);
+  return name();
+});
+probe('F3 the set and #in are in one shadow root; the page removes B and focuses #in; host/in expected', async () => {
+  root = document.createElement('div'); root.id = 'host'; document.body.append(root);
+  const s = root.attachShadow({ mode: 'open' });
+  s.innerHTML = '<mx-chip-set aria-label="Chips">' + chipsOf('A', 'B', 'C') + '</mx-chip-set><button id="in">i</button>';
+  await wait(20); const b: any = s.getElementById('B');
+  b.focus(); await press('{Delete}'); b.remove(); s.getElementById('in')!.focus(); await wait(50);
+  return name();
+});
+probe('F4 the set in one shadow root, plain removal of B; host/C expected', async () => {
+  root = document.createElement('div'); root.id = 'host'; document.body.append(root);
+  const s = root.attachShadow({ mode: 'open' });
+  s.innerHTML = '<mx-chip-set aria-label="Chips">' + chipsOf('A', 'B', 'C') + '</mx-chip-set>';
+  await wait(20); const b: any = s.getElementById('B');
+  b.focus(); await press('{Delete}'); b.remove(); await wait(50);
+  return name();
+});
+probe('F5 Delete on B, the page removes the whole set in the handler, then puts it back without B later', async () => {
+  const set = await create('A', 'B', 'C'); const b = by('B');
+  b.focus(); await press('{Delete}'); set.remove(); await wait(30); b.remove(); root.prepend(set); await wait(50);
+  return name();
+});
+probe('R1 the reads of document.activeElement by the set, and its focus() calls, in order', async () => {
+  const set = await create('A', 'B', 'C', 'D');
+  by('C').disabled = true; await wait(20);
+  const trace: string[] = []; let on = false;
+  const own = (s = '') => /src\/chip\//.test(s);
+  const a = Object.getOwnPropertyDescriptor(Document.prototype, 'activeElement')!;
+  Object.defineProperty(Document.prototype, 'activeElement', { configurable: true, get() { if (on && own(new Error().stack)) trace.push('read'); return a.get!.call(this); } });
+  const f = HTMLElement.prototype.focus;
+  HTMLElement.prototype.focus = function (...x: any) { if (on && this.localName === 'mx-input-chip' && own(new Error().stack)) trace.push('focus ' + this.id); return f.apply(this, x); };
+  const own2 = by('A').focus !== f;
+  on = true;
+  by('A').focus(); await press('{ArrowRight}'); await press('{ArrowRight}'); by('after').focus(); await wait(30); trace.push('|remove event');
+  by('B').focus(); await press('{Delete}'); await wait(30); trace.push('|unfocused removal');
+  by('after').focus(); await wait(30); const x = make('X'); set.append(x); await wait(20); x.remove(); await wait(30); trace.push('|removal');
+  by('B').focus(); await wait(20); by('B').remove(); await wait(50);
+  on = false; const end = name();
+  Object.defineProperty(Document.prototype, 'activeElement', a); HTMLElement.prototype.focus = f;
+  return trace.join(' ') + ' | end ' + end + ' | chip overrides focus: ' + own2;
+});

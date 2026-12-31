@@ -232,7 +232,17 @@ export async function serializePages(
   /** Serializes one page, and keeps it when nothing fails. */
   const serializePage = async (page: string) => {
     const html = await readFile(join(dir, page), 'utf8');
+
+    // A redirect has no elements, and its tab would leave it.
+    if (html.includes('http-equiv="refresh"')) {
+      return;
+    }
+
     const tab = await context.newPage();
+
+    // In print, a component page displays every section, so an element that
+    // takes its state from its size has one (`repo:RD-257`).
+    await tab.emulateMedia({ media: 'print' });
     const path = page.replace(/(^|\/)index\.html$/u, '$1');
 
     await tab.goto(`${server.url}${path}`, { waitUntil: 'load' });

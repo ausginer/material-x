@@ -1,0 +1,58 @@
+Readings of the recheck of #1307 at eabf5806a, 2026-12-30. $W is a scratch worktree at that commit; $P is the probes directory; $S is a scratch directory.
+
+## 1. release-check.node.test.ts, unmutated and with three mutations of relativeImports
+
+none: 62 passed, 0 failed: 
+no template literal is read: 61 passed, 1 failed: should refuse a missing module of a dynamic import in a template literal
+a template literal with a placeholder is read too: 61 passed, 1 failed: should accept a dynamic import of a computed path
+no Literal is read: 55 passed, 7 failed: should refuse a missing module that only a .js file imports | should refuse a missing module that only a .d.ts file imports | should refuse a missing module of a bare import | should refuse a missing module of a star re-export | should refuse a missing module of a dynamic import | should refuse a missing module of an import type | should read the modules' sources, whose missing import the pack checks refuse
+
+## 2. The forms of an import that the check reads
+
+$ node $P/check-forms.mjs $W
+ok    "import a from \"./a.js\";" in index.js -> pack-imports: index.js imports ./a.js, and the pack holds no a.js
+ok    "import * as a from \"./a.js\";" in index.js -> pack-imports: index.js imports ./a.js, and the pack holds no a.js
+ok    "import \"./a.js\";" in index.js -> pack-imports: index.js imports ./a.js, and the pack holds no a.js
+ok    "export { a } from \"./a.js\";" in index.js -> pack-imports: index.js imports ./a.js, and the pack holds no a.js
+ok    "export * from \"./a.js\";" in index.js -> pack-imports: index.js imports ./a.js, and the pack holds no a.js
+ok    "export * as a from \"./a.js\";" in index.js -> pack-imports: index.js imports ./a.js, and the pack holds no a.js
+ok    "export const f = () => import(\"./a.js\");" in index.js -> pack-imports: index.js imports ./a.js, and the pack holds no a.js
+ok    "export const f = () => import(`./a.js`);" in index.js -> pack-imports: index.js imports ./a.js, and the pack holds no a.js
+ok    "import a from \"./a.css\" with { type: \"css\" };" in index.js -> pack-imports: index.js imports ./a.css, and the pack holds no a.css
+ok    "import a from \"./a.css\" with { type: \"css\" };" in index.js with a.css -> accepted
+ok    "import a from \"./a.json\" with { type: \"json\" };" in index.js -> pack-imports: index.js imports ./a.json, and the pack holds no a.json
+ok    "import a from \"./dir/../a.js\";" in index.js with a.js -> accepted
+ok    "import a from \"../a.js\";" in index.js -> pack-imports: index.js imports ../a.js, and the pack holds no ../a.js
+ok    "import a from \"./a\";" in index.js with a.js -> pack-imports: index.js imports ./a, and the pack holds no a
+ok    "import a from \"./dir\";" in index.js with dir/index.js -> pack-imports: index.js imports ./dir, and the pack holds no dir
+ok    "import a from \".\";" in index.js -> pack-imports: index.js imports ., and the pack holds no .
+info  "import a from \"./a.js?raw\";" in index.js with a.js -> pack-imports: index.js imports ./a.js?raw, and the pack holds no a.js?raw
+ok    "import a from \"a\";" in index.js -> accepted
+ok    "// import a from \"./a.js\"\nexport const a = 1;" in index.js -> accepted
+ok    "export const s = \"import('./a.js')\";" in index.js -> accepted
+ok    "import \"../a.js\";" in dir/index.js with a.js -> accepted
+ok    "import \"../a.js\";" in dir/index.js -> pack-imports: dir/index.js imports ../a.js, and the pack holds no a.js
+ok    "import a from \"./a.js\"; export { a };" in index.d.ts -> pack-imports: index.d.ts imports ./a.js, and the pack holds no a.d.ts
+ok    "import type { A } from \"./a.js\"; export type B = A;" in index.d.ts -> pack-imports: index.d.ts imports ./a.js, and the pack holds no a.d.ts
+ok    "import type { A } from \"./a.js\"; export type B = A;" in index.d.ts with a.js -> pack-imports: index.d.ts imports ./a.js, and the pack holds no a.d.ts
+ok    "import type { A } from \"./a.js\"; export type B = A;" in index.d.ts with a.d.ts -> accepted
+ok    "export type { A } from \"./a.js\";" in index.d.ts -> pack-imports: index.d.ts imports ./a.js, and the pack holds no a.d.ts
+ok    "export * from \"./a.js\";" in index.d.ts -> pack-imports: index.d.ts imports ./a.js, and the pack holds no a.d.ts
+ok    "export declare const a: import(\"./a.js\").A;" in index.d.ts -> pack-imports: index.d.ts imports ./a.js, and the pack holds no a.d.ts
+ok    "export declare const a: typeof import(\"./a.js\");" in index.d.ts -> pack-imports: index.d.ts imports ./a.js, and the pack holds no a.d.ts
+ok    "export declare const a: import(\"./a.js\").A<import(\"./b.js\").B>;" in index.d.ts with a.d.ts -> pack-imports: index.d.ts imports ./b.js, and the pack holds no b.d.ts
+DIFF  "import a = require(\"./a.js\"); export { a };" in index.d.ts -> accepted
+DIFF  "export import a = require(\"./a.js\");" in index.d.ts -> accepted
+info  "declare module \"./a.js\" { interface A {} } export {};" in index.d.ts -> accepted
+info  "/// <reference path=\"./a.d.ts\" />\nexport {};" in index.d.ts -> accepted
+DIFF  "export * from \"./a.mjs\";" in index.d.ts with a.d.mts -> pack-imports: index.d.ts imports ./a.mjs, and the pack holds no a.mjs
+DIFF  "export * from \"./a.jsx\";" in index.d.ts with a.d.ts -> pack-imports: index.d.ts imports ./a.jsx, and the pack holds no a.jsx
+DIFF  "export * from \"./a\";" in index.d.ts with a.d.ts -> pack-imports: index.d.ts imports ./a, and the pack holds no a
+ok    "export * from \"./a.d.ts\";" in index.d.ts with a.d.ts -> accepted
+info  "export * from \"./a.mjs\";" in index.mjs -> accepted
+
+## 3. How rolldown writes a dynamic import, without and with minify
+
+$ node $P/minified-import.mjs $W $S/min
+false "// ../../../tmp/claude-1000/s/661265137631/scratchpad/min/index.js\nconst f = () => import(\"./a-DBrlySby.js\");\n\nexport { f };"
+true "const e=()=>import(`./a-ChuXz-sV.js`);export{e as f};"

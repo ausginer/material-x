@@ -1,0 +1,46 @@
+# probes/rest-clock.ts at 66ab0cd80, 2026-12-30: 40 notches with pauses of 100ms, from the last scroll to the last `change`.
+# "The row's listener" reads the time as the row of the events does, after the field's own listener.
+
+## 4 runs each in WebKit, 3 each in the other two
+# webkit 27.2, a listener of 0ms
+1 change | from the row's listener 204ms | from before the field's 204ms
+1 change | from the row's listener 202ms | from before the field's 202ms
+1 change | from the row's listener 219ms | from before the field's 219ms
+1 change | from the row's listener 228ms | from before the field's 228ms
+# below 195ms: 0 of 4 by the row's listener, 0 from before the field's
+# webkit 27.2, a listener of 30ms
+1 change | from the row's listener 181ms | from before the field's 211ms
+1 change | from the row's listener 165ms | from before the field's 209ms
+1 change | from the row's listener 177ms | from before the field's 208ms
+1 change | from the row's listener 173ms | from before the field's 205ms
+# below 195ms: 4 of 4 by the row's listener, 0 from before the field's
+# chromium 158.0.8127.18, a listener of 30ms
+1 change | from the row's listener 174ms | from before the field's 204ms
+1 change | from the row's listener 176ms | from before the field's 207ms
+1 change | from the row's listener 175ms | from before the field's 205ms
+# below 195ms: 3 of 3 by the row's listener, 0 from before the field's
+# firefox 159.0, a listener of 30ms
+1 change | from the row's listener 171ms | from before the field's 201ms
+1 change | from the row's listener 170ms | from before the field's 200ms
+1 change | from the row's listener 171ms | from before the field's 201ms
+# below 195ms: 3 of 3 by the row's listener, 0 from before the field's
+
+## 14 runs in WebKit with 36 busy processes beside other sessions, 12 cores, a load of 28 before and 42 after it
+# The notches came later than asked, so some runs have several movements. The probe waits 1200ms after the last notch, and read the
+# first two runs before the field had come to rest, so their times say nothing.
+# webkit 27.2, a listener of 0ms
+18 change | from the row's listener 0ms | from before the field's 0ms
+5 change | from the row's listener -2604ms | from before the field's -2604ms
+11 change | from the row's listener 441ms | from before the field's 443ms
+4 change | from the row's listener 321ms | from before the field's 322ms
+1 change | from the row's listener 206ms | from before the field's 209ms
+1 change | from the row's listener 205ms | from before the field's 207ms
+1 change | from the row's listener 211ms | from before the field's 225ms
+1 change | from the row's listener 219ms | from before the field's 223ms
+1 change | from the row's listener 222ms | from before the field's 230ms
+1 change | from the row's listener 202ms | from before the field's 207ms
+1 change | from the row's listener 193ms | from before the field's 203ms
+1 change | from the row's listener 231ms | from before the field's 234ms
+2 change | from the row's listener 193ms | from before the field's 201ms
+2 change | from the row's listener 405ms | from before the field's 411ms
+# below 195ms: 4 of 14 by the row's listener, 2 from before the field's

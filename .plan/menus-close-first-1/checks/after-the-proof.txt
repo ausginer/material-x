@@ -1,0 +1,32 @@
+The witnesses of what the feature proof of #1268 left, run on 2026-12-30 in Playwright, on a6382b99c with the change of the commit that adds the rows.
+A mutation is one edit of the source, undone after its run. The files are under packages/material-x/tests/.
+
+Edits:
+- no check that the menu is open: useMenuKeyboard.ts, the condition is true.
+- a closed menu leaves the key: useMenuKeyboard.ts, a closed menu returns before preventDefault().
+- close in a microtask: useCloseOnItemClick.ts, queueMicrotask(() => popover.hidePopover()).
+
+== no check that the menu is open, chromium: tests/menu/menu-closing
+     × should give an item one click by Enter, and stay closed, when a keydown listener of the page on the item clicks it 415ms
+     × should give an item one click by Space, and stay closed, when a keydown listener of the page on the item clicks it 303ms
+     Test Files 1 failed (1) / Tests 2 failed | 33 passed (35)
+
+== a closed menu leaves the key, chromium: tests/menu/menu-closing
+     × should give an item one click by Enter, and stay closed, when a keydown listener of the page on the item clicks it 372ms
+     Test Files 1 failed (1) / Tests 1 failed | 34 passed (35)
+
+== close in a microtask, chromium: tests/fab-menu/fab-menu.browser -t 'mx-fab-menu closing'
+     × should be closed with focus on the FAB when the listener of an item activated by a script's click() runs (#1170) 419ms
+     Test Files 1 failed | 2 skipped (3) / Tests 1 failed | 217 passed | 40 skipped (258)
+
+== none, webkit: tests/menu/menu-closing
+     Test Files 1 passed (1) / Tests 35 passed (35)
+
+== no check that the menu is open, webkit: tests/menu/menu-closing
+     × should give an item one click by Enter, and stay closed, when a keydown listener of the page on the item clicks it 821ms
+     × should give an item one click by Space, and stay closed, when a keydown listener of the page on the item clicks it 610ms
+     × should give an item one click by a held Enter when its button is disabled by then 426ms
+     Test Files 1 failed (1) / Tests 3 failed | 32 passed (35)
+
+== the unit, chromium: tests/menu tests/select tests/fab-menu/fab-menu.browser tests/axe
+     Test Files 13 passed (13) / Tests 1159 passed | 5 skipped (1164)

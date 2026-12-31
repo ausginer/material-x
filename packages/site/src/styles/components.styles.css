@@ -1,6 +1,6 @@
 /*
- * `/components/` and the component pages (`repo:RD-172` properties 3, 5,
- * 6 and 14). CSS chooses the columns before any script runs.
+ * `/material-x/components/` and the component pages (`repo:RD-172` properties
+ * 3, 5, 6 and 14). CSS chooses the columns before any script runs.
  */
 
 /* The Components page */
@@ -120,6 +120,15 @@
 }
 
 /*
+ * One width in every window, because the build arranges the items for the width
+ * that it sees. A narrower area scrolls.
+ */
+:is(.playground-instance, .variant-instance) > mx-carousel {
+  flex: none;
+  inline-size: 412px;
+}
+
+/*
  * A component page's columns: one under 840px, with the tree as a closed
  * disclosure above the article, and the tree beside the article from 840px.
  */
@@ -170,7 +179,8 @@
   }
 }
 
-.component-summary {
+.component-summary,
+.component-replaces {
   max-inline-size: 72ch;
   margin: 0;
 }

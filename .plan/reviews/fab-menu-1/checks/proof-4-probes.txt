@@ -1,0 +1,495 @@
+Presses, keys and items at d7a6fd9f5, 2026-12-28. Playwright's engines on Linux, one at a time.
+
+# 1. proof-4-press, proof-4-keys and proof-4-second-opening (.browser.test.ts.txt)
+P1: a press on what is in the default slot, with the page's button "under" below the open part. "t" and "under" count clicks.
+P2: where a press goes in the open part, open and closing, and the items' opacities at 60 ms of a closing and at 20, 60, 120, 200 and 300 ms of
+an opening. "tab" is empty for a closed root because the probe can't look into it. "passed on" in WebKit starts from the held closing, which
+the probe left paused; P4 has the same in real time. P3: seven items at 160 ms, opening and closing.
+K1: a key with no task of the click run. K2: the FAB's keys after a canceled click. K3: the FAB menu, or the item, leaves the page in the
+listener. K4: two clicks in one task. K5: a dialog from the listener. K6: Enter twice at an ordinary click, then once more.
+P4: the first and a second opening, 0, 500 and 900 ms after the close: the items' opacities in the first drawn frames.
+
+## chromium
+  K1 {Enter} {"seen":["keydown-canceled","keyup-canceled"],"before":{"open":true,"focus":"fab","expanded":"true","fab":0},"after":{"open":true,"focus":"item1","expanded":"true"}}
+  K1   {"seen":["keydown-canceled","keyup-canceled"],"before":{"open":true,"focus":"fab","expanded":"true","fab":0},"after":{"open":true,"focus":"item1","expanded":"true"}}
+  P1 item {"box":[79,56],"hit":"mx-fab-menu-item#t","t":1,"under":0,"open":false}
+  K1 {Tab} {"seen":["keydown-canceled","keyup-canceled"],"before":{"open":true,"focus":"fab","expanded":"true","fab":0},"after":{"open":true,"focus":"item1","expanded":"true"}}
+  K1 {Escape} {"seen":["keydown","keyup"],"before":{"open":false,"focus":"fab","expanded":"false","fab":0},"after":{"open":false,"focus":"fab","expanded":"false"}}
+  K1 a {"seen":["keydown-canceled","keyup-canceled"],"before":{"open":true,"focus":"fab","expanded":"true","fab":0},"after":{"open":true,"focus":"item1","expanded":"true"}}
+  P1 page button {"box":[120,48],"hit":"button#under","t":0,"under":1,"open":false}
+  K1 {ArrowDown} {"seen":["keydown-canceled","keyup-canceled"],"before":{"open":true,"focus":"fab","expanded":"true","fab":0},"after":{"open":true,"focus":"item1","expanded":"true"}}
+  K1 {Home} {"seen":["keydown-canceled","keyup-canceled"],"before":{"open":true,"focus":"fab","expanded":"true","fab":0},"after":{"open":true,"focus":"item1","expanded":"true"}}
+  P1 mx-button {"box":[41,40],"hit":"button#under","t":0,"under":1,"open":false}
+  K2 {Enter} {"a":{"open":true,"focus":"item0","expanded":"true"},"b":{"open":false,"focus":"fab","expanded":"false"},"c":{"open":true,"focus":"fab","expanded":"true"}}
+  K2   {"a":{"open":true,"focus":"item0","expanded":"true"},"b":{"open":false,"focus":"fab","expanded":"false"},"c":{"open":true,"focus":"fab","expanded":"true"}}
+  P1 item in a div {"box":[77,56],"hit":"mx-fab-menu-item#i","t":1,"under":0,"open":true}
+  K3 removed {"a":{"open":false,"focus":"body","expanded":"false"},"b":{"open":true,"focus":"fab","expanded":"true"}}
+  K3 item removed {"a":{"open":true,"focus":"fab","expanded":"true"},"b":{"open":false,"focus":"fab","expanded":"false"}}
+  P1 hidden by the page {"box":[79,56],"hit":"button#under","t":0,"under":1,"open":false}
+  K4 {"got":["i0","i1"],"a":{"open":true,"focus":"fab","expanded":"true"},"b":{"open":true,"focus":"item0","expanded":"true"}}
+  P1 divider {"box":[120,40],"hit":"button#under","t":0,"under":1,"open":false}
+  K5 dialog {"a":{"ok":1,"open":false,"focus":"ok","expanded":"false"},"b":{"open":false,"focus":"fab","expanded":"false"}}
+  P2 own {"opened":{"item0":"item0","gap":"body","beside":"body","below":"body","fab":"div"},"tab":["fab","item0","item1","item2"],"closing":{"item0":"body","gap":"body","beside":"body","below":"body","fab":"div"},"closingOpacity":["0.12","0.45","1.00"],"opening":[["0.00","0.00","0.35"],["0.00","0.55","0.88"],["0.88","0.97","0.99"],["1.00","1.00","1.00"],["1.00","1.00","1.00"]]}
+  K5 mx-dialog {"a":{"ok":1,"open":false,"focus":"ok","expanded":"false"},"b":{"open":false,"focus":"fab","expanded":"false"}}
+  P2 passed on {"opened":{"item0":"item0","gap":"body","beside":"body","below":"body","fab":"div"},"tab":["fab","item0","item1","item2"],"closing":{"item0":"body","gap":"body","beside":"body","below":"body","fab":"div"},"closingOpacity":["0.12","0.45","1.00"],"opening":[["0.00","0.00","0.35"],["0.00","0.55","0.88"],["0.88","0.97","0.99"],["1.00","1.00","1.00"],["1.00","1.00","1.00"]]}
+  K6 {"a":{"open":true,"focus":"fab","expanded":"true"},"b":{"open":false,"focus":"fab","expanded":"false"},"c":{"open":true,"focus":"fab","expanded":"true"}}
+  P2 fallback {"opened":{"item0":"item0","gap":"body","beside":"body","below":"body","fab":"div"},"tab":["fab","item0","item1","item2"],"closing":{"item0":"body","gap":"body","beside":"body","below":"body","fab":"div"},"closingOpacity":["1.00","1.00","1.00"],"opening":[["0.00","0.00","0.00"],["0.00","0.00","0.00"],["0.00","0.00","0.00"],["0.81","0.81","0.81"],["1.00","1.00","1.00"]]}
+  P2 fallback closed {"opened":{"item0":"item0","gap":"body","beside":"body","below":"body","fab":"div"},"tab":["item-1","item-1","item-1","item-1"],"closing":{"item0":"body","gap":"body","beside":"body","below":"body","fab":"div"},"closingOpacity":["1.00","1.00","1.00"],"opening":[["0.00","0.00","0.00"],["0.00","0.00","0.00"],["0.00","0.00","0.00"],["0.81","0.81","0.81"],["1.00","1.00","1.00"]]}
+  P3 {"a":["0.13","0.13","0.71","0.93","0.98","1.00","1.00"],"b":["0.00","0.00","0.02","0.07","0.29","0.87","0.87"]}
+  P4 own again after 0 {"first":["0.00/0.00/0.00","0.00/0.00/0.27","0.00/0.02/0.61","0.00/0.35/0.81","0.07/0.66/0.92","0.42/0.84/0.96","0.71/0.93/0.98","0.86/0.97/0.99"],"again":["1.00/1.00/1.00"]}
+  P4 own again after 500 {"first":["0.00/0.00/0.00","0.00/0.00/0.28","0.00/0.02/0.61","0.00/0.35/0.81","0.07/0.66/0.92","0.42/0.84/0.96","0.71/0.93/0.98","0.86/0.97/0.99"],"again":["0.00/0.00/0.00","0.00/0.00/0.27","0.00/0.02/0.61","0.00/0.35/0.81","0.06/0.66/0.92","0.42/0.84/0.96","0.71/0.93/0.98","0.86/0.97/0.99"]}
+  P4 own again after 900 {"first":["0.00/0.00/0.00","0.00/0.00/0.27","0.00/0.02/0.61","0.00/0.35/0.81","0.07/0.66/0.92","0.42/0.84/0.96","0.71/0.93/0.98","0.86/0.97/0.99"],"again":["0.00/0.00/0.00","0.00/0.00/0.28","0.00/0.02/0.61","0.00/0.35/0.81","0.07/0.66/0.92","0.42/0.84/0.96","0.71/0.93/0.98","0.86/0.97/0.99"]}
+  P4 passed on again after 0 {"first":["0.00/0.00/0.00","0.00/0.00/0.27","0.00/0.02/0.61","0.00/0.35/0.81","0.06/0.66/0.92","0.42/0.84/0.96","0.71/0.93/0.98","0.86/0.97/0.99"],"again":["1.00/1.00/1.00"]}
+  P4 passed on again after 500 {"first":["0.00/0.00/0.27","0.00/0.02/0.61","0.00/0.35/0.81","0.06/0.66/0.92","0.42/0.84/0.96","0.70/0.93/0.98","0.86/0.97/0.99","0.94/0.99/1.00"],"again":["0.00/0.00/0.00","0.00/0.00/0.27","0.00/0.02/0.61","0.00/0.35/0.81","0.07/0.66/0.92","0.42/0.84/0.96","0.71/0.93/0.98","0.86/0.97/0.99"]}
+  P4 passed on again after 900 {"first":["0.00/0.00/0.00","0.00/0.00/0.27","0.00/0.02/0.61","0.00/0.35/0.81","0.06/0.66/0.92","0.42/0.84/0.96","0.71/0.93/0.98","0.86/0.97/0.99"],"again":["0.00/0.00/0.00","0.00/0.00/0.27","0.00/0.02/0.61","0.00/0.35/0.81","0.06/0.66/0.92","0.42/0.84/0.96","0.70/0.93/0.98","0.86/0.97/0.99"]}
+  P4 fallback again after 0 {"first":["0.00/0.00/0.00","0.27/0.27/0.27","0.61/0.61/0.61","0.81/0.81/0.81","0.92/0.92/0.92","0.96/0.96/0.96","0.98/0.98/0.98","0.99/0.99/0.99"],"again":["1.00/1.00/1.00"]}
+  P4 fallback again after 500 {"first":["0.00/0.00/0.00","0.27/0.27/0.27","0.61/0.61/0.61","0.81/0.81/0.81","0.92/0.92/0.92","0.96/0.96/0.96","0.98/0.98/0.98","0.99/0.99/0.99"],"again":["0.00/0.00/0.00","0.27/0.27/0.27","0.61/0.61/0.61","0.81/0.81/0.81","0.92/0.92/0.92","0.96/0.96/0.96","0.98/0.98/0.98","0.99/0.99/0.99"]}
+  P4 fallback again after 900 {"first":["0.00/0.00/0.00","0.27/0.27/0.27","0.61/0.61/0.61","0.81/0.81/0.81","0.92/0.92/0.92","0.96/0.96/0.96","0.98/0.98/0.98","0.99/0.99/0.99"],"again":["0.00/0.00/0.00","0.27/0.27/0.27","0.61/0.61/0.61","0.81/0.81/0.81","0.92/0.92/0.92","0.96/0.96/0.96","0.98/0.98/0.98","0.99/0.99/0.99"]}
+## firefox
+  P1 item {"box":[79,56],"hit":"mx-fab-menu-item#t>slot","t":1,"under":0,"open":false}
+  P1 page button {"box":[120,48],"hit":"button#under","t":0,"under":1,"open":false}
+  P1 mx-button {"box":[41,40],"hit":"button#under","t":0,"under":1,"open":false}
+  P1 item in a div {"box":[77,56],"hit":"mx-fab-menu-item#i>slot","t":1,"under":0,"open":true}
+  P1 hidden by the page {"box":[79,56],"hit":"button#under","t":0,"under":1,"open":false}
+  P1 divider {"box":[120,40],"hit":"button#under","t":0,"under":1,"open":false}
+  P2 own {"opened":{"item0":"item0","gap":"body","beside":"body","below":"body","fab":"div"},"tab":["fab","item0","item1","item2"],"closing":{"item0":"body","gap":"body","beside":"body","below":"body","fab":"div"},"closingOpacity":["0.12","0.45","1.00"],"opening":[["0.00","0.00","0.35"],["0.00","0.55","0.88"],["0.88","0.97","0.99"],["1.00","1.00","1.00"],["1.00","1.00","1.00"]]}
+  P2 passed on {"opened":{"item0":"item0","gap":"body","beside":"body","below":"body","fab":"div"},"tab":["fab","item0","item1","item2"],"closing":{"item0":"body","gap":"body","beside":"body","below":"body","fab":"div"},"closingOpacity":["0.12","0.45","1.00"],"opening":[["0.00","0.00","0.35"],["0.00","0.55","0.88"],["0.88","0.97","0.99"],["1.00","1.00","1.00"],["1.00","1.00","1.00"]]}
+  P2 fallback {"opened":{"item0":"item0","gap":"body","beside":"body","below":"body","fab":"div"},"tab":["fab","item0","item1","item2"],"closing":{"item0":"body","gap":"body","beside":"body","below":"body","fab":"div"},"closingOpacity":["1.00","1.00","1.00"],"opening":[["0.00","0.00","0.00"],["0.00","0.00","0.00"],["0.00","0.00","0.00"],["0.81","0.81","0.81"],["1.00","1.00","1.00"]]}
+  P2 fallback closed {"opened":{"item0":"item0","gap":"body","beside":"body","below":"body","fab":"div"},"tab":["item-1","item-1","item-1","item-1"],"closing":{"item0":"body","gap":"body","beside":"body","below":"body","fab":"div"},"closingOpacity":["1.00","1.00","1.00"],"opening":[["0.00","0.00","0.00"],["0.00","0.00","0.00"],["0.00","0.00","0.00"],["0.81","0.81","0.81"],["1.00","1.00","1.00"]]}
+  P3 {"a":["0.13","0.13","0.71","0.93","0.98","1.00","1.00"],"b":["0.00","0.00","0.02","0.07","0.29","0.87","0.87"]}
+  K1 {Enter} {"seen":["keydown-canceled","keyup-canceled"],"before":{"open":true,"focus":"fab","expanded":"true","fab":0},"after":{"open":true,"focus":"item1","expanded":"true"}}
+  K1   {"seen":["keydown-canceled","keyup-canceled"],"before":{"open":true,"focus":"fab","expanded":"true","fab":0},"after":{"open":true,"focus":"item1","expanded":"true"}}
+  K1 {Tab} {"seen":["keydown-canceled","keyup-canceled"],"before":{"open":true,"focus":"fab","expanded":"true","fab":0},"after":{"open":true,"focus":"item1","expanded":"true"}}
+  K1 {Escape} {"seen":["keydown","keyup"],"before":{"open":false,"focus":"fab","expanded":"false","fab":0},"after":{"open":false,"focus":"fab","expanded":"false"}}
+  K1 a {"seen":["keydown-canceled","keyup-canceled"],"before":{"open":true,"focus":"fab","expanded":"true","fab":0},"after":{"open":true,"focus":"item1","expanded":"true"}}
+  K1 {ArrowDown} {"seen":["keydown-canceled","keyup-canceled"],"before":{"open":true,"focus":"fab","expanded":"true","fab":0},"after":{"open":true,"focus":"item1","expanded":"true"}}
+  K1 {Home} {"seen":["keydown-canceled","keyup-canceled"],"before":{"open":true,"focus":"fab","expanded":"true","fab":0},"after":{"open":true,"focus":"item1","expanded":"true"}}
+  K2 {Enter} {"a":{"open":true,"focus":"item0","expanded":"true"},"b":{"open":false,"focus":"fab","expanded":"false"},"c":{"open":true,"focus":"fab","expanded":"true"}}
+  K2   {"a":{"open":true,"focus":"item0","expanded":"true"},"b":{"open":false,"focus":"fab","expanded":"false"},"c":{"open":true,"focus":"fab","expanded":"true"}}
+  K3 removed {"a":{"open":false,"focus":"body","expanded":"false"},"b":{"open":true,"focus":"fab","expanded":"true"}}
+  K3 item removed {"a":{"open":true,"focus":"fab","expanded":"true"},"b":{"open":false,"focus":"fab","expanded":"false"}}
+  K4 {"got":["i0","i1"],"a":{"open":true,"focus":"fab","expanded":"true"},"b":{"open":true,"focus":"item0","expanded":"true"}}
+  K5 dialog {"a":{"ok":1,"open":false,"focus":"ok","expanded":"false"},"b":{"open":false,"focus":"fab","expanded":"false"}}
+  K5 mx-dialog {"a":{"ok":1,"open":false,"focus":"ok","expanded":"false"},"b":{"open":false,"focus":"fab","expanded":"false"}}
+  K6 {"a":{"open":true,"focus":"fab","expanded":"true"},"b":{"open":false,"focus":"fab","expanded":"false"},"c":{"open":true,"focus":"fab","expanded":"true"}}
+  P4 own again after 0 {"first":["0.00/0.00/0.28","0.00/0.02/0.61","0.00/0.36/0.82","0.06/0.66/0.91","0.43/0.84/0.96","0.70/0.93/0.98","0.86/0.97/0.99","0.94/0.99/1.00"],"again":["0.75/1.00/1.00","1.00/1.00/1.00"]}
+  P4 own again after 500 {"first":["0.00/0.00/0.28","0.00/0.03/0.62","0.00/0.36/0.82","0.06/0.66/0.92","0.43/0.84/0.96","0.72/0.93/0.99","0.87/0.97/0.99","0.94/0.99/1.00"],"again":["0.00/0.00/0.00","0.00/0.00/0.05","0.00/0.00/0.39","0.00/0.11/0.69","0.00/0.46/0.85","0.17/0.73/0.94","0.52/0.87/0.97","0.77/0.95/0.99"]}
+  P4 own again after 900 {"first":["0.00/0.00/0.28","0.00/0.03/0.62","0.00/0.36/0.82","0.08/0.67/0.92","0.43/0.84/0.96","0.72/0.93/0.99","0.87/0.97/0.99","0.94/0.99/1.00"],"again":["0.00/0.00/0.00","0.00/0.00/0.26","0.00/0.02/0.61","0.00/0.34/0.81","0.06/0.66/0.92","0.41/0.83/0.96","0.70/0.93/0.98","0.86/0.97/0.99"]}
+  P4 passed on again after 0 {"first":["0.00/0.00/0.29","0.00/0.02/0.61","0.00/0.37/0.82","0.07/0.66/0.92","0.44/0.85/0.96","0.71/0.93/0.98","0.87/0.97/0.99","0.94/0.99/1.00"],"again":["0.45/1.00/1.00","0.88/1.00/1.00","1.00/1.00/1.00"]}
+  P4 passed on again after 500 {"first":["0.00/0.00/0.26","0.00/0.02/0.61","0.00/0.36/0.82","0.06/0.66/0.92","0.43/0.84/0.96","0.70/0.93/0.98","0.86/0.97/0.99","0.94/0.99/1.00"],"again":["0.00/0.00/0.00","0.00/0.00/0.19","0.00/0.00/0.54","0.00/0.27/0.78","0.01/0.60/0.90","0.32/0.80/0.95","0.65/0.91/0.98","0.83/0.96/0.99"]}
+  P4 passed on again after 900 {"first":["0.00/0.00/0.29","0.00/0.02/0.61","0.00/0.36/0.82","0.06/0.66/0.92","0.43/0.84/0.96","0.70/0.93/0.98","0.86/0.97/0.99","0.94/0.99/1.00"],"again":["0.00/0.00/0.00","0.00/0.00/0.27","0.00/0.02/0.61","0.00/0.34/0.81","0.06/0.66/0.92","0.41/0.83/0.96","0.70/0.93/0.98","0.86/0.97/0.99"]}
+  P4 fallback again after 0 {"first":["0.00/0.00/0.00","0.29/0.29/0.29","0.61/0.61/0.61","0.82/0.82/0.82","0.92/0.92/0.92","0.96/0.96/0.96","0.98/0.98/0.98","0.99/0.99/0.99"],"again":["1.00/1.00/1.00"]}
+  P4 fallback again after 500 {"first":["0.00/0.00/0.00","0.27/0.27/0.27","0.61/0.61/0.61","0.82/0.82/0.82","0.92/0.92/0.92","0.96/0.96/0.96","0.98/0.98/0.98","0.99/0.99/0.99"],"again":["0.00/0.00/0.00","0.09/0.09/0.09","0.44/0.44/0.44","0.72/0.72/0.72","0.87/0.87/0.87","0.94/0.94/0.94","0.98/0.98/0.98","0.99/0.99/0.99"]}
+  P4 fallback again after 900 {"first":["0.00/0.00/0.00","0.27/0.27/0.27","0.61/0.61/0.61","0.81/0.81/0.81","0.92/0.92/0.92","0.96/0.96/0.96","0.98/0.98/0.98","0.99/0.99/0.99"],"again":["0.00/0.00/0.00","0.27/0.27/0.27","0.61/0.61/0.61","0.81/0.81/0.81","0.92/0.92/0.92","0.96/0.96/0.96","0.98/0.98/0.98","0.99/0.99/0.99"]}
+## webkit
+  K1 {Enter} {"seen":["keydown-canceled","keyup-canceled"],"before":{"open":true,"focus":"fab","expanded":"true","fab":0},"after":{"open":true,"focus":"item1","expanded":"true"}}
+  K1   {"seen":["keydown-canceled","keyup-canceled"],"before":{"open":true,"focus":"fab","expanded":"true","fab":0},"after":{"open":true,"focus":"item1","expanded":"true"}}
+  P1 item {"box":[79,56],"hit":"mx-fab-menu-item#t>slot","t":1,"under":0,"open":false}
+  K1 {Tab} {"seen":["keydown-canceled","keyup-canceled"],"before":{"open":true,"focus":"fab","expanded":"true","fab":0},"after":{"open":true,"focus":"item1","expanded":"true"}}
+  K1 {Escape} {"seen":["keydown","keyup"],"before":{"open":false,"focus":"fab","expanded":"false","fab":0},"after":{"open":false,"focus":"fab","expanded":"false"}}
+  P1 page button {"box":[120,48],"hit":"button#under","t":0,"under":1,"open":false}
+  K1 a {"seen":["keydown-canceled","keyup-canceled"],"before":{"open":true,"focus":"fab","expanded":"true","fab":0},"after":{"open":true,"focus":"item1","expanded":"true"}}
+  K1 {ArrowDown} {"seen":["keydown-canceled","keyup-canceled"],"before":{"open":true,"focus":"fab","expanded":"true","fab":0},"after":{"open":true,"focus":"item1","expanded":"true"}}
+  K1 {Home} {"seen":["keydown-canceled","keyup-canceled"],"before":{"open":true,"focus":"fab","expanded":"true","fab":0},"after":{"open":true,"focus":"item1","expanded":"true"}}
+  P1 mx-button {"box":[41,40],"hit":"button#under","t":0,"under":1,"open":false}
+  K2 {Enter} {"a":{"open":true,"focus":"item0","expanded":"true"},"b":{"open":false,"focus":"fab","expanded":"false"},"c":{"open":true,"focus":"fab","expanded":"true"}}
+  K2   {"a":{"open":true,"focus":"item0","expanded":"true"},"b":{"open":false,"focus":"fab","expanded":"false"},"c":{"open":true,"focus":"fab","expanded":"true"}}
+  P1 item in a div {"box":[77,56],"hit":"mx-fab-menu-item#i>slot","t":1,"under":0,"open":true}
+  K3 removed {"a":{"open":false,"focus":"body","expanded":"false"},"b":{"open":true,"focus":"fab","expanded":"true"}}
+  K3 item removed {"a":{"open":true,"focus":"fab","expanded":"true"},"b":{"open":false,"focus":"fab","expanded":"false"}}
+  P1 hidden by the page {"box":[79,56],"hit":"button#under","t":0,"under":1,"open":false}
+  K4 {"got":["i0","i1"],"a":{"open":true,"focus":"fab","expanded":"true"},"b":{"open":true,"focus":"item0","expanded":"true"}}
+  P1 divider {"box":[120,40],"hit":"button#under","t":0,"under":1,"open":false}
+  K5 dialog {"a":{"ok":1,"open":false,"focus":"ok","expanded":"false"},"b":{"open":false,"focus":"fab","expanded":"false"}}
+  P2 own {"opened":{"item0":"item0","gap":"body","beside":"body","below":"body","fab":"div"},"tab":["fab","item0","item1","item2"],"closing":{"item0":"body","gap":"body","beside":"body","below":"body","fab":"div"},"closingOpacity":["0.12","0.45","1.00"],"opening":[["0.00","0.00","0.35"],["0.00","0.55","0.88"],["0.88","0.97","0.99"],["1.00","1.00","1.00"],["1.00","1.00","1.00"]]}
+  K5 mx-dialog {"a":{"ok":1,"open":false,"focus":"ok","expanded":"false"},"b":{"open":false,"focus":"fab","expanded":"false"}}
+  P2 passed on {"opened":{"item0":"item0","gap":"body","beside":"body","below":"body","fab":"div"},"tab":["fab","item0","item1","item2"],"closing":{"item0":"body","gap":"body","beside":"body","below":"body","fab":"div"},"closingOpacity":["0.12","0.45","1.00"],"opening":[["0.12","0.45","1.00"],["0.12","0.92","1.00"],["0.93","1.00","1.00"],["1.00","1.00","1.00"],["1.00","1.00","1.00"]]}
+  K6 {"a":{"open":true,"focus":"fab","expanded":"true"},"b":{"open":false,"focus":"fab","expanded":"false"},"c":{"open":true,"focus":"fab","expanded":"true"}}
+  P2 fallback {"opened":{"item0":"item0","gap":"body","beside":"body","below":"body","fab":"div"},"tab":["fab","item0","item1","item2"],"closing":{"item0":"body","gap":"body","beside":"body","below":"body","fab":"div"},"closingOpacity":["1.00","1.00","1.00"],"opening":[["0.00","0.00","0.00"],["0.00","0.00","0.00"],["0.00","0.00","0.00"],["0.81","0.81","0.81"],["1.00","1.00","1.00"]]}
+  P2 fallback closed {"opened":{"item0":"item0","gap":"body","beside":"body","below":"body","fab":"div"},"tab":["item-1","item-1","item-1","item-1"],"closing":{"item0":"body","gap":"body","beside":"body","below":"body","fab":"div"},"closingOpacity":["1.00","1.00","1.00"],"opening":[["0.00","0.00","0.00"],["0.00","0.00","0.00"],["0.00","0.00","0.00"],["0.81","0.81","0.81"],["1.00","1.00","1.00"]]}
+  P3 {"a":["0.13","0.13","0.71","0.93","0.98","1.00","1.00"],"b":["0.00","0.00","0.02","0.07","0.29","0.87","0.87"]}
+  P4 own again after 0 {"first":["0.21/0.75/0.95","0.94/0.99/1.00","0.99/1.00/1.00","1.00/1.00/1.00"],"again":["0.95/1.00/1.00","1.00/1.00/1.00"]}
+  P4 own again after 500 {"first":["0.00/0.28/0.83","0.24/0.80/0.95","0.84/0.96/0.99","0.98/1.00/1.00","1.00/1.00/1.00"],"again":["0.00/0.00/0.00","0.83/0.96/1.00","1.00/1.00/1.00"]}
+  P4 own again after 900 {"first":["0.51/0.87/0.98","0.95/0.99/1.00","1.00/1.00/1.00"],"again":["0.00/0.00/0.60","0.33/0.80/0.97","0.99/1.00/1.00","1.00/1.00/1.00"]}
+  P4 passed on again after 0 {"first":["0.59/0.89/0.98","0.88/0.98/1.00","0.98/1.00/1.00","1.00/1.00/1.00"],"again":["1.00/1.00/1.00"]}
+  P4 passed on again after 500 {"first":["0.51/0.87/0.98","0.94/0.99/1.00","0.99/1.00/1.00","1.00/1.00/1.00"],"again":["0.00/0.00/0.71","0.43/0.91/0.98","0.99/1.00/1.00","1.00/1.00/1.00"]}
+  P4 passed on again after 900 {"first":["0.21/0.75/0.96","0.94/0.99/1.00","1.00/1.00/1.00"],"again":["0.00/0.00/0.46","0.00/0.37/0.87","0.87/0.98/1.00","1.00/1.00/1.00"]}
+  P4 fallback again after 0 {"first":["0.00/0.00/0.00","0.43/0.43/0.43","0.93/0.93/0.93","0.99/0.99/0.99","1.00/1.00/1.00"],"again":["1.00/1.00/1.00"]}
+  P4 fallback again after 500 {"first":["0.00/0.00/0.00","0.11/0.11/0.11","0.87/0.87/0.87","0.96/0.96/0.96","0.99/0.99/0.99","1.00/1.00/1.00"],"again":["0.00/0.00/0.00","0.05/0.05/0.05","0.77/0.77/0.77","0.93/0.93/0.93","0.99/0.99/0.99","1.00/1.00/1.00"]}
+  P4 fallback again after 900 {"first":["0.00/0.00/0.00","0.11/0.11/0.11","0.91/0.91/0.91","0.98/0.98/0.98","0.99/0.99/0.99","1.00/1.00/1.00"],"again":["0.00/0.00/0.00","0.24/0.24/0.24","0.81/0.81/0.81","0.90/0.90/0.90","0.96/0.96/0.96","0.98/0.98/0.98","0.99/0.99/0.99","1.00/1.00/1.00"]}
+
+# T1: Tab to a page's <button> in the default slot, then Enter. n counts its clicks
+  chromium, firefox and webkit: {"seen":["button","t"],"n":1,"open":true}
+
+# 2. P1 with the source of 9bd77541d
+  chromium P1 item {"box":[79,56],"hit":"mx-fab-menu-item#t","t":1,"under":0,"open":false}
+  chromium P1 page button {"box":[120,48],"hit":"button#t","t":1,"under":0,"open":true}
+  chromium P1 mx-button {"box":[41,40],"hit":"mx-button#t>span","t":1,"under":0,"open":true}
+  chromium P1 item in a div {"box":[77,56],"hit":"mx-fab-menu-item#i","t":1,"under":0,"open":true}
+  chromium P1 hidden by the page {"box":[79,56],"hit":"button#under","t":0,"under":1,"open":false}
+  chromium P1 divider {"box":[120,40],"hit":"mx-divider#t","t":1,"under":0,"open":true}
+  firefox P1 item {"box":[79,56],"hit":"mx-fab-menu-item#t>slot","t":1,"under":0,"open":false}
+  firefox P1 page button {"box":[120,48],"hit":"button#t","t":1,"under":0,"open":true}
+  firefox P1 mx-button {"box":[41,40],"hit":"mx-button#t>span","t":1,"under":0,"open":true}
+  firefox P1 item in a div {"box":[77,56],"hit":"mx-fab-menu-item#i>slot","t":1,"under":0,"open":true}
+  firefox P1 hidden by the page {"box":[79,56],"hit":"button#under","t":0,"under":1,"open":false}
+  firefox P1 divider {"box":[120,40],"hit":"mx-divider#t","t":1,"under":0,"open":true}
+  webkit P1 item {"box":[79,56],"hit":"mx-fab-menu-item#t>slot","t":1,"under":0,"open":false}
+  webkit P1 page button {"box":[120,48],"hit":"button#t","t":1,"under":0,"open":true}
+  webkit P1 mx-button {"box":[41,40],"hit":"mx-button#t>span","t":1,"under":0,"open":true}
+  webkit P1 item in a div {"box":[77,56],"hit":"mx-fab-menu-item#i>slot","t":1,"under":0,"open":true}
+  webkit P1 hidden by the page {"box":[79,56],"hit":"button#under","t":0,"under":1,"open":false}
+  webkit P1 divider {"box":[120,40],"hit":"mx-divider#t","t":1,"under":0,"open":true}
+
+# 3. The architect's probes of .plan/fab-menu-1/probes/click-keys*.txt, which have no reading of the unit's own code
+## chromium
+  F1 Enter held, click canceled, busy 0 #0 | {"item":16,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  G1 own, Enter held, click canceled, busy 50 | {"item":9,"fab":0,"open":true,"focus":"item0"}
+  F1 Enter held, click canceled, busy 0 #1 | {"item":16,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  G1 own, Space held, click canceled, busy 50 | {"item":1,"fab":0,"open":true,"focus":"item0"}
+  G2 own, a keydown listener clicks the item at Enter | {"item":1,"fab":0,"open":true,"focus":"item0"}
+  F1 Enter held, click canceled, busy 50 #0 | {"item":7,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  G3 own, a press, click canceled, busy 300, and Shift while the listener runs | {"item":1,"fab":0,"open":true,"focus":"item0","keyDuringListener":true}
+  F1 Enter held, click canceled, busy 50 #1 | {"item":9,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  G3 own, a press, click canceled, busy 300, and Enter while the listener runs | {"item":1,"fab":0,"open":true,"focus":"item0","keyDuringListener":true}
+  F1 Enter held, click canceled, busy 100 #0 | {"item":5,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  G3 own, a press, click canceled, busy 300, and Space while the listener runs | {"item":1,"fab":0,"open":true,"focus":"item0","keyDuringListener":true}
+  F1 Enter held, click canceled, busy 100 #1 | {"item":5,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  G3 own, a press, click canceled, busy 300, and Escape while the listener runs | {"item":1,"fab":0,"open":false,"focus":"fab","keyDuringListener":true}
+  F1 Enter held, click stopped, busy 0 #0 | {"item":16,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  G4 own, a press on an item, wait, Enter | {"closed":{"item":1,"fab":0,"open":false,"focus":"fab"},"then":{"item":1,"fab":1,"open":true,"focus":"fab"}}
+  F1 Enter held, click stopped, busy 0 #1 | {"item":16,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  G1 passed on, Enter held, click canceled, busy 50 | {"item":9,"fab":0,"open":true,"focus":"item0"}
+  F1 Enter held, click stopped, busy 50 #0 | {"item":9,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  G1 passed on, Space held, click canceled, busy 50 | {"item":1,"fab":0,"open":true,"focus":"item0"}
+  F1 Enter held, click stopped, busy 50 #1 | {"item":9,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  G2 passed on, a keydown listener clicks the item at Enter | {"item":1,"fab":0,"open":true,"focus":"item0"}
+  F1 Enter held, click stopped, busy 100 #0 | {"item":5,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  G3 passed on, a press, click canceled, busy 300, and Shift while the listener runs | {"item":1,"fab":0,"open":true,"focus":"item0","keyDuringListener":true}
+  G3 passed on, a press, click canceled, busy 300, and Enter while the listener runs | {"item":1,"fab":0,"open":true,"focus":"item0","keyDuringListener":true}
+  F1 Enter held, click stopped, busy 100 #1 | {"item":5,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  G3 passed on, a press, click canceled, busy 300, and Space while the listener runs | {"item":1,"fab":0,"open":true,"focus":"item0","keyDuringListener":true}
+  F1 Enter held, click plain, busy 0 #0 | {"item":1,"fab":15,"toggles":16,"open":true,"act":"mx-fab-menu#m"}
+  G3 passed on, a press, click canceled, busy 300, and Escape while the listener runs | {"item":1,"fab":0,"open":false,"focus":"fab","keyDuringListener":true}
+  F1 Enter held, click plain, busy 0 #1 | {"item":1,"fab":15,"toggles":16,"open":true,"act":"mx-fab-menu#m"}
+  G4 passed on, a press on an item, wait, Enter | {"closed":{"item":1,"fab":0,"open":false,"focus":"fab"},"then":{"item":1,"fab":1,"open":true,"focus":"fab"}}
+  F1 Enter held, click plain, busy 50 #0 | {"item":1,"fab":15,"toggles":16,"open":true,"act":"mx-fab-menu#m"}
+  G1 fallback, Enter held, click canceled, busy 50 | {"item":9,"fab":0,"open":true,"focus":"item0"}
+  F1 Enter held, click plain, busy 50 #1 | {"item":1,"fab":15,"toggles":16,"open":true,"act":"mx-fab-menu#m"}
+  G1 fallback, Space held, click canceled, busy 50 | {"item":1,"fab":0,"open":true,"focus":"item0"}
+  F1 Enter held, click plain, busy 100 #0 | {"item":1,"fab":15,"toggles":16,"open":true,"act":"mx-fab-menu#m"}
+  G2 fallback, a keydown listener clicks the item at Enter | {"item":1,"fab":0,"open":true,"focus":"item0"}
+  F1 Enter held, click plain, busy 100 #1 | {"item":1,"fab":15,"toggles":16,"open":true,"act":"mx-fab-menu#m"}
+  G3 fallback, a press, click canceled, busy 300, and Shift while the listener runs | {"item":1,"fab":0,"open":true,"focus":"item0","keyDuringListener":true}
+  F1 Space held, click canceled, busy 0 #0 | {"item":1,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  G3 fallback, a press, click canceled, busy 300, and Enter while the listener runs | {"item":1,"fab":0,"open":true,"focus":"item0","keyDuringListener":true}
+  F1 Space held, click canceled, busy 0 #1 | {"item":1,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  G3 fallback, a press, click canceled, busy 300, and Space while the listener runs | {"item":1,"fab":0,"open":true,"focus":"item0","keyDuringListener":true}
+  F1 Space held, click canceled, busy 50 #0 | {"item":1,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  G3 fallback, a press, click canceled, busy 300, and Escape while the listener runs | {"item":1,"fab":0,"open":false,"focus":"fab","keyDuringListener":true}
+  F1 Space held, click canceled, busy 50 #1 | {"item":1,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  G4 fallback, a press on an item, wait, Enter | {"closed":{"item":1,"fab":0,"open":false,"focus":"fab"},"then":{"item":1,"fab":1,"open":true,"focus":"fab"}}
+  F1 Space held, click canceled, busy 100 #0 | {"item":1,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  G1 fallback, closed root, Enter held, click canceled, busy 50 | {"item":9,"fab":0,"open":true,"focus":"item0"}
+  F1 Space held, click canceled, busy 100 #1 | {"item":1,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  G1 fallback, closed root, Space held, click canceled, busy 50 | {"item":1,"fab":0,"open":true,"focus":"item0"}
+  G2 fallback, closed root, a keydown listener clicks the item at Enter | {"item":1,"fab":0,"open":true,"focus":"item0"}
+  F1 Space held, click stopped, busy 0 #0 | {"item":1,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  G3 fallback, closed root, a press, click canceled, busy 300, and Shift while the listener runs | {"item":1,"fab":0,"open":true,"focus":"item0","keyDuringListener":true}
+  F1 Space held, click stopped, busy 0 #1 | {"item":1,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  G3 fallback, closed root, a press, click canceled, busy 300, and Enter while the listener runs | {"item":1,"fab":0,"open":true,"focus":"item0","keyDuringListener":true}
+  F1 Space held, click stopped, busy 50 #0 | {"item":1,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  G3 fallback, closed root, a press, click canceled, busy 300, and Space while the listener runs | {"item":1,"fab":0,"open":true,"focus":"item0","keyDuringListener":true}
+  F1 Space held, click stopped, busy 50 #1 | {"item":1,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  G3 fallback, closed root, a press, click canceled, busy 300, and Escape while the listener runs | {"item":1,"fab":0,"open":false,"focus":"fab","keyDuringListener":true}
+  F1 Space held, click stopped, busy 100 #0 | {"item":1,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  G4 fallback, closed root, a press on an item, wait, Enter | {"closed":{"item":1,"fab":0,"open":false,"focus":"fab"},"then":{"item":1,"fab":1,"open":true,"focus":"fab"}}
+  F1 Space held, click stopped, busy 100 #1 | {"item":1,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  G5 the FAB state layer and :focus-visible in the frames of 6 canceled clicks, busy 0 | {"seen":["0.100/-","0.000/-","0.000/fv","0.100/fv","0.100/-","0.000/-","0.000/fv","0.000/-","0.000/fv","0.000/-","0.000/fv","0.000/-","0.000/fv","0.000/-","0.000/fv","0.000/-"],"item":6,"fab":0,"open":true,"focus":"item0"}
+  F1 Space held, click plain, busy 0 #0 | {"item":1,"fab":0,"toggles":1,"open":false,"act":"mx-fab-menu#m"}
+  G5 the FAB state layer and :focus-visible in the frames of 6 canceled clicks, busy 50 | {"seen":["0.100/-","0.000/-","0.000/fv","0.000/-","0.000/fv","0.100/fv","0.100/-","0.000/-","0.000/fv","0.000/-","0.000/fv","0.000/-","0.000/fv","0.000/-","0.000/fv","0.000/-"],"item":6,"fab":0,"open":true,"focus":"item0"}
+  F1 Space held, click plain, busy 0 #1 | {"item":1,"fab":0,"toggles":1,"open":false,"act":"mx-fab-menu#m"}
+  F1 Space held, click plain, busy 50 #0 | {"item":1,"fab":0,"toggles":1,"open":false,"act":"mx-fab-menu#m"}
+  F1 Space held, click plain, busy 50 #1 | {"item":1,"fab":0,"toggles":1,"open":false,"act":"mx-fab-menu#m"}
+  F1 Space held, click plain, busy 100 #0 | {"item":1,"fab":0,"toggles":1,"open":false,"act":"mx-fab-menu#m"}
+  F1 Space held, click plain, busy 100 #1 | {"item":1,"fab":0,"toggles":1,"open":false,"act":"mx-fab-menu#m"}
+  F2 Enter once, listener on the item | {"item":1,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  F2 Enter held, listener on the item | {"item":8,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  F2 Enter once, listener capture on the document | {"item":1,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  F2 Enter held, listener capture on the document | {"item":16,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  F2 Enter once, listener capture, stopped | {"item":1,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  F2 Enter held, listener capture, stopped | {"item":16,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  F2 Enter once, listener passive | {"item":1,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  F2 Enter held, listener passive | {"item":7,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  F2 Space once, listener on the item | {"item":2,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  F2 Space held, listener on the item | {"item":9,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  F2 Space once, listener capture on the document | {"item":2,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  F2 Space held, listener capture on the document | {"item":16,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  F2 Space once, listener capture, stopped | {"item":2,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  F2 Space held, listener capture, stopped | {"item":16,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  F2 Space once, listener passive | {"item":2,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  F2 Space held, listener passive | {"item":7,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  F2 r once, listener on the item | {"item":1,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  F2 r held, listener on the item | {"item":7,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  F2 r once, listener capture on the document | {"item":1,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  F2 r held, listener capture on the document | {"item":16,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  F2 r once, listener capture, stopped | {"item":1,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  F2 r held, listener capture, stopped | {"item":16,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  F2 r once, listener passive | {"item":1,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  F2 r held, listener passive | {"item":9,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  F3 Enter, click canceled, busy 200, then Enter | {"item":1,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  F3 Enter, click canceled, busy 200, then Space | {"item":1,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  F3 Enter, click canceled, busy 200, then Tab | {"item":1,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  F3 Enter, click canceled, busy 200, then Escape | {"item":1,"fab":0,"toggles":1,"open":false,"act":"mx-fab-menu#m"}
+  F3 Enter, click plain, busy 200, then Enter | {"item":1,"fab":0,"toggles":1,"open":false,"act":"mx-fab-menu#m"}
+  F3 Enter, click plain, busy 200, then Space | {"item":1,"fab":0,"toggles":1,"open":false,"act":"mx-fab-menu#m"}
+  F3 Enter, click plain, busy 200, then Tab | {"item":1,"fab":0,"toggles":1,"open":false,"act":"mx-fab-menu#m"}
+  F3 Enter, click plain, busy 200, then Escape | {"item":1,"fab":0,"toggles":1,"open":false,"act":"mx-fab-menu#m"}
+  F4 Enter, click canceled, dialog at once | {"dialog":true,"item":1,"fab":0,"toggles":1,"open":false,"act":"mx-fab-menu#m"}
+  F4 Enter, click canceled, dialog in a task | {"dialog":true,"item":1,"fab":0,"toggles":1,"open":false,"act":"mx-fab-menu#m"}
+  F4 Enter, click plain, dialog at once | {"dialog":true,"item":1,"fab":0,"toggles":1,"open":false,"act":"mx-fab-menu#m"}
+  F4 Enter, click plain, dialog in a task | {"dialog":true,"item":1,"fab":0,"toggles":1,"open":false,"act":"mx-fab-menu#m"}
+  F5 Enter, wait, Enter | {"closed":{"item":1,"fab":0,"toggles":1,"open":false,"act":"mx-fab-menu#m"},"then":{"item":1,"fab":1,"toggles":2,"open":true,"act":"mx-fab-menu#m"}}
+  F6 click canceled, then a repeat | {"item":1,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu#m"}
+  F6 click canceled, then Enter | {"item":1,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu#m"}
+  F6 click canceled, then Escape | {"item":1,"fab":0,"toggles":1,"open":false,"act":"mx-fab-menu#m"}
+  F6 click stopped, then a repeat | {"item":1,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu#m"}
+  F6 click stopped, then Enter | {"item":1,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu#m"}
+  F6 click stopped, then Escape | {"item":1,"fab":0,"toggles":1,"open":false,"act":"mx-fab-menu#m"}
+  F6 click plain, then a repeat | {"item":1,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu#m"}
+  F6 click plain, then Enter | {"item":1,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu#m"}
+  F6 click plain, then Escape | {"item":1,"fab":0,"toggles":1,"open":false,"act":"mx-fab-menu#m"}
+## firefox
+  F1 Enter held, click canceled, busy 0 #0 | {"item":16,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  F1 Enter held, click canceled, busy 0 #1 | {"item":16,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  F1 Enter held, click canceled, busy 50 #0 | {"item":9,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  F1 Enter held, click canceled, busy 50 #1 | {"item":9,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  F1 Enter held, click canceled, busy 100 #0 | {"item":5,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  F1 Enter held, click canceled, busy 100 #1 | {"item":5,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  F1 Enter held, click stopped, busy 0 #0 | {"item":16,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  F1 Enter held, click stopped, busy 0 #1 | {"item":16,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  F1 Enter held, click stopped, busy 50 #0 | {"item":9,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  F1 Enter held, click stopped, busy 50 #1 | {"item":9,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  F1 Enter held, click stopped, busy 100 #0 | {"item":5,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  F1 Enter held, click stopped, busy 100 #1 | {"item":5,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  F1 Enter held, click plain, busy 0 #0 | {"item":1,"fab":15,"toggles":16,"open":true,"act":"mx-fab-menu#m"}
+  F1 Enter held, click plain, busy 0 #1 | {"item":1,"fab":15,"toggles":16,"open":true,"act":"mx-fab-menu#m"}
+  F1 Enter held, click plain, busy 50 #0 | {"item":1,"fab":15,"toggles":16,"open":true,"act":"mx-fab-menu#m"}
+  F1 Enter held, click plain, busy 50 #1 | {"item":1,"fab":15,"toggles":16,"open":true,"act":"mx-fab-menu#m"}
+  F1 Enter held, click plain, busy 100 #0 | {"item":1,"fab":15,"toggles":16,"open":true,"act":"mx-fab-menu#m"}
+  F1 Enter held, click plain, busy 100 #1 | {"item":1,"fab":15,"toggles":16,"open":true,"act":"mx-fab-menu#m"}
+  F1 Space held, click canceled, busy 0 #0 | {"item":1,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  F1 Space held, click canceled, busy 0 #1 | {"item":1,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  F1 Space held, click canceled, busy 50 #0 | {"item":1,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  F1 Space held, click canceled, busy 50 #1 | {"item":1,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  F1 Space held, click canceled, busy 100 #0 | {"item":1,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  F1 Space held, click canceled, busy 100 #1 | {"item":1,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  F1 Space held, click stopped, busy 0 #0 | {"item":1,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  F1 Space held, click stopped, busy 0 #1 | {"item":1,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  F1 Space held, click stopped, busy 50 #0 | {"item":1,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  F1 Space held, click stopped, busy 50 #1 | {"item":1,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  F1 Space held, click stopped, busy 100 #0 | {"item":1,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  F1 Space held, click stopped, busy 100 #1 | {"item":1,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  F1 Space held, click plain, busy 0 #0 | {"item":1,"fab":0,"toggles":1,"open":false,"act":"mx-fab-menu#m"}
+  F1 Space held, click plain, busy 0 #1 | {"item":1,"fab":0,"toggles":1,"open":false,"act":"mx-fab-menu#m"}
+  F1 Space held, click plain, busy 50 #0 | {"item":1,"fab":0,"toggles":1,"open":false,"act":"mx-fab-menu#m"}
+  F1 Space held, click plain, busy 50 #1 | {"item":1,"fab":0,"toggles":1,"open":false,"act":"mx-fab-menu#m"}
+  F1 Space held, click plain, busy 100 #0 | {"item":1,"fab":0,"toggles":1,"open":false,"act":"mx-fab-menu#m"}
+  F1 Space held, click plain, busy 100 #1 | {"item":1,"fab":0,"toggles":1,"open":false,"act":"mx-fab-menu#m"}
+  F2 Enter once, listener on the item | {"item":1,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  F2 Enter held, listener on the item | {"item":9,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  F2 Enter once, listener capture on the document | {"item":1,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  F2 Enter held, listener capture on the document | {"item":16,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  F2 Enter once, listener capture, stopped | {"item":1,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  F2 Enter held, listener capture, stopped | {"item":16,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  F2 Enter once, listener passive | {"item":1,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  F2 Enter held, listener passive | {"item":9,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  F2 Space once, listener on the item | {"item":1,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  F2 Space held, listener on the item | {"item":9,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  F2 Space once, listener capture on the document | {"item":1,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  F2 Space held, listener capture on the document | {"item":16,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  F2 Space once, listener capture, stopped | {"item":1,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  F2 Space held, listener capture, stopped | {"item":16,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  F2 Space once, listener passive | {"item":1,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  F2 Space held, listener passive | {"item":9,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  F2 r once, listener on the item | {"item":1,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  F2 r held, listener on the item | {"item":9,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  F2 r once, listener capture on the document | {"item":1,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  F2 r held, listener capture on the document | {"item":16,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  F2 r once, listener capture, stopped | {"item":1,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  F2 r held, listener capture, stopped | {"item":16,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  F2 r once, listener passive | {"item":1,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  F2 r held, listener passive | {"item":9,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  F3 Enter, click canceled, busy 200, then Enter | {"item":1,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  F3 Enter, click canceled, busy 200, then Space | {"item":1,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  F3 Enter, click canceled, busy 200, then Tab | {"item":1,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  F3 Enter, click canceled, busy 200, then Escape | {"item":1,"fab":0,"toggles":1,"open":false,"act":"mx-fab-menu#m"}
+  F3 Enter, click plain, busy 200, then Enter | {"item":1,"fab":0,"toggles":1,"open":false,"act":"mx-fab-menu#m"}
+  F3 Enter, click plain, busy 200, then Space | {"item":1,"fab":0,"toggles":1,"open":false,"act":"mx-fab-menu#m"}
+  F3 Enter, click plain, busy 200, then Tab | {"item":1,"fab":0,"toggles":1,"open":false,"act":"mx-fab-menu#m"}
+  F3 Enter, click plain, busy 200, then Escape | {"item":1,"fab":0,"toggles":1,"open":false,"act":"mx-fab-menu#m"}
+  F4 Enter, click canceled, dialog at once | {"dialog":true,"item":1,"fab":0,"toggles":1,"open":false,"act":"mx-fab-menu#m"}
+  F4 Enter, click canceled, dialog in a task | {"dialog":true,"item":1,"fab":0,"toggles":1,"open":false,"act":"mx-fab-menu#m"}
+  F4 Enter, click plain, dialog at once | {"dialog":true,"item":1,"fab":0,"toggles":1,"open":false,"act":"mx-fab-menu#m"}
+  F4 Enter, click plain, dialog in a task | {"dialog":true,"item":1,"fab":0,"toggles":1,"open":false,"act":"mx-fab-menu#m"}
+  F5 Enter, wait, Enter | {"closed":{"item":1,"fab":0,"toggles":1,"open":false,"act":"mx-fab-menu#m"},"then":{"item":1,"fab":1,"toggles":2,"open":true,"act":"mx-fab-menu#m"}}
+  F6 click canceled, then a repeat | {"item":1,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu#m"}
+  F6 click canceled, then Enter | {"item":1,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu#m"}
+  F6 click canceled, then Escape | {"item":1,"fab":0,"toggles":1,"open":false,"act":"mx-fab-menu#m"}
+  F6 click stopped, then a repeat | {"item":1,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu#m"}
+  F6 click stopped, then Enter | {"item":1,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu#m"}
+  F6 click stopped, then Escape | {"item":1,"fab":0,"toggles":1,"open":false,"act":"mx-fab-menu#m"}
+  F6 click plain, then a repeat | {"item":1,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu#m"}
+  F6 click plain, then Enter | {"item":1,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu#m"}
+  F6 click plain, then Escape | {"item":1,"fab":0,"toggles":1,"open":false,"act":"mx-fab-menu#m"}
+  G1 own, Enter held, click canceled, busy 50 | {"item":9,"fab":0,"open":true,"focus":"item0"}
+  G1 own, Space held, click canceled, busy 50 | {"item":1,"fab":0,"open":true,"focus":"item0"}
+  G2 own, a keydown listener clicks the item at Enter | {"item":1,"fab":0,"open":true,"focus":"item0"}
+  G3 own, a press, click canceled, busy 300, and Shift while the listener runs | {"item":1,"fab":0,"open":true,"focus":"item0","keyDuringListener":false}
+  G3 own, a press, click canceled, busy 300, and Enter while the listener runs | {"item":1,"fab":0,"open":true,"focus":"item0","keyDuringListener":false}
+  G3 own, a press, click canceled, busy 300, and Space while the listener runs | {"item":1,"fab":0,"open":true,"focus":"item0","keyDuringListener":false}
+  G3 own, a press, click canceled, busy 300, and Escape while the listener runs | {"item":1,"fab":0,"open":false,"focus":"fab","keyDuringListener":false}
+  G4 own, a press on an item, wait, Enter | {"closed":{"item":1,"fab":0,"open":false,"focus":"fab"},"then":{"item":1,"fab":1,"open":true,"focus":"fab"}}
+  G1 passed on, Enter held, click canceled, busy 50 | {"item":9,"fab":0,"open":true,"focus":"item0"}
+  G1 passed on, Space held, click canceled, busy 50 | {"item":1,"fab":0,"open":true,"focus":"item0"}
+  G2 passed on, a keydown listener clicks the item at Enter | {"item":1,"fab":0,"open":true,"focus":"item0"}
+  G3 passed on, a press, click canceled, busy 300, and Shift while the listener runs | {"item":1,"fab":0,"open":true,"focus":"item0","keyDuringListener":false}
+  G3 passed on, a press, click canceled, busy 300, and Enter while the listener runs | {"item":1,"fab":0,"open":true,"focus":"item0","keyDuringListener":false}
+  G3 passed on, a press, click canceled, busy 300, and Space while the listener runs | {"item":1,"fab":0,"open":true,"focus":"item0","keyDuringListener":false}
+  G3 passed on, a press, click canceled, busy 300, and Escape while the listener runs | {"item":1,"fab":0,"open":false,"focus":"fab","keyDuringListener":false}
+  G4 passed on, a press on an item, wait, Enter | {"closed":{"item":1,"fab":0,"open":false,"focus":"fab"},"then":{"item":1,"fab":1,"open":true,"focus":"fab"}}
+  G1 fallback, Enter held, click canceled, busy 50 | {"item":9,"fab":0,"open":true,"focus":"item0"}
+  G1 fallback, Space held, click canceled, busy 50 | {"item":1,"fab":0,"open":true,"focus":"item0"}
+  G2 fallback, a keydown listener clicks the item at Enter | {"item":1,"fab":0,"open":true,"focus":"item0"}
+  G3 fallback, a press, click canceled, busy 300, and Shift while the listener runs | {"item":1,"fab":0,"open":true,"focus":"item0","keyDuringListener":false}
+  G3 fallback, a press, click canceled, busy 300, and Enter while the listener runs | {"item":1,"fab":0,"open":true,"focus":"item0","keyDuringListener":false}
+  G3 fallback, a press, click canceled, busy 300, and Space while the listener runs | {"item":1,"fab":0,"open":true,"focus":"item0","keyDuringListener":false}
+  G3 fallback, a press, click canceled, busy 300, and Escape while the listener runs | {"item":1,"fab":0,"open":false,"focus":"fab","keyDuringListener":false}
+  G4 fallback, a press on an item, wait, Enter | {"closed":{"item":1,"fab":0,"open":false,"focus":"fab"},"then":{"item":1,"fab":1,"open":true,"focus":"fab"}}
+  G1 fallback, closed root, Enter held, click canceled, busy 50 | {"item":9,"fab":0,"open":true,"focus":"item0"}
+  G1 fallback, closed root, Space held, click canceled, busy 50 | {"item":1,"fab":0,"open":true,"focus":"item0"}
+  G2 fallback, closed root, a keydown listener clicks the item at Enter | {"item":1,"fab":0,"open":true,"focus":"item0"}
+  G3 fallback, closed root, a press, click canceled, busy 300, and Shift while the listener runs | {"item":1,"fab":0,"open":true,"focus":"item0","keyDuringListener":false}
+  G3 fallback, closed root, a press, click canceled, busy 300, and Enter while the listener runs | {"item":1,"fab":0,"open":true,"focus":"item0","keyDuringListener":false}
+  G3 fallback, closed root, a press, click canceled, busy 300, and Space while the listener runs | {"item":1,"fab":0,"open":true,"focus":"item0","keyDuringListener":false}
+  G3 fallback, closed root, a press, click canceled, busy 300, and Escape while the listener runs | {"item":1,"fab":0,"open":false,"focus":"fab","keyDuringListener":false}
+  G4 fallback, closed root, a press on an item, wait, Enter | {"closed":{"item":1,"fab":0,"open":false,"focus":"fab"},"then":{"item":1,"fab":1,"open":true,"focus":"fab"}}
+  G5 the FAB state layer and :focus-visible in the frames of 6 canceled clicks, busy 0 | {"seen":["0.000/-","0.000/fv","0.000/-","0.000/fv","0.000/-","0.000/fv","0.000/-","0.000/fv","0.000/-"],"item":6,"fab":0,"open":true,"focus":"item0"}
+  G5 the FAB state layer and :focus-visible in the frames of 6 canceled clicks, busy 50 | {"seen":["0.100/-","0.099/-","0.000/-","0.000/fv","0.000/-","0.000/fv","0.000/-","0.000/fv","0.000/-","0.000/fv","0.000/-","0.000/fv","0.000/-","0.000/fv","0.000/-"],"item":6,"fab":0,"open":true,"focus":"item0"}
+## webkit
+  F1 Enter held, click canceled, busy 0 #0 | {"item":16,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  G1 own, Enter held, click canceled, busy 50 | {"item":9,"fab":0,"open":true,"focus":"item0"}
+  F1 Enter held, click canceled, busy 0 #1 | {"item":16,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  G1 own, Space held, click canceled, busy 50 | {"item":1,"fab":0,"open":true,"focus":"item0"}
+  G2 own, a keydown listener clicks the item at Enter | {"item":1,"fab":0,"open":true,"focus":"item0"}
+  F1 Enter held, click canceled, busy 50 #0 | {"item":9,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  G3 own, a press, click canceled, busy 300, and Shift while the listener runs | {"item":1,"fab":0,"open":true,"focus":"item0","keyDuringListener":true}
+  F1 Enter held, click canceled, busy 50 #1 | {"item":9,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  G3 own, a press, click canceled, busy 300, and Enter while the listener runs | {"item":1,"fab":0,"open":true,"focus":"item0","keyDuringListener":true}
+  F1 Enter held, click canceled, busy 100 #0 | {"item":7,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  G3 own, a press, click canceled, busy 300, and Space while the listener runs | {"item":1,"fab":0,"open":true,"focus":"item0","keyDuringListener":true}
+  F1 Enter held, click canceled, busy 100 #1 | {"item":6,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  G3 own, a press, click canceled, busy 300, and Escape while the listener runs | {"item":1,"fab":0,"open":false,"focus":"fab","keyDuringListener":true}
+  F1 Enter held, click stopped, busy 0 #0 | {"item":16,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  G4 own, a press on an item, wait, Enter | {"closed":{"item":1,"fab":0,"open":false,"focus":"fab"},"then":{"item":1,"fab":1,"open":true,"focus":"fab"}}
+  F1 Enter held, click stopped, busy 0 #1 | {"item":16,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  G1 passed on, Enter held, click canceled, busy 50 | {"item":9,"fab":0,"open":true,"focus":"item0"}
+  F1 Enter held, click stopped, busy 50 #0 | {"item":9,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  G1 passed on, Space held, click canceled, busy 50 | {"item":1,"fab":0,"open":true,"focus":"item0"}
+  F1 Enter held, click stopped, busy 50 #1 | {"item":9,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  G2 passed on, a keydown listener clicks the item at Enter | {"item":1,"fab":0,"open":true,"focus":"item0"}
+  F1 Enter held, click stopped, busy 100 #0 | {"item":5,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  G3 passed on, a press, click canceled, busy 300, and Shift while the listener runs | {"item":1,"fab":0,"open":true,"focus":"item0","keyDuringListener":true}
+  G3 passed on, a press, click canceled, busy 300, and Enter while the listener runs | {"item":1,"fab":0,"open":true,"focus":"item0","keyDuringListener":true}
+  F1 Enter held, click stopped, busy 100 #1 | {"item":7,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  G3 passed on, a press, click canceled, busy 300, and Space while the listener runs | {"item":1,"fab":0,"open":true,"focus":"item0","keyDuringListener":true}
+  F1 Enter held, click plain, busy 0 #0 | {"item":1,"fab":15,"toggles":16,"open":true,"act":"mx-fab-menu#m"}
+  G3 passed on, a press, click canceled, busy 300, and Escape while the listener runs | {"item":1,"fab":0,"open":false,"focus":"fab","keyDuringListener":true}
+  F1 Enter held, click plain, busy 0 #1 | {"item":1,"fab":15,"toggles":16,"open":true,"act":"mx-fab-menu#m"}
+  G4 passed on, a press on an item, wait, Enter | {"closed":{"item":1,"fab":0,"open":false,"focus":"fab"},"then":{"item":1,"fab":1,"open":true,"focus":"fab"}}
+  F1 Enter held, click plain, busy 50 #0 | {"item":1,"fab":15,"toggles":16,"open":true,"act":"mx-fab-menu#m"}
+  G1 fallback, Enter held, click canceled, busy 50 | {"item":8,"fab":0,"open":true,"focus":"item0"}
+  F1 Enter held, click plain, busy 50 #1 | {"item":1,"fab":15,"toggles":16,"open":true,"act":"mx-fab-menu#m"}
+  F1 Enter held, click plain, busy 100 #0 | {"item":1,"fab":15,"toggles":16,"open":true,"act":"mx-fab-menu#m"}
+  G1 fallback, Space held, click canceled, busy 50 | {"item":1,"fab":0,"open":true,"focus":"item0"}
+  G2 fallback, a keydown listener clicks the item at Enter | {"item":1,"fab":0,"open":true,"focus":"item0"}
+  F1 Enter held, click plain, busy 100 #1 | {"item":1,"fab":15,"toggles":16,"open":true,"act":"mx-fab-menu#m"}
+  G3 fallback, a press, click canceled, busy 300, and Shift while the listener runs | {"item":1,"fab":0,"open":true,"focus":"item0","keyDuringListener":true}
+  F1 Space held, click canceled, busy 0 #0 | {"item":1,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  G3 fallback, a press, click canceled, busy 300, and Enter while the listener runs | {"item":1,"fab":0,"open":true,"focus":"item0","keyDuringListener":true}
+  F1 Space held, click canceled, busy 0 #1 | {"item":1,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  G3 fallback, a press, click canceled, busy 300, and Space while the listener runs | {"item":1,"fab":0,"open":true,"focus":"item0","keyDuringListener":true}
+  F1 Space held, click canceled, busy 50 #0 | {"item":1,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  G3 fallback, a press, click canceled, busy 300, and Escape while the listener runs | {"item":1,"fab":0,"open":false,"focus":"fab","keyDuringListener":true}
+  F1 Space held, click canceled, busy 50 #1 | {"item":1,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  G4 fallback, a press on an item, wait, Enter | {"closed":{"item":1,"fab":0,"open":false,"focus":"fab"},"then":{"item":1,"fab":1,"open":true,"focus":"fab"}}
+  F1 Space held, click canceled, busy 100 #0 | {"item":1,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  G1 fallback, closed root, Enter held, click canceled, busy 50 | {"item":9,"fab":0,"open":true,"focus":"item0"}
+  F1 Space held, click canceled, busy 100 #1 | {"item":1,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  G1 fallback, closed root, Space held, click canceled, busy 50 | {"item":1,"fab":0,"open":true,"focus":"item0"}
+  G2 fallback, closed root, a keydown listener clicks the item at Enter | {"item":1,"fab":0,"open":true,"focus":"item0"}
+  F1 Space held, click stopped, busy 0 #0 | {"item":1,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  G3 fallback, closed root, a press, click canceled, busy 300, and Shift while the listener runs | {"item":1,"fab":0,"open":true,"focus":"item0","keyDuringListener":true}
+  F1 Space held, click stopped, busy 0 #1 | {"item":1,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  G3 fallback, closed root, a press, click canceled, busy 300, and Enter while the listener runs | {"item":1,"fab":0,"open":true,"focus":"item0","keyDuringListener":true}
+  F1 Space held, click stopped, busy 50 #0 | {"item":1,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  G3 fallback, closed root, a press, click canceled, busy 300, and Space while the listener runs | {"item":1,"fab":0,"open":true,"focus":"item0","keyDuringListener":true}
+  F1 Space held, click stopped, busy 50 #1 | {"item":1,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  G3 fallback, closed root, a press, click canceled, busy 300, and Escape while the listener runs | {"item":1,"fab":0,"open":false,"focus":"fab","keyDuringListener":true}
+  F1 Space held, click stopped, busy 100 #0 | {"item":1,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  G4 fallback, closed root, a press on an item, wait, Enter | {"closed":{"item":1,"fab":0,"open":false,"focus":"fab"},"then":{"item":1,"fab":1,"open":true,"focus":"fab"}}
+  F1 Space held, click stopped, busy 100 #1 | {"item":1,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  G5 the FAB state layer and :focus-visible in the frames of 6 canceled clicks, busy 0 | {"seen":["0.007/-","0.000/-","0.013/fv","0.013/-","0.000/-","0.000/fv","0.000/-"],"item":6,"fab":0,"open":true,"focus":"item0"}
+  F1 Space held, click plain, busy 0 #0 | {"item":1,"fab":0,"toggles":1,"open":false,"act":"mx-fab-menu#m"}
+  G5 the FAB state layer and :focus-visible in the frames of 6 canceled clicks, busy 50 | {"seen":["0.093/-","0.000/-","0.000/fv","0.000/-","0.100/fv","0.100/-","0.000/-","0.000/fv","0.000/-","0.000/fv","0.000/-","0.000/fv","0.000/-","0.000/fv","0.000/-"],"item":6,"fab":0,"open":true,"focus":"item0"}
+  F1 Space held, click plain, busy 0 #1 | {"item":1,"fab":0,"toggles":1,"open":false,"act":"mx-fab-menu#m"}
+  F1 Space held, click plain, busy 50 #0 | {"item":1,"fab":0,"toggles":1,"open":false,"act":"mx-fab-menu#m"}
+  F1 Space held, click plain, busy 50 #1 | {"item":1,"fab":0,"toggles":1,"open":false,"act":"mx-fab-menu#m"}
+  F1 Space held, click plain, busy 100 #0 | {"item":1,"fab":0,"toggles":1,"open":false,"act":"mx-fab-menu#m"}
+  F1 Space held, click plain, busy 100 #1 | {"item":1,"fab":0,"toggles":1,"open":false,"act":"mx-fab-menu#m"}
+  F2 Enter once, listener on the item | {"item":1,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  F2 Enter held, listener on the item | {"item":9,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  F2 Enter once, listener capture on the document | {"item":1,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  F2 Enter held, listener capture on the document | {"item":16,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  F2 Enter once, listener capture, stopped | {"item":1,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  F2 Enter held, listener capture, stopped | {"item":16,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  F2 Enter once, listener passive | {"item":1,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  F2 Enter held, listener passive | {"item":9,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  F2 Space once, listener on the item | {"item":1,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  F2 Space held, listener on the item | {"item":9,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  F2 Space once, listener capture on the document | {"item":1,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  F2 Space held, listener capture on the document | {"item":16,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  F2 Space once, listener capture, stopped | {"item":1,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  F2 Space held, listener capture, stopped | {"item":16,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  F2 Space once, listener passive | {"item":1,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  F2 Space held, listener passive | {"item":9,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  F2 r once, listener on the item | {"item":1,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  F2 r held, listener on the item | {"item":9,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  F2 r once, listener capture on the document | {"item":1,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  F2 r held, listener capture on the document | {"item":16,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  F2 r once, listener capture, stopped | {"item":1,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  F2 r held, listener capture, stopped | {"item":16,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  F2 r once, listener passive | {"item":1,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  F2 r held, listener passive | {"item":9,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  F3 Enter, click canceled, busy 200, then Enter | {"item":1,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  F3 Enter, click canceled, busy 200, then Space | {"item":2,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#a"}
+  F3 Enter, click canceled, busy 200, then Tab | {"item":1,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu-item#z"}
+  F3 Enter, click canceled, busy 200, then Escape | {"item":1,"fab":0,"toggles":1,"open":false,"act":"mx-fab-menu#m"}
+  F3 Enter, click plain, busy 200, then Enter | {"item":1,"fab":0,"toggles":1,"open":false,"act":"mx-fab-menu#m"}
+  F3 Enter, click plain, busy 200, then Space | {"item":1,"fab":0,"toggles":1,"open":false,"act":"mx-fab-menu#m"}
+  F3 Enter, click plain, busy 200, then Tab | {"item":1,"fab":0,"toggles":1,"open":false,"act":"mx-fab-menu#m"}
+  F3 Enter, click plain, busy 200, then Escape | {"item":1,"fab":0,"toggles":1,"open":false,"act":"mx-fab-menu#m"}
+  F4 Enter, click canceled, dialog at once | {"dialog":true,"item":1,"fab":0,"toggles":0,"open":false,"act":"mx-fab-menu#m"}
+  F4 Enter, click canceled, dialog in a task | {"dialog":true,"item":1,"fab":0,"toggles":0,"open":false,"act":"mx-fab-menu#m"}
+  F4 Enter, click plain, dialog at once | {"dialog":true,"item":1,"fab":0,"toggles":0,"open":false,"act":"mx-fab-menu#m"}
+  F4 Enter, click plain, dialog in a task | {"dialog":true,"item":1,"fab":0,"toggles":0,"open":false,"act":"mx-fab-menu#m"}
+  F5 Enter, wait, Enter | {"closed":{"item":1,"fab":0,"toggles":1,"open":false,"act":"mx-fab-menu#m"},"then":{"item":1,"fab":1,"toggles":2,"open":true,"act":"mx-fab-menu#m"}}
+  F6 click canceled, then a repeat | {"item":1,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu#m"}
+  F6 click canceled, then Enter | {"item":1,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu#m"}
+  F6 click canceled, then Escape | {"item":1,"fab":0,"toggles":1,"open":false,"act":"mx-fab-menu#m"}
+  F6 click stopped, then a repeat | {"item":1,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu#m"}
+  F6 click stopped, then Enter | {"item":1,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu#m"}
+  F6 click stopped, then Escape | {"item":1,"fab":0,"toggles":1,"open":false,"act":"mx-fab-menu#m"}
+  F6 click plain, then a repeat | {"item":1,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu#m"}
+  F6 click plain, then Enter | {"item":1,"fab":0,"toggles":0,"open":true,"act":"mx-fab-menu#m"}
+  F6 click plain, then Escape | {"item":1,"fab":0,"toggles":1,"open":false,"act":"mx-fab-menu#m"}

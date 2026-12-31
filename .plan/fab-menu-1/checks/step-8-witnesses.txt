@@ -1,0 +1,27 @@
+The witnesses of RM5, 2026-12-28, by .plan/site-roadmap-1/site-roadmap-plan.md, "RM5 without a component that has no
+elements", on the tree of 4db8afef5. Each change was made alone and restored. After each, the site was built twice with
+MX_SNAPSHOT=off, into dist with the real roadmap and into tests/fixture/dist/roadmap with the fixture's, and RM5's four
+rows of tests/rows/roadmap.node.test.ts ran in Chromium. A temporary configuration left out the other builds of the setup.
+
+RM5's rows:
+  A  the 36 components in their categories' rows
+  1  the statuses by the row's own mapping
+  2  the statuses that the fixture's page draws
+  3  the counts
+
+Change                                                            Rows that fail
+status.ts: in progress before available                           no row runs: the site's build fails (note 1)
+status.ts: planned left out                                       1: the FAB menu is not started
+status.ts: Next read as Now                                       1: the FAB menu is in progress
+CoverageGlyphs.astro: "available" drawn for every component       2 and 3
+CoverageGlyphs.astro: Now's entries counted as in progress        3: 5 in place of 2 on the real page (note 2)
+status.ts: only the 34 components whose page the copy holds       A, 2 and 3
+
+Note 1. "components/bottom-sheets has no page, and packages/site/src/components/content/bottom-sheets.ts is its content
+entry: remove it". The fixture's build fails too. With the change in status.ts and the pages built without it, 1 fails,
+because Buttons is in progress. 2 fails there too, because the row reads the changed rule and the page doesn't have it.
+
+Note 2. The row reads the real page first and stops there. With the change in the fixture's page alone, 3 fails on it:
+2 in place of 1.
+
+Without a change, the four rows pass.

@@ -1,0 +1,30 @@
+**Range:** base `245c2c57f7b2102eb980cff5e2baacc59b127681` (also the merge base), head `756d00f494fd06c8841ca1949b5e4036311fb426`. There are two findings.
+
+**Read:**
+- `/workspaces/worktrees/l/packages/core/src/utils/spring.ts`, whole at the head. I read its old text from the diff, not as a whole file. It is the only code file that changed, and only in comments.
+- `/workspaces/worktrees/l/.agents/docs/documentation.md` §5
+- `/workspaces/worktrees/l/CONTRIBUTING.md`, _Comments and JSDoc_
+
+**Growth report:**
+```
+node .scripts/checks/jsdoc-growth.ts 245c2c57f7b2102eb980cff5e2baacc59b127681 756d00f494fd06c8841ca1949b5e4036311fb426
+packages/core/src/utils/spring.ts | Spring | 251 -> 232 words (-19) | growths in a row on main before it: 4, from 162 words
+packages/core/src/utils/spring.ts | Spring.animation | 108 -> 145 words (+37) | no growth on main before it
+packages/core/src/utils/spring.ts | Spring.set | 81 -> 90 words (+9) | no growth on main before it
+```
+
+## Findings
+
+**1. The new sentence in `Spring.set` is false** (question 1)
+
+`packages/core/src/utils/spring.ts`, lines 409–410:
+> "The value keeps its velocity, so the next spring starts with it."
+
+`set` calls `#play(value, undefined)` (line 422), which sets `#motion = undefined` (line 427). The next `to` starts with `current = 0` (line 382) and changes it only when `this.#motion` exists (lines 386–393), so it passes velocity 0 (line 402) unless the caller gives one. The base text, "with no velocity", matched this code.
+
+**2. The unit removes a caller's condition, and it appears nowhere at the head** (question 2)
+
+Base, `packages/core/src/utils/spring.ts`, lines 270–271, in the `Spring` class JSDoc:
+> "The element is connected when {@link Spring.to} is called, because `to` reads the stiffness and the damping from it."
+
+`to` still reads both from `getComputedStyle(this.#element)` (lines 373 and 398–401) with no connectedness check, and the unit changes no code. Neither the class list (lines 261–273), the constructor's `@param`s nor `to`'s JSDoc says the element must be connected. The reduced-motion path (lines 368–370) returns before the read, so it doesn't depend on this.

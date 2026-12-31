@@ -442,6 +442,99 @@ describe('mx-rich-tooltip focus order (T14)', () => {
   });
 });
 
+describe('mx-rich-tooltip that a key closes from an action (#1203)', () => {
+  const SUBMIT = '<button type="submit">Save</button>';
+
+  /**
+   * An open rich tooltip around `anchor` in a form, with focus on a page's own
+   * action whose `keydown` listener closes the tooltip, itself or through the
+   * action's `click`. The function that it returns reads what the anchor got.
+   */
+  async function setUp(anchor: string, way: 'close()' | 'click()') {
+    const form = document.createElement('form');
+    document.body.append(form);
+    const host = await createRichTooltip({ anchor, actions: [] }, form);
+    const action = document.createElement('div');
+    action.slot = 'action';
+    action.role = 'button';
+    action.tabIndex = 0;
+    action.textContent = 'Got it';
+    host.append(action);
+
+    if (way === 'close()') {
+      action.addEventListener('keydown', () => host.close());
+    } else {
+      action.addEventListener('keydown', () => action.click());
+      action.addEventListener('click', () => host.close());
+    }
+
+    const clicks = countClicks(anchorOf(host));
+    let submits = 0;
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      submits += 1;
+    });
+
+    host.show();
+    await frameAndTask();
+    action.focus();
+
+    return () => ({
+      open: host.open,
+      isAnchorFocused: focusedHost() === anchorOf(host),
+      clicks: clicks.count,
+      submits,
+    });
+  }
+
+  it.each(['close()', 'click()'] as const)(
+    'should not click a submit button that is the anchor at the Enter whose keydown listener calls %s',
+    async (way) => {
+      const read = await setUp(SUBMIT, way);
+      await userEvent.keyboard('{Enter}');
+      await frameAndTask();
+
+      expect(read()).toEqual({
+        open: false,
+        isAnchorFocused: true,
+        clicks: 0,
+        submits: 0,
+      });
+    },
+  );
+
+  it('should type nothing in an <input> that is the anchor at the Space that closes the tooltip', async () => {
+    const read = await setUp('<input aria-label="Name">', 'close()');
+    await userEvent.keyboard(' ');
+    await frameAndTask();
+
+    expect({
+      ...read(),
+      value: document.querySelector('input')!.value,
+    }).toEqual({
+      open: false,
+      isAnchorFocused: true,
+      clicks: 0,
+      submits: 0,
+      value: '',
+    });
+  });
+
+  it('should click the submit button once at a second Enter', async () => {
+    const read = await setUp(SUBMIT, 'close()');
+    await userEvent.keyboard('{Enter}');
+    await userEvent.keyboard('{Enter}');
+    await frameAndTask();
+
+    expect(read()).toEqual({
+      open: false,
+      isAnchorFocused: true,
+      clicks: 1,
+      submits: 1,
+    });
+  });
+});
+
 describe('mx-rich-tooltip role (T15)', () => {
   it.each([
     ['mx-tooltip', () => createTooltip()],

@@ -1,0 +1,38 @@
+The painted color of a disabled element's label in forced colors, read 2026-12-28 on d40d19cd4 by probes/forced-label.browser.test.ts.txt.
+"painted" is the three most common colors in the label's box, with their pixels. "later" is an element that is disabled after it was drawn.
+GrayText is rgb(96, 0, 0) in Chromium's emulation and rgb(109, 109, 109) in Firefox's. "added rule" is a rule for the page's label that
+the probe adds to the item's shadow tree: plain is color: GrayText, adjust has forced-color-adjust: none beside it, important is !important.
+
+chromium
+mx-carousel-button-item, label color [white], disabled before, added rule none: computed rgb(96, 0, 0), painted 255,255,255 x680  96,0,0 x264  107,19,19 x44
+mx-carousel-button-item, label color [white], disabled later, added rule none: computed rgb(96, 0, 0), painted 255,255,255 x680  96,0,0 x264  107,19,19 x44
+mx-carousel-button-item, label color [], disabled before, added rule none: computed rgb(96, 0, 0), painted 255,255,255 x680  96,0,0 x264  107,19,19 x44
+mx-carousel-button-item, label color [], disabled later, added rule none: computed rgb(96, 0, 0), painted 255,255,255 x680  96,0,0 x264  107,19,19 x44
+mx-carousel-link-item, label color [white], disabled before, added rule none: computed rgb(0, 0, 0), painted 255,255,255 x680  0,0,0 x264  19,19,19 x44
+mx-carousel-link-item, label color [white], disabled later, added rule none: computed rgb(0, 0, 0), painted 255,255,255 x680  0,0,0 x264  19,19,19 x44
+mx-carousel-link-item, label color [], disabled before, added rule none: computed rgb(96, 0, 0), painted 255,255,255 x680  96,0,0 x264  107,19,19 x44
+mx-carousel-link-item, label color [], disabled later, added rule none: computed rgb(96, 0, 0), painted 255,255,255 x680  96,0,0 x264  107,19,19 x44
+mx-link-button, label color [white], disabled before, added rule none: computed rgb(0, 0, 0), painted 255,255,255 x488  0,0,0 x264  83,83,83 x44
+mx-link-button, label color [white], disabled later, added rule none: computed rgb(0, 0, 0), painted 255,255,255 x488  0,0,0 x264  83,83,83 x44
+mx-link-button, label color [], disabled before, added rule none: computed rgb(96, 0, 0), painted 255,255,255 x488  96,0,0 x264  147,83,83 x44
+mx-link-button, label color [], disabled later, added rule none: computed rgb(96, 0, 0), painted 255,255,255 x488  96,0,0 x264  147,83,83 x44
+mx-carousel-link-item, label color [red], disabled before, added rule plain: computed rgb(0, 0, 0), painted 255,255,255 x680  0,0,0 x264  19,19,19 x44
+mx-carousel-link-item, label color [red], disabled before, added rule adjust: computed rgb(255, 0, 0), painted 255,255,255 x680  255,0,0 x264  255,14,14 x44
+mx-carousel-link-item, label color [red], disabled before, added rule important: computed rgb(96, 0, 0), painted 255,255,255 x680  96,0,0 x264  107,19,19 x44
+
+firefox
+mx-carousel-button-item, label color [white], disabled before, added rule none: computed rgb(109, 109, 109), painted 243,243,245 x734  109,109,109 x220  255,255,255 x38
+mx-carousel-button-item, label color [white], disabled later, added rule none: computed rgb(109, 109, 109), painted 243,243,245 x734  109,109,109 x220  255,255,255 x38
+mx-carousel-button-item, label color [], disabled before, added rule none: computed rgb(109, 109, 109), painted 243,243,245 x734  109,109,109 x220  255,255,255 x38
+mx-carousel-button-item, label color [], disabled later, added rule none: computed rgb(109, 109, 109), painted 243,243,245 x734  109,109,109 x220  255,255,255 x38
+mx-carousel-link-item, label color [white], disabled before, added rule none: computed rgb(109, 109, 109), painted 255,255,255 x772  109,109,109 x220  158,158,158 x32
+mx-carousel-link-item, label color [white], disabled later, added rule none: computed rgb(109, 109, 109), painted 255,255,255 x772  109,109,109 x220  158,158,158 x32
+mx-carousel-link-item, label color [], disabled before, added rule none: computed rgb(109, 109, 109), painted 255,255,255 x772  109,109,109 x220  158,158,158 x32
+mx-carousel-link-item, label color [], disabled later, added rule none: computed rgb(109, 109, 109), painted 255,255,255 x772  109,109,109 x220  158,158,158 x32
+mx-link-button, label color [white], disabled before, added rule none: computed rgb(109, 109, 109), painted 255,255,255 x592  109,109,109 x220  156,156,156 x44
+mx-link-button, label color [white], disabled later, added rule none: computed rgb(109, 109, 109), painted 255,255,255 x592  109,109,109 x220  156,156,156 x44
+mx-link-button, label color [], disabled before, added rule none: computed rgb(109, 109, 109), painted 255,255,255 x592  109,109,109 x220  156,156,156 x44
+mx-link-button, label color [], disabled later, added rule none: computed rgb(109, 109, 109), painted 255,255,255 x592  109,109,109 x220  156,156,156 x44
+mx-carousel-link-item, label color [red], disabled before, added rule plain: computed rgb(109, 109, 109), painted 255,255,255 x772  109,109,109 x220  158,158,158 x32
+mx-carousel-link-item, label color [red], disabled before, added rule adjust: computed rgb(255, 0, 0), painted 255,255,255 x772  255,0,0 x220  255,87,87 x32
+mx-carousel-link-item, label color [red], disabled before, added rule important: computed rgb(109, 109, 109), painted 255,255,255 x772  109,109,109 x220  158,158,158 x32

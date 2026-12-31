@@ -1,0 +1,51 @@
+SITE_ENGINE=<engine> node .plan/recolor-bar-1/probes/rule-lines.ts, on the site built with the repair (edd9098e2), 2026-12-30.
+Read at each 1px from 485 to 530px, from 585 to 615px and from 1155 to 1201px. Each line is the first width that has these lines. A slash ends a line of the bar.
+"two rules" and "before" are the repaired page with styles added, and not builds of their own.
+
+chromium, the repair, 485px: 4 lines: label / seeds / variants dark / text
+chromium, the repair, 1155px: 2 lines: label / seeds variants dark text
+chromium, the repair, 1200px: 1 lines: label seeds variants dark text
+chromium, two rules, 485px: 4 lines: label / seeds / variants dark / text
+chromium, two rules, 593px: 3 lines: label / seeds variants / dark text
+chromium, two rules, 600px: 4 lines: label / seeds / variants dark / text
+chromium, two rules, 1155px: 2 lines: label / seeds variants dark text
+chromium, two rules, 1200px: 1 lines: label seeds variants dark text
+chromium, before, 485px: 4 lines: label / seeds / variants dark / text
+chromium, before, 495px: 5 lines: seeds / variants / label / dark / text
+chromium, before, 511px: 4 lines: seeds / label / variants / dark text
+chromium, before, 600px: 4 lines: label / seeds / variants dark / text
+chromium, before, 607px: 5 lines: seeds / variants / label / dark / text
+chromium, before, 1155px: 3 lines: seeds variants dark / label / text
+chromium, before, 1168px: 1 lines: label seeds variants dark text
+
+firefox, the repair, 485px: 4 lines: label / seeds / variants dark / text
+firefox, the repair, 1155px: 2 lines: label / seeds variants dark text
+firefox, the repair, 1200px: 1 lines: label seeds variants dark text
+firefox, two rules, 485px: 4 lines: label / seeds / variants dark / text
+firefox, two rules, 593px: 3 lines: label / seeds variants / dark text
+firefox, two rules, 600px: 4 lines: label / seeds / variants dark / text
+firefox, two rules, 1155px: 2 lines: label / seeds variants dark text
+firefox, two rules, 1200px: 1 lines: label seeds variants dark text
+firefox, before, 485px: 4 lines: label / seeds / variants dark / text
+firefox, before, 495px: 5 lines: seeds / variants / label / dark / text
+firefox, before, 511px: 4 lines: seeds / label / variants / dark text
+firefox, before, 600px: 4 lines: label / seeds / variants dark / text
+firefox, before, 607px: 5 lines: seeds / variants / label / dark / text
+firefox, before, 1155px: 3 lines: seeds variants dark / label / text
+firefox, before, 1168px: 1 lines: label seeds variants dark text
+
+webkit, the repair, 485px: 4 lines: label / seeds / variants dark / text
+webkit, the repair, 1155px: 2 lines: label / seeds variants dark text
+webkit, the repair, 1200px: 1 lines: label seeds variants dark text
+webkit, two rules, 485px: 4 lines: label / seeds / variants dark / text
+webkit, two rules, 593px: 3 lines: label / seeds variants / dark text
+webkit, two rules, 600px: 4 lines: label / seeds / variants dark / text
+webkit, two rules, 1155px: 2 lines: label / seeds variants dark text
+webkit, two rules, 1200px: 1 lines: label seeds variants dark text
+webkit, before, 485px: 4 lines: label / seeds / variants dark / text
+webkit, before, 495px: 5 lines: seeds / variants / label / dark / text
+webkit, before, 511px: 4 lines: seeds / label / variants / dark text
+webkit, before, 600px: 4 lines: label / seeds / variants dark / text
+webkit, before, 607px: 5 lines: seeds / variants / label / dark / text
+webkit, before, 1155px: 3 lines: seeds variants dark / label / text
+webkit, before, 1168px: 1 lines: label seeds variants dark text

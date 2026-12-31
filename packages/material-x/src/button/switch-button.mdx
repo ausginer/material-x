@@ -79,7 +79,7 @@ Use the live example below to inspect interaction states:
 - hover with a pointer to inspect hover treatment
 - move focus with `Tab` / `Shift+Tab` to inspect keyboard focus
 
-<LinkTo kind="Button/Switch" story="Playground">
+<LinkTo kind="Actions/Button/Switch" story="Playground">
   Playground
 </LinkTo>
 
@@ -142,12 +142,11 @@ In an `mx-button-group` or an `mx-connected-button-group`, the switch button's o
 
 ## Material 3 reference and deltas
 
-- Material 3 overview: [https://m3.material.io/components/segmented-buttons/overview](https://m3.material.io/components/segmented-buttons/overview)
-- Material 3 guidelines: [https://m3.material.io/components/segmented-buttons/guidelines](https://m3.material.io/components/segmented-buttons/guidelines)
+- Material 3 overview: [https://m3.material.io/components/buttons/overview](https://m3.material.io/components/buttons/overview)
+- Material 3 guidelines: [https://m3.material.io/components/buttons/guidelines](https://m3.material.io/components/buttons/guidelines)
 - Deltas:
-  - This is a controlled component — the host application manages `checked`.
-  - Includes explicit `checked` and `value` attributes.
-  - Emits `input` and `change` events in addition to `click`.
+  - Material's toggle button changes its selection when it is pressed. This element is controlled: a press leaves `checked` as it is, and the page sets it.
+  - Material's page names no attributes or events. The element has `checked` and `value`, and fires `input` and `change` after `click`.
 
 ## Changelog / stability
 

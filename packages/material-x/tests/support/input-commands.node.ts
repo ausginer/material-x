@@ -1,6 +1,7 @@
 /**
- * Real pointer input that `userEvent` can't express: a press held across an
- * observation, and a move while it is held. Also the reduced-motion
+ * Real input that `userEvent` can't express: a pointer press held across an
+ * observation, a move while it is held, and the repeats of a held key across an
+ * observation. Also the reduced-motion
  * emulation, which only Playwright performs. Node side; `tests/support/browser-commands.ts` declares these
  * for the browser.
  *
@@ -8,6 +9,7 @@
  * Chromium, Firefox and WebKit, and WebDriver actions for Safari. Coordinates
  * are the viewport's CSS pixels.
  */
+import { setTimeout as sleep } from 'node:timers/promises';
 import { defineBrowserCommand } from '@vitest/browser';
 import type { BrowserCommand } from 'vitest/node';
 
@@ -19,6 +21,12 @@ interface Mouse {
   ): Promise<void>;
   down(options: Readonly<{ button: Button }>): Promise<void>;
   up(options: Readonly<{ button: Button }>): Promise<void>;
+  wheel(deltaX: number, deltaY: number): Promise<void>;
+}
+
+interface Keyboard {
+  down(key: string): Promise<void>;
+  up(key: string): Promise<void>;
 }
 
 interface ActionChain {
@@ -41,6 +49,7 @@ interface CdpSession {
 
 interface Page {
   readonly mouse: Mouse;
+  readonly keyboard: Keyboard;
   emulateMedia(options: Readonly<Record<string, string>>): Promise<void>;
   context(): { newCDPSession(page: Page): Promise<CdpSession> };
 }
@@ -148,6 +157,28 @@ export const inputBrowserCommands: Readonly<
       await page.emulateMedia({ forcedColors: forced ? 'active' : 'none' });
     },
   ),
+  keyPress: defineBrowserCommand<[string]>(
+    async (context, key): Promise<void> => {
+      const { provider, page } = context as unknown as Context;
+
+      if (provider.name !== 'playwright') {
+        throw new Error('keyPress needs Playwright');
+      }
+
+      await page.keyboard.down(key);
+    },
+  ),
+  keyRelease: defineBrowserCommand<[string]>(
+    async (context, key): Promise<void> => {
+      const { provider, page } = context as unknown as Context;
+
+      if (provider.name !== 'playwright') {
+        throw new Error('keyRelease needs Playwright');
+      }
+
+      await page.keyboard.up(key);
+    },
+  ),
   // `Input.dispatchTouchEvent` goes through Chromium's own gesture recognition,
   // so a pan scrolls the page and cancels the pointer, as a finger's does.
   touch: defineBrowserCommand<
@@ -173,6 +204,58 @@ export const inputBrowserCommands: Readonly<
       })),
     });
   }),
+  swipe: defineBrowserCommand<
+    [readonly [number, number], readonly [number, number], number]
+  >(async (context, from, to, duration): Promise<void> => {
+    const { provider, page } = context as unknown as Context;
+
+    if (provider.name !== 'playwright') {
+      throw new Error('swipe needs Playwright');
+    }
+
+    const session = await openSession(page);
+    const steps = Math.ceil(duration / 8);
+    const start = Date.now();
+
+    for (let step = 0; step <= steps; step += 1) {
+      // oxlint-disable-next-line no-await-in-loop -- each point follows the last
+      await sleep(Math.max(0, start + step * 8 - Date.now()));
+      const [x, y] = [0, 1].map(
+        (axis) => from[axis]! + ((to[axis]! - from[axis]!) * step) / steps,
+      );
+      // oxlint-disable-next-line no-await-in-loop -- each point follows the last
+      await session.send('Input.dispatchTouchEvent', {
+        type: step ? 'touchMove' : 'touchStart',
+        touchPoints: [{ x, y, id: 0 }],
+        // The speed of the fling is by these times, whatever the delay.
+        timestamp: (start + step * 8) / 1000,
+      });
+    }
+
+    await session.send('Input.dispatchTouchEvent', {
+      type: 'touchEnd',
+      touchPoints: [],
+      timestamp: (start + steps * 8) / 1000,
+    });
+  }),
+  wheel: defineBrowserCommand<[number, number, number, number?, number?]>(
+    async (context, x, y, deltaY, count = 1, gap = 0): Promise<void> => {
+      const { provider, page } = context as unknown as Context;
+
+      if (provider.name !== 'playwright') {
+        throw new Error('wheel needs Playwright');
+      }
+
+      await page.mouse.move(x, y);
+
+      for (let step = 0; step < count; step += 1) {
+        // oxlint-disable-next-line no-await-in-loop -- each step follows the last
+        await page.mouse.wheel(0, deltaY);
+        // oxlint-disable-next-line no-await-in-loop -- each step follows the last
+        await sleep(gap);
+      }
+    },
+  ),
   pen: defineBrowserCommand<['down' | 'up', number, number]>(
     async (context, type, x, y): Promise<void> => {
       const { provider, page } = context as unknown as Context;

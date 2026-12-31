@@ -1,0 +1,797 @@
+Readings of the feature proof of PR #1189 at df9133d0c, by the reviewer, 2026-12-28.
+Playwright's Chromium, Firefox and WebKit, one engine at a time.
+
+# 1. The affected files, unmutated
+
+tests/menu, tests/select, tests/tooltip, tests/search/search-view.browser.test.ts,
+tests/forced-colors, tests/button/, tests/chip, tests/fab. Projects browser and spec.
+
+chromium  48 files passed             3107 passed,   7 skipped
+firefox   48 files passed             2962 passed, 140 skipped, 12 expected failures
+webkit    47 files passed, 1 skipped  2756 passed, 358 skipped
+
+# 2. The mutations (probes/mutations.mjs.txt)
+
+Each is made alone and restored. The rows are those of its finding.
+"none" is the unmutated control.
+
+## none (search)
+chromium exit 0: 0 failed, 5 passed
+firefox exit 0: 0 failed, 5 passed
+webkit exit 0: 0 failed, 5 passed
+
+## none (select)
+chromium exit 0: 0 failed, 4 passed
+firefox exit 0: 0 failed, 4 passed
+webkit exit 0: 0 failed, 4 passed
+
+## none (tooltip)
+chromium exit 0: 0 failed, 2 passed
+firefox exit 0: 0 failed, 2 passed
+webkit exit 0: 0 failed, 2 passed
+
+## none (menu)
+chromium exit 0: 0 failed, 11 passed
+firefox exit 0: 0 failed, 11 passed
+webkit exit 0: 0 failed, 11 passed
+
+## none (rich)
+chromium exit 0: 0 failed, 12 passed
+firefox exit 0: 0 failed, 12 passed
+webkit exit 0: 0 failed, 12 passed
+
+## none (forced)
+chromium exit 0: 0 failed, 11 passed
+firefox exit 0: 0 failed, 11 passed
+
+## 1167 close 100 ms late
+chromium exit 0: 0 failed, 5 passed
+firefox exit 0: 0 failed, 5 passed
+webkit exit 0: 0 failed, 5 passed
+
+## 1167 no close
+chromium exit 1: 5 failed, 0 passed
+    x should fire close once at the host
+    x should fire close once at the host
+    x should fire close once at the host
+    x should fire close once at the host
+    x should fire close once at the host
+firefox exit 1: 5 failed, 0 passed
+    x should fire close once at the host
+    x should fire close once at the host
+    x should fire close once at the host
+    x should fire close once at the host
+    x should fire close once at the host
+webkit exit 1: 5 failed, 0 passed
+    x should fire close once at the host
+    x should fire close once at the host
+    x should fire close once at the host
+    x should fire close once at the host
+    x should fire close once at the host
+
+## 1167 two closes
+chromium exit 1: 5 failed, 0 passed
+    x should fire close once at the host
+    x should fire close once at the host
+    x should fire close once at the host
+    x should fire close once at the host
+    x should fire close once at the host
+firefox exit 1: 5 failed, 0 passed
+    x should fire close once at the host
+    x should fire close once at the host
+    x should fire close once at the host
+    x should fire close once at the host
+    x should fire close once at the host
+webkit exit 1: 5 failed, 0 passed
+    x should fire close once at the host
+    x should fire close once at the host
+    x should fire close once at the host
+    x should fire close once at the host
+    x should fire close once at the host
+
+## 1169 no hook, select
+chromium exit 0: 0 failed, 4 passed
+firefox exit 0: 0 failed, 4 passed
+webkit exit 1: 4 failed, 0 passed
+    x should say that its menu is closed under and after a dialog of showModal(), at once, and open on a press then
+    x should say that its menu is closed under and after a dialog of showModal(), after a frame, and open on a press then
+    x should say that its menu is closed under and after a dialog of show(), at once, and open on a press then
+    x should say that its menu is closed under and after a dialog of show(), after a frame, and open on a press then
+
+## 1169 no hook, tooltips
+chromium exit 0: 0 failed, 2 passed
+firefox exit 0: 0 failed, 2 passed
+webkit exit 1: 2 failed, 0 passed
+    x should fire one close
+    x should fire one close
+
+## 1169 one observation for all openings, select
+chromium exit 0: 0 failed, 4 passed
+firefox exit 0: 0 failed, 4 passed
+webkit exit 1: 2 failed, 2 passed
+    x should say that its menu is closed under and after a dialog of showModal(), at once, and open on a press then
+    x should say that its menu is closed under and after a dialog of show(), at once, and open on a press then
+
+## 1169 observation not stopped at a reported close, tooltips
+chromium exit 1: 2 failed, 0 passed
+    x should fire one close
+    x should fire one close
+firefox exit 1: 2 failed, 0 passed
+    x should fire one close
+    x should fire one close
+webkit exit 0: 0 failed, 2 passed
+
+## 1170 menu: no hook
+chromium exit 1: 6 failed, 5 passed
+    x should return focus to the button after a dialog that Enter opened in the listener
+    x should return focus to the button after a dialog that a press opened in the listener
+    x should return focus to the button after a dialog that Enter opened in a task
+    x should return focus to the button when the page focused an item right after showPopover()
+    x should have focus on the item, with the menu open, after a click on which a listener called preventDefault()
+    x should have focus on the item, with the menu open, after a click on which a listener called stopPropagation()
+firefox exit 1: 6 failed, 5 passed
+    x should return focus to the button after a dialog that Enter opened in the listener
+    x should return focus to the button after a dialog that a press opened in the listener
+    x should return focus to the button after a dialog that Enter opened in a task
+    x should return focus to the button when the page focused an item right after showPopover()
+    x should have focus on the item, with the menu open, after a click on which a listener called preventDefault()
+    x should have focus on the item, with the menu open, after a click on which a listener called stopPropagation()
+webkit exit 1: 6 failed, 5 passed
+    x should return focus to the button after a dialog that Enter opened in the listener
+    x should return focus to the button after a dialog that a press opened in the listener
+    x should return focus to the button after a dialog that Enter opened in a task
+    x should return focus to the button when the page focused an item right after showPopover()
+    x should have focus on the item, with the menu open, after a click on which a listener called preventDefault()
+    x should have focus on the item, with the menu open, after a click on which a listener called stopPropagation()
+
+## 1170 menu: element of the last focusin, an item included
+chromium exit 1: 1 failed, 10 passed
+    x should return focus to the button when the page focused an item right after showPopover()
+firefox exit 1: 1 failed, 10 passed
+    x should return focus to the button when the page focused an item right after showPopover()
+webkit exit 1: 1 failed, 10 passed
+    x should return focus to the button when the page focused an item right after showPopover()
+
+## 1170 menu: no focus back to the item
+chromium exit 1: 2 failed, 9 passed
+    x should have focus on the item, with the menu open, after a click on which a listener called preventDefault()
+    x should have focus on the item, with the menu open, after a click on which a listener called stopPropagation()
+firefox exit 1: 2 failed, 9 passed
+    x should have focus on the item, with the menu open, after a click on which a listener called preventDefault()
+    x should have focus on the item, with the menu open, after a click on which a listener called stopPropagation()
+webkit exit 1: 2 failed, 9 passed
+    x should have focus on the item, with the menu open, after a click on which a listener called preventDefault()
+    x should have focus on the item, with the menu open, after a click on which a listener called stopPropagation()
+
+## 1170 menu: focus back without a look
+chromium exit 1: 1 failed, 10 passed
+    x should leave focus on a field that the listener of a canceled click focused
+firefox exit 1: 1 failed, 10 passed
+    x should leave focus on a field that the listener of a canceled click focused
+webkit exit 1: 1 failed, 10 passed
+    x should leave focus on a field that the listener of a canceled click focused
+
+## 1170 menu: acts whatever has focus
+chromium exit 1: 3 failed, 8 passed
+    x should leave focus on a field at a click() of an item by a script
+    x should leave focus on a field inside the menu at a canceled click from a click() by a script
+    x should leave focus on a field inside the menu at a canceled click from a press with a canceled mousedown
+firefox exit 1: 3 failed, 8 passed
+    x should leave focus on a field at a click() of an item by a script
+    x should leave focus on a field inside the menu at a canceled click from a click() by a script
+    x should leave focus on a field inside the menu at a canceled click from a press with a canceled mousedown
+webkit exit 1: 3 failed, 8 passed
+    x should leave focus on a field at a click() of an item by a script
+    x should leave focus on a field inside the menu at a canceled click from a click() by a script
+    x should leave focus on a field inside the menu at a canceled click from a press with a canceled mousedown
+
+## 1170 menu: acts when anything in the menu has focus
+chromium exit 1: 2 failed, 9 passed
+    x should leave focus on a field inside the menu at a canceled click from a click() by a script
+    x should leave focus on a field inside the menu at a canceled click from a press with a canceled mousedown
+firefox exit 1: 2 failed, 9 passed
+    x should leave focus on a field inside the menu at a canceled click from a click() by a script
+    x should leave focus on a field inside the menu at a canceled click from a press with a canceled mousedown
+webkit exit 1: 2 failed, 9 passed
+    x should leave focus on a field inside the menu at a canceled click from a click() by a script
+    x should leave focus on a field inside the menu at a canceled click from a press with a canceled mousedown
+
+## 1170 menu: element of an earlier opening
+chromium exit 1: 1 failed, 10 passed
+    x should not focus the button of an earlier opening after a dialog, when nothing had focus at this one
+firefox exit 1: 1 failed, 10 passed
+    x should not focus the button of an earlier opening after a dialog, when nothing had focus at this one
+webkit exit 1: 1 failed, 10 passed
+    x should not focus the button of an earlier opening after a dialog, when nothing had focus at this one
+
+## 1170 menu: one task and not two before the look
+chromium exit 1: 1 failed, 10 passed
+    x should return focus to the button after a dialog that Enter opened in a task
+firefox exit 1: 1 failed, 10 passed
+    x should return focus to the button after a dialog that Enter opened in a task
+webkit exit 1: 1 failed, 10 passed
+    x should return focus to the button after a dialog that Enter opened in a task
+
+## 1170 menu: no look at whether the menu is open
+chromium exit 0: 0 failed, 11 passed
+firefox exit 0: 0 failed, 11 passed
+webkit exit 0: 0 failed, 11 passed
+
+## 1170 rich: no hook
+chromium exit 1: 6 failed, 6 passed
+    x should have focus on the anchor once a dialog that Enter opened in the listener has closed
+    x should have focus on the anchor once a dialog that Enter opened in a task has closed
+    x should have focus on the anchor once a dialog that a press opened in the listener has closed
+    x should have focus on the action again when its click leaves the tooltip open
+    x should have focus on the anchor once a dialog has closed that a press on an action that takes no focus opened
+    x should have focus on a button inside an element in the action slot again when its click leaves the tooltip open
+firefox exit 1: 6 failed, 6 passed
+    x should have focus on the anchor once a dialog that Enter opened in the listener has closed
+    x should have focus on the anchor once a dialog that Enter opened in a task has closed
+    x should have focus on the anchor once a dialog that a press opened in the listener has closed
+    x should have focus on the action again when its click leaves the tooltip open
+    x should have focus on the anchor once a dialog has closed that a press on an action that takes no focus opened
+    x should have focus on a button inside an element in the action slot again when its click leaves the tooltip open
+webkit exit 1: 6 failed, 6 passed
+    x should have focus on the anchor once a dialog that Enter opened in the listener has closed
+    x should have focus on the anchor once a dialog that Enter opened in a task has closed
+    x should have focus on the anchor once a dialog that a press opened in the listener has closed
+    x should have focus on the action again when its click leaves the tooltip open
+    x should have focus on the anchor once a dialog has closed that a press on an action that takes no focus opened
+    x should have focus on a button inside an element in the action slot again when its click leaves the tooltip open
+
+## 1170 rich: acts at each press, a canceled one too
+chromium exit 1: 3 failed, 9 passed
+    x should leave focus in a field outside the tooltip at a press on the action whose mousedown the page cancels
+    x should leave focus in an anchor that is a text field at a press on the action whose mousedown the page cancels
+    x should leave focus in a field at a press whose pointerdown and mousedown the page cancels, after another press
+firefox exit 1: 3 failed, 9 passed
+    x should leave focus in a field outside the tooltip at a press on the action whose mousedown the page cancels
+    x should leave focus in an anchor that is a text field at a press on the action whose mousedown the page cancels
+    x should leave focus in a field at a press whose pointerdown and mousedown the page cancels, after another press
+webkit exit 1: 3 failed, 9 passed
+    x should leave focus in a field outside the tooltip at a press on the action whose mousedown the page cancels
+    x should leave focus in an anchor that is a text field at a press on the action whose mousedown the page cancels
+    x should leave focus in a field at a press whose pointerdown and mousedown the page cancels, after another press
+
+## 1170 rich: no rule for a press
+chromium exit 1: 1 failed, 11 passed
+    x should have focus on the anchor once a dialog has closed that a press on an action that takes no focus opened
+firefox exit 1: 1 failed, 11 passed
+    x should have focus on the anchor once a dialog has closed that a press on an action that takes no focus opened
+webkit exit 1: 1 failed, 11 passed
+    x should have focus on the anchor once a dialog has closed that a press on an action that takes no focus opened
+
+## 1170 rich: no look at event.detail
+chromium exit 1: 1 failed, 11 passed
+    x should move no focus at a click() of the action after a press on it that ended outside
+firefox exit 1: 1 failed, 11 passed
+    x should move no focus at a click() of the action after a press on it that ended outside
+webkit exit 1: 1 failed, 11 passed
+    x should move no focus at a click() of the action after a press on it that ended outside
+
+## 1170 rich: an earlier mousedown kept
+chromium exit 1: 1 failed, 11 passed
+    x should leave focus in a field at a press whose pointerdown and mousedown the page cancels, after another press
+firefox exit 1: 1 failed, 11 passed
+    x should leave focus in a field at a press whose pointerdown and mousedown the page cancels, after another press
+webkit exit 1: 1 failed, 11 passed
+    x should leave focus in a field at a press whose pointerdown and mousedown the page cancels, after another press
+
+## 1170 rich: focus back to the slotted element alone
+chromium exit 1: 1 failed, 11 passed
+    x should have focus on a button inside an element in the action slot again when its click leaves the tooltip open
+firefox exit 1: 1 failed, 11 passed
+    x should have focus on a button inside an element in the action slot again when its click leaves the tooltip open
+webkit exit 1: 1 failed, 11 passed
+    x should have focus on a button inside an element in the action slot again when its click leaves the tooltip open
+
+## 1170 rich: focus back without a look
+chromium exit 1: 1 failed, 11 passed
+    x should leave focus where a listener of the click puts it
+firefox exit 1: 1 failed, 11 passed
+    x should leave focus where a listener of the click puts it
+webkit exit 1: 1 failed, 11 passed
+    x should leave focus where a listener of the click puts it
+
+## 1170 rich: no focus back
+chromium exit 1: 2 failed, 10 passed
+    x should have focus on the action again when its click leaves the tooltip open
+    x should have focus on a button inside an element in the action slot again when its click leaves the tooltip open
+firefox exit 1: 2 failed, 10 passed
+    x should have focus on the action again when its click leaves the tooltip open
+    x should have focus on a button inside an element in the action slot again when its click leaves the tooltip open
+webkit exit 1: 2 failed, 10 passed
+    x should have focus on the action again when its click leaves the tooltip open
+    x should have focus on a button inside an element in the action slot again when its click leaves the tooltip open
+
+## 1170 rich: one task and not two before the look
+chromium exit 1: 1 failed, 11 passed
+    x should have focus on the anchor once a dialog that Enter opened in a task has closed
+firefox exit 1: 1 failed, 11 passed
+    x should have focus on the anchor once a dialog that Enter opened in a task has closed
+webkit exit 1: 1 failed, 11 passed
+    x should have focus on the anchor once a dialog that Enter opened in a task has closed
+
+## 1171 no rule in the four sheets
+chromium exit 1: 5 failed, 6 passed
+    x should paint it in mx-fab  in the color of an mx-icon there
+    x should paint it in mx-icon-button  in the color of an mx-icon there
+    x should paint it in mx-button  in the color of an mx-icon there
+    x should paint it in mx-assist-chip  in the color of an mx-icon there
+    x should paint it in mx-input-chip  in the color of an mx-icon there
+firefox exit 0: 0 failed, 11 passed
+
+## 1171 the buttons' rule for a checked one too
+chromium exit 1: 2 failed, 9 passed
+    x should have the color of an mx-icon there while mx-switch-button becomes checked
+    x should have the color of an mx-icon there while mx-switch-icon-button becomes checked
+firefox exit 1: 2 failed, 9 passed
+    x should have the color of an mx-icon there while mx-switch-button becomes checked
+    x should have the color of an mx-icon there while mx-switch-icon-button becomes checked
+
+## 1170 menu: no look at whether the menu is open, on the whole of menu.browser.test.ts
+chromium, firefox, webkit: 100 passed, 2 skipped in each
+
+# 3. Enter on a page's own action, a tooltip that leaves the document, a label
+#    (probes/enter-and-leaving.browser.test.ts.txt)
+
+## chromium, at df9133d0c
+chromium 6  anchor button, keydown not canceled | {"actions":1,"anchorClicks":1,"submits":0,"hash":"","open":true,"act":"div#a"}
+chromium 6  anchor button, keydown canceled | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","open":true,"act":"div#a"}
+chromium 6  anchor mx-button, keydown not canceled | {"actions":1,"anchorClicks":1,"submits":1,"hash":"","open":true,"act":"div#a"}
+chromium 6  anchor mx-button, keydown canceled | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","open":true,"act":"div#a"}
+chromium 6  anchor submit button, keydown not canceled | {"actions":1,"anchorClicks":1,"submits":1,"hash":"","open":true,"act":"div#a"}
+chromium 6  anchor submit button, keydown canceled | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","open":true,"act":"div#a"}
+chromium 6  anchor link, keydown not canceled | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","open":true,"act":"div#a"}
+chromium 6  anchor link, keydown canceled | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","open":true,"act":"div#a"}
+chromium 6  anchor input, keydown not canceled | {"actions":1,"anchorClicks":0,"submits":1,"hash":"","open":true,"act":"div#a"}
+chromium 6  anchor input, keydown canceled | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","open":true,"act":"div#a"}
+chromium 6  anchor mx-text-field, keydown not canceled | {"actions":1,"anchorClicks":0,"submits":1,"hash":"","open":true,"act":"div#a"}
+chromium 6  anchor mx-text-field, keydown canceled | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","open":true,"act":"div#a"}
+chromium 6 persistent anchor button, keydown not canceled | {"actions":1,"anchorClicks":1,"submits":0,"hash":"","open":false,"act":"button#b"}
+chromium 6 persistent anchor button, keydown canceled | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","open":true,"act":"div#a"}
+chromium 6 persistent anchor mx-button, keydown not canceled | {"actions":1,"anchorClicks":1,"submits":1,"hash":"","open":false,"act":"mx-button#b"}
+chromium 6 persistent anchor mx-button, keydown canceled | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","open":true,"act":"div#a"}
+chromium 6 persistent anchor submit button, keydown not canceled | {"actions":1,"anchorClicks":1,"submits":1,"hash":"","open":false,"act":"button#b"}
+chromium 6 persistent anchor submit button, keydown canceled | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","open":true,"act":"div#a"}
+chromium 6 persistent anchor link, keydown not canceled | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","open":true,"act":"div#a"}
+chromium 6 persistent anchor link, keydown canceled | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","open":true,"act":"div#a"}
+chromium 7 mx-tooltip closed by dialog, stays | {"closes":1}
+chromium 7 mx-tooltip closed by dialog, removed in the task | {"closes":1}
+chromium 7 mx-tooltip closed by dialog, removed in the next task | {"closes":1}
+chromium 7 mx-tooltip closed by close(), stays | {"closes":1}
+chromium 7 mx-tooltip closed by close(), removed in the task | {"closes":1}
+chromium 7 mx-tooltip closed by close(), removed in the next task | {"closes":1}
+chromium 7 mx-rich-tooltip closed by dialog, stays | {"closes":1}
+chromium 7 mx-rich-tooltip closed by dialog, removed in the task | {"closes":1}
+chromium 7 mx-rich-tooltip closed by dialog, removed in the next task | {"closes":1}
+chromium 7 mx-rich-tooltip closed by close(), stays | {"closes":1}
+chromium 7 mx-rich-tooltip closed by close(), removed in the task | {"closes":1}
+chromium 7 mx-rich-tooltip closed by close(), removed in the next task | {"closes":1}
+chromium 8 press the text | {"checked":true,"act":"input#c","open":true}
+chromium 8 press the box | {"checked":true,"act":"input#c","open":true}
+chromium 8 Space | {"checked":true,"act":"input#c","open":true}
+
+## firefox, at df9133d0c
+firefox 6  anchor button, keydown not canceled | {"actions":1,"anchorClicks":1,"submits":0,"hash":"","open":true,"act":"div#a"}
+firefox 6  anchor button, keydown canceled | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","open":true,"act":"div#a"}
+firefox 6  anchor mx-button, keydown not canceled | {"actions":1,"anchorClicks":1,"submits":1,"hash":"","open":true,"act":"div#a"}
+firefox 6  anchor mx-button, keydown canceled | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","open":true,"act":"div#a"}
+firefox 6  anchor submit button, keydown not canceled | {"actions":1,"anchorClicks":1,"submits":1,"hash":"","open":true,"act":"div#a"}
+firefox 6  anchor submit button, keydown canceled | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","open":true,"act":"div#a"}
+firefox 6  anchor link, keydown not canceled | {"actions":1,"anchorClicks":1,"submits":0,"hash":"#gone","open":true,"act":"div#a"}
+firefox 6  anchor link, keydown canceled | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","open":true,"act":"div#a"}
+firefox 6  anchor input, keydown not canceled | {"actions":1,"anchorClicks":0,"submits":1,"hash":"","open":true,"act":"div#a"}
+firefox 6  anchor input, keydown canceled | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","open":true,"act":"div#a"}
+firefox 6  anchor mx-text-field, keydown not canceled | {"actions":1,"anchorClicks":0,"submits":1,"hash":"","open":true,"act":"div#a"}
+firefox 6  anchor mx-text-field, keydown canceled | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","open":true,"act":"div#a"}
+firefox 6 persistent anchor button, keydown not canceled | {"actions":1,"anchorClicks":1,"submits":0,"hash":"","open":false,"act":"button#b"}
+firefox 6 persistent anchor button, keydown canceled | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","open":true,"act":"div#a"}
+firefox 6 persistent anchor mx-button, keydown not canceled | {"actions":1,"anchorClicks":1,"submits":1,"hash":"","open":false,"act":"mx-button#b"}
+firefox 6 persistent anchor mx-button, keydown canceled | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","open":true,"act":"div#a"}
+firefox 6 persistent anchor submit button, keydown not canceled | {"actions":1,"anchorClicks":1,"submits":1,"hash":"","open":false,"act":"button#b"}
+firefox 6 persistent anchor submit button, keydown canceled | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","open":true,"act":"div#a"}
+firefox 6 persistent anchor link, keydown not canceled | {"actions":1,"anchorClicks":1,"submits":0,"hash":"#gone","open":false,"act":"a#b"}
+firefox 6 persistent anchor link, keydown canceled | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","open":true,"act":"div#a"}
+firefox 7 mx-tooltip closed by dialog, stays | {"closes":1}
+firefox 7 mx-tooltip closed by dialog, removed in the task | {"closes":1}
+firefox 7 mx-tooltip closed by dialog, removed in the next task | {"closes":1}
+firefox 7 mx-tooltip closed by close(), stays | {"closes":1}
+firefox 7 mx-tooltip closed by close(), removed in the task | {"closes":1}
+firefox 7 mx-tooltip closed by close(), removed in the next task | {"closes":1}
+firefox 7 mx-rich-tooltip closed by dialog, stays | {"closes":1}
+firefox 7 mx-rich-tooltip closed by dialog, removed in the task | {"closes":1}
+firefox 7 mx-rich-tooltip closed by dialog, removed in the next task | {"closes":1}
+firefox 7 mx-rich-tooltip closed by close(), stays | {"closes":1}
+firefox 7 mx-rich-tooltip closed by close(), removed in the task | {"closes":1}
+firefox 7 mx-rich-tooltip closed by close(), removed in the next task | {"closes":1}
+firefox 8 press the text | {"checked":true,"act":"input#c","open":true}
+firefox 8 press the box | {"checked":true,"act":"input#c","open":true}
+firefox 8 Space | {"checked":true,"act":"input#c","open":true}
+
+## webkit, at df9133d0c
+webkit 6  anchor button, keydown not canceled | {"actions":1,"anchorClicks":1,"submits":0,"hash":"","open":true,"act":"div#a"}
+webkit 6  anchor button, keydown canceled | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","open":true,"act":"div#a"}
+webkit 6  anchor mx-button, keydown not canceled | {"actions":1,"anchorClicks":1,"submits":1,"hash":"","open":true,"act":"div#a"}
+webkit 6  anchor mx-button, keydown canceled | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","open":true,"act":"div#a"}
+webkit 6  anchor submit button, keydown not canceled | {"actions":1,"anchorClicks":1,"submits":1,"hash":"","open":true,"act":"div#a"}
+webkit 6  anchor submit button, keydown canceled | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","open":true,"act":"div#a"}
+webkit 6  anchor link, keydown not canceled | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","open":true,"act":"div#a"}
+webkit 6  anchor link, keydown canceled | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","open":true,"act":"div#a"}
+webkit 6  anchor input, keydown not canceled | {"actions":1,"anchorClicks":0,"submits":1,"hash":"","open":true,"act":"div#a"}
+webkit 6  anchor input, keydown canceled | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","open":true,"act":"div#a"}
+webkit 6  anchor mx-text-field, keydown not canceled | {"actions":1,"anchorClicks":0,"submits":1,"hash":"","open":true,"act":"div#a"}
+webkit 6  anchor mx-text-field, keydown canceled | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","open":true,"act":"div#a"}
+webkit 6 persistent anchor button, keydown not canceled | {"actions":1,"anchorClicks":1,"submits":0,"hash":"","open":false,"act":"button#b"}
+webkit 6 persistent anchor button, keydown canceled | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","open":true,"act":"div#a"}
+webkit 6 persistent anchor mx-button, keydown not canceled | {"actions":1,"anchorClicks":1,"submits":1,"hash":"","open":false,"act":"mx-button#b"}
+webkit 6 persistent anchor mx-button, keydown canceled | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","open":true,"act":"div#a"}
+webkit 6 persistent anchor submit button, keydown not canceled | {"actions":1,"anchorClicks":1,"submits":1,"hash":"","open":false,"act":"button#b"}
+webkit 6 persistent anchor submit button, keydown canceled | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","open":true,"act":"div#a"}
+webkit 6 persistent anchor link, keydown not canceled | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","open":true,"act":"div#a"}
+webkit 6 persistent anchor link, keydown canceled | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","open":true,"act":"div#a"}
+webkit 7 mx-tooltip closed by dialog, stays | {"closes":1}
+webkit 7 mx-tooltip closed by dialog, removed in the task | {"closes":0}
+webkit 7 mx-tooltip closed by dialog, removed in the next task | {"closes":0}
+webkit 7 mx-tooltip closed by close(), stays | {"closes":1}
+webkit 7 mx-tooltip closed by close(), removed in the task | {"closes":1}
+webkit 7 mx-tooltip closed by close(), removed in the next task | {"closes":1}
+webkit 7 mx-rich-tooltip closed by dialog, stays | {"closes":1}
+webkit 7 mx-rich-tooltip closed by dialog, removed in the task | {"closes":0}
+webkit 7 mx-rich-tooltip closed by dialog, removed in the next task | {"closes":0}
+webkit 7 mx-rich-tooltip closed by close(), stays | {"closes":1}
+webkit 7 mx-rich-tooltip closed by close(), removed in the task | {"closes":1}
+webkit 7 mx-rich-tooltip closed by close(), removed in the next task | {"closes":1}
+webkit 8 press the text | {"checked":true,"act":"input#c","open":true}
+webkit 8 press the box | {"checked":true,"act":"input#c","open":true}
+webkit 8 Space | {"checked":true,"act":"input#c","open":true}
+
+## The lines that differ without the hooks (<), against df9133d0c (>)
+Without them: useActionClickFocus isn't called in the rich tooltip, useItemClickFocus isn't
+called in the menu, and useUnreportedClose isn't called in the tooltips.
+
+### chromium
+< chromium 6  anchor button, keydown not canceled | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","open":true,"act":"div#a"}
+> chromium 6  anchor button, keydown not canceled | {"actions":1,"anchorClicks":1,"submits":0,"hash":"","open":true,"act":"div#a"}
+< chromium 6  anchor mx-button, keydown not canceled | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","open":true,"act":"div#a"}
+> chromium 6  anchor mx-button, keydown not canceled | {"actions":1,"anchorClicks":1,"submits":1,"hash":"","open":true,"act":"div#a"}
+< chromium 6  anchor submit button, keydown not canceled | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","open":true,"act":"div#a"}
+> chromium 6  anchor submit button, keydown not canceled | {"actions":1,"anchorClicks":1,"submits":1,"hash":"","open":true,"act":"div#a"}
+< chromium 6  anchor input, keydown not canceled | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","open":true,"act":"div#a"}
+> chromium 6  anchor input, keydown not canceled | {"actions":1,"anchorClicks":0,"submits":1,"hash":"","open":true,"act":"div#a"}
+< chromium 6  anchor mx-text-field, keydown not canceled | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","open":true,"act":"div#a"}
+> chromium 6  anchor mx-text-field, keydown not canceled | {"actions":1,"anchorClicks":0,"submits":1,"hash":"","open":true,"act":"div#a"}
+< chromium 6 persistent anchor button, keydown not canceled | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","open":true,"act":"div#a"}
+> chromium 6 persistent anchor button, keydown not canceled | {"actions":1,"anchorClicks":1,"submits":0,"hash":"","open":false,"act":"button#b"}
+< chromium 6 persistent anchor mx-button, keydown not canceled | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","open":true,"act":"div#a"}
+> chromium 6 persistent anchor mx-button, keydown not canceled | {"actions":1,"anchorClicks":1,"submits":1,"hash":"","open":false,"act":"mx-button#b"}
+< chromium 6 persistent anchor submit button, keydown not canceled | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","open":true,"act":"div#a"}
+> chromium 6 persistent anchor submit button, keydown not canceled | {"actions":1,"anchorClicks":1,"submits":1,"hash":"","open":false,"act":"button#b"}
+
+### firefox
+< firefox 6  anchor button, keydown not canceled | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","open":true,"act":"div#a"}
+> firefox 6  anchor button, keydown not canceled | {"actions":1,"anchorClicks":1,"submits":0,"hash":"","open":true,"act":"div#a"}
+< firefox 6  anchor mx-button, keydown not canceled | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","open":true,"act":"div#a"}
+> firefox 6  anchor mx-button, keydown not canceled | {"actions":1,"anchorClicks":1,"submits":1,"hash":"","open":true,"act":"div#a"}
+< firefox 6  anchor submit button, keydown not canceled | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","open":true,"act":"div#a"}
+> firefox 6  anchor submit button, keydown not canceled | {"actions":1,"anchorClicks":1,"submits":1,"hash":"","open":true,"act":"div#a"}
+< firefox 6  anchor link, keydown not canceled | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","open":true,"act":"div#a"}
+> firefox 6  anchor link, keydown not canceled | {"actions":1,"anchorClicks":1,"submits":0,"hash":"#gone","open":true,"act":"div#a"}
+< firefox 6  anchor input, keydown not canceled | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","open":true,"act":"div#a"}
+> firefox 6  anchor input, keydown not canceled | {"actions":1,"anchorClicks":0,"submits":1,"hash":"","open":true,"act":"div#a"}
+< firefox 6  anchor mx-text-field, keydown not canceled | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","open":true,"act":"div#a"}
+> firefox 6  anchor mx-text-field, keydown not canceled | {"actions":1,"anchorClicks":0,"submits":1,"hash":"","open":true,"act":"div#a"}
+< firefox 6 persistent anchor button, keydown not canceled | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","open":true,"act":"div#a"}
+> firefox 6 persistent anchor button, keydown not canceled | {"actions":1,"anchorClicks":1,"submits":0,"hash":"","open":false,"act":"button#b"}
+< firefox 6 persistent anchor mx-button, keydown not canceled | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","open":true,"act":"div#a"}
+> firefox 6 persistent anchor mx-button, keydown not canceled | {"actions":1,"anchorClicks":1,"submits":1,"hash":"","open":false,"act":"mx-button#b"}
+< firefox 6 persistent anchor submit button, keydown not canceled | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","open":true,"act":"div#a"}
+> firefox 6 persistent anchor submit button, keydown not canceled | {"actions":1,"anchorClicks":1,"submits":1,"hash":"","open":false,"act":"button#b"}
+< firefox 6 persistent anchor link, keydown not canceled | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","open":true,"act":"div#a"}
+> firefox 6 persistent anchor link, keydown not canceled | {"actions":1,"anchorClicks":1,"submits":0,"hash":"#gone","open":false,"act":"a#b"}
+
+### webkit
+< webkit 6  anchor button, keydown not canceled | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","open":true,"act":"div#a"}
+> webkit 6  anchor button, keydown not canceled | {"actions":1,"anchorClicks":1,"submits":0,"hash":"","open":true,"act":"div#a"}
+< webkit 6  anchor mx-button, keydown not canceled | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","open":true,"act":"div#a"}
+> webkit 6  anchor mx-button, keydown not canceled | {"actions":1,"anchorClicks":1,"submits":1,"hash":"","open":true,"act":"div#a"}
+< webkit 6  anchor submit button, keydown not canceled | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","open":true,"act":"div#a"}
+> webkit 6  anchor submit button, keydown not canceled | {"actions":1,"anchorClicks":1,"submits":1,"hash":"","open":true,"act":"div#a"}
+< webkit 6  anchor input, keydown not canceled | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","open":true,"act":"div#a"}
+> webkit 6  anchor input, keydown not canceled | {"actions":1,"anchorClicks":0,"submits":1,"hash":"","open":true,"act":"div#a"}
+< webkit 6  anchor mx-text-field, keydown not canceled | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","open":true,"act":"div#a"}
+> webkit 6  anchor mx-text-field, keydown not canceled | {"actions":1,"anchorClicks":0,"submits":1,"hash":"","open":true,"act":"div#a"}
+< webkit 6 persistent anchor button, keydown not canceled | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","open":true,"act":"div#a"}
+> webkit 6 persistent anchor button, keydown not canceled | {"actions":1,"anchorClicks":1,"submits":0,"hash":"","open":false,"act":"button#b"}
+< webkit 6 persistent anchor mx-button, keydown not canceled | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","open":true,"act":"div#a"}
+> webkit 6 persistent anchor mx-button, keydown not canceled | {"actions":1,"anchorClicks":1,"submits":1,"hash":"","open":false,"act":"mx-button#b"}
+< webkit 6 persistent anchor submit button, keydown not canceled | {"actions":1,"anchorClicks":0,"submits":0,"hash":"","open":true,"act":"div#a"}
+> webkit 6 persistent anchor submit button, keydown not canceled | {"actions":1,"anchorClicks":1,"submits":1,"hash":"","open":false,"act":"button#b"}
+< webkit 7 mx-tooltip closed by dialog, stays | {"closes":0}
+> webkit 7 mx-tooltip closed by dialog, stays | {"closes":1}
+< webkit 7 mx-rich-tooltip closed by dialog, stays | {"closes":0}
+> webkit 7 mx-rich-tooltip closed by dialog, stays | {"closes":1}
+
+# 4. The keys at the anchor, the menu's openers, the select (probes/focus-and-close.browser.test.ts.txt), at df9133d0c
+
+## chromium
+chromium 1 mx-tooltip, stays | {"closes":1,"after":1,"open":false}
+chromium 1 mx-tooltip, shown and closed again | {"o":true,"closes":2}
+chromium 1 mx-tooltip, removed in the task | {"closes":1,"after":1,"open":false}
+chromium 1 mx-tooltip, removed a microtask later | {"closes":1,"after":1,"open":false}
+chromium 1 mx-tooltip, moved in the task | {"closes":1,"after":1,"open":false}
+chromium 1 mx-rich-tooltip, stays | {"closes":1,"after":1,"open":false}
+chromium 1 mx-rich-tooltip, shown and closed again | {"o":true,"closes":2}
+chromium 1 mx-rich-tooltip, removed in the task | {"closes":1,"after":1,"open":false}
+chromium 1 mx-rich-tooltip, removed a microtask later | {"closes":1,"after":1,"open":false}
+chromium 1 mx-rich-tooltip, moved in the task | {"closes":1,"after":1,"open":false}
+chromium 2  a Enter | {"action":1,"anchor":0,"open":true,"act":"a#a","keysAtAnchor":["keyup"]}
+chromium 2  mx-link-button Enter | {"action":1,"anchor":0,"open":true,"act":"mx-link-button#a","keysAtAnchor":["keyup"]}
+chromium 2  button Enter | {"action":1,"anchor":0,"open":true,"act":"button#a","keysAtAnchor":["keyup"]}
+chromium 2  button Space | {"action":1,"anchor":0,"open":true,"act":"button#a","keysAtAnchor":[]}
+chromium 2  mx-button Enter | {"action":1,"anchor":0,"open":true,"act":"mx-button#a","keysAtAnchor":["keyup"]}
+chromium 2  mx-button Space | {"action":1,"anchor":0,"open":true,"act":"mx-button#a","keysAtAnchor":[]}
+chromium 2  summary Enter | {"action":1,"anchor":0,"open":true,"act":"summary#a","keysAtAnchor":["keyup"]}
+chromium 2  summary Space | {"action":1,"anchor":0,"open":true,"act":"summary#a","keysAtAnchor":[]}
+chromium 2  div with keydown Enter | {"action":1,"anchor":1,"open":true,"act":"div#a","keysAtAnchor":["keypress","keyup"]}
+chromium 2  div with keydown Space | {"action":1,"anchor":0,"open":true,"act":"div#a","keysAtAnchor":["keypress","keyup"]}
+chromium 2 persistent a Enter | {"action":1,"anchor":0,"open":true,"act":"a#a","keysAtAnchor":["keyup"]}
+chromium 2 persistent mx-link-button Enter | {"action":1,"anchor":0,"open":true,"act":"mx-link-button#a","keysAtAnchor":["keyup"]}
+chromium 2 persistent button Enter | {"action":1,"anchor":0,"open":true,"act":"button#a","keysAtAnchor":["keyup"]}
+chromium 2 persistent button Space | {"action":1,"anchor":0,"open":true,"act":"button#a","keysAtAnchor":[]}
+chromium 2 persistent mx-button Enter | {"action":1,"anchor":0,"open":true,"act":"mx-button#a","keysAtAnchor":["keyup"]}
+chromium 2 persistent mx-button Space | {"action":1,"anchor":0,"open":true,"act":"mx-button#a","keysAtAnchor":[]}
+chromium 2 persistent summary Enter | {"action":1,"anchor":0,"open":true,"act":"summary#a","keysAtAnchor":["keyup"]}
+chromium 2 persistent summary Space | {"action":1,"anchor":0,"open":true,"act":"summary#a","keysAtAnchor":[]}
+chromium 2 persistent div with keydown Enter | {"action":1,"anchor":1,"open":false,"act":"button#b","keysAtAnchor":["keypress","keyup"]}
+chromium 2 persistent div with keydown Space | {"action":1,"anchor":0,"open":true,"act":"div#a","keysAtAnchor":["keypress","keyup"]}
+chromium 3 press the text | {"checked":true,"act":"input#c","open":true}
+chromium 3 press the box | {"checked":true,"act":"input#c","open":true}
+chromium 3 Space | {"checked":true,"act":"input#c","open":true}
+chromium 4 button {Enter} dialog | {"at":"button#b","opened":true,"during":"button","act":"button#b","menu":false,"openerClicks":0,"sel":null}
+chromium 4 button {Enter} mx-dialog | {"at":"button#b","opened":true,"during":"button","act":"button#b","menu":false,"openerClicks":0,"sel":null}
+chromium 4 button Space dialog | {"at":"button#b","opened":true,"during":"button","act":"button#b","menu":false,"openerClicks":0,"sel":null}
+chromium 4 button Space mx-dialog | {"at":"button#b","opened":true,"during":"button","act":"button#b","menu":false,"openerClicks":0,"sel":null}
+chromium 4 button press dialog | {"at":"button#b","opened":true,"during":"button","act":"button#b","menu":false,"openerClicks":0,"sel":null}
+chromium 4 button press mx-dialog | {"at":"button#b","opened":true,"during":"button","act":"button#b","menu":false,"openerClicks":0,"sel":null}
+chromium 4 mx-button in a tooltip {Enter} dialog | {"at":"mx-button#b","opened":true,"during":"button","act":"mx-button#b","menu":false,"openerClicks":0,"sel":null}
+chromium 4 mx-button in a tooltip {Enter} mx-dialog | {"at":"mx-button#b","opened":true,"during":"button","act":"mx-button#b","menu":false,"openerClicks":0,"sel":null}
+chromium 4 mx-button in a tooltip Space dialog | {"at":"mx-button#b","opened":true,"during":"button","act":"mx-button#b","menu":false,"openerClicks":0,"sel":null}
+chromium 4 mx-button in a tooltip Space mx-dialog | {"at":"mx-button#b","opened":true,"during":"button","act":"mx-button#b","menu":false,"openerClicks":0,"sel":null}
+chromium 4 mx-button in a tooltip press dialog | {"at":"mx-button#b","opened":true,"during":"button","act":"mx-button#b","menu":false,"openerClicks":0,"sel":null}
+chromium 4 mx-button in a tooltip press mx-dialog | {"at":"mx-button#b","opened":true,"during":"button","act":"mx-button#b","menu":false,"openerClicks":0,"sel":null}
+chromium 4 mx-split-button {Enter} dialog | {"at":"mx-split-button#b","opened":true,"during":"button","act":"mx-split-button#b","menu":false,"openerClicks":0,"sel":null}
+chromium 4 mx-split-button {Enter} mx-dialog | {"at":"mx-split-button#b","opened":true,"during":"button","act":"mx-split-button#b","menu":false,"openerClicks":0,"sel":null}
+chromium 4 mx-split-button Space dialog | {"at":"mx-split-button#b","opened":true,"during":"button","act":"mx-split-button#b","menu":false,"openerClicks":0,"sel":null}
+chromium 4 mx-split-button Space mx-dialog | {"at":"mx-split-button#b","opened":true,"during":"button","act":"mx-split-button#b","menu":false,"openerClicks":0,"sel":null}
+chromium 4 mx-split-button press dialog | {"at":"mx-split-button#b","opened":true,"during":"button","act":"mx-split-button#b","menu":false,"openerClicks":0,"sel":null}
+chromium 4 mx-split-button press mx-dialog | {"at":"mx-split-button#b","opened":true,"during":"button","act":"mx-split-button#b","menu":false,"openerClicks":0,"sel":null}
+chromium 4 input {Enter} dialog | {"at":"input#b","opened":true,"during":"button","act":"input#b","menu":false,"openerClicks":0,"sel":[1,3]}
+chromium 4 input {Enter} mx-dialog | {"at":"input#b","opened":true,"during":"button","act":"input#b","menu":false,"openerClicks":0,"sel":[1,3]}
+chromium 4 input Space dialog | {"at":"input#b","opened":true,"during":"button","act":"input#b","menu":false,"openerClicks":0,"sel":[1,3]}
+chromium 4 input Space mx-dialog | {"at":"input#b","opened":true,"during":"button","act":"input#b","menu":false,"openerClicks":0,"sel":[1,3]}
+chromium 4 input press dialog | {"at":"input#b","opened":true,"during":"button","act":"input#b","menu":false,"openerClicks":0,"sel":[1,3]}
+chromium 4 input press mx-dialog | {"at":"input#b","opened":true,"during":"button","act":"input#b","menu":false,"openerClicks":0,"sel":[1,3]}
+chromium 4 textarea {Enter} dialog | {"at":"textarea#b","opened":true,"during":"button","act":"textarea#b","menu":false,"openerClicks":0,"sel":[1,3]}
+chromium 4 textarea {Enter} mx-dialog | {"at":"textarea#b","opened":true,"during":"button","act":"textarea#b","menu":false,"openerClicks":0,"sel":[1,3]}
+chromium 4 textarea Space dialog | {"at":"textarea#b","opened":true,"during":"button","act":"textarea#b","menu":false,"openerClicks":0,"sel":[1,3]}
+chromium 4 textarea Space mx-dialog | {"at":"textarea#b","opened":true,"during":"button","act":"textarea#b","menu":false,"openerClicks":0,"sel":[1,3]}
+chromium 4 textarea press dialog | {"at":"textarea#b","opened":true,"during":"button","act":"textarea#b","menu":false,"openerClicks":0,"sel":[1,3]}
+chromium 4 textarea press mx-dialog | {"at":"textarea#b","opened":true,"during":"button","act":"textarea#b","menu":false,"openerClicks":0,"sel":[1,3]}
+chromium 4 editable {Enter} dialog | {"at":"div#b","opened":true,"during":"button","act":"div#b","menu":false,"openerClicks":0,"sel":"el"}
+chromium 4 editable {Enter} mx-dialog | {"at":"div#b","opened":true,"during":"button","act":"div#b","menu":false,"openerClicks":0,"sel":"el"}
+chromium 4 editable Space dialog | {"at":"div#b","opened":true,"during":"button","act":"div#b","menu":false,"openerClicks":0,"sel":"el"}
+chromium 4 editable Space mx-dialog | {"at":"div#b","opened":true,"during":"button","act":"div#b","menu":false,"openerClicks":0,"sel":"el"}
+chromium 4 editable press dialog | {"at":"div#b","opened":true,"during":"button","act":"div#b","menu":false,"openerClicks":0,"sel":"el"}
+chromium 4 editable press mx-dialog | {"at":"div#b","opened":true,"during":"button","act":"div#b","menu":false,"openerClicks":0,"sel":"el"}
+chromium 5 native | {"before":true,"after":false}
+chromium 5 mx-dialog | {"before":true,"after":false}
+chromium 5 removed in the task | {"before":true,"after":false}
+chromium 5 moved in the task | {"before":true,"after":false}
+chromium 5 opened again in the task | {"before":true,"after":true}
+
+## firefox
+firefox 1 mx-tooltip, stays | {"closes":1,"after":1,"open":false}
+firefox 1 mx-tooltip, shown and closed again | {"o":true,"closes":2}
+firefox 1 mx-tooltip, removed in the task | {"closes":1,"after":1,"open":false}
+firefox 1 mx-tooltip, removed a microtask later | {"closes":1,"after":1,"open":false}
+firefox 1 mx-tooltip, moved in the task | {"closes":1,"after":1,"open":false}
+firefox 1 mx-rich-tooltip, stays | {"closes":1,"after":1,"open":false}
+firefox 1 mx-rich-tooltip, shown and closed again | {"o":true,"closes":2}
+firefox 1 mx-rich-tooltip, removed in the task | {"closes":1,"after":1,"open":false}
+firefox 1 mx-rich-tooltip, removed a microtask later | {"closes":1,"after":1,"open":false}
+firefox 1 mx-rich-tooltip, moved in the task | {"closes":1,"after":1,"open":false}
+firefox 2  a Enter | {"action":1,"anchor":0,"open":true,"act":"a#a","keysAtAnchor":[]}
+firefox 2  mx-link-button Enter | {"action":1,"anchor":0,"open":true,"act":"mx-link-button#a","keysAtAnchor":["keyup"]}
+firefox 2  button Enter | {"action":1,"anchor":0,"open":true,"act":"button#a","keysAtAnchor":[]}
+firefox 2  button Space | {"action":1,"anchor":0,"open":true,"act":"button#a","keysAtAnchor":[]}
+firefox 2  mx-button Enter | {"action":1,"anchor":0,"open":true,"act":"mx-button#a","keysAtAnchor":[]}
+firefox 2  mx-button Space | {"action":1,"anchor":0,"open":true,"act":"mx-button#a","keysAtAnchor":[]}
+firefox 2  summary Enter | {"action":1,"anchor":0,"open":true,"act":"summary#a","keysAtAnchor":["keyup"]}
+firefox 2  summary Space | {"action":1,"anchor":0,"open":true,"act":"summary#a","keysAtAnchor":[]}
+firefox 2  div with keydown Enter | {"action":1,"anchor":1,"open":true,"act":"div#a","keysAtAnchor":["keypress"]}
+firefox 2  div with keydown Space | {"action":1,"anchor":0,"open":true,"act":"div#a","keysAtAnchor":["keypress"]}
+firefox 2 persistent a Enter | {"action":1,"anchor":0,"open":true,"act":"a#a","keysAtAnchor":[]}
+firefox 2 persistent mx-link-button Enter | {"action":1,"anchor":0,"open":true,"act":"mx-link-button#a","keysAtAnchor":["keyup"]}
+firefox 2 persistent button Enter | {"action":1,"anchor":0,"open":true,"act":"button#a","keysAtAnchor":[]}
+firefox 2 persistent button Space | {"action":1,"anchor":0,"open":true,"act":"button#a","keysAtAnchor":[]}
+firefox 2 persistent mx-button Enter | {"action":1,"anchor":0,"open":true,"act":"mx-button#a","keysAtAnchor":[]}
+firefox 2 persistent mx-button Space | {"action":1,"anchor":0,"open":true,"act":"mx-button#a","keysAtAnchor":[]}
+firefox 2 persistent summary Enter | {"action":1,"anchor":0,"open":true,"act":"summary#a","keysAtAnchor":["keyup"]}
+firefox 2 persistent summary Space | {"action":1,"anchor":0,"open":true,"act":"summary#a","keysAtAnchor":[]}
+firefox 2 persistent div with keydown Enter | {"action":1,"anchor":1,"open":false,"act":"button#b","keysAtAnchor":["keypress","keyup"]}
+firefox 2 persistent div with keydown Space | {"action":1,"anchor":0,"open":true,"act":"div#a","keysAtAnchor":["keypress"]}
+firefox 3 press the text | {"checked":true,"act":"input#c","open":true}
+firefox 3 press the box | {"checked":true,"act":"input#c","open":true}
+firefox 3 Space | {"checked":true,"act":"input#c","open":true}
+firefox 4 button {Enter} dialog | {"at":"button#b","opened":true,"during":"button","act":"button#b","menu":false,"openerClicks":0,"sel":null}
+firefox 4 button {Enter} mx-dialog | {"at":"button#b","opened":true,"during":"button","act":"button#b","menu":false,"openerClicks":0,"sel":null}
+firefox 4 button Space dialog | {"at":"button#b","opened":true,"during":"button","act":"button#b","menu":false,"openerClicks":0,"sel":null}
+firefox 4 button Space mx-dialog | {"at":"button#b","opened":true,"during":"button","act":"button#b","menu":false,"openerClicks":0,"sel":null}
+firefox 4 button press dialog | {"at":"button#b","opened":true,"during":"button","act":"button#b","menu":false,"openerClicks":0,"sel":null}
+firefox 4 button press mx-dialog | {"at":"button#b","opened":true,"during":"button","act":"button#b","menu":false,"openerClicks":0,"sel":null}
+firefox 4 mx-button in a tooltip {Enter} dialog | {"at":"mx-button#b","opened":true,"during":"button","act":"mx-button#b","menu":false,"openerClicks":0,"sel":null}
+firefox 4 mx-button in a tooltip {Enter} mx-dialog | {"at":"mx-button#b","opened":true,"during":"button","act":"mx-button#b","menu":false,"openerClicks":0,"sel":null}
+firefox 4 mx-button in a tooltip Space dialog | {"at":"mx-button#b","opened":true,"during":"button","act":"mx-button#b","menu":false,"openerClicks":0,"sel":null}
+firefox 4 mx-button in a tooltip Space mx-dialog | {"at":"mx-button#b","opened":true,"during":"button","act":"mx-button#b","menu":false,"openerClicks":0,"sel":null}
+firefox 4 mx-button in a tooltip press dialog | {"at":"mx-button#b","opened":true,"during":"button","act":"mx-button#b","menu":false,"openerClicks":0,"sel":null}
+firefox 4 mx-button in a tooltip press mx-dialog | {"at":"mx-button#b","opened":true,"during":"button","act":"mx-button#b","menu":false,"openerClicks":0,"sel":null}
+firefox 4 mx-split-button {Enter} dialog | {"at":"mx-split-button#b","opened":true,"during":"button","act":"mx-split-button#b","menu":false,"openerClicks":0,"sel":null}
+firefox 4 mx-split-button {Enter} mx-dialog | {"at":"mx-split-button#b","opened":true,"during":"button","act":"mx-split-button#b","menu":false,"openerClicks":0,"sel":null}
+firefox 4 mx-split-button Space dialog | {"at":"mx-split-button#b","opened":true,"during":"button","act":"mx-split-button#b","menu":false,"openerClicks":0,"sel":null}
+firefox 4 mx-split-button Space mx-dialog | {"at":"mx-split-button#b","opened":true,"during":"button","act":"mx-split-button#b","menu":false,"openerClicks":0,"sel":null}
+firefox 4 mx-split-button press dialog | {"at":"mx-split-button#b","opened":true,"during":"button","act":"mx-split-button#b","menu":false,"openerClicks":0,"sel":null}
+firefox 4 mx-split-button press mx-dialog | {"at":"mx-split-button#b","opened":true,"during":"button","act":"mx-split-button#b","menu":false,"openerClicks":0,"sel":null}
+firefox 4 input {Enter} dialog | {"at":"input#b","opened":true,"during":"button","act":"input#b","menu":false,"openerClicks":0,"sel":[1,3]}
+firefox 4 input {Enter} mx-dialog | {"at":"input#b","opened":true,"during":"button","act":"input#b","menu":false,"openerClicks":0,"sel":[1,3]}
+firefox 4 input Space dialog | {"at":"input#b","opened":true,"during":"button","act":"input#b","menu":false,"openerClicks":0,"sel":[1,3]}
+firefox 4 input Space mx-dialog | {"at":"input#b","opened":true,"during":"button","act":"input#b","menu":false,"openerClicks":0,"sel":[1,3]}
+firefox 4 input press dialog | {"at":"input#b","opened":true,"during":"button","act":"input#b","menu":false,"openerClicks":0,"sel":[1,3]}
+firefox 4 input press mx-dialog | {"at":"input#b","opened":true,"during":"button","act":"input#b","menu":false,"openerClicks":0,"sel":[1,3]}
+firefox 4 textarea {Enter} dialog | {"at":"textarea#b","opened":true,"during":"button","act":"textarea#b","menu":false,"openerClicks":0,"sel":[1,3]}
+firefox 4 textarea {Enter} mx-dialog | {"at":"textarea#b","opened":true,"during":"button","act":"textarea#b","menu":false,"openerClicks":0,"sel":[1,3]}
+firefox 4 textarea Space dialog | {"at":"textarea#b","opened":true,"during":"button","act":"textarea#b","menu":false,"openerClicks":0,"sel":[1,3]}
+firefox 4 textarea Space mx-dialog | {"at":"textarea#b","opened":true,"during":"button","act":"textarea#b","menu":false,"openerClicks":0,"sel":[1,3]}
+firefox 4 textarea press dialog | {"at":"textarea#b","opened":true,"during":"button","act":"textarea#b","menu":false,"openerClicks":0,"sel":[1,3]}
+firefox 4 textarea press mx-dialog | {"at":"textarea#b","opened":true,"during":"button","act":"textarea#b","menu":false,"openerClicks":0,"sel":[1,3]}
+firefox 4 editable {Enter} dialog | {"at":"div#b","opened":true,"during":"button","act":"div#b","menu":false,"openerClicks":0,"sel":"el"}
+firefox 4 editable {Enter} mx-dialog | {"at":"div#b","opened":true,"during":"button","act":"div#b","menu":false,"openerClicks":0,"sel":"el"}
+firefox 4 editable Space dialog | {"at":"div#b","opened":true,"during":"button","act":"div#b","menu":false,"openerClicks":0,"sel":"el"}
+firefox 4 editable Space mx-dialog | {"at":"div#b","opened":true,"during":"button","act":"div#b","menu":false,"openerClicks":0,"sel":"el"}
+firefox 4 editable press dialog | {"at":"div#b","opened":true,"during":"button","act":"div#b","menu":false,"openerClicks":0,"sel":"el"}
+firefox 4 editable press mx-dialog | {"at":"div#b","opened":true,"during":"button","act":"div#b","menu":false,"openerClicks":0,"sel":"el"}
+firefox 5 native | {"before":true,"after":false}
+firefox 5 mx-dialog | {"before":true,"after":false}
+firefox 5 removed in the task | {"before":true,"after":false}
+firefox 5 moved in the task | {"before":true,"after":false}
+firefox 5 opened again in the task | {"before":true,"after":true}
+
+## webkit
+webkit 1 mx-tooltip, stays | {"closes":1,"after":1,"open":false}
+webkit 1 mx-tooltip, shown and closed again | {"o":true,"closes":2}
+webkit 1 mx-tooltip, removed in the task | {"closes":0,"after":0,"open":false}
+webkit 1 mx-tooltip, removed a microtask later | {"closes":0,"after":0,"open":false}
+webkit 1 mx-tooltip, moved in the task | {"closes":0,"after":0,"open":false}
+webkit 1 mx-rich-tooltip, stays | {"closes":1,"after":1,"open":false}
+webkit 1 mx-rich-tooltip, shown and closed again | {"o":true,"closes":2}
+webkit 1 mx-rich-tooltip, removed in the task | {"closes":0,"after":0,"open":false}
+webkit 1 mx-rich-tooltip, removed a microtask later | {"closes":0,"after":0,"open":false}
+webkit 1 mx-rich-tooltip, moved in the task | {"closes":0,"after":0,"open":false}
+webkit 2  a Enter | {"action":1,"anchor":0,"open":true,"act":"a#a","keysAtAnchor":[]}
+webkit 2  mx-link-button Enter | {"action":1,"anchor":0,"open":true,"act":"mx-link-button#a","keysAtAnchor":["keyup"]}
+webkit 2  button Enter | {"action":1,"anchor":0,"open":true,"act":"button#a","keysAtAnchor":["keyup"]}
+webkit 2  button Space | {"action":1,"anchor":0,"open":true,"act":"button#a","keysAtAnchor":[]}
+webkit 2  mx-button Enter | {"action":1,"anchor":0,"open":true,"act":"mx-button#a","keysAtAnchor":[]}
+webkit 2  mx-button Space | {"action":1,"anchor":0,"open":true,"act":"mx-button#a","keysAtAnchor":[]}
+webkit 2  summary Enter | {"action":1,"anchor":0,"open":true,"act":"summary#a","keysAtAnchor":[]}
+webkit 2  summary Space | {"action":1,"anchor":0,"open":true,"act":"summary#a","keysAtAnchor":[]}
+webkit 2  div with keydown Enter | {"action":1,"anchor":1,"open":true,"act":"div#a","keysAtAnchor":["keypress"]}
+webkit 2  div with keydown Space | {"action":1,"anchor":0,"open":true,"act":"div#a","keysAtAnchor":["keypress"]}
+webkit 2 persistent a Enter | {"action":1,"anchor":0,"open":true,"act":"a#a","keysAtAnchor":["keyup"]}
+webkit 2 persistent mx-link-button Enter | {"action":1,"anchor":0,"open":true,"act":"mx-link-button#a","keysAtAnchor":[]}
+webkit 2 persistent button Enter | {"action":1,"anchor":0,"open":true,"act":"button#a","keysAtAnchor":[]}
+webkit 2 persistent button Space | {"action":1,"anchor":0,"open":true,"act":"button#a","keysAtAnchor":[]}
+webkit 2 persistent mx-button Enter | {"action":1,"anchor":0,"open":true,"act":"mx-button#a","keysAtAnchor":["keyup"]}
+webkit 2 persistent mx-button Space | {"action":1,"anchor":0,"open":true,"act":"mx-button#a","keysAtAnchor":[]}
+webkit 2 persistent summary Enter | {"action":1,"anchor":0,"open":true,"act":"summary#a","keysAtAnchor":["keyup"]}
+webkit 2 persistent summary Space | {"action":1,"anchor":0,"open":true,"act":"summary#a","keysAtAnchor":[]}
+webkit 2 persistent div with keydown Enter | {"action":1,"anchor":1,"open":false,"act":"button#b","keysAtAnchor":["keypress","keyup"]}
+webkit 2 persistent div with keydown Space | {"action":1,"anchor":0,"open":true,"act":"div#a","keysAtAnchor":["keypress","keyup"]}
+webkit 3 press the text | {"checked":true,"act":"input#c","open":true}
+webkit 3 press the box | {"checked":true,"act":"input#c","open":true}
+webkit 3 Space | {"checked":true,"act":"input#c","open":true}
+webkit 4 button {Enter} dialog | {"at":"button#b","opened":true,"during":"button","act":"button#b","menu":false,"openerClicks":0,"sel":null}
+webkit 4 button {Enter} mx-dialog | {"at":"button#b","opened":true,"during":"button","act":"button#b","menu":false,"openerClicks":0,"sel":null}
+webkit 4 button Space dialog | {"at":"button#b","opened":true,"during":"button","act":"button#b","menu":false,"openerClicks":0,"sel":null}
+webkit 4 button Space mx-dialog | {"at":"button#b","opened":true,"during":"button","act":"button#b","menu":false,"openerClicks":0,"sel":null}
+webkit 4 button press dialog | {"at":"button#b","opened":true,"during":"button","act":"button#b","menu":false,"openerClicks":0,"sel":null}
+webkit 4 button press mx-dialog | {"at":"button#b","opened":true,"during":"button","act":"button#b","menu":false,"openerClicks":0,"sel":null}
+webkit 4 mx-button in a tooltip {Enter} dialog | {"at":"mx-button#b","opened":true,"during":"button","act":"mx-button#b","menu":false,"openerClicks":0,"sel":null}
+webkit 4 mx-button in a tooltip {Enter} mx-dialog | {"at":"mx-button#b","opened":true,"during":"button","act":"mx-button#b","menu":false,"openerClicks":0,"sel":null}
+webkit 4 mx-button in a tooltip Space dialog | {"at":"mx-button#b","opened":true,"during":"button","act":"mx-button#b","menu":false,"openerClicks":0,"sel":null}
+webkit 4 mx-button in a tooltip Space mx-dialog | {"at":"mx-button#b","opened":true,"during":"button","act":"mx-button#b","menu":false,"openerClicks":0,"sel":null}
+webkit 4 mx-button in a tooltip press dialog | {"at":"mx-button#b","opened":true,"during":"button","act":"mx-button#b","menu":false,"openerClicks":0,"sel":null}
+webkit 4 mx-button in a tooltip press mx-dialog | {"at":"mx-button#b","opened":true,"during":"button","act":"mx-button#b","menu":false,"openerClicks":0,"sel":null}
+webkit 4 mx-split-button {Enter} dialog | {"at":"mx-split-button#b","opened":true,"during":"button","act":"mx-split-button#b","menu":false,"openerClicks":0,"sel":null}
+webkit 4 mx-split-button {Enter} mx-dialog | {"at":"mx-split-button#b","opened":true,"during":"button","act":"mx-split-button#b","menu":false,"openerClicks":0,"sel":null}
+webkit 4 mx-split-button Space dialog | {"at":"mx-split-button#b","opened":true,"during":"button","act":"mx-split-button#b","menu":false,"openerClicks":0,"sel":null}
+webkit 4 mx-split-button Space mx-dialog | {"at":"mx-split-button#b","opened":true,"during":"button","act":"mx-split-button#b","menu":false,"openerClicks":0,"sel":null}
+webkit 4 mx-split-button press dialog | {"at":"mx-split-button#b","opened":true,"during":"button","act":"mx-split-button#b","menu":false,"openerClicks":0,"sel":null}
+webkit 4 mx-split-button press mx-dialog | {"at":"mx-split-button#b","opened":true,"during":"button","act":"mx-split-button#b","menu":false,"openerClicks":0,"sel":null}
+webkit 4 input {Enter} dialog | {"at":"input#b","opened":true,"during":"button","act":"input#b","menu":false,"openerClicks":0,"sel":[1,3]}
+webkit 4 input {Enter} mx-dialog | {"at":"input#b","opened":true,"during":"button","act":"input#b","menu":false,"openerClicks":0,"sel":[1,3]}
+webkit 4 input Space dialog | {"at":"input#b","opened":true,"during":"button","act":"input#b","menu":false,"openerClicks":0,"sel":[1,3]}
+webkit 4 input Space mx-dialog | {"at":"input#b","opened":true,"during":"button","act":"input#b","menu":false,"openerClicks":0,"sel":[1,3]}
+webkit 4 input press dialog | {"at":"input#b","opened":true,"during":"button","act":"input#b","menu":false,"openerClicks":0,"sel":[1,3]}
+webkit 4 input press mx-dialog | {"at":"input#b","opened":true,"during":"button","act":"input#b","menu":false,"openerClicks":0,"sel":[1,3]}
+webkit 4 textarea {Enter} dialog | {"at":"textarea#b","opened":true,"during":"button","act":"textarea#b","menu":false,"openerClicks":0,"sel":[1,3]}
+webkit 4 textarea {Enter} mx-dialog | {"at":"textarea#b","opened":true,"during":"button","act":"textarea#b","menu":false,"openerClicks":0,"sel":[1,3]}
+webkit 4 textarea Space dialog | {"at":"textarea#b","opened":true,"during":"button","act":"textarea#b","menu":false,"openerClicks":0,"sel":[1,3]}
+webkit 4 textarea Space mx-dialog | {"at":"textarea#b","opened":true,"during":"button","act":"textarea#b","menu":false,"openerClicks":0,"sel":[1,3]}
+webkit 4 textarea press dialog | {"at":"textarea#b","opened":true,"during":"button","act":"textarea#b","menu":false,"openerClicks":0,"sel":[1,3]}
+webkit 4 textarea press mx-dialog | {"at":"textarea#b","opened":true,"during":"button","act":"textarea#b","menu":false,"openerClicks":0,"sel":[1,3]}
+webkit 4 editable {Enter} dialog | {"at":"div#b","opened":true,"during":"button","act":"div#b","menu":false,"openerClicks":0,"sel":"el"}
+webkit 4 editable {Enter} mx-dialog | {"at":"div#b","opened":true,"during":"button","act":"div#b","menu":false,"openerClicks":0,"sel":""}
+webkit 4 editable Space dialog | {"at":"div#b","opened":true,"during":"button","act":"div#b","menu":false,"openerClicks":0,"sel":"el"}
+webkit 4 editable Space mx-dialog | {"at":"div#b","opened":true,"during":"button","act":"div#b","menu":false,"openerClicks":0,"sel":""}
+webkit 4 editable press dialog | {"at":"div#b","opened":true,"during":"button","act":"div#b","menu":false,"openerClicks":0,"sel":"el"}
+webkit 4 editable press mx-dialog | {"at":"div#b","opened":true,"during":"button","act":"div#b","menu":false,"openerClicks":0,"sel":""}
+webkit 5 native | {"before":true,"after":false}
+webkit 5 mx-dialog | {"before":true,"after":false}
+webkit 5 removed in the task | {"before":true,"after":false}
+webkit 5 moved in the task | {"before":true,"after":false}
+webkit 5 opened again in the task | {"before":true,"after":true}
+
+# 5. An <svg> and an mx-icon under forced colors (probes/svg-matrix.spec.browser.test.ts.txt)
+
+119 combinations of element, color style and state. "different" counts those in which the
+color painted at the center of the <svg> isn't the computed color of an mx-icon there.
+With no forced colors the probe compares a painted color with a computed one that can be
+translucent, so that count isn't a reading and is left out.
+
+chromium, df9133d0c: forced=true cases 119 different 0
+firefox, df9133d0c: forced=true cases 119 different 0
+chromium, df9133d0c with #1190 at 2ed06be76: forced=true cases 119 different 0
+firefox, df9133d0c with #1190 at 2ed06be76: forced=true cases 119 different 0
+chromium, df9133d0c with #1200 at 7729387a6: forced=true cases 119 different 0
+firefox, df9133d0c with #1200 at 7729387a6: forced=true cases 119 different 0
+
+With #1190, its button-disabled.spec and tests/forced-colors: 276 passed in each engine, the probe's 2 included.
+With #1200, tests/fab and tests/forced-colors: 576 passed in chromium, 541 passed and 35 skipped in firefox, the probe's 2 included.
+
+## chromium, 50 ms into the transition, at df9133d0c
+same mx-switch-button [] toggles checked | icon rgb(220, 221, 219) | svg rgb(220, 221, 219)
+same mx-switch-button [checked] toggles checked | icon rgb(0, 0, 0) | svg rgb(0, 0, 0)
+same mx-switch-button [] toggles disabled | icon rgb(96, 0, 0) | svg rgb(96, 0, 0)
+same mx-switch-button [disabled] toggles disabled | icon rgb(0, 0, 0) | svg rgb(0, 0, 0)
+same mx-switch-button [checked] toggles disabled | icon rgb(255, 255, 255) | svg rgb(255, 255, 255)
+same mx-switch-button [checked disabled] toggles disabled | icon rgb(255, 255, 255) | svg rgb(255, 255, 255)
+same mx-switch-icon-button [] toggles checked | icon rgb(220, 221, 219) | svg rgb(220, 221, 219)
+same mx-switch-icon-button [checked] toggles checked | icon rgb(0, 0, 0) | svg rgb(0, 0, 0)
+same mx-switch-icon-button [] toggles disabled | icon rgb(96, 0, 0) | svg rgb(96, 0, 0)
+same mx-switch-icon-button [disabled] toggles disabled | icon rgb(0, 0, 0) | svg rgb(0, 0, 0)
+same mx-switch-icon-button [checked] toggles disabled | icon rgb(255, 255, 255) | svg rgb(255, 255, 255)
+same mx-switch-icon-button [checked disabled] toggles disabled | icon rgb(255, 255, 255) | svg rgb(255, 255, 255)
+same mx-button [] toggles disabled | icon rgb(96, 0, 0) | svg rgb(96, 0, 0)
+same mx-button [disabled] toggles disabled | icon rgb(0, 0, 0) | svg rgb(0, 0, 0)
+same mx-icon-button [] toggles disabled | icon rgb(96, 0, 0) | svg rgb(96, 0, 0)
+same mx-icon-button [disabled] toggles disabled | icon rgb(0, 0, 0) | svg rgb(0, 0, 0)
+
+## firefox, 50 ms into the transition, at df9133d0c
+same mx-switch-button [] toggles checked | icon rgb(207, 207, 207) | svg rgb(207, 207, 207)
+same mx-switch-button [checked] toggles checked | icon rgb(0, 0, 0) | svg rgb(0, 0, 0)
+same mx-switch-button [] toggles disabled | icon rgb(109, 109, 109) | svg rgb(109, 109, 109)
+same mx-switch-button [disabled] toggles disabled | icon rgb(0, 0, 0) | svg rgb(0, 0, 0)
+same mx-switch-button [checked] toggles disabled | icon no transition rgb(255, 255, 255) | svg no transition rgb(255, 255, 255)
+same mx-switch-button [checked disabled] toggles disabled | icon no transition rgb(255, 255, 255) | svg no transition rgb(255, 255, 255)
+same mx-switch-icon-button [] toggles checked | icon rgb(207, 207, 207) | svg rgb(207, 207, 207)
+same mx-switch-icon-button [checked] toggles checked | icon rgb(0, 0, 0) | svg rgb(0, 0, 0)
+same mx-switch-icon-button [] toggles disabled | icon rgb(109, 109, 109) | svg rgb(109, 109, 109)
+same mx-switch-icon-button [disabled] toggles disabled | icon rgb(0, 0, 0) | svg rgb(0, 0, 0)
+same mx-switch-icon-button [checked] toggles disabled | icon no transition rgb(255, 255, 255) | svg no transition rgb(255, 255, 255)
+same mx-switch-icon-button [checked disabled] toggles disabled | icon no transition rgb(255, 255, 255) | svg no transition rgb(255, 255, 255)
+same mx-button [] toggles disabled | icon rgb(109, 109, 109) | svg rgb(109, 109, 109)
+same mx-button [disabled] toggles disabled | icon rgb(0, 0, 0) | svg rgb(0, 0, 0)
+same mx-icon-button [] toggles disabled | icon rgb(109, 109, 109) | svg rgb(109, 109, 109)
+same mx-icon-button [disabled] toggles disabled | icon rgb(0, 0, 0) | svg rgb(0, 0, 0)

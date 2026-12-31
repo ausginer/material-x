@@ -21,7 +21,6 @@ import {
   type SortableController,
 } from '@ydinjs/drag/sortable.js';
 import { useAriaNotifyPolyfill } from '../../core/polyfills/aria-notify/aria-notify.ts';
-import { identity } from '../../core/utils/fns.ts';
 import { useChildren } from '../../core/utils/useChildren.ts';
 import { ReorderEvent } from '../ReorderEvent.ts';
 import { listItemContext, type SortableItem } from '../utils.ts';
@@ -29,18 +28,18 @@ import { listItemContext, type SortableItem } from '../utils.ts';
 const DESCRIPTION = 'Use the arrow keys to move';
 
 /**
- * The item's handle: a child element with `data-handle` in its `actions` slot,
- * or, in a static item, also in its `lead` or `trail` slot. An interactive
- * item's `lead` and `trail` are inside its native element, where a handle
- * would be a control inside a control (`repo:RD-146`). Only the item reads it,
- * on its own children, and drag's `handle(item)` asks the item for the one
- * that it found.
+ * The handle: the first element with `data-handle` that reaches one of `slots`,
+ * also through a forwarded slot. It can be any element, such as an `<svg>`, and
+ * has the type that drag gives a handle. Only the item reads it, in its own slots, and
+ * drag's `handle(item)` asks the item for the one that it found.
  */
-function handleOf(item: HTMLElement, interactive: boolean): HTMLElement | null {
-  return item.querySelector(
-    interactive
-      ? ':scope > [data-handle][slot=actions]'
-      : ':scope > [data-handle]:is([slot=lead],[slot=trail],[slot=actions])',
+function handleOf(slots: readonly HTMLSlotElement[]): HTMLElement | null {
+  return (
+    slots
+      .flatMap((slot) => slot.assignedElements({ flatten: true }))
+      .find((element): element is HTMLElement =>
+        element.hasAttribute('data-handle'),
+      ) ?? null
   );
 }
 
@@ -71,7 +70,16 @@ function isDisabled(item: HTMLElement): boolean {
  * item's from its write until anyone else writes or removes that attribute,
  * and the item removes only the values that are still its own.
  */
-function sortItem(host: HTMLElement, control: HTMLElement): SortableItem {
+function sortItem(
+  host: HTMLElement,
+  control: HTMLElement,
+  lead: HTMLSlotElement,
+  trail: HTMLSlotElement,
+  actions: HTMLSlotElement,
+): SortableItem {
+  // An interactive item's `lead` and `trail` are inside its native element,
+  // where a handle would be a control inside a control (`repo:RD-146`).
+  const handleSlots = control === host ? [lead, trail, actions] : [actions];
   const controlClaims = new AttributeClaimer(control);
   let handle: HTMLElement | null = null;
   let handleClaims: AttributeClaimer | null = null;
@@ -91,7 +99,7 @@ function sortItem(host: HTMLElement, control: HTMLElement): SortableItem {
   };
 
   const update = (): void => {
-    const next = handleOf(host, control !== host);
+    const next = handleOf(handleSlots);
     const disabled = isDisabled(host);
     const description = disabled ? null : DESCRIPTION;
 
@@ -172,13 +180,13 @@ const COMMAND_STATE = 'command';
 /** The landing's timing. */
 const DRAG_CSS_PROPS = {
   duration: ['--_drag-duration', parseMs],
-  easing: ['--_drag-easing', identity<string>],
+  easing: ['--_drag-easing', (s) => s],
 } as const satisfies Readonly<Record<string, CSSPropDescription<unknown>>>;
 
 /** The layout animation's timing. */
 const LAYOUT_CSS_PROPS = {
   duration: ['--_layout-animation-duration', parseMs],
-  easing: ['--_layout-animation-easing', identity<string>],
+  easing: ['--_layout-animation-easing', (s) => s],
 } as const satisfies Readonly<Record<string, CSSPropDescription<unknown>>>;
 
 /** One proposed move, from its `reorder` event until the drag ends. */
@@ -272,7 +280,7 @@ export function useSortable(
   // change that shows it.
   const read = (): readonly ControlledElement[] =>
     slot
-      .assignedElements()
+      .assignedElements({ flatten: true })
       .filter((element): element is ControlledElement =>
         listItemContext.has(element),
       );

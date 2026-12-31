@@ -1,0 +1,18 @@
+Read 2026-12-30 by the reviewer with probes/all-images.mjs.txt, on the build of 80dbe9fa4. Every image of the copy on every built page.
+Each of the 247 images without a size is served a PNG of 1352x600, 2048x1200, 656x600 or 4096x2400 in turn. An image with a size stays
+unloaded: its request is held. "differing" is an image whose width is more than 1px, or height more than 2px, from RD-282's size within
+its paragraph, or whose <picture> isn't as property 2 says.
+
+chromium 2560 dpr 1 images 2327 differing 0 | unsized requests 247, with Referer 0 | pages wider than the window 0   (a)
+chromium 1440 dpr 2 images 2327 differing 0 | unsized requests 247, with Referer 0 | pages wider than the window 0
+chromium  360 dpr 1 images 2327 differing 0 | unsized requests 247, with Referer 0 | pages wider than the window 0
+firefox  2560 dpr 1 images 2327 differing 0 | unsized requests 247, with Referer 0 | pages wider than the window 0   (a)
+firefox  1440 dpr 2 images 2327 differing 0 | unsized requests 247, with Referer 0 | pages wider than the window 0
+firefox   360 dpr 1 images 2327 differing 0 | unsized requests 247, with Referer 0 | pages wider than the window 0
+webkit   2560 dpr 1 images 2327 differing 0 | unsized requests 247, with Referer 0 | pages wider than the window 0
+webkit    360 dpr 1 images 2327 differing 0 | unsized requests 247, with Referer 0 | pages wider than the window 0
+
+(a) Read with the probe's first version, which aborted the requests of the images with a size and compared with the article's width.
+That version reported differences elsewhere, and they were the probe's: 3 in Chromium at 1440px and 22 at 360px are images in lists,
+whose paragraph is narrower than the article, and 193 and 183 in WebKit at 2560 and 1440px are images whose request the probe aborted,
+which WebKit draws at their alt text's height. WebKit at 1440px wasn't read again with the corrected probe.

@@ -1,0 +1,13 @@
+import { it } from 'vitest';
+import { server } from 'vitest/browser';
+import '../../src/button/button.ts';
+import '../../src/fab/fab.ts';
+import { CORNER, markup, open, render } from './fab-menu.fixtures.ts';
+const r1 = (v: number) => Math.round(v * 10) / 10;
+const wh = (e: Element) => { const r = e.getBoundingClientRect(); return [r1(r.width), r1(r.height), parseFloat(getComputedStyle(e).borderTopLeftRadius)]; };
+for (const z of [1, 0.75, 1.5, 2]) for (const size of ['regular', 'large']) it('Z ' + z + size, async () => {
+  const p = await render('<div style="zoom: ' + z + '">' + markup('size="' + size + '" style="' + CORNER + '"') + '<mx-fab size="' + size + '" aria-label="a"><mx-icon slot="icon">add</mx-icon></mx-fab><mx-button>Label</mx-button></div>');
+  const f = document.querySelector('div > mx-fab')!.shadowRoot!.querySelector('button')!;
+  const closed = wh(p.fab); await open(p);
+  console.log('PROBE ' + server.browser + ' Z ' + z + ' ' + size + ' ' + JSON.stringify({ closed, fab: wh(f), host: wh(p.menu), open: wh(p.fab), item: wh(p.buttons[1]!), button: wh(document.querySelector('mx-button')!.shadowRoot!.querySelector('button, .host') ?? document.querySelector('mx-button')!) }));
+});

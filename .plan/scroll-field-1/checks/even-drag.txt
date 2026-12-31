@@ -1,0 +1,8 @@
+# probes/even-drag.ts at 799e396e2, 2026-12-29, headless Chromium, 6 runs a case, a load of 41 to 48 on 12 cores.
+# A finger drags by 5 rows, 260px, from 40. In brackets: the pixels from the written number's place at each `input`.
+
+# chromium 158.0.8127.18
+5px each two frames | 56 [30 30 30 30 30 30 30 30] x3; 54 [30 30 30 30 30 30 30] x3
+5px each 16ms | 56 [30 30 30 30 30 30 30 30] x2; 54 [30 30 30 30 30 30 30] x4
+1px each two frames | 58 [26 26 26 26 26 26 26 26 26] x6
+26px each two frames | 54 [37 26 26 26 26 26 26] x1; 52 [37 26 26 26 26 26] x5

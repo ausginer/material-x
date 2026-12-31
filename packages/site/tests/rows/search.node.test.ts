@@ -191,14 +191,14 @@ describe('G8: open by shortcut', () => {
 
 describe('G9: results from content only', () => {
   it('should find a page by a word of its content, as a link under the base with its title, section and excerpt', async () => {
-    const page = await open('components/');
+    const page = await open('material-x/components/');
 
     try {
       await search(page, 'shipped');
       await expect.poll(() => readStatus(page)).toBe('1 result');
       await expect(readResults(page)).resolves.toEqual([
         {
-          href: '/material-x/roadmap/',
+          href: '/roadmap/',
           label: 'Roadmap',
           section: 'Roadmap',
           excerpt: expect.stringContaining('shipped'),
@@ -265,6 +265,27 @@ describe('SR3: the words of Home and Get started', () => {
   }
 });
 
+describe('RC5: a component by the name of the one that it replaced', () => {
+  for (const [term, href] of [
+    ['navigation drawer', '/material-x/components/navigation-rail/'],
+    ['segmented buttons', '/material-x/components/button-groups/'],
+  ] as const) {
+    it(`should list ${href} for ${term}`, async () => {
+      const page = await open();
+
+      try {
+        await search(page, term);
+        await expect.poll(() => readStatus(page)).toMatch(/results?$/u);
+        await expect(readResults(page)).resolves.toContainEqual(
+          expect.objectContaining({ href, section: 'Components' }),
+        );
+      } finally {
+        await page.context().close();
+      }
+    });
+  }
+});
+
 /**
  * Cancels and records each navigation that the page starts from now on, by its
  * path. The record has it as soon as the script that starts it has run.
@@ -284,7 +305,7 @@ function recordNavigations(page: Page): Promise<JSHandle<string[]>> {
 
 describe('G10: Enter follows the first result', () => {
   it('should load the first result on Enter in the field', async () => {
-    const page = await open('components/');
+    const page = await open('material-x/components/');
 
     try {
       await search(page, 'shipped');
@@ -302,7 +323,7 @@ describe('G10: Enter follows the first result', () => {
   it.runIf(ENGINE === 'chromium')(
     'should stay on the page on Enter during a composition, and load the first result on Enter after it (#1095)',
     async () => {
-      const page = await open('components/');
+      const page = await open('material-x/components/');
 
       try {
         const session = await page.context().newCDPSession(page);
@@ -322,9 +343,7 @@ describe('G10: Enter follows the first result', () => {
         // Commits the composition.
         await session.send('Input.insertText', { text: 'shipped' });
         await page.keyboard.press('Enter');
-        await expect(navigations.jsonValue()).resolves.toEqual([
-          '/material-x/roadmap/',
-        ]);
+        await expect(navigations.jsonValue()).resolves.toEqual(['/roadmap/']);
       } finally {
         await page.context().close();
       }
@@ -333,7 +352,7 @@ describe('G10: Enter follows the first result', () => {
 
   // Safari on macOS ends the composition before the Enter that confirms it.
   it('should stay on the page on an Enter that only its key code gives to a composition (#1095)', async () => {
-    const page = await open('components/');
+    const page = await open('material-x/components/');
 
     try {
       await search(page, 'shipped');
@@ -431,8 +450,9 @@ describe('G12: excerpt as text', () => {
     try {
       await search(page, 'mx-button');
       await expect.poll(() => readStatus(page)).toMatch(/results?$/u);
-      // `/components/`'s introduction and the code cards hold `<mx-button>` as
-      // text, and the component pages name `mx-button` without its brackets.
+      // `/material-x/components/`'s introduction and the code cards hold
+      // `<mx-button>` as text, and the component pages name `mx-button` without
+      // its brackets.
       const excerpts = (await readResults(page)).map(({ excerpt }) => excerpt);
 
       expect(excerpts).toContainEqual(expect.stringContaining('<mx-button>'));

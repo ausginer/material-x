@@ -1,12 +1,8 @@
-import '../button/icon-button.ts';
-import {
-  transfer,
-  useAttributes,
-} from '@ydinjs/core/controllers/useAttributes.js';
+import { setAttribute } from '@ydinjs/core/attribute.js';
+import { useAttributes } from '@ydinjs/core/controllers/useAttributes.js';
 import { useImplicitSubmission } from '@ydinjs/core/controllers/useImplicitSubmission.js';
-import '../icon/icon.ts';
 import textFieldTemplate from './text-field.tpl.html' with { type: 'html' };
-import { input, TextFieldCore } from './TextFieldCore.ts';
+import { input, sync, TextFieldCore } from './TextFieldCore.ts';
 
 export type {
   TextFieldProperties,
@@ -115,7 +111,12 @@ export default class TextField extends TextFieldCore {
     super(textFieldTemplate);
 
     useAttributes(this, {
-      type: transfer(input(this), 'type'),
+      type: (_, newValue) => {
+        setAttribute(input(this), 'type', newValue);
+        // The native input sanitizes its value for its new type, and fires no
+        // event for it.
+        sync(this);
+      },
     });
     useImplicitSubmission(this, input(this));
   }

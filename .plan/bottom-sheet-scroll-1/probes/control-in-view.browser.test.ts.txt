@@ -1,0 +1,109 @@
+/**
+ * Probe of the architect's ruling on the recheck of #1244: when a sheet's content scrolls for the element that gets
+ * the focus, and the corrected snippet for a closed shadow tree.
+ *
+ * Copy it to packages/material-x/tests/bottom-sheet/zz-control.browser.test.ts, at 2b3f19a2e. Every case "fails" with
+ * its reading. Run it in packages/material-x, once for each engine:
+ *
+ * MX_TEST_ENGINES=webkit aube exec vitest run -c vitest.config.ts --reporter=json tests/bottom-sheet/zz-control.browser.test.ts
+ *
+ * "base" is the browser's own focus(), "head" the source as it is. "rule" replaces the head's scrolls, in the task of
+ * the opening: the content scrolls only when the control is out of view, and then the elements around the control that
+ * fit in the view come into view with it.
+ */
+import { afterEach, it } from 'vitest';
+import { page } from 'vitest/browser';
+import '../../src/bottom-sheet/bottom-sheet.ts';
+import '../../src/side-sheet/side-sheet.ts';
+import '../../src/text-field/text-field.ts';
+import '../../src/search/search-bar.ts';
+import '../../src/button/button.ts';
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+afterEach(() => { document.body.replaceChildren(); window.scrollTo(0, 0); });
+const say = (s: string) => { const e = new Error(s); e.stack = s; throw e; };
+const near = { block: 'nearest', inline: 'nearest' } as const;
+const spy = new WeakMap<Element, ShadowRoot>();
+const root = (e: Element) => e.shadowRoot ?? spy.get(e);
+const innermost = () => { let a = document.activeElement!; while (root(a)?.activeElement) a = root(a)!.activeElement!; return a; };
+
+// The way under test. The snippet's calls name no "inline", so they aren't the sheet's.
+let way = 'head';
+const scroll = Element.prototype.scrollIntoView;
+Element.prototype.scrollIntoView = function (o: any) { if (way === 'head' || !o?.inline) scroll.call(this, o); };
+const focus = HTMLElement.prototype.focus;
+HTMLElement.prototype.focus = function (o: any) { focus.call(this, way === 'base' ? undefined : o); };
+function rule(view: HTMLElement) {
+  const path: Element[] = [];
+  for (let e: Element | null | undefined = document.activeElement; e; e = e.shadowRoot?.activeElement) path.push(e);
+  const control = path.at(-1)!;
+  const v = view.getBoundingClientRect();
+  const fits = (e: Element) => { const b = e.getBoundingClientRect(); return b.height <= v.height && b.width <= v.width; };
+  const c = control.getBoundingClientRect();
+  if (!fits(control) && c.bottom > v.top && c.top < v.bottom && c.right > v.left && c.left < v.right) return;
+  const { scrollTop, scrollLeft } = view;
+  scroll.call(control, near);
+  if (view.scrollTop === scrollTop && view.scrollLeft === scrollLeft) return;
+  for (const e of path) if (e === control || fits(e)) scroll.call(e, near);
+}
+
+let n = 0;
+function el(html: string, { mode = 'open' as 'open' | 'closed', css = 'display:block', snippet = '' } = {}) {
+  const name = 'zz-e' + (n += 1);
+  customElements.define(name, class extends HTMLElement { constructor() {
+    super(); const r = this.attachShadow({ mode, delegatesFocus: true });
+    if (snippet) r.addEventListener('focusin', (event) => { ((snippet === 'path' ? event.composedPath()[0] : event.target) as Element).scrollIntoView({ block: 'nearest' }); });
+    r.innerHTML = '<style>:host{' + css + '}</style>' + html; spy.set(this, r);
+  } });
+  return '<' + name + ' id="x"></' + name + '>';
+}
+const gap = (px: number) => '<div style="height:' + px + 'px">text</div>';
+const title = (px = 100) => '<h2 id="t" style="margin:0;block-size:' + px + 'px">Title</h2>';
+const B = '<button>Accept</button>', MB = '<mx-button>Accept</mx-button>', TF = '<mx-text-field value="abcdef"></mx-text-field>', I = '<input value="abcdef">';
+// [the view of the bottom sheet is 300px, of the side sheet 600px]
+const C: Record<string, (s: number) => string> = {
+  'title, tall, <button> at its top': () => title() + el(B + gap(1200)),
+  'title, tall, mx-button at its top': () => title() + el(MB + gap(1200)),
+  'title, tall, mx-text-field at its top': () => title() + el(TF + gap(1200)),
+  'title, tall closed tree, <button> at its top': () => title() + el(B + gap(1200), { mode: 'closed' }),
+  'title, element that fits, its lower part below the view, <button> at its top': (s) => title() + el(B + gap(230 * s)),
+  'title, element that fits, its lower part below the view, <button> at its end': (s) => title() + el(gap(230 * s) + B) + gap(1200),
+  'title, tall, mx-button below the view, element top in view after the least scroll': (s) => title(150) + el(gap(200 + (s - 1) * 250) + MB + gap(1200)),
+  'title, text that takes focus, 1200px': () => title() + '<div id="x" tabindex="0" style="height:1200px">Terms</div>',
+  'far text that takes focus, 1200px': () => title() + gap(1200) + '<div id="x" tabindex="0" style="height:1200px">Terms</div>',
+  'title, mx-button in view': () => title() + '<mx-button id="x">Accept</mx-button>' + gap(1200),
+  'title, mx-text-field, input in view, box not': (s) => title(250 + (s - 1) * 276) + '<mx-text-field id="x" value="abcdef"></mx-text-field>' + gap(1200),
+  'far <button>': () => gap(1200) + '<button id="x">Accept</button>' + gap(1200),
+  'far mx-button': () => gap(1200) + '<mx-button id="x">Accept</mx-button>' + gap(1200),
+  'far mx-text-field': () => gap(1200) + '<mx-text-field id="x" value="abcdef"></mx-text-field>' + gap(1200),
+  'far mx-search-bar': () => gap(1200) + '<mx-search-bar id="x">Search</mx-search-bar>' + gap(1200),
+  'tall, mx-text-field at 900px': () => el(gap(900) + TF + gap(300)),
+  'tall, tall inside it, mx-button at 1800px': () => { const inner = el(gap(900) + MB + gap(300)).replace(' id="x"', ''); return el(gap(900) + inner + gap(300)); },
+  'title, element that fits with a scroller of its own, <button> far down in it': (s) => title() + el(gap(900) + B, { css: 'display:block;overflow:auto;height:' + 250 * s + 'px' }),
+  'title, element wider than the view, 40px from its edge, <button> at its start': () => title() + el(B + gap(50), { css: 'display:block;margin-inline-start:40px;width:1300px' }),
+  'snippet of the head, mx-button at 900px': () => el(gap(900) + MB + gap(300), { mode: 'closed', snippet: 'target' }),
+  'new snippet, <button> at 900px': () => el(gap(900) + B + gap(300), { mode: 'closed', snippet: 'path' }),
+  'new snippet, mx-button at 900px': () => el(gap(900) + MB + gap(300), { mode: 'closed', snippet: 'path' }),
+  'new snippet, <input value> at 900px': () => el(gap(900) + I + gap(300), { mode: 'closed', snippet: 'path' }),
+  'new snippet, mx-text-field at 900px': () => el(gap(900) + TF + gap(300), { mode: 'closed', snippet: 'path' }),
+  'new snippet, no box, mx-button far below': () => gap(1200) + el(MB, { mode: 'closed', css: 'display:contents', snippet: 'path' }) + gap(1200),
+  'new snippet, title, mx-button at the top': () => title() + el(MB + gap(1200), { mode: 'closed', snippet: 'path' }),
+};
+async function read(tag: string, html: string) {
+  await page.viewport(1000, 600);
+  document.body.style.margin = '0';
+  document.body.innerHTML = '<div style="inline-size:3000px;block-size:3000px"></div><' + tag + '>' + html + '</' + tag + '>';
+  await wait(60);
+  const h = document.querySelector(tag) as any; const x = h.querySelector('#x') as any;
+  let f: any = root(x)?.querySelector('input, mx-text-field'); f = f?.shadowRoot?.querySelector('input') ?? f; f?.setSelectionRange(1, 3);
+  window.scrollTo(0, 0); await wait(60);
+  const c = h.shadowRoot.querySelector('.content') as HTMLElement;
+  h.showModal();
+  if (way === 'rule') rule(c);
+  await wait(1300);
+  const v = c.getBoundingClientRect(); const i = innermost();
+  const seen = (e: Element) => { const r = e.getBoundingClientRect(); return !r.height ? 'NO BOX' : r.top >= v.top - 1 && r.bottom <= v.bottom + 1 && r.left >= v.left - 1 && r.right <= v.right + 1 ? 'IN VIEW' : r.bottom <= v.top + 1 || r.top >= v.bottom - 1 ? 'OUT OF VIEW' : 'PARTLY'; };
+  const at = (e: Element) => { const r = e.getBoundingClientRect(); return Math.round(r.top) + '..' + Math.round(r.bottom); };
+  const t = h.querySelector('#t');
+  return way + ': page ' + Math.round(scrollX) + ',' + Math.round(scrollY) + ', focus ' + (document.activeElement === x) + ' on ' + i.localName + ' ' + seen(i) + ' (' + at(i) + ' in ' + Math.round(v.top) + '..' + Math.round(v.bottom) + '), slotted ' + seen(x) + ' (' + at(x) + '), content ' + Math.round(c.scrollLeft) + ',' + Math.round(c.scrollTop) + (t ? ', title ' + seen(t) + ' (' + at(t) + ')' : '');
+}
+for (const [k, make] of Object.entries(C)) for (const [tag, s] of [['mx-bottom-sheet', 1], ['mx-side-sheet', 2]] as const) it(tag + ' | ' + k, async () => { const html = make(s); const out: string[] = []; for (way of ['base', 'head', 'rule']) out.push(await read(tag, html)); way = 'head'; say(out.join('\n    ')); }, 60000);

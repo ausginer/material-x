@@ -6,6 +6,8 @@ import '../src/button-group/connected-button-group.ts';
 import '../src/button/button.ts';
 import '../src/button/icon-button.ts';
 import '../src/button/switch-button.ts';
+import '../src/carousel/carousel-button-item.ts';
+import '../src/carousel/carousel.ts';
 import '../src/chip/chip-set.ts';
 import '../src/chip/filter-chip.ts';
 import '../src/chip/input-chip.ts';
@@ -166,6 +168,36 @@ describe('a child that leaves its parent', () => {
     ]);
   });
 
+  it("should lose the carousel's place, layout and tab stop when its slot attribute unassigns it", async () => {
+    const [carousel] = render<HTMLElement>(
+      '<mx-carousel style="inline-size: 412px; block-size: 200px"><mx-carousel-button-item>A</mx-carousel-button-item><mx-carousel-button-item>B</mx-carousel-button-item></mx-carousel>',
+      'mx-carousel',
+    );
+    await nextFrame();
+    await nextFrame();
+    const item = carousel!.lastElementChild!;
+    const place = item.shadowRoot!.querySelector<HTMLElement>('.place')!;
+    const observe = () => [
+      item.matches(':state(carousel-pinned)'),
+      item.matches(':state(carousel-full-screen)'),
+      place.getAnimations().length,
+      place.style.length > 0,
+      item.shadowRoot!.querySelector('button')!.getAttribute('tabindex'),
+    ];
+    const arranged = observe();
+    carousel!.setAttribute('layout', 'full-screen');
+    const covering = observe();
+
+    item.slot = 'none';
+    await slotChanged();
+
+    expect([arranged, covering, observe()]).toEqual([
+      [true, false, 1, true, '-1'],
+      [false, true, 0, false, '-1'],
+      [false, false, 0, false, null],
+    ]);
+  });
+
   it("should lose the tabs' variant, layout and panel when its slot attribute unassigns it", async () => {
     const [tabs] = render<HTMLElement>(
       '<mx-tabs variant="secondary" layout="scrollable"><mx-tab>A</mx-tab><mx-tab selected>B</mx-tab><mx-tab-panel slot="panel">1</mx-tab-panel></mx-tabs>',
@@ -228,6 +260,31 @@ describe('a child that leaves its parent and what only that parent gave', () => 
     expect([before, observe()]).toEqual([
       [true, 'true'],
       [false, 'false'],
+    ]);
+  });
+
+  it('should still be the active option of an open select that it leaves for another and returns to in one task (#1218)', async () => {
+    const [select, other] = render<ControlledElement>(
+      '<mx-select value="a"><mx-option value="a">Apple</mx-option><mx-option value="b">Pear</mx-option></mx-select><mx-select></mx-select>',
+      'mx-select',
+    );
+    await nextFrame();
+    const option = select!.querySelector('mx-option')!;
+    select!.focus();
+    await userEvent.keyboard('{ArrowDown}');
+    const observe = () => [
+      [...document.querySelectorAll('mx-option:state(active)')],
+      internals(select!).ariaActiveDescendantElement,
+    ];
+    const before = observe();
+
+    other!.append(option);
+    select!.prepend(option);
+    await slotChanged();
+
+    expect([before, observe()]).toEqual([
+      [[option], option],
+      [[option], option],
     ]);
   });
 

@@ -15,8 +15,9 @@ export type ChildrenCallbacks<C extends ControlledElement = ControlledElement> =
      */
     update?: (children: readonly C[]) => void;
     /**
-     * Runs after a child that announced its connection joins after the last
-     * child, with that child. `update` runs at the read that the join queues.
+     * Runs after a child that announced its connection or its new slot joins
+     * after the last child, with that child. The child can have been connected
+     * before. `update` runs at the read that the join queues.
      */
     append?: (child: C) => void;
     /** Runs when a child reports a change. */
@@ -43,10 +44,15 @@ export type Children<
 }>;
 
 /**
- * Finds a parent's children among the elements assigned to `slot`: those that
+ * Finds a parent's children among the elements that reach `slot`: those that
  * have a link in `context`, which a child of the same copy of the package
- * registers at construction. Every other assigned element is slotted content,
- * and the parent gives it nothing.
+ * registers at construction. Every other element there is slotted content, and
+ * the parent gives it nothing.
+ *
+ * An element reaches `slot` when it is assigned to it, or when a forwarded
+ * slot, a `<slot>` of a page's own element that is assigned to `slot`, passes
+ * the element on or shows it as its fallback content. The forwarded slot itself
+ * is no child (`repo:RD-126` property 2).
  *
  * It reads the slot on each `slotchange` and each connection of its own. Each
  * read compares the children with the last read's, so an element that leaves
@@ -55,20 +61,25 @@ export type Children<
  *
  * A child that upgrades or connects after the read fires no `slotchange`, so
  * every child announces its connections with `useConnectionAnnouncement`. The
- * parent reads only the announcing element and its position after the last
- * child. When it is assigned to `slot`, isn't a child yet and follows the last
- * child, as each child of an insertion in order does, it joins alone, without
- * `update`, and the join queues one read in a microtask. When it isn't a child
- * yet and doesn't follow the last child, the parent reads the slot. So a child
- * joins before the call that inserts it returns, and an insertion in order
- * costs a number of reads that doesn't depend on its children.
+ * JSDoc of {@link CHILD_CONNECTED} says which child also announces a change of
+ * its `slot` attribute. The parent reads only the announcing element and its
+ * position after the last child. When it isn't a child yet and follows the last
+ * child, with the same parent and the same `slot` attribute, as each child of an
+ * insertion in order does, it joins alone, without `update`, and the join queues
+ * one read in a microtask. Any other new child makes the parent read the slot.
+ * So a child joins before the call that inserts it returns, and an insertion in
+ * order costs a number of reads that doesn't depend on its children.
  *
  * A parent holds a child from its join to its release, and one parent holds it
  * at a time: a join first runs the release of the parent that holds the
- * child, which takes the child out of that parent's children, takes back its
- * values and runs its `update`. So a parent's children are always the
- * elements it holds. A child that leaves or that another parent takes loses
- * every value of this one, so a parent has nothing to clean up on it.
+ * child, which takes the child out of that parent's children and takes back
+ * its values. That parent's `update` runs at its next read, which the
+ * `slotchange` of the same move causes. So a parent's children are always the
+ * elements it holds, and until that read, what it derived from them can still
+ * be from before the move. A child that leaves or that another parent takes
+ * loses every value of this one, so a parent has nothing to clean up on it.
+ * One that comes back before the read has lost them too, so `update` gives again
+ * what the parent gave to it alone.
  *
  * @internal
  */
@@ -90,12 +101,12 @@ export function useChildren<
   // Whether a join queued a read that no read has run since.
   let queued = false;
 
-  // The release that another parent's join runs.
+  // The release that another parent's join runs. The child left `slot` for that
+  // parent, so a `slotchange` follows, and its read runs `update`.
   const release = (child: C): void => {
     held.delete(child);
     children = children.filter((element) => element !== child);
     context.get(child)!.withdraw();
-    update?.(children);
   };
 
   const hold = (child: C, link: ChildLink<V, A>): void => {
@@ -111,7 +122,7 @@ export function useChildren<
 
     // Only an element of class `C` registers in `context`.
     const next = slot
-      .assignedElements()
+      .assignedElements({ flatten: true })
       .filter((element): element is C => context.has(element));
     const kept = new Set(next);
 
@@ -134,21 +145,40 @@ export function useChildren<
     update?.(children);
   };
 
-  // Joins the element that announced its connection, which an element nested
-  // in an assigned one can also be.
-  const join = (child: C): void => {
+  // Joins the element that announced its connection or its new slot, which an
+  // element nested in a slotted one can also be.
+  const join = (event: Event): void => {
+    // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+    const child = event.target as C;
     const link = context.get(child);
 
-    if (!link || held.has(child) || child.assignedSlot !== slot) {
+    if (!link || held.has(child)) {
+      return;
+    }
+
+    // Only slots are between `slot` and an element that reaches it. The path
+    // has them also when a wrapper's shadow root is closed, where the element's
+    // `assignedSlot` is `null`.
+    const path = event.composedPath();
+
+    if (
+      !path
+        .slice(1, path.indexOf(slot))
+        .every((node) => node instanceof HTMLSlotElement)
+    ) {
       return;
     }
 
     const last = children.at(-1);
 
-    // A sibling that precedes the last child, or a last child that left the
-    // tree, doesn't give the exact `FOLLOWING`.
+    // Document order is the slots' order only for two elements with one parent
+    // and one `slot` attribute. The two also reach `slot` alike, which the path
+    // alone doesn't tell: it has a forwarded slot whose fallback content isn't
+    // shown.
     if (
-      last &&
+      !last ||
+      last.parentNode !== child.parentNode ||
+      last.slot !== child.slot ||
       last.compareDocumentPosition(child) !== Node.DOCUMENT_POSITION_FOLLOWING
     ) {
       read();
@@ -171,13 +201,7 @@ export function useChildren<
   };
 
   // The event doesn't bubble, so only the capture phase reaches the slot.
-  slot.addEventListener(
-    CHILD_CONNECTED,
-    ({ target }) => {
-      join(target as C);
-    },
-    { capture: true },
-  );
+  slot.addEventListener(CHILD_CONNECTED, join, { capture: true });
 
   slot.addEventListener('slotchange', read);
   useConnected(host, read);

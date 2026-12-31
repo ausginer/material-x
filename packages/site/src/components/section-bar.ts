@@ -5,12 +5,16 @@
  * page's entry nor anything outside itself, and works while the entry loads
  * or after it fails. Without scripts, and in print, no rule hides a section.
  *
- * The `<style>` before the script shows the first section, which the build
- * wrote. The script rewrites it to show the section that the address names,
- * or the one that holds the element it names, and the first section for any
- * other address. A rule rather than a mark on the section, because the
- * sections don't exist yet when the page loads, and a rule applies to each one
- * as it is parsed, so no other section is drawn first.
+ * It finds the page's two `<style>` elements by their ids, because a browser
+ * extension can add elements of its own beside them before the script runs
+ * (#1263). `marker` is the attribute that holds the snapshot's states.
+ *
+ * The `<style>` of `ruleId` shows the first section, which the build wrote.
+ * The script rewrites it to show the section that the address names, or the
+ * one that holds the element it names, and the first section for any other
+ * address. A rule rather than a mark on the section, because the sections
+ * don't exist yet when the page loads, and a rule applies to each one as it is
+ * parsed, so no other section is drawn first.
  *
  * A press on a tab adds its address to the history without the link's scroll,
  * so the tabs stay where they are, and Back and Forward to that entry leave
@@ -29,7 +33,7 @@
  * shows the section and selects its tab in one run, so no frame draws one
  * without the other, whenever the observer's callback runs.
  *
- * The `<style>` before the tabs holds them invisible in their box, on screen
+ * The `<style>` of `holdId` holds the tabs invisible in their box, on screen
  * with scripts enabled, until the script has selected the tab of the address
  * (`repo:RD-202`). The parser adds the script at its start tag and runs it at
  * its end tag, and only the script knows that it has run, so the hold also
@@ -37,13 +41,17 @@
  * by disabling that sheet rather than changing its text, so at an address
  * without a fragment the page keeps the nodes that the build wrote.
  */
-export function setUpSectionBar(marker: string): void {
+export function setUpSectionBar(
+  marker: string,
+  holdId: string,
+  ruleId: string,
+): void {
   const tabs = [
     ...document.querySelectorAll<HTMLElement>('.section-bar mx-link-tab'),
   ];
   const hrefs = tabs.map((tab) => tab.getAttribute('href')!);
   const [first] = hrefs as [string];
-  const rule = document.currentScript!.previousElementSibling!;
+  const rule = document.querySelector(`#${ruleId}`)!;
   const firstShown = rule.textContent;
   const SHOWN = 'section';
   // The address names an element that the parser hasn't reached yet.
@@ -154,9 +162,8 @@ export function setUpSectionBar(marker: string): void {
   }
 
   show();
-  (
-    rule.previousElementSibling!.previousElementSibling as HTMLStyleElement
-  ).sheet!.disabled = true;
+  document.querySelector<HTMLStyleElement>(`#${holdId}`)!.sheet!.disabled =
+    true;
   parsed.observe(rule.parentElement!, { childList: true, subtree: true });
   document.addEventListener(
     'readystatechange',

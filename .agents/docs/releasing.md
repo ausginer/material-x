@@ -80,6 +80,7 @@ gh workflow run release.yml --ref main -f tag=@ydinjs/<name>@<version>
    - it holds `package.json`, `README.md`, `LICENSE` and `CHANGELOG.md`;
    - every other file matches an entry of the manifest's `files`;
    - no path is under `src/`, `tests/` or `.plan/`, and no file is a test file;
+   - it holds every module that one of its `.js` or `.d.ts` files imports or re-exports by a relative path;
    - `repository.url` is `git+https://github.com/ausginer/material-x.git`, and `repository.directory` is the package's directory;
    - `publishConfig.access` is `public`, and the manifest has no `private`;
    - every `@ydinjs/*` dependency is an exact version that is on the registry;

@@ -1,0 +1,66 @@
+import { it } from 'vitest';
+import { server, userEvent } from 'vitest/browser';
+import '../src/button/button.ts';
+import '../src/dialog/dialog.ts';
+import '../src/menu/menu.ts';
+import '../src/menu/menu-item.ts';
+import '../src/tooltip/tooltip.ts';
+import { clickCentre, nextFrame } from './browser.ts';
+
+/* Whether mx-menu can return focus to the element that had it at the opening. */
+const wait = async (ms: number) => await new Promise((r) => { setTimeout(r, ms); });
+const $ = <T extends HTMLElement = any>(s: string) => document.querySelector<T>(s)!;
+const name = (e: any) => (e ? e.localName + (e.id ? '#' + e.id : '') : null);
+const act = () => { const e = document.activeElement; const inner = e?.shadowRoot?.activeElement; return name(e) + (inner ? '/' + name(inner) : ''); };
+const menuOpen = () => $('#m').matches(':popover-open');
+const ITEMS = '<mx-menu-item id="i">Rename</mx-menu-item><mx-menu-item id="j">Delete</mx-menu-item>';
+const NATIVE = '<button id="b" popovertarget="m">b</button><mx-menu id="m">' + ITEMS + '</mx-menu>';
+const TAIL = '<input id="x"><dialog id="d"><button id="ok">OK</button></dialog>';
+const render = async (html: string) => { (document.activeElement as any)?.blur?.(); document.body.innerHTML = html + TAIL; await nextFrame(); await nextFrame(); };
+const byKey = async (key = '{Enter}') => { $('#b').focus(); await userEvent.keyboard(key); await wait(250); };
+const escape = async () => { await userEvent.keyboard('{Escape}'); await wait(250); };
+const choose = async (how: string, item = '#i') => { if (how === 'press') { await clickCentre($(item)); } else { if (item !== '#i') $(item).focus(); await userEvent.keyboard(how); } await wait(300); };
+const opens = (when: string, sel = '#i', d: any = $('#d')) => { $(sel).addEventListener('click', () => { if (when === 'listener') d.showModal(); else if (when === 'frame') requestAnimationFrame(() => d.showModal()); else setTimeout(() => d.showModal(), when === 'task' ? 0 : 20); }); };
+
+class Plain extends HTMLElement { constructor() { super(); this.attachShadow({ mode: 'open' }).innerHTML = '<button id="in">in</button>'; } }
+customElements.define('x-plain', Plain);
+
+for (const form of ['main', 'claim', 'first', 'unread', 'reopen']) {
+  const out = (id: string, value: unknown) => { console.log('PROBE ' + server.browser + ' ' + form + ' | ' + id + ' ' + JSON.stringify(value)); };
+  it(form, async () => {
+    (globalThis as any).__form = form;
+    for (const how of ['{Enter}', ' ', 'press']) for (const when of ['listener', 'task', 'frame', '20ms']) {
+      await render(NATIVE); opens(when); await byKey(); await choose(how); const o = $('#d').open; await escape();
+      out('1 dialog ' + how + ' ' + when, { o, act: act(), menu: menuOpen() });
+    }
+    await render(NATIVE); { opens('listener'); await clickCentre($('#b')); await wait(250); await choose('press'); const o = $('#d').open; await escape(); out('1b opened by a press', { o, act: act() }); }
+    await render(NATIVE + '<mx-dialog id="md">Text</mx-dialog>'); { opens('listener', '#i', $('#md')); await byKey(); await choose('{Enter}'); await wait(300); await escape(); await wait(500); out('1c mx-dialog', { act: act() }); }
+    await render('<mx-button id="b">b</mx-button><mx-menu id="m">' + ITEMS + '</mx-menu>'); { $('#b').addEventListener('click', () => $('#m').togglePopover({ source: $('#b') })); opens('listener'); await byKey(); await choose('{Enter}'); const o = $('#d').open; await escape(); out('2 mx-button', { o, act: act() }); }
+    await render('<x-plain id="b"></x-plain><mx-menu id="m">' + ITEMS + '</mx-menu>'); { opens('listener'); $('#b').shadowRoot.querySelector('button').focus(); $('#m').showPopover(); await wait(250); await choose('{Enter}'); await escape(); const dialog = act(); $('#b').shadowRoot.querySelector('button').focus(); $('#m').showPopover(); await wait(250); await escape(); out('3 a button in a host that delegates no focus', { dialog, escape: act() }); }
+    for (const how of ['{Enter}', ' ', 'press']) for (const stop of ['cancel', 'stop']) {
+      await render(NATIVE); const log: string[] = []; for (const t of ['focus', 'click']) $('#b').addEventListener(t, () => log.push('b:' + t));
+      $('#i').addEventListener('click', (e: Event) => { log.push('in listener ' + act()); if (stop === 'cancel') e.preventDefault(); else e.stopPropagation(); });
+      await byKey(); log.length = 0; for (const t of ['beforetoggle', 'toggle']) $('#m').addEventListener(t, (e: any) => log.push(t + ':' + e.newState)); const place = $('#m').getBoundingClientRect().top; await choose(how); const a = act(); const moved = $('#m').getBoundingClientRect().top - place; await userEvent.keyboard('{ArrowDown}'); await wait(50); const next = act(); const open = menuOpen(); await escape();
+      out('4 ' + stop + ' ' + how, { act: a, next, open, moved, log, escape: act() });
+    }
+    await render(NATIVE); { $('#i').addEventListener('click', (e: Event) => { e.preventDefault(); $('#x').focus(); }); await byKey(); await choose('{Enter}'); out('5 a listener focuses a field and cancels', { act: act(), menu: menuOpen() }); }
+    await render(NATIVE); { $('#i').addEventListener('click', () => { $('#x').focus(); }); await byKey(); await choose('{Enter}'); out('5b a listener focuses a field', { act: act(), menu: menuOpen() }); }
+    await render(NATIVE.replace('id="j"', 'id="j" autofocus')); { opens('listener'); await byKey(); const at = act(); await choose('{Enter}'); const o = $('#d').open; await escape(); out('6 autofocus on the second item', { at, o, act: act() }); }
+    await render(NATIVE); { opens('listener'); $('#b').focus(); $('#m').showPopover(); $('#j').focus(); await wait(250); const at = act(); await choose('{Enter}'); const o = $('#d').open; await escape(); out('7 a page focuses the second item after showPopover', { at, o, act: act() }); }
+    await render(NATIVE); { opens('listener'); await byKey(); await escape(); $('#b').blur(); const before = act(); $('#m').showPopover(); await wait(250); await choose('{Enter}'); await escape(); out('8 the second opening has nothing focused', { before, act: act() }); }
+    await render(NATIVE); { opens('listener'); await byKey(); $('#x').focus(); $('#i').click(); await wait(250); const o = $('#d').open; await escape(); out('9 a script clicks an item, focus in a field', { o, act: act() }); }
+    await render(NATIVE); { await byKey(); $('#x').focus(); $('#i').addEventListener('click', (e: Event) => e.preventDefault()); $('#i').click(); await wait(250); out('9b the same, cancelled', { act: act(), menu: menuOpen() }); }
+    await render('<mx-tooltip id="t"><button id="b" popovertarget="m">b</button><span slot="supporting-text">Tip</span></mx-tooltip><mx-menu id="m">' + ITEMS + '</mx-menu>'); { const tip = () => $('#t').shadowRoot.querySelector('[part=impl]').matches(':popover-open'); let cancel = true; $('#i').addEventListener('click', (e: Event) => { if (cancel) e.preventDefault(); }); await byKey(); await wait(1800); const r: any = { before: tip() }; await choose('{Enter}'); r.cancelled = [tip(), menuOpen(), act()]; await wait(1800); r.later = [tip(), menuOpen()]; cancel = false; await choose('{Enter}'); r.chosen = [tip(), menuOpen(), act()]; opens('listener'); await escape(); await byKey(); await wait(1800); await choose('{Enter}'); r.dialog = [tip(), menuOpen(), $('#d').open]; await escape(); r.after = [tip(), act()]; out('10 a tooltip around the button', r); }
+    await render(NATIVE); { $('#i').addEventListener('click', () => { $('#m').hidePopover(); $('#d').showModal(); }); await byKey(); await choose('{Enter}'); await escape(); out('11 a listener closes the menu itself', { act: act() }); }
+    await render(NATIVE); { $('#b').toggleAttribute('disabled', false); $('#i').addEventListener('click', (e: Event) => e.preventDefault()); await byKey(); $('#b').disabled = true; await choose('{Enter}'); out('12 the button is disabled by then, cancelled', { act: act(), menu: menuOpen() }); }
+  }, 120000);
+}
+
+for (const form of ['main', 'first', 'stale']) {
+  const out = (id: string, value: unknown) => { console.log('PROBE ' + server.browser + ' ' + form + ' | ' + id + ' ' + JSON.stringify(value)); };
+  it('extra ' + form, async () => {
+    (globalThis as any).__form = form;
+    await render(NATIVE); { opens('listener'); await byKey(); await escape(); $('#b').blur(); const before = act(); $('#m').showPopover(); await wait(250); await choose('{Enter}'); await escape(); out('8 the second opening has nothing focused', { before, act: act() }); }
+    for (const how of ['{Enter}', 'press']) { await render('<mx-tooltip id="t"><button id="b" popovertarget="m">b</button><span slot="supporting-text">Tip</span></mx-tooltip><mx-menu id="m">' + ITEMS + '</mx-menu>'); const tip = () => $('#t').shadowRoot.querySelector('[part=impl]').matches(':popover-open'); $('#i').addEventListener('click', (e: Event) => e.preventDefault()); if (how === 'press') { await clickCentre($('#b')); await wait(250); } else await byKey(); await wait(1800); await choose(how); const r: any = { cancelled: [tip(), menuOpen(), act()] }; await escape(); r.escape = [tip(), menuOpen(), act()]; await escape(); r.escape2 = [tip(), menuOpen(), act()]; out('13 a tooltip around the button, opened, cancelled by ' + how + ', then Escape twice', r); }
+  }, 60000);
+}

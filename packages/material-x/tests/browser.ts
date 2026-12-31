@@ -22,6 +22,35 @@ export async function nextFrame(): Promise<void> {
 }
 
 /**
+ * Awaited in an animation frame's callback, as after `nextFrame()`, resolves
+ * before that frame is drawn. By then, each resize observer that was observing
+ * an element before the call, and hasn't stopped since, has reported the sizes
+ * that changed before the frame's observers run. So a row reads what those
+ * reports make the frame draw.
+ *
+ * Two reports can come later in the same frame:
+ * - That of an observer that starts observing after the call. One created
+ *   after the call comes later in every browser. Of those created before it,
+ *   one that disconnects and observes again comes later in Firefox alone, and
+ *   one that observes for the first time in Firefox and WebKit. A row whose
+ *   change makes a component observe again awaits `nextFrame()` before the
+ *   call.
+ * - In every browser, that of a size that another observer's callback changes.
+ */
+export async function resizeObserved(): Promise<void> {
+  await new Promise<void>((resolve) => {
+    // This observer is created in the call, so in every browser its first
+    // report comes in the frame that it starts observing in, after the reports
+    // of the observers that were observing already.
+    const observer = new ResizeObserver(() => {
+      observer.disconnect();
+      resolve();
+    });
+    observer.observe(document.documentElement);
+  });
+}
+
+/**
  * Emulates `prefers-reduced-motion` and resolves once the page has delivered
  * the change: the `change` event of a query created in the call has run, so
  * every listener of a query created earlier has run before it. With the
@@ -59,6 +88,27 @@ export function pixels(value: string | number): number {
   }
 
   return Number.parseFloat(value);
+}
+
+/** A corner's radius: the sum of a length in pixels and a percentage. */
+export type Radius = Readonly<{ length: number; percentage: number }>;
+
+/** Reads a computed radius: `"4px"`, `"50%"` or `"calc(50% - 4px)"`. */
+export function radiusOf(value: string): Radius {
+  const TERM = /([+-] )?(-?[\d.]+(?:e[+-]?\d+)?)(px|%)/gu;
+  const radius = { length: 0, percentage: 0 };
+
+  // Whatever isn't a term, such as a second radius, makes the value unreadable.
+  if (!/^(?:calc\( ?\))?$/u.test(value.replaceAll(TERM, ''))) {
+    throw new Error(`Expected a radius, received ${value}`);
+  }
+
+  for (const [, sign, number, unit] of value.matchAll(TERM)) {
+    radius[unit === '%' ? 'percentage' : 'length'] +=
+      Number(number) * (sign === '- ' ? -1 : 1);
+  }
+
+  return radius;
 }
 
 /**
@@ -136,7 +186,9 @@ function shadowRootsUnder(node: Node): ShadowRoot[] {
  * `.mx-test-fixture *` does not match through a shadow boundary; and
  * `Document.getAnimations()` does not report them, so each shadow root has to
  * be asked directly. Infinite animations are skipped: `finish()` throws on
- * them, and they have no end state to settle to.
+ * them, and they have no end state to settle to. An animation on the timeline
+ * of a scroll is skipped too: it has no end in time, and `finish()` would take
+ * it off the scroll.
  *
  * In WebKit, an animation that ends by itself between two frames is
  * `finished` at once, while a computed style keeps the last frame's value
@@ -175,7 +227,8 @@ export async function settleAnimations(element: HTMLElement): Promise<void> {
       .filter(
         (animation) =>
           (animation.playState !== 'finished' || !settled.has(animation)) &&
-          animation.effect?.getComputedTiming().iterations !== Infinity,
+          animation.effect?.getComputedTiming().iterations !== Infinity &&
+          !(animation.timeline instanceof ScrollTimeline),
       );
 
     if (unsettled.length === 0) {

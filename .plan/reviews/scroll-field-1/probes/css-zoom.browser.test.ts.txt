@@ -1,0 +1,20 @@
+
+/* oxlint-disable */
+import { describe, it, onTestFinished } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import { centreOf, nextFrame } from '../browser.ts';
+import { createField, getScroller, getRange, recordEvents, whenRested, ROW } from './scroll-field.fixtures.ts';
+const T = { tags: ['playwright'], timeout: 120000 };
+const out = (...a: unknown[]) => console.log('PROBE', server.browser, ...a.map((x) => typeof x === 'string' ? x : JSON.stringify(x)));
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+function look(f: any) { const s = getScroller(f); const b = s.getBoundingClientRect(); const c = s.querySelector<HTMLElement>('.chosen')!; const r = c.getBoundingClientRect();
+  return { value: f.value, chosen: c.dataset['text'], off: Math.round((r.top + r.height / 2 - b.top - b.height / 2) * 100) / 100, top: s.scrollTop, row: c.offsetHeight, ch: s.clientHeight, sh: s.scrollHeight,
+    seen: ([...s.children] as HTMLElement[]).filter((e) => { const q = e.getBoundingClientRect(); return q.height > 0 && q.bottom > b.top && q.top < b.bottom; }).map((e) => e.dataset['text']) }; }
+async function make(css: string, attrs: any = { value: '40' }) { const b = document.createElement('div'); b.style.cssText = 'padding:60px;' + css; document.body.append(b); onTestFinished(() => b.remove()); const f = await createField(attrs, b); await nextFrame(); return { b, f }; }
+describe('zoom look', () => {
+  for (const z of ['0.5', '0.67', '0.75', '0.8', '0.9', '1.1', '1.25', '1.33', '1.7', '2']) it('zoom ' + z, T, async () => {
+    for (const [name, attrs] of [['list', { value: '40' }], ['loop', { value: '40', loop: '' }], ['long', { value: '9000', max: '10000' }]] as const) {
+      const { b, f } = await make('zoom:' + z, attrs); const start = look(f); f.focus(); await userEvent.keyboard('{ArrowDown}'); await whenRested(f); const key = look(f); await commands.wheel(...centreOf(f), 120); await whenRested(f); const wheel = look(f); out('LOOK', z, name, start, 'KEY', key, 'WHEEL', wheel); b.remove(); }
+  });
+  it('zoom changes under a drawn field', T, async () => { const { b, f } = await make('', { value: '9000', max: '10000' }); for (const z of ['0.8', '1.1', '2', '1']) { b.style.zoom = z; await nextFrame(); await nextFrame(); out('LATER', z, look(f)); } });
+});

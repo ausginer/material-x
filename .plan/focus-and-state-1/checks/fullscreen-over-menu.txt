@@ -1,0 +1,31 @@
+# Fullscreen over an open menu, by the architect who accepts #1189
+
+Read on 2026-12-28 at `66d030f7a`, in slot l, with the probe
+`../probes/fullscreen-over-menu.browser.test.ts.txt` copied to
+`packages/material-x/tests/zz-arch-fullscreen.browser.test.ts` and removed after the runs:
+
+    MX_TEST_ENGINES=<engine> aube exec -- vitest run -c vitest.config.ts --silent=false --project 'browser*' tests/zz-arch-fullscreen.browser.test.ts
+
+An item's `click` calls `requestFullscreen()` on the root, with the `click` canceled or not.
+A canceled `click` leaves an `mx-menu` open, so only the fullscreen can close it.
+"ev" lists the `beforetoggle` and `toggle` events after the opening.
+A `<div popover>` with a `<button>` is the browser's own popover, for comparison.
+
+== webkit
+mx-menu, canceled click | {"full":true,"open":false,"ev":[]}
+mx-menu, plain click | {"full":true,"open":false,"ev":["beforetoggle closed","toggle closed"]}
+div popover, canceled click | {"full":true,"open":false,"ev":[]}
+div popover, plain click | {"full":true,"open":false,"ev":[]}
+Tests  1 passed (1)
+
+== chromium
+mx-menu, canceled click | {"full":true,"open":false,"ev":["beforetoggle closed","toggle closed"]}
+mx-menu, plain click | {"full":true,"open":false,"ev":["beforetoggle closed","toggle closed"]}
+div popover, canceled click | {"full":true,"open":false,"ev":["beforetoggle closed","toggle closed"]}
+div popover, plain click | {"full":true,"open":false,"ev":["beforetoggle closed","toggle closed"]}
+Tests  1 passed (1)
+
+In WebKit, fullscreen closes an open popover without either event: an `mx-menu` whose item's
+`click` is canceled, and a `<div popover>` in both cases. After a plain `click`, the menu has
+closed itself first, and both events fire. In Chromium, both events fire in each case.
+Firefox wasn't run here. The reviewer's readings have it fire both, as Chromium does.

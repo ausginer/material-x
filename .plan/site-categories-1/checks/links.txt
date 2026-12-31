@@ -1,0 +1,24 @@
+probes/links.mjs.txt, in Chromium, on the published Storybook, 2026-12-26: the text and the address of each link of three pages.
+
+navigation-rail--docs
+  navigation bar  /        (three links)
+  Playground      https://ausginer.github.io/material-x/storybook/?path=/story/navigation-rail--playground
+docked-toolbar--docs
+  Playground      https://ausginer.github.io/material-x/storybook/?path=/story/docked-toolbar--playground
+  floating toolbar  /
+  navigation bar    /
+  mx-divider        /
+floating-toolbar--docs
+  Playground      https://ausginer.github.io/material-x/storybook/?path=/story/floating-toolbar--playground
+  docked toolbar    /
+  navigation bar    /
+  navigation rail   /
+  mx-divider        /
+
+The links to m3.material.io are left out. In @storybook/addon-links 10.6.7, dist/react/index.js, a LinkTo sets its address, and
+navigates on a press, only when it has both a title (`kind`) and a name (`story`).
+
+https://ausginer.github.io/material-x/?path=/docs/no-such-page--docs
+  leads to https://ausginer.github.io/material-x/storybook/?path=/docs/no-such-page--docs
+  the frame says: Couldn't find story matching 'no-such-page--docs'.
+  the sidebar is whole.

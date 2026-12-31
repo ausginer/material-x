@@ -1,0 +1,18 @@
+diff --git a/packages/material-x/src/tooltip/hooks/useActionClickFocus.ts b/packages/material-x/src/tooltip/hooks/useActionClickFocus.ts
+index 8493d4ec7..a16d6e717 100644
+--- a/packages/material-x/src/tooltip/hooks/useActionClickFocus.ts
++++ b/packages/material-x/src/tooltip/hooks/useActionClickFocus.ts
+@@ -52,7 +52,12 @@ export function useActionClickFocus(
+       keydown = event;
+ 
+       // A capture listener above the tooltip has clicked the action.
+-      if (hasMovedFocus) {
++      if (
++        hasMovedFocus &&
++        !actionSlot
++          .assignedElements()
++          .some((element) => element.matches(':focus-within'))
++      ) {
+         event.preventDefault();
+       }
+     },

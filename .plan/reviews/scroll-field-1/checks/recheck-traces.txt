@@ -1,0 +1,552 @@
+# chromium 158.0.8127.18
+# two: zoom 0.5, 2 notches 300ms apart | plain
+  ends at row 44.62 x3
+# two: zoom 0.5, 2 notches 340ms apart | plain
+  ends at row 44.62 x3
+# two: zoom 0.5, 2 notches 380ms apart | plain
+  ends at row 44.62 x3
+# two: zoom 0.5, 2 notches 420ms apart | plain
+  ends at row 44.62 x3
+# two: zoom 0.5, 2 notches 460ms apart | plain
+  ends at row 44.62 x3
+# two: zoom 0.5, 2 notches 500ms apart | plain
+  ends at row 44.62 x3
+# kept: the page prevents the second of 2 notches, 300ms apart | plain
+  ends at row 44.62 x3
+# kept: the page prevents the second of 2 notches, 700ms apart | plain
+  ends at row 42.31 x3
+# kept: the page prevents the second of 2 notches, 1200ms apart | plain
+  ends at row 42.31 x3
+# kept: the page prevents the second of 2 notches, 1700ms apart | plain
+  ends at row 42.31 x3
+# kept: the page prevents the second of 2 notches, 2500ms apart | plain
+  ends at row 42.31 x3
+# during: the zoom becomes 0.8 30ms after a notch | plain
+  ends at row 6252.88 x3
+# during: the zoom becomes 1.5 30ms after a notch | plain
+  ends at row 3334.87 x3
+# during: the zoom becomes 0.8 60ms after a notch | plain
+  ends at row 6252.88 x3
+# during: the zoom becomes 1.5 60ms after a notch | plain
+  ends at row 3334.87 x3
+# during: the zoom becomes 0.8 120ms after a notch | plain
+  ends at row 6252.88 x3
+# during: the zoom becomes 1.5 120ms after a notch | plain
+  ends at row 3334.87 x3
+# during: the zoom becomes 0.8 200ms after a notch | plain
+  ends at row 5002.31 x3
+# during: the zoom becomes 1.5 200ms after a notch | plain
+  ends at row 5002.31 x3
+# two: zoom 0.5, 2 notches 300ms apart | field
+  ends 45 at row 45.00 x3 | back up to 0px
+  events input 41, input 42, input 43, input 44, input 45, change 45 x3
+  4:40.00 25:40.04 41:40.12 58:40.31 77:40.54 96:40.85 112:41.19 128:41.50 143:41.81 161:42.04 177:42.19 194:42.27 210:42.31 327:42.35 344:42.42 362:42.62 378:42.85 395:43.15 419:43.50 429:43.81 444:44.12 459:44.35 479:44.50 494:44.58 511:44.62 762:44.85 776:44.96 794:45.00
+# two: zoom 0.5, 2 notches 340ms apart | field
+  ends 45 at row 45.00 x3 | back up to 0px
+  events input 41, input 42, input 43, input 44, input 45, change 45 x3
+  0:40.00 23:40.04 40:40.12 56:40.31 74:40.54 90:40.85 108:41.19 124:41.50 140:41.81 158:42.04 174:42.19 190:42.27 209:42.31 351:42.35 374:42.46 398:42.65 411:42.88 426:43.19 443:43.54 458:43.88 475:44.19 490:44.38 509:44.54 527:44.62 773:44.85 790:44.96 807:45.00
+# two: zoom 0.5, 2 notches 380ms apart | field
+  ends 45 at row 45.00 x2, 48 at row 48.00 | back up to 0px
+  events input 41, input 42, input 43, input 44, input 45, change 45 x2, input 41, input 42, input 43, input 42, input 43, input 44, input 45, input 48, change 48
+  0:40.00 24:40.04 40:40.12 58:40.31 74:40.54 90:40.85 107:41.19 125:41.50 140:41.81 158:42.04 176:42.19 190:42.27 207:42.31 392:42.35 409:42.46 426:42.62 442:42.88 457:43.19 474:43.50 490:43.85 506:44.12 523:44.35 541:44.50 558:44.62 806:44.85 824:44.96 840:45.00
+# two: zoom 0.5, 2 notches 420ms apart | field
+  ends 48 at row 48.00 x3 | back up to 0px
+  events input 41, input 42, input 43, input 42, input 43, input 44, input 45, input 48, change 48 x3
+  7:40.04 28:40.15 45:40.31 67:40.58 79:40.88 97:41.19 119:41.54 133:41.85 146:42.08 164:42.23 180:42.31 426:42.54 449:42.88 463:42.96 479:43.00 512:43.15 530:43.50 552:43.81 563:44.12 580:44.35 597:44.50 613:44.58 629:44.62 879:44.73 895:45.46 912:46.73 928:47.31 940:47.62 957:47.81 974:47.92 994:47.96 1007:48.00
+# two: zoom 0.5, 2 notches 460ms apart | field
+  ends 48 at row 48.00 x3 | back up to 0px
+  events input 41, input 42, input 43, input 44, input 45, input 48, change 48 x3
+  7:40.04 30:40.15 47:40.31 64:40.58 80:40.88 97:41.23 117:41.54 131:41.85 147:42.08 164:42.23 181:42.31 430:42.54 448:42.88 464:42.96 476:43.00 514:43.31 532:43.58 551:43.88 566:44.27 583:44.58 598:44.88 617:45.08 633:45.23 651:45.27 898:45.38 917:46.23 931:47.15 951:47.58 966:47.77 976:47.88 991:47.96 1009:48.00
+# two: zoom 0.5, 2 notches 500ms apart | field
+  ends 48 at row 48.00 x3 | back up to 0px
+  events input 41, input 42, input 43, input 44, input 45, input 48, change 48 x3
+  11:40.04 31:40.15 48:40.35 65:40.58 82:40.92 98:41.27 115:41.58 132:41.88 148:42.12 168:42.23 182:42.31 431:42.54 448:42.88 465:42.96 483:43.00 510:43.04 532:43.15 551:43.31 569:43.58 584:43.88 601:44.23 625:44.58 634:44.85 649:45.08 667:45.23 684:45.31 931:45.42 948:46.27 965:47.19 983:47.58 1002:47.81 1012:47.92 1027:47.96 1043:48.00
+# kept: the page prevents the second of 2 notches, 300ms apart | field
+  ends 46 at row 46.00 x3 | back up to 0px
+  events input 41, input 42, input 43, PREVENTED false false, input 44, input 45, input 46, change 46 x3
+  1:40.00 40:40.04 57:40.15 73:40.37 94:40.65 111:41.00 126:41.37 144:41.69 160:41.98 179:42.17 192:42.27 228:42.35 244:42.73 260:42.88 277:42.96 292:42.98 305:43.00 343:43.12 357:43.29 377:43.52 392:43.83 410:44.15 425:44.48 444:44.77 459:45.00 477:45.17 491:45.27 525:45.35 543:45.73 559:45.88 575:45.96 597:45.98 609:46.00
+# kept: the page prevents the second of 2 notches, 700ms apart | field
+  ends 43 at row 43.00 x3 | back up to 0px
+  events input 41, input 42, input 43, change 43, PREVENTED true true x3
+  8:40.00 31:40.04 47:40.13 63:40.33 81:40.60 97:40.90 115:41.25 133:41.58 149:41.87 168:42.10 181:42.23 197:42.31 230:42.38 248:42.75 266:42.90 281:42.96 310:43.00
+# kept: the page prevents the second of 2 notches, 1200ms apart | field
+  ends 43 at row 43.00 x3 | back up to 0px
+  events input 41, input 42, input 43, change 43, PREVENTED true true x3
+  2:40.00 24:40.04 41:40.13 58:40.31 75:40.56 93:40.87 111:41.19 127:41.52 145:41.81 160:42.04 175:42.19 193:42.29 225:42.37 242:42.75 258:42.90 275:42.96 293:43.00
+# kept: the page prevents the second of 2 notches, 1700ms apart | field
+  ends 43 at row 43.00 x3 | back up to 0px
+  events input 41, input 42, input 43, change 43, PREVENTED true true x3
+  7:40.00 29:40.04 46:40.13 63:40.33 80:40.60 96:40.90 113:41.25 132:41.58 147:41.87 164:42.10 179:42.23 197:42.31 229:42.38 246:42.75 268:42.90 279:42.96 296:43.00
+# kept: the page prevents the second of 2 notches, 2500ms apart | field
+  ends 43 at row 43.00 x3 | back up to 0px
+  events input 41, input 42, input 43, change 43, PREVENTED true true x3
+  8:40.00 30:40.04 47:40.13 64:40.33 81:40.58 97:40.90 114:41.25 131:41.58 147:41.87 164:42.10 181:42.23 197:42.31 230:42.38 247:42.75 265:42.90 281:42.96 297:43.00
+# during: the zoom becomes 0.8 30ms after a notch | field
+  ends 6252 at row 6252.00 x2, 6253 at row 6253.00 | back up to 13px
+  events input 6251, input 6252, change 6252 x2, input 6250, input 6251, input 6252, input 6253, change 6253
+  8:5000.04 30:5000.13 60:5000.00 66:5000.31 97:5000.14 115:5000.02 131:5000.00 164:6252.45 197:6252.31 216:6252.07 230:6252.02 247:6252.00
+# during: the zoom becomes 1.5 30ms after a notch | field
+  ends 3335 at row 3335.00 x3 | back up to 86663px
+  events input 3333, input 3334, input 3335, change 3335 x3
+  12:5000.04 39:5000.00 56:3333.41 68:3333.59 84:3333.81 102:3334.04 117:3334.26 134:3334.45 152:3334.59 169:3334.68 188:3334.72 433:3334.79 450:3334.94 467:3334.99 484:3335.00
+# during: the zoom becomes 0.8 60ms after a notch | field
+  ends 6252 at row 6252.00 x3 | back up to 18px
+  events input 6251, input 6252, change 6252 x3
+  2:5000.00 24:5000.04 40:5000.13 57:5000.31 81:5000.00 100:6250.53 108:6250.94 125:6251.35 141:6251.71 159:6252.00 177:6252.21 192:6252.33 212:6252.36 457:6252.19 474:6252.04 491:6252.00
+# during: the zoom becomes 1.5 60ms after a notch | field
+  ends 3334 at row 3334.00 x3 | back up to 86667px
+  events input 3333, input 3334, change 3334 x3
+  10:5000.04 32:5000.15 49:5000.33 69:5000.00 86:3333.35 100:3333.58 116:3333.79 133:3333.99 150:3334.13 167:3334.23 182:3334.27 432:3334.19 450:3334.05 465:3334.01 481:3334.00
+# during: the zoom becomes 0.8 120ms after a notch | field
+  ends 6253 at row 6253.00, 5002 at row 5002.00 x2 | back up to 9px
+  events input 5001, input 5002, input 6253, change 6253, input 5001, input 5002, input 6253, input 5002, change 5002 x2
+  10:5000.04 32:5000.15 48:5000.33 67:5000.60 83:5000.92 100:5001.27 118:5001.60 141:5002.00 165:6252.91 183:6253.00
+# during: the zoom becomes 1.5 120ms after a notch | field
+  ends 5002 at row 5002.00 x3 | back up to 4px
+  events input 5001, input 5002, input 3335, input 5002, change 5002 x3
+  8:5000.04 31:5000.13 48:5000.33 65:5000.58 81:5000.90 98:5001.25 116:5001.58 143:5002.00 148:5002.14 181:5002.06 199:5002.01 215:5002.00
+# during: the zoom becomes 0.8 200ms after a notch | field
+  ends 5003 at row 5003.00 x3 | back up to 0px
+  events input 5001, input 5002, input 5003, change 5003 x3
+  9:5000.04 31:5000.13 48:5000.33 65:5000.60 81:5000.90 97:5001.25 116:5001.60 132:5001.88 148:5002.10 165:5002.23 183:5002.31 221:5003.00
+# during: the zoom becomes 1.5 200ms after a notch | field
+  ends 5003 at row 5003.00 x3 | back up to 0px
+  events input 5001, input 5002, input 5003, change 5003 x3
+  8:5000.04 30:5000.13 47:5000.33 65:5000.58 81:5000.90 98:5001.23 115:5001.58 131:5001.87 148:5002.08 165:5002.23 181:5002.31 220:5003.00
+# during: the zoom becomes 1.5 20ms after ArrowDown | field
+  ends 5001 at row 5001.00 x3 | back up to 0px
+  events input 5001, change 5001 x3
+  10:5000.00 43:5000.08 60:5001.00
+# during: the zoom becomes 1.5 60ms after ArrowDown | field
+  ends 5001 at row 5001.00 x3 | back up to 0px
+  events input 5001, change 5001 x3
+  5:5000.00 38:5000.08 55:5000.50 81:5001.00
+# during: the zoom becomes 1.5 120ms after ArrowDown | field
+  ends 5001 at row 5001.00 x3 | back up to 0px
+  events input 5001, change 5001 x3
+  6:5000.00 40:5000.08 56:5000.50 74:5000.79 89:5000.90 107:5000.96 123:5000.98 149:5001.00
+# during: a transition to 1.5 of 400ms from 60ms after a notch | field
+  ends 5000 at row 5000.00 x2, 5008 at row 5008.00 | back up to 1px
+  events  x2, input 5008, change 5008
+  19:4999.99 50:5000.00 109:4999.99 141:5000.01 158:5000.00 175:4999.99 207:5000.00 356:5000.01 373:5000.00 443:4999.99 474:5000.00
+# during: the page writes the zoom in the first input of a notch | field
+  ends 3335 at row 3335.00 x3 | back up to 86654px
+  events input 5001, input 3335, change 3335 x3
+  8:5000.04 29:5000.13 46:5000.33 70:5000.58 79:5001.22 115:5001.14 131:5001.04 147:5001.01 164:5001.00 197:3335.29 229:3335.23 247:3335.06 264:3335.03 280:3335.00
+# write: 500 at 30ms after a notch, no zoom | field
+  ends 502 at row 502.00 x3 | back up to 6px
+  events input 501, input 502, change 502 x3
+  9:40.04 31:40.13 48:500.19 83:500.08 99:500.02 116:500.00 149:501.96 181:502.00
+# write: 500 at 60ms after a notch, no zoom | field
+  ends 502 at row 502.00 x3 | back up to 7px
+  events input 501, input 502, change 502 x3
+  9:40.04 31:40.13 48:40.33 70:500.27 98:500.13 115:500.04 131:500.00 164:501.90 199:501.98 214:502.00
+# write: 500 at 120ms after a notch, no zoom | field
+  ends 500 at row 500.00 x3 | back up to 7px
+  events input 41, input 42 x3
+  9:40.04 32:40.13 48:40.33 65:40.60 82:40.90 99:41.25 117:41.60 132:500.29 165:500.15 182:500.04 198:500.00
+# lines: deltaMode read first in a capture listener, one notch | field
+  ends 43 at row 43.00 x3 | back up to 0px
+  events deltaY 120 mode 0, input 41, input 42, input 43, change 43 x3
+  2:40.00 24:40.04 40:40.13 57:40.31 75:40.54 91:40.85 108:41.17 126:41.50 141:41.79 159:42.02 175:42.19 191:42.29 224:42.37 254:42.75 287:42.90 294:43.00
+
+# firefox 159.0
+# two: zoom 0.5, 2 notches 300ms apart | plain
+  ends at row 45.08 x3
+# two: zoom 0.5, 2 notches 340ms apart | plain
+  ends at row 45.08 x3
+# two: zoom 0.5, 2 notches 380ms apart | plain
+  ends at row 45.08 x3
+# two: zoom 0.5, 2 notches 420ms apart | plain
+  ends at row 45.08 x3
+# two: zoom 0.5, 2 notches 460ms apart | plain
+  ends at row 45.08 x3
+# two: zoom 0.5, 2 notches 500ms apart | plain
+  ends at row 45.08 x3
+# kept: the page prevents the second of 2 notches, 300ms apart | plain
+  ends at row 44.85 x3
+# kept: the page prevents the second of 2 notches, 700ms apart | plain
+  ends at row 44.85 x3
+# kept: the page prevents the second of 2 notches, 1200ms apart | plain
+  ends at row 44.85 x3
+# kept: the page prevents the second of 2 notches, 1700ms apart | plain
+  ends at row 42.42 x3
+# kept: the page prevents the second of 2 notches, 2500ms apart | plain
+  ends at row 42.42 x3
+# during: the zoom becomes 0.8 30ms after a notch | plain
+  ends at row 6253.03 x3
+# during: the zoom becomes 1.5 30ms after a notch | plain
+  ends at row 3334.95 x3
+# during: the zoom becomes 0.8 60ms after a notch | plain
+  ends at row 6253.03 x3
+# during: the zoom becomes 1.5 60ms after a notch | plain
+  ends at row 3334.95 x3
+# during: the zoom becomes 0.8 120ms after a notch | plain
+  ends at row 6253.03 x3
+# during: the zoom becomes 1.5 120ms after a notch | plain
+  ends at row 3334.95 x3
+# during: the zoom becomes 0.8 200ms after a notch | plain
+  ends at row 6253.03 x3
+# during: the zoom becomes 1.5 200ms after a notch | plain
+  ends at row 3334.95 x3
+# two: zoom 0.5, 2 notches 300ms apart | field
+  ends 46 at row 46.00 x3 | back up to 0px
+  events input 41, input 42, input 43, input 44, input 45, input 46, change 46 x3
+  9:40.00 43:40.39 76:40.99 128:41.91 161:42.34 214:42.53 247:42.57 280:42.65 331:42.90 381:43.44 416:44.39 465:44.89 500:45.18 534:45.25 584:45.37 620:45.52 653:45.65 686:45.80 738:45.87 772:45.93 823:45.96 856:45.98 975:46.00
+# two: zoom 0.5, 2 notches 340ms apart | field
+  ends 46 at row 46.00 x3 | back up to 0px
+  events input 41, input 42, input 43, input 44, input 45, input 46, change 46 x3
+  1:40.00 54:40.58 106:41.52 155:42.07 191:42.52 239:42.67 306:42.84 341:42.89 392:43.16 443:44.04 494:44.92 527:45.30 561:45.44 614:45.53 646:45.70 697:45.82 731:45.88 781:45.92 816:45.96 866:45.98 984:46.00
+# two: zoom 0.5, 2 notches 380ms apart | field
+  ends 46 at row 46.00 x3 | back up to 0px
+  events input 41, input 42, input 43, input 44, input 45, input 46, change 46 x3
+  1:40.00 49:40.45 99:41.40 167:42.38 203:42.56 235:42.69 286:42.79 319:42.89 387:42.94 442:43.56 491:44.51 539:45.24 591:45.48 627:45.53 658:45.62 710:45.72 760:45.83 794:45.89 845:45.94 878:45.96 929:45.98 1014:46.00
+# two: zoom 0.5, 2 notches 420ms apart | field
+  ends 46 at row 46.00 x3 | back up to 0px
+  events input 41, input 42, input 43, input 44, input 45, input 46, change 46 x3
+  3:40.00 43:40.27 87:40.92 139:41.77 171:42.27 207:42.51 240:42.55 273:42.64 307:42.75 358:42.82 392:42.90 444:43.02 511:44.12 563:44.98 595:45.35 647:45.47 681:45.56 732:45.71 782:45.80 816:45.88 866:45.92 901:45.96 968:45.98 1054:46.00
+# two: zoom 0.5, 2 notches 460ms apart | field
+  ends 46 at row 46.00 x3 | back up to 0px
+  events input 41, input 42, input 43, input 44, input 45, input 46, change 46 x3
+  8:40.02 59:40.40 111:41.63 179:42.34 212:42.56 263:42.70 296:42.78 347:42.88 382:42.92 449:42.96 483:43.08 535:43.58 570:44.54 619:45.07 653:45.49 704:45.54 754:45.68 806:45.81 856:45.87 907:45.93 940:45.96 1025:45.99 1094:46.00
+# two: zoom 0.5, 2 notches 500ms apart | field
+  ends 46 at row 46.00 x3 | back up to 0px
+  events input 41, input 42, input 43, input 44, input 45, input 46, change 46 x3
+  7:40.00 42:40.37 93:40.96 129:41.88 194:42.45 228:42.54 279:42.67 330:42.75 364:42.86 398:42.90 449:42.95 483:42.97 533:43.19 587:44.08 620:44.68 669:45.36 722:45.52 770:45.59 822:45.73 855:45.81 891:45.88 943:45.94 991:45.96 1025:45.98 1126:46.00
+# kept: the page prevents the second of 2 notches, 300ms apart | field
+  ends 45 at row 45.00 x3 | back up to 1px
+  events input 41, input 42, input 43, PREVENTED true true, input 44, input 45, change 45 x3
+  6:40.00 23:40.11 40:40.33 60:40.60 75:40.91 107:41.22 128:41.77 159:42.20 176:42.34 210:42.42 226:42.44 262:42.52 278:42.58 312:42.66 328:42.80 345:43.03 379:43.32 398:43.94 430:44.49 448:44.71 482:45.00 498:45.06 582:45.05 617:45.04 634:45.03 685:45.02 718:45.01 819:45.00
+# kept: the page prevents the second of 2 notches, 700ms apart | field
+  ends 45 at row 45.00 x3 | back up to 4px
+  events input 41, input 42, input 43, PREVENTED true true, input 44, input 45, change 45 x3
+  3:40.00 37:40.29 72:40.85 105:41.46 156:41.97 190:42.40 226:42.52 274:42.64 309:42.79 359:42.88 410:42.92 444:42.96 512:42.98 614:43.00 768:43.76 834:44.65 867:45.27 901:45.42 986:45.35 1020:45.27 1071:45.16 1122:45.11 1156:45.07 1189:45.04 1257:45.02 1360:45.00
+# kept: the page prevents the second of 2 notches, 1200ms apart | field
+  ends 46 at row 46.00 x3 | back up to 0px
+  events input 41, input 42, input 43, change 43, PREVENTED true true, input 44, input 45, input 46, change 46 x3
+  7:40.01 65:40.65 117:41.21 145:42.03 193:42.34 226:42.44 279:42.52 330:42.74 379:42.85 430:42.90 464:42.93 498:42.97 582:42.99 1226:43.02 1262:43.65 1295:44.27 1346:44.82 1380:45.23 1414:45.42 1464:45.47 1515:45.64 1549:45.74 1600:45.88 1667:45.93 1701:45.96 1736:45.98 1854:46.00
+# kept: the page prevents the second of 2 notches, 1700ms apart | field
+  ends 43 at row 43.00 x3 | back up to 0px
+  events input 41, input 42, input 43, change 43, PREVENTED true true x3
+  9:40.01 25:40.13 61:40.63 93:40.93 110:41.24 128:41.54 144:42.03 178:42.22 195:42.42 212:42.45 247:42.50 263:42.62 280:42.68 296:42.73 314:42.77 347:42.81 364:42.84 381:42.89 399:42.91 416:42.93 449:42.95 483:42.96 500:42.98 551:42.99 636:43.00
+# kept: the page prevents the second of 2 notches, 2500ms apart | field
+  ends 43 at row 43.00 x3 | back up to 0px
+  events input 41, input 42, input 43, change 43, PREVENTED true true x3
+  6:40.00 38:40.30 56:40.57 73:40.87 107:41.18 122:41.48 142:41.98 157:42.18 175:42.32 192:42.41 227:42.51 259:42.57 276:42.63 292:42.69 310:42.74 327:42.78 344:42.85 377:42.90 412:42.92 428:42.95 463:42.97 496:42.98 530:42.99 616:43.00
+# during: the zoom becomes 0.8 30ms after a notch | field
+  ends 5000 at row 5000.00 x2, 5003 at row 5003.00 | back up to 64994px
+  events  x2, input 5001, input 5002, input 5003, change 5003
+  9:5000.00 27:5000.02 48:5000.00 60:5000.29 79:5000.72 112:5000.75 128:5000.67 164:5000.60 182:5000.46 196:5000.39 230:5000.27 263:5000.23 281:5000.15 298:5000.13 332:5000.10 348:5000.08 365:5000.05 399:5000.03 450:5000.02 483:5000.01 569:5000.00
+# during: the zoom becomes 1.5 30ms after a notch | field
+  ends 5000 at row 5000.00 x2, 5002 at row 5002.00 | back up to 8px
+  events  x2, input 5001, input 5002, change 5002
+  10:5000.00 26:5000.16 49:5000.00 61:5000.19 78:5000.22 95:5000.23 111:5000.22 146:5000.19 179:5000.14 197:5000.12 230:5000.10 248:5000.09 265:5000.06 299:5000.05 315:5000.03 366:5000.02 400:5000.01 467:5000.00
+# during: the zoom becomes 0.8 60ms after a notch | field
+  ends 5003 at row 5003.00 x3 | back up to 64972px
+  events input 5001, input 5002, input 5003, change 5003 x3
+  5:5000.00 23:5000.01 40:5000.12 58:5000.61 82:5001.00 91:5001.39 124:5001.74 142:5002.38 159:5002.62 192:5002.79 209:5002.88 226:5002.89 260:5002.90 294:5002.91 311:5002.92 329:5002.93 345:5002.94 361:5002.95 378:5002.96 396:5002.97 430:5002.98 480:5002.99 532:5003.00
+# during: the zoom becomes 1.5 60ms after a notch | field
+  ends 5000 at row 5000.00, 5001 at row 5001.00, 5002 at row 5002.00 | back up to 22px
+  events , input 5001, change 5001, input 5001, input 5002, change 5002
+  9:5000.00 25:5000.02 42:5000.38 81:5000.00 93:5000.21 111:5000.48 178:5000.45 195:5000.40 213:5000.35 229:5000.30 247:5000.22 280:5000.18 297:5000.15 313:5000.13 330:5000.10 348:5000.07 365:5000.05 416:5000.04 432:5000.03 450:5000.02 500:5000.01 568:5000.00
+# during: the zoom becomes 0.8 120ms after a notch | field
+  ends 5002 at row 5002.00 x2, 5003 at row 5003.00 | back up to 64981px
+  events input 5001, input 5002, change 5002 x2, input 5001, input 5002, input 5003, change 5003
+  11:5000.00 28:5000.02 44:5000.40 63:5000.69 78:5000.99 96:5001.30 138:5001.00 164:5001.51 181:5001.65 213:5001.72 231:5001.73 265:5001.75 299:5001.80 316:5001.83 332:5001.85 368:5001.88 383:5001.91 400:5001.93 435:5001.95 468:5001.97 502:5001.98 553:5001.99 604:5002.00
+# during: the zoom becomes 1.5 120ms after a notch | field
+  ends 5001 at row 5001.00 x2, 5002 at row 5002.00 | back up to 22px
+  events input 5001, change 5001 x2, input 5001, input 5002, change 5002
+  11:5000.00 27:5000.18 45:5000.42 79:5001.00 95:5001.30 137:5001.00 147:5001.15 180:5001.17 197:5001.18 214:5001.17 231:5001.16 248:5001.14 265:5001.11 282:5001.09 316:5001.07 333:5001.05 352:5001.04 383:5001.03 400:5001.02 451:5001.01 553:5001.00
+# during: the zoom becomes 0.8 200ms after a notch | field
+  ends 5002 at row 5002.00, 5003 at row 5003.00 x2 | back up to 65001px
+  events input 5001, input 5002, change 5002, input 5001, input 5002, input 5003, change 5003 x2
+  8:5000.00 26:5000.01 43:5000.38 61:5000.66 94:5000.96 110:5001.27 129:5001.82 161:5002.23 196:5002.36 220:5002.00
+# during: the zoom becomes 1.5 200ms after a notch | field
+  ends 5003 at row 5003.00 x3 | back up to 86709px
+  events input 5001, input 5002, input 5003, change 5003 x3
+  5:5000.00 23:5000.11 56:5000.33 75:5000.60 91:5001.22 107:5001.50 143:5001.77 158:5002.20 175:5002.34 193:5002.41 215:5003.00
+# during: the zoom becomes 1.5 20ms after ArrowDown | field
+  ends 5001 at row 5001.00 x3 | back up to 86667px
+  events input 5001, change 5001 x3
+  15:5000.00 39:5000.03 56:3333.35 73:5001.00
+# during: the zoom becomes 1.5 60ms after ArrowDown | field
+  ends 5001 at row 5001.00 x3 | back up to 86670px
+  events input 5001, change 5001 x3
+  17:5000.00 51:5000.02 68:5000.09 93:5001.00
+# during: the zoom becomes 1.5 120ms after ArrowDown | field
+  ends 5001 at row 5001.00 x3 | back up to 0px
+  events input 5001, change 5001 x3
+  12:5000.00 29:5000.03 47:5000.09 64:5000.19 97:5000.28 113:5000.47 141:5001.00
+# during: a transition to 1.5 of 400ms from 60ms after a notch | field
+  ends 5000 at row 5000.00 x3 | back up to 3396px
+  events  x3
+  13:5000.00 92:4934.72 109:4886.13 127:4838.80 144:4804.42 161:4792.60 177:4812.63 194:4821.39 211:4845.57 229:4868.77 245:4889.12 262:4906.59 280:4921.33 295:4937.10 313:4943.77 329:4952.97 347:4960.88 364:4967.94 381:4974.00 397:4980.60 415:4984.15 432:4988.60 448:4992.67 466:4996.38 483:4999.48 499:5000.00
+# during: the page writes the zoom in the first input of a notch | field
+  ends 5001 at row 5001.00 x3 | back up to 86664px
+  events input 5001, change 5001 x3
+  17:5000.00 33:5000.21 50:5000.46 72:3333.84 85:5001.21 102:5001.24 118:5001.25 136:5001.24 152:5001.23 169:5001.20 203:5001.18 220:5001.13 253:5001.11 270:5001.08 288:5001.06 321:5001.05 339:5001.03 389:5001.02 414:5001.01 525:5001.00
+# write: 500 at 30ms after a notch, no zoom | field
+  ends 502 at row 502.00 x3 | back up to 4px
+  events input 501, input 502, change 502 x3
+  7:40.01 42:500.00 57:500.35 75:500.93 91:501.22 125:501.52 142:501.79 160:502.03 177:502.21 193:502.34 209:502.41 262:502.40 278:502.34 295:502.30 311:502.26 346:502.22 363:502.19 380:502.16 397:502.13 413:502.11 430:502.09 447:502.07 465:502.05 498:502.03 548:502.02 566:502.01 668:502.00
+# write: 500 at 60ms after a notch, no zoom | field
+  ends 502 at row 502.00 x3 | back up to 1px
+  events input 41, input 501, input 502, change 502 x2, input 501, input 502, change 502
+  8:40.01 41:40.35 61:40.64 75:500.00 91:500.29 108:500.60 126:500.89 143:501.16 160:501.40 176:501.71 210:501.79 279:501.83 295:501.85 311:501.87 346:501.90 380:501.92 396:501.94 430:501.95 447:501.96 464:501.97 482:501.98 532:501.99 600:502.00
+# write: 500 at 120ms after a notch, no zoom | field
+  ends 501 at row 501.00 x3 | back up to 1px
+  events input 41, input 42, input 501, change 501, input 41, input 501, change 501 x2
+  9:40.02 26:40.16 44:40.39 62:40.67 94:41.27 112:41.57 129:500.00 145:500.27 162:500.67 196:500.85 213:500.86 281:500.87 297:500.88 314:500.91 331:500.92 349:500.94 382:500.95 400:500.96 416:500.97 450:500.98 502:500.99 569:501.00
+# lines: deltaMode read first in a capture listener, one notch | field
+  ends 42 at row 42.00 x3 | back up to 4px
+  events deltaY 6 mode 1, input 41, input 42, change 42 x3
+  10:40.03 27:40.18 45:40.41 62:40.68 95:40.99 112:41.30 131:41.86 146:42.08 179:42.25 196:42.37 214:42.42 451:42.41 469:42.38 484:42.35 501:42.30 519:42.26 553:42.19 570:42.16 603:42.13 620:42.11 637:42.09 655:42.06 672:42.05 688:42.04 705:42.03 739:42.02 774:42.01 875:42.00
+
+# webkit 27.2
+# two: zoom 0.5, 2 notches 300ms apart | plain
+  ends at row 49.23 x3
+# two: zoom 0.5, 2 notches 340ms apart | plain
+  ends at row 49.23 x3
+# two: zoom 0.5, 2 notches 380ms apart | plain
+  ends at row 49.23 x3
+# two: zoom 0.5, 2 notches 420ms apart | plain
+  ends at row 49.23 x3
+# two: zoom 0.5, 2 notches 460ms apart | plain
+  ends at row 49.23 x3
+# two: zoom 0.5, 2 notches 500ms apart | plain
+  ends at row 49.23 x3
+# kept: the page prevents the second of 2 notches, 300ms apart | plain
+  ends at row 42.31 x3
+# kept: the page prevents the second of 2 notches, 700ms apart | plain
+  ends at row 42.31 x3
+# kept: the page prevents the second of 2 notches, 1200ms apart | plain
+  ends at row 42.31 x3
+# kept: the page prevents the second of 2 notches, 1700ms apart | plain
+  ends at row 42.31 x3
+# kept: the page prevents the second of 2 notches, 2500ms apart | plain
+  ends at row 42.31 x3
+# during: the zoom becomes 0.8 30ms after a notch | plain
+  ends at row 5001.00, at row 5000.88, at row 5000.96
+# during: the zoom becomes 1.5 30ms after a notch | plain
+  ends at row 5000.35, at row 5001.00, at row 5001.08
+# during: the zoom becomes 0.8 60ms after a notch | plain
+  ends at row 5001.58, at row 5001.54, at row 5001.56
+# during: the zoom becomes 1.5 60ms after a notch | plain
+  ends at row 5001.58 x2, at row 5001.85
+# during: the zoom becomes 0.8 120ms after a notch | plain
+  ends at row 5002.27 x3
+# during: the zoom becomes 1.5 120ms after a notch | plain
+  ends at row 5002.31 x3
+# during: the zoom becomes 0.8 200ms after a notch | plain
+  ends at row 5002.31 x3
+# during: the zoom becomes 1.5 200ms after a notch | plain
+  ends at row 5002.31 x3
+# two: zoom 0.5, 2 notches 300ms apart | field
+  ends 50 at row 50.00 x3 | back up to 0px
+  events input 41, input 42, input 43, input 44, input 45, input 47, input 48, input 49, input 50, change 50, input 41, input 42, input 43, input 44, input 45, input 46, input 47, input 48, input 49, input 50, change 50 x2
+  8:40.00 35:40.62 42:41.96 59:43.08 74:43.81 90:44.23 119:44.50 143:44.62 335:44.65 351:45.46 375:46.85 388:48.00 404:48.62 419:48.96 440:49.19 457:49.23 663:49.27 685:49.96 696:50.00
+# two: zoom 0.5, 2 notches 340ms apart | field
+  ends 48 at row 48.00, 50 at row 50.00 x2 | back up to 0px
+  events input 41, input 42, input 43, input 44, input 45, input 46, input 47, input 48, change 48, input 41, input 42, input 43, input 44, input 45, input 46, input 48, input 49, input 50, change 50, input 41, input 42, input 43, input 44, input 45, input 46, input 47, input 48, input 49, input 50, change 50
+  8:40.00 26:40.58 49:41.96 59:43.08 75:43.81 90:44.23 106:44.46 124:44.58 138:44.62 348:44.96 365:45.00 380:45.04 404:45.96 414:47.31 430:47.92 445:48.00
+# two: zoom 0.5, 2 notches 380ms apart | field
+  ends 50 at row 50.00 x3 | back up to 0px
+  events input 41, input 42, input 43, input 44, input 45, input 46, input 47, input 48, input 49, input 50, change 50, input 41, input 42, input 43, input 44, input 45, input 46, input 48, input 49, input 50, change 50, input 41, input 42, input 43, input 44, input 45, input 47, input 48, input 49, input 50, change 50
+  8:40.00 26:40.62 43:41.96 59:43.08 74:43.81 89:44.23 105:44.46 123:44.58 138:44.62 347:44.96 363:45.00 425:45.58 439:47.46 450:48.27 463:48.85 477:49.23 494:49.50 509:49.58 525:49.62 734:49.96 750:50.00
+# two: zoom 0.5, 2 notches 420ms apart | field
+  ends 50 at row 50.00 x3 | back up to 0px
+  events input 41, input 42, input 43, input 44, input 45, input 46, input 47, input 48, input 49, input 50, change 50 x3
+  9:40.00 27:40.58 43:41.92 59:43.04 75:43.77 89:44.23 106:44.46 123:44.58 138:44.62 347:44.96 363:45.00 465:45.54 478:46.88 494:48.04 510:48.77 524:49.23 540:49.46 558:49.58 572:49.62 782:49.96 798:50.00
+# two: zoom 0.5, 2 notches 460ms apart | field
+  ends 50 at row 50.00 x3 | back up to 0px
+  events input 41, input 42, input 43, input 44, input 45, input 46, input 47, input 48, input 49, input 50, change 50 x2, input 41, input 42, input 43, input 44, input 45, input 46, input 48, input 49, input 50, change 50
+  9:40.00 27:40.58 43:41.96 60:43.08 75:43.81 90:44.23 112:44.50 122:44.58 139:44.62 348:44.96 364:45.00 500:45.58 516:46.92 532:48.04 548:48.77 562:49.23 578:49.46 596:49.58 610:49.62 820:49.96 836:50.00
+# two: zoom 0.5, 2 notches 500ms apart | field
+  ends 50 at row 50.00 x3 | back up to 0px
+  events input 41, input 42, input 43, input 44, input 45, input 46, input 47, input 48, input 49, input 50, change 50 x3
+  9:40.00 27:40.65 44:41.96 59:43.12 75:43.81 90:44.23 106:44.46 123:44.58 138:44.62 347:44.96 363:45.00 542:45.62 558:46.96 574:48.08 589:48.81 604:49.23 621:49.46 638:49.58 653:49.62 862:49.96 878:50.00
+# kept: the page prevents the second of 2 notches, 300ms apart | field
+  ends 43 at row 43.00 x3 | back up to 0px
+  events input 41, input 42, input 43, PREVENTED true true, change 43 x3
+  9:40.00 25:40.31 53:41.00 60:41.56 74:41.92 90:42.13 107:42.25 128:42.67 139:42.94 156:43.00
+# kept: the page prevents the second of 2 notches, 700ms apart | field
+  ends 43 at row 43.00 x3 | back up to 0px
+  events input 41, input 42, input 43, change 43, PREVENTED true true x3
+  9:40.00 25:40.31 43:40.96 59:41.54 73:41.90 89:42.12 106:42.23 123:42.65 138:42.94 154:43.00
+# kept: the page prevents the second of 2 notches, 1200ms apart | field
+  ends 43 at row 43.00 x3 | back up to 0px
+  events input 41, input 42, input 43, change 43, PREVENTED true true x3
+  8:40.00 25:40.33 42:41.00 58:41.56 73:41.90 89:42.12 105:42.25 122:42.29 142:42.71 153:42.96 169:43.00
+# kept: the page prevents the second of 2 notches, 1700ms apart | field
+  ends 43 at row 43.00 x3 | back up to 0px
+  events input 41, input 42, input 43, change 43, PREVENTED true true x3
+  10:40.00 26:40.29 43:40.96 60:41.52 74:41.88 91:42.12 107:42.23 129:42.65 139:42.94 155:43.00
+# kept: the page prevents the second of 2 notches, 2500ms apart | field
+  ends 43 at row 43.00 x3 | back up to 0px
+  events input 41, input 42, input 43, change 43, PREVENTED true true x3
+  9:40.00 25:40.31 42:40.98 59:41.54 74:41.90 90:42.12 106:42.23 123:42.65 138:42.94 154:43.00
+# during: the zoom becomes 0.8 30ms after a notch | field
+  ends 5001 at row 5001.00, 5001 at row 5000.98 x2 | back up to 0px
+  events input 5001, change 5001 x3
+  8:5000.00 24:5000.33 41:5001.00
+# during: the zoom becomes 1.5 30ms after a notch | field
+  ends 5001 at row 5001.00 x3 | back up to 0px
+  events input 5001, change 5001 x3
+  9:5000.00 25:5000.31 42:5000.98 63:5001.00
+# during: the zoom becomes 0.8 60ms after a notch | field
+  ends 5003 at row 5002.98 x3 | back up to 0px
+  events input 5001, input 5002, input 5003, change 5003 x3
+  11:5000.00 28:5000.31 45:5000.96 61:5001.54 92:5002.04 120:5002.69 124:5002.90 140:5002.98
+# during: the zoom becomes 1.5 60ms after a notch | field
+  ends 5003 at row 5003.00 x3 | back up to 0px
+  events input 5001, input 5002, input 5003, change 5003 x3
+  9:5000.00 26:5000.31 43:5001.00 59:5001.54 90:5001.71 106:5002.15 126:5002.54 138:5002.77 154:5002.90 170:5002.96 186:5003.00
+# during: the zoom becomes 0.8 120ms after a notch | field
+  ends 5003 at row 5002.98 x3 | back up to 1px
+  events input 5001, input 5002, input 5003, change 5003 x3
+  9:5000.00 25:5000.33 43:5001.00 58:5001.56 73:5001.90 89:5002.12 106:5002.25 122:5002.29 138:5002.27 347:5002.98
+# during: the zoom becomes 1.5 120ms after a notch | field
+  ends 5003 at row 5003.00 x3 | back up to 0px
+  events input 5001, input 5002, input 5003, change 5003 x3
+  10:5000.00 26:5000.27 44:5000.94 59:5001.52 74:5001.88 90:5002.12 107:5002.23 125:5002.65 348:5003.00
+# during: the zoom becomes 0.8 200ms after a notch | field
+  ends 5003 at row 5003.00 x3 | back up to 0px
+  events input 5001, input 5002, input 5003, change 5003 x3
+  8:5000.00 26:5000.37 42:5000.98 58:5001.54 73:5001.90 89:5002.12 105:5002.23 122:5002.65 137:5002.94 153:5003.00
+# during: the zoom becomes 1.5 200ms after a notch | field
+  ends 5003 at row 5003.00 x3 | back up to 0px
+  events input 5001, input 5002, input 5003, change 5003 x3
+  9:5000.00 26:5000.31 45:5001.00 59:5001.56 74:5001.90 90:5002.12 106:5002.25 123:5002.29 142:5002.71 155:5002.96 171:5003.00
+# during: the zoom becomes 1.5 20ms after ArrowDown | field
+  ends 5001 at row 5001.00 x3 | back up to 0px
+  events input 5001, change 5001 x3
+  8:5000.02 26:5000.60 40:5000.62 249:5001.00
+# during: the zoom becomes 1.5 60ms after ArrowDown | field
+  ends 5001 at row 5001.00 x3 | back up to 0px
+  events input 5001, change 5001 x3
+  9:5000.08 27:5000.69 41:5000.94 57:5001.00
+# during: the zoom becomes 1.5 120ms after ArrowDown | field
+  ends 5001 at row 5001.00 x3 | back up to 0px
+  events input 5001, change 5001 x3
+  12:5000.17 31:5000.77 45:5000.96 62:5001.00
+# during: a transition to 1.5 of 400ms from 60ms after a notch | field
+  ends 5003 at row 5003.00 x3 | back up to 1px
+  events input 5001, input 5002, input 5003, change 5003 x3
+  7:5000.00 21:5000.19 42:5000.87 54:5001.46 79:5001.85 88:5002.10 104:5002.25 153:5002.23 199:5002.25 764:5003.00
+# during: the page writes the zoom in the first input of a notch | field
+  ends 5001 at row 5001.00 x2, 5002 at row 5002.00 | back up to 0px
+  events input 5001, change 5001 x2, input 5001, input 5002, change 5002
+  3:5000.00 19:5000.31 48:5001.00
+# write: 500 at 30ms after a notch, no zoom | field
+  ends 500 at row 500.00 x3 | back up to 0px
+  events input 41 x3
+  9:40.00 26:40.31 43:40.98 58:500.00
+# write: 500 at 60ms after a notch, no zoom | field
+  ends 500 at row 500.00 x3 | back up to 0px
+  events input 41, input 42 x3
+  9:40.00 26:40.33 43:40.98 59:41.54 80:500.00
+# write: 500 at 120ms after a notch, no zoom | field
+  ends 500 at row 500.00 x3 | back up to 0px
+  events input 41, input 42, input 43 x3
+  8:40.00 24:40.29 41:40.94 57:41.52 72:41.88 88:42.12 105:42.23 122:42.65 139:500.00
+# lines: deltaMode read first in a capture listener, one notch | field
+  ends 43 at row 43.00 x3 | back up to 0px
+  events deltaY 120 mode 0, input 41, input 42, input 43, change 43 x3
+  9:40.00 25:40.17 43:40.79 57:41.40 75:41.83 90:42.08 106:42.21 122:42.29 139:42.71 154:42.96 170:43.00
+
+# The page's zoom, one run of each
+# chromium 158.0.8127.18
+# page zoom: by Control and =, at rest | plain
+  ends at row 5000.00
+  devicePixelRatio 1 to 1.100000023841858
+# page zoom: by Control and =, 60ms after a notch | plain
+  ends at row 4547.55
+  devicePixelRatio 1 to 1.100000023841858
+# page zoom: by Control and =, 120ms after a notch | plain
+  ends at row 4547.55
+  devicePixelRatio 1 to 1.100000023841858
+# page zoom: by Control and =, 400ms after a notch | plain
+  ends at row 5002.31
+  devicePixelRatio 1 to 1.100000023841858
+# page zoom: by Control and =, at rest | field
+  ends 5000 at row 5000.00 | back up to 0px
+  events 
+  3:5000.00
+  devicePixelRatio 1 to 1.100000023841858
+# page zoom: by Control and =, 60ms after a notch | field
+  ends 4548 at row 4548.01 | back up to 23625px
+  events input 5001, input 4547, input 4548, change 4548
+  8:5000.04 24:5000.13 40:5000.31 59:5000.56 82:5000.84 99:4546.52 109:4546.82 126:4547.10 143:4547.31 160:4547.45 181:4547.53 192:4547.55 441:4547.64 458:4547.90 475:4547.97 492:4548.01
+  devicePixelRatio 1 to 1.100000023841858
+# page zoom: by Control and =, 120ms after a notch | field
+  ends 4548 at row 4548.01 | back up to 23637px
+  events input 5001, input 5002, input 4547, input 4548, change 4548
+  3:5000.04 25:5000.13 42:5000.31 60:5000.56 77:5000.85 93:5001.17 111:5001.50 134:5001.80 143:5002.01 164:4547.45 177:4547.53 193:4547.55 442:4547.64 459:4547.90 476:4547.97 495:4548.01
+  devicePixelRatio 1 to 1.100000023841858
+# page zoom: by Control and =, 400ms after a notch | field
+  ends 5003 at row 5003.01 | back up to 0px
+  events input 5001, input 5002, input 5003, change 5003
+  11:5000.04 33:5000.15 50:5000.33 68:5000.60 84:5000.92 100:5001.27 120:5001.62 135:5001.90 152:5002.12 169:5002.25 186:5002.31 216:5002.38 235:5002.75 252:5002.90 268:5002.96 285:5003.00 424:5003.01
+  devicePixelRatio 1 to 1.100000023841858
+# firefox 159.0
+# page zoom: by Control and =, at rest | plain
+  ends at row 5000.00
+  devicePixelRatio 1 to 1
+# page zoom: by Control and =, 60ms after a notch | plain
+  ends at row 5002.42
+  devicePixelRatio 1 to 1
+# page zoom: by Control and =, 120ms after a notch | plain
+  ends at row 5002.42
+  devicePixelRatio 1 to 1
+# page zoom: by Control and =, 400ms after a notch | plain
+  ends at row 5002.42
+  devicePixelRatio 1 to 1
+# page zoom: by Control and =, at rest | field
+  ends 5000 at row 5000.00 | back up to 0px
+  events 
+  7:5000.00
+  devicePixelRatio 1 to 1
+# page zoom: by Control and =, 60ms after a notch | field
+  ends 5003 at row 5003.00 | back up to 0px
+  events input 5001, input 5002, input 5003, change 5003
+  17:5000.07 50:5000.50 87:5000.79 102:5001.10 121:5001.69 136:5001.94 169:5002.29 204:5002.39 220:5002.42 238:5002.47 274:5002.52 287:5002.63 305:5002.69 322:5002.73 340:5002.78 372:5002.85 389:5002.87 407:5002.90 424:5002.92 457:5002.95 475:5002.96 526:5002.97 542:5002.98 577:5002.99 661:5003.00
+  devicePixelRatio 1 to 1
+# page zoom: by Control and =, 120ms after a notch | field
+  ends 5003 at row 5003.00 | back up to 0px
+  events input 5001, input 5002, input 5003, change 5003
+  4:5000.00 36:5000.09 56:5000.55 88:5000.85 105:5001.46 144:5001.74 156:5002.17 189:5002.32 206:5002.40 224:5002.42 241:5002.44 258:5002.47 278:5002.53 291:5002.58 309:5002.64 325:5002.74 359:5002.82 376:5002.85 393:5002.88 410:5002.90 427:5002.92 444:5002.93 461:5002.95 494:5002.96 528:5002.97 546:5002.98 563:5002.99 664:5003.00
+  devicePixelRatio 1 to 1
+# page zoom: by Control and =, 400ms after a notch | field
+  ends 5003 at row 5003.00 | back up to 0px
+  events input 5001, input 5002, input 5003, change 5003
+  4:5000.00 38:5000.11 57:5000.58 72:5000.88 89:5001.19 125:5001.77 158:5002.20 191:5002.33 208:5002.41 225:5002.42 241:5002.44 260:5002.52 293:5002.58 309:5002.69 343:5002.74 360:5002.82 377:5002.85 394:5002.88 428:5002.90 446:5002.92 462:5002.93 478:5002.95 496:5002.96 530:5002.97 548:5002.98 580:5002.99 666:5003.00
+  devicePixelRatio 1 to 1
+# chromium 158.0.8127.18
+## notches one after another under a zoom
+zoom series: 0.5, 3 notches 440ms apart | 5 runs | plain 360px=6.9 rows x5 | field goes 13 x5 | wrong place 0 | pause 251ms, over 100ms in 5 | back 56px | events 11 x4, 13
+## notches of which the page prevents some
+## a field that is disabled and enabled again
+## more ways to change a zoom
+## presses under more transforms
+## a listener of the page that reads deltaMode first
+# chromium 158.0.8127.18
+## notches one after another under a zoom
+zoom series: 0.5, 3 notches 440ms apart | 5 runs | plain 360px=6.9 rows x5 | field goes 13 x5 | wrong place 0 | pause 250ms, over 100ms in 5 | back 64px | events 11 x4, 13
+## notches of which the page prevents some
+## a field that is disabled and enabled again
+## more ways to change a zoom
+## presses under more transforms
+## a listener of the page that reads deltaMode first
+
+# Three notches, 12 runs of each
+# chromium 158.0.8127.18
+# three: zoom:0.5, 3 notches 440ms apart | field
+  ends 53 at row 53.00 x12 | back up to 64px
+  events input 41, input 42, input 43, input 42, input 43, input 44, input 45, input 48, input 45, input 46, input 47, input 53, change 53 x3, input 41, input 42, input 43, input 44, input 45, input 48, input 45, input 46, input 47, input 53, change 53 x7, input 41, input 42, input 43, input 44, input 45, input 48, input 45, input 46, input 47, input 48, input 53, change 53 x2
+  21:40.04 53:40.31 91:40.85 127:41.50 154:42.04 188:42.27 449:42.54 489:42.96 540:43.50 570:44.15 605:44.54 870:44.73 904:46.73 938:47.62 972:47.92 1004:48.00 1053:46.92 1088:47.04 1353:47.65 1388:50.77 1416:52.08 1449:52.65 1482:52.92 1516:53.00
+# three: no zoom, 3 notches 440ms apart | field
+  ends 49 at row 49.00 x12 | back up to 0px
+  events input 41, input 42, input 43, input 44, input 45, input 46, input 47, input 48, input 49, change 49 x12
+  3:40.04 42:40.31 78:40.87 110:41.52 143:42.04 178:42.29 226:42.75 263:42.96 457:43.04 493:43.35 526:43.94 559:44.62 597:45.12 627:45.31 676:45.75 709:45.96 888:46.04 925:46.31 959:46.87 995:47.52 1027:48.04 1060:48.29 1109:48.75 1143:48.96 1159:49.00
+/bin/bash: line 1: kill: (2051138) - No such process
+[exit 1]
