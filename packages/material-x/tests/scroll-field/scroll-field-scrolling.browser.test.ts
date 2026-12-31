@@ -1381,6 +1381,336 @@ describe('A number that the field puts in the middle by itself', () => {
   });
 });
 
+describe('A list that the page changes during a movement', () => {
+  /** Changes the list in each `input` and keeps the value. */
+  type Change = (field: ScrollField, count: number) => void;
+
+  const toLonger: Change = (field, count) => {
+    field.max = field.value + 50 + count;
+  };
+  const toOtherStart: Change = (field, count) => {
+    field.min = count % 2 ? 7 : 0;
+  };
+  const CHANGES = [
+    { name: 'highest number', change: toLonger },
+    { name: 'lowest number', change: toOtherStart },
+    {
+      name: 'repetition',
+      change: (field: ScrollField, count: number) => {
+        field.loop = count % 2 === 1;
+      },
+    },
+  ];
+
+  async function createChanging(
+    change?: Change,
+    attributes: Attributes = {},
+  ): Promise<ScrollField> {
+    const field = await createField({
+      value: '40',
+      max: '1000',
+      ...attributes,
+    });
+    let count = 0;
+    field.addEventListener('input', () => {
+      count += 1;
+      change?.(field, count);
+    });
+
+    return field;
+  }
+
+  it.each(CHANGES)(
+    'should give its change after a key when the page changes the $name',
+    async ({ change }) => {
+      const field = await createChanging(change);
+      const log = recordEvents(field);
+      field.focus();
+
+      await userEvent.keyboard('{ArrowDown}');
+      await whenRested(field);
+
+      expect({ middle: readMiddle(field), log }).toStrictEqual({
+        middle: { text: '41', offset: 0, fontSize: 57 },
+        log: ['input 41', 'change 41'],
+      });
+    },
+  );
+
+  it.each(CHANGES)(
+    'should go on with a scroll when the page changes the $name',
+    async ({ change }) => {
+      const field = await createChanging(change);
+      const log = recordEvents(field);
+      await whenFree();
+
+      await glide(getScroller(field), 13, 16);
+      await whenRested(field);
+
+      expect({ middle: readMiddle(field), log }).toStrictEqual({
+        middle: { text: '44', offset: 0, fontSize: 57 },
+        log: ['input 41', 'input 42', 'input 43', 'input 44', 'change 44'],
+      });
+    },
+  );
+
+  it('should go on by the new steps when the page changes the step', async () => {
+    const field = await createChanging(() => {
+      field.step = 0.5;
+    });
+    const log = recordEvents(field);
+    await whenFree();
+
+    await glide(getScroller(field), 13, 16);
+    await whenRested(field);
+
+    expect({ middle: readMiddle(field), log }).toStrictEqual({
+      middle: { text: '42.5', offset: 0, fontSize: 57 },
+      log: ['input 41', 'input 41.5', 'input 42', 'input 42.5', 'change 42.5'],
+    });
+  });
+
+  it.each(
+    [
+      { name: 'highest number', change: toLonger, count: 3, isRead: true },
+      // The scroll position moves with the first number. WebKit then ends its
+      // glide, and in Chromium a notch that comes right after it can go farther.
+      {
+        name: 'lowest number',
+        change: toOtherStart,
+        count: 1,
+        isRead: server.browser !== 'webkit',
+      },
+    ].filter(({ isRead }) => isRead),
+  )(
+    'should go as far with a wheel as without the page when it changes the $name',
+    { tags: ['playwright'] },
+    async ({ change, count }) => {
+      const plain = await createChanging();
+      await turnWheel(plain, NOTCH, count, 20);
+      const { value } = plain;
+      plain.remove();
+      const field = await createChanging(change);
+      const log = recordEvents(field);
+
+      await turnWheel(field, NOTCH, count, 20);
+
+      // More than the first change of the list.
+      expect(value).toBeGreaterThan(41);
+      expect({
+        middle: readMiddle(field),
+        changes: countChanges(log),
+        last: log.at(-1),
+      }).toStrictEqual({
+        middle: { text: String(value), offset: 0, fontSize: 57 },
+        changes: 1,
+        last: `change ${value}`,
+      });
+    },
+  );
+
+  it.runIf(hasTouch)(
+    'should not end a fling when the page changes the highest number',
+    async () => {
+      document.body.style.paddingBlockStart = '300px';
+      onTestFinished(() => {
+        document.body.style.paddingBlockStart = '';
+      });
+      const field = await createChanging(toLonger, {
+        value: '1000',
+        max: '2000',
+      });
+      const log = recordEvents(field);
+
+      await swipe(field, -200, 30);
+      await whenRested(field);
+
+      // The finger alone goes 4 numbers.
+      expect(field.value).toBeGreaterThan(1030);
+      expect({
+        middle: readMiddle(field).text,
+        changes: countChanges(log),
+        last: log.at(-1),
+      }).toStrictEqual({
+        middle: String(field.value),
+        changes: 1,
+        last: `change ${field.value}`,
+      });
+    },
+  );
+
+  it.each([
+    {
+      name: 'a scroll',
+      move: async (field: ScrollField) => {
+        await whenFree();
+        await glide(getScroller(field), 13, 20);
+      },
+    },
+    {
+      name: 'a wheel',
+      move: async (field: ScrollField) => {
+        await turnWheel(field, NOTCH, 3, 20);
+      },
+    },
+  ])(
+    'should end $name on the number that the new list gives, with no event for it',
+    { tags: ['playwright'] },
+    async ({ move }) => {
+      const field = await createField({ value: '40' });
+      const log = recordEvents(field);
+      field.addEventListener('input', () => {
+        if (field.value >= 43) {
+          field.max = 41;
+          log.push('shorter');
+        }
+      });
+
+      await move(field);
+      await whenRested(field);
+
+      expect({
+        middle: readMiddle(field),
+        value: field.value,
+        last: log.at(-1),
+        changes: countChanges(log),
+      }).toStrictEqual({
+        middle: { text: '41', offset: 0, fontSize: 57 },
+        value: 41,
+        last: 'shorter',
+        changes: 0,
+      });
+    },
+  );
+
+  it('should go on with its own way when the page changes the lowest number during it', async () => {
+    const field = await createField({ value: '40' });
+    await whenFree();
+    field.focus();
+    await userEvent.keyboard('{ArrowDown}');
+    const spy = vi.spyOn(getScroller(field), 'scrollTo');
+
+    field.min = 7;
+
+    expect(spy).toHaveBeenLastCalledWith({
+      top: 34 * ROW,
+      behavior: 'smooth',
+    });
+  });
+
+  it('should not move on its own way when the page changes the highest number during it', async () => {
+    const field = await createField({ value: '40' });
+    await whenFree();
+    field.focus();
+    await userEvent.keyboard('{ArrowDown}');
+    const spy = vi.spyOn(getScroller(field), 'scrollTo');
+
+    field.max = 90;
+
+    expect(spy).not.toHaveBeenCalled();
+  });
+
+  it('should go one number after a small step when the page changes the lowest number after it', async () => {
+    const field = await createField({ value: '40' });
+    const log = recordEvents(field);
+    const scroller = getScroller(field);
+    await whenFree();
+    scroller.dispatchEvent(new WheelEvent('wheel', { deltaY: 3 }));
+    scroller.scrollBy({ top: 3, behavior: 'instant' });
+
+    field.min = 7;
+    await whenRested(field);
+
+    expect({ middle: readMiddle(field), log }).toStrictEqual({
+      middle: { text: '41', offset: 0, fontSize: 57 },
+      log: ['input 41', 'change 41'],
+    });
+  });
+
+  it('should not take its own move to the new places for a step of the wheel', async () => {
+    const field = await createField({ value: '40' });
+    const scroller = getScroller(field);
+    await whenFree();
+    field.focus();
+    await userEvent.keyboard('{ArrowDown}');
+    // A notch during the field's own way, which ends that way when it leaps.
+    scroller.dispatchEvent(new WheelEvent('wheel', { deltaY: NOTCH }));
+    const spy = vi.spyOn(scroller, 'scrollTo');
+
+    field.min = 7;
+    await nextFrame();
+    await nextFrame();
+
+    expect(spy).toHaveBeenCalledOnce();
+  });
+
+  it('should stay on its number near the end when the page takes the first ones away', async () => {
+    const field = await createChanging(
+      () => {
+        field.min = 10;
+      },
+      { value: '95', max: '100' },
+    );
+    const log = recordEvents(field);
+    await whenFree();
+
+    await glide(getScroller(field), 13, 8);
+    await whenRested(field);
+
+    expect({ middle: readMiddle(field), log }).toStrictEqual({
+      middle: { text: '97', offset: 0, fontSize: 57 },
+      log: ['input 96', 'input 97', 'change 97'],
+    });
+  });
+
+  it('should go as far with a notch right after the page changed the lowest number at rest', async () => {
+    const field = await createField({ value: '40' });
+    const scroller = getScroller(field);
+    await whenFree();
+
+    field.min = 1;
+    await nextFrame();
+    scroller.dispatchEvent(new WheelEvent('wheel', { deltaY: NOTCH }));
+
+    // A glide that slows down at the place that the notch asks for.
+    for (const way of [70, 46, 4]) {
+      // oxlint-disable-next-line no-await-in-loop -- each step follows the last
+      await glide(scroller, way, 1);
+    }
+
+    await whenRested(field);
+
+    expect(readMiddle(field).text).toBe('43');
+  });
+
+  it('should still give the change of a field that the page disables too', async () => {
+    const field = await createChanging((changing) => {
+      changing.disabled = true;
+      changing.max = 90;
+    });
+    const log = recordEvents(field);
+    await whenFree();
+
+    await glide(getScroller(field), 13, 8);
+    await whenRested(field);
+
+    expect({ middle: readMiddle(field).text, log }).toStrictEqual({
+      middle: '41',
+      log: ['input 41', 'change 41'],
+    });
+  });
+
+  it('should draw the last number above the first one when a list at rest begins to repeat', async () => {
+    const field = await createField({ max: '59' });
+    await whenFree();
+
+    field.loop = true;
+    await whenRested(field);
+
+    expect(readShown(field)).toStrictEqual(['59', '0', '1']);
+  });
+});
+
 describe('The glide of a notch', () => {
   /**
    * Stands in for the browser's scrolling: the test alone gives the wheel's

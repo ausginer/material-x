@@ -20,8 +20,13 @@ export type ScrollingCallbacks = Readonly<{
 }>;
 
 export type Scrolling = Readonly<{
-  /** Draws a choice that isn't the user's scrolling. Reports nothing. */
-  show(rows: Rows, index: number): void;
+  /**
+   * Draws a choice that isn't the user's scrolling. Reports nothing.
+   *
+   * @param isKept - Whether the choice is the same one as before, in another
+   *   list. The user's movement then goes on, and otherwise it ends.
+   */
+  show(rows: Rows, index: number, isKept: boolean): void;
   /** Goes `delta` rows further for the user, up to the end of the list. */
   move(delta: number): void;
   /** Goes to the row at `index` for the user. */
@@ -129,8 +134,10 @@ export function useScrolling(
   // How many places there are, and the index that the first one has.
   let places = 1;
   let base = 0;
-  // The place in the middle, and the one where the last movement ended.
+  // The place in the middle, the one of the chosen row, which is ahead of it on
+  // the field's own way, and the one where the last movement ended.
   let middle = 0;
+  let chosen = 0;
   let rested = 0;
   // The place that the field scrolls to by itself, or null while a scroll is
   // the user's, and how near to it the scroll position has come.
@@ -192,7 +199,18 @@ export function useScrolling(
     scroller.scrollTo({ top: place * rowHeight(), behavior });
   };
 
-  const take = (next: number) => {
+  /** Scrolls to the place that the field goes to by itself, if there is one. */
+  const goOnOwnWay = () => {
+    if (destination !== null) {
+      scrollTo(destination, REDUCED_MOTION.matches ? 'instant' : 'smooth');
+    }
+  };
+
+  /** Chooses the row at a place for the user. */
+  const take = (at: number) => {
+    const next = indexAt(at);
+    chosen = at;
+
     if (next !== index) {
       index = next;
       isMoved = true;
@@ -207,17 +225,18 @@ export function useScrolling(
   };
 
   /**
-   * Draws the rows around the one at an index, whose place is as far from both
-   * ends of the container as the list allows. It needs no box, so a field that
-   * is prerendered in a hidden part of a page has its rows too.
+   * Draws the rows around the one at an index, whose place is as near to
+   * `wanted` as the list allows. Without it, that is as far from both ends of
+   * the container. It needs no box, so a field that is prerendered in a hidden
+   * part of a page has its rows too.
    */
-  const lay = (at: number) => {
-    const half = MAX_PLACES / 2;
+  const lay = (at: number, wanted = MAX_PLACES / 2) => {
     places = rows.isLooping ? MAX_PLACES : Math.min(rows.count, MAX_PLACES);
     base = rows.isLooping
-      ? at - half
-      : clamp(at - half, 0, rows.count - places);
+      ? at - wanted
+      : clamp(at - wanted, 0, rows.count - places);
     middle = at - base;
+    chosen = middle;
 
     scroller.style.setProperty('--_places', String(places));
     scroller.style.setProperty('--_middle', String(middle));
@@ -287,11 +306,43 @@ export function useScrolling(
     }
   };
 
+  /**
+   * Draws another list, in which `index` is the chosen row, around the place
+   * that the scrolling has reached, and lets the scrolling go on. When the
+   * list's start has moved, the scroll position moves with it.
+   */
+  const relay = (wanted?: number) => {
+    // Read before the container has another height, which can move it.
+    const position = scroller.scrollTop;
+    const ahead = chosen - middle;
+    const reached = middle;
+    lay(index - ahead, wanted);
+    chosen = middle + ahead;
+    const shift = middle - reached;
+
+    if (shift) {
+      const way = shift * rowHeight();
+      top += way;
+      turn &&= {
+        ...turn,
+        start: turn.start + shift,
+        asked: turn.asked + way,
+      };
+      step = undefined;
+      scroller.scrollTo({ top: position + way, behavior: 'instant' });
+
+      if (destination !== null) {
+        destination = chosen;
+        goOnOwnWay();
+      }
+    }
+  };
+
   /** Scrolls to a place and chooses its row. */
   const travel = (next: number) => {
     if (hold === 'until-rest') {
       // The older scroll would take a smooth one along.
-      take(indexAt(next));
+      take(next);
       present();
       return;
     }
@@ -301,13 +352,12 @@ export function useScrolling(
     nearest = distanceTo(next);
     turn = undefined;
     step = undefined;
-    take(indexAt(next));
+    take(next);
 
-    // A listener can write another choice, which the field then shows.
-    if (destination === next) {
-      wait();
-      scrollTo(next, REDUCED_MOTION.matches ? 'instant' : 'smooth');
-    }
+    // A listener can write another choice, which ends this way, or another
+    // list, in which the row can have another place.
+    wait();
+    goOnOwnWay();
   };
   /** Whether the last step asked for a row or more, as a notch does. */
   const isNotch = ({ delta }: Turn) => Math.abs(delta) >= rowHeight();
@@ -504,7 +554,7 @@ export function useScrolling(
       scroller.scrollTo({ top, behavior: 'instant' });
     }
 
-    take(indexAt(middle));
+    take(middle);
 
     // The glide slows down, or has reached its place, also with a large step
     // when the frames are late. The field goes on without a stop.
@@ -660,19 +710,26 @@ export function useScrolling(
   });
 
   return {
-    show(nextRows, nextIndex) {
+    show(nextRows, nextIndex, isKept) {
       // A page may write back the choice that it was just told, which must not
       // stop the scrolling.
-      if (nextIndex !== index || nextRows !== rows) {
-        rows = nextRows;
-        index = nextIndex;
-        isMoved = false;
+      if (nextIndex === index && nextRows === rows) {
+        return;
+      }
 
-        if (isPlaced) {
-          present();
-        } else {
-          lay(index);
-        }
+      const isGoingOn = isKept && isPlaced && !followZoom() && !hold;
+      // A list that begins or ends to loop has other places.
+      const wanted = nextRows.isLooping === rows.isLooping ? middle : undefined;
+      rows = nextRows;
+      index = nextIndex;
+      isMoved &&= isKept;
+
+      if (isGoingOn) {
+        relay(wanted);
+      } else if (isPlaced) {
+        present();
+      } else {
+        lay(index);
       }
     },
     move(delta) {
