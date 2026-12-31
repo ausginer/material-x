@@ -1,6 +1,6 @@
 # The site's pages fit a small phone with enlarged text: plan
 
-**Written 2026-12-31 by the architect, on `repo/enlarged-text-1`,** from `main` at `e12dc14bc`, for [#1339](https://github.com/ausginer/material-x/issues/1339). The decision is [`repo:RD-292`](../decisions/RD-292.md). An implementer takes the plan. Size: medium.
+**Written 2026-12-31 by the architect, on `repo/enlarged-text-1`,** from `main` at `e12dc14bc`, for [#1339](https://github.com/ausginer/material-x/issues/1339). The decision is [`repo:RD-292`](../decisions/RD-292.md). An implementer takes the plan. Size: medium. The owner's question, about smaller titles on phones, is in the decision, and the unit doesn't wait for it.
 
 ## What a visitor sees
 
@@ -48,21 +48,11 @@ Seven pages show every cause. The amounts are how much wider the page is than it
 
 A component page shows one section at a time. The headings of the token sets and the notes are in sections that are closed at first, so a row must open them. #1339's first reading missed them for that reason.
 
-## Witnesses
+## The rows
 
-The rows go in a file of their own in `packages/site/tests/rows/`. _The seven pages_ are Home, `components/`, `components/navigation-bar/`, `components/buttons/`, `spec/components/buttons/`, `get-started/` and `/roadmap/`. Each reading of the seven took 14 to 22 seconds in one engine, with the start of the browser, so the rows don't open the other 111. The readings of all 118 below are the review's to repeat, once.
+The witnesses are in [#1339](https://github.com/ausginer/material-x/issues/1339), and their numbers here are its own. The rows go in a file of their own in `packages/site/tests/rows/`.
 
-| # | Property of `RD-292` | Witness | Mutation that fails it |
-| --- | --- | --- | --- |
-| 1 | 1, a narrow window | The seven pages at 240px, each section of a component page open: the document isn't wider than the window | Each repair of the table above with a figure at 240px, taken away in turn |
-| 2 | 1, enlarged text | The same at 320px, in the emulation of a phone with `text-size-adjust` at 200%. Chromium alone, because only its emulation enlarges text | Each repair with a figure in the last column, taken away in turn |
-| 3 | 1, what a visitor opens | In both cases, the palette's popover, the _Markdown_ view and the lists of pages and of components, open: the document isn't wider than the window, and nothing in the popover is wider than it | The variants' group without its scroll area. The swatches' row without wrapping |
-| 4 | 2, buttons | In both cases, on the seven pages: each button's label is inside its button, and no two buttons overlap | The cap on the button's height kept while the label wraps |
-| 5 | 2, no clipping | In both cases, `main`, its sections and its cards don't clip a part that is wider than they are. A row of choices and a table may scroll | `overflow-x: hidden` on `main`, in place of the repairs |
-| 6 | 2, rows of choices | At 240px, the switch and the variants are one line. Scrolled to the end, each shows the last choice's focus indicator whole | The scroll area without room for the indicator |
-| 7 | 1 and 3, the root's font size | Home at 320px and 440px with the root at 150% and at 200%: the document fits, and each word of the title is on one line | The title's ceiling taken away. With `overflow-wrap` alone, the page fits and a word is divided |
-| 8 | 4 | At 320px, with the text at its own size, each word of the title of Navigation bar is whole | The title without the room that the fourth trap names |
-| 9 | 4 | The implementer's reading, repeated by the review, and no row: each box and each line of text of the seven pages at 320, 360, 412, 599, 600, 840, 1200 and 1440px, and of all 118 at 320px, is as in a build of the unit's base ([probe](probes/own-size.ts.txt)) | – |
+**They open seven pages,** and not all 118: Home, `components/`, `components/navigation-bar/`, `components/buttons/`, `spec/components/buttons/`, `get-started/` and `/roadmap/`. Each reading of the seven took 14 to 22 seconds in one engine, with the start of the browser. A reading of all 118 took 4 minutes, so it is the implementer's and the review's, once each. The probe for witness 9 is [`own-size.ts`](probes/own-size.ts.txt).
 
 For witness 9, compare boxes and lines, and not pictures: full-page pictures of one unchanged page differ from one another in some runs. Boxes alone miss a title whose word is divided and which has as many lines as before. A difference of a few pixels in a box that paints nothing isn't a change. The [trial](checks/own-size.txt) changes no line of text, and only such boxes of the component pages at 320px.
 
@@ -107,10 +97,6 @@ For witness 9, compare boxes and lines, and not pictures: full-page pictures of 
 6. The decision's status sentence, once the pull request has its number.
 
 The unit has a feature proof, because scrolling and line breaking are the engines' own.
-
-## Question for the owner
-
-- **Q1. Should the titles of the component pages, Components, Roadmap and API reference be smaller on phones?** Their font size is 57px there, and 45px on Components and API reference. The spec pages have 32px. Today's sizes divide _Navigation_, _Components_ and _Roadmap_ in a 240px window, and in a 320px one with the text at 130%. With 32px, every title read is whole in both, and with the text at 200% in a 390px window only _Components_ is divided ([readings](checks/titles.txt)). The architect recommends 32px under 600px, as on the spec pages, as a small change of its own. It changes the look at the text's own size, so this unit doesn't do it, and doesn't wait for the answer.
 
 ## Not read
 
