@@ -1,0 +1,51 @@
+import { mkdir, mkdtemp, writeFile, rm } from 'node:fs/promises';
+import { dirname, join } from 'node:path';
+import { checkJSDocExamples } from '<repository>/.scripts/checks/jsdoc-examples.ts';
+const S = 'export class Spring {\n  to(target: number): void {}\n}\n';
+const C = S.replace('export ','');
+const doc=(b,d=S)=>'/**\n * T.\n'+b.split('\n').map(l=>' * '+l).join('\n')+'\n */\n'+d;
+const f=(l,c)=>'```'+l+'\n'+c+'\n```';
+const A='packages/a/src/a.ts',B='packages/a/src/b.ts',CC='packages/a/src/c.ts';
+const use=f('ts','new Spring().to(1);\nnew Spring().too(1);');
+const cases={
+ js2: {[A]: doc(f('js given a: Spring, b: Spring, c: HTMLDialogElement','a.too(1);\nb.too(1);\nc.showModl();'))},
+ ts2: {[A]: doc(f('ts given a: Spring, b: Spring, c: HTMLDialogElement','a.too(1);\nb.too(1);\nc.showModl();'))},
+ js2badType: {[A]: doc(f('js given a: Spring, b: Sprng','b.to(1);'))},
+ js2noType: {[A]: doc(f('js given a: Spring, b','b.to(1);'))},
+ jsMiddleNoType: {[A]: doc(f('js given a: Spring, b, c: Spring','c.to(1);'))},
+ jsCommaTypes: {[A]: doc(f('js given a: { x: number, y: Map<string, Spring> }, b: (q: string, n?: number) => Spring, c: [Spring, number]',"a.y.get('k').too(1);\nb('a', 2).too(1);\nb(1);\nc[0].too(1);\nc[1].foo;"))},
+ jsUnion: {[A]: doc(f("js given a: 'x' | 'y', b: Spring | null, c: readonly Spring[]","if (a === 'z') {}\nb.to(1);\nc.push(1);"))},
+ jsRight: {[A]: doc(f('js given a: Spring, b: Spring, c: HTMLDialogElement','a.to(1);\nb.to(1);\nc.showModal();'))},
+ jsRedeclares: {[A]: doc(f('js given a: Spring, b: Spring','const b = 1;'))},
+ jsReassign: {[A]: doc(f('js given a: Spring, b: Spring','a = b;'))},
+ jsNoLeak: {[A]: doc(f('js given a: Spring, b: Spring','a.to(1);')+'\n'+f('js','b.to(1);'))},
+ jsJSDocInCode: {[A]: doc(f('js given a: Spring, b: Spring','const c = b; c.too(1);'))},
+ aliasDefault: {[A]: doc(use,C+'export { Spring as default };\n')},
+ aliasBoth: {[A]: doc(use,S+'export { Spring as default };\n')},
+ assignDefault: {[A]: doc(use,C+'export default Spring;\n')},
+ assignBoth: {[A]: doc(use,S+'export default Spring;\n')},
+ inlineDefault: {[A]: doc(use,S.replace('export','export default'))},
+ reexport: {[B]:S.replace('export','export default'),[A]: doc(use,"export { default } from './b.ts';\n")},
+ reexportNamed: {[B]:S,[A]: doc(use,"export { Spring as default } from './b.ts';\n")},
+ reexportChain: {[CC]:S.replace('export','export default'),[B]:"export { default } from './c.ts';\n",[A]: doc(use,"export { default } from './b.ts';\n")},
+ reexportBoth: {[B]:S.replace('export','export default'),[A]: doc(use,"export { default, default as Spring } from './b.ts';\n")},
+ typeDefault: {[A]: doc(f('ts given s: Spring','s.to(1);\ns.too(1);'),C+'export type { Spring as default };\n')},
+ anon: {[A]: doc(f('ts','1;'),'export default class {}\n')},
+ reexportAnon: {[B]:'export default 1;\n',[A]: doc(f('ts','1;'),"export { default } from './b.ts';\n")},
+ nsDefault: {[B]:S,[A]: doc(f('ts','1;'),"export * as default from './b.ts';\n")},
+ constDefault: {[A]: doc(f('ts','spring.toFixed();\nspring.tooo();'),'const spring: number = 1;\nexport { spring as default };\n')},
+ fnDefault: {[A]: doc(f('ts','spring().toFixed();\nspring().tooo();'),'function spring(): number { return 1; }\nexport { spring as default };\n')},
+ unresolved: {[A]: doc(f('ts','1;'),"export { default } from './gone.ts';\n")},
+ renamedImport: {[B]:S,[A]: doc(use,"import { Spring as Q } from './b.ts';\nexport { Q as default };\n")},
+ renamedImportQ: {[B]:S,[A]: doc(f('ts','new Q().to(1);'),"import { Spring as Q } from './b.ts';\nexport { Q as default };\n")},
+ defaultImported: {[B]:'export default class { to(n: number): void {} }\n',[A]: doc(use,"import Spring from './b.ts';\nexport { Spring as default };\n")},
+ clash: {[B]:S,[A]: doc(f('ts','new Spring().other();'),"export class Spring { other(): void {} }\nexport { Spring as default } from './b.ts';\n")},
+ ownDefault: {[A]: doc(f('ts',"import Spring from './a.ts';\nnew Spring().to(1);"),C+'export { Spring as default };\n')},
+ jsDefault: {[A]: doc(f('js given n: number, a: Spring','a.too(1);'),C+'export { Spring as default };\n')},
+};
+for (const [n,files] of Object.entries(cases)) {
+ const root=await mkdtemp('<scratch>/fx/r-');
+ for (const [p,t] of Object.entries(files)) { await mkdir(dirname(join(root,p)),{recursive:true}); await writeFile(join(root,p),t); }
+ let r; try { r=(await checkJSDocExamples(root)).map(e=>e.path.split('/').pop()+':'+e.line+' '+e.message.slice(0,140)); } catch(e){ r='THROWS '+e; }
+ console.log(n, JSON.stringify(r)); await rm(root,{recursive:true});
+}

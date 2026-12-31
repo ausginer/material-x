@@ -167,17 +167,29 @@ release-check NAME:
 # check builds material-x, whose declarations it reads. The next line
 # writes the manifest, which `.storybook/docs/` imports. A missing input fails
 # the check with TS2307.
+#
+# The examples in the packages' JSDoc are checked last (`repo:RD-286`), because
+# they read the same builds.
 typecheck:
     nx run-many -t typecheck --projects=box-quad,core,tproc,drag,vite-custom-element-assets,vite-traits-plugin,macros,size-limit-preset-rolldown,mutator,oxlint-plugin,material-x,site --skipNxCache
     nx run @ydinjs/material-x:build:cem --skipNxCache
     tsrs -p tsconfig.json --noEmit
+    node .scripts/checks/jsdoc-examples.ts
+
+# Type-check the examples in the packages' JSDoc (`repo:RD-286`). It builds the
+# packages that their sources import first: `_package-builds` says why. A
+# package's own `typecheck` doesn't read the examples.
+jsdoc-examples: _package-builds
+    node .scripts/checks/jsdoc-examples.ts
 
 # Type-check every built declaration file as a consumer reads it: with
 # `skipLibCheck` off and no ambient `types` (`repo:RF-51`). It builds every
-# package that writes declarations first, because it reads their builds.
+# package that writes declarations first, because it reads their builds. Then
+# check that no comment of theirs names a decision or an issue (`repo:RD-286`).
 typecheck-declarations:
     nx run-many -t build --projects=box-quad,core,drag,material-x,size-limit-preset-rolldown,tproc,vite-custom-element-assets,vite-traits-plugin,macros --skipNxCache
     tsc -p tsconfig.declarations.json
+    node .scripts/checks/declaration-comments.ts
 
 # ---------------------------------------------------------------------------
 # Formatting

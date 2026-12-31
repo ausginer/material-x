@@ -9,7 +9,24 @@
  * export default {
  *   runs: [{ dir: 'packages/app', tests: ['tests/list'] }],
  *   engines: ['chromium'],
- *   mutations: [...],
+ *   mutations: [
+ *     {
+ *       name: 'the next item is the same item',
+ *       group: 'mechanism',
+ *       edits: [
+ *         {
+ *           file: 'packages/app/src/list.ts',
+ *           text: 'index + 1',
+ *           replacement: 'index',
+ *         },
+ *       ],
+ *       expect: {
+ *         fails: [
+ *           { file: 'packages/app/tests/list.test.ts', row: 'should move down' },
+ *         ],
+ *       },
+ *     },
+ *   ],
  * } satisfies MutationFile;
  * ```
  *

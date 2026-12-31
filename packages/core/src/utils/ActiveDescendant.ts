@@ -39,6 +39,9 @@ export class ActiveDescendant<T extends HTMLElement> {
   #active: T | null = null;
 
   /**
+   * Makes a controller with no active item. {@link ActiveDescendant} says what
+   * it does with the active item, and what the caller decides.
+   *
    * @param owner - The focused element, or its `ElementInternals`, that has the
    *   active item as its active descendant.
    * @param container - The scroll container of the items.
