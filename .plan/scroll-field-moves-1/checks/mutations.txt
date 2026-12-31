@@ -1,0 +1,31 @@
+Each mutation was read while the unit was written, before its last change of the source, which took one line out (see the end).
+#1291's are of 78ff69c33, and #1271's are of the code that 81452f59b has, but for that line. They ran in Chromium, with the part of
+scroll-field-scrolling.browser.test.ts that is named. "Fails" has the rows that fail with it.
+
+#1291, rows "A finger", at 78ff69c33
+  setDisabled forgets the finger again (the code before)
+    Fails: should stay under it while it rests after the page disables the field and enables it again, and give one change
+  a finger's move doesn't end the hold while a change is owed (the issue's mutation)
+    Fails: the same row
+  the finger also holds the change of a disabled field back
+    Fails: should not hold the change back while it stays down; ... while it moves on
+  a finger that leaves a disabled field counts as down
+    Fails: should go to its number after a finger that left while the field was disabled
+
+#1271, rows "A list that the page changes"
+  the change that is owed is forgotten: 10 rows fail, a key, a scroll, a wheel, a fling and the disabled field among them
+  the movement ends at a changed list: 9 rows fail, a scroll, a wheel, a fling and the step among them
+  the value of a shorter list counts as the user's (in scroll-field.ts)
+    Fails: should end a scroll / a wheel on the number that the new list gives, with no event for it, and 3 rows of a page's write
+  the chosen row is taken for the one in the middle
+    Fails: should not move on its own way when the page changes the highest number during it
+  a list that begins to repeat keeps its places
+    Fails: should draw the last number above the first one when a list at rest begins to repeat
+  the turn of the wheel doesn't move with the first number
+    Fails: should go one number after a small step when the page changes the lowest number after it
+  the scroll position is read after the new list is drawn
+    Fails: should stay on its number near the end when the page takes the first ones away; should go on with a scroll (repetition)
+  the position of the last scroll event doesn't move with the first number
+    Fails: should not take its own move to the new places for a step of the wheel
+
+One line had no effect that a row could show, the move of the place where the last movement ended. It is not in the code.
