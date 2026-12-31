@@ -1,0 +1,30 @@
+import { readFile, writeFile } from 'node:fs/promises';
+import { spawnSync } from 'node:child_process';
+const W='<worktree>', S='<scratch>';
+const css=W+'/packages/site/dist/_astro/index.BBo7LD3N.css';
+const good=await readFile(css,'utf8');
+const swap=(t,a,b)=>{if(t.split(a).length!==2)throw new Error('not once: '+a);return t.replace(a,()=>b)};
+const L='font-weight:var(--md-sys-typescale-label-large-weight);flex-basis:100%}', L0='font-weight:var(--md-sys-typescale-label-large-weight)}';
+const SEEDS='.recolor .seeds{flex-basis:100%}', WIDE='.recolor-label{flex-basis:auto}.recolor .selection{margin-inline-start:auto}';
+const NEST=['gap:12px 24px;display:flex}}.recolor:not(','gap:12px 24px;display:flex}& .selection{margin-inline-start:auto}}.recolor:not('];
+const M={
+ good:(t)=>t,
+ old:(t)=>swap(swap(swap(swap(t,L,L0),SEEDS,'.recolor .selection{margin-inline-start:0}'),WIDE,''),...NEST),
+ 'no-label-line':(t)=>swap(t,L,L0),
+ 'end-margin-always':(t)=>swap(t,...NEST),
+ 'no-swatch-line':(t)=>swap(t,SEEDS,''),
+ 'label-always-alone':(t)=>swap(t,'.recolor-label{flex-basis:auto}',''),
+ 'no-end-margin':(t)=>swap(t,'.recolor .selection{margin-inline-start:auto}',''),
+ 'wide-from-1100':(t)=>swap(swap(t,WIDE,''),'@media (width>=1200px){','@media (width>=1100px){'+WIDE+'}@media (width>=1200px){'),
+ 'swatch-line-always':(t)=>swap(swap(t,SEEDS,''),L,L+SEEDS),
+ 'centered-lines':(t)=>swap(t,L,L+'@media (width<1200px){.recolor .controls{justify-content:center}}'),
+};
+const mem=()=>JSON.parse(spawnSync('.scripts/coordinator.sh',['status','memory'],{cwd:W,encoding:'utf8'}).stdout).memory.anon;
+const wait=async()=>{while(mem()>=11000)await new Promise(r=>setTimeout(r,15000))};
+const run=async(engine,file,t)=>{await wait();const o=spawnSync('aube',['exec','--','vitest','run','-c',S+'/rows.config.ts',file,'-t',t,'--maxWorkers=1','--reporter=verbose'],{cwd:W+'/packages/site',encoding:'utf8',env:{...process.env,MX_TEST_ENGINES:engine},maxBuffer:1<<28});return o.stdout+o.stderr};
+const sum=(out)=>{const ok=(out.match(/^ *✓ /gm)||[]).length;const bad=[...new Set([...out.matchAll(/^ *× .*? > (?!.* > )(.*?)(?: \d+ms)?$/gm)].map(m=>m[1].replace(/should have the label alone.*at /,'LABEL ').replace(/should have the color's text at the start.*at /,'TEXT ').replace(/should be on one line.*at /,'ONE ').replace(/should never have more lines.*/,'COUNT').replace(/, /g,' ')))];return ok+' pass; fail: '+(bad.join(', ')||'none')};
+try{
+ if(process.argv[2]==='pk12'){
+  for(let i=1;i<=10;i++)for(const m of ['good','old']){await writeFile(css,M[m](good));const o=await run('chromium','tests/rows/picker.node.test.ts','another tab stores its own while Home loads');const ms=[...o.matchAll(/^ *[✓×] .* (\d+)ms$/gm)].map(x=>x[1]);console.log('pk12',m,i,sum(o),'ms',ms.join(' '))}
+ }else for(const e of ['chromium','firefox','webkit'])for(const m of Object.keys(M)){await writeFile(css,M[m](good));const o=await run(e,'tests/rows/home.node.test.ts','#1278');const s=sum(o);console.log(m,e,s);if(s.startsWith('0 pass'))console.log(o.slice(-1500))}
+}finally{await writeFile(css,good)}

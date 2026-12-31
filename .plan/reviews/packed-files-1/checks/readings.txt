@@ -1,0 +1,182 @@
+Readings of the feature proof of #1307 at 49a72926d, 2026-12-30.
+$W is a scratch worktree at that commit, built by build-and-pack.sh; $P is the probes directory; $S is a scratch directory.
+$S/head holds the nine tarballs of the head, $S/base the two packed from the same build with the manifests of cef71505a.
+node v26.13.1, npm 11.20.0.
+
+## 1. The head's nine tarballs, read without the release check
+
+$ node $P/packed-imports.mjs $S/head/*.tgz
+{"tarball":"size-limit-preset-rolldown-0.1.0.tgz","files":4,"kinds":{".js":1,".json":1,".js.map":1,".d.ts":1},"modules":2,"forms":{},"missing":0,"importers":0,"importersJs":0,"missingModules":0,"sample":[]}
+{"tarball":"ydinjs-box-quad-1.0.0.tgz","files":7,"kinds":{"LICENSE":1,".js":1,".json":1,".js.map":1,".md":2,".d.ts":1},"modules":2,"forms":{},"missing":0,"importers":0,"importersJs":0,"missingModules":0,"sample":[]}
+{"tarball":"ydinjs-core-0.1.0.tgz","files":105,"kinds":{"LICENSE":1,".js":34,".json":1,".js.map":34,".md":1,".d.ts":34},"modules":68,"forms":{"from":80},"missing":0,"importers":0,"importersJs":0,"missingModules":0,"sample":[]}
+{"tarball":"ydinjs-drag-0.1.0.tgz","files":93,"kinds":{"LICENSE":1,".js":32,".json":1,".js.map":29,".md":1,".d.ts":29},"modules":61,"forms":{"from":75,"bare":11},"missing":0,"importers":0,"importersJs":0,"missingModules":0,"sample":[]}
+{"tarball":"ydinjs-macros-0.0.0.tgz","files":17,"kinds":{".js":5,".json":1,".js.map":4,".md":1,".d.ts":6},"modules":11,"forms":{"from":7},"missing":0,"importers":0,"importersJs":0,"missingModules":0,"sample":[]}
+{"tarball":"ydinjs-material-x-0.1.0.tgz","files":828,"kinds":{"LICENSE":1,".css":36,".js":341,".json":2,".js.map":341,".md":1,".d.ts":106},"modules":447,"forms":{"from":698,"bare":52},"missing":0,"importers":0,"importersJs":0,"missingModules":0,"sample":[]}
+{"tarball":"ydinjs-tproc-0.1.0.tgz","files":282,"kinds":{"Justfile":1,"tokens/NOTICE":1,".js":15,".json":191,".js.map":15,".ts":43,".d.ts":16},"modules":74,"forms":{"from":131,"url":7},"missing":8,"importers":6,"importersJs":0,"missingModules":6,"sample":[["from","eslint.config.ts","../../eslint.config.ts","../../eslint.config.ts"],["url","tests/default/motion-effects.node.test.ts","../../tokens/","tokens/"],["url","tests/store/Store.node.test.ts","../../tokens/","tokens/"],["from","tsdown.config.ts","../../.scripts/build/package-files.ts","../../.scripts/build/package-files.ts"]]}
+{"tarball":"ydinjs-vite-custom-element-assets-0.1.0.tgz","files":26,"kinds":{".js":10,".json":1,".js.map":8,".d.ts":7},"modules":17,"forms":{"from":7,"url":2},"missing":2,"importers":1,"importersJs":1,"missingModules":2,"sample":[["url","utils-B3W-W7Fr.js","../../","../../"],["url","utils-B3W-W7Fr.js","./","./"]]}
+{"tarball":"ydinjs-vite-traits-plugin-0.1.0.tgz","files":4,"kinds":{".js":1,".json":1,".js.map":1,".d.ts":1},"modules":2,"forms":{},"missing":0,"importers":0,"importersJs":0,"missingModules":0,"sample":[]}
+
+## 2. The head's nine tarballs, read by the release check
+
+$ node $P/check-tarballs.mjs $W $S/head/*.tgz
+size-limit-preset-rolldown-0.1.0.tgz pack-imports: 0 importers: 0 js: 0 d.ts: 0 modules: 0 | other: pack-required:the pack holds no README.md; pack-required:the pack holds no LICENSE; pack-required:the pack holds no CHANGELOG.md; repository-url:repository.url is undefined, not git+https://github.com/ausginer/material-x.git; repository-directory:repository.directory is undefined, not ; private:the manifest has private: true
+ydinjs-box-quad-1.0.0.tgz pack-imports: 0 importers: 0 js: 0 d.ts: 0 modules: 0 | other: repository-directory:repository.directory is packages/box-quad, not
+ydinjs-core-0.1.0.tgz pack-imports: 0 importers: 0 js: 0 d.ts: 0 modules: 0 | other: pack-required:the pack holds no CHANGELOG.md; repository-url:repository.url is undefined, not git+https://github.com/ausginer/material-x.git; repository-directory:repository.directory is undefined, not
+ydinjs-drag-0.1.0.tgz pack-imports: 0 importers: 0 js: 0 d.ts: 0 modules: 0 | other: pack-required:the pack holds no CHANGELOG.md; repository-url:repository.url is undefined, not git+https://github.com/ausginer/material-x.git; repository-directory:repository.directory is undefined, not ; access:publishConfig.access is undefined, not public; private:the manifest has private: true; dependency:dependencies.@ydinjs/box-quad is 1.0.0, which is not on the registry
+ydinjs-macros-0.0.0.tgz pack-imports: 0 importers: 0 js: 0 d.ts: 0 modules: 0 | other: pack-required:the pack holds no LICENSE; pack-required:the pack holds no CHANGELOG.md; repository-url:repository.url is undefined, not git+https://github.com/ausginer/material-x.git; repository-directory:repository.directory is undefined, not ; private:the manifest has private: true
+ydinjs-material-x-0.1.0.tgz pack-imports: 0 importers: 0 js: 0 d.ts: 0 modules: 0 | other: pack-required:the pack holds no CHANGELOG.md; repository-directory:repository.directory is undefined, not ; dependency:dependencies.@ydinjs/core is 0.1.0, which is not on the registry; dependency:peerDependencies.@ydinjs/drag is 0.1.0, which is not on the registry
+ydinjs-tproc-0.1.0.tgz pack-imports: 0 importers: 0 js: 0 d.ts: 0 modules: 0 | other: pack-required:the pack holds no README.md; pack-required:the pack holds no LICENSE; pack-required:the pack holds no CHANGELOG.md; pack-files:Justfile matches no entry of the manifest's files; pack-files:tokens/NOTICE matches no entry of the manifest's files; pack-files:ExtensionManager.js matches no entry of the manifest's files
+ydinjs-vite-custom-element-assets-0.1.0.tgz pack-imports: 0 importers: 0 js: 0 d.ts: 0 modules: 0 | other: pack-required:the pack holds no README.md; pack-required:the pack holds no LICENSE; pack-required:the pack holds no CHANGELOG.md; repository-url:repository.url is undefined, not git+https://github.com/ausginer/material-x.git; repository-directory:repository.directory is undefined, not ; access:publishConfig.access is undefined, not public
+ydinjs-vite-traits-plugin-0.1.0.tgz pack-imports: 0 importers: 0 js: 0 d.ts: 0 modules: 0 | other: pack-required:the pack holds no README.md; pack-required:the pack holds no LICENSE; pack-required:the pack holds no CHANGELOG.md; repository-url:repository.url is undefined, not git+https://github.com/ausginer/material-x.git; repository-directory:repository.directory is undefined, not ; private:the manifest has private: true
+
+## 3. The base's two manifests, read by both
+
+$ node $P/packed-imports.mjs $S/base/*.tgz; node $P/check-tarballs.mjs $W $S/base/*.tgz
+{"tarball":"ydinjs-material-x-0.1.0.tgz","files":736,"kinds":{"LICENSE":1,".css":36,".js":297,".json":2,".js.map":297,".md":1,".d.ts":102},"modules":399,"forms":{"from":683,"bare":49},"missing":244,"importers":95,"importersJs":78,"missingModules":40,"sample":[["from","chip/assist-chip.js","../core/traits/focus-forwarding.js","core/traits/focus-forwarding.js"],["from","badge/badge.js","../core/utils/followSlottedText.js","core/utils/followSlottedText.js"],["from","badge/badge.js","../core/utils/useCore.js","core/utils/useCore.js"],["from","bottom-sheet/bottom-sheet.js","../core/styles/dialog-layer/dialog-layer.css.js","core/styles/dialog-layer/dialog-layer.css.js"]]}
+{"tarball":"ydinjs-vite-custom-element-assets-0.1.0.tgz","files":20,"kinds":{".js":7,".json":1,".js.map":5,".d.ts":7},"modules":14,"forms":{"from":7},"missing":6,"importers":4,"importersJs":4,"missingModules":3,"sample":[["from","css/format.js","../format-Cb9c3Fx3.js","format-Cb9c3Fx3.js"],["from","index.js","./utils-B3W-W7Fr.js","utils-B3W-W7Fr.js"],["from","index.js","./format-Cb9c3Fx3.js","format-Cb9c3Fx3.js"],["from","index.js","./transform-Ck75RoHQ.js","transform-Ck75RoHQ.js"]]}
+ydinjs-material-x-0.1.0.tgz pack-imports: 244 importers: 95 js: 78 d.ts: 17 modules: 40 | other: pack-required:the pack holds no CHANGELOG.md; repository-directory:repository.directory is undefined, not ; dependency:dependencies.@ydinjs/core is 0.1.0, which is not on the registry; dependency:peerDependencies.@ydinjs/drag is 0.1.0, which is not on the registry
+   chip/assist-chip.js imports ../core/traits/focus-forwarding.js, and the pack holds no core/traits/focus-forwarding.js
+ydinjs-vite-custom-element-assets-0.1.0.tgz pack-imports: 6 importers: 4 js: 4 d.ts: 0 modules: 3 | other: pack-required:the pack holds no README.md; pack-required:the pack holds no LICENSE; pack-required:the pack holds no CHANGELOG.md; repository-url:repository.url is undefined, not git+https://github.com/ausginer/material-x.git; repository-directory:repository.directory is undefined, not ; access:publishConfig.access is undefined, not public
+   css/format.js imports ../format-Cb9c3Fx3.js, and the pack holds no format-Cb9c3Fx3.js
+
+## 4. The plugin's tarball at the head
+
+$ tar -tzf $S/head/ydinjs-vite-custom-element-assets-0.1.0.tgz
+package/css/css-worker.js
+package/css/deps-tracker.js
+package/format-Cb9c3Fx3.js
+package/css/format.js
+package/css/generation.js
+package/index.js
+package/css/styles-import.js
+package/transform-Ck75RoHQ.js
+package/css/transform.js
+package/utils-B3W-W7Fr.js
+package/package.json
+package/css/css-worker.js.map
+package/css/deps-tracker.js.map
+package/format-Cb9c3Fx3.js.map
+package/css/generation.js.map
+package/index.js.map
+package/css/styles-import.js.map
+package/transform-Ck75RoHQ.js.map
+package/utils-B3W-W7Fr.js.map
+package/css/css-worker.d.ts
+package/css/deps-tracker.d.ts
+package/css/format.d.ts
+package/css/generation.d.ts
+package/index.d.ts
+package/css/styles-import.d.ts
+package/css/transform.d.ts
+
+## 5. Consumer install, head
+
+$ node $P/consumer.mjs $W $S/head $S/c-head
+node import plugin constructCSSStyles,constructCSSTokens,constructHTMLTemplate
+node import plugin/css/format.js default
+node import plugin/css/styles-import.js
+node import plugin/css/transform.js default
+material-x entries bundled: 65 failed: 1 [["./react.js","Build failed with 1 error:  [RESOLVE_ERROR] Could not resolve '@ydinjs/material-x/react.js' in entry.js"]]
+
+## 6. Consumer install, base manifests
+
+$ node $P/consumer.mjs $W $S/base-all $S/c-base
+node import plugin FAILS ERR_MODULE_NOT_FOUND(
+node import plugin/css/format.js FAILS ERR_MODULE_NOT_FOUND(
+node import plugin/css/styles-import.js FAILS ERR_MODULE_NOT_FOUND(
+node import plugin/css/transform.js FAILS ERR_MODULE_NOT_FOUND(
+material-x entries bundled: 0 failed: 66 [["./badge/badge.js","Build failed with 2 errors:  [UNRESOLVED_IMPORT] Could not resolve '../core/utils/followSlottedText.js' in node_modules/@ydinjs/material-x/badge/badge.js"],["./bottom-sheet/bottom-sheet.js","Build failed with 7 errors:  [UNRESOLVED_IMPORT] Could not resolve '../core/styles/dialog-layer/dialog-layer.css.js' in node_modules/@ydinjs/material-x/bottom-sheet/bottom-sheet.js"],["./button/button.js","Build failed with 1 error:  [UNRESOLVED_IMPORT] Could not resolve '../core/traits/focus-forwarding.js' in node_modules/@ydinjs/material-x/button/button.js"]]
+
+## 7. The forms of an import that the check reads
+
+$ node $P/check-forms.mjs $W
+ok    "import a from \"./a.js\";" in index.js -> pack-imports: index.js imports ./a.js, and the pack holds no a.js
+ok    "import * as a from \"./a.js\";" in index.js -> pack-imports: index.js imports ./a.js, and the pack holds no a.js
+ok    "import \"./a.js\";" in index.js -> pack-imports: index.js imports ./a.js, and the pack holds no a.js
+ok    "export { a } from \"./a.js\";" in index.js -> pack-imports: index.js imports ./a.js, and the pack holds no a.js
+ok    "export * from \"./a.js\";" in index.js -> pack-imports: index.js imports ./a.js, and the pack holds no a.js
+ok    "export * as a from \"./a.js\";" in index.js -> pack-imports: index.js imports ./a.js, and the pack holds no a.js
+ok    "export const f = () => import(\"./a.js\");" in index.js -> pack-imports: index.js imports ./a.js, and the pack holds no a.js
+DIFF  "export const f = () => import(`./a.js`);" in index.js -> accepted
+ok    "import a from \"./a.css\" with { type: \"css\" };" in index.js -> pack-imports: index.js imports ./a.css, and the pack holds no a.css
+ok    "import a from \"./a.css\" with { type: \"css\" };" in index.js with a.css -> accepted
+ok    "import a from \"./a.json\" with { type: \"json\" };" in index.js -> pack-imports: index.js imports ./a.json, and the pack holds no a.json
+ok    "import a from \"./dir/../a.js\";" in index.js with a.js -> accepted
+ok    "import a from \"../a.js\";" in index.js -> pack-imports: index.js imports ../a.js, and the pack holds no ../a.js
+ok    "import a from \"./a\";" in index.js with a.js -> pack-imports: index.js imports ./a, and the pack holds no a
+ok    "import a from \"./dir\";" in index.js with dir/index.js -> pack-imports: index.js imports ./dir, and the pack holds no dir
+ok    "import a from \".\";" in index.js -> pack-imports: index.js imports ., and the pack holds no .
+info  "import a from \"./a.js?raw\";" in index.js with a.js -> pack-imports: index.js imports ./a.js?raw, and the pack holds no a.js?raw
+ok    "import a from \"a\";" in index.js -> accepted
+ok    "// import a from \"./a.js\"\nexport const a = 1;" in index.js -> accepted
+ok    "export const s = \"import('./a.js')\";" in index.js -> accepted
+ok    "import \"../a.js\";" in dir/index.js with a.js -> accepted
+ok    "import \"../a.js\";" in dir/index.js -> pack-imports: dir/index.js imports ../a.js, and the pack holds no a.js
+ok    "import a from \"./a.js\"; export { a };" in index.d.ts -> pack-imports: index.d.ts imports ./a.js, and the pack holds no a.d.ts
+ok    "import type { A } from \"./a.js\"; export type B = A;" in index.d.ts -> pack-imports: index.d.ts imports ./a.js, and the pack holds no a.d.ts
+ok    "import type { A } from \"./a.js\"; export type B = A;" in index.d.ts with a.js -> pack-imports: index.d.ts imports ./a.js, and the pack holds no a.d.ts
+ok    "import type { A } from \"./a.js\"; export type B = A;" in index.d.ts with a.d.ts -> accepted
+ok    "export type { A } from \"./a.js\";" in index.d.ts -> pack-imports: index.d.ts imports ./a.js, and the pack holds no a.d.ts
+ok    "export * from \"./a.js\";" in index.d.ts -> pack-imports: index.d.ts imports ./a.js, and the pack holds no a.d.ts
+ok    "export declare const a: import(\"./a.js\").A;" in index.d.ts -> pack-imports: index.d.ts imports ./a.js, and the pack holds no a.d.ts
+ok    "export declare const a: typeof import(\"./a.js\");" in index.d.ts -> pack-imports: index.d.ts imports ./a.js, and the pack holds no a.d.ts
+ok    "export declare const a: import(\"./a.js\").A<import(\"./b.js\").B>;" in index.d.ts with a.d.ts -> pack-imports: index.d.ts imports ./b.js, and the pack holds no b.d.ts
+DIFF  "import a = require(\"./a.js\"); export { a };" in index.d.ts -> accepted
+DIFF  "export import a = require(\"./a.js\");" in index.d.ts -> accepted
+info  "declare module \"./a.js\" { interface A {} } export {};" in index.d.ts -> accepted
+info  "/// <reference path=\"./a.d.ts\" />\nexport {};" in index.d.ts -> accepted
+DIFF  "export * from \"./a.mjs\";" in index.d.ts with a.d.mts -> pack-imports: index.d.ts imports ./a.mjs, and the pack holds no a.mjs
+DIFF  "export * from \"./a.jsx\";" in index.d.ts with a.d.ts -> pack-imports: index.d.ts imports ./a.jsx, and the pack holds no a.jsx
+DIFF  "export * from \"./a\";" in index.d.ts with a.d.ts -> pack-imports: index.d.ts imports ./a, and the pack holds no a
+ok    "export * from \"./a.d.ts\";" in index.d.ts with a.d.ts -> accepted
+info  "export * from \"./a.mjs\";" in index.mjs -> accepted
+
+## 8. How rolldown writes a dynamic import, without and with minify
+
+$ node $P/minified-import.mjs $W $S/min
+false "// ../min/index.js\nconst f = () => import(\"./a-Dn2fNpbt.js\");\n\nexport { f };"
+true "const e=()=>import(`./a-ChuXz-sV.js`);export{e as f};"
+
+## 9. Mutations of the check, over release-check.node.test.ts
+
+$ node $P/mutate.mjs $W repo $S/vt.json
+none: 60 passed, 0 failed
+checkPack skips checkImports: 52 passed, 8 failed
+    - should refuse a missing module that only a .js file imports
+    - should refuse a missing module that only a .d.ts file imports
+    - should refuse a missing module of a bare import
+    - should refuse a missing module of a star re-export
+    - should refuse a missing module of a dynamic import
+    - should refuse a missing module of an import type
+    - should throw for a file that doesn't parse
+    - should read the modules' sources, whose missing import the pack checks refuse
+no ImportDeclaration: 59 passed, 1 failed
+    - should refuse a missing module of a bare import
+no ExportAllDeclaration: 58 passed, 2 failed
+    - should refuse a missing module of a star re-export
+    - should read the modules' sources, whose missing import the pack checks refuse
+no ExportNamedDeclaration: 58 passed, 2 failed
+    - should refuse a missing module that only a .js file imports
+    - should refuse a missing module that only a .d.ts file imports
+no ImportExpression: 59 passed, 1 failed
+    - should refuse a missing module of a dynamic import
+no TSImportType: 59 passed, 1 failed
+    - should refuse a missing module of an import type
+a declaration reads ./module.js: 59 passed, 1 failed
+    - should refuse a missing module that only a .d.ts file imports
+no throw for a parse error: 59 passed, 1 failed
+    - should throw for a file that doesn't parse
+readPack reads no module: 59 passed, 1 failed
+    - should read the modules' sources, whose missing import the pack checks refuse
+readPack reads .js only: 59 passed, 1 failed
+    - should read the modules' sources, whose missing import the pack checks refuse
+bare specifiers count as relative: 59 passed, 1 failed
+    - should accept a pack that holds every module that its files import
+only when sideEffects is false: 53 passed, 7 failed
+    - should refuse a missing module that only a .js file imports
+    - should refuse a missing module that only a .d.ts file imports
+    - should refuse a missing module of a bare import
+    - should refuse a missing module of a star re-export
+    - should refuse a missing module of a dynamic import
+    - should refuse a missing module of an import type
+    - should throw for a file that doesn't parse
