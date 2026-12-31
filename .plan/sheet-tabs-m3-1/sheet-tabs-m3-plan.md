@@ -126,6 +126,41 @@ The existing rows that state 22px, a 48px button box, a tab at the whole contain
 - **Images:** the two forced-colors images are the same, byte for byte, with the sheet of `2ec18cd37` and with this one, both drawn on this machine. The sheet changes nothing outside forced colors, so #1331 stands.
 - **Not read:** the site's code card in forced colors with this sheet.
 
+## After the second recheck
+
+**Amended 2026-12-31 by the architect, at `6edd32abc`,** on the coordinator's task after [the second recheck](../reviews/sheet-tabs-m3-1/feature-proof-recheck-2-claude.md). `RD-291` extends property 5 and rewrites the second half of property 8. The [readings](checks/after-recheck-2.txt) are from two probes in `checks/`, for the [zoom](checks/line-zoom.browser.test.ts.txt) and for a [page's styles](checks/line-page-styles.browser.test.ts.txt).
+
+| Finding | Answer |
+| --- | --- |
+| `reviewer-12`, `overflow: visible` | Property 8 says less: this style is outside it, on a scrollable bar. A page that wraps the bar needs only `flex-wrap: wrap`, and the line is then right, read in Chromium and Firefox |
+| `reviewer-12`, `position: static` | The code changes: property 8 |
+| `reviewer-12`, a `::after` of the page's own | The code changes: property 8. It is worse than the finding says. On a scrollable bar the page's box takes the line's fill and reach, so a fade as tall as the bar paints the whole bar in `CanvasText`, and no label can be read |
+| `reviewer-13` | This unit's, and the code changes: property 5. Before the unit, the line in forced colors was a border, which every position has. The same loss in Firefox outside forced colors is older than the unit, and is #1353 |
+| `reviewer-14` | The implementer's: T6 gains a scrolled bar right to left |
+
+**The form.** The divider stays a box of its own in forced colors, with the reach that it has now. Three things about it change, and the implementer designs them:
+
+- **The page can't style the box.** An element of the component's own in the bar does that, and a pseudo-element doesn't. It is displayed only in forced colors, and isn't in the accessibility tree.
+- **The box is never thinner than one pixel of the screen, and never thinner than the room that the bar leaves for it.** A border inside a box of the divider's thickness does that. The border alone doesn't: see `RD-291`, _Rejected_.
+- **The bar is the box's containing block whatever `position` the page sets.** `contain: layout` on the bar in forced colors does that, in place of `position: relative`.
+
+The probes read a form with these three. Every row of T4 and T6 in forced colors passes with it in Chromium and Firefox, and the line is right with every style and at every zoom that they read, except `overflow: visible`.
+
+| Row | Property | Witness |
+| --- | --- | --- |
+| **T6** gains these cases: a scrollable bar right to left, at the start and at the end of its scroll; `position: static` on the part; and, on a scrollable bar, a `::after` of the page's own that is as tall as the bar and 24px wide at its end. For the last one, the row also reads the bar outside the page's box and above its last pixel as it is without that box | `RD-291` 3, 8 | The image past the right end only; the bar positioned with `relative`; the line on `::after` |
+| **T7.** In forced colors, at a `zoom` of 0.5, 0.9 and 1.25, for a fixed and a scrollable bar, at ten positions 0.1px apart: the line is drawn, and the pixel above it at the indicator's centre is the indicator's | `RD-291` 4, 5 | The sheet of `c20e5577d`; the border without the divider's thickness as the box's size |
+
+- **The images.** None changes. At a zoom of 1, sixteen pictures of the tabs have the same hash with the new form as with the sheet of `6edd32abc`, in forced colors and outside them, in both engines. #1331 stands, and can merge before this repair.
+- **The comment in the bar's sheet** says why the box is an element, and why it has a border.
+- **The description of #1329** says that the bar draws the line in forced colors as a background. It has been wrong since `c20e5577d`, and the implementer corrects it.
+
+**The merge of `main`,** at `8259bc0b1`, has one conflict, in `tests/tabs/tabs.fixtures.ts`. This branch and #1326 each add their own fixtures at the same place, after `createTabs`:
+
+- **Both blocks stay whole:** `DividerPresses`, `pressDivider` and `DIVIDER_OPTIONS` from this branch, and `SlottedBars` and `createSlottedBars` from `main`. The imports merge by themselves, and both sides' are needed: `commands` and `createWrapper`.
+- **Nothing in the sources conflicts.** #1326 changes how a tab joins its bar, and this unit changes the styles. The new element goes into the templates, which #1326 doesn't change.
+- **The rows to run on the merge, in Chromium:** the behavior and spec files of the tabs and of the bottom sheet, the node project of `packages/material-x`, the file that runs axe, and the site's rows for the bottom sheet's height and for the code card, because `main` also changed `packages/site/tests/rows/components.node.test.ts`. Then the package's typecheck and lint.
+
 ## Questions for the owner
 
 None.
