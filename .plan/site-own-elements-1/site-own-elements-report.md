@@ -1,6 +1,6 @@
 # The group of seeds is the site's own element: what was built and read
 
-The implementation of the [plan](site-own-elements-plan.md) and [`repo:RD-285`](../decisions/RD-285.md), for #1265 and #1279, on `repo/site-own-elements-1` with `main` at `3e21ccba5`, which has #1302.
+The implementation of the [plan](site-own-elements-plan.md) and [`repo:RD-285`](../decisions/RD-285.md), for #1265 and #1279, on `repo/site-own-elements-1` with `main` at `e12dc14bc`, which has #1302 and #1314.
 
 ## What was built
 
@@ -13,11 +13,12 @@ The implementation of the [plan](site-own-elements-plan.md) and [`repo:RD-285`](
 - **The popover's closing: the element doesn't need to know of it.** `palette.ts` gives the group the focus each time the popover opens, and the element's `focus()` removes the note of an earlier arrow key before it focuses the radio. A key that comes after that focus and before the opening's `toggle` is noted anew, so it keeps its ring. The note is the custom state `keyed`, in place of a class.
 - **The texts under the controls:** `controls.ts` reads the element's `color` and `source`. The element reads them from the chosen radio's `data-` attributes, which stay as they were.
 - **The group's styles stay in `controls.styles.css`.** `picker.ts` brings that file to the popover and Home imports it, so both places have them with no new import.
+- **#1314's rule for the bar's lines** came to `main` while this unit was open, and named the class `seeds`. It and its row name the element now. With the class, #1278's row on the count of the lines fails.
 - **The element writes no attribute,** and the snapshot accepts every page.
 
 ## The two readings
 
-- **The look** ([output](checks/look.txt), [probe](probes/look.ts)): 24 pictures, of the bar and of the open popover on Home and on the four projects' pages, in both schemes, at rest and after an arrow key. All are equal, byte for byte, in Chromium. Chromium sometimes draws one line of text with other edges, in the build before the unit too: 35 pixels, in one of 14 openings. So the probe takes each picture three times and compares the form that a build draws most.
+- **The look** ([output](checks/look.txt), [probe](probes/look.ts)): 28 pictures, in both schemes: the bar at 360, 700 and 1280px, and the open popover on Home and on the four projects' pages, at rest and after an arrow key. All are equal, byte for byte, in Chromium. Chromium sometimes draws one line of text with other edges, in the build before the unit too: 35 pixels, in one of 14 openings. So the probe takes each picture three times and compares the form that a build draws most.
 - **The HTML** ([output](checks/html.txt), [probe](probes/html.ts)): in every page the group's tag differs, with the class `seeds` that it no longer has. Otherwise only the hashes in file names differ: the chrome's script on every page, and on Home also its own script and its style sheet, whose selectors name the element.
 
 ## The rows
@@ -30,6 +31,7 @@ They pass in Chromium, Firefox and WebKit ([counts](checks/rows.txt)). Each muta
 | SE-2 | the element defined by the chrome's entry | PK2 |
 | SE-3 | content built anew at the upgrade | PK12's early press, and five more |
 | SE-4 | one name for the radios of both groups | three rows of PK12 |
+| #1278's | the bar's rule with the class `seeds` | the row on the count of the lines |
 | SE-5 | no note; the note kept at a reopening; removed after the focus; kept at a press | one or two rows of PK10 each. The missing ring after an arrow key shows in WebKit alone |
 
 **One file of the tests' support changed beside the selectors.** The snapshot's rows hold every element's definition while the page's scripts run. Home's entry then read the value of a group that wasn't upgraded, took it for a pick and loaded the picker, and PL-6 failed. On a real page the import that defines the element runs before that code. So `tests/support/snapshot.ts` no longer holds the definitions of the site's own elements. PL-6's expectation is as it was, and the row still fails when a script writes a state on `site-seeds`.

@@ -127,3 +127,8 @@ chromium: 2 pass, 2 fail, 74 skipped
       Error: expected [ 'site-seeds: null became keyed' ] to deeply equal []
   - PL-6: the site should write no element's state on /material-x/ at 1280px before the elements upgrade
       Error: expected [ 'site-seeds: null became keyed' ] to deeply equal []
+
+## #1278: the bar's rule names the class that the group no longer has
+chromium: 15 pass, 1 fail, 109 skipped
+  - #1278: the recolor bar's lines should never have more lines in a wider window
+      AssertionError: expected [ 5, 4, 4, 3, 4, 4, 3, 3, 3, 2, …(3) ] to deeply equal [ 5, 4, 4, 4, 4, 3, 3, 3, 3, 2, …(3) ]

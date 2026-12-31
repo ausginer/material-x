@@ -1,12 +1,16 @@
 node .plan/site-own-elements-1/probes/look.ts chromium <before> <after>, the builds of html.txt
-equal  cbf7e6ac39a1  cbf7e6ac39a1  home, light, bar
-equal  f13af95d7f19  f13af95d7f19  home, light, bar after an arrow key
-equal  f6d7c9f8a9bb  f6d7c9f8a9bb  home, light, popover
-equal  1708165608b6  1708165608b6  home, light, popover after an arrow key; before also b5cf1ab548a3, 1 of 3
-equal  26e65d991021  26e65d991021  home, dark, bar
-equal  ce068668a349  ce068668a349  home, dark, bar after an arrow key
-equal  b3e4d6f925ef  b3e4d6f925ef  home, dark, popover
-equal  0838cde3d7e8  0838cde3d7e8  home, dark, popover after an arrow key; after also 303bb346a3e7, 1 of 3
+equal  401ccf72dcdf  401ccf72dcdf  home, light, bar at 360px
+equal  b183c6c27b06  b183c6c27b06  home, light, bar at 700px
+equal  31463a4fbaa7  31463a4fbaa7  home, light, bar
+equal  d6ed80e7fb6d  d6ed80e7fb6d  home, light, bar after an arrow key
+equal  c4c36a337de1  c4c36a337de1  home, light, popover
+equal  d7114afc9e50  d7114afc9e50  home, light, popover after an arrow key; after also d3ee139646dd, 1 of 3
+equal  c94fa95b17b0  c94fa95b17b0  home, dark, bar at 360px
+equal  a4c957dcd0c3  a4c957dcd0c3  home, dark, bar at 700px
+equal  aad78624ef69  aad78624ef69  home, dark, bar
+equal  304faca041c1  304faca041c1  home, dark, bar after an arrow key
+equal  bcd902cb2317  bcd902cb2317  home, dark, popover
+equal  8dd1222a93d5  8dd1222a93d5  home, dark, popover after an arrow key
 equal  5fa2fa6d1b0a  5fa2fa6d1b0a  material-x, light, popover
 equal  cfdedff9ae72  cfdedff9ae72  material-x, light, popover after an arrow key
 equal  d69d1987da31  d69d1987da31  material-x, dark, popover
@@ -23,4 +27,4 @@ equal  18e374ce1003  18e374ce1003  core, light, popover
 equal  d3ed6ee44492  d3ed6ee44492  core, light, popover after an arrow key
 equal  b61396337b4d  b61396337b4d  core, dark, popover
 equal  00d9e2473bb4  00d9e2473bb4  core, dark, popover after an arrow key
-chromium: 24 pictures, 0 different
+chromium: 28 pictures, 0 different

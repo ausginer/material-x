@@ -1,5 +1,5 @@
 node .plan/site-own-elements-1/probes/html.ts <before> <after>
-before: 5f87811cd, with the row of #1279 and its page, and the picker as #1302 has it. after: the element.
+before: main at e12dc14bc, with the project page of this branch. after: d7fe9756a.
 242 pages
 123 pages, Home too: <div class="seeds" role="radiogroup" aria-label="Seed color">  ->  <site-seeds role="radiogroup" aria-label="Seed color">
 123 pages, Home too: </div>  ->  </site-seeds>

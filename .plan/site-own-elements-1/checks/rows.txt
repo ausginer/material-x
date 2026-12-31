@@ -11,3 +11,9 @@ WebKit has four rows fewer, because each row of #1057 runs there without forced 
 The site's whole suite, `MX_TEST_ENGINES=chromium aube exec just test`, at 4c298a8fb, before main's merge: 1291 pass, 5 fail.
   - PL-6 on Home at 412px and at 1280px: repaired in tests/support/snapshot.ts, and passes above.
   - FN3 with scripts disabled, on three pages: a first paint within 1 s, under a load average of 32. The three pass when the file runs again, on this build and on the one before the element.
+
+Home's rows, with those of #1278, on the site as built at d7fe9756a, after main at e12dc14bc:
+chromium: 122 pass, 0 skipped, 3 not read
+firefox: 122 pass, 0 skipped, 3 not read
+webkit: 120 pass, 2 skipped, 3 not read
+The three that weren't read, HM4's, HM7's and HM8's, read the output of builds that have to fail, which this run didn't make. They pass in the whole suite above.

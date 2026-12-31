@@ -68,6 +68,13 @@ async function takePictures(browser: Browser, dist: string): Promise<Map<string,
       };
 
       if (name === 'home') {
+        // The bar's lines depend on the window's width.
+        for (const width of [360, 700]) {
+          await page.setViewportSize({ width, height: 900 });
+          await take(`bar at ${width}px`, '.recolor');
+        }
+
+        await page.setViewportSize({ width: 1280, height: 900 });
         await take('bar', '.recolor');
         await page.locator('.recolor input:checked').focus();
         await page.keyboard.press('ArrowRight');
