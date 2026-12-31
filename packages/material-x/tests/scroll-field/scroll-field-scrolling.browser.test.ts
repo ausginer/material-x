@@ -440,27 +440,27 @@ describe('The way of a scroll', () => {
       const field = await createField({ max: '2000', value: '1000' });
       const log = recordEvents(field);
       const scroller = getScroller(field);
-      const scrollTo = scroller.scrollTo.bind(scroller);
+      const scrollTo = vi.spyOn(scroller, 'scrollTo');
       // Where the browser's scrolling ended. Chromium doesn't repeat a fling
-      // exactly, so another fling can't tell it. The field scrolls smoothly from
-      // there, unless the fling ends on a number.
-      let end: number | undefined;
-      vi.spyOn(scroller, 'scrollTo').mockImplementation(
-        (options?: ScrollToOptions | number) => {
-          if (typeof options === 'object') {
-            if (options.behavior === 'smooth') {
-              end = scroller.scrollTop;
-            }
-
-            scrollTo(options);
-          }
+      // exactly, so another fling can't tell it.
+      let end = 0;
+      // Whether the field had begun its own way before that.
+      let isCutShort = false;
+      // Runs before the field's own listener, which starts the field's way.
+      field.shadowRoot!.addEventListener(
+        'scrollend',
+        () => {
+          end = scroller.scrollTop;
+          isCutShort = scrollTo.mock.calls.length > 0;
         },
+        { capture: true, once: true },
       );
 
       await swipe(field, -200, 30);
       await whenRested(field);
 
-      const place = (end ?? scroller.scrollTop) / ROW;
+      const place = end / ROW;
+      expect(isCutShort).toBe(false);
       // Farther than the rows that are drawn at its start. A fling that the
       // browser snaps goes less than 10.
       expect(place).toBeGreaterThan(1030);
