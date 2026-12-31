@@ -1,0 +1,87 @@
+Each change alone, on the built site, restored after its run. The number is the witness's in the plan.
+Rows: tests/rows/spec-page.node.test.ts and tests/rows/spec-rendering.node.test.ts, those that the witness names.
+Built without the snapshot except 3a, 3b, 8 and 13. 14b and 10 are their second runs: the first 14b changed nothing, and the first row of 10 couldn't see its mutation.
+
+1a | The tree is not sticky | chromium | Tests  4 failed | 173 skipped (177)
+    × should keep the tree of /material-x/spec/components/buttons/ in its place under the top bar and inside a window of 1440×900
+    × should keep the tree of /material-x/components/buttons/ in its place under the top bar and inside a window of 1440×900
+    × should keep the tree of /material-x/spec/components/buttons/ in its place under the top bar and inside a window of 1024×600
+    × should keep the tree of /material-x/components/buttons/ in its place under the top bar and inside a window of 1024×600
+1b | The field is inside the scrolling list (the whole column scrolls) | chromium | Tests  2 failed | 175 skipped (177)
+    × should scroll the list under the field, which stays, in a window of 1440×900
+    × should scroll the list under the field, which stays, in a window of 1024×600
+2 | No scroll padding on the list (Firefox) | firefox | Tests  1 failed | 176 skipped (177)
+    × should show each of the tree's links whole in the list when Shift+Tab reaches it
+3a | The list is moved by the entry | chromium | Tests  4 failed | 4 passed | 169 skipped (177)
+    × should open components/tooltips with its link and its sections in view in the tree, with the page's scripts held, in a window of 1440×900
+    × should open components/tooltips with its link and its sections in view in the tree, with the page's scripts failed, in a window of 1440×900
+    × should open components/tooltips with its link and its sections in view in the tree, with the page's scripts held, in a window of 1024×600
+    × should open components/tooltips with its link and its sections in view in the tree, with the page's scripts failed, in a window of 1024×600
+3b | scrollIntoView() on the link | chromium | Tests  8 failed | 169 skipped (177)
+    × should open components/tooltips with its link and its sections in view in the tree, with the page's scripts held, in a window of 1440×900
+    × should open components/buttons with its link and its sections in view in the tree, with the page's scripts held, in a window of 1440×900
+    × should open components/tooltips with its link and its sections in view in the tree, with the page's scripts failed, in a window of 1440×900
+    × should open components/buttons with its link and its sections in view in the tree, with the page's scripts failed, in a window of 1440×900
+    × should open components/tooltips with its link and its sections in view in the tree, with the page's scripts held, in a window of 1024×600
+    × should open components/buttons with its link and its sections in view in the tree, with the page's scripts held, in a window of 1024×600
+    × should open components/tooltips with its link and its sections in view in the tree, with the page's scripts failed, in a window of 1024×600
+    × should open components/buttons with its link and its sections in view in the tree, with the page's scripts failed, in a window of 1024×600
+4a | The ids are made from the tabs’ names (fixture) | chromium | Tests  1 failed | 176 skipped (177)
+    × should lead a section to its tab's heading when an earlier heading has the tab's name
+4b | The limit of two tabs removed | chromium | Tests  1 failed | 176 skipped (177)
+    × should hold the current page's tabs under its link, in order, each leading to its heading, with none marked
+5 | The filter reads each li of the tree | chromium | Tests  2 failed | 3 passed | 172 skipped (177)
+    × should apply the text typed in the prerendered filter before the page’s scripts ran (#778)
+    × should filter and count pages alone, and leave the current page with its sections
+6 | The sections stay in the Markdown view | chromium | Tests  1 failed | 176 skipped (177)
+    × should hide the sections in the Markdown view, and bring them back with the right mark
+7a | The observer’s root starts at the window | chromium | Tests  9 failed | 168 skipped (177)
+    × should mark the section being read on components/buttons in a window of 390×844, after a press, a jump and the wheel
+    × should mark the section being read on components/buttons in a window of 1440×900, after a press, a jump and the wheel
+    × should mark the section being read on components/buttons in a window of 1920×1080, after a press, a jump and the wheel
+    × should mark the section being read on components/divider in a window of 390×844, after a press, a jump and the wheel
+    × should mark the section being read on components/divider in a window of 1440×900, after a press, a jump and the wheel
+    × should mark the section being read on components/divider in a window of 1920×1080, after a press, a jump and the wheel
+    × should mark the section being read on components/checkbox in a window of 390×844, after a press, a jump and the wheel
+    × should mark the section being read on components/checkbox in a window of 1440×900, after a press, a jump and the wheel
+    × should mark the section being read on components/checkbox in a window of 1920×1080, after a press, a jump and the wheel
+7b | No rule for the page’s end | chromium | Tests  1 failed | 8 passed | 168 skipped (177)
+    × should mark the section being read on components/divider in a window of 1920×1080, after a press, a jump and the wheel
+8 | The first section is marked when the page loads | the build fails: the snapshot reports `added aria-current="true"` on a link of `ul.tree-sections`, on each page with sections
+9 | The order is kept inside one group | chromium | Tests  1 failed | 176 skipped (177)
+    × should follow the article with the previous and the next page of the tree, across its groups
+10 | The last flexible row is left on the article | chromium | Tests  1 failed | 1 passed | 176 skipped (178)
+    × should draw the previous and the next page one distance under a short article at each width
+11a | The button is always shown | chromium | Tests  2 failed | 175 skipped (177)
+    × should lead to the top with a button once the Pages disclosure is out of view, in a window of 390×844
+    × should lead to the top with a button once the Pages disclosure is out of view, in a window of 800×900
+11b | A script’s scroll in place of the link | chromium | Tests  2 failed | 175 skipped (177)
+    × should lead to the top with a button once the Pages disclosure is out of view, in a window of 390×844
+    × should lead to the top with a button once the Pages disclosure is out of view, in a window of 800×900
+11c | The link leads to the tree itself (Firefox) | firefox | Tests  2 failed | 175 skipped (177)
+    × should lead to the top with a button once the Pages disclosure is out of view, in a window of 390×844
+    × should lead to the top with a button once the Pages disclosure is out of view, in a window of 800×900
+12a | The page’s end without its room | chromium | Tests  2 failed | 1 passed | 174 skipped (177)
+    × should cover no link or control with the button at the page's end, nor lie under a message, at 390px
+    × should cover no link or control with the button at the page's end, nor lie under a message, at 800px
+12b | The snackbar’s place as it was | chromium | Tests  2 failed | 1 passed | 174 skipped (177)
+    × should cover no link or control with the button at the page's end, nor lie under a message, at 320px
+    × should cover no link or control with the button at the page's end, nor lie under a message, at 390px
+13 | The button is hidden by the HTML alone | chromium | Tests  1 failed | 176 skipped (177)
+    × should show the button without scripts, and lead with it, the sections and the previous and the next page by links
+14a | The plural for one token | chromium | Tests  1 failed | 176 skipped (177)
+    × should draw each paragraph of left-out tokens as a closed disclosure with their count and a list of them
+14b | The paragraphs with one token are left out | chromium | Tests  1 failed | 176 skipped (177)
+    × should draw each paragraph of left-out tokens as a closed disclosure with their count and a list of them
+15 | One column at each width | chromium | Tests  1 failed | 1 passed | 175 skipped (177)
+    × should draw the open list of Sliders in two columns at 1440px, with each item whole in one and inside the article
+16a | outline as the color | chromium | Tests  1 failed | 176 skipped (177)
+    × should draw the set's part at 4.5:1 or more, and less than the rest, in both schemes of each theme of the picker
+16b | A longer shared part in place of the set, on FAB menu | chromium | Tests  1 failed | 176 skipped (177)
+    × should set the name of each table's set, and a dot, apart in the first column and the list, and nowhere else
+17 | A space written between the two parts | chromium | Tests  2 failed | 1 passed | 174 skipped (177)
+    × should set the name of each table's set, and a dot, apart in the first column and the list, and nowhere else
+    × should let a reader select a name whole, in a table and in a list
+#1325 | The link of the facts without its color | chromium | Tests  2 failed | 175 skipped (177)
+    × should draw the link of the page's facts in the color of the article's links, in the light scheme (#1325)
+    × should draw the link of the page's facts in the color of the article's links, in the dark scheme (#1325)

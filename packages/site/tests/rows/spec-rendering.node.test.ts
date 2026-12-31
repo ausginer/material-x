@@ -1,26 +1,29 @@
 /**
- * A spec page's rendering (`repo:RD-162` properties 3 and 6, `repo:RD-283`):
- * rows SP3 to SP6 of `.plan/site-spec-1/site-spec-plan.md` and the rows of
- * `.plan/spec-rows-1/spec-rows-plan.md`, read from the built pages, from
+ * A spec page's rendering (`repo:RD-162` properties 3 and 6, `repo:RD-283`,
+ * `repo:RD-289`): rows SP3 to SP6 of `.plan/site-spec-1/site-spec-plan.md`, the
+ * rows of `.plan/spec-rows-1/spec-rows-plan.md` and those of the token names in
+ * `.plan/spec-navigation-1/spec-navigation-plan.md`, read from the built pages, from
  * the site built from the fixture copy, and in the engine of the project.
  */
 import { access } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { setTimeout } from 'node:timers/promises';
 import { isDeepStrictEqual } from 'node:util';
-import { crc32, deflateSync } from 'node:zlib';
 import type { Browser, Page } from 'playwright';
 import { PNG } from 'pngjs';
 import { markdownToMdast, type MdastNode } from 'satteri';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { readMark } from '../../src/spec/marks.ts';
+import type { Schemes } from '../../src/theme/schemes.ts';
 import '../support/require-build.ts';
 import { contrast } from '../support/contrast.ts';
+import { png } from '../support/png.ts';
 import { serveSite, type SiteServer } from '../support/serve.ts';
 import {
   DIST,
   launchBrowser,
   openPage,
+  readBuiltFile,
   waitForFonts,
 } from '../support/site.ts';
 import {
@@ -161,31 +164,6 @@ const MARKDOWN_LINK = /\]\((?<path>[^)<>:#\s]+\.md)(?<fragment>#[^)\s]*)?\)/gu;
 
 function documentOf(address: string): Element {
   return articleOf(documents.get(address)!);
-}
-
-/** A gray PNG of `width` by `height`. */
-function png(width: number, height: number): Buffer {
-  const chunk = (type: string, data: Buffer): Buffer => {
-    const length = Buffer.alloc(4);
-    const checksum = Buffer.alloc(4);
-    const body = Buffer.concat([Buffer.from(type), data]);
-    length.writeUInt32BE(data.length);
-    checksum.writeUInt32BE(crc32(body));
-
-    return Buffer.concat([length, body, checksum]);
-  };
-  // Width, height, a depth of 8 bits and grayscale.
-  const header = Buffer.alloc(13);
-  header.writeUInt32BE(width, 0);
-  header.writeUInt32BE(height, 4);
-  header[8] = 8;
-
-  return Buffer.concat([
-    Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]),
-    chunk('IHDR', header),
-    chunk('IDAT', deflateSync(Buffer.alloc((width + 1) * height))),
-    chunk('IEND', Buffer.alloc(0)),
-  ]);
 }
 
 describe('SP3: the copy’s text is data', () => {
@@ -430,13 +408,12 @@ describe('SP5: attribution', () => {
   it('should show what the copy left out in a closed disclosure', () => {
     expect(
       PAGES.map(({ address }) => {
-        const details = findAll(
-          documentOf(address),
-          (element) => element.tagName === 'details',
+        const details = findAll(documentOf(address), (element) =>
+          hasClass(element, 'left-out'),
         );
 
         return details.map((element) => [
-          hasClass(element, 'left-out'),
+          element.tagName === 'details',
           attribute(element, 'open'),
           findAll(element, ({ tagName }) => tagName === 'li').length,
         ]);
@@ -1450,4 +1427,291 @@ describe("#1079: a table's first column", () => {
       }
     });
   }
+});
+
+describe('Token names (repo:RD-289)', () => {
+  /** A token table of the copy, or the tokens that the copy says one leaves out. */
+  type Names = Readonly<{
+    kind: 'table' | 'deprecated';
+    set: string;
+    names: readonly string[];
+  }>;
+
+  /** The token tables and the left-out tokens of a page of the copy, in order. */
+  function readCopyNames(markdown: string): Names[] {
+    const found: Array<{
+      kind: Names['kind'];
+      set: string;
+      names: string[];
+    }> = [];
+    let set = '';
+
+    for (const line of markdown.split('\n')) {
+      set = /^\*\*.+\*\* \(`(md\.[^`]+)`\)$/u.exec(line)?.[1] ?? set;
+      const token = /^\| `(md\.[^`]+)` \|/u.exec(line)?.[1];
+
+      if (line === '| Token | Value |') {
+        found.push({ kind: 'table', set, names: [] });
+      } else if (token) {
+        found.at(-1)!.names.push(token);
+      } else if (line.startsWith('Left out of this table, deprecated: ')) {
+        found.push({
+          kind: 'deprecated',
+          set,
+          names: Array.from(line.matchAll(/`([^`]+)`/gu), ([, name]) => name!),
+        });
+      }
+    }
+
+    return found;
+  }
+
+  const names = new Map(
+    [...copies].map(([address, text]) => [address, readCopyNames(text)]),
+  );
+  const isList = (element: Element) => hasClass(element, 'deprecated-tokens');
+
+  /** The `<code>`s that hold the names of a drawn table or list. */
+  function readCodes(element: Element): Element[] {
+    return isList(element)
+      ? findAll(element, ({ tagName }) => tagName === 'li').map(
+          (item) => childElements(item)[0]!,
+        )
+      : findAll(element, ({ tagName }) => tagName === 'tr').flatMap((row) => {
+          const [cell] = childElements(row);
+          const [code] = cell?.tagName === 'td' ? childElements(cell) : [];
+
+          return code?.tagName === 'code' && textOf(code).startsWith('md.')
+            ? [code]
+            : [];
+        });
+  }
+
+  const quietPartsOf = (element: Element) =>
+    findAll(element, (part) => hasClass(part, 'token-set-part')).map(textOf);
+
+  it('should draw each paragraph of left-out tokens as a closed disclosure with their count and a list of them', () => {
+    const expected = PAGES.map(({ address }) =>
+      names
+        .get(address)!
+        .filter(({ kind }) => kind === 'deprecated')
+        .map((paragraph) => ({
+          tag: 'details',
+          open: undefined,
+          summary: `${paragraph.names.length} deprecated token${paragraph.names.length === 1 ? '' : 's'} left out of this table`,
+          names: paragraph.names,
+          buttons: 0,
+        })),
+    );
+
+    expect(
+      PAGES.map(({ address }) =>
+        findAll(documentOf(address), isList).map((list) => ({
+          tag: list.tagName,
+          open: attribute(list, 'open'),
+          summary: textOf(childElements(list)[0]!),
+          names: findAll(list, ({ tagName }) => tagName === 'li').map(textOf),
+          buttons: findAll(list, ({ tagName }) => tagName === 'button').length,
+        })),
+      ),
+    ).toEqual(expected);
+    // The copy has a paragraph with one token, and one with more.
+    expect(
+      new Set(expected.flat().map((list) => list.names.length === 1)).size,
+    ).toBe(2);
+    expect(
+      PAGES.filter(({ address }) =>
+        textOf(documentOf(address)).includes('Left out of this table'),
+      ),
+    ).toEqual([]);
+  });
+
+  it("should set the name of each table's set, and a dot, apart in the first column and the list, and nowhere else", () => {
+    const differing = PAGES.filter(({ address }) => {
+      const article = documentOf(address);
+      const expected = names.get(address)!;
+      const drawn = findAll(
+        article,
+        (element) =>
+          isList(element) ||
+          (element.tagName === 'table' && readCodes(element).length > 0),
+      ).map((element) =>
+        readCodes(element).map((code) => [textOf(code), quietPartsOf(code)]),
+      );
+
+      return (
+        !isDeepStrictEqual(
+          drawn,
+          expected.map(({ set, names: tokens }) =>
+            tokens.map((token) => [token, [`${set}.`]]),
+          ),
+        ) ||
+        quietPartsOf(article).length !==
+          expected.reduce((sum, { names: { length } }) => sum + length, 0)
+      );
+    }).map(({ address }) => address);
+
+    expect({
+      count: [...names.values()].flat().length > 100,
+      differing,
+    }).toEqual({ count: true, differing: [] });
+  });
+
+  describe('in the browser', () => {
+    let browser: Browser;
+    let server: SiteServer;
+
+    beforeAll(async () => {
+      [browser, server] = await Promise.all([launchBrowser(), serveSite(DIST)]);
+    });
+
+    afterAll(async () => {
+      await Promise.all([browser.close(), server.close()]);
+    });
+
+    /** The spec page of `address` at `width`, with each of its lists open. */
+    async function openLists(address: string, width: number): Promise<Page> {
+      const page = await openPage(browser, {
+        viewport: { width, height: 900 },
+      });
+      await page.goto(`${server.url}material-x/spec/${address}/`);
+      await waitForFonts(page);
+      await page.evaluate(() => {
+        for (const list of document.querySelectorAll<HTMLDetailsElement>(
+          '.deprecated-tokens',
+        )) {
+          list.open = true;
+        }
+      });
+
+      return page;
+    }
+
+    for (const [width, columns] of [
+      [390, 1],
+      [1440, 2],
+    ] as const) {
+      it(`should draw the open list of Sliders in ${columns === 1 ? 'one column' : 'two columns'} at ${width}px, with each item whole in one and inside the article`, async () => {
+        const page = await openLists('components/sliders', width);
+
+        try {
+          const reading = await page.evaluate(() => {
+            const { left, right } = document
+              .querySelector('.spec-article')!
+              .getBoundingClientRect();
+            const items = [
+              ...document
+                .querySelector('.deprecated-tokens')!
+                .querySelectorAll('li'),
+            ];
+            const range = document.createRange();
+
+            return {
+              columns: new Set(
+                items.map((item) =>
+                  Math.round(item.getBoundingClientRect().left),
+                ),
+              ).size,
+              divided: items.filter((item) => item.getClientRects().length > 1)
+                .length,
+              outside: items.filter((item) => {
+                range.selectNodeContents(item);
+
+                return [...range.getClientRects()].some(
+                  (line) => line.left < left || line.right > right + 0.5,
+                );
+              }).length,
+            };
+          });
+
+          expect(reading).toEqual({ columns, divided: 0, outside: 0 });
+        } finally {
+          await page.context().close();
+        }
+      });
+    }
+
+    it("should draw the set's part at 4.5:1 or more, and less than the rest, in both schemes of each theme of the picker", async () => {
+      const { roles, schemes } = JSON.parse(
+        await readBuiltFile('schemes.json'),
+      ) as Pick<Schemes, 'roles' | 'schemes'>;
+      const page = await openLists('components/dialogs', 1280);
+
+      try {
+        const readings = await page.evaluate(
+          ([names, themes]) => {
+            const root = document.documentElement;
+            const context = document.createElement('canvas').getContext('2d')!;
+            // The color as it is drawn, whatever form its value has.
+            const drawn = (color: string) => {
+              context.fillStyle = color;
+              context.fillRect(0, 0, 1, 1);
+
+              return `rgb(${context.getImageData(0, 0, 1, 1).data.slice(0, 3).join()})`;
+            };
+            const parts = ['td', 'li'].map((cell) =>
+              document.querySelector(`.spec-article ${cell} .token-set-part`)!,
+            );
+
+            return Object.values(themes).flatMap((pairs) =>
+              [0, 1].map((scheme) => {
+                names.forEach((role, index) => {
+                  root.style.setProperty(
+                    `--md-sys-color-${role}`,
+                    pairs[index]![scheme]!,
+                  );
+                });
+
+                return parts.map((part) => ({
+                  surface: drawn(
+                    getComputedStyle(document.body).backgroundColor,
+                  ),
+                  quiet: drawn(getComputedStyle(part).color),
+                  rest: drawn(getComputedStyle(part.parentElement!).color),
+                }));
+              }),
+            );
+          },
+          [roles, schemes] as const,
+        );
+
+        // Two parts in two schemes of twelve themes of each project.
+        expect(readings.flat()).toHaveLength(Object.keys(schemes).length * 4);
+        expect(
+          readings.flat().filter(({ surface, quiet, rest }) => {
+            const ratio = contrast(quiet, surface);
+
+            return ratio < 4.5 || ratio >= contrast(rest, surface);
+          }),
+        ).toEqual([]);
+      } finally {
+        await page.context().close();
+      }
+    });
+
+    it('should let a reader select a name whole, in a table and in a list', async () => {
+      const page = await openLists('components/dialogs', 1280);
+
+      try {
+        const [table, list] = names.get('components/dialogs')!;
+
+        await expect(
+          page.evaluate(() =>
+            ['td', 'li'].map((cell) => {
+              const selection = getSelection()!;
+              selection.selectAllChildren(
+                document
+                  .querySelector(`.spec-article ${cell} .token-set-part`)!
+                  .closest('code')!,
+              );
+
+              return selection.toString();
+            }),
+          ),
+        ).resolves.toEqual([table!.names[0], list!.names[0]]);
+      } finally {
+        await page.context().close();
+      }
+    });
+  });
 });
