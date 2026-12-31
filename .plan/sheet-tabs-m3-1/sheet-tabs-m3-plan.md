@@ -87,11 +87,33 @@ The existing rows that state 22px, a 48px button box, a tab at the whole contain
 
 **Implemented on this branch,** on `ec126313b`. The approach held. The [output](checks/after-feature-proof.txt) has the rows, the witnesses and the readings.
 
-- **Property 6.** The tab's native element has an area below its box, over the bar's last pixel. In forced colors the bar draws the line as a background in `CanvasText`, on `Canvas`, and no longer as a border: a scrollable bar clips at its padding box, so a tab can't take presses on a border. What a page sets on the part `bar` still changes neither color there, as before.
+- **Property 6.** The tab's native element has an area below its box, over the bar's last pixel. In forced colors the bar draws the line as a background in `CanvasText`, on `Canvas`, and no longer as a border: a scrollable bar clips at its padding box, so a tab can't take presses on a border. What a page sets on the part `bar` still changes neither color there, as before. **That sentence is wrong** for a system color, a transparent bar and an opt-out, which had an effect before, and a page's `background` stretches the line: see _After the recheck_.
 - **Property 7.** The tab has the divider's thickness as room above its content. A tab whose content is taller than its least height, such as one with an icon and a label of two lines, is 1px taller for it.
 - **#1336 and #1337.** V4 defines its color and reads the bar's before the image. A large badge on a stacked icon starts at the icon's top. A small badge doesn't move, because its height is the overlap, so its rows can't fail with the old place.
 - **Rows:** the nine behavior and spec files pass in the three engines: 518 rows in Chromium, 506 in Firefox and 486 in WebKit, and the rest are skipped by their own conditions.
 - **The site:** the three CC13 rows of the bottom sheet's height expect 498px and pass in Chromium against a fresh build, with the code card's rows, 36 in all. The code card's bar in forced colors wasn't read.
+
+## After the recheck
+
+**Amended 2026-12-31 by the architect, at `2ec18cd37`,** on the coordinator's task after [the recheck](../reviews/sheet-tabs-m3-1/feature-proof-recheck-claude.md). `RD-291` gains property 8: in forced colors the page keeps the bar's background as forced colors give it, and the divider stays the bar's, whatever the page sets on the part `bar`.
+
+| Finding | Answer |
+| --- | --- |
+| `reviewer-8` | `RD-291` property 8, by the same repair as `reviewer-9` |
+| `reviewer-9` | The bar follows the page again, as at `ec126313b`: `RD-291` property 8. The loss isn't accepted, because no property needs it |
+| `reviewer-10` | The implementer's: row T6's label |
+| `reviewer-11` | Not put to the architect. It asks for #1337's text to change, not the code |
+| The bar of 72px | Right: `RD-291`'s reason for a taller tab. Material's page allows the second line and measures no height for it, and properties 3, 4 and 7 give 72px |
+
+**The form.** In forced colors the divider is a box of its own, and no longer the bar's background. The bar has no `forced-color-adjust` and no `!important`, so forced colors treat its background as any element's. A border of that box, or a color that forced colors keep, draws the line in `CanvasText`. The box takes no press, so property 6's area below each tab is still under the pointer, and it gives the bar nothing to scroll. Outside forced colors nothing changes, so the code card still hides the line with `background-image: none`. Where the box is, and what draws it, is the implementer's. One condition holds against the recheck's own form: a box that sticks to the scrolled area's visible width leaves the line out of the page's padding, which `tabs.mdx` advises for a scrollable bar, and so fails property 3. The line must reach the bar's padding edges. The shorthand form is rejected in `RD-291`, because it keeps `reviewer-9`.
+
+| Row | Property | Witness |
+| --- | --- | --- |
+| **T6.** In forced colors, a bar with a selected tab, for each style of the page: none; on the part `bar`, `background: red`, `background: transparent`, `background-color: Highlight`, `border-block-end: 0`, and `forced-color-adjust: none` with `background-color: red`; on the host, `--md-tabs-container-color: transparent` with `background-color: Highlight`, and `forced-color-adjust: none`; and `padding-inline-start: 52px` on a scrollable bar's part. The bar is 48px. Its last pixel is `CanvasText` at both ends, the padding included, and the pixel above it is the bar's background. That background is `Canvas` with no style, with `red`, with `transparent` and with `border-block-end: 0`; it is `Highlight` with `Highlight` and with the transparent container on `Highlight`; it is red with the part out; and it is the variant's container color with the host out. An unselected label is `CanvasText`, except with the part or the host out, where it is the tab's own color | `RD-291` 8, 3, 5 | The sheet of `2ec18cd37`; one `background` shorthand with `!important`; the line's box without the bar's padding; the tabs in the bar not forced |
+
+- **T4 still holds** with the new form, in forced colors too, and so does the rest of the 37 rows that the recheck selects.
+- **The comment in the bar's sheet** says what holds: no sentence says that the page's style on the part changes nothing in forced colors.
+- **The images.** The repair should change none of #1331's 14. Its two forced-colors images, `tabs-placement-forced-colors` and `link-tabs-section-bar-forced-colors`, have no style on the part `bar`, so their bar is `Canvas`, its line `CanvasText` on its last pixel across its whole width, and its tabs forced, as now. If one differs, the implementer finds why before it is recorded again.
 
 ## Questions for the owner
 
