@@ -45,7 +45,8 @@ const FAMILIES = new Set(
  * or an issue of this repository. An address's fragment, the issue of another
  * repository, such as `whatwg/html#1234`, and the character `&#39;` aren't one.
  * An issue has at most five digits, so the color `#121212` isn't one either. A
- * color of three or four digits alone, such as `#333`, is reported as an issue.
+ * color of three or four digits alone, such as `#333`, is reported as an issue,
+ * unless it starts with a zero, as `#000` does.
  */
 const POINTER = new RegExp(
   [
