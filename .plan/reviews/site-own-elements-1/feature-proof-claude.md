@@ -92,3 +92,19 @@ No JSDoc of an exported declaration or its member changed.
 - **The merge with today's `main`,** which has moved since `e12dc14bc`.
 
 **Baselines:** the unit has no proposal, and changes no visual row.
+
+## Recheck at `96ca46a3b`
+
+**Verdict: accepted, with no new finding.** The subject is the one commit after `712c377de`. No browser run was owed, because the commit changes no code: two comments, and the formatting of two probes.
+
+- **own-elements-1 is closed.** `static` passes on this head in [run 52881546733](https://github.com/ausginer/material-x/actions/runs/52881546733), with the steps that the failure had kept from running. The two probes are what `oxfmt` makes of their text at `712c377de`, byte for byte.
+- **own-elements-2 is closed.** `LoadState` says of `held` that only the elements whose names begin with `site-` are defined, and `holdDefinitions` defines exactly those at once. The old text had no condition for the caller, so none is lost.
+- **`site-seeds.ts`:** one word has another spelling, and nothing else differs.
+
+The agent `comments` read `site-seeds.ts` and `snapshot.ts` whole, and has no findings. The growth report, as printed:
+
+```
+packages/site/src/picker/site-seeds.ts | SiteSeeds | 74 -> 74 words (+0) | no growth on main before it
+```
+
+**Not finished when this was written:** the browser, site, `docs` and `measurements` jobs of that run. The merge waits for them.
